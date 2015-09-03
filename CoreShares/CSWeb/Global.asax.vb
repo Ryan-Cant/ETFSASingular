@@ -1,0 +1,26 @@
+Imports System.Web.SessionState
+
+Public Class Global_asax
+  Inherits Singular.Web.ApplicationSettings(Of CSLib.Security.CSIdentity)
+
+  Protected Overrides Sub ApplicationSetup()
+
+    'Set the Common Data Reset Time
+    CSLib.CommonData.DefaultLifeTime = New TimeSpan(1, 0, 0)
+    'Initialise Common Data Application Scope Lists
+    CSLib.CommonData.GetCachedLists()
+
+    Singular.Web.Controls.DefaultButtonStyle = Singular.Web.ButtonStyle.Bootstrap
+    Singular.Web.Controls.DefaultButtonPostBackType = Singular.Web.PostBackType.Ajax
+    Singular.Web.Controls.DefaultDropDownType = Singular.DataAnnotations.DropDownWeb.SelectType.Combo
+
+  End Sub
+
+  Overrides Sub Session_Start(ByVal sender As Object, ByVal e As EventArgs)
+    MyBase.Session_Start(sender, e)
+
+    'Initialise Common Data Session Scope Lists
+    CSLib.CommonData.InitialiseSessionLists()
+  End Sub
+
+End Class

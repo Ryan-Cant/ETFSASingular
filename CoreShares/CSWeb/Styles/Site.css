@@ -1,0 +1,552 @@
+﻿/* Version 1.0 */
+
+body   
+{
+  background: #c9c9c9;
+  font-size: 13px;
+  font-family: "Helvetica Neue", "Lucida Grande", "Segoe UI", Arial, Helvetica, Verdana, sans-serif;
+  margin: 0px;
+  padding: 0px;
+  color: #222;
+}
+
+a:link, a:visited
+{
+  color: #034af3;
+}
+
+a:hover
+{
+  color: #1d60ff;
+  text-decoration: none;
+}
+
+a:active
+{
+  color: #034af3;
+}
+
+p
+{
+  margin-bottom: 10px;
+  line-height: 1.6em;
+}
+
+
+/* HEADINGS   
+----------------------------------------------------------*/
+
+h1, h2, h3, h4, h5, h6
+{
+  font-size: 1.5em;
+  color: #142E42;
+  font-variant: small-caps;
+  text-transform: none;
+  font-weight: 200;
+  margin-top: 5px;
+}
+
+h1
+{
+  font-size: 1.6em;
+}
+
+h2
+{
+  font-size: 1.5em;
+  font-weight: 600;
+}
+
+h3
+{
+  font-size: 1.2em;
+}
+
+h4
+{
+  font-size: 1.1em;
+}
+
+h5, h6
+{
+  font-size: 1em;
+}
+
+/* this rule styles <h1> and <h2> tags that are the 
+first child of the left and right table columns */
+.rightColumn > h1, .rightColumn > h2, .leftColumn > h1, .leftColumn > h2
+{
+    margin-top: 0px;
+}
+
+
+/* PRIMARY LAYOUT ELEMENTS   
+----------------------------------------------------------*/
+
+.page
+{
+  width: 960px;
+  background-color: #fff;
+  margin: 20px auto 0px auto;
+  z-index: 1;
+  box-shadow: 0px 1px 7px 3px #999;
+}
+
+.header
+{
+  position: relative;
+  margin: 0px;
+  padding: 0px;
+  background: #2B6795;
+  width: 100%;
+  z-index: 99;
+}
+
+.header h1
+{
+  font-weight: 700;
+  margin: 0px;
+  padding: 0px 0px 0px 20px;
+  color: #f9f9f9;
+  border: none;
+  line-height: 2em;
+  font-size: 2em;
+}
+
+.main
+{
+  padding: 0px 12px;
+  margin: 12px 8px 8px 8px;
+  min-height: 420px;
+}
+
+.leftCol
+{
+  padding: 6px 0px;
+  margin: 12px 8px 8px 8px;
+  width: 200px;
+  min-height: 200px;
+}
+
+.footer
+{
+  color: #4e5766;
+  padding: 8px 0px 0px 0px;
+  margin: 0px auto;
+  text-align: center;
+  line-height: normal;
+}
+
+
+/* TAB MENU   
+----------------------------------------------------------*/
+
+div.hideSkiplink
+{
+  background-color:#3a4f63;
+  width:100%;
+}
+div.MenuContainer
+{
+  background-color: #1D4361;
+  clear:both;
+}
+div.menu
+{
+  padding: 4px 0px 4px 8px;
+}
+
+div.menu ul
+{
+  list-style: none;
+  margin: 0px;
+  padding: 0px;
+  width: auto;
+}
+div.menu ul li a, div.menu ul li a:visited
+{
+  background-color: #142E42;
+  border: 1px #142E42 solid;
+  color: #dde4ec;
+  display: block;
+  line-height: 1.35em;
+  padding: 4px 20px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+div.menu ul li a:hover
+{
+  background-color: #bfcbd6;
+  color: #465c71;
+  text-decoration: none;
+}
+
+div.menu ul li a:active
+{
+    background-color: #465c71;
+    color: #cfdbe6;
+    text-decoration: none;
+}
+
+/* FORM ELEMENTS   
+----------------------------------------------------------*/
+
+fieldset
+{
+    margin: 1em 0px;
+    padding: 1em;
+    border: 1px solid #ccc;
+}
+
+fieldset p 
+{
+    margin: 2px 12px 10px 10px;
+}
+
+fieldset.login label, fieldset.register label, fieldset.changePassword label
+{
+    display: block;
+}
+
+fieldset label.inline 
+{
+    display: inline;
+}
+
+legend 
+{
+    font-size: 1.1em;
+    font-weight: 600;
+    padding: 2px 4px 8px 4px;
+}
+
+input.textEntry 
+{
+    width: 320px;
+    border: 1px solid #ccc;
+}
+
+input.passwordEntry 
+{
+    width: 320px;
+    border: 1px solid #ccc;
+}
+
+div.accountInfo
+{
+    width: 42%;
+}
+
+/* MISC  
+----------------------------------------------------------*/
+
+.clear
+{
+    clear: both;
+}
+
+.title
+{
+    display: block;
+    float: left;
+    text-align: left;
+    width: auto;
+}
+
+.loginDisplay
+{
+    font-size: 1.1em;
+    display: block;
+    text-align: right;
+    padding: 10px;
+    color: White;
+}
+
+.loginDisplay a:link
+{
+    color: white;
+}
+
+.loginDisplay a:visited
+{
+    color: white;
+}
+
+.loginDisplay a:hover
+{
+    color: white;
+}
+
+.failureNotification
+{
+    font-size: 1.2em;
+    color: Red;
+}
+
+.bold
+{
+    font-weight: bold;
+}
+
+.submitButton
+{
+    text-align: right;
+    padding-right: 10px;
+}
+
+
+/* Non Generated.  
+----------------------------------------------------------*/
+
+
+select, input[type='text'], input[type='password'], input[type='checkbox'], input[type='file'], textarea
+{
+  border-radius: 2px;
+  box-shadow: inset 0px 2px 4px #DCE4F0;
+  border: 1px solid #C1CAD7;
+  padding: 3px;
+  background-color: #EFF1F5;
+  font: inherit;
+  box-sizing: border-box; 
+  -ms-box-sizing: border-box; 
+  -moz-box-sizing: border-box; 
+  -webkit-box-sizing: border-box;  
+  -webkit-transition: all 0.10s ease-in-out;
+  -moz-transition: all 0.10s ease-in-out;
+  -ms-transition: all 0.10s ease-in-out;
+  transition: all 0.10s ease-in-out;
+  line-height: 1em;
+}
+textarea 
+{
+  vertical-align: middle;
+}
+input[type='checkbox']
+{
+  width: 15px;
+  height: 15px;
+  position: relative;
+  top: 2px;
+}
+input:focus, select:focus, textarea:focus
+{
+  border: 1px solid #5A7A98;
+  box-shadow: inset 0px 1px 4px #DCE4F0, 0 0 2px 1px #DBE3EB;
+  transition: all 0.10s ease-in-out;
+}
+select
+{
+  cursor: pointer;
+}
+/* Editor row (Label and Textbox container) */
+div.row
+{
+  overflow: hidden;
+  padding:  2px 0px 2px 0px;
+  display: block;
+}
+/* Label inside editor row */
+div.row span.label, div.row label, div.row span.display
+{
+  display: inline-block;
+  text-align: left;
+  width: 130px;
+  padding-right: 10px;
+}
+div.rowMulti
+{
+  display: inline-block;
+  padding-right: 20px;
+}
+.NumericEditor
+{
+  text-align: right;
+}
+.DatePicker
+{
+  text-align: center;
+}
+.ValidationError
+{
+  margin-left: 0px;
+  display: none;
+  vertical-align: middle;
+}
+
+
+/*************** Grid ***************/
+.Grid
+{
+  border: solid 1px #344254;
+  border-spacing: 0;
+  empty-cells: show;
+  font-size: 1em;
+}
+.GridHL tr:hover
+{
+  background-color: #EDF1F7;
+  cursor: pointer;
+}
+.Grid td
+{
+  padding: 2px 3px 2px 2px;
+  border: 1px solid #c1c1c1;
+  border-bottom-width: 0;
+  border-right-width: 0;
+  color: #717171;
+  height: 16px;
+}
+.Grid thead th
+{
+  background-color: #333333;
+  padding: 3px;
+}
+.Grid thead
+{
+  padding: 4px;
+  color: #fff;
+  border-left: solid 1px #c1c1c1;
+  font-size: 0.9em;
+}
+.Grid caption
+{
+  padding: 4px;
+  background: #006E9F;
+  color: #fff;
+}
+.GridAltRow
+{
+  background: #F4F7FC;
+}
+.GridDeletedRow
+{
+  background: #fff0f0;
+}
+.ChildGrid
+{
+  
+}
+
+.DivToolbar
+{
+  position: relative;
+  background-color: #EFF5F9;
+  border-bottom: 2px solid #2B6795;
+  padding: 10px;
+  margin: 10px 0 10px 0;
+  min-height: 50px;
+  color: #142E42;
+}
+
+
+
+/* Combo Drop Down */
+input.ComboBox
+{
+  /*background-color: #b6b7bc;*/
+}
+.ComboBox.Blank
+{
+  color: #bbb !important;
+}
+
+.ComboDropDown
+{
+  position: absolute;
+  max-height: 400px;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  -webkit-border-radius: 6px;
+  -moz-border-radius: 6px;
+  border-radius: 6px;
+  display: none;
+  z-index: 1004;
+  overflow-y: hidden;
+  -webkit-box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  -moz-box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  -webkit-background-clip: padding-box;
+  -moz-background-clip: padding;
+  background-clip: padding-box;
+}
+.ComboDropDown table
+{
+  border-spacing: 0px;
+}
+.ComboDropDown tr, .ComboDropDown div div
+{
+  background: linear-gradient(to bottom, #ffffff 0%,#ffffff 100%);
+  padding: 5px;
+  overflow: hidden;
+  white-space: nowrap;
+  padding-right: 5px;
+  cursor: pointer;
+}
+.ComboDropDown td
+{
+  border-left: 1px solid #ccc;
+  padding: 2px 4px 2px 4px;
+}
+.ComboDropDown th
+{
+  padding: 2px;
+  cursor: pointer;
+  background: linear-gradient(to bottom, #666 0%, #444 100%);
+  color: #fff;
+  font-size: 0.9em;
+}
+.ComboDropDown .ComboChild
+{
+  padding-left: 5px;
+}
+.ComboDropDown .ComboGroup, .ComboDropDown .ComboGroup:hover
+{
+  background: linear-gradient(to bottom, #777 0%,#555 100%);
+  color: #fff;
+  font-weight: bold;
+  cursor: default;
+}
+.ComboDropDown tr:hover, .ComboDropDown div div:hover
+{
+  text-decoration: none !important;
+  color: #ffffff !important;
+  background-color: #0081c2 !important;
+  background-image: -moz-linear-gradient(top, #0088cc, #0077b3) !important;
+  background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#0088cc), to(#0077b3)) !important;
+  background-image: -webkit-linear-gradient(top, #0088cc, #0077b3) !important;
+  background-image: -o-linear-gradient(top, #0088cc, #0077b3) !important;
+  background-image: linear-gradient(to bottom, #0088cc, #0077b3) !important;
+  background-repeat: repeat-x !important;
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ff0088cc', endColorstr='#ff0077b3', GradientType=0) !important;
+}
+.ComboDropDown .Selected
+{
+  text-decoration: none !important;
+  color: #ffffff !important;
+  background-color: #0081c2 !important;
+  background-image: -moz-linear-gradient(top, #0088cc, #0077b3) !important;
+  background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#0088cc), to(#0077b3)) !important;
+  background-image: -webkit-linear-gradient(top, #0088cc, #0077b3) !important;
+  background-image: -o-linear-gradient(top, #0088cc, #0077b3) !important;
+  background-image: linear-gradient(to bottom, #0088cc, #0077b3) !important;
+  background-repeat: repeat-x !important;
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ff0088cc', endColorstr='#ff0077b3', GradientType=0) !important;
+}
+
+
+.Msg div
+{
+  border-radius: 0;
+  border-style: none;
+  border-left-style: solid;
+  border-left-width: 4px;
+}
+.ValidationPopup
+{
+  border-radius: 0;
+  border-style: none;
+  border-right-style: solid;
+  border-right-width: 4px;
+}
