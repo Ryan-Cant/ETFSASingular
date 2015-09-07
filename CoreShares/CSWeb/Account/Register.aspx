@@ -17,10 +17,14 @@
           
       With h.FieldSet("New User Details").Helpers
               
+        .EditorRowFor(Function(c) c.InvestorTypeID)
         .EditorRowFor(Function(c) c.Title)
         .EditorRowFor(Function(c) c.FirstName)
         .EditorRowFor(Function(c) c.LastName)
+        .EditorRowFor(Function(c) c.IDNo)
+        .EditorRowFor(Function(c) c.CellNo)
         .EditorRowFor(Function(c) c.EmailAddress)
+        .EditorRowFor(Function(c) c.Password)
               
       End With
           

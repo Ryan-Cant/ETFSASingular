@@ -54,6 +54,7 @@
       <HintPath>..\..\Singular.Server\Dlls\Csla.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Data" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Core" />
@@ -61,7 +62,9 @@
     <Reference Include="System.Data.DataSetExtensions" />
   </ItemGroup>
   <ItemGroup>
+    <Import Include="Csla" />
     <Import Include="Microsoft.VisualBasic" />
+    <Import Include="Singular" />
     <Import Include="System" />
     <Import Include="System.Collections" />
     <Import Include="System.Collections.Generic" />
@@ -71,6 +74,14 @@
     <Import Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BusinessObjects\Investors\Investor.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorBankDetail.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorBankDetailList.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorDocument.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorDocumentList.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InvestorType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InvestorTypeList.vb" />
     <Compile Include="BusinessObjects\Security\User.vb" />
     <Compile Include="BusinessObjects\Security\UserList.vb" />
     <Compile Include="CommonData.vb" />
@@ -121,6 +132,7 @@
       <Name>Singular.Web</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

@@ -7,7 +7,14 @@ Public Class CommonData
   Public Class CSCachedLists
     Inherits Singular.CommonData.CommonDataBase(Of CSCachedLists).CachedLists
 
-
+    Public ReadOnly Property InvestorTypeList As CSLib.Maintenance.InvestorTypeList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.InvestorTypeList,
+                            Function()
+                              Return CSLib.Maintenance.InvestorTypeList.GetInvestorTypeList
+                            End Function)
+      End Get
+    End Property
 
   End Class
 

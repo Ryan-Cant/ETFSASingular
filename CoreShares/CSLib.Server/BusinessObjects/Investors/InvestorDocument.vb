@@ -1,0 +1,190 @@
+﻿' Generated 07 Sep 2015 11:15 - Singular Systems Object Generator Version 2.2.677
+Imports Csla
+Imports Csla.Serialization
+Imports Csla.Data
+Imports System.ComponentModel
+Imports System.ComponentModel.DataAnnotations
+#If SILVERLIGHT = False Then
+Imports System.Data.SqlClient
+#End If
+
+Namespace Investors
+
+  <Serializable()> _
+  Public Class InvestorDocument
+    Inherits SingularBusinessBase(Of InvestorDocument)
+
+#Region " Properties and Methods "
+
+#Region " Properties "
+
+    Public Shared InvestorDocumentIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorDocumentID, "ID", 0)
+    ''' <summary>
+    ''' Gets the ID value
+    ''' </summary>
+    <Display(AutoGenerateField:=False), Key>
+  Public ReadOnly Property InvestorDocumentID() As Integer
+      Get
+        Return GetProperty(InvestorDocumentIDProperty)
+      End Get
+    End Property
+
+    Public Shared InvestorIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorID, "Investor", 0)
+    ''' <summary>
+    ''' Gets and sets the Investor value
+    ''' </summary>
+    <Display(Name:="Investor", Description:=""),
+    Required(ErrorMessage:="Investor required")>
+  Public Property InvestorID() As Integer?
+      Get
+        Return GetProperty(InvestorIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(InvestorIDProperty, Value)
+      End Set
+    End Property
+
+    Public Shared DocumentIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.DocumentID, "Document", 0)
+    ''' <summary>
+    ''' Gets and sets the Document value
+    ''' </summary>
+    <Display(Name:="Document", Description:=""),
+    Required(ErrorMessage:="Document required")>
+  Public Property DocumentID() As Integer?
+      Get
+        Return GetProperty(DocumentIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(DocumentIDProperty, Value)
+      End Set
+    End Property
+
+    Public Shared DocumentTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.DocumentTypeID, "Document Type", 0)
+    ''' <summary>
+    ''' Gets and sets the Document Type value
+    ''' </summary>
+    <Display(Name:="Document Type", Description:=""),
+    Required(ErrorMessage:="Document Type required")>
+  Public Property DocumentTypeID() As Integer?
+      Get
+        Return GetProperty(DocumentTypeIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(DocumentTypeIDProperty, Value)
+      End Set
+    End Property
+
+#End Region
+
+#Region " Methods "
+
+    Protected Overrides Function GetIdValue() As Object
+
+      Return GetProperty(InvestorDocumentIDProperty)
+
+    End Function
+
+    Public Overrides Function ToString() As String
+
+      If Me.InvestorDocumentID.ToString().Length = 0 Then
+        If Me.IsNew Then
+          Return String.Format("New {0}", "Investor Document")
+        Else
+          Return String.Format("Blank {0}", "Investor Document")
+        End If
+      Else
+        Return Me.InvestorDocumentID.ToString()
+      End If
+
+    End Function
+
+#End Region
+
+#End Region
+
+#Region " Validation Rules "
+
+    Protected Overrides Sub AddBusinessRules()
+
+      MyBase.AddBusinessRules()
+
+    End Sub
+
+#End Region
+
+#Region " Data Access & Factory Methods "
+
+    Protected Overrides Sub OnCreate()
+
+      'This is called when a new object is created
+      'Set any variables here, not in the constructor or NewInvestorDocument() method.
+
+    End Sub
+
+    Public Shared Function NewInvestorDocument() As InvestorDocument
+
+      Return DataPortal.CreateChild(Of InvestorDocument)()
+
+    End Function
+
+    Public Sub New()
+
+      MarkAsChild()
+
+    End Sub
+
+    Friend Shared Function GetInvestorDocument(dr As SafeDataReader) As InvestorDocument
+
+      Dim i As New InvestorDocument()
+      i.Fetch(dr)
+      Return i
+
+    End Function
+
+    Protected Sub Fetch(sdr As SafeDataReader)
+
+      Using BypassPropertyChecks
+        With sdr
+          LoadProperty(InvestorDocumentIDProperty, .GetInt32(0))
+          LoadProperty(InvestorIDProperty, Singular.Misc.ZeroNothing(.GetInt32(1)))
+          LoadProperty(DocumentIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
+          LoadProperty(DocumentTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(3)))
+        End With
+      End Using
+
+      MarkAsChild()
+      MarkOld()
+      BusinessRules.CheckRules()
+
+    End Sub
+
+    Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
+
+      AddPrimaryKeyParam(cm, InvestorDocumentIDProperty)
+
+      cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
+      cm.Parameters.AddWithValue("@DocumentID", GetProperty(DocumentIDProperty))
+      cm.Parameters.AddWithValue("@DocumentTypeID", GetProperty(DocumentTypeIDProperty))
+
+      Return Sub()
+               'Post Save
+               If Me.IsNew Then
+                 LoadProperty(InvestorDocumentIDProperty, cm.Parameters("@InvestorDocumentID").Value)
+               End If
+             End Sub
+
+    End Function
+
+    Protected Overrides Sub SaveChildren()
+      'No Children
+    End Sub
+
+    Protected Overrides Sub SetupDeleteCommand(cm As SqlCommand)
+      cm.Parameters.AddWithValue("@InvestorDocumentID", GetProperty(InvestorDocumentIDProperty))
+    End Sub
+
+#End Region
+
+  End Class
+
+End Namespace
