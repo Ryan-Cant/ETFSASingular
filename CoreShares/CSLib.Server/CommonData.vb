@@ -16,6 +16,15 @@ Public Class CommonData
       End Get
     End Property
 
+    Public ReadOnly Property ThisIsMe As CSLib.ThisIsMe
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Session, Function(c) c.ThisIsMe,
+                            Function()
+                              Return New CSLib.ThisIsMe
+                            End Function)
+      End Get
+    End Property
+
   End Class
 
   Shared Sub New()

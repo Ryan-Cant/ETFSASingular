@@ -1,46 +1,282 @@
 ﻿Public Class ThisIsMe
 
-  Private Shared Property BaseAddress As String = "https://api-test.thisisme.com/authenticate/"
-  Private Shared Property consumer_key As String = "YGaymD6sMBqfBe7hP3PaQKkF"
-  Private Shared Property consumer_secret As String = "cRfSA3dHCg7QffnbULpQzuM4"
+#Region " API Details "
+
+  Private Shared Property BaseAddress As String = "http://sandbox.thisisme.com"
+  Private Shared Property consumer_key As String = "YQgzHn3sw5DZVn57QZf6Ad5Z"
+  Private Shared Property consumer_secret As String = "krrxgdPkmVyc2KFkxDPr8Dsg"
   Private Shared Property consumer_id As String = "STOCKSHOP"
-  Private Shared Property consumer_password As String = "LRbpDFQcHXwzJ2RafWQPDqwG"
+  Private Shared Property consumer_password As String = "Nrrh5wDLTsyp8XpEEBr4ZWSY"
 
+  Private Property access_token_ttl As Integer = 15 'in minutes
   Private Property access_token As String = ""
+  Private Property access_token_expiredate As Date
 
-  Public Shared Function Authenticate() As AuthenticationResponse
+#End Region
 
-    Dim Body As String = "?consumer_key=" & consumer_key & "&consumer_secret=" & consumer_secret & "&consumer_id=" & consumer_id & "&consumer_password=" & consumer_password & ""
-    Dim req As System.Net.HttpWebRequest = System.Net.WebRequest.Create(BaseAddress & Body)
+#Region " API Method Names "
+
+  Private Const AuthenticateMethod As String = "authentication"
+  Private Const AvailableModulesMethod As String = "available_modules"
+  Private Const VerifyMethod As String = "verify"
+  Private Const InviteMethod As String = "invite"
+
+#End Region
+
+  Public ReadOnly Property TokenExpired As Boolean
+    Get
+      Return access_token_expiredate.CompareTo(Now) < 0
+    End Get
+  End Property
+
+  Public Function Authenticate() As Boolean
+
+    If Security.CSWebSecurity.CurrentIdentity Is Nothing OrElse Not Security.CSWebSecurity.CurrentIdentity.IsAuthenticated Then Return False
+
+    If TokenExpired OrElse String.IsNullOrEmpty(access_token) Then
+
+      Dim response As String = GetHttpResponseString(BaseAddress, AuthenticateMethod,
+                                                     {"consumer_key", "consumer_secret", "consumer_id", "consumer_password", "ttl"},
+                                                     {consumer_key, consumer_secret, consumer_id, consumer_password, access_token_ttl})
+      Dim token As New ThisIsMeAsscessToken
+      Dim js As New Singular.Web.Data.JS.StatelessJSSerialiser(token)
+      js.Deserialise(response)
+
+      Me.access_token = ""
+      If token.status = "SUCCESS" Then
+        Me.access_token_expiredate = token.timestamp.ToLocalTime.AddMinutes(access_token_ttl)
+        Me.access_token = token.access_token
+        Return True
+      Else
+        Return False
+      End If
+
+    End If
+    Return True
+
+  End Function
+
+  Public Function GetAvailableModulesMethod()
+
+    If Authenticate() Then
+      Dim response As String = GetHttpResponseString(BaseAddress, AvailableModulesMethod, {"access_token"}, {access_token})
+      Return response
+    Else
+      Return ""
+    End If
+
+  End Function
+
+  Public Function Verify(IDNo As String, EmailAddress As String) As String
+
+    If Authenticate() Then
+      Dim response As String = GetHttpResponseString(BaseAddress, VerifyMethod, {"access_token", "id_number", "email", "verify_id_check"}, {access_token, IDNo, EmailAddress, "on"})
+
+      Dim obj As VerifyResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(VerifyResponse), response)
+
+      Return response
+    Else
+      Return ""
+    End If
+
+  End Function
+
+  Public Function Invite()
+
+    If Authenticate() Then
+      Dim obj As New InviteRequest With {.access_token = Me.access_token,
+                                         .country_code = "ZA",
+                                          .email_address = "acronwright@singular.co.za",
+                                          .last_name = "Cronwright"}
+      '.BirthDate = New Date(1983, 3, 19),
+      '  .first_name = "Andrew",
+      '  .gender = "M",
+      '  .identity_number = "8303195068085",
+      '  .mobile_number = "0836523379",
+      '  .notify_on_registration = False,
+      '  .perform_identity_check = True}
+
+      Dim js As New Singular.Web.Data.JS.StatelessJSSerialiser(obj) With {.RenderGuid = False}
+      Dim json As String = js.GetJSon()
+
+
+      Dim response As String = GetHttpResponseString(BaseAddress, InviteMethod, json)
+
+    End If
+
+  End Function
+
+  Public Shared Function GetHttpResponseString(BaseURL As String, MethodName As String, ParamNames() As String, ParamValues() As String) As String
+
+    Dim Json As String = ""
+    For i As Integer = 0 To ParamNames.Count - 1
+      Json = String.Format("{0}{1}={2}&", Json, ParamNames(i), ParamValues(i))
+    Next
+    If Json.EndsWith("&") Then Json = Json.Substring(0, Json.Length - 1)
+
+    Return GetHttpResponseString(BaseURL, MethodName, Json)
+
+  End Function
+
+  Public Shared Function GetHttpResponseString(BaseURL As String, MethodName As String, Json As String) As String
+
+    Dim address As String = BaseAddress
+    If Not address.EndsWith("/") Then address &= "/"
+    address &= MethodName
+    If Not address.EndsWith("/") Then address &= "/"
+
+    If Not address.EndsWith("?") Then address &= "?"
+    address &= Json
+
+    Dim req As System.Net.HttpWebRequest = System.Net.WebRequest.Create(address)
     req.Method = "GET"
-    'Dim Bytes As Byte() = System.Text.Encoding.UTF8.GetBytes(Body)
-    'req.ContentLength = Bytes.Length
-    'Using stream As IO.Stream = req.GetRequestStream
-    'stream.Write(Bytes, 0, Bytes.Length)
-    'End Using
-
 
     Using resp As IO.Stream = req.GetResponse.GetResponseStream()
       Using sr As New IO.StreamReader(resp)
-
-        Dim r As New AuthenticationResponse
-        Dim x As New Singular.Web.Data.JS.StatelessJSSerialiser(r)
-        x.Deserialise(sr.ReadToEnd)
-        Return r
-
+        Return sr.ReadToEnd()
       End Using
     End Using
 
   End Function
 
-  Public Class AuthenticationResponse
+  Private Class ThisIsMeAsscessToken
 
     Public Property access_token As String
+    Public Property timestamp As Date
+    Public Property request_id As String
+    Public Property status As String
+    Public Property [error] As String
+
+  End Class
+
+  Public Class InviteRequest
+
+    Public Property access_token As String = ""
+    Private Property identity_type As String = ""
+    Private Property identity_number As String = ""
+    Private Property identity_expiry_date As Date
+    Private Property perform_identity_check As Boolean
+    Public Property country_code As String = ""
+    Private Property first_name As String = ""
+    Public Property last_name As String = ""
+    Private Property notify_on_registration As Boolean
+    Private Property mobile_number As String = ""
+    Public Property email_address As String = ""
+    Private Property gender As String = ""
+
+    Private Property BirthDate As Date
+
+    Private ReadOnly Property date_of_birth As String
+      Get
+        Return BirthDate.ToString("yyMMdd")
+      End Get
+    End Property
+
+    Private Property data As String = ""
+    'Public Property files As Dictionary(Of String, Byte())
+
+  End Class
+
+  Public Class VerifyResponse
+
+    Public Property status As StatusField
+    Public Property verification_rating As Integer
+    Public Property first_name As String
+    Public Property last_name As String
+    Public Property verified As Boolean
+    Public Property id_verified_date As String
+    Public Property success As String
+    Public Property id_number As String
     Public Property timestamp As String
     Public Property request_id As String
-    Public Property success As String
-    Public Property access_token_expires As String
+    Public Property tim_verifications As TimVerification
+    Public Property message As String
+    Public Property id_verified As Boolean
+    Public Property verification_report_url As String
+    Public Property verification_report_status As String
+    Public Property tim_id As String
+    Public Property verification_report_data As VerificationReportData
+    Public Property documents As Document
     Public Property reason As String
+    Public Property verification_fields As List(Of VerificationFields)
+
+    Public Class StatusField
+      Public Property VS1 As String
+      Public Property VS2 As String
+      Public Property VS3 As String
+      Public Property VS4 As String
+      Public Property VS5 As String
+    End Class
+
+    Public Class TimVerification
+      Public Property verified_indentity As Boolean
+      Public Property get_verified_complete_date As String
+      Public Property verified_bank_account As Boolean
+      Public Property get_verified_complete As Boolean
+      Public Property verified_mobile_account As Boolean
+      Public Property verified_address As Boolean
+    End Class
+
+    Public Class VerificationReportData
+      Public Property id_number
+      Public Property result
+      Public Property registered_names
+      Public Property surname
+      Public Property age
+      Public Property gender
+      Public Property citizenship
+      Public Property dead_or_alive
+      Public Property verification_service
+    End Class
+
+    Public Class Document
+      Public Property uploaded_id_document_date
+      Public Property uploaded_id_document_url
+      Public Property uploaded_utility_bill_url
+      Public Property uploaded_utility_bill_date
+      Public Property uploaded_id_document_status
+      Public Property uploaded_utility_bill_status
+    End Class
+
+    Public Class VerificationFields
+      Public Property access_token As String
+      Public Property id_number As String
+      Public Property tim_id As String
+      Public Property redirect_url As String
+      Public Property country_code As String
+      Public Property mobile_number As String
+      Public Property email As String
+      Public Property fields_required As List(Of FieldsRequired)
+      Public Property fields_optional As List(Of FieldsOptional)
+    End Class
+
+    Public Class FieldsRequired
+      Public Property bank_account As BankAccountRequired
+      Public Property address_detail As AddressDetail
+    End Class
+
+    Public Class FieldsOptional
+      Public Property second_name As String
+      Public Property bank_account() As BankAccountOptional
+    End Class
+
+    Public Class BankAccountRequired
+      Public Property account_number As String
+      Public Property account_type As String
+      Public Property branch_code As String
+    End Class
+
+    Public Class BankAccountOptional
+      Public Property title As String
+      Public Property branch_name As String
+      Public Property institution_name As String
+    End Class
+
+    Public Class AddressDetail
+      Public Property street_1 As String
+      Public Property suburb As String
+      Public Property postal_code As String
+    End Class
 
   End Class
 
