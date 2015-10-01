@@ -1,4 +1,14 @@
-﻿Public Class ThisIsMe
+﻿Imports System
+Imports System.Net.Http
+Imports System.Net.Http.Headers
+Imports System.Threading.Tasks
+
+Public Class ThisIsMe
+
+  Public Enum HttpWebRequestMethod
+    [GET]
+    [POST]
+  End Enum
 
 #Region " API Details "
 
@@ -7,9 +17,10 @@
   Private Shared Property consumer_secret As String = "krrxgdPkmVyc2KFkxDPr8Dsg"
   Private Shared Property consumer_id As String = "STOCKSHOP"
   Private Shared Property consumer_password As String = "Nrrh5wDLTsyp8XpEEBr4ZWSY"
+  Private Const id_type As String = "ID,ZA"
 
   Private Property access_token_ttl As Integer = 15 'in minutes
-  Private Property access_token As String = ""
+  Property access_token As String = ""
   Private Property access_token_expiredate As Date
 
 #End Region
@@ -20,6 +31,7 @@
   Private Const AvailableModulesMethod As String = "available_modules"
   Private Const VerifyMethod As String = "verify"
   Private Const InviteMethod As String = "invite"
+  Private Const IDCheckMethod As String = "id_check"
 
 #End Region
 
@@ -86,39 +98,57 @@
     If Authenticate() Then
       Dim obj As New InviteRequest With {.access_token = Me.access_token,
                                          .country_code = "ZA",
-                                          .email_address = "acronwright@singular.co.za",
-                                          .last_name = "Cronwright"}
-      '.BirthDate = New Date(1983, 3, 19),
-      '  .first_name = "Andrew",
-      '  .gender = "M",
-      '  .identity_number = "8303195068085",
-      '  .mobile_number = "0836523379",
-      '  .notify_on_registration = False,
-      '  .perform_identity_check = True}
+                                          .email_address = "acronwrig,t@singular.co.za",
+                                          .last_name = "Cronwright",
+                                         .BirthDate = New Date(1983, 3, 19),
+                                         .first_name = "Andrew",
+                                         .gender = "M",
+                                         .identity_number = "8303195068085",
+                                         .mobile_number = "0836523379",
+                                         .notify_on_registration = False,
+                                         .perform_identity_check = True}
 
-      Dim js As New Singular.Web.Data.JS.StatelessJSSerialiser(obj) With {.RenderGuid = False}
-      Dim json As String = js.GetJSon()
+      'Dim js As New Singular.Web.Data.JS.StatelessJSSerialiser(obj) With {.RenderGuid = False}
+      Dim data = New System.Text.StringBuilder
+      data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
+      data.Append("&last_name=" + System.Net.WebUtility.UrlEncode(obj.last_name))
+      data.Append("&country_code=" + System.Net.WebUtility.UrlEncode(obj.country_code))
+      data.Append("&email_address=" + System.Net.WebUtility.UrlEncode(obj.email_address))
 
-
-      Dim response As String = GetHttpResponseString(BaseAddress, InviteMethod, json)
+      Dim response As String = GetHttpResponseString(BaseAddress, InviteMethod, data.ToString)
+      Return response
 
     End If
+    Return ""
+
+  End Function
+
+  Public Function IDCheck()
+    If Authenticate() Then
+      Dim obj As New InviteRequest With {.access_token = Me.access_token,
+                                         .country_code = "ZA",
+                                          .email_address = "acronwrig,t@singular.co.za",
+                                          .last_name = "Cronwright",
+                                         .BirthDate = New Date(1983, 3, 19),
+                                         .first_name = "Andrew",
+                                         .gender = "M",
+                                         .identity_number = "8303195068085",
+                                         .mobile_number = "0836523379",
+                                         .notify_on_registration = False,
+                                         .perform_identity_check = True}
+
+      Dim data = New System.Text.StringBuilder
+      data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
+      data.Append("&identity_number=" + System.Net.WebUtility.UrlEncode(obj.identity_number))
+      data.Append("&identity_type=" + System.Net.WebUtility.UrlEncode(obj.identity_type))
+      Dim response As String = GetHttpResponseString(BaseAddress, IDCheckMethod, data.ToString)
+      Return response
+    End If
+    Return ""
 
   End Function
 
   Public Shared Function GetHttpResponseString(BaseURL As String, MethodName As String, ParamNames() As String, ParamValues() As String) As String
-
-    Dim Json As String = ""
-    For i As Integer = 0 To ParamNames.Count - 1
-      Json = String.Format("{0}{1}={2}&", Json, ParamNames(i), ParamValues(i))
-    Next
-    If Json.EndsWith("&") Then Json = Json.Substring(0, Json.Length - 1)
-
-    Return GetHttpResponseString(BaseURL, MethodName, Json)
-
-  End Function
-
-  Public Shared Function GetHttpResponseString(BaseURL As String, MethodName As String, Json As String) As String
 
     Dim address As String = BaseAddress
     If Not address.EndsWith("/") Then address &= "/"
@@ -126,10 +156,85 @@
     If Not address.EndsWith("/") Then address &= "/"
 
     If Not address.EndsWith("?") Then address &= "?"
-    address &= Json
+
+    For i As Integer = 0 To ParamNames.Count - 1
+      address = String.Format("{0}{1}={2}&", address, ParamNames(i), ParamValues(i))
+    Next
+    If address.EndsWith("&") Then address = address.Substring(0, address.Length - 1)
 
     Dim req As System.Net.HttpWebRequest = System.Net.WebRequest.Create(address)
     req.Method = "GET"
+    Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+      Using sr As New IO.StreamReader(resp)
+        Return sr.ReadToEnd()
+      End Using
+    End Using
+
+  End Function
+
+  Public Async Sub TestInvite()
+
+    If Not Authenticate() Then Exit Sub
+    Dim address As String = "http://sandbox.thisisme.com/"
+    'Dim Json As String = "{""access_token"":""" & access_token & """,""country_code"":""ZA"",""last_name"":""Cronwright"",""email_address"":""acronwright@singular.co.za""}"
+    Dim obj As New InviteRequest With {.access_token = Me.access_token,
+                                   .country_code = "ZA",
+                                    .email_address = "acronwright@singular.co.za",
+                                    .last_name = "Cronwright"}
+    Using client As New HttpClient()
+
+      client.BaseAddress = New Uri(address)
+      client.DefaultRequestHeaders.Accept.Clear()
+      client.DefaultRequestHeaders.Accept.Add(New MediaTypeWithQualityHeaderValue("application/json"))
+
+      'New code:
+      Dim response As HttpResponseMessage = Await client.PostAsJsonAsync("invite/", obj)
+
+      If (response.IsSuccessStatusCode) Then
+
+        'Dim product as Product  = await response.Content.ReadAsAsync>Product>()
+
+      End If
+    End Using
+
+
+    'Dim req As System.Net.HttpWebRequest = System.Net.WebRequest.Create(address)
+    'req.Method = "POST"
+    'Dim Bytes As Byte() = System.Text.Encoding.UTF8.GetBytes(Json)
+
+    'req.ContentLength = Bytes.Length
+    'Using stream As IO.Stream = req.GetRequestStream
+    '  stream.Write(Bytes, 0, Bytes.Length)
+    'End Using
+
+    'Dim result As String = ""
+    'Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+    '  Using sr As New IO.StreamReader(resp)
+    '    result = sr.ReadToEnd()
+    '  End Using
+    'End Using
+    'System.Diagnostics.Debug.Print(result)
+
+  End Sub
+
+  Public Shared Function GetHttpResponseString(BaseURL As String, MethodName As String, Data As String) As String
+
+    Dim address As String = BaseAddress
+    If Not address.EndsWith("/") Then address &= "/"
+    address &= MethodName
+    If Not address.EndsWith("/") Then address &= "/"
+
+    'If Not address.EndsWith("?") Then address &= "?"
+    'address = String.Format("{0}{1}={2}", address, "access_token", access_token)
+
+    Dim req As System.Net.HttpWebRequest = System.Net.WebRequest.Create(address)
+    req.Method = "POST"
+    req.ContentType = "application/x-www-form-urlencoded"
+    Dim Bytes As Byte() = System.Text.Encoding.UTF8.GetBytes(Data)
+    req.ContentLength = Bytes.Length
+    Using stream As IO.Stream = req.GetRequestStream
+      stream.Write(Bytes, 0, Bytes.Length)
+    End Using
 
     Using resp As IO.Stream = req.GetResponse.GetResponseStream()
       Using sr As New IO.StreamReader(resp)
@@ -152,21 +257,21 @@
   Public Class InviteRequest
 
     Public Property access_token As String = ""
-    Private Property identity_type As String = ""
-    Private Property identity_number As String = ""
-    Private Property identity_expiry_date As Date
-    Private Property perform_identity_check As Boolean
+    Public Property identity_number As String = ""
+    Public Property identity_type As String = ThisIsMe.id_type
+    Public Property identity_expiry_date As Date
+    Public Property perform_identity_check As Boolean
     Public Property country_code As String = ""
-    Private Property first_name As String = ""
+    Public Property first_name As String = ""
     Public Property last_name As String = ""
-    Private Property notify_on_registration As Boolean
-    Private Property mobile_number As String = ""
+    Public Property notify_on_registration As Boolean
+    Public Property mobile_number As String = ""
     Public Property email_address As String = ""
-    Private Property gender As String = ""
+    Public Property gender As String = ""
 
-    Private Property BirthDate As Date
+    Public Property BirthDate As Date
 
-    Private ReadOnly Property date_of_birth As String
+    Public ReadOnly Property date_of_birth As String
       Get
         Return BirthDate.ToString("yyMMdd")
       End Get
