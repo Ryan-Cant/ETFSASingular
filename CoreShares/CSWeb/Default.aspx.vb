@@ -3,8 +3,8 @@ Public Class _Default
 
   Public Sub New()
 
-    Dim x = CSLib.CommonData.Lists.ThisIsMe
-    x.IDCheck()
+    'Dim x = CSLib.CommonData.Lists.ThisIsMe
+    'x.IDCheck()
     'x.GetAvailableModulesMethod()
 
     'Debug.Print(x.Verify("8303195068085", "acronwright@singular.co.za"))
