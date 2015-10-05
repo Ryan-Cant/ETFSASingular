@@ -93,18 +93,18 @@ Public Class ThisIsMe
 
   End Function
 
-  Public Function Invite()
+  Public Function Invite(FirstName As String, LastName As String, EmailAddress As String, IDNumber As String, MobileNumber As String, Gender As Char)
 
     If Authenticate() Then
       Dim obj As New InviteRequest With {.access_token = Me.access_token,
                                          .country_code = "ZA",
-                                          .email_address = "acronwrig,t@singular.co.za",
-                                          .last_name = "Cronwright",
+                                          .email_address = EmailAddress,
+                                          .last_name = LastName,
                                          .BirthDate = New Date(1983, 3, 19),
-                                         .first_name = "Andrew",
-                                         .gender = "M",
-                                         .identity_number = "8303195068085",
-                                         .mobile_number = "0836523379",
+                                         .first_name = FirstName,
+                                         .gender = Gender,
+                                         .identity_number = IDNumber,
+                                         .mobile_number = MobileNumber,
                                          .notify_on_registration = False,
                                          .perform_identity_check = True}
 
@@ -123,24 +123,12 @@ Public Class ThisIsMe
 
   End Function
 
-  Public Function IDCheck()
+  Public Function IDCheck(IDNumber As String) As String
     If Authenticate() Then
-      Dim obj As New InviteRequest With {.access_token = Me.access_token,
-                                         .country_code = "ZA",
-                                          .email_address = "acronwrig,t@singular.co.za",
-                                          .last_name = "Cronwright",
-                                         .BirthDate = New Date(1983, 3, 19),
-                                         .first_name = "Andrew",
-                                         .gender = "M",
-                                         .identity_number = "8303195068085",
-                                         .mobile_number = "0836523379",
-                                         .notify_on_registration = False,
-                                         .perform_identity_check = True}
-
       Dim data = New System.Text.StringBuilder
       data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
-      data.Append("&identity_number=" + System.Net.WebUtility.UrlEncode(obj.identity_number))
-      data.Append("&identity_type=" + System.Net.WebUtility.UrlEncode(obj.identity_type))
+      data.Append("&identity_number=" + System.Net.WebUtility.UrlEncode(IDNumber))
+      data.Append("&identity_type=" + System.Net.WebUtility.UrlEncode(ThisIsMe.id_type))
       Dim response As String = GetHttpResponseString(BaseAddress, IDCheckMethod, data.ToString)
       Return response
     End If
