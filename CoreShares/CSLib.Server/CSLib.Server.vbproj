@@ -95,8 +95,16 @@
     <Compile Include="BusinessObjects\Investors\InvestorDocument.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorDocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\Bank.vb" />
+    <Compile Include="BusinessObjects\Maintenance\BankAccountType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\BankAccountTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\BankList.vb" />
     <Compile Include="BusinessObjects\Maintenance\InvestorType.vb" />
     <Compile Include="BusinessObjects\Maintenance\InvestorTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\Language.vb" />
+    <Compile Include="BusinessObjects\Maintenance\LanguageList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\PortfolioType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\PortfolioTypeList.vb" />
     <Compile Include="BusinessObjects\Security\User.vb" />
     <Compile Include="BusinessObjects\Security\UserList.vb" />
     <Compile Include="CommonData.vb" />
