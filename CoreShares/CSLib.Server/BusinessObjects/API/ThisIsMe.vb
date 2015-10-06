@@ -72,10 +72,6 @@ Public Class ThisIsMe
 
 #End Region
 
-
-
-
-
   Public Function GetAvailableModulesMethod()
 
     If Authenticate() Then
@@ -131,7 +127,7 @@ Public Class ThisIsMe
 
   'End Function
 
-  Public Function IDCheck(IDNumber As String) As String
+  Public Function IDCheck(IDNumber As String) As IDCheckResponse
 
     If Authenticate() Then
       Dim data = New System.Text.StringBuilder
@@ -139,9 +135,9 @@ Public Class ThisIsMe
       data.Append("&identity_number=" + System.Net.WebUtility.UrlEncode(IDNumber))
       data.Append("&identity_type=" + System.Net.WebUtility.UrlEncode(ThisIsMe.id_type))
       Dim response As String = GetHttpResponseString(BaseAddress, IDCheckMethod, data.ToString)
-      Return response
+      Return Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(IDCheckResponse), response)
     End If
-    Return ""
+    Return Nothing
 
   End Function
 
@@ -259,13 +255,14 @@ Public Class ThisIsMe
   Public MustInherit Class ThisIsMeResponseBase(Of C As ResponseObjectClassBase(Of C))
     Inherits ThisIsMeBase
 
-    Private _response As String = ""
-    Public Property response As String
+    Private _response As C = Nothing
+    Public Property response As C
       Get
-        Return _response
+        Return mResponseObject
       End Get
-      Set(value As String)
-        mResponseObject = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(C), value)
+      Set(value As C)
+        mResponseObject = value 'Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(C), value)
+        _response = value
       End Set
     End Property
 
@@ -300,8 +297,9 @@ Public Class ThisIsMe
       Public Property country_of_issue As String '(ISO 3166-1 alpha-2 Country Code)
       Public Property citizenship As String '(STRING, e.g. CITIZEN, RESIDENT, NON_RESIDENT)
       Public Property first_name As String '(STRING - ALPHA, DASH and SPACE)
+      Public Property second_names As String '(STRING - ALPHA, DASH and SPACE)
       Public Property last_name As String '(STRING - ALPHA, DASH and SPACE)
-      Public Property gender As Char '(STRING - M or F)
+      Public Property gender As String '(STRING - M or F)
       Public Property date_of_birth As String '(DATE - YYYYMMDD)
       Public Property age As Integer '(INTEGER)
       Public Property deceased_status As String '(STRING, e.g DECEASED, ALIVE)

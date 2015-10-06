@@ -18,13 +18,19 @@
           
       With h.FieldSet("New User Details").Helpers
               
-        .EditorRowFor(Function(c) c.InvestorTypeID)
+        .EditorRowFor(Function(c) c.IdentityType)
         .EditorRowFor(Function(c) c.FirstName)
+        .EditorRowFor(Function(c) c.SecondNames)
         .EditorRowFor(Function(c) c.LastName)
-        .EditorRowFor(Function(c) c.CellNo)
-        .EditorRowFor(Function(c) c.EmailAddress)
-        .EditorRowFor(Function(c) c.Password)
-              
+        
+        .EditorRowFor(Function(c) c.CountryOfIssue)
+        .EditorRowFor(Function(c) c.Citizenship)
+        .EditorRowFor(Function(c) c.Gender)
+        .EditorRowFor(Function(c) c.DeceasedStatus)
+        .EditorRowFor(Function(c) c.Age)
+        .EditorRowFor(Function(c) c.HasTIMProfile)
+
+
       End With
           
       h.Button("Register", "Register").Validate = True

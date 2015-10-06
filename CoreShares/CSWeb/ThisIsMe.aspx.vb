@@ -11,34 +11,54 @@ Public Class ThisIsMeVM
 
 #Region " Properties "
 
-  Public Shared mInvestorTypeID As Csla.PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorTypeID, "Title", 0)
+  Public Shared mIdentityType As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.IdentityType, "Identity Type", "")
   Public Shared mFirstName As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.FirstName, "First Name", "")
+  Public Shared mSecondNames As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.SecondNames, "Second Name(s)", "")
   Public Shared mLastName As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.LastName, "Last Name", "")
   Public Shared mIDNo As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.IDNo, "ID Number", "")
-  Public Shared mCellNo As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.CellNo, "Cell Number", "")
-  Public Shared mEmailAddress As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.EmailAddress, "EmailAddress", "")
-  Public Shared mPassword As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Password, "Password", "")
+  Public Shared mCountryOfIssue As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.CountryOfIssue, "Country Of Issue", "")
+  Public Shared mCitizenship As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Citizenship, "Citizenship", "")
+  Public Shared mGender As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Gender, "Gender", "")
+  Public Shared mDeceasedStatus As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DeceasedStatus, "DeceasedStatus", "")
+  Public Shared mDateOfBirth As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DateOfBirth, "DateOfBirth", "")
+  Public Shared mAge As Csla.PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.Age, "Age", 0)
+  Public Shared mHasTIMProfile As Csla.PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.HasTIMProfile, "HasTIMProfile", False)
 
-  <DisplayName("Investor Type:"), Required(ErrorMessage:="Investor Type is Required"), Singular.DataAnnotations.DropDownWeb(GetType(CSLib.Maintenance.InvestorTypeList))> _
-  Public Property InvestorTypeID As Integer
+  <DisplayName("Identity Type:")> _
+  Public Property IdentityType As String
 
-  <DisplayName("First Name:"), Required(ErrorMessage:="First Name is Required")> _
+  <DisplayName("First Name:")> _
   Public Property FirstName As String = ""
 
-  <DisplayName("Last Name:"), Required(ErrorMessage:="Last Name is Required")> _
+  <DisplayName("Second Name(s):")> _
+  Public Property SecondNames As String = ""
+
+  <DisplayName("Last Name:")> _
   Public Property LastName As String = ""
 
-  <DisplayName("ID Number:"), Required(ErrorMessage:="ID number is Required")> _
+  <DisplayName("Country Of Issue:")> _
+  Public Property CountryOfIssue As String = ""
+
+  <DisplayName("Citizenship:")> _
+  Public Property Citizenship As String = ""
+
+  <DisplayName("Gender:")> _
+  Public Property Gender As String = ""
+
+  <DisplayName("Deceased Status:")> _
+  Public Property DeceasedStatus As String = ""
+
+  <DisplayName("Date Of Birth:")> _
+  Public Property DateOfBirth As String = ""
+
+  <DisplayName("Age:")> _
+  Public Property Age As Integer = 0
+
+  <DisplayName("Has TIM Profile:")> _
+  Public Property HasTIMProfile As Boolean = False
+
+  <DisplayName("ID Number:")> _
   Public Property IDNo As String = ""
-
-  <DisplayName("Cell Number:")> _
-  Public Property CellNo As String = ""
-
-  <DisplayName("Email Address:"), Required(ErrorMessage:="Email Address is Required")> _
-  Public Property EmailAddress As String = ""
-
-  <DisplayName("Password:"), Required(ErrorMessage:="Password is Required")> _
-  Public Property Password As String = ""
 
 #End Region
 
@@ -48,8 +68,18 @@ Public Class ThisIsMeVM
     Select Command
       Case "Find"
         Dim x = CSLib.CommonData.Lists.ThisIsMe
-        Debug.Write(x.IDCheck(Me.IDNo))
-
+        Dim obj = x.IDCheck(Me.IDNo)
+        Me.IdentityType = obj.response.identity_type
+        Me.FirstName = obj.response.first_name
+        Me.SecondNames = obj.response.second_names
+        Me.LastName = obj.response.last_name
+        Me.CountryOfIssue = obj.response.country_of_issue
+        Me.Citizenship = obj.response.citizenship
+        Me.Gender = obj.response.gender
+        Me.DeceasedStatus = obj.response.deceased_status
+        Me.DateOfBirth = obj.response.date_of_birth
+        Me.Age = obj.response.age
+        Me.HasTIMProfile = obj.response.has_tim_profile
     End Select
 
   End Sub
