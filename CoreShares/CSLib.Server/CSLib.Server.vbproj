@@ -95,6 +95,8 @@
     <Compile Include="BusinessObjects\Investors\InvestorDocument.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorDocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorList.vb" />
+    <Compile Include="BusinessObjects\Library\CSBusinessBase.vb" />
+    <Compile Include="BusinessObjects\Library\CSReadOnlyBase.vb" />
     <Compile Include="BusinessObjects\Maintenance\Bank.vb" />
     <Compile Include="BusinessObjects\Maintenance\BankAccountType.vb" />
     <Compile Include="BusinessObjects\Maintenance\BankAccountTypeList.vb" />

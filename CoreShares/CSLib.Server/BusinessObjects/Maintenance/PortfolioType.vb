@@ -12,7 +12,7 @@ Namespace Maintenance
 
   <Serializable()> _
   Public Class PortfolioType
-    Inherits SingularBusinessBase(Of PortfolioType)
+    Inherits CSBusinessBase(Of PortfolioType)
 
 #Region " Properties and Methods "
 

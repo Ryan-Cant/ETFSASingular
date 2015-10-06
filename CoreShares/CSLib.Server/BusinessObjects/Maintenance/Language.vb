@@ -12,7 +12,7 @@ Namespace Maintenance
 
   <Serializable()> _
   Public Class Language
-    Inherits SingularBusinessBase(Of Language)
+    Inherits CSBusinessBase(Of Language)
 
 #Region " Properties and Methods "
 

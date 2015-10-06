@@ -12,7 +12,7 @@ Namespace Maintenance
 
   <Serializable()> _
   Public Class BankList
-    Inherits SingularBusinessListBase(Of BankList, Bank)
+    Inherits CSBusinessListBase(Of BankList, Bank)
 
 #Region " Business Methods "
 

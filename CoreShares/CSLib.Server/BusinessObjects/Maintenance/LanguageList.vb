@@ -12,7 +12,7 @@ Namespace Maintenance
 
   <Serializable()> _
   Public Class LanguageList
-    Inherits SingularBusinessListBase(Of LanguageList, Language)
+    Inherits CSBusinessListBase(Of LanguageList, Language)
 
 #Region " Business Methods "
 

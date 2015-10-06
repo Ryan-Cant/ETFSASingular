@@ -12,7 +12,7 @@ Namespace Maintenance
 
   <Serializable()> _
   Public Class InvestorType
-    Inherits SingularBusinessBase(Of InvestorType)
+    Inherits CSBusinessBase(Of InvestorType)
 
 #Region " Properties and Methods "
 

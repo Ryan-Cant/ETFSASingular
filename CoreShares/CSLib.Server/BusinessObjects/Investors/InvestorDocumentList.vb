@@ -12,7 +12,7 @@ Namespace Investors
 
   <Serializable()> _
   Public Class InvestorDocumentList
-    Inherits SingularBusinessListBase(Of InvestorDocumentList, InvestorDocument)
+    Inherits CSBusinessListBase(Of InvestorDocumentList, InvestorDocument)
 
 #Region " Business Methods "
 

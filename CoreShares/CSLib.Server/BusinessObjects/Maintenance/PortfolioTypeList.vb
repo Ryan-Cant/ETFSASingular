@@ -12,7 +12,7 @@ Namespace Maintenance
 
   <Serializable()> _
   Public Class PortfolioTypeList
-    Inherits SingularBusinessListBase(Of PortfolioTypeList, PortfolioType)
+    Inherits CSBusinessListBase(Of PortfolioTypeList, PortfolioType)
 
 #Region " Business Methods "
 
