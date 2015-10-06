@@ -34,8 +34,9 @@ Namespace Maintenance
     ''' Gets and sets the Investor Type value
     ''' </summary>
     <Display(Name:="Investor Type", Description:=""),
+     Required(ErrorMessage:="Investor Type required"),
     StringLength(50, ErrorMessage:="Investor Type cannot be more than 50 characters")>
-  Public Property InvestorType() As String
+    Public Property InvestorType() As String
       Get
         Return GetProperty(InvestorTypeProperty)
       End Get

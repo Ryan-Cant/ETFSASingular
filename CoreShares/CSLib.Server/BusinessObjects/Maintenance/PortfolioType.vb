@@ -1,0 +1,246 @@
+﻿' Generated 05 Oct 2015 09:59 - Singular Systems Object Generator Version 2.1.676
+Imports Csla
+Imports Csla.Serialization
+Imports Csla.Data
+Imports System.ComponentModel
+Imports System.ComponentModel.DataAnnotations
+#If SILVERLIGHT = False Then
+Imports System.Data.SqlClient
+#End If
+
+Namespace Maintenance
+
+  <Serializable()> _
+  Public Class PortfolioType
+    Inherits SingularBusinessBase(Of PortfolioType)
+
+#Region " Properties and Methods "
+
+#Region " Properties "
+
+    Public Shared PortfolioTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.PortfolioTypeID, "ID", 0)
+    ''' <summary>
+    ''' Gets the ID value
+    ''' </summary>
+    <Display(AutoGenerateField:=False), Key>
+  Public ReadOnly Property PortfolioTypeID() As Integer
+      Get
+        Return GetProperty(PortfolioTypeIDProperty)
+      End Get
+    End Property
+
+    Public Shared PortfolioTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.PortfolioType, "Portfolio Type", "")
+    ''' <summary>
+    ''' Gets and sets the Portfolio Type value
+    ''' </summary>
+    <Display(Name:="Portfolio Type", Description:=""),
+     Required(ErrorMessage:="Portfolio Type required"),
+    StringLength(50, ErrorMessage:="Portfolio Type cannot be more than 50 characters")>
+    Public Property PortfolioType() As String
+      Get
+        Return GetProperty(PortfolioTypeProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(PortfolioTypeProperty, Value)
+      End Set
+    End Property
+
+    Public Shared WatchListIIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.WatchListIInd, "Watch List Indicator", False)
+    ''' <summary>
+    ''' Gets and sets the Watch List I value
+    ''' </summary>
+    <Display(Name:="Watch List Indicator", Description:=""),
+    Required(ErrorMessage:="Watch List Indicator required")>
+    Public Property WatchListIInd() As Boolean
+      Get
+        Return GetProperty(WatchListIIndProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(WatchListIIndProperty, Value)
+      End Set
+    End Property
+
+#End Region
+
+#Region " Methods "
+
+    Protected Overrides Function GetIdValue() As Object
+
+      Return GetProperty(PortfolioTypeIDProperty)
+
+    End Function
+
+    Public Overrides Function ToString() As String
+
+      If Me.PortfolioType.Length = 0 Then
+        If Me.IsNew Then
+          Return String.Format("New {0}", "Portfolio Type")
+        Else
+          Return String.Format("Blank {0}", "Portfolio Type")
+        End If
+      Else
+        Return Me.PortfolioType
+      End If
+
+    End Function
+
+#End Region
+
+#End Region
+
+#Region " Validation Rules "
+
+    Protected Overrides Sub AddBusinessRules()
+
+      MyBase.AddBusinessRules()
+
+    End Sub
+
+#End Region
+
+#Region " Data Access & Factory Methods "
+
+#Region " Common "
+
+    Protected Overrides Sub OnCreate()
+
+      'This is called when a new object is created
+      'Set any variables here, not in the constructor or NewPortfolioType() method.
+
+    End Sub
+
+    Public Shared Function NewPortfolioType() As PortfolioType
+
+      Return DataPortal.CreateChild(Of PortfolioType)()
+
+    End Function
+
+    Public Sub New()
+
+      MarkAsChild()
+
+    End Sub
+
+#End Region
+
+#Region " Silverlight "
+
+#If SILVERLIGHT Then
+
+#End Region
+
+#Region " .NET Data Access "
+
+#Else
+
+#End Region
+
+#Region " .Net Data Access "
+
+    Friend Shared Function GetPortfolioType(dr As SafeDataReader) As PortfolioType
+
+      Dim p As New PortfolioType()
+      p.Fetch(dr)
+      Return p
+
+    End Function
+
+    Protected Sub Fetch(sdr As SafeDataReader)
+
+      Using BypassPropertyChecks
+        With sdr
+          LoadProperty(PortfolioTypeIDProperty, .GetInt32(0))
+          LoadProperty(PortfolioTypeProperty, .GetString(1))
+          LoadProperty(WatchListIIndProperty, .GetBoolean(2))
+        End With
+      End Using
+
+      MarkAsChild()
+      MarkOld()
+      BusinessRules.CheckRules()
+
+    End Sub
+
+    Friend Sub Insert()
+
+      ' if we're not dirty then don't update the database
+      Using cm As SqlCommand = New SqlCommand
+        cm.CommandText = "InsProcs.insPortfolioType"
+
+        DoInsertUpdateChild(cm)
+      End Using
+
+    End Sub
+
+    Friend Sub Update()
+
+      ' if we're not dirty then don't update the database
+      Using cm As SqlCommand = New SqlCommand
+        cm.CommandText = "UpdProcs.updPortfolioType"
+
+        DoInsertUpdateChild(cm)
+      End Using
+
+    End Sub
+
+    Protected Overrides Sub InsertUpdate(cm As SqlCommand)
+
+      If Me.IsSelfDirty Then
+
+        With cm
+          .CommandType = CommandType.StoredProcedure
+
+          Dim paramPortfolioTypeID As SqlParameter = .Parameters.Add("@PortfolioTypeID", SqlDbType.Int)
+          paramPortfolioTypeID.Value = GetProperty(PortfolioTypeIDProperty)
+          If Me.IsNew Then
+            paramPortfolioTypeID.Direction = ParameterDirection.Output
+          End If
+          .Parameters.AddWithValue("@PortfolioType", GetProperty(PortfolioTypeProperty))
+          .Parameters.AddWithValue("@WatchListIInd", GetProperty(WatchListIIndProperty))
+
+          .ExecuteNonQuery()
+
+          If Me.IsNew Then
+            LoadProperty(PortfolioTypeIDProperty, paramPortfolioTypeID.Value)
+          End If
+          ' update child objects
+          ' mChildList.Update()
+          MarkOld()
+        End With
+      Else
+      End If
+
+    End Sub
+
+    Friend Sub DeleteSelf()
+
+      ' if we're not dirty then don't update the database
+      If Me.IsNew Then Exit Sub
+
+      Using cm As SqlCommand = New SqlCommand
+        cm.CommandText = "DelProcs.delPortfolioType"
+        cm.CommandType = CommandType.StoredProcedure
+        cm.Parameters.AddWithValue("@PortfolioTypeID", GetProperty(PortfolioTypeIDProperty))
+        DoDeleteChild(cm)
+      End Using
+
+    End Sub
+
+    Protected Overrides Sub DeleteFromDB(cm As SqlCommand)
+
+      If Me.IsNew Then Exit Sub
+
+      cm.ExecuteNonQuery()
+      MarkNew()
+
+    End Sub
+
+#End If
+
+#End Region
+
+#End Region
+
+  End Class
+
+End Namespace

@@ -16,6 +16,44 @@ Public Class CommonData
       End Get
     End Property
 
+    Public ReadOnly Property BankList As CSLib.Maintenance.BankList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.BankList,
+                            Function()
+                              Return CSLib.Maintenance.BankList.GetBankList
+                            End Function)
+      End Get
+    End Property
+
+    Public ReadOnly Property BankAccountTypeList As CSLib.Maintenance.BankAccountTypeList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.BankAccountTypeList,
+                            Function()
+                              Return CSLib.Maintenance.BankAccountTypeList.GetBankAccountTypeList
+                            End Function)
+      End Get
+    End Property
+
+    Public ReadOnly Property LanguageList As CSLib.Maintenance.LanguageList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.LanguageList,
+                            Function()
+                              Return CSLib.Maintenance.LanguageList.GetLanguageList
+                            End Function)
+      End Get
+    End Property
+
+    Public ReadOnly Property PortFolioTypeList As CSLib.Maintenance.PortfolioTypeList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.PortFolioTypeList,
+                            Function()
+                              Return CSLib.Maintenance.PortfolioTypeList.GetPortfolioTypeList
+                            End Function)
+      End Get
+    End Property
+
+
+
     Public ReadOnly Property ThisIsMe As CSLib.ThisIsMe
       Get
         Return RegisterList(Singular.CommonData.ContextType.Session, Function(c) c.ThisIsMe,

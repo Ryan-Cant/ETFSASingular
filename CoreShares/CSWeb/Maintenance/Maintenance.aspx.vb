@@ -15,6 +15,13 @@ Public Class MaintenanceVM
     With AddMainSection("General")
 
       '.AddMaintenancePage(Of CSLib.Maintenance.List)("Display Name")
+      .AddMaintenancePage(Of CSLib.Maintenance.BankList)("Banks").AddRefreshType(Of CSLib.Maintenance.BankList)()
+      .AddMaintenancePage(Of CSLib.Maintenance.BankAccountTypeList)("Bank Account Types").AddRefreshType(Of CSLib.Maintenance.BankAccountTypeList)()
+      .AddMaintenancePage(Of CSLib.Maintenance.InvestorTypeList)("Investor Types").AddRefreshType(Of CSLib.Maintenance.InvestorTypeList)()
+      .AddMaintenancePage(Of CSLib.Maintenance.LanguageList)("Languages").AddRefreshType(Of CSLib.Maintenance.LanguageList)()
+      .AddMaintenancePage(Of CSLib.Maintenance.PortfolioTypeList)("Portfolio Types").AddRefreshType(Of CSLib.Maintenance.PortfolioTypeList)()
+
+
 
     End With
 
