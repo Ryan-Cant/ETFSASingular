@@ -7,9 +7,14 @@ Public Class IdentityCheckHandler
     Sub ProcessRequest(ByVal context As HttpContext) Implements IHttpHandler.ProcessRequest
 
     context.Response.ContentType = "text/plain"
-    context.Response.WriteFile("log.txt")
-    'context.Response.Write("Hello World!")
 
+    'context.Response.Write("Hello World!")
+    Using resp As IO.Stream = context.Request.InputStream
+      Using sr As New IO.StreamReader(resp)
+        Dim cmd = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", "@Response", sr.ReadToEnd())
+        cmd.Execute()
+      End Using
+    End Using
 
   End Sub
 
