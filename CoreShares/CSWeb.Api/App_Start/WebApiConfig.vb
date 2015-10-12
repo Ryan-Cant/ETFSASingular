@@ -5,11 +5,13 @@ Imports System.Web.Http
 
 Public Class WebApiConfig
     Public Shared Sub Register(ByVal config As HttpConfiguration)
-        config.Routes.MapHttpRoute( _
-            name:="DefaultApi", _
-            routeTemplate:="api/{controller}/{id}", _
-            defaults:=New With {.id = RouteParameter.Optional} _
-        )
+    config.Routes.MapHttpRoute( _
+        name:="DefaultApi", _
+        routeTemplate:="api/{controller}/{id}", _
+        defaults:=New With {.id = RouteParameter.Optional} _
+    )
+    config.Filters.Add(New AuthorisationFilter)
+
         
         'Uncomment the following line of code to enable query support for actions with an IQueryable or IQueryable(Of T) return type.
         'To avoid processing unexpected or malicious queries, use the validation settings on QueryableAttribute to validate incoming queries.

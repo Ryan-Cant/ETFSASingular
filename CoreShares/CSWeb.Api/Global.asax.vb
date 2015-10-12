@@ -7,7 +7,9 @@ Public Class WebApiApplication
     Inherits System.Web.HttpApplication
 
     Sub Application_Start()
-        AreaRegistration.RegisterAllAreas()
+    AreaRegistration.RegisterAllAreas()
+
+    Singular.Settings.SetConnectionString(System.Configuration.ConfigurationManager.ConnectionStrings("DataAccess").ConnectionString)
 
         WebApiConfig.Register(GlobalConfiguration.Configuration)
         FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters)
