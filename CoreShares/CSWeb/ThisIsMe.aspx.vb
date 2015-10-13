@@ -23,6 +23,8 @@ Public Class ThisIsMeVM
   Public Shared mDateOfBirth As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DateOfBirth, "DateOfBirth", "")
   Public Shared mAge As Csla.PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.Age, "Age", 0)
   Public Shared mHasTIMProfile As Csla.PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.HasTIMProfile, "HasTIMProfile", False)
+  Public Shared mTimID As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.TimID, "HasTIMProfile", "")
+  Public Shared mTimStatus As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.TimStatus, "HasTIMProfile", "")
 
   <DisplayName("Identity Type:")> _
   Public Property IdentityType As String
@@ -60,6 +62,25 @@ Public Class ThisIsMeVM
   <DisplayName("ID Number:")> _
   Public Property IDNo As String = ""
 
+  <DisplayName("TIM ID:")> _
+  Public Property TimID As String = ""
+
+  <DisplayName("TIM Status:")> _
+  Public Property TimStatus As String = ""
+
+#Region " Address update properties "
+
+  Public Shared mAddressUpdateStatus As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressUpdateStatus, "Status", "")
+  Public Shared mAddressUpdateError As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressUpdateError, "Error", "")
+
+  <DisplayName("Status:")> _
+  Property AddressUpdateStatus As String = ""
+
+  <DisplayName("Error:")> _
+  Property AddressUpdateError As String = ""
+
+#End Region
+
 #End Region
 
   Protected Overrides Sub HandleCommand(Command As String, CommandArgs As Singular.Web.CommandArgs)
@@ -80,6 +101,18 @@ Public Class ThisIsMeVM
         Me.DateOfBirth = obj.response.date_of_birth
         Me.Age = obj.response.age
         Me.HasTIMProfile = obj.response.has_tim_profile
+
+        If obj.response.has_tim_profile Then
+          Dim obj1 = x.VerificationStatus(obj.response.identity_number)
+          Me.TimID = obj1.response.tim_id
+          Me.TimStatus = obj1.response.tim_status
+        End If
+      Case "Update"
+        If String.IsNullOrEmpty(Me.TimID) Then Exit Select
+        Dim data As New CSLib.ThisIsMe.AppendAddressData
+        Dim r = CSLib.CommonData.Lists.ThisIsMe.UpdateAddress(Me.TimID, data)
+        Me.AddressUpdateStatus = r.status
+        Me.AddressUpdateError = r.error
     End Select
 
   End Sub

@@ -32,8 +32,17 @@
 
 
       End With
+      With h.FieldSet("TIM verification status").Helpers
+        .EditorRowFor(Function(c) c.TimID)
+        .EditorRowFor(Function(c) c.TimStatus)
+      End With
+    
+      With h.FieldSet("Address update status").Helpers
+        h.Button("Update", "Update").Validate = True
+        .EditorRowFor(Function(c) c.AddressUpdateStatus)
+        .EditorRowFor(Function(c) c.AddressUpdateError)
+      End With
           
-      h.Button("Register", "Register").Validate = True
    
     End Using%>
 

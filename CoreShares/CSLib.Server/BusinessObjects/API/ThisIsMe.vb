@@ -29,7 +29,7 @@ Public Class ThisIsMe
 
   Private Const AuthenticateMethod As String = "authentication"
   Private Const AvailableModulesMethod As String = "available_modules"
-  Private Const VerifyMethod As String = "verify"
+  Private Const VerificationStatusMethod As String = "verification_status"
   Private Const InviteMethod As String = "invite"
   Private Const IDCheckMethod As String = "id_check"
 
@@ -141,6 +141,37 @@ Public Class ThisIsMe
 
   End Function
 
+  Public Function VerificationStatus(IDNumber As String, Optional TimID As String = "") As VerificationStatusResponse
+
+    If Authenticate() Then
+      Dim data = New System.Text.StringBuilder
+      data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
+      If Not String.IsNullOrEmpty(TimID) Then data.Append("&tim_id=" + System.Net.WebUtility.UrlEncode(TimID))
+      If String.IsNullOrEmpty(TimID) Then data.Append("&identity_number=" + System.Net.WebUtility.UrlEncode(IDNumber))
+      data.Append("&identity_type=" + System.Net.WebUtility.UrlEncode(ThisIsMe.id_type))
+      data.Append("&notify_on_update=" + System.Net.WebUtility.UrlEncode("True"))
+      Dim response As String = GetHttpResponseString(BaseAddress, VerificationStatusMethod, data.ToString)
+      Return Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(VerificationStatusResponse), response)
+    End If
+    Return Nothing
+
+  End Function
+
+  Public Function UpdateAddress(TimID As String, AppendAddressData As AppendAddressData) As AppendAddressResponse
+
+    If Authenticate() Then
+      Dim data = New System.Text.StringBuilder
+      data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
+      data.Append("&tim_id=" + System.Net.WebUtility.UrlEncode(TimID))
+      Dim js As New Singular.Web.Data.JS.StatelessJSSerialiser(AppendAddressData)
+      data.Append("&data=" + System.Net.WebUtility.UrlEncode(js.GetJSon))
+      data.Append("&notify_on_action=" + System.Net.WebUtility.UrlEncode("True"))
+      Dim response As String = GetHttpResponseString(BaseAddress, VerificationStatusMethod, data.ToString)
+      Return Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(AppendAddressResponse), response)
+    End If
+    Return Nothing
+
+  End Function
 
   'Public Async Sub TestInvite()
 
@@ -241,7 +272,7 @@ Public Class ThisIsMe
 
 #Region " JSON Objects "
 
-#Region " Base Objects "
+#Region " Response Base Objects "
 
   Public MustInherit Class ThisIsMeBase
 
@@ -307,6 +338,42 @@ Public Class ThisIsMe
       Public Property photo As String '- URL Encoded Base64 string of the image data of the identity photo,
 
     End Class
+
+  End Class
+
+  Public Class VerificationStatusResponse
+    Inherits ThisIsMeResponseBase(Of ResponseObjectClass)
+
+    Public Class ResponseObjectClass
+      Inherits ResponseObjectClassBase(Of ResponseObjectClass)
+
+      Public Property tim_id As String '(STRING, e.g. ID, DRIVERS, PASSPORT)
+      Public Property first_name As String '(STRING - ALPHA, DASH and SPACE)
+      Public Property last_name As String '(STRING - ALPHA, DASH and SPACE)
+      Public Property tim_status As String
+
+    End Class
+
+  End Class
+
+  Public Class AppendAddressResponse
+    Inherits ThisIsMeBase
+
+
+  End Class
+
+  Public Class AppendAddressData
+
+    Public Property address_type As String = "RESIDENTIAL"
+    Public Property address_title As String = "CAPE TOWN HOME"
+    Public Property address_street_1 As String = "1 MANCHESTER COURT"
+    Public Property address_street_2 As String = "2 ROCHESTER ROAD"
+    Public Property address_suburb As String = "BANTRY BAY"
+    Public Property address_city As String = "CAPE TOWN"
+    Public Property address_province As String = "WESTERN CAPE"
+    Public Property address_state As String = "OREGON"
+    Public Property address_postal_code As String = "3089"
+    Public Property banking_account_type As String = "CHEQUE"
 
   End Class
 
