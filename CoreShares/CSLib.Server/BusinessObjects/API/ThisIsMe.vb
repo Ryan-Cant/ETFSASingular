@@ -32,6 +32,7 @@ Public Class ThisIsMe
   Private Const VerificationStatusMethod As String = "verification_status"
   Private Const InviteMethod As String = "invite"
   Private Const IDCheckMethod As String = "id_check"
+  Private Const GetMethod As String = "get"
 
 #End Region
 
@@ -126,6 +127,21 @@ Public Class ThisIsMe
   '  Return ""
 
   'End Function
+
+  Public Function GetFICA(TimID As String) As String
+
+    If Authenticate() Then
+      Dim data = New System.Text.StringBuilder
+      data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
+      data.Append("&tim_id=" + System.Net.WebUtility.UrlEncode(TimID))
+      data.Append("&modules=" + System.Net.WebUtility.UrlEncode("fica"))
+      Dim response As String = GetHttpResponseString(BaseAddress, GetMethod, data.ToString)
+      Return response
+    End If
+    Return Nothing
+
+  End Function
+
 
   Public Function IDCheck(IDNumber As String) As IDCheckResponse
 

@@ -106,6 +106,7 @@ Public Class ThisIsMeVM
           Dim obj1 = x.VerificationStatus(obj.response.identity_number)
           Me.TimID = obj1.response.tim_id
           Me.TimStatus = obj1.response.tim_status
+          Dim s As String = x.GetFICA(Me.TimID)
         End If
       Case "Update"
         If String.IsNullOrEmpty(Me.TimID) Then Exit Select
