@@ -10,6 +10,9 @@ Public Class SecurityController
     Public Property ExpiryDate As Date
   End Class
 
+
+
+
   <AllowAnonymous>
   Public Function Login(UserName As String, Password As String) As LoginResult
 
@@ -35,10 +38,6 @@ Public Class SecurityController
 
   End Function
 
-  '' GET api/investordetails
-  '<AllowAnonymous>
-  'Public Function GetValues(UserName As String, Password As String) As test
-  '  Return New test With {.Name = "wer", .LastName = "asd"}
-  'End Function
+
 
 End Class

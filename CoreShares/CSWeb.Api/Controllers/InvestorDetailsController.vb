@@ -4,16 +4,31 @@ Imports System.Web.Http
 Public Class InvestorDetailsController
     Inherits ApiController
 
+  ' GET api/Register
+  <AllowAnonymous>
+  Public Function Register(FirstName As String, EmailAddress As String, Password As String) As IEnumerable(Of String)
+    Return New Register With {.FirstName = FirstName, .EmailAddress = EmailAddress, .Password = ""}
+  End Function
+
   ' GET api/investordetails
   <AllowAnonymous>
   Public Function GetValues() As IEnumerable(Of String)
-    Return New String() {"value1", "value2"}
+    Return New String() {"TestValue1", "TestValue2"}
+
   End Function
 
   ' GET api/investordetails/5
-  <AuthorisationFilter>
-  Public Function GetValue(ByVal id As Integer) As String
-    Return "value"
+  '<AuthorisationFilter>
+  <AllowAnonymous>
+  Public Function GetValue(ByVal id As Integer) As Investor
+    Dim Investor As CSLib.Investors.Investor = CSLib.Investors.InvestorList.GetInvestorList(0)
+    Dim mInvestor As New Investor
+    With mInvestor
+      .FirstName = Investor.FirstName
+      .EmailAddress = Investor.EmailAddress
+      .CellNo = Investor.CellNo
+    End With
+    Return mInvestor
   End Function
 
   ' POST api/investordetails
