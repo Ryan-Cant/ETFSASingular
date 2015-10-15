@@ -21,9 +21,9 @@ Public Class SecurityController
     End If
 
     'Login 
-
-    If Singular.Web.Security.WebPrinciple(Of CSIdentity).Login(
-        New Singular.Security.IdentityCriterea With {.Username = UserName, .Password = Singular.Encryption.GetStringHash(Password, True)},
+    ''Singular.Encryption.GetStringHash(Password, True)},
+    If Singular.Web.Security.WebPrinciple(Of CSLib.Security.CSIdentity).Login(
+        New Singular.Security.IdentityCriterea With {.Username = UserName, .Password = Password},
         Singular.Web.Security.AuthType.HTTPHeader) Then
 
       Dim Ident As Singular.Web.Security.IWebIdentity = Singular.Web.Security.GetPrinciple.Identity
