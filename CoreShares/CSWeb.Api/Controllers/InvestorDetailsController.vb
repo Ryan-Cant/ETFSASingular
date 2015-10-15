@@ -4,46 +4,38 @@ Imports System.Web.Http
 Public Class InvestorDetailsController
     Inherits ApiController
 
-  ' GET api/Register
-  <AllowAnonymous>
-  Public Function Register(FirstName As String, EmailAddress As String, Password As String) As IEnumerable(Of String)
-    Return New Register With {.FirstName = FirstName, .EmailAddress = EmailAddress, .Password = ""}
-  End Function
 
-  '' GET api/investordetails
-  '<AllowAnonymous>
-  'Public Function GetValues() As IEnumerable(Of String)
-  '  Return New String() {"TestValue1", "TestValue2"}
-
-  'End Function
-
-  ' GET api/investordetails/5
-  '<AuthorisationFilter>
-  <AllowAnonymous>
-  Public Function GetValues(ByVal id As Integer) As Investor
-    Dim Investor As CSLib.Investors.Investor = CSLib.Investors.InvestorList.GetInvestorList(0)
-    Dim Inv As New Investor With {.FirstName = Investor.FirstName,
+  <AuthorisationFilter>
+  Public Function GetValues(Optional ByVal id As Integer = 0) As Investor
+    Dim Investor As CSLib.Investors.Investor = CSLib.Investors.InvestorList.GetInvestorList(id)
+    Dim Inv As New Investor With {.InvestorID = Investor.InvestorID,
+                                  .FirstName = Investor.FirstName,
+                                  .SecondName = Investor.SecondName,
+                                  .Surname = Investor.Surname,
+                                  .IDNo = Investor.IDNo,
                                   .EmailAddress = Investor.EmailAddress,
-                                  .CellNo = Investor.CellNo}
+                                  .CellNo = Investor.CellNo,
+                                  .BirthDate = Investor.BirthDate
+                                 }
 
     Return Inv
   End Function
 
-  ' POST api/investordetails
-  <AuthorisationFilter>
-  Public Sub PostValue(<FromBody()> ByVal value As String)
+  '' POST api/investordetails
+  '<AuthorisationFilter>
+  'Public Sub PostValue(<FromBody()> ByVal value As String)
 
-  End Sub
+  'End Sub
 
-  ' PUT api/investordetails/5
-  <AuthorisationFilter>
-  Public Sub PutValue(ByVal id As Integer, <FromBody()> ByVal value As String)
+  '' PUT api/investordetails/5
+  '<AuthorisationFilter>
+  'Public Sub PutValue(ByVal id As Integer, <FromBody()> ByVal value As String)
 
-  End Sub
+  'End Sub
 
-  ' DELETE api/investordetails/5
-  <AuthorisationFilter>
-  Public Sub DeleteValue(ByVal id As Integer)
+  '' DELETE api/investordetails/5
+  '<AuthorisationFilter>
+  'Public Sub DeleteValue(ByVal id As Integer)
 
-  End Sub
+  'End Sub
 End Class

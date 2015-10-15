@@ -38,6 +38,12 @@ Public Class SecurityController
 
   End Function
 
+  ' GET api/Register
+  <AllowAnonymous>
+  Public Function Register(FirstName As String, EmailAddress As String, Password As String) As Register
+    Return New Register With {.FirstName = FirstName, .EmailAddress = EmailAddress, .Password = ""}
+  End Function
+
 
 
 End Class

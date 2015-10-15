@@ -3,17 +3,23 @@
 Imports System.Web.Http
 Imports System.Web.Optimization
 
-Public Class WebApiApplication
-    Inherits System.Web.HttpApplication
 
-    Sub Application_Start()
+Public Class WebApiApplication
+  Inherits System.Web.HttpApplication
+
+  Sub Application_Start()
+    Singular.Settings.SetConnectionString(System.Configuration.ConfigurationManager.ConnectionStrings("DataAccess").ConnectionString)
     AreaRegistration.RegisterAllAreas()
 
-    Singular.Settings.SetConnectionString(System.Configuration.ConfigurationManager.ConnectionStrings("DataAccess").ConnectionString)
+    WebApiConfig.Register(GlobalConfiguration.Configuration)
+    FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters)
+    RouteConfig.RegisterRoutes(RouteTable.Routes)
+    BundleConfig.RegisterBundles(BundleTable.Bundles)
 
-        WebApiConfig.Register(GlobalConfiguration.Configuration)
-        FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters)
-        RouteConfig.RegisterRoutes(RouteTable.Routes)
-        BundleConfig.RegisterBundles(BundleTable.Bundles)
-    End Sub
+    Singular.Encryption.Initialise(System.Environment.MachineName)
+
+  End Sub
+  'Sub Session_Start(ByVal sender As Object, ByVal e As EventArgs)
+
+  'End Sub
 End Class
