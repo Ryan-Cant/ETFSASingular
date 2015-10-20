@@ -149,16 +149,11 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Singular.Server\Singular.Server.vbproj">
-      <Project>{2CB7EBC8-A8A2-441C-A6B8-A76F64B2158D}</Project>
-      <Name>Singular.Server</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\Singular.Web\Singular.Web.vbproj">
-      <Project>{5F74AB00-B5E2-47A3-8DBE-F726CB3D03CD}</Project>
-      <Name>Singular.Web</Name>
+    <ProjectReference Include="..\..\Singular.Server\Singular.Server.45.vbproj">
+      <Project>{2cb7ebc8-a8a2-441c-a6b8-a76f64b2158d}</Project>
+      <Name>Singular.Server.45</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
