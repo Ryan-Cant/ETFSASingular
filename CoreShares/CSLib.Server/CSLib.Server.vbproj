@@ -107,6 +107,8 @@
     <Compile Include="BusinessObjects\Maintenance\LanguageList.vb" />
     <Compile Include="BusinessObjects\Maintenance\PortfolioType.vb" />
     <Compile Include="BusinessObjects\Maintenance\PortfolioTypeList.vb" />
+    <Compile Include="BusinessObjects\Security\Registration.vb" />
+    <Compile Include="BusinessObjects\Security\RegistrationList.vb" />
     <Compile Include="BusinessObjects\Security\User.vb" />
     <Compile Include="BusinessObjects\Security\UserList.vb" />
     <Compile Include="CommonData.vb" />
