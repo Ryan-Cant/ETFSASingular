@@ -10,9 +10,6 @@ Public Class SecurityController
     Public Property ExpiryDate As Date
   End Class
 
-
-
-
   <AllowAnonymous>
   Public Function Login(UserName As String, Password As String) As LoginResult
 
@@ -40,8 +37,40 @@ Public Class SecurityController
 
   ' GET api/Register
   <AllowAnonymous>
-  Public Function Register(FirstName As String, EmailAddress As String, Password As String) As Register
-    Return New Register With {.FirstName = FirstName, .EmailAddress = EmailAddress, .Password = ""}
+  Public Function Register(FirstName As String, Surname As String, EmailAddress As String, CellNo As String, ThrowError As Boolean) As CSLib.RegistrationResponse
+
+    Dim Registration As New CSLib.Register With {.FirstName = FirstName, .Surname = Surname, .EmailAddress = EmailAddress, .CellNo = CellNo}
+
+    Dim Result = ""
+
+    'Dim RegList As New CSLib.Security.RegistrationList()
+    Dim Reg As New CSLib.Security.Registration()
+
+    With Reg
+      .FirstName = FirstName
+      .Surname = Surname
+      .EmailAddress = EmailAddress
+      .CellNo = CellNo
+    End With
+
+    Dim RegErrorList As List(Of CSLib.RegisterError) = New List(Of CSLib.RegisterError)
+
+    Reg.BuildErrorLists(RegErrorList)
+
+    'Try
+    '  RegList.Save()
+    'Catch ex As Exception
+    'End Try
+
+    With Reg.TrySave(GetType(CSLib.Security.RegistrationList))
+      If .Success Then
+        Reg = CType(.SavedObject, CSLib.Security.Registration)
+        Registration.RegistrationID = Reg.RegistrationID
+      End If
+    End With
+
+    Return New CSLib.RegistrationResponse() With {.Register = Registration, .RegisterErrorList = RegErrorList}
+
   End Function
 
 

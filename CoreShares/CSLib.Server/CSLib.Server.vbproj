@@ -112,6 +112,8 @@
     <Compile Include="BusinessObjects\Security\User.vb" />
     <Compile Include="BusinessObjects\Security\UserList.vb" />
     <Compile Include="CommonData.vb" />
+    <Compile Include="Models\Investor.vb" />
+    <Compile Include="Models\Register.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>
