@@ -39,6 +39,15 @@ Public Class SecurityController
   <AllowAnonymous>
   Public Function Register(FirstName As String, Surname As String, EmailAddress As String, CellNo As String, ThrowError As Boolean) As CSLib.RegistrationResponse
 
+    If ThrowError Then
+      Try
+        Dim x = Nothing
+        Dim xy = x.ToString()
+      Catch ex As Exception
+        Throw New Exception("Error", ex)
+      End Try
+    End If
+
     Dim Registration As New CSLib.Register With {.FirstName = FirstName, .Surname = Surname, .EmailAddress = EmailAddress, .CellNo = CellNo}
 
     Dim Result = ""
@@ -56,11 +65,6 @@ Public Class SecurityController
     Dim RegErrorList As List(Of CSLib.RegisterError) = New List(Of CSLib.RegisterError)
 
     Reg.BuildErrorLists(RegErrorList)
-
-    'Try
-    '  RegList.Save()
-    'Catch ex As Exception
-    'End Try
 
     With Reg.TrySave(GetType(CSLib.Security.RegistrationList))
       If .Success Then

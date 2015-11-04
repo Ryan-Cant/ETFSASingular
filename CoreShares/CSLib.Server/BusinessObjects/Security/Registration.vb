@@ -4,6 +4,8 @@ Imports Csla.Serialization
 Imports Csla.Data
 Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
+Imports Csla.Core
+
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
 #End If
@@ -44,7 +46,7 @@ Namespace Security
       End Set
     End Property
 
-    Public Shared SurnameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Surname, "Surname", "")
+    Public Shared SurnameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Surname, "Surname", " ")
     ''' <summary>
     ''' Gets and sets the Surname value
     ''' </summary>
@@ -59,7 +61,7 @@ Namespace Security
       End Set
     End Property
 
-    Public Shared EmailAddressProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.EmailAddress, "Email Address", "")
+    Public Shared EmailAddressProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.EmailAddress, "Email Address", " ")
     ''' <summary>
     ''' Gets and sets the Email Address value
     ''' </summary>
@@ -74,7 +76,7 @@ Namespace Security
       End Set
     End Property
 
-    Public Shared CellNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.CellNo, "Cell No", "")
+    Public Shared CellNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.CellNo, "Cell No", " ")
     ''' <summary>
     ''' Gets and sets the Cell No value
     ''' </summary>
@@ -135,8 +137,8 @@ Namespace Security
 
       'End If
       'Dim ret2 = RuleName.Substring(RuleName.IndexOf("-") + 1, -RuleName.IndexOf("-") + RuleName.LastIndexOf("/") - 1)
-      Dim ret2 = RuleName.Substring(RuleName.LastIndexOf(".") + 1)
-      Return ret2.Replace("/", "").ToLower()
+      Return RuleName.Substring(RuleName.LastIndexOf(".") + 1)
+      'Return ret2.Replace("/", "").ToLower()
 
     End Function
 
@@ -150,7 +152,70 @@ Namespace Security
 
       MyBase.AddBusinessRules()
 
+      Me.BusinessRules.AddRule(New CheckEmailAddressRule(EmailAddressProperty))
+      Me.BusinessRules.AddRule(New CheckCellNoRule(CellNoProperty))
+
     End Sub
+
+#Region "Check Email Address Rule"
+
+    <Serializable()>
+    Protected Class CheckEmailAddressRule
+      Inherits Csla.Rules.BusinessRule
+
+      Public Sub New(ByVal EmailAddressProperty As IPropertyInfo)
+
+        MyBase.New(EmailAddressProperty)
+        Me.PrimaryProperty = EmailAddressProperty
+        Me.InputProperties = New List(Of IPropertyInfo) From {EmailAddressProperty}
+
+      End Sub
+
+      Protected Overrides Sub Execute(ByVal context As Csla.Rules.RuleContext)
+
+        Dim EmailAddress As String = context.InputPropertyValues(Me.PrimaryProperty)
+
+        If Not EmailAddress Like "*@*.*" Then
+          context.AddWarningResult("Invalid Email Address.")
+          context.Complete()
+        End If
+
+      End Sub
+
+    End Class
+
+#End Region
+
+#Region "Check Cellphone No. Rule"
+
+    <Serializable()>
+    Protected Class CheckCellNoRule
+      Inherits Csla.Rules.BusinessRule
+
+      Public Sub New(ByVal CellNoProperty As IPropertyInfo)
+
+        MyBase.New(CellNoProperty)
+        Me.PrimaryProperty = CellNoProperty
+        Me.InputProperties = New List(Of IPropertyInfo) From {CellNoProperty}
+
+      End Sub
+
+      Protected Overrides Sub Execute(ByVal context As Csla.Rules.RuleContext)
+
+        Dim CellNo As String = context.InputPropertyValues(Me.PrimaryProperty)
+
+        Dim x = System.Text.RegularExpressions.Regex.Replace(CellNo, "[+1234567890]", "")
+
+        If System.Text.RegularExpressions.Regex.Replace(CellNo, "[+1234567890]", "") <> "" Then
+          context.AddWarningResult("Invalid Cellphone No.")
+          context.Complete()
+        End If
+
+      End Sub
+
+    End Class
+
+#End Region
 
 #End Region
 
