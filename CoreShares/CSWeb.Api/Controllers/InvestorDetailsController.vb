@@ -6,9 +6,9 @@ Public Class InvestorDetailsController
 
 
   <AuthorisationFilter>
-  Public Function GetValues(Optional ByVal id As Integer = 0) As CSLib.Investor
+  Public Function GetValues(Optional ByVal id As Integer = 0) As Investor
     Dim Investor As CSLib.Investors.Investor = CSLib.Investors.InvestorList.GetInvestorList(id)
-    Dim Inv As New CSLib.Investor With {.InvestorID = Investor.InvestorID,
+    Dim Inv As New Investor With {.InvestorID = Investor.InvestorID,
                                   .FirstName = Investor.FirstName,
                                   .SecondName = Investor.SecondName,
                                   .Surname = Investor.Surname,

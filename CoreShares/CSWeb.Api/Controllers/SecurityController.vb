@@ -37,7 +37,7 @@ Public Class SecurityController
 
   ' GET api/Register
   <AllowAnonymous>
-  Public Function Register(FirstName As String, Surname As String, EmailAddress As String, CellNo As String, ThrowError As Boolean) As CSLib.RegistrationResponse
+  Public Function Register(FirstName As String, Surname As String, EmailAddress As String, CellNo As String, ThrowError As Boolean) As RegistrationResponse
 
     If ThrowError Then
       Try
@@ -49,7 +49,7 @@ Public Class SecurityController
       End Try
     End If
 
-    Dim Registration As New CSLib.Register With {.FirstName = FirstName, .Surname = Surname, .EmailAddress = EmailAddress, .CellNo = CellNo}
+    Dim Registration As New Register With {.FirstName = FirstName, .Surname = Surname, .EmailAddress = EmailAddress, .CellNo = CellNo}
 
     Dim Result = ""
 
@@ -63,9 +63,10 @@ Public Class SecurityController
       .CellNo = CellNo
     End With
 
-    Dim RegErrorList As List(Of CSLib.RegisterError) = New List(Of CSLib.RegisterError)
+    Dim RegErrorList As List(Of RegisterError) = New List(Of RegisterError)
 
-    Reg.BuildErrorLists(RegErrorList)
+
+    APIHelpers.BuildErrorLists(RegErrorList, Reg)
 
     With Reg.TrySave(GetType(CSLib.Security.RegistrationList))
       If .Success Then
@@ -74,7 +75,7 @@ Public Class SecurityController
       End If
     End With
 
-    Return New CSLib.RegistrationResponse() With {.Register = Registration, .RegisterErrorList = RegErrorList}
+    Return New RegistrationResponse() With {.Register = Registration, .RegisterErrorList = RegErrorList}
 
   End Function
 
