@@ -36,7 +36,7 @@ Namespace Security
         ''' Gets and sets the First Name value
         ''' </summary>
     <Display(Name:="First Name", Description:=""),
-    StringLength(5, ErrorMessage:="First Name cannot be more than 200 characters"), Required(AllowEmptyStrings:=False, ErrorMessage:="First Name is required")>
+    StringLength(200, ErrorMessage:="First Name cannot be more than 200 characters"), Required(AllowEmptyStrings:=False, ErrorMessage:="First Name is required")>
     Public Property FirstName() As String
       Get
         Return GetProperty(FirstNameProperty)
