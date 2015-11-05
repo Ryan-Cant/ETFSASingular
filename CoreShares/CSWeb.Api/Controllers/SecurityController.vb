@@ -44,7 +44,8 @@ Public Class SecurityController
         Dim x = Nothing
         Dim xy = x.ToString()
       Catch ex As Exception
-        Throw New Exception("Error", ex)
+        Throw New HttpResponseException(HttpStatusCode.Forbidden)
+        'Throw New Exception("Error", ex)
       End Try
     End If
 

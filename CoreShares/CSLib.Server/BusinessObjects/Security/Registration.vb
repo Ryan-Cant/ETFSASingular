@@ -176,7 +176,7 @@ Namespace Security
         Dim EmailAddress As String = context.InputPropertyValues(Me.PrimaryProperty)
 
         If Not EmailAddress Like "*@*.*" Then
-          context.AddWarningResult("Invalid Email Address.")
+          context.AddErrorResult("Invalid Email Address.")
           context.Complete()
         End If
 
@@ -206,8 +206,8 @@ Namespace Security
 
         Dim x = System.Text.RegularExpressions.Regex.Replace(CellNo, "[+1234567890]", "")
 
-        If System.Text.RegularExpressions.Regex.Replace(CellNo, "[+1234567890]", "") <> "" Then
-          context.AddWarningResult("Invalid Cellphone No.")
+        If System.Text.RegularExpressions.Regex.Replace(CellNo, "[+1234567890]", "") <> "" OrElse CellNo.Length <> 10 Then
+          context.AddErrorResult("Invalid Cellphone No.")
           context.Complete()
         End If
 
