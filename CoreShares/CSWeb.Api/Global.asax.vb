@@ -7,6 +7,8 @@ Imports System.Web.Optimization
 Public Class WebApiApplication
   Inherits System.Web.HttpApplication
 
+
+
   Sub Application_Start()
     Singular.Settings.SetConnectionString(System.Configuration.ConfigurationManager.ConnectionStrings("DataAccess").ConnectionString)
     AreaRegistration.RegisterAllAreas()

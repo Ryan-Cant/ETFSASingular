@@ -37,19 +37,17 @@ Public Class SecurityController
 
   ' GET api/Register
   <AllowAnonymous>
-  Public Function Register(FirstName As String, Surname As String, EmailAddress As String, CellNo As String, ThrowError As Boolean) As RegistrationResponse
+  Public Function Register(<FromBody> ByVal RegisterModel As Api.Models.Register) As APIResponse
 
-    If ThrowError Then
-      Try
-        Dim x = Nothing
-        Dim xy = x.ToString()
-      Catch ex As Exception
-        Throw New HttpResponseException(HttpStatusCode.Forbidden)
-        'Throw New Exception("Error", ex)
-      End Try
-    End If
-
-    Dim Registration As New Register With {.FirstName = FirstName, .Surname = Surname, .EmailAddress = EmailAddress, .CellNo = CellNo}
+    'If ThrowError Then
+    '  Try
+    '    Dim x = Nothing
+    '    Dim xy = x.ToString()
+    '  Catch ex As Exception
+    '    Throw New HttpResponseException(HttpStatusCode.Forbidden)
+    '    'Throw New Exception("Error", ex)
+    '  End Try
+    'End If
 
     Dim Result = ""
 
@@ -57,25 +55,29 @@ Public Class SecurityController
     Dim Reg As New CSLib.Security.Registration()
 
     With Reg
-      .FirstName = FirstName
-      .Surname = Surname
-      .EmailAddress = EmailAddress
-      .CellNo = CellNo
+      .Guid = RegisterModel.GUID
+      .FirstName = RegisterModel.FirstName
+      .Surname = RegisterModel.Surname
+      .EmailAddress = RegisterModel.EmailAddress
+      .CellNo = RegisterModel.CellNo
     End With
 
-    Dim RegErrorList As List(Of RegisterError) = New List(Of RegisterError)
-
-
-    APIHelpers.BuildErrorLists(RegErrorList, Reg)
+    Dim Response As New APIResponse()
 
     With Reg.TrySave(GetType(CSLib.Security.RegistrationList))
-      If .Success Then
-        Reg = CType(.SavedObject, CSLib.Security.Registration)
-        Registration.RegistrationID = Reg.RegistrationID
+      Response.GUID = Reg.Guid
+      Response.ObjectType = RegisterModel.GetType.Name
+      Response.Success = .Success
+      If Not .Success Then
+
+        Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+        APIHelpers.BuildErrorLists(ApiErrorList, Reg)
+
+        Response.APIValidationMessageList = ApiErrorList
       End If
     End With
 
-    Return New RegistrationResponse() With {.Register = Registration, .RegisterErrorList = RegErrorList}
+    Return Response
 
   End Function
 

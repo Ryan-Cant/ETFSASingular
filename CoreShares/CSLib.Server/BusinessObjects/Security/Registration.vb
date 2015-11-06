@@ -91,6 +91,17 @@ Namespace Security
       End Set
     End Property
 
+    Public Shared CreatedDateProperty As PropertyInfo(Of SmartDate) = RegisterProperty(Of SmartDate)(Function(c) c.CreatedDate, "Created Date", New SmartDate(DateTime.Now()))
+    ''' <summary>
+    ''' Gets the Created Date value
+    ''' </summary>
+    <Display(AutoGenerateField:=False)>
+    Public ReadOnly Property CreatedDate() As SmartDate
+      Get
+        Return GetProperty(CreatedDateProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -230,6 +241,7 @@ Namespace Security
           LoadProperty(SurnameProperty, .GetString(2))
           LoadProperty(EmailAddressProperty, .GetString(3))
           LoadProperty(CellNoProperty, .GetString(4))
+          LoadProperty(CreatedDateProperty, .GetSmartDate(5))
         End With
       End Using
 
@@ -243,6 +255,7 @@ Namespace Security
 
       AddPrimaryKeyParam(cm, RegistrationIDProperty)
 
+      cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
       cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
       cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))
       cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))

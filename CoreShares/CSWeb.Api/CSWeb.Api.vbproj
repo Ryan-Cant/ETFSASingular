@@ -201,8 +201,10 @@
     <Compile Include="Global.asax.vb">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Library\APIError.vb" />
+    <Compile Include="Library\APIResponse.vb" />
     <Compile Include="Models\Investor.vb" />
-    <Compile Include="APIHelpers.vb" />
+    <Compile Include="Library\APIHelpers.vb" />
     <Compile Include="Models\Register.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
@@ -359,17 +361,21 @@
     <Folder Include="App_Data\" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Singular.Server\Singular.Server.vbproj">
+    <ProjectReference Include="..\..\Singular.Server\Singular.Server.45.vbproj">
       <Project>{2cb7ebc8-a8a2-441c-a6b8-a76f64b2158d}</Project>
-      <Name>Singular.Server</Name>
+      <Name>Singular.Server.45</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\Singular.Web\Singular.Web.vbproj">
+    <ProjectReference Include="..\..\Singular.Web\Singular.Web.45.vbproj">
       <Project>{5f74ab00-b5e2-47a3-8dbe-f726cb3d03cd}</Project>
-      <Name>Singular.Web</Name>
+      <Name>Singular.Web.45</Name>
     </ProjectReference>
     <ProjectReference Include="..\CSLib.Server\CSLib.Server.vbproj">
       <Project>{16f5d071-3939-42ac-bcd3-3008ca3185c6}</Project>
       <Name>CSLib.Server</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CSWeb.Api.Models\CSWeb.Api.Models.vbproj">
+      <Project>{fec22daa-ded7-496a-a713-b7694f569ec3}</Project>
+      <Name>CSWeb.Api.Models</Name>
     </ProjectReference>
   </ItemGroup>
   <PropertyGroup>

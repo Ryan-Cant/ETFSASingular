@@ -1,14 +1,13 @@
 ﻿Public Class APIHelpers
 
-  Public Shared Sub BuildErrorLists(ByRef RegErrorList As List(Of RegisterError), ByVal BusinessObject As Singular.ISingularBusinessBase)
+  Public Shared Sub BuildErrorLists(ByRef APIErrorList As List(Of APIValidationMessage), ByVal BusinessObject As Singular.ISingularBusinessBase)
 
     For Each br As Singular.ObjectErrors.BusinessObjectRuleNode In (New Singular.ObjectErrors.BusinessObjectRuleList(BusinessObject))
-      Dim re = New RegisterError()
-      re.Rule = GetRuleCategoryFromRuleName(br.BusinessRule.RuleName)
-      re.Description = br.Description
-      re.RegisterProperty = br.BusinessRule.Property
+      Dim ae = New APIValidationMessage()
+      ae.Detail = br.Description
+      ae.PrimaryProperty = br.BusinessRule.Property
 
-      RegErrorList.Add(re)
+      APIErrorList.Add(ae)
     Next
 
   End Sub
