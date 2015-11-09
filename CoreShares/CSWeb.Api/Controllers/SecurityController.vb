@@ -37,7 +37,7 @@ Public Class SecurityController
 
   ' POST api/Register
   <AllowAnonymous>
-  Public Function Register(<FromBody> ByVal RegisterModel As Api.Models.Register) As APIResponse
+  Public Function Register(<FromBody> ByVal RegisterModel As Api.Models.Registration) As APIResponse
 
     Dim Reg As New CSLib.Security.Registration()
 

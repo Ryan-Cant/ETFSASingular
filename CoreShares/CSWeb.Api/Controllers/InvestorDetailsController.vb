@@ -44,7 +44,7 @@ Public Class InvestorDetailsController
 
     With Inv.TrySave(GetType(CSLib.Investors.InvestorList))
       Response.GUID = Inv.Guid
-      'Response.ObjectType = RegisterModel.GetType.Name
+      Response.ObjectType = Inv.GetType.Name
       Response.Success = .Success
       If Not .Success Then
 
