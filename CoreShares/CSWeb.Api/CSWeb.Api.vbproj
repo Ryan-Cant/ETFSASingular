@@ -203,9 +203,7 @@
     </Compile>
     <Compile Include="Library\APIError.vb" />
     <Compile Include="Library\APIResponse.vb" />
-    <Compile Include="Models\Investor.vb" />
     <Compile Include="Library\APIHelpers.vb" />
-    <Compile Include="Models\Register.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>

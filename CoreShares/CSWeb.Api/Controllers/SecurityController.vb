@@ -35,23 +35,10 @@ Public Class SecurityController
 
   End Function
 
-  ' GET api/Register
+  ' POST api/Register
   <AllowAnonymous>
   Public Function Register(<FromBody> ByVal RegisterModel As Api.Models.Register) As APIResponse
 
-    'If ThrowError Then
-    '  Try
-    '    Dim x = Nothing
-    '    Dim xy = x.ToString()
-    '  Catch ex As Exception
-    '    Throw New HttpResponseException(HttpStatusCode.Forbidden)
-    '    'Throw New Exception("Error", ex)
-    '  End Try
-    'End If
-
-    Dim Result = ""
-
-    'Dim RegList As New CSLib.Security.RegistrationList()
     Dim Reg As New CSLib.Security.Registration()
 
     With Reg
@@ -81,6 +68,16 @@ Public Class SecurityController
 
   End Function
 
+  <AllowAnonymous>
+  Public Function ThrowException(ByVal ThrowEx As Boolean) As APIResponse
+
+    If ThrowEx Then
+      Throw New HttpResponseException(HttpStatusCode.Conflict)
+    Else
+      Return New APIResponse()
+    End If
+
+  End Function
 
 
 End Class
