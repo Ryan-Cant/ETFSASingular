@@ -30,7 +30,6 @@ Public Class InvestorDetailsController
                                   .EmailAddress = Investor.EmailAddress,
                                   .CellNo = Investor.CellNo,
                                   .BirthDate = Investor.BirthDate,
-                                  .UserID = Investor.UserID,
                                   .InvestorTypeID = Investor.InvestorTypeID
                                  }
 
@@ -53,7 +52,6 @@ Public Class InvestorDetailsController
       .EmailAddress = InvestorModel.EmailAddress
       .CellNo = InvestorModel.CellNo
       .BirthDate = InvestorModel.BirthDate
-      .UserID = InvestorModel.UserID
       .InvestorTypeID = InvestorModel.InvestorTypeID
     End With
 
@@ -103,7 +101,6 @@ Public Class InvestorDetailsController
       .EmailAddress = InvestorModel.EmailAddress
       .CellNo = InvestorModel.CellNo
       .BirthDate = InvestorModel.BirthDate
-      .UserID = InvestorModel.UserID
       .InvestorTypeID = InvestorModel.InvestorTypeID
     End With
 

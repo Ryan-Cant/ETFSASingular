@@ -278,7 +278,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))
       cm.Parameters.AddWithValue("@CellNo", GetProperty(CellNoProperty))
       cm.Parameters.AddWithValue("@BirthDate", Singular.Misc.NothingDBNull(BirthDate))
-      cm.Parameters.AddWithValue("@UserID", GetProperty(UserIDProperty))
+      cm.Parameters.AddWithValue("@UserID", CSLib.Security.CSWebSecurity.CurrentIdentity.UserID)
       cm.Parameters.AddWithValue("@InvestorTypeID", GetProperty(InvestorTypeIDProperty))
 
       Return Sub()
