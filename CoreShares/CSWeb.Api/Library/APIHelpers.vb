@@ -12,6 +12,8 @@
 
   End Sub
 
+  'Public Shared Sub BuildModelList(ByRef 
+
   Private Shared Function GetRuleCategoryFromRuleName(RuleName As String) As String
 
     'Dim Parts = RuleName.Split("/")

@@ -247,15 +247,16 @@ Namespace Investors
       Using BypassPropertyChecks
         With sdr
           LoadProperty(InvestorIDProperty, .GetInt32(0))
-          LoadProperty(FirstNameProperty, .GetString(1))
-          LoadProperty(SecondNameProperty, .GetString(2))
-          LoadProperty(SurnameProperty, .GetString(3))
-          LoadProperty(IDNoProperty, .GetString(4))
-          LoadProperty(EmailAddressProperty, .GetString(5))
-          LoadProperty(CellNoProperty, .GetString(6))
-          LoadProperty(BirthDateProperty, .GetValue(7))
-          LoadProperty(UserIDProperty, Singular.Misc.ZeroNothing(.GetInt32(8)))
-          LoadProperty(InvestorTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(9)))
+          LoadProperty(GuidProperty, .GetGuid(1))
+          LoadProperty(FirstNameProperty, .GetString(2))
+          LoadProperty(SecondNameProperty, .GetString(3))
+          LoadProperty(SurnameProperty, .GetString(4))
+          LoadProperty(IDNoProperty, .GetString(5))
+          LoadProperty(EmailAddressProperty, .GetString(6))
+          LoadProperty(CellNoProperty, .GetString(7))
+          LoadProperty(BirthDateProperty, .GetValue(8))
+          LoadProperty(UserIDProperty, Singular.Misc.ZeroNothing(.GetInt32(9)))
+          LoadProperty(InvestorTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(10)))
         End With
       End Using
 
@@ -269,6 +270,7 @@ Namespace Investors
 
       AddPrimaryKeyParam(cm, InvestorIDProperty)
 
+      cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
       cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
       cm.Parameters.AddWithValue("@SecondName", GetProperty(SecondNameProperty))
       cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))

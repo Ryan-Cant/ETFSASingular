@@ -201,7 +201,7 @@
     <Compile Include="Global.asax.vb">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Library\APIError.vb" />
+    <Compile Include="Library\APIValidationMessage.vb" />
     <Compile Include="Library\APIResponse.vb" />
     <Compile Include="Library\APIHelpers.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />

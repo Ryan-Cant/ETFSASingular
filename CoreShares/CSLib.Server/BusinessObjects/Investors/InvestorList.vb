@@ -27,6 +27,17 @@ Namespace Investors
 
     End Function
 
+    Public Function GetItem(guid As Guid) As Investor
+
+      For Each child As Investor In Me
+        If child.Guid = guid Then
+          Return child
+        End If
+      Next
+      Return Nothing
+
+    End Function
+
     Public Overrides Function ToString() As String
 
       Return "Investors"
@@ -41,8 +52,16 @@ Namespace Investors
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
+      Public GUID As Guid
+
       Public Sub New()
 
+
+      End Sub
+
+      Public Sub New(ByVal GUID As Guid)
+
+        Me.GUID = GUID
 
       End Sub
 
@@ -66,6 +85,13 @@ Namespace Investors
 
     End Function
 
+
+    Public Shared Function GetInvestorList(ByVal guid As Guid) As InvestorList
+
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria(guid))
+
+    End Function
+
     Private Sub Fetch(sdr As SafeDataReader)
 
       Me.RaiseListChangedEvents = False
@@ -85,6 +111,9 @@ Namespace Investors
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getInvestorList"
+            If Not crit.GUID = Guid.Empty Then
+              cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
+            End If
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using
