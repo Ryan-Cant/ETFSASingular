@@ -9,12 +9,15 @@ Public Class InvestorDetailsController
   <AuthorisationFilter>
   Public Function GetInvestor(ByVal guidString As String) As Api.Models.Investor
 
-    Dim x = Me.Request.Headers.GetValues("Token")
+    Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
+    APIHelpers.AddCustomResponseHeaders(HttpResponse)
 
-    Dim root As JToken = JObject.Parse(JsonToken)
-    Dim Token As JToken = root("AuthToken")
-    Dim ExpireDate As JToken = root("ExpiryDate")
-    Dim User As JToken = root("ExpiryDate")
+    'Dim x = Me.Request.Headers.GetValues("Token")
+
+    'Dim root As JToken = JObject.Parse(JsonToken)
+    'Dim Token As JToken = root("AuthToken")
+    'Dim ExpireDate As JToken = root("ExpiryDate")
+    'Dim User As JToken = root("ExpiryDate")
 
     If guidString = "" Then
       Throw New Exception("No investor exists for guid: '" & guidString & "'")
@@ -48,6 +51,9 @@ Public Class InvestorDetailsController
   ' POST api/investordetails
   <AuthorisationFilter>
   Public Function PostInvestor(<FromBody()> ByVal InvestorModel As Api.Models.Investor) As APIResponse
+
+    Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
+    APIHelpers.AddCustomResponseHeaders(HttpResponse)
 
     Dim Inv As New CSLib.Investors.Investor
 
@@ -85,6 +91,9 @@ Public Class InvestorDetailsController
   ' PUT api/investordetails/5
   <AuthorisationFilter>
   Public Function PutInvestor(ByVal guidString As String, <FromBody()> ByVal InvestorModel As Api.Models.Investor) As APIResponse
+
+    Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
+    APIHelpers.AddCustomResponseHeaders(HttpResponse)
 
     If guidString = "" Then
       Throw New Exception("No investor exists for guid: '" & guidString & "'")
@@ -131,37 +140,40 @@ Public Class InvestorDetailsController
 
   End Function
 
-  ' DELETE api/investordetails/5
-  <AuthorisationFilter>
-  Public Sub DeleteInvestor(ByVal guidString As String)
+  '' DELETE api/investordetails/5
+  '<AuthorisationFilter>
+  'Public Sub DeleteInvestor(ByVal guidString As String)
 
-    If guidString = "" Then
-      Throw New Exception("No investor exists for guid: '" & guidString & "'")
-    End If
+  '  Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
+  '  APIHelpers.AddCustomResponseHeaders(HttpResponse)
 
-    Dim guid As Guid = guid.Parse(guidString)
-    Dim InvestorList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList()
-    Dim Investor As CSLib.Investors.Investor = InvestorList.GetItem(guid)
+  '  If guidString = "" Then
+  '    Throw New Exception("No investor exists for guid: '" & guidString & "'")
+  '  End If
 
-    If Investor Is Nothing Then
-      Throw New Exception("No investor exists for guid: '" & guidString & "'")
-    End If
+  '  Dim guid As Guid = guid.Parse(guidString)
+  '  Dim InvestorList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList()
+  '  Dim Investor As CSLib.Investors.Investor = InvestorList.GetItem(guid)
 
-    With Investor.CanDelete()
-      If .CanDeleteResult = Singular.CanDeleteArgs.CanDeleteResultType.CantDelete Then
-        Throw New Exception(.Detail)
-      Else
-        InvestorList.Remove(Investor)
-        With InvestorList.TrySave()
-          If Not .Success Then
-            Throw New Exception(.ErrorText)
-          Else
-            Throw New HttpResponseException(HttpStatusCode.OK)
-          End If
-        End With
-      End If
-    End With
+  '  If Investor Is Nothing Then
+  '    Throw New Exception("No investor exists for guid: '" & guidString & "'")
+  '  End If
 
-  End Sub
+  '  With Investor.CanDelete()
+  '    If .CanDeleteResult = Singular.CanDeleteArgs.CanDeleteResultType.CantDelete Then
+  '      Throw New Exception(.Detail)
+  '    Else
+  '      InvestorList.Remove(Investor)
+  '      With InvestorList.TrySave()
+  '        If Not .Success Then
+  '          Throw New Exception(.ErrorText)
+  '        Else
+  '          Throw New HttpResponseException(HttpStatusCode.OK)
+  '        End If
+  '      End With
+  '    End If
+  '  End With
+
+  'End Sub
 
 End Class

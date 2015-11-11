@@ -28,4 +28,11 @@
 
   End Function
 
+  Public Shared Sub AddCustomResponseHeaders(ByRef Response As System.Web.HttpResponse)
+
+    Response.AddHeader("Access-Control-Allow-Origin", "*")
+    Response.AddHeader("Access-Control-Allow-Methods", "POST, GET, OPTIONS")
+
+  End Sub
+
 End Class

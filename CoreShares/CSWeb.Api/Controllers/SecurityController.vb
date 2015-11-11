@@ -13,6 +13,9 @@ Public Class SecurityController
   <AllowAnonymous>
   Public Function Login(UserName As String, Password As String) As LoginResult
 
+    Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
+    APIHelpers.AddCustomResponseHeaders(HttpResponse)
+
     If Singular.Misc.IsNullNothingOrEmpty(UserName) OrElse Singular.Misc.IsNullNothingOrEmpty(Password) Then
       Throw New HttpResponseException(HttpStatusCode.BadRequest)
     End If
@@ -38,6 +41,9 @@ Public Class SecurityController
   ' POST api/Register
   <AllowAnonymous>
   Public Function Register(<FromBody> ByVal RegisterModel As Api.Models.Registration) As APIResponse
+
+    Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
+    APIHelpers.AddCustomResponseHeaders(HttpResponse)
 
     Dim Reg As New CSLib.Security.Registration()
 
@@ -70,6 +76,9 @@ Public Class SecurityController
 
   <AllowAnonymous>
   Public Function ThrowException(ByVal ThrowEx As Boolean) As APIResponse
+
+    Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
+    APIHelpers.AddCustomResponseHeaders(HttpResponse)
 
     If ThrowEx Then
       Throw New HttpResponseException(HttpStatusCode.Conflict)
