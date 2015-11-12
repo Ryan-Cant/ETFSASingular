@@ -20,7 +20,15 @@ Public Class WebApiApplication
 
     Singular.Encryption.Initialise(System.Environment.MachineName)
 
+    Singular.Web.WebError.SupportsWebError = True
+
   End Sub
+
+  Sub Application_Error(ByVal sender As Object, ByVal e As EventArgs)
+    Singular.Web.WebError.HandleApplicationError()
+  End Sub
+
+
   'Sub Session_Start(ByVal sender As Object, ByVal e As EventArgs)
 
   'End Sub
