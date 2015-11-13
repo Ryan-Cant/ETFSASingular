@@ -198,6 +198,7 @@
     <Compile Include="Controllers\InvestorDetailsController.vb" />
     <Compile Include="Controllers\SecurityController.vb" />
     <Compile Include="CSIdentity.vb" />
+    <Compile Include="ExceptionFilter.vb" />
     <Compile Include="Global.asax.vb">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>

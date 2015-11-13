@@ -14,7 +14,7 @@ Public Class WebApiApplication
     AreaRegistration.RegisterAllAreas()
 
     WebApiConfig.Register(GlobalConfiguration.Configuration)
-    FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters)
+    FilterConfig.RegisterGlobalFilters(GlobalConfiguration.Configuration.Filters) 'GlobalFilters.Filters
     RouteConfig.RegisterRoutes(RouteTable.Routes)
     BundleConfig.RegisterBundles(BundleTable.Bundles)
 
@@ -24,10 +24,9 @@ Public Class WebApiApplication
 
   End Sub
 
-  Sub Application_Error(ByVal sender As Object, ByVal e As EventArgs)
-    Singular.Web.WebError.HandleApplicationError()
-  End Sub
-
+  'Sub Application_Error(ByVal sender As Object, ByVal e As EventArgs)
+  '  Singular.Web.WebError.HandleApplicationError()
+  'End Sub
 
   'Sub Session_Start(ByVal sender As Object, ByVal e As EventArgs)
 

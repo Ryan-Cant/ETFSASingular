@@ -5,8 +5,8 @@ Imports Newtonsoft.Json.Linq
 Public Class InvestorDetailsController
     Inherits ApiController
 
-
-  <AuthorisationFilter>
+  ' GET api/investordetails
+  '<AuthorisationFilter>
   Public Function GetInvestor(ByVal guidString As String) As Api.Models.Investor
 
     Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
@@ -19,9 +19,9 @@ Public Class InvestorDetailsController
     'Dim ExpireDate As JToken = root("ExpiryDate")
     'Dim User As JToken = root("ExpiryDate")
 
-    If guidString = "" Then
-      Throw New Exception("No investor exists for guid: '" & guidString & "'")
-    End If
+    'If guidString = "" Then
+    '  Throw New Exception("No investor exists for guid: '" & guidString & "'")
+    'End If
 
     Dim guid As Guid = guid.Parse(guidString)
     Dim InvestorList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList(guid)
@@ -49,7 +49,7 @@ Public Class InvestorDetailsController
   End Function
 
   ' POST api/investordetails
-  <AuthorisationFilter>
+  '<AuthorisationFilter>
   Public Function PostInvestor(<FromBody()> ByVal InvestorModel As Api.Models.Investor) As APIResponse
 
     Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
@@ -89,7 +89,7 @@ Public Class InvestorDetailsController
   End Function
 
   ' PUT api/investordetails/5
-  <AuthorisationFilter>
+  '<AuthorisationFilter>
   Public Function PutInvestor(ByVal guidString As String, <FromBody()> ByVal InvestorModel As Api.Models.Investor) As APIResponse
 
     Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
@@ -167,7 +167,7 @@ Public Class InvestorDetailsController
   End Function
 
   ' DELETE api/investordetails/5
-  <AuthorisationFilter>
+  '<AuthorisationFilter>
   Public Sub DeleteInvestor(ByVal guidString As String)
 
     Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
