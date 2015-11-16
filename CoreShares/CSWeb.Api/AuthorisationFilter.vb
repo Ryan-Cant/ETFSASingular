@@ -23,8 +23,8 @@ Public MustInherit Class ApiAuthFilter
       Dim AuthHeader = actionContext.Request.Headers.GetValues("Token")
 
       If AuthHeader Is Nothing Then
-        actionContext.Response.StatusCode = Net.HttpStatusCode.Unauthorized
-
+        'actionContext.Response.StatusCode = Net.HttpStatusCode.Unauthorized
+        HttpContext.Current.Response.StatusCode = Net.HttpStatusCode.Unauthorized
       Else
 
         Dim Param = AuthHeader(0)
@@ -38,14 +38,16 @@ Public MustInherit Class ApiAuthFilter
           End If
 
           If Roles <> "" AndAlso Not SUser.IsInRole(Roles) Then
-            actionContext.Response.StatusCode = Net.HttpStatusCode.Unauthorized
+            'actionContext.Response.StatusCode = Net.HttpStatusCode.Unauthorized
+            HttpContext.Current.Response.StatusCode = Net.HttpStatusCode.Unauthorized
           Else
             HttpContext.Current.User = SUser
             System.Threading.Thread.CurrentPrincipal = SUser
           End If
 
         Else
-          actionContext.Response.StatusCode = Net.HttpStatusCode.Unauthorized
+          'actionContext.Response.StatusCode = Net.HttpStatusCode.Unauthorized
+          HttpContext.Current.Response.StatusCode = Net.HttpStatusCode.Unauthorized
         End If
 
       End If
