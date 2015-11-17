@@ -6,5 +6,6 @@ Public Class FilterConfig
     'filters.Add(New HandleErrorAttribute())
     filters.Add(New AuthorisationFilter())
     filters.Add(New ExceptionFilter())
+    filters.Add(New ActionFilter())
   End Sub
 End Class
