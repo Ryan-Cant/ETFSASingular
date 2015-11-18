@@ -73,6 +73,7 @@
     <Compile Include="Base\Investor.vb" />
     <Compile Include="Base\Registration.vb" />
     <Compile Include="Helpers.vb" />
+    <Compile Include="Library\APIModelBase.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>

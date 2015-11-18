@@ -1,7 +1,16 @@
 ﻿Imports System.Web.Script.Serialization
 Imports System.IO
+Imports Newtonsoft.Json
 
 Public Class Helpers
+
+  Public Shared Function SerializeJSON(Of T)(Obj As T) As String
+
+    Return JsonConvert.SerializeObject(Obj, Formatting.Indented,
+    New JsonSerializerSettings With {.ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore})
+
+  End Function
+
 
   Public Shared Function Serialize(Obj As Object) As String
 

@@ -48,7 +48,7 @@ Public Class SecurityController
     Dim Reg As New CSLib.Security.Registration()
 
     With Reg
-      .Guid = RegisterModel.GUID
+      .Guid = RegisterModel.Guid
       .FirstName = RegisterModel.FirstName
       .Surname = RegisterModel.Surname
       .EmailAddress = RegisterModel.EmailAddress

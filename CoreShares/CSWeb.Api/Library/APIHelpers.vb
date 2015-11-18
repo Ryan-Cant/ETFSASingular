@@ -12,19 +12,42 @@
 
   End Sub
 
-  'Public Shared Sub BuildModelList(ByRef 
+  Public Shared Sub BuildObjectFromModel(ByRef BusinessObject As Singular.ISingularBusinessBase, ByVal Model As Api.Models.APIModelBase)
+
+    'BusinessObject.Guid = Model.GUID
+
+    For Each ObjectProperty As System.Reflection.PropertyInfo In BusinessObject.GetType().GetProperties()
+
+      Dim ModelProperty As System.Reflection.PropertyInfo = Model.GetType().GetProperty(ObjectProperty.Name)
+
+      If ModelProperty IsNot Nothing Then
+        ObjectProperty.SetValue(BusinessObject, ModelProperty.GetValue(Model))
+      End If
+
+    Next
+
+  End Sub
+
+
+  Public Shared Sub BuildModelFromObject(ByRef Model As Api.Models.APIModelBase, ByVal BusinessObject As Singular.ISingularBusinessBase)
+
+    'Model.GUID = BusinessObject.Guid
+
+    For Each ModelProperty As System.Reflection.PropertyInfo In Model.GetType().GetProperties()
+
+      Dim ObjectProperty As System.Reflection.PropertyInfo = BusinessObject.GetType().GetProperty(ModelProperty.Name)
+
+      If ObjectProperty IsNot Nothing Then
+        ModelProperty.SetValue(Model, ObjectProperty.GetValue(BusinessObject))
+      End If
+
+    Next
+
+  End Sub
 
   Private Shared Function GetRuleCategoryFromRuleName(RuleName As String) As String
 
-    'Dim Parts = RuleName.Split("/")
-    'If Parts.Length >= 2 Then
-    '  Return String.Concat(Parts(Parts.Length - 2), "/", Parts(Parts.Length - 1))
-    'Else
-
-    'End If
-    'Dim ret2 = RuleName.Substring(RuleName.IndexOf("-") + 1, -RuleName.IndexOf("-") + RuleName.LastIndexOf("/") - 1)
     Return RuleName.Substring(RuleName.LastIndexOf(".") + 1)
-    'Return ret2.Replace("/", "").ToLower()
 
   End Function
 

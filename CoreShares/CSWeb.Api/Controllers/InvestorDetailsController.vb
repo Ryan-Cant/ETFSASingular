@@ -1,6 +1,5 @@
 ﻿Imports System.Net
 Imports System.Web.Http
-Imports Newtonsoft.Json.Linq
 
 Public Class InvestorDetailsController
     Inherits ApiController
@@ -16,35 +15,27 @@ Public Class InvestorDetailsController
       Dim guid As Guid = guid.Parse(guidString)
       Dim InvestorList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList(guid)
       Dim Investor As CSLib.Investors.Investor
+      Dim InvestorModel As New Models.Investor
 
       Investor = InvestorList(0)
 
-      Dim Inv As New Models.Investor With {.GUID = Investor.Guid,
-                                    .FirstName = Investor.FirstName,
-                                    .SecondName = Investor.SecondName,
-                                    .Surname = Investor.Surname,
-                                    .IDNo = Investor.IDNo,
-                                    .EmailAddress = Investor.EmailAddress,
-                                    .CellNo = Investor.CellNo,
-                                    .BirthDate = Investor.BirthDate,
-                                    .InvestorTypeID = Investor.InvestorTypeID
-                                   }
+      APIHelpers.BuildModelFromObject(InvestorModel, Investor)
 
-      Return Inv
+      Return InvestorModel
     Catch ArgNullEx As ArgumentNullException
       If guidString = "" Then
-        Throw New HttpException(400, "Error getting investor: guidString argument cannot be empty")
+        Throw New HttpException(400, "guidString argument cannot be empty.")
       Else
         Throw ArgNullEx
       End If
     Catch ArgOOREx As ArgumentOutOfRangeException
-      Throw New HttpException(400, "No investor exists for guid: '" & guidString & "'")
+      Throw New HttpException(410, "No investor exists for GUID " & guidString & ".")
     Catch FormatEx As System.FormatException
       Throw Singular.Debug.GetBaseException(FormatEx)
     Catch DataPortalEx As Csla.DataPortalException
       Dim InnerEx = DataPortalEx.InnerException
       If InnerEx.InnerException IsNot Nothing AndAlso InnerEx.InnerException.GetType() = GetType(System.Data.SqlClient.SqlException) Then
-        Throw New HttpException(500, "A database error occured.") 'ErrorID: " & Singular.Web.WebError.LogError(InnerEx.InnerException, "GET " & HttpContext.Current.Request.Url.ToString))
+        Throw New HttpException(500, "A database error occured.")
       Else
         Throw DataPortalEx
       End If
@@ -64,29 +55,21 @@ Public Class InvestorDetailsController
 
       Dim InvestorList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList()
 
-      Dim InvList As New List(Of Models.Investor)
-      Dim Inv As Models.Investor = Nothing
+      Dim InvestorModelList As New List(Of Models.Investor)
+      Dim InvestorModel As New Models.Investor
 
       For Each Investor As CSLib.Investors.Investor In InvestorList
-        Inv = New Models.Investor With {.GUID = Investor.Guid,
-                                      .FirstName = Investor.FirstName,
-                                      .SecondName = Investor.SecondName,
-                                      .Surname = Investor.Surname,
-                                      .IDNo = Investor.IDNo,
-                                      .EmailAddress = Investor.EmailAddress,
-                                      .CellNo = Investor.CellNo,
-                                      .BirthDate = Investor.BirthDate,
-                                      .InvestorTypeID = Investor.InvestorTypeID
-                                     }
 
-        InvList.Add(Inv)
+        APIHelpers.BuildModelFromObject(InvestorModel, Investor)
+        InvestorModelList.Add(InvestorModel)
+
       Next
 
-      Return InvList
+      Return InvestorModelList
     Catch DataPortalEx As Csla.DataPortalException
       Dim InnerEx = DataPortalEx.InnerException
       If InnerEx.InnerException IsNot Nothing AndAlso InnerEx.InnerException.GetType() = GetType(System.Data.SqlClient.SqlException) Then
-        Throw New HttpException(500, "Error getting investor list: a database error occured. ErrorID: " & Singular.Web.WebError.LogError(InnerEx.InnerException, "GET " & HttpContext.Current.Request.Url.ToString))
+        Throw New HttpException(500, "A database error occured.") '& Singular.Web.WebError.LogError(InnerEx.InnerException, "GET " & HttpContext.Current.Request.Url.ToString))
       Else
         Throw DataPortalEx
       End If
@@ -105,30 +88,20 @@ Public Class InvestorDetailsController
     APIHelpers.AddCustomResponseHeaders(HttpResponse)
     Try
 
-      Dim Inv As New CSLib.Investors.Investor
+      Dim Investor As New CSLib.Investors.Investor
 
-      With Inv
-        .Guid = InvestorModel.GUID
-        .FirstName = InvestorModel.FirstName
-        .SecondName = InvestorModel.SecondName
-        .Surname = InvestorModel.Surname
-        .IDNo = InvestorModel.IDNo
-        .EmailAddress = InvestorModel.EmailAddress
-        .CellNo = InvestorModel.CellNo
-        .BirthDate = InvestorModel.BirthDate
-        .InvestorTypeID = InvestorModel.InvestorTypeID
-      End With
+      APIHelpers.BuildObjectFromModel(Investor, InvestorModel)
 
       Dim Response As New APIResponse()
 
-      With Inv.TrySave(GetType(CSLib.Investors.InvestorList))
-        Response.GUID = Inv.Guid
-        Response.ObjectType = Inv.GetType.Name
+      With Investor.TrySave(GetType(CSLib.Investors.InvestorList))
+        Response.GUID = Investor.Guid
+        Response.ObjectType = Investor.GetType.Name
         Response.Success = .Success
         If Not .Success Then
 
           Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
-          APIHelpers.BuildErrorLists(ApiErrorList, Inv)
+          APIHelpers.BuildErrorLists(ApiErrorList, Investor)
 
           Response.APIValidationMessageList = ApiErrorList
         End If
@@ -139,7 +112,7 @@ Public Class InvestorDetailsController
     Catch DataPortalEx As Csla.DataPortalException
       Dim InnerEx = DataPortalEx.InnerException
       If InnerEx.InnerException IsNot Nothing AndAlso InnerEx.InnerException.GetType() = GetType(System.Data.SqlClient.SqlException) Then
-        Throw New HttpException(500, "Error updating investor: a database error occured.")
+        Throw New HttpException(500, "A database error occured.")
       Else
         Throw DataPortalEx
       End If
@@ -164,17 +137,7 @@ Public Class InvestorDetailsController
 
       Investor = InvestorList(0)
 
-      With Investor
-        '.Guid = InvestorModel.GUID
-        .FirstName = InvestorModel.FirstName
-        .SecondName = InvestorModel.SecondName
-        .Surname = InvestorModel.Surname
-        .IDNo = InvestorModel.IDNo
-        .EmailAddress = InvestorModel.EmailAddress
-        .CellNo = InvestorModel.CellNo
-        .BirthDate = InvestorModel.BirthDate
-        .InvestorTypeID = InvestorModel.InvestorTypeID
-      End With
+      APIHelpers.BuildObjectFromModel(Investor, InvestorModel)
 
       Dim Response As New APIResponse()
 
@@ -200,18 +163,18 @@ Public Class InvestorDetailsController
 
     Catch ArgNullEx As ArgumentNullException
       If guidString = "" Then
-        Throw New HttpException(400, "Error updating investor: guidString argument cannot be empty")
+        Throw New HttpException(400, "guidString argument cannot be empty.")
       Else
         Throw ArgNullEx
       End If
     Catch ArgumentOutOfRangeEx As ArgumentOutOfRangeException
-      Throw New HttpException(400, "Error updating investor: no investor exists for guid: '" & guidString & "'")
+      Throw New HttpException(410, "No investor exists for GUID " & guidString & ".")
     Catch FormatEx As System.FormatException
       Throw Singular.Debug.GetBaseException(FormatEx)
     Catch DataPortalEx As Csla.DataPortalException
       Dim InnerEx = DataPortalEx.InnerException
       If InnerEx.InnerException IsNot Nothing AndAlso InnerEx.InnerException.GetType() = GetType(System.Data.SqlClient.SqlException) Then
-        Throw New HttpException(500, "Error updating investor: a database error occured. ErrorID: " & Singular.Web.WebError.LogError(InnerEx.InnerException, "PUT " & HttpContext.Current.Request.Url.ToString))
+        Throw New HttpException(500, "A database error occured.")
       Else
         Throw DataPortalEx
       End If
@@ -238,12 +201,12 @@ Public Class InvestorDetailsController
 
       With Investor.CanDelete()
         If .CanDeleteResult <> Singular.CanDeleteArgs.CanDeleteResultType.CanDelete Then
-          Throw New HttpException(400, "Error deleting investor. " & .CanDeleteResult.ToString & ": " & .Detail)
+          Throw New HttpException(400, "Cannot delete investor: " & .CanDeleteResult.ToString & ": " & .Detail & ".")
         Else
           InvestorList.Remove(Investor)
           With InvestorList.TrySave()
             If Not .Success Then
-              Throw New HttpException(400, "Error deleting investor: " & .Error.ToString)
+              Throw New HttpException(400, "Cannot delete investor: " & .Error.ToString & ".")
             End If
           End With
         End If
@@ -251,18 +214,18 @@ Public Class InvestorDetailsController
 
     Catch ArgNullEx As ArgumentNullException
       If guidString = "" Then
-        Throw New HttpException(400, "Error deleting investor: guidString argument cannot be empty")
+        Throw New HttpException(400, "guidString argument cannot be empty.")
       Else
         Throw ArgNullEx
       End If
     Catch ArgumentOutOfRangeEx As ArgumentOutOfRangeException
-      Throw New HttpException(400, "Error deleting investor: no investor exists for guid: '" & guidString & "'")
+      Throw New HttpException(410, "No investor exists for GUID " & guidString & ".")
     Catch FormatEx As System.FormatException
       Throw Singular.Debug.GetBaseException(FormatEx)
     Catch DataPortalEx As Csla.DataPortalException
       Dim InnerEx = DataPortalEx.InnerException
       If InnerEx.InnerException IsNot Nothing AndAlso InnerEx.InnerException.GetType() = GetType(System.Data.SqlClient.SqlException) Then
-        Throw New HttpException(500, "Error deleting investor: a database error occured.")
+        Throw New HttpException(500, "A database error occured.")
       Else
         Throw DataPortalEx
       End If
