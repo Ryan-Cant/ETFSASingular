@@ -6,12 +6,12 @@ Public Class ActionFilter
   Public Overrides Sub OnActionExecuting(actionContext As Controllers.HttpActionContext)
     MyBase.OnActionExecuting(actionContext)
 
-    'LogEvent(actionContext.ActionDescriptor.ToString)
+    LogEvent(actionContext.Request.RequestUri.ToString, actionContext.Request.Method.ToString, actionContext.ActionDescriptor.ActionName)
 
   End Sub
 
 
-  Public Shared Sub LogEvent(RequestUrl As String) 'As Integer
+  Public Shared Sub LogEvent(RequestUrl As String, Method As String, OtherData As String) 'As Integer
 
     ' ToDo: Finish this Sub
 
@@ -20,9 +20,11 @@ Public Class ActionFilter
       UserID = Singular.Security.CurrentIdentity.UserID
     End If
 
-    Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsWebError]")
+    Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsAPIEvent]")
     cProc.Parameters.AddWithValue("@UserID", UserID)
     cProc.Parameters.AddWithValue("@RequestUrl", RequestUrl)
+    cProc.Parameters.AddWithValue("@Method", Method)
+    cProc.Parameters.AddWithValue("@OtherData", OtherData)
     'cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
     cProc = cProc.Execute()
 

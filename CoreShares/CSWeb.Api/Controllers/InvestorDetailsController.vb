@@ -9,8 +9,8 @@ Public Class InvestorDetailsController
   Public Function GetInvestor(ByVal guidString As String) As Api.Models.Investor
 
     Try
-      Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
-      APIHelpers.AddCustomResponseHeaders(HttpResponse)
+      'Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
+      'APIHelpers.AddCustomResponseHeaders(HttpResponse)
 
       Dim guid As Guid = guid.Parse(guidString)
       Dim InvestorList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList(guid)
@@ -50,8 +50,8 @@ Public Class InvestorDetailsController
   Public Function GetInvestorList() As List(Of Models.Investor)
 
     Try
-      Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
-      APIHelpers.AddCustomResponseHeaders(HttpResponse)
+      'Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
+      'APIHelpers.AddCustomResponseHeaders(HttpResponse)
 
       Dim InvestorList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList()
 
@@ -84,8 +84,8 @@ Public Class InvestorDetailsController
   '<AuthorisationFilter>
   Public Function PostInvestor(<FromBody()> ByVal InvestorModel As Api.Models.Investor) As APIResponse
 
-    Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
-    APIHelpers.AddCustomResponseHeaders(HttpResponse)
+    'Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
+    'APIHelpers.AddCustomResponseHeaders(HttpResponse)
     Try
 
       Dim Investor As New CSLib.Investors.Investor
@@ -126,8 +126,8 @@ Public Class InvestorDetailsController
   '<AuthorisationFilter>
   Public Function PutInvestor(ByVal guidString As String, <FromBody()> ByVal InvestorModel As Api.Models.Investor) As APIResponse
 
-    Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
-    APIHelpers.AddCustomResponseHeaders(HttpResponse)
+    'Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
+    'APIHelpers.AddCustomResponseHeaders(HttpResponse)
 
     Try
 
@@ -190,8 +190,8 @@ Public Class InvestorDetailsController
   '<AuthorisationFilter>
   Public Sub DeleteInvestor(ByVal guidString As String)
 
-    Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
-    APIHelpers.AddCustomResponseHeaders(HttpResponse)
+    'Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
+    'APIHelpers.AddCustomResponseHeaders(HttpResponse)
 
     Try
 

@@ -5,7 +5,7 @@ Public Class ExceptionFilter
   Inherits Filters.ExceptionFilterAttribute
 
   Public Overrides Sub OnException(actionExecutedContext As Filters.HttpActionExecutedContext)
-    'MyBase.OnException(actionExecutedContext)
+    MyBase.OnException(actionExecutedContext)
 
     If Not Singular.Debug.InDebugMode Then
 

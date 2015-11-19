@@ -18,11 +18,14 @@
 
     For Each ObjectProperty As System.Reflection.PropertyInfo In BusinessObject.GetType().GetProperties()
 
-      Dim ModelProperty As System.Reflection.PropertyInfo = Model.GetType().GetProperty(ObjectProperty.Name)
+      If Not ObjectProperty.PropertyType = GetType(Guid) OrElse BusinessObject.IsNew Then
+        Dim ModelProperty As System.Reflection.PropertyInfo = Model.GetType().GetProperty(ObjectProperty.Name)
 
-      If ModelProperty IsNot Nothing Then
-        ObjectProperty.SetValue(BusinessObject, ModelProperty.GetValue(Model))
+        If ModelProperty IsNot Nothing Then
+          ObjectProperty.SetValue(BusinessObject, ModelProperty.GetValue(Model))
+        End If
       End If
+
 
     Next
 
@@ -51,11 +54,11 @@
 
   End Function
 
-  Public Shared Sub AddCustomResponseHeaders(ByRef Response As System.Web.HttpResponse)
+  'Public Shared Sub AddCustomResponseHeaders(ByRef Response As System.Web.HttpResponse)
 
-    Response.AddHeader("Access-Control-Allow-Origin", "*")
-    Response.AddHeader("Access-Control-Allow-Methods", "POST, GET, OPTIONS")
+  '  Response.AddHeader("Access-Control-Allow-Origin", "*")
+  '  Response.AddHeader("Access-Control-Allow-Methods", "POST, GET, OPTIONS")
 
-  End Sub
+  'End Sub
 
 End Class
