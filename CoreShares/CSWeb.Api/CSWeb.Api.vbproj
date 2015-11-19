@@ -206,6 +206,7 @@
     <Compile Include="Library\APIValidationMessage.vb" />
     <Compile Include="Library\APIResponse.vb" />
     <Compile Include="Library\APIHelpers.vb" />
+    <Compile Include="Library\APIControllerBase.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>

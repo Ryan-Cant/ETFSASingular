@@ -4,8 +4,7 @@ Imports System.Web.Http
 Public Class InvestorDetailsController
     Inherits ApiController
 
-  ' GET api/investordetails
-  '<AuthorisationFilter>
+  ' GET api/
   Public Function GetInvestor(ByVal guidString As String) As Api.Models.Investor
 
     Try
@@ -46,7 +45,6 @@ Public Class InvestorDetailsController
 
   End Function
   ' GET api/investordetails
-  '<AuthorisationFilter>
   Public Function GetInvestorList() As List(Of Models.Investor)
 
     Try
@@ -81,7 +79,6 @@ Public Class InvestorDetailsController
   End Function
 
   ' POST api/investordetails
-  '<AuthorisationFilter>
   Public Function PostInvestor(<FromBody()> ByVal InvestorModel As Api.Models.Investor) As APIResponse
 
     'Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
@@ -123,7 +120,6 @@ Public Class InvestorDetailsController
   End Function
 
   ' PUT api/investordetails/5
-  '<AuthorisationFilter>
   Public Function PutInvestor(ByVal guidString As String, <FromBody()> ByVal InvestorModel As Api.Models.Investor) As APIResponse
 
     'Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
@@ -187,7 +183,6 @@ Public Class InvestorDetailsController
   End Function
 
   ' DELETE api/investordetails/5
-  '<AuthorisationFilter>
   Public Sub DeleteInvestor(ByVal guidString As String)
 
     'Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
