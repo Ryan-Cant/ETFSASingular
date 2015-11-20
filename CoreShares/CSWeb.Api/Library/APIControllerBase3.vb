@@ -1,7 +1,7 @@
 ﻿Imports System.Net
 Imports System.Web.Http
 
-Public MustInherit Class APIControllerBase2(Of O As {New, Singular.SingularBusinessBase(Of O)}, L As Singular.SingularBusinessListBase(Of L, O), M As {New, Api.Models.APIModelBase})
+Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusinessBase(Of O)}, L As Singular.SingularBusinessListBase(Of L, O), M As {New, Api.Models.APIModelBase})
   Inherits ApiController
 
   Protected Friend Overridable Property Name As String = GetType(O).Name
