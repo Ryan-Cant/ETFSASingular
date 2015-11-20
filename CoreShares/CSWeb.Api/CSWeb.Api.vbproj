@@ -196,6 +196,7 @@
     <Compile Include="Areas\HelpPage\SampleGeneration\TextSample.vb" />
     <Compile Include="Areas\HelpPage\XmlDocumentationProvider.vb" />
     <Compile Include="AuthorisationFilter.vb" />
+    <Compile Include="Controllers\InvestorController.vb" />
     <Compile Include="Controllers\InvestorDetailsController.vb" />
     <Compile Include="Controllers\SecurityController.vb" />
     <Compile Include="CSIdentity.vb" />
@@ -203,10 +204,10 @@
     <Compile Include="Global.asax.vb">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Library\APIControllerBase3.vb" />
     <Compile Include="Library\APIValidationMessage.vb" />
     <Compile Include="Library\APIResponse.vb" />
     <Compile Include="Library\APIHelpers.vb" />
-    <Compile Include="Library\APIControllerBase.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>
