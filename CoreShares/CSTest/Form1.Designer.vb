@@ -1,0 +1,565 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+Partial Class Form1
+    Inherits System.Windows.Forms.Form
+
+    'Form overrides dispose to clean up the component list.
+    <System.Diagnostics.DebuggerNonUserCode()> _
+    Protected Overrides Sub Dispose(ByVal disposing As Boolean)
+        Try
+            If disposing AndAlso components IsNot Nothing Then
+                components.Dispose()
+            End If
+        Finally
+            MyBase.Dispose(disposing)
+        End Try
+    End Sub
+
+    'Required by the Windows Form Designer
+    Private components As System.ComponentModel.IContainer
+
+    'NOTE: The following procedure is required by the Windows Form Designer
+    'It can be modified using the Windows Form Designer.  
+    'Do not modify it using the code editor.
+    <System.Diagnostics.DebuggerStepThrough()> _
+    Private Sub InitializeComponent()
+    Me.Button1 = New System.Windows.Forms.Button()
+    Me.TextBox1 = New System.Windows.Forms.TextBox()
+    Me.TextBox2 = New System.Windows.Forms.TextBox()
+    Me.tbEmail = New System.Windows.Forms.TextBox()
+    Me.Label1 = New System.Windows.Forms.Label()
+    Me.Label2 = New System.Windows.Forms.Label()
+    Me.Label3 = New System.Windows.Forms.Label()
+    Me.Button2 = New System.Windows.Forms.Button()
+    Me.Label4 = New System.Windows.Forms.Label()
+    Me.TextBox4 = New System.Windows.Forms.TextBox()
+    Me.Label6 = New System.Windows.Forms.Label()
+    Me.tbCellNo = New System.Windows.Forms.TextBox()
+    Me.Label7 = New System.Windows.Forms.Label()
+    Me.tbSurname = New System.Windows.Forms.TextBox()
+    Me.Label8 = New System.Windows.Forms.Label()
+    Me.tbFirstname = New System.Windows.Forms.TextBox()
+    Me.btThrowException = New System.Windows.Forms.Button()
+    Me.TabControl1 = New System.Windows.Forms.TabControl()
+    Me.TabPage1 = New System.Windows.Forms.TabPage()
+    Me.TabPage2 = New System.Windows.Forms.TabPage()
+    Me.btUpdateInvestor = New System.Windows.Forms.Button()
+    Me.btDeleteInvestor = New System.Windows.Forms.Button()
+    Me.btGetInvestor = New System.Windows.Forms.Button()
+    Me.Label5 = New System.Windows.Forms.Label()
+    Me.TextBox5 = New System.Windows.Forms.TextBox()
+    Me.Label18 = New System.Windows.Forms.Label()
+    Me.Label16 = New System.Windows.Forms.Label()
+    Me.tbInvestorEmail = New System.Windows.Forms.TextBox()
+    Me.Label17 = New System.Windows.Forms.Label()
+    Me.tbInvestorCellNo = New System.Windows.Forms.TextBox()
+    Me.tbBirthDate = New System.Windows.Forms.TextBox()
+    Me.Label15 = New System.Windows.Forms.Label()
+    Me.tbInvestorUserID = New System.Windows.Forms.TextBox()
+    Me.Label14 = New System.Windows.Forms.Label()
+    Me.tbInvestorTypeID = New System.Windows.Forms.TextBox()
+    Me.Label13 = New System.Windows.Forms.Label()
+    Me.tbInvestorSecondName = New System.Windows.Forms.TextBox()
+    Me.Label9 = New System.Windows.Forms.Label()
+    Me.tbInvestorFirstname = New System.Windows.Forms.TextBox()
+    Me.Label10 = New System.Windows.Forms.Label()
+    Me.tbInvestorIDNo = New System.Windows.Forms.TextBox()
+    Me.Label11 = New System.Windows.Forms.Label()
+    Me.Label12 = New System.Windows.Forms.Label()
+    Me.tbInvestorSurname = New System.Windows.Forms.TextBox()
+    Me.btAddInvestor = New System.Windows.Forms.Button()
+    Me.btGetInvestorList = New System.Windows.Forms.Button()
+    Me.TabControl1.SuspendLayout()
+    Me.TabPage1.SuspendLayout()
+    Me.TabPage2.SuspendLayout()
+    Me.SuspendLayout()
+    '
+    'Button1
+    '
+    Me.Button1.Location = New System.Drawing.Point(213, 71)
+    Me.Button1.Name = "Button1"
+    Me.Button1.Size = New System.Drawing.Size(75, 23)
+    Me.Button1.TabIndex = 3
+    Me.Button1.Text = "Login"
+    Me.Button1.UseVisualStyleBackColor = True
+    '
+    'TextBox1
+    '
+    Me.TextBox1.Location = New System.Drawing.Point(57, 28)
+    Me.TextBox1.Name = "TextBox1"
+    Me.TextBox1.Size = New System.Drawing.Size(100, 20)
+    Me.TextBox1.TabIndex = 1
+    '
+    'TextBox2
+    '
+    Me.TextBox2.Location = New System.Drawing.Point(57, 71)
+    Me.TextBox2.Name = "TextBox2"
+    Me.TextBox2.PasswordChar = Global.Microsoft.VisualBasic.ChrW(42)
+    Me.TextBox2.Size = New System.Drawing.Size(100, 20)
+    Me.TextBox2.TabIndex = 2
+    '
+    'tbEmail
+    '
+    Me.tbEmail.Location = New System.Drawing.Point(57, 294)
+    Me.tbEmail.Name = "tbEmail"
+    Me.tbEmail.Size = New System.Drawing.Size(112, 20)
+    Me.tbEmail.TabIndex = 7
+    '
+    'Label1
+    '
+    Me.Label1.AutoSize = True
+    Me.Label1.Location = New System.Drawing.Point(54, 278)
+    Me.Label1.Name = "Label1"
+    Me.Label1.Size = New System.Drawing.Size(32, 13)
+    Me.Label1.TabIndex = 4
+    Me.Label1.Text = "Email"
+    '
+    'Label2
+    '
+    Me.Label2.AutoSize = True
+    Me.Label2.Location = New System.Drawing.Point(54, 12)
+    Me.Label2.Name = "Label2"
+    Me.Label2.Size = New System.Drawing.Size(57, 13)
+    Me.Label2.TabIndex = 5
+    Me.Label2.Text = "UserName"
+    '
+    'Label3
+    '
+    Me.Label3.AutoSize = True
+    Me.Label3.Location = New System.Drawing.Point(54, 55)
+    Me.Label3.Name = "Label3"
+    Me.Label3.Size = New System.Drawing.Size(53, 13)
+    Me.Label3.TabIndex = 6
+    Me.Label3.Text = "Password"
+    '
+    'Button2
+    '
+    Me.Button2.Location = New System.Drawing.Point(213, 291)
+    Me.Button2.Name = "Button2"
+    Me.Button2.Size = New System.Drawing.Size(75, 23)
+    Me.Button2.TabIndex = 9
+    Me.Button2.Text = "Register"
+    Me.Button2.UseVisualStyleBackColor = True
+    '
+    'Label4
+    '
+    Me.Label4.AutoSize = True
+    Me.Label4.Location = New System.Drawing.Point(19, 368)
+    Me.Label4.Name = "Label4"
+    Me.Label4.Size = New System.Drawing.Size(38, 13)
+    Me.Label4.TabIndex = 9
+    Me.Label4.Text = "Token"
+    '
+    'TextBox4
+    '
+    Me.TextBox4.Location = New System.Drawing.Point(22, 384)
+    Me.TextBox4.Name = "TextBox4"
+    Me.TextBox4.Size = New System.Drawing.Size(414, 20)
+    Me.TextBox4.TabIndex = 11
+    '
+    'Label6
+    '
+    Me.Label6.AutoSize = True
+    Me.Label6.Location = New System.Drawing.Point(54, 239)
+    Me.Label6.Name = "Label6"
+    Me.Label6.Size = New System.Drawing.Size(94, 13)
+    Me.Label6.TabIndex = 14
+    Me.Label6.Text = "Cellphone Number"
+    '
+    'tbCellNo
+    '
+    Me.tbCellNo.Location = New System.Drawing.Point(57, 255)
+    Me.tbCellNo.Name = "tbCellNo"
+    Me.tbCellNo.Size = New System.Drawing.Size(112, 20)
+    Me.tbCellNo.TabIndex = 6
+    '
+    'Label7
+    '
+    Me.Label7.AutoSize = True
+    Me.Label7.Location = New System.Drawing.Point(54, 200)
+    Me.Label7.Name = "Label7"
+    Me.Label7.Size = New System.Drawing.Size(49, 13)
+    Me.Label7.TabIndex = 16
+    Me.Label7.Text = "Surname"
+    '
+    'tbSurname
+    '
+    Me.tbSurname.Location = New System.Drawing.Point(57, 216)
+    Me.tbSurname.Name = "tbSurname"
+    Me.tbSurname.Size = New System.Drawing.Size(112, 20)
+    Me.tbSurname.TabIndex = 5
+    '
+    'Label8
+    '
+    Me.Label8.AutoSize = True
+    Me.Label8.Location = New System.Drawing.Point(54, 161)
+    Me.Label8.Name = "Label8"
+    Me.Label8.Size = New System.Drawing.Size(52, 13)
+    Me.Label8.TabIndex = 18
+    Me.Label8.Text = "Firstname"
+    '
+    'tbFirstname
+    '
+    Me.tbFirstname.Location = New System.Drawing.Point(57, 177)
+    Me.tbFirstname.Name = "tbFirstname"
+    Me.tbFirstname.Size = New System.Drawing.Size(112, 20)
+    Me.tbFirstname.TabIndex = 4
+    '
+    'btThrowException
+    '
+    Me.btThrowException.Location = New System.Drawing.Point(317, 292)
+    Me.btThrowException.Name = "btThrowException"
+    Me.btThrowException.Size = New System.Drawing.Size(98, 23)
+    Me.btThrowException.TabIndex = 19
+    Me.btThrowException.Text = "Throw Exception"
+    Me.btThrowException.UseVisualStyleBackColor = True
+    '
+    'TabControl1
+    '
+    Me.TabControl1.Controls.Add(Me.TabPage1)
+    Me.TabControl1.Controls.Add(Me.TabPage2)
+    Me.TabControl1.Location = New System.Drawing.Point(1, 2)
+    Me.TabControl1.Name = "TabControl1"
+    Me.TabControl1.SelectedIndex = 0
+    Me.TabControl1.Size = New System.Drawing.Size(631, 522)
+    Me.TabControl1.TabIndex = 20
+    '
+    'TabPage1
+    '
+    Me.TabPage1.Controls.Add(Me.tbSurname)
+    Me.TabPage1.Controls.Add(Me.btThrowException)
+    Me.TabPage1.Controls.Add(Me.Button1)
+    Me.TabPage1.Controls.Add(Me.Label8)
+    Me.TabPage1.Controls.Add(Me.TextBox1)
+    Me.TabPage1.Controls.Add(Me.tbFirstname)
+    Me.TabPage1.Controls.Add(Me.TextBox2)
+    Me.TabPage1.Controls.Add(Me.Label7)
+    Me.TabPage1.Controls.Add(Me.tbEmail)
+    Me.TabPage1.Controls.Add(Me.Label1)
+    Me.TabPage1.Controls.Add(Me.Label6)
+    Me.TabPage1.Controls.Add(Me.Label2)
+    Me.TabPage1.Controls.Add(Me.tbCellNo)
+    Me.TabPage1.Controls.Add(Me.Label3)
+    Me.TabPage1.Controls.Add(Me.Button2)
+    Me.TabPage1.Controls.Add(Me.TextBox4)
+    Me.TabPage1.Controls.Add(Me.Label4)
+    Me.TabPage1.Location = New System.Drawing.Point(4, 22)
+    Me.TabPage1.Name = "TabPage1"
+    Me.TabPage1.Padding = New System.Windows.Forms.Padding(3)
+    Me.TabPage1.Size = New System.Drawing.Size(623, 496)
+    Me.TabPage1.TabIndex = 0
+    Me.TabPage1.Text = "Security"
+    Me.TabPage1.UseVisualStyleBackColor = True
+    '
+    'TabPage2
+    '
+    Me.TabPage2.Controls.Add(Me.btGetInvestorList)
+    Me.TabPage2.Controls.Add(Me.btUpdateInvestor)
+    Me.TabPage2.Controls.Add(Me.btDeleteInvestor)
+    Me.TabPage2.Controls.Add(Me.btGetInvestor)
+    Me.TabPage2.Controls.Add(Me.Label5)
+    Me.TabPage2.Controls.Add(Me.TextBox5)
+    Me.TabPage2.Controls.Add(Me.Label18)
+    Me.TabPage2.Controls.Add(Me.Label16)
+    Me.TabPage2.Controls.Add(Me.tbInvestorEmail)
+    Me.TabPage2.Controls.Add(Me.Label17)
+    Me.TabPage2.Controls.Add(Me.tbInvestorCellNo)
+    Me.TabPage2.Controls.Add(Me.tbBirthDate)
+    Me.TabPage2.Controls.Add(Me.Label15)
+    Me.TabPage2.Controls.Add(Me.tbInvestorUserID)
+    Me.TabPage2.Controls.Add(Me.Label14)
+    Me.TabPage2.Controls.Add(Me.tbInvestorTypeID)
+    Me.TabPage2.Controls.Add(Me.Label13)
+    Me.TabPage2.Controls.Add(Me.tbInvestorSecondName)
+    Me.TabPage2.Controls.Add(Me.Label9)
+    Me.TabPage2.Controls.Add(Me.tbInvestorFirstname)
+    Me.TabPage2.Controls.Add(Me.Label10)
+    Me.TabPage2.Controls.Add(Me.tbInvestorIDNo)
+    Me.TabPage2.Controls.Add(Me.Label11)
+    Me.TabPage2.Controls.Add(Me.Label12)
+    Me.TabPage2.Controls.Add(Me.tbInvestorSurname)
+    Me.TabPage2.Controls.Add(Me.btAddInvestor)
+    Me.TabPage2.Location = New System.Drawing.Point(4, 22)
+    Me.TabPage2.Name = "TabPage2"
+    Me.TabPage2.Padding = New System.Windows.Forms.Padding(3)
+    Me.TabPage2.Size = New System.Drawing.Size(623, 496)
+    Me.TabPage2.TabIndex = 1
+    Me.TabPage2.Text = "Investors"
+    Me.TabPage2.UseVisualStyleBackColor = True
+    '
+    'btUpdateInvestor
+    '
+    Me.btUpdateInvestor.Location = New System.Drawing.Point(357, 443)
+    Me.btUpdateInvestor.Name = "btUpdateInvestor"
+    Me.btUpdateInvestor.Size = New System.Drawing.Size(95, 23)
+    Me.btUpdateInvestor.TabIndex = 44
+    Me.btUpdateInvestor.Text = "Update Investor"
+    Me.btUpdateInvestor.UseVisualStyleBackColor = True
+    '
+    'btDeleteInvestor
+    '
+    Me.btDeleteInvestor.Location = New System.Drawing.Point(486, 443)
+    Me.btDeleteInvestor.Name = "btDeleteInvestor"
+    Me.btDeleteInvestor.Size = New System.Drawing.Size(95, 23)
+    Me.btDeleteInvestor.TabIndex = 43
+    Me.btDeleteInvestor.Text = "Delete Investor"
+    Me.btDeleteInvestor.UseVisualStyleBackColor = True
+    '
+    'btGetInvestor
+    '
+    Me.btGetInvestor.Location = New System.Drawing.Point(228, 443)
+    Me.btGetInvestor.Name = "btGetInvestor"
+    Me.btGetInvestor.Size = New System.Drawing.Size(95, 23)
+    Me.btGetInvestor.TabIndex = 41
+    Me.btGetInvestor.Text = "GetInvestor"
+    Me.btGetInvestor.UseVisualStyleBackColor = True
+    '
+    'Label5
+    '
+    Me.Label5.AutoSize = True
+    Me.Label5.Location = New System.Drawing.Point(27, 427)
+    Me.Label5.Name = "Label5"
+    Me.Label5.Size = New System.Drawing.Size(18, 13)
+    Me.Label5.TabIndex = 40
+    Me.Label5.Text = "ID"
+    '
+    'TextBox5
+    '
+    Me.TextBox5.Location = New System.Drawing.Point(30, 443)
+    Me.TextBox5.Name = "TextBox5"
+    Me.TextBox5.Size = New System.Drawing.Size(112, 20)
+    Me.TextBox5.TabIndex = 42
+    '
+    'Label18
+    '
+    Me.Label18.AutoSize = True
+    Me.Label18.Location = New System.Drawing.Point(27, 191)
+    Me.Label18.Name = "Label18"
+    Me.Label18.Size = New System.Drawing.Size(32, 13)
+    Me.Label18.TabIndex = 39
+    Me.Label18.Text = "Email"
+    '
+    'Label16
+    '
+    Me.Label16.AutoSize = True
+    Me.Label16.Location = New System.Drawing.Point(27, 230)
+    Me.Label16.Name = "Label16"
+    Me.Label16.Size = New System.Drawing.Size(41, 13)
+    Me.Label16.TabIndex = 38
+    Me.Label16.Text = "Cell No"
+    '
+    'tbInvestorEmail
+    '
+    Me.tbInvestorEmail.Location = New System.Drawing.Point(27, 207)
+    Me.tbInvestorEmail.Name = "tbInvestorEmail"
+    Me.tbInvestorEmail.Size = New System.Drawing.Size(112, 20)
+    Me.tbInvestorEmail.TabIndex = 37
+    '
+    'Label17
+    '
+    Me.Label17.AutoSize = True
+    Me.Label17.Location = New System.Drawing.Point(24, 191)
+    Me.Label17.Name = "Label17"
+    Me.Label17.Size = New System.Drawing.Size(0, 13)
+    Me.Label17.TabIndex = 36
+    '
+    'tbInvestorCellNo
+    '
+    Me.tbInvestorCellNo.Location = New System.Drawing.Point(27, 246)
+    Me.tbInvestorCellNo.Name = "tbInvestorCellNo"
+    Me.tbInvestorCellNo.Size = New System.Drawing.Size(112, 20)
+    Me.tbInvestorCellNo.TabIndex = 35
+    '
+    'tbBirthDate
+    '
+    Me.tbBirthDate.Location = New System.Drawing.Point(27, 289)
+    Me.tbBirthDate.Name = "tbBirthDate"
+    Me.tbBirthDate.Size = New System.Drawing.Size(112, 20)
+    Me.tbBirthDate.TabIndex = 33
+    '
+    'Label15
+    '
+    Me.Label15.AutoSize = True
+    Me.Label15.Location = New System.Drawing.Point(24, 273)
+    Me.Label15.Name = "Label15"
+    Me.Label15.Size = New System.Drawing.Size(54, 13)
+    Me.Label15.TabIndex = 32
+    Me.Label15.Text = "Birth Date"
+    '
+    'tbInvestorUserID
+    '
+    Me.tbInvestorUserID.Location = New System.Drawing.Point(27, 332)
+    Me.tbInvestorUserID.Name = "tbInvestorUserID"
+    Me.tbInvestorUserID.Size = New System.Drawing.Size(112, 20)
+    Me.tbInvestorUserID.TabIndex = 31
+    '
+    'Label14
+    '
+    Me.Label14.AutoSize = True
+    Me.Label14.Location = New System.Drawing.Point(24, 316)
+    Me.Label14.Name = "Label14"
+    Me.Label14.Size = New System.Drawing.Size(40, 13)
+    Me.Label14.TabIndex = 30
+    Me.Label14.Text = "UserID"
+    '
+    'tbInvestorTypeID
+    '
+    Me.tbInvestorTypeID.Location = New System.Drawing.Point(27, 375)
+    Me.tbInvestorTypeID.Name = "tbInvestorTypeID"
+    Me.tbInvestorTypeID.Size = New System.Drawing.Size(112, 20)
+    Me.tbInvestorTypeID.TabIndex = 29
+    '
+    'Label13
+    '
+    Me.Label13.AutoSize = True
+    Me.Label13.Location = New System.Drawing.Point(24, 359)
+    Me.Label13.Name = "Label13"
+    Me.Label13.Size = New System.Drawing.Size(86, 13)
+    Me.Label13.TabIndex = 28
+    Me.Label13.Text = "Investor Type ID"
+    '
+    'tbInvestorSecondName
+    '
+    Me.tbInvestorSecondName.Location = New System.Drawing.Point(27, 90)
+    Me.tbInvestorSecondName.Name = "tbInvestorSecondName"
+    Me.tbInvestorSecondName.Size = New System.Drawing.Size(112, 20)
+    Me.tbInvestorSecondName.TabIndex = 21
+    '
+    'Label9
+    '
+    Me.Label9.AutoSize = True
+    Me.Label9.Location = New System.Drawing.Point(24, 35)
+    Me.Label9.Name = "Label9"
+    Me.Label9.Size = New System.Drawing.Size(52, 13)
+    Me.Label9.TabIndex = 27
+    Me.Label9.Text = "Firstname"
+    '
+    'tbInvestorFirstname
+    '
+    Me.tbInvestorFirstname.Location = New System.Drawing.Point(27, 51)
+    Me.tbInvestorFirstname.Name = "tbInvestorFirstname"
+    Me.tbInvestorFirstname.Size = New System.Drawing.Size(112, 20)
+    Me.tbInvestorFirstname.TabIndex = 19
+    '
+    'Label10
+    '
+    Me.Label10.AutoSize = True
+    Me.Label10.Location = New System.Drawing.Point(24, 74)
+    Me.Label10.Name = "Label10"
+    Me.Label10.Size = New System.Drawing.Size(75, 13)
+    Me.Label10.TabIndex = 26
+    Me.Label10.Text = "Second Name"
+    '
+    'tbInvestorIDNo
+    '
+    Me.tbInvestorIDNo.Location = New System.Drawing.Point(27, 168)
+    Me.tbInvestorIDNo.Name = "tbInvestorIDNo"
+    Me.tbInvestorIDNo.Size = New System.Drawing.Size(112, 20)
+    Me.tbInvestorIDNo.TabIndex = 23
+    '
+    'Label11
+    '
+    Me.Label11.AutoSize = True
+    Me.Label11.Location = New System.Drawing.Point(24, 152)
+    Me.Label11.Name = "Label11"
+    Me.Label11.Size = New System.Drawing.Size(35, 13)
+    Me.Label11.TabIndex = 20
+    Me.Label11.Text = "ID No"
+    '
+    'Label12
+    '
+    Me.Label12.AutoSize = True
+    Me.Label12.Location = New System.Drawing.Point(24, 113)
+    Me.Label12.Name = "Label12"
+    Me.Label12.Size = New System.Drawing.Size(49, 13)
+    Me.Label12.TabIndex = 25
+    Me.Label12.Text = "Surname"
+    '
+    'tbInvestorSurname
+    '
+    Me.tbInvestorSurname.Location = New System.Drawing.Point(27, 129)
+    Me.tbInvestorSurname.Name = "tbInvestorSurname"
+    Me.tbInvestorSurname.Size = New System.Drawing.Size(112, 20)
+    Me.tbInvestorSurname.TabIndex = 22
+    '
+    'btAddInvestor
+    '
+    Me.btAddInvestor.Location = New System.Drawing.Point(228, 375)
+    Me.btAddInvestor.Name = "btAddInvestor"
+    Me.btAddInvestor.Size = New System.Drawing.Size(95, 23)
+    Me.btAddInvestor.TabIndex = 24
+    Me.btAddInvestor.Text = "Add Investor"
+    Me.btAddInvestor.UseVisualStyleBackColor = True
+    '
+    'btGetInvestorList
+    '
+    Me.btGetInvestorList.Location = New System.Drawing.Point(486, 375)
+    Me.btGetInvestorList.Name = "btGetInvestorList"
+    Me.btGetInvestorList.Size = New System.Drawing.Size(95, 23)
+    Me.btGetInvestorList.TabIndex = 45
+    Me.btGetInvestorList.Text = "GetInvestorList"
+    Me.btGetInvestorList.UseVisualStyleBackColor = True
+    '
+    'Form1
+    '
+    Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+    Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+    Me.ClientSize = New System.Drawing.Size(642, 525)
+    Me.Controls.Add(Me.TabControl1)
+    Me.Name = "Form1"
+    Me.Text = "Form1"
+    Me.TabControl1.ResumeLayout(False)
+    Me.TabPage1.ResumeLayout(False)
+    Me.TabPage1.PerformLayout()
+    Me.TabPage2.ResumeLayout(False)
+    Me.TabPage2.PerformLayout()
+    Me.ResumeLayout(False)
+
+  End Sub
+  Friend WithEvents Button1 As System.Windows.Forms.Button
+  Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
+  Friend WithEvents TextBox2 As System.Windows.Forms.TextBox
+  Friend WithEvents tbEmail As System.Windows.Forms.TextBox
+  Friend WithEvents Label1 As System.Windows.Forms.Label
+  Friend WithEvents Label2 As System.Windows.Forms.Label
+  Friend WithEvents Label3 As System.Windows.Forms.Label
+  Friend WithEvents Button2 As System.Windows.Forms.Button
+  Friend WithEvents Label4 As System.Windows.Forms.Label
+  Friend WithEvents TextBox4 As System.Windows.Forms.TextBox
+  Friend WithEvents Label6 As System.Windows.Forms.Label
+  Friend WithEvents tbCellNo As System.Windows.Forms.TextBox
+  Friend WithEvents Label7 As System.Windows.Forms.Label
+  Friend WithEvents tbSurname As System.Windows.Forms.TextBox
+  Friend WithEvents Label8 As System.Windows.Forms.Label
+  Friend WithEvents tbFirstname As System.Windows.Forms.TextBox
+  Friend WithEvents btThrowException As System.Windows.Forms.Button
+  Friend WithEvents TabControl1 As System.Windows.Forms.TabControl
+  Friend WithEvents TabPage1 As System.Windows.Forms.TabPage
+  Friend WithEvents TabPage2 As System.Windows.Forms.TabPage
+  Friend WithEvents tbInvestorSecondName As System.Windows.Forms.TextBox
+  Friend WithEvents Label9 As System.Windows.Forms.Label
+  Friend WithEvents tbInvestorFirstname As System.Windows.Forms.TextBox
+  Friend WithEvents Label10 As System.Windows.Forms.Label
+  Friend WithEvents tbInvestorIDNo As System.Windows.Forms.TextBox
+  Friend WithEvents Label11 As System.Windows.Forms.Label
+  Friend WithEvents Label12 As System.Windows.Forms.Label
+  Friend WithEvents tbInvestorSurname As System.Windows.Forms.TextBox
+  Friend WithEvents btAddInvestor As System.Windows.Forms.Button
+  Friend WithEvents tbInvestorEmail As System.Windows.Forms.TextBox
+  Friend WithEvents Label17 As System.Windows.Forms.Label
+  Friend WithEvents tbInvestorCellNo As System.Windows.Forms.TextBox
+  Friend WithEvents tbBirthDate As System.Windows.Forms.TextBox
+  Friend WithEvents Label15 As System.Windows.Forms.Label
+  Friend WithEvents tbInvestorUserID As System.Windows.Forms.TextBox
+  Friend WithEvents Label14 As System.Windows.Forms.Label
+  Friend WithEvents tbInvestorTypeID As System.Windows.Forms.TextBox
+  Friend WithEvents Label13 As System.Windows.Forms.Label
+  Friend WithEvents Label18 As System.Windows.Forms.Label
+  Friend WithEvents Label16 As System.Windows.Forms.Label
+  Friend WithEvents btUpdateInvestor As System.Windows.Forms.Button
+  Friend WithEvents btDeleteInvestor As System.Windows.Forms.Button
+  Friend WithEvents btGetInvestor As System.Windows.Forms.Button
+  Friend WithEvents Label5 As System.Windows.Forms.Label
+  Friend WithEvents TextBox5 As System.Windows.Forms.TextBox
+  Friend WithEvents btGetInvestorList As System.Windows.Forms.Button
+
+End Class

@@ -1,0 +1,408 @@
+﻿Imports System
+Imports System.Linq
+Imports System.Text
+Imports System.Windows.Forms
+Imports System.IO
+Imports System.Net
+Imports Newtonsoft.Json.Linq
+Imports System.Net.Security
+Imports System.Security.Cryptography.X509Certificates
+Imports System.ServiceModel
+Imports System.Web.Http
+
+Public Class Form1
+
+  Private JsonToken As String = "" 'Set to the result of the Login call
+  Private ReadOnly Property BaseURI As String
+    Get
+      'Return "https://196.22.176.250/CoreSharesAPI/api/" ' OLD!!!!!
+      'Return "http://196.28.41.18/api/"
+      'Return "http://192.168.16.5/api/"
+      Return "http://localhost:49534/api/" 'Plus Controller/ plus parameters
+    End Get
+  End Property
+
+#Region " Security and Excpetions "
+
+  Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+
+    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security?UserName=" + TextBox1.Text + "&Password=" + TextBox2.Text), HttpWebRequest)
+    httpWebRequest.ContentType = "application/json"
+    httpWebRequest.Method = "POST"
+
+    Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+      streamWriter.Write(False)
+      streamWriter.Flush()
+      streamWriter.Close()
+
+    End Using
+
+    Try
+
+      TestUtils.OverrideCertificateValidation()
+
+      Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+      Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+        Dim result = streamReader.ReadToEnd()
+        JsonToken = result
+        TextBox4.Text = result
+      End Using
+    Catch ex As Exception
+      MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Error")
+    End Try
+
+
+
+
+  End Sub
+
+  Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+
+    Dim GUID As Guid
+    GUID = GUID.NewGuid()
+
+    Dim register As New CSWeb.Api.Models.Registration() With {
+      .GUID = GUID,
+      .FirstName = tbFirstname.Text,
+      .Surname = tbSurname.Text,
+      .EmailAddress = tbEmail.Text,
+      .CellNo = tbCellNo.Text
+      }
+
+    'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security?GUID=" + GUID.ToString + "&FirstName=" + tbFirstname.Text + "&Surname=" + tbSurname.Text + "&EmailAddress=" + tbEmail.Text + "&CellNo=" + tbCellNo.Text + "&ThrowError=" + ThorwExcpetion), HttpWebRequest)\Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security?GUID=" + GUID.ToString + "&FirstName=" + tbFirstname.Text + "&Surname=" + tbSurname.Text + "&EmailAddress=" + tbEmail.Text + "&CellNo=" + tbCellNo.Text + "&ThrowError=" + ThorwExcpetion), HttpWebRequest)\
+    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security"), HttpWebRequest)
+    httpWebRequest.ContentType = "application/json"
+    httpWebRequest.Method = "POST"
+
+    Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+      streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(register))
+      streamWriter.Flush()
+      streamWriter.Close()
+
+    End Using
+    Try
+
+      TestUtils.OverrideCertificateValidation()
+
+      Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+      Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+        Dim result = streamReader.ReadToEnd()
+        MessageBox.Show(result)
+      End Using
+    Catch ex As Exception
+      MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Error")
+    End Try
+
+  End Sub
+
+  Private Sub btThrowException_Click(sender As Object, e As EventArgs) Handles btThrowException.Click
+
+
+    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security?ThrowEx=TRUE"), HttpWebRequest)
+    httpWebRequest.ContentType = "application/json"
+    httpWebRequest.Method = "POST"
+
+    Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+      streamWriter.Write(False)
+      streamWriter.Flush()
+      streamWriter.Close()
+
+    End Using
+    Try
+
+      TestUtils.OverrideCertificateValidation()
+
+      Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+      Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+        Dim result = streamReader.ReadToEnd()
+        MessageBox.Show(result)
+      End Using
+    Catch ex As Exception
+      Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+        Dim err = sr.ReadToEnd()
+        MessageBox.Show(err)
+      End Using
+      'MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Error")
+    End Try
+
+  End Sub
+
+#End Region
+
+#Region " Investors "
+
+  Private Sub btAddInvestor_Click(sender As Object, e As EventArgs) Handles btAddInvestor.Click
+    If JsonToken <> "" Then
+
+      Dim GUID As Guid
+      GUID = GUID.NewGuid()
+
+      Dim investor As New CSWeb.Api.Models.Investor() With {
+        .GUID = GUID,
+        .FirstName = tbInvestorFirstname.Text,
+        .SecondName = tbInvestorSecondName.Text,
+        .Surname = tbInvestorSurname.Text,
+        .IDNo = tbInvestorIDNo.Text,
+        .EmailAddress = tbInvestorEmail.Text,
+        .CellNo = tbInvestorCellNo.Text,
+        .InvestorTypeID = tbInvestorTypeID.Text
+        }
+
+      'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "InvestorDetails"), HttpWebRequest)
+      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Investor"), HttpWebRequest)
+      httpWebRequest.ContentType = "application/json"
+
+      Dim root As JToken = JObject.Parse(JsonToken)
+      Dim Token As JToken = root("AuthToken")
+      Dim ExpireDate As JToken = root("ExpiryDate")
+
+      httpWebRequest.Headers.Set("Token", Token.ToString)
+      httpWebRequest.Method = "POST"
+
+      Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+        streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(investor))
+        streamWriter.Flush()
+        streamWriter.Close()
+
+      End Using
+      Try
+
+        TestUtils.OverrideCertificateValidation()
+
+        Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+        Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+          Dim result = streamReader.ReadToEnd()
+          MessageBox.Show(result)
+        End Using
+      Catch ex As Exception
+        Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+          Dim err = sr.ReadToEnd()
+          MessageBox.Show(err)
+        End Using
+      End Try
+      
+    Else
+      MessageBox.Show("Please Login first")
+    End If
+
+  End Sub
+
+  Private Sub btUpdateInvestor_Click(sender As Object, e As EventArgs) Handles btUpdateInvestor.Click
+
+    If JsonToken <> "" Then
+
+      Dim investor As New CSWeb.Api.Models.Investor() With {
+        .FirstName = tbInvestorFirstname.Text,
+        .SecondName = tbInvestorSecondName.Text,
+        .Surname = tbInvestorSurname.Text,
+        .IDNo = tbInvestorIDNo.Text,
+        .EmailAddress = tbInvestorEmail.Text,
+        .CellNo = tbInvestorCellNo.Text,
+        .InvestorTypeID = tbInvestorTypeID.Text
+        }
+
+      'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "InvestorDetails?guidString=" + TextBox5.Text), HttpWebRequest)
+      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Investor?guidString=" + TextBox5.Text), HttpWebRequest)
+      httpWebRequest.ContentType = "application/json"
+
+      Dim root As JToken = JObject.Parse(JsonToken)
+      Dim Token As JToken = root("AuthToken")
+      Dim ExpireDate As JToken = root("ExpiryDate")
+
+      httpWebRequest.Headers.Set("Token", Token.ToString)
+      httpWebRequest.Method = "PUT"
+
+      Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+        streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(investor))
+        streamWriter.Flush()
+        streamWriter.Close()
+
+      End Using
+      Try
+
+        'TestUtils.OverrideCertificateValidation()
+
+        Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+        Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+          Dim result = streamReader.ReadToEnd()
+          MessageBox.Show(result)
+        End Using
+      Catch ex As Exception
+        Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+          Dim err = sr.ReadToEnd()
+          MessageBox.Show(err)
+        End Using
+      End Try
+      
+    Else
+      MessageBox.Show("Please Login first")
+    End If
+
+  End Sub
+
+
+  Private Sub btDeleteInvestor_Click(sender As Object, e As EventArgs) Handles btDeleteInvestor.Click
+
+    If JsonToken <> "" Then
+
+      'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "InvestorDetails?guidString=" + TextBox5.Text), HttpWebRequest)
+      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Investor?guidString=" + TextBox5.Text), HttpWebRequest)
+      httpWebRequest.ContentType = "application/json"
+
+      Dim root As JToken = JObject.Parse(JsonToken)
+      Dim Token As JToken = root("AuthToken")
+      Dim ExpireDate As JToken = root("ExpiryDate")
+
+      httpWebRequest.Headers.Set("Token", Token.ToString)
+      httpWebRequest.Method = "DELETE"
+
+      Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+        streamWriter.Write(False)
+        streamWriter.Flush()
+        streamWriter.Close()
+
+      End Using
+      Try
+
+        'TestUtils.OverrideCertificateValidation()
+
+        Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+        Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+          Dim result = streamReader.ReadToEnd()
+          MessageBox.Show(result)
+        End Using
+      Catch ex As Exception
+        Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+          Dim err = sr.ReadToEnd()
+          MessageBox.Show(err)
+        End Using
+      End Try
+      
+    Else
+      MessageBox.Show("Please Login first")
+    End If
+
+  End Sub
+
+  Private Sub btGetInvestor_Click(sender As Object, e As EventArgs) Handles btGetInvestor.Click
+    JsonToken = TextBox4.Text
+    Try
+
+      TestUtils.OverrideCertificateValidation()
+
+      'getstuff("InvestorDetails", TextBox5.Text)
+      getstuff("Investor", TextBox5.Text)
+
+    Catch ex As Exception
+      Dim response As System.Net.HttpWebResponse = CType(ex, WebException).Response
+      Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+        Dim err = sr.ReadToEnd()
+        MessageBox.Show(err)
+      End Using
+    End Try
+
+  End Sub
+
+  Private Sub btGetInvestorList_Click(sender As Object, e As EventArgs) Handles btGetInvestorList.Click
+    JsonToken = TextBox4.Text
+    Try
+
+      TestUtils.OverrideCertificateValidation()
+      Dim root As JToken = JObject.Parse(JsonToken)
+      Dim Token As JToken = root("AuthToken")
+      Dim ExpireDate As JToken = root("ExpiryDate")
+
+      'Dim request = DirectCast(WebRequest.Create(BaseURI + "InvestorDetails?"), HttpWebRequest) '  '"InvestorDetails/" + TextBox5.Text
+      Dim request = DirectCast(WebRequest.Create(BaseURI + "Investor?"), HttpWebRequest)
+      request.ContentType = "application/json" 'replace xml with Json to use json
+      request.Headers.Set("Token", Token.ToString)
+
+      ' Get response  
+      Dim response As HttpWebResponse = DirectCast(request.GetResponse(), HttpWebResponse)
+
+      ' Get the response stream into a reader  
+      Dim reader = New StreamReader(response.GetResponseStream())
+      Dim result = reader.ReadToEnd().ToString()
+      MessageBox.Show(result)
+
+    Catch ex As Exception
+      Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+        Dim err = sr.ReadToEnd()
+        MessageBox.Show(err)
+      End Using
+    End Try
+
+  End Sub
+
+
+#End Region
+
+
+  Private Sub getstuff(ControllerName As String, RequestValue As String)
+    'If JsonToken <> "" Then
+    'If JsonToken = "" Then
+    '  JsonToken = "{""AuthToken"":""XHndHZ4w4/qRPWZiNAkIJeSpsReWvxDnKmw54ARtW9g="",""ExpiryDate"":""2015-11-15T11:11:57.386004+02:00""}"
+    'End If
+    Dim root As JToken = JObject.Parse(JsonToken)
+    Dim Token As JToken = root("AuthToken")
+    Dim ExpireDate As JToken = root("ExpiryDate")
+
+    'Dim g As New Guid
+    'RequestValue = g.ToString
+
+    Dim request = DirectCast(WebRequest.Create(BaseURI + ControllerName + "?guidString=" + RequestValue), HttpWebRequest) '  '"InvestorDetails/" + TextBox5.Text
+    request.ContentType = "application/json" 'replace xml with Json to use json
+    request.Headers.Set("Token", Token.ToString)
+    Dim response As HttpWebResponse = Nothing
+
+    Try
+      ' Create the web request  
+      'request = DirectCast(WebRequest.Create(URI, HttpWebRequest)
+      request.ContentType = "application/json" 'replace xml with Json to use json
+      request.Headers.Set("Token", Token.ToString)
+      ' Get response  
+      response = DirectCast(request.GetResponse(), HttpWebResponse)
+
+      ' Get the response stream into a reader  
+      Dim reader = New StreamReader(response.GetResponseStream())
+      MessageBox.Show(reader.ReadToEnd().ToString())
+
+      'Dim mydocpath As String = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)
+      'mydocpath += "\RESPONSE.txt"
+
+      '' Write the string array to a new file named "RESPONSE.txt".
+      'Using outputFile As New StreamWriter(mydocpath)
+      '  outputFile.WriteLine(reader.ReadToEnd().ToString())
+      '  MessageBox.Show("Saved to:" + mydocpath)
+      'End Using
+
+    Finally
+      If Not response Is Nothing Then response.Close()
+    End Try
+    'Else
+    'MessageBox.Show("Please Login first")
+    'End If
+  End Sub
+
+End Class
+
+
+Public Class TestUtils
+
+  Public Shared Sub OverrideCertificateValidation()
+    ServicePointManager.ServerCertificateValidationCallback = New RemoteCertificateValidationCallback(AddressOf RemoteCertValidate)
+  End Sub
+
+  Private Shared Function RemoteCertValidate(ByVal sender As Object, ByVal cert As X509Certificate, ByVal chain As X509Chain, ByVal [error] As System.Net.Security.SslPolicyErrors) As Boolean
+    Return True
+  End Function
+End Class
+
+
+
