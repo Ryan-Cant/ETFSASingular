@@ -5,6 +5,10 @@ Imports Csla.Data
 Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
 Imports Csla.Core
+Imports Singular.Localisation
+
+
+
 
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
@@ -15,6 +19,8 @@ Namespace Security
     <Serializable()> _
     Public Class Registration
         Inherits CSBusinessBase(Of Registration)
+
+    Protected Const Password_Mask As String = "********"
 
 #Region " Properties and Methods "
 
@@ -76,20 +82,33 @@ Namespace Security
       End Set
     End Property
 
-    Public Shared CellNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.CellNo, "Cell No", " ")
-    ''' <summary>
-    ''' Gets and sets the Cell No value
-    ''' </summary>
-    <Display(Name:="Cell No", Description:=""),
-      StringLength(20, ErrorMessage:="Cell No cannot be more than 20 characters"), Required(AllowEmptyStrings:=False, ErrorMessage:="Cell No. is required")>
-    Public Property CellNo() As String
+
+    Public Shared PasswordProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Password, "Password")
+    <Display(Name:="Password"),
+    StringLength(100, ErrorMessage:="Password cannot be more than 100 characters"),
+    PasswordPropertyText(),
+    Singular.DataAnnotations.LocalisedDisplay(GetType(SingularObservableResources), "Password"),
+    Singular.DataAnnotations.DropDownColumn(ShowColumn:=False)> _
+    Public Property Password() As String
       Get
-        Return GetProperty(CellNoProperty)
+        Return Password_Mask
       End Get
       Set(ByVal Value As String)
-        SetProperty(CellNoProperty, Value)
+        'Dim NewVal As String = ""
+        '#If Silverlight Then
+        '        NewVal = Singular.Encryption.GetSilverlightStringHash(Value, True)
+        '#End If
+        If Value <> Password_Mask Then
+          If Settings.CurrentPlatform = CommonDataPlatform.Windows Then
+            SetProperty(PasswordProperty, Singular.Encryption.GetStringHash(Value, Encryption.HashType.Sha256))
+          Else
+            SetProperty(PasswordProperty, Value)
+          End If
+        End If
+
       End Set
     End Property
+
 
     Public Shared CreatedDateProperty As PropertyInfo(Of SmartDate) = RegisterProperty(Of SmartDate)(Function(c) c.CreatedDate, "Created Date", New SmartDate(DateTime.Now()))
     ''' <summary>
@@ -137,7 +156,7 @@ Namespace Security
       MyBase.AddBusinessRules()
 
       Me.BusinessRules.AddRule(New CheckEmailAddressRule(EmailAddressProperty))
-      Me.BusinessRules.AddRule(New CheckCellNoRule(CellNoProperty))
+
 
     End Sub
 
@@ -170,36 +189,36 @@ Namespace Security
 
 #End Region
 
-#Region "Check Cellphone No. Rule"
+    '#Region "Check Cellphone No. Rule"
 
-    <Serializable()>
-    Protected Class CheckCellNoRule
-      Inherits Csla.Rules.BusinessRule
+    '    <Serializable()>
+    '    Protected Class CheckCellNoRule
+    '      Inherits Csla.Rules.BusinessRule
 
-      Public Sub New(ByVal CellNoProperty As IPropertyInfo)
+    '      Public Sub New(ByVal CellNoProperty As IPropertyInfo)
 
-        MyBase.New(CellNoProperty)
-        Me.PrimaryProperty = CellNoProperty
-        Me.InputProperties = New List(Of IPropertyInfo) From {CellNoProperty}
+    '        MyBase.New(CellNoProperty)
+    '        Me.PrimaryProperty = CellNoProperty
+    '        Me.InputProperties = New List(Of IPropertyInfo) From {CellNoProperty}
 
-      End Sub
+    '      End Sub
 
-      Protected Overrides Sub Execute(ByVal context As Csla.Rules.RuleContext)
+    '      Protected Overrides Sub Execute(ByVal context As Csla.Rules.RuleContext)
 
-        Dim CellNo As String = context.InputPropertyValues(Me.PrimaryProperty)
+    '        Dim CellNo As String = context.InputPropertyValues(Me.PrimaryProperty)
 
-        Dim x = System.Text.RegularExpressions.Regex.Replace(CellNo, "[+1234567890]", "")
+    '        Dim x = System.Text.RegularExpressions.Regex.Replace(CellNo, "[+1234567890]", "")
 
-        If System.Text.RegularExpressions.Regex.Replace(CellNo, "[+1234567890]", "") <> "" OrElse CellNo.Length <> 10 Then
-          context.AddErrorResult("Invalid Cellphone No.")
-          context.Complete()
-        End If
+    '        If System.Text.RegularExpressions.Regex.Replace(CellNo, "[+1234567890]", "") <> "" OrElse CellNo.Length <> 10 Then
+    '          context.AddErrorResult("Invalid Cellphone No.")
+    '          context.Complete()
+    '        End If
 
-      End Sub
+    '      End Sub
 
-    End Class
+    '    End Class
 
-#End Region
+    '#End Region
 
 #End Region
 
@@ -240,7 +259,7 @@ Namespace Security
           LoadProperty(FirstNameProperty, .GetString(1))
           LoadProperty(SurnameProperty, .GetString(2))
           LoadProperty(EmailAddressProperty, .GetString(3))
-          LoadProperty(CellNoProperty, .GetString(4))
+          LoadProperty(PasswordProperty, Password_Mask)
           LoadProperty(CreatedDateProperty, .GetSmartDate(5))
         End With
       End Using
@@ -259,7 +278,13 @@ Namespace Security
       cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
       cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))
       cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))
-      cm.Parameters.AddWithValue("@CellNo", GetProperty(CellNoProperty))
+
+      If GetProperty(PasswordProperty) = Password_Mask Then
+        'Password hasn't changed, the stored proc will ignore nulls.
+        cm.Parameters.AddWithValue("@Password", DBNull.Value)
+      Else
+        cm.Parameters.AddWithValue("@Password", GetProperty(PasswordProperty))
+      End If
 
       Return Sub()
                'Post Save

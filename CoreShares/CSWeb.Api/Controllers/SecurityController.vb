@@ -52,7 +52,7 @@ Public Class SecurityController
       .FirstName = RegisterModel.FirstName
       .Surname = RegisterModel.Surname
       .EmailAddress = RegisterModel.EmailAddress
-      .CellNo = RegisterModel.CellNo
+      .Password = RegisterModel.Password
     End With
 
     Dim Response As New APIResponse()

@@ -63,11 +63,11 @@ Public Class Form1
     GUID = GUID.NewGuid()
 
     Dim register As New CSWeb.Api.Models.Registration() With {
-      .GUID = GUID,
+      .Guid = GUID,
       .FirstName = tbFirstname.Text,
       .Surname = tbSurname.Text,
       .EmailAddress = tbEmail.Text,
-      .CellNo = tbCellNo.Text
+      .Password = tbCellNo.Text
       }
 
     'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security?GUID=" + GUID.ToString + "&FirstName=" + tbFirstname.Text + "&Surname=" + tbSurname.Text + "&EmailAddress=" + tbEmail.Text + "&CellNo=" + tbCellNo.Text + "&ThrowError=" + ThorwExcpetion), HttpWebRequest)\Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security?GUID=" + GUID.ToString + "&FirstName=" + tbFirstname.Text + "&Surname=" + tbSurname.Text + "&EmailAddress=" + tbEmail.Text + "&CellNo=" + tbCellNo.Text + "&ThrowError=" + ThorwExcpetion), HttpWebRequest)\
