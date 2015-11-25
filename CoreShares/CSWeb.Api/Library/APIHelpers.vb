@@ -21,8 +21,8 @@
       If Not ObjectProperty.PropertyType = GetType(Guid) OrElse BusinessObject.IsNew Then
         Dim ModelProperty As System.Reflection.PropertyInfo = Model.GetType().GetProperty(ObjectProperty.Name)
 
-        If ModelProperty IsNot Nothing Then
-          ObjectProperty.SetValue(BusinessObject, ModelProperty.GetValue(Model))
+        If ModelProperty IsNot Nothing AndAlso ObjectProperty.CanWrite Then
+            ObjectProperty.SetValue(BusinessObject, ModelProperty.GetValue(Model))
         End If
       End If
 

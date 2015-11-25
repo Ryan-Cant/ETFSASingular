@@ -29,13 +29,29 @@ Namespace Investors
       End Get
     End Property
 
+    Public Shared UserIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.UserID, "User", Nothing)
+    ''' <summary>
+    ''' Gets and sets the User value
+    ''' </summary>
+    <Display(Name:="User", Description:=""),
+    Required(ErrorMessage:="User required")>
+    Public Property UserID() As Integer?
+      Get
+        Return GetProperty(UserIDProperty)
+      End Get
+      Set(value As Integer?)
+        SetProperty(UserIDProperty, value)
+      End Set
+    End Property
+
     Public Shared FirstNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.FirstName, "First Name", "")
     ''' <summary>
     ''' Gets and sets the First Name value
     ''' </summary>
     <Display(Name:="First Name", Description:=""),
-    StringLength(200, ErrorMessage:="First Name cannot be more than 200 characters")>
-  Public Property FirstName() As String
+    StringLength(200, ErrorMessage:="First Name cannot be more than 200 characters"),
+    Required(ErrorMessage:="First Name required")>
+    Public Property FirstName() As String
       Get
         Return GetProperty(FirstNameProperty)
       End Get
@@ -44,49 +60,19 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared SecondNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.SecondName, "Second Name", "")
-    ''' <summary>
-    ''' Gets and sets the Second Name value
-    ''' </summary>
-    <Display(Name:="Second Name", Description:=""),
-    StringLength(200, ErrorMessage:="Second Name cannot be more than 200 characters")>
-  Public Property SecondName() As String
-      Get
-        Return GetProperty(SecondNameProperty)
-      End Get
-      Set(ByVal Value As String)
-        SetProperty(SecondNameProperty, Value)
-      End Set
-    End Property
-
     Public Shared SurnameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Surname, "Surname", "")
     ''' <summary>
     ''' Gets and sets the Surname value
     ''' </summary>
     <Display(Name:="Surname", Description:=""),
-    StringLength(200, ErrorMessage:="Surname cannot be more than 200 characters")>
-  Public Property Surname() As String
+    StringLength(200, ErrorMessage:="Surname cannot be more than 200 characters"),
+    Required(ErrorMessage:="Surname required")>
+    Public Property Surname() As String
       Get
         Return GetProperty(SurnameProperty)
       End Get
       Set(ByVal Value As String)
         SetProperty(SurnameProperty, Value)
-      End Set
-    End Property
-
-    Public Shared IDNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.IDNo, "ID No", "")
-    ''' <summary>
-    ''' Gets and sets the ID No value
-    ''' </summary>
-    <Display(Name:="ID No", Description:=""),
-    Required(ErrorMessage:="ID No required"),
-    StringLength(13, ErrorMessage:="ID No cannot be more than 13 characters")>
-  Public Property IDNo() As String
-      Get
-        Return GetProperty(IDNoProperty)
-      End Get
-      Set(ByVal Value As String)
-        SetProperty(IDNoProperty, Value)
       End Set
     End Property
 
@@ -97,12 +83,26 @@ Namespace Investors
     <Display(Name:="Email Address", Description:="The email address for this particular user"),
     Required(ErrorMessage:="Email Address required"),
     StringLength(255, ErrorMessage:="Email Address cannot be more than 255 characters")>
-  Public Property EmailAddress() As String
+    Public Property EmailAddress() As String
       Get
         Return GetProperty(EmailAddressProperty)
       End Get
       Set(ByVal Value As String)
         SetProperty(EmailAddressProperty, Value)
+      End Set
+    End Property
+
+    Public Shared OTPMethodProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.OTPMethod, "OTP Method", Nothing)
+    ''' <summary>
+    ''' Gets and sets the OTP Method value
+    ''' </summary>
+    <Display(Name:="OTP Method", Description:="One Time Pin Method")>
+    Public Property OTPMethod() As Integer?
+      Get
+        Return GetProperty(OTPMethodProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(OTPMethodProperty, Value)
       End Set
     End Property
 
@@ -112,7 +112,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Cell No", Description:=""),
     StringLength(20, ErrorMessage:="Cell No cannot be more than 20 characters")>
-  Public Property CellNo() As String
+    Public Property CellNo() As String
       Get
         Return GetProperty(CellNoProperty)
       End Get
@@ -121,12 +121,28 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared IDNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.IDNo, "ID No", "")
+    ''' <summary>
+    ''' Gets and sets the ID No value
+    ''' </summary>
+    <Display(Name:="ID No", Description:=""),
+    StringLength(13, ErrorMessage:="ID No cannot be more than 13 characters")>
+  Public Property IDNo() As String
+      Get
+        Return GetProperty(IDNoProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(IDNoProperty, Value)
+      End Set
+    End Property
+
+
     Public Shared BirthDateProperty As PropertyInfo(Of SmartDate) = RegisterProperty(Of SmartDate)(Function(c) c.BirthDate, "Birth Date")
     ''' <summary>
     ''' Gets and sets the Birth Date value
     ''' </summary>
     <Display(Name:="Birth Date", Description:="")>
-  Public Property BirthDate As Object
+    Public Property BirthDate As Object
       Get
         If GetProperty(BirthDateProperty).IsEmpty Then
           Return Nothing
@@ -145,27 +161,12 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared UserIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.UserID, "User", 0)
-    ''' <summary>
-    ''' Gets and sets the User value
-    ''' </summary>
-    <Display(Name:="User", Description:=""),
-    Required(ErrorMessage:="User required")>
-  Public Property UserID() As Integer?
-      Get
-        Return GetProperty(UserIDProperty)
-      End Get
-      Set(ByVal Value As Integer?)
-        SetProperty(UserIDProperty, Value)
-      End Set
-    End Property
 
-    Public Shared InvestorTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorTypeID, "Investor Type", 0)
+    Public Shared InvestorTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InvestorTypeID, "Investor Type", Nothing)
     ''' <summary>
     ''' Gets and sets the Investor Type value
     ''' </summary>
-    <Display(Name:="Investor Type", Description:=""),
-    Required(ErrorMessage:="Investor Type required")>
+    <Display(Name:="Investor Type", Description:="")>
   Public Property InvestorTypeID() As Integer?
       Get
         Return GetProperty(InvestorTypeIDProperty)
@@ -173,6 +174,107 @@ Namespace Investors
       Set(ByVal Value As Integer?)
         SetProperty(InvestorTypeIDProperty, Value)
       End Set
+    End Property
+
+
+    Public Shared TaxNumberProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.TaxNumber, "Tax Number", "")
+    ''' <summary>
+    ''' Gets and sets the Tax Number value
+    ''' </summary>
+    <Display(Name:="Tax Number", Description:=""),
+    StringLength(50, ErrorMessage:="Tax Number cannot be more than 50 characters")>
+    Public Property TaxNumber() As String
+      Get
+        Return GetProperty(TaxNumberProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(TaxNumberProperty, Value)
+      End Set
+    End Property
+
+    Public Shared AddressLine1Property As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressLine1, "Address Line 1", "")
+    ''' <summary>
+    ''' Gets and sets the Tax Number value
+    ''' </summary>
+    <Display(Name:="Address Line 1", Description:=""),
+    StringLength(50, ErrorMessage:="Address Line 1 cannot be more than 50 characters")>
+    Public Property AddressLine1() As String
+      Get
+        Return GetProperty(AddressLine1Property)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(AddressLine1Property, Value)
+      End Set
+    End Property
+
+    Public Shared AddressLine2Property As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressLine2, "Address Line 2", "")
+    ''' <summary>
+    ''' Gets and sets the Tax Number value
+    ''' </summary>
+    <Display(Name:="Address Line 2", Description:=""),
+    StringLength(50, ErrorMessage:="Address Line 1 cannot be more than 50 characters")>
+    Public Property AddressLine2() As String
+      Get
+        Return GetProperty(AddressLine2Property)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(AddressLine2Property, Value)
+      End Set
+    End Property
+
+
+    Public Shared CountryIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.CountryID, "Country", 0)
+    ''' <summary>
+    ''' Gets and sets the Country ID value
+    ''' </summary>
+    <Display(Name:="Country", Description:="")>
+    Public Property CountryID() As Integer?
+      Get
+        Return GetProperty(CountryIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(CountryIDProperty, Value)
+      End Set
+    End Property
+
+
+    Public Shared PostalCodeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.PostalCode, "Postal Code", "")
+    ''' <summary>
+    ''' Gets and sets the Postal Code value
+    ''' </summary>
+    <Display(Name:="Postal Code", Description:=""),
+    StringLength(20, ErrorMessage:="Postal Code cannot be more than 20 characters")>
+    Public Property PostalCode() As String
+      Get
+        Return GetProperty(PostalCodeProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(PostalCodeProperty, Value)
+      End Set
+    End Property
+
+    Public Shared FicaVerifiedProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.FicaVerified, "Fica Verified")
+    ''' <summary>
+    ''' Gets and sets the Fica Verified value
+    ''' </summary>
+    <Display(Name:="Fica Verified", Description:=""),
+    Required(ErrorMessage:="Fica Verified required")>
+    Public ReadOnly Property FicaVerified() As Boolean
+      Get
+        Return GetProperty(FicaVerifiedProperty)
+      End Get
+    End Property
+
+    Public Shared ReadyToInvestProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ReadyToInvest, "Fica Verified")
+    ''' <summary>
+    ''' Gets and sets the Ready To Invest value
+    ''' </summary>
+    <Display(Name:="Ready To Invest", Description:=""),
+    Required(ErrorMessage:="Ready To Invest required")>
+    Public ReadOnly Property ReadyToInvest() As Boolean
+      Get
+        Return GetProperty(ReadyToInvestProperty)
+      End Get
     End Property
 
 #End Region
@@ -248,15 +350,22 @@ Namespace Investors
         With sdr
           LoadProperty(InvestorIDProperty, .GetInt32(0))
           LoadProperty(GuidProperty, .GetGuid(1))
-          LoadProperty(FirstNameProperty, .GetString(2))
-          LoadProperty(SecondNameProperty, .GetString(3))
+          LoadProperty(UserIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
+          LoadProperty(FirstNameProperty, .GetString(3))
           LoadProperty(SurnameProperty, .GetString(4))
-          LoadProperty(IDNoProperty, .GetString(5))
-          LoadProperty(EmailAddressProperty, .GetString(6))
+          LoadProperty(EmailAddressProperty, .GetString(5))
+          LoadProperty(OTPMethodProperty, Singular.Misc.ZeroNothing(.GetInt32(6)))
           LoadProperty(CellNoProperty, .GetString(7))
-          LoadProperty(BirthDateProperty, .GetValue(8))
-          LoadProperty(UserIDProperty, Singular.Misc.ZeroNothing(.GetInt32(9)))
+          LoadProperty(IDNoProperty, .GetString(8))
+          LoadProperty(BirthDateProperty, .GetValue(9))
           LoadProperty(InvestorTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(10)))
+          LoadProperty(TaxNumberProperty, .GetString(11))
+          LoadProperty(AddressLine1Property, .GetString(12))
+          LoadProperty(AddressLine2Property, .GetString(13))
+          LoadProperty(CountryIDProperty, Singular.Misc.ZeroNothing(.GetInt32(14)))
+          LoadProperty(PostalCodeProperty, .GetString(15))
+          LoadProperty(FicaVerifiedProperty, .GetBoolean(16))
+          LoadProperty(ReadyToInvestProperty, .GetBoolean(17))
         End With
       End Using
 
@@ -272,14 +381,13 @@ Namespace Investors
 
       cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
       cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
-      cm.Parameters.AddWithValue("@SecondName", GetProperty(SecondNameProperty))
       cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))
       cm.Parameters.AddWithValue("@IDNo", GetProperty(IDNoProperty))
       cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))
       cm.Parameters.AddWithValue("@CellNo", GetProperty(CellNoProperty))
       cm.Parameters.AddWithValue("@BirthDate", Singular.Misc.NothingDBNull(BirthDate))
-      cm.Parameters.AddWithValue("@UserID", CSLib.Security.CSWebSecurity.CurrentIdentity.UserID)
-      cm.Parameters.AddWithValue("@InvestorTypeID", GetProperty(InvestorTypeIDProperty))
+      cm.Parameters.AddWithValue("@UserID", Singular.Misc.ZeroNothingDBNull(UserID))
+      cm.Parameters.AddWithValue("@InvestorTypeID", Singular.Misc.ZeroNothingDBNull(GetProperty(InvestorTypeIDProperty)))
 
       Return Sub()
                'Post Save

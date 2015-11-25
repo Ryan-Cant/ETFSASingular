@@ -33,7 +33,7 @@ Partial Class Form1
     Me.Label4 = New System.Windows.Forms.Label()
     Me.TextBox4 = New System.Windows.Forms.TextBox()
     Me.Label6 = New System.Windows.Forms.Label()
-    Me.tbCellNo = New System.Windows.Forms.TextBox()
+    Me.tbPassword = New System.Windows.Forms.TextBox()
     Me.Label7 = New System.Windows.Forms.Label()
     Me.tbSurname = New System.Windows.Forms.TextBox()
     Me.Label8 = New System.Windows.Forms.Label()
@@ -42,6 +42,21 @@ Partial Class Form1
     Me.TabControl1 = New System.Windows.Forms.TabControl()
     Me.TabPage1 = New System.Windows.Forms.TabPage()
     Me.TabPage2 = New System.Windows.Forms.TabPage()
+    Me.cbReadyToInvest = New System.Windows.Forms.CheckBox()
+    Me.cbFicaVerified = New System.Windows.Forms.CheckBox()
+    Me.Label24 = New System.Windows.Forms.Label()
+    Me.tbPostalCode = New System.Windows.Forms.TextBox()
+    Me.Label23 = New System.Windows.Forms.Label()
+    Me.tbCountryID = New System.Windows.Forms.TextBox()
+    Me.Label22 = New System.Windows.Forms.Label()
+    Me.tbAddressLine2 = New System.Windows.Forms.TextBox()
+    Me.Label21 = New System.Windows.Forms.Label()
+    Me.tbAddressLine1 = New System.Windows.Forms.TextBox()
+    Me.Label20 = New System.Windows.Forms.Label()
+    Me.tbTaxNumber = New System.Windows.Forms.TextBox()
+    Me.Label19 = New System.Windows.Forms.Label()
+    Me.tbOTPMethod = New System.Windows.Forms.TextBox()
+    Me.btGetInvestorList = New System.Windows.Forms.Button()
     Me.btUpdateInvestor = New System.Windows.Forms.Button()
     Me.btDeleteInvestor = New System.Windows.Forms.Button()
     Me.btGetInvestor = New System.Windows.Forms.Button()
@@ -58,16 +73,13 @@ Partial Class Form1
     Me.Label14 = New System.Windows.Forms.Label()
     Me.tbInvestorTypeID = New System.Windows.Forms.TextBox()
     Me.Label13 = New System.Windows.Forms.Label()
-    Me.tbInvestorSecondName = New System.Windows.Forms.TextBox()
     Me.Label9 = New System.Windows.Forms.Label()
     Me.tbInvestorFirstname = New System.Windows.Forms.TextBox()
-    Me.Label10 = New System.Windows.Forms.Label()
     Me.tbInvestorIDNo = New System.Windows.Forms.TextBox()
     Me.Label11 = New System.Windows.Forms.Label()
     Me.Label12 = New System.Windows.Forms.Label()
     Me.tbInvestorSurname = New System.Windows.Forms.TextBox()
     Me.btAddInvestor = New System.Windows.Forms.Button()
-    Me.btGetInvestorList = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -99,7 +111,7 @@ Partial Class Form1
     '
     'tbEmail
     '
-    Me.tbEmail.Location = New System.Drawing.Point(57, 294)
+    Me.tbEmail.Location = New System.Drawing.Point(57, 256)
     Me.tbEmail.Name = "tbEmail"
     Me.tbEmail.Size = New System.Drawing.Size(112, 20)
     Me.tbEmail.TabIndex = 7
@@ -107,7 +119,7 @@ Partial Class Form1
     'Label1
     '
     Me.Label1.AutoSize = True
-    Me.Label1.Location = New System.Drawing.Point(54, 278)
+    Me.Label1.Location = New System.Drawing.Point(54, 240)
     Me.Label1.Name = "Label1"
     Me.Label1.Size = New System.Drawing.Size(32, 13)
     Me.Label1.TabIndex = 4
@@ -159,18 +171,18 @@ Partial Class Form1
     'Label6
     '
     Me.Label6.AutoSize = True
-    Me.Label6.Location = New System.Drawing.Point(54, 239)
+    Me.Label6.Location = New System.Drawing.Point(54, 279)
     Me.Label6.Name = "Label6"
-    Me.Label6.Size = New System.Drawing.Size(94, 13)
+    Me.Label6.Size = New System.Drawing.Size(53, 13)
     Me.Label6.TabIndex = 14
-    Me.Label6.Text = "Cellphone Number"
+    Me.Label6.Text = "Password"
     '
-    'tbCellNo
+    'tbPassword
     '
-    Me.tbCellNo.Location = New System.Drawing.Point(57, 255)
-    Me.tbCellNo.Name = "tbCellNo"
-    Me.tbCellNo.Size = New System.Drawing.Size(112, 20)
-    Me.tbCellNo.TabIndex = 6
+    Me.tbPassword.Location = New System.Drawing.Point(57, 295)
+    Me.tbPassword.Name = "tbPassword"
+    Me.tbPassword.Size = New System.Drawing.Size(112, 20)
+    Me.tbPassword.TabIndex = 6
     '
     'Label7
     '
@@ -237,7 +249,7 @@ Partial Class Form1
     Me.TabPage1.Controls.Add(Me.Label1)
     Me.TabPage1.Controls.Add(Me.Label6)
     Me.TabPage1.Controls.Add(Me.Label2)
-    Me.TabPage1.Controls.Add(Me.tbCellNo)
+    Me.TabPage1.Controls.Add(Me.tbPassword)
     Me.TabPage1.Controls.Add(Me.Label3)
     Me.TabPage1.Controls.Add(Me.Button2)
     Me.TabPage1.Controls.Add(Me.TextBox4)
@@ -252,6 +264,20 @@ Partial Class Form1
     '
     'TabPage2
     '
+    Me.TabPage2.Controls.Add(Me.cbReadyToInvest)
+    Me.TabPage2.Controls.Add(Me.cbFicaVerified)
+    Me.TabPage2.Controls.Add(Me.Label24)
+    Me.TabPage2.Controls.Add(Me.tbPostalCode)
+    Me.TabPage2.Controls.Add(Me.Label23)
+    Me.TabPage2.Controls.Add(Me.tbCountryID)
+    Me.TabPage2.Controls.Add(Me.Label22)
+    Me.TabPage2.Controls.Add(Me.tbAddressLine2)
+    Me.TabPage2.Controls.Add(Me.Label21)
+    Me.TabPage2.Controls.Add(Me.tbAddressLine1)
+    Me.TabPage2.Controls.Add(Me.Label20)
+    Me.TabPage2.Controls.Add(Me.tbTaxNumber)
+    Me.TabPage2.Controls.Add(Me.Label19)
+    Me.TabPage2.Controls.Add(Me.tbOTPMethod)
     Me.TabPage2.Controls.Add(Me.btGetInvestorList)
     Me.TabPage2.Controls.Add(Me.btUpdateInvestor)
     Me.TabPage2.Controls.Add(Me.btDeleteInvestor)
@@ -269,10 +295,8 @@ Partial Class Form1
     Me.TabPage2.Controls.Add(Me.Label14)
     Me.TabPage2.Controls.Add(Me.tbInvestorTypeID)
     Me.TabPage2.Controls.Add(Me.Label13)
-    Me.TabPage2.Controls.Add(Me.tbInvestorSecondName)
     Me.TabPage2.Controls.Add(Me.Label9)
     Me.TabPage2.Controls.Add(Me.tbInvestorFirstname)
-    Me.TabPage2.Controls.Add(Me.Label10)
     Me.TabPage2.Controls.Add(Me.tbInvestorIDNo)
     Me.TabPage2.Controls.Add(Me.Label11)
     Me.TabPage2.Controls.Add(Me.Label12)
@@ -285,6 +309,131 @@ Partial Class Form1
     Me.TabPage2.TabIndex = 1
     Me.TabPage2.Text = "Investors"
     Me.TabPage2.UseVisualStyleBackColor = True
+    '
+    'cbReadyToInvest
+    '
+    Me.cbReadyToInvest.AutoSize = True
+    Me.cbReadyToInvest.Location = New System.Drawing.Point(164, 296)
+    Me.cbReadyToInvest.Name = "cbReadyToInvest"
+    Me.cbReadyToInvest.Size = New System.Drawing.Size(105, 17)
+    Me.cbReadyToInvest.TabIndex = 59
+    Me.cbReadyToInvest.Text = "Ready To Invest"
+    Me.cbReadyToInvest.UseVisualStyleBackColor = True
+    '
+    'cbFicaVerified
+    '
+    Me.cbFicaVerified.AutoSize = True
+    Me.cbFicaVerified.Location = New System.Drawing.Point(164, 273)
+    Me.cbFicaVerified.Name = "cbFicaVerified"
+    Me.cbFicaVerified.Size = New System.Drawing.Size(84, 17)
+    Me.cbFicaVerified.TabIndex = 58
+    Me.cbFicaVerified.Text = "Fica Verified"
+    Me.cbFicaVerified.UseVisualStyleBackColor = True
+    '
+    'Label24
+    '
+    Me.Label24.AutoSize = True
+    Me.Label24.Location = New System.Drawing.Point(161, 230)
+    Me.Label24.Name = "Label24"
+    Me.Label24.Size = New System.Drawing.Size(64, 13)
+    Me.Label24.TabIndex = 57
+    Me.Label24.Text = "Postal Code"
+    '
+    'tbPostalCode
+    '
+    Me.tbPostalCode.Location = New System.Drawing.Point(164, 246)
+    Me.tbPostalCode.Name = "tbPostalCode"
+    Me.tbPostalCode.Size = New System.Drawing.Size(112, 20)
+    Me.tbPostalCode.TabIndex = 56
+    '
+    'Label23
+    '
+    Me.Label23.AutoSize = True
+    Me.Label23.Location = New System.Drawing.Point(161, 191)
+    Me.Label23.Name = "Label23"
+    Me.Label23.Size = New System.Drawing.Size(54, 13)
+    Me.Label23.TabIndex = 55
+    Me.Label23.Text = "CountryID"
+    '
+    'tbCountryID
+    '
+    Me.tbCountryID.Location = New System.Drawing.Point(164, 207)
+    Me.tbCountryID.Name = "tbCountryID"
+    Me.tbCountryID.Size = New System.Drawing.Size(112, 20)
+    Me.tbCountryID.TabIndex = 54
+    '
+    'Label22
+    '
+    Me.Label22.AutoSize = True
+    Me.Label22.Location = New System.Drawing.Point(161, 152)
+    Me.Label22.Name = "Label22"
+    Me.Label22.Size = New System.Drawing.Size(77, 13)
+    Me.Label22.TabIndex = 53
+    Me.Label22.Text = "Address Line 2"
+    '
+    'tbAddressLine2
+    '
+    Me.tbAddressLine2.Location = New System.Drawing.Point(164, 168)
+    Me.tbAddressLine2.Name = "tbAddressLine2"
+    Me.tbAddressLine2.Size = New System.Drawing.Size(112, 20)
+    Me.tbAddressLine2.TabIndex = 52
+    '
+    'Label21
+    '
+    Me.Label21.AutoSize = True
+    Me.Label21.Location = New System.Drawing.Point(161, 113)
+    Me.Label21.Name = "Label21"
+    Me.Label21.Size = New System.Drawing.Size(77, 13)
+    Me.Label21.TabIndex = 51
+    Me.Label21.Text = "Address Line 1"
+    '
+    'tbAddressLine1
+    '
+    Me.tbAddressLine1.Location = New System.Drawing.Point(164, 129)
+    Me.tbAddressLine1.Name = "tbAddressLine1"
+    Me.tbAddressLine1.Size = New System.Drawing.Size(112, 20)
+    Me.tbAddressLine1.TabIndex = 50
+    '
+    'Label20
+    '
+    Me.Label20.AutoSize = True
+    Me.Label20.Location = New System.Drawing.Point(161, 74)
+    Me.Label20.Name = "Label20"
+    Me.Label20.Size = New System.Drawing.Size(65, 13)
+    Me.Label20.TabIndex = 49
+    Me.Label20.Text = "Tax Number"
+    '
+    'tbTaxNumber
+    '
+    Me.tbTaxNumber.Location = New System.Drawing.Point(164, 90)
+    Me.tbTaxNumber.Name = "tbTaxNumber"
+    Me.tbTaxNumber.Size = New System.Drawing.Size(112, 20)
+    Me.tbTaxNumber.TabIndex = 48
+    '
+    'Label19
+    '
+    Me.Label19.AutoSize = True
+    Me.Label19.Location = New System.Drawing.Point(161, 35)
+    Me.Label19.Name = "Label19"
+    Me.Label19.Size = New System.Drawing.Size(68, 13)
+    Me.Label19.TabIndex = 47
+    Me.Label19.Text = "OTP Method"
+    '
+    'tbOTPMethod
+    '
+    Me.tbOTPMethod.Location = New System.Drawing.Point(164, 51)
+    Me.tbOTPMethod.Name = "tbOTPMethod"
+    Me.tbOTPMethod.Size = New System.Drawing.Size(112, 20)
+    Me.tbOTPMethod.TabIndex = 46
+    '
+    'btGetInvestorList
+    '
+    Me.btGetInvestorList.Location = New System.Drawing.Point(486, 375)
+    Me.btGetInvestorList.Name = "btGetInvestorList"
+    Me.btGetInvestorList.Size = New System.Drawing.Size(95, 23)
+    Me.btGetInvestorList.TabIndex = 45
+    Me.btGetInvestorList.Text = "GetInvestorList"
+    Me.btGetInvestorList.UseVisualStyleBackColor = True
     '
     'btUpdateInvestor
     '
@@ -332,7 +481,7 @@ Partial Class Form1
     'Label18
     '
     Me.Label18.AutoSize = True
-    Me.Label18.Location = New System.Drawing.Point(27, 191)
+    Me.Label18.Location = New System.Drawing.Point(27, 152)
     Me.Label18.Name = "Label18"
     Me.Label18.Size = New System.Drawing.Size(32, 13)
     Me.Label18.TabIndex = 39
@@ -349,7 +498,7 @@ Partial Class Form1
     '
     'tbInvestorEmail
     '
-    Me.tbInvestorEmail.Location = New System.Drawing.Point(27, 207)
+    Me.tbInvestorEmail.Location = New System.Drawing.Point(27, 168)
     Me.tbInvestorEmail.Name = "tbInvestorEmail"
     Me.tbInvestorEmail.Size = New System.Drawing.Size(112, 20)
     Me.tbInvestorEmail.TabIndex = 37
@@ -387,7 +536,7 @@ Partial Class Form1
     '
     'tbInvestorUserID
     '
-    Me.tbInvestorUserID.Location = New System.Drawing.Point(27, 332)
+    Me.tbInvestorUserID.Location = New System.Drawing.Point(27, 90)
     Me.tbInvestorUserID.Name = "tbInvestorUserID"
     Me.tbInvestorUserID.Size = New System.Drawing.Size(112, 20)
     Me.tbInvestorUserID.TabIndex = 31
@@ -395,7 +544,7 @@ Partial Class Form1
     'Label14
     '
     Me.Label14.AutoSize = True
-    Me.Label14.Location = New System.Drawing.Point(24, 316)
+    Me.Label14.Location = New System.Drawing.Point(24, 74)
     Me.Label14.Name = "Label14"
     Me.Label14.Size = New System.Drawing.Size(40, 13)
     Me.Label14.TabIndex = 30
@@ -403,7 +552,7 @@ Partial Class Form1
     '
     'tbInvestorTypeID
     '
-    Me.tbInvestorTypeID.Location = New System.Drawing.Point(27, 375)
+    Me.tbInvestorTypeID.Location = New System.Drawing.Point(27, 207)
     Me.tbInvestorTypeID.Name = "tbInvestorTypeID"
     Me.tbInvestorTypeID.Size = New System.Drawing.Size(112, 20)
     Me.tbInvestorTypeID.TabIndex = 29
@@ -411,18 +560,11 @@ Partial Class Form1
     'Label13
     '
     Me.Label13.AutoSize = True
-    Me.Label13.Location = New System.Drawing.Point(24, 359)
+    Me.Label13.Location = New System.Drawing.Point(24, 191)
     Me.Label13.Name = "Label13"
     Me.Label13.Size = New System.Drawing.Size(86, 13)
     Me.Label13.TabIndex = 28
     Me.Label13.Text = "Investor Type ID"
-    '
-    'tbInvestorSecondName
-    '
-    Me.tbInvestorSecondName.Location = New System.Drawing.Point(27, 90)
-    Me.tbInvestorSecondName.Name = "tbInvestorSecondName"
-    Me.tbInvestorSecondName.Size = New System.Drawing.Size(112, 20)
-    Me.tbInvestorSecondName.TabIndex = 21
     '
     'Label9
     '
@@ -440,18 +582,9 @@ Partial Class Form1
     Me.tbInvestorFirstname.Size = New System.Drawing.Size(112, 20)
     Me.tbInvestorFirstname.TabIndex = 19
     '
-    'Label10
-    '
-    Me.Label10.AutoSize = True
-    Me.Label10.Location = New System.Drawing.Point(24, 74)
-    Me.Label10.Name = "Label10"
-    Me.Label10.Size = New System.Drawing.Size(75, 13)
-    Me.Label10.TabIndex = 26
-    Me.Label10.Text = "Second Name"
-    '
     'tbInvestorIDNo
     '
-    Me.tbInvestorIDNo.Location = New System.Drawing.Point(27, 168)
+    Me.tbInvestorIDNo.Location = New System.Drawing.Point(27, 327)
     Me.tbInvestorIDNo.Name = "tbInvestorIDNo"
     Me.tbInvestorIDNo.Size = New System.Drawing.Size(112, 20)
     Me.tbInvestorIDNo.TabIndex = 23
@@ -459,7 +592,7 @@ Partial Class Form1
     'Label11
     '
     Me.Label11.AutoSize = True
-    Me.Label11.Location = New System.Drawing.Point(24, 152)
+    Me.Label11.Location = New System.Drawing.Point(24, 311)
     Me.Label11.Name = "Label11"
     Me.Label11.Size = New System.Drawing.Size(35, 13)
     Me.Label11.TabIndex = 20
@@ -490,15 +623,6 @@ Partial Class Form1
     Me.btAddInvestor.Text = "Add Investor"
     Me.btAddInvestor.UseVisualStyleBackColor = True
     '
-    'btGetInvestorList
-    '
-    Me.btGetInvestorList.Location = New System.Drawing.Point(486, 375)
-    Me.btGetInvestorList.Name = "btGetInvestorList"
-    Me.btGetInvestorList.Size = New System.Drawing.Size(95, 23)
-    Me.btGetInvestorList.TabIndex = 45
-    Me.btGetInvestorList.Text = "GetInvestorList"
-    Me.btGetInvestorList.UseVisualStyleBackColor = True
-    '
     'Form1
     '
     Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -526,7 +650,7 @@ Partial Class Form1
   Friend WithEvents Label4 As System.Windows.Forms.Label
   Friend WithEvents TextBox4 As System.Windows.Forms.TextBox
   Friend WithEvents Label6 As System.Windows.Forms.Label
-  Friend WithEvents tbCellNo As System.Windows.Forms.TextBox
+  Friend WithEvents tbPassword As System.Windows.Forms.TextBox
   Friend WithEvents Label7 As System.Windows.Forms.Label
   Friend WithEvents tbSurname As System.Windows.Forms.TextBox
   Friend WithEvents Label8 As System.Windows.Forms.Label
@@ -535,10 +659,8 @@ Partial Class Form1
   Friend WithEvents TabControl1 As System.Windows.Forms.TabControl
   Friend WithEvents TabPage1 As System.Windows.Forms.TabPage
   Friend WithEvents TabPage2 As System.Windows.Forms.TabPage
-  Friend WithEvents tbInvestorSecondName As System.Windows.Forms.TextBox
   Friend WithEvents Label9 As System.Windows.Forms.Label
   Friend WithEvents tbInvestorFirstname As System.Windows.Forms.TextBox
-  Friend WithEvents Label10 As System.Windows.Forms.Label
   Friend WithEvents tbInvestorIDNo As System.Windows.Forms.TextBox
   Friend WithEvents Label11 As System.Windows.Forms.Label
   Friend WithEvents Label12 As System.Windows.Forms.Label
@@ -561,5 +683,19 @@ Partial Class Form1
   Friend WithEvents Label5 As System.Windows.Forms.Label
   Friend WithEvents TextBox5 As System.Windows.Forms.TextBox
   Friend WithEvents btGetInvestorList As System.Windows.Forms.Button
+  Friend WithEvents Label19 As System.Windows.Forms.Label
+  Friend WithEvents tbOTPMethod As System.Windows.Forms.TextBox
+  Friend WithEvents cbReadyToInvest As System.Windows.Forms.CheckBox
+  Friend WithEvents cbFicaVerified As System.Windows.Forms.CheckBox
+  Friend WithEvents Label24 As System.Windows.Forms.Label
+  Friend WithEvents tbPostalCode As System.Windows.Forms.TextBox
+  Friend WithEvents Label23 As System.Windows.Forms.Label
+  Friend WithEvents tbCountryID As System.Windows.Forms.TextBox
+  Friend WithEvents Label22 As System.Windows.Forms.Label
+  Friend WithEvents tbAddressLine2 As System.Windows.Forms.TextBox
+  Friend WithEvents Label21 As System.Windows.Forms.Label
+  Friend WithEvents tbAddressLine1 As System.Windows.Forms.TextBox
+  Friend WithEvents Label20 As System.Windows.Forms.Label
+  Friend WithEvents tbTaxNumber As System.Windows.Forms.TextBox
 
 End Class

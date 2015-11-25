@@ -78,18 +78,20 @@ Public Class RegisterVM
         End If
         UserList = UserList.Save()
 
-        Dim InvestorList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.NewInvestorList
-        Dim Investor As CSLib.Investors.Investor = InvestorList.AddNew
-        With Investor
-          .InvestorTypeID = Me.InvestorTypeID
-          .FirstName = Me.FirstName
-          .Surname = Me.LastName
-          .IDNo = Me.IDNo
-          .CellNo = Me.CellNo
-          .EmailAddress = Me.EmailAddress
-          .UserID = User.UserID
-        End With
-        InvestorList = InvestorList.Save()
+        ''  No longer used, registration happens on the client website (API)
+        'Dim InvestorList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.NewInvestorList
+        'Dim Investor As CSLib.Investors.Investor = InvestorList.AddNew
+        'With Investor
+        '  .InvestorTypeID = Me.InvestorTypeID
+        '  .FirstName = Me.FirstName
+        '  .Surname = Me.LastName
+        '  .IDNo = Me.IDNo
+        '  .CellNo = Me.CellNo
+        '  .EmailAddress = Me.EmailAddress
+        '  .UserID = User.UserID
+        'End With
+        'InvestorList = InvestorList.Save()
+
     End Select
 
     'AddMessage(Singular.Web.MessageType.Warning, "Register", "Registration not yet supported.")

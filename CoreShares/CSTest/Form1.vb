@@ -67,7 +67,7 @@ Public Class Form1
       .FirstName = tbFirstname.Text,
       .Surname = tbSurname.Text,
       .EmailAddress = tbEmail.Text,
-      .Password = tbCellNo.Text
+      .Password = tbPassword.Text
       }
 
     'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security?GUID=" + GUID.ToString + "&FirstName=" + tbFirstname.Text + "&Surname=" + tbSurname.Text + "&EmailAddress=" + tbEmail.Text + "&CellNo=" + tbCellNo.Text + "&ThrowError=" + ThorwExcpetion), HttpWebRequest)\Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security?GUID=" + GUID.ToString + "&FirstName=" + tbFirstname.Text + "&Surname=" + tbSurname.Text + "&EmailAddress=" + tbEmail.Text + "&CellNo=" + tbCellNo.Text + "&ThrowError=" + ThorwExcpetion), HttpWebRequest)\
@@ -139,17 +139,30 @@ Public Class Form1
 
       Dim GUID As Guid
       GUID = GUID.NewGuid()
+      Dim UserID As Integer
+      If tbInvestorUserID.Text.Length > 0 Then
+        UserID = tbInvestorUserID.Text
+      End If
+
 
       Dim investor As New CSWeb.Api.Models.Investor() With {
-        .GUID = GUID,
+        .Guid = GUID,
+        .UserID = UserID,
         .FirstName = tbInvestorFirstname.Text,
-        .SecondName = tbInvestorSecondName.Text,
         .Surname = tbInvestorSurname.Text,
-        .IDNo = tbInvestorIDNo.Text,
         .EmailAddress = tbInvestorEmail.Text,
         .CellNo = tbInvestorCellNo.Text,
-        .InvestorTypeID = tbInvestorTypeID.Text
+        .IDNo = tbInvestorIDNo.Text,
+        .TaxNumber = tbTaxNumber.Text,
+        .AddressLine1 = tbAddressLine1.Text,
+        .AddressLine2 = tbAddressLine2.Text,
+        .PostalCode = tbPostalCode.Text
         }
+      '.OTPMethod = tbOTPMethod.Text,
+      '.CountryID = tbCountryID.Text,
+      '.InvestorTypeID = tbInvestorTypeID.Text,
+      '.BirthDate = tbBirthDate.Text,
+
 
       'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "InvestorDetails"), HttpWebRequest)
       Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Investor"), HttpWebRequest)
@@ -184,7 +197,7 @@ Public Class Form1
           MessageBox.Show(err)
         End Using
       End Try
-      
+
     Else
       MessageBox.Show("Please Login first")
     End If
@@ -197,7 +210,6 @@ Public Class Form1
 
       Dim investor As New CSWeb.Api.Models.Investor() With {
         .FirstName = tbInvestorFirstname.Text,
-        .SecondName = tbInvestorSecondName.Text,
         .Surname = tbInvestorSurname.Text,
         .IDNo = tbInvestorIDNo.Text,
         .EmailAddress = tbInvestorEmail.Text,
