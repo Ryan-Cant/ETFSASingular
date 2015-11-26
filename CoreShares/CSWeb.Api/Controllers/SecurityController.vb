@@ -82,32 +82,50 @@ Public Class SecurityController
     'APIHelpers.AddCustomResponseHeaders(HttpResponse)
 
     Dim guid As Guid = guid.Parse(guidString)
-    Dim RegistrationList As CSLib.Security.RegistrationList = CSLib.Security.RegistrationList.GetRegistrationList(guid)
-    Dim Registration As CSLib.Security.Registration
+    'Dim RegistrationList As CSLib.Security.RegistrationList = CSLib.Security.RegistrationList.GetRegistrationList(guid)
+    ' Dim Registration As CSLib.Security.Registration
 
-    Registration = RegistrationList(0)
+    ' Registration = RegistrationList(0)
 
-    'APIHelpers.BuildObjectFromModel(Registration, RegisterModel)
+
+
+    Dim cProc As New Singular.CommandProc("[updProcs].[updRegistration]")
+    cProc.Parameters.AddWithValue("@RecordUID", guid)
+    cProc.CommandType = CommandType.StoredProcedure
+    cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+    cProc = cProc.Execute()
 
     Dim Response As New APIResponse()
+    Response.GUID = guid
+    Response.ObjectType = "RegistrationActivation"
 
-    Dim Save As Singular.SaveHelper = Registration.TrySave(GetType(CSLib.Security.RegistrationList))
-    With Save
-      Response.GUID = Registration.Guid
-      Response.ObjectType = Registration.GetType.Name
-      Response.Success = .Success
-      If Not .Success Then
+    If cProc.DataRow(0) = 0 Then
+      Response.Success = False
 
-        If .Error IsNot Nothing Then
-          Throw .Error
-        End If
+      Dim ae = New APIValidationMessage()
+      ae.Detail = cProc.DataRow(1).ToString
+      ae.PrimaryProperty = "RegistrationActivation"
+      Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+      ApiErrorList.Add(ae)
+      Response.APIValidationMessageList = ApiErrorList
 
-        Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
-        APIHelpers.BuildErrorLists(ApiErrorList, Registration)
+    Else
+      Response.Success = True
+    End If
 
-        Response.APIValidationMessageList = ApiErrorList
-      End If
-    End With
+
+
+    'If Not .Success Then
+
+    '  If .Error IsNot Nothing Then
+    '    Throw .Error
+    '  End If
+
+    '  'Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+    '  'APIHelpers.BuildErrorLists(ApiErrorList, )
+
+    '  'Response.APIValidationMessageList = ApiErrorList
+    'End If
 
     Return Response
 

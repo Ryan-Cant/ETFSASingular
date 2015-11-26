@@ -418,14 +418,7 @@ Public Class Form1
 
     Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security?guidString=" + RegGUID.ToString), HttpWebRequest)
     httpWebRequest.ContentType = "application/json"
-
-    Dim root As JToken = JObject.Parse(JsonToken)
-    Dim Token As JToken = root("AuthToken")
-    Dim ExpireDate As JToken = root("ExpiryDate")
-
-    httpWebRequest.Headers.Set("Token", Token.ToString)
-    httpWebRequest.Method = "PUT"
-
+    httpWebRequest.Method = "POST"
 
 
     Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
