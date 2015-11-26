@@ -89,6 +89,7 @@ Public Class Form1
       Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
       Using streamReader = New StreamReader(httpResponse.GetResponseStream())
         Dim result = streamReader.ReadToEnd()
+        tbRegGuid.Text = GUID.ToString
         MessageBox.Show(result)
       End Using
     Catch ex As Exception
@@ -402,6 +403,57 @@ Public Class Form1
     'End If
   End Sub
 
+  Private Sub btnActivate_Click(sender As Object, e As EventArgs) Handles btnActivate.Click
+
+
+    Dim RegGUID As Guid
+
+    RegGUID = Guid.Parse(tbRegGuid.Text)
+
+
+    Dim register As New CSWeb.Api.Models.Registration() With {
+      .Guid = RegGUID
+      }
+
+
+    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security?guidString=" + RegGUID.ToString), HttpWebRequest)
+    httpWebRequest.ContentType = "application/json"
+
+    Dim root As JToken = JObject.Parse(JsonToken)
+    Dim Token As JToken = root("AuthToken")
+    Dim ExpireDate As JToken = root("ExpiryDate")
+
+    httpWebRequest.Headers.Set("Token", Token.ToString)
+    httpWebRequest.Method = "PUT"
+
+
+
+    Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+      streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(register))
+      streamWriter.Flush()
+      streamWriter.Close()
+
+    End Using
+    Try
+
+      TestUtils.OverrideCertificateValidation()
+
+      Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+      Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+        Dim result = streamReader.ReadToEnd()
+        MessageBox.Show(result)
+      End Using
+    Catch ex As Exception
+      MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Error")
+    End Try
+
+
+
+
+
+
+  End Sub
 End Class
 
 

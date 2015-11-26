@@ -74,6 +74,45 @@ Public Class SecurityController
 
   End Function
 
+  ' PUT api/Register
+  <AllowAnonymous>
+  Public Function ActivateRegistation(ByVal guidString As String) As APIResponse
+
+    'Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
+    'APIHelpers.AddCustomResponseHeaders(HttpResponse)
+
+    Dim guid As Guid = guid.Parse(guidString)
+    Dim RegistrationList As CSLib.Security.RegistrationList = CSLib.Security.RegistrationList.GetRegistrationList(guid)
+    Dim Registration As CSLib.Security.Registration
+
+    Registration = RegistrationList(0)
+
+    'APIHelpers.BuildObjectFromModel(Registration, RegisterModel)
+
+    Dim Response As New APIResponse()
+
+    Dim Save As Singular.SaveHelper = Registration.TrySave(GetType(CSLib.Security.RegistrationList))
+    With Save
+      Response.GUID = Registration.Guid
+      Response.ObjectType = Registration.GetType.Name
+      Response.Success = .Success
+      If Not .Success Then
+
+        If .Error IsNot Nothing Then
+          Throw .Error
+        End If
+
+        Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+        APIHelpers.BuildErrorLists(ApiErrorList, Registration)
+
+        Response.APIValidationMessageList = ApiErrorList
+      End If
+    End With
+
+    Return Response
+
+  End Function
+
   <AllowAnonymous>
   Public Function ThrowException(ByVal ThrowEx As Boolean) As APIResponse
 

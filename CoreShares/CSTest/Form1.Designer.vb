@@ -80,6 +80,9 @@ Partial Class Form1
     Me.Label12 = New System.Windows.Forms.Label()
     Me.tbInvestorSurname = New System.Windows.Forms.TextBox()
     Me.btAddInvestor = New System.Windows.Forms.Button()
+    Me.btnActivate = New System.Windows.Forms.Button()
+    Me.Label10 = New System.Windows.Forms.Label()
+    Me.tbRegGuid = New System.Windows.Forms.TextBox()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -237,6 +240,9 @@ Partial Class Form1
     '
     'TabPage1
     '
+    Me.TabPage1.Controls.Add(Me.Label10)
+    Me.TabPage1.Controls.Add(Me.tbRegGuid)
+    Me.TabPage1.Controls.Add(Me.btnActivate)
     Me.TabPage1.Controls.Add(Me.tbSurname)
     Me.TabPage1.Controls.Add(Me.btThrowException)
     Me.TabPage1.Controls.Add(Me.Button1)
@@ -623,6 +629,31 @@ Partial Class Form1
     Me.btAddInvestor.Text = "Add Investor"
     Me.btAddInvestor.UseVisualStyleBackColor = True
     '
+    'btnActivate
+    '
+    Me.btnActivate.Location = New System.Drawing.Point(213, 320)
+    Me.btnActivate.Name = "btnActivate"
+    Me.btnActivate.Size = New System.Drawing.Size(75, 23)
+    Me.btnActivate.TabIndex = 20
+    Me.btnActivate.Text = "Activate"
+    Me.btnActivate.UseVisualStyleBackColor = True
+    '
+    'Label10
+    '
+    Me.Label10.AutoSize = True
+    Me.Label10.Location = New System.Drawing.Point(19, 316)
+    Me.Label10.Name = "Label10"
+    Me.Label10.Size = New System.Drawing.Size(52, 13)
+    Me.Label10.TabIndex = 22
+    Me.Label10.Text = "Reg Guid"
+    '
+    'tbRegGuid
+    '
+    Me.tbRegGuid.Location = New System.Drawing.Point(22, 332)
+    Me.tbRegGuid.Name = "tbRegGuid"
+    Me.tbRegGuid.Size = New System.Drawing.Size(112, 20)
+    Me.tbRegGuid.TabIndex = 21
+    '
     'Form1
     '
     Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -697,5 +728,8 @@ Partial Class Form1
   Friend WithEvents tbAddressLine1 As System.Windows.Forms.TextBox
   Friend WithEvents Label20 As System.Windows.Forms.Label
   Friend WithEvents tbTaxNumber As System.Windows.Forms.TextBox
+  Friend WithEvents btnActivate As System.Windows.Forms.Button
+  Friend WithEvents Label10 As System.Windows.Forms.Label
+  Friend WithEvents tbRegGuid As System.Windows.Forms.TextBox
 
 End Class

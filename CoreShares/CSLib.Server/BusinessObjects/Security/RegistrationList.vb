@@ -41,10 +41,18 @@ Namespace Security
         Public Class Criteria
             Inherits CriteriaBase(Of Criteria)
 
-            Public Sub New()
+      Public GUID As Guid
+
+      Public Sub New()
 
 
-            End Sub
+      End Sub
+
+      Public Sub New(ByVal GUID As Guid)
+
+        Me.GUID = GUID
+
+      End Sub
 
         End Class
 
@@ -64,7 +72,13 @@ Namespace Security
 
             Return DataPortal.Fetch(Of RegistrationList)(New Criteria())
 
-        End Function
+    End Function
+
+    Public Shared Function GetRegistrationList(ByVal guid As Guid) As RegistrationList
+
+      Return DataPortal.Fetch(Of RegistrationList)(New Criteria(guid))
+
+    End Function
 
         Private Sub Fetch(sdr As SafeDataReader)
 

@@ -380,14 +380,25 @@ Namespace Investors
       AddPrimaryKeyParam(cm, InvestorIDProperty)
 
       cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
+
+      If Me.IsNew Then
+        cm.Parameters.AddWithValue("@UserID", Singular.Misc.ZeroNothingDBNull(UserID))
+      End If
+
+
       cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
       cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))
-      cm.Parameters.AddWithValue("@IDNo", GetProperty(IDNoProperty))
       cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))
+      cm.Parameters.AddWithValue("@OTPMethod", Singular.Misc.ZeroNothingDBNull(OTPMethod))
       cm.Parameters.AddWithValue("@CellNo", GetProperty(CellNoProperty))
+      cm.Parameters.AddWithValue("@IDNo", GetProperty(IDNoProperty))
       cm.Parameters.AddWithValue("@BirthDate", Singular.Misc.NothingDBNull(BirthDate))
-      cm.Parameters.AddWithValue("@UserID", Singular.Misc.ZeroNothingDBNull(UserID))
-      cm.Parameters.AddWithValue("@InvestorTypeID", Singular.Misc.ZeroNothingDBNull(GetProperty(InvestorTypeIDProperty)))
+      cm.Parameters.AddWithValue("@InvestorTypeID", Singular.Misc.ZeroNothingDBNull(InvestorTypeID))
+      cm.Parameters.AddWithValue("@TaxNumber", GetProperty(TaxNumberProperty))
+      cm.Parameters.AddWithValue("@AddressLine1", GetProperty(AddressLine1Property))
+      cm.Parameters.AddWithValue("@AddressLine2", GetProperty(AddressLine2Property))
+      cm.Parameters.AddWithValue("@CountryID", Singular.Misc.ZeroNothingDBNull(CountryID))
+      cm.Parameters.AddWithValue("@PostalCode", GetProperty(PostalCodeProperty))
 
       Return Sub()
                'Post Save
