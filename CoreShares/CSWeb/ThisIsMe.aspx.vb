@@ -110,7 +110,7 @@ Public Class ThisIsMeVM
         End If
       Case "Update"
         If String.IsNullOrEmpty(Me.TimID) Then Exit Select
-        Dim data As New CSLib.ThisIsMe.AppendAddressData
+        Dim data As New CSLib.API.ThisIsMeAPI.AppendAddressData
         Dim r = CSLib.CommonData.Lists.ThisIsMe.UpdateAddress(Me.TimID, data)
         Me.AddressUpdateStatus = r.status
         Me.AddressUpdateError = r.error

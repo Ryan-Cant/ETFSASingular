@@ -54,11 +54,11 @@ Public Class CommonData
 
 
 
-    Public ReadOnly Property ThisIsMe As CSLib.ThisIsMe
+    Public ReadOnly Property ThisIsMe As CSLib.API.ThisIsMeAPI
       Get
         Return RegisterList(Singular.CommonData.ContextType.Session, Function(c) c.ThisIsMe,
                             Function()
-                              Return New CSLib.ThisIsMe
+                              Return New CSLib.API.ThisIsMeAPI
                             End Function)
       End Get
     End Property

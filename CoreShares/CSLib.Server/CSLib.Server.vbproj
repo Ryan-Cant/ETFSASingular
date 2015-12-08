@@ -87,8 +87,10 @@
     <Import Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BusinessObjects\API\APIBase.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI.vb" />
     <Compile Include="BusinessObjects\API\test.vb" />
-    <Compile Include="BusinessObjects\API\ThisIsMe.vb" />
+    <Compile Include="BusinessObjects\API\ThisIsMeAPI.vb" />
     <Compile Include="BusinessObjects\Investors\Investor.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetail.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailList.vb" />
