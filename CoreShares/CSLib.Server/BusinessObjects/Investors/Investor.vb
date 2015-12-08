@@ -279,6 +279,24 @@ Namespace Investors
 
 #End Region
 
+#Region " Child Objects "
+
+    Public Shared BankDetailsProperty As PropertyInfo(Of InvestorBankDetail) = RegisterProperty(Of InvestorBankDetail)(Function(c) c.BankDetails, "Investor Bank Details")
+    ''' <summary>
+    ''' Gets and sets the Old value
+    ''' </summary>
+    <Display(Name:="Investor Bank Details", Description:="")>
+    Public Property BankDetails() As InvestorBankDetail
+      Get
+        Return GetProperty(BankDetailsProperty)
+      End Get
+      Set(ByVal Value As InvestorBankDetail)
+        SetProperty(BankDetailsProperty, Value)
+      End Set
+    End Property
+
+#End Region
+
 #Region " Methods "
 
     Protected Overrides Function GetIdValue() As Object

@@ -100,6 +100,18 @@ Namespace Investors
       End While
       Me.RaiseListChangedEvents = True
 
+      Dim parent As Investor = Nothing
+      If sdr.NextResult() Then
+        While sdr.Read
+          If parent Is Nothing OrElse parent.InvestorID <> sdr.GetInt32(1) Then
+            parent = Me.GetItem(sdr.GetInt32(1))
+          End If
+          'parent.IFRSBudgetOfferList.RaiseListChangedEvents = False
+          parent.BankDetails = InvestorBankDetail.GetInvestorBankDetail(sdr)
+          'parent.IFRSBudgetOfferList.RaiseListChangedEvents = True
+        End While
+      End If
+
     End Sub
 
     Protected Overrides Sub DataPortal_Fetch(criteria As Object)
