@@ -16,6 +16,11 @@
   Public Property CountryID As Integer
   Public Property PostalCode As String
   Public Property FicaVerified As Boolean
-  Public Property ReadyToInvest As Boolean
+  ' Below properties given default values as CodeFunc needed the completed model
+  ' ToDo: Remove Default values once the respective properties have been implemented properly in Invesor business object
+  Public Property BankID As Integer = 1
+  Public Property BranchCode As String = "000000"
+  Public Property AccountNo As String = "987654321"
+  Public Property StatusID As Integer = 1
 
 End Class

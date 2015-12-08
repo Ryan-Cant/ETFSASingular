@@ -76,12 +76,12 @@ Public Class SecurityController
 
   ' PUT api/Register
   <AllowAnonymous>
-  Public Function ActivateRegistation(ByVal guidString As String) As APIResponse
+  Public Function ActivateRegistation(ByVal EmailAddress As String) As APIResponse
 
     'Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
     'APIHelpers.AddCustomResponseHeaders(HttpResponse)
 
-    Dim guid As Guid = guid.Parse(guidString)
+    'Dim guid As Guid = guid.Parse(guidString)
     'Dim RegistrationList As CSLib.Security.RegistrationList = CSLib.Security.RegistrationList.GetRegistrationList(guid)
     ' Dim Registration As CSLib.Security.Registration
 
@@ -90,13 +90,13 @@ Public Class SecurityController
 
 
     Dim cProc As New Singular.CommandProc("[updProcs].[updRegistration]")
-    cProc.Parameters.AddWithValue("@RecordUID", guid)
+    cProc.Parameters.AddWithValue("@EmailAddress", EmailAddress)
     cProc.CommandType = CommandType.StoredProcedure
     cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
     cProc = cProc.Execute()
 
     Dim Response As New APIResponse()
-    Response.GUID = guid
+    'Response.GUID = guid
     Response.ObjectType = "RegistrationActivation"
 
     If cProc.DataRow(0) = 0 Then
