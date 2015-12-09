@@ -428,7 +428,9 @@ Namespace Investors
     End Function
 
     Protected Overrides Sub SaveChildren()
-      'No Children
+
+      Me.BankDetails.Save()
+
     End Sub
 
     Protected Overrides Sub SetupDeleteCommand(cm As SqlCommand)

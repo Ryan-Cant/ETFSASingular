@@ -18,7 +18,7 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
 
       Obj = ObjectList(0)
 
-      APIHelpers.BuildModelFromObject(Model, Obj)
+      BuildModel(Model, Obj)
 
       Return Model
     Catch ArgNullEx As ArgumentNullException
@@ -57,8 +57,8 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
       For Each Obj As O In ObjectList
 
         Model = New M
-
-        APIHelpers.BuildModelFromObject(Model, Obj)
+        
+        BuildModel(Model, Obj)
         ModelList.Add(Model)
 
       Next
@@ -84,8 +84,8 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
     Try
 
       Dim Obj As New O
-
-      APIHelpers.BuildObjectFromModel(Obj, Model)
+      
+      BuildObject(Obj, Model)
 
       Dim Response As New APIResponse()
 
@@ -128,7 +128,7 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
 
       Obj = ObjectList(0)
 
-      APIHelpers.BuildObjectFromModel(Obj, Model)
+      BuildObject(Obj, Model)
 
       Dim Response As New APIResponse()
 
@@ -222,6 +222,28 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
     Catch ex As Exception
       Throw ex
     End Try
+
+  End Sub
+
+  Private Sub BuildObject(ByRef BusinessObject As Singular.ISingularBusinessBase, ByVal Model As Api.Models.APIModelBase)
+
+    SetObjectCustomMappedProperties(BusinessObject, Model)
+    APIHelpers.BuildObjectFromModel(BusinessObject, Model)
+
+  End Sub
+
+  Private Sub BuildModel(ByRef Model As Api.Models.APIModelBase, ByVal BusinessObject As Singular.ISingularBusinessBase)
+
+    SetModelCustomMappedProperties(Model, BusinessObject)
+    APIHelpers.BuildModelFromObject(Model, BusinessObject)
+
+  End Sub
+
+  Public Overridable Sub SetObjectCustomMappedProperties(ByRef BusinessObject As O, ByVal Model As M)
+
+  End Sub
+
+  Public Overridable Sub SetModelCustomMappedProperties(ByRef Model As M, ByVal BusinessObject As O)
 
   End Sub
 

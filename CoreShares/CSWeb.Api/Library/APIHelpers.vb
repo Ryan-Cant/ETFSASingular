@@ -16,16 +16,29 @@
 
     'BusinessObject.Guid = Model.GUID
 
-    For Each ObjectProperty As System.Reflection.PropertyInfo In BusinessObject.GetType().GetProperties()
+    'For Each ObjectProperty As System.Reflection.PropertyInfo In BusinessObject.GetType().GetProperties()
 
-      If Not ObjectProperty.PropertyType = GetType(Guid) OrElse BusinessObject.IsNew Then
-        Dim ModelProperty As System.Reflection.PropertyInfo = Model.GetType().GetProperty(ObjectProperty.Name)
+    '  If Not ObjectProperty.PropertyType = GetType(Guid) OrElse BusinessObject.IsNew Then
+    '    Dim ModelProperty As System.Reflection.PropertyInfo = Model.GetType().GetProperty(ObjectProperty.Name)
 
-        If ModelProperty IsNot Nothing AndAlso ObjectProperty.CanWrite Then
-            ObjectProperty.SetValue(BusinessObject, ModelProperty.GetValue(Model))
-        End If
+    '    If ModelProperty IsNot Nothing AndAlso ObjectProperty.CanWrite Then
+    '      ObjectProperty.SetValue(BusinessObject, ModelProperty.GetValue(Model))
+    '    End If
+    '  End If
+
+    'Next
+
+    For Each ModelProperty As System.Reflection.PropertyInfo In Model.GetType().GetProperties()
+
+      Dim ObjectProperty As System.Reflection.PropertyInfo = BusinessObject.GetType().GetProperty(ModelProperty.Name)
+
+      If ObjectProperty IsNot Nothing Then
+        ObjectProperty.SetValue(BusinessObject, ModelProperty.GetValue(Model))
+        'Else
+        '  For Each Child As Singular.ISingularBusinessBase In BusinessObject.GetType().GetProperties().Where(Function(p) TypeOf p Is Singular.ISingularBusinessBase)
+        '    ' ToDo: Try find property in Child objects
+        '  Next
       End If
-
 
     Next
 
