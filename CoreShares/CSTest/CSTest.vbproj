@@ -88,6 +88,18 @@
       <DependentUpon>Form1.vb</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmGlobalAPITest.Designer.vb">
+      <DependentUpon>frmGlobalAPITest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmGlobalAPITest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMainMenu.Designer.vb">
+      <DependentUpon>frmMainMenu.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMainMenu.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>
@@ -107,6 +119,12 @@
   <ItemGroup>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmGlobalAPITest.resx">
+      <DependentUpon>frmGlobalAPITest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMainMenu.resx">
+      <DependentUpon>frmMainMenu.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="My Project\Resources.resx">
       <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
@@ -131,6 +149,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\CSLib.Server\CSLib.Server.vbproj">
+      <Project>{16f5d071-3939-42ac-bcd3-3008ca3185c6}</Project>
+      <Name>CSLib.Server</Name>
+    </ProjectReference>
     <ProjectReference Include="..\CSWeb.Api.Models\CSWeb.Api.Models.vbproj">
       <Project>{fec22daa-ded7-496a-a713-b7694f569ec3}</Project>
       <Name>CSWeb.Api.Models</Name>
