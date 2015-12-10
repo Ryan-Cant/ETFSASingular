@@ -32,7 +32,7 @@
 
       Dim ObjectProperty As System.Reflection.PropertyInfo = BusinessObject.GetType().GetProperty(ModelProperty.Name)
 
-      If ObjectProperty IsNot Nothing Then
+      If ObjectProperty IsNot Nothing AndAlso ObjectProperty.CanWrite AndAlso (Not ObjectProperty.PropertyType = GetType(Guid) OrElse BusinessObject.IsNew) Then
         ObjectProperty.SetValue(BusinessObject, ModelProperty.GetValue(Model))
         'Else
         '  For Each Child As Singular.ISingularBusinessBase In BusinessObject.GetType().GetProperties().Where(Function(p) TypeOf p Is Singular.ISingularBusinessBase)

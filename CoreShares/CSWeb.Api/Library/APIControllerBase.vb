@@ -239,11 +239,11 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
 
   End Sub
 
-  Public Overridable Sub SetObjectCustomMappedProperties(ByRef BusinessObject As O, ByVal Model As M)
+  Protected Overridable Sub SetObjectCustomMappedProperties(ByRef BusinessObject As O, ByVal Model As M)
 
   End Sub
 
-  Public Overridable Sub SetModelCustomMappedProperties(ByRef Model As M, ByVal BusinessObject As O)
+  Protected Overridable Sub SetModelCustomMappedProperties(ByRef Model As M, ByVal BusinessObject As O)
 
   End Sub
 

@@ -22,23 +22,33 @@ Public Class InvestorController
 
   End Function
 
-  Public Overrides Sub SetObjectCustomMappedProperties(ByRef BusinessObject As CSLib.Investors.Investor, ByVal Model As Api.Models.Investor)
+  Protected Overrides Sub SetObjectCustomMappedProperties(ByRef BusinessObject As CSLib.Investors.Investor, ByVal Model As Api.Models.Investor)
 
-    With BusinessObject.BankDetails
-      .BankID = Model.BankID
-      .BranchCode = Model.BranchCode
-      .AccountNo = Model.AccountNo
-    End With
+    'If BusinessObject.BankDetails IsNot Nothing Then
+    '  With BusinessObject.BankDetails
+    '    .BankID = Model.BankID
+    '    .BranchCode = Model.BranchCode
+    '    .AccountNo = Model.AccountNo
+    '  End With
+    '  'Else
+    '  '  BusinessObject.BankDetails = New CSLib.Investors.InvestorBankDetail() With {
+    '  '    .BankID = Model.BankID,
+    '  '    .BranchCode = Model.BranchCode,
+    '  '    .AccountNo = Model.AccountNo
+    '  '}
+    'End If
 
   End Sub
 
-  Public Overrides Sub SetModelCustomMappedProperties(ByRef Model As Api.Models.Investor, ByVal BusinessObject As CSLib.Investors.Investor)
+  Protected Overrides Sub SetModelCustomMappedProperties(ByRef Model As Api.Models.Investor, ByVal BusinessObject As CSLib.Investors.Investor)
 
-    With Model
-      .BankID = BusinessObject.BankDetails.BankID
-      .BranchCode = BusinessObject.BankDetails.BranchCode
-      .AccountNo = BusinessObject.BankDetails.AccountNo
-    End With
+    'If BusinessObject.BankDetails IsNot Nothing Then
+    '  With Model
+    '    .BankID = BusinessObject.BankDetails.BankID
+    '    .BranchCode = BusinessObject.BankDetails.BranchCode
+    '    .AccountNo = BusinessObject.BankDetails.AccountNo
+    '  End With
+    'End If
 
   End Sub
 
