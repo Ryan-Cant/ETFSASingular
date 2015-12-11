@@ -1,10 +1,21 @@
 ﻿Public Class frmGlobalAPITest
 
+  Public Sub New()
+
+    ' This call is required by the designer.
+    InitializeComponent()
+
+    ' Add any initialization after the InitializeComponent() call.
+    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012;Integrated Security=true;database=CoreShares")
+
+  End Sub
+
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
 
     'CSLib.API.GlobalAPI.GetCountries()
-    'CSLib.API.GlobalAPI.PostPerson()
+    CSLib.API.GlobalAPI.PostPerson()
     CSLib.API.GlobalAPI.GetContractOptions()
+    CSLib.API.GlobalAPI.GetPartyIFAOptions()
 
   End Sub
 

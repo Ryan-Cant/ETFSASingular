@@ -62,15 +62,45 @@ Namespace API
 
     End Sub
 
-    Public Shared Sub GetContractOptions()
+    Public Shared Sub GetPartyIFAOptions()
 
-      Dim req As System.Net.HttpWebRequest = GetGetRequest("/rest/contracts/options")
-      Dim result As String = ""
-      Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-        Using sr As New IO.StreamReader(resp)
-          result = sr.ReadToEnd()
+      Try
+        Dim req As System.Net.HttpWebRequest = GetGetRequest("/rest/party/ifas/options/advisor_id=urn:tau:natural:ifa:IFA-123!")
+        Dim result As String = ""
+        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+          Using sr As New IO.StreamReader(resp)
+            result = sr.ReadToEnd()
+          End Using
         End Using
-      End Using
+      Catch ex As Net.WebException
+        Dim err As String = ""
+        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
+          err = sr.ReadToEnd()
+          System.Diagnostics.Debug.Print(err)
+        End Using
+      Catch ex As Exception
+      End Try
+
+    End Sub
+
+    Public Shared Sub GetContractOptions()
+      'https://tau-gfa-demo.lautus.net/rest/contracts/options?/advisor_id=urn:tau:natural:ifa:IFA-123
+      Try
+        Dim req As System.Net.HttpWebRequest = GetGetRequest("/rest/contracts/options?/advisor_id=urn:tau:natural:ifa:IFA-123")
+        Dim result As String = ""
+        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+          Using sr As New IO.StreamReader(resp)
+            result = sr.ReadToEnd()
+          End Using
+        End Using
+      Catch ex As Net.WebException
+        Dim err As String = ""
+        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
+          err = sr.ReadToEnd()
+          System.Diagnostics.Debug.Print(err)
+        End Using
+      Catch ex As Exception
+      End Try
 
     End Sub
 
@@ -118,12 +148,13 @@ Namespace API
         Dim investor_oid As String = ids(0).split(":")(3)
 
         'now create the contract
-        Dim agency_oid As String = "87538717757028807" '"Peaceful Valley (PVC)"
-        Dim ifa_oid As String = "86975767803607426" '"Lone Ranger (IFA-1)"
-        Dim fee_split_oid As String = "" '
-        Dim product_oid As String = "149463212633373556" '"Prime Investment Plan"
-        Dim contract As New Contract(agency_oid, ifa_oid, investor_oid, "", "", product_oid)
-        req = GetPostRequest(investor.GetMethod, Singular.Web.Data.JSonWriter.SerialiseObject(contract, , False))
+        Dim agency_name As String = "PVC" '"87538717757028807" '"Peaceful Valley (PVC)"
+        Dim ifa_name As String = "IFA-123!" '86975767803606690
+        Dim fee_split_name As String = "Standard"
+        Dim fee_structure_name As String = "Default Fee Structure"
+        Dim product_name As String = "Prime Investment Plan" '"Prime Investment Plan"
+        Dim contract As New Contract(Now.Date, agency_name, ifa_name, investor_oid, fee_split_name, fee_structure_name, product_name)
+        req = GetPostRequest(contract.GetMethod, Singular.Web.Data.JSonWriter.SerialiseObject(contract, , False))
 
         Using resp As IO.Stream = req.GetResponse.GetResponseStream()
           Using sr As New IO.StreamReader(resp)
@@ -313,18 +344,19 @@ Namespace API
 
   Public Class Contract
 
-    Public Sub New(agency_oid As String, ifa_oid As String, investor_oid As String, fee_split_oid As String, fee_structure_name_oid As String, product_oid As String)
-      Me.agency = New c_agency(agency_oid)
-      Me.ifa = New c_ifa(ifa_oid)
+    Public Sub New(commencement_date As Date, agency_name As String, ifa_name As String, investor_oid As String, fee_split_name As String, fee_structure_name As String, product_name As String)
+      Me.agency = New c_agency(agency_name)
+      Me.commencement_date = commencement_date.ToString("yyyy-MM-dd")
+      Me.ifa = New c_ifa(ifa_name)
       Me.investor = New c_investor(investor_oid)
-      Me.fee_split = New c_fee_split(fee_split_oid)
-      Me.fee_structure_name = New c_fee_structure_name(fee_structure_name_oid)
-      Me.product = New c_product(product_oid)
+      Me.fee_split = New c_fee_split(fee_split_name)
+      Me.fee_structure_name = New c_fee_structure_name(fee_structure_name)
+      Me.product = New c_product(product_name)
     End Sub
 
     Public Property media_type As String = "application/vnd.net.lautus.gls.contract.Contract+json"
-    Public Property commencement_date As String
     Public Property agency As c_agency
+    Public Property commencement_date As String
     Public Property ifa As c_ifa
     Public Property investor As c_investor
     Public Property fee_split As c_fee_split
@@ -332,8 +364,8 @@ Namespace API
     Public Property product As c_product
 
     Public Class c_agency
-      Public Sub New(agency_oid As String)
-        Me.id = "urn:tau:persistent:" + agency_oid + ":0"
+      Public Sub New(agency_name As String)
+        Me.id = "urn:tau:natural:agency:" + agency_name
       End Sub
 
       Public Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
@@ -341,8 +373,8 @@ Namespace API
     End Class
 
     Public Class c_ifa
-      Public Sub New(ifa_oid As String)
-        Me.id = "urn:tau:persistent:" + ifa_oid + ":0"
+      Public Sub New(ifa_name As String)
+        Me.id = "urn:tau:natural:ifa:" + ifa_name
       End Sub
 
       Public Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
@@ -359,8 +391,8 @@ Namespace API
     End Class
 
     Public Class c_fee_split
-      Public Sub New(fee_split_oid As String)
-        Me.id = "urn:tau:persistent:" + fee_split_oid + ":0"
+      Public Sub New(fee_split_name As String)
+        Me.id = "urn:tau:natural:fee_split:" + fee_split_name
       End Sub
 
       Public Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
@@ -368,8 +400,8 @@ Namespace API
     End Class
 
     Public Class c_fee_structure_name
-      Public Sub New(fee_structure_name_oid As String)
-        Me.id = "urn:tau:persistent:" + fee_structure_name_oid + ":0"
+      Public Sub New(fee_structure_name As String)
+        Me.id = "urn:tau:natural:fee_structure_name:" + fee_structure_name
       End Sub
 
       Public Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
@@ -377,13 +409,17 @@ Namespace API
     End Class
 
     Public Class c_product
-      Public Sub New(product_oid As String)
-        Me.id = "urn:tau:persistent:" + product_oid + ":0"
+      Public Sub New(product_name As String)
+        Me.id = "urn:tau:natural:product:" + product_name
       End Sub
 
       Public Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
       Public Property id As String
     End Class
+
+    Public Function GetMethod() As String
+      Return "/rest/contracts"
+    End Function
 
   End Class
 
