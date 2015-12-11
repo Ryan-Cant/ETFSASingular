@@ -9,48 +9,130 @@ Namespace API
   Public Class GlobalAPI
     Inherits APIBase
 
-    Private Shared NAME As String = "Prime_RestAPI"
+    Private Shared NAME As String = "Singular_CoreShares"
     Private Shared PASSWORD As String = "Password1"
     Private Shared API_DOMAIN As String = "https://tau-gfa-demo.lautus.net"
 
     Public Shared Function GetAuthStringEnc() As String
 
-      Dim NAME As String = "Prime_RestAPI"
-      Dim PASSWORD As String = "Password1"
-      Dim API_DOMAIN As String = "https://tau-gfa-demo.lautus.net"
-      Dim authString As String = (NAME + (":" + PASSWORD))
+      Dim authString As String = NAME + ":" + PASSWORD
       Dim authStringEnc = System.Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(authString))
       Return authStringEnc
 
     End Function
 
-    Public Shared Sub PostPerson()
+    Public Shared Function GetGetRequest(address As String) As System.Net.HttpWebRequest
 
-      Dim person As New Person
-      person.personal_detail = New Person.personal_detailS With {.first_names = "Andrew", .surname = "Cronwright", .id_number = "8303195060000", .initials = "AD",
-                                     .date_of_birth = New Date(1983, 3, 19), .gender = "Male", .language = "English", .marital_status = "Married", .title = "Mr"}
-      Dim address = API_DOMAIN + "/rest/party/people"
-
-      Dim x As New Singular.Web.Data.JSonWriter
-      Dim Json = Singular.Web.Data.JSonWriter.SerialiseObject(person, , False)
-
-      Dim req As System.Net.HttpWebRequest = System.Net.WebRequest.Create(address)
-      req.Method = "POST"
-      Dim Bytes As Byte() = System.Text.Encoding.UTF8.GetBytes(Json)
-
+      Dim req As System.Net.HttpWebRequest = System.Net.WebRequest.Create(API_DOMAIN + address)
+      req.Method = "GET"
       req.Headers.Add("Authorization", ("Basic " + GetAuthStringEnc()))
-      req.ContentLength = Bytes.Length
-      Using stream As IO.Stream = req.GetRequestStream
-        stream.Write(Bytes, 0, Bytes.Length)
-      End Using
+      req.ContentType = "application/json"
+      Return req
 
-      Try
+    End Function
+
+    Public Shared Function GetPostRequest(address As String, Optional Json As String = "") As System.Net.HttpWebRequest
+
+      Dim req As System.Net.HttpWebRequest = System.Net.WebRequest.Create(API_DOMAIN + address)
+      req.Method = "POST"
+      req.Headers.Add("Authorization", ("Basic " + GetAuthStringEnc()))
+      req.ContentType = "application/json"
+
+      If Not String.IsNullOrEmpty(Json) Then
+        Dim Bytes As Byte() = System.Text.Encoding.UTF8.GetBytes(Json)
+        req.ContentLength = Bytes.Length
+        Using stream As IO.Stream = req.GetRequestStream
+          stream.Write(Bytes, 0, Bytes.Length)
+        End Using
+      End If
+
+      Return req
+
+    End Function
+
+    Public Shared Sub GetCountries()
+
+      Dim req As System.Net.HttpWebRequest = GetGetRequest("/role/investors/options")
       Dim result As String = ""
       Using resp As IO.Stream = req.GetResponse.GetResponseStream()
         Using sr As New IO.StreamReader(resp)
           result = sr.ReadToEnd()
         End Using
       End Using
+
+    End Sub
+
+    Public Shared Sub GetContractOptions()
+
+      Dim req As System.Net.HttpWebRequest = GetGetRequest("/rest/contracts/options")
+      Dim result As String = ""
+      Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+        Using sr As New IO.StreamReader(resp)
+          result = sr.ReadToEnd()
+        End Using
+      End Using
+
+    End Sub
+
+    Public Shared Sub PostPerson()
+
+      Dim result As String = ""
+
+      Try
+        Dim person As New Person("Andrew", "Cronwright", "8303195060000", "AD", New Date(1983, 3, 19), "Male", "English", "Married", "Mr")
+        Dim req As System.Net.HttpWebRequest = GetPostRequest(person.GetMethod, Singular.Web.Data.JSonWriter.SerialiseObject(person, , False))
+        'create the party
+        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+          Using sr As New IO.StreamReader(resp)
+            result = sr.ReadToEnd()
+          End Using
+        End Using
+        Dim o As Object = System.Web.Helpers.Json.Decode(result)
+        Dim ids As System.Web.Helpers.DynamicJsonArray = o.all_ids
+        Dim person_oid As String = ids(0).split(":")(3)
+        Dim links As System.Web.Helpers.DynamicJsonArray = o.personal_detail.person.links
+        Dim sumbit_request As String = ""
+        Dim l = links.Where(Function(f) f.rel = "submit_request").FirstOrDefault
+        If l IsNot Nothing Then sumbit_request = l.href
+        'confirm the create party by caling submit
+        req = GetPostRequest(sumbit_request)
+
+        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+          Using sr As New IO.StreamReader(resp)
+            result = sr.ReadToEnd()
+          End Using
+        End Using
+
+        'create the investor using the oid from the party
+        Dim investor As New Investor(person_oid, "3377699720528288", "123")
+        req = GetPostRequest(investor.GetMethod, Singular.Web.Data.JSonWriter.SerialiseObject(investor, , False))
+
+        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+          Using sr As New IO.StreamReader(resp)
+            result = sr.ReadToEnd()
+            LogJsonResponse(result)
+          End Using
+        End Using
+        o = System.Web.Helpers.Json.Decode(result)
+        ids = o.all_ids
+        Dim investor_oid As String = ids(0).split(":")(3)
+
+        'now create the contract
+        Dim agency_oid As String = "87538717757028807" '"Peaceful Valley (PVC)"
+        Dim ifa_oid As String = "86975767803607426" '"Lone Ranger (IFA-1)"
+        Dim fee_split_oid As String = "" '
+        Dim product_oid As String = "149463212633373556" '"Prime Investment Plan"
+        Dim contract As New Contract(agency_oid, ifa_oid, investor_oid, "", "", product_oid)
+        req = GetPostRequest(investor.GetMethod, Singular.Web.Data.JSonWriter.SerialiseObject(contract, , False))
+
+        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+          Using sr As New IO.StreamReader(resp)
+            result = sr.ReadToEnd()
+            LogJsonResponse(result)
+          End Using
+        End Using
+
+
         System.Diagnostics.Debug.Print(result)
       Catch ex As Net.WebException
         Dim err As String = ""
@@ -62,57 +144,85 @@ Namespace API
 
     End Sub
 
-    Public Shared Sub GetInvestor()
+    'Public Shared Sub GetInvestor()
 
-      Dim investor As New investor With {.Id = "8303195068085"}
+    '  Dim investor As New investor With {.Id = "162411061562065234"}
 
-      Dim address = API_DOMAIN + "/rest/role/investors/urn:tau:persistent:" + investor.Id + ":0"
-      Dim req As System.Net.HttpWebRequest = System.Net.WebRequest.Create(address)
-      req.Method = "GET"
-      req.Headers.Add("Authorization", ("Basic " + GetAuthStringEnc()))
+    '  Dim address = API_DOMAIN + "/rest/role/investors/urn:tau:persistent:" + investor.Id + ":0"
+    '  address = "https://tau-gfa-demo.lautus.net/rest/party/people/urn:tau:natural:person:8107255385085"
+    '  Dim req As System.Net.HttpWebRequest = System.Net.WebRequest.Create(address)
+    '  req.Method = "GET"
+    '  req.Headers.Add("Authorization", ("Basic " + GetAuthStringEnc()))
 
-      'Dim certificate As X509Certificates.X509Certificate = New X509Certificates.X509Certificate()
-      'req.ClientCertificates.Add(certificate)
+    '  'Dim certificate As X509Certificates.X509Certificate = New X509Certificates.X509Certificate()
+    '  'req.ClientCertificates.Add(certificate)
 
-      Try
-        Dim respStr As String = ""
-        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-          Using sr As New IO.StreamReader(resp)
-            respStr = sr.ReadToEnd()
-          End Using
-        End Using
+    '  Try
+    '    Dim respStr As String = ""
+    '    Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+    '      Using sr As New IO.StreamReader(resp)
+    '        respStr = sr.ReadToEnd()
+    '        System.Diagnostics.Debug.Print(respStr)
+    '      End Using
+    '    End Using
 
-      Catch ex As Net.WebException
-        Dim err As String = ""
-        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
-          err = sr.ReadToEnd()
-          System.Diagnostics.Debug.Print(err)
-        End Using
-      End Try
+    '  Catch ex As Net.WebException
+    '    Dim err As String = ""
+    '    Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
+    '      err = sr.ReadToEnd()
+    '      System.Diagnostics.Debug.Print(err)
+    '    End Using
+    '  End Try
 
-    
+
+    'End Sub
+
+#Region " Helpers "
+
+    Private Shared Sub LogJsonResponse(Json As String)
+
+      If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GeneralSettings).EnableGlobalAPILogging Then
+
+        Dim cmd As New Singular.CommandProc("CmdProcs.cmdLogJsonResponse", "@Json", Json)
+        Try
+          cmd.Execute()
+        Catch ex As Exception
+          'don't do anything with the catch as we don't want the program to break if loggin fails
+        End Try
+
+      End If
+
     End Sub
-
-
-#Region " API Details "
-
-    Private Shared Property BaseAddress As String = "https://tau-gfa-demo.lautus.net/rest/resources"
 
 #End Region
 
   End Class
 
-  Public Class investor
-
-    Public Property Id As String
-
-  End Class
+#Region " Models "
 
   Public Class Person
 
+    Public Sub New(first_names As String, surname As String, id_number As String, initials As String, date_of_birth As Date,
+                   gender As String, language As String, marital_status As String, title As String)
+
+      With personal_detail
+        .first_names = first_names
+        .surname = surname
+        .id_number = id_number
+        .initials = initials
+        .date_of_birth = date_of_birth
+        .gender = gender
+        .language = language
+        .marital_status = marital_status
+        .title = title
+      End With
+
+    End Sub
+
     Public Property media_type As String = "application/vnd.net.lautus.gls.party.person.Person+json"
-    Public Property personal_detail As personal_detailS
-    Public Class personal_detailS
+    Public Property personal_detail As New c_personal_detail
+
+    Public Class c_personal_detail
 
       Public Property media_type As String = "application/vnd.net.lautus.gls.party.person.PersonalDetail+json"
       Public Property first_names As String
@@ -120,14 +230,163 @@ Namespace API
       Public Property id_number As String
 
       Public Property initials As String
-      Public Property date_of_birth As Date
+      Public Property date_of_birth As Date 'yyyy-MM-dd
       Public Property gender As String
       Public Property language As String
       Public Property marital_status As String
       Public Property title As String
 
+    End Class
+
+    Public Function GetMethod() As String
+      Return "/rest/party/people"
+    End Function
+
+  End Class
+
+  Public Class Investor
+
+    Public Sub New(person_oid As String, country_oid As String, tax_number As String)
+
+      Me.party.id = "urn:tau:persistent:" + person_oid + ":0"
+      Me.tax_residence_configuration = New c_tax_residence_configuration(tax_number, country_oid)
+
+    End Sub
+
+    Public Property media_type As String = "application/vnd.net.lautus.gls.contract.Investor+json"
+    Public Property party As New c_party
+    Public Property delivery_preference As New c_delivery_preference
+    Public Property tax_residence_configuration As c_tax_residence_configuration
+
+    Public Class c_party
+      Public Property media_type As String = "application/vnd.net.lautus.gls.party.PartySummary+json"
+      Public Property id As String
+    End Class
+
+    Public Class c_delivery_preference
+      Public Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+      Public Property id As String = "urn:tau:natural:delivery_preference:Email"
+    End Class
+
+    Public Class c_tax_residence_configuration
+      Public Sub New(tax_number As String, country_oid As String)
+        Me.tax_residences = New c_tax_residences(tax_number, country_oid)
+      End Sub
+      Public Property media_type As String = "application/vnd.net.lautus.gls.party.TaxResidenceConfiguration+json"
+      Public Property tax_residences As c_tax_residences
+
+      Public Class c_tax_residences
+        Public Sub New(tax_number As String, country_oid As String)
+          elements.Add(New c_elements(tax_number, country_oid))
+        End Sub
+
+        Public Property media_type As String = "application/vnd.net.lautus.gls.common.UnpaginatedList+json"
+        Public Property elements As New List(Of c_elements)
+
+        Public Class c_elements
+          Public Sub New(tax_number As String, country_oid As String)
+            Me.tax_number = tax_number
+            Me.country = New c_country(country_oid)
+          End Sub
+
+          Public Property media_type As String = "application/vnd.net.lautus.gls.party.TaxResidence+json"
+          Public Property country As c_country
+          Public Property tax_number As String
+
+          Public Class c_country
+            Public Sub New(country_oid As String)
+              Me.id = "urn:tau:persistent:" + country_oid + ":0"
+            End Sub
+            Public Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+            Public Property id As String
+          End Class
+        End Class
+      End Class
 
     End Class
+
+    Public Function GetMethod() As String
+      Return "/rest/role/investors"
+    End Function
+
   End Class
+
+  Public Class Contract
+
+    Public Sub New(agency_oid As String, ifa_oid As String, investor_oid As String, fee_split_oid As String, fee_structure_name_oid As String, product_oid As String)
+      Me.agency = New c_agency(agency_oid)
+      Me.ifa = New c_ifa(ifa_oid)
+      Me.investor = New c_investor(investor_oid)
+      Me.fee_split = New c_fee_split(fee_split_oid)
+      Me.fee_structure_name = New c_fee_structure_name(fee_structure_name_oid)
+      Me.product = New c_product(product_oid)
+    End Sub
+
+    Public Property media_type As String = "application/vnd.net.lautus.gls.contract.Contract+json"
+    Public Property commencement_date As String
+    Public Property agency As c_agency
+    Public Property ifa As c_ifa
+    Public Property investor As c_investor
+    Public Property fee_split As c_fee_split
+    Public Property fee_structure_name As c_fee_structure_name
+    Public Property product As c_product
+
+    Public Class c_agency
+      Public Sub New(agency_oid As String)
+        Me.id = "urn:tau:persistent:" + agency_oid + ":0"
+      End Sub
+
+      Public Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+      Public Property id As String
+    End Class
+
+    Public Class c_ifa
+      Public Sub New(ifa_oid As String)
+        Me.id = "urn:tau:persistent:" + ifa_oid + ":0"
+      End Sub
+
+      Public Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+      Public Property id As String
+    End Class
+
+    Public Class c_investor
+      Public Sub New(investor_oid As String)
+        Me.id = "urn:tau:persistent:" + investor_oid + ":0"
+      End Sub
+
+      Public Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+      Public Property id As String
+    End Class
+
+    Public Class c_fee_split
+      Public Sub New(fee_split_oid As String)
+        Me.id = "urn:tau:persistent:" + fee_split_oid + ":0"
+      End Sub
+
+      Public Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+      Public Property id As String
+    End Class
+
+    Public Class c_fee_structure_name
+      Public Sub New(fee_structure_name_oid As String)
+        Me.id = "urn:tau:persistent:" + fee_structure_name_oid + ":0"
+      End Sub
+
+      Public Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+      Public Property id As String
+    End Class
+
+    Public Class c_product
+      Public Sub New(product_oid As String)
+        Me.id = "urn:tau:persistent:" + product_oid + ":0"
+      End Sub
+
+      Public Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+      Public Property id As String
+    End Class
+
+  End Class
+
+#End Region
 
 End Namespace

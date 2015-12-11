@@ -69,6 +69,7 @@
       <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.3\lib\net45\System.Net.Http.Formatting.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="System.Web.Helpers, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -113,6 +114,7 @@
     <Compile Include="BusinessObjects\Security\RegistrationList.vb" />
     <Compile Include="BusinessObjects\Security\User.vb" />
     <Compile Include="BusinessObjects\Security\UserList.vb" />
+    <Compile Include="BusinessObjects\SystemSettings\GeneralSettings.vb" />
     <Compile Include="CommonData.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">

@@ -147,6 +147,7 @@
     <Content Include="Styles\Site.css" />
     <Content Include="Default.aspx" />
     <Content Include="Global.asax" />
+    <Content Include="System\SystemSettings.aspx" />
     <Content Include="ThisIsMe.aspx" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
@@ -273,6 +274,13 @@
     </Compile>
     <Compile Include="Site.Master.vb">
       <DependentUpon>Site.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="System\SystemSettings.aspx.designer.vb">
+      <DependentUpon>SystemSettings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="System\SystemSettings.aspx.vb">
+      <DependentUpon>SystemSettings.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="ThisIsMe.aspx.designer.vb">
