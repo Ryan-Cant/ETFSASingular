@@ -16,7 +16,7 @@ Namespace API
     Private Shared Property consumer_id As String = "STOCKSHOP"
     Private Shared Property consumer_password As String = "Nrrh5wDLTsyp8XpEEBr4ZWSY"
     Private Const id_type As String = "ID,ZA"
-    Private Const CertificatePath As String = "C:\Cert\Cert.cer"
+    Private Const CertificatePath As String = "C:\Clients\CoreShares\Certificates\CSR.csr"
 
     Private Property access_token_ttl As Integer = 15 'in minutes
     Property access_token As String = ""
