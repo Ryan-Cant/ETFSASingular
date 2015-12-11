@@ -16,6 +16,7 @@ Namespace API
     Private Shared Property consumer_id As String = "STOCKSHOP"
     Private Shared Property consumer_password As String = "Nrrh5wDLTsyp8XpEEBr4ZWSY"
     Private Const id_type As String = "ID,ZA"
+    Private Const CertificatePath As String = "C:\Cert\Cert.cer"
 
     Private Property access_token_ttl As Integer = 15 'in minutes
     Property access_token As String = ""
@@ -34,51 +35,51 @@ Namespace API
 
 #End Region
 
-#Region " API Authentication "
+    '#Region " API Authentication "
 
-    Public ReadOnly Property TokenExpired As Boolean
-      Get
-        Return access_token_expiredate.CompareTo(Now) < 0
-      End Get
-    End Property
+    '    Public ReadOnly Property TokenExpired As Boolean
+    '      Get
+    '        Return access_token_expiredate.CompareTo(Now) < 0
+    '      End Get
+    '    End Property
 
-    Public Function Authenticate() As Boolean
+    '    Public Function Authenticate() As Boolean
 
-      If Security.CSWebSecurity.CurrentIdentity Is Nothing OrElse Not Security.CSWebSecurity.CurrentIdentity.IsAuthenticated Then Return False
+    '      If Security.CSWebSecurity.CurrentIdentity Is Nothing OrElse Not Security.CSWebSecurity.CurrentIdentity.IsAuthenticated Then Return False
 
-      If TokenExpired OrElse String.IsNullOrEmpty(access_token) Then
+    '      If TokenExpired OrElse String.IsNullOrEmpty(access_token) Then
 
-        Dim response As String = GetHttpResponseString(BaseAddress, AuthenticateMethod,
-                                                       {"consumer_key", "consumer_secret", "consumer_id", "consumer_password", "ttl"},
-                                                       {consumer_key, consumer_secret, consumer_id, consumer_password, access_token_ttl})
-        Dim token As New ThisIsMeAuthenticateToken
-        Dim js As New Singular.Web.Data.JS.StatelessJSSerialiser(token)
-        js.Deserialise(response)
+    '        Dim response As String = GetHttpResponseString(BaseAddress, AuthenticateMethod,
+    '                                                       {"consumer_key", "consumer_secret", "consumer_id", "consumer_password", "ttl"},
+    '                                                       {consumer_key, consumer_secret, consumer_id, consumer_password, access_token_ttl})
+    '        Dim token As New ThisIsMeAuthenticateToken
+    '        Dim js As New Singular.Web.Data.JS.StatelessJSSerialiser(token)
+    '        js.Deserialise(response)
 
-        Me.access_token = ""
-        If token.status = "SUCCESS" Then
-          Me.access_token_expiredate = token.timestamp.ToLocalTime.AddMinutes(access_token_ttl)
-          Me.access_token = token.access_token
-          Return True
-        Else
-          Return False
-        End If
+    '        Me.access_token = ""
+    '        If token.status = "SUCCESS" Then
+    '          Me.access_token_expiredate = token.timestamp.ToLocalTime.AddMinutes(access_token_ttl)
+    '          Me.access_token = token.access_token
+    '          Return True
+    '        Else
+    '          Return False
+    '        End If
 
-      End If
-      Return True
+    '      End If
+    '      Return True
 
-    End Function
+    '    End Function
 
-#End Region
+    '#End Region
 
     Public Function GetAvailableModulesMethod()
 
-      If Authenticate() Then
-        Dim response As String = GetHttpResponseString(BaseAddress, AvailableModulesMethod, {"access_token"}, {access_token})
-        Return response
-      Else
-        Return ""
-      End If
+      'If Authenticate() Then
+      Dim response As String = GetHttpResponseString(BaseAddress, AvailableModulesMethod, {"access_token"}, {access_token})
+      Return response
+      'Else
+      'Return ""
+      'End If
 
     End Function
 
@@ -128,62 +129,61 @@ Namespace API
 
     Public Function GetFICA(TimID As String) As String
 
-      If Authenticate() Then
-        Dim data = New System.Text.StringBuilder
-        data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
-        data.Append("&tim_id=" + System.Net.WebUtility.UrlEncode(TimID))
-        data.Append("&modules=" + System.Net.WebUtility.UrlEncode("fica"))
-        Dim response As String = GetHttpResponseString(BaseAddress, GetMethod, data.ToString)
-        Return response
-      End If
-      Return Nothing
+      'If Authenticate() Then
+      Dim data = New System.Text.StringBuilder
+      data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
+      data.Append("&tim_id=" + System.Net.WebUtility.UrlEncode(TimID))
+      data.Append("&modules=" + System.Net.WebUtility.UrlEncode("fica"))
+      Dim response As String = GetHttpResponseString(BaseAddress, GetMethod, data.ToString)
+      Return response
+      'End If
+      'Return Nothing
 
     End Function
 
-
     Public Function IDCheck(IDNumber As String) As IDCheckResponse
 
-      If Authenticate() Then
-        Dim data = New System.Text.StringBuilder
-        data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
-        data.Append("&identity_number=" + System.Net.WebUtility.UrlEncode(IDNumber))
-        data.Append("&identity_type=" + System.Net.WebUtility.UrlEncode(ThisIsMeAPI.id_type))
-        Dim response As String = GetHttpResponseString(BaseAddress, IDCheckMethod, data.ToString)
-        Return Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(IDCheckResponse), response)
-      End If
-      Return Nothing
+      'If Authenticate() Then
+      Dim data = New System.Text.StringBuilder
+      data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
+      data.Append("&identity_number=" + System.Net.WebUtility.UrlEncode(IDNumber))
+      data.Append("&identity_type=" + System.Net.WebUtility.UrlEncode(ThisIsMeAPI.id_type))
+      Dim response As String = GetHttpResponseString(BaseAddress, IDCheckMethod, data.ToString)
+      Return Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(IDCheckResponse), response)
+      'End If
+      'Return Nothing
 
     End Function
 
     Public Function VerificationStatus(IDNumber As String, Optional TimID As String = "") As VerificationStatusResponse
 
-      If Authenticate() Then
-        Dim data = New System.Text.StringBuilder
-        data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
-        If Not String.IsNullOrEmpty(TimID) Then data.Append("&tim_id=" + System.Net.WebUtility.UrlEncode(TimID))
-        If String.IsNullOrEmpty(TimID) Then data.Append("&identity_number=" + System.Net.WebUtility.UrlEncode(IDNumber))
-        data.Append("&identity_type=" + System.Net.WebUtility.UrlEncode(ThisIsMeAPI.id_type))
-        data.Append("&notify_on_update=" + System.Net.WebUtility.UrlEncode("True"))
-        Dim response As String = GetHttpResponseString(BaseAddress, VerificationStatusMethod, data.ToString)
-        Return Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(VerificationStatusResponse), response)
-      End If
-      Return Nothing
+      'If Authenticate() Then
+      Dim data = New System.Text.StringBuilder
+      data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
+      If Not String.IsNullOrEmpty(TimID) Then data.Append("&tim_id=" + System.Net.WebUtility.UrlEncode(TimID))
+      If String.IsNullOrEmpty(TimID) Then data.Append("&identity_number=" + System.Net.WebUtility.UrlEncode(IDNumber))
+      data.Append("&identity_type=" + System.Net.WebUtility.UrlEncode(ThisIsMeAPI.id_type))
+      data.Append("&notify_on_update=" + System.Net.WebUtility.UrlEncode("True"))
+      Dim response As String = GetHttpResponseString(BaseAddress, VerificationStatusMethod, data.ToString)
+      Return Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(VerificationStatusResponse), response)
+      'End If
+      'Return Nothing
 
     End Function
 
     Public Function UpdateAddress(TimID As String, AppendAddressData As AppendAddressData) As AppendAddressResponse
 
-      If Authenticate() Then
-        Dim data = New System.Text.StringBuilder
-        data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
-        data.Append("&tim_id=" + System.Net.WebUtility.UrlEncode(TimID))
-        Dim js As New Singular.Web.Data.JS.StatelessJSSerialiser(AppendAddressData)
-        data.Append("&data=" + System.Net.WebUtility.UrlEncode(js.GetJSon))
-        data.Append("&notify_on_action=" + System.Net.WebUtility.UrlEncode("True"))
-        Dim response As String = GetHttpResponseString(BaseAddress, VerificationStatusMethod, data.ToString)
-        Return Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(AppendAddressResponse), response)
-      End If
-      Return Nothing
+      'If Authenticate() Then
+      Dim data = New System.Text.StringBuilder
+      data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
+      data.Append("&tim_id=" + System.Net.WebUtility.UrlEncode(TimID))
+      Dim js As New Singular.Web.Data.JS.StatelessJSSerialiser(AppendAddressData)
+      data.Append("&data=" + System.Net.WebUtility.UrlEncode(js.GetJSon))
+      data.Append("&notify_on_action=" + System.Net.WebUtility.UrlEncode("True"))
+      Dim response As String = GetHttpResponseString(BaseAddress, VerificationStatusMethod, data.ToString)
+      Return Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(AppendAddressResponse), response)
+      'End If
+      'Return Nothing
 
     End Function
 
@@ -273,6 +273,8 @@ Namespace API
       If address.EndsWith("&") Then address = address.Substring(0, address.Length - 1)
 
       Dim req As System.Net.HttpWebRequest = System.Net.WebRequest.Create(address)
+      req.ClientCertificates.Add(System.Security.Cryptography.X509Certificates.X509Certificate.CreateFromCertFile(CertificatePath))
+
       req.Method = "GET"
       Using resp As IO.Stream = req.GetResponse.GetResponseStream()
         Using sr As New IO.StreamReader(resp)
