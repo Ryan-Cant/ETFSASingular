@@ -29,13 +29,17 @@ Public Class InvestorController
         .BankID = Model.BankID
         .BranchCode = Model.BranchCode
         .AccountNo = Model.AccountNo
+        .AccountName = Model.AccountName
+        .BankDetailAuthorisedDate = Model.BankDetailAuthorisedDate
       End With
-      'Else
-      '  BusinessObject.BankDetails = New CSLib.Investors.InvestorBankDetail() With {
-      '    .BankID = Model.BankID,
-      '    .BranchCode = Model.BranchCode,
-      '    .AccountNo = Model.AccountNo
-      '}
+    Else
+      If Not Singular.Misc.IsNullNothingOrEmpty(Model.AccountNo) Then
+        BusinessObject.BankDetails = New CSLib.Investors.InvestorBankDetail() With {
+          .BankID = Model.BankID,
+          .BranchCode = Model.BranchCode,
+          .AccountNo = Model.AccountNo
+        }
+      End If
     End If
 
   End Sub
@@ -47,6 +51,8 @@ Public Class InvestorController
         .BankID = BusinessObject.BankDetails.BankID
         .BranchCode = BusinessObject.BankDetails.BranchCode
         .AccountNo = BusinessObject.BankDetails.AccountNo
+        .AccountName = BusinessObject.BankDetails.AccountName
+        .BankDetailAuthorisedDate = BusinessObject.BankDetails.BankDetailAuthorisedDate
       End With
     End If
 

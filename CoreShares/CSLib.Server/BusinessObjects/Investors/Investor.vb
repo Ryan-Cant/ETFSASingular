@@ -137,27 +137,17 @@ Namespace Investors
     End Property
 
 
-    Public Shared BirthDateProperty As PropertyInfo(Of SmartDate) = RegisterProperty(Of SmartDate)(Function(c) c.BirthDate, "Birth Date")
+    Public Shared BirthDateProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.BirthDate, "Birth Date")
     ''' <summary>
     ''' Gets and sets the Birth Date value
     ''' </summary>
     <Display(Name:="Birth Date", Description:="")>
-    Public Property BirthDate As Object
+    Public Property BirthDate As DateTime?
       Get
-        If GetProperty(BirthDateProperty).IsEmpty Then
-          Return Nothing
-        Else
-          Return GetProperty(BirthDateProperty).Date
-        End If
+        Return GetProperty(BirthDateProperty)
       End Get
-      Set(ByVal Value As Object)
-        If Not Singular.Misc.SmartDateEqualsValue(GetProperty(BirthDateProperty), Value) Then
-          If IsDBNull(Value) Then
-            SetProperty(BirthDateProperty, Nothing)
-          Else
-            SetProperty(BirthDateProperty, Value)
-          End If
-        End If
+      Set(ByVal Value As DateTime?)
+        SetProperty(BirthDateProperty, Value)
       End Set
     End Property
 
@@ -295,6 +285,17 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared InvestorStatusIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InvestorStatusID, "Investor Status", Nothing)
+    ''' <summary>
+    ''' Gets and sets the Investor Status ID value
+    ''' </summary>
+    <Display(Name:="Investor Status", Description:="Investor Status")>
+    Public ReadOnly Property InvestorStatusID() As Integer?
+      Get
+        Return GetProperty(InvestorStatusIDProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -384,6 +385,8 @@ Namespace Investors
           LoadProperty(PostalCodeProperty, .GetString(15))
           LoadProperty(FicaVerifiedProperty, .GetBoolean(16))
           LoadProperty(ReadyToInvestProperty, .GetBoolean(17))
+          LoadProperty(InvestorStatusIDProperty, Singular.Misc.ZeroNothing(.GetInt32(18)))
+
         End With
       End Using
 
@@ -417,6 +420,11 @@ Namespace Investors
       cm.Parameters.AddWithValue("@AddressLine2", GetProperty(AddressLine2Property))
       cm.Parameters.AddWithValue("@CountryID", Singular.Misc.ZeroNothingDBNull(CountryID))
       cm.Parameters.AddWithValue("@PostalCode", GetProperty(PostalCodeProperty))
+
+      'If Not IsNothing(Me.BankDetails) AndAlso Me.BankDetails.IsDirty AndAlso Not Me.IsNew Then
+      '  Me.BankDetails.Save()
+      'End If
+
 
       Return Sub()
                'Post Save

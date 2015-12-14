@@ -9,6 +9,8 @@ Imports System.Net.Security
 Imports System.Security.Cryptography.X509Certificates
 Imports System.ServiceModel
 Imports System.Web.Http
+Imports System.Object
+Imports Newtonsoft.Json
 
 Public Class Form1
 
@@ -215,8 +217,10 @@ Public Class Form1
         .IDNo = tbInvestorIDNo.Text,
         .EmailAddress = tbInvestorEmail.Text,
         .CellNo = tbInvestorCellNo.Text,
-        .InvestorTypeID = tbInvestorTypeID.Text
-        }
+        .InvestorTypeID = tbInvestorTypeID.Text,
+        .BirthDate = DateTime.Parse(tbBirthDate.Text),
+        .AccountName = tbAccountName.Text
+      }
 
       'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "InvestorDetails?guidString=" + TextBox5.Text), HttpWebRequest)
       Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Investor?guidString=" + TextBox5.Text), HttpWebRequest)
@@ -251,7 +255,7 @@ Public Class Form1
           MessageBox.Show(err)
         End Using
       End Try
-      
+
     Else
       MessageBox.Show("Please Login first")
     End If
@@ -296,7 +300,7 @@ Public Class Form1
           MessageBox.Show(err)
         End Using
       End Try
-      
+
     Else
       MessageBox.Show("Please Login first")
     End If
@@ -310,7 +314,47 @@ Public Class Form1
       TestUtils.OverrideCertificateValidation()
 
       'getstuff("InvestorDetails", TextBox5.Text)
-      getstuff("Investor", TextBox5.Text)
+      Dim jsonResult = getstuff("Investor", TextBox5.Text)
+
+
+
+      Dim Investor = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.Investor)(jsonResult)
+      ' Set Fields Here
+      With Investor
+        tbInvestorUserID.Text = .UserID
+        tbInvestorFirstname.Text = .FirstName
+        tbInvestorSurname.Text = .Surname
+        tbInvestorEmail.Text = .EmailAddress
+        tbOTPMethod.Text = .OTPMethod
+        tbInvestorCellNo.Text = .CellNo
+        tbInvestorIDNo.Text = .IDNo
+        tbBirthDate.Text = Singular.Misc.IsNull(.BirthDate, "")
+
+        tbInvestorTypeID.Text = .InvestorTypeID
+        tbTaxNumber.Text = .TaxNumber
+        tbAddressLine1.Text = .AddressLine1
+        tbAddressLine2.Text = .AddressLine2
+        tbCountryID.Text = .CountryID
+        tbPostalCode.Text = .PostalCode
+
+        cbFicaVerified.Checked = .FicaVerified
+        'ReadyToInvest. = .ReadyToInvest
+
+        tbBankID.Text = .BankID
+        tbAccountNo.Text = .AccountNo
+        tbBankAccountTypeID.Text = .BankAccountTypeID
+        tbBranchCode.Text = .BranchCode
+        tbAccountName.Text = Singular.Misc.IsNull(.AccountName, "")
+        tbBankDetailAuthorisedDate.Text = Singular.Misc.IsNull(.BankDetailAuthorisedDate, "")
+
+        tbInvestorStatusID.Text = .InvestorStatusID
+
+
+
+      End With
+
+
+      MessageBox.Show(jsonResult)
 
     Catch ex As Exception
       Dim response As System.Net.HttpWebResponse = CType(ex, WebException).Response
@@ -344,6 +388,8 @@ Public Class Form1
       Dim result = reader.ReadToEnd().ToString()
       MessageBox.Show(result)
 
+
+
     Catch ex As Exception
       Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
         Dim err = sr.ReadToEnd()
@@ -357,7 +403,7 @@ Public Class Form1
 #End Region
 
 
-  Private Sub getstuff(ControllerName As String, RequestValue As String)
+  Private Function getstuff(ControllerName As String, RequestValue As String) As String
     'If JsonToken <> "" Then
     'If JsonToken = "" Then
     '  JsonToken = "{""AuthToken"":""XHndHZ4w4/qRPWZiNAkIJeSpsReWvxDnKmw54ARtW9g="",""ExpiryDate"":""2015-11-15T11:11:57.386004+02:00""}"
@@ -384,7 +430,11 @@ Public Class Form1
 
       ' Get the response stream into a reader  
       Dim reader = New StreamReader(response.GetResponseStream())
-      MessageBox.Show(reader.ReadToEnd().ToString())
+
+      Dim jsonResult = reader.ReadToEnd().ToString()
+
+      Return jsonResult
+
 
       'Dim mydocpath As String = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)
       'mydocpath += "\RESPONSE.txt"
@@ -401,7 +451,7 @@ Public Class Form1
     'Else
     'MessageBox.Show("Please Login first")
     'End If
-  End Sub
+  End Function
 
   Private Sub btnActivate_Click(sender As Object, e As EventArgs) Handles btnActivate.Click
 

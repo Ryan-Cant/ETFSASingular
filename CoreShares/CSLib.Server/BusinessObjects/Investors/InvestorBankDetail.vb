@@ -44,7 +44,7 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared BankIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.BankID, "Bank", 0)
+    Public Shared BankIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.BankID, "Bank", Nothing)
     ''' <summary>
     ''' Gets and sets the Bank value
     ''' </summary>
@@ -74,7 +74,7 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared BankAccountTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.BankAccountTypeID, "Bank Account Type", 0)
+    Public Shared BankAccountTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.BankAccountTypeID, "Bank Account Type", Nothing)
     ''' <summary>
     ''' Gets and sets the Bank Account Type value
     ''' </summary>
@@ -134,27 +134,17 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared BankDetailAuthorisedDateProperty As PropertyInfo(Of SmartDate) = RegisterProperty(Of SmartDate)(Function(c) c.BankDetailAuthorisedDate, "Bank Detail Authorised Date")
+    Public Shared BankDetailAuthorisedDateProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.BankDetailAuthorisedDate, "Bank Detail Authorised Date")
     ''' <summary>
     ''' Gets and sets the Bank Detail Authorised Date value
     ''' </summary>
     <Display(Name:="Bank Detail Authorised Date", Description:="")>
-  Public Property BankDetailAuthorisedDate As Object
+    Public Property BankDetailAuthorisedDate As DateTime?
       Get
-        If GetProperty(BankDetailAuthorisedDateProperty).IsEmpty Then
-          Return Nothing
-        Else
-          Return GetProperty(BankDetailAuthorisedDateProperty).Date
-        End If
+        Return GetProperty(BankDetailAuthorisedDateProperty)
       End Get
-      Set(ByVal Value As Object)
-        If Not Singular.Misc.SmartDateEqualsValue(GetProperty(BankDetailAuthorisedDateProperty), Value) Then
-          If IsDBNull(Value) Then
-            SetProperty(BankDetailAuthorisedDateProperty, Nothing)
-          Else
-            SetProperty(BankDetailAuthorisedDateProperty, Value)
-          End If
-        End If
+      Set(ByVal Value As DateTime?)
+        SetProperty(BankDetailAuthorisedDateProperty, Value)
       End Set
     End Property
 
@@ -250,10 +240,9 @@ Namespace Investors
           LoadProperty(AccountNoProperty, .GetString(3))
           LoadProperty(BankAccountTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
           LoadProperty(BranchCodeProperty, .GetString(5))
-          LoadProperty(BranchNameProperty, .GetString(6))
-          LoadProperty(AccountNameProperty, .GetString(7))
-          LoadProperty(BankDetailAuthorisedDateProperty, .GetValue(8))
-          LoadProperty(OldIndProperty, .GetBoolean(9))
+          LoadProperty(AccountNameProperty, .GetString(6))
+          LoadProperty(BankDetailAuthorisedDateProperty, .GetValue(7))
+          LoadProperty(OldIndProperty, .GetBoolean(8))
         End With
       End Using
 
