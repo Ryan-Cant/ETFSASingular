@@ -15,7 +15,7 @@
     'CSLib.API.GlobalAPI.GetCountries()
     'CSLib.API.ThisIsMeAPI.GetAvailableModulesMethod()
     'CSLib.API.GlobalAPI.PostPerson()
-    'CSLib.API.GlobalAPI.GetContractOptions()
+    CSLib.API.GlobalAPI.GetContractOptions()
     'CSLib.API.GlobalAPI.GetPeopleOptions()
     'CSLib.API.GlobalAPI.GetStatement()
     CSLib.API.Banks.PostBankAccount("8303195068085")

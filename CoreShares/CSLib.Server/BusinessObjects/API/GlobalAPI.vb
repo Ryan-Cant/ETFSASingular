@@ -95,10 +95,8 @@ Namespace API
     End Sub
 
     Public Shared Sub GetContractOptions()
-      'https://tau-gfa-demo.lautus.net/rest/contracts/options?/advisor_id=urn:tau:natural:ifa:IFA-123
-      'https://tau-gfa-demo.lautus.net/rest/contracts/urn:tau:natural:contract:201510300001
       Try
-        Dim req As System.Net.HttpWebRequest = GetGetRequest("/rest/contracts/options")
+        Dim req As System.Net.HttpWebRequest = GetGetRequest("https://tau-gfa-demo.lautus.net/rest/contracts/options/?advisor_id=urn:tau:natural:ifa:IFA-123!")
         Dim result As String = ""
         Using resp As IO.Stream = req.GetResponse.GetResponseStream()
           Using sr As New IO.StreamReader(resp)
