@@ -13,10 +13,13 @@
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
 
     'CSLib.API.GlobalAPI.GetCountries()
-    CSLib.API.GlobalAPI.PostPerson()
-    CSLib.API.GlobalAPI.GetContractOptions()
-    CSLib.API.GlobalAPI.GetPartyIFAOptions()
-
+    'CSLib.API.ThisIsMeAPI.GetAvailableModulesMethod()
+    'CSLib.API.GlobalAPI.PostPerson()
+    'CSLib.API.GlobalAPI.GetContractOptions()
+    'CSLib.API.GlobalAPI.GetPeopleOptions()
+    'CSLib.API.GlobalAPI.GetStatement()
+    CSLib.API.Banks.PostBankAccount("8303195068085")
+    CSLib.API.Banks.GetBankAccountOptions()
   End Sub
 
 End Class

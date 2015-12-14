@@ -72,11 +72,31 @@ Namespace API
 
     '#End Region
 
-    Public Function GetAvailableModulesMethod()
+    Public Shared Function GetAvailableModulesMethod()
+
+      Dim address As String = BaseAddress
+      If Not address.EndsWith("/") Then address &= "/"
+      address &= AvailableModulesMethod
+      If Not address.EndsWith("/") Then address &= "/"
+
+      If Not address.EndsWith("?") Then address &= "?"
+
+      If address.EndsWith("&") Then address = address.Substring(0, address.Length - 1)
+
+      Dim req As System.Net.HttpWebRequest = System.Net.WebRequest.Create(address)
+      req.ClientCertificates.Add(System.Security.Cryptography.X509Certificates.X509Certificate2.CreateFromSignedFile(CertificatePath))
+
+      req.Method = "GET"
+      Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+        Using sr As New IO.StreamReader(resp)
+          Return sr.ReadToEnd()
+        End Using
+      End Using
+
 
       'If Authenticate() Then
-      Dim response As String = GetHttpResponseString(BaseAddress, AvailableModulesMethod, {"access_token"}, {access_token})
-      Return response
+      'Dim response As String = GetHttpResponseString(BaseAddress, AvailableModulesMethod)
+      'Return response
       'Else
       'Return ""
       'End If
