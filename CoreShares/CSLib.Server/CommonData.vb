@@ -65,6 +65,21 @@ Public Class CommonData
 
   End Class
 
+  Public Shadows Class Enums
+
+    Public Enum InvestorStatus
+      EmailConfirmed = 1
+      InvestorTypeSelected = 2
+      OTPMethodDefined = 3
+      AccountTypeSelected = 4
+      AllMandatesSigned = 5
+      FICAVerified = 6
+      FundsReceived = 7
+      ReadyToInvest = 8
+    End Enum
+
+  End Class
+
   Shared Sub New()
 
     mLists = New CSCachedLists()
@@ -84,3 +99,4 @@ Public Class CommonData
   End Sub
 
 End Class
+

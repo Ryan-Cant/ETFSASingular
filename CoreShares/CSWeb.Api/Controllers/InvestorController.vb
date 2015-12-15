@@ -8,7 +8,7 @@ Public Class InvestorController
 
     Dim list As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList(guid)
     Dim obj As CSLib.Investors.Investor = list(0)
-    If obj.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.xxx Then
+    If obj.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.FICAVerified Then
       'call API to fetch balances
       'call cmd proc
       'update status
