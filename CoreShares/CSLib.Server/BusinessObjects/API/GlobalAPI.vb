@@ -9,13 +9,19 @@ Namespace API
   Public Class GlobalAPI
     Inherits APIBase
 
-    Private Shared NAME As String = "Singular_CoreShares"
-    Private Shared PASSWORD As String = "Password1"
+#Region " API Details "
+
+    Private Shared API_USERNAME As String = "Singular_CoreShares"
+    Private Shared API_PASSWORD As String = "Password1"
     Private Shared API_DOMAIN As String = "https://tau-gfa-demo.lautus.net"
+
+#End Region
+
+#Region " Get HttpWebReqeust Helpers "
 
     Public Shared Function GetAuthStringEnc() As String
 
-      Dim authString As String = NAME + ":" + PASSWORD
+      Dim authString As String = API_USERNAME + ":" + API_PASSWORD
       Dim authStringEnc = System.Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(authString))
       Return authStringEnc
 
@@ -60,6 +66,8 @@ Namespace API
       Return req
 
     End Function
+
+#End Region
 
     Public Shared Sub GetCountries()
 

@@ -123,6 +123,7 @@
     <Content Include="Account\ChangePassword.aspx" />
     <Content Include="Account\Login.aspx" />
     <Content Include="Account\Register.aspx" />
+    <Content Include="HttpHandlers\IdentityCheckHandler2.aspx" />
     <Content Include="Images\JQuery\ui-bg_flat_0_aaaaaa_40x100.png" />
     <Content Include="Images\JQuery\ui-bg_flat_55_f2f2f2_40x100.png" />
     <Content Include="Images\JQuery\ui-bg_glass_33_586d7e_1x400.png" />
@@ -204,6 +205,13 @@
     </Compile>
     <Compile Include="HttpHandlers\IdentityCheckHandler.ashx.vb">
       <DependentUpon>IdentityCheckHandler.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="HttpHandlers\IdentityCheckHandler2.aspx.designer.vb">
+      <DependentUpon>IdentityCheckHandler2.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="HttpHandlers\IdentityCheckHandler2.aspx.vb">
+      <DependentUpon>IdentityCheckHandler2.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="Library\DataHandler.ashx.vb">
       <DependentUpon>DataHandler.ashx</DependentUpon>
@@ -307,10 +315,12 @@
     <Content Include="Library\DataHandler.ashx" />
     <Content Include="Library\StatelessHandler.ashx" />
     <Content Include="HttpHandlers\IdentityCheckHandler.ashx" />
+    <Content Include="HttpHandlers\Web.config" />
     <None Include="My Project\Application.myapp">
       <Generator>MyApplicationCodeGenerator</Generator>
       <LastGenOutput>Application.Designer.vb</LastGenOutput>
     </None>
+    <None Include="My Project\PublishProfiles\Deploy.pubxml" />
     <None Include="My Project\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <CustomToolNamespace>My</CustomToolNamespace>

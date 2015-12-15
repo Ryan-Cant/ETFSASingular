@@ -11,103 +11,79 @@ Namespace API
 
 #Region " API Details "
 
-    Private Shared Property BaseAddress As String = "https://uat.api.thisisme.com/" '"http://sandbox.thisisme.com"
-    Private Shared Property consumer_key As String = "YQgzHn3sw5DZVn57QZf6Ad5Z"
-    Private Shared Property consumer_secret As String = "krrxgdPkmVyc2KFkxDPr8Dsg"
-    Private Shared Property consumer_id As String = "STOCKSHOP"
-    Private Shared Property consumer_password As String = "Nrrh5wDLTsyp8XpEEBr4ZWSY"
-    Private Const id_type As String = "ID,ZA"
-    Private Const CertificatePath As String = "C:\Clients\CoreShares\Certificates\mail.singular.co.za.pem"
+    Private Shared Property API_DOMAIN As String = "https://uat.api.thisisme.com"
+    Private Const CertificatePath As String = "C:\Clients\CoreShares\Certificates\mycert.pfx"
+    Private Const CertificatePassword As String = "password"
 
-    Private Property access_token_ttl As Integer = 15 'in minutes
-    Property access_token As String = ""
-    Private Property access_token_expiredate As Date
+    Private Const id_type As String = "ID"
 
 #End Region
 
 #Region " API Method Names "
 
-    Private Const AuthenticateMethod As String = "authentication"
-    Private Const AvailableModulesMethod As String = "available_calls"
-    Private Const VerificationStatusMethod As String = "verification_status"
-    Private Const InviteMethod As String = "invite"
-    Private Const IDCheckMethod As String = "id_check"
-    Private Const GetMethod As String = "get"
+    Private Const AvailableModulesMethod As String = "/available_modules/"
+    Private Const VerificationStatusMethod As String = "/verification_status/"
+    Private Const InviteMethod As String = "/invite/"
+    Private Const IDCheckMethod As String = "/id_check/"
+    Private Const GetMethod As String = "/get/"
 
 #End Region
 
-    '#Region " API Authentication "
+#Region " Get HttpWebReqeust Helpers "
 
-    '    Public ReadOnly Property TokenExpired As Boolean
-    '      Get
-    '        Return access_token_expiredate.CompareTo(Now) < 0
-    '      End Get
-    '    End Property
+    Public Shared Function GetGetRequest(address As String) As System.Net.HttpWebRequest
 
-    '    Public Function Authenticate() As Boolean
-
-    '      If Security.CSWebSecurity.CurrentIdentity Is Nothing OrElse Not Security.CSWebSecurity.CurrentIdentity.IsAuthenticated Then Return False
-
-    '      If TokenExpired OrElse String.IsNullOrEmpty(access_token) Then
-
-    '        Dim response As String = GetHttpResponseString(BaseAddress, AuthenticateMethod,
-    '                                                       {"consumer_key", "consumer_secret", "consumer_id", "consumer_password", "ttl"},
-    '                                                       {consumer_key, consumer_secret, consumer_id, consumer_password, access_token_ttl})
-    '        Dim token As New ThisIsMeAuthenticateToken
-    '        Dim js As New Singular.Web.Data.JS.StatelessJSSerialiser(token)
-    '        js.Deserialise(response)
-
-    '        Me.access_token = ""
-    '        If token.status = "SUCCESS" Then
-    '          Me.access_token_expiredate = token.timestamp.ToLocalTime.AddMinutes(access_token_ttl)
-    '          Me.access_token = token.access_token
-    '          Return True
-    '        Else
-    '          Return False
-    '        End If
-
-    '      End If
-    '      Return True
-
-    '    End Function
-
-    '#End Region
-
-    Public Shared Function GetAvailableModulesMethod()
-
-      'Dim address As String = BaseAddress
-      'If Not address.EndsWith("/") Then address &= "/"
-      'address &= AvailableModulesMethod
-      'If Not address.EndsWith("/") Then address &= "/"
-
-      'If Not address.EndsWith("?") Then address &= "?"
-
-      'If address.EndsWith("&") Then address = address.Substring(0, address.Length - 1)
-
-      'If Net.ServicePointManager.ServerCertificateValidationCallback Is Nothing Then
-      '  Net.ServicePointManager.ServerCertificateValidationCallback = Function(sender, cert, chain, sslpolicy)
-      '                                                                  Return ValidateServerCertificate(sender, cert, chain, sslpolicy)
-      '                                                                End Function
-      'End If
-      Dim address As String = "https://uat.api.thisisme.com/available_calls/"
-      Dim req As System.Net.HttpWebRequest = System.Net.WebRequest.Create(address)
-
-      Dim publicCert As String = IO.File.ReadAllText("C:\Clients\CoreShares\Certificates\mail.singular.co.za.pem")
-      Dim privateKey As String = IO.File.ReadAllText("C:\Clients\CoreShares\Certificates\privateKey.key")
-
-      Dim certBuffer() As Byte = GetBytesFromPEM(publicCert, PemStringType.Certificate)
-      Dim keyBuffer() As Byte = GetBytesFromPEM(privateKey, PemStringType.PrivateKey)
-
-      Dim certificate As X509Certificate2 = New X509Certificate2(certBuffer, "")
-
-      Dim prov As System.Security.Cryptography.RSACryptoServiceProvider = DecodeRsaPrivateKey(keyBuffer)
-      certificate.PrivateKey = prov
+      Dim req As System.Net.HttpWebRequest
+      If address.ToLower.StartsWith("https") Then
+        req = System.Net.WebRequest.Create(address)
+      Else
+        req = System.Net.WebRequest.Create(API_DOMAIN + address)
+      End If
+      req.Method = "GET"
+      Dim certificate As X509Certificate2 = New X509Certificate2(CertificatePath, CertificatePassword)
       req.ClientCertificates.Add(certificate)
 
+      Return req
+
+    End Function
+
+    Public Shared Function GetPostRequest(address As String, Optional Json As String = "") As System.Net.HttpWebRequest
+
+      Dim req As System.Net.HttpWebRequest
+      If address.ToLower.StartsWith("https") Then
+        req = System.Net.WebRequest.Create(address)
+      Else
+        req = System.Net.WebRequest.Create(API_DOMAIN + address)
+      End If
+      req.Method = "POST"
+      req.ContentType = "application/json"
+      Dim certificate As X509Certificate2 = New X509Certificate2(CertificatePath, CertificatePassword)
+      req.ClientCertificates.Add(certificate)
+
+      If Not String.IsNullOrEmpty(Json) Then
+        Dim Bytes As Byte() = System.Text.Encoding.UTF8.GetBytes(Json)
+        req.ContentLength = Bytes.Length
+        Using stream As IO.Stream = req.GetRequestStream
+          stream.Write(Bytes, 0, Bytes.Length)
+        End Using
+      End If
+
+      Return req
+
+    End Function
+
+#End Region
+
+    Public Shared Sub GetAvailableModulesMethods()
+
+      Dim address As String = String.Format("{0}{1}", API_DOMAIN, "/available_modules/")
+      Dim req As System.Net.HttpWebRequest = GetGetRequest(AvailableModulesMethod)
+
+      Dim result As String = ""
       Try
         Using resp As IO.Stream = req.GetResponse.GetResponseStream()
           Using sr As New IO.StreamReader(resp)
-            Return sr.ReadToEnd()
+            result = sr.ReadToEnd()
           End Using
         End Using
       Catch ex As Net.WebException
@@ -118,275 +94,7 @@ Namespace API
         End Using
       End Try
 
-
-
-      'If Authenticate() Then
-      'Dim response As String = GetHttpResponseString(BaseAddress, AvailableModulesMethod)
-      'Return response
-      'Else
-      'Return ""
-      'End If
-
-    End Function
-
-    Public Shared Function GetBytesFromPEM(pemString As String, type As PemStringType) As Byte()
-      Dim header As String
-      Dim footer As String
-
-      Select Case type
-        Case PemStringType.Certificate
-          header = "-----BEGIN CERTIFICATE-----"
-          footer = "-----END CERTIFICATE-----"
-          Exit Select
-        Case PemStringType.RsaPrivateKey
-          header = "-----BEGIN RSA PRIVATE KEY-----"
-          footer = "-----END RSA PRIVATE KEY-----"
-        Case PemStringType.PrivateKey
-          header = "-----BEGIN PRIVATE KEY-----"
-          footer = "-----END PRIVATE KEY-----"
-          Exit Select
-        Case Else
-          Return Nothing
-      End Select
-
-      Dim start As Integer = pemString.IndexOf(header) + header.Length
-      Dim [end] As Integer = pemString.IndexOf(footer, start) - start
-      Return Convert.FromBase64String(pemString.Substring(start, [end]))
-    End Function
-
-    Public Enum PemStringType
-      Certificate
-      RsaPrivateKey
-      PrivateKey
-    End Enum
-
-    Public Shared Function DecodeIntegerSize(rd As System.IO.BinaryReader) As Integer
-      Dim byteValue As Byte
-      Dim count As Integer
-
-      byteValue = rd.ReadByte()
-      If byteValue <> &H2 Then
-        ' indicates an ASN.1 integer value follows
-        Return 0
-      End If
-
-      byteValue = rd.ReadByte()
-      If byteValue = &H81 Then
-        ' data size is the following byte
-        count = rd.ReadByte()
-      ElseIf byteValue = &H82 Then
-        Dim hi As Byte = rd.ReadByte()
-        ' data size in next 2 bytes
-        Dim lo As Byte = rd.ReadByte()
-        count = BitConverter.ToUInt16({lo, hi}, 0)
-      Else
-        ' we already have the data size
-        count = byteValue
-      End If
-
-      'remove high order zeros in data
-      While rd.ReadByte() = &H0
-        count -= 1
-      End While
-      rd.BaseStream.Seek(-1, System.IO.SeekOrigin.Current)
-
-      Return count
-    End Function
-
-    Public Shared Function AlignBytes(inputBytes As Byte(), alignSize As Integer) As Byte()
-      Dim inputBytesSize As Integer = inputBytes.Length
-
-      If (alignSize <> -1) AndAlso (inputBytesSize < alignSize) Then
-        Dim buf As Byte() = New Byte(alignSize - 1) {}
-        For i As Integer = 0 To inputBytesSize - 1
-          buf(i + (alignSize - inputBytesSize)) = inputBytes(i)
-        Next
-        Return buf
-      Else
-        ' Already aligned, or doesn't need alignment
-        Return inputBytes
-      End If
-    End Function
-
-
-    Public Shared Function DecodeRsaPrivateKey(privateKeyBytes As Byte()) As System.Security.Cryptography.RSACryptoServiceProvider
-      Dim ms As New IO.MemoryStream(privateKeyBytes)
-      Dim rd As New IO.BinaryReader(ms)
-
-      Try
-        Dim byteValue As Byte
-        Dim shortValue As UShort
-
-        shortValue = rd.ReadUInt16()
-
-        Select Case shortValue
-          Case &H8130
-            ' If true, data is little endian since the proper logical seq is 0x30 0x81
-            rd.ReadByte()
-            'advance 1 byte
-            Exit Select
-          Case &H8230
-            rd.ReadInt16()
-            'advance 2 bytes
-            Exit Select
-          Case Else
-            System.Diagnostics.Debug.Assert(False)
-            ' Improper ASN.1 format
-            Return Nothing
-        End Select
-
-        shortValue = rd.ReadUInt16()
-        If shortValue <> &H102 Then
-          ' (version number)
-          System.Diagnostics.Debug.Assert(False)
-          ' Improper ASN.1 format, unexpected version number
-          Return Nothing
-        End If
-
-        byteValue = rd.ReadByte()
-        If byteValue <> &H0 Then
-          System.Diagnostics.Debug.Assert(False)
-          ' Improper ASN.1 format
-          Return Nothing
-        End If
-
-        ' The data following the version will be the ASN.1 data itself, which in our case
-        ' are a sequence of integers.
-
-        ' In order to solve a problem with instancing RSACryptoServiceProvider
-        ' via default constructor on .net 4.0 this is a hack
-        Dim parms As New System.Security.Cryptography.CspParameters()
-        parms.Flags = System.Security.Cryptography.CspProviderFlags.NoFlags
-        parms.KeyContainerName = Guid.NewGuid().ToString().ToUpperInvariant()
-        parms.ProviderType = If(((Environment.OSVersion.Version.Major > 5) OrElse ((Environment.OSVersion.Version.Major = 5) AndAlso (Environment.OSVersion.Version.Minor >= 1))), &H18, 1)
-
-        Dim rsa As New System.Security.Cryptography.RSACryptoServiceProvider(parms)
-        Dim rsAparams As New System.Security.Cryptography.RSAParameters()
-
-        rsAparams.Modulus = rd.ReadBytes(DecodeIntegerSize(rd))
-
-        ' Argh, this is a pain.  From emperical testing it appears to be that RSAParameters doesn't like byte buffers that
-        ' have their leading zeros removed.  The RFC doesn't address this area that I can see, so it's hard to say that this
-        ' is a bug, but it sure would be helpful if it allowed that. So, there's some extra code here that knows what the
-        ' sizes of the various components are supposed to be.  Using these sizes we can ensure the buffer sizes are exactly
-        ' what the RSAParameters expect.  Thanks, Microsoft.
-        Dim traits As New RSAParameterTraits(rsAparams.Modulus.Length * 8)
-
-        rsAparams.Modulus = AlignBytes(rsAparams.Modulus, traits.size_Mod)
-        rsAparams.Exponent = AlignBytes(rd.ReadBytes(DecodeIntegerSize(rd)), traits.size_Exp)
-        rsAparams.D = AlignBytes(rd.ReadBytes(DecodeIntegerSize(rd)), traits.size_D)
-        rsAparams.P = AlignBytes(rd.ReadBytes(DecodeIntegerSize(rd)), traits.size_P)
-        rsAparams.Q = AlignBytes(rd.ReadBytes(DecodeIntegerSize(rd)), traits.size_Q)
-        rsAparams.DP = AlignBytes(rd.ReadBytes(DecodeIntegerSize(rd)), traits.size_DP)
-        rsAparams.DQ = AlignBytes(rd.ReadBytes(DecodeIntegerSize(rd)), traits.size_DQ)
-        rsAparams.InverseQ = AlignBytes(rd.ReadBytes(DecodeIntegerSize(rd)), traits.size_InvQ)
-
-        rsa.ImportParameters(rsAparams)
-        Return rsa
-      Catch generatedExceptionName As Exception
-        System.Diagnostics.Debug.Assert(False)
-        Return Nothing
-      Finally
-        rd.Close()
-      End Try
-    End Function
-
-    Private Class RSAParameterTraits
-
-      Public Sub New(modulusLengthInBits As Integer)
-        ' The modulus length is supposed to be one of the common lengths, which is the commonly referred to strength of the key,
-        ' like 1024 bit, 2048 bit, etc.  It might be a few bits off though, since if the modulus has leading zeros it could show
-        ' up as 1016 bits or something like that.
-        Dim assumedLength As Integer = -1
-        Dim logbase As Double = Math.Log(modulusLengthInBits, 2)
-        If logbase = CInt(logbase) Then
-          ' It's already an even power of 2
-          assumedLength = modulusLengthInBits
-        Else
-          ' It's not an even power of 2, so round it up to the nearest power of 2.
-          assumedLength = CInt(logbase + 1.0)
-          assumedLength = CInt(Math.Pow(2, assumedLength))
-          ' Can this really happen in the field?  I've never seen it, so if it happens
-          ' you should verify that this really does the 'right' thing!
-          System.Diagnostics.Debug.Assert(False)
-        End If
-
-        Select Case assumedLength
-          Case 1024
-            Me.size_Mod = &H80
-            Me.size_Exp = -1
-            Me.size_D = &H80
-            Me.size_P = &H40
-            Me.size_Q = &H40
-            Me.size_DP = &H40
-            Me.size_DQ = &H40
-            Me.size_InvQ = &H40
-            Exit Select
-          Case 2048
-            Me.size_Mod = &H100
-            Me.size_Exp = -1
-            Me.size_D = &H100
-            Me.size_P = &H80
-            Me.size_Q = &H80
-            Me.size_DP = &H80
-            Me.size_DQ = &H80
-            Me.size_InvQ = &H80
-            Exit Select
-          Case 4096
-            Me.size_Mod = &H200
-            Me.size_Exp = -1
-            Me.size_D = &H200
-            Me.size_P = &H100
-            Me.size_Q = &H100
-            Me.size_DP = &H100
-            Me.size_DQ = &H100
-            Me.size_InvQ = &H100
-            Exit Select
-          Case Else
-            System.Diagnostics.Debug.Assert(False)
-            ' Unknown key size?
-            Exit Select
-        End Select
-      End Sub
-
-      Public size_Mod As Integer = -1
-      Public size_Exp As Integer = -1
-      Public size_D As Integer = -1
-      Public size_P As Integer = -1
-      Public size_Q As Integer = -1
-      Public size_DP As Integer = -1
-      Public size_DQ As Integer = -1
-      Public size_InvQ As Integer = -1
-
-    End Class
-
-    Public Shared Function ValidateServerCertificate(sender As Object, certificate As X509Certificate, chain As X509Chain, sslPolicyErrors__1 As System.Net.Security.SslPolicyErrors) As Boolean
-
-      If sslPolicyErrors__1 = Net.Security.SslPolicyErrors.None Then
-        Return True
-      End If
-
-      Dim privateChain As New X509Chain()
-      privateChain.ChainPolicy.RevocationMode = X509RevocationMode.Offline
-
-      Dim cert2 As New X509Certificate2(certificate)
-      Dim signerCert2 As New X509Certificate2("C:\Clients\CoreShares\Certificates\thisisme_ca_bundle.PEM")
-
-      privateChain.ChainPolicy.ExtraStore.Add(signerCert2)
-      privateChain.Build(cert2)
-
-      Dim isValid As Boolean = True
-
-      For Each chainStatus As X509ChainStatus In privateChain.ChainStatus
-        If chainStatus.Status <> X509ChainStatusFlags.NoError Then
-          isValid = False
-          Exit For
-        End If
-      Next
-
-      Return isValid
-    End Function
-
+    End Sub
 
     'Public Function Verify(IDNo As String, EmailAddress As String) As String
 
@@ -435,25 +143,27 @@ Namespace API
     Public Function GetFICA(TimID As String) As String
 
       'If Authenticate() Then
-      Dim data = New System.Text.StringBuilder
-      data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
-      data.Append("&tim_id=" + System.Net.WebUtility.UrlEncode(TimID))
-      data.Append("&modules=" + System.Net.WebUtility.UrlEncode("fica"))
-      Dim response As String = GetHttpResponseString(BaseAddress, GetMethod, data.ToString)
-      Return response
+      'Dim data = New System.Text.StringBuilder
+      'data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
+      'data.Append("&tim_id=" + System.Net.WebUtility.UrlEncode(TimID))
+      'data.Append("&modules=" + System.Net.WebUtility.UrlEncode("fica"))
+      'Dim response As String = GetHttpResponseString(BaseAddress, GetMethod, data.ToString)
+      'Return response
       'End If
       'Return Nothing
 
     End Function
 
-    Public Function IDCheck(IDNumber As String) As IDCheckResponse
+    Public Shared Function IDCheck(IDNumber As String) As IDCheckResponse
 
       'If Authenticate() Then
       Dim data = New System.Text.StringBuilder
-      data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
-      data.Append("&identity_number=" + System.Net.WebUtility.UrlEncode(IDNumber))
+      'data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
+      data.Append("identity_number=" + System.Net.WebUtility.UrlEncode(IDNumber))
+      data.Append("&country_code=" + System.Net.WebUtility.UrlEncode("za"))
       data.Append("&identity_type=" + System.Net.WebUtility.UrlEncode(ThisIsMeAPI.id_type))
-      Dim response As String = GetHttpResponseString(BaseAddress, IDCheckMethod, data.ToString)
+      data.Append("&callback_url =" + System.Net.WebUtility.UrlEncode("https://192.168.16.7/HttpHandlers/IdentityCheckHandler.ashx/?response"))
+      Dim response As String = GetHttpResponseString(IDCheckMethod, data.ToString)
       Return Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(IDCheckResponse), response)
       'End If
       'Return Nothing
@@ -463,14 +173,14 @@ Namespace API
     Public Function VerificationStatus(IDNumber As String, Optional TimID As String = "") As VerificationStatusResponse
 
       'If Authenticate() Then
-      Dim data = New System.Text.StringBuilder
-      data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
-      If Not String.IsNullOrEmpty(TimID) Then data.Append("&tim_id=" + System.Net.WebUtility.UrlEncode(TimID))
-      If String.IsNullOrEmpty(TimID) Then data.Append("&identity_number=" + System.Net.WebUtility.UrlEncode(IDNumber))
-      data.Append("&identity_type=" + System.Net.WebUtility.UrlEncode(ThisIsMeAPI.id_type))
-      data.Append("&notify_on_update=" + System.Net.WebUtility.UrlEncode("True"))
-      Dim response As String = GetHttpResponseString(BaseAddress, VerificationStatusMethod, data.ToString)
-      Return Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(VerificationStatusResponse), response)
+      'Dim data = New System.Text.StringBuilder
+      'data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
+      'If Not String.IsNullOrEmpty(TimID) Then data.Append("&tim_id=" + System.Net.WebUtility.UrlEncode(TimID))
+      'If String.IsNullOrEmpty(TimID) Then data.Append("&identity_number=" + System.Net.WebUtility.UrlEncode(IDNumber))
+      'data.Append("&identity_type=" + System.Net.WebUtility.UrlEncode(ThisIsMeAPI.id_type))
+      'data.Append("&notify_on_update=" + System.Net.WebUtility.UrlEncode("True"))
+      'Dim response As String = GetHttpResponseString(BaseAddress, VerificationStatusMethod, data.ToString)
+      'Return Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(VerificationStatusResponse), response)
       'End If
       'Return Nothing
 
@@ -479,14 +189,14 @@ Namespace API
     Public Function UpdateAddress(TimID As String, AppendAddressData As AppendAddressData) As AppendAddressResponse
 
       'If Authenticate() Then
-      Dim data = New System.Text.StringBuilder
-      data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
-      data.Append("&tim_id=" + System.Net.WebUtility.UrlEncode(TimID))
-      Dim js As New Singular.Web.Data.JS.StatelessJSSerialiser(AppendAddressData)
-      data.Append("&data=" + System.Net.WebUtility.UrlEncode(js.GetJSon))
-      data.Append("&notify_on_action=" + System.Net.WebUtility.UrlEncode("True"))
-      Dim response As String = GetHttpResponseString(BaseAddress, VerificationStatusMethod, data.ToString)
-      Return Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(AppendAddressResponse), response)
+      'Dim data = New System.Text.StringBuilder
+      'data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
+      'data.Append("&tim_id=" + System.Net.WebUtility.UrlEncode(TimID))
+      'Dim js As New Singular.Web.Data.JS.StatelessJSSerialiser(AppendAddressData)
+      'data.Append("&data=" + System.Net.WebUtility.UrlEncode(js.GetJSon))
+      'data.Append("&notify_on_action=" + System.Net.WebUtility.UrlEncode("True"))
+      'Dim response As String = GetHttpResponseString(BaseAddress, VerificationStatusMethod, data.ToString)
+      'Return Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(AppendAddressResponse), response)
       'End If
       'Return Nothing
 
@@ -539,15 +249,11 @@ Namespace API
 
 #Region " Helpers "
 
-    Public Shared Function GetHttpResponseString(BaseURL As String, MethodName As String, URLEncodedData As String) As String
+    Public Shared Function GetHttpResponseString(MethodName As String, URLEncodedData As String) As String
 
-      Dim address As String = BaseAddress
-      If Not address.EndsWith("/") Then address &= "/"
-      address &= MethodName
-      If Not address.EndsWith("/") Then address &= "/"
-
-      Dim req As System.Net.HttpWebRequest = System.Net.WebRequest.Create(address)
-      req.Method = "POST"
+      Dim address As String = API_DOMAIN & MethodName
+      Dim req As System.Net.HttpWebRequest = GetPostRequest(address, "")
+      'req.Method = "POST"
       req.ContentType = "application/x-www-form-urlencoded"
       Dim Bytes As Byte() = System.Text.Encoding.UTF8.GetBytes(URLEncodedData)
       req.ContentLength = Bytes.Length
@@ -555,17 +261,25 @@ Namespace API
         stream.Write(Bytes, 0, Bytes.Length)
       End Using
 
-      Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-        Using sr As New IO.StreamReader(resp)
-          Return sr.ReadToEnd()
+      Try
+        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+          Using sr As New IO.StreamReader(resp)
+            Return sr.ReadToEnd()
+          End Using
         End Using
-      End Using
+      Catch ex As Net.WebException
+        Dim err As String = ""
+        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
+          err = sr.ReadToEnd()
+          System.Diagnostics.Debug.Print(err)
+        End Using
+      End Try
 
     End Function
 
     Public Shared Function GetHttpResponseString(BaseURL As String, MethodName As String, ParamNames() As String, ParamValues() As String) As String
 
-      Dim address As String = BaseAddress
+      Dim address As String = API_DOMAIN
       If Not address.EndsWith("/") Then address &= "/"
       address &= MethodName
       If Not address.EndsWith("/") Then address &= "/"
