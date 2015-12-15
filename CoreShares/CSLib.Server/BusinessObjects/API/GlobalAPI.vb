@@ -190,7 +190,7 @@ Namespace API
         End Using
 
         'create the investor using the oid from the party
-        Dim investor As New Investor(person_oid, "Sounth Africa", "456", person.personal_detail.id_number, "Email")
+        Dim investor As New Investor(person_oid, "South Africa", "456", person.personal_detail.id_number, "Email")
         InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(investor, , False)
         req = GetPostRequest(investor.GetMethod, InputJson)
 
@@ -205,10 +205,10 @@ Namespace API
         Dim investor_oid As String = ids(0).split(":")(3)
 
         'now create the contract
-        Dim agency_name As String = "CIA!" '"87538717757028807" '"Peaceful Valley (PVC)"
-        Dim ifa_name As String = "IFA-123!" '86975767803606690
+        Dim agency_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).AgencyName '"CIA!" '"87538717757028807" '"Peaceful Valley (PVC)"
+        Dim ifa_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).IFAName '"IFA-123!" '86975767803606690
         Dim fee_split_name As String = "177329235327730624" '"Standard"
-        Dim fee_structure_name As String = "Default Fee Structure"
+        Dim fee_structure_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).FeeStructureName '"Default Fee Structure"
         Dim product_name As String = "Prime Investment Plan" '"Prime Investment Plan"
         Dim contract As New Contract(Now.Date, agency_name, ifa_name, investor_oid, fee_split_name, fee_structure_name, product_name)
         InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(contract, , False)
@@ -282,7 +282,7 @@ Namespace API
 
     Friend Shared Sub LogJsonResponse(Address As String, InputJson As String, OutputJson As String)
 
-      If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GeneralSettings).EnableGlobalAPILogging Then
+      If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).EnableGlobalAPILogging Then
 
         Dim cmd As New Singular.CommandProc("CmdProcs.cmdLogJsonResponse", {"@Address", "@InputJson", "@OutputJson"}, {Address, InputJson, OutputJson})
         Try

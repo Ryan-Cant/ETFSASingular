@@ -20,7 +20,7 @@ Namespace SystemSettings
     End Property
 
     <Display(Description:="Enable Global API Logging of JSON requests/responses")>
-    Public Property EnableGlobalAPILogging As Boolean = False
+    Public Property Test As Boolean = False
 
   End Class
 
