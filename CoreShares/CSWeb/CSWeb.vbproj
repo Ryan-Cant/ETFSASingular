@@ -70,9 +70,8 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\Singular.Server\Dlls\Csla.dll</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>..\packages\Newtonsoft.Json.6.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.7.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
@@ -123,7 +122,6 @@
     <Content Include="Account\ChangePassword.aspx" />
     <Content Include="Account\Login.aspx" />
     <Content Include="Account\Register.aspx" />
-    <Content Include="HttpHandlers\IdentityCheckHandler2.aspx" />
     <Content Include="Images\JQuery\ui-bg_flat_0_aaaaaa_40x100.png" />
     <Content Include="Images\JQuery\ui-bg_flat_55_f2f2f2_40x100.png" />
     <Content Include="Images\JQuery\ui-bg_glass_33_586d7e_1x400.png" />
@@ -205,13 +203,6 @@
     </Compile>
     <Compile Include="HttpHandlers\IdentityCheckHandler.ashx.vb">
       <DependentUpon>IdentityCheckHandler.ashx</DependentUpon>
-    </Compile>
-    <Compile Include="HttpHandlers\IdentityCheckHandler2.aspx.designer.vb">
-      <DependentUpon>IdentityCheckHandler2.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="HttpHandlers\IdentityCheckHandler2.aspx.vb">
-      <DependentUpon>IdentityCheckHandler2.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="Library\DataHandler.ashx.vb">
       <DependentUpon>DataHandler.ashx</DependentUpon>

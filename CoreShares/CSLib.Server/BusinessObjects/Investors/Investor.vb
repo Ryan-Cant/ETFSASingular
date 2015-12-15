@@ -300,6 +300,23 @@ Namespace Investors
 
 #Region " Methods "
 
+    Public Sub UpdateInvestorStatusHistory()
+      ' Run proc to check if Status has changed. If status has changed this proc will insert a new status history record
+      Try
+
+        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
+        cProc.Parameters.AddWithValue("@InvestorID", InvestorID)
+        'cProc.FetchType = CommandProc.FetchTypes.DataRow
+        cProc = cProc.Execute()
+
+        'LoadProperty(InvestorStatusIDProperty, cProc.DataRowValue)
+
+      Catch ex As Exception
+        Throw ex
+      End Try
+
+    End Sub
+
     Protected Overrides Function GetIdValue() As Object
 
       Return GetProperty(InvestorIDProperty)
@@ -434,6 +451,13 @@ Namespace Investors
              End Sub
 
     End Function
+
+    Protected Overrides Sub InsertUpdate(cm As SqlCommand)
+      MyBase.InsertUpdate(cm)
+
+      UpdateInvestorStatusHistory()
+
+    End Sub
 
     Protected Overrides Sub SaveChildren()
 

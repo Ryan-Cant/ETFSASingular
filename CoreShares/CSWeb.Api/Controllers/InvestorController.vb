@@ -6,15 +6,16 @@ Public Class InvestorController
 
   Protected Friend Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Investors.InvestorList
 
-    Dim list As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList(guid)
-    Dim obj As CSLib.Investors.Investor = list(0)
-    If obj.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.FICAVerified Then
-      'call API to fetch balances
-      'call cmd proc
-      'update status
-      list = CSLib.Investors.InvestorList.GetInvestorList(guid)
+    Dim invList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList(guid)
+    Dim inv As CSLib.Investors.Investor = invList(0)
+    If inv.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.FICAVerified Then
+      ' Call Global API to fetch balances
+      ' If Investor has a balance, first ensure the balance is updated in the DB
+      ' then use Investor.UpdateInvestorStatusHistory sub to insert a new InvestorStatusHistory record
+      inv.UpdateInvestorStatusHistory()
+      invList = CSLib.Investors.InvestorList.GetInvestorList(guid)
     End If
-    Return list
+    Return invList
 
   End Function
 
