@@ -27,6 +27,18 @@ Namespace Trades
 
     End Function
 
+
+    Public Function GetItem(guid As Guid) As TradeRequest
+
+      For Each child As TradeRequest In Me
+        If child.Guid = guid Then
+          Return child
+        End If
+      Next
+      Return Nothing
+
+    End Function
+
     Public Overrides Function ToString() As String
 
       Return "Trade Requests"
@@ -41,8 +53,15 @@ Namespace Trades
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
+      Public GUID As Guid
       Public Sub New()
 
+
+      End Sub
+
+      Public Sub New(GUID)
+
+        Me.GUID = GUID
 
       End Sub
 
@@ -60,9 +79,17 @@ Namespace Trades
 
     End Sub
 
+
     Public Shared Function GetTradeRequestList() As TradeRequestList
 
       Return DataPortal.Fetch(Of TradeRequestList)(New Criteria())
+
+    End Function
+
+
+    Public Shared Function GetTradeRequestList(ByVal guid As Guid) As TradeRequestList
+
+      Return DataPortal.Fetch(Of TradeRequestList)(New Criteria(guid))
 
     End Function
 
@@ -85,6 +112,9 @@ Namespace Trades
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getTradeRequestList"
+            If Not crit.GUID = Guid.Empty Then
+              cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
+            End If
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

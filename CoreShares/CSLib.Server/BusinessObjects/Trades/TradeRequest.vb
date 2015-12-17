@@ -207,13 +207,14 @@ Namespace Trades
       Using BypassPropertyChecks
         With sdr
           LoadProperty(TradeRequestIDProperty, .GetInt32(0))
-          LoadProperty(PortfolioIDProperty, Singular.Misc.ZeroNothing(.GetInt32(1)))
-          LoadProperty(InstrumentIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
-          LoadProperty(TradeTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(3)))
-          LoadProperty(RequestDateTimeProperty, .GetValue(4))
-          LoadProperty(NoOfUnitsProperty, .GetDecimal(5))
-          LoadProperty(AmountProperty, .GetDecimal(6))
-          LoadProperty(SubmittedDateTimeProperty, .GetValue(7))
+          LoadProperty(GuidProperty, .GetGuid(1))
+          LoadProperty(PortfolioIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
+          LoadProperty(InstrumentIDProperty, Singular.Misc.ZeroNothing(.GetInt32(3)))
+          LoadProperty(TradeTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
+          LoadProperty(RequestDateTimeProperty, .GetValue(5))
+          LoadProperty(NoOfUnitsProperty, .GetDecimal(6))
+          LoadProperty(AmountProperty, .GetDecimal(7))
+          LoadProperty(SubmittedDateTimeProperty, .GetValue(8))
         End With
       End Using
 
@@ -226,6 +227,8 @@ Namespace Trades
     Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
 
       AddPrimaryKeyParam(cm, TradeRequestIDProperty)
+
+      cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
 
       cm.Parameters.AddWithValue("@PortfolioID", GetProperty(PortfolioIDProperty))
       cm.Parameters.AddWithValue("@InstrumentID", GetProperty(InstrumentIDProperty))

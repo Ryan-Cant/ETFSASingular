@@ -98,18 +98,30 @@ Partial Class Form1
     Me.tbInvestorSurname = New System.Windows.Forms.TextBox()
     Me.btAddInvestor = New System.Windows.Forms.Button()
     Me.TabPage3 = New System.Windows.Forms.TabPage()
+    Me.tbPortfolioTypeID = New System.Windows.Forms.TextBox()
+    Me.Label34 = New System.Windows.Forms.Label()
+    Me.tbInvestorID = New System.Windows.Forms.TextBox()
+    Me.Label33 = New System.Windows.Forms.Label()
     Me.btGetPortfolioList = New System.Windows.Forms.Button()
     Me.btGetPortfolio = New System.Windows.Forms.Button()
     Me.Label32 = New System.Windows.Forms.Label()
     Me.tbPortfolioGUID = New System.Windows.Forms.TextBox()
-    Me.tbInvestorID = New System.Windows.Forms.TextBox()
-    Me.Label33 = New System.Windows.Forms.Label()
-    Me.tbPortfolioTypeID = New System.Windows.Forms.TextBox()
-    Me.Label34 = New System.Windows.Forms.Label()
+    Me.TabPage4 = New System.Windows.Forms.TabPage()
+    Me.Button3 = New System.Windows.Forms.Button()
+    Me.Button4 = New System.Windows.Forms.Button()
+    Me.Label35 = New System.Windows.Forms.Label()
+    Me.TextBox3 = New System.Windows.Forms.TextBox()
+    Me.Button5 = New System.Windows.Forms.Button()
+    Me.Button6 = New System.Windows.Forms.Button()
+    Me.Button7 = New System.Windows.Forms.Button()
+    Me.Button8 = New System.Windows.Forms.Button()
+    Me.Button9 = New System.Windows.Forms.Button()
+    Me.Button10 = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
     Me.TabPage3.SuspendLayout()
+    Me.TabPage4.SuspendLayout()
     Me.SuspendLayout()
     '
     'Button1
@@ -257,6 +269,7 @@ Partial Class Form1
     Me.TabControl1.Controls.Add(Me.TabPage1)
     Me.TabControl1.Controls.Add(Me.TabPage2)
     Me.TabControl1.Controls.Add(Me.TabPage3)
+    Me.TabControl1.Controls.Add(Me.TabPage4)
     Me.TabControl1.Location = New System.Drawing.Point(1, 2)
     Me.TabControl1.Name = "TabControl1"
     Me.TabControl1.SelectedIndex = 0
@@ -807,6 +820,9 @@ Partial Class Form1
     '
     'TabPage3
     '
+    Me.TabPage3.Controls.Add(Me.Button5)
+    Me.TabPage3.Controls.Add(Me.Button6)
+    Me.TabPage3.Controls.Add(Me.Button7)
     Me.TabPage3.Controls.Add(Me.tbPortfolioTypeID)
     Me.TabPage3.Controls.Add(Me.Label34)
     Me.TabPage3.Controls.Add(Me.tbInvestorID)
@@ -821,6 +837,38 @@ Partial Class Form1
     Me.TabPage3.TabIndex = 2
     Me.TabPage3.Text = "Portfolios"
     Me.TabPage3.UseVisualStyleBackColor = True
+    '
+    'tbPortfolioTypeID
+    '
+    Me.tbPortfolioTypeID.Location = New System.Drawing.Point(19, 130)
+    Me.tbPortfolioTypeID.Name = "tbPortfolioTypeID"
+    Me.tbPortfolioTypeID.Size = New System.Drawing.Size(112, 20)
+    Me.tbPortfolioTypeID.TabIndex = 64
+    '
+    'Label34
+    '
+    Me.Label34.AutoSize = True
+    Me.Label34.Location = New System.Drawing.Point(16, 114)
+    Me.Label34.Name = "Label34"
+    Me.Label34.Size = New System.Drawing.Size(86, 13)
+    Me.Label34.TabIndex = 65
+    Me.Label34.Text = "Portfolio Type ID"
+    '
+    'tbInvestorID
+    '
+    Me.tbInvestorID.Location = New System.Drawing.Point(19, 86)
+    Me.tbInvestorID.Name = "tbInvestorID"
+    Me.tbInvestorID.Size = New System.Drawing.Size(112, 20)
+    Me.tbInvestorID.TabIndex = 62
+    '
+    'Label33
+    '
+    Me.Label33.AutoSize = True
+    Me.Label33.Location = New System.Drawing.Point(16, 70)
+    Me.Label33.Name = "Label33"
+    Me.Label33.Size = New System.Drawing.Size(56, 13)
+    Me.Label33.TabIndex = 63
+    Me.Label33.Text = "InvestorID"
     '
     'btGetPortfolioList
     '
@@ -856,37 +904,109 @@ Partial Class Form1
     Me.tbPortfolioGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbPortfolioGUID.TabIndex = 41
     '
-    'tbInvestorID
+    'TabPage4
     '
-    Me.tbInvestorID.Location = New System.Drawing.Point(19, 86)
-    Me.tbInvestorID.Name = "tbInvestorID"
-    Me.tbInvestorID.Size = New System.Drawing.Size(112, 20)
-    Me.tbInvestorID.TabIndex = 62
+    Me.TabPage4.Controls.Add(Me.Button8)
+    Me.TabPage4.Controls.Add(Me.Button9)
+    Me.TabPage4.Controls.Add(Me.Button10)
+    Me.TabPage4.Controls.Add(Me.Button3)
+    Me.TabPage4.Controls.Add(Me.Button4)
+    Me.TabPage4.Controls.Add(Me.Label35)
+    Me.TabPage4.Controls.Add(Me.TextBox3)
+    Me.TabPage4.Location = New System.Drawing.Point(4, 22)
+    Me.TabPage4.Name = "TabPage4"
+    Me.TabPage4.Size = New System.Drawing.Size(623, 496)
+    Me.TabPage4.TabIndex = 3
+    Me.TabPage4.Text = "Trade Requests"
+    Me.TabPage4.UseVisualStyleBackColor = True
     '
-    'Label33
+    'Button3
     '
-    Me.Label33.AutoSize = True
-    Me.Label33.Location = New System.Drawing.Point(16, 70)
-    Me.Label33.Name = "Label33"
-    Me.Label33.Size = New System.Drawing.Size(56, 13)
-    Me.Label33.TabIndex = 63
-    Me.Label33.Text = "InvestorID"
+    Me.Button3.Location = New System.Drawing.Point(465, 31)
+    Me.Button3.Name = "Button3"
+    Me.Button3.Size = New System.Drawing.Size(95, 23)
+    Me.Button3.TabIndex = 65
+    Me.Button3.Text = "Get Portfolio List"
+    Me.Button3.UseVisualStyleBackColor = True
     '
-    'tbPortfolioTypeID
+    'Button4
     '
-    Me.tbPortfolioTypeID.Location = New System.Drawing.Point(19, 130)
-    Me.tbPortfolioTypeID.Name = "tbPortfolioTypeID"
-    Me.tbPortfolioTypeID.Size = New System.Drawing.Size(112, 20)
-    Me.tbPortfolioTypeID.TabIndex = 64
+    Me.Button4.Location = New System.Drawing.Point(308, 29)
+    Me.Button4.Name = "Button4"
+    Me.Button4.Size = New System.Drawing.Size(95, 23)
+    Me.Button4.TabIndex = 63
+    Me.Button4.Text = "Get Portfolio"
+    Me.Button4.UseVisualStyleBackColor = True
     '
-    'Label34
+    'Label35
     '
-    Me.Label34.AutoSize = True
-    Me.Label34.Location = New System.Drawing.Point(16, 114)
-    Me.Label34.Name = "Label34"
-    Me.Label34.Size = New System.Drawing.Size(86, 13)
-    Me.Label34.TabIndex = 65
-    Me.Label34.Text = "Portfolio Type ID"
+    Me.Label35.AutoSize = True
+    Me.Label35.Location = New System.Drawing.Point(14, 15)
+    Me.Label35.Name = "Label35"
+    Me.Label35.Size = New System.Drawing.Size(70, 13)
+    Me.Label35.TabIndex = 64
+    Me.Label35.Text = "Portfolio Guid"
+    '
+    'TextBox3
+    '
+    Me.TextBox3.Location = New System.Drawing.Point(17, 31)
+    Me.TextBox3.Name = "TextBox3"
+    Me.TextBox3.Size = New System.Drawing.Size(280, 20)
+    Me.TextBox3.TabIndex = 62
+    '
+    'Button5
+    '
+    Me.Button5.Location = New System.Drawing.Point(158, 203)
+    Me.Button5.Name = "Button5"
+    Me.Button5.Size = New System.Drawing.Size(95, 23)
+    Me.Button5.TabIndex = 67
+    Me.Button5.Text = "Update Investor"
+    Me.Button5.UseVisualStyleBackColor = True
+    '
+    'Button6
+    '
+    Me.Button6.Location = New System.Drawing.Point(293, 203)
+    Me.Button6.Name = "Button6"
+    Me.Button6.Size = New System.Drawing.Size(95, 23)
+    Me.Button6.TabIndex = 68
+    Me.Button6.Text = "Delete Investor"
+    Me.Button6.UseVisualStyleBackColor = True
+    '
+    'Button7
+    '
+    Me.Button7.Location = New System.Drawing.Point(21, 203)
+    Me.Button7.Name = "Button7"
+    Me.Button7.Size = New System.Drawing.Size(95, 23)
+    Me.Button7.TabIndex = 66
+    Me.Button7.Text = "Add Investor"
+    Me.Button7.UseVisualStyleBackColor = True
+    '
+    'Button8
+    '
+    Me.Button8.Location = New System.Drawing.Point(154, 391)
+    Me.Button8.Name = "Button8"
+    Me.Button8.Size = New System.Drawing.Size(95, 23)
+    Me.Button8.TabIndex = 67
+    Me.Button8.Text = "Update Investor"
+    Me.Button8.UseVisualStyleBackColor = True
+    '
+    'Button9
+    '
+    Me.Button9.Location = New System.Drawing.Point(289, 391)
+    Me.Button9.Name = "Button9"
+    Me.Button9.Size = New System.Drawing.Size(95, 23)
+    Me.Button9.TabIndex = 68
+    Me.Button9.Text = "Delete Investor"
+    Me.Button9.UseVisualStyleBackColor = True
+    '
+    'Button10
+    '
+    Me.Button10.Location = New System.Drawing.Point(17, 391)
+    Me.Button10.Name = "Button10"
+    Me.Button10.Size = New System.Drawing.Size(95, 23)
+    Me.Button10.TabIndex = 66
+    Me.Button10.Text = "Add Investor"
+    Me.Button10.UseVisualStyleBackColor = True
     '
     'Form1
     '
@@ -903,6 +1023,8 @@ Partial Class Form1
     Me.TabPage2.PerformLayout()
     Me.TabPage3.ResumeLayout(False)
     Me.TabPage3.PerformLayout()
+    Me.TabPage4.ResumeLayout(False)
+    Me.TabPage4.PerformLayout()
     Me.ResumeLayout(False)
 
   End Sub
@@ -990,5 +1112,16 @@ Partial Class Form1
   Friend WithEvents Label33 As System.Windows.Forms.Label
   Friend WithEvents tbPortfolioTypeID As System.Windows.Forms.TextBox
   Friend WithEvents Label34 As System.Windows.Forms.Label
+  Friend WithEvents Button5 As System.Windows.Forms.Button
+  Friend WithEvents Button6 As System.Windows.Forms.Button
+  Friend WithEvents Button7 As System.Windows.Forms.Button
+  Friend WithEvents TabPage4 As System.Windows.Forms.TabPage
+  Friend WithEvents Button8 As System.Windows.Forms.Button
+  Friend WithEvents Button9 As System.Windows.Forms.Button
+  Friend WithEvents Button10 As System.Windows.Forms.Button
+  Friend WithEvents Button3 As System.Windows.Forms.Button
+  Friend WithEvents Button4 As System.Windows.Forms.Button
+  Friend WithEvents Label35 As System.Windows.Forms.Label
+  Friend WithEvents TextBox3 As System.Windows.Forms.TextBox
 
 End Class
