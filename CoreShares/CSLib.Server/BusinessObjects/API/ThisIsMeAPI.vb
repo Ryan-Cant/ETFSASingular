@@ -3,6 +3,7 @@ Imports System.Net.Http
 Imports System.Net.Http.Headers
 Imports System.Threading.Tasks
 Imports System.Security.Cryptography.X509Certificates
+Imports RestSharp
 
 Namespace API
 
@@ -162,7 +163,7 @@ Namespace API
       data.Append("identity_number=" + System.Net.WebUtility.UrlEncode(IDNumber))
       data.Append("&country_code=" + System.Net.WebUtility.UrlEncode("za"))
       data.Append("&identity_type=" + System.Net.WebUtility.UrlEncode(ThisIsMeAPI.id_type))
-      data.Append("&callback_url =" + System.Net.WebUtility.UrlEncode("https://192.168.16.7/HttpHandlers/IdentityCheckHandler.ashx/?response"))
+      'data.Append("&callback_url =" + System.Net.WebUtility.UrlEncode("https://192.168.16.7/HttpHandlers/IdentityCheckHandler.ashx/?response"))
       Dim response As String = GetHttpResponseString(IDCheckMethod, data.ToString)
       Return Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(IDCheckResponse), response)
       'End If
@@ -252,6 +253,8 @@ Namespace API
     Public Shared Function GetHttpResponseString(MethodName As String, URLEncodedData As String) As String
 
       Dim address As String = API_DOMAIN & MethodName
+      'If Not address.EndsWith("?") Then address &= "?"
+      'address &= URLEncodedData
       Dim req As System.Net.HttpWebRequest = GetPostRequest(address, "")
       'req.Method = "POST"
       req.ContentType = "application/x-www-form-urlencoded"
@@ -274,6 +277,18 @@ Namespace API
           System.Diagnostics.Debug.Print(err)
         End Using
       End Try
+
+
+      Dim client = New RestClient("https://uat.api.thisisme.com/id_check/")
+      Dim request = New RestRequest(Method.POST)
+      Dim certificate As X509Certificate2 = New X509Certificate2(CertificatePath, CertificatePassword)
+      client.ClientCertificates.Add(certificate)
+      'request.AddHeader("postman-token", "c8cc18ea-e7ca-dba6-0518-fcbe8f0a77d4")
+      'request.AddHeader("cache-control", "no-cache")
+      'request.AddHeader("content-type", "multipart/form-data; boundary=---011000010111000001101001")
+      request.AddParameter("multipart/form-data; boundary=---011000010111000001101001", "-----011000010111000001101001" & vbCr & vbLf & "Content-Disposition: form-data; name=""identity_number""" & vbCr & vbLf & vbCr & vbLf & "8303195068085" & vbCr & vbLf & "-----011000010111000001101001" & vbCr & vbLf & "Content-Disposition: form-data; name=""country_code""" & vbCr & vbLf & vbCr & vbLf & "ZA" & vbCr & vbLf & "-----011000010111000001101001--", ParameterType.RequestBody)
+      Dim response As IRestResponse = client.Execute(request)
+      Return response.Content
 
     End Function
 

@@ -14,6 +14,7 @@
 
     'CSLib.API.GlobalAPI.GetCountries()
     CSLib.API.ThisIsMeAPI.GetAvailableModulesMethods()
+    CSLib.API.ThisIsMeAPI.IDCheck("5512120169080")
     CSLib.API.ThisIsMeAPI.IDCheck("8303195068085")
     'CSLib.API.GlobalAPI.PostPerson()
     ' CSLib.API.GlobalAPI.GetContractOptions()
@@ -21,6 +22,9 @@
     'CSLib.API.GlobalAPI.GetStatement()
     'CSLib.API.Banks.PostBankAccount("8303195068085")
     'CSLib.API.Banks.GetBankAccountOptions()
+
+    'CSLib.API.Instructions.SubmitTrade.
+
     MsgBox("Done")
   End Sub
 
