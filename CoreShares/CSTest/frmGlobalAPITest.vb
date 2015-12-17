@@ -16,6 +16,7 @@
     CSLib.API.ThisIsMeAPI.GetAvailableModulesMethods()
     CSLib.API.ThisIsMeAPI.IDCheck("5512120169080")
     CSLib.API.ThisIsMeAPI.IDCheck("8303195068085")
+    CSLib.API.ThisIsMeAPI.Invite()
     'CSLib.API.GlobalAPI.PostPerson()
     ' CSLib.API.GlobalAPI.GetContractOptions()
     'CSLib.API.GlobalAPI.GetPeopleOptions()
