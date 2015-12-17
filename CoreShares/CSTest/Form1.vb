@@ -138,13 +138,13 @@ Public Class Form1
 #Region " Portfolios "
 
   Private Sub btGetPortfolio_Click(sender As Object, e As EventArgs) Handles btGetPortfolio.Click
-    JsonToken = tbPortfolioGUID.Text
+    JsonToken = TextBox4.Text
     Try
 
       TestUtils.OverrideCertificateValidation()
 
       'getstuff("InvestorDetails", TextBox5.Text)
-      Dim jsonResult = getstuff("Portfolio", JsonToken)
+      Dim jsonResult = getstuff("Portfolio", tbPortfolioGUID.Text)
 
 
 
