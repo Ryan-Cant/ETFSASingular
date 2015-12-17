@@ -23,7 +23,7 @@ Namespace Investors
     ''' Gets the ID value
     ''' </summary>
     <Display(AutoGenerateField:=False), Key>
-  Public ReadOnly Property PortfolioID() As Integer
+    Public ReadOnly Property PortfolioID() As Integer
       Get
         Return GetProperty(PortfolioIDProperty)
       End Get
@@ -35,7 +35,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Investor", Description:=""),
     Required(ErrorMessage:="Investor required")>
-  Public Property InvestorID() As Integer?
+    Public Property InvestorID() As Integer?
       Get
         Return GetProperty(InvestorIDProperty)
       End Get
@@ -50,7 +50,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Portfolio Type", Description:=""),
     Required(ErrorMessage:="Portfolio Type required")>
-  Public Property PortfolioTypeID() As Integer?
+    Public Property PortfolioTypeID() As Integer?
       Get
         Return GetProperty(PortfolioTypeIDProperty)
       End Get
@@ -65,7 +65,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Investor Bank Detail", Description:=""),
     Required(ErrorMessage:="Investor Bank Detail required")>
-  Public Property InvestorBankDetailID() As Integer?
+    Public Property InvestorBankDetailID() As Integer?
       Get
         Return GetProperty(InvestorBankDetailIDProperty)
       End Get
@@ -80,7 +80,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Primary", Description:=""),
     Required(ErrorMessage:="Primary required")>
-  Public Property PrimaryInd() As Boolean
+    Public Property PrimaryInd() As Boolean
       Get
         Return GetProperty(PrimaryIndProperty)
       End Get
@@ -94,7 +94,7 @@ Namespace Investors
     ''' Gets and sets the Terms Accepted Date value
     ''' </summary>
     <Display(Name:="Terms Accepted Date", Description:="Date and Time the user accepted the terms and conditions for the portfolio.")>
-  Public Property TermsAcceptedDate As DateTime?
+    Public Property TermsAcceptedDate As DateTime?
       Get
         Return GetProperty(TermsAcceptedDateProperty)
       End Get
@@ -199,7 +199,7 @@ Namespace Investors
 
       cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
       cm.Parameters.AddWithValue("@PortfolioTypeID", GetProperty(PortfolioTypeIDProperty))
-      cm.Parameters.AddWithValue("@InvestorBankDetailID", GetProperty(InvestorBankDetailIDProperty))
+      cm.Parameters.AddWithValue("@InvestorBankDetailID", Singular.Misc.ZeroNothingDBNull(InvestorBankDetailID))
       cm.Parameters.AddWithValue("@PrimaryInd", GetProperty(PrimaryIndProperty))
       cm.Parameters.AddWithValue("@TermsAcceptedDate", Singular.Misc.NothingDBNull(TermsAcceptedDate))
 

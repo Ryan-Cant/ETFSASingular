@@ -23,7 +23,7 @@ Namespace Investors
     ''' Gets the ID value
     ''' </summary>
     <Display(AutoGenerateField:=False), Key>
-  Public ReadOnly Property InvestorStatusID() As Integer
+    Public ReadOnly Property InvestorStatusID() As Integer
       Get
         Return GetProperty(InvestorStatusIDProperty)
       End Get
@@ -34,7 +34,7 @@ Namespace Investors
     ''' Gets the Investor Status value
     ''' </summary>
     <Display(Name:="Investor Status", Description:="Description of the status of the investor's 8-step registration process")>
-  Public ReadOnly Property InvestorStatus() As String
+    Public ReadOnly Property InvestorStatus() As String
       Get
         Return GetProperty(InvestorStatusProperty)
       End Get

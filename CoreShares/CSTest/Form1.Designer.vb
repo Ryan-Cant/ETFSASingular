@@ -98,6 +98,9 @@ Partial Class Form1
     Me.tbInvestorSurname = New System.Windows.Forms.TextBox()
     Me.btAddInvestor = New System.Windows.Forms.Button()
     Me.TabPage3 = New System.Windows.Forms.TabPage()
+    Me.Button5 = New System.Windows.Forms.Button()
+    Me.Button6 = New System.Windows.Forms.Button()
+    Me.Button7 = New System.Windows.Forms.Button()
     Me.tbPortfolioTypeID = New System.Windows.Forms.TextBox()
     Me.Label34 = New System.Windows.Forms.Label()
     Me.tbInvestorID = New System.Windows.Forms.TextBox()
@@ -107,16 +110,16 @@ Partial Class Form1
     Me.Label32 = New System.Windows.Forms.Label()
     Me.tbPortfolioGUID = New System.Windows.Forms.TextBox()
     Me.TabPage4 = New System.Windows.Forms.TabPage()
-    Me.Button3 = New System.Windows.Forms.Button()
-    Me.Button4 = New System.Windows.Forms.Button()
-    Me.Label35 = New System.Windows.Forms.Label()
-    Me.TextBox3 = New System.Windows.Forms.TextBox()
-    Me.Button5 = New System.Windows.Forms.Button()
-    Me.Button6 = New System.Windows.Forms.Button()
-    Me.Button7 = New System.Windows.Forms.Button()
     Me.Button8 = New System.Windows.Forms.Button()
-    Me.Button9 = New System.Windows.Forms.Button()
     Me.Button10 = New System.Windows.Forms.Button()
+    Me.Button3 = New System.Windows.Forms.Button()
+    Me.btGetTradeRequest = New System.Windows.Forms.Button()
+    Me.Label35 = New System.Windows.Forms.Label()
+    Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
+    Me.tbTradeTypeID = New System.Windows.Forms.TextBox()
+    Me.Label36 = New System.Windows.Forms.Label()
+    Me.tbInstrumentID = New System.Windows.Forms.TextBox()
+    Me.Label37 = New System.Windows.Forms.Label()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -838,6 +841,33 @@ Partial Class Form1
     Me.TabPage3.Text = "Portfolios"
     Me.TabPage3.UseVisualStyleBackColor = True
     '
+    'Button5
+    '
+    Me.Button5.Location = New System.Drawing.Point(158, 203)
+    Me.Button5.Name = "Button5"
+    Me.Button5.Size = New System.Drawing.Size(95, 23)
+    Me.Button5.TabIndex = 67
+    Me.Button5.Text = "Update Investor"
+    Me.Button5.UseVisualStyleBackColor = True
+    '
+    'Button6
+    '
+    Me.Button6.Location = New System.Drawing.Point(293, 203)
+    Me.Button6.Name = "Button6"
+    Me.Button6.Size = New System.Drawing.Size(95, 23)
+    Me.Button6.TabIndex = 68
+    Me.Button6.Text = "Delete Investor"
+    Me.Button6.UseVisualStyleBackColor = True
+    '
+    'Button7
+    '
+    Me.Button7.Location = New System.Drawing.Point(21, 203)
+    Me.Button7.Name = "Button7"
+    Me.Button7.Size = New System.Drawing.Size(95, 23)
+    Me.Button7.TabIndex = 66
+    Me.Button7.Text = "Add Investor"
+    Me.Button7.UseVisualStyleBackColor = True
+    '
     'tbPortfolioTypeID
     '
     Me.tbPortfolioTypeID.Location = New System.Drawing.Point(19, 130)
@@ -906,13 +936,16 @@ Partial Class Form1
     '
     'TabPage4
     '
+    Me.TabPage4.Controls.Add(Me.tbTradeTypeID)
+    Me.TabPage4.Controls.Add(Me.Label36)
+    Me.TabPage4.Controls.Add(Me.tbInstrumentID)
+    Me.TabPage4.Controls.Add(Me.Label37)
     Me.TabPage4.Controls.Add(Me.Button8)
-    Me.TabPage4.Controls.Add(Me.Button9)
     Me.TabPage4.Controls.Add(Me.Button10)
     Me.TabPage4.Controls.Add(Me.Button3)
-    Me.TabPage4.Controls.Add(Me.Button4)
+    Me.TabPage4.Controls.Add(Me.btGetTradeRequest)
     Me.TabPage4.Controls.Add(Me.Label35)
-    Me.TabPage4.Controls.Add(Me.TextBox3)
+    Me.TabPage4.Controls.Add(Me.tbTradeRequestGUID)
     Me.TabPage4.Location = New System.Drawing.Point(4, 22)
     Me.TabPage4.Name = "TabPage4"
     Me.TabPage4.Size = New System.Drawing.Size(623, 496)
@@ -920,93 +953,89 @@ Partial Class Form1
     Me.TabPage4.Text = "Trade Requests"
     Me.TabPage4.UseVisualStyleBackColor = True
     '
+    'Button8
+    '
+    Me.Button8.Location = New System.Drawing.Point(152, 391)
+    Me.Button8.Name = "Button8"
+    Me.Button8.Size = New System.Drawing.Size(132, 23)
+    Me.Button8.TabIndex = 67
+    Me.Button8.Text = "Update Trade Status"
+    Me.Button8.UseVisualStyleBackColor = True
+    '
+    'Button10
+    '
+    Me.Button10.Location = New System.Drawing.Point(17, 391)
+    Me.Button10.Name = "Button10"
+    Me.Button10.Size = New System.Drawing.Size(118, 23)
+    Me.Button10.TabIndex = 66
+    Me.Button10.Text = "Add Trade Request"
+    Me.Button10.UseVisualStyleBackColor = True
+    '
     'Button3
     '
-    Me.Button3.Location = New System.Drawing.Point(465, 31)
+    Me.Button3.Location = New System.Drawing.Point(437, 31)
     Me.Button3.Name = "Button3"
-    Me.Button3.Size = New System.Drawing.Size(95, 23)
+    Me.Button3.Size = New System.Drawing.Size(137, 23)
     Me.Button3.TabIndex = 65
-    Me.Button3.Text = "Get Portfolio List"
+    Me.Button3.Text = "Get Trade Request List"
     Me.Button3.UseVisualStyleBackColor = True
     '
-    'Button4
+    'btGetTradeRequest
     '
-    Me.Button4.Location = New System.Drawing.Point(308, 29)
-    Me.Button4.Name = "Button4"
-    Me.Button4.Size = New System.Drawing.Size(95, 23)
-    Me.Button4.TabIndex = 63
-    Me.Button4.Text = "Get Portfolio"
-    Me.Button4.UseVisualStyleBackColor = True
+    Me.btGetTradeRequest.Location = New System.Drawing.Point(314, 31)
+    Me.btGetTradeRequest.Name = "btGetTradeRequest"
+    Me.btGetTradeRequest.Size = New System.Drawing.Size(117, 23)
+    Me.btGetTradeRequest.TabIndex = 63
+    Me.btGetTradeRequest.Text = "Get Trade Request"
+    Me.btGetTradeRequest.UseVisualStyleBackColor = True
     '
     'Label35
     '
     Me.Label35.AutoSize = True
     Me.Label35.Location = New System.Drawing.Point(14, 15)
     Me.Label35.Name = "Label35"
-    Me.Label35.Size = New System.Drawing.Size(70, 13)
+    Me.Label35.Size = New System.Drawing.Size(103, 13)
     Me.Label35.TabIndex = 64
-    Me.Label35.Text = "Portfolio Guid"
+    Me.Label35.Text = "Trade Request Guid"
     '
-    'TextBox3
+    'tbTradeRequestGUID
     '
-    Me.TextBox3.Location = New System.Drawing.Point(17, 31)
-    Me.TextBox3.Name = "TextBox3"
-    Me.TextBox3.Size = New System.Drawing.Size(280, 20)
-    Me.TextBox3.TabIndex = 62
+    Me.tbTradeRequestGUID.Location = New System.Drawing.Point(17, 31)
+    Me.tbTradeRequestGUID.Name = "tbTradeRequestGUID"
+    Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
+    Me.tbTradeRequestGUID.TabIndex = 62
     '
-    'Button5
+    'tbTradeTypeID
     '
-    Me.Button5.Location = New System.Drawing.Point(158, 203)
-    Me.Button5.Name = "Button5"
-    Me.Button5.Size = New System.Drawing.Size(95, 23)
-    Me.Button5.TabIndex = 67
-    Me.Button5.Text = "Update Investor"
-    Me.Button5.UseVisualStyleBackColor = True
+    Me.tbTradeTypeID.Location = New System.Drawing.Point(17, 120)
+    Me.tbTradeTypeID.Name = "tbTradeTypeID"
+    Me.tbTradeTypeID.Size = New System.Drawing.Size(112, 20)
+    Me.tbTradeTypeID.TabIndex = 70
     '
-    'Button6
+    'Label36
     '
-    Me.Button6.Location = New System.Drawing.Point(293, 203)
-    Me.Button6.Name = "Button6"
-    Me.Button6.Size = New System.Drawing.Size(95, 23)
-    Me.Button6.TabIndex = 68
-    Me.Button6.Text = "Delete Investor"
-    Me.Button6.UseVisualStyleBackColor = True
+    Me.Label36.AutoSize = True
+    Me.Label36.Location = New System.Drawing.Point(14, 104)
+    Me.Label36.Name = "Label36"
+    Me.Label36.Size = New System.Drawing.Size(76, 13)
+    Me.Label36.TabIndex = 71
+    Me.Label36.Text = "Trade Type ID"
     '
-    'Button7
+    'tbInstrumentID
     '
-    Me.Button7.Location = New System.Drawing.Point(21, 203)
-    Me.Button7.Name = "Button7"
-    Me.Button7.Size = New System.Drawing.Size(95, 23)
-    Me.Button7.TabIndex = 66
-    Me.Button7.Text = "Add Investor"
-    Me.Button7.UseVisualStyleBackColor = True
+    Me.tbInstrumentID.Location = New System.Drawing.Point(17, 76)
+    Me.tbInstrumentID.Name = "tbInstrumentID"
+    Me.tbInstrumentID.Size = New System.Drawing.Size(112, 20)
+    Me.tbInstrumentID.TabIndex = 68
     '
-    'Button8
+    'Label37
     '
-    Me.Button8.Location = New System.Drawing.Point(154, 391)
-    Me.Button8.Name = "Button8"
-    Me.Button8.Size = New System.Drawing.Size(95, 23)
-    Me.Button8.TabIndex = 67
-    Me.Button8.Text = "Update Investor"
-    Me.Button8.UseVisualStyleBackColor = True
-    '
-    'Button9
-    '
-    Me.Button9.Location = New System.Drawing.Point(289, 391)
-    Me.Button9.Name = "Button9"
-    Me.Button9.Size = New System.Drawing.Size(95, 23)
-    Me.Button9.TabIndex = 68
-    Me.Button9.Text = "Delete Investor"
-    Me.Button9.UseVisualStyleBackColor = True
-    '
-    'Button10
-    '
-    Me.Button10.Location = New System.Drawing.Point(17, 391)
-    Me.Button10.Name = "Button10"
-    Me.Button10.Size = New System.Drawing.Size(95, 23)
-    Me.Button10.TabIndex = 66
-    Me.Button10.Text = "Add Investor"
-    Me.Button10.UseVisualStyleBackColor = True
+    Me.Label37.AutoSize = True
+    Me.Label37.Location = New System.Drawing.Point(14, 60)
+    Me.Label37.Name = "Label37"
+    Me.Label37.Size = New System.Drawing.Size(70, 13)
+    Me.Label37.TabIndex = 69
+    Me.Label37.Text = "Instrument ID"
     '
     'Form1
     '
@@ -1117,11 +1146,14 @@ Partial Class Form1
   Friend WithEvents Button7 As System.Windows.Forms.Button
   Friend WithEvents TabPage4 As System.Windows.Forms.TabPage
   Friend WithEvents Button8 As System.Windows.Forms.Button
-  Friend WithEvents Button9 As System.Windows.Forms.Button
   Friend WithEvents Button10 As System.Windows.Forms.Button
   Friend WithEvents Button3 As System.Windows.Forms.Button
-  Friend WithEvents Button4 As System.Windows.Forms.Button
+  Friend WithEvents btGetTradeRequest As System.Windows.Forms.Button
   Friend WithEvents Label35 As System.Windows.Forms.Label
-  Friend WithEvents TextBox3 As System.Windows.Forms.TextBox
+  Friend WithEvents tbTradeRequestGUID As System.Windows.Forms.TextBox
+  Friend WithEvents tbTradeTypeID As System.Windows.Forms.TextBox
+  Friend WithEvents Label36 As System.Windows.Forms.Label
+  Friend WithEvents tbInstrumentID As System.Windows.Forms.TextBox
+  Friend WithEvents Label37 As System.Windows.Forms.Label
 
 End Class

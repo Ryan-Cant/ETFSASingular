@@ -23,7 +23,7 @@ Namespace Investors
     ''' Gets the ID value
     ''' </summary>
     <Display(AutoGenerateField:=False), Key>
-  Public ReadOnly Property InvestorID() As Integer
+    Public ReadOnly Property InvestorID() As Integer
       Get
         Return GetProperty(InvestorIDProperty)
       End Get
@@ -127,7 +127,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="ID No", Description:=""),
     StringLength(13, ErrorMessage:="ID No cannot be more than 13 characters")>
-  Public Property IDNo() As String
+    Public Property IDNo() As String
       Get
         Return GetProperty(IDNoProperty)
       End Get
@@ -157,7 +157,7 @@ Namespace Investors
     ''' Gets and sets the Investor Type value
     ''' </summary>
     <Display(Name:="Investor Type", Description:="")>
-  Public Property InvestorTypeID() As Integer?
+    Public Property InvestorTypeID() As Integer?
       Get
         Return GetProperty(InvestorTypeIDProperty)
       End Get

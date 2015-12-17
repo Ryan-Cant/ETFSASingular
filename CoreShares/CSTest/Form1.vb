@@ -137,6 +137,7 @@ Public Class Form1
 
 #Region " Portfolios "
 
+
   Private Sub btGetPortfolio_Click(sender As Object, e As EventArgs) Handles btGetPortfolio.Click
     JsonToken = TextBox4.Text
     Try
@@ -155,6 +156,44 @@ Public Class Form1
         tbPortfolioTypeID.Text = .PortfolioTypeID
         'tbInvestorFirstname.Text = .FirstName
         'tbInvestorSurname.Text = .Surname
+      End With
+
+
+      MessageBox.Show(jsonResult)
+
+    Catch ex As Exception
+      Dim response As System.Net.HttpWebResponse = CType(ex, WebException).Response
+      Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+        Dim err = sr.ReadToEnd()
+        MessageBox.Show(err)
+      End Using
+    End Try
+
+  End Sub
+
+
+#End Region
+
+
+#Region " Trade Requests "
+
+  Private Sub btGetTradeRequest_Click(sender As Object, e As EventArgs) Handles btGetTradeRequest.Click
+    JsonToken = TextBox4.Text
+    Try
+
+      TestUtils.OverrideCertificateValidation()
+
+      'getstuff("InvestorDetails", TextBox5.Text)
+      Dim jsonResult = getstuff("TradeRequest", tbTradeRequestGUID.Text)
+
+
+
+      Dim TradeRequest = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.TradeRequest)(jsonResult)
+      ' Set Fields Here
+      With TradeRequest
+        tbInstrumentID.Text = .InstrumentID
+        tbTradeTypeID.Text = .TradeTypeID
+
       End With
 
 
