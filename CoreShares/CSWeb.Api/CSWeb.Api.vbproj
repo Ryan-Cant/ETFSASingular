@@ -198,6 +198,7 @@
     <Compile Include="Areas\HelpPage\XmlDocumentationProvider.vb" />
     <Compile Include="AuthorisationFilter.vb" />
     <Compile Include="Controllers\InvestorController.vb" />
+    <Compile Include="Controllers\PortfolioController.vb" />
     <Compile Include="Controllers\SecurityController.vb" />
     <Compile Include="CSIdentity.vb" />
     <Compile Include="ExceptionFilter.vb" />

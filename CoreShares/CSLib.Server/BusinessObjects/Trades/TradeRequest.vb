@@ -235,6 +235,7 @@ Namespace Trades
       cm.Parameters.AddWithValue("@Amount", GetProperty(AmountProperty))
       cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
 
+
       Return Sub()
                'Post Save
                If Me.IsNew Then

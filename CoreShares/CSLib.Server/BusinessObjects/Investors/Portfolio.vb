@@ -176,11 +176,12 @@ Namespace Investors
       Using BypassPropertyChecks
         With sdr
           LoadProperty(PortfolioIDProperty, .GetInt32(0))
-          LoadProperty(InvestorIDProperty, Singular.Misc.ZeroNothing(.GetInt32(1)))
-          LoadProperty(PortfolioTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
-          LoadProperty(InvestorBankDetailIDProperty, Singular.Misc.ZeroNothing(.GetInt32(3)))
-          LoadProperty(PrimaryIndProperty, .GetBoolean(4))
-          LoadProperty(TermsAcceptedDateProperty, .GetValue(5))
+          LoadProperty(GuidProperty, .GetGuid(1))
+          LoadProperty(InvestorIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
+          LoadProperty(PortfolioTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(3)))
+          LoadProperty(InvestorBankDetailIDProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
+          LoadProperty(PrimaryIndProperty, .GetBoolean(5))
+          LoadProperty(TermsAcceptedDateProperty, .GetValue(6))
         End With
       End Using
 
@@ -193,6 +194,8 @@ Namespace Investors
     Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
 
       AddPrimaryKeyParam(cm, PortfolioIDProperty)
+
+      cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
 
       cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
       cm.Parameters.AddWithValue("@PortfolioTypeID", GetProperty(PortfolioTypeIDProperty))

@@ -71,6 +71,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Base\Investor.vb" />
+    <Compile Include="Base\Portfolio.vb" />
     <Compile Include="Base\Registration.vb" />
     <Compile Include="Helpers.vb" />
     <Compile Include="Library\APIModelBase.vb" />
