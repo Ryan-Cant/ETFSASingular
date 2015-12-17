@@ -45,6 +45,20 @@ Partial Class Form1
     Me.tbRegGuid = New System.Windows.Forms.TextBox()
     Me.btnActivate = New System.Windows.Forms.Button()
     Me.TabPage2 = New System.Windows.Forms.TabPage()
+    Me.Label31 = New System.Windows.Forms.Label()
+    Me.tbInvestorStatusID = New System.Windows.Forms.TextBox()
+    Me.Label30 = New System.Windows.Forms.Label()
+    Me.tbBankDetailAuthorisedDate = New System.Windows.Forms.TextBox()
+    Me.Label29 = New System.Windows.Forms.Label()
+    Me.tbAccountName = New System.Windows.Forms.TextBox()
+    Me.Label28 = New System.Windows.Forms.Label()
+    Me.tbBranchCode = New System.Windows.Forms.TextBox()
+    Me.Label27 = New System.Windows.Forms.Label()
+    Me.tbBankAccountTypeID = New System.Windows.Forms.TextBox()
+    Me.Label26 = New System.Windows.Forms.Label()
+    Me.tbAccountNo = New System.Windows.Forms.TextBox()
+    Me.Label25 = New System.Windows.Forms.Label()
+    Me.tbBankID = New System.Windows.Forms.TextBox()
     Me.cbReadyToInvest = New System.Windows.Forms.CheckBox()
     Me.cbFicaVerified = New System.Windows.Forms.CheckBox()
     Me.Label24 = New System.Windows.Forms.Label()
@@ -72,6 +86,8 @@ Partial Class Form1
     Me.tbInvestorCellNo = New System.Windows.Forms.TextBox()
     Me.tbBirthDate = New System.Windows.Forms.TextBox()
     Me.Label15 = New System.Windows.Forms.Label()
+    Me.tbInvestorUserID = New System.Windows.Forms.TextBox()
+    Me.Label14 = New System.Windows.Forms.Label()
     Me.tbInvestorTypeID = New System.Windows.Forms.TextBox()
     Me.Label13 = New System.Windows.Forms.Label()
     Me.Label9 = New System.Windows.Forms.Label()
@@ -81,25 +97,19 @@ Partial Class Form1
     Me.Label12 = New System.Windows.Forms.Label()
     Me.tbInvestorSurname = New System.Windows.Forms.TextBox()
     Me.btAddInvestor = New System.Windows.Forms.Button()
-    Me.Label14 = New System.Windows.Forms.Label()
-    Me.tbInvestorUserID = New System.Windows.Forms.TextBox()
-    Me.Label25 = New System.Windows.Forms.Label()
-    Me.tbBankID = New System.Windows.Forms.TextBox()
-    Me.Label26 = New System.Windows.Forms.Label()
-    Me.tbAccountNo = New System.Windows.Forms.TextBox()
-    Me.Label27 = New System.Windows.Forms.Label()
-    Me.tbBankAccountTypeID = New System.Windows.Forms.TextBox()
-    Me.Label28 = New System.Windows.Forms.Label()
-    Me.tbBranchCode = New System.Windows.Forms.TextBox()
-    Me.Label29 = New System.Windows.Forms.Label()
-    Me.tbAccountName = New System.Windows.Forms.TextBox()
-    Me.Label30 = New System.Windows.Forms.Label()
-    Me.tbBankDetailAuthorisedDate = New System.Windows.Forms.TextBox()
-    Me.Label31 = New System.Windows.Forms.Label()
-    Me.tbInvestorStatusID = New System.Windows.Forms.TextBox()
+    Me.TabPage3 = New System.Windows.Forms.TabPage()
+    Me.btGetPortfolioList = New System.Windows.Forms.Button()
+    Me.btGetPortfolio = New System.Windows.Forms.Button()
+    Me.Label32 = New System.Windows.Forms.Label()
+    Me.tbPortfolioGUID = New System.Windows.Forms.TextBox()
+    Me.tbInvestorID = New System.Windows.Forms.TextBox()
+    Me.Label33 = New System.Windows.Forms.Label()
+    Me.tbPortfolioTypeID = New System.Windows.Forms.TextBox()
+    Me.Label34 = New System.Windows.Forms.Label()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
+    Me.TabPage3.SuspendLayout()
     Me.SuspendLayout()
     '
     'Button1
@@ -246,6 +256,7 @@ Partial Class Form1
     '
     Me.TabControl1.Controls.Add(Me.TabPage1)
     Me.TabControl1.Controls.Add(Me.TabPage2)
+    Me.TabControl1.Controls.Add(Me.TabPage3)
     Me.TabControl1.Location = New System.Drawing.Point(1, 2)
     Me.TabControl1.Name = "TabControl1"
     Me.TabControl1.SelectedIndex = 0
@@ -368,6 +379,118 @@ Partial Class Form1
     Me.TabPage2.TabIndex = 1
     Me.TabPage2.Text = "Investors"
     Me.TabPage2.UseVisualStyleBackColor = True
+    '
+    'Label31
+    '
+    Me.Label31.AutoSize = True
+    Me.Label31.Location = New System.Drawing.Point(325, 336)
+    Me.Label31.Name = "Label31"
+    Me.Label31.Size = New System.Drawing.Size(86, 13)
+    Me.Label31.TabIndex = 73
+    Me.Label31.Text = "InvestorStatusID"
+    '
+    'tbInvestorStatusID
+    '
+    Me.tbInvestorStatusID.Location = New System.Drawing.Point(325, 352)
+    Me.tbInvestorStatusID.Name = "tbInvestorStatusID"
+    Me.tbInvestorStatusID.Size = New System.Drawing.Size(112, 20)
+    Me.tbInvestorStatusID.TabIndex = 41
+    '
+    'Label30
+    '
+    Me.Label30.AutoSize = True
+    Me.Label30.Location = New System.Drawing.Point(325, 272)
+    Me.Label30.Name = "Label30"
+    Me.Label30.Size = New System.Drawing.Size(132, 13)
+    Me.Label30.TabIndex = 71
+    Me.Label30.Text = "BankDetailAuthorisedDate"
+    '
+    'tbBankDetailAuthorisedDate
+    '
+    Me.tbBankDetailAuthorisedDate.Location = New System.Drawing.Point(325, 288)
+    Me.tbBankDetailAuthorisedDate.Name = "tbBankDetailAuthorisedDate"
+    Me.tbBankDetailAuthorisedDate.Size = New System.Drawing.Size(112, 20)
+    Me.tbBankDetailAuthorisedDate.TabIndex = 40
+    '
+    'Label29
+    '
+    Me.Label29.AutoSize = True
+    Me.Label29.Location = New System.Drawing.Point(325, 233)
+    Me.Label29.Name = "Label29"
+    Me.Label29.Size = New System.Drawing.Size(75, 13)
+    Me.Label29.TabIndex = 69
+    Me.Label29.Text = "AccountName"
+    '
+    'tbAccountName
+    '
+    Me.tbAccountName.Location = New System.Drawing.Point(325, 249)
+    Me.tbAccountName.Name = "tbAccountName"
+    Me.tbAccountName.Size = New System.Drawing.Size(112, 20)
+    Me.tbAccountName.TabIndex = 39
+    '
+    'Label28
+    '
+    Me.Label28.AutoSize = True
+    Me.Label28.Location = New System.Drawing.Point(325, 194)
+    Me.Label28.Name = "Label28"
+    Me.Label28.Size = New System.Drawing.Size(66, 13)
+    Me.Label28.TabIndex = 67
+    Me.Label28.Text = "BranchCode"
+    '
+    'tbBranchCode
+    '
+    Me.tbBranchCode.Location = New System.Drawing.Point(325, 210)
+    Me.tbBranchCode.Name = "tbBranchCode"
+    Me.tbBranchCode.Size = New System.Drawing.Size(112, 20)
+    Me.tbBranchCode.TabIndex = 38
+    '
+    'Label27
+    '
+    Me.Label27.AutoSize = True
+    Me.Label27.Location = New System.Drawing.Point(325, 155)
+    Me.Label27.Name = "Label27"
+    Me.Label27.Size = New System.Drawing.Size(107, 13)
+    Me.Label27.TabIndex = 65
+    Me.Label27.Text = "BankAccountTypeID"
+    '
+    'tbBankAccountTypeID
+    '
+    Me.tbBankAccountTypeID.Location = New System.Drawing.Point(325, 171)
+    Me.tbBankAccountTypeID.Name = "tbBankAccountTypeID"
+    Me.tbBankAccountTypeID.Size = New System.Drawing.Size(112, 20)
+    Me.tbBankAccountTypeID.TabIndex = 37
+    '
+    'Label26
+    '
+    Me.Label26.AutoSize = True
+    Me.Label26.Location = New System.Drawing.Point(325, 116)
+    Me.Label26.Name = "Label26"
+    Me.Label26.Size = New System.Drawing.Size(61, 13)
+    Me.Label26.TabIndex = 63
+    Me.Label26.Text = "AccountNo"
+    '
+    'tbAccountNo
+    '
+    Me.tbAccountNo.Location = New System.Drawing.Point(325, 132)
+    Me.tbAccountNo.Name = "tbAccountNo"
+    Me.tbAccountNo.Size = New System.Drawing.Size(112, 20)
+    Me.tbAccountNo.TabIndex = 36
+    '
+    'Label25
+    '
+    Me.Label25.AutoSize = True
+    Me.Label25.Location = New System.Drawing.Point(325, 77)
+    Me.Label25.Name = "Label25"
+    Me.Label25.Size = New System.Drawing.Size(43, 13)
+    Me.Label25.TabIndex = 61
+    Me.Label25.Text = "BankID"
+    '
+    'tbBankID
+    '
+    Me.tbBankID.Location = New System.Drawing.Point(325, 93)
+    Me.tbBankID.Name = "tbBankID"
+    Me.tbBankID.Size = New System.Drawing.Size(112, 20)
+    Me.tbBankID.TabIndex = 35
     '
     'cbReadyToInvest
     '
@@ -593,6 +716,22 @@ Partial Class Form1
     Me.Label15.TabIndex = 32
     Me.Label15.Text = "Birth Date"
     '
+    'tbInvestorUserID
+    '
+    Me.tbInvestorUserID.Location = New System.Drawing.Point(27, 93)
+    Me.tbInvestorUserID.Name = "tbInvestorUserID"
+    Me.tbInvestorUserID.Size = New System.Drawing.Size(112, 20)
+    Me.tbInvestorUserID.TabIndex = 19
+    '
+    'Label14
+    '
+    Me.Label14.AutoSize = True
+    Me.Label14.Location = New System.Drawing.Point(24, 77)
+    Me.Label14.Name = "Label14"
+    Me.Label14.Size = New System.Drawing.Size(40, 13)
+    Me.Label14.TabIndex = 30
+    Me.Label14.Text = "UserID"
+    '
     'tbInvestorTypeID
     '
     Me.tbInvestorTypeID.Location = New System.Drawing.Point(176, 93)
@@ -666,133 +805,88 @@ Partial Class Form1
     Me.btAddInvestor.Text = "Add Investor"
     Me.btAddInvestor.UseVisualStyleBackColor = True
     '
-    'Label14
+    'TabPage3
     '
-    Me.Label14.AutoSize = True
-    Me.Label14.Location = New System.Drawing.Point(24, 77)
-    Me.Label14.Name = "Label14"
-    Me.Label14.Size = New System.Drawing.Size(40, 13)
-    Me.Label14.TabIndex = 30
-    Me.Label14.Text = "UserID"
+    Me.TabPage3.Controls.Add(Me.tbPortfolioTypeID)
+    Me.TabPage3.Controls.Add(Me.Label34)
+    Me.TabPage3.Controls.Add(Me.tbInvestorID)
+    Me.TabPage3.Controls.Add(Me.Label33)
+    Me.TabPage3.Controls.Add(Me.btGetPortfolioList)
+    Me.TabPage3.Controls.Add(Me.btGetPortfolio)
+    Me.TabPage3.Controls.Add(Me.Label32)
+    Me.TabPage3.Controls.Add(Me.tbPortfolioGUID)
+    Me.TabPage3.Location = New System.Drawing.Point(4, 22)
+    Me.TabPage3.Name = "TabPage3"
+    Me.TabPage3.Size = New System.Drawing.Size(623, 496)
+    Me.TabPage3.TabIndex = 2
+    Me.TabPage3.Text = "Portfolios"
+    Me.TabPage3.UseVisualStyleBackColor = True
     '
-    'tbInvestorUserID
+    'btGetPortfolioList
     '
-    Me.tbInvestorUserID.Location = New System.Drawing.Point(27, 93)
-    Me.tbInvestorUserID.Name = "tbInvestorUserID"
-    Me.tbInvestorUserID.Size = New System.Drawing.Size(112, 20)
-    Me.tbInvestorUserID.TabIndex = 19
+    Me.btGetPortfolioList.Location = New System.Drawing.Point(467, 30)
+    Me.btGetPortfolioList.Name = "btGetPortfolioList"
+    Me.btGetPortfolioList.Size = New System.Drawing.Size(95, 23)
+    Me.btGetPortfolioList.TabIndex = 61
+    Me.btGetPortfolioList.Text = "Get Portfolio List"
+    Me.btGetPortfolioList.UseVisualStyleBackColor = True
     '
-    'Label25
+    'btGetPortfolio
     '
-    Me.Label25.AutoSize = True
-    Me.Label25.Location = New System.Drawing.Point(325, 77)
-    Me.Label25.Name = "Label25"
-    Me.Label25.Size = New System.Drawing.Size(43, 13)
-    Me.Label25.TabIndex = 61
-    Me.Label25.Text = "BankID"
+    Me.btGetPortfolio.Location = New System.Drawing.Point(310, 28)
+    Me.btGetPortfolio.Name = "btGetPortfolio"
+    Me.btGetPortfolio.Size = New System.Drawing.Size(95, 23)
+    Me.btGetPortfolio.TabIndex = 42
+    Me.btGetPortfolio.Text = "Get Portfolio"
+    Me.btGetPortfolio.UseVisualStyleBackColor = True
     '
-    'tbBankID
+    'Label32
     '
-    Me.tbBankID.Location = New System.Drawing.Point(325, 93)
-    Me.tbBankID.Name = "tbBankID"
-    Me.tbBankID.Size = New System.Drawing.Size(112, 20)
-    Me.tbBankID.TabIndex = 35
+    Me.Label32.AutoSize = True
+    Me.Label32.Location = New System.Drawing.Point(16, 14)
+    Me.Label32.Name = "Label32"
+    Me.Label32.Size = New System.Drawing.Size(70, 13)
+    Me.Label32.TabIndex = 43
+    Me.Label32.Text = "Portfolio Guid"
     '
-    'Label26
+    'tbPortfolioGUID
     '
-    Me.Label26.AutoSize = True
-    Me.Label26.Location = New System.Drawing.Point(325, 116)
-    Me.Label26.Name = "Label26"
-    Me.Label26.Size = New System.Drawing.Size(61, 13)
-    Me.Label26.TabIndex = 63
-    Me.Label26.Text = "AccountNo"
+    Me.tbPortfolioGUID.Location = New System.Drawing.Point(19, 30)
+    Me.tbPortfolioGUID.Name = "tbPortfolioGUID"
+    Me.tbPortfolioGUID.Size = New System.Drawing.Size(280, 20)
+    Me.tbPortfolioGUID.TabIndex = 41
     '
-    'tbAccountNo
+    'tbInvestorID
     '
-    Me.tbAccountNo.Location = New System.Drawing.Point(325, 132)
-    Me.tbAccountNo.Name = "tbAccountNo"
-    Me.tbAccountNo.Size = New System.Drawing.Size(112, 20)
-    Me.tbAccountNo.TabIndex = 36
+    Me.tbInvestorID.Location = New System.Drawing.Point(19, 86)
+    Me.tbInvestorID.Name = "tbInvestorID"
+    Me.tbInvestorID.Size = New System.Drawing.Size(112, 20)
+    Me.tbInvestorID.TabIndex = 62
     '
-    'Label27
+    'Label33
     '
-    Me.Label27.AutoSize = True
-    Me.Label27.Location = New System.Drawing.Point(325, 155)
-    Me.Label27.Name = "Label27"
-    Me.Label27.Size = New System.Drawing.Size(107, 13)
-    Me.Label27.TabIndex = 65
-    Me.Label27.Text = "BankAccountTypeID"
+    Me.Label33.AutoSize = True
+    Me.Label33.Location = New System.Drawing.Point(16, 70)
+    Me.Label33.Name = "Label33"
+    Me.Label33.Size = New System.Drawing.Size(56, 13)
+    Me.Label33.TabIndex = 63
+    Me.Label33.Text = "InvestorID"
     '
-    'tbBankAccountTypeID
+    'tbPortfolioTypeID
     '
-    Me.tbBankAccountTypeID.Location = New System.Drawing.Point(325, 171)
-    Me.tbBankAccountTypeID.Name = "tbBankAccountTypeID"
-    Me.tbBankAccountTypeID.Size = New System.Drawing.Size(112, 20)
-    Me.tbBankAccountTypeID.TabIndex = 37
+    Me.tbPortfolioTypeID.Location = New System.Drawing.Point(19, 130)
+    Me.tbPortfolioTypeID.Name = "tbPortfolioTypeID"
+    Me.tbPortfolioTypeID.Size = New System.Drawing.Size(112, 20)
+    Me.tbPortfolioTypeID.TabIndex = 64
     '
-    'Label28
+    'Label34
     '
-    Me.Label28.AutoSize = True
-    Me.Label28.Location = New System.Drawing.Point(325, 194)
-    Me.Label28.Name = "Label28"
-    Me.Label28.Size = New System.Drawing.Size(66, 13)
-    Me.Label28.TabIndex = 67
-    Me.Label28.Text = "BranchCode"
-    '
-    'tbBranchCode
-    '
-    Me.tbBranchCode.Location = New System.Drawing.Point(325, 210)
-    Me.tbBranchCode.Name = "tbBranchCode"
-    Me.tbBranchCode.Size = New System.Drawing.Size(112, 20)
-    Me.tbBranchCode.TabIndex = 38
-    '
-    'Label29
-    '
-    Me.Label29.AutoSize = True
-    Me.Label29.Location = New System.Drawing.Point(325, 233)
-    Me.Label29.Name = "Label29"
-    Me.Label29.Size = New System.Drawing.Size(75, 13)
-    Me.Label29.TabIndex = 69
-    Me.Label29.Text = "AccountName"
-    '
-    'tbAccountName
-    '
-    Me.tbAccountName.Location = New System.Drawing.Point(325, 249)
-    Me.tbAccountName.Name = "tbAccountName"
-    Me.tbAccountName.Size = New System.Drawing.Size(112, 20)
-    Me.tbAccountName.TabIndex = 39
-    '
-    'Label30
-    '
-    Me.Label30.AutoSize = True
-    Me.Label30.Location = New System.Drawing.Point(325, 272)
-    Me.Label30.Name = "Label30"
-    Me.Label30.Size = New System.Drawing.Size(132, 13)
-    Me.Label30.TabIndex = 71
-    Me.Label30.Text = "BankDetailAuthorisedDate"
-    '
-    'tbBankDetailAuthorisedDate
-    '
-    Me.tbBankDetailAuthorisedDate.Location = New System.Drawing.Point(325, 288)
-    Me.tbBankDetailAuthorisedDate.Name = "tbBankDetailAuthorisedDate"
-    Me.tbBankDetailAuthorisedDate.Size = New System.Drawing.Size(112, 20)
-    Me.tbBankDetailAuthorisedDate.TabIndex = 40
-    '
-    'Label31
-    '
-    Me.Label31.AutoSize = True
-    Me.Label31.Location = New System.Drawing.Point(325, 336)
-    Me.Label31.Name = "Label31"
-    Me.Label31.Size = New System.Drawing.Size(86, 13)
-    Me.Label31.TabIndex = 73
-    Me.Label31.Text = "InvestorStatusID"
-    '
-    'tbInvestorStatusID
-    '
-    Me.tbInvestorStatusID.Location = New System.Drawing.Point(325, 352)
-    Me.tbInvestorStatusID.Name = "tbInvestorStatusID"
-    Me.tbInvestorStatusID.Size = New System.Drawing.Size(112, 20)
-    Me.tbInvestorStatusID.TabIndex = 41
+    Me.Label34.AutoSize = True
+    Me.Label34.Location = New System.Drawing.Point(16, 114)
+    Me.Label34.Name = "Label34"
+    Me.Label34.Size = New System.Drawing.Size(86, 13)
+    Me.Label34.TabIndex = 65
+    Me.Label34.Text = "Portfolio Type ID"
     '
     'Form1
     '
@@ -807,6 +901,8 @@ Partial Class Form1
     Me.TabPage1.PerformLayout()
     Me.TabPage2.ResumeLayout(False)
     Me.TabPage2.PerformLayout()
+    Me.TabPage3.ResumeLayout(False)
+    Me.TabPage3.PerformLayout()
     Me.ResumeLayout(False)
 
   End Sub
@@ -885,5 +981,14 @@ Partial Class Form1
   Friend WithEvents tbAccountNo As System.Windows.Forms.TextBox
   Friend WithEvents Label25 As System.Windows.Forms.Label
   Friend WithEvents tbBankID As System.Windows.Forms.TextBox
+  Friend WithEvents TabPage3 As System.Windows.Forms.TabPage
+  Friend WithEvents btGetPortfolioList As System.Windows.Forms.Button
+  Friend WithEvents btGetPortfolio As System.Windows.Forms.Button
+  Friend WithEvents Label32 As System.Windows.Forms.Label
+  Friend WithEvents tbPortfolioGUID As System.Windows.Forms.TextBox
+  Friend WithEvents tbInvestorID As System.Windows.Forms.TextBox
+  Friend WithEvents Label33 As System.Windows.Forms.Label
+  Friend WithEvents tbPortfolioTypeID As System.Windows.Forms.TextBox
+  Friend WithEvents Label34 As System.Windows.Forms.Label
 
 End Class

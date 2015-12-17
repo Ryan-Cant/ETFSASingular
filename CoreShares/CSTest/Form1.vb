@@ -135,7 +135,47 @@ Public Class Form1
 
 #End Region
 
+#Region " Portfolios "
+
+  Private Sub btGetPortfolio_Click(sender As Object, e As EventArgs) Handles btGetPortfolio.Click
+    JsonToken = tbPortfolioGUID.Text
+    Try
+
+      TestUtils.OverrideCertificateValidation()
+
+      'getstuff("InvestorDetails", TextBox5.Text)
+      Dim jsonResult = getstuff("Portfolio", JsonToken)
+
+
+
+      Dim Portfolio = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.Portfolio)(jsonResult)
+      ' Set Fields Here
+      With Portfolio
+        tbInvestorID.Text = .InvestorID
+        tbPortfolioTypeID.Text = .PortfolioTypeID
+        'tbInvestorFirstname.Text = .FirstName
+        'tbInvestorSurname.Text = .Surname
+      End With
+
+
+      MessageBox.Show(jsonResult)
+
+    Catch ex As Exception
+      Dim response As System.Net.HttpWebResponse = CType(ex, WebException).Response
+      Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+        Dim err = sr.ReadToEnd()
+        MessageBox.Show(err)
+      End Using
+    End Try
+
+  End Sub
+
+
+#End Region
+
+
 #Region " Investors "
+
 
   Private Sub btAddInvestor_Click(sender As Object, e As EventArgs) Handles btAddInvestor.Click
     If JsonToken <> "" Then
@@ -497,6 +537,8 @@ Public Class Form1
 
 
   End Sub
+
+
 End Class
 
 
