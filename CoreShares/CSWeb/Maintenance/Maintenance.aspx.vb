@@ -20,7 +20,8 @@ Public Class MaintenanceVM
       .AddMaintenancePage(Of CSLib.Maintenance.InvestorTypeList)("Investor Types").AddRefreshType(Of CSLib.Maintenance.InvestorTypeList)()
       .AddMaintenancePage(Of CSLib.Maintenance.LanguageList)("Languages").AddRefreshType(Of CSLib.Maintenance.LanguageList)()
       .AddMaintenancePage(Of CSLib.Maintenance.PortfolioTypeList)("Portfolio Types").AddRefreshType(Of CSLib.Maintenance.PortfolioTypeList)()
-
+      .AddMaintenancePage(Of CSLib.Maintenance.InstrumentList)("Instruments").AddRefreshType(Of CSLib.Maintenance.InstrumentList)()
+      .AddMaintenancePage(Of CSLib.Maintenance.TradeTypeList)("Trade Types").AddRefreshType(Of CSLib.Maintenance.TradeTypeList)()
 
 
     End With

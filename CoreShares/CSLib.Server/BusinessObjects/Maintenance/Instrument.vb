@@ -1,0 +1,192 @@
+﻿' Generated 17 Dec 2015 10:04 - Singular Systems Object Generator Version 2.2.677
+Imports Csla
+Imports Csla.Serialization
+Imports Csla.Data
+Imports System.ComponentModel
+Imports System.ComponentModel.DataAnnotations
+#If SILVERLIGHT = False Then
+Imports System.Data.SqlClient
+#End If
+
+Namespace Maintenance
+
+  <Serializable()> _
+  Public Class Instrument
+    Inherits CSBusinessBase(Of Instrument)
+
+#Region " Properties and Methods "
+
+#Region " Properties "
+
+    Public Shared InstrumentIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InstrumentID, "ID", 0)
+    ''' <summary>
+    ''' Gets the ID value
+    ''' </summary>
+    <Display(AutoGenerateField:=False), Key>
+  Public ReadOnly Property InstrumentID() As Integer
+      Get
+        Return GetProperty(InstrumentIDProperty)
+      End Get
+    End Property
+
+    Public Shared InstrumentCodeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.InstrumentCode, "Instrument Code", "")
+    ''' <summary>
+    ''' Gets and sets the Instrument Code value
+    ''' </summary>
+    <Display(Name:="Instrument Code", Description:="Code used to Uniquely identify an Instrument"),
+    Required(ErrorMessage:="Instrument Code required"),
+    StringLength(10, ErrorMessage:="Instrument Code cannot be more than 10 characters")>
+  Public Property InstrumentCode() As String
+      Get
+        Return GetProperty(InstrumentCodeProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(InstrumentCodeProperty, Value)
+      End Set
+    End Property
+
+    Public Shared InstrumentProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Instrument, "Instrument", "")
+    ''' <summary>
+    ''' Gets and sets the Instrument value
+    ''' </summary>
+    <Display(Name:="Instrument", Description:="Instrument name. "),
+    Required(ErrorMessage:="Instrument required"),
+    StringLength(50, ErrorMessage:="Instrument cannot be more than 50 characters")>
+  Public Property Instrument() As String
+      Get
+        Return GetProperty(InstrumentProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(InstrumentProperty, Value)
+      End Set
+    End Property
+
+    Public Shared OldIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.OldInd, "Old", False)
+    ''' <summary>
+    ''' Gets and sets the Old value
+    ''' </summary>
+    <Display(Name:="Old", Description:="Used to mark instruments that are no longer available."),
+    Required(ErrorMessage:="Old required")>
+  Public Property OldInd() As Boolean
+      Get
+        Return GetProperty(OldIndProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(OldIndProperty, Value)
+      End Set
+    End Property
+
+#End Region
+
+#Region " Methods "
+
+    Protected Overrides Function GetIdValue() As Object
+
+      Return GetProperty(InstrumentIDProperty)
+
+    End Function
+
+    Public Overrides Function ToString() As String
+
+      If Me.Instrument.Length = 0 Then
+        If Me.IsNew Then
+          Return String.Format("New {0}", "Instrument")
+        Else
+          Return String.Format("Blank {0}", "Instrument")
+        End If
+      Else
+        Return Me.Instrument
+      End If
+
+    End Function
+
+#End Region
+
+#End Region
+
+#Region " Validation Rules "
+
+    Protected Overrides Sub AddBusinessRules()
+
+      MyBase.AddBusinessRules()
+
+    End Sub
+
+#End Region
+
+#Region " Data Access & Factory Methods "
+
+    Protected Overrides Sub OnCreate()
+
+      'This is called when a new object is created
+      'Set any variables here, not in the constructor or NewInstrument() method.
+
+    End Sub
+
+    Public Shared Function NewInstrument() As Instrument
+
+      Return DataPortal.CreateChild(Of Instrument)()
+
+    End Function
+
+    Public Sub New()
+
+      MarkAsChild()
+
+    End Sub
+
+    Friend Shared Function GetInstrument(dr As SafeDataReader) As Instrument
+
+      Dim i As New Instrument()
+      i.Fetch(dr)
+      Return i
+
+    End Function
+
+    Protected Sub Fetch(sdr As SafeDataReader)
+
+      Using BypassPropertyChecks
+        With sdr
+          LoadProperty(InstrumentIDProperty, .GetInt32(0))
+          LoadProperty(InstrumentCodeProperty, .GetString(1))
+          LoadProperty(InstrumentProperty, .GetString(2))
+          LoadProperty(OldIndProperty, .GetBoolean(3))
+        End With
+      End Using
+
+      MarkAsChild()
+      MarkOld()
+      BusinessRules.CheckRules()
+
+    End Sub
+
+    Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
+
+      AddPrimaryKeyParam(cm, InstrumentIDProperty)
+
+      cm.Parameters.AddWithValue("@InstrumentCode", GetProperty(InstrumentCodeProperty))
+      cm.Parameters.AddWithValue("@Instrument", GetProperty(InstrumentProperty))
+      cm.Parameters.AddWithValue("@OldInd", GetProperty(OldIndProperty))
+
+      Return Sub()
+               'Post Save
+               If Me.IsNew Then
+                 LoadProperty(InstrumentIDProperty, cm.Parameters("@InstrumentID").Value)
+               End If
+             End Sub
+
+    End Function
+
+    Protected Overrides Sub SaveChildren()
+      'No Children
+    End Sub
+
+    Protected Overrides Sub SetupDeleteCommand(cm As SqlCommand)
+      cm.Parameters.AddWithValue("@InstrumentID", GetProperty(InstrumentIDProperty))
+    End Sub
+
+#End Region
+
+  End Class
+
+End Namespace
