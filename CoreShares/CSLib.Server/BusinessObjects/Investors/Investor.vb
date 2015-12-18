@@ -462,12 +462,16 @@ Namespace Investors
     Protected Overrides Sub SaveChildren()
 
       ' ToDo: Use Investor StatusID to determine when this is required and should be saved
+      If Me.BankDetails IsNot Nothing Then
+        If Me.BankDetails.IsDirty Then
+          Dim IBDList As InvestorBankDetailList = New InvestorBankDetailList()
+          Dim NewBD = IBDList.AddNew()
+          'NewBD 0.0
+          'IBDList.Add(Me.BankDetails)
+          IBDList.Save()
+        End If
+      End If
 
-      'If Me.BankDetails.IsDirty Then
-      '  Dim IBDList As InvestorBankDetailList = New InvestorBankDetailList()
-      '  IBDList.Add(Me.BankDetails)
-      '  IBDList.Save()
-      'End If
 
     End Sub
 

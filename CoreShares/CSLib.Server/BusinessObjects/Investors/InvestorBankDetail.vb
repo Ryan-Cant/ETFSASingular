@@ -256,15 +256,18 @@ Namespace Investors
 
       AddPrimaryKeyParam(cm, InvestorBankDetailIDProperty)
 
-      cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
-      cm.Parameters.AddWithValue("@BankID", GetProperty(BankIDProperty))
-      cm.Parameters.AddWithValue("@AccountNo", GetProperty(AccountNoProperty))
-      cm.Parameters.AddWithValue("@BankAccountTypeID", GetProperty(BankAccountTypeIDProperty))
-      cm.Parameters.AddWithValue("@BranchCode", GetProperty(BranchCodeProperty))
-      cm.Parameters.AddWithValue("@BranchName", GetProperty(BranchNameProperty))
-      cm.Parameters.AddWithValue("@AccountName", GetProperty(AccountNameProperty))
+      If Me.IsNew() Then
+        cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
+        cm.Parameters.AddWithValue("@BankID", GetProperty(BankIDProperty))
+        cm.Parameters.AddWithValue("@AccountNo", GetProperty(AccountNoProperty))
+        cm.Parameters.AddWithValue("@BankAccountTypeID", GetProperty(BankAccountTypeIDProperty))
+        cm.Parameters.AddWithValue("@BranchCode", GetProperty(BranchCodeProperty))
+        cm.Parameters.AddWithValue("@BranchName", GetProperty(BranchNameProperty))
+        cm.Parameters.AddWithValue("@AccountName", GetProperty(AccountNameProperty))
+      End If
       cm.Parameters.AddWithValue("@BankDetailAuthorisedDate", Singular.Misc.NothingDBNull(BankDetailAuthorisedDate))
-      cm.Parameters.AddWithValue("@OldInd", GetProperty(OldIndProperty))
+
+      'cm.Parameters.AddWithValue("@OldInd", GetProperty(OldIndProperty))
 
       Return Sub()
                'Post Save
