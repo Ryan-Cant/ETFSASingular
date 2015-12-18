@@ -16,8 +16,21 @@ Namespace API
     Private Shared Property API_DOMAIN As String = "https://uat.api.thisisme.com"
     Private Const CertificatePath As String = "C:\Clients\CoreShares\Certificates\mycert.pfx"
     Private Const CertificatePassword As String = "password"
+    Private Const CallbackURL As String = "https://192.168.16.7/HttpHandlers/IdentityCheckHandler.ashx/"
 
     Private Const id_type As String = "ID"
+
+    Public Class AlertType
+      Public Const ON_USER_REGISTRATION As String = "ON USER REGISTRATION"
+      Public Const ON_USER_LOGIN As String = "ON USER LOGIN"
+      Public Const ON_USER_INFORMATION_UPDATE As String = "ON USER INFORMATION UPDATE"
+      Public Const WHEN_USER_ADDS_SPECIFIED_MODULE_TO_PROFILE As String = "WHEN USER ADDS SPECIFIED MODULE TO PROFILE"
+      Public Const WHEN_USER_UPDATES_SPECIFIED_MODULE_IN_PROFILE As String = "WHEN USER UPDATES SPECIFIED MODULE IN PROFILE"
+      Public Const WHEN_USER_UPLOADS_FILES_TO_SPECIFIED_MODULE_IN_PROFILE As String = "WHEN USER UPLOADS FILES TO SPECIFIED MODULE IN PROFILE"
+      Public Const WHEN_USER_DELETES_SPECIFIED_MODULE_FROM_PROFILE As String = "WHEN USER DELETES SPECIFIED MODULE FROM PROFILE"
+      Public Const WHEN_USER_EDITS_FILES_IN_SPECIFIED_MODULE_IN_PROFILE As String = "WHEN USER EDITS FILES IN SPECIFIED MODULE IN PROFILE"
+      Public Const WHEN_A_USERS_VERIFICATION_STATUS_CHANGES As String = "WHEN A USER'S VERIFICATION STATUS CHANGES"
+    End Class
 
 #End Region
 
@@ -28,6 +41,8 @@ Namespace API
     Private Const InviteMethod As String = "/invite/"
     Private Const IDCheckMethod As String = "/id_check/"
     Private Const GetMethod As String = "/get/"
+    Private Const AlertMethod As String = "/alerts/"
+    Private Const AppendMethod As String = "/append/"
 
 #End Region
 
@@ -177,18 +192,56 @@ Namespace API
     Public Shared Function Invite() As InviteResponse
 
       Dim inv As New InviteRequest With {.first_name = "Andrew", .gender = "M", .last_name = "Cronwright", .email_address = "acronwright@singular.co.za",
-                                           .title = "Mr"}
-      inv.SetIdentity_country_code("ZA")
-      inv.SetIdentity_identity_number("8303195068085")
-      inv.SetMobileNumber_mobile_number("0836523379")
+                                        .title = "Mr"}
+      Dim response As String = AddAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
+
+      inv.SetIdentityModule("8303195068085", ThisIsMeAPI.id_type)
+      inv.SetMobileNumberModule("0836523379")
       Dim p() = inv.GetType.GetProperties(System.Reflection.BindingFlags.Instance + System.Reflection.BindingFlags.Public)
       Dim ParamNames(p.Length - 1) As String, ParamValues(p.Length - 1) As String
       For i As Integer = 0 To p.Length - 1
         ParamNames(i) = p(i).Name
         ParamValues(i) = CallByName(inv, p(i).Name, Microsoft.VisualBasic.CallType.Get, Nothing)
       Next
-      Dim response As String = GetHttpResponseString(IDCheckMethod, ParamNames, ParamValues, inv.GetModules)
-      Return Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
+      response = GetHttpResponseString(InviteMethod, ParamNames, ParamValues, inv.GetModules)
+      Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
+
+      response = TokenConfirmation("TIM_8279B571-EA7A3C35-4B5789F0", "B29E03CA-A3120421-2FA2A9FD")
+
+    End Function
+
+    Public Shared Function Append()
+
+
+      Dim app As New AppendRequest With {.tim_id = "TIM_8279B571-EA7A3C35-4B5789F0"}
+      app.SetMobileNumberModule("0845928047")
+      app.SetAddressModule("1682", "2911 Midmar Drive", "Maxwell Drive", "Waterfall Country Village", "Johannesburg", "Gauteng", "South Africa")
+      Dim response As String = AddAlert("", AlertType.WHEN_USER_ADDS_SPECIFIED_MODULE_TO_PROFILE, app.tim_id)
+      response = AddAlert("", AlertType.WHEN_USER_UPDATES_SPECIFIED_MODULE_IN_PROFILE, app.tim_id)
+
+      Dim p() = app.GetType.GetProperties(System.Reflection.BindingFlags.Instance + System.Reflection.BindingFlags.Public)
+      Dim ParamNames(p.Length - 1) As String, ParamValues(p.Length - 1) As String
+      For i As Integer = 0 To p.Length - 1
+        ParamNames(i) = p(i).Name
+        ParamValues(i) = CallByName(app, p(i).Name, Microsoft.VisualBasic.CallType.Get, Nothing)
+      Next
+      response = GetHttpResponseString("/append/", ParamNames, ParamValues, app.GetModules)
+      Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
+
+
+    End Function
+
+    Public Shared Function AddAlert(EmailAddress As String, AlertType As String, Optional tim_id As String = "") As String
+
+      Dim response As String = GetHttpResponseString(AlertMethod, {"alert_type", "callback_url", "email_address", "tim_id"}, {AlertType, CallbackURL, EmailAddress, tim_id})
+      Return response
+
+    End Function
+
+    Private Shared Function TokenConfirmation(tim_id As String, token As String) As String
+
+      Dim response As String = GetHttpResponseString("/token_confirmation/", {"tim_id", "token", "password"}, {tim_id, token, "P@ssw0rd"})
+      Return response
 
     End Function
 
@@ -221,6 +274,16 @@ Namespace API
       'Return Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(AppendAddressResponse), response)
       'End If
       'Return Nothing
+
+    End Function
+
+    Public Shared Function GetPerson() As String
+
+      Dim response As String = GetHttpResponseString("/get/",
+                                                     {"tim_id", "modules"},
+                                                     {"TIM_8279B571-EA7A3C35-4B5789F0", "{""optional_modules"":[""mobile_number""],""required_modules"":[""identity"",""email_address""],""include_supporting_docs"":false}"})
+      Return response
+
 
     End Function
 
@@ -271,7 +334,8 @@ Namespace API
 
 #Region " Helpers "
 
-    Public Shared Function GetHttpResponseString(MethodName As String, ParamNames() As String, ParamValues() As String, Modules As Object) As String
+    Public Shared Function GetHttpResponseString(MethodName As String, ParamNames() As String, ParamValues() As String,
+                                                 Optional Modules As Object = Nothing) As String
 
       Dim address As String = API_DOMAIN & MethodName
       Dim client = New RestClient(address)
@@ -280,21 +344,40 @@ Namespace API
       client.ClientCertificates = New System.Security.Cryptography.X509Certificates.X509CertificateCollection
       client.ClientCertificates.Add(certificate)
       For i As Integer = 0 To ParamNames.Count - 1
-        If Not String.IsNullOrEmpty(ParamValues(i)) Then request.AddParameter(ParamNames(i), ParamValues(i), ParameterType.RequestBody)
+        If Not String.IsNullOrEmpty(ParamValues(i)) Then request.AddParameter(ParamNames(i), ParamValues(i), ParameterType.GetOrPost)
       Next
       If Modules IsNot Nothing Then request.AddParameter("modules", request.JsonSerializer.Serialize(Modules), ParameterType.RequestBody)
       Dim response As IRestResponse = client.Execute(request)
+      Return response.Content
 
 
+      'Dim data = New System.Text.StringBuilder
+      'For i As Integer = 0 To ParamNames.Count - 1
+      '  'data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
+      '  data.Append(String.Format("{0}={1}&", System.Net.WebUtility.UrlEncode(ParamNames(i)), System.Net.WebUtility.UrlEncode(ParamValues(i))))
+      'Next
+      'If Modules IsNot Nothing Then data.Append(String.Format("{0}={1}&", "modules", request.JsonSerializer.Serialize(Modules)))
+      'Dim data1 As String = data.ToString
+      'If data1.EndsWith("&") Then data1 = data1.Substring(0, data1.Length - 1)
 
+      'Dim req As System.Net.HttpWebRequest = System.Net.WebRequest.Create(address)
+      'req.Method = "POST"
+      'req.ClientCertificates.Add(certificate)
+      'Dim Bytes As Byte() = System.Text.Encoding.UTF8.GetBytes(data1)
 
-      Dim client1 = New RestClient("https://uat.api.thisisme.com/invite/")
-      Dim request1 = New RestRequest(Method.POST)
-      request1.AddHeader("postman-token", "095151b4-55e8-702a-c5ae-a39ffeb4d65b")
-      request1.AddHeader("cache-control", "no-cache")
-      request1.AddHeader("content-type", "multipart/form-data; boundary=---011000010111000001101001")
-      request1.AddParameter("multipart/form-data; boundary=---011000010111000001101001", "-----011000010111000001101001" & "Content-Disposition: form-data; name=""email_address""" & "i@amien.net" & "-----011000010111000001101001" & "Content-Disposition: form-data; name=""title""" & "Mr" & "-----011000010111000001101001" & "Content-Disposition: form-data; name=""first_name""" & "Amien" & "-----011000010111000001101001" & "Content-Disposition: form-data; name=""last_name""" & "Phillips" & "-----011000010111000001101001" & "Content-Disposition: form-data; name=""gender""" & "M" & "-----011000010111000001101001" & "Content-Disposition: form-data; name=""country_code""" & "ZA" & "-----011000010111000001101001" & "Content-Disposition: form-data; name=""modules""" & "[{""module"": ""identity"", ""data"": {""identity_number"": ""7812095178084"", ""identity_type"": ""ID"", ""country_code"": ""ZA""}}, {""module"": ""mobile_number"",""data"": {""mobile_number"": ""27835330575"",""country_code"": ""ZA""}}]" & "-----011000010111000001101001--", ParameterType.RequestBody)
-      Dim response1 As IRestResponse = client1.Execute(request)
+      'req.ContentLength = Bytes.Length
+      'Using stream As IO.Stream = req.GetRequestStream
+      '  stream.Write(Bytes, 0, Bytes.Length)
+      'End Using
+
+      'Dim result As String = ""
+      'Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+      '  Using sr As New IO.StreamReader(resp)
+      '    result = sr.ReadToEnd()
+      '  End Using
+      'End Using
+      'System.Diagnostics.Debug.Print(result)
+
 
     End Function
 
@@ -380,7 +463,183 @@ Namespace API
 
 #End Region
 
+    Public Class PersonRequestBase
+
+      Public Enum ModuleTypes
+        identity
+        mobile_number
+        email_address
+        bank_account
+        address
+      End Enum
+
+      Protected Sub New()
+        modules = {}
+      End Sub
+
+      Protected Property modules() As c_module()
+      Public Function GetModules() As c_module()
+        Return modules
+      End Function
+
+      Public Function GetModule(mt As ModuleTypes) As c_modulebase
+
+        Dim obj As c_module = modules.Where(Function(f) f.ModuleType = mt).FirstOrDefault
+        If obj Is Nothing Then
+          ReDim Preserve modules(modules.Length)
+          Select Case mt
+            Case ModuleTypes.address
+              obj = New c_module(mt, New c_address)
+            Case ModuleTypes.bank_account
+              obj = New c_module(mt, New c_bank_account)
+            Case ModuleTypes.email_address
+              obj = New c_module(mt, New c_email_address)
+            Case ModuleTypes.identity
+              obj = New c_module(mt, New c_identity)
+            Case ModuleTypes.mobile_number
+              obj = New c_module(mt, New c_mobile_number)
+          End Select
+          modules(modules.Length - 1) = obj
+        End If
+        Return obj.data
+
+      End Function
+
+      Public Sub SetModule([module] As c_modulebase)
+        For i As Integer = 0 To GetModules.Length - 1
+          If GetModules(i).ModuleType = [module].ModuleType Then
+            GetModules(i).data = [module]
+            Exit Sub
+          End If
+        Next
+        ReDim Preserve modules(modules.Length)
+        modules(modules.Length - 1) = New c_module([module].ModuleType, [module])
+      End Sub
+
+#Region " modules"
+
+      Public Sub SetIdentityModule(identity_number As String, identity_type As String, Optional country_code As String = "ZA")
+        DirectCast(GetModule(ModuleTypes.identity), c_identity).identity_number = identity_number
+        DirectCast(GetModule(ModuleTypes.identity), c_identity).country_code = country_code
+        DirectCast(GetModule(ModuleTypes.identity), c_identity).identity_type = identity_type
+      End Sub
+
+      Sub SetMobileNumberModule(mobile_number As String, Optional country_code As String = "ZA")
+        DirectCast(GetModule(ModuleTypes.mobile_number), c_mobile_number).mobile_number = mobile_number
+        DirectCast(GetModule(ModuleTypes.mobile_number), c_mobile_number).country_code = country_code
+      End Sub
+
+      Sub SetEmailAddressModule(email_address As String)
+        DirectCast(GetModule(ModuleTypes.email_address), c_email_address).email_address = email_address
+      End Sub
+
+      Sub SetBankAccountModule(email_address As String)
+        'DirectCast(GetModule(ModuleTypes.bank_account), c_bank_account) '.email_address = email_address
+      End Sub
+
+      Sub SetAddressModule(postal_code As String, street_1 As String, street_2 As String, suburb As String, city As String, province As String, country As String)
+        DirectCast(GetModule(ModuleTypes.address), c_address).postal_code = postal_code
+        DirectCast(GetModule(ModuleTypes.address), c_address).street_1 = street_1
+        DirectCast(GetModule(ModuleTypes.address), c_address).street_2 = street_2
+        DirectCast(GetModule(ModuleTypes.address), c_address).city = city
+        DirectCast(GetModule(ModuleTypes.address), c_address).suburb = suburb
+        DirectCast(GetModule(ModuleTypes.address), c_address).province = province
+        DirectCast(GetModule(ModuleTypes.address), c_address).country = country
+      End Sub
+
+
+#End Region
+
+#Region " module classes "
+
+      Public Class c_modulebase
+        Friend ModuleType As ModuleTypes
+        Public Sub New(ModuleType As ModuleTypes)
+          Me.ModuleType = ModuleType
+        End Sub
+      End Class
+
+      Public Class c_identity
+        Inherits c_modulebase
+
+        Public Sub New()
+          MyBase.New(ModuleTypes.identity)
+        End Sub
+
+        Public Property identity_number As String = ""
+        Public Property country_code As String = "ZA"
+        Public Property identity_type As String = ThisIsMeAPI.id_type
+
+      End Class
+
+      Public Class c_email_address
+        Inherits c_modulebase
+
+        Public Sub New()
+          MyBase.New(ModuleTypes.email_address)
+        End Sub
+        Public Property email_address As String = ""
+      End Class
+
+      Public Class c_mobile_number
+        Inherits c_modulebase
+
+        Public Sub New()
+          MyBase.New(ModuleTypes.mobile_number)
+        End Sub
+
+        Public Property mobile_number As String = ""
+        Public Property country_code As String = "ZA"
+
+      End Class
+
+      Public Class c_address
+        Inherits c_modulebase
+
+        Public Sub New()
+          MyBase.New(ModuleTypes.address)
+        End Sub
+
+        Public Property postal_code As String = "" 'required: false
+        Public Property street_1 As String = "" 'required: true
+        Public Property street_2 As String = "" 'required: false
+        Public Property city As String = "" 'required: true
+        Public Property suburb As String = "" 'required: true
+        Public Property province As String = "" 'required: true
+        Public Property country As String = "" 'required: true
+      End Class
+
+      Public Class c_bank_account
+        Inherits c_modulebase
+
+        Public Sub New()
+          MyBase.New(ModuleTypes.bank_account)
+        End Sub
+
+      End Class
+
+      Public Class c_module
+        Public Sub New(ModuleType As ModuleTypes, data As c_modulebase)
+          Me.ModuleType = ModuleType
+          Me.data = data
+        End Sub
+
+
+        Friend ModuleType As ModuleTypes
+        Public ReadOnly Property module_type As String
+          Get
+            Return ModuleType.ToString
+          End Get
+        End Property
+        Public Property data As c_modulebase
+      End Class
+
+#End Region
+
+    End Class
+
     Public Class InviteRequest
+      Inherits PersonRequestBase
 
       Public Sub New()
         modules = {}
@@ -398,95 +657,6 @@ Namespace API
       Public Property activation_link As String = ""
       Public Property reason_text As String = ""
 
-      Private Property modules() As c_module()
-      Public Function GetModules() As c_module()
-        Return modules
-      End Function
-
-#Region " modules"
-
-#Region " identity "
-
-      Public Sub SetIdentity_identity_number(value As String)
-        GetIdentityModule.identity_number = value
-      End Sub
-
-      Public Sub SetIdentity_country_code(value As String)
-        GetIdentityModule.country_code = value
-      End Sub
-
-      Public Sub SetIdentity_identity_type(value As String)
-        GetIdentityModule.identity_type = value
-      End Sub
-
-      Private Function GetIdentityModule() As c_identity
-        Return modules.Where(Function(f) f.module = "identity").FirstOrDefault.data
-      End Function
-
-#End Region
-
-#Region " mobile_number "
-
-      Sub SetMobileNumber_mobile_number(value As String)
-        GetMobileNumberModule.mobile_number = value
-      End Sub
-
-      Private Function GetMobileNumberModule() As c_mobile_number
-        Dim obj As Object = modules.Where(Function(f) f.module = "mobile_number").FirstOrDefault
-        If obj Is Nothing Then
-          ReDim Preserve modules(modules.Length)
-          modules(modules.Length - 1) = New c_module("mobile_number", New c_mobile_number)
-        End If
-        Return modules.Where(Function(f) f.module = "mobile_number").FirstOrDefault.data
-        'If modules("mobile_number") Is Nothing Then modules.Add("mobile_number", New c_module("mobile_number", New c_mobile_number))
-        'Return modules("mobile_number").data
-      End Function
-
-#End Region
-
-#Region "email_address"
-
-      Private Function GetEmailAddressModule() As c_email_address
-        'If modules("email_address") Is Nothing Then modules.Add("email_address", New c_module("email_address", New c_email_address))
-        'Return modules("email_address").data
-      End Function
-
-#End Region
-
-#End Region
-
-      Public Class c_identity
-
-        Public Property identity_number As String = ""
-        Public Property country_code As String = "ZA"
-        Public Property identity_type As String = ThisIsMeAPI.id_type
-
-      End Class
-
-      Public Class c_email_address
-
-        Public Property email_address As String = ""
-        Public Property country_code As String = "ZA"
-
-      End Class
-
-      Public Class c_mobile_number
-
-        Public Property mobile_number As String = ""
-        Public Property country_code As String = "ZA"
-
-      End Class
-
-      Public Class c_module
-        Public Sub New([module] As String, data As Object)
-          Me.module = [module]
-          Me.data = data
-        End Sub
-        Public Property [module] As String = ""
-        Public Property data As Object
-
-      End Class
-
     End Class
 
     Public Class InviteResponse
@@ -496,6 +666,13 @@ Namespace API
         Inherits ResponseObjectClassBase(Of ResponseObjectClass)
 
       End Class
+
+    End Class
+
+    Public Class AppendRequest
+      Inherits PersonRequestBase
+
+      Public Property tim_id As String = ""
 
     End Class
 

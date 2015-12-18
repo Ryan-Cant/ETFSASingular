@@ -6,6 +6,7 @@ Public Class IdentityCheckHandler
 
     Sub ProcessRequest(ByVal context As HttpContext) Implements IHttpHandler.ProcessRequest
 
+    Dim cmd As Singular.CommandProc
     Try
 
       context.Response.ContentType = "text/plain"
@@ -13,12 +14,15 @@ Public Class IdentityCheckHandler
       'context.Response.Write("Hello World!")
       Using resp As IO.Stream = context.Request.InputStream
         Using sr As New IO.StreamReader(resp)
-          Dim cmd = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", "@Response", sr.ReadToEnd())
+          cmd = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", "@Response", sr.ReadToEnd())
           cmd.Execute()
         End Using
       End Using
+      cmd = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", "@Response", "Done in handler")
+      cmd.Execute()
     Catch ex As Exception
-      Dim cmd = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", "@Response", ex.ToString & vbCrLf & ex.Message)
+      cmd = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", "@Response", ex.ToString & vbCrLf & ex.Message)
+      cmd.Execute()
     End Try
 
   End Sub
