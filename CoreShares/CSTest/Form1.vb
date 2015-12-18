@@ -135,6 +135,7 @@ Public Class Form1
 
 #End Region
 
+
 #Region " Portfolios "
 
 
@@ -193,6 +194,11 @@ Public Class Form1
       With TradeRequest
         tbInstrumentID.Text = .InstrumentID
         tbTradeTypeID.Text = .TradeTypeID
+        tbPortfolioID.Text = .PortfolioID
+        dtpRequestDateTime.Value = .RequestDateTime
+        tbNoOfUnits.Text = .NoOfUnits
+        tbAmount.Text = .Amount
+        dtpSubmittedDateTime.Value = .SubmittedDateTime
 
       End With
 
@@ -206,6 +212,64 @@ Public Class Form1
         MessageBox.Show(err)
       End Using
     End Try
+
+  End Sub
+
+  Private Sub btAddTradeRequest_Click(sender As Object, e As EventArgs) Handles btAddTradeRequest.Click
+    If JsonToken <> "" Then
+
+      Dim GUID As Guid
+      GUID = GUID.NewGuid()
+
+
+      Dim TradeRequest As New CSWeb.Api.Models.TradeRequest() With {
+      .Guid = GUID,
+      .InstrumentID = tbInstrumentID.Text,
+      .TradeTypeID = tbTradeTypeID.Text,
+      .PortfolioID = tbPortfolioID.Text,
+      .RequestDateTime = dtpRequestDateTime.Value,
+      .NoOfUnits = tbNoOfUnits.Text,
+      .Amount = tbAmount.Text,
+      .SubmittedDateTime = dtpSubmittedDateTime.Value
+      }
+
+
+      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "TradeRequest"), HttpWebRequest)
+      httpWebRequest.ContentType = "application/json"
+
+      Dim root As JToken = JObject.Parse(JsonToken)
+      Dim Token As JToken = root("AuthToken")
+      Dim ExpireDate As JToken = root("ExpiryDate")
+
+      httpWebRequest.Headers.Set("Token", Token.ToString)
+      httpWebRequest.Method = "POST"
+
+      Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+        streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(TradeRequest))
+        streamWriter.Flush()
+        streamWriter.Close()
+
+      End Using
+      Try
+
+        TestUtils.OverrideCertificateValidation()
+
+        Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+        Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+          Dim result = streamReader.ReadToEnd()
+          MessageBox.Show(result)
+        End Using
+      Catch ex As Exception
+        Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+          Dim err = sr.ReadToEnd()
+          MessageBox.Show(err)
+        End Using
+      End Try
+
+    Else
+      MessageBox.Show("Please Login first")
+    End If
 
   End Sub
 

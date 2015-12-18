@@ -110,21 +110,34 @@ Partial Class Form1
     Me.Label32 = New System.Windows.Forms.Label()
     Me.tbPortfolioGUID = New System.Windows.Forms.TextBox()
     Me.TabPage4 = New System.Windows.Forms.TabPage()
-    Me.Button8 = New System.Windows.Forms.Button()
-    Me.Button10 = New System.Windows.Forms.Button()
-    Me.Button3 = New System.Windows.Forms.Button()
-    Me.btGetTradeRequest = New System.Windows.Forms.Button()
-    Me.Label35 = New System.Windows.Forms.Label()
-    Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
+    Me.Label43 = New System.Windows.Forms.Label()
+    Me.Label42 = New System.Windows.Forms.Label()
+    Me.tbAmount = New System.Windows.Forms.TextBox()
+    Me.Label41 = New System.Windows.Forms.Label()
+    Me.tbNoOfUnits = New System.Windows.Forms.TextBox()
+    Me.Label40 = New System.Windows.Forms.Label()
+    Me.tbPortfolioID = New System.Windows.Forms.TextBox()
+    Me.Label38 = New System.Windows.Forms.Label()
     Me.tbTradeTypeID = New System.Windows.Forms.TextBox()
     Me.Label36 = New System.Windows.Forms.Label()
     Me.tbInstrumentID = New System.Windows.Forms.TextBox()
     Me.Label37 = New System.Windows.Forms.Label()
+    Me.btUpdTradeRequest = New System.Windows.Forms.Button()
+    Me.btAddTradeRequest = New System.Windows.Forms.Button()
+    Me.Button3 = New System.Windows.Forms.Button()
+    Me.btGetTradeRequest = New System.Windows.Forms.Button()
+    Me.Label35 = New System.Windows.Forms.Label()
+    Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
+    Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
+    Me.dtpRequestDateTime = New Infragistics.Win.UltraWinEditors.UltraDateTimeEditor()
+    Me.dtpSubmittedDateTime = New Infragistics.Win.UltraWinEditors.UltraDateTimeEditor()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
     Me.TabPage3.SuspendLayout()
     Me.TabPage4.SuspendLayout()
+    CType(Me.dtpRequestDateTime, System.ComponentModel.ISupportInitialize).BeginInit()
+    CType(Me.dtpSubmittedDateTime, System.ComponentModel.ISupportInitialize).BeginInit()
     Me.SuspendLayout()
     '
     'Button1
@@ -936,12 +949,22 @@ Partial Class Form1
     '
     'TabPage4
     '
+    Me.TabPage4.Controls.Add(Me.dtpSubmittedDateTime)
+    Me.TabPage4.Controls.Add(Me.dtpRequestDateTime)
+    Me.TabPage4.Controls.Add(Me.Label43)
+    Me.TabPage4.Controls.Add(Me.Label42)
+    Me.TabPage4.Controls.Add(Me.tbAmount)
+    Me.TabPage4.Controls.Add(Me.Label41)
+    Me.TabPage4.Controls.Add(Me.tbNoOfUnits)
+    Me.TabPage4.Controls.Add(Me.Label40)
+    Me.TabPage4.Controls.Add(Me.tbPortfolioID)
+    Me.TabPage4.Controls.Add(Me.Label38)
     Me.TabPage4.Controls.Add(Me.tbTradeTypeID)
     Me.TabPage4.Controls.Add(Me.Label36)
     Me.TabPage4.Controls.Add(Me.tbInstrumentID)
     Me.TabPage4.Controls.Add(Me.Label37)
-    Me.TabPage4.Controls.Add(Me.Button8)
-    Me.TabPage4.Controls.Add(Me.Button10)
+    Me.TabPage4.Controls.Add(Me.btUpdTradeRequest)
+    Me.TabPage4.Controls.Add(Me.btAddTradeRequest)
     Me.TabPage4.Controls.Add(Me.Button3)
     Me.TabPage4.Controls.Add(Me.btGetTradeRequest)
     Me.TabPage4.Controls.Add(Me.Label35)
@@ -953,23 +976,121 @@ Partial Class Form1
     Me.TabPage4.Text = "Trade Requests"
     Me.TabPage4.UseVisualStyleBackColor = True
     '
-    'Button8
+    'Label43
     '
-    Me.Button8.Location = New System.Drawing.Point(152, 391)
-    Me.Button8.Name = "Button8"
-    Me.Button8.Size = New System.Drawing.Size(132, 23)
-    Me.Button8.TabIndex = 67
-    Me.Button8.Text = "Update Trade Status"
-    Me.Button8.UseVisualStyleBackColor = True
+    Me.Label43.AutoSize = True
+    Me.Label43.Location = New System.Drawing.Point(14, 326)
+    Me.Label43.Name = "Label43"
+    Me.Label43.Size = New System.Drawing.Size(80, 13)
+    Me.Label43.TabIndex = 83
+    Me.Label43.Text = "Submitted Date"
     '
-    'Button10
+    'Label42
     '
-    Me.Button10.Location = New System.Drawing.Point(17, 391)
-    Me.Button10.Name = "Button10"
-    Me.Button10.Size = New System.Drawing.Size(118, 23)
-    Me.Button10.TabIndex = 66
-    Me.Button10.Text = "Add Trade Request"
-    Me.Button10.UseVisualStyleBackColor = True
+    Me.Label42.AutoSize = True
+    Me.Label42.Location = New System.Drawing.Point(14, 193)
+    Me.Label42.Name = "Label42"
+    Me.Label42.Size = New System.Drawing.Size(73, 13)
+    Me.Label42.TabIndex = 81
+    Me.Label42.Text = "Request Date"
+    '
+    'tbAmount
+    '
+    Me.tbAmount.Location = New System.Drawing.Point(17, 303)
+    Me.tbAmount.Name = "tbAmount"
+    Me.tbAmount.Size = New System.Drawing.Size(112, 20)
+    Me.tbAmount.TabIndex = 78
+    '
+    'Label41
+    '
+    Me.Label41.AutoSize = True
+    Me.Label41.Location = New System.Drawing.Point(14, 287)
+    Me.Label41.Name = "Label41"
+    Me.Label41.Size = New System.Drawing.Size(43, 13)
+    Me.Label41.TabIndex = 79
+    Me.Label41.Text = "Amount"
+    '
+    'tbNoOfUnits
+    '
+    Me.tbNoOfUnits.Location = New System.Drawing.Point(17, 256)
+    Me.tbNoOfUnits.Name = "tbNoOfUnits"
+    Me.tbNoOfUnits.Size = New System.Drawing.Size(112, 20)
+    Me.tbNoOfUnits.TabIndex = 76
+    '
+    'Label40
+    '
+    Me.Label40.AutoSize = True
+    Me.Label40.Location = New System.Drawing.Point(14, 240)
+    Me.Label40.Name = "Label40"
+    Me.Label40.Size = New System.Drawing.Size(56, 13)
+    Me.Label40.TabIndex = 77
+    Me.Label40.Text = "NoOfUnits"
+    '
+    'tbPortfolioID
+    '
+    Me.tbPortfolioID.Location = New System.Drawing.Point(17, 163)
+    Me.tbPortfolioID.Name = "tbPortfolioID"
+    Me.tbPortfolioID.Size = New System.Drawing.Size(112, 20)
+    Me.tbPortfolioID.TabIndex = 72
+    '
+    'Label38
+    '
+    Me.Label38.AutoSize = True
+    Me.Label38.Location = New System.Drawing.Point(14, 147)
+    Me.Label38.Name = "Label38"
+    Me.Label38.Size = New System.Drawing.Size(56, 13)
+    Me.Label38.TabIndex = 73
+    Me.Label38.Text = "PortfolioID"
+    '
+    'tbTradeTypeID
+    '
+    Me.tbTradeTypeID.Location = New System.Drawing.Point(17, 120)
+    Me.tbTradeTypeID.Name = "tbTradeTypeID"
+    Me.tbTradeTypeID.Size = New System.Drawing.Size(112, 20)
+    Me.tbTradeTypeID.TabIndex = 70
+    '
+    'Label36
+    '
+    Me.Label36.AutoSize = True
+    Me.Label36.Location = New System.Drawing.Point(14, 104)
+    Me.Label36.Name = "Label36"
+    Me.Label36.Size = New System.Drawing.Size(76, 13)
+    Me.Label36.TabIndex = 71
+    Me.Label36.Text = "Trade Type ID"
+    '
+    'tbInstrumentID
+    '
+    Me.tbInstrumentID.Location = New System.Drawing.Point(17, 76)
+    Me.tbInstrumentID.Name = "tbInstrumentID"
+    Me.tbInstrumentID.Size = New System.Drawing.Size(112, 20)
+    Me.tbInstrumentID.TabIndex = 68
+    '
+    'Label37
+    '
+    Me.Label37.AutoSize = True
+    Me.Label37.Location = New System.Drawing.Point(14, 60)
+    Me.Label37.Name = "Label37"
+    Me.Label37.Size = New System.Drawing.Size(70, 13)
+    Me.Label37.TabIndex = 69
+    Me.Label37.Text = "Instrument ID"
+    '
+    'btUpdTradeRequest
+    '
+    Me.btUpdTradeRequest.Location = New System.Drawing.Point(152, 391)
+    Me.btUpdTradeRequest.Name = "btUpdTradeRequest"
+    Me.btUpdTradeRequest.Size = New System.Drawing.Size(132, 23)
+    Me.btUpdTradeRequest.TabIndex = 67
+    Me.btUpdTradeRequest.Text = "Update Trade Status"
+    Me.btUpdTradeRequest.UseVisualStyleBackColor = True
+    '
+    'btAddTradeRequest
+    '
+    Me.btAddTradeRequest.Location = New System.Drawing.Point(17, 391)
+    Me.btAddTradeRequest.Name = "btAddTradeRequest"
+    Me.btAddTradeRequest.Size = New System.Drawing.Size(118, 23)
+    Me.btAddTradeRequest.TabIndex = 66
+    Me.btAddTradeRequest.Text = "Add Trade Request"
+    Me.btAddTradeRequest.UseVisualStyleBackColor = True
     '
     'Button3
     '
@@ -1005,37 +1126,19 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
     '
-    'tbTradeTypeID
+    'dtpRequestDateTime
     '
-    Me.tbTradeTypeID.Location = New System.Drawing.Point(17, 120)
-    Me.tbTradeTypeID.Name = "tbTradeTypeID"
-    Me.tbTradeTypeID.Size = New System.Drawing.Size(112, 20)
-    Me.tbTradeTypeID.TabIndex = 70
+    Me.dtpRequestDateTime.Location = New System.Drawing.Point(17, 209)
+    Me.dtpRequestDateTime.Name = "dtpRequestDateTime"
+    Me.dtpRequestDateTime.Size = New System.Drawing.Size(144, 21)
+    Me.dtpRequestDateTime.TabIndex = 85
     '
-    'Label36
+    'dtpSubmittedDateTime
     '
-    Me.Label36.AutoSize = True
-    Me.Label36.Location = New System.Drawing.Point(14, 104)
-    Me.Label36.Name = "Label36"
-    Me.Label36.Size = New System.Drawing.Size(76, 13)
-    Me.Label36.TabIndex = 71
-    Me.Label36.Text = "Trade Type ID"
-    '
-    'tbInstrumentID
-    '
-    Me.tbInstrumentID.Location = New System.Drawing.Point(17, 76)
-    Me.tbInstrumentID.Name = "tbInstrumentID"
-    Me.tbInstrumentID.Size = New System.Drawing.Size(112, 20)
-    Me.tbInstrumentID.TabIndex = 68
-    '
-    'Label37
-    '
-    Me.Label37.AutoSize = True
-    Me.Label37.Location = New System.Drawing.Point(14, 60)
-    Me.Label37.Name = "Label37"
-    Me.Label37.Size = New System.Drawing.Size(70, 13)
-    Me.Label37.TabIndex = 69
-    Me.Label37.Text = "Instrument ID"
+    Me.dtpSubmittedDateTime.Location = New System.Drawing.Point(17, 342)
+    Me.dtpSubmittedDateTime.Name = "dtpSubmittedDateTime"
+    Me.dtpSubmittedDateTime.Size = New System.Drawing.Size(144, 21)
+    Me.dtpSubmittedDateTime.TabIndex = 86
     '
     'Form1
     '
@@ -1054,6 +1157,8 @@ Partial Class Form1
     Me.TabPage3.PerformLayout()
     Me.TabPage4.ResumeLayout(False)
     Me.TabPage4.PerformLayout()
+    CType(Me.dtpRequestDateTime, System.ComponentModel.ISupportInitialize).EndInit()
+    CType(Me.dtpSubmittedDateTime, System.ComponentModel.ISupportInitialize).EndInit()
     Me.ResumeLayout(False)
 
   End Sub
@@ -1145,8 +1250,8 @@ Partial Class Form1
   Friend WithEvents Button6 As System.Windows.Forms.Button
   Friend WithEvents Button7 As System.Windows.Forms.Button
   Friend WithEvents TabPage4 As System.Windows.Forms.TabPage
-  Friend WithEvents Button8 As System.Windows.Forms.Button
-  Friend WithEvents Button10 As System.Windows.Forms.Button
+  Friend WithEvents btUpdTradeRequest As System.Windows.Forms.Button
+  Friend WithEvents btAddTradeRequest As System.Windows.Forms.Button
   Friend WithEvents Button3 As System.Windows.Forms.Button
   Friend WithEvents btGetTradeRequest As System.Windows.Forms.Button
   Friend WithEvents Label35 As System.Windows.Forms.Label
@@ -1155,5 +1260,16 @@ Partial Class Form1
   Friend WithEvents Label36 As System.Windows.Forms.Label
   Friend WithEvents tbInstrumentID As System.Windows.Forms.TextBox
   Friend WithEvents Label37 As System.Windows.Forms.Label
+  Friend WithEvents Label43 As System.Windows.Forms.Label
+  Friend WithEvents Label42 As System.Windows.Forms.Label
+  Friend WithEvents tbAmount As System.Windows.Forms.TextBox
+  Friend WithEvents Label41 As System.Windows.Forms.Label
+  Friend WithEvents tbNoOfUnits As System.Windows.Forms.TextBox
+  Friend WithEvents Label40 As System.Windows.Forms.Label
+  Friend WithEvents tbPortfolioID As System.Windows.Forms.TextBox
+  Friend WithEvents Label38 As System.Windows.Forms.Label
+  Friend WithEvents DirectoryEntry1 As System.DirectoryServices.DirectoryEntry
+  Friend WithEvents dtpRequestDateTime As Infragistics.Win.UltraWinEditors.UltraDateTimeEditor
+  Friend WithEvents dtpSubmittedDateTime As Infragistics.Win.UltraWinEditors.UltraDateTimeEditor
 
 End Class

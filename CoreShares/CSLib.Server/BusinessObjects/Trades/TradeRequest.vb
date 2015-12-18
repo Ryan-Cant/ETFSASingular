@@ -119,17 +119,17 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared SubmittedDateTimeProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.SubmittedDateTime, "Submitted Date Time")
+    Public Shared SubmittedDateTimeProperty As PropertyInfo(Of Date?) = RegisterProperty(Of Date?)(Function(c) c.SubmittedDateTime, "Submitted Date Time", CType(Nothing, Date?))
     ''' <summary>
     ''' Gets and sets the Submitted Date Time value
     ''' </summary>
     <Display(Name:="Submitted Date Time", Description:="")>
-  Public Property SubmittedDateTime As DateTime?
+    Public Property SubmittedDateTime As Date?
       Get
-        GetProperty(SubmittedDateTimeProperty)
+        Return GetProperty(SubmittedDateTimeProperty)
       End Get
-      Set(value As DateTime?)
-        SetProperty(SubmittedDateTimeProperty, value)
+      Set(Value As Date?)
+        SetProperty(SubmittedDateTimeProperty, Value)
       End Set
     End Property
 
