@@ -271,17 +271,17 @@ Namespace Investors
 
 #Region " Child Objects "
 
-    Public Shared BankDetailsProperty As PropertyInfo(Of InvestorBankDetail) = RegisterProperty(Of InvestorBankDetail)(Function(c) c.BankDetails, "Investor Bank Details")
+    Public Shared BankDetailListProperty As PropertyInfo(Of InvestorBankDetailList) = RegisterProperty(Of InvestorBankDetailList)(Function(c) c.BankDetailList, "Investor Bank Details", New InvestorBankDetailList())
     ''' <summary>
     ''' Gets and sets the Old value
     ''' </summary>
     <Display(Name:="Investor Bank Details", Description:="")>
-    Public Property BankDetails() As InvestorBankDetail
+    Public Property BankDetailList() As InvestorBankDetailList
       Get
-        Return GetProperty(BankDetailsProperty)
+        Return GetProperty(BankDetailListProperty)
       End Get
-      Set(ByVal Value As InvestorBankDetail)
-        SetProperty(BankDetailsProperty, Value)
+      Set(ByVal Value As InvestorBankDetailList)
+        SetProperty(BankDetailListProperty, Value)
       End Set
     End Property
 
@@ -462,14 +462,12 @@ Namespace Investors
     Protected Overrides Sub SaveChildren()
 
       ' ToDo: Use Investor StatusID to determine when this is required and should be saved
-      If Me.BankDetails IsNot Nothing Then
-        If Me.BankDetails.IsDirty Then
-          Dim IBDList As InvestorBankDetailList = New InvestorBankDetailList()
-          Dim NewBD = IBDList.AddNew()
-          'NewBD 0.0
-          'IBDList.Add(Me.BankDetails)
-          IBDList.Save()
-        End If
+      If Me.BankDetailList IsNot Nothing AndAlso Me.BankDetailList.IsDirty Then
+        'Dim IBDList As InvestorBankDetailList = New InvestorBankDetailList()
+        'Dim NewBD = IBDList.AddNew()
+        'IBDList.Add(Me.BankDetails)
+        'IBDList.Save()
+        UpdateChild(GetProperty(BankDetailListProperty))
       End If
 
 

@@ -362,6 +362,10 @@ Public Class Form1
         .CellNo = tbInvestorCellNo.Text,
         .InvestorTypeID = tbInvestorTypeID.Text,
         .BirthDate = DateTime.Parse(tbBirthDate.Text),
+        .BankID = tbBankID.Text,
+        .AccountNo = tbAccountNo.Text,
+        .BankAccountTypeID = tbBankAccountTypeID.Text,
+        .BranchCode = tbBranchCode.Text,
         .AccountName = tbAccountName.Text
       }
 

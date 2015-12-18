@@ -33,8 +33,8 @@ Public Class InvestorController
 
   Protected Overrides Sub SetObjectCustomMappedProperties(ByRef BusinessObject As CSLib.Investors.Investor, ByVal Model As Api.Models.Investor)
 
-    If BusinessObject.BankDetails IsNot Nothing Then
-      With BusinessObject.BankDetails
+    If BusinessObject.BankDetailList IsNot Nothing AndAlso BusinessObject.BankDetailList(0) IsNot Nothing Then
+      With BusinessObject.BankDetailList(0)
         .BankID = Model.BankID
         .BranchCode = Model.BranchCode
         .AccountNo = Model.AccountNo
@@ -43,11 +43,12 @@ Public Class InvestorController
       End With
     Else
       If Not Singular.Misc.IsNullNothingOrEmpty(Model.AccountNo) Then
-        BusinessObject.BankDetails = New CSLib.Investors.InvestorBankDetail() With {
-          .BankID = Model.BankID,
-          .BranchCode = Model.BranchCode,
+        Dim NewBD = BusinessObject.BankDetailList.AddNew
+        With NewBD
+          .BankID = Model.BankID
+          .BranchCode = Model.BranchCode
           .AccountNo = Model.AccountNo
-        }
+        End With
       End If
     End If
 
@@ -55,13 +56,13 @@ Public Class InvestorController
 
   Protected Overrides Sub SetModelCustomMappedProperties(ByRef Model As Api.Models.Investor, ByVal BusinessObject As CSLib.Investors.Investor)
 
-    If BusinessObject.BankDetails IsNot Nothing Then
+    If BusinessObject.BankDetailList IsNot Nothing AndAlso BusinessObject.BankDetailList(0) IsNot Nothing Then
       With Model
-        .BankID = BusinessObject.BankDetails.BankID
-        .BranchCode = BusinessObject.BankDetails.BranchCode
-        .AccountNo = BusinessObject.BankDetails.AccountNo
-        .AccountName = BusinessObject.BankDetails.AccountName
-        .BankDetailAuthorisedDate = BusinessObject.BankDetails.BankDetailAuthorisedDate
+        .BankID = BusinessObject.BankDetailList(0).BankID
+        .BranchCode = BusinessObject.BankDetailList(0).BranchCode
+        .AccountNo = BusinessObject.BankDetailList(0).AccountNo
+        .AccountName = BusinessObject.BankDetailList(0).AccountName
+        .BankDetailAuthorisedDate = BusinessObject.BankDetailList(0).BankDetailAuthorisedDate
       End With
     End If
 

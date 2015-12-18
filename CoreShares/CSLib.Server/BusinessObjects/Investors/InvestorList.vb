@@ -106,9 +106,9 @@ Namespace Investors
           If parent Is Nothing OrElse parent.InvestorID <> sdr.GetInt32(1) Then
             parent = Me.GetItem(sdr.GetInt32(1))
           End If
-          'parent.BankDetails.RaiseListChangedEvents = False
-          parent.BankDetails = InvestorBankDetail.GetInvestorBankDetail(sdr)
-          ' parent.BankDetails.RaiseListChangedEvents = True
+          parent.BankDetailList.RaiseListChangedEvents = False
+          parent.BankDetailList.Add(InvestorBankDetail.GetInvestorBankDetail(sdr))
+          parent.BankDetailList.RaiseListChangedEvents = True
         End While
       End If
 

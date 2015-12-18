@@ -104,20 +104,20 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared BranchNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.BranchName, "Branch Name", "")
-    ''' <summary>
-    ''' Gets and sets the Branch Name value
-    ''' </summary>
-    <Display(Name:="Branch Name", Description:=""),
-    StringLength(100, ErrorMessage:="Branch Name cannot be more than 100 characters")>
-  Public Property BranchName() As String
-      Get
-        Return GetProperty(BranchNameProperty)
-      End Get
-      Set(ByVal Value As String)
-        SetProperty(BranchNameProperty, Value)
-      End Set
-    End Property
+    '  Public Shared BranchNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.BranchName, "Branch Name", "")
+    '  ''' <summary>
+    '  ''' Gets and sets the Branch Name value
+    '  ''' </summary>
+    '  <Display(Name:="Branch Name", Description:=""),
+    '  StringLength(100, ErrorMessage:="Branch Name cannot be more than 100 characters")>
+    'Public Property BranchName() As String
+    '    Get
+    '      Return GetProperty(BranchNameProperty)
+    '    End Get
+    '    Set(ByVal Value As String)
+    '      SetProperty(BranchNameProperty, Value)
+    '    End Set
+    '  End Property
 
     Public Shared AccountNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AccountName, "Account Name", "")
     ''' <summary>
@@ -254,18 +254,16 @@ Namespace Investors
 
     Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
 
-      AddPrimaryKeyParam(cm, InvestorBankDetailIDProperty)
+      'AddPrimaryKeyParam(cm, InvestorBankDetailIDProperty)
+      cm.Parameters.Add("@InvestorBankDetailID", SqlDbType.Int).Direction = ParameterDirection.Output
 
-      If Me.IsNew() Then
-        cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
-        cm.Parameters.AddWithValue("@BankID", GetProperty(BankIDProperty))
-        cm.Parameters.AddWithValue("@AccountNo", GetProperty(AccountNoProperty))
-        cm.Parameters.AddWithValue("@BankAccountTypeID", GetProperty(BankAccountTypeIDProperty))
-        cm.Parameters.AddWithValue("@BranchCode", GetProperty(BranchCodeProperty))
-        cm.Parameters.AddWithValue("@BranchName", GetProperty(BranchNameProperty))
-        cm.Parameters.AddWithValue("@AccountName", GetProperty(AccountNameProperty))
-      End If
-      cm.Parameters.AddWithValue("@BankDetailAuthorisedDate", Singular.Misc.NothingDBNull(BankDetailAuthorisedDate))
+      cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
+      cm.Parameters.AddWithValue("@BankID", GetProperty(BankIDProperty))
+      cm.Parameters.AddWithValue("@AccountNo", GetProperty(AccountNoProperty))
+      cm.Parameters.AddWithValue("@BankAccountTypeID", GetProperty(BankAccountTypeIDProperty))
+      cm.Parameters.AddWithValue("@BranchCode", GetProperty(BranchCodeProperty))
+      cm.Parameters.AddWithValue("@AccountName", GetProperty(AccountNameProperty))
+      'cm.Parameters.AddWithValue("@BankDetailAuthorisedDate", Singular.Misc.NothingDBNull(BankDetailAuthorisedDate))
 
       'cm.Parameters.AddWithValue("@OldInd", GetProperty(OldIndProperty))
 
@@ -285,6 +283,11 @@ Namespace Investors
     Protected Overrides Sub SetupDeleteCommand(cm As SqlCommand)
       cm.Parameters.AddWithValue("@InvestorBankDetailID", GetProperty(InvestorBankDetailIDProperty))
     End Sub
+
+    Protected Overrides Function GetSPPrefix() As String
+      'Return MyBase.GetSPPrefix()
+      Return "InsProcs.ins"
+    End Function
 
 #End Region
 
