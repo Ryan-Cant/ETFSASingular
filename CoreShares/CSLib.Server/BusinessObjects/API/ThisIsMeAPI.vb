@@ -14,7 +14,7 @@ Namespace API
 #Region " API Details "
 
     Private Shared Property API_DOMAIN As String = "https://uat.api.thisisme.com"
-    Private Const CertificatePath As String = "C:\Clients\CoreShares\Certificates\mycert.pfx"
+    Private Const CertificatePath As String = "mycert.pfx"
     Private Const CertificatePassword As String = "password"
     Private Const CallbackURL As String = "https://192.168.16.7/HttpHandlers/IdentityCheckHandler.ashx/"
 
