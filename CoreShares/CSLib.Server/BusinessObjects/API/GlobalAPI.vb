@@ -17,7 +17,7 @@ Namespace GlobalAPI
 
 #End Region
 
-#Region " Get HttpWebReqeust Helpers "
+#Region " Get HttpWebRequest Helpers "
 
     Public Shared Function GetAuthStringEnc() As String
 
@@ -64,6 +64,28 @@ Namespace GlobalAPI
       End If
 
       Return req
+
+    End Function
+
+    Public Shared Function GetData(address As String) As String
+
+      Dim req = GlobalAPI.GetGetRequest(address)
+      Dim result As String = ""
+      Try
+        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+          Using sr As New IO.StreamReader(resp)
+            result = sr.ReadToEnd()
+            GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "", result)
+          End Using
+        End Using
+      Catch ex As Net.WebException
+        Dim err As String = ""
+        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
+          err = sr.ReadToEnd()
+          System.Diagnostics.Debug.Print(err)
+        End Using
+      End Try
+      Return result
 
     End Function
 
@@ -143,13 +165,42 @@ Namespace GlobalAPI
 
     End Sub
 
-    Public Shared Sub PostLumpSumContribution(IDNo As String, Amount As Integer)
+    Public Shared Sub PostLumpSumContribution(IDNo As String, TaxFreeInd As Boolean, Amount As Integer)
 
       Dim result As String = ""
 
       Try
-        Dim contract_number As String = Contract.GetContract.number
+        Dim contract_number As String = Contract.GetContract(IDNo, TaxFreeInd).number
         Dim i = Instrument.GetInstruments(0).instrument
+
+        Dim d As Date = Now
+
+        If TaxFreeInd Then
+          Dim invetor_oid As String = Person.GetInvestorOID(IDNo)
+          Dim l = String.Format("/rest/role/investors/urn:tau:persistent:{0}:0/tax_free_contributions", invetor_oid)
+          l = GlobalAPI.GetData(l)
+          Dim elements As System.Web.Helpers.DynamicJsonArray = System.Web.Helpers.Json.Decode(l).elements
+          Dim AnnualTotal As Decimal = elements(0).year_total.number
+          Dim LifetimeTotal As Decimal = elements(0).lifetime_total.number
+
+          Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).TaxFreeSavingsPlanName
+          l = String.Format("/rest/products/urn:tau:natural:product:{0}/tax_free_limit_annual", product_name)
+          l = GlobalAPI.GetData(l)
+          elements = System.Web.Helpers.Json.Decode(l).elements
+          Dim AnnualLimit As Decimal = elements(0).amount.number
+          l = String.Format("/rest/products/urn:tau:natural:product:{0}/tax_free_limit_lifetime", product_name)
+          l = GlobalAPI.GetData(l)
+          elements = System.Web.Helpers.Json.Decode(l).elements
+          Dim LifetimeLimit As Decimal = elements(0).amount.number
+
+          If AnnualLimit + Amount > AnnualTotal Then
+            Throw New Exception(String.Format("Cannot load lump sum payment as this will exceed the annual limit of {0}. The maximum contribution allowed is {1}", AnnualLimit.ToString("R #,##0.00"), (AnnualLimit - AnnualTotal).ToString("R #,##0.00")))
+          ElseIf LifetimeTotal + Amount > LifetimeLimit Then
+            Throw New Exception(String.Format("Cannot load lump sum payment as this will exceed the lifetime limit of {0}. The maximum contribution allowed is {1}", LifetimeLimit.ToString("R #,##0.00"), (LifetimeLimit - LifetimeTotal).ToString("R #,##0.00")))
+          End If
+
+        End If
+
 
         Dim LumpSumContribution As New LumpSumContribution(Now.Date, "Premium Instruction", Now.Date, contract_number, i, 100, Amount)
         Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(LumpSumContribution, , False)
@@ -160,7 +211,7 @@ Namespace GlobalAPI
             LogJsonResponse(req.Address.AbsoluteUri, InputJson, result)
           End Using
         End Using
-        Dim link As String = GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+        result = GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
 
 
       Catch ex As Net.WebException
@@ -225,17 +276,18 @@ Namespace GlobalAPI
 
     Friend Shared Function GetAndExecuteLink(links As System.Web.Helpers.DynamicJsonArray, LinkName As String) As String
 
+      Dim result As String = ""
       Dim l = links.Where(Function(f) f.rel = LinkName).FirstOrDefault
       Dim sumbit_request As String = l.href
       Dim req As System.Net.HttpWebRequest = GlobalAPI.GetPostRequest(sumbit_request)
       Using resp As IO.Stream = req.GetResponse.GetResponseStream()
         Using sr As New IO.StreamReader(resp)
-          Dim result = sr.ReadToEnd()
+          result = sr.ReadToEnd()
           GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "", result)
         End Using
       End Using
 
-      Return l.href
+      Return result
 
     End Function
 

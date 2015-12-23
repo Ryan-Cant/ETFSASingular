@@ -12,9 +12,11 @@
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
 
-    'CSLib.GlobalAPI.Person.GetPerson("8303195068085")
-    CSLib.GlobalAPI.Contract.GetContract()
-    CSLib.GlobalAPI.GlobalAPI.PostLumpSumContribution("", 120000)
+    CSLib.GlobalAPI.Person.GetRoles("8303195068085")
+
+    CSLib.GlobalAPI.Contract.PostContract("8303195068085", "162411061562066939", True)
+    CSLib.GlobalAPI.Contract.GetContract("8303195068085", False)
+    CSLib.GlobalAPI.GlobalAPI.PostLumpSumContribution("8303195068085", False, 30000)
     'CSLib.API.ThisIsMeAPI.VerificationStatus("TIM_3519F31E-A923E44D-4D751F9C")
     'CSLib.API.ThisIsMeAPI.Invite()
     CSLib.API.ThisIsMeAPI.Append("TIM_3519F31E-A923E44D-4D751F9C")

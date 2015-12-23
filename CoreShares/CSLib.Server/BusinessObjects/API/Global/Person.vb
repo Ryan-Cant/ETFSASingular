@@ -58,35 +58,7 @@ Namespace GlobalAPI
         Dim investor_oid As String = ids(0).split(":")(3)
 
         'now create the contract
-        Dim agency_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).AgencyName '"CIA!" '"87538717757028807" '"Peaceful Valley (PVC)"
-        Dim ifa_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).IFAName '"IFA-123!" '86975767803606690
-        Dim fee_split_name As String = "177329235327730624" '"Standard"
-        Dim fee_structure_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).FeeStructureName '"Default Fee Structure"
-        Dim product_name As String = "Prime Investment Plan" '"Prime Investment Plan"
-        Dim contract As New Contract.Post_Contract(Now.Date, agency_name, ifa_name, investor_oid, fee_split_name, fee_structure_name, product_name)
-        InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(contract, , False)
-        req = GlobalAPI.GetPostRequest(contract.GetMethod, InputJson)
-
-        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-          Using sr As New IO.StreamReader(resp)
-            result = sr.ReadToEnd()
-            GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, InputJson, result)
-          End Using
-        End Using
-        o = System.Web.Helpers.Json.Decode(result)
-        links = o.links
-        sumbit_request = ""
-        l = links.Where(Function(f) f.rel = "submit_request").FirstOrDefault
-        If l IsNot Nothing Then sumbit_request = l.href
-        'confirm the create contract by caling submit
-        req = GlobalAPI.GetPostRequest(sumbit_request)
-
-        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-          Using sr As New IO.StreamReader(resp)
-            result = sr.ReadToEnd()
-            GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "", result)
-          End Using
-        End Using
+        Contract.PostContract(person.personal_detail.id_number, investor_oid, False)
 
       Catch ex As Net.WebException
         Dim err As String = ""
@@ -162,6 +134,14 @@ Namespace GlobalAPI
         Return link
       End If
       Return ""
+
+    End Function
+
+    Public Shared Function GetInvestorOID(IDNo As String) As String
+
+      Dim link = Person.GetRoles_Link(IDNo, "self")
+      Dim o As Object = System.Web.Helpers.Json.Decode(GlobalAPI.GetData(link))
+      Return o.id.ToString.Split(":")(3)
 
     End Function
 

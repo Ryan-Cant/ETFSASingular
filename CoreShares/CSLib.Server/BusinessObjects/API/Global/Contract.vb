@@ -8,39 +8,59 @@ Namespace GlobalAPI
 
   Public Class Contract
 
-    Public Shared Function PostContract(investor_oid As String, TaxFreeInd As Boolean)
-
-      Dim agency_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).AgencyName '"CIA!" '"87538717757028807" '"Peaceful Valley (PVC)"
-      Dim ifa_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).IFAName '"IFA-123!" '86975767803606690
-      Dim fee_split_name As String = "177329235327730624" '"Standard"
-      Dim fee_structure_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).FeeStructureName '"Default Fee Structure"
+    ''' <summary>
+    ''' This will create a contract for the investor. If 'investor_oid' is left blank the IDNo will be used to fetch it
+    ''' </summary>
+    ''' <param name="IDNo">SA ID number of the person</param>
+    ''' <param name="investor_oid">Leave blank if unknown</param>
+    ''' <param name="TaxFreeInd"></param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function PostContract(IDNo As String, investor_oid As String, TaxFreeInd As Boolean)
 
       Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).NormalInvestmentPlanName
       If TaxFreeInd Then
         product_name = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).TaxFreeSavingsPlanName
       End If
+      If GetContracts(IDNo).Where(Function(f) f.product = product_name).FirstOrDefault IsNot Nothing Then
+        Throw New Exception(String.Format("'{0}' already exists for person: {1}", product_name, IDNo))
+      End If
+      If String.IsNullOrEmpty(investor_oid) Then investor_oid = Person.GetInvestorOID(IDNo)
+
+      Dim agency_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).AgencyName '"CIA!" '"87538717757028807" '"Peaceful Valley (PVC)"
+      Dim ifa_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).IFAName '"IFA-123!" '86975767803606690
+      Dim fee_split_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).FeeSplitName '"177329235327730624" '"Standard"
+      Dim fee_structure_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).FeeStructureName '"Default Fee Structure"
+
 
       Dim contract As New Contract.Post_Contract(Now.Date, agency_name, ifa_name, investor_oid, fee_split_name, fee_structure_name, product_name)
       Dim InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(contract, , False)
       Dim req = GlobalAPI.GetPostRequest(contract.GetMethod, InputJson)
       Dim result As String = ""
-
-      Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-        Using sr As New IO.StreamReader(resp)
-          result = sr.ReadToEnd()
-          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, InputJson, result)
+      Try
+        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+          Using sr As New IO.StreamReader(resp)
+            result = sr.ReadToEnd()
+            GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, InputJson, result)
+          End Using
         End Using
-      End Using
+      Catch ex As Net.WebException
+        Dim err As String = ""
+        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
+          err = sr.ReadToEnd()
+          System.Diagnostics.Debug.Print(err)
+        End Using
+      End Try
 
-      If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).AutoApproveContract Then Dim link As String = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+      If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).AutoApproveContract Then GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
 
     End Function
 
-    Private Shared Function GetContracts() As List(Of Get_Contract)
+    Private Shared Function GetContracts(IDNo As String) As List(Of Get_Contract)
 
       Dim list As New List(Of Get_Contract)
       Try
-        Dim contractsLink As String = Person.GetRoles_Link("8303195068085", "contracts")
+        Dim contractsLink As String = Person.GetRoles_Link(IDNo, "contracts")
         Dim req As System.Net.HttpWebRequest = GlobalAPI.GetGetRequest(contractsLink)
         Dim result As String = ""
         Using resp As IO.Stream = req.GetResponse.GetResponseStream()
@@ -66,9 +86,13 @@ Namespace GlobalAPI
 
     End Function
 
-    Public Shared Function GetContract(Optional product As String = "Prime Investment Plan") As Get_Contract
+    Public Shared Function GetContract(IDNo As String, TaxFreeInd As Boolean) As Get_Contract
 
-      Return GetContracts.Where(Function(f) f.product = product).FirstOrDefault
+      Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).NormalInvestmentPlanName
+      If TaxFreeInd Then
+        product_name = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).TaxFreeSavingsPlanName
+      End If
+      Return GetContracts(IDNo).Where(Function(f) f.product = product_name).FirstOrDefault
 
     End Function
 
