@@ -21,6 +21,7 @@ Public Class Form1
       'Return "http://196.28.41.18/api/"
       'Return "http://192.168.16.5/api/"
       Return "http://localhost:49534/api/" 'Plus Controller/ plus parameters
+      'Return "http://localhost/api/" 'Plus Controller/ plus parameters
     End Get
   End Property
 
