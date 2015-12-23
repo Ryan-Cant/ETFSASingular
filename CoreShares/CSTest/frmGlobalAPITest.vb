@@ -12,15 +12,21 @@
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
 
-    'CSLib.API.GlobalAPI.GetCountries()
-    CSLib.API.ThisIsMeAPI.GetPerson()
+    'CSLib.GlobalAPI.Person.GetPerson("8303195068085")
+    CSLib.GlobalAPI.Contract.GetContract()
+    CSLib.GlobalAPI.GlobalAPI.PostLumpSumContribution("", 120000)
+    'CSLib.API.ThisIsMeAPI.VerificationStatus("TIM_3519F31E-A923E44D-4D751F9C")
+    'CSLib.API.ThisIsMeAPI.Invite()
+    CSLib.API.ThisIsMeAPI.Append("TIM_3519F31E-A923E44D-4D751F9C")
+    CSLib.API.ThisIsMeAPI.GetPerson("TIM_3519F31E-A923E44D-4D751F9C")
+
+
     CSLib.API.ThisIsMeAPI.AddAlert("acronwright@singular.co.za", CSLib.API.ThisIsMeAPI.AlertType.ON_USER_LOGIN, "TIM_8279B571-EA7A3C35-4B5789F0")
     CSLib.API.ThisIsMeAPI.AddAlert("acronwright@singular.co.za", CSLib.API.ThisIsMeAPI.AlertType.ON_USER_INFORMATION_UPDATE, "TIM_8279B571-EA7A3C35-4B5789F0")
     CSLib.API.ThisIsMeAPI.GetAvailableModulesMethods()
     CSLib.API.ThisIsMeAPI.IDCheck("5512120169080")
     CSLib.API.ThisIsMeAPI.IDCheck("8303195068085")
     CSLib.API.ThisIsMeAPI.Invite()
-    CSLib.API.ThisIsMeAPI.Append()
     'CSLib.API.GlobalAPI.PostPerson()
     ' CSLib.API.GlobalAPI.GetContractOptions()
     'CSLib.API.GlobalAPI.GetPeopleOptions()

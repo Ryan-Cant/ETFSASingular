@@ -4,7 +4,7 @@ Imports System.Net.Http.Headers
 Imports System.Threading.Tasks
 Imports System.Security.Cryptography
 
-Namespace API
+Namespace GlobalAPI
 
   Public Class Banks
 
@@ -71,7 +71,7 @@ Namespace API
   End Class
 
   Public Class BankAccounts
-    Inherits API.Base.GlobalAPIModelBase
+    Inherits Base.GlobalAPIModelBase
 
     Public Sub New(account_holder_name As String, account_number As String, account_type As String,
                    bank As String, branch As String, description As String, IDNo As String)
@@ -96,7 +96,7 @@ Namespace API
     Public Property owner As c_owner
 
     Public Class c_account_type
-      Inherits API.Base.GlobalAPIModelBase_WithID
+      Inherits Base.GlobalAPIModelBase_WithID
 
       Public Sub New(account_type As String)
         MyBase.New("bank_account_type", account_type)
@@ -106,7 +106,7 @@ Namespace API
     End Class
 
     Public Class c_bank
-      Inherits API.Base.GlobalAPIModelBase_WithID
+      Inherits Base.GlobalAPIModelBase_WithID
 
       Public Sub New(bank As String)
         MyBase.New("bank", bank)
@@ -116,7 +116,7 @@ Namespace API
     End Class
 
     Public Class c_branch
-      Inherits API.Base.GlobalAPIModelBase_WithID
+      Inherits Base.GlobalAPIModelBase_WithID
 
       Public Sub New(branch As String)
         MyBase.New("branch", branch)
@@ -126,7 +126,7 @@ Namespace API
     End Class
 
     Public Class c_owner
-      Inherits API.Base.GlobalAPIModelBase_WithID
+      Inherits Base.GlobalAPIModelBase_WithID
 
       Public Sub New(IDNo As String)
         MyBase.New("person", IDNo)

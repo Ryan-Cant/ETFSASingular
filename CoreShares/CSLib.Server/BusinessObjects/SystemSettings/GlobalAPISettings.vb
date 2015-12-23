@@ -5,7 +5,7 @@ Namespace SystemSettings
 
   <Serializable>
   Public Class GlobalAPISettings
-    Inherits Singular.SystemSettings.SettingsSection(Of GeneralSettings)
+    Inherits Singular.SystemSettings.SettingsSection(Of GlobalAPISettings)
 
     Public Overrides ReadOnly Property Description As String
       Get
@@ -28,8 +28,20 @@ Namespace SystemSettings
     <Display(Description:="Constant IFA Name")>
     Public Property IFAName As String
 
+    <Display(Description:="Constant Fee Split Name")>
+    Public Property FeeSplitName As String
+
     <Display(Description:="Constant Fee Structure Name")>
     Public Property FeeStructureName As String
+
+    <Display(Description:="Constant Normal Investment Plan Name")>
+    Public Property NormalInvestmentPlanName As String
+
+    <Display(Description:="Constant Tax Free Savings Plan Name")>
+    Public Property TaxFreeSavingsPlanName As String
+
+    <Display(Description:="Auto Approve Contract")>
+    Public Property AutoApproveContract As Boolean
 
   End Class
 

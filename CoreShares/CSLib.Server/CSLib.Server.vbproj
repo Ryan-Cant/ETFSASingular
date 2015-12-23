@@ -94,6 +94,9 @@
     <Compile Include="BusinessObjects\API\APIBase.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI.vb" />
     <Compile Include="BusinessObjects\API\Global\Banks.vb" />
+    <Compile Include="BusinessObjects\API\Global\Contract.vb" />
+    <Compile Include="BusinessObjects\API\Global\Instrument.vb" />
+    <Compile Include="BusinessObjects\API\Global\Person.vb" />
     <Compile Include="BusinessObjects\API\test.vb" />
     <Compile Include="BusinessObjects\API\ThisIsMeAPI.vb" />
     <Compile Include="BusinessObjects\Investors\Investor.vb" />

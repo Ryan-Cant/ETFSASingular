@@ -203,17 +203,26 @@ Namespace API
         ParamNames(i) = p(i).Name
         ParamValues(i) = CallByName(inv, p(i).Name, Microsoft.VisualBasic.CallType.Get, Nothing)
       Next
-      response = GetHttpResponseString(InviteMethod, ParamNames, ParamValues, inv.GetModules)
+      Dim filename As String = "Andrew Cronwright ID.pdf"
+      response = GetHttpResponseString(InviteMethod, ParamNames, ParamValues, inv.GetModules,
+                                       {New ThisIsMeFile("identity", IO.File.ReadAllBytes(filename), filename)})
       Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
 
-      response = TokenConfirmation("TIM_8279B571-EA7A3C35-4B5789F0", "B29E03CA-A3120421-2FA2A9FD")
+      response = TokenConfirmation("TIM_3519F31E-A923E44D-4D751F9C", "49E8A981-7B34F22B-CE1A2919")
 
     End Function
 
-    Public Shared Function Append()
+    Public Shared Function VerificationStatus(tim_id As String)
+
+      Dim response As String = GetHttpResponseString(VerificationStatusMethod, {"tim_id"}, {tim_id})
+      Return response
+
+    End Function
+
+    Public Shared Function Append(tim_id As String)
 
 
-      Dim app As New AppendRequest With {.tim_id = "TIM_8279B571-EA7A3C35-4B5789F0"}
+      Dim app As New AppendRequest With {.tim_id = tim_id}
       app.SetMobileNumberModule("0845928047")
       app.SetAddressModule("1682", "2911 Midmar Drive", "Maxwell Drive", "Waterfall Country Village", "Johannesburg", "Gauteng", "South Africa")
       Dim response As String = AddAlert("", AlertType.WHEN_USER_ADDS_SPECIFIED_MODULE_TO_PROFILE, app.tim_id)
@@ -277,11 +286,19 @@ Namespace API
 
     End Function
 
-    Public Shared Function GetPerson() As String
+    Public Shared Function GetPerson(tim_id As String) As String
 
       Dim response As String = GetHttpResponseString("/get/",
                                                      {"tim_id", "modules"},
-                                                     {"TIM_8279B571-EA7A3C35-4B5789F0", "{""optional_modules"":[""mobile_number""],""required_modules"":[""identity"",""email_address""],""include_supporting_docs"":false}"})
+                                                     {tim_id, "{""optional_modules"":[""mobile_number""],""required_modules"":[""identity"",""email_address""],""include_supporting_docs"":false}"})
+      Dim x As String = response
+      Dim o As Object = System.Web.Helpers.Json.Decode(x)
+      Dim authorisation_token As String = o.response.authorisation_token
+      response = GetHttpResponseString("/get/",
+                                       {"tim_id", "authorisation_token"},
+                                       {tim_id, authorisation_token})
+
+
       Return response
 
 
@@ -335,7 +352,7 @@ Namespace API
 #Region " Helpers "
 
     Public Shared Function GetHttpResponseString(MethodName As String, ParamNames() As String, ParamValues() As String,
-                                                 Optional Modules As Object = Nothing) As String
+                                                 Optional Modules As Object = Nothing, Optional files() As ThisIsMeFile = Nothing) As String
 
       Dim address As String = API_DOMAIN & MethodName
       Dim client = New RestClient(address)
@@ -347,6 +364,11 @@ Namespace API
         If Not String.IsNullOrEmpty(ParamValues(i)) Then request.AddParameter(ParamNames(i), ParamValues(i), ParameterType.GetOrPost)
       Next
       If Modules IsNot Nothing Then request.AddParameter("modules", request.JsonSerializer.Serialize(Modules), ParameterType.RequestBody)
+      If files IsNot Nothing Then
+        For Each f In files
+          request.AddFile(String.Format("{0}[]", f.module), f.file, f.filename)
+        Next
+      End If
       Dim response As IRestResponse = client.Execute(request)
       Return response.Content
 
@@ -420,6 +442,37 @@ Namespace API
       End Using
 
     End Function
+
+    Public Sub x()
+
+      Dim client = New RestClient("https://uat.api.thisisme.com/invite/")
+      Dim request = New RestRequest(Method.POST)
+      request.AddHeader("postman-token", "cdb5eb00-3297-4789-40c9-e00c9efae90f")
+      request.AddHeader("cache-control", "no-cache")
+      request.AddHeader("content-type", "multipart/form-data; boundary=---011000010111000001101001")
+      request.AddParameter("multipart/form-data; boundary=---011000010111000001101001",
+                           "-----011000010111000001101001" & vbCrLf &
+                           "Content-Disposition: form-data; name=""email_address""" & vbCrLf & vbCrLf & "gadija@devcanvas.com" & vbCrLf &
+                           "-----011000010111000001101001" & vbCrLf &
+                           "Content-Disposition: form-data; name=""title""" & vbCrLf & vbCrLf & "Mrs" & vbCrLf &
+                           "-----011000010111000001101001" & vbCrLf &
+                           "Content-Disposition: form-data; name=""first_name""" & vbCrLf & vbCrLf & "Gadija" & vbCrLf &
+                           "-----011000010111000001101001" & vbCrLf &
+                           "Content-Disposition: form-data; name=""last_name""" & vbCrLf & vbCrLf & "Phillips" & vbCrLf &
+                           "-----011000010111000001101001" & vbCrLf &
+                           "Content-Disposition: form-data; name=""gender""" & vbCrLf & vbCrLf & "F" & vbCrLf &
+                           "-----011000010111000001101001" & vbCrLf &
+                           "Content-Disposition: form-data; name=""country_code""" & vbCrLf & vbCrLf & "ZA" & vbCrLf &
+                           "-----011000010111000001101001" & vbCrLf &
+                           "Content-Disposition: form-data; name=""modules""" & vbCrLf & vbCrLf & "[{""module"": ""identity"", ""data"": {""identity_number"": ""4112240346089"", ""identity_type"": ""ID"", ""country_code"": ""ZA""}}]" & vbCrLf &
+                           "-----011000010111000001101001" & vbCrLf &
+                           "Content-Disposition: form-data; name=""identity[]""; filename=""amien-id.jpg""" & vbCrLf &
+                           "Content-Type: image/jpeg" & vbCrLf & vbCrLf & vbCrLf & "-----011000010111000001101001--", ParameterType.RequestBody)
+      Dim response As IRestResponse = client.Execute(request)
+
+
+    End Sub
+
 
 #End Region
 
@@ -624,9 +677,8 @@ Namespace API
           Me.data = data
         End Sub
 
-
         Friend ModuleType As ModuleTypes
-        Public ReadOnly Property module_type As String
+        Public ReadOnly Property [module] As String
           Get
             Return ModuleType.ToString
           End Get
@@ -644,7 +696,7 @@ Namespace API
       Public Sub New()
         modules = {}
         ReDim Preserve modules(modules.Length)
-        modules(modules.Length - 1) = New c_module("identity", New c_identity)
+        modules(modules.Length - 1) = New c_module(ModuleTypes.identity, New c_identity)
       End Sub
 
       Public Property first_name As String = ""
@@ -737,6 +789,20 @@ Namespace API
     End Class
 
 #End Region
+
+    Public Class ThisIsMeFile
+
+      Public [module] As String
+      Public file() As Byte
+      Public filename As String
+
+      Public Sub New([module] As String, file() As Byte, filename As String)
+        Me.module = [module]
+        Me.file = file
+        Me.filename = filename
+      End Sub
+
+    End Class
 
     'Public Class InviteRequest
     '  Inherits ThisIsMeResponseBase(Of InviteRequest)
