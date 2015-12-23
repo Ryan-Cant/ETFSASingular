@@ -614,7 +614,7 @@ Public Class Form1
     '  }
 
 
-    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security?EmailAddress=" + tbRegGuid.Text), HttpWebRequest)
+    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security?EmailAddress=" + tbEmail.Text), HttpWebRequest)
     httpWebRequest.ContentType = "application/json"
     httpWebRequest.Method = "POST"
 
