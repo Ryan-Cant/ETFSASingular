@@ -18,10 +18,7 @@ Namespace GlobalAPI
     ''' <remarks></remarks>
     Public Shared Function PostContract(IDNo As String, investor_oid As String, TaxFreeInd As Boolean)
 
-      Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).NormalInvestmentPlanName
-      If TaxFreeInd Then
-        product_name = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).TaxFreeSavingsPlanName
-      End If
+      Dim product_name As String = GlobalAPI.GetProductName(TaxFreeInd)
       If GetContracts(IDNo).Where(Function(f) f.product = product_name).FirstOrDefault IsNot Nothing Then
         Throw New Exception(String.Format("'{0}' already exists for person: {1}", product_name, IDNo))
       End If
@@ -59,39 +56,20 @@ Namespace GlobalAPI
     Private Shared Function GetContracts(IDNo As String) As List(Of Get_Contract)
 
       Dim list As New List(Of Get_Contract)
-      Try
-        Dim contractsLink As String = Person.GetRoles_Link(IDNo, "contracts")
-        Dim req As System.Net.HttpWebRequest = GlobalAPI.GetGetRequest(contractsLink)
-        Dim result As String = ""
-        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-          Using sr As New IO.StreamReader(resp)
-            result = sr.ReadToEnd()
-          End Using
-        End Using
-
+      Dim contractsLink As String = Person.GetRoles_Link(IDNo, "contracts")
+      Dim [error] As String = ""
+      Dim result As String = GlobalAPI.GetResponseStreamResult(contractsLink, HttpWebRequestType.GET, [error])
+      If String.IsNullOrEmpty([error]) Then
         list = (From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
-                Select New Get_Contract With {.number = e.number,
-                                              .id = e.id.split(":")(3),
-                                              .product = e.product}).ToList
-
-
-      Catch ex As Net.WebException
-        Dim err As String = ""
-        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
-          err = sr.ReadToEnd()
-          System.Diagnostics.Debug.Print(err)
-        End Using
-      End Try
+                Select New Get_Contract(e.number, e.id.split(":")(3), e.product, e.links)).ToList
+      End If
       Return list
 
     End Function
 
     Public Shared Function GetContract(IDNo As String, TaxFreeInd As Boolean) As Get_Contract
 
-      Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).NormalInvestmentPlanName
-      If TaxFreeInd Then
-        product_name = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).TaxFreeSavingsPlanName
-      End If
+      Dim product_name As String = GlobalAPI.GetProductName(TaxFreeInd)
       Return GetContracts(IDNo).Where(Function(f) f.product = product_name).FirstOrDefault
 
     End Function
@@ -185,6 +163,16 @@ Namespace GlobalAPI
       Public Property number As String
       Public Property id As String
       Public Property product As String
+      Public Property links As New Dictionary(Of String, String)
+
+      Public Sub New(number As String, id As String, product As String, links As System.Web.Helpers.DynamicJsonArray)
+        Me.number = number
+        Me.id = id
+        Me.product = product
+        For Each o As Object In links
+          Me.links.Add(o.rel, o.href)
+        Next
+      End Sub
 
     End Class
 

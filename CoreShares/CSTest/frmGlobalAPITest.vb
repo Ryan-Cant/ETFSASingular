@@ -16,7 +16,10 @@
 
     CSLib.GlobalAPI.Contract.PostContract("8303195068085", "162411061562066939", True)
     CSLib.GlobalAPI.Contract.GetContract("8303195068085", False)
-    CSLib.GlobalAPI.GlobalAPI.PostLumpSumContribution("8303195068085", False, 30000)
+    CSLib.GlobalAPI.Contributions.PostLumpSumContribution("8303195068085", False, 30000)
+    CSLib.GlobalAPI.Contributions.PostRecurringContribution("8303195068085", False, 2000)
+    CSLib.GlobalAPI.Contributions.GetRecurringContribution("8303195068085", False)
+    CSLib.GlobalAPI.Contributions.CancelRecurringContribution("8303195068085", False)
     'CSLib.API.ThisIsMeAPI.VerificationStatus("TIM_3519F31E-A923E44D-4D751F9C")
     'CSLib.API.ThisIsMeAPI.Invite()
     CSLib.API.ThisIsMeAPI.Append("TIM_3519F31E-A923E44D-4D751F9C")

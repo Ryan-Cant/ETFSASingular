@@ -6,6 +6,12 @@ Imports System.Security.Cryptography
 
 Namespace GlobalAPI
 
+  Friend Enum HttpWebRequestType
+    [GET]
+    POST
+    DELETE
+  End Enum
+
   Public Class GlobalAPI
     Inherits APIBase
 
@@ -24,6 +30,30 @@ Namespace GlobalAPI
       Dim authString As String = API_USERNAME + ":" + API_PASSWORD
       Dim authStringEnc = System.Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(authString))
       Return authStringEnc
+
+    End Function
+
+    Private Shared Function GetRequest(address As String, HttpWebRequestType As HttpWebRequestType, Json As String) As System.Net.HttpWebRequest
+
+      Dim req As System.Net.HttpWebRequest
+      If address.ToLower.StartsWith("https") Then
+        req = System.Net.WebRequest.Create(address)
+      Else
+        req = System.Net.WebRequest.Create(API_DOMAIN + address)
+      End If
+      req.Method = HttpWebRequestType.ToString
+      req.Headers.Add("Authorization", ("Basic " + GetAuthStringEnc()))
+      req.ContentType = "application/json"
+
+      If Not String.IsNullOrEmpty(Json) Then
+        Dim Bytes As Byte() = System.Text.Encoding.UTF8.GetBytes(Json)
+        req.ContentLength = Bytes.Length
+        Using stream As IO.Stream = req.GetRequestStream
+          stream.Write(Bytes, 0, Bytes.Length)
+        End Using
+      End If
+
+      Return req
 
     End Function
 
@@ -64,28 +94,6 @@ Namespace GlobalAPI
       End If
 
       Return req
-
-    End Function
-
-    Public Shared Function GetData(address As String) As String
-
-      Dim req = GlobalAPI.GetGetRequest(address)
-      Dim result As String = ""
-      Try
-        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-          Using sr As New IO.StreamReader(resp)
-            result = sr.ReadToEnd()
-            GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "", result)
-          End Using
-        End Using
-      Catch ex As Net.WebException
-        Dim err As String = ""
-        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
-          err = sr.ReadToEnd()
-          System.Diagnostics.Debug.Print(err)
-        End Using
-      End Try
-      Return result
 
     End Function
 
@@ -165,65 +173,6 @@ Namespace GlobalAPI
 
     End Sub
 
-    Public Shared Sub PostLumpSumContribution(IDNo As String, TaxFreeInd As Boolean, Amount As Integer)
-
-      Dim result As String = ""
-
-      Try
-        Dim contract_number As String = Contract.GetContract(IDNo, TaxFreeInd).number
-        Dim i = Instrument.GetInstruments(0).instrument
-
-        Dim d As Date = Now
-
-        If TaxFreeInd Then
-          Dim invetor_oid As String = Person.GetInvestorOID(IDNo)
-          Dim l = String.Format("/rest/role/investors/urn:tau:persistent:{0}:0/tax_free_contributions", invetor_oid)
-          l = GlobalAPI.GetData(l)
-          Dim elements As System.Web.Helpers.DynamicJsonArray = System.Web.Helpers.Json.Decode(l).elements
-          Dim AnnualTotal As Decimal = elements(0).year_total.number
-          Dim LifetimeTotal As Decimal = elements(0).lifetime_total.number
-
-          Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).TaxFreeSavingsPlanName
-          l = String.Format("/rest/products/urn:tau:natural:product:{0}/tax_free_limit_annual", product_name)
-          l = GlobalAPI.GetData(l)
-          elements = System.Web.Helpers.Json.Decode(l).elements
-          Dim AnnualLimit As Decimal = elements(0).amount.number
-          l = String.Format("/rest/products/urn:tau:natural:product:{0}/tax_free_limit_lifetime", product_name)
-          l = GlobalAPI.GetData(l)
-          elements = System.Web.Helpers.Json.Decode(l).elements
-          Dim LifetimeLimit As Decimal = elements(0).amount.number
-
-          If AnnualLimit + Amount > AnnualTotal Then
-            Throw New Exception(String.Format("Cannot load lump sum payment as this will exceed the annual limit of {0}. The maximum contribution allowed is {1}", AnnualLimit.ToString("R #,##0.00"), (AnnualLimit - AnnualTotal).ToString("R #,##0.00")))
-          ElseIf LifetimeTotal + Amount > LifetimeLimit Then
-            Throw New Exception(String.Format("Cannot load lump sum payment as this will exceed the lifetime limit of {0}. The maximum contribution allowed is {1}", LifetimeLimit.ToString("R #,##0.00"), (LifetimeLimit - LifetimeTotal).ToString("R #,##0.00")))
-          End If
-
-        End If
-
-
-        Dim LumpSumContribution As New LumpSumContribution(Now.Date, "Premium Instruction", Now.Date, contract_number, i, 100, Amount)
-        Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(LumpSumContribution, , False)
-        Dim req As System.Net.HttpWebRequest = GetPostRequest(LumpSumContribution.GetMethod, InputJson)
-        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-          Using sr As New IO.StreamReader(resp)
-            result = sr.ReadToEnd()
-            LogJsonResponse(req.Address.AbsoluteUri, InputJson, result)
-          End Using
-        End Using
-        result = GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
-
-
-      Catch ex As Net.WebException
-        Dim err As String = ""
-        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
-          err = sr.ReadToEnd()
-          System.Diagnostics.Debug.Print(err)
-        End Using
-      End Try
-
-    End Sub
-
     'Public Shared Sub GetInvestor()
 
     '  Dim investor As New investor With {.Id = "162411061562065234"}
@@ -276,18 +225,67 @@ Namespace GlobalAPI
 
     Friend Shared Function GetAndExecuteLink(links As System.Web.Helpers.DynamicJsonArray, LinkName As String) As String
 
+      If links Is Nothing Then Return ""
+
       Dim result As String = ""
       Dim l = links.Where(Function(f) f.rel = LinkName).FirstOrDefault
-      Dim sumbit_request As String = l.href
-      Dim req As System.Net.HttpWebRequest = GlobalAPI.GetPostRequest(sumbit_request)
-      Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-        Using sr As New IO.StreamReader(resp)
-          result = sr.ReadToEnd()
-          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "", result)
-        End Using
-      End Using
-
+      Dim link As String = l.href
+      result = GetResponseStreamResult(link, HttpWebRequestType.POST)
       Return result
+
+    End Function
+
+    Friend Shared Function GetResponseStreamResult(address As String, HttpWebRequestType As HttpWebRequestType, Optional Json As String = "", Optional ByRef [error] As String = "") As String
+
+      Dim req = GlobalAPI.GetRequest(address, HttpWebRequestType, Json)
+      Dim result As String = ""
+      Try
+        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+          Using sr As New IO.StreamReader(resp)
+            result = sr.ReadToEnd()
+            GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "", result)
+          End Using
+        End Using
+      Catch ex As Net.WebException
+        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
+          [error] = sr.ReadToEnd()
+          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "Error", result)
+          System.Diagnostics.Debug.Print([error])
+        End Using
+      End Try
+      Return result
+
+    End Function
+
+    Public Shared Function PostResponseStreamResult(address As String, Optional Json As String = "", Optional ByRef [error] As String = "") As String
+
+      Dim req = GlobalAPI.GetPostRequest(address, Json)
+      Dim result As String = ""
+      Try
+        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+          Using sr As New IO.StreamReader(resp)
+            result = sr.ReadToEnd()
+            GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "", result)
+          End Using
+        End Using
+      Catch ex As Net.WebException
+        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
+          [error] = sr.ReadToEnd()
+          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "Error", result)
+          System.Diagnostics.Debug.Print([error])
+        End Using
+      End Try
+      Return result
+
+    End Function
+
+    Friend Shared Function GetProductName(TaxFreeInd As Boolean) As String
+
+      Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).NormalInvestmentPlanName
+      If TaxFreeInd Then
+        product_name = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).TaxFreeSavingsPlanName
+      End If
+      Return product_name
 
     End Function
 
@@ -377,144 +375,6 @@ Namespace GlobalAPI
 
     Public Function GetMethod() As String
       Return "/rest/role/investors"
-    End Function
-
-  End Class
-
-  Public Class LumpSumContribution
-    Inherits Base.GlobalAPIModelBase
-
-    Public Sub New(contribution_date As Date, instruction_type As String, deposit_date As Date,
-                   contract As String, instrument As String, percentage_allocation As Integer, lump_sum_amount As Integer,
-                   Optional premium_type As String = "Single Investment", Optional payment_method As String = "EFT")
-      Me.contribution_date = contribution_date.ToString("yyyy-MM-dd")
-      Me.instruction_type = instruction_type
-      Me.deposit_date = deposit_date.ToString("yyyy-MM-dd")
-
-      Me.instruction_owner = New c_instruction_owner(contract)
-      Me.investable_choice = New c_investable_choice(instrument, percentage_allocation)
-      Me.contribution_type = New c_contribution_type(premium_type)
-      Me.lump_sum_amount = New c_lump_sum_amount(lump_sum_amount)
-      Me.method_of_payment = New c_method_of_payment(payment_method)
-    End Sub
-
-    Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.lumpsum.LumpSumContribution+json"
-    Public Property instruction_owner As c_instruction_owner
-    Public Property investable_choice As c_investable_choice
-    Public Property contribution_date As String
-    Public Property contribution_type As c_contribution_type
-    Public Property instruction_type As String
-    Public Property lump_sum_amount As c_lump_sum_amount
-    Public Property method_of_payment As c_method_of_payment
-    Public Property deposit_date As String
-
-    Public Class c_instruction_owner
-      Inherits Base.GlobalAPIModelBase_WithID
-      Public Sub New(contract As String)
-        MyBase.New("contract", contract)
-      End Sub
-
-      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-    End Class
-
-    Public Class c_investable_choice
-      Inherits Base.GlobalAPIModelBase
-      Public Sub New(instrument As String, percentage_allocation As Integer)
-        Me.investable_selections = New c_investable_selections(instrument, percentage_allocation)
-      End Sub
-
-      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.investmentchoice.InvestableChoice+json"
-      Public Property investable_selections As c_investable_selections
-
-      Public Class c_investable_selections
-        Inherits Base.GlobalAPIModelBase
-        Public Sub New(instrument As String, percentage_allocation As Integer)
-          elements.Add(New c_element(instrument, percentage_allocation))
-        End Sub
-
-        Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.UnpaginatedList+json"
-        Public Property elements As New List(Of c_element)
-
-        Public Class c_element
-          Inherits Base.GlobalAPIModelBase
-          Public Sub New(instrument As String, percentage_allocation As Integer)
-            Me.investable = New c_investable(instrument)
-            Me.percentage_allocation = New c_percentage_allocation(percentage_allocation)
-          End Sub
-
-          Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instrument.InvestableSelection+json"
-          Public Property investable As c_investable
-          Public Property percentage_allocation As c_percentage_allocation
-
-          Public Class c_investable
-            Inherits Base.GlobalAPIModelBase_WithID
-            Public Sub New(instrument As String)
-              MyBase.New("instrument", instrument)
-            End Sub
-            Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-          End Class
-
-          Public Class c_percentage_allocation
-            Inherits Base.GlobalAPIModelBase
-            Public Sub New(number As Integer)
-              Me.number = number
-            End Sub
-            Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
-            Public Property number As String
-            Public Property unit As c_unit = New c_unit
-
-            Public Class c_unit
-              Inherits Base.GlobalAPIModelBase
-              Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Unit+json"
-              Public Property code As String = "Percent"
-            End Class
-          End Class
-
-        End Class
-
-      End Class
-
-    End Class
-
-    Public Class c_contribution_type
-      Inherits Base.GlobalAPIModelBase_WithID
-
-      Public Sub New(Optional premium_type As String = "Single Investment")
-        MyBase.New("premium_type", premium_type)
-      End Sub
-      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-    End Class
-
-    Public Class c_lump_sum_amount
-      Inherits Base.GlobalAPIModelBase
-
-      Public Sub New(lump_sum_amount As Integer)
-        Me.number = lump_sum_amount
-      End Sub
-      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
-      Public Property number As String
-      Public Property unit As c_unit = New c_unit
-
-      Public Class c_unit
-        Inherits Base.GlobalAPIModelBase
-        Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Unit+json"
-        Public Property code As String = "ZAR"
-      End Class
-
-    End Class
-
-    Public Class c_method_of_payment
-      Inherits Base.GlobalAPIModelBase_WithID
-
-      Public Sub New(payment_method As String)
-        MyBase.New("payment_method", payment_method)
-      End Sub
-      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-
-    End Class
-
-    Public Overrides Function GetMethod() As String
-      Return "/rest/instructions/lump_sum_contributions"
     End Function
 
   End Class

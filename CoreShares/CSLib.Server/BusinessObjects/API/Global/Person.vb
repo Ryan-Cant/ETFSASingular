@@ -140,7 +140,7 @@ Namespace GlobalAPI
     Public Shared Function GetInvestorOID(IDNo As String) As String
 
       Dim link = Person.GetRoles_Link(IDNo, "self")
-      Dim o As Object = System.Web.Helpers.Json.Decode(GlobalAPI.GetData(link))
+      Dim o As Object = System.Web.Helpers.Json.Decode(GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET))
       Return o.id.ToString.Split(":")(3)
 
     End Function
