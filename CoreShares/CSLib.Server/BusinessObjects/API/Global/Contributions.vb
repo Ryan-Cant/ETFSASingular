@@ -143,20 +143,20 @@ Namespace GlobalAPI
         Me.start_date = StartDate.ToString("yyyy-MM-dd")
         'Me.end_date = EndDate.ToString("yyyy-MM-dd")
         Me.force_termination_of_open = ForceTerminationofOpen.ToString.ToLower
-        Me.escalation_percentage = New c_escalation_percentage(EscalationPercentage)
+        Me.escalation_percentage = New CommonModels.c_escalation_percentage(EscalationPercentage, "Percent")
         Me.initial_contribution = New c_initial_contribution(InitialContribution)
-        Me.frequency = New c_frequency(Frequency)
-        Me.investable_choice = New c_investable_choice(instrument, percentage_allocation)
+        Me.frequency = New CommonModels.c_frequency(Frequency)
+        Me.investable_choice = New CommonModels.c_investable_choice(instrument, percentage_allocation, "Percent")
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.recurring.RecurringContribution+json"
       Public Property start_date As String
       'Public Property end_date As String
       Public Property force_termination_of_open As String
-      Public Property escalation_percentage As c_escalation_percentage
+      Public Property escalation_percentage As CommonModels.c_escalation_percentage
       Public Property initial_contribution As c_initial_contribution
-      Public Property frequency As c_frequency
-      Public Property investable_choice As c_investable_choice
+      Public Property frequency As CommonModels.c_frequency
+      Public Property investable_choice As CommonModels.c_investable_choice
 
       Public Class c_initial_contribution
         Inherits Base.GlobalAPIModelBase
@@ -165,97 +165,7 @@ Namespace GlobalAPI
         End Sub
         Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
         Public Property number As String
-        Public Property unit As c_unit = New c_unit
-
-        Public Class c_unit
-          Inherits Base.GlobalAPIModelBase
-          Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Unit+json"
-          Public Property code As String = "ZAR"
-        End Class
-
-      End Class
-
-      Public Class c_escalation_percentage
-        Inherits Base.GlobalAPIModelBase
-        Public Sub New(EscalationPercentage As Decimal)
-          Me.number = EscalationPercentage.ToString("0")
-        End Sub
-        Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
-        Public Property number As String
-        Public Property unit As c_unit = New c_unit
-
-        Public Class c_unit
-          Inherits Base.GlobalAPIModelBase
-          Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Unit+json"
-          Public Property code As String = "Percent"
-        End Class
-
-      End Class
-
-      Public Class c_frequency
-        Inherits Base.GlobalAPIModelBase_WithID
-        Public Sub New(Frequency As String)
-          MyBase.New("frequency", Frequency)
-        End Sub
-        Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-      End Class
-
-      Public Class c_investable_choice
-        Inherits Base.GlobalAPIModelBase
-        Public Sub New(instrument As String, percentage_allocation As Integer)
-          Me.investable_selections = New c_investable_selections(instrument, percentage_allocation)
-        End Sub
-
-        Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.investmentchoice.InvestableChoice+json"
-        Public Property investable_selections As c_investable_selections
-
-        Public Class c_investable_selections
-          Inherits Base.GlobalAPIModelBase
-          Public Sub New(instrument As String, percentage_allocation As Integer)
-            elements.Add(New c_element(instrument, percentage_allocation))
-          End Sub
-
-          Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.UnpaginatedList+json"
-          Public Property elements As New List(Of c_element)
-
-          Public Class c_element
-            Inherits Base.GlobalAPIModelBase
-            Public Sub New(instrument As String, percentage_allocation As Integer)
-              Me.investable = New c_investable(instrument)
-              Me.percentage_allocation = New c_percentage_allocation(percentage_allocation)
-            End Sub
-
-            Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instrument.InvestableSelection+json"
-            Public Property investable As c_investable
-            Public Property percentage_allocation As c_percentage_allocation
-
-            Public Class c_investable
-              Inherits Base.GlobalAPIModelBase_WithID
-              Public Sub New(instrument As String)
-                MyBase.New("instrument", instrument)
-              End Sub
-              Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-            End Class
-
-            Public Class c_percentage_allocation
-              Inherits Base.GlobalAPIModelBase
-              Public Sub New(number As Integer)
-                Me.number = number
-              End Sub
-              Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
-              Public Property number As String
-              Public Property unit As c_unit = New c_unit
-
-              Public Class c_unit
-                Inherits Base.GlobalAPIModelBase
-                Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Unit+json"
-                Public Property code As String = "Percent"
-              End Class
-            End Class
-
-          End Class
-
-        End Class
+        Public Property unit As CommonModels.c_unit = New CommonModels.c_unit("ZAR")
 
       End Class
 
@@ -276,7 +186,7 @@ Namespace GlobalAPI
         Me.deposit_date = deposit_date.ToString("yyyy-MM-dd")
 
         Me.instruction_owner = New c_instruction_owner(contract)
-        Me.investable_choice = New c_investable_choice(instrument, percentage_allocation)
+        Me.investable_choice = New CommonModels.c_investable_choice(instrument, percentage_allocation, "Percent")
         Me.contribution_type = New c_contribution_type(premium_type)
         Me.lump_sum_amount = New c_lump_sum_amount(lump_sum_amount)
         Me.method_of_payment = New c_method_of_payment(payment_method)
@@ -284,7 +194,7 @@ Namespace GlobalAPI
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.lumpsum.LumpSumContribution+json"
       Public Property instruction_owner As c_instruction_owner
-      Public Property investable_choice As c_investable_choice
+      Public Property investable_choice As CommonModels.c_investable_choice
       Public Property contribution_date As String
       Public Property contribution_type As c_contribution_type
       Public Property instruction_type As String
@@ -299,65 +209,6 @@ Namespace GlobalAPI
         End Sub
 
         Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-      End Class
-
-      Public Class c_investable_choice
-        Inherits Base.GlobalAPIModelBase
-        Public Sub New(instrument As String, percentage_allocation As Integer)
-          Me.investable_selections = New c_investable_selections(instrument, percentage_allocation)
-        End Sub
-
-        Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.investmentchoice.InvestableChoice+json"
-        Public Property investable_selections As c_investable_selections
-
-        Public Class c_investable_selections
-          Inherits Base.GlobalAPIModelBase
-          Public Sub New(instrument As String, percentage_allocation As Integer)
-            elements.Add(New c_element(instrument, percentage_allocation))
-          End Sub
-
-          Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.UnpaginatedList+json"
-          Public Property elements As New List(Of c_element)
-
-          Public Class c_element
-            Inherits Base.GlobalAPIModelBase
-            Public Sub New(instrument As String, percentage_allocation As Integer)
-              Me.investable = New c_investable(instrument)
-              Me.percentage_allocation = New c_percentage_allocation(percentage_allocation)
-            End Sub
-
-            Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instrument.InvestableSelection+json"
-            Public Property investable As c_investable
-            Public Property percentage_allocation As c_percentage_allocation
-
-            Public Class c_investable
-              Inherits Base.GlobalAPIModelBase_WithID
-              Public Sub New(instrument As String)
-                MyBase.New("instrument", instrument)
-              End Sub
-              Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-            End Class
-
-            Public Class c_percentage_allocation
-              Inherits Base.GlobalAPIModelBase
-              Public Sub New(number As Integer)
-                Me.number = number
-              End Sub
-              Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
-              Public Property number As String
-              Public Property unit As c_unit = New c_unit
-
-              Public Class c_unit
-                Inherits Base.GlobalAPIModelBase
-                Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Unit+json"
-                Public Property code As String = "Percent"
-              End Class
-            End Class
-
-          End Class
-
-        End Class
-
       End Class
 
       Public Class c_contribution_type
@@ -377,13 +228,7 @@ Namespace GlobalAPI
         End Sub
         Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
         Public Property number As String
-        Public Property unit As c_unit = New c_unit
-
-        Public Class c_unit
-          Inherits Base.GlobalAPIModelBase
-          Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Unit+json"
-          Public Property code As String = "ZAR"
-        End Class
+        Public Property unit As CommonModels.c_unit = New CommonModels.c_unit("ZAR")
 
       End Class
 

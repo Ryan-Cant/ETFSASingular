@@ -12,6 +12,10 @@
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
 
+    CSLib.GlobalAPI.Withdrawals.PostRecurringWithdrawal("8303195068085", True, Now, 6, 1000, "Monthly", "March", "162411061562066939", 100, 100)
+
+
+
     CSLib.GlobalAPI.Person.GetRoles("8303195068085")
 
     CSLib.GlobalAPI.Contract.PostContract("8303195068085", "162411061562066939", True)
