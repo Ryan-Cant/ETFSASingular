@@ -10,55 +10,17 @@ Namespace GlobalAPI
 
     Public Shared Sub GetBankAccountOptions()
 
-      Try
-        Dim req As System.Net.HttpWebRequest = GlobalAPI.GetGetRequest("/rest/bank_accounts/options")
-        Dim result As String = ""
-        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-          Using sr As New IO.StreamReader(resp)
-            result = sr.ReadToEnd()
-          End Using
-        End Using
-      Catch ex As Net.WebException
-        Dim err As String = ""
-        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
-          err = sr.ReadToEnd()
-          System.Diagnostics.Debug.Print(err)
-        End Using
-      Catch ex As Exception
-        System.Diagnostics.Debug.Print(ex.Message)
-      End Try
+        Dim result As String = GlobalAPI.GetResponseStreamResult("/rest/bank_accounts/options", HttpWebRequestType.GET)
 
     End Sub
 
     Public Shared Function PostBankAccount(IDNo As String)
 
-      Dim result As String = ""
-
-      Dim person As New BankAccounts("Andrew D Cronwright", "62155477123", "Current", "First National Bank (Test)", "010294", "Default bank account", IDNo)
-      'Dim person As New Person("Andrew", "Cronwright", "8303195060000", "AD", New Date(1983, 3, 19), "Male", "English", "Married", "Mr")
-      Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(person, , False)
-      Dim req As System.Net.HttpWebRequest = GlobalAPI.GetPostRequest(person.GetMethod, InputJson)
-      'create the party
-      Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-        Using sr As New IO.StreamReader(resp)
-          result = sr.ReadToEnd()
-          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, InputJson, result)
-        End Using
-      End Using
-      Dim o As Object = System.Web.Helpers.Json.Decode(result)
-      Dim links As System.Web.Helpers.DynamicJsonArray = o.links
-      Dim sumbit_request As String = ""
-      Dim l = links.Where(Function(f) f.rel = "submit_request").FirstOrDefault
-      If l IsNot Nothing Then sumbit_request = l.href
-      'confirm the create party by caling submit
-      req = GlobalAPI.GetPostRequest(sumbit_request)
-
-      Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-        Using sr As New IO.StreamReader(resp)
-          result = sr.ReadToEnd()
-          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "", result)
-        End Using
-      End Using
+      Dim ba As New BankAccounts("Andrew D Cronwright", "62155477124", "Current", "First National Bank (Test)", "010294", "Default bank account", IDNo)
+      Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(ba, , False)
+      Dim result As String = GlobalAPI.GetResponseStreamResult(ba.GetMethod, HttpWebRequestType.POST, InputJson)
+      'confirm the create bank account by caling submit
+      result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
 
     End Function
 

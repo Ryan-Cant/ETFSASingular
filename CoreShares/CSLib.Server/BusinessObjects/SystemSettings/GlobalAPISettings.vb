@@ -43,6 +43,9 @@ Namespace SystemSettings
     <Display(Description:="Auto Approve Contract")>
     Public Property AutoApproveContract As Boolean
 
+    <Display(Description:="Auto Approve Person")>
+    Public Property AutoApprovePerson As Boolean
+
   End Class
 
 End Namespace

@@ -16,43 +16,23 @@ Namespace GlobalAPI
         Dim person As New c_person_post("Chase", "Gunther", "8407225060000", "C", New Date(1984, 7, 22), "Male", "English", "Single", "Mr")
         'Dim person As New Person("Andrew", "Cronwright", "8303195060000", "AD", New Date(1983, 3, 19), "Male", "English", "Married", "Mr")
         Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(person, , False)
-        Dim req As System.Net.HttpWebRequest = GlobalAPI.GetPostRequest(person.GetMethod, InputJson)
-
         'create the party
-        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-          Using sr As New IO.StreamReader(resp)
-            result = sr.ReadToEnd()
-            GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, InputJson, result)
-          End Using
-        End Using
+        result = GlobalAPI.GetResponseStreamResult(person.GetMethod, HttpWebRequestType.POST, InputJson)
+
         Dim o As Object = System.Web.Helpers.Json.Decode(result)
+
+        'confirm the create party by caling submit
+        If Not Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).AutoApprovePerson Then result = GlobalAPI.GetAndExecuteLink(o.links, "submit_request")
+
         Dim ids As System.Web.Helpers.DynamicJsonArray = o.all_ids
         Dim person_oid As String = ids(0).split(":")(3)
         Dim links As System.Web.Helpers.DynamicJsonArray = o.personal_detail.person.links
-        Dim sumbit_request As String = ""
-        Dim l = links.Where(Function(f) f.rel = "submit_request").FirstOrDefault
-        If l IsNot Nothing Then sumbit_request = l.href
-        'confirm the create party by caling submit
-        req = GlobalAPI.GetPostRequest(sumbit_request)
-
-        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-          Using sr As New IO.StreamReader(resp)
-            result = sr.ReadToEnd()
-            GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "", result)
-          End Using
-        End Using
 
         'create the investor using the oid from the party
         Dim investor As New Investor(person_oid, "South Africa", "456", person.personal_detail.id_number, "Email")
         InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(investor, , False)
-        req = GlobalAPI.GetPostRequest(investor.GetMethod, InputJson)
+        result = GlobalAPI.GetResponseStreamResult(investor.GetMethod, HttpWebRequestType.POST, InputJson)
 
-        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-          Using sr As New IO.StreamReader(resp)
-            result = sr.ReadToEnd()
-            GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, InputJson, result)
-          End Using
-        End Using
         o = System.Web.Helpers.Json.Decode(result)
         ids = o.all_ids
         Dim investor_oid As String = ids(0).split(":")(3)
@@ -71,53 +51,26 @@ Namespace GlobalAPI
 
     End Sub
 
-    Public Shared Function GetPerson(IDNo As String) As String
+    Public Shared Function GetPersonOID(IDNo As String) As String
 
-      Try
-        Dim req As System.Net.HttpWebRequest = GlobalAPI.GetGetRequest(String.Format("/rest/party/people/urn:tau:natural:person:{0}", IDNo))
-        'Dim req As System.Net.HttpWebRequest = GlobalAPI.GetGetRequest("https://tau-gfa-demo.lautus.net/rest/party/people/urn:tau:persistent:844424930150313:0/roles")
-        Dim result As String = ""
-        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-          Using sr As New IO.StreamReader(resp)
-            result = sr.ReadToEnd()
-          End Using
-        End Using
+      Dim result As String = GlobalAPI.GetResponseStreamResult(String.Format("/rest/party/people/urn:tau:natural:person:{0}", IDNo), HttpWebRequestType.GET)
+
+      If Not String.IsNullOrEmpty(result) Then
         Dim o As Object = System.Web.Helpers.Json.Decode(result)
         Dim ids As System.Web.Helpers.DynamicJsonArray = o.all_ids
         Dim person_oid As String = ids(0).split(":")(3)
         Return person_oid
-      Catch ex As Net.WebException
-        Dim err As String = ""
-        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
-          err = sr.ReadToEnd()
-          System.Diagnostics.Debug.Print(err)
-          GlobalAPI.LogJsonResponse("Error", "", err)
-        End Using
-      End Try
+      End If
+
       Return ""
 
     End Function
 
     Public Shared Function GetRoles(IDNo As String) As Object
 
-      Try
-        Dim req As System.Net.HttpWebRequest = GlobalAPI.GetGetRequest(String.Format("/rest/party/people/urn:tau:natural:person:{0}/roles", IDNo))
-        Dim result As String = ""
-        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-          Using sr As New IO.StreamReader(resp)
-            result = sr.ReadToEnd()
-          End Using
-        End Using
-        Return System.Web.Helpers.Json.Decode(result)
+      Dim result As String = GlobalAPI.GetResponseStreamResult(String.Format("/rest/party/people/urn:tau:natural:person:{0}/roles", IDNo), HttpWebRequestType.GET)
+      If Not String.IsNullOrEmpty(result) Then Return System.Web.Helpers.Json.Decode(result)
 
-      Catch ex As Net.WebException
-        Dim err As String = ""
-        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
-          err = sr.ReadToEnd()
-          System.Diagnostics.Debug.Print(err)
-          GlobalAPI.LogJsonResponse("Error", "", err)
-        End Using
-      End Try
       Return Nothing
 
     End Function
@@ -145,26 +98,11 @@ Namespace GlobalAPI
 
     End Function
 
-    Public Shared Sub GetPeopleOptions()
+    Public Shared Function GetPeopleOptions() As Object
 
-      Try
-        Dim req As System.Net.HttpWebRequest = GlobalAPI.GetGetRequest("/rest/party/people/options")
-        Dim result As String = ""
-        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-          Using sr As New IO.StreamReader(resp)
-            result = sr.ReadToEnd()
-          End Using
-        End Using
-      Catch ex As Net.WebException
-        Dim err As String = ""
-        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
-          err = sr.ReadToEnd()
-          System.Diagnostics.Debug.Print(err)
-        End Using
-      Catch ex As Exception
-      End Try
+      Return System.Web.Helpers.Json.Decode(GlobalAPI.GetResponseStreamResult("/rest/party/people/options", HttpWebRequestType.GET))
 
-    End Sub
+    End Function
 
   End Class
 

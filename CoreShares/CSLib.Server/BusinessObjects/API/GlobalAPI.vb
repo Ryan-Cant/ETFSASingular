@@ -25,7 +25,7 @@ Namespace GlobalAPI
 
 #Region " Get HttpWebRequest Helpers "
 
-    Public Shared Function GetAuthStringEnc() As String
+    Private Shared Function GetAuthStringEnc() As String
 
       Dim authString As String = API_USERNAME + ":" + API_PASSWORD
       Dim authStringEnc = System.Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(authString))
@@ -57,119 +57,51 @@ Namespace GlobalAPI
 
     End Function
 
-    Public Shared Function GetGetRequest(address As String) As System.Net.HttpWebRequest
+    Friend Shared Function GetResponseStreamResult(address As String, HttpWebRequestType As HttpWebRequestType, Optional Json As String = "", Optional ByRef [error] As String = "") As String
 
-      'Dim req As System.Net.HttpWebRequest = System.Net.WebRequest.Create(API_DOMAIN + address)
-      Dim req As System.Net.HttpWebRequest
-      If address.ToLower.StartsWith("https") Then
-        req = System.Net.WebRequest.Create(address)
-      Else
-        req = System.Net.WebRequest.Create(API_DOMAIN + address)
-      End If
-      req.Method = "GET"
-      req.Headers.Add("Authorization", ("Basic " + GetAuthStringEnc()))
-      req.ContentType = "application/json"
-      Return req
-
-    End Function
-
-    Public Shared Function GetPostRequest(address As String, Optional Json As String = "") As System.Net.HttpWebRequest
-
-      Dim req As System.Net.HttpWebRequest
-      If address.ToLower.StartsWith("https") Then
-        req = System.Net.WebRequest.Create(address)
-      Else
-        req = System.Net.WebRequest.Create(API_DOMAIN + address)
-      End If
-      req.Method = "POST"
-      req.Headers.Add("Authorization", ("Basic " + GetAuthStringEnc()))
-      req.ContentType = "application/json"
-
-      If Not String.IsNullOrEmpty(Json) Then
-        Dim Bytes As Byte() = System.Text.Encoding.UTF8.GetBytes(Json)
-        req.ContentLength = Bytes.Length
-        Using stream As IO.Stream = req.GetRequestStream
-          stream.Write(Bytes, 0, Bytes.Length)
+      Dim req = GlobalAPI.GetRequest(address, HttpWebRequestType, Json)
+      Dim result As String = ""
+      Try
+        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+          Using sr As New IO.StreamReader(resp)
+            result = sr.ReadToEnd()
+            GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "", result)
+          End Using
         End Using
-      End If
-
-      Return req
+      Catch ex As Net.WebException
+        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
+          [error] = sr.ReadToEnd()
+          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "Error", result)
+          System.Diagnostics.Debug.Print([error])
+        End Using
+      End Try
+      Return result
 
     End Function
 
 #End Region
 
-    Public Shared Sub GetCountries()
+    Public Shared Function GetCountries() As Object
 
-      Dim req As System.Net.HttpWebRequest = GetGetRequest("/role/investors/options")
-      Dim result As String = ""
-      Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-        Using sr As New IO.StreamReader(resp)
-          result = sr.ReadToEnd()
-        End Using
-      End Using
+      Return System.Web.Helpers.Json.Decode(GlobalAPI.GetResponseStreamResult("/role/investors/options", HttpWebRequestType.GET))
 
-    End Sub
+    End Function
 
-    Public Shared Sub GetPartyIFAOptions()
+    Public Shared Function GetPartyIFAOptions() As Object
 
-      Try
-        Dim req As System.Net.HttpWebRequest = GetGetRequest("/rest/party/ifas/options/advisor_id=urn:tau:natural:ifa:IFA-123!")
-        Dim result As String = ""
-        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-          Using sr As New IO.StreamReader(resp)
-            result = sr.ReadToEnd()
-          End Using
-        End Using
-      Catch ex As Net.WebException
-        Dim err As String = ""
-        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
-          err = sr.ReadToEnd()
-          System.Diagnostics.Debug.Print(err)
-        End Using
-      Catch ex As Exception
-      End Try
+      Return GetResponseStreamResult(String.Format("/rest/party/ifas/options/advisor_id=urn:tau:natural:ifa:{0}", Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).IFAName), HttpWebRequestType.GET)
 
-    End Sub
+    End Function
 
-    Public Shared Sub GetContractOptions()
-      Try
-        Dim req As System.Net.HttpWebRequest = GetGetRequest("https://tau-gfa-demo.lautus.net/rest/contracts/options/?advisor_id=urn:tau:natural:ifa:IFA-123!")
-        Dim result As String = ""
-        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-          Using sr As New IO.StreamReader(resp)
-            result = sr.ReadToEnd()
-          End Using
-        End Using
-      Catch ex As Net.WebException
-        Dim err As String = ""
-        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
-          err = sr.ReadToEnd()
-          System.Diagnostics.Debug.Print(err)
-        End Using
-      Catch ex As Exception
-      End Try
+    Public Shared Function GetContractOptions() As Object
 
-    End Sub
+      Return GetResponseStreamResult(String.Format("/rest/contracts/options/?advisor_id=urn:tau:natural:{0}", Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).IFAName), HttpWebRequestType.GET)
+
+    End Function
 
     Public Shared Sub GetStatement()
-      '
-      Try
-        Dim req As System.Net.HttpWebRequest = GetGetRequest("https://tau-gfa-demo.lautus.net/rest/statements/data/investor/urn:tau:natural:contract:201512140001/?start_date=2015-12-01&end_date=2015-12-14")
-        Dim result As String = ""
-        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-          Using sr As New IO.StreamReader(resp)
-            result = sr.ReadToEnd()
-          End Using
-        End Using
-      Catch ex As Net.WebException
-        Dim err As String = ""
-        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
-          err = sr.ReadToEnd()
-          System.Diagnostics.Debug.Print(err)
-        End Using
-      Catch ex As Exception
-      End Try
+   
+      Dim result As String = GetResponseStreamResult("https://tau-gfa-demo.lautus.net/rest/statements/data/investor/urn:tau:natural:contract:201512140001/?start_date=2015-12-01&end_date=2015-12-14", HttpWebRequestType.GET)
 
     End Sub
 
@@ -231,50 +163,6 @@ Namespace GlobalAPI
       Dim l = links.Where(Function(f) f.rel = LinkName).FirstOrDefault
       Dim link As String = l.href
       result = GetResponseStreamResult(link, HttpWebRequestType.POST)
-      Return result
-
-    End Function
-
-    Friend Shared Function GetResponseStreamResult(address As String, HttpWebRequestType As HttpWebRequestType, Optional Json As String = "", Optional ByRef [error] As String = "") As String
-
-      Dim req = GlobalAPI.GetRequest(address, HttpWebRequestType, Json)
-      Dim result As String = ""
-      Try
-        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-          Using sr As New IO.StreamReader(resp)
-            result = sr.ReadToEnd()
-            GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "", result)
-          End Using
-        End Using
-      Catch ex As Net.WebException
-        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
-          [error] = sr.ReadToEnd()
-          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "Error", result)
-          System.Diagnostics.Debug.Print([error])
-        End Using
-      End Try
-      Return result
-
-    End Function
-
-    Public Shared Function PostResponseStreamResult(address As String, Optional Json As String = "", Optional ByRef [error] As String = "") As String
-
-      Dim req = GlobalAPI.GetPostRequest(address, Json)
-      Dim result As String = ""
-      Try
-        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-          Using sr As New IO.StreamReader(resp)
-            result = sr.ReadToEnd()
-            GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "", result)
-          End Using
-        End Using
-      Catch ex As Net.WebException
-        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
-          [error] = sr.ReadToEnd()
-          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "Error", result)
-          System.Diagnostics.Debug.Print([error])
-        End Using
-      End Try
       Return result
 
     End Function
