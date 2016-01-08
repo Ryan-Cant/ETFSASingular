@@ -33,7 +33,7 @@ Public Class InvestorController
 
   Protected Overrides Sub SetObjectCustomMappedProperties(ByRef BusinessObject As CSLib.Investors.Investor, ByVal Model As Api.Models.Investor)
 
-    If BusinessObject.BankDetailList IsNot Nothing AndAlso BusinessObject.BankDetailList(0) IsNot Nothing Then
+    If BusinessObject.BankDetailList IsNot Nothing AndAlso BusinessObject.BankDetailList.Count > 0 Then
       With BusinessObject.BankDetailList(0)
         .BankID = Model.BankID
         .BranchCode = Model.BranchCode
@@ -56,7 +56,7 @@ Public Class InvestorController
 
   Protected Overrides Sub SetModelCustomMappedProperties(ByRef Model As Api.Models.Investor, ByVal BusinessObject As CSLib.Investors.Investor)
 
-    If BusinessObject.BankDetailList IsNot Nothing AndAlso BusinessObject.BankDetailList(0) IsNot Nothing Then
+    If BusinessObject.BankDetailList IsNot Nothing AndAlso BusinessObject.BankDetailList.Count > 0 Then
       With Model
         .BankID = BusinessObject.BankDetailList(0).BankID
         .BranchCode = BusinessObject.BankDetailList(0).BranchCode
