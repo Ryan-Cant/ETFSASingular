@@ -27,7 +27,7 @@ Namespace Investors
 
     End Function
 
-    Public Function GetItem(guid As Guid) As Investor
+    Public Function GetItemByGuid(guid As Guid) As Investor
 
       For Each child As Investor In Me
         If child.Guid = guid Then
@@ -44,6 +44,19 @@ Namespace Investors
 
     End Function
 
+    Public Function GetInvestorBankDetail(InvestorBankDetailID As Integer) As InvestorBankDetail
+
+      Dim obj As InvestorBankDetail = Nothing
+      For Each parent As Investor In Me
+        obj = parent.InvestorBankDetailList.GetItem(InvestorBankDetailID)
+        If obj IsNot Nothing Then
+          Return obj
+        End If
+      Next
+      Return Nothing
+
+    End Function
+
 #End Region
 
 #Region " Data Access "
@@ -53,6 +66,7 @@ Namespace Investors
       Inherits CriteriaBase(Of Criteria)
 
       Public GUID As Guid
+      Public InvestorID As Integer = 0
 
       Public Sub New()
 
@@ -62,6 +76,12 @@ Namespace Investors
       Public Sub New(ByVal GUID As Guid)
 
         Me.GUID = GUID
+
+      End Sub
+
+      Public Sub New(ByVal InvestorID As Integer)
+
+        Me.InvestorID = InvestorID
 
       End Sub
 
@@ -85,10 +105,15 @@ Namespace Investors
 
     End Function
 
-
     Public Shared Function GetInvestorList(ByVal guid As Guid) As InvestorList
 
       Return DataPortal.Fetch(Of InvestorList)(New Criteria(guid))
+
+    End Function
+
+    Public Shared Function GetInvestorList(ByVal InvestorID As Integer) As InvestorList
+
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria(InvestorID))
 
     End Function
 
@@ -106,11 +131,19 @@ Namespace Investors
           If parent Is Nothing OrElse parent.InvestorID <> sdr.GetInt32(1) Then
             parent = Me.GetItem(sdr.GetInt32(1))
           End If
-          parent.BankDetailList.RaiseListChangedEvents = False
-          parent.BankDetailList.Add(InvestorBankDetail.GetInvestorBankDetail(sdr))
-          parent.BankDetailList.RaiseListChangedEvents = True
+          parent.InvestorBankDetailList.RaiseListChangedEvents = False
+          parent.InvestorBankDetailList.Add(InvestorBankDetail.GetInvestorBankDetail(sdr))
+          parent.InvestorBankDetailList.RaiseListChangedEvents = True
         End While
       End If
+
+
+      For Each child As Investor In Me
+        child.CheckRules()
+        For Each InvestorBankDetail As InvestorBankDetail In child.InvestorBankDetailList
+          InvestorBankDetail.CheckRules()
+        Next
+      Next
 
     End Sub
 
@@ -125,6 +158,8 @@ Namespace Investors
             cm.CommandText = "GetProcs.getInvestorList"
             If Not crit.GUID = Guid.Empty Then
               cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
+            ElseIf crit.InvestorID > 0 Then
+              cm.Parameters.AddWithValue("@InvestorID", Singular.Misc.NothingDBNull(crit.InvestorID))
             End If
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)

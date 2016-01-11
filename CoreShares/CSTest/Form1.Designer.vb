@@ -49,8 +49,6 @@ Partial Class Form1
     Me.tbInvestorStatusID = New System.Windows.Forms.TextBox()
     Me.Label30 = New System.Windows.Forms.Label()
     Me.tbBankDetailAuthorisedDate = New System.Windows.Forms.TextBox()
-    Me.Label29 = New System.Windows.Forms.Label()
-    Me.tbAccountName = New System.Windows.Forms.TextBox()
     Me.Label28 = New System.Windows.Forms.Label()
     Me.tbBranchCode = New System.Windows.Forms.TextBox()
     Me.Label27 = New System.Windows.Forms.Label()
@@ -110,6 +108,8 @@ Partial Class Form1
     Me.Label32 = New System.Windows.Forms.Label()
     Me.tbPortfolioGUID = New System.Windows.Forms.TextBox()
     Me.TabPage4 = New System.Windows.Forms.TabPage()
+    Me.dtpSubmittedDateTime = New Infragistics.Win.UltraWinEditors.UltraDateTimeEditor()
+    Me.dtpRequestDateTime = New Infragistics.Win.UltraWinEditors.UltraDateTimeEditor()
     Me.Label43 = New System.Windows.Forms.Label()
     Me.Label42 = New System.Windows.Forms.Label()
     Me.tbAmount = New System.Windows.Forms.TextBox()
@@ -129,15 +129,13 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.dtpRequestDateTime = New Infragistics.Win.UltraWinEditors.UltraDateTimeEditor()
-    Me.dtpSubmittedDateTime = New Infragistics.Win.UltraWinEditors.UltraDateTimeEditor()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
     Me.TabPage3.SuspendLayout()
     Me.TabPage4.SuspendLayout()
-    CType(Me.dtpRequestDateTime, System.ComponentModel.ISupportInitialize).BeginInit()
     CType(Me.dtpSubmittedDateTime, System.ComponentModel.ISupportInitialize).BeginInit()
+    CType(Me.dtpRequestDateTime, System.ComponentModel.ISupportInitialize).BeginInit()
     Me.SuspendLayout()
     '
     'Button1
@@ -353,8 +351,6 @@ Partial Class Form1
     Me.TabPage2.Controls.Add(Me.tbInvestorStatusID)
     Me.TabPage2.Controls.Add(Me.Label30)
     Me.TabPage2.Controls.Add(Me.tbBankDetailAuthorisedDate)
-    Me.TabPage2.Controls.Add(Me.Label29)
-    Me.TabPage2.Controls.Add(Me.tbAccountName)
     Me.TabPage2.Controls.Add(Me.Label28)
     Me.TabPage2.Controls.Add(Me.tbBranchCode)
     Me.TabPage2.Controls.Add(Me.Label27)
@@ -412,7 +408,7 @@ Partial Class Form1
     'Label31
     '
     Me.Label31.AutoSize = True
-    Me.Label31.Location = New System.Drawing.Point(325, 336)
+    Me.Label31.Location = New System.Drawing.Point(325, 316)
     Me.Label31.Name = "Label31"
     Me.Label31.Size = New System.Drawing.Size(86, 13)
     Me.Label31.TabIndex = 73
@@ -420,7 +416,7 @@ Partial Class Form1
     '
     'tbInvestorStatusID
     '
-    Me.tbInvestorStatusID.Location = New System.Drawing.Point(325, 352)
+    Me.tbInvestorStatusID.Location = New System.Drawing.Point(325, 332)
     Me.tbInvestorStatusID.Name = "tbInvestorStatusID"
     Me.tbInvestorStatusID.Size = New System.Drawing.Size(112, 20)
     Me.tbInvestorStatusID.TabIndex = 41
@@ -428,7 +424,7 @@ Partial Class Form1
     'Label30
     '
     Me.Label30.AutoSize = True
-    Me.Label30.Location = New System.Drawing.Point(325, 272)
+    Me.Label30.Location = New System.Drawing.Point(325, 233)
     Me.Label30.Name = "Label30"
     Me.Label30.Size = New System.Drawing.Size(132, 13)
     Me.Label30.TabIndex = 71
@@ -436,26 +432,10 @@ Partial Class Form1
     '
     'tbBankDetailAuthorisedDate
     '
-    Me.tbBankDetailAuthorisedDate.Location = New System.Drawing.Point(325, 288)
+    Me.tbBankDetailAuthorisedDate.Location = New System.Drawing.Point(325, 249)
     Me.tbBankDetailAuthorisedDate.Name = "tbBankDetailAuthorisedDate"
     Me.tbBankDetailAuthorisedDate.Size = New System.Drawing.Size(112, 20)
     Me.tbBankDetailAuthorisedDate.TabIndex = 40
-    '
-    'Label29
-    '
-    Me.Label29.AutoSize = True
-    Me.Label29.Location = New System.Drawing.Point(325, 233)
-    Me.Label29.Name = "Label29"
-    Me.Label29.Size = New System.Drawing.Size(75, 13)
-    Me.Label29.TabIndex = 69
-    Me.Label29.Text = "AccountName"
-    '
-    'tbAccountName
-    '
-    Me.tbAccountName.Location = New System.Drawing.Point(325, 249)
-    Me.tbAccountName.Name = "tbAccountName"
-    Me.tbAccountName.Size = New System.Drawing.Size(112, 20)
-    Me.tbAccountName.TabIndex = 39
     '
     'Label28
     '
@@ -976,6 +956,20 @@ Partial Class Form1
     Me.TabPage4.Text = "Trade Requests"
     Me.TabPage4.UseVisualStyleBackColor = True
     '
+    'dtpSubmittedDateTime
+    '
+    Me.dtpSubmittedDateTime.Location = New System.Drawing.Point(17, 342)
+    Me.dtpSubmittedDateTime.Name = "dtpSubmittedDateTime"
+    Me.dtpSubmittedDateTime.Size = New System.Drawing.Size(144, 21)
+    Me.dtpSubmittedDateTime.TabIndex = 86
+    '
+    'dtpRequestDateTime
+    '
+    Me.dtpRequestDateTime.Location = New System.Drawing.Point(17, 209)
+    Me.dtpRequestDateTime.Name = "dtpRequestDateTime"
+    Me.dtpRequestDateTime.Size = New System.Drawing.Size(144, 21)
+    Me.dtpRequestDateTime.TabIndex = 85
+    '
     'Label43
     '
     Me.Label43.AutoSize = True
@@ -1126,20 +1120,6 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
     '
-    'dtpRequestDateTime
-    '
-    Me.dtpRequestDateTime.Location = New System.Drawing.Point(17, 209)
-    Me.dtpRequestDateTime.Name = "dtpRequestDateTime"
-    Me.dtpRequestDateTime.Size = New System.Drawing.Size(144, 21)
-    Me.dtpRequestDateTime.TabIndex = 85
-    '
-    'dtpSubmittedDateTime
-    '
-    Me.dtpSubmittedDateTime.Location = New System.Drawing.Point(17, 342)
-    Me.dtpSubmittedDateTime.Name = "dtpSubmittedDateTime"
-    Me.dtpSubmittedDateTime.Size = New System.Drawing.Size(144, 21)
-    Me.dtpSubmittedDateTime.TabIndex = 86
-    '
     'Form1
     '
     Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -1157,8 +1137,8 @@ Partial Class Form1
     Me.TabPage3.PerformLayout()
     Me.TabPage4.ResumeLayout(False)
     Me.TabPage4.PerformLayout()
-    CType(Me.dtpRequestDateTime, System.ComponentModel.ISupportInitialize).EndInit()
     CType(Me.dtpSubmittedDateTime, System.ComponentModel.ISupportInitialize).EndInit()
+    CType(Me.dtpRequestDateTime, System.ComponentModel.ISupportInitialize).EndInit()
     Me.ResumeLayout(False)
 
   End Sub
@@ -1227,8 +1207,6 @@ Partial Class Form1
   Friend WithEvents tbInvestorStatusID As System.Windows.Forms.TextBox
   Friend WithEvents Label30 As System.Windows.Forms.Label
   Friend WithEvents tbBankDetailAuthorisedDate As System.Windows.Forms.TextBox
-  Friend WithEvents Label29 As System.Windows.Forms.Label
-  Friend WithEvents tbAccountName As System.Windows.Forms.TextBox
   Friend WithEvents Label28 As System.Windows.Forms.Label
   Friend WithEvents tbBranchCode As System.Windows.Forms.TextBox
   Friend WithEvents Label27 As System.Windows.Forms.Label

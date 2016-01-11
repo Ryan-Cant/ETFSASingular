@@ -212,6 +212,13 @@ Namespace Investors
 
     End Function
 
+    Protected Overrides Sub InsertUpdate(cm As SqlCommand)
+      MyBase.InsertUpdate(cm)
+      
+      Investor.UpdateInvestorStatusHistory(InvestorID)
+
+    End Sub
+
     Protected Overrides Sub SaveChildren()
       'No Children
     End Sub

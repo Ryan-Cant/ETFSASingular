@@ -37,21 +37,21 @@ Namespace Investors
 
 #Region " Data Access "
 
-    <Serializable()> _
-    Public Class Criteria
-      Inherits CriteriaBase(Of Criteria)
+    '<Serializable()> _
+    'Public Class Criteria
+    '  Inherits CriteriaBase(Of Criteria)
 
-      Public InvestorID As Integer
+    '  Public InvestorID As Integer
 
-      Public Sub New()
+    '  Public Sub New()
 
-      End Sub
-      Public Sub New(InvestorID)
-        Me.InvestorID = InvestorID
+    '  End Sub
+    '  Public Sub New(InvestorID)
+    '    Me.InvestorID = InvestorID
 
-      End Sub
+    '  End Sub
 
-    End Class
+    'End Class
 
     Public Shared Function NewInvestorBankDetailList() As InvestorBankDetailList
 
@@ -65,48 +65,48 @@ Namespace Investors
 
     End Sub
 
-    Public Shared Function GetInvestorBankDetailList() As InvestorBankDetailList
+    'Public Shared Function GetInvestorBankDetailList() As InvestorBankDetailList
 
-      Return DataPortal.Fetch(Of InvestorBankDetailList)(New Criteria())
+    '  Return DataPortal.Fetch(Of InvestorBankDetailList)(New Criteria())
 
-    End Function
+    'End Function
 
-    Public Shared Function GetInvestorBankDetailList(InvestorID) As InvestorBankDetailList
+    'Public Shared Function GetInvestorBankDetailList(InvestorID) As InvestorBankDetailList
 
-      Return DataPortal.Fetch(Of InvestorBankDetailList)(New Criteria(InvestorID))
+    '  Return DataPortal.Fetch(Of InvestorBankDetailList)(New Criteria(InvestorID))
 
-    End Function
+    'End Function
 
-    Private Sub Fetch(sdr As SafeDataReader)
+    'Private Sub Fetch(sdr As SafeDataReader)
 
-      Me.RaiseListChangedEvents = False
-      While sdr.Read
-        Me.Add(InvestorBankDetail.GetInvestorBankDetail(sdr))
-      End While
-      Me.RaiseListChangedEvents = True
+    '  Me.RaiseListChangedEvents = False
+    '  While sdr.Read
+    '    Me.Add(InvestorBankDetail.GetInvestorBankDetail(sdr))
+    '  End While
+    '  Me.RaiseListChangedEvents = True
 
-    End Sub
+    'End Sub
 
-    Protected Overrides Sub DataPortal_Fetch(criteria As Object)
+    'Protected Overrides Sub DataPortal_Fetch(criteria As Object)
 
-      Dim crit As Criteria = criteria
-      Using cn As New SqlConnection(Singular.Settings.ConnectionString)
-        cn.Open()
-        Try
-          Using cm As SqlCommand = cn.CreateCommand
-            cm.CommandType = CommandType.StoredProcedure
-            cm.CommandText = "GetProcs.getInvestorBankDetailList"
-            cm.Parameters.AddWithValue("@InvestorID", Singular.Misc.ZeroNothingDBNull(crit.InvestorID))
-            Using sdr As New SafeDataReader(cm.ExecuteReader)
-              Fetch(sdr)
-            End Using
-          End Using
-        Finally
-          cn.Close()
-        End Try
-      End Using
+    '  Dim crit As Criteria = criteria
+    '  Using cn As New SqlConnection(Singular.Settings.ConnectionString)
+    '    cn.Open()
+    '    Try
+    '      Using cm As SqlCommand = cn.CreateCommand
+    '        cm.CommandType = CommandType.StoredProcedure
+    '        cm.CommandText = "GetProcs.getInvestorBankDetailList"
+    '        cm.Parameters.AddWithValue("@InvestorID", Singular.Misc.ZeroNothingDBNull(crit.InvestorID))
+    '        Using sdr As New SafeDataReader(cm.ExecuteReader)
+    '          Fetch(sdr)
+    '        End Using
+    '      End Using
+    '    Finally
+    '      cn.Close()
+    '    End Try
+    '  End Using
 
-    End Sub
+    'End Sub
 
 #End Region
 

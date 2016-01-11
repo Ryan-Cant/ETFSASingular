@@ -23,7 +23,7 @@
   Public Property AccountNo As String ' = "987654321"
   Public Property BankAccountTypeID As Integer
   Public Property BranchCode As String ' = "000000"
-  Public Property AccountName As String
+  'Public Property AccountName As String ' Don't need this in the API, will just use the Investor's name
   Public Property BankDetailAuthorisedDate As Date?
 
   Public Property InvestorStatusID As Integer

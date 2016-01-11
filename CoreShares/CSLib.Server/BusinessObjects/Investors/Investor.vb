@@ -271,18 +271,30 @@ Namespace Investors
 
 #Region " Child Objects "
 
-    Public Shared BankDetailListProperty As PropertyInfo(Of InvestorBankDetailList) = RegisterProperty(Of InvestorBankDetailList)(Function(c) c.BankDetailList, "Investor Bank Details", New InvestorBankDetailList())
-    ''' <summary>
-    ''' Gets and sets the Old value
-    ''' </summary>
-    <Display(Name:="Investor Bank Details", Description:="")>
-    Public Property BankDetailList() As InvestorBankDetailList
+    'Public Shared InvestorBankDetailListProperty As PropertyInfo(Of InvestorBankDetailList) = RegisterProperty(Of InvestorBankDetailList)(Function(c) c.InvestorBankDetailList, "Investor Bank Details", New InvestorBankDetailList())
+    ' ''' <summary>
+    ' ''' Gets and sets the Old value
+    ' ''' </summary>
+    '<Display(Name:="Investor Bank Details", Description:="")>
+    'Public Property InvestorBankDetailList() As InvestorBankDetailList
+    '  Get
+    '    Return GetProperty(InvestorBankDetailListProperty)
+    '  End Get
+    '  Set(ByVal Value As InvestorBankDetailList)
+    '    SetProperty(InvestorBankDetailListProperty, Value)
+    '  End Set
+    'End Property
+
+    Public Shared InvestorBankDetailListProperty As PropertyInfo(Of InvestorBankDetailList) = RegisterProperty(Of InvestorBankDetailList)(Function(c) c.InvestorBankDetailList, "Investor Bank Detail List")
+
+    <Display(AutoGenerateField:=False)> _
+    Public ReadOnly Property InvestorBankDetailList() As InvestorBankDetailList
       Get
-        Return GetProperty(BankDetailListProperty)
+        If GetProperty(InvestorBankDetailListProperty) Is Nothing Then
+          LoadProperty(InvestorBankDetailListProperty, Investors.InvestorBankDetailList.NewInvestorBankDetailList())
+        End If
+        Return GetProperty(InvestorBankDetailListProperty)
       End Get
-      Set(ByVal Value As InvestorBankDetailList)
-        SetProperty(BankDetailListProperty, Value)
-      End Set
     End Property
 
     Public Shared InvestorStatusIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InvestorStatusID, "Investor Status", Nothing)
@@ -300,7 +312,7 @@ Namespace Investors
 
 #Region " Methods "
 
-    Public Sub UpdateInvestorStatusHistory()
+    Public Shared Sub UpdateInvestorStatusHistory(ByVal InvestorID As Integer)
       ' Run proc to check if Status has changed. If status has changed this proc will insert a new status history record
       Try
 
@@ -336,6 +348,12 @@ Namespace Investors
       End If
 
     End Function
+
+    Protected Overrides ReadOnly Property TableReferencesToIgnore() As String()
+      Get
+        Return New String() {"InvestorBankDetails"}
+      End Get
+    End Property
 
 #End Region
 
@@ -455,19 +473,19 @@ Namespace Investors
     Protected Overrides Sub InsertUpdate(cm As SqlCommand)
       MyBase.InsertUpdate(cm)
 
-      UpdateInvestorStatusHistory()
+      UpdateInvestorStatusHistory(InvestorID)
 
     End Sub
 
     Protected Overrides Sub SaveChildren()
 
       ' ToDo: Use Investor StatusID to determine when this is required and should be saved
-      If Me.BankDetailList IsNot Nothing AndAlso Me.BankDetailList.IsDirty Then
+      If Me.InvestorBankDetailList IsNot Nothing AndAlso Me.InvestorBankDetailList.IsDirty Then
         'Dim IBDList As InvestorBankDetailList = New InvestorBankDetailList()
         'Dim NewBD = IBDList.AddNew()
         'IBDList.Add(Me.BankDetails)
         'IBDList.Save()
-        UpdateChild(GetProperty(BankDetailListProperty))
+        UpdateChild(GetProperty(InvestorBankDetailListProperty))
       End If
 
 

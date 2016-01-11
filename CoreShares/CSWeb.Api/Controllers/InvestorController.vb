@@ -12,7 +12,7 @@ Public Class InvestorController
       ' Call Global API to fetch balances
       ' If Investor has a balance, first ensure the balance is updated in the DB
       ' then use Investor.UpdateInvestorStatusHistory sub to insert a new InvestorStatusHistory record
-      inv.UpdateInvestorStatusHistory()
+      CSLib.Investors.Investor.UpdateInvestorStatusHistory(inv.InvestorID)
       invList = CSLib.Investors.InvestorList.GetInvestorList(guid)
     End If
     Return invList
@@ -27,23 +27,23 @@ Public Class InvestorController
 
   Protected Friend Overrides Function GetListFromObjectList(ByRef List As CSLib.Investors.InvestorList, guid As Guid) As CSLib.Investors.Investor
 
-    Return CSLib.Investors.InvestorList.GetInvestorList().GetItem(guid)
+    Return CSLib.Investors.InvestorList.GetInvestorList().GetItemByGuid(guid)
 
   End Function
 
   Protected Overrides Sub SetObjectCustomMappedProperties(ByRef BusinessObject As CSLib.Investors.Investor, ByVal Model As Api.Models.Investor)
 
-    If BusinessObject.BankDetailList IsNot Nothing AndAlso BusinessObject.BankDetailList.Count > 0 Then
-      With BusinessObject.BankDetailList(0)
+    If BusinessObject.InvestorBankDetailList IsNot Nothing AndAlso BusinessObject.InvestorBankDetailList.Count > 0 Then
+      With BusinessObject.InvestorBankDetailList(0)
         .BankID = Model.BankID
         .BranchCode = Model.BranchCode
         .AccountNo = Model.AccountNo
-        .AccountName = Model.AccountName
+        '.AccountName = Model.AccountName
         .BankDetailAuthorisedDate = Model.BankDetailAuthorisedDate
       End With
     Else
       If Not Singular.Misc.IsNullNothingOrEmpty(Model.AccountNo) Then
-        Dim NewBD = BusinessObject.BankDetailList.AddNew
+        Dim NewBD = BusinessObject.InvestorBankDetailList.AddNew
         With NewBD
           .BankID = Model.BankID
           .BranchCode = Model.BranchCode
@@ -56,13 +56,13 @@ Public Class InvestorController
 
   Protected Overrides Sub SetModelCustomMappedProperties(ByRef Model As Api.Models.Investor, ByVal BusinessObject As CSLib.Investors.Investor)
 
-    If BusinessObject.BankDetailList IsNot Nothing AndAlso BusinessObject.BankDetailList.Count > 0 Then
+    If BusinessObject.InvestorBankDetailList IsNot Nothing AndAlso BusinessObject.InvestorBankDetailList.Count > 0 Then
       With Model
-        .BankID = BusinessObject.BankDetailList(0).BankID
-        .BranchCode = BusinessObject.BankDetailList(0).BranchCode
-        .AccountNo = BusinessObject.BankDetailList(0).AccountNo
-        .AccountName = BusinessObject.BankDetailList(0).AccountName
-        .BankDetailAuthorisedDate = BusinessObject.BankDetailList(0).BankDetailAuthorisedDate
+        .BankID = BusinessObject.InvestorBankDetailList(0).BankID
+        .BranchCode = BusinessObject.InvestorBankDetailList(0).BranchCode
+        .AccountNo = BusinessObject.InvestorBankDetailList(0).AccountNo
+        '.AccountName = BusinessObject.InvestorBankDetailList(0).AccountName
+        .BankDetailAuthorisedDate = BusinessObject.InvestorBankDetailList(0).BankDetailAuthorisedDate
       End With
     End If
 

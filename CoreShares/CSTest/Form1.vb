@@ -358,16 +358,21 @@ Public Class Form1
       Dim investor As New CSWeb.Api.Models.Investor() With {
         .FirstName = tbInvestorFirstname.Text,
         .Surname = tbInvestorSurname.Text,
-        .IDNo = tbInvestorIDNo.Text,
         .EmailAddress = tbInvestorEmail.Text,
+        .OTPMethod = tbOTPMethod.Text,
         .CellNo = tbInvestorCellNo.Text,
-        .InvestorTypeID = tbInvestorTypeID.Text,
+        .IDNo = tbInvestorIDNo.Text,
         .BirthDate = DateTime.Parse(tbBirthDate.Text),
+        .InvestorTypeID = tbInvestorTypeID.Text,
+        .TaxNumber = tbTaxNumber.Text,
+        .AddressLine1 = tbAddressLine1.Text,
+        .AddressLine2 = tbAddressLine2.Text,
+        .CountryID = tbCountryID.Text,
+        .PostalCode = tbPostalCode.Text,
         .BankID = tbBankID.Text,
         .AccountNo = tbAccountNo.Text,
         .BankAccountTypeID = tbBankAccountTypeID.Text,
-        .BranchCode = tbBranchCode.Text,
-        .AccountName = tbAccountName.Text
+        .BranchCode = tbBranchCode.Text
       }
 
       'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "InvestorDetails?guidString=" + TextBox5.Text), HttpWebRequest)
@@ -492,7 +497,6 @@ Public Class Form1
         tbAccountNo.Text = .AccountNo
         tbBankAccountTypeID.Text = .BankAccountTypeID
         tbBranchCode.Text = .BranchCode
-        tbAccountName.Text = Singular.Misc.IsNull(.AccountName, "")
         tbBankDetailAuthorisedDate.Text = Singular.Misc.IsNull(.BankDetailAuthorisedDate, "")
 
         tbInvestorStatusID.Text = .InvestorStatusID
