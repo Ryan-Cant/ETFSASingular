@@ -96,9 +96,10 @@ Partial Class Form1
     Me.tbInvestorSurname = New System.Windows.Forms.TextBox()
     Me.btAddInvestor = New System.Windows.Forms.Button()
     Me.TabPage3 = New System.Windows.Forms.TabPage()
-    Me.Button5 = New System.Windows.Forms.Button()
+    Me.Label29 = New System.Windows.Forms.Label()
+    Me.btUpdatePortfolio = New System.Windows.Forms.Button()
     Me.Button6 = New System.Windows.Forms.Button()
-    Me.Button7 = New System.Windows.Forms.Button()
+    Me.btAddPortfolio = New System.Windows.Forms.Button()
     Me.tbPortfolioTypeID = New System.Windows.Forms.TextBox()
     Me.Label34 = New System.Windows.Forms.Label()
     Me.tbInvestorID = New System.Windows.Forms.TextBox()
@@ -129,6 +130,7 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
+    Me.dtpTermsAcceptedDate = New Infragistics.Win.UltraWinEditors.UltraDateTimeEditor()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -136,6 +138,7 @@ Partial Class Form1
     Me.TabPage4.SuspendLayout()
     CType(Me.dtpSubmittedDateTime, System.ComponentModel.ISupportInitialize).BeginInit()
     CType(Me.dtpRequestDateTime, System.ComponentModel.ISupportInitialize).BeginInit()
+    CType(Me.dtpTermsAcceptedDate, System.ComponentModel.ISupportInitialize).BeginInit()
     Me.SuspendLayout()
     '
     'Button1
@@ -816,9 +819,11 @@ Partial Class Form1
     '
     'TabPage3
     '
-    Me.TabPage3.Controls.Add(Me.Button5)
+    Me.TabPage3.Controls.Add(Me.dtpTermsAcceptedDate)
+    Me.TabPage3.Controls.Add(Me.Label29)
+    Me.TabPage3.Controls.Add(Me.btUpdatePortfolio)
     Me.TabPage3.Controls.Add(Me.Button6)
-    Me.TabPage3.Controls.Add(Me.Button7)
+    Me.TabPage3.Controls.Add(Me.btAddPortfolio)
     Me.TabPage3.Controls.Add(Me.tbPortfolioTypeID)
     Me.TabPage3.Controls.Add(Me.Label34)
     Me.TabPage3.Controls.Add(Me.tbInvestorID)
@@ -834,32 +839,41 @@ Partial Class Form1
     Me.TabPage3.Text = "Portfolios"
     Me.TabPage3.UseVisualStyleBackColor = True
     '
-    'Button5
+    'Label29
     '
-    Me.Button5.Location = New System.Drawing.Point(158, 203)
-    Me.Button5.Name = "Button5"
-    Me.Button5.Size = New System.Drawing.Size(95, 23)
-    Me.Button5.TabIndex = 67
-    Me.Button5.Text = "Update Investor"
-    Me.Button5.UseVisualStyleBackColor = True
+    Me.Label29.AutoSize = True
+    Me.Label29.Location = New System.Drawing.Point(16, 161)
+    Me.Label29.Name = "Label29"
+    Me.Label29.Size = New System.Drawing.Size(111, 13)
+    Me.Label29.TabIndex = 70
+    Me.Label29.Text = "Terms Accepted Date"
+    '
+    'btUpdatePortfolio
+    '
+    Me.btUpdatePortfolio.Location = New System.Drawing.Point(156, 236)
+    Me.btUpdatePortfolio.Name = "btUpdatePortfolio"
+    Me.btUpdatePortfolio.Size = New System.Drawing.Size(95, 23)
+    Me.btUpdatePortfolio.TabIndex = 67
+    Me.btUpdatePortfolio.Text = "Update Portfolio"
+    Me.btUpdatePortfolio.UseVisualStyleBackColor = True
     '
     'Button6
     '
-    Me.Button6.Location = New System.Drawing.Point(293, 203)
+    Me.Button6.Location = New System.Drawing.Point(291, 236)
     Me.Button6.Name = "Button6"
     Me.Button6.Size = New System.Drawing.Size(95, 23)
     Me.Button6.TabIndex = 68
     Me.Button6.Text = "Delete Investor"
     Me.Button6.UseVisualStyleBackColor = True
     '
-    'Button7
+    'btAddPortfolio
     '
-    Me.Button7.Location = New System.Drawing.Point(21, 203)
-    Me.Button7.Name = "Button7"
-    Me.Button7.Size = New System.Drawing.Size(95, 23)
-    Me.Button7.TabIndex = 66
-    Me.Button7.Text = "Add Investor"
-    Me.Button7.UseVisualStyleBackColor = True
+    Me.btAddPortfolio.Location = New System.Drawing.Point(19, 236)
+    Me.btAddPortfolio.Name = "btAddPortfolio"
+    Me.btAddPortfolio.Size = New System.Drawing.Size(95, 23)
+    Me.btAddPortfolio.TabIndex = 66
+    Me.btAddPortfolio.Text = "Add Portfolio"
+    Me.btAddPortfolio.UseVisualStyleBackColor = True
     '
     'tbPortfolioTypeID
     '
@@ -1120,6 +1134,13 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
     '
+    'dtpTermsAcceptedDate
+    '
+    Me.dtpTermsAcceptedDate.Location = New System.Drawing.Point(19, 177)
+    Me.dtpTermsAcceptedDate.Name = "dtpTermsAcceptedDate"
+    Me.dtpTermsAcceptedDate.Size = New System.Drawing.Size(144, 21)
+    Me.dtpTermsAcceptedDate.TabIndex = 86
+    '
     'Form1
     '
     Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -1139,6 +1160,7 @@ Partial Class Form1
     Me.TabPage4.PerformLayout()
     CType(Me.dtpSubmittedDateTime, System.ComponentModel.ISupportInitialize).EndInit()
     CType(Me.dtpRequestDateTime, System.ComponentModel.ISupportInitialize).EndInit()
+    CType(Me.dtpTermsAcceptedDate, System.ComponentModel.ISupportInitialize).EndInit()
     Me.ResumeLayout(False)
 
   End Sub
@@ -1224,9 +1246,9 @@ Partial Class Form1
   Friend WithEvents Label33 As System.Windows.Forms.Label
   Friend WithEvents tbPortfolioTypeID As System.Windows.Forms.TextBox
   Friend WithEvents Label34 As System.Windows.Forms.Label
-  Friend WithEvents Button5 As System.Windows.Forms.Button
+  Friend WithEvents btUpdatePortfolio As System.Windows.Forms.Button
   Friend WithEvents Button6 As System.Windows.Forms.Button
-  Friend WithEvents Button7 As System.Windows.Forms.Button
+  Friend WithEvents btAddPortfolio As System.Windows.Forms.Button
   Friend WithEvents TabPage4 As System.Windows.Forms.TabPage
   Friend WithEvents btUpdTradeRequest As System.Windows.Forms.Button
   Friend WithEvents btAddTradeRequest As System.Windows.Forms.Button
@@ -1249,5 +1271,7 @@ Partial Class Form1
   Friend WithEvents DirectoryEntry1 As System.DirectoryServices.DirectoryEntry
   Friend WithEvents dtpRequestDateTime As Infragistics.Win.UltraWinEditors.UltraDateTimeEditor
   Friend WithEvents dtpSubmittedDateTime As Infragistics.Win.UltraWinEditors.UltraDateTimeEditor
+  Friend WithEvents Label29 As System.Windows.Forms.Label
+  Friend WithEvents dtpTermsAcceptedDate As Infragistics.Win.UltraWinEditors.UltraDateTimeEditor
 
 End Class
