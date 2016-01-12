@@ -8,7 +8,17 @@
       ae.PrimaryProperty = br.BusinessRule.Property
 
       APIErrorList.Add(ae)
+
+      'ToDo: Go through any child lists and add their errors to the APIErrorList
+
     Next
+
+    'For Each ObjectProperty As System.Reflection.PropertyInfo In BusinessObject.GetType().GetProperties().Where(Function(p) TypeOf p Is Singular.ISingularBusinessListBase)
+
+    '  If CType(ObjectProperty, Singular.ISingularBusinessListBase) Then
+
+    'Next
+
 
   End Sub
 

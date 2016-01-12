@@ -36,18 +36,25 @@ Public Class InvestorController
     If BusinessObject.InvestorBankDetailList IsNot Nothing AndAlso BusinessObject.InvestorBankDetailList.Count > 0 Then
       With BusinessObject.InvestorBankDetailList(0)
         .BankID = Model.BankID
-        .BranchCode = Model.BranchCode
         .AccountNo = Model.AccountNo
+        .BankAccountTypeID = Model.BankAccountTypeID
+        .BranchCode = Model.BranchCode
+
+        '-- Don't need AccountName in the API, will just use the Investor's name
         '.AccountName = Model.AccountName
-        .BankDetailAuthorisedDate = Model.BankDetailAuthorisedDate
+
+        '-- BankDetailAuthorisedDate should never be updated through this API, should be updated through Global API,
+        '-- but will still be returned in the SetModelCustomMappedProperties so that the front end can see it
+        '.BankDetailAuthorisedDate = Model.BankDetailAuthorisedDate
       End With
     Else
       If Not Singular.Misc.IsNullNothingOrEmpty(Model.AccountNo) Then
         Dim NewBD = BusinessObject.InvestorBankDetailList.AddNew
         With NewBD
           .BankID = Model.BankID
-          .BranchCode = Model.BranchCode
           .AccountNo = Model.AccountNo
+          .BankAccountTypeID = Model.BankAccountTypeID
+          .BranchCode = Model.BranchCode
         End With
       End If
     End If
@@ -59,9 +66,13 @@ Public Class InvestorController
     If BusinessObject.InvestorBankDetailList IsNot Nothing AndAlso BusinessObject.InvestorBankDetailList.Count > 0 Then
       With Model
         .BankID = BusinessObject.InvestorBankDetailList(0).BankID
-        .BranchCode = BusinessObject.InvestorBankDetailList(0).BranchCode
         .AccountNo = BusinessObject.InvestorBankDetailList(0).AccountNo
+        .BranchCode = BusinessObject.InvestorBankDetailList(0).BranchCode
+        .BankAccountTypeID = BusinessObject.InvestorBankDetailList(0).BankAccountTypeID
+
+        '-- Don't need AccountName in the API, will just use the Investor's name
         '.AccountName = BusinessObject.InvestorBankDetailList(0).AccountName
+
         .BankDetailAuthorisedDate = BusinessObject.InvestorBankDetailList(0).BankDetailAuthorisedDate
       End With
     End If

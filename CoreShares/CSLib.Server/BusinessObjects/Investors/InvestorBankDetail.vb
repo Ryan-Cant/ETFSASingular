@@ -29,19 +29,15 @@ Namespace Investors
       End Get
     End Property
 
-    Public Shared InvestorIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorID, "Investor", 0)
+    Public Shared InvestorIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InvestorID, "Investor", Nothing)
     ''' <summary>
-    ''' Gets and sets the Investor value
+    ''' Gets the Investor value
     ''' </summary>
-    <Display(Name:="Investor", Description:=""),
-    Required(ErrorMessage:="Investor required")>
-  Public Property InvestorID() As Integer?
+    <Display(AutoGenerateField:=False)>
+    Public ReadOnly Property InvestorID() As Integer?
       Get
         Return GetProperty(InvestorIDProperty)
       End Get
-      Set(ByVal Value As Integer?)
-        SetProperty(InvestorIDProperty, Value)
-      End Set
     End Property
 
     Public Shared BankIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.BankID, "Bank", Nothing)
@@ -167,6 +163,12 @@ Namespace Investors
 
 #Region " Methods "
 
+    Public Function GetParent() As Investor
+
+      Return CType(CType(Me.Parent, InvestorBankDetailList).Parent, Investor)
+
+    End Function
+
     Protected Overrides Function GetIdValue() As Object
 
       Return GetProperty(InvestorBankDetailIDProperty)
@@ -257,14 +259,14 @@ Namespace Investors
       'AddPrimaryKeyParam(cm, InvestorBankDetailIDProperty)
       cm.Parameters.Add("@InvestorBankDetailID", SqlDbType.Int).Direction = ParameterDirection.Output
 
-      cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
+      cm.Parameters.AddWithValue("@InvestorID", Me.GetParent().InvestorID)
       cm.Parameters.AddWithValue("@BankID", GetProperty(BankIDProperty))
       cm.Parameters.AddWithValue("@AccountNo", GetProperty(AccountNoProperty))
       cm.Parameters.AddWithValue("@BankAccountTypeID", GetProperty(BankAccountTypeIDProperty))
       cm.Parameters.AddWithValue("@BranchCode", GetProperty(BranchCodeProperty))
-      cm.Parameters.AddWithValue("@AccountName", GetProperty(AccountNameProperty))
+      'Comment: AccountName will be the Investor's name, taken from the Investor table in the getInvestorBankDetailList proc
+      'cm.Parameters.AddWithValue("@AccountName", GetProperty(AccountNameProperty))
       'cm.Parameters.AddWithValue("@BankDetailAuthorisedDate", Singular.Misc.NothingDBNull(BankDetailAuthorisedDate))
-
       'cm.Parameters.AddWithValue("@OldInd", GetProperty(OldIndProperty))
 
       Return Sub()

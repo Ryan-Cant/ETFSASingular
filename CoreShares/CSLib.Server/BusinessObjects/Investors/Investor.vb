@@ -269,7 +269,7 @@ Namespace Investors
 
 #End Region
 
-#Region " Child Objects "
+#Region " Child Lists "
 
     'Public Shared InvestorBankDetailListProperty As PropertyInfo(Of InvestorBankDetailList) = RegisterProperty(Of InvestorBankDetailList)(Function(c) c.InvestorBankDetailList, "Investor Bank Details", New InvestorBankDetailList())
     ' ''' <summary>

@@ -16,16 +16,16 @@
   Public Property CountryID As Integer
   Public Property PostalCode As String
   Public Property FicaVerified As Boolean
-  ' Below properties given default values as CodeFunc needed the completed model
-  ' ToDo: Remove Default values once the respective properties have been implemented properly in Invesor business object
+  Public Property InvestorStatusID As Integer
 
-  Public Property BankID As Integer ' = 1
-  Public Property AccountNo As String ' = "987654321"
+  ' InvestorBankeDetails
+  Public Property BankID As Integer
+  Public Property AccountNo As String
   Public Property BankAccountTypeID As Integer
-  Public Property BranchCode As String ' = "000000"
-  'Public Property AccountName As String ' Don't need this in the API, will just use the Investor's name
+  Public Property BranchCode As String
+  'Comment: AccountName not required in the front end API, only needed by Global so will just use the Investor's name
+  'Public Property AccountName As String
   Public Property BankDetailAuthorisedDate As Date?
 
-  Public Property InvestorStatusID As Integer
 
 End Class
