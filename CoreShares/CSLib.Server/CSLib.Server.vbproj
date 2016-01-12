@@ -102,6 +102,7 @@
     <Compile Include="BusinessObjects\API\Global\Withdrawals.vb" />
     <Compile Include="BusinessObjects\API\test.vb" />
     <Compile Include="BusinessObjects\API\ThisIsMeAPI.vb" />
+    <Compile Include="BusinessObjects\Integration\InvestorIntegration.vb" />
     <Compile Include="BusinessObjects\Investors\Investor.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetail.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailList.vb" />

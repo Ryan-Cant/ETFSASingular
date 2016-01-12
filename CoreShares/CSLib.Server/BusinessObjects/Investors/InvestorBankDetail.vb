@@ -46,7 +46,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Bank", Description:=""),
     Required(ErrorMessage:="Bank required")>
-  Public Property BankID() As Integer?
+    Public Property BankID() As Integer?
       Get
         Return GetProperty(BankIDProperty)
       End Get
@@ -61,7 +61,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Account No", Description:=""),
     StringLength(30, ErrorMessage:="Account No cannot be more than 30 characters")>
-  Public Property AccountNo() As String
+    Public Property AccountNo() As String
       Get
         Return GetProperty(AccountNoProperty)
       End Get
@@ -76,7 +76,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Bank Account Type", Description:=""),
     Required(ErrorMessage:="Bank Account Type required")>
-  Public Property BankAccountTypeID() As Integer?
+    Public Property BankAccountTypeID() As Integer?
       Get
         Return GetProperty(BankAccountTypeIDProperty)
       End Get
@@ -91,7 +91,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Branch Code", Description:=""),
     StringLength(30, ErrorMessage:="Branch Code cannot be more than 30 characters")>
-  Public Property BranchCode() As String
+    Public Property BranchCode() As String
       Get
         Return GetProperty(BranchCodeProperty)
       End Get
@@ -121,7 +121,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Account Name", Description:=""),
     StringLength(100, ErrorMessage:="Account Name cannot be more than 100 characters")>
-  Public Property AccountName() As String
+    Public Property AccountName() As String
       Get
         Return GetProperty(AccountNameProperty)
       End Get
@@ -150,7 +150,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Old", Description:=""),
     Required(ErrorMessage:="Old required")>
-  Public Property OldInd() As Boolean
+    Public Property OldInd() As Boolean
       Get
         Return GetProperty(OldIndProperty)
       End Get

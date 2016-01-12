@@ -89,6 +89,7 @@ Public Class SecurityController
 
 
 
+
     Dim cProc As New Singular.CommandProc("[updProcs].[updRegistration]")
     cProc.Parameters.AddWithValue("@EmailAddress", EmailAddress)
     cProc.CommandType = CommandType.StoredProcedure
