@@ -11,6 +11,7 @@ Public Class WebApiApplication
 
   Sub Application_Start()
     Singular.Settings.SetConnectionString(System.Configuration.ConfigurationManager.ConnectionStrings("DataAccess").ConnectionString)
+
     AreaRegistration.RegisterAllAreas()
 
     WebApiConfig.Register(GlobalConfiguration.Configuration)
