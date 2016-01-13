@@ -476,7 +476,6 @@ Public Class Form1
         .PostalCode = tbPostalCode.Text,
         .BankID = tbBankID.Text,
         .AccountNo = tbAccountNo.Text,
-        .BankAccountTypeID = CType(tbBankAccountTypeID.Text, Integer),
         .BranchCode = tbBranchCode.Text
       }
 

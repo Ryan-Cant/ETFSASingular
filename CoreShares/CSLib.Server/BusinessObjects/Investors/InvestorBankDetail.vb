@@ -90,6 +90,7 @@ Namespace Investors
     ''' Gets and sets the Branch Code value
     ''' </summary>
     <Display(Name:="Branch Code", Description:=""),
+    Required(ErrorMessage:="Branch Code required"),
     StringLength(30, ErrorMessage:="Branch Code cannot be more than 30 characters")>
     Public Property BranchCode() As String
       Get
@@ -117,17 +118,16 @@ Namespace Investors
 
     Public Shared AccountNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AccountName, "Account Name", "")
     ''' <summary>
-    ''' Gets and sets the Account Name value
+    ''' Gets the Account Name value
     ''' </summary>
-    <Display(Name:="Account Name", Description:=""),
-    StringLength(100, ErrorMessage:="Account Name cannot be more than 100 characters")>
-    Public Property AccountName() As String
+    <Display(Name:="Account Name", Description:="")>
+    Public ReadOnly Property AccountName() As String
       Get
         Return GetProperty(AccountNameProperty)
       End Get
-      Set(ByVal Value As String)
-        SetProperty(AccountNameProperty, Value)
-      End Set
+      'Set(ByVal Value As String)
+      '  SetProperty(AccountNameProperty, Value)
+      'End Set
     End Property
 
     Public Shared BankDetailAuthorisedDateProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.BankDetailAuthorisedDate, "Bank Detail Authorised Date")
@@ -148,15 +148,14 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Old value
     ''' </summary>
-    <Display(Name:="Old", Description:=""),
-    Required(ErrorMessage:="Old required")>
-    Public Property OldInd() As Boolean
+    <Display(Name:="Old", Description:="")>
+    Public ReadOnly Property OldInd() As Boolean
       Get
         Return GetProperty(OldIndProperty)
       End Get
-      Set(ByVal Value As Boolean)
-        SetProperty(OldIndProperty, Value)
-      End Set
+      'Set(ByVal Value As Boolean)
+      '  SetProperty(OldIndProperty, Value)
+      'End Set
     End Property
 
 #End Region
