@@ -96,6 +96,7 @@ Partial Class Form1
     Me.tbInvestorSurname = New System.Windows.Forms.TextBox()
     Me.btAddInvestor = New System.Windows.Forms.Button()
     Me.TabPage3 = New System.Windows.Forms.TabPage()
+    Me.dtpTermsAcceptedDate = New Infragistics.Win.UltraWinEditors.UltraDateTimeEditor()
     Me.Label29 = New System.Windows.Forms.Label()
     Me.btUpdatePortfolio = New System.Windows.Forms.Button()
     Me.Button6 = New System.Windows.Forms.Button()
@@ -130,15 +131,15 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.dtpTermsAcceptedDate = New Infragistics.Win.UltraWinEditors.UltraDateTimeEditor()
+    Me.btSubmitDoc = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
     Me.TabPage3.SuspendLayout()
+    CType(Me.dtpTermsAcceptedDate, System.ComponentModel.ISupportInitialize).BeginInit()
     Me.TabPage4.SuspendLayout()
     CType(Me.dtpSubmittedDateTime, System.ComponentModel.ISupportInitialize).BeginInit()
     CType(Me.dtpRequestDateTime, System.ComponentModel.ISupportInitialize).BeginInit()
-    CType(Me.dtpTermsAcceptedDate, System.ComponentModel.ISupportInitialize).BeginInit()
     Me.SuspendLayout()
     '
     'Button1
@@ -350,6 +351,7 @@ Partial Class Form1
     '
     'TabPage2
     '
+    Me.TabPage2.Controls.Add(Me.btSubmitDoc)
     Me.TabPage2.Controls.Add(Me.Label31)
     Me.TabPage2.Controls.Add(Me.tbInvestorStatusID)
     Me.TabPage2.Controls.Add(Me.Label30)
@@ -839,6 +841,13 @@ Partial Class Form1
     Me.TabPage3.Text = "Portfolios"
     Me.TabPage3.UseVisualStyleBackColor = True
     '
+    'dtpTermsAcceptedDate
+    '
+    Me.dtpTermsAcceptedDate.Location = New System.Drawing.Point(19, 177)
+    Me.dtpTermsAcceptedDate.Name = "dtpTermsAcceptedDate"
+    Me.dtpTermsAcceptedDate.Size = New System.Drawing.Size(144, 21)
+    Me.dtpTermsAcceptedDate.TabIndex = 86
+    '
     'Label29
     '
     Me.Label29.AutoSize = True
@@ -1134,12 +1143,14 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
     '
-    'dtpTermsAcceptedDate
+    'btSubmitDoc
     '
-    Me.dtpTermsAcceptedDate.Location = New System.Drawing.Point(19, 177)
-    Me.dtpTermsAcceptedDate.Name = "dtpTermsAcceptedDate"
-    Me.dtpTermsAcceptedDate.Size = New System.Drawing.Size(144, 21)
-    Me.dtpTermsAcceptedDate.TabIndex = 86
+    Me.btSubmitDoc.Location = New System.Drawing.Point(469, 397)
+    Me.btSubmitDoc.Name = "btSubmitDoc"
+    Me.btSubmitDoc.Size = New System.Drawing.Size(95, 23)
+    Me.btSubmitDoc.TabIndex = 74
+    Me.btSubmitDoc.Text = "Submit Document"
+    Me.btSubmitDoc.UseVisualStyleBackColor = True
     '
     'Form1
     '
@@ -1156,11 +1167,11 @@ Partial Class Form1
     Me.TabPage2.PerformLayout()
     Me.TabPage3.ResumeLayout(False)
     Me.TabPage3.PerformLayout()
+    CType(Me.dtpTermsAcceptedDate, System.ComponentModel.ISupportInitialize).EndInit()
     Me.TabPage4.ResumeLayout(False)
     Me.TabPage4.PerformLayout()
     CType(Me.dtpSubmittedDateTime, System.ComponentModel.ISupportInitialize).EndInit()
     CType(Me.dtpRequestDateTime, System.ComponentModel.ISupportInitialize).EndInit()
-    CType(Me.dtpTermsAcceptedDate, System.ComponentModel.ISupportInitialize).EndInit()
     Me.ResumeLayout(False)
 
   End Sub
@@ -1273,5 +1284,6 @@ Partial Class Form1
   Friend WithEvents dtpSubmittedDateTime As Infragistics.Win.UltraWinEditors.UltraDateTimeEditor
   Friend WithEvents Label29 As System.Windows.Forms.Label
   Friend WithEvents dtpTermsAcceptedDate As Infragistics.Win.UltraWinEditors.UltraDateTimeEditor
+  Friend WithEvents btSubmitDoc As System.Windows.Forms.Button
 
 End Class

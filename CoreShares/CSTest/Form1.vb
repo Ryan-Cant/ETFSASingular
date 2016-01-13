@@ -137,6 +137,80 @@ Public Class Form1
 #End Region
 
 
+#Region " FICA "
+
+  Private Sub btSubmitDoc_Click(sender As Object, e As EventArgs) Handles btSubmitDoc.Click
+
+    Dim Path As String
+    Path = "C:\test.txt"
+
+
+    Dim FileBytes As Byte()
+
+    FileBytes = File.ReadAllBytes(Path)
+
+    'System.IO.File.ReadAllLines(Path)
+    Dim FileName As String
+    FileName = "Test"
+
+    ' CSLib.Investors.TempDocument.SubmitDocument(FileBytes, FileName)
+
+
+    If JsonToken <> "" Then
+
+      Dim GUID As Guid
+      GUID = GUID.NewGuid()
+
+
+      Dim Document As New CSWeb.Api.Models.Document() With {
+      .Guid = GUID,
+      .Document = FileBytes
+      }
+
+
+      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Document"), HttpWebRequest)
+      httpWebRequest.ContentType = "application/json"
+
+      Dim root As JToken = JObject.Parse(JsonToken)
+      Dim Token As JToken = root("AuthToken")
+      Dim ExpireDate As JToken = root("ExpiryDate")
+
+      httpWebRequest.Headers.Set("Token", Token.ToString)
+      httpWebRequest.Method = "POST"
+
+      Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+        streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(Document))
+        streamWriter.Flush()
+        streamWriter.Close()
+
+      End Using
+      Try
+
+        TestUtils.OverrideCertificateValidation()
+
+        Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+        Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+          Dim result = streamReader.ReadToEnd()
+          MessageBox.Show(result)
+        End Using
+      Catch ex As Exception
+        Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+          Dim err = sr.ReadToEnd()
+          MessageBox.Show(err)
+        End Using
+      End Try
+
+    Else
+      MessageBox.Show("Please Login first")
+    End If
+
+  End Sub
+
+
+#End Region
+
+
 #Region " Portfolios "
 
 
@@ -753,6 +827,7 @@ Public Class Form1
 
 
   End Sub
+
 
 
 End Class
