@@ -103,7 +103,7 @@ Public Class ThisIsMeVM
         Me.HasTIMProfile = obj.response.has_tim_profile
 
         If obj.response.has_tim_profile Then
-          Dim obj1 = x.VerificationStatus(obj.response.identity_number)
+          Dim obj1 = x.VerificationStatus("", obj.response.identity_number)
           Me.TimID = obj1.response.tim_id
           Me.TimStatus = obj1.response.tim_status
           Dim s As String = x.GetFICA(Me.TimID)

@@ -22,28 +22,40 @@ Partial Class frmGlobalAPITest
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-    Me.Button1 = New System.Windows.Forms.Button()
+    Me.ubtGlobal = New System.Windows.Forms.Button()
+    Me.ubtThisIsMe = New System.Windows.Forms.Button()
     Me.SuspendLayout()
     '
-    'Button1
+    'ubtGlobal
     '
-    Me.Button1.Location = New System.Drawing.Point(13, 13)
-    Me.Button1.Name = "Button1"
-    Me.Button1.Size = New System.Drawing.Size(75, 23)
-    Me.Button1.TabIndex = 0
-    Me.Button1.Text = "Button1"
-    Me.Button1.UseVisualStyleBackColor = True
+    Me.ubtGlobal.Location = New System.Drawing.Point(13, 13)
+    Me.ubtGlobal.Name = "ubtGlobal"
+    Me.ubtGlobal.Size = New System.Drawing.Size(75, 23)
+    Me.ubtGlobal.TabIndex = 0
+    Me.ubtGlobal.Text = "Global"
+    Me.ubtGlobal.UseVisualStyleBackColor = True
+    '
+    'ubtThisIsMe
+    '
+    Me.ubtThisIsMe.Location = New System.Drawing.Point(94, 13)
+    Me.ubtThisIsMe.Name = "ubtThisIsMe"
+    Me.ubtThisIsMe.Size = New System.Drawing.Size(75, 23)
+    Me.ubtThisIsMe.TabIndex = 1
+    Me.ubtThisIsMe.Text = "ThisIsMe"
+    Me.ubtThisIsMe.UseVisualStyleBackColor = True
     '
     'frmGlobalAPITest
     '
     Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
     Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
     Me.ClientSize = New System.Drawing.Size(284, 261)
-    Me.Controls.Add(Me.Button1)
+    Me.Controls.Add(Me.ubtThisIsMe)
+    Me.Controls.Add(Me.ubtGlobal)
     Me.Name = "frmGlobalAPITest"
     Me.Text = "frmGlobalAPITest"
     Me.ResumeLayout(False)
 
   End Sub
-  Friend WithEvents Button1 As System.Windows.Forms.Button
+  Friend WithEvents ubtGlobal As System.Windows.Forms.Button
+  Friend WithEvents ubtThisIsMe As System.Windows.Forms.Button
 End Class

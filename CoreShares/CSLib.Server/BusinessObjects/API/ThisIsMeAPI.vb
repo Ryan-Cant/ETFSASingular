@@ -16,7 +16,7 @@ Namespace API
     Private Shared Property API_DOMAIN As String = "https://uat.api.thisisme.com"
     Private Const CertificatePath As String = "mycert.pfx"
     Private Const CertificatePassword As String = "password"
-    Private Const CallbackURL As String = "https://192.168.16.7/HttpHandlers/IdentityCheckHandler.ashx/"
+    Private Const CallbackURL As String = "https://www.singularwebsites.co.za/coresharestest/HttpHandlers/IdentityCheckHandler.ashx/"
 
     Private Const id_type As String = "ID"
 
@@ -43,6 +43,8 @@ Namespace API
     Private Const GetMethod As String = "/get/"
     Private Const AlertMethod As String = "/alerts/"
     Private Const AppendMethod As String = "/append/"
+    Private Const AlertsList As String = "/alerts/list/"
+    Private Const AlertDelete As String = "/alerts/delete/"
 
 #End Region
 
@@ -171,6 +173,21 @@ Namespace API
 
     End Function
 
+    Public Shared Function GetAlertsList()
+
+      Dim response As String = GetHttpResponseString(AlertsList, Nothing)
+
+      Dim obj = System.Web.Helpers.Json.Decode(response) ' Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(AlertListResponse), response)
+      'obj.response
+      For Each item In obj.Response
+        response = GetHttpResponseString(AlertDelete, {"alert_id"}, {item.alert_id})
+
+        System.Diagnostics.Debug.Print(item.alert_id)
+      Next
+      Return response
+
+    End Function
+
     Public Shared Function IDCheck(IDNumber As String) As IDCheckResponse
 
       'If Authenticate() Then
@@ -189,14 +206,20 @@ Namespace API
 
     End Function
 
-    Public Shared Function Invite() As InviteResponse
+    Public Shared Function Invite(id_number As String, first_name As String, last_name As String, email_address As String, gender As String, title As String,
+                     mobile_number As String,
+                     postal_code As String, street_1 As String, street_2 As String, suburb As String, city As String, province As String, country As String,
+                     files() As String, callback As String, activation_link As String, reason_text As String) As InviteResponse
 
-      Dim inv As New InviteRequest With {.first_name = "Andrew", .gender = "M", .last_name = "Cronwright", .email_address = "acronwright@singular.co.za",
-                                        .title = "Mr"}
+      'Dim inv As New InviteRequest With {.first_name = "Andrew", .gender = "M", .last_name = "Cronwright", .email_address = "acronwright@singular.co.za",
+      '                                  .title = "Mr"}
+      Dim inv As New InviteRequest(first_name, last_name, email_address, gender, title, files, callback, activation_link, reason_text)
       Dim response As String = AddAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
 
-      inv.SetIdentityModule("8303195068085", ThisIsMeAPI.id_type)
-      inv.SetMobileNumberModule("0836523379")
+      inv.SetIdentityModule(id_number, ThisIsMeAPI.id_type)
+      inv.SetMobileNumberModule(mobile_number)
+      inv.SetAddressModule(postal_code, street_1, street_2, suburb, city, province, country)
+
       Dim p() = inv.GetType.GetProperties(System.Reflection.BindingFlags.Instance + System.Reflection.BindingFlags.Public)
       Dim ParamNames(p.Length - 1) As String, ParamValues(p.Length - 1) As String
       For i As Integer = 0 To p.Length - 1
@@ -207,14 +230,15 @@ Namespace API
       response = GetHttpResponseString(InviteMethod, ParamNames, ParamValues, inv.GetModules,
                                        {New ThisIsMeFile("identity", IO.File.ReadAllBytes(filename), filename)})
       Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
-
-      response = TokenConfirmation("TIM_3519F31E-A923E44D-4D751F9C", "49E8A981-7B34F22B-CE1A2919")
+      If ir.status <> "ERROR" Then response = TokenConfirmation(ir.response.tim_id, "C8A6582C-A83536A7-49740183")
 
     End Function
 
-    Public Shared Function VerificationStatus(tim_id As String)
+    Public Shared Function VerificationStatus(tim_id As String, identity_number As String)
 
-      Dim response As String = GetHttpResponseString(VerificationStatusMethod, {"tim_id"}, {tim_id})
+      Dim response As String = GetHttpResponseString(VerificationStatusMethod, {"identity_number", "modules"}, {identity_number, "identity,address"})
+      Dim obj As VerificationStatusResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(VerificationStatusResponse), response)
+
       Return response
 
     End Function
@@ -251,22 +275,6 @@ Namespace API
 
       Dim response As String = GetHttpResponseString("/token_confirmation/", {"tim_id", "token", "password"}, {tim_id, token, "P@ssw0rd"})
       Return response
-
-    End Function
-
-    Public Function VerificationStatus(IDNumber As String, Optional TimID As String = "") As VerificationStatusResponse
-
-      'If Authenticate() Then
-      'Dim data = New System.Text.StringBuilder
-      'data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
-      'If Not String.IsNullOrEmpty(TimID) Then data.Append("&tim_id=" + System.Net.WebUtility.UrlEncode(TimID))
-      'If String.IsNullOrEmpty(TimID) Then data.Append("&identity_number=" + System.Net.WebUtility.UrlEncode(IDNumber))
-      'data.Append("&identity_type=" + System.Net.WebUtility.UrlEncode(ThisIsMeAPI.id_type))
-      'data.Append("&notify_on_update=" + System.Net.WebUtility.UrlEncode("True"))
-      'Dim response As String = GetHttpResponseString(BaseAddress, VerificationStatusMethod, data.ToString)
-      'Return Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(VerificationStatusResponse), response)
-      'End If
-      'Return Nothing
 
     End Function
 
@@ -363,7 +371,7 @@ Namespace API
       For i As Integer = 0 To ParamNames.Count - 1
         If Not String.IsNullOrEmpty(ParamValues(i)) Then request.AddParameter(ParamNames(i), ParamValues(i), ParameterType.GetOrPost)
       Next
-      If Modules IsNot Nothing Then request.AddParameter("modules", request.JsonSerializer.Serialize(Modules), ParameterType.RequestBody)
+      If Modules IsNot Nothing Then request.AddParameter("modules", request.JsonSerializer.Serialize(Modules), ParameterType.QueryString)
       If files IsNot Nothing Then
         For Each f In files
           request.AddFile(String.Format("{0}[]", f.module), f.file, f.filename)
@@ -411,7 +419,7 @@ Namespace API
       Dim certificate As X509Certificate2 = New X509Certificate2(CertificatePath, CertificatePassword)
       client.ClientCertificates = New System.Security.Cryptography.X509Certificates.X509CertificateCollection
       client.ClientCertificates.Add(certificate)
-      request.AddJsonBody(JsonModel)
+      If JsonModel IsNot Nothing Then request.AddJsonBody(JsonModel)
       Dim response As IRestResponse = client.Execute(request)
       Return response.Content
 
@@ -620,7 +628,7 @@ Namespace API
         End Sub
 
         Public Property identity_number As String = ""
-        Public Property country_code As String = "ZA"
+        Public Property identity_country As String = "ZA"
         Public Property identity_type As String = ThisIsMeAPI.id_type
 
       End Class
@@ -693,7 +701,19 @@ Namespace API
     Public Class InviteRequest
       Inherits PersonRequestBase
 
-      Public Sub New()
+      Public Sub New(first_name As String, last_name As String, email_address As String, gender As String, title As String,
+                     files() As String, callback As String, activation_link As String, reason_text As String)
+
+        Me.first_name = first_name
+        Me.last_name = last_name
+        Me.email_address = email_address
+        Me.gender = gender
+        Me.title = title
+        'Me.files = files
+        Me.callback = callback
+        Me.activation_link = activation_link
+        Me.reason_text = reason_text
+
         modules = {}
         ReDim Preserve modules(modules.Length)
         modules(modules.Length - 1) = New c_module(ModuleTypes.identity, New c_identity)
@@ -704,7 +724,7 @@ Namespace API
       Public Property email_address As String = ""
       Public Property gender As String = ""
       Public Property title As String = ""
-      Public Property files As String()
+      'Public Property files As String()
       Public Property callback As String = ""
       Public Property activation_link As String = ""
       Public Property reason_text As String = ""
@@ -717,7 +737,19 @@ Namespace API
       Public Class ResponseObjectClass
         Inherits ResponseObjectClassBase(Of ResponseObjectClass)
 
+        Public Property tim_id As String
+        Public Property error_code As String
+        Public Property description As String
+        Public Property extended_info As String
+
       End Class
+
+    End Class
+
+    Public Class AlertListResponse
+      Inherits ThisIsMeBase
+
+      Public Property response As Object 'System.Web.Helpers.DynamicJsonArray = Nothing
 
     End Class
 
@@ -762,6 +794,7 @@ Namespace API
         Public Property first_name As String '(STRING - ALPHA, DASH and SPACE)
         Public Property last_name As String '(STRING - ALPHA, DASH and SPACE)
         Public Property tim_status As String
+        Public Property verification_status As String
 
       End Class
 

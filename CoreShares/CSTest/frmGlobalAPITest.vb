@@ -10,11 +10,9 @@
 
   End Sub
 
-  Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+  Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
 
     CSLib.GlobalAPI.Withdrawals.PostRecurringWithdrawal("8303195068085", True, Now, 6, 1000, "Monthly", "March", "162411061562066939", 100, 100)
-
-
 
     CSLib.GlobalAPI.Person.GetRoles("8303195068085")
 
@@ -24,18 +22,7 @@
     CSLib.GlobalAPI.Contributions.PostRecurringContribution("8303195068085", False, 2000)
     CSLib.GlobalAPI.Contributions.GetRecurringContribution("8303195068085", False)
     CSLib.GlobalAPI.Contributions.CancelRecurringContribution("8303195068085", False)
-    'CSLib.API.ThisIsMeAPI.VerificationStatus("TIM_3519F31E-A923E44D-4D751F9C")
-    'CSLib.API.ThisIsMeAPI.Invite()
-    CSLib.API.ThisIsMeAPI.Append("TIM_3519F31E-A923E44D-4D751F9C")
-    CSLib.API.ThisIsMeAPI.GetPerson("TIM_3519F31E-A923E44D-4D751F9C")
 
-
-    CSLib.API.ThisIsMeAPI.AddAlert("acronwright@singular.co.za", CSLib.API.ThisIsMeAPI.AlertType.ON_USER_LOGIN, "TIM_8279B571-EA7A3C35-4B5789F0")
-    CSLib.API.ThisIsMeAPI.AddAlert("acronwright@singular.co.za", CSLib.API.ThisIsMeAPI.AlertType.ON_USER_INFORMATION_UPDATE, "TIM_8279B571-EA7A3C35-4B5789F0")
-    CSLib.API.ThisIsMeAPI.GetAvailableModulesMethods()
-    CSLib.API.ThisIsMeAPI.IDCheck("5512120169080")
-    CSLib.API.ThisIsMeAPI.IDCheck("8303195068085")
-    CSLib.API.ThisIsMeAPI.Invite()
     'CSLib.API.GlobalAPI.PostPerson()
     ' CSLib.API.GlobalAPI.GetContractOptions()
     'CSLib.API.GlobalAPI.GetPeopleOptions()
@@ -46,6 +33,26 @@
     'CSLib.API.Instructions.SubmitTrade.
 
     MsgBox("Done")
+  End Sub
+
+  Private Sub ubtThisIsMe_Click(sender As Object, e As EventArgs) Handles ubtThisIsMe.Click
+
+    CSLib.API.ThisIsMeAPI.VerificationStatus("TIM_3519F31E-A923E44D-4D751F9C", "8303195068085")
+
+    CSLib.API.ThisIsMeAPI.GetAlertsList()
+    CSLib.API.ThisIsMeAPI.Invite("8303195068085", "Andrew", "Cronwright", "acronwright@singular.co.za", "M", "Mr",
+                                 "0836523379",
+                                 "1682", "2911 Midmar Drive", "Maxwell Drive", "Waterfall Country Village", "Johannesburg", "Gauteng", "South Africa",
+                                 {""}, "", "", "")
+    CSLib.API.ThisIsMeAPI.Append("TIM_3519F31E-A923E44D-4D751F9C")
+    CSLib.API.ThisIsMeAPI.GetPerson("TIM_3519F31E-A923E44D-4D751F9C")
+
+
+    CSLib.API.ThisIsMeAPI.AddAlert("acronwright@singular.co.za", CSLib.API.ThisIsMeAPI.AlertType.ON_USER_LOGIN, "TIM_8279B571-EA7A3C35-4B5789F0")
+    CSLib.API.ThisIsMeAPI.AddAlert("acronwright@singular.co.za", CSLib.API.ThisIsMeAPI.AlertType.ON_USER_INFORMATION_UPDATE, "TIM_8279B571-EA7A3C35-4B5789F0")
+    CSLib.API.ThisIsMeAPI.GetAvailableModulesMethods()
+    CSLib.API.ThisIsMeAPI.IDCheck("5512120169080")
+    CSLib.API.ThisIsMeAPI.IDCheck("8303195068085")
   End Sub
 
 End Class
