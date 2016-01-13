@@ -209,7 +209,7 @@ Namespace API
     Public Shared Function Invite(id_number As String, first_name As String, last_name As String, email_address As String, gender As String, title As String,
                      mobile_number As String,
                      postal_code As String, street_1 As String, street_2 As String, suburb As String, city As String, province As String, country As String,
-                     files() As ThisIsMeFile, callback As String, activation_link As String, reason_text As String) As InviteResponse
+                     files As List(Of ThisIsMeFile), callback As String, activation_link As String, reason_text As String) As InviteResponse
 
       'Dim inv As New InviteRequest With {.first_name = "Andrew", .gender = "M", .last_name = "Cronwright", .email_address = "acronwright@singular.co.za",
       '                                  .title = "Mr"}
@@ -359,7 +359,7 @@ Namespace API
 #Region " Helpers "
 
     Public Shared Function GetHttpResponseString(MethodName As String, ParamNames() As String, ParamValues() As String,
-                                                 Optional Modules As Object = Nothing, Optional files() As ThisIsMeFile = Nothing) As String
+                                                 Optional Modules As Object = Nothing, Optional files As List(Of ThisIsMeFile) = Nothing) As String
 
       Dim address As String = API_DOMAIN & MethodName
       Dim client = New RestClient(address)
@@ -485,6 +485,22 @@ Namespace API
 
 #Region " JSON Objects "
 
+    Public Enum [module]
+      identity
+      mobile_number
+      email_address
+      bank_account
+      address
+    End Enum
+
+    Public Class ModuleTypeNames
+      Public Const identity As String = "identity"
+      Public Const mobile_number As String = "mobile_number"
+      Public Const email_address As String = "email_address"
+      Public Const bank_account As String = "bank_account"
+      Public Const address As String = "address"
+    End Class
+
 #Region " Response Base Objects "
 
     Public MustInherit Class ThisIsMeBase
@@ -580,7 +596,7 @@ Namespace API
 
       Public Sub SetIdentityModule(identity_number As String, identity_type As String, Optional country_code As String = "ZA")
         DirectCast(GetModule(ModuleTypes.identity), c_identity).identity_number = identity_number
-        DirectCast(GetModule(ModuleTypes.identity), c_identity).country_code = country_code
+        DirectCast(GetModule(ModuleTypes.identity), c_identity).identity_country = country_code
         DirectCast(GetModule(ModuleTypes.identity), c_identity).identity_type = identity_type
       End Sub
 
@@ -701,7 +717,7 @@ Namespace API
       Inherits PersonRequestBase
 
       Public Sub New(first_name As String, last_name As String, email_address As String, gender As String, title As String,
-                     files() As String, callback As String, activation_link As String, reason_text As String)
+                     files As List(Of ThisIsMeFile), callback As String, activation_link As String, reason_text As String)
 
         Me.first_name = first_name
         Me.last_name = last_name
@@ -723,7 +739,7 @@ Namespace API
       Public Property email_address As String = ""
       Public Property gender As String = ""
       Public Property title As String = ""
-      'Public Property files As String()
+      Public Property files As List(Of ThisIsMeFile)
       Public Property callback As String = ""
       Public Property activation_link As String = ""
       Public Property reason_text As String = ""
@@ -820,21 +836,35 @@ Namespace API
 
     End Class
 
-#End Region
-
     Public Class ThisIsMeFile
 
       Public [module] As String
       Public file() As Byte
       Public filename As String
 
-      Public Sub New([module] As String, file() As Byte, filename As String)
+      Public Sub New([module] As [module], file() As Byte, filename As String)
+        Select Case [module]
+          Case ThisIsMeAPI.module.address
+            Me.module = ModuleTypeNames.address
+          Case ThisIsMeAPI.module.bank_account
+            Me.module = ModuleTypeNames.bank_account
+          Case ThisIsMeAPI.module.email_address
+            Me.module = ModuleTypeNames.email_address
+          Case ThisIsMeAPI.module.identity
+            Me.module = ModuleTypeNames.identity
+          Case ThisIsMeAPI.module.mobile_number
+            Me.module = ModuleTypeNames.mobile_number
+        End Select
         Me.module = [module]
         Me.file = file
         Me.filename = filename
       End Sub
 
     End Class
+
+#End Region
+
+
 
     'Public Class InviteRequest
     '  Inherits ThisIsMeResponseBase(Of InviteRequest)

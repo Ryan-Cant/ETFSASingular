@@ -40,10 +40,15 @@
     CSLib.API.ThisIsMeAPI.VerificationStatus("TIM_3519F31E-A923E44D-4D751F9C", "8303195068085")
 
     CSLib.API.ThisIsMeAPI.GetAlertsList()
+
+    Dim filename As String = "Andrew Cronwright ID.pdf"
+    Dim files As New List(Of CSLib.API.ThisIsMeAPI.ThisIsMeFile)
+    files.Add(New CSLib.API.ThisIsMeAPI.ThisIsMeFile(CSLib.API.ThisIsMeAPI.module.identity, IO.File.ReadAllBytes(filename), filename))
+
     CSLib.API.ThisIsMeAPI.Invite("8303195068085", "Andrew", "Cronwright", "acronwright@singular.co.za", "M", "Mr",
                                  "0836523379",
                                  "1682", "2911 Midmar Drive", "Maxwell Drive", "Waterfall Country Village", "Johannesburg", "Gauteng", "South Africa",
-                                 {""}, "", "", "")
+                                 files, "", "", "")
     CSLib.API.ThisIsMeAPI.Append("TIM_3519F31E-A923E44D-4D751F9C")
     CSLib.API.ThisIsMeAPI.GetPerson("TIM_3519F31E-A923E44D-4D751F9C")
 

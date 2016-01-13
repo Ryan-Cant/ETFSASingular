@@ -10,7 +10,11 @@ Namespace Integration
     Private Function ThisIsMe_VerifyFICA(AddressLine1 As String, AddressLine2 As String, CountryID As Integer, PostalCode As String, IDNo As String, BankID As Integer,
                                          BranchCode As String, AccountNo As String, AccountName As String, TaxNumber As String, FICADocs As Singular.Documents.DocumentList) As Boolean?
       'InvestorIntegration details as well
-      cSLib.API.ThisIsMeAPI.Invite(
+
+      Dim filename As String = "Andrew Cronwright ID.pdf"
+      Dim files As New List(Of CSLib.API.ThisIsMeAPI.ThisIsMeFile)
+      files.Add(New CSLib.API.ThisIsMeAPI.ThisIsMeFile(CSLib.API.ThisIsMeAPI.module.identity, IO.File.ReadAllBytes(filename), filename))
+      CSLib.API.ThisIsMeAPI.Invite("", "", "", "", "", "", "", PostalCode, AddressLine1, AddressLine2, "", "", "", "", files, "", "", "")
       Return True
 
     End Function
