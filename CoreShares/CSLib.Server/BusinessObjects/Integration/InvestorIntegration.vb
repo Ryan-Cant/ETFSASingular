@@ -8,8 +8,9 @@ Namespace Integration
 
     'TODO: Delete this, should be replaced with This is me API Function
     Private Function ThisIsMe_VerifyFICA(AddressLine1 As String, AddressLine2 As String, CountryID As Integer, PostalCode As String, IDNo As String, BankID As Integer,
-                                         BranchCode As String, AccountNo As String, AccountName As String, TaxNumber As String, FICADocs As Singular.Documents.DocumentList) As Boolean
-
+                                         BranchCode As String, AccountNo As String, AccountName As String, TaxNumber As String, FICADocs As Singular.Documents.DocumentList) As Boolean?
+      'InvestorIntegration details as well
+      cSLib.API.ThisIsMeAPI.Invite(
       Return True
 
     End Function
@@ -25,7 +26,9 @@ Namespace Integration
 
         With FICADocs
           'For Each Doc In GetInvestorDocs
+
           '  .Add(Doc)
+
           'Next
         End With
 
@@ -33,6 +36,7 @@ Namespace Integration
         'Call ThisIsMe API FICA Function that accepts investor info including, Proof of address, Copy Of ID and Bank Statement documents.
         If ThisIsMe_VerifyFICA(inv.AddressLine1, inv.AddressLine2, inv.CountryID, inv.PostalCode, inv.IDNo, inv.InvestorBankDetailList(0).BankID,
                                inv.InvestorBankDetailList(0).BranchCode, inv.InvestorBankDetailList(0).AccountNo, inv.InvestorBankDetailList(0).AccountName, inv.TaxNumber, FICADocs) Then
+
 
           'If FICA status is verified immediately, then update FICA status on investor to true
           ' Then Submit Investor to GLOBAL with Documents

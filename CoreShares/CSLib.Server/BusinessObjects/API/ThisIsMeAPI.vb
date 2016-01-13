@@ -209,7 +209,7 @@ Namespace API
     Public Shared Function Invite(id_number As String, first_name As String, last_name As String, email_address As String, gender As String, title As String,
                      mobile_number As String,
                      postal_code As String, street_1 As String, street_2 As String, suburb As String, city As String, province As String, country As String,
-                     files() As String, callback As String, activation_link As String, reason_text As String) As InviteResponse
+                     files() As ThisIsMeFile, callback As String, activation_link As String, reason_text As String) As InviteResponse
 
       'Dim inv As New InviteRequest With {.first_name = "Andrew", .gender = "M", .last_name = "Cronwright", .email_address = "acronwright@singular.co.za",
       '                                  .title = "Mr"}
@@ -226,9 +226,8 @@ Namespace API
         ParamNames(i) = p(i).Name
         ParamValues(i) = CallByName(inv, p(i).Name, Microsoft.VisualBasic.CallType.Get, Nothing)
       Next
-      Dim filename As String = "Andrew Cronwright ID.pdf"
-      response = GetHttpResponseString(InviteMethod, ParamNames, ParamValues, inv.GetModules,
-                                       {New ThisIsMeFile("identity", IO.File.ReadAllBytes(filename), filename)})
+
+      response = GetHttpResponseString(InviteMethod, ParamNames, ParamValues, inv.GetModules, files)
       Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
       If ir.status <> "ERROR" Then response = TokenConfirmation(ir.response.tim_id, "C8A6582C-A83536A7-49740183")
 
@@ -709,7 +708,7 @@ Namespace API
         Me.email_address = email_address
         Me.gender = gender
         Me.title = title
-        'Me.files = files
+        Me.files = files
         Me.callback = callback
         Me.activation_link = activation_link
         Me.reason_text = reason_text
