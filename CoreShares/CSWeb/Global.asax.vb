@@ -15,6 +15,7 @@ Public Class Global_asax
     Singular.Web.Controls.DefaultDropDownType = Singular.DataAnnotations.DropDownWeb.SelectType.Combo
     Singular.SystemSettings.RegisterSettingsClass(Of CSLib.SystemSettings.GeneralSettings)()
     Singular.SystemSettings.RegisterSettingsClass(Of CSLib.SystemSettings.GlobalAPISettings)()
+    Singular.Documents.Settings.DocumentHashesEnabled = True
 
   End Sub
 

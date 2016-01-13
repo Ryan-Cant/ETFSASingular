@@ -21,6 +21,7 @@ Public Class WebApiApplication
     Singular.Encryption.Initialise(System.Environment.MachineName)
 
     Singular.Web.WebError.SupportsWebError = True
+    Singular.Documents.Settings.DocumentHashesEnabled = True
 
   End Sub
 
