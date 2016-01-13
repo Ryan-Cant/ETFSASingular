@@ -13,10 +13,10 @@
 
     Next
 
-    'For Each ObjectProperty As System.Reflection.PropertyInfo In BusinessObject.GetType().GetProperties().Where(Function(p) TypeOf p Is Singular.ISingularBusinessListBase)
-
-    '  If CType(ObjectProperty, Singular.ISingularBusinessListBase) Then
-
+    'For Each ChildList As System.Reflection.PropertyInfo In BusinessObject.GetType().GetProperties().Where(Function(p) p.PropertyType = GetType(Singular.ISingularBusinessListBase))
+    '  For Each Child As Singular.ISingularBusinessBase In CType(ChildList, Singular.ISingularBusinessListBase)
+    '    BuildErrorLists(APIErrorList, Child)
+    '  Next
     'Next
 
 
