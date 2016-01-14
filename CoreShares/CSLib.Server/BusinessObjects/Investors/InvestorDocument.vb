@@ -12,7 +12,9 @@ Namespace Investors
 
   <Serializable()> _
   Public Class InvestorDocument
-    Inherits CSBusinessBase(Of InvestorDocument)
+    Inherits Singular.Documents.DocumentProviderBase(Of InvestorDocument)
+
+    ' Inherits CSBusinessBase(Of InvestorDocument)
 
 #Region " Properties and Methods "
 
@@ -23,7 +25,7 @@ Namespace Investors
     ''' Gets the ID value
     ''' </summary>
     <Display(AutoGenerateField:=False), Key>
-  Public ReadOnly Property InvestorDocumentID() As Integer
+    Public ReadOnly Property InvestorDocumentID() As Integer
       Get
         Return GetProperty(InvestorDocumentIDProperty)
       End Get
@@ -35,7 +37,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Investor", Description:=""),
     Required(ErrorMessage:="Investor required")>
-  Public Property InvestorID() As Integer?
+    Public Property InvestorID() As Integer?
       Get
         Return GetProperty(InvestorIDProperty)
       End Get
@@ -44,20 +46,20 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared DocumentIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.DocumentID, "Document", 0)
-    ''' <summary>
-    ''' Gets and sets the Document value
-    ''' </summary>
-    <Display(Name:="Document", Description:=""),
-    Required(ErrorMessage:="Document required")>
-  Public Property DocumentID() As Integer?
-      Get
-        Return GetProperty(DocumentIDProperty)
-      End Get
-      Set(ByVal Value As Integer?)
-        SetProperty(DocumentIDProperty, Value)
-      End Set
-    End Property
+    'Public Shared DocumentIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.DocumentID, "Document", 0)
+    ' ''' <summary>
+    ' ''' Gets and sets the Document value
+    ' ''' </summary>
+    '<Display(Name:="Document", Description:=""),
+    'Required(ErrorMessage:="Document required")>
+    'Public Property DocumentID() As Integer?
+    '  Get
+    '    Return GetProperty(DocumentIDProperty)
+    '  End Get
+    '  Set(ByVal Value As Integer?)
+    '    SetProperty(DocumentIDProperty, Value)
+    '  End Set
+    'End Property
 
     Public Shared DocumentTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.DocumentTypeID, "Document Type", 0)
     ''' <summary>
@@ -65,7 +67,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Document Type", Description:=""),
     Required(ErrorMessage:="Document Type required")>
-  Public Property DocumentTypeID() As Integer?
+    Public Property DocumentTypeID() As Integer?
       Get
         Return GetProperty(DocumentTypeIDProperty)
       End Get
@@ -185,6 +187,21 @@ Namespace Investors
 
 #End Region
 
+    Protected Overrides Sub CallSaveDocument()
+
+    End Sub
+
+    Public Overrides Sub DeleteSelf()
+
+    End Sub
+
+    Public Overrides Sub Insert()
+
+    End Sub
+
+    Public Overrides Sub Update()
+
+    End Sub
   End Class
 
 End Namespace

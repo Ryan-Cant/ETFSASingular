@@ -164,7 +164,8 @@ Public Class Form1
 
       Dim Document As New CSWeb.Api.Models.Document() With {
       .Guid = GUID,
-      .Document = FileBytes
+      .Document = FileBytes,
+      .DocumentID = 0
       }
 
 
@@ -185,6 +186,7 @@ Public Class Form1
         streamWriter.Close()
 
       End Using
+
       Try
 
         TestUtils.OverrideCertificateValidation()
@@ -321,6 +323,7 @@ Public Class Form1
       Dim ExpireDate As JToken = root("ExpiryDate")
 
       httpWebRequest.Headers.Set("Token", Token.ToString)
+      'httpWebRequest.Headers.Set("FileName", Filename)
       httpWebRequest.Method = "PUT"
 
       Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
