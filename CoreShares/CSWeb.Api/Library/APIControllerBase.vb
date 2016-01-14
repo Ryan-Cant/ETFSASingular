@@ -7,7 +7,7 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
   Protected Friend Overridable Property Name As String = GetType(O).Name
 
   ' GET api/Object
-  Public Overridable Function GetItem(ByVal guidString As String) As M
+  Protected Function GetItem(ByVal guidString As String) As M
 
     Try
 
@@ -45,7 +45,7 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
   End Function
 
   ' GET api/ObjectList
-  Public Overridable Function GetList() As List(Of M)
+  Protected Function GetList() As List(Of M)
 
     Try
 
@@ -57,7 +57,7 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
       For Each Obj As O In ObjectList
 
         Model = New M
-        
+
         BuildModel(Model, Obj)
         ModelList.Add(Model)
 
@@ -79,12 +79,12 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
   End Function
 
   ' POST api/Object
-  Public Overridable Function Post(<FromBody()> ByVal Model As M) As APIResponse
+  Protected Function Post(ByVal Model As M) As APIResponse
 
     Try
 
       Dim Obj As New O
-      
+
       BuildObject(Obj, Model)
 
       Dim Response As New APIResponse()
@@ -118,7 +118,7 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
   End Function
 
   ' PUT api/Object
-  Public Overridable Function Put(ByVal guidString As String, <FromBody()> ByVal Model As M) As APIResponse
+  Protected Function Put(ByVal guidString As String, ByVal Model As M) As APIResponse
 
     Try
 
@@ -178,7 +178,7 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
   End Function
 
   ' DELETE api/Object
-  Public Overridable Sub Delete(ByVal guidString As String)
+  Protected Sub Delete(ByVal guidString As String)
 
     'Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
     'APIHelpers.AddCustomResponseHeaders(HttpResponse)

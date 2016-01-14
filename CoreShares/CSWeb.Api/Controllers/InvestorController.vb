@@ -4,6 +4,36 @@ Imports System.Web.Http
 Public Class InvestorController
   Inherits APIControllerBase(Of CSLib.Investors.Investor, CSLib.Investors.InvestorList, Api.Models.Investor)
 
+  Public Function GetInvestor(ByVal guidString As String) As Api.Models.Investor
+
+    Return GetItem(guidString)
+
+  End Function
+
+  'Public Function GetInvestorList() As List(Of Api.Models.Investor)
+
+  '  Return GetList()
+
+  'End Function
+
+  Public Function PostInvestor(<FromBody()> ByVal Model As Api.Models.Investor) As APIResponse
+
+    Return Post(Model)
+
+  End Function
+
+  Public Function PutInvestor(ByVal guidString As String, <FromBody()> ByVal Model As Api.Models.Investor) As APIResponse
+
+    Return Put(guidString, Model)
+
+  End Function
+
+  Public Sub DeleteInvestor(ByVal guidString As String)
+
+    Delete(guidString)
+
+  End Sub
+
   Protected Friend Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Investors.InvestorList
 
     Dim invList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList(guid)
