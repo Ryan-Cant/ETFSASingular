@@ -9,15 +9,13 @@
 
       APIErrorList.Add(ae)
 
-      'ToDo: Go through any child lists and add their errors to the APIErrorList
-
     Next
 
-    'For Each ChildList As System.Reflection.PropertyInfo In BusinessObject.GetType().GetProperties().Where(Function(p) p.PropertyType = GetType(Singular.ISingularBusinessListBase))
-    '  For Each Child As Singular.ISingularBusinessBase In CType(ChildList, Singular.ISingularBusinessListBase)
-    '    BuildErrorLists(APIErrorList, Child)
-    '  Next
-    'Next
+    For Each ChildList As System.Reflection.PropertyInfo In BusinessObject.GetType().GetProperties().Where(Function(p) Singular.CSLALib.InheritsFromBusinessListBase(p.PropertyType))
+      For Each Child As Singular.ISingularBusinessBase In CType(ChildList.GetValue(BusinessObject), Singular.ISingularBusinessListBase)
+        BuildErrorLists(APIErrorList, Child)
+      Next
+    Next
 
 
   End Sub
