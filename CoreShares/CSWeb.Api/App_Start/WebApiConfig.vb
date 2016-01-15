@@ -12,6 +12,8 @@ Public Class WebApiConfig
     )
     config.Filters.Add(New AuthorisationFilter)
 
+
+    '.Add(New Route("Documents/FileUpload", New Singular.Web.WebServices.StaticRouteHandler(Of Api.DocumentHandler)))
         
         'Uncomment the following line of code to enable query support for actions with an IQueryable or IQueryable(Of T) return type.
         'To avoid processing unexpected or malicious queries, use the validation settings on QueryableAttribute to validate incoming queries.

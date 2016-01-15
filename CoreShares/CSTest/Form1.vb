@@ -169,8 +169,8 @@ Public Class Form1
       }
 
 
-      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Document"), HttpWebRequest)
-      httpWebRequest.ContentType = "application/json"
+      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Documents/FileUpload"), HttpWebRequest)
+      httpWebRequest.ContentType = "application/octet-stream"
 
       Dim root As JToken = JObject.Parse(JsonToken)
       Dim Token As JToken = root("AuthToken")
@@ -181,7 +181,7 @@ Public Class Form1
 
       Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
 
-        streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(Document))
+        streamWriter.Write(Document.Document)
         streamWriter.Flush()
         streamWriter.Close()
 
