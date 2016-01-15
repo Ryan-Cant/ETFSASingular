@@ -197,6 +197,7 @@
     <Compile Include="Areas\HelpPage\SampleGeneration\TextSample.vb" />
     <Compile Include="Areas\HelpPage\XmlDocumentationProvider.vb" />
     <Compile Include="AuthorisationFilter.vb" />
+    <Compile Include="Controllers\BankAccountTypeController.vb" />
     <Compile Include="Controllers\DocumentController.vb" />
     <Compile Include="Controllers\TradeRequestController.vb" />
     <Compile Include="Controllers\InvestorController.vb" />

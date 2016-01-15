@@ -70,6 +70,7 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Base\BankAccountType.vb" />
     <Compile Include="Base\InvestorDocument.vb" />
     <Compile Include="Base\Document.vb" />
     <Compile Include="Base\Investor.vb" />
