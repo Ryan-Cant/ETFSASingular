@@ -4,17 +4,19 @@ Imports System.Net.Http
 Public Class FileMediaFormatter
   Inherits Http.Formatting.MediaTypeFormatter
 
+  Const FILENAME_HEADER = "X_FILENAME"
+
   Public Sub New()
     SupportedMediaTypes.Add(New Http.Headers.MediaTypeHeaderValue("application/octet-stream"))
     SupportedMediaTypes.Add(New Http.Headers.MediaTypeHeaderValue("multipart/form-data"))
   End Sub
 
   Public Overrides Function CanReadType(type As Type) As Boolean
-    Return type Is GetType(Singular.Documents.TemporaryDocument)
+    Return type Is GetType(Singular.Documents.Document)
   End Function
 
   Public Overrides Function CanWriteType(type As Type) As Boolean
-    Return False
+    Return type Is GetType(Singular.Documents.Document)
   End Function
 
   Public Overrides Async Function ReadFromStreamAsync(type As Type, readStream As IO.Stream, content As Http.HttpContent, formatterLogger As Http.Formatting.IFormatterLogger) As Threading.Tasks.Task(Of Object)
@@ -25,7 +27,7 @@ Public Class FileMediaFormatter
     If Not content.IsMimeMultipartContent() Then
 
       FileBytes = Await content.ReadAsByteArrayAsync
-      FileName = HttpContext.Current.Request.Headers("X_FILENAME")
+      FileName = HttpContext.Current.Request.Headers(FILENAME_HEADER)
 
     Else
 
@@ -43,9 +45,16 @@ Public Class FileMediaFormatter
 
     FileName = IO.Path.GetFileName(FileName)
 
-    Return New Singular.Documents.TemporaryDocument(FileName, FileBytes)
+    Return New Singular.Documents.Document(FileName, FileBytes)
 
+  End Function
 
+  Public Overrides Function WriteToStreamAsync(type As Type, value As Object, writeStream As IO.Stream, content As HttpContent, transportContext As TransportContext) As Threading.Tasks.Task
+
+    Dim Doc As Singular.Documents.Document = value
+    HttpContext.Current.Response.Headers.Add(FILENAME_HEADER, Doc.DocumentName)
+
+    Return writeStream.WriteAsync(Doc.Document, 0, Doc.Document.Length)
 
   End Function
 
