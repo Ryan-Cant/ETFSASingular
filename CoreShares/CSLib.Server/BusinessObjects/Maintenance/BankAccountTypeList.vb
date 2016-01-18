@@ -41,8 +41,16 @@ Namespace Maintenance
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
+      Property BankAccountTypeID As Integer = 0
+
       Public Sub New()
 
+
+      End Sub
+
+      Public Sub New(ByVal BankAccountTypeID As Integer)
+
+        Me.BankAccountTypeID = BankAccountTypeID
 
       End Sub
 
@@ -92,6 +100,12 @@ Namespace Maintenance
 
     End Function
 
+    Public Shared Function GetBankAccountTypeList(ByVal BankAccountTypeID As Integer) As BankAccountTypeList
+
+      Return DataPortal.Fetch(Of BankAccountTypeList)(New Criteria(BankAccountTypeID))
+
+    End Function
+
     Private Sub Fetch(sdr As SafeDataReader)
 
       Me.RaiseListChangedEvents = False
@@ -111,6 +125,9 @@ Namespace Maintenance
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getBankAccountTypeList"
+            If crit.BankAccountTypeID > 0 Then
+              cm.Parameters.AddWithValue("@InvestorID", Singular.Misc.NothingDBNull(crit.BankAccountTypeID))
+            End If
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

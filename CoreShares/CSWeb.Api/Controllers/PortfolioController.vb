@@ -34,19 +34,19 @@ Public Class PortfolioController
 
   End Sub
 
-  Protected Friend Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Investors.PortfolioList
+  Protected Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Investors.PortfolioList
 
     Return CSLib.Investors.PortfolioList.GetPortfolioList(guid)
 
   End Function
 
-  Protected Friend Overrides Function GetListFromBusinessObject() As CSLib.Investors.PortfolioList
+  Protected Overrides Function GetListFromBusinessObject() As CSLib.Investors.PortfolioList
 
     Return CSLib.Investors.PortfolioList.GetPortfolioList()
 
   End Function
 
-  Protected Friend Overrides Function GetListFromObjectList(ByRef List As CSLib.Investors.PortfolioList, guid As Guid) As CSLib.Investors.Portfolio
+  Protected Overrides Function GetItemFromObjectList(ByRef List As CSLib.Investors.PortfolioList, guid As Guid) As CSLib.Investors.Portfolio
 
     Return CSLib.Investors.PortfolioList.GetPortfolioList().GetItem(guid)
 

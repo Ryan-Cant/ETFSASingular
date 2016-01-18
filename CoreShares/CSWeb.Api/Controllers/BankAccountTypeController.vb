@@ -2,13 +2,13 @@
 Imports System.Web.Http
 
 Public Class BankAccountTypeController
-  Inherits APIControllerBase(Of CSLib.Maintenance.BankAccountType, CSLib.Maintenance.BankAccountTypeList, Api.Models.BankAccountType)
+  Inherits ROAPIControllerBase(Of CSLib.Maintenance.BankAccountType, CSLib.Maintenance.BankAccountTypeList, Api.Models.BankAccountType)
 
-  'Public Function GetBankAccountType(ByVal guidString As String) As Api.Models.BankAccountType
+  Public Function GetBankAccountType(ByVal ID As Integer) As Api.Models.BankAccountType
 
-  '  Return GetItem(guidString)
+    Return GetItem(ID)
 
-  'End Function
+  End Function
 
   Public Function GetBankAccountTypeList() As List(Of Api.Models.BankAccountType)
 
@@ -16,39 +16,15 @@ Public Class BankAccountTypeController
 
   End Function
 
-  'Public Function PostBankAccountType(<FromBody()> ByVal Model As Api.Models.BankAccountType) As APIResponse
+  Protected Overrides Function GetItemFromBusinessObjectByID(ByRef ID As Integer) As CSLib.Maintenance.BankAccountTypeList
 
-  '  Return Post(Model)
-
-  'End Function
-
-  'Public Function PutBankAccountType(ByVal guidString As String, <FromBody()> ByVal Model As Api.Models.BankAccountType) As APIResponse
-
-  '  Return Put(guidString, Model)
-
-  'End Function
-
-  'Public Sub DeleteBankAccountType(ByVal guidString As String)
-
-  '  Delete(guidString)
-
-  'End Sub
-
-  Protected Friend Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Maintenance.BankAccountTypeList
-    
-    Return Nothing ' CSLib.Maintenance.BankAccountTypeList.GetBankAccountTypeList(guid)
+    Return CSLib.Maintenance.BankAccountTypeList.GetBankAccountTypeList(ID)
 
   End Function
 
-  Protected Friend Overrides Function GetListFromBusinessObject() As CSLib.Maintenance.BankAccountTypeList
+  Protected Overrides Function GetListFromBusinessObject() As CSLib.Maintenance.BankAccountTypeList
 
     Return CSLib.Maintenance.BankAccountTypeList.GetBankAccountTypeList()
-
-  End Function
-
-  Protected Friend Overrides Function GetListFromObjectList(ByRef List As CSLib.Maintenance.BankAccountTypeList, guid As Guid) As CSLib.Maintenance.BankAccountType
-
-    Return Nothing ' CSLib.Maintenance.BankAccountTypeList.GetBankAccountTypeList().GetItemByGuid(guid)
 
   End Function
 

@@ -34,19 +34,19 @@ Public Class TradeRequestController
 
   End Sub
 
-  Protected Friend Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Trades.TradeRequestList
+  Protected Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Trades.TradeRequestList
 
     Return CSLib.Trades.TradeRequestList.GetTradeRequestList(guid)
 
   End Function
 
-  Protected Friend Overrides Function GetListFromBusinessObject() As CSLib.Trades.TradeRequestList
+  Protected Overrides Function GetListFromBusinessObject() As CSLib.Trades.TradeRequestList
 
     Return CSLib.Trades.TradeRequestList.GetTradeRequestList()
 
   End Function
 
-  Protected Friend Overrides Function GetListFromObjectList(ByRef List As CSLib.Trades.TradeRequestList, guid As Guid) As CSLib.Trades.TradeRequest
+  Protected Overrides Function GetItemFromObjectList(ByRef List As CSLib.Trades.TradeRequestList, guid As Guid) As CSLib.Trades.TradeRequest
 
     Return CSLib.Trades.TradeRequestList.GetTradeRequestList().GetItem(guid)
 

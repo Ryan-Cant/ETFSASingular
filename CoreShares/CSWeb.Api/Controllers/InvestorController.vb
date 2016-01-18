@@ -10,12 +10,6 @@ Public Class InvestorController
 
   End Function
 
-  'Public Function GetInvestorList() As List(Of Api.Models.Investor)
-
-  '  Return GetList()
-
-  'End Function
-
   Public Function PostInvestor(<FromBody()> ByVal Model As Api.Models.Investor) As APIResponse
 
     Return Post(Model)
@@ -34,7 +28,7 @@ Public Class InvestorController
 
   End Sub
 
-  Protected Friend Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Investors.InvestorList
+  Protected Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Investors.InvestorList
 
     Dim invList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList(guid)
     Dim inv As CSLib.Investors.Investor = invList(0)
@@ -49,13 +43,13 @@ Public Class InvestorController
 
   End Function
 
-  Protected Friend Overrides Function GetListFromBusinessObject() As CSLib.Investors.InvestorList
+  Protected Overrides Function GetListFromBusinessObject() As CSLib.Investors.InvestorList
 
     Return CSLib.Investors.InvestorList.GetInvestorList()
 
   End Function
 
-  Protected Friend Overrides Function GetListFromObjectList(ByRef List As CSLib.Investors.InvestorList, guid As Guid) As CSLib.Investors.Investor
+  Protected Overrides Function GetItemFromObjectList(ByRef List As CSLib.Investors.InvestorList, guid As Guid) As CSLib.Investors.Investor
 
     Return CSLib.Investors.InvestorList.GetInvestorList().GetItemByGuid(guid)
 
