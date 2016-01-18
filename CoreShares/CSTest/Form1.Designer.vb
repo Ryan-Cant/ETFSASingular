@@ -45,6 +45,7 @@ Partial Class Form1
     Me.tbRegGuid = New System.Windows.Forms.TextBox()
     Me.btnActivate = New System.Windows.Forms.Button()
     Me.TabPage2 = New System.Windows.Forms.TabPage()
+    Me.btSubmitDoc = New System.Windows.Forms.Button()
     Me.Label31 = New System.Windows.Forms.Label()
     Me.tbInvestorStatusID = New System.Windows.Forms.TextBox()
     Me.Label30 = New System.Windows.Forms.Label()
@@ -131,7 +132,6 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.btSubmitDoc = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -157,6 +157,7 @@ Partial Class Form1
     Me.TextBox1.Name = "TextBox1"
     Me.TextBox1.Size = New System.Drawing.Size(100, 20)
     Me.TextBox1.TabIndex = 1
+    Me.TextBox1.Text = "superu"
     '
     'TextBox2
     '
@@ -165,6 +166,7 @@ Partial Class Form1
     Me.TextBox2.PasswordChar = Global.Microsoft.VisualBasic.ChrW(42)
     Me.TextBox2.Size = New System.Drawing.Size(100, 20)
     Me.TextBox2.TabIndex = 2
+    Me.TextBox2.Text = "p"
     '
     'tbEmail
     '
@@ -409,6 +411,15 @@ Partial Class Form1
     Me.TabPage2.TabIndex = 1
     Me.TabPage2.Text = "Investors"
     Me.TabPage2.UseVisualStyleBackColor = True
+    '
+    'btSubmitDoc
+    '
+    Me.btSubmitDoc.Location = New System.Drawing.Point(469, 397)
+    Me.btSubmitDoc.Name = "btSubmitDoc"
+    Me.btSubmitDoc.Size = New System.Drawing.Size(95, 23)
+    Me.btSubmitDoc.TabIndex = 74
+    Me.btSubmitDoc.Text = "Submit Document"
+    Me.btSubmitDoc.UseVisualStyleBackColor = True
     '
     'Label31
     '
@@ -1142,15 +1153,6 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Name = "tbTradeRequestGUID"
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
-    '
-    'btSubmitDoc
-    '
-    Me.btSubmitDoc.Location = New System.Drawing.Point(469, 397)
-    Me.btSubmitDoc.Name = "btSubmitDoc"
-    Me.btSubmitDoc.Size = New System.Drawing.Size(95, 23)
-    Me.btSubmitDoc.TabIndex = 74
-    Me.btSubmitDoc.Text = "Submit Document"
-    Me.btSubmitDoc.UseVisualStyleBackColor = True
     '
     'Form1
     '

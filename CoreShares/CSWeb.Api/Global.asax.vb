@@ -24,6 +24,9 @@ Public Class WebApiApplication
     Singular.Web.WebError.SupportsWebError = True
     Singular.Documents.Settings.DocumentHashesEnabled = True
 
+    GlobalConfiguration.Configuration.Formatters.Add(New FileMediaFormatter)
+
+
   End Sub
 
   'Sub Application_Error(ByVal sender As Object, ByVal e As EventArgs)

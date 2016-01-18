@@ -158,18 +158,8 @@ Public Class Form1
 
     If JsonToken <> "" Then
 
-      Dim GUID As Guid
-      GUID = GUID.NewGuid()
 
-
-      Dim Document As New CSWeb.Api.Models.Document() With {
-      .Guid = GUID,
-      .Document = FileBytes,
-      .DocumentID = 0
-      }
-
-
-      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Documents/FileUpload"), HttpWebRequest)
+      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Document/InsertDocument"), HttpWebRequest)
       httpWebRequest.ContentType = "application/octet-stream"
 
       Dim root As JToken = JObject.Parse(JsonToken)
@@ -177,15 +167,15 @@ Public Class Form1
       Dim ExpireDate As JToken = root("ExpiryDate")
 
       httpWebRequest.Headers.Set("Token", Token.ToString)
+      httpWebRequest.Headers.Set("X_FILENAME", "c:\test.txt")
+
       httpWebRequest.Method = "POST"
+      httpWebRequest.ContentLength = FileBytes.Length
 
-      Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
 
-        streamWriter.Write(Document.Document)
-        streamWriter.Flush()
-        streamWriter.Close()
-
-      End Using
+      Dim str = httpWebRequest.GetRequestStream()
+      str.Write(FileBytes, 0, FileBytes.Length)
+      
 
       Try
 
