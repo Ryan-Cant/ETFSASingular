@@ -7,26 +7,44 @@ Namespace Integration
 #Region " Methods "
 
     'TODO: Delete this, should be replaced with This is me API Function
-    Private Function ThisIsMe_VerifyFICA(AddressLine1 As String, AddressLine2 As String, CountryID As Integer, PostalCode As String, IDNo As String, BankID As Integer,
-                                         BranchCode As String, AccountNo As String, AccountName As String, TaxNumber As String, FICADocs As Singular.Documents.DocumentList) As Boolean?
+    Private Shared Function ThisIsMe_VerifyFICA(IDNo As String, FirstName As String, Surname As String, EmailAddress As String, gender As String, title As String,
+                                                CellNo As String, PostalCode As String, AddressLine1 As String, AddressLine2 As String,
+                                                Suburb As String, City As String, Province As String, CountryID As String, FICADocs As Singular.Documents.DocumentList) As Boolean?
       'InvestorIntegration details as well
 
-      Dim filename As String = "Andrew Cronwright ID.pdf"
-      Dim files As New List(Of CSLib.API.ThisIsMeAPI.ThisIsMeFile)
-      files.Add(New CSLib.API.ThisIsMeAPI.ThisIsMeFile(CSLib.API.ThisIsMeAPI.module.identity, IO.File.ReadAllBytes(filename), filename))
-      CSLib.API.ThisIsMeAPI.Invite("", "", "", "", "", "", "", PostalCode, AddressLine1, AddressLine2, "", "", "", "", files, "", "", "")
+      Dim TIMFiles As New List(Of CSLib.API.ThisIsMeAPI.ThisIsMeFile)
+      With TIMFiles
+        For Each Doc In FICADocs
+          .Add(New CSLib.API.ThisIsMeAPI.ThisIsMeFile(CSLib.API.ThisIsMeAPI.module.identity, Doc.Document, Doc.DocumentName))
+        Next
+      End With
+
+      CSLib.API.ThisIsMeAPI.Invite(IDNo, FirstName, Surname, EmailAddress, "Male", "Mr", CellNo, PostalCode, AddressLine1, AddressLine2, "Sunninghill", "Sandton", "Gauteng", "South Africa", TIMFiles, "", "", "")
       Return True
+
+
+
+
 
     End Function
 
-    Public Function SubmitFICAVerification(ByRef guid As Guid) As CSLib.Investors.InvestorList
+    Public Shared Function SubmitFICAVerification(ByRef guid As Guid) As CSLib.Investors.InvestorList
 
       Dim invList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList(guid)
       Dim inv As CSLib.Investors.Investor = invList(0)
-      If inv.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.AllMandatesSigned Then
+
+      ' TODO: Fix this puppy (Changed for testing)
+      If 1 = 1 Then ' inv.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.AllMandatesSigned Then
 
         'Fetch latest Investor documents for each type: PoD, ID & Bank Statement
         Dim FICADocs As New Singular.Documents.DocumentList
+
+        ' TODO: Use the investor Document list to find the documents and then get each of these
+        ' This is just to test for the moment.
+        Dim Doc1 As Singular.Documents.Document = Documents.Document.GetDocument(4)
+        Dim Doc2 As Singular.Documents.Document = Documents.Document.GetDocument(5)
+        FICADocs.Add(Doc1)
+        FICADocs.Add(Doc2)
 
         With FICADocs
           'For Each Doc In GetInvestorDocs
@@ -37,9 +55,16 @@ Namespace Integration
         End With
 
 
+
         'Call ThisIsMe API FICA Function that accepts investor info including, Proof of address, Copy Of ID and Bank Statement documents.
-        If ThisIsMe_VerifyFICA(inv.AddressLine1, inv.AddressLine2, inv.CountryID, inv.PostalCode, inv.IDNo, inv.InvestorBankDetailList(0).BankID,
-                               inv.InvestorBankDetailList(0).BranchCode, inv.InvestorBankDetailList(0).AccountNo, inv.InvestorBankDetailList(0).AccountName, inv.TaxNumber, FICADocs) Then
+        'If ThisIsMe_VerifyFICA(inv.IDNo, inv.FirstName, inv.Surname, inv.EmailAddress, inv.gender, inv.title, inv.CellNo, inv.PostalCode, inv.AddressLine1, inv.AddressLine2,
+        '                       inv.Suburb, inv.City, inv.Province, inv.CountryID, FICADocs) Then
+        If ThisIsMe_VerifyFICA(inv.IDNo, inv.FirstName, inv.Surname, inv.EmailAddress, "", "", inv.CellNo, inv.PostalCode, inv.AddressLine1, inv.AddressLine2, "", "", "", inv.CountryID, FICADocs) Then
+
+
+          ' Gender, Title, Suburb, City, Province
+
+
 
 
           'If FICA status is verified immediately, then update FICA status on investor to true

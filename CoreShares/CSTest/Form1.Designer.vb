@@ -45,6 +45,7 @@ Partial Class Form1
     Me.tbRegGuid = New System.Windows.Forms.TextBox()
     Me.btnActivate = New System.Windows.Forms.Button()
     Me.TabPage2 = New System.Windows.Forms.TabPage()
+    Me.btnGetDocument = New System.Windows.Forms.Button()
     Me.btSubmitDoc = New System.Windows.Forms.Button()
     Me.Label31 = New System.Windows.Forms.Label()
     Me.tbInvestorStatusID = New System.Windows.Forms.TextBox()
@@ -132,7 +133,6 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.btnGetDocument = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -414,9 +414,18 @@ Partial Class Form1
     Me.TabPage2.Text = "Investors"
     Me.TabPage2.UseVisualStyleBackColor = True
     '
+    'btnGetDocument
+    '
+    Me.btnGetDocument.Location = New System.Drawing.Point(469, 426)
+    Me.btnGetDocument.Name = "btnGetDocument"
+    Me.btnGetDocument.Size = New System.Drawing.Size(111, 23)
+    Me.btnGetDocument.TabIndex = 75
+    Me.btnGetDocument.Text = "Get Document ID 2"
+    Me.btnGetDocument.UseVisualStyleBackColor = True
+    '
     'btSubmitDoc
     '
-    Me.btSubmitDoc.Location = New System.Drawing.Point(469, 397)
+    Me.btSubmitDoc.Location = New System.Drawing.Point(468, 397)
     Me.btSubmitDoc.Name = "btSubmitDoc"
     Me.btSubmitDoc.Size = New System.Drawing.Size(111, 23)
     Me.btSubmitDoc.TabIndex = 74
@@ -1155,15 +1164,6 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Name = "tbTradeRequestGUID"
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
-    '
-    'btnGetDocument
-    '
-    Me.btnGetDocument.Location = New System.Drawing.Point(469, 426)
-    Me.btnGetDocument.Name = "btnGetDocument"
-    Me.btnGetDocument.Size = New System.Drawing.Size(111, 23)
-    Me.btnGetDocument.TabIndex = 75
-    Me.btnGetDocument.Text = "Get Document ID 2"
-    Me.btnGetDocument.UseVisualStyleBackColor = True
     '
     'Form1
     '

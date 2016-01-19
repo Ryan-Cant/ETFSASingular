@@ -14,7 +14,7 @@ Namespace API
 #Region " API Details "
 
     Private Shared Property API_DOMAIN As String = "https://uat.api.thisisme.com"
-    Private Const CertificatePath As String = "mycert.pfx"
+    Private Const CertificatePath As String = "C:\Clients\CoreShares\Development\CoreShares\CSLib.Server\mycert.pfx"
     Private Const CertificatePassword As String = "password"
     Private Const CallbackURL As String = "https://www.singularwebsites.co.za/coresharestest/HttpHandlers/IdentityCheckHandler.ashx/"
 
@@ -220,7 +220,7 @@ Namespace API
       inv.SetMobileNumberModule(mobile_number)
       inv.SetAddressModule(postal_code, street_1, street_2, suburb, city, province, country)
 
-      Dim p() = inv.GetType.GetProperties(System.Reflection.BindingFlags.Instance + System.Reflection.BindingFlags.Public)
+      Dim p() = inv.GetType.GetProperties(System.Reflection.BindingFlags.Instance + System.Reflection.BindingFlags.Public).Where(Function(f) f.Name <> "files").ToArray
       Dim ParamNames(p.Length - 1) As String, ParamValues(p.Length - 1) As String
       For i As Integer = 0 To p.Length - 1
         ParamNames(i) = p(i).Name
@@ -855,7 +855,7 @@ Namespace API
           Case ThisIsMeAPI.module.mobile_number
             Me.module = ModuleTypeNames.mobile_number
         End Select
-        Me.module = [module]
+        'Me.module = [module]
         Me.file = file
         Me.filename = filename
       End Sub
