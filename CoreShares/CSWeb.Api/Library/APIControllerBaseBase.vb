@@ -7,21 +7,21 @@ Public MustInherit Class APIControllerBaseBase(Of O As {New, Singular.SingularBu
   Protected Friend Overridable Property Name As String = GetType(O).Name
 
   ' GET api/Object
-  Protected Function GetItem(ByVal ID As Object) As M
+  Protected Function GetItem(ByVal guidString As String) As M
 
     Try
 
       Dim guid As Guid
       Dim ObjectList As L
 
-      If TypeOf ID Is String Then
-        guid = guid.Parse(ID)
-        ObjectList = GetItemFromBusinessObject(guid)
-      ElseIf TypeOf ID Is Integer Then
-        ObjectList = GetItemFromBusinessObjectByID(ID)
-      Else
-        Throw New HttpException(400, "Invalid parameter type. Must be an Integer or a Guid.")
-      End If
+      'If TypeOf ID Is String Then
+      guid = guid.Parse(guidString)
+      ObjectList = GetItemFromBusinessObject(guid)
+      'ElseIf TypeOf ID Is Integer Then
+      '  ObjectList = GetItemFromBusinessObjectByID(ID)
+      'Else
+      '  Throw New HttpException(400, "Invalid parameter type. Must be an Integer or a Guid.")
+      'End If
 
       Dim Obj As O
       Dim Model As New M()
@@ -32,13 +32,13 @@ Public MustInherit Class APIControllerBaseBase(Of O As {New, Singular.SingularBu
 
       Return Model
     Catch ArgNullEx As ArgumentNullException
-      If ID = "" Then
+      If guidString = "" Then
         Throw New HttpException(400, "guidString argument cannot be empty.")
       Else
         Throw ArgNullEx
       End If
     Catch ArgOOREx As ArgumentOutOfRangeException
-      Throw New HttpException(410, "No " & Name & " exists for GUID " & ID & ".")
+      Throw New HttpException(410, "No " & Name & " exists for GUID " & guidString & ".")
     Catch FormatEx As System.FormatException
       Throw Singular.Debug.GetBaseException(FormatEx)
     Catch DataPortalEx As Csla.DataPortalException
@@ -261,9 +261,9 @@ Public MustInherit Class APIControllerBaseBase(Of O As {New, Singular.SingularBu
 
   End Function
 
-  Protected Overridable Function GetItemFromBusinessObjectByID(ByRef ID As Integer) As L
+  'Protected Overridable Function GetItemFromBusinessObjectByID(ByRef ID As Integer) As L
 
-  End Function
+  'End Function
 
   Protected MustOverride Function GetListFromBusinessObject() As L
 
