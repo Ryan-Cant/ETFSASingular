@@ -1,7 +1,7 @@
 ﻿Imports System.Net
 Imports System.Web.Http
 
-Public MustInherit Class APIControllerBaseBase(Of O As {New, Singular.SingularBusinessBase(Of O)}, L As Singular.SingularBusinessListBase(Of L, O), M As {New, Api.Models.APIModelBase})
+Public MustInherit Class APIControllerBaseBase(Of O As {New, Singular.SingularBusinessBase(Of O)}, L As Singular.SingularBusinessListBase(Of L, O), M As {New, Api.Models.APIModelBaseBase})
   Inherits ApiController
 
   Protected Friend Overridable Property Name As String = GetType(O).Name
@@ -96,6 +96,11 @@ Public MustInherit Class APIControllerBaseBase(Of O As {New, Singular.SingularBu
       Dim Obj As New O
 
       BuildObject(Obj, Model)
+      If Obj.Guid = Guid.Empty Then
+        Dim GUID As Guid
+        GUID = GUID.NewGuid()
+        Obj.Guid = GUID
+      End If
 
       Dim Response As New APIResponse()
 
@@ -235,14 +240,14 @@ Public MustInherit Class APIControllerBaseBase(Of O As {New, Singular.SingularBu
 
   End Sub
 
-  Private Sub BuildObject(ByRef BusinessObject As Singular.ISingularBusinessBase, ByVal Model As Api.Models.APIModelBase)
+  Private Sub BuildObject(ByRef BusinessObject As Singular.ISingularBusinessBase, ByVal Model As Api.Models.APIModelBaseBase)
 
     SetObjectCustomMappedProperties(BusinessObject, Model)
     APIHelpers.BuildObjectFromModel(BusinessObject, Model)
 
   End Sub
 
-  Protected Friend Sub BuildModel(ByRef Model As Api.Models.APIModelBase, ByVal BusinessObject As Singular.ISingularBusinessBase)
+  Protected Friend Sub BuildModel(ByRef Model As Api.Models.APIModelBaseBase, ByVal BusinessObject As Singular.ISingularBusinessBase)
 
     SetModelCustomMappedProperties(Model, BusinessObject)
     APIHelpers.BuildModelFromObject(Model, BusinessObject)

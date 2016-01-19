@@ -45,19 +45,19 @@ Namespace Maintenance
       End Set
     End Property
 
-    Public Shared DefaultBanchCodeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DefaultBanchCode, "Default Banch Code", "")
+    Public Shared DefaultBranchCodeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DefaultBranchCode, "Default Branch Code", "")
     ''' <summary>
-    ''' Gets and sets the Default Banch Code value
+    ''' Gets and sets the Default Branch Code value
     ''' </summary>
-    <Display(Name:="Default Banch Code", Description:=""),
-     Required(ErrorMessage:="Default Banch Code required"),
-    StringLength(30, ErrorMessage:="Default Banch Code cannot be more than 30 characters")>
-    Public Property DefaultBanchCode() As String
+    <Display(Name:="Default Branch Code", Description:=""),
+     Required(ErrorMessage:="Default Branch Code required"),
+    StringLength(30, ErrorMessage:="Default Branch Code cannot be more than 30 characters")>
+    Public Property DefaultBranchCode() As String
       Get
-        Return GetProperty(DefaultBanchCodeProperty)
+        Return GetProperty(DefaultBranchCodeProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(DefaultBanchCodeProperty, Value)
+        SetProperty(DefaultBranchCodeProperty, Value)
       End Set
     End Property
 
@@ -67,7 +67,7 @@ Namespace Maintenance
     ''' </summary>
     <Display(Name:="Import Date", Description:=""),
     Required(ErrorMessage:="Import Date required")>
-  Public Property ImportDate As DateTime?
+    Public Property ImportDate As DateTime?
       Get
         Return GetProperty(ImportDateProperty)
       End Get
@@ -167,7 +167,7 @@ Namespace Maintenance
         With sdr
           LoadProperty(BankIDProperty, .GetInt32(0))
           LoadProperty(BankNameProperty, .GetString(1))
-          LoadProperty(DefaultBanchCodeProperty, .GetString(2))
+          LoadProperty(DefaultBranchCodeProperty, .GetString(2))
           LoadProperty(ImportDateProperty, .GetValue(3))
         End With
       End Using
@@ -213,7 +213,7 @@ Namespace Maintenance
             paramBankID.Direction = ParameterDirection.Output
           End If
           .Parameters.AddWithValue("@BankName", GetProperty(BankNameProperty))
-          .Parameters.AddWithValue("@DefaultBanchCode", GetProperty(DefaultBanchCodeProperty))
+          .Parameters.AddWithValue("@DefaultBranchCode", GetProperty(DefaultBranchCodeProperty))
           .Parameters.AddWithValue("@ImportDate", (New SmartDate(GetProperty(ImportDateProperty))).DBValue)
 
           .ExecuteNonQuery()
