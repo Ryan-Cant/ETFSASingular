@@ -19,6 +19,8 @@ Namespace Integration
         Next
       End With
 
+      'EmailAddress = "cgunther@singular.co.za"
+
       CSLib.API.ThisIsMeAPI.Invite(IDNo, FirstName, Surname, EmailAddress, "Male", "Mr", CellNo, PostalCode, AddressLine1, AddressLine2, "Sunninghill", "Sandton", "Gauteng", "South Africa", TIMFiles, "", "", "")
       Return True
 
@@ -41,10 +43,11 @@ Namespace Integration
 
         ' TODO: Use the investor Document list to find the documents and then get each of these
         ' This is just to test for the moment.
-        Dim Doc1 As Singular.Documents.Document = Documents.Document.GetDocument(4)
-        Dim Doc2 As Singular.Documents.Document = Documents.Document.GetDocument(5)
+        Dim Doc1 As Singular.Documents.Document = Documents.Document.GetDocument(5)
+        Dim Doc2 As Singular.Documents.Document = Documents.Document.GetDocument(6)
         FICADocs.Add(Doc1)
         FICADocs.Add(Doc2)
+
 
         With FICADocs
           'For Each Doc In GetInvestorDocs

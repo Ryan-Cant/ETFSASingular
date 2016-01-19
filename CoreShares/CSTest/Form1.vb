@@ -153,8 +153,6 @@ Public Class Form1
     Dim FileName As String
     FileName = "Test"
 
-    ' CSLib.Investors.TempDocument.SubmitDocument(FileBytes, FileName)
-
 
     If JsonToken <> "" Then
 

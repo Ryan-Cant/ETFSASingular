@@ -113,7 +113,6 @@
     <Compile Include="BusinessObjects\Investors\PortfolioList.vb" />
     <Compile Include="BusinessObjects\Investors\ROInvestorStatus.vb" />
     <Compile Include="BusinessObjects\Investors\ROInvestorStatusList.vb" />
-    <Compile Include="BusinessObjects\Investors\TempDocument.vb" />
     <Compile Include="BusinessObjects\Library\CSBusinessBase.vb" />
     <Compile Include="BusinessObjects\Library\CSReadOnlyBase.vb" />
     <Compile Include="BusinessObjects\Maintenance\Bank.vb" />

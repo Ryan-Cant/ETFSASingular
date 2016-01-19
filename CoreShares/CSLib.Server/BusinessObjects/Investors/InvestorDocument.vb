@@ -12,9 +12,7 @@ Namespace Investors
 
   <Serializable()> _
   Public Class InvestorDocument
-    Inherits Singular.Documents.DocumentProviderBase(Of InvestorDocument)
-
-    ' Inherits CSBusinessBase(Of InvestorDocument)
+    Inherits CSBusinessBase(Of InvestorDocument)
 
 #Region " Properties and Methods "
 
@@ -46,20 +44,20 @@ Namespace Investors
       End Set
     End Property
 
-    'Public Shared DocumentIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.DocumentID, "Document", 0)
-    ' ''' <summary>
-    ' ''' Gets and sets the Document value
-    ' ''' </summary>
-    '<Display(Name:="Document", Description:=""),
-    'Required(ErrorMessage:="Document required")>
-    'Public Property DocumentID() As Integer?
-    '  Get
-    '    Return GetProperty(DocumentIDProperty)
-    '  End Get
-    '  Set(ByVal Value As Integer?)
-    '    SetProperty(DocumentIDProperty, Value)
-    '  End Set
-    'End Property
+    Public Shared DocumentIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.DocumentID, "Document", 0)
+    ''' <summary>
+    ''' Gets and sets the Document value
+    ''' </summary>
+    <Display(Name:="Document", Description:=""),
+    Required(ErrorMessage:="Document required")>
+    Public Property DocumentID() As Integer?
+      Get
+        Return GetProperty(DocumentIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(DocumentIDProperty, Value)
+      End Set
+    End Property
 
     Public Shared DocumentTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.DocumentTypeID, "Document Type", 0)
     ''' <summary>
@@ -148,9 +146,10 @@ Namespace Investors
       Using BypassPropertyChecks
         With sdr
           LoadProperty(InvestorDocumentIDProperty, .GetInt32(0))
-          LoadProperty(InvestorIDProperty, Singular.Misc.ZeroNothing(.GetInt32(1)))
-          LoadProperty(DocumentIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
-          LoadProperty(DocumentTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(3)))
+          LoadProperty(GuidProperty, .GetGuid(1))
+          LoadProperty(InvestorIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
+          LoadProperty(DocumentIDProperty, Singular.Misc.ZeroNothing(.GetInt32(3)))
+          LoadProperty(DocumentTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
         End With
       End Using
 
@@ -164,6 +163,7 @@ Namespace Investors
 
       AddPrimaryKeyParam(cm, InvestorDocumentIDProperty)
 
+      cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
       cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
       cm.Parameters.AddWithValue("@DocumentID", GetProperty(DocumentIDProperty))
       cm.Parameters.AddWithValue("@DocumentTypeID", GetProperty(DocumentTypeIDProperty))
@@ -187,21 +187,6 @@ Namespace Investors
 
 #End Region
 
-    Protected Overrides Sub CallSaveDocument()
-
-    End Sub
-
-    Public Overrides Sub DeleteSelf()
-
-    End Sub
-
-    Public Overrides Sub Insert()
-
-    End Sub
-
-    Public Overrides Sub Update()
-
-    End Sub
   End Class
 
 End Namespace

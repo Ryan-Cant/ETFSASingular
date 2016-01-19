@@ -12,8 +12,7 @@ Namespace Investors
 
   <Serializable()> _
   Public Class InvestorDocumentList
-    Inherits Singular.Documents.DocumentProviderListBase(Of InvestorDocumentList, InvestorDocument)
-    'Inherits CSBusinessListBase(Of InvestorDocumentList, InvestorDocument)
+    Inherits CSBusinessListBase(Of InvestorDocumentList, InvestorDocument)
 
 #Region " Business Methods "
 
@@ -21,6 +20,17 @@ Namespace Investors
 
       For Each child As InvestorDocument In Me
         If child.InvestorDocumentID = InvestorDocumentID Then
+          Return child
+        End If
+      Next
+      Return Nothing
+
+    End Function
+
+    Public Function GetItem(guid As Guid) As InvestorDocument
+
+      For Each child As InvestorDocument In Me
+        If child.Guid = guid Then
           Return child
         End If
       Next
@@ -42,8 +52,16 @@ Namespace Investors
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
+      Public GUID As Guid
+
       Public Sub New()
 
+
+      End Sub
+
+      Public Sub New(GUID)
+
+        Me.GUID = GUID
 
       End Sub
 
@@ -67,6 +85,12 @@ Namespace Investors
 
     End Function
 
+    Public Shared Function GetInvestorDocumentList(ByVal guid As Guid) As InvestorDocumentList
+
+      Return DataPortal.Fetch(Of InvestorDocumentList)(New Criteria(guid))
+
+    End Function
+
     Private Sub Fetch(sdr As SafeDataReader)
 
       Me.RaiseListChangedEvents = False
@@ -86,6 +110,9 @@ Namespace Investors
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getInvestorDocumentList"
+            If Not crit.GUID = Guid.Empty Then
+              cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
+            End If
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using
