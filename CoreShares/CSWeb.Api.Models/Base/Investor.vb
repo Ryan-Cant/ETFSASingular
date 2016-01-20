@@ -1,7 +1,6 @@
 ﻿Public Class Investor
   Inherits APIModelBase
 
-  Public Property Guid As Guid
   Public Property UserID As Integer
   Public Property FirstName As String
   Public Property Surname As String

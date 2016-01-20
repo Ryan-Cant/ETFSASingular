@@ -199,8 +199,11 @@
     <Compile Include="AuthorisationFilter.vb" />
     <Compile Include="Controllers\BankAccountTypeController.vb" />
     <Compile Include="Controllers\BankController.vb" />
+    <Compile Include="Controllers\DocumentTypeController.vb" />
+    <Compile Include="Controllers\InstrumentController.vb" />
     <Compile Include="Controllers\InvestorDocumentController.vb" />
     <Compile Include="Controllers\DocumentController.vb" />
+    <Compile Include="Controllers\InvestorStatusController.vb" />
     <Compile Include="Controllers\InvestorTypeController.vb" />
     <Compile Include="Controllers\LanguageController.vb" />
     <Compile Include="Controllers\PortfolioTypeController.vb" />

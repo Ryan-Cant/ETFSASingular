@@ -72,9 +72,12 @@
   <ItemGroup>
     <Compile Include="Base\Bank.vb" />
     <Compile Include="Base\BankAccountType.vb" />
+    <Compile Include="Base\DocumentType.vb" />
+    <Compile Include="Base\Instrument.vb" />
     <Compile Include="Base\InvestorDocument.vb" />
     <Compile Include="Base\Document.vb" />
     <Compile Include="Base\Investor.vb" />
+    <Compile Include="Base\InvestorStatus.vb" />
     <Compile Include="Base\InvestorType.vb" />
     <Compile Include="Base\Language.vb" />
     <Compile Include="Base\Portfolio.vb" />
