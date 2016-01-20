@@ -70,6 +70,7 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Base\Bank.vb" />
     <Compile Include="Base\BankAccountType.vb" />
     <Compile Include="Base\InvestorDocument.vb" />
     <Compile Include="Base\Document.vb" />
@@ -80,7 +81,6 @@
     <Compile Include="Helpers.vb" />
     <Compile Include="Library\APIModelBase.vb" />
     <Compile Include="Library\APIModelBaseBase.vb" />
-    <Compile Include="Library\ROAPIModelBase.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>
