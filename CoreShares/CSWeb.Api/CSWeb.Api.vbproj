@@ -200,10 +200,14 @@
     <Compile Include="Controllers\BankAccountTypeController.vb" />
     <Compile Include="Controllers\BankController.vb" />
     <Compile Include="Controllers\DocumentController.vb" />
+    <Compile Include="Controllers\InvestorTypeController.vb" />
+    <Compile Include="Controllers\LanguageController.vb" />
+    <Compile Include="Controllers\PortfolioTypeController.vb" />
     <Compile Include="Controllers\TradeRequestController.vb" />
     <Compile Include="Controllers\InvestorController.vb" />
     <Compile Include="Controllers\PortfolioController.vb" />
     <Compile Include="Controllers\SecurityController.vb" />
+    <Compile Include="Controllers\TradeTypeController.vb" />
     <Compile Include="CSIdentity.vb" />
     <Compile Include="ExceptionFilter.vb" />
     <Compile Include="Global.asax.vb">

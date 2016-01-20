@@ -133,6 +133,8 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
+    Me.btGetBankList = New System.Windows.Forms.Button()
+    Me.btGetBankAccountTypeList = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -354,6 +356,8 @@ Partial Class Form1
     '
     'TabPage2
     '
+    Me.TabPage2.Controls.Add(Me.btGetBankAccountTypeList)
+    Me.TabPage2.Controls.Add(Me.btGetBankList)
     Me.TabPage2.Controls.Add(Me.btnGetDocument)
     Me.TabPage2.Controls.Add(Me.btSubmitDoc)
     Me.TabPage2.Controls.Add(Me.Label31)
@@ -1165,6 +1169,24 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
     '
+    'btGetBankList
+    '
+    Me.btGetBankList.Location = New System.Drawing.Point(468, 91)
+    Me.btGetBankList.Name = "btGetBankList"
+    Me.btGetBankList.Size = New System.Drawing.Size(95, 23)
+    Me.btGetBankList.TabIndex = 76
+    Me.btGetBankList.Text = "GetBanks"
+    Me.btGetBankList.UseVisualStyleBackColor = True
+    '
+    'btGetBankAccountTypeList
+    '
+    Me.btGetBankAccountTypeList.Location = New System.Drawing.Point(443, 130)
+    Me.btGetBankAccountTypeList.Name = "btGetBankAccountTypeList"
+    Me.btGetBankAccountTypeList.Size = New System.Drawing.Size(143, 23)
+    Me.btGetBankAccountTypeList.TabIndex = 77
+    Me.btGetBankAccountTypeList.Text = "GetBankAccountTypes"
+    Me.btGetBankAccountTypeList.UseVisualStyleBackColor = True
+    '
     'Form1
     '
     Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -1299,5 +1321,7 @@ Partial Class Form1
   Friend WithEvents dtpTermsAcceptedDate As Infragistics.Win.UltraWinEditors.UltraDateTimeEditor
   Friend WithEvents btSubmitDoc As System.Windows.Forms.Button
   Friend WithEvents btnGetDocument As System.Windows.Forms.Button
+  Friend WithEvents btGetBankList As System.Windows.Forms.Button
+  Friend WithEvents btGetBankAccountTypeList As System.Windows.Forms.Button
 
 End Class

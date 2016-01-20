@@ -758,6 +758,80 @@ Public Class Form1
 
 #End Region
 
+#Region " Banks "
+
+  Private Sub btGetBankList_Click(sender As Object, e As EventArgs) Handles btGetBankList.Click
+
+    JsonToken = TextBox4.Text
+    Try
+
+      Dim root As JToken = JObject.Parse(JsonToken)
+      Dim Token As JToken = root("AuthToken")
+      Dim ExpireDate As JToken = root("ExpiryDate")
+
+      'Dim request = DirectCast(WebRequest.Create(BaseURI + "InvestorDetails?"), HttpWebRequest) '  '"InvestorDetails/" + TextBox5.Text
+      Dim request = DirectCast(WebRequest.Create(BaseURI + "Bank?GetBankList"), HttpWebRequest)
+      request.ContentType = "application/json" 'replace xml with Json to use json
+      request.Headers.Set("Token", Token.ToString)
+
+      ' Get response  
+      Dim response As HttpWebResponse = DirectCast(request.GetResponse(), HttpWebResponse)
+
+      ' Get the response stream into a reader  
+      Dim reader = New StreamReader(response.GetResponseStream())
+      Dim result = reader.ReadToEnd().ToString()
+      MessageBox.Show(result)
+
+
+
+    Catch ex As Exception
+      Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+        Dim err = sr.ReadToEnd()
+        MessageBox.Show(err)
+      End Using
+    End Try
+
+  End Sub
+
+#End Region
+
+
+#Region " Bank Account Types "
+
+  Private Sub btGetBankAccountTypeList_Click(sender As Object, e As EventArgs) Handles btGetBankAccountTypeList.Click
+
+    JsonToken = TextBox4.Text
+    Try
+
+      Dim root As JToken = JObject.Parse(JsonToken)
+      Dim Token As JToken = root("AuthToken")
+      Dim ExpireDate As JToken = root("ExpiryDate")
+
+      'Dim request = DirectCast(WebRequest.Create(BaseURI + "InvestorDetails?"), HttpWebRequest) '  '"InvestorDetails/" + TextBox5.Text
+      Dim request = DirectCast(WebRequest.Create(BaseURI + "BankAccountType?GetBankAccountTypeList"), HttpWebRequest)
+      request.ContentType = "application/json" 'replace xml with Json to use json
+      request.Headers.Set("Token", Token.ToString)
+
+      ' Get response  
+      Dim response As HttpWebResponse = DirectCast(request.GetResponse(), HttpWebResponse)
+
+      ' Get the response stream into a reader  
+      Dim reader = New StreamReader(response.GetResponseStream())
+      Dim result = reader.ReadToEnd().ToString()
+      MessageBox.Show(result)
+
+
+
+    Catch ex As Exception
+      Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+        Dim err = sr.ReadToEnd()
+        MessageBox.Show(err)
+      End Using
+    End Try
+
+  End Sub
+
+#End Region
 
   Private Function getstuff(ControllerName As String, RequestValue As String) As String
     'If JsonToken <> "" Then
@@ -853,7 +927,6 @@ Public Class Form1
 
 
   End Sub
-
 
 
 

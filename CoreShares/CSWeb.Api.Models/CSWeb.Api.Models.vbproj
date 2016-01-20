@@ -75,9 +75,13 @@
     <Compile Include="Base\InvestorDocument.vb" />
     <Compile Include="Base\Document.vb" />
     <Compile Include="Base\Investor.vb" />
+    <Compile Include="Base\InvestorType.vb" />
+    <Compile Include="Base\Language.vb" />
     <Compile Include="Base\Portfolio.vb" />
+    <Compile Include="Base\PortfolioType.vb" />
     <Compile Include="Base\Registration.vb" />
     <Compile Include="Base\TradeRequest.vb" />
+    <Compile Include="Base\TradeType.vb" />
     <Compile Include="Helpers.vb" />
     <Compile Include="Library\APIModelBase.vb" />
     <Compile Include="Library\APIModelBaseBase.vb" />

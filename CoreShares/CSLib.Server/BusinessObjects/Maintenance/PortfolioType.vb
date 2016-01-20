@@ -45,18 +45,18 @@ Namespace Maintenance
       End Set
     End Property
 
-    Public Shared WatchListIIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.WatchListIInd, "Watch List Indicator", False)
+    Public Shared TaxFreeProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.TaxFree, "Watch List Indicator", False)
     ''' <summary>
     ''' Gets and sets the Watch List I value
     ''' </summary>
     <Display(Name:="Watch List Indicator", Description:=""),
     Required(ErrorMessage:="Watch List Indicator required")>
-    Public Property WatchListIInd() As Boolean
+    Public Property TaxFree() As Boolean
       Get
-        Return GetProperty(WatchListIIndProperty)
+        Return GetProperty(TaxFreeProperty)
       End Get
       Set(ByVal Value As Boolean)
-        SetProperty(WatchListIIndProperty, Value)
+        SetProperty(TaxFreeProperty, Value)
       End Set
     End Property
 
@@ -151,7 +151,7 @@ Namespace Maintenance
         With sdr
           LoadProperty(PortfolioTypeIDProperty, .GetInt32(0))
           LoadProperty(PortfolioTypeProperty, .GetString(1))
-          LoadProperty(WatchListIIndProperty, .GetBoolean(2))
+          LoadProperty(TaxFreeProperty, .GetBoolean(2))
         End With
       End Using
 
@@ -196,7 +196,7 @@ Namespace Maintenance
             paramPortfolioTypeID.Direction = ParameterDirection.Output
           End If
           .Parameters.AddWithValue("@PortfolioType", GetProperty(PortfolioTypeProperty))
-          .Parameters.AddWithValue("@WatchListIInd", GetProperty(WatchListIIndProperty))
+          .Parameters.AddWithValue("@TaxFree", GetProperty(TaxFreeProperty))
 
           .ExecuteNonQuery()
 

@@ -20,7 +20,7 @@
 
   End Sub
 
-  Public Shared Sub BuildObjectFromModel(ByRef BusinessObject As Singular.ISingularBusinessBase, ByVal Model As Api.Models.APIModelBase)
+  Public Shared Sub BuildObjectFromModel(ByRef BusinessObject As Singular.ISingularBusinessBase, ByVal Model As Api.Models.APIModelBaseBase)
 
     'BusinessObject.Guid = Model.GUID
 
@@ -53,7 +53,7 @@
   End Sub
 
 
-  Public Shared Sub BuildModelFromObject(ByRef Model As Api.Models.APIModelBase, ByVal BusinessObject As Singular.ISingularBusinessBase)
+  Public Shared Sub BuildModelFromObject(ByRef Model As Api.Models.APIModelBaseBase, ByVal BusinessObject As Singular.ISingularBusinessBase)
 
     'Model.GUID = BusinessObject.Guid
 
