@@ -164,7 +164,7 @@ Namespace Investors
       AddPrimaryKeyParam(cm, InvestorDocumentIDProperty)
 
       cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
-      cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
+      cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
       cm.Parameters.AddWithValue("@DocumentID", GetProperty(DocumentIDProperty))
       cm.Parameters.AddWithValue("@DocumentTypeID", GetProperty(DocumentTypeIDProperty))
 
@@ -172,7 +172,6 @@ Namespace Investors
                'Post Save
                If Me.IsNew Then
                  LoadProperty(InvestorDocumentIDProperty, cm.Parameters("@InvestorDocumentID").Value)
-
                End If
              End Sub
 

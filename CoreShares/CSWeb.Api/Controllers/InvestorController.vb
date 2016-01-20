@@ -28,6 +28,12 @@ Public Class InvestorController
 
   End Sub
 
+  Public Function GetFICAVerified() As CSLib.Investors.InvestorList
+
+    Return CSLib.Integration.InvestorIntegration.SubmitFICAVerification(Guid.Parse("23846F81-095C-4E53-BF90-6AABE84667B9"))
+
+  End Function
+
   Protected Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Investors.InvestorList
 
     Dim invList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList(guid)

@@ -232,6 +232,60 @@ Public Class Form1
 
   End Sub
 
+  Private Sub btSaveDoc_Click(sender As Object, e As EventArgs) Handles btSaveDoc.Click
+    If JsonToken <> "" Then
+
+      Dim GUID As Guid
+      GUID = GUID.NewGuid()
+
+
+      Dim InvestorDocument As New CSWeb.Api.Models.InvestorDocument() With {
+      .Guid = GUID,
+      .InvestorID = tbInvestorID.Text,
+      .DocumentID = tbDocumentID.Text,
+      .DocumentTypeID = tbDocumentTypeID.Text
+      }
+
+
+      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "InvestorDocument"), HttpWebRequest)
+      httpWebRequest.ContentType = "application/json"
+
+      Dim root As JToken = JObject.Parse(JsonToken)
+      Dim Token As JToken = root("AuthToken")
+      Dim ExpireDate As JToken = root("ExpiryDate")
+
+      httpWebRequest.Headers.Set("Token", Token.ToString)
+      httpWebRequest.Method = "POST"
+
+      Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+        streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(InvestorDocument))
+        streamWriter.Flush()
+        streamWriter.Close()
+
+      End Using
+      Try
+
+        TestUtils.OverrideCertificateValidation()
+
+        Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+        Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+          Dim result = streamReader.ReadToEnd()
+          MessageBox.Show(result)
+        End Using
+      Catch ex As Exception
+        Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+          Dim err = sr.ReadToEnd()
+          MessageBox.Show(err)
+        End Using
+      End Try
+
+    Else
+      MessageBox.Show("Please Login first")
+    End If
+
+  End Sub
+
 
 #End Region
 
@@ -927,6 +981,7 @@ Public Class Form1
 
 
   End Sub
+
 
 
 

@@ -22,17 +22,6 @@ Public Class InvestorDocumentController
 
   End Function
 
-  Public Function PutInvestorDocument(ByVal guidString As String, <FromBody()> ByVal Model As Api.Models.InvestorDocument) As APIResponse
-
-    Return Put(guidString, Model)
-
-  End Function
-
-  Public Sub DeleteInvestorDocument(ByVal guidString As String)
-
-    Delete(guidString)
-
-  End Sub
 
   Protected Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Investors.InvestorDocumentList
 

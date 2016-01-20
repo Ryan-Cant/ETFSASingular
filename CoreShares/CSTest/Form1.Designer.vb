@@ -45,6 +45,8 @@ Partial Class Form1
     Me.tbRegGuid = New System.Windows.Forms.TextBox()
     Me.btnActivate = New System.Windows.Forms.Button()
     Me.TabPage2 = New System.Windows.Forms.TabPage()
+    Me.btGetBankAccountTypeList = New System.Windows.Forms.Button()
+    Me.btGetBankList = New System.Windows.Forms.Button()
     Me.btnGetDocument = New System.Windows.Forms.Button()
     Me.btSubmitDoc = New System.Windows.Forms.Button()
     Me.Label31 = New System.Windows.Forms.Label()
@@ -133,8 +135,11 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.btGetBankList = New System.Windows.Forms.Button()
-    Me.btGetBankAccountTypeList = New System.Windows.Forms.Button()
+    Me.btSaveDoc = New System.Windows.Forms.Button()
+    Me.Label39 = New System.Windows.Forms.Label()
+    Me.tbDocumentTypeID = New System.Windows.Forms.TextBox()
+    Me.Label44 = New System.Windows.Forms.Label()
+    Me.tbDocumentID = New System.Windows.Forms.TextBox()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -356,6 +361,11 @@ Partial Class Form1
     '
     'TabPage2
     '
+    Me.TabPage2.Controls.Add(Me.Label44)
+    Me.TabPage2.Controls.Add(Me.tbDocumentID)
+    Me.TabPage2.Controls.Add(Me.Label39)
+    Me.TabPage2.Controls.Add(Me.tbDocumentTypeID)
+    Me.TabPage2.Controls.Add(Me.btSaveDoc)
     Me.TabPage2.Controls.Add(Me.btGetBankAccountTypeList)
     Me.TabPage2.Controls.Add(Me.btGetBankList)
     Me.TabPage2.Controls.Add(Me.btnGetDocument)
@@ -418,9 +428,27 @@ Partial Class Form1
     Me.TabPage2.Text = "Investors"
     Me.TabPage2.UseVisualStyleBackColor = True
     '
+    'btGetBankAccountTypeList
+    '
+    Me.btGetBankAccountTypeList.Location = New System.Drawing.Point(443, 130)
+    Me.btGetBankAccountTypeList.Name = "btGetBankAccountTypeList"
+    Me.btGetBankAccountTypeList.Size = New System.Drawing.Size(143, 23)
+    Me.btGetBankAccountTypeList.TabIndex = 77
+    Me.btGetBankAccountTypeList.Text = "GetBankAccountTypes"
+    Me.btGetBankAccountTypeList.UseVisualStyleBackColor = True
+    '
+    'btGetBankList
+    '
+    Me.btGetBankList.Location = New System.Drawing.Point(468, 91)
+    Me.btGetBankList.Name = "btGetBankList"
+    Me.btGetBankList.Size = New System.Drawing.Size(95, 23)
+    Me.btGetBankList.TabIndex = 76
+    Me.btGetBankList.Text = "GetBanks"
+    Me.btGetBankList.UseVisualStyleBackColor = True
+    '
     'btnGetDocument
     '
-    Me.btnGetDocument.Location = New System.Drawing.Point(469, 426)
+    Me.btnGetDocument.Location = New System.Drawing.Point(299, 449)
     Me.btnGetDocument.Name = "btnGetDocument"
     Me.btnGetDocument.Size = New System.Drawing.Size(111, 23)
     Me.btnGetDocument.TabIndex = 75
@@ -1169,23 +1197,46 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
     '
-    'btGetBankList
+    'btSaveDoc
     '
-    Me.btGetBankList.Location = New System.Drawing.Point(468, 91)
-    Me.btGetBankList.Name = "btGetBankList"
-    Me.btGetBankList.Size = New System.Drawing.Size(95, 23)
-    Me.btGetBankList.TabIndex = 76
-    Me.btGetBankList.Text = "GetBanks"
-    Me.btGetBankList.UseVisualStyleBackColor = True
+    Me.btSaveDoc.Location = New System.Drawing.Point(468, 436)
+    Me.btSaveDoc.Name = "btSaveDoc"
+    Me.btSaveDoc.Size = New System.Drawing.Size(111, 23)
+    Me.btSaveDoc.TabIndex = 78
+    Me.btSaveDoc.Text = "Save Investor Doc"
+    Me.btSaveDoc.UseVisualStyleBackColor = True
     '
-    'btGetBankAccountTypeList
+    'Label39
     '
-    Me.btGetBankAccountTypeList.Location = New System.Drawing.Point(443, 130)
-    Me.btGetBankAccountTypeList.Name = "btGetBankAccountTypeList"
-    Me.btGetBankAccountTypeList.Size = New System.Drawing.Size(143, 23)
-    Me.btGetBankAccountTypeList.TabIndex = 77
-    Me.btGetBankAccountTypeList.Text = "GetBankAccountTypes"
-    Me.btGetBankAccountTypeList.UseVisualStyleBackColor = True
+    Me.Label39.AutoSize = True
+    Me.Label39.Location = New System.Drawing.Point(467, 332)
+    Me.Label39.Name = "Label39"
+    Me.Label39.Size = New System.Drawing.Size(62, 13)
+    Me.Label39.TabIndex = 80
+    Me.Label39.Text = "DocTypeID"
+    '
+    'tbDocumentTypeID
+    '
+    Me.tbDocumentTypeID.Location = New System.Drawing.Point(467, 348)
+    Me.tbDocumentTypeID.Name = "tbDocumentTypeID"
+    Me.tbDocumentTypeID.Size = New System.Drawing.Size(112, 20)
+    Me.tbDocumentTypeID.TabIndex = 79
+    '
+    'Label44
+    '
+    Me.Label44.AutoSize = True
+    Me.Label44.Location = New System.Drawing.Point(467, 293)
+    Me.Label44.Name = "Label44"
+    Me.Label44.Size = New System.Drawing.Size(67, 13)
+    Me.Label44.TabIndex = 82
+    Me.Label44.Text = "DocumentID"
+    '
+    'tbDocumentID
+    '
+    Me.tbDocumentID.Location = New System.Drawing.Point(467, 309)
+    Me.tbDocumentID.Name = "tbDocumentID"
+    Me.tbDocumentID.Size = New System.Drawing.Size(112, 20)
+    Me.tbDocumentID.TabIndex = 81
     '
     'Form1
     '
@@ -1323,5 +1374,10 @@ Partial Class Form1
   Friend WithEvents btnGetDocument As System.Windows.Forms.Button
   Friend WithEvents btGetBankList As System.Windows.Forms.Button
   Friend WithEvents btGetBankAccountTypeList As System.Windows.Forms.Button
+  Friend WithEvents btSaveDoc As System.Windows.Forms.Button
+  Friend WithEvents Label44 As System.Windows.Forms.Label
+  Friend WithEvents tbDocumentID As System.Windows.Forms.TextBox
+  Friend WithEvents Label39 As System.Windows.Forms.Label
+  Friend WithEvents tbDocumentTypeID As System.Windows.Forms.TextBox
 
 End Class
