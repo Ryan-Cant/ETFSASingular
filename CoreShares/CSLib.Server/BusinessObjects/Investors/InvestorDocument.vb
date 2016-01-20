@@ -172,6 +172,7 @@ Namespace Investors
                'Post Save
                If Me.IsNew Then
                  LoadProperty(InvestorDocumentIDProperty, cm.Parameters("@InvestorDocumentID").Value)
+
                End If
              End Sub
 
