@@ -2,7 +2,7 @@
 Imports System.Web.Http
 
 Public Class PortfolioTypeController
-  Inherits APIControllerBaseBase(Of CSLib.Maintenance.PortfolioType, CSLib.Maintenance.PortfolioTypeList, Api.Models.PortfolioType)
+  Inherits ROAPIControllerBase(Of CSLib.Maintenance.PortfolioType, CSLib.Maintenance.PortfolioTypeList, Api.Models.PortfolioType)
 
   Public Function GetPortfolioTypeList() As List(Of Api.Models.PortfolioType)
 

@@ -2,7 +2,7 @@
 Imports System.Web.Http
 
 Public Class BankAccountTypeController
-  Inherits APIControllerBaseBase(Of CSLib.Maintenance.BankAccountType, CSLib.Maintenance.BankAccountTypeList, Api.Models.BankAccountType)
+  Inherits ROAPIControllerBase(Of CSLib.Maintenance.BankAccountType, CSLib.Maintenance.BankAccountTypeList, Api.Models.BankAccountType)
 
   'Public Function GetBankAccountType(ByVal ID As Integer) As Api.Models.BankAccountType
 

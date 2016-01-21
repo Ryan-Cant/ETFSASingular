@@ -2,7 +2,7 @@
 Imports System.Web.Http
 
 Public Class TradeTypeController
-  Inherits APIControllerBaseBase(Of CSLib.Maintenance.TradeType, CSLib.Maintenance.TradeTypeList, Api.Models.TradeType)
+  Inherits ROAPIControllerBase(Of CSLib.Maintenance.TradeType, CSLib.Maintenance.TradeTypeList, Api.Models.TradeType)
 
   Public Function GetTradeTypeList() As List(Of Api.Models.TradeType)
 

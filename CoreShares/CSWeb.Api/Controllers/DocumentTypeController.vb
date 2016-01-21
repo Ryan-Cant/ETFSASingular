@@ -2,7 +2,7 @@
 Imports System.Web.Http
 
 Public Class DocumentTypeController
-  Inherits APIControllerBaseBase(Of CSLib.Maintenance.DocumentType, CSLib.Maintenance.DocumentTypeList, Api.Models.DocumentType)
+  Inherits ROAPIControllerBase(Of CSLib.Maintenance.DocumentType, CSLib.Maintenance.DocumentTypeList, Api.Models.DocumentType)
 
   Public Function GetDocumentTypeList() As List(Of Api.Models.DocumentType)
 

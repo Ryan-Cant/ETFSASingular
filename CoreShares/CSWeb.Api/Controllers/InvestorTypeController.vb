@@ -2,7 +2,7 @@
 Imports System.Web.Http
 
 Public Class InvestorTypeController
-  Inherits APIControllerBaseBase(Of CSLib.Maintenance.InvestorType, CSLib.Maintenance.InvestorTypeList, Api.Models.InvestorType)
+  Inherits ROAPIControllerBase(Of CSLib.Maintenance.InvestorType, CSLib.Maintenance.InvestorTypeList, Api.Models.InvestorType)
 
   Public Function GetInvestorTypeList() As List(Of Api.Models.InvestorType)
 

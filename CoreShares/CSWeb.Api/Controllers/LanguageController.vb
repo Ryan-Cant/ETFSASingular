@@ -2,7 +2,7 @@
 Imports System.Web.Http
 
 Public Class LanguageController
-  Inherits APIControllerBaseBase(Of CSLib.Maintenance.Language, CSLib.Maintenance.LanguageList, Api.Models.Language)
+  Inherits ROAPIControllerBase(Of CSLib.Maintenance.Language, CSLib.Maintenance.LanguageList, Api.Models.Language)
 
   Public Function GetLanguageList() As List(Of Api.Models.Language)
 

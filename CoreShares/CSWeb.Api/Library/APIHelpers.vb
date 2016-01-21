@@ -69,6 +69,22 @@
 
   End Sub
 
+  Public Shared Sub BuildReadOnlyModelFromObject(ByRef Model As Api.Models.APIModelBaseBase, ByVal BusinessObject As Singular.ISingularReadOnlyBase)
+
+    'Model.GUID = BusinessObject.Guid
+
+    For Each ModelProperty As System.Reflection.PropertyInfo In Model.GetType().GetProperties()
+
+      Dim ObjectProperty As System.Reflection.PropertyInfo = BusinessObject.GetType().GetProperty(ModelProperty.Name)
+
+      If ObjectProperty IsNot Nothing Then
+        ModelProperty.SetValue(Model, ObjectProperty.GetValue(BusinessObject))
+      End If
+
+    Next
+
+  End Sub
+
   Private Shared Function GetRuleCategoryFromRuleName(RuleName As String) As String
 
     Return RuleName.Substring(RuleName.LastIndexOf(".") + 1)

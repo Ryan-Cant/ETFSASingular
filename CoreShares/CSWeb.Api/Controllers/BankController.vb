@@ -2,7 +2,7 @@
 Imports System.Web.Http
 
 Public Class BankController
-  Inherits APIControllerBaseBase(Of CSLib.Maintenance.Bank, CSLib.Maintenance.BankList, Api.Models.Bank)
+  Inherits ROAPIControllerBase(Of CSLib.Maintenance.Bank, CSLib.Maintenance.BankList, Api.Models.Bank)
 
   Public Function GetBankList() As List(Of Api.Models.Bank)
 

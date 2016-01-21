@@ -2,7 +2,7 @@
 Imports System.Web.Http
 
 Public Class InstrumentController
-  Inherits APIControllerBaseBase(Of CSLib.Maintenance.Instrument, CSLib.Maintenance.InstrumentList, Api.Models.Instrument)
+  Inherits ROAPIControllerBase(Of CSLib.Maintenance.Instrument, CSLib.Maintenance.InstrumentList, Api.Models.Instrument)
 
   Public Function GetInstrumentList() As List(Of Api.Models.Instrument)
 

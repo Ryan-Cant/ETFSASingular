@@ -1,19 +1,19 @@
 ﻿Imports System.Net
 Imports System.Web.Http
 
-Public Class ROInvestorStatusController
-  'Inherits APIControllerBaseBase(Of CSLib.Investors.ROInvestorStatus, CSLib.Investors.ROInvestorStatusList, Api.Models.InvestorStatus)
+Public Class InvestorStatusController
+  Inherits APIReadOnlyControllerBase(Of CSLib.Investors.ROInvestorStatus, CSLib.Investors.ROInvestorStatusList, Api.Models.InvestorStatus)
 
-  'Public Function GetROInvestorStatusList() As List(Of Api.Models.InvestorStatus)
+  Public Function GetInvestorStatusList() As List(Of Api.Models.InvestorStatus)
 
-  '  Return GetList()
+    Return GetList()
 
-  'End Function
+  End Function
 
-  'Protected Overrides Function GetListFromBusinessObject() As CSLib.Investors.ROInvestorStatusList
+  Protected Overrides Function GetListFromBusinessObject() As CSLib.Investors.ROInvestorStatusList
 
-  '  Return CSLib.Investors.ROInvestorStatusList.GetROInvestorStatusList()
+    Return CSLib.Investors.ROInvestorStatusList.GetROInvestorStatusList()
 
-  'End Function
+  End Function
 
 End Class
