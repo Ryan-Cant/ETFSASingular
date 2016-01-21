@@ -45,6 +45,7 @@ Partial Class Form1
     Me.tbRegGuid = New System.Windows.Forms.TextBox()
     Me.btnActivate = New System.Windows.Forms.Button()
     Me.TabPage2 = New System.Windows.Forms.TabPage()
+    Me.btGetInvestorStatusList = New System.Windows.Forms.Button()
     Me.Label44 = New System.Windows.Forms.Label()
     Me.tbDocumentID = New System.Windows.Forms.TextBox()
     Me.Label39 = New System.Windows.Forms.Label()
@@ -80,7 +81,6 @@ Partial Class Form1
     Me.tbTaxNumber = New System.Windows.Forms.TextBox()
     Me.Label19 = New System.Windows.Forms.Label()
     Me.tbOTPMethod = New System.Windows.Forms.TextBox()
-    Me.btGetInvestorList = New System.Windows.Forms.Button()
     Me.btUpdateInvestor = New System.Windows.Forms.Button()
     Me.btDeleteInvestor = New System.Windows.Forms.Button()
     Me.btGetInvestor = New System.Windows.Forms.Button()
@@ -140,7 +140,6 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.btGetInvestorStatusList = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -398,7 +397,6 @@ Partial Class Form1
     Me.TabPage2.Controls.Add(Me.tbTaxNumber)
     Me.TabPage2.Controls.Add(Me.Label19)
     Me.TabPage2.Controls.Add(Me.tbOTPMethod)
-    Me.TabPage2.Controls.Add(Me.btGetInvestorList)
     Me.TabPage2.Controls.Add(Me.btUpdateInvestor)
     Me.TabPage2.Controls.Add(Me.btDeleteInvestor)
     Me.TabPage2.Controls.Add(Me.btGetInvestor)
@@ -429,6 +427,15 @@ Partial Class Form1
     Me.TabPage2.TabIndex = 1
     Me.TabPage2.Text = "Investors"
     Me.TabPage2.UseVisualStyleBackColor = True
+    '
+    'btGetInvestorStatusList
+    '
+    Me.btGetInvestorStatusList.Location = New System.Drawing.Point(457, 169)
+    Me.btGetInvestorStatusList.Name = "btGetInvestorStatusList"
+    Me.btGetInvestorStatusList.Size = New System.Drawing.Size(143, 23)
+    Me.btGetInvestorStatusList.TabIndex = 83
+    Me.btGetInvestorStatusList.Text = "GetInvestorStatusList"
+    Me.btGetInvestorStatusList.UseVisualStyleBackColor = True
     '
     'Label44
     '
@@ -718,15 +725,6 @@ Partial Class Form1
     Me.tbOTPMethod.Name = "tbOTPMethod"
     Me.tbOTPMethod.Size = New System.Drawing.Size(112, 20)
     Me.tbOTPMethod.TabIndex = 23
-    '
-    'btGetInvestorList
-    '
-    Me.btGetInvestorList.Location = New System.Drawing.Point(440, 21)
-    Me.btGetInvestorList.Name = "btGetInvestorList"
-    Me.btGetInvestorList.Size = New System.Drawing.Size(95, 23)
-    Me.btGetInvestorList.TabIndex = 60
-    Me.btGetInvestorList.Text = "GetInvestorList"
-    Me.btGetInvestorList.UseVisualStyleBackColor = True
     '
     'btUpdateInvestor
     '
@@ -1240,15 +1238,6 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
     '
-    'btGetInvestorStatusList
-    '
-    Me.btGetInvestorStatusList.Location = New System.Drawing.Point(457, 169)
-    Me.btGetInvestorStatusList.Name = "btGetInvestorStatusList"
-    Me.btGetInvestorStatusList.Size = New System.Drawing.Size(143, 23)
-    Me.btGetInvestorStatusList.TabIndex = 83
-    Me.btGetInvestorStatusList.Text = "GetInvestorStatusList"
-    Me.btGetInvestorStatusList.UseVisualStyleBackColor = True
-    '
     'Form1
     '
     Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -1313,7 +1302,6 @@ Partial Class Form1
   Friend WithEvents btGetInvestor As System.Windows.Forms.Button
   Friend WithEvents Label5 As System.Windows.Forms.Label
   Friend WithEvents TextBox5 As System.Windows.Forms.TextBox
-  Friend WithEvents btGetInvestorList As System.Windows.Forms.Button
   Friend WithEvents Label19 As System.Windows.Forms.Label
   Friend WithEvents tbOTPMethod As System.Windows.Forms.TextBox
   Friend WithEvents cbReadyToInvest As System.Windows.Forms.CheckBox
