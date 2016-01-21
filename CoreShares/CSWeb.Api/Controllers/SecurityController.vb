@@ -61,11 +61,14 @@ Public Class SecurityController
       Response.GUID = Reg.Guid
       Response.ObjectType = RegisterModel.GetType.Name
       Response.Success = .Success
+      Response.ObjectType = "RegistrationActivation"
+
       If Not .Success Then
-
+        Dim ae = New APIValidationMessage()
+        ae.Detail = .ErrorText
+        ae.PrimaryProperty = "Registration"
         Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
-        APIHelpers.BuildErrorLists(ApiErrorList, Reg)
-
+        ApiErrorList.Add(ae)
         Response.APIValidationMessageList = ApiErrorList
       End If
     End With
@@ -77,17 +80,6 @@ Public Class SecurityController
   ' PUT api/Register
   <AllowAnonymous>
   Public Function ActivateRegistation(ByVal EmailAddress As String) As APIResponse
-
-    'Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
-    'APIHelpers.AddCustomResponseHeaders(HttpResponse)
-
-    'Dim guid As Guid = guid.Parse(guidString)
-    'Dim RegistrationList As CSLib.Security.RegistrationList = CSLib.Security.RegistrationList.GetRegistrationList(guid)
-    ' Dim Registration As CSLib.Security.Registration
-
-    ' Registration = RegistrationList(0)
-
-
 
 
     Dim cProc As New Singular.CommandProc("[updProcs].[updRegistration]")
@@ -113,20 +105,6 @@ Public Class SecurityController
     Else
       Response.Success = True
     End If
-
-
-
-    'If Not .Success Then
-
-    '  If .Error IsNot Nothing Then
-    '    Throw .Error
-    '  End If
-
-    '  'Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
-    '  'APIHelpers.BuildErrorLists(ApiErrorList, )
-
-    '  'Response.APIValidationMessageList = ApiErrorList
-    'End If
 
     Return Response
 

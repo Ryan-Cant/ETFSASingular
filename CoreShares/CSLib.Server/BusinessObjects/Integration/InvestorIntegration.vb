@@ -41,12 +41,16 @@ Namespace Integration
         'Fetch latest Investor documents for each type: PoD, ID & Bank Statement
         Dim FICADocs As New Singular.Documents.DocumentList
 
+
+
+
         ' TODO: Use the investor Document list to find the documents and then get each of these
         ' This is just to test for the moment.
         Dim Doc1 As Singular.Documents.Document = Documents.Document.GetDocument(5)
         Dim Doc2 As Singular.Documents.Document = Documents.Document.GetDocument(6)
         FICADocs.Add(Doc1)
         FICADocs.Add(Doc2)
+
 
 
         With FICADocs
