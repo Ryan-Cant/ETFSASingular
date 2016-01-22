@@ -608,7 +608,8 @@ Public Class Form1
         .PostalCode = tbPostalCode.Text,
         .BankID = tbBankID.Text,
         .AccountNo = tbAccountNo.Text,
-        .BranchCode = tbBranchCode.Text
+        .BankAccountTypeID = tbBankAccountTypeID.Text,
+      .BranchCode = tbBranchCode.Text
       }
 
       Put("Investor", "PutInvestor", investor, TextBox5.Text)
