@@ -241,8 +241,6 @@ Public Class Form1
 
 
       Dim InvestorDocument As New CSWeb.Api.Models.InvestorDocument() With {
-      .Guid = GUID,
-      .InvestorID = tbInvestorID.Text,
       .DocumentID = tbDocumentID.Text,
       .DocumentTypeID = tbDocumentTypeID.Text
       }
