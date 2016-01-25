@@ -82,10 +82,7 @@ Partial Class Form1
     Me.Label19 = New System.Windows.Forms.Label()
     Me.tbOTPMethod = New System.Windows.Forms.TextBox()
     Me.btUpdateInvestor = New System.Windows.Forms.Button()
-    Me.btDeleteInvestor = New System.Windows.Forms.Button()
     Me.btGetInvestor = New System.Windows.Forms.Button()
-    Me.Label5 = New System.Windows.Forms.Label()
-    Me.TextBox5 = New System.Windows.Forms.TextBox()
     Me.Label18 = New System.Windows.Forms.Label()
     Me.Label16 = New System.Windows.Forms.Label()
     Me.tbInvestorEmail = New System.Windows.Forms.TextBox()
@@ -103,7 +100,6 @@ Partial Class Form1
     Me.Label11 = New System.Windows.Forms.Label()
     Me.Label12 = New System.Windows.Forms.Label()
     Me.tbInvestorSurname = New System.Windows.Forms.TextBox()
-    Me.btAddInvestor = New System.Windows.Forms.Button()
     Me.TabPage3 = New System.Windows.Forms.TabPage()
     Me.dtpTermsAcceptedDate = New Infragistics.Win.UltraWinEditors.UltraDateTimeEditor()
     Me.Label29 = New System.Windows.Forms.Label()
@@ -112,8 +108,6 @@ Partial Class Form1
     Me.btAddPortfolio = New System.Windows.Forms.Button()
     Me.tbPortfolioTypeID = New System.Windows.Forms.TextBox()
     Me.Label34 = New System.Windows.Forms.Label()
-    Me.tbInvestorID = New System.Windows.Forms.TextBox()
-    Me.Label33 = New System.Windows.Forms.Label()
     Me.btGetPortfolioList = New System.Windows.Forms.Button()
     Me.btGetPortfolio = New System.Windows.Forms.Button()
     Me.Label32 = New System.Windows.Forms.Label()
@@ -140,6 +134,10 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
+    Me.lbInvestorID = New System.Windows.Forms.Label()
+    Me.cbPrimary = New System.Windows.Forms.CheckBox()
+    Me.tbInvestorBankDetailID = New System.Windows.Forms.TextBox()
+    Me.Label5 = New System.Windows.Forms.Label()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -398,10 +396,7 @@ Partial Class Form1
     Me.TabPage2.Controls.Add(Me.Label19)
     Me.TabPage2.Controls.Add(Me.tbOTPMethod)
     Me.TabPage2.Controls.Add(Me.btUpdateInvestor)
-    Me.TabPage2.Controls.Add(Me.btDeleteInvestor)
     Me.TabPage2.Controls.Add(Me.btGetInvestor)
-    Me.TabPage2.Controls.Add(Me.Label5)
-    Me.TabPage2.Controls.Add(Me.TextBox5)
     Me.TabPage2.Controls.Add(Me.Label18)
     Me.TabPage2.Controls.Add(Me.Label16)
     Me.TabPage2.Controls.Add(Me.tbInvestorEmail)
@@ -419,7 +414,6 @@ Partial Class Form1
     Me.TabPage2.Controls.Add(Me.Label11)
     Me.TabPage2.Controls.Add(Me.Label12)
     Me.TabPage2.Controls.Add(Me.tbInvestorSurname)
-    Me.TabPage2.Controls.Add(Me.btAddInvestor)
     Me.TabPage2.Location = New System.Drawing.Point(4, 22)
     Me.TabPage2.Name = "TabPage2"
     Me.TabPage2.Padding = New System.Windows.Forms.Padding(3)
@@ -430,7 +424,7 @@ Partial Class Form1
     '
     'btGetInvestorStatusList
     '
-    Me.btGetInvestorStatusList.Location = New System.Drawing.Point(457, 169)
+    Me.btGetInvestorStatusList.Location = New System.Drawing.Point(436, 35)
     Me.btGetInvestorStatusList.Name = "btGetInvestorStatusList"
     Me.btGetInvestorStatusList.Size = New System.Drawing.Size(143, 23)
     Me.btGetInvestorStatusList.TabIndex = 83
@@ -480,7 +474,7 @@ Partial Class Form1
     '
     'btGetBankAccountTypeList
     '
-    Me.btGetBankAccountTypeList.Location = New System.Drawing.Point(457, 130)
+    Me.btGetBankAccountTypeList.Location = New System.Drawing.Point(267, 35)
     Me.btGetBankAccountTypeList.Name = "btGetBankAccountTypeList"
     Me.btGetBankAccountTypeList.Size = New System.Drawing.Size(143, 23)
     Me.btGetBankAccountTypeList.TabIndex = 77
@@ -489,7 +483,7 @@ Partial Class Form1
     '
     'btGetBankList
     '
-    Me.btGetBankList.Location = New System.Drawing.Point(468, 91)
+    Me.btGetBankList.Location = New System.Drawing.Point(143, 35)
     Me.btGetBankList.Name = "btGetBankList"
     Me.btGetBankList.Size = New System.Drawing.Size(95, 23)
     Me.btGetBankList.TabIndex = 76
@@ -728,46 +722,21 @@ Partial Class Form1
     '
     'btUpdateInvestor
     '
-    Me.btUpdateInvestor.Location = New System.Drawing.Point(164, 397)
+    Me.btUpdateInvestor.Location = New System.Drawing.Point(27, 407)
     Me.btUpdateInvestor.Name = "btUpdateInvestor"
     Me.btUpdateInvestor.Size = New System.Drawing.Size(95, 23)
     Me.btUpdateInvestor.TabIndex = 51
     Me.btUpdateInvestor.Text = "Update Investor"
     Me.btUpdateInvestor.UseVisualStyleBackColor = True
     '
-    'btDeleteInvestor
-    '
-    Me.btDeleteInvestor.Location = New System.Drawing.Point(299, 397)
-    Me.btDeleteInvestor.Name = "btDeleteInvestor"
-    Me.btDeleteInvestor.Size = New System.Drawing.Size(95, 23)
-    Me.btDeleteInvestor.TabIndex = 52
-    Me.btDeleteInvestor.Text = "Delete Investor"
-    Me.btDeleteInvestor.UseVisualStyleBackColor = True
-    '
     'btGetInvestor
     '
-    Me.btGetInvestor.Location = New System.Drawing.Point(299, 21)
+    Me.btGetInvestor.Location = New System.Drawing.Point(27, 35)
     Me.btGetInvestor.Name = "btGetInvestor"
     Me.btGetInvestor.Size = New System.Drawing.Size(95, 23)
     Me.btGetInvestor.TabIndex = 17
     Me.btGetInvestor.Text = "GetInvestor"
     Me.btGetInvestor.UseVisualStyleBackColor = True
-    '
-    'Label5
-    '
-    Me.Label5.AutoSize = True
-    Me.Label5.Location = New System.Drawing.Point(5, 7)
-    Me.Label5.Name = "Label5"
-    Me.Label5.Size = New System.Drawing.Size(70, 13)
-    Me.Label5.TabIndex = 40
-    Me.Label5.Text = "Investor Guid"
-    '
-    'TextBox5
-    '
-    Me.TextBox5.Location = New System.Drawing.Point(8, 23)
-    Me.TextBox5.Name = "TextBox5"
-    Me.TextBox5.Size = New System.Drawing.Size(280, 20)
-    Me.TextBox5.TabIndex = 16
     '
     'Label18
     '
@@ -905,17 +874,12 @@ Partial Class Form1
     Me.tbInvestorSurname.Size = New System.Drawing.Size(112, 20)
     Me.tbInvestorSurname.TabIndex = 21
     '
-    'btAddInvestor
-    '
-    Me.btAddInvestor.Location = New System.Drawing.Point(27, 397)
-    Me.btAddInvestor.Name = "btAddInvestor"
-    Me.btAddInvestor.Size = New System.Drawing.Size(95, 23)
-    Me.btAddInvestor.TabIndex = 50
-    Me.btAddInvestor.Text = "Add Investor"
-    Me.btAddInvestor.UseVisualStyleBackColor = True
-    '
     'TabPage3
     '
+    Me.TabPage3.Controls.Add(Me.tbInvestorBankDetailID)
+    Me.TabPage3.Controls.Add(Me.Label5)
+    Me.TabPage3.Controls.Add(Me.cbPrimary)
+    Me.TabPage3.Controls.Add(Me.lbInvestorID)
     Me.TabPage3.Controls.Add(Me.dtpTermsAcceptedDate)
     Me.TabPage3.Controls.Add(Me.Label29)
     Me.TabPage3.Controls.Add(Me.btUpdatePortfolio)
@@ -923,8 +887,6 @@ Partial Class Form1
     Me.TabPage3.Controls.Add(Me.btAddPortfolio)
     Me.TabPage3.Controls.Add(Me.tbPortfolioTypeID)
     Me.TabPage3.Controls.Add(Me.Label34)
-    Me.TabPage3.Controls.Add(Me.tbInvestorID)
-    Me.TabPage3.Controls.Add(Me.Label33)
     Me.TabPage3.Controls.Add(Me.btGetPortfolioList)
     Me.TabPage3.Controls.Add(Me.btGetPortfolio)
     Me.TabPage3.Controls.Add(Me.Label32)
@@ -938,7 +900,7 @@ Partial Class Form1
     '
     'dtpTermsAcceptedDate
     '
-    Me.dtpTermsAcceptedDate.Location = New System.Drawing.Point(19, 177)
+    Me.dtpTermsAcceptedDate.Location = New System.Drawing.Point(19, 201)
     Me.dtpTermsAcceptedDate.Name = "dtpTermsAcceptedDate"
     Me.dtpTermsAcceptedDate.Size = New System.Drawing.Size(144, 21)
     Me.dtpTermsAcceptedDate.TabIndex = 86
@@ -946,7 +908,7 @@ Partial Class Form1
     'Label29
     '
     Me.Label29.AutoSize = True
-    Me.Label29.Location = New System.Drawing.Point(16, 161)
+    Me.Label29.Location = New System.Drawing.Point(16, 185)
     Me.Label29.Name = "Label29"
     Me.Label29.Size = New System.Drawing.Size(111, 13)
     Me.Label29.TabIndex = 70
@@ -954,7 +916,7 @@ Partial Class Form1
     '
     'btUpdatePortfolio
     '
-    Me.btUpdatePortfolio.Location = New System.Drawing.Point(156, 236)
+    Me.btUpdatePortfolio.Location = New System.Drawing.Point(156, 272)
     Me.btUpdatePortfolio.Name = "btUpdatePortfolio"
     Me.btUpdatePortfolio.Size = New System.Drawing.Size(95, 23)
     Me.btUpdatePortfolio.TabIndex = 67
@@ -963,7 +925,7 @@ Partial Class Form1
     '
     'Button6
     '
-    Me.Button6.Location = New System.Drawing.Point(291, 236)
+    Me.Button6.Location = New System.Drawing.Point(291, 272)
     Me.Button6.Name = "Button6"
     Me.Button6.Size = New System.Drawing.Size(95, 23)
     Me.Button6.TabIndex = 68
@@ -972,7 +934,7 @@ Partial Class Form1
     '
     'btAddPortfolio
     '
-    Me.btAddPortfolio.Location = New System.Drawing.Point(19, 236)
+    Me.btAddPortfolio.Location = New System.Drawing.Point(19, 272)
     Me.btAddPortfolio.Name = "btAddPortfolio"
     Me.btAddPortfolio.Size = New System.Drawing.Size(95, 23)
     Me.btAddPortfolio.TabIndex = 66
@@ -981,7 +943,7 @@ Partial Class Form1
     '
     'tbPortfolioTypeID
     '
-    Me.tbPortfolioTypeID.Location = New System.Drawing.Point(19, 130)
+    Me.tbPortfolioTypeID.Location = New System.Drawing.Point(19, 162)
     Me.tbPortfolioTypeID.Name = "tbPortfolioTypeID"
     Me.tbPortfolioTypeID.Size = New System.Drawing.Size(112, 20)
     Me.tbPortfolioTypeID.TabIndex = 64
@@ -989,27 +951,11 @@ Partial Class Form1
     'Label34
     '
     Me.Label34.AutoSize = True
-    Me.Label34.Location = New System.Drawing.Point(16, 114)
+    Me.Label34.Location = New System.Drawing.Point(16, 146)
     Me.Label34.Name = "Label34"
     Me.Label34.Size = New System.Drawing.Size(86, 13)
     Me.Label34.TabIndex = 65
     Me.Label34.Text = "Portfolio Type ID"
-    '
-    'tbInvestorID
-    '
-    Me.tbInvestorID.Location = New System.Drawing.Point(19, 86)
-    Me.tbInvestorID.Name = "tbInvestorID"
-    Me.tbInvestorID.Size = New System.Drawing.Size(112, 20)
-    Me.tbInvestorID.TabIndex = 62
-    '
-    'Label33
-    '
-    Me.Label33.AutoSize = True
-    Me.Label33.Location = New System.Drawing.Point(16, 70)
-    Me.Label33.Name = "Label33"
-    Me.Label33.Size = New System.Drawing.Size(56, 13)
-    Me.Label33.TabIndex = 63
-    Me.Label33.Text = "InvestorID"
     '
     'btGetPortfolioList
     '
@@ -1238,6 +1184,41 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
     '
+    'lbInvestorID
+    '
+    Me.lbInvestorID.AutoSize = True
+    Me.lbInvestorID.Location = New System.Drawing.Point(16, 64)
+    Me.lbInvestorID.Name = "lbInvestorID"
+    Me.lbInvestorID.Size = New System.Drawing.Size(62, 13)
+    Me.lbInvestorID.TabIndex = 87
+    Me.lbInvestorID.Text = "InvestorID: "
+    '
+    'cbPrimary
+    '
+    Me.cbPrimary.AutoSize = True
+    Me.cbPrimary.Location = New System.Drawing.Point(19, 228)
+    Me.cbPrimary.Name = "cbPrimary"
+    Me.cbPrimary.Size = New System.Drawing.Size(60, 17)
+    Me.cbPrimary.TabIndex = 88
+    Me.cbPrimary.Text = "Primary"
+    Me.cbPrimary.UseVisualStyleBackColor = True
+    '
+    'tbInvestorBankDetailID
+    '
+    Me.tbInvestorBankDetailID.Location = New System.Drawing.Point(19, 118)
+    Me.tbInvestorBankDetailID.Name = "tbInvestorBankDetailID"
+    Me.tbInvestorBankDetailID.Size = New System.Drawing.Size(112, 20)
+    Me.tbInvestorBankDetailID.TabIndex = 63
+    '
+    'Label5
+    '
+    Me.Label5.AutoSize = True
+    Me.Label5.Location = New System.Drawing.Point(16, 102)
+    Me.Label5.Name = "Label5"
+    Me.Label5.Size = New System.Drawing.Size(117, 13)
+    Me.Label5.TabIndex = 90
+    Me.Label5.Text = "Investor Bank Detail ID"
+    '
     'Form1
     '
     Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -1287,7 +1268,6 @@ Partial Class Form1
   Friend WithEvents Label11 As System.Windows.Forms.Label
   Friend WithEvents Label12 As System.Windows.Forms.Label
   Friend WithEvents tbInvestorSurname As System.Windows.Forms.TextBox
-  Friend WithEvents btAddInvestor As System.Windows.Forms.Button
   Friend WithEvents tbInvestorEmail As System.Windows.Forms.TextBox
   Friend WithEvents Label17 As System.Windows.Forms.Label
   Friend WithEvents tbInvestorCellNo As System.Windows.Forms.TextBox
@@ -1298,10 +1278,7 @@ Partial Class Form1
   Friend WithEvents Label18 As System.Windows.Forms.Label
   Friend WithEvents Label16 As System.Windows.Forms.Label
   Friend WithEvents btUpdateInvestor As System.Windows.Forms.Button
-  Friend WithEvents btDeleteInvestor As System.Windows.Forms.Button
   Friend WithEvents btGetInvestor As System.Windows.Forms.Button
-  Friend WithEvents Label5 As System.Windows.Forms.Label
-  Friend WithEvents TextBox5 As System.Windows.Forms.TextBox
   Friend WithEvents Label19 As System.Windows.Forms.Label
   Friend WithEvents tbOTPMethod As System.Windows.Forms.TextBox
   Friend WithEvents cbReadyToInvest As System.Windows.Forms.CheckBox
@@ -1338,8 +1315,6 @@ Partial Class Form1
   Friend WithEvents btGetPortfolio As System.Windows.Forms.Button
   Friend WithEvents Label32 As System.Windows.Forms.Label
   Friend WithEvents tbPortfolioGUID As System.Windows.Forms.TextBox
-  Friend WithEvents tbInvestorID As System.Windows.Forms.TextBox
-  Friend WithEvents Label33 As System.Windows.Forms.Label
   Friend WithEvents tbPortfolioTypeID As System.Windows.Forms.TextBox
   Friend WithEvents Label34 As System.Windows.Forms.Label
   Friend WithEvents btUpdatePortfolio As System.Windows.Forms.Button
@@ -1379,5 +1354,9 @@ Partial Class Form1
   Friend WithEvents Label39 As System.Windows.Forms.Label
   Friend WithEvents tbDocumentTypeID As System.Windows.Forms.TextBox
   Friend WithEvents btGetInvestorStatusList As System.Windows.Forms.Button
+  Friend WithEvents lbInvestorID As System.Windows.Forms.Label
+  Friend WithEvents cbPrimary As System.Windows.Forms.CheckBox
+  Friend WithEvents tbInvestorBankDetailID As System.Windows.Forms.TextBox
+  Friend WithEvents Label5 As System.Windows.Forms.Label
 
 End Class

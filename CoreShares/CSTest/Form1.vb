@@ -300,10 +300,10 @@ Public Class Form1
       Dim Portfolio = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.Portfolio)(jsonResult)
       ' Set Fields Here
       With Portfolio
-        tbInvestorID.Text = .InvestorID
+        lbInvestorID.Text &= .InvestorID
         tbPortfolioTypeID.Text = .PortfolioTypeID
         dtpTermsAcceptedDate.Value = .TermsAcceptedDate
-        'tbInvestorFirstname.Text = .FirstName
+        cbPrimary.Checked = .PrimaryInd
         'tbInvestorSurname.Text = .Surname
       End With
 
@@ -314,15 +314,16 @@ Public Class Form1
   Private Sub btAddPortfolio_Click(sender As Object, e As EventArgs) Handles btAddPortfolio.Click
     If LoggedIn() Then
 
-      Dim GUID As Guid
-      GUID = GUID.NewGuid()
+      'Dim GUID As Guid
+      'GUID = GUID.NewGuid()
 
       Dim Portfolio As New CSWeb.Api.Models.Portfolio() With {
-      .Guid = GUID,
-      .InvestorID = tbInvestorID.Text,
-      .PortfolioTypeID = tbPortfolioTypeID.Text,
-      .TermsAcceptedDate = dtpTermsAcceptedDate.Value
+        .PortfolioTypeID = tbPortfolioTypeID.Text,
+        .TermsAcceptedDate = dtpTermsAcceptedDate.Value,
+        .PrimaryInd = cbPrimary.Checked
       }
+      '.Guid = GUID,
+      '.InvestorID = tbInvestorID.Text,
 
       Post("Portfolio", "PostPortfolio", Portfolio)
 
@@ -516,75 +517,75 @@ Public Class Form1
 #Region " Investors "
 
 
-  Private Sub btAddInvestor_Click(sender As Object, e As EventArgs) Handles btAddInvestor.Click
+  'Private Sub btAddInvestor_Click(sender As Object, e As EventArgs)
 
-    If LoggedIn() Then
+  '  If LoggedIn() Then
 
-      Dim GUID As Guid
-      GUID = GUID.NewGuid()
-      Dim UserID As Integer
-      If tbInvestorUserID.Text.Length > 0 Then
-        UserID = tbInvestorUserID.Text
-      End If
-
-
-      Dim investor As New CSWeb.Api.Models.Investor() With {
-        .Guid = GUID,
-        .UserID = UserID,
-        .FirstName = tbInvestorFirstname.Text,
-        .Surname = tbInvestorSurname.Text,
-        .EmailAddress = tbInvestorEmail.Text,
-        .CellNo = tbInvestorCellNo.Text,
-        .IDNo = tbInvestorIDNo.Text,
-        .TaxNumber = tbTaxNumber.Text,
-        .AddressLine1 = tbAddressLine1.Text,
-        .AddressLine2 = tbAddressLine2.Text,
-        .PostalCode = tbPostalCode.Text
-        }
-      '.OTPMethod = tbOTPMethod.Text,
-      '.CountryID = tbCountryID.Text,
-      '.InvestorTypeID = tbInvestorTypeID.Text,
-      '.BirthDate = tbBirthDate.Text,
-
-      Post("Investor", "PostInvestor", investor)
-
-      'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Investor/PostInvestor"), HttpWebRequest)
-      'httpWebRequest.ContentType = "application/json"
-
-      'Dim root As JToken = JObject.Parse(JsonToken)
-      'Dim Token As JToken = root("AuthToken")
-      'Dim ExpireDate As JToken = root("ExpiryDate")
-
-      'httpWebRequest.Headers.Set("Token", Token.ToString)
-      'httpWebRequest.Method = "POST"
-
-      'Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
-
-      '  streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(investor))
-      '  streamWriter.Flush()
-      '  streamWriter.Close()
-
-      'End Using
-      'Try
-
-      '  TestUtils.OverrideCertificateValidation()
-
-      '  Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
-      '  Using streamReader = New StreamReader(httpResponse.GetResponseStream())
-      '    Dim result = streamReader.ReadToEnd()
-      '    MessageBox.Show(result)
-      '  End Using
-      'Catch ex As Exception
-      '  Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
-      '    Dim err = sr.ReadToEnd()
-      '    MessageBox.Show(err)
-      '  End Using
-      'End Try
-
-    End If
+  '    Dim GUID As Guid
+  '    GUID = GUID.NewGuid()
+  '    Dim UserID As Integer
+  '    If tbInvestorUserID.Text.Length > 0 Then
+  '      UserID = tbInvestorUserID.Text
+  '    End If
 
 
-  End Sub
+  '    Dim investor As New CSWeb.Api.Models.Investor() With {
+  '      .Guid = GUID,
+  '      .UserID = UserID,
+  '      .FirstName = tbInvestorFirstname.Text,
+  '      .Surname = tbInvestorSurname.Text,
+  '      .EmailAddress = tbInvestorEmail.Text,
+  '      .CellNo = tbInvestorCellNo.Text,
+  '      .IDNo = tbInvestorIDNo.Text,
+  '      .TaxNumber = tbTaxNumber.Text,
+  '      .AddressLine1 = tbAddressLine1.Text,
+  '      .AddressLine2 = tbAddressLine2.Text,
+  '      .PostalCode = tbPostalCode.Text
+  '      }
+  '    '.OTPMethod = tbOTPMethod.Text,
+  '    '.CountryID = tbCountryID.Text,
+  '    '.InvestorTypeID = tbInvestorTypeID.Text,
+  '    '.BirthDate = tbBirthDate.Text,
+
+  '    Post("Investor", "PostInvestor", investor)
+
+  '    'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Investor/PostInvestor"), HttpWebRequest)
+  '    'httpWebRequest.ContentType = "application/json"
+
+  '    'Dim root As JToken = JObject.Parse(JsonToken)
+  '    'Dim Token As JToken = root("AuthToken")
+  '    'Dim ExpireDate As JToken = root("ExpiryDate")
+
+  '    'httpWebRequest.Headers.Set("Token", Token.ToString)
+  '    'httpWebRequest.Method = "POST"
+
+  '    'Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+  '    '  streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(investor))
+  '    '  streamWriter.Flush()
+  '    '  streamWriter.Close()
+
+  '    'End Using
+  '    'Try
+
+  '    '  TestUtils.OverrideCertificateValidation()
+
+  '    '  Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+  '    '  Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+  '    '    Dim result = streamReader.ReadToEnd()
+  '    '    MessageBox.Show(result)
+  '    '  End Using
+  '    'Catch ex As Exception
+  '    '  Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+  '    '    Dim err = sr.ReadToEnd()
+  '    '    MessageBox.Show(err)
+  '    '  End Using
+  '    'End Try
+
+  '  End If
+
+
+  'End Sub
 
   Private Sub btUpdateInvestor_Click(sender As Object, e As EventArgs) Handles btUpdateInvestor.Click
 
@@ -611,7 +612,7 @@ Public Class Form1
       .BranchCode = tbBranchCode.Text
       }
 
-      Put("Investor", "PutInvestor", investor, TextBox5.Text)
+      Put("Investor", "PutInvestor", investor) ', TextBox5.Text)
 
       'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Investor/PutInvestor?guidString=" + TextBox5.Text), HttpWebRequest)
       'httpWebRequest.ContentType = "application/json"
@@ -652,52 +653,52 @@ Public Class Form1
 
   End Sub
 
-  Private Sub btDeleteInvestor_Click(sender As Object, e As EventArgs) Handles btDeleteInvestor.Click
+  'Private Sub btDeleteInvestor_Click(sender As Object, e As EventArgs) Handles btDeleteInvestor.Click
 
-    If LoggedIn() Then
-      'If JsonToken <> "" Then
+  '  If LoggedIn() Then
+  '    'If JsonToken <> "" Then
 
-      Delete("Investor", "DeleteInvestor", TextBox5.Text)
+  '    Delete("Investor", "DeleteInvestor", TextBox5.Text)
 
-      'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Investor/DeleteInvestor?guidString=" + TextBox5.Text), HttpWebRequest)
-      'httpWebRequest.ContentType = "application/json"
+  '    'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Investor/DeleteInvestor?guidString=" + TextBox5.Text), HttpWebRequest)
+  '    'httpWebRequest.ContentType = "application/json"
 
-      'Dim root As JToken = JObject.Parse(JsonToken)
-      'Dim Token As JToken = root("AuthToken")
-      'Dim ExpireDate As JToken = root("ExpiryDate")
+  '    'Dim root As JToken = JObject.Parse(JsonToken)
+  '    'Dim Token As JToken = root("AuthToken")
+  '    'Dim ExpireDate As JToken = root("ExpiryDate")
 
-      'httpWebRequest.Headers.Set("Token", Token.ToString)
-      'httpWebRequest.Method = "DELETE"
+  '    'httpWebRequest.Headers.Set("Token", Token.ToString)
+  '    'httpWebRequest.Method = "DELETE"
 
-      'Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+  '    'Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
 
-      '  streamWriter.Write(False)
-      '  streamWriter.Flush()
-      '  streamWriter.Close()
+  '    '  streamWriter.Write(False)
+  '    '  streamWriter.Flush()
+  '    '  streamWriter.Close()
 
-      'End Using
-      'Try
+  '    'End Using
+  '    'Try
 
-      '  'TestUtils.OverrideCertificateValidation()
+  '    '  'TestUtils.OverrideCertificateValidation()
 
-      '  Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
-      '  Using streamReader = New StreamReader(httpResponse.GetResponseStream())
-      '    Dim result = streamReader.ReadToEnd()
-      '    MessageBox.Show(result)
-      '  End Using
-      'Catch ex As Exception
-      '  Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
-      '    Dim err = sr.ReadToEnd()
-      '    MessageBox.Show(err)
-      '  End Using
-      'End Try
+  '    '  Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+  '    '  Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+  '    '    Dim result = streamReader.ReadToEnd()
+  '    '    MessageBox.Show(result)
+  '    '  End Using
+  '    'Catch ex As Exception
+  '    '  Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+  '    '    Dim err = sr.ReadToEnd()
+  '    '    MessageBox.Show(err)
+  '    '  End Using
+  '    'End Try
 
-      'Else
-      '  MessageBox.Show("Please Login first")
+  '    'Else
+  '    '  MessageBox.Show("Please Login first")
 
-    End If
+  '  End If
 
-  End Sub
+  'End Sub
 
   Private Sub btGetInvestor_Click(sender As Object, e As EventArgs) Handles btGetInvestor.Click
 
@@ -705,7 +706,7 @@ Public Class Form1
 
       'Try
 
-      Dim jsonResult = GetItem("Investor", "GetInvestor", TextBox5.Text)
+      Dim jsonResult = GetItem("Investor", "GetInvestor") ', TextBox5.Text)
 
       Dim Investor = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.Investor)(jsonResult)
       ' Set Fields Here
@@ -832,7 +833,7 @@ Public Class Form1
 #End Region
 
 
-  Private Function GetItem(ControllerName As String, MethodName As String, RequestValue As String) As String
+  Private Function GetItem(ControllerName As String, MethodName As String, Optional RequestValue As String = "") As String
 
     Try
 
@@ -848,7 +849,14 @@ Public Class Form1
       'Dim g As New Guid
       'RequestValue = g.ToString
 
-      Dim request = DirectCast(WebRequest.Create(BaseURI + ControllerName + "/" + MethodName + "?guidString=" + RequestValue), HttpWebRequest) '  '"InvestorDetails/" + TextBox5.Text
+      Dim RequestURL As String
+      If RequestValue = "" Then
+        RequestURL = BaseURI + ControllerName + "/" + MethodName
+      Else
+        RequestURL = BaseURI + ControllerName + "/" + MethodName + "?guidString=" + RequestValue
+      End If
+
+      Dim request = DirectCast(WebRequest.Create(RequestURL), HttpWebRequest) '  '"InvestorDetails/" + TextBox5.Text
       request.ContentType = "application/json" 'replace xml with Json to use json
       request.Headers.Set("Token", Token.ToString)
       Dim response As HttpWebResponse = Nothing
@@ -933,7 +941,14 @@ Public Class Form1
 
   End Sub
 
-  Private Sub Put(ControllerName As String, MethodName As String, Item As CSWeb.Api.Models.APIModelBaseBase, guidString As String)
+  Private Sub Put(ControllerName As String, MethodName As String, Item As CSWeb.Api.Models.APIModelBaseBase, Optional guidString As String = "")
+
+    Dim RequestURL As String
+    If guidString = "" Then
+      RequestURL = BaseURI + ControllerName + "/" + MethodName
+    Else
+      RequestURL = BaseURI + ControllerName + "/" + MethodName + "?guidString=" + guidString
+    End If
 
     Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + ControllerName + "/" + MethodName + "?guidString=" + guidString), HttpWebRequest)
     httpWebRequest.ContentType = "application/json"
@@ -972,7 +987,7 @@ Public Class Form1
 
   Private Sub Delete(ControllerName As String, MethodName As String, guidString As String)
 
-    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + ControllerName + "/" + MethodName + "?guidString=" + TextBox5.Text), HttpWebRequest)
+    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + ControllerName + "/" + MethodName + "?guidString=" + guidString), HttpWebRequest)
     httpWebRequest.ContentType = "application/json"
 
     Dim root As JToken = JObject.Parse(JsonToken)

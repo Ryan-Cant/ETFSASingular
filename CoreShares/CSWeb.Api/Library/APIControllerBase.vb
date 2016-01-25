@@ -13,11 +13,11 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
     Try
 
       Dim guid As Guid
-      Dim ObjectList As L
+      'Dim ObjectList As L
 
       'If TypeOf ID Is String Then
       guid = guid.Parse(guidString)
-      ObjectList = GetItemFromBusinessObject(guid)
+      'ObjectList = GetItemFromBusinessObject(guid)
       'ElseIf TypeOf ID Is Integer Then
       '  ObjectList = GetItemFromBusinessObjectByID(ID)
       'Else
@@ -27,8 +27,11 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
       Dim Obj As O
       Dim Model As New M()
 
-      Obj = ObjectList(0)
-
+      Obj = GetItemFromBusinessObject(guid)
+      If Obj Is Nothing Then
+        Throw New HttpException(410, Name & " not found.")
+      End If
+      'Obj = ObjectList(0)
       BuildModel(Model, Obj)
 
       Return Model
@@ -99,16 +102,47 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
 
   End Function
 
+
   ' PUT api/Object
   Protected Function Put(ByVal guidString As String, ByVal Model As M) As APIResponse
-
     Try
 
       Dim guid As Guid = guid.Parse(guidString)
-      Dim ObjectList As L = GetItemFromBusinessObject(guid)
-      Dim Obj As O
+      'Dim ObjectList As L = GetItemFromBusinessObject(guid)
+      Dim Obj As O = GetItemFromBusinessObject(guid)
 
-      Obj = ObjectList(0)
+      'Obj = ObjectList(0)
+      If Obj Is Nothing Then
+        Throw New HttpException(410, Name & " not found.")
+      End If
+
+      Return Put(Obj, Model)
+
+    Catch ArgNullEx As ArgumentNullException
+      If guidString = "" Then
+        Throw New HttpException(400, "guidString argument cannot be empty.")
+      Else
+        Throw ArgNullEx
+      End If
+    Catch ArgumentOutOfRangeEx As ArgumentOutOfRangeException
+      Throw New HttpException(410, "No " & Name & " exists for GUID " & guidString & ".")
+    Catch FormatEx As System.FormatException
+      Throw Singular.Debug.GetBaseException(FormatEx)
+    End Try
+
+
+  End Function
+
+  ' PUT api/Object
+  Protected Function Put(ByRef Obj As O, ByVal Model As M) As APIResponse
+
+    Try
+
+      'Dim guid As Guid = guid.Parse(guidString)
+      'Dim ObjectList As L = GetItemFromBusinessObject(guid)
+      'Dim Obj As O
+
+      'Obj = ObjectList(0)
 
       BuildObject(Obj, Model)
 
@@ -134,16 +168,6 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
 
       Return Response
 
-    Catch ArgNullEx As ArgumentNullException
-      If guidString = "" Then
-        Throw New HttpException(400, "guidString argument cannot be empty.")
-      Else
-        Throw ArgNullEx
-      End If
-    Catch ArgumentOutOfRangeEx As ArgumentOutOfRangeException
-      Throw New HttpException(410, "No " & Name & " exists for GUID " & guidString & ".")
-    Catch FormatEx As System.FormatException
-      Throw Singular.Debug.GetBaseException(FormatEx)
     Catch DataPortalEx As Csla.DataPortalException
       Dim InnerEx = DataPortalEx.InnerException
       If InnerEx.InnerException IsNot Nothing AndAlso InnerEx.InnerException.GetType() = GetType(System.Data.SqlClient.SqlException) Then
@@ -218,7 +242,7 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
 
   End Sub
 
-  Protected MustOverride Function GetItemFromBusinessObject(ByRef guid As Guid) As L
+  Protected MustOverride Function GetItemFromBusinessObject(ByRef guid As Guid) As O
 
   Protected MustOverride Function GetItemFromObjectList(ByRef List As L, ByVal guid As Guid) As O
 

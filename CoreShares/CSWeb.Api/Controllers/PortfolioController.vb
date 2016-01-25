@@ -34,9 +34,16 @@ Public Class PortfolioController
 
   End Sub
 
-  Protected Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Investors.PortfolioList
+  Protected Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Investors.Portfolio
 
-    Return CSLib.Investors.PortfolioList.GetPortfolioList(guid)
+    'Return CSLib.Investors.PortfolioList.GetPortfolioList(guid)
+
+    Dim portfolioList As CSLib.Investors.PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(guid)
+    Dim portfolio As CSLib.Investors.Portfolio = Nothing
+    If portfolioList.Count > 0 Then
+      portfolio = portfolioList(0)
+    End If
+    Return portfolio
 
   End Function
 

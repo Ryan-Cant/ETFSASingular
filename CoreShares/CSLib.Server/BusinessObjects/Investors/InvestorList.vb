@@ -27,16 +27,16 @@ Namespace Investors
 
     End Function
 
-    Public Function GetItemByGuid(guid As Guid) As Investor
+    'Public Function GetItemByGuid(guid As Guid) As Investor
 
-      For Each child As Investor In Me
-        If child.Guid = guid Then
-          Return child
-        End If
-      Next
-      Return Nothing
+    '  For Each child As Investor In Me
+    '    If child.Guid = guid Then
+    '      Return child
+    '    End If
+    '  Next
+    '  Return Nothing
 
-    End Function
+    'End Function
 
     Public Overrides Function ToString() As String
 
@@ -65,25 +65,25 @@ Namespace Investors
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
-      Public GUID As Guid
-      Public InvestorID As Integer = 0
+      'Public GUID As Guid
+      'Public InvestorID As Integer = 0
 
       Public Sub New()
 
 
       End Sub
 
-      Public Sub New(ByVal GUID As Guid)
+      'Public Sub New(ByVal GUID As Guid)
 
-        Me.GUID = GUID
+      '  Me.GUID = GUID
 
-      End Sub
+      'End Sub
 
-      Public Sub New(ByVal InvestorID As Integer)
+      'Public Sub New(ByVal InvestorID As Integer)
 
-        Me.InvestorID = InvestorID
+      '  Me.InvestorID = InvestorID
 
-      End Sub
+      'End Sub
 
     End Class
 
@@ -105,17 +105,17 @@ Namespace Investors
 
     End Function
 
-    Public Shared Function GetInvestorList(ByVal guid As Guid) As InvestorList
+    'Public Shared Function GetInvestorList(ByVal guid As Guid) As InvestorList
 
-      Return DataPortal.Fetch(Of InvestorList)(New Criteria(guid))
+    '  Return DataPortal.Fetch(Of InvestorList)(New Criteria(guid))
 
-    End Function
+    'End Function
 
-    Public Shared Function GetInvestorList(ByVal InvestorID As Integer) As InvestorList
+    'Public Shared Function GetInvestorList(ByVal InvestorID As Integer) As InvestorList
 
-      Return DataPortal.Fetch(Of InvestorList)(New Criteria(InvestorID))
+    '  Return DataPortal.Fetch(Of InvestorList)(New Criteria(InvestorID))
 
-    End Function
+    'End Function
 
     Private Sub Fetch(sdr As SafeDataReader)
 
@@ -156,11 +156,13 @@ Namespace Investors
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getInvestorList"
-            If Not crit.GUID = Guid.Empty Then
-              cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
-            ElseIf crit.InvestorID > 0 Then
-              cm.Parameters.AddWithValue("@InvestorID", Singular.Misc.NothingDBNull(crit.InvestorID))
-            End If
+            cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
+            'If Not crit.GUID = Guid.Empty Then
+            '  cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
+            'Else
+            'If crit.InvestorID > 0 Then
+            '  cm.Parameters.AddWithValue("@InvestorID", Singular.Misc.NothingDBNull(crit.InvestorID))
+            'End If
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

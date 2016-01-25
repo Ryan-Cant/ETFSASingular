@@ -23,9 +23,14 @@ Public Class InvestorDocumentController
   End Function
 
 
-  Protected Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Investors.InvestorDocumentList
+  Protected Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Investors.InvestorDocument
 
-    Return CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList(guid)
+    Dim invDocList As CSLib.Investors.InvestorDocumentList = CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList(guid)
+    Dim invDoc As CSLib.Investors.InvestorDocument = Nothing
+    If invDocList.Count > 0 Then
+      invDoc = invDocList(0)
+    End If
+    Return invDoc
 
   End Function
 

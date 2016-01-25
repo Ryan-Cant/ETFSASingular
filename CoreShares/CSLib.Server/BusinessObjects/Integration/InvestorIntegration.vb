@@ -32,7 +32,7 @@ Namespace Integration
 
     Public Shared Function SubmitFICAVerification(ByRef guid As Guid) As CSLib.Investors.InvestorList
 
-      Dim invList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList(guid)
+      Dim invList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList()
       Dim inv As CSLib.Investors.Investor = invList(0)
 
       ' TODO: Fix this puppy (Changed for testing)
@@ -85,7 +85,7 @@ Namespace Integration
 
       End If
 
-      invList = CSLib.Investors.InvestorList.GetInvestorList(guid)
+      invList = CSLib.Investors.InvestorList.GetInvestorList()
 
       Return invList
 

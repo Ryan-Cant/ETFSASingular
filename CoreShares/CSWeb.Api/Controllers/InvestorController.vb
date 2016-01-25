@@ -4,49 +4,66 @@ Imports System.Web.Http
 Public Class InvestorController
   Inherits APIControllerBase(Of CSLib.Investors.Investor, CSLib.Investors.InvestorList, Api.Models.Investor)
 
-  Public Function GetInvestor(ByVal guidString As String) As Api.Models.Investor
+  Public Function GetInvestor() As Api.Models.Investor
 
-    Return GetItem(guidString)
-
-  End Function
-
-  Public Function PostInvestor(<FromBody()> ByVal Model As Api.Models.Investor) As APIResponse
-
-    Return Post(Model)
-
-  End Function
-
-  Public Function PutInvestor(ByVal guidString As String, <FromBody()> ByVal Model As Api.Models.Investor) As APIResponse
-
-    Return Put(guidString, Model)
+    Dim list As List(Of Api.Models.Investor) = GetList()
+    Dim inv As Api.Models.Investor = Nothing
+    If list.Count > 0 Then
+      inv = list(0)
+    Else
+      Throw New HttpException(410, "Investor not found. Please contact Singular Systems")
+    End If
+    Return inv
 
   End Function
 
-  Public Sub DeleteInvestor(ByVal guidString As String)
+  'Public Function PostInvestor(<FromBody()> ByVal Model As Api.Models.Investor) As APIResponse
 
-    Delete(guidString)
+  '  Return Post(Model)
 
-  End Sub
+  'End Function
+
+  Public Function PutInvestor(<FromBody()> ByVal Model As Api.Models.Investor) As APIResponse
+
+    Return Put(GetItemFromBusinessObject(), Model)
+
+  End Function
+
+  'Public Sub DeleteInvestor(ByVal guidString As String)
+
+  '  Delete(guidString)
+
+  'End Sub
 
   Public Function GetFICAVerified() As CSLib.Investors.InvestorList
 
     Return CSLib.Integration.InvestorIntegration.SubmitFICAVerification(Guid.Parse("A088DD32-A3D9-4440-930F-88209F7EBE86"))
 
+  End Function
+
+  Protected Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Investors.Investor
+
+    Return GetItemFromBusinessObject()
 
   End Function
 
-  Protected Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Investors.InvestorList
+  Protected Overloads Function GetItemFromBusinessObject() As CSLib.Investors.Investor
 
-    Dim invList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList(guid)
-    Dim inv As CSLib.Investors.Investor = invList(0)
-    If inv.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.FICAVerified Then
-      ' Call Global API to fetch balances
-      ' If Investor has a balance, first ensure the balance is updated in the DB
-      ' then use Investor.UpdateInvestorStatusHistory sub to insert a new InvestorStatusHistory record
-      CSLib.Investors.Investor.UpdateInvestorStatusHistory(inv.InvestorID)
-      invList = CSLib.Investors.InvestorList.GetInvestorList(guid)
+    Dim invList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList()
+    Dim inv As CSLib.Investors.Investor = Nothing
+    If invList.Count > 0 Then
+      inv = invList(0)
+      If inv.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.FICAVerified Then
+        ' Call Global API to fetch balances
+        ' If Investor has a balance, first ensure the balance is updated in the DB
+        ' then use Investor.UpdateInvestorStatusHistory sub to insert a new InvestorStatusHistory record
+        CSLib.Investors.Investor.UpdateInvestorStatusHistory()
+        invList = CSLib.Investors.InvestorList.GetInvestorList()
+      End If
+    Else
+      Throw New HttpException(410, "Investor not found. Please contact Singular Systems")
     End If
-    Return invList
+    Return inv
 
   End Function
 
@@ -58,7 +75,7 @@ Public Class InvestorController
 
   Protected Overrides Function GetItemFromObjectList(ByRef List As CSLib.Investors.InvestorList, guid As Guid) As CSLib.Investors.Investor
 
-    Return CSLib.Investors.InvestorList.GetInvestorList().GetItemByGuid(guid)
+    Return List(0)
 
   End Function
 

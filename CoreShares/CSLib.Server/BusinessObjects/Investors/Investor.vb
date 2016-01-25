@@ -312,12 +312,12 @@ Namespace Investors
 
 #Region " Methods "
 
-    Public Shared Sub UpdateInvestorStatusHistory(ByVal InvestorID As Integer)
+    Public Shared Sub UpdateInvestorStatusHistory()
       ' Run proc to check if Status has changed. If status has changed this proc will insert a new status history record
       Try
 
         Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
-        cProc.Parameters.AddWithValue("@InvestorID", InvestorID)
+        cProc.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
         'cProc.FetchType = CommandProc.FetchTypes.DataRow
         cProc = cProc.Execute()
 
@@ -473,7 +473,7 @@ Namespace Investors
     Protected Overrides Sub InsertUpdate(cm As SqlCommand)
       MyBase.InsertUpdate(cm)
 
-      UpdateInvestorStatusHistory(InvestorID)
+      UpdateInvestorStatusHistory()
 
     End Sub
 

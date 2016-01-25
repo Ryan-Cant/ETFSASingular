@@ -34,9 +34,16 @@ Public Class TradeRequestController
 
   End Sub
 
-  Protected Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Trades.TradeRequestList
+  Protected Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Trades.TradeRequest
 
-    Return CSLib.Trades.TradeRequestList.GetTradeRequestList(guid)
+    'Return CSLib.Trades.TradeRequestList.GetTradeRequestList(guid)
+
+    Dim tradeRequestList As CSLib.Trades.TradeRequestList = CSLib.Trades.TradeRequestList.GetTradeRequestList(guid)
+    Dim tradeRequest As CSLib.Trades.TradeRequest = Nothing
+    If tradeRequestList.Count > 0 Then
+      tradeRequest = tradeRequestList(0)
+    End If
+    Return tradeRequest
 
   End Function
 

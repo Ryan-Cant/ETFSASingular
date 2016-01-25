@@ -33,15 +33,14 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Investor value
     ''' </summary>
-    <Display(Name:="Investor", Description:=""),
-    Required(ErrorMessage:="Investor required")>
-    Public Property InvestorID() As Integer?
+    <Display(Name:="Investor", Description:="")>
+    Public ReadOnly Property InvestorID() As Integer?
       Get
         Return GetProperty(InvestorIDProperty)
       End Get
-      Set(ByVal Value As Integer?)
-        SetProperty(InvestorIDProperty, Value)
-      End Set
+      'Set(ByVal Value As Integer?)
+      '  SetProperty(InvestorIDProperty, Value)
+      'End Set
     End Property
 
     Public Shared PortfolioTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.PortfolioTypeID, "Portfolio Type", Nothing)
@@ -195,9 +194,10 @@ Namespace Investors
 
       AddPrimaryKeyParam(cm, PortfolioIDProperty)
 
-      cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
       If Me.IsNew Then
-        cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
+        cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
+        'cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
+        cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
         cm.Parameters.AddWithValue("@PortfolioTypeID", GetProperty(PortfolioTypeIDProperty))
         cm.Parameters.AddWithValue("@InvestorBankDetailID", Singular.Misc.ZeroNothingDBNull(InvestorBankDetailID))
         cm.Parameters.AddWithValue("@PrimaryInd", GetProperty(PrimaryIndProperty))
@@ -217,7 +217,7 @@ Namespace Investors
     Protected Overrides Sub InsertUpdate(cm As SqlCommand)
       MyBase.InsertUpdate(cm)
       
-      Investor.UpdateInvestorStatusHistory(InvestorID)
+      Investor.UpdateInvestorStatusHistory()
 
     End Sub
 
