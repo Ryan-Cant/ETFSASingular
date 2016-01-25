@@ -144,18 +144,13 @@ Public Class Form1
     Dim Path As String
     Path = "C:\test.txt"
 
-
     Dim FileBytes As Byte()
-
     FileBytes = File.ReadAllBytes(Path)
 
-    'System.IO.File.ReadAllLines(Path)
     Dim FileName As String
     FileName = "Test"
 
-
     If JsonToken <> "" Then
-
 
       Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Document/InsertDocument"), HttpWebRequest)
       httpWebRequest.ContentType = "application/octet-stream"
@@ -197,37 +192,57 @@ Public Class Form1
 
   End Sub
 
-  Private Sub btnGetDocument_Click(sender As Object, e As EventArgs) Handles btnGetDocument.Click
+  'Private Sub btnGetDocument_Click(sender As Object, e As EventArgs) Handles btnGetDocumentList.Click
 
-    If JsonToken <> "" Then
+  '  If JsonToken <> "" Then
 
-      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Document/GetDocument?DocumentID=3"), HttpWebRequest)
-      httpWebRequest.ContentType = "application/octet-stream"
+  '    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Document/GetDocument?DocumentID=3"), HttpWebRequest)
+  '    httpWebRequest.ContentType = "application/octet-stream"
 
-      Dim root As JToken = JObject.Parse(JsonToken)
-      Dim Token As JToken = root("AuthToken")
-      httpWebRequest.Headers.Set("Token", Token.ToString)
+  '    Dim root As JToken = JObject.Parse(JsonToken)
+  '    Dim Token As JToken = root("AuthToken")
+  '    httpWebRequest.Headers.Set("Token", Token.ToString)
 
-      httpWebRequest.Method = "GET"
+  '    httpWebRequest.Method = "GET"
 
-      Try
+  '    Try
 
-        TestUtils.OverrideCertificateValidation()
+  '      TestUtils.OverrideCertificateValidation()
 
-        Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
-        Using streamReader = New StreamReader(httpResponse.GetResponseStream())
-          Dim result = streamReader.ReadToEnd()
-          MessageBox.Show(result)
-        End Using
-      Catch ex As Exception
-        Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
-          Dim err = sr.ReadToEnd()
-          MessageBox.Show(err)
-        End Using
-      End Try
+  '      Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+  '      Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+  '        Dim result = streamReader.ReadToEnd()
+  '        MessageBox.Show(result)
+  '      End Using
+  '    Catch ex As Exception
+  '      Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+  '        Dim err = sr.ReadToEnd()
+  '        MessageBox.Show(err)
+  '      End Using
+  '    End Try
 
-    Else
-      MessageBox.Show("Please Login first")
+  '  Else
+  '    MessageBox.Show("Please Login first")
+  '  End If
+
+  'End Sub
+
+  Private Sub btnGetDocumentList_Click(sender As Object, e As EventArgs) Handles btnGetDocumentList.Click
+
+    If LoggedIn() Then
+
+      GetList("InvestorDocument", "GetInvestorDocumentList")
+
+      'Dim Portfolio = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.Portfolio)(jsonResult)
+      '' Set Fields Here
+      'With Portfolio
+      '  lbInvestorID.Text &= .InvestorID
+      '  tbPortfolioTypeID.Text = .PortfolioTypeID
+      '  dtpTermsAcceptedDate.Value = .TermsAcceptedDate
+      '  cbPrimary.Checked = .PrimaryInd
+      '  'tbInvestorSurname.Text = .Surname
+      'End With
+
     End If
 
   End Sub
@@ -235,9 +250,9 @@ Public Class Form1
   Private Sub btSaveDoc_Click(sender As Object, e As EventArgs) Handles btSaveDoc.Click
     If JsonToken <> "" Then
 
-      Dim GUID As Guid
+      'Dim GUID As Guid
 
-      GUID = GUID.NewGuid()
+      'GUID = GUID.NewGuid()
 
 
       Dim InvestorDocument As New CSWeb.Api.Models.InvestorDocument() With {
@@ -284,6 +299,8 @@ Public Class Form1
     End If
 
   End Sub
+
+
 
 
 #End Region
@@ -1108,6 +1125,7 @@ Public Class Form1
     End If
 
   End Function
+
 
 End Class
 

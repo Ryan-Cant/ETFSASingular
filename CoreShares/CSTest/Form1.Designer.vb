@@ -53,7 +53,7 @@ Partial Class Form1
     Me.btSaveDoc = New System.Windows.Forms.Button()
     Me.btGetBankAccountTypeList = New System.Windows.Forms.Button()
     Me.btGetBankList = New System.Windows.Forms.Button()
-    Me.btnGetDocument = New System.Windows.Forms.Button()
+    Me.btnGetDocumentList = New System.Windows.Forms.Button()
     Me.btSubmitDoc = New System.Windows.Forms.Button()
     Me.Label31 = New System.Windows.Forms.Label()
     Me.tbInvestorStatusID = New System.Windows.Forms.TextBox()
@@ -101,6 +101,10 @@ Partial Class Form1
     Me.Label12 = New System.Windows.Forms.Label()
     Me.tbInvestorSurname = New System.Windows.Forms.TextBox()
     Me.TabPage3 = New System.Windows.Forms.TabPage()
+    Me.tbInvestorBankDetailID = New System.Windows.Forms.TextBox()
+    Me.Label5 = New System.Windows.Forms.Label()
+    Me.cbPrimary = New System.Windows.Forms.CheckBox()
+    Me.lbInvestorID = New System.Windows.Forms.Label()
     Me.dtpTermsAcceptedDate = New Infragistics.Win.UltraWinEditors.UltraDateTimeEditor()
     Me.Label29 = New System.Windows.Forms.Label()
     Me.btUpdatePortfolio = New System.Windows.Forms.Button()
@@ -134,10 +138,6 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.lbInvestorID = New System.Windows.Forms.Label()
-    Me.cbPrimary = New System.Windows.Forms.CheckBox()
-    Me.tbInvestorBankDetailID = New System.Windows.Forms.TextBox()
-    Me.Label5 = New System.Windows.Forms.Label()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -367,7 +367,7 @@ Partial Class Form1
     Me.TabPage2.Controls.Add(Me.btSaveDoc)
     Me.TabPage2.Controls.Add(Me.btGetBankAccountTypeList)
     Me.TabPage2.Controls.Add(Me.btGetBankList)
-    Me.TabPage2.Controls.Add(Me.btnGetDocument)
+    Me.TabPage2.Controls.Add(Me.btnGetDocumentList)
     Me.TabPage2.Controls.Add(Me.btSubmitDoc)
     Me.TabPage2.Controls.Add(Me.Label31)
     Me.TabPage2.Controls.Add(Me.tbInvestorStatusID)
@@ -465,7 +465,7 @@ Partial Class Form1
     '
     'btSaveDoc
     '
-    Me.btSaveDoc.Location = New System.Drawing.Point(468, 436)
+    Me.btSaveDoc.Location = New System.Drawing.Point(468, 426)
     Me.btSaveDoc.Name = "btSaveDoc"
     Me.btSaveDoc.Size = New System.Drawing.Size(111, 23)
     Me.btSaveDoc.TabIndex = 78
@@ -490,14 +490,14 @@ Partial Class Form1
     Me.btGetBankList.Text = "GetBanks"
     Me.btGetBankList.UseVisualStyleBackColor = True
     '
-    'btnGetDocument
+    'btnGetDocumentList
     '
-    Me.btnGetDocument.Location = New System.Drawing.Point(299, 449)
-    Me.btnGetDocument.Name = "btnGetDocument"
-    Me.btnGetDocument.Size = New System.Drawing.Size(111, 23)
-    Me.btnGetDocument.TabIndex = 75
-    Me.btnGetDocument.Text = "Get Document ID 2"
-    Me.btnGetDocument.UseVisualStyleBackColor = True
+    Me.btnGetDocumentList.Location = New System.Drawing.Point(299, 449)
+    Me.btnGetDocumentList.Name = "btnGetDocumentList"
+    Me.btnGetDocumentList.Size = New System.Drawing.Size(111, 23)
+    Me.btnGetDocumentList.TabIndex = 75
+    Me.btnGetDocumentList.Text = "Get Document List"
+    Me.btnGetDocumentList.UseVisualStyleBackColor = True
     '
     'btSubmitDoc
     '
@@ -898,6 +898,41 @@ Partial Class Form1
     Me.TabPage3.Text = "Portfolios"
     Me.TabPage3.UseVisualStyleBackColor = True
     '
+    'tbInvestorBankDetailID
+    '
+    Me.tbInvestorBankDetailID.Location = New System.Drawing.Point(19, 118)
+    Me.tbInvestorBankDetailID.Name = "tbInvestorBankDetailID"
+    Me.tbInvestorBankDetailID.Size = New System.Drawing.Size(112, 20)
+    Me.tbInvestorBankDetailID.TabIndex = 63
+    '
+    'Label5
+    '
+    Me.Label5.AutoSize = True
+    Me.Label5.Location = New System.Drawing.Point(16, 102)
+    Me.Label5.Name = "Label5"
+    Me.Label5.Size = New System.Drawing.Size(117, 13)
+    Me.Label5.TabIndex = 90
+    Me.Label5.Text = "Investor Bank Detail ID"
+    '
+    'cbPrimary
+    '
+    Me.cbPrimary.AutoSize = True
+    Me.cbPrimary.Location = New System.Drawing.Point(19, 228)
+    Me.cbPrimary.Name = "cbPrimary"
+    Me.cbPrimary.Size = New System.Drawing.Size(60, 17)
+    Me.cbPrimary.TabIndex = 88
+    Me.cbPrimary.Text = "Primary"
+    Me.cbPrimary.UseVisualStyleBackColor = True
+    '
+    'lbInvestorID
+    '
+    Me.lbInvestorID.AutoSize = True
+    Me.lbInvestorID.Location = New System.Drawing.Point(16, 64)
+    Me.lbInvestorID.Name = "lbInvestorID"
+    Me.lbInvestorID.Size = New System.Drawing.Size(62, 13)
+    Me.lbInvestorID.TabIndex = 87
+    Me.lbInvestorID.Text = "InvestorID: "
+    '
     'dtpTermsAcceptedDate
     '
     Me.dtpTermsAcceptedDate.Location = New System.Drawing.Point(19, 201)
@@ -1184,41 +1219,6 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
     '
-    'lbInvestorID
-    '
-    Me.lbInvestorID.AutoSize = True
-    Me.lbInvestorID.Location = New System.Drawing.Point(16, 64)
-    Me.lbInvestorID.Name = "lbInvestorID"
-    Me.lbInvestorID.Size = New System.Drawing.Size(62, 13)
-    Me.lbInvestorID.TabIndex = 87
-    Me.lbInvestorID.Text = "InvestorID: "
-    '
-    'cbPrimary
-    '
-    Me.cbPrimary.AutoSize = True
-    Me.cbPrimary.Location = New System.Drawing.Point(19, 228)
-    Me.cbPrimary.Name = "cbPrimary"
-    Me.cbPrimary.Size = New System.Drawing.Size(60, 17)
-    Me.cbPrimary.TabIndex = 88
-    Me.cbPrimary.Text = "Primary"
-    Me.cbPrimary.UseVisualStyleBackColor = True
-    '
-    'tbInvestorBankDetailID
-    '
-    Me.tbInvestorBankDetailID.Location = New System.Drawing.Point(19, 118)
-    Me.tbInvestorBankDetailID.Name = "tbInvestorBankDetailID"
-    Me.tbInvestorBankDetailID.Size = New System.Drawing.Size(112, 20)
-    Me.tbInvestorBankDetailID.TabIndex = 63
-    '
-    'Label5
-    '
-    Me.Label5.AutoSize = True
-    Me.Label5.Location = New System.Drawing.Point(16, 102)
-    Me.Label5.Name = "Label5"
-    Me.Label5.Size = New System.Drawing.Size(117, 13)
-    Me.Label5.TabIndex = 90
-    Me.Label5.Text = "Investor Bank Detail ID"
-    '
     'Form1
     '
     Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -1345,7 +1345,7 @@ Partial Class Form1
   Friend WithEvents Label29 As System.Windows.Forms.Label
   Friend WithEvents dtpTermsAcceptedDate As Infragistics.Win.UltraWinEditors.UltraDateTimeEditor
   Friend WithEvents btSubmitDoc As System.Windows.Forms.Button
-  Friend WithEvents btnGetDocument As System.Windows.Forms.Button
+  Friend WithEvents btnGetDocumentList As System.Windows.Forms.Button
   Friend WithEvents btGetBankList As System.Windows.Forms.Button
   Friend WithEvents btGetBankAccountTypeList As System.Windows.Forms.Button
   Friend WithEvents btSaveDoc As System.Windows.Forms.Button
