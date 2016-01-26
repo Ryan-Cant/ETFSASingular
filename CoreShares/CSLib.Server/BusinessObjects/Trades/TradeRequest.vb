@@ -228,7 +228,9 @@ Namespace Trades
 
       AddPrimaryKeyParam(cm, TradeRequestIDProperty)
 
-      cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
+      If Me.IsNew Then
+        cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
+      End If
 
       cm.Parameters.AddWithValue("@PortfolioID", GetProperty(PortfolioIDProperty))
       cm.Parameters.AddWithValue("@InstrumentID", GetProperty(InstrumentIDProperty))

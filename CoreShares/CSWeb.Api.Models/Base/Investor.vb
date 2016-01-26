@@ -14,11 +14,7 @@
   Public Property AddressLine2 As String
   Public Property CountryID As Integer
   Public Property PostalCode As String
-  Public ReadOnly Property FicaVerified As Boolean
-    Get
-
-    End Get
-  End Property
+  Public Property FicaVerified As Boolean
   Public Property InvestorStatusID As Integer
 
   ' InvestorBankeDetails

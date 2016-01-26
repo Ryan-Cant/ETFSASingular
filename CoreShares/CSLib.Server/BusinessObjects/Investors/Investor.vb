@@ -35,13 +35,13 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="User", Description:=""),
     Required(ErrorMessage:="User required")>
-    Public Property UserID() As Integer?
+    Public ReadOnly Property UserID() As Integer?
       Get
         Return GetProperty(UserIDProperty)
       End Get
-      Set(value As Integer?)
-        SetProperty(UserIDProperty, value)
-      End Set
+      'Set(value As Integer?)
+      '  SetProperty(UserIDProperty, value)
+      'End Set
     End Property
 
     Public Shared FirstNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.FirstName, "First Name", "")
@@ -435,12 +435,11 @@ Namespace Investors
 
       AddPrimaryKeyParam(cm, InvestorIDProperty)
 
-      cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
-
       If Me.IsNew Then
-        cm.Parameters.AddWithValue("@UserID", Singular.Misc.ZeroNothingDBNull(UserID))
+        cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
       End If
 
+      'cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
 
       cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
       cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))

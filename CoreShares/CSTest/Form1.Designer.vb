@@ -90,8 +90,6 @@ Partial Class Form1
     Me.tbInvestorCellNo = New System.Windows.Forms.TextBox()
     Me.tbBirthDate = New System.Windows.Forms.TextBox()
     Me.Label15 = New System.Windows.Forms.Label()
-    Me.tbInvestorUserID = New System.Windows.Forms.TextBox()
-    Me.Label14 = New System.Windows.Forms.Label()
     Me.tbInvestorTypeID = New System.Windows.Forms.TextBox()
     Me.Label13 = New System.Windows.Forms.Label()
     Me.Label9 = New System.Windows.Forms.Label()
@@ -133,7 +131,7 @@ Partial Class Form1
     Me.Label37 = New System.Windows.Forms.Label()
     Me.btUpdTradeRequest = New System.Windows.Forms.Button()
     Me.btAddTradeRequest = New System.Windows.Forms.Button()
-    Me.Button3 = New System.Windows.Forms.Button()
+    Me.btGetTradeRequestList = New System.Windows.Forms.Button()
     Me.btGetTradeRequest = New System.Windows.Forms.Button()
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
@@ -404,8 +402,6 @@ Partial Class Form1
     Me.TabPage2.Controls.Add(Me.tbInvestorCellNo)
     Me.TabPage2.Controls.Add(Me.tbBirthDate)
     Me.TabPage2.Controls.Add(Me.Label15)
-    Me.TabPage2.Controls.Add(Me.tbInvestorUserID)
-    Me.TabPage2.Controls.Add(Me.Label14)
     Me.TabPage2.Controls.Add(Me.tbInvestorTypeID)
     Me.TabPage2.Controls.Add(Me.Label13)
     Me.TabPage2.Controls.Add(Me.Label9)
@@ -794,22 +790,6 @@ Partial Class Form1
     Me.Label15.TabIndex = 32
     Me.Label15.Text = "Birth Date"
     '
-    'tbInvestorUserID
-    '
-    Me.tbInvestorUserID.Location = New System.Drawing.Point(27, 93)
-    Me.tbInvestorUserID.Name = "tbInvestorUserID"
-    Me.tbInvestorUserID.Size = New System.Drawing.Size(112, 20)
-    Me.tbInvestorUserID.TabIndex = 19
-    '
-    'Label14
-    '
-    Me.Label14.AutoSize = True
-    Me.Label14.Location = New System.Drawing.Point(24, 77)
-    Me.Label14.Name = "Label14"
-    Me.Label14.Size = New System.Drawing.Size(40, 13)
-    Me.Label14.TabIndex = 30
-    Me.Label14.Text = "UserID"
-    '
     'tbInvestorTypeID
     '
     Me.tbInvestorTypeID.Location = New System.Drawing.Point(176, 93)
@@ -1044,7 +1024,7 @@ Partial Class Form1
     Me.TabPage4.Controls.Add(Me.Label37)
     Me.TabPage4.Controls.Add(Me.btUpdTradeRequest)
     Me.TabPage4.Controls.Add(Me.btAddTradeRequest)
-    Me.TabPage4.Controls.Add(Me.Button3)
+    Me.TabPage4.Controls.Add(Me.btGetTradeRequestList)
     Me.TabPage4.Controls.Add(Me.btGetTradeRequest)
     Me.TabPage4.Controls.Add(Me.Label35)
     Me.TabPage4.Controls.Add(Me.tbTradeRequestGUID)
@@ -1185,14 +1165,14 @@ Partial Class Form1
     Me.btAddTradeRequest.Text = "Add Trade Request"
     Me.btAddTradeRequest.UseVisualStyleBackColor = True
     '
-    'Button3
+    'btGetTradeRequestList
     '
-    Me.Button3.Location = New System.Drawing.Point(437, 31)
-    Me.Button3.Name = "Button3"
-    Me.Button3.Size = New System.Drawing.Size(137, 23)
-    Me.Button3.TabIndex = 65
-    Me.Button3.Text = "Get Trade Request List"
-    Me.Button3.UseVisualStyleBackColor = True
+    Me.btGetTradeRequestList.Location = New System.Drawing.Point(437, 31)
+    Me.btGetTradeRequestList.Name = "btGetTradeRequestList"
+    Me.btGetTradeRequestList.Size = New System.Drawing.Size(137, 23)
+    Me.btGetTradeRequestList.TabIndex = 65
+    Me.btGetTradeRequestList.Text = "Get Trade Request List"
+    Me.btGetTradeRequestList.UseVisualStyleBackColor = True
     '
     'btGetTradeRequest
     '
@@ -1296,8 +1276,6 @@ Partial Class Form1
   Friend WithEvents btnActivate As System.Windows.Forms.Button
   Friend WithEvents Label10 As System.Windows.Forms.Label
   Friend WithEvents tbRegGuid As System.Windows.Forms.TextBox
-  Friend WithEvents tbInvestorUserID As System.Windows.Forms.TextBox
-  Friend WithEvents Label14 As System.Windows.Forms.Label
   Friend WithEvents Label31 As System.Windows.Forms.Label
   Friend WithEvents tbInvestorStatusID As System.Windows.Forms.TextBox
   Friend WithEvents Label30 As System.Windows.Forms.Label
@@ -1323,7 +1301,7 @@ Partial Class Form1
   Friend WithEvents TabPage4 As System.Windows.Forms.TabPage
   Friend WithEvents btUpdTradeRequest As System.Windows.Forms.Button
   Friend WithEvents btAddTradeRequest As System.Windows.Forms.Button
-  Friend WithEvents Button3 As System.Windows.Forms.Button
+  Friend WithEvents btGetTradeRequestList As System.Windows.Forms.Button
   Friend WithEvents btGetTradeRequest As System.Windows.Forms.Button
   Friend WithEvents Label35 As System.Windows.Forms.Label
   Friend WithEvents tbTradeRequestGUID As System.Windows.Forms.TextBox

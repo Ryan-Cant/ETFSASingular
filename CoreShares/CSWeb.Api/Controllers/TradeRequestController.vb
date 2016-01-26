@@ -22,17 +22,17 @@ Public Class TradeRequestController
 
   End Function
 
-  Public Function PutTradeRequest(ByVal guidString As String, <FromBody()> ByVal Model As Api.Models.TradeRequest) As APIResponse
+  'Public Function PutTradeRequest(ByVal guidString As String, <FromBody()> ByVal Model As Api.Models.TradeRequest) As APIResponse
 
-    Return Put(guidString, Model)
+  '  Return Put(guidString, Model)
 
-  End Function
+  'End Function
 
-  Public Sub DeleteTradeRequest(ByVal guidString As String)
+  'Public Sub DeleteTradeRequest(ByVal guidString As String)
 
-    Delete(guidString)
+  '  Delete(guidString)
 
-  End Sub
+  'End Sub
 
   Protected Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Trades.TradeRequest
 

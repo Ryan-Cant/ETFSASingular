@@ -317,12 +317,23 @@ Public Class Form1
       Dim Portfolio = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.Portfolio)(jsonResult)
       ' Set Fields Here
       With Portfolio
-        lbInvestorID.Text &= .InvestorID
+        lbInvestorID.Text = "InvestorID: " & .InvestorID
+        tbInvestorBankDetailID.Text = .InvestorBankDetailID
         tbPortfolioTypeID.Text = .PortfolioTypeID
         dtpTermsAcceptedDate.Value = .TermsAcceptedDate
         cbPrimary.Checked = .PrimaryInd
         'tbInvestorSurname.Text = .Surname
       End With
+
+    End If
+
+  End Sub
+
+  Private Sub btGetPortfolioList_Click(sender As Object, e As EventArgs) Handles btGetPortfolioList.Click
+
+    If LoggedIn() Then
+
+      GetList("Portfolio", "GetPortfolioList")
 
     End If
 
@@ -335,6 +346,7 @@ Public Class Form1
       'GUID = GUID.NewGuid()
 
       Dim Portfolio As New CSWeb.Api.Models.Portfolio() With {
+        .InvestorBankDetailID = tbInvestorBankDetailID.Text,
         .PortfolioTypeID = tbPortfolioTypeID.Text,
         .TermsAcceptedDate = dtpTermsAcceptedDate.Value,
         .PrimaryInd = cbPrimary.Checked
@@ -467,17 +479,26 @@ Public Class Form1
 
   End Sub
 
+  Private Sub btGetTradeRequestList_Click(sender As Object, e As EventArgs) Handles btGetTradeRequestList.Click
+
+    If LoggedIn() Then
+
+      GetList("TradeRequest", "GetTradeRequestList")
+
+    End If
+
+  End Sub
+
   Private Sub btAddTradeRequest_Click(sender As Object, e As EventArgs) Handles btAddTradeRequest.Click
 
     If LoggedIn() Then
       'If JsonToken <> "" Then
 
-      Dim GUID As Guid
-      GUID = GUID.NewGuid()
+      'Dim GUID As Guid
+      'GUID = GUID.NewGuid()
 
 
       Dim TradeRequest As New CSWeb.Api.Models.TradeRequest() With {
-      .Guid = GUID,
       .InstrumentID = tbInstrumentID.Text,
       .TradeTypeID = tbTradeTypeID.Text,
       .PortfolioID = tbPortfolioID.Text,
@@ -486,6 +507,7 @@ Public Class Form1
       .Amount = tbAmount.Text,
       .SubmittedDateTime = dtpSubmittedDateTime.Value
       }
+      '.Guid = GUID,
 
       Post("TradeRequest", "PostTradeRequest", TradeRequest)
 

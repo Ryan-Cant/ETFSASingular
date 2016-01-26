@@ -20,7 +20,7 @@
 
   End Sub
 
-  Public Shared Sub BuildObjectFromModel(ByRef BusinessObject As Singular.ISingularBusinessBase, ByVal Model As Api.Models.APIModelBaseBase)
+  Public Shared Sub BuildObjectFromModel(ByRef BusinessObject As Singular.ISingularBusinessBase, ByVal Model As Api.Models.APIModelBase)
 
     'BusinessObject.Guid = Model.GUID
 
@@ -40,7 +40,10 @@
 
       Dim ObjectProperty As System.Reflection.PropertyInfo = BusinessObject.GetType().GetProperty(ModelProperty.Name)
 
-      If ObjectProperty IsNot Nothing AndAlso ObjectProperty.CanWrite AndAlso (Not ObjectProperty.PropertyType = GetType(Guid) OrElse BusinessObject.IsNew) Then
+      ' Comment:  We do not want need to get the guid from the model if we are not creating a new object.
+      '           If we are craeting a new object, we only want to use the model's guid if one has been supplied, otherwise the SingularBusinessBase will generate a guid for us. 
+      '           This allows the users of the API to decide whether they want to generate the guid themselves or they want us to generate the guid for them (they must simply not supply a guid).
+      If ObjectProperty IsNot Nothing AndAlso ObjectProperty.CanWrite AndAlso (Not ObjectProperty.PropertyType = GetType(Guid) OrElse (BusinessObject.IsNew AndAlso Not Model.Guid = Guid.Empty)) Then
         ObjectProperty.SetValue(BusinessObject, ModelProperty.GetValue(Model))
         'Else
         '  For Each Child As Singular.ISingularBusinessBase In BusinessObject.GetType().GetProperties().Where(Function(p) TypeOf p Is Singular.ISingularBusinessBase)

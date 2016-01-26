@@ -11,7 +11,7 @@ Public Class InvestorController
     If list.Count > 0 Then
       inv = list(0)
     Else
-      Throw New HttpException(410, "Investor not found. Please contact Singular Systems")
+      Throw New HttpException(410, "Investor not found.")
     End If
     Return inv
 
@@ -61,7 +61,7 @@ Public Class InvestorController
         invList = CSLib.Investors.InvestorList.GetInvestorList()
       End If
     Else
-      Throw New HttpException(410, "Investor not found. Please contact Singular Systems")
+      Throw New HttpException(410, "Investor not found.")
     End If
     Return inv
 

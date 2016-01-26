@@ -45,7 +45,7 @@ Public MustInherit Class ROAPIControllerBase(Of O As {New, Singular.SingularBusi
   End Function
 
   ' !!!!! NB: Any changes made to this Function should possibly be made in APIReadOnlyControllerBase as well. Please bare this in mind !!!!!
-  Protected Friend Sub BuildModel(ByRef Model As Api.Models.APIModelBaseBase, ByVal BusinessObject As Singular.ISingularBusinessBase)
+  Protected Friend Sub BuildModel(ByRef Model As M, ByVal BusinessObject As O)
 
     SetModelCustomMappedProperties(Model, BusinessObject)
     APIHelpers.BuildModelFromObject(Model, BusinessObject)

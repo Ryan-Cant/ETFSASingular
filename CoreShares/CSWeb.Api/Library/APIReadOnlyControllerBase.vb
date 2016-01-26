@@ -41,7 +41,7 @@ Public MustInherit Class APIReadOnlyControllerBase(Of O As {New, Singular.Singul
   End Function
 
   ' !!!!! NB: Any changes made to this Function should possibly be made in APIControllerBaseBase as well. Please bare this in mind !!!!!
-  Protected Friend Sub BuildModel(ByRef Model As Api.Models.APIModelBaseBase, ByVal BusinessObject As Singular.ISingularReadOnlyBase)
+  Protected Friend Sub BuildModel(ByRef Model As M, ByVal BusinessObject As O)
 
     SetModelCustomMappedProperties(Model, BusinessObject)
     APIHelpers.BuildReadOnlyModelFromObject(Model, BusinessObject)

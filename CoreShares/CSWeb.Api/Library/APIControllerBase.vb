@@ -66,11 +66,11 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
       Dim Obj As New O
 
       BuildObject(Obj, Model)
-      If Obj.Guid = Guid.Empty Then
-        Dim GUID As Guid
-        GUID = GUID.NewGuid()
-        Obj.Guid = GUID
-      End If
+      'If Obj.Guid = Guid.Empty Then
+      '  Dim GUID As Guid
+      '  GUID = GUID.NewGuid()
+      '  Obj.Guid = GUID
+      'End If
 
       Dim Response As New APIResponse()
 
@@ -231,7 +231,7 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
 
   End Sub
 
-  Private Sub BuildObject(ByRef BusinessObject As Singular.ISingularBusinessBase, ByVal Model As Api.Models.APIModelBaseBase)
+  Private Sub BuildObject(ByRef BusinessObject As O, ByVal Model As M)
 
     SetObjectCustomMappedProperties(BusinessObject, Model)
     APIHelpers.BuildObjectFromModel(BusinessObject, Model)
