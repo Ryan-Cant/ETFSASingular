@@ -1,7 +1,6 @@
 ﻿Public Class Investor
   Inherits APIModelBase
 
-  Public Property UserID As Integer
   Public Property FirstName As String
   Public Property Surname As String
   Public Property EmailAddress As String
@@ -15,7 +14,11 @@
   Public Property AddressLine2 As String
   Public Property CountryID As Integer
   Public Property PostalCode As String
-  Public Property FicaVerified As Boolean
+  Public ReadOnly Property FicaVerified As Boolean
+    Get
+
+    End Get
+  End Property
   Public Property InvestorStatusID As Integer
 
   ' InvestorBankeDetails

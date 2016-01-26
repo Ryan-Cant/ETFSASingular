@@ -37,7 +37,7 @@ Public Class InvestorController
 
   Public Function GetFICAVerified() As CSLib.Investors.InvestorList
 
-    Return CSLib.Integration.InvestorIntegration.SubmitFICAVerification(Guid.Parse("A088DD32-A3D9-4440-930F-88209F7EBE86"))
+    Return CSLib.Integration.InvestorIntegration.SubmitFICAVerification() 'Guid.Parse("A088DD32-A3D9-4440-930F-88209F7EBE86")
 
   End Function
 

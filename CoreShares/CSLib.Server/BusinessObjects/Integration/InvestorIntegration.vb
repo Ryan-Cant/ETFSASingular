@@ -30,7 +30,7 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function SubmitFICAVerification(ByRef guid As Guid) As CSLib.Investors.InvestorList
+    Public Shared Function SubmitFICAVerification() As CSLib.Investors.InvestorList
 
       Dim invList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList()
       Dim inv As CSLib.Investors.Investor = invList(0)

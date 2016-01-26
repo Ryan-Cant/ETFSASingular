@@ -728,7 +728,7 @@ Public Class Form1
       Dim Investor = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.Investor)(jsonResult)
       ' Set Fields Here
       With Investor
-        tbInvestorUserID.Text = .UserID
+        'tbInvestorUserID.Text = .UserID
         tbInvestorFirstname.Text = .FirstName
         tbInvestorSurname.Text = .Surname
         tbInvestorEmail.Text = .EmailAddress
