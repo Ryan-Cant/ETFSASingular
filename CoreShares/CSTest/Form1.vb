@@ -766,7 +766,7 @@ Public Class Form1
         tbCountryID.Text = .CountryID
         tbPostalCode.Text = .PostalCode
 
-        cbFicaVerified.Checked = .FicaVerified
+        tbFicaFailedReason.Text = .FicaFailedReason
         'ReadyToInvest. = .ReadyToInvest
 
         tbBankID.Text = .BankID
@@ -868,6 +868,19 @@ Public Class Form1
     End If
 
   End Sub
+
+#End Region
+
+#Region " Provinces "
+
+  Private Sub btGetProvinceList_Click(sender As Object, e As EventArgs) Handles btGetProvinceList.Click
+    If LoggedIn() Then
+
+      GetList("Province", "GetProvinceList")
+
+    End If
+  End Sub
+
 
 #End Region
 
@@ -1147,6 +1160,7 @@ Public Class Form1
     End If
 
   End Function
+
 
 
 End Class

@@ -67,8 +67,6 @@ Partial Class Form1
     Me.tbAccountNo = New System.Windows.Forms.TextBox()
     Me.Label25 = New System.Windows.Forms.Label()
     Me.tbBankID = New System.Windows.Forms.TextBox()
-    Me.cbReadyToInvest = New System.Windows.Forms.CheckBox()
-    Me.cbFicaVerified = New System.Windows.Forms.CheckBox()
     Me.Label24 = New System.Windows.Forms.Label()
     Me.tbPostalCode = New System.Windows.Forms.TextBox()
     Me.Label23 = New System.Windows.Forms.Label()
@@ -136,6 +134,9 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
+    Me.btGetProvinceList = New System.Windows.Forms.Button()
+    Me.Label14 = New System.Windows.Forms.Label()
+    Me.tbFicaFailedReason = New System.Windows.Forms.TextBox()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -357,6 +358,9 @@ Partial Class Form1
     '
     'TabPage2
     '
+    Me.TabPage2.Controls.Add(Me.Label14)
+    Me.TabPage2.Controls.Add(Me.tbFicaFailedReason)
+    Me.TabPage2.Controls.Add(Me.btGetProvinceList)
     Me.TabPage2.Controls.Add(Me.btGetInvestorStatusList)
     Me.TabPage2.Controls.Add(Me.Label44)
     Me.TabPage2.Controls.Add(Me.tbDocumentID)
@@ -379,8 +383,6 @@ Partial Class Form1
     Me.TabPage2.Controls.Add(Me.tbAccountNo)
     Me.TabPage2.Controls.Add(Me.Label25)
     Me.TabPage2.Controls.Add(Me.tbBankID)
-    Me.TabPage2.Controls.Add(Me.cbReadyToInvest)
-    Me.TabPage2.Controls.Add(Me.cbFicaVerified)
     Me.TabPage2.Controls.Add(Me.Label24)
     Me.TabPage2.Controls.Add(Me.tbPostalCode)
     Me.TabPage2.Controls.Add(Me.Label23)
@@ -599,26 +601,6 @@ Partial Class Form1
     Me.tbBankID.Name = "tbBankID"
     Me.tbBankID.Size = New System.Drawing.Size(112, 20)
     Me.tbBankID.TabIndex = 35
-    '
-    'cbReadyToInvest
-    '
-    Me.cbReadyToInvest.AutoSize = True
-    Me.cbReadyToInvest.Location = New System.Drawing.Point(176, 338)
-    Me.cbReadyToInvest.Name = "cbReadyToInvest"
-    Me.cbReadyToInvest.Size = New System.Drawing.Size(105, 17)
-    Me.cbReadyToInvest.TabIndex = 34
-    Me.cbReadyToInvest.Text = "Ready To Invest"
-    Me.cbReadyToInvest.UseVisualStyleBackColor = True
-    '
-    'cbFicaVerified
-    '
-    Me.cbFicaVerified.AutoSize = True
-    Me.cbFicaVerified.Location = New System.Drawing.Point(176, 315)
-    Me.cbFicaVerified.Name = "cbFicaVerified"
-    Me.cbFicaVerified.Size = New System.Drawing.Size(84, 17)
-    Me.cbFicaVerified.TabIndex = 33
-    Me.cbFicaVerified.Text = "Fica Verified"
-    Me.cbFicaVerified.UseVisualStyleBackColor = True
     '
     'Label24
     '
@@ -1199,6 +1181,31 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
     '
+    'btGetProvinceList
+    '
+    Me.btGetProvinceList.Location = New System.Drawing.Point(457, 77)
+    Me.btGetProvinceList.Name = "btGetProvinceList"
+    Me.btGetProvinceList.Size = New System.Drawing.Size(122, 23)
+    Me.btGetProvinceList.TabIndex = 84
+    Me.btGetProvinceList.Text = "Get Province List"
+    Me.btGetProvinceList.UseVisualStyleBackColor = True
+    '
+    'Label14
+    '
+    Me.Label14.AutoSize = True
+    Me.Label14.Location = New System.Drawing.Point(173, 316)
+    Me.Label14.Name = "Label14"
+    Me.Label14.Size = New System.Drawing.Size(101, 13)
+    Me.Label14.TabIndex = 86
+    Me.Label14.Text = "FICA Failed Reason"
+    '
+    'tbFicaFailedReason
+    '
+    Me.tbFicaFailedReason.Location = New System.Drawing.Point(176, 332)
+    Me.tbFicaFailedReason.Name = "tbFicaFailedReason"
+    Me.tbFicaFailedReason.Size = New System.Drawing.Size(112, 20)
+    Me.tbFicaFailedReason.TabIndex = 85
+    '
     'Form1
     '
     Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -1261,8 +1268,6 @@ Partial Class Form1
   Friend WithEvents btGetInvestor As System.Windows.Forms.Button
   Friend WithEvents Label19 As System.Windows.Forms.Label
   Friend WithEvents tbOTPMethod As System.Windows.Forms.TextBox
-  Friend WithEvents cbReadyToInvest As System.Windows.Forms.CheckBox
-  Friend WithEvents cbFicaVerified As System.Windows.Forms.CheckBox
   Friend WithEvents Label24 As System.Windows.Forms.Label
   Friend WithEvents tbPostalCode As System.Windows.Forms.TextBox
   Friend WithEvents Label23 As System.Windows.Forms.Label
@@ -1336,5 +1341,8 @@ Partial Class Form1
   Friend WithEvents cbPrimary As System.Windows.Forms.CheckBox
   Friend WithEvents tbInvestorBankDetailID As System.Windows.Forms.TextBox
   Friend WithEvents Label5 As System.Windows.Forms.Label
+  Friend WithEvents btGetProvinceList As System.Windows.Forms.Button
+  Friend WithEvents Label14 As System.Windows.Forms.Label
+  Friend WithEvents tbFicaFailedReason As System.Windows.Forms.TextBox
 
 End Class

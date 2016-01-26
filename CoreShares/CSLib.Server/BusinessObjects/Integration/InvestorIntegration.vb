@@ -41,32 +41,25 @@ Namespace Integration
         'Fetch latest Investor documents for each type: PoD, ID & Bank Statement
         Dim FICADocs As New Singular.Documents.DocumentList
 
-
-
+        Dim InvDocs = CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList()
+        With FICADocs
+          For Each iDoc In InvDocs
+            .Add(Documents.Document.GetDocument(iDoc.DocumentID))
+          Next
+        End With
 
         ' TODO: Use the investor Document list to find the documents and then get each of these
         ' This is just to test for the moment.
-        Dim Doc1 As Singular.Documents.Document = Documents.Document.GetDocument(5)
-        Dim Doc2 As Singular.Documents.Document = Documents.Document.GetDocument(6)
-        FICADocs.Add(Doc1)
-        FICADocs.Add(Doc2)
-
-
-
-        With FICADocs
-          'For Each Doc In GetInvestorDocs
-
-          '  .Add(Doc)
-
-          'Next
-        End With
-
-
+        'Dim Doc1 As Singular.Documents.Document = Documents.Document.GetDocument(5)
+        'Dim Doc2 As Singular.Documents.Document = Documents.Document.GetDocument(6)
+        'FICADocs.Add(Doc1)
+        'FICADocs.Add(Doc2)
 
         'Call ThisIsMe API FICA Function that accepts investor info including, Proof of address, Copy Of ID and Bank Statement documents.
         'If ThisIsMe_VerifyFICA(inv.IDNo, inv.FirstName, inv.Surname, inv.EmailAddress, inv.gender, inv.title, inv.CellNo, inv.PostalCode, inv.AddressLine1, inv.AddressLine2,
         '                       inv.Suburb, inv.City, inv.Province, inv.CountryID, FICADocs) Then
-        If ThisIsMe_VerifyFICA(inv.IDNo, inv.FirstName, inv.Surname, inv.EmailAddress, "", "", inv.CellNo, inv.PostalCode, inv.AddressLine1, inv.AddressLine2, "", "", "", inv.CountryID, FICADocs) Then
+        If ThisIsMe_VerifyFICA(inv.IDNo, inv.FirstName, inv.Surname, inv.EmailAddress, "", "", inv.CellNo, inv.PostalCode, inv.AddressLine1, inv.AddressLine2,
+                               inv.Suburb, inv.City, CSLib.Maintenance.ROProvinceList.GetROProvinceList.Item(inv.ProvinceID).Province, "South Africa", FICADocs) Then
 
 
           ' Gender, Title, Suburb, City, Province

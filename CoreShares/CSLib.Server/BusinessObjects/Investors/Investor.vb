@@ -182,6 +182,34 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared CountryIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.CountryID, "Country", 0)
+    ''' <summary>
+    ''' Gets and sets the Country ID value
+    ''' </summary>
+    <Display(Name:="Country", Description:="")>
+    Public Property CountryID() As Integer?
+      Get
+        Return GetProperty(CountryIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(CountryIDProperty, Value)
+      End Set
+    End Property
+
+    Public Shared ProvinceIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.ProvinceID, "Province", 0)
+    ''' <summary>
+    ''' Gets and sets the Province value
+    ''' </summary>
+    <Display(Name:="Province", Description:="South african Province from the Provinces table.")>
+    Public Property ProvinceID() As Integer
+      Get
+        Return GetProperty(ProvinceIDProperty)
+      End Get
+      Set(ByVal Value As Integer)
+        SetProperty(ProvinceIDProperty, value)
+      End Set
+    End Property
+
     Public Shared AddressLine1Property As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressLine1, "Address Line 1", "")
     ''' <summary>
     ''' Gets and sets the Tax Number value
@@ -212,21 +240,35 @@ Namespace Investors
       End Set
     End Property
 
-
-    Public Shared CountryIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.CountryID, "Country", 0)
+    Public Shared CityProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.City, "City", "")
     ''' <summary>
-    ''' Gets and sets the Country ID value
+    ''' Gets and sets the City value
     ''' </summary>
-    <Display(Name:="Country", Description:="")>
-    Public Property CountryID() As Integer?
+    <Display(Name:="City", Description:=""),
+    StringLength(100, ErrorMessage:="City cannot be more than 100 characters")>
+    Public Property City() As String
       Get
-        Return GetProperty(CountryIDProperty)
+        Return GetProperty(CityProperty)
       End Get
-      Set(ByVal Value As Integer?)
-        SetProperty(CountryIDProperty, Value)
+      Set(ByVal Value As String)
+        SetProperty(CityProperty, value)
       End Set
     End Property
 
+    Public Shared SuburbProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Suburb, "Suburb", "")
+    ''' <summary>
+    ''' Gets and sets the Suburb value
+    ''' </summary>
+    <Display(Name:="Suburb", Description:=""),
+    StringLength(100, ErrorMessage:="Suburb cannot be more than 100 characters")>
+    Public Property Suburb() As String
+      Get
+        Return GetProperty(SuburbProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(SuburbProperty, value)
+      End Set
+    End Property
 
     Public Shared PostalCodeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.PostalCode, "Postal Code", "")
     ''' <summary>
@@ -243,16 +285,47 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared FicaVerifiedProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.FicaVerified, "Fica Verified")
+    Public Shared FicaSubmittedDateProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.FicaSubmittedDate, "Fica Submitted Date")
+    ''' <summary>
+    ''' Gets and sets the Fica Submitted Date value
+    ''' </summary>
+    <Display(Name:="Fica Submitted Date", Description:="")>
+    Public Property FicaSubmittedDate As DateTime?
+      Get
+        Return GetProperty(FicaSubmittedDateProperty)
+      End Get
+      Set(ByVal Value As DateTime?)
+        SetProperty(FicaSubmittedDateProperty, Value)
+      End Set
+    End Property
+
+    Public Shared FicaFailedReasonProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.FicaFailedReason, "Fica Failed Reason", "")
+    ''' <summary>
+    ''' Gets and sets the Fica Failed Reason value
+    ''' </summary>
+    <Display(Name:="Fica Failed Reason", Description:="Reason for the FICA information being rejected by external party."),
+    StringLength(255, ErrorMessage:="Fica Failed Reason cannot be more than 255 characters")>
+    Public Property FicaFailedReason() As String
+      Get
+        Return GetProperty(FicaFailedReasonProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(FicaFailedReasonProperty, value)
+      End Set
+    End Property
+
+    Public Shared FicaVerifiedProperty As PropertyInfo(Of Boolean?) = RegisterProperty(Of Boolean?)(Function(c) c.FicaVerified, "Fica Verified", CType(Nothing, Boolean?))
     ''' <summary>
     ''' Gets and sets the Fica Verified value
     ''' </summary>
-    <Display(Name:="Fica Verified", Description:=""),
-    Required(ErrorMessage:="Fica Verified required")>
-    Public ReadOnly Property FicaVerified() As Boolean
+    <Display(Name:="Fica Verified", Description:="Will be updated to true once Fica status has been validated.")>
+    Public Property FicaVerified() As Boolean?
       Get
         Return GetProperty(FicaVerifiedProperty)
       End Get
+      Set(ByVal Value As Boolean?)
+        SetProperty(FicaVerifiedProperty, value)
+      End Set
     End Property
 
     Public Shared ReadyToInvestProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ReadyToInvest, "Fica Verified")
@@ -267,23 +340,21 @@ Namespace Investors
       End Get
     End Property
 
+    Public Shared InvestorStatusIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InvestorStatusID, "Investor Status", Nothing)
+    ''' <summary>
+    ''' Gets and sets the Investor Status ID value
+    ''' </summary>
+    <Display(Name:="Investor Status", Description:="Investor Status")>
+    Public ReadOnly Property InvestorStatusID() As Integer?
+      Get
+        Return GetProperty(InvestorStatusIDProperty)
+      End Get
+    End Property
+
+
 #End Region
 
 #Region " Child Lists "
-
-    'Public Shared InvestorBankDetailListProperty As PropertyInfo(Of InvestorBankDetailList) = RegisterProperty(Of InvestorBankDetailList)(Function(c) c.InvestorBankDetailList, "Investor Bank Details", New InvestorBankDetailList())
-    ' ''' <summary>
-    ' ''' Gets and sets the Old value
-    ' ''' </summary>
-    '<Display(Name:="Investor Bank Details", Description:="")>
-    'Public Property InvestorBankDetailList() As InvestorBankDetailList
-    '  Get
-    '    Return GetProperty(InvestorBankDetailListProperty)
-    '  End Get
-    '  Set(ByVal Value As InvestorBankDetailList)
-    '    SetProperty(InvestorBankDetailListProperty, Value)
-    '  End Set
-    'End Property
 
     Public Shared InvestorBankDetailListProperty As PropertyInfo(Of InvestorBankDetailList) = RegisterProperty(Of InvestorBankDetailList)(Function(c) c.InvestorBankDetailList, "Investor Bank Detail List")
 
@@ -294,17 +365,6 @@ Namespace Investors
           LoadProperty(InvestorBankDetailListProperty, Investors.InvestorBankDetailList.NewInvestorBankDetailList())
         End If
         Return GetProperty(InvestorBankDetailListProperty)
-      End Get
-    End Property
-
-    Public Shared InvestorStatusIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InvestorStatusID, "Investor Status", Nothing)
-    ''' <summary>
-    ''' Gets and sets the Investor Status ID value
-    ''' </summary>
-    <Display(Name:="Investor Status", Description:="Investor Status")>
-    Public ReadOnly Property InvestorStatusID() As Integer?
-      Get
-        Return GetProperty(InvestorStatusIDProperty)
       End Get
     End Property
 
@@ -414,13 +474,23 @@ Namespace Investors
           LoadProperty(BirthDateProperty, .GetValue(9))
           LoadProperty(InvestorTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(10)))
           LoadProperty(TaxNumberProperty, .GetString(11))
-          LoadProperty(AddressLine1Property, .GetString(12))
-          LoadProperty(AddressLine2Property, .GetString(13))
-          LoadProperty(CountryIDProperty, Singular.Misc.ZeroNothing(.GetInt32(14)))
-          LoadProperty(PostalCodeProperty, .GetString(15))
-          LoadProperty(FicaVerifiedProperty, .GetBoolean(16))
-          LoadProperty(ReadyToInvestProperty, .GetBoolean(17))
-          LoadProperty(InvestorStatusIDProperty, Singular.Misc.ZeroNothing(.GetInt32(18)))
+          LoadProperty(CountryIDProperty, Singular.Misc.ZeroNothing(.GetInt32(12)))
+          LoadProperty(ProvinceIDProperty, .GetInt32(13))
+          LoadProperty(AddressLine1Property, .GetString(14))
+          LoadProperty(AddressLine2Property, .GetString(15))
+          LoadProperty(CityProperty, .GetString(16))
+          LoadProperty(SuburbProperty, .GetString(17))
+          LoadProperty(PostalCodeProperty, .GetString(18))
+          LoadProperty(FicaSubmittedDateProperty, .GetValue(19))
+          LoadProperty(FicaFailedReasonProperty, .GetString(20))
+          Dim tmpFicaVerified = .GetValue(21)
+          If IsDBNull(tmpFicaVerified) Then
+            LoadProperty(FicaVerifiedProperty, Nothing)
+          Else
+            LoadProperty(FicaVerifiedProperty, tmpFicaVerified)
+          End If
+          LoadProperty(ReadyToInvestProperty, .GetBoolean(22))
+          LoadProperty(InvestorStatusIDProperty, Singular.Misc.ZeroNothing(.GetInt32(23)))
 
         End With
       End Using
@@ -450,15 +520,18 @@ Namespace Investors
       cm.Parameters.AddWithValue("@BirthDate", Singular.Misc.NothingDBNull(BirthDate))
       cm.Parameters.AddWithValue("@InvestorTypeID", Singular.Misc.ZeroNothingDBNull(InvestorTypeID))
       cm.Parameters.AddWithValue("@TaxNumber", GetProperty(TaxNumberProperty))
+      cm.Parameters.AddWithValue("@CountryID", Singular.Misc.ZeroNothingDBNull(CountryID))
+      cm.Parameters.AddWithValue("@ProvinceID", GetProperty(ProvinceIDProperty))
       cm.Parameters.AddWithValue("@AddressLine1", GetProperty(AddressLine1Property))
       cm.Parameters.AddWithValue("@AddressLine2", GetProperty(AddressLine2Property))
-      cm.Parameters.AddWithValue("@CountryID", Singular.Misc.ZeroNothingDBNull(CountryID))
+      cm.Parameters.AddWithValue("@City", GetProperty(CityProperty))
+      cm.Parameters.AddWithValue("@Suburb", GetProperty(SuburbProperty))
       cm.Parameters.AddWithValue("@PostalCode", GetProperty(PostalCodeProperty))
-
-      'If Not IsNothing(Me.BankDetails) AndAlso Me.BankDetails.IsDirty AndAlso Not Me.IsNew Then
-      '  Me.BankDetails.Save()
-      'End If
-
+      'cm.Parameters.AddWithValue("@FicaSubmittedDate", Singular.Misc.NothingDBNull(FicaSubmittedDate))
+      'cm.Parameters.AddWithValue("@FicaFailedReason", GetProperty(FicaFailedReasonProperty))
+      'cm.Parameters.AddWithValue("@FicaVerified", Singular.Misc.NothingDBNull(GetProperty(FicaVerifiedProperty)))
+      'cm.Parameters.AddWithValue("@ReadyToInvest", GetProperty(ReadyToInvestProperty))
+      'cm.Parameters.AddWithValue("@InvestorStatusID", GetProperty(InvestorStatusIDProperty))
 
       Return Sub()
                'Post Save

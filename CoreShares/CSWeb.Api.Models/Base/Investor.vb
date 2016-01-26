@@ -10,11 +10,14 @@
   Public Property BirthDate As Date?
   Public Property InvestorTypeID As Integer
   Public Property TaxNumber As String
+  Public Property CountryID As Integer
+  Public Property ProvinceID As Integer
   Public Property AddressLine1 As String
   Public Property AddressLine2 As String
-  Public Property CountryID As Integer
+  Public Property City As String
+  Public Property Suburb As String
   Public Property PostalCode As String
-  Public Property FicaVerified As Boolean
+  Public Property FicaFailedReason As String
   Public Property InvestorStatusID As Integer
 
   ' InvestorBankeDetails
