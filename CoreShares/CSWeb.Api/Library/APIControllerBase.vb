@@ -65,6 +65,7 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
 
       Dim Obj As New O
 
+
       BuildObject(Obj, Model)
       'If Obj.Guid = Guid.Empty Then
       '  Dim GUID As Guid
@@ -73,10 +74,10 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
       'End If
 
       Dim Response As New APIResponse()
+      Response.GUID = Obj.Guid
+      Response.ObjectType = Obj.GetType.Name
 
       With Obj.TrySave(GetType(L))
-        Response.GUID = Obj.Guid
-        Response.ObjectType = Obj.GetType.Name
         Response.Success = .Success
         If Not .Success Then
 

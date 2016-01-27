@@ -232,6 +232,7 @@ Namespace Trades
         cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
       End If
 
+      cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
       cm.Parameters.AddWithValue("@PortfolioID", GetProperty(PortfolioIDProperty))
       cm.Parameters.AddWithValue("@InstrumentID", GetProperty(InstrumentIDProperty))
       cm.Parameters.AddWithValue("@TradeTypeID", GetProperty(TradeTypeIDProperty))

@@ -314,16 +314,20 @@ Public Class Form1
 
       Dim jsonResult = GetItem("Portfolio", "GetPortfolio", tbPortfolioGUID.Text)
 
-      Dim Portfolio = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.Portfolio)(jsonResult)
-      ' Set Fields Here
-      With Portfolio
-        lbInvestorID.Text = "InvestorID: " & .InvestorID
-        tbInvestorBankDetailID.Text = .InvestorBankDetailID
-        tbPortfolioTypeID.Text = .PortfolioTypeID
-        dtpTermsAcceptedDate.Value = .TermsAcceptedDate
-        cbPrimary.Checked = .PrimaryInd
-        'tbInvestorSurname.Text = .Surname
-      End With
+      If jsonResult IsNot Nothing Then
+
+        Dim Portfolio = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.Portfolio)(jsonResult)
+        ' Set Fields Here
+        With Portfolio
+          lbInvestorID.Text = "InvestorID: " & .InvestorID
+          tbInvestorBankDetailID.Text = .InvestorBankDetailID
+          tbPortfolioTypeID.Text = .PortfolioTypeID
+          dtpTermsAcceptedDate.Value = .TermsAcceptedDate
+          cbPrimary.Checked = .PrimaryInd
+          'tbInvestorSurname.Text = .Surname
+        End With
+
+      End If
 
     End If
 
@@ -453,18 +457,22 @@ Public Class Form1
       'getstuff("InvestorDetails", TextBox5.Text)
       Dim jsonResult = GetItem("TradeRequest", "GetTradeRequest", tbTradeRequestGUID.Text)
 
-      Dim TradeRequest = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.TradeRequest)(jsonResult)
-      ' Set Fields Here
-      With TradeRequest
-        tbInstrumentID.Text = .InstrumentID
-        tbTradeTypeID.Text = .TradeTypeID
-        tbPortfolioID.Text = .PortfolioID
-        dtpRequestDateTime.Value = .RequestDateTime
-        tbNoOfUnits.Text = .NoOfUnits
-        tbAmount.Text = .Amount
-        dtpSubmittedDateTime.Value = .SubmittedDateTime
+      If jsonResult IsNot Nothing Then
 
-      End With
+        Dim TradeRequest = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.TradeRequest)(jsonResult)
+        ' Set Fields Here
+        With TradeRequest
+          tbInstrumentID.Text = .InstrumentID
+          tbTradeTypeID.Text = .TradeTypeID
+          tbPortfolioID.Text = .PortfolioID
+          dtpRequestDateTime.Value = .RequestDateTime
+          tbNoOfUnits.Text = .NoOfUnits
+          tbAmount.Text = .Amount
+          dtpSubmittedDateTime.Value = .SubmittedDateTime
+
+        End With
+
+      End If
 
       '  MessageBox.Show(jsonResult)
 
@@ -747,37 +755,41 @@ Public Class Form1
 
       Dim jsonResult = GetItem("Investor", "GetInvestor") ', TextBox5.Text)
 
-      Dim Investor = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.Investor)(jsonResult)
-      ' Set Fields Here
-      With Investor
-        'tbInvestorUserID.Text = .UserID
-        tbInvestorFirstname.Text = .FirstName
-        tbInvestorSurname.Text = .Surname
-        tbInvestorEmail.Text = .EmailAddress
-        tbOTPMethod.Text = .OTPMethod
-        tbInvestorCellNo.Text = .CellNo
-        tbInvestorIDNo.Text = .IDNo
-        tbBirthDate.Text = Singular.Misc.IsNull(.BirthDate, "")
+      If jsonResult IsNot Nothing Then
 
-        tbInvestorTypeID.Text = .InvestorTypeID
-        tbTaxNumber.Text = .TaxNumber
-        tbAddressLine1.Text = .AddressLine1
-        tbAddressLine2.Text = .AddressLine2
-        tbCountryID.Text = .CountryID
-        tbPostalCode.Text = .PostalCode
+        Dim Investor = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.Investor)(jsonResult)
+        ' Set Fields Here
+        With Investor
+          'tbInvestorUserID.Text = .UserID
+          tbInvestorFirstname.Text = .FirstName
+          tbInvestorSurname.Text = .Surname
+          tbInvestorEmail.Text = .EmailAddress
+          tbOTPMethod.Text = .OTPMethod
+          tbInvestorCellNo.Text = .CellNo
+          tbInvestorIDNo.Text = .IDNo
+          tbBirthDate.Text = Singular.Misc.IsNull(.BirthDate, "")
 
-        tbFicaFailedReason.Text = .FicaFailedReason
-        'ReadyToInvest. = .ReadyToInvest
+          tbInvestorTypeID.Text = .InvestorTypeID
+          tbTaxNumber.Text = .TaxNumber
+          tbAddressLine1.Text = .AddressLine1
+          tbAddressLine2.Text = .AddressLine2
+          tbCountryID.Text = .CountryID
+          tbPostalCode.Text = .PostalCode
 
-        tbBankID.Text = .BankID
-        tbAccountNo.Text = .AccountNo
-        tbBankAccountTypeID.Text = .BankAccountTypeID
-        tbBranchCode.Text = .BranchCode
-        tbBankDetailAuthorisedDate.Text = Singular.Misc.IsNull(.BankDetailAuthorisedDate, "")
+          tbFicaFailedReason.Text = .FicaFailedReason
+          'ReadyToInvest. = .ReadyToInvest
 
-        tbInvestorStatusID.Text = .InvestorStatusID
+          tbBankID.Text = .BankID
+          tbAccountNo.Text = .AccountNo
+          tbBankAccountTypeID.Text = .BankAccountTypeID
+          tbBranchCode.Text = .BranchCode
+          tbBankDetailAuthorisedDate.Text = Singular.Misc.IsNull(.BankDetailAuthorisedDate, "")
 
-      End With
+          tbInvestorStatusID.Text = .InvestorStatusID
+
+        End With
+
+      End If
 
       '  MessageBox.Show(jsonResult)
 
