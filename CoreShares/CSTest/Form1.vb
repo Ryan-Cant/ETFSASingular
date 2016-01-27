@@ -506,8 +506,8 @@ Public Class Form1
       'GUID = GUID.NewGuid()
 
 
+      '.InstrumentID = IIf(tbInstrumentID.Text = "", Nothing, tbInstrumentID.Text),
       Dim TradeRequest As New CSWeb.Api.Models.TradeRequest() With {
-      .InstrumentID = tbInstrumentID.Text,
       .TradeTypeID = tbTradeTypeID.Text,
       .PortfolioID = tbPortfolioID.Text,
       .RequestDateTime = dtpRequestDateTime.Value,

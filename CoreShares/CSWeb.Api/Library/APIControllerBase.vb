@@ -81,6 +81,10 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
         Response.Success = .Success
         If Not .Success Then
 
+          If .Error IsNot Nothing Then
+            Throw .Error
+          End If
+
           Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
           APIHelpers.BuildErrorLists(ApiErrorList, Obj)
 
