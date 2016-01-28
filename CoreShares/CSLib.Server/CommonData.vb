@@ -73,9 +73,11 @@ Public Class CommonData
       OTPMethodDefined = 3
       AccountTypeSelected = 4
       AllMandatesSigned = 5
-      FICAVerified = 6
-      FundsReceived = 7
-      ReadyToInvest = 8
+      FICAPending = 6
+      FICAFailed = 7
+      FICAVerified = 8
+      ReadyToInvest = 9
+
     End Enum
 
   End Class

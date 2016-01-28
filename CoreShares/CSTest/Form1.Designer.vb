@@ -45,6 +45,9 @@ Partial Class Form1
     Me.tbRegGuid = New System.Windows.Forms.TextBox()
     Me.btnActivate = New System.Windows.Forms.Button()
     Me.TabPage2 = New System.Windows.Forms.TabPage()
+    Me.Label14 = New System.Windows.Forms.Label()
+    Me.tbFicaFailedReason = New System.Windows.Forms.TextBox()
+    Me.btGetProvinceList = New System.Windows.Forms.Button()
     Me.btGetInvestorStatusList = New System.Windows.Forms.Button()
     Me.Label44 = New System.Windows.Forms.Label()
     Me.tbDocumentID = New System.Windows.Forms.TextBox()
@@ -134,9 +137,7 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.btGetProvinceList = New System.Windows.Forms.Button()
-    Me.Label14 = New System.Windows.Forms.Label()
-    Me.tbFicaFailedReason = New System.Windows.Forms.TextBox()
+    Me.btFica = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -358,6 +359,7 @@ Partial Class Form1
     '
     'TabPage2
     '
+    Me.TabPage2.Controls.Add(Me.btFica)
     Me.TabPage2.Controls.Add(Me.Label14)
     Me.TabPage2.Controls.Add(Me.tbFicaFailedReason)
     Me.TabPage2.Controls.Add(Me.btGetProvinceList)
@@ -419,6 +421,31 @@ Partial Class Form1
     Me.TabPage2.TabIndex = 1
     Me.TabPage2.Text = "Investors"
     Me.TabPage2.UseVisualStyleBackColor = True
+    '
+    'Label14
+    '
+    Me.Label14.AutoSize = True
+    Me.Label14.Location = New System.Drawing.Point(173, 316)
+    Me.Label14.Name = "Label14"
+    Me.Label14.Size = New System.Drawing.Size(101, 13)
+    Me.Label14.TabIndex = 86
+    Me.Label14.Text = "FICA Failed Reason"
+    '
+    'tbFicaFailedReason
+    '
+    Me.tbFicaFailedReason.Location = New System.Drawing.Point(176, 332)
+    Me.tbFicaFailedReason.Name = "tbFicaFailedReason"
+    Me.tbFicaFailedReason.Size = New System.Drawing.Size(112, 20)
+    Me.tbFicaFailedReason.TabIndex = 85
+    '
+    'btGetProvinceList
+    '
+    Me.btGetProvinceList.Location = New System.Drawing.Point(457, 77)
+    Me.btGetProvinceList.Name = "btGetProvinceList"
+    Me.btGetProvinceList.Size = New System.Drawing.Size(122, 23)
+    Me.btGetProvinceList.TabIndex = 84
+    Me.btGetProvinceList.Text = "Get Province List"
+    Me.btGetProvinceList.UseVisualStyleBackColor = True
     '
     'btGetInvestorStatusList
     '
@@ -1181,30 +1208,14 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
     '
-    'btGetProvinceList
+    'btFica
     '
-    Me.btGetProvinceList.Location = New System.Drawing.Point(457, 77)
-    Me.btGetProvinceList.Name = "btGetProvinceList"
-    Me.btGetProvinceList.Size = New System.Drawing.Size(122, 23)
-    Me.btGetProvinceList.TabIndex = 84
-    Me.btGetProvinceList.Text = "Get Province List"
-    Me.btGetProvinceList.UseVisualStyleBackColor = True
-    '
-    'Label14
-    '
-    Me.Label14.AutoSize = True
-    Me.Label14.Location = New System.Drawing.Point(173, 316)
-    Me.Label14.Name = "Label14"
-    Me.Label14.Size = New System.Drawing.Size(101, 13)
-    Me.Label14.TabIndex = 86
-    Me.Label14.Text = "FICA Failed Reason"
-    '
-    'tbFicaFailedReason
-    '
-    Me.tbFicaFailedReason.Location = New System.Drawing.Point(176, 332)
-    Me.tbFicaFailedReason.Name = "tbFicaFailedReason"
-    Me.tbFicaFailedReason.Size = New System.Drawing.Size(112, 20)
-    Me.tbFicaFailedReason.TabIndex = 85
+    Me.btFica.Location = New System.Drawing.Point(257, 397)
+    Me.btFica.Name = "btFica"
+    Me.btFica.Size = New System.Drawing.Size(111, 23)
+    Me.btFica.TabIndex = 87
+    Me.btFica.Text = "Submit Fica"
+    Me.btFica.UseVisualStyleBackColor = True
     '
     'Form1
     '
@@ -1344,5 +1355,6 @@ Partial Class Form1
   Friend WithEvents btGetProvinceList As System.Windows.Forms.Button
   Friend WithEvents Label14 As System.Windows.Forms.Label
   Friend WithEvents tbFicaFailedReason As System.Windows.Forms.TextBox
+  Friend WithEvents btFica As System.Windows.Forms.Button
 
 End Class

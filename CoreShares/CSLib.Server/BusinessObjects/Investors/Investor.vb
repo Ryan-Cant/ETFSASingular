@@ -521,7 +521,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@InvestorTypeID", Singular.Misc.ZeroNothingDBNull(InvestorTypeID))
       cm.Parameters.AddWithValue("@TaxNumber", GetProperty(TaxNumberProperty))
       cm.Parameters.AddWithValue("@CountryID", Singular.Misc.ZeroNothingDBNull(CountryID))
-      cm.Parameters.AddWithValue("@ProvinceID", GetProperty(ProvinceIDProperty))
+      cm.Parameters.AddWithValue("@ProvinceID", Singular.Misc.ZeroNothingDBNull(ProvinceID))
       cm.Parameters.AddWithValue("@AddressLine1", GetProperty(AddressLine1Property))
       cm.Parameters.AddWithValue("@AddressLine2", GetProperty(AddressLine2Property))
       cm.Parameters.AddWithValue("@City", GetProperty(CityProperty))

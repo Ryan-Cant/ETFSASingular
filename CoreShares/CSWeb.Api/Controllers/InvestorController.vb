@@ -54,6 +54,7 @@ Public Class InvestorController
     If invList.Count > 0 Then
       inv = invList(0)
       If inv.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.FICAVerified Then
+
         ' Call Global API to fetch balances
         ' If Investor has a balance, first ensure the balance is updated in the DB
         ' then use Investor.UpdateInvestorStatusHistory sub to insert a new InvestorStatusHistory record

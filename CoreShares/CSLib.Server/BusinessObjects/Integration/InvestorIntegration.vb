@@ -9,7 +9,7 @@ Namespace Integration
     'TODO: Delete this, should be replaced with This is me API Function
     Private Shared Function ThisIsMe_VerifyFICA(IDNo As String, FirstName As String, Surname As String, EmailAddress As String, gender As String, title As String,
                                                 CellNo As String, PostalCode As String, AddressLine1 As String, AddressLine2 As String,
-                                                Suburb As String, City As String, Province As String, CountryID As String, FICADocs As Singular.Documents.DocumentList) As Boolean?
+                                                Suburb As String, City As String, Province As String, Country As String, FICADocs As Singular.Documents.DocumentList) As Boolean?
       'InvestorIntegration details as well
 
       Dim TIMFiles As New List(Of CSLib.API.ThisIsMeAPI.ThisIsMeFile)
@@ -19,13 +19,12 @@ Namespace Integration
         Next
       End With
 
-      'EmailAddress = "cgunther@singular.co.za"
+      ' TODO Put this back
+      'Dim Result = CSLib.API.ThisIsMeAPI.Invite(IDNo, FirstName, Surname, EmailAddress, "", "", CellNo, PostalCode, AddressLine1, AddressLine2, Suburb, City, Province, Country, TIMFiles, "", "", "")
 
-      CSLib.API.ThisIsMeAPI.Invite(IDNo, FirstName, Surname, EmailAddress, "Male", "Mr", CellNo, PostalCode, AddressLine1, AddressLine2, "Sunninghill", "Sandton", "Gauteng", "South Africa", TIMFiles, "", "", "")
-      Return True
+      ' Return Boolean result
 
-
-
+      Return False
 
 
     End Function
@@ -36,8 +35,9 @@ Namespace Integration
       Dim inv As CSLib.Investors.Investor = invList(0)
 
       ' TODO: Fix this puppy (Changed for testing)
-      If 1 = 1 Then ' inv.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.AllMandatesSigned Then
-
+      'If inv.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.AllMandatesSigned _
+      '  OrElse inv.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.FICAFailed Then
+      If 1 = 1 Then
         'Fetch latest Investor documents for each type: PoD, ID & Bank Statement
         Dim FICADocs As New Singular.Documents.DocumentList
 
@@ -48,24 +48,12 @@ Namespace Integration
           Next
         End With
 
-        ' TODO: Use the investor Document list to find the documents and then get each of these
-        ' This is just to test for the moment.
-        'Dim Doc1 As Singular.Documents.Document = Documents.Document.GetDocument(5)
-        'Dim Doc2 As Singular.Documents.Document = Documents.Document.GetDocument(6)
-        'FICADocs.Add(Doc1)
-        'FICADocs.Add(Doc2)
 
-        'Call ThisIsMe API FICA Function that accepts investor info including, Proof of address, Copy Of ID and Bank Statement documents.
-        'If ThisIsMe_VerifyFICA(inv.IDNo, inv.FirstName, inv.Surname, inv.EmailAddress, inv.gender, inv.title, inv.CellNo, inv.PostalCode, inv.AddressLine1, inv.AddressLine2,
-        '                       inv.Suburb, inv.City, inv.Province, inv.CountryID, FICADocs) Then
         If ThisIsMe_VerifyFICA(inv.IDNo, inv.FirstName, inv.Surname, inv.EmailAddress, "", "", inv.CellNo, inv.PostalCode, inv.AddressLine1, inv.AddressLine2,
                                inv.Suburb, inv.City, CSLib.Maintenance.ROProvinceList.GetROProvinceList.Item(inv.ProvinceID).Province, "South Africa", FICADocs) Then
 
 
-          ' Gender, Title, Suburb, City, Province
-
-
-
+          'Cancel this: Add a timer and poll the DB for updated status
 
           'If FICA status is verified immediately, then update FICA status on investor to true
           ' Then Submit Investor to GLOBAL with Documents

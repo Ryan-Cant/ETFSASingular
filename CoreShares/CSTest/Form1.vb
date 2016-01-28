@@ -192,40 +192,15 @@ Public Class Form1
 
   End Sub
 
-  'Private Sub btnGetDocument_Click(sender As Object, e As EventArgs) Handles btnGetDocumentList.Click
+  Private Sub btFica_Click(sender As Object, e As EventArgs) Handles btFica.Click
 
-  '  If JsonToken <> "" Then
+    If LoggedIn() Then
 
-  '    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Document/GetDocument?DocumentID=3"), HttpWebRequest)
-  '    httpWebRequest.ContentType = "application/octet-stream"
+      Dim jsonResult = GetItem("Investor", "GetFICAVerified")
 
-  '    Dim root As JToken = JObject.Parse(JsonToken)
-  '    Dim Token As JToken = root("AuthToken")
-  '    httpWebRequest.Headers.Set("Token", Token.ToString)
+    End If
 
-  '    httpWebRequest.Method = "GET"
-
-  '    Try
-
-  '      TestUtils.OverrideCertificateValidation()
-
-  '      Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
-  '      Using streamReader = New StreamReader(httpResponse.GetResponseStream())
-  '        Dim result = streamReader.ReadToEnd()
-  '        MessageBox.Show(result)
-  '      End Using
-  '    Catch ex As Exception
-  '      Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
-  '        Dim err = sr.ReadToEnd()
-  '        MessageBox.Show(err)
-  '      End Using
-  '    End Try
-
-  '  Else
-  '    MessageBox.Show("Please Login first")
-  '  End If
-
-  'End Sub
+  End Sub
 
   Private Sub btnGetDocumentList_Click(sender As Object, e As EventArgs) Handles btnGetDocumentList.Click
 
@@ -1172,6 +1147,7 @@ Public Class Form1
     End If
 
   End Function
+
 
 
 
