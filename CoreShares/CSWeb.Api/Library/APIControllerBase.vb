@@ -13,16 +13,8 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
     Try
 
       Dim guid As Guid
-      'Dim ObjectList As L
 
-      'If TypeOf ID Is String Then
       guid = guid.Parse(guidString)
-      'ObjectList = GetItemFromBusinessObject(guid)
-      'ElseIf TypeOf ID Is Integer Then
-      '  ObjectList = GetItemFromBusinessObjectByID(ID)
-      'Else
-      '  Throw New HttpException(400, "Invalid parameter type. Must be an Integer or a Guid.")
-      'End If
 
       Dim Obj As O
       Dim Model As New M()
@@ -31,7 +23,7 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
       If Obj Is Nothing Then
         Throw New HttpException(410, Name & " not found.")
       End If
-      'Obj = ObjectList(0)
+
       BuildModel(Model, Obj)
 
       Return Model

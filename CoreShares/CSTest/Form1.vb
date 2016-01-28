@@ -192,15 +192,40 @@ Public Class Form1
 
   End Sub
 
-  Private Sub btFica_Click(sender As Object, e As EventArgs) Handles btFica.Click
+  'Private Sub btnGetDocument_Click(sender As Object, e As EventArgs) Handles btnGetDocumentList.Click
 
-    If LoggedIn() Then
+  '  If JsonToken <> "" Then
 
-      Dim jsonResult = GetItem("Investor", "GetFICAVerified")
+  '    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Document/GetDocument?DocumentID=3"), HttpWebRequest)
+  '    httpWebRequest.ContentType = "application/octet-stream"
 
-    End If
+  '    Dim root As JToken = JObject.Parse(JsonToken)
+  '    Dim Token As JToken = root("AuthToken")
+  '    httpWebRequest.Headers.Set("Token", Token.ToString)
 
-  End Sub
+  '    httpWebRequest.Method = "GET"
+
+  '    Try
+
+  '      TestUtils.OverrideCertificateValidation()
+
+  '      Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+  '      Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+  '        Dim result = streamReader.ReadToEnd()
+  '        MessageBox.Show(result)
+  '      End Using
+  '    Catch ex As Exception
+  '      Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+  '        Dim err = sr.ReadToEnd()
+  '        MessageBox.Show(err)
+  '      End Using
+  '    End Try
+
+  '  Else
+  '    MessageBox.Show("Please Login first")
+  '  End If
+
+  'End Sub
 
   Private Sub btnGetDocumentList_Click(sender As Object, e As EventArgs) Handles btnGetDocumentList.Click
 
@@ -335,39 +360,6 @@ Public Class Form1
 
       Post("Portfolio", "PostPortfolio", Portfolio)
 
-      'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Portfolio/PostPortfolio"), HttpWebRequest)
-      'httpWebRequest.ContentType = "application/json"
-
-      'Dim root As JToken = JObject.Parse(JsonToken)
-      'Dim Token As JToken = root("AuthToken")
-      'Dim ExpireDate As JToken = root("ExpiryDate")
-
-      'httpWebRequest.Headers.Set("Token", Token.ToString)
-      'httpWebRequest.Method = "POST"
-
-      'Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
-
-      '  streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(Portfolio))
-      '  streamWriter.Flush()
-      '  streamWriter.Close()
-
-      'End Using
-      'Try
-
-      '  TestUtils.OverrideCertificateValidation()
-
-      '  Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
-      '  Using streamReader = New StreamReader(httpResponse.GetResponseStream())
-      '    Dim result = streamReader.ReadToEnd()
-      '    MessageBox.Show(result)
-      '  End Using
-      'Catch ex As Exception
-      '  Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
-      '    Dim err = sr.ReadToEnd()
-      '    MessageBox.Show(err)
-      '  End Using
-      'End Try
-
     End If
 
   End Sub
@@ -382,40 +374,6 @@ Public Class Form1
 
       Put("Portfolio", "PutPortfolio", Portfolio, tbPortfolioGUID.Text)
 
-      'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Portfolio/PutPortfolio?guidString=" + tbPortfolioGUID.Text), HttpWebRequest)
-      'httpWebRequest.ContentType = "application/json"
-
-      'Dim root As JToken = JObject.Parse(JsonToken)
-      'Dim Token As JToken = root("AuthToken")
-      'Dim ExpireDate As JToken = root("ExpiryDate")
-
-      'httpWebRequest.Headers.Set("Token", Token.ToString)
-      ''httpWebRequest.Headers.Set("FileName", Filename)
-      'httpWebRequest.Method = "PUT"
-
-      'Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
-
-      '  streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(Portfolio))
-      '  streamWriter.Flush()
-      '  streamWriter.Close()
-
-      'End Using
-      'Try
-
-      '  'TestUtils.OverrideCertificateValidation()
-
-      '  Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
-      '  Using streamReader = New StreamReader(httpResponse.GetResponseStream())
-      '    Dim result = streamReader.ReadToEnd()
-      '    MessageBox.Show(result)
-      '  End Using
-      'Catch ex As Exception
-      '  Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
-      '    Dim err = sr.ReadToEnd()
-      '    MessageBox.Show(err)
-      '  End Using
-      'End Try
-
     End If
 
   End Sub
@@ -429,7 +387,6 @@ Public Class Form1
 
     If LoggedIn() Then
 
-      'getstuff("InvestorDetails", TextBox5.Text)
       Dim jsonResult = GetItem("TradeRequest", "GetTradeRequest", tbTradeRequestGUID.Text)
 
       If jsonResult IsNot Nothing Then
@@ -449,15 +406,6 @@ Public Class Form1
 
       End If
 
-      '  MessageBox.Show(jsonResult)
-
-      'Catch ex As Exception
-      '  Dim response As System.Net.HttpWebResponse = CType(ex, WebException).Response
-      '  Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
-      '    Dim err = sr.ReadToEnd()
-      '    MessageBox.Show(err)
-      '  End Using
-      'End Try
     End If
 
   End Sub
@@ -481,8 +429,8 @@ Public Class Form1
       'GUID = GUID.NewGuid()
 
 
-      '.InstrumentID = IIf(tbInstrumentID.Text = "", Nothing, tbInstrumentID.Text),
       Dim TradeRequest As New CSWeb.Api.Models.TradeRequest() With {
+      .InstrumentID = IIf(tbInstrumentID.Text = "", Nothing, tbInstrumentID.Text),
       .TradeTypeID = tbTradeTypeID.Text,
       .PortfolioID = tbPortfolioID.Text,
       .RequestDateTime = dtpRequestDateTime.Value,
@@ -494,41 +442,6 @@ Public Class Form1
 
       Post("TradeRequest", "PostTradeRequest", TradeRequest)
 
-      '  Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "TradeRequest/PostTradeRequest"), HttpWebRequest)
-      '  httpWebRequest.ContentType = "application/json"
-
-      '  Dim root As JToken = JObject.Parse(JsonToken)
-      '  Dim Token As JToken = root("AuthToken")
-      '  Dim ExpireDate As JToken = root("ExpiryDate")
-
-      '  httpWebRequest.Headers.Set("Token", Token.ToString)
-      '  httpWebRequest.Method = "POST"
-
-      '  Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
-
-      '    streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(TradeRequest))
-      '    streamWriter.Flush()
-      '    streamWriter.Close()
-
-      '  End Using
-      '  Try
-
-      '    TestUtils.OverrideCertificateValidation()
-
-      '    Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
-      '    Using streamReader = New StreamReader(httpResponse.GetResponseStream())
-      '      Dim result = streamReader.ReadToEnd()
-      '      MessageBox.Show(result)
-      '    End Using
-      '  Catch ex As Exception
-      '    Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
-      '      Dim err = sr.ReadToEnd()
-      '      MessageBox.Show(err)
-      '    End Using
-      '  End Try
-
-      'Else
-      '  MessageBox.Show("Please Login first")
     End If
 
   End Sub
@@ -627,6 +540,7 @@ Public Class Form1
         .AddressLine1 = tbAddressLine1.Text,
         .AddressLine2 = tbAddressLine2.Text,
         .CountryID = tbCountryID.Text,
+        .ProvinceID = tbProvinceID.Text,
         .PostalCode = tbPostalCode.Text,
         .BankID = tbBankID.Text,
         .AccountNo = tbAccountNo.Text,
@@ -636,91 +550,9 @@ Public Class Form1
 
       Put("Investor", "PutInvestor", investor) ', TextBox5.Text)
 
-      'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Investor/PutInvestor?guidString=" + TextBox5.Text), HttpWebRequest)
-      'httpWebRequest.ContentType = "application/json"
-
-      'Dim root As JToken = JObject.Parse(JsonToken)
-      'Dim Token As JToken = root("AuthToken")
-      'Dim ExpireDate As JToken = root("ExpiryDate")
-
-      'httpWebRequest.Headers.Set("Token", Token.ToString)
-      'httpWebRequest.Method = "PUT"
-
-      'Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
-
-      '  streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(investor))
-      '  streamWriter.Flush()
-      '  streamWriter.Close()
-
-      'End Using
-      'Try
-
-      '  'TestUtils.OverrideCertificateValidation()
-
-      '  Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
-      '  Using streamReader = New StreamReader(httpResponse.GetResponseStream())
-      '    Dim result = streamReader.ReadToEnd()
-      '    MessageBox.Show(result)
-      '  End Using
-      'Catch ex As Exception
-      '  Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
-      '    Dim err = sr.ReadToEnd()
-      '    MessageBox.Show(err)
-      '  End Using
-      'End Try
-
-      'Else
-      '  MessageBox.Show("Please Login first")
     End If
 
   End Sub
-
-  'Private Sub btDeleteInvestor_Click(sender As Object, e As EventArgs) Handles btDeleteInvestor.Click
-
-  '  If LoggedIn() Then
-  '    'If JsonToken <> "" Then
-
-  '    Delete("Investor", "DeleteInvestor", TextBox5.Text)
-
-  '    'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Investor/DeleteInvestor?guidString=" + TextBox5.Text), HttpWebRequest)
-  '    'httpWebRequest.ContentType = "application/json"
-
-  '    'Dim root As JToken = JObject.Parse(JsonToken)
-  '    'Dim Token As JToken = root("AuthToken")
-  '    'Dim ExpireDate As JToken = root("ExpiryDate")
-
-  '    'httpWebRequest.Headers.Set("Token", Token.ToString)
-  '    'httpWebRequest.Method = "DELETE"
-
-  '    'Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
-
-  '    '  streamWriter.Write(False)
-  '    '  streamWriter.Flush()
-  '    '  streamWriter.Close()
-
-  '    'End Using
-  '    'Try
-
-  '    '  'TestUtils.OverrideCertificateValidation()
-
-  '    '  Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
-  '    '  Using streamReader = New StreamReader(httpResponse.GetResponseStream())
-  '    '    Dim result = streamReader.ReadToEnd()
-  '    '    MessageBox.Show(result)
-  '    '  End Using
-  '    'Catch ex As Exception
-  '    '  Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
-  '    '    Dim err = sr.ReadToEnd()
-  '    '    MessageBox.Show(err)
-  '    '  End Using
-  '    'End Try
-
-  '    'Else
-  '    '  MessageBox.Show("Please Login first")
-
-  '  End If
-
-  'End Sub
 
   Private Sub btGetInvestor_Click(sender As Object, e As EventArgs) Handles btGetInvestor.Click
 
@@ -749,6 +581,7 @@ Public Class Form1
           tbAddressLine1.Text = .AddressLine1
           tbAddressLine2.Text = .AddressLine2
           tbCountryID.Text = .CountryID
+          tbProvinceID.Text = .ProvinceID
           tbPostalCode.Text = .PostalCode
 
           tbFicaFailedReason.Text = .FicaFailedReason
@@ -765,16 +598,6 @@ Public Class Form1
         End With
 
       End If
-
-      '  MessageBox.Show(jsonResult)
-
-      'Catch ex As Exception
-      '  Dim response As System.Net.HttpWebResponse = CType(ex, WebException).Response
-      '  Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
-      '    Dim err = sr.ReadToEnd()
-      '    MessageBox.Show(err)
-      '  End Using
-      'End Try
 
     End If
 
@@ -1147,7 +970,6 @@ Public Class Form1
     End If
 
   End Function
-
 
 
 

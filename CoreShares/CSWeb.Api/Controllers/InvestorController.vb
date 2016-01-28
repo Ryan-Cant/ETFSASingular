@@ -53,14 +53,6 @@ Public Class InvestorController
     Dim inv As CSLib.Investors.Investor = Nothing
     If invList.Count > 0 Then
       inv = invList(0)
-      If inv.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.FICAVerified Then
-
-        ' Call Global API to fetch balances
-        ' If Investor has a balance, first ensure the balance is updated in the DB
-        ' then use Investor.UpdateInvestorStatusHistory sub to insert a new InvestorStatusHistory record
-        CSLib.Investors.Investor.UpdateInvestorStatusHistory()
-        invList = CSLib.Investors.InvestorList.GetInvestorList()
-      End If
     Else
       Throw New HttpException(410, "Investor not found.")
     End If
@@ -70,7 +62,24 @@ Public Class InvestorController
 
   Protected Overrides Function GetListFromBusinessObject() As CSLib.Investors.InvestorList
 
-    Return CSLib.Investors.InvestorList.GetInvestorList()
+    'Return CSLib.Investors.InvestorList.GetInvestorList()
+
+    Dim invList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList()
+    Dim inv As CSLib.Investors.Investor = Nothing
+    If invList.Count > 0 Then
+      inv = invList(0)
+      If inv.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.FICAVerified Then
+        ' Call Global API to fetch balances
+        ' If Investor has a balance, first ensure the balance is updated in the DB
+        ' then use Investor.UpdateInvestorStatusHistory sub to insert a new InvestorStatusHistory record
+        CSLib.Investors.Investor.UpdateInvestorStatusHistory()
+        invList = CSLib.Investors.InvestorList.GetInvestorList()
+      End If
+    Else
+      Throw New HttpException(410, "Investor not found.")
+    End If
+
+    Return invList
 
   End Function
 
