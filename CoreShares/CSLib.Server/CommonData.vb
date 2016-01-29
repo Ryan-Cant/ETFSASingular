@@ -52,8 +52,6 @@ Public Class CommonData
       End Get
     End Property
 
-
-
     Public ReadOnly Property ThisIsMe As CSLib.API.ThisIsMeAPI
       Get
         Return RegisterList(Singular.CommonData.ContextType.Session, Function(c) c.ThisIsMe,

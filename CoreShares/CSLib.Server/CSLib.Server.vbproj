@@ -134,6 +134,7 @@
     <Compile Include="BusinessObjects\Security\RegistrationList.vb" />
     <Compile Include="BusinessObjects\Security\User.vb" />
     <Compile Include="BusinessObjects\Security\UserList.vb" />
+    <Compile Include="BusinessObjects\SystemSettings\CorrespondenceSettings.vb" />
     <Compile Include="BusinessObjects\SystemSettings\GeneralSettings.vb" />
     <Compile Include="BusinessObjects\SystemSettings\GlobalAPISettings.vb" />
     <Compile Include="BusinessObjects\Trades\TradeRequest.vb" />
