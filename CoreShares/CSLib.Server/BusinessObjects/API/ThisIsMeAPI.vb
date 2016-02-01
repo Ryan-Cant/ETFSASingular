@@ -15,7 +15,7 @@ Namespace API
 
     Private Shared Property API_DOMAIN As String = "https://uat.api.thisisme.com"
     Private Const CertificatePath As String = "C:\Clients\CoreShares\Development\CoreShares\CSLib.Server\mycert.pfx"
-    Private Const CertificatePassword As String = "password"
+    Private Const CertificatePassword As String = "" ' "password"
     Private Const CallbackURL As String = "https://www.singularwebsites.co.za/coresharestest/HttpHandlers/IdentityCheckHandler.ashx/"
 
     Private Const id_type As String = "ID"
