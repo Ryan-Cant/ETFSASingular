@@ -3,8 +3,8 @@
 
   Public Property InvestorID As Integer
   Public Property PortfolioTypeID As Integer
-  Public Property InvestorBankDetailID As Integer
-  Public Property PrimaryInd As Boolean
+  'Public Property PrimaryInd As Boolean
   Public Property TermsAcceptedDate As Date?
+  Public Property Password As String
 
 End Class

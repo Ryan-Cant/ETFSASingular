@@ -103,8 +103,6 @@ Partial Class Form1
     Me.Label12 = New System.Windows.Forms.Label()
     Me.tbInvestorSurname = New System.Windows.Forms.TextBox()
     Me.TabPage3 = New System.Windows.Forms.TabPage()
-    Me.tbInvestorBankDetailID = New System.Windows.Forms.TextBox()
-    Me.Label5 = New System.Windows.Forms.Label()
     Me.cbPrimary = New System.Windows.Forms.CheckBox()
     Me.lbInvestorID = New System.Windows.Forms.Label()
     Me.dtpTermsAcceptedDate = New Infragistics.Win.UltraWinEditors.UltraDateTimeEditor()
@@ -894,8 +892,6 @@ Partial Class Form1
     '
     'TabPage3
     '
-    Me.TabPage3.Controls.Add(Me.tbInvestorBankDetailID)
-    Me.TabPage3.Controls.Add(Me.Label5)
     Me.TabPage3.Controls.Add(Me.cbPrimary)
     Me.TabPage3.Controls.Add(Me.lbInvestorID)
     Me.TabPage3.Controls.Add(Me.dtpTermsAcceptedDate)
@@ -915,22 +911,6 @@ Partial Class Form1
     Me.TabPage3.TabIndex = 2
     Me.TabPage3.Text = "Portfolios"
     Me.TabPage3.UseVisualStyleBackColor = True
-    '
-    'tbInvestorBankDetailID
-    '
-    Me.tbInvestorBankDetailID.Location = New System.Drawing.Point(19, 118)
-    Me.tbInvestorBankDetailID.Name = "tbInvestorBankDetailID"
-    Me.tbInvestorBankDetailID.Size = New System.Drawing.Size(112, 20)
-    Me.tbInvestorBankDetailID.TabIndex = 63
-    '
-    'Label5
-    '
-    Me.Label5.AutoSize = True
-    Me.Label5.Location = New System.Drawing.Point(16, 102)
-    Me.Label5.Name = "Label5"
-    Me.Label5.Size = New System.Drawing.Size(117, 13)
-    Me.Label5.TabIndex = 90
-    Me.Label5.Text = "Investor Bank Detail ID"
     '
     'cbPrimary
     '
@@ -1370,8 +1350,6 @@ Partial Class Form1
   Friend WithEvents btGetInvestorStatusList As System.Windows.Forms.Button
   Friend WithEvents lbInvestorID As System.Windows.Forms.Label
   Friend WithEvents cbPrimary As System.Windows.Forms.CheckBox
-  Friend WithEvents tbInvestorBankDetailID As System.Windows.Forms.TextBox
-  Friend WithEvents Label5 As System.Windows.Forms.Label
   Friend WithEvents btGetProvinceList As System.Windows.Forms.Button
   Friend WithEvents Label14 As System.Windows.Forms.Label
   Friend WithEvents tbFicaFailedReason As System.Windows.Forms.TextBox

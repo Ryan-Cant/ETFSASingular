@@ -43,20 +43,40 @@ Namespace Integration
     Public Shared Function SubmitFICAVerification(Investor As Investors.Investor) As Boolean
 
       ' TODO: Fix this puppy (Changed for testing)
-      'If inv.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.AllMandatesSigned _
-      '  OrElse inv.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.FICAFailed Then
-      If 1 = 1 Then
+      If Investor.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.AllMandatesSigned _
+        OrElse Investor.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.FICAFailed Then
+        ' If 1 = 1 Then
         'Fetch latest Investor documents for each type: PoD, ID & Bank Statement
 
         Dim InvDocs = CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList(Investor.InvestorID)
 
+        'Get bank details and drop down items if available
+        Dim InvestorBankDetail As New CSLib.Investors.InvestorBankDetail
+        Dim Province = "", BankAccountType = "", BankName = "", BranchCode = "", AccountNo = ""
+
+        If Investor.ProvinceID <> 0 Then
+          Province = CSLib.Maintenance.ROProvinceList.GetROProvinceList.Item(Investor.ProvinceID).Province
+        End If
+
+        If Investor.InvestorBankDetailList.Count > 0 Then
+          InvestorBankDetail = Investor.InvestorBankDetailList(0)
+          With InvestorBankDetail
+            BankAccountType = CSLib.CommonData.Lists.BankAccountTypeList.GetItem(.BankAccountTypeID).BankAccountType.ToLower
+            BankName = CSLib.CommonData.Lists.BankList.GetItem(.BankID).BankName.ToLower()
+            BranchCode = .BranchCode
+            AccountNo = .AccountNo
+          End With
+
+        End If
+
         Dim TIM_Response = ThisIsMe_VerifyFICA(Investor.IDNo, Investor.FirstName, Investor.Surname, Investor.EmailAddress, "", "",
                                                Investor.CellNo,
-                                               Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City, CSLib.Maintenance.ROProvinceList.GetROProvinceList.Item(Investor.ProvinceID).Province, "South Africa",
-                                               CSLib.CommonData.Lists.BankAccountTypeList.GetItem(Investor.InvestorBankDetailList(0).BankAccountTypeID).BankAccountType.ToLower,
-                                               CSLib.CommonData.Lists.BankList.GetItem(Investor.InvestorBankDetailList(0).BankID).BankName.ToLower,
-                                               Investor.InvestorBankDetailList(0).BranchCode,
-                                               Investor.InvestorBankDetailList(0).AccountNo,
+                                               Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City,
+                                               Province, "South Africa",
+                                               BankAccountType,
+                                               BankName,
+                                               BranchCode,
+                                               AccountNo,
                                                InvDocs)
 
         If Not IsNothing(TIM_Response) Then

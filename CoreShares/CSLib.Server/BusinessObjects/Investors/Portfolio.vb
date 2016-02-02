@@ -58,20 +58,20 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared InvestorBankDetailIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InvestorBankDetailID, "Investor Bank Detail", Nothing)
-    ''' <summary>
-    ''' Gets and sets the Investor Bank Detail value
-    ''' </summary>
-    <Display(Name:="Investor Bank Detail", Description:=""),
-    Required(ErrorMessage:="Investor Bank Detail required")>
-    Public Property InvestorBankDetailID() As Integer?
-      Get
-        Return GetProperty(InvestorBankDetailIDProperty)
-      End Get
-      Set(ByVal Value As Integer?)
-        SetProperty(InvestorBankDetailIDProperty, Value)
-      End Set
-    End Property
+    'Public Shared InvestorBankDetailIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InvestorBankDetailID, "Investor Bank Detail", Nothing)
+    ' ''' <summary>
+    ' ''' Gets and sets the Investor Bank Detail value
+    ' ''' </summary>
+    '<Display(Name:="Investor Bank Detail", Description:=""),
+    'Required(ErrorMessage:="Investor Bank Detail required")>
+    'Public Property InvestorBankDetailID() As Integer?
+    '  Get
+    '    Return GetProperty(InvestorBankDetailIDProperty)
+    '  End Get
+    '  Set(ByVal Value As Integer?)
+    '    SetProperty(InvestorBankDetailIDProperty, Value)
+    '  End Set
+    'End Property
 
     Public Shared PrimaryIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.PrimaryInd, "Primary", False)
     ''' <summary>
@@ -178,9 +178,8 @@ Namespace Investors
           LoadProperty(GuidProperty, .GetGuid(1))
           LoadProperty(InvestorIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
           LoadProperty(PortfolioTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(3)))
-          LoadProperty(InvestorBankDetailIDProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
-          LoadProperty(PrimaryIndProperty, .GetBoolean(5))
-          LoadProperty(TermsAcceptedDateProperty, .GetValue(6))
+          LoadProperty(PrimaryIndProperty, .GetBoolean(4))
+          LoadProperty(TermsAcceptedDateProperty, .GetValue(5))
         End With
       End Using
 
@@ -199,7 +198,6 @@ Namespace Investors
         'cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
         cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
         cm.Parameters.AddWithValue("@PortfolioTypeID", GetProperty(PortfolioTypeIDProperty))
-        cm.Parameters.AddWithValue("@InvestorBankDetailID", Singular.Misc.ZeroNothingDBNull(InvestorBankDetailID))
         cm.Parameters.AddWithValue("@PrimaryInd", GetProperty(PrimaryIndProperty))
       End If
 

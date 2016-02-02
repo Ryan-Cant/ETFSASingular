@@ -320,11 +320,8 @@ Public Class Form1
         ' Set Fields Here
         With Portfolio
           lbInvestorID.Text = "InvestorID: " & .InvestorID
-          tbInvestorBankDetailID.Text = .InvestorBankDetailID
           tbPortfolioTypeID.Text = .PortfolioTypeID
           dtpTermsAcceptedDate.Value = .TermsAcceptedDate
-          cbPrimary.Checked = .PrimaryInd
-          'tbInvestorSurname.Text = .Surname
         End With
 
       End If
@@ -350,10 +347,8 @@ Public Class Form1
       'GUID = GUID.NewGuid()
 
       Dim Portfolio As New CSWeb.Api.Models.Portfolio() With {
-        .InvestorBankDetailID = tbInvestorBankDetailID.Text,
         .PortfolioTypeID = tbPortfolioTypeID.Text,
-        .TermsAcceptedDate = dtpTermsAcceptedDate.Value,
-        .PrimaryInd = cbPrimary.Checked
+        .TermsAcceptedDate = dtpTermsAcceptedDate.Value
       }
       '.Guid = GUID,
       '.InvestorID = tbInvestorID.Text,
