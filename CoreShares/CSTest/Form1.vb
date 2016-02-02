@@ -63,16 +63,16 @@ Public Class Form1
 
   Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
 
-    Dim GUID As Guid
-    GUID = GUID.NewGuid()
+    'Dim GUID As Guid
+    'GUID = GUID.NewGuid()
 
     Dim register As New CSWeb.Api.Models.Registration() With {
-      .Guid = GUID,
       .FirstName = tbFirstname.Text,
       .Surname = tbSurname.Text,
       .EmailAddress = tbEmail.Text,
       .Password = tbPassword.Text
       }
+    '.Guid = GUID,
 
     'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security?GUID=" + GUID.ToString + "&FirstName=" + tbFirstname.Text + "&Surname=" + tbSurname.Text + "&EmailAddress=" + tbEmail.Text + "&CellNo=" + tbCellNo.Text + "&ThrowError=" + ThorwExcpetion), HttpWebRequest)\Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security?GUID=" + GUID.ToString + "&FirstName=" + tbFirstname.Text + "&Surname=" + tbSurname.Text + "&EmailAddress=" + tbEmail.Text + "&CellNo=" + tbCellNo.Text + "&ThrowError=" + ThorwExcpetion), HttpWebRequest)\
     Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security/Register"), HttpWebRequest)
@@ -93,7 +93,7 @@ Public Class Form1
       Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
       Using streamReader = New StreamReader(httpResponse.GetResponseStream())
         Dim result = streamReader.ReadToEnd()
-        tbRegGuid.Text = GUID.ToString
+        'tbRegGuid.Text = GUID.ToString
         MessageBox.Show(result)
       End Using
     Catch ex As Exception

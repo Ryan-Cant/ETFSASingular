@@ -44,38 +44,56 @@ Public Class SecurityController
 
     'Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
     'APIHelpers.AddCustomResponseHeaders(HttpResponse)
+    Try
 
-    Dim Reg As New CSLib.Security.Registration()
+      Dim Reg As New CSLib.Security.Registration()
 
-    APIHelpers.BuildObjectFromModel(Reg, RegisterModel)
+      APIHelpers.BuildObjectFromModel(Reg, RegisterModel)
 
-    'With Reg
-    '  .Guid = RegisterModel.Guid
-    '  .FirstName = RegisterModel.FirstName
-    '  .Surname = RegisterModel.Surname
-    '  .EmailAddress = RegisterModel.EmailAddress
-    '  .Password = RegisterModel.Password
-    'End With
+      'With Reg
+      '  .Guid = RegisterModel.Guid
+      '  .FirstName = RegisterModel.FirstName
+      '  .Surname = RegisterModel.Surname
+      '  .EmailAddress = RegisterModel.EmailAddress
+      '  .Password = RegisterModel.Password
+      'End With
 
-    Dim Response As New APIResponse()
-
-    With Reg.TrySave(GetType(CSLib.Security.RegistrationList))
+      Dim Response As New APIResponse()
       Response.GUID = Reg.Guid
       Response.ObjectType = RegisterModel.GetType.Name
-      Response.Success = .Success
-      Response.ObjectType = "RegistrationActivation"
+      
+      Dim Save As Singular.SaveHelper = Reg.TrySave(GetType(CSLib.Security.RegistrationList))
 
-      If Not .Success Then
-        Dim ae = New APIValidationMessage()
-        ae.Detail = .ErrorText
-        ae.PrimaryProperty = "Registration"
-        Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
-        ApiErrorList.Add(ae)
-        Response.APIValidationMessageList = ApiErrorList
+      With Save
+        Response.Success = .Success
+        Response.ObjectType = "Registration"
+
+        If Not .Success Then
+
+          If .Error IsNot Nothing AndAlso (Not TypeOf .Error Is Csla.DataPortalException OrElse .ErrorText <> "User already registered") Then
+            Throw .Error
+          End If
+
+          Dim ae = New APIValidationMessage()
+          ae.Detail = .ErrorText
+          ae.PrimaryProperty = "Registration"
+          Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+          ApiErrorList.Add(ae)
+          Response.APIValidationMessageList = ApiErrorList
+        End If
+      End With
+
+      Return Response
+    Catch DataPortalEx As Csla.DataPortalException
+      Dim InnerEx = DataPortalEx.InnerException
+      If InnerEx.InnerException IsNot Nothing AndAlso InnerEx.InnerException.GetType() = GetType(System.Data.SqlClient.SqlException) Then
+        Throw New HttpException(500, "A database error occured.")
+      Else
+        Throw DataPortalEx
       End If
-    End With
-
-    Return Response
+    Catch ex As Exception
+      Throw ex
+    End Try
 
   End Function
 
