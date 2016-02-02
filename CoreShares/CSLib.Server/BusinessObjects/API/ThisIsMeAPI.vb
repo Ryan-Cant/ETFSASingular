@@ -4,7 +4,7 @@ Imports System.Net.Http.Headers
 Imports System.Threading.Tasks
 Imports System.Security.Cryptography.X509Certificates
 Imports RestSharp
-Imports Newtonsoft.Json
+'Imports Newtonsoft.Json
 
 Namespace API
 
@@ -15,8 +15,17 @@ Namespace API
 
     Private Shared Property API_DOMAIN As String = "https://uat.api.thisisme.com"
     Private Const CertificatePath As String = "C:\Clients\CoreShares\Development\CoreShares\CSLib.Server\mycert.pfx"
-    Private Const CertificatePassword As String = "" ' "password"
-    Private Const CallbackURL As String = "https://www.singularwebsites.co.za/coresharestest/HttpHandlers/IdentityCheckHandler.ashx/"
+    Public Shared ReadOnly Property CertificatePassword As String
+      Get
+        If Environment.MachineName = "CRONWRIGHTA" Then
+          Return "password"
+        Else
+          Return ""
+        End If
+      End Get
+    End Property
+    'Private CertificatePassword As String = "" ' "password"
+    Public Const CallbackURL As String = "https://www.singularwebsites.co.za/coresharestest/HttpHandlers/IdentityCheckHandler.ashx/"
 
     Private Const id_type As String = "ID"
 
@@ -30,6 +39,12 @@ Namespace API
       Public Const WHEN_USER_DELETES_SPECIFIED_MODULE_FROM_PROFILE As String = "WHEN USER DELETES SPECIFIED MODULE FROM PROFILE"
       Public Const WHEN_USER_EDITS_FILES_IN_SPECIFIED_MODULE_IN_PROFILE As String = "WHEN USER EDITS FILES IN SPECIFIED MODULE IN PROFILE"
       Public Const WHEN_A_USERS_VERIFICATION_STATUS_CHANGES As String = "WHEN A USER'S VERIFICATION STATUS CHANGES"
+    End Class
+
+    Public Class RESPONSE_STATUS
+      Public Const SUCCESS As String = "SUCCESS"
+      Public Const PENDING As String = "PENDING"
+      Public Const [ERROR] As String = "ERROR"
     End Class
 
 #End Region
@@ -209,16 +224,18 @@ Namespace API
     Public Shared Function Invite(id_number As String, first_name As String, last_name As String, email_address As String, gender As String, title As String,
                      mobile_number As String,
                      postal_code As String, street_1 As String, street_2 As String, suburb As String, city As String, province As String, country As String,
+                     account_type As String, bank_name As String, branch_code As String, account_number As String,
                      files As List(Of ThisIsMeFile), callback As String, activation_link As String, reason_text As String) As InviteResponse
 
       'Dim inv As New InviteRequest With {.first_name = "Andrew", .gender = "M", .last_name = "Cronwright", .email_address = "acronwright@singular.co.za",
       '                                  .title = "Mr"}
       Dim inv As New InviteRequest(first_name, last_name, email_address, gender, title, files, callback, activation_link, reason_text)
-      Dim response As String = AddAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
-
+      Dim response As String = DeleteAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
+      response = AddAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
       inv.SetIdentityModule(id_number, ThisIsMeAPI.id_type)
       inv.SetMobileNumberModule(mobile_number)
       inv.SetAddressModule(postal_code, street_1, street_2, suburb, city, province, country)
+      inv.SetBankAccountModule(account_type, bank_name, branch_code, account_number)
 
       Dim p() = inv.GetType.GetProperties(System.Reflection.BindingFlags.Instance + System.Reflection.BindingFlags.Public).Where(Function(f) f.Name <> "files").ToArray
       Dim ParamNames(p.Length - 1) As String, ParamValues(p.Length - 1) As String
@@ -229,7 +246,10 @@ Namespace API
 
       response = GetHttpResponseString(InviteMethod, ParamNames, ParamValues, inv.GetModules, files)
       Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
-      If ir.status <> "ERROR" Then response = TokenConfirmation(ir.response.tim_id, "C8A6582C-A83536A7-49740183")
+      If ir.status <> RESPONSE_STATUS.ERROR Then
+        response = TokenConfirmation(ir.response.tim_id, "00817282-F60A189B-3039B31D")
+        response = AddAlert(inv.email_address, AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, ir.response.tim_id)
+      End If
 
       Return ir
 
@@ -245,7 +265,6 @@ Namespace API
     End Function
 
     Public Shared Function Append(tim_id As String)
-
 
       Dim app As New AppendRequest With {.tim_id = tim_id}
       app.SetMobileNumberModule("0845928047")
@@ -268,6 +287,21 @@ Namespace API
     Public Shared Function AddAlert(EmailAddress As String, AlertType As String, Optional tim_id As String = "") As String
 
       Dim response As String = GetHttpResponseString(AlertMethod, {"alert_type", "callback_url", "email_address", "tim_id"}, {AlertType, CallbackURL, EmailAddress, tim_id})
+      Return response
+
+    End Function
+
+    Public Shared Function DeleteAlert(EmailAddress As String, AlertType As String)
+
+      Dim response As String = GetHttpResponseString(AlertsList, Nothing)
+
+      Dim obj As AlertListResponse = Newtonsoft.Json.JsonConvert.DeserializeObject(Of AlertListResponse)(response)
+      If obj.status = RESPONSE_STATUS.SUCCESS Then
+        'obj.response
+        For Each item In obj.response.Where(Function(f) f.alert_type = AlertType) 'also need to filter on email address
+          response = GetHttpResponseString(AlertDelete, {"alert_id"}, {item.alert_id})
+        Next
+      End If
       Return response
 
     End Function
@@ -611,8 +645,11 @@ Namespace API
         DirectCast(GetModule(ModuleTypes.email_address), c_email_address).email_address = email_address
       End Sub
 
-      Sub SetBankAccountModule(email_address As String)
-        'DirectCast(GetModule(ModuleTypes.bank_account), c_bank_account) '.email_address = email_address
+      Sub SetBankAccountModule(account_type As String, bank_name As String, branch_code As String, account_number As String)
+        DirectCast(GetModule(ModuleTypes.bank_account), c_bank_account).account_type = account_type
+        DirectCast(GetModule(ModuleTypes.bank_account), c_bank_account).bank_name = bank_name
+        DirectCast(GetModule(ModuleTypes.bank_account), c_bank_account).branch_code = branch_code
+        DirectCast(GetModule(ModuleTypes.bank_account), c_bank_account).account_number = account_number
       End Sub
 
       Sub SetAddressModule(postal_code As String, street_1 As String, street_2 As String, suburb As String, city As String, province As String, country As String)
@@ -694,6 +731,12 @@ Namespace API
           MyBase.New(ModuleTypes.bank_account)
         End Sub
 
+        Public Property account_type As String
+        Public Property bank_name As String
+        Public Property branch_code As String
+        Public Property account_number As String
+        Public Property country_code As String = "ZA"
+
       End Class
 
       Public Class c_module
@@ -734,6 +777,7 @@ Namespace API
         modules = {}
         ReDim Preserve modules(modules.Length)
         modules(modules.Length - 1) = New c_module(ModuleTypes.identity, New c_identity)
+        modules(modules.Length - 1) = New c_module(ModuleTypes.bank_account, New c_bank_account)
       End Sub
 
       Public Property first_name As String = ""
@@ -765,8 +809,16 @@ Namespace API
 
     Public Class AlertListResponse
       Inherits ThisIsMeBase
+      Public Property response As AlertResponse()
 
-      Public Property response As Object 'System.Web.Helpers.DynamicJsonArray = Nothing
+      Public Class AlertResponse
+        Public Property alert_id As String
+        Public Property end_user As String
+        Public Property alert_type As String
+        Public Property [module] As Object
+        Public Property callback_url As String
+
+      End Class
 
     End Class
 

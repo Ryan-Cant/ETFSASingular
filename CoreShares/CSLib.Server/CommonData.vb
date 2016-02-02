@@ -78,6 +78,13 @@ Public Class CommonData
 
     End Enum
 
+    Public Enum DocumentType As Integer
+      Identity = 1
+      ProofOfAddress = 2
+      BankStatement = 3
+
+    End Enum
+
   End Class
 
   Shared Sub New()

@@ -53,7 +53,7 @@ Namespace Investors
       Inherits CriteriaBase(Of Criteria)
 
       Public GUID As Guid
-
+      Public InvestorID As Integer
       Public Sub New()
 
 
@@ -85,6 +85,12 @@ Namespace Investors
 
     End Function
 
+    Public Shared Function GetInvestorDocumentList(InvestorID As Integer) As InvestorDocumentList
+
+      Return DataPortal.Fetch(Of InvestorDocumentList)(New Criteria() With {.InvestorID = InvestorID})
+
+    End Function
+
     Public Shared Function GetInvestorDocumentList(ByVal guid As Guid) As InvestorDocumentList
 
       Return DataPortal.Fetch(Of InvestorDocumentList)(New Criteria(guid))
@@ -110,7 +116,13 @@ Namespace Investors
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getInvestorDocumentList"
-            cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
+            If crit.InvestorID <> 0 Then
+              cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
+              cm.Parameters.AddWithValue("@UserID", DBNull.Value)
+            Else
+              cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
+            End If
+
             If Not crit.GUID = Guid.Empty Then
               cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
             End If
