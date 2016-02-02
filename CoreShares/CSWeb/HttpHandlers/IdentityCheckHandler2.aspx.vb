@@ -3,6 +3,8 @@
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
 
+    'Me.Request.Form("")
+
     If String.IsNullOrEmpty(Request.QueryString("response")) Then
       Dim cmd = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", "@Response", "response empty")
       cmd.Execute()

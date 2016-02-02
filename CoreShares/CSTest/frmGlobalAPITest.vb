@@ -63,4 +63,11 @@
     CSLib.API.ThisIsMeAPI.IDCheck("8303195068085")
   End Sub
 
+  Private Sub btnTIMCallBack_Click(sender As Object, e As EventArgs) Handles btnTIMCallBack.Click
+
+    Dim str As String = InputBox("TIM Call back")
+    str = System.Web.HttpUtility.UrlDecode(str)
+
+  End Sub
+
 End Class

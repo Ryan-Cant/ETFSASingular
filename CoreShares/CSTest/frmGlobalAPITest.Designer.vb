@@ -24,6 +24,7 @@ Partial Class frmGlobalAPITest
     Private Sub InitializeComponent()
     Me.ubtGlobal = New System.Windows.Forms.Button()
     Me.ubtThisIsMe = New System.Windows.Forms.Button()
+    Me.btnTIMCallBack = New System.Windows.Forms.Button()
     Me.SuspendLayout()
     '
     'ubtGlobal
@@ -44,11 +45,21 @@ Partial Class frmGlobalAPITest
     Me.ubtThisIsMe.Text = "ThisIsMe"
     Me.ubtThisIsMe.UseVisualStyleBackColor = True
     '
+    'btnTIMCallBack
+    '
+    Me.btnTIMCallBack.Location = New System.Drawing.Point(13, 73)
+    Me.btnTIMCallBack.Name = "btnTIMCallBack"
+    Me.btnTIMCallBack.Size = New System.Drawing.Size(108, 23)
+    Me.btnTIMCallBack.TabIndex = 2
+    Me.btnTIMCallBack.Text = "TIM CallBack"
+    Me.btnTIMCallBack.UseVisualStyleBackColor = True
+    '
     'frmGlobalAPITest
     '
     Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
     Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
     Me.ClientSize = New System.Drawing.Size(284, 261)
+    Me.Controls.Add(Me.btnTIMCallBack)
     Me.Controls.Add(Me.ubtThisIsMe)
     Me.Controls.Add(Me.ubtGlobal)
     Me.Name = "frmGlobalAPITest"
@@ -58,4 +69,5 @@ Partial Class frmGlobalAPITest
   End Sub
   Friend WithEvents ubtGlobal As System.Windows.Forms.Button
   Friend WithEvents ubtThisIsMe As System.Windows.Forms.Button
+  Friend WithEvents btnTIMCallBack As System.Windows.Forms.Button
 End Class
