@@ -47,13 +47,15 @@ Public Class SecurityController
 
     Dim Reg As New CSLib.Security.Registration()
 
-    With Reg
-      .Guid = RegisterModel.Guid
-      .FirstName = RegisterModel.FirstName
-      .Surname = RegisterModel.Surname
-      .EmailAddress = RegisterModel.EmailAddress
-      .Password = RegisterModel.Password
-    End With
+    APIHelpers.BuildObjectFromModel(Reg, RegisterModel)
+
+    'With Reg
+    '  .Guid = RegisterModel.Guid
+    '  .FirstName = RegisterModel.FirstName
+    '  .Surname = RegisterModel.Surname
+    '  .EmailAddress = RegisterModel.EmailAddress
+    '  .Password = RegisterModel.Password
+    'End With
 
     Dim Response As New APIResponse()
 
