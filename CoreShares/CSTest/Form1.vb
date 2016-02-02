@@ -398,7 +398,7 @@ Public Class Form1
           tbTradeTypeID.Text = .TradeTypeID
           tbPortfolioID.Text = .PortfolioID
           dtpRequestDateTime.Value = .RequestDateTime
-          tbNoOfUnits.Text = .NoOfUnits
+          ' tbNoOfUnits.Text = .NoOfUnits
           tbAmount.Text = .Amount
           dtpSubmittedDateTime.Value = .SubmittedDateTime
 
@@ -434,7 +434,6 @@ Public Class Form1
       .TradeTypeID = tbTradeTypeID.Text,
       .PortfolioID = tbPortfolioID.Text,
       .RequestDateTime = dtpRequestDateTime.Value,
-      .NoOfUnits = tbNoOfUnits.Text,
       .Amount = tbAmount.Text,
       .SubmittedDateTime = dtpSubmittedDateTime.Value
       }
@@ -973,6 +972,14 @@ Public Class Form1
 
 
 
+  Private Sub btFica_Click(sender As Object, e As EventArgs) Handles btFica.Click
+
+    If LoggedIn() Then
+      'Dim a = CSLib.Integration.InvestorIntegration.SubmitFICAVerification()
+      GetList("Investor", "GetFICAVerified")
+    End If
+
+  End Sub
 End Class
 
 

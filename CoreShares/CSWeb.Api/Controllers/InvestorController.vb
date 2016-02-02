@@ -35,9 +35,19 @@ Public Class InvestorController
 
   'End Sub
 
-  Public Function GetFICAVerified() As CSLib.Investors.InvestorList
+  Public Function GetFICAVerified() As Api.Models.Investor
 
-    Return CSLib.Integration.InvestorIntegration.SubmitFICAVerification() 'Guid.Parse("A088DD32-A3D9-4440-930F-88209F7EBE86")
+    CSLib.Integration.InvestorIntegration.SubmitFICAVerification(CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.UserID))
+
+    Dim list As List(Of Api.Models.Investor) = GetList()
+    Dim inv As Api.Models.Investor = Nothing
+    If list.Count > 0 Then
+      inv = list(0)
+    Else
+      Throw New HttpException(410, "Investor not found.")
+    End If
+
+    Return inv
 
   End Function
 

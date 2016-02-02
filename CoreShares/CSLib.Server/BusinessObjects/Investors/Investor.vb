@@ -431,6 +431,17 @@ Namespace Investors
 
 #Region " Data Access & Factory Methods "
 
+    Public Shared Function GetInvestor(UserID As Integer) As Investor
+
+      Dim list As InvestorList = InvestorList.GetInvestorList(UserID)
+      If list.Count = 1 Then
+        Return list(0)
+      Else
+        Return Nothing
+      End If
+
+    End Function
+
     Protected Overrides Sub OnCreate()
 
       'This is called when a new object is created

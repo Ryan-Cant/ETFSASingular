@@ -9,7 +9,7 @@ Namespace Integration
     'TODO: Delete this, should be replaced with This is me API Function
     Private Shared Function ThisIsMe_VerifyFICA(IDNo As String, FirstName As String, Surname As String, EmailAddress As String, gender As String, title As String,
                                                 CellNo As String, PostalCode As String, AddressLine1 As String, AddressLine2 As String,
-                                                Suburb As String, City As String, Province As String, Country As String, FICADocs As Singular.Documents.DocumentList) As Boolean?
+                                                Suburb As String, City As String, Province As String, Country As String, FICADocs As Singular.Documents.DocumentList) As CSLib.API.ThisIsMeAPI.InviteResponse
       'InvestorIntegration details as well
 
       Dim TIMFiles As New List(Of CSLib.API.ThisIsMeAPI.ThisIsMeFile)
@@ -19,20 +19,13 @@ Namespace Integration
         Next
       End With
 
-      ' TODO Put this back
-      'Dim Result = CSLib.API.ThisIsMeAPI.Invite(IDNo, FirstName, Surname, EmailAddress, "", "", CellNo, PostalCode, AddressLine1, AddressLine2, Suburb, City, Province, Country, TIMFiles, "", "", "")
 
-      ' Return Boolean result
-
-      Return False
+      Return CSLib.API.ThisIsMeAPI.Invite(IDNo, FirstName, Surname, EmailAddress, "", "", CellNo, PostalCode, AddressLine1, AddressLine2, Suburb, City, Province, Country, TIMFiles, "", "", "")
 
 
     End Function
 
-    Public Shared Function SubmitFICAVerification() As CSLib.Investors.InvestorList
-
-      Dim invList As CSLib.Investors.InvestorList = CSLib.Investors.InvestorList.GetInvestorList()
-      Dim inv As CSLib.Investors.Investor = invList(0)
+    Public Shared Function SubmitFICAVerification(Investor As Investors.Investor) As Boolean
 
       ' TODO: Fix this puppy (Changed for testing)
       'If inv.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.AllMandatesSigned _
@@ -48,27 +41,38 @@ Namespace Integration
           Next
         End With
 
+        Dim TIM_Response = ThisIsMe_VerifyFICA(Investor.IDNo, Investor.FirstName, Investor.Surname, Investor.EmailAddress, "", "", Investor.CellNo, Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2,
+                               Investor.Suburb, Investor.City, CSLib.Maintenance.ROProvinceList.GetROProvinceList.Item(Investor.ProvinceID).Province, "South Africa", FICADocs)
 
-        If ThisIsMe_VerifyFICA(inv.IDNo, inv.FirstName, inv.Surname, inv.EmailAddress, "", "", inv.CellNo, inv.PostalCode, inv.AddressLine1, inv.AddressLine2,
-                               inv.Suburb, inv.City, CSLib.Maintenance.ROProvinceList.GetROProvinceList.Item(inv.ProvinceID).Province, "South Africa", FICADocs) Then
+        If Not IsNothing(TIM_Response) Then
+          Try
+            Dim FicaVerified As Boolean?
 
+            If TIM_Response.status = "ERROR" Then
+              FicaVerified = False
+            ElseIf TIM_Response.status = "SUCCESS" Then
+              FicaVerified = True
+            Else
+              FicaVerified = Nothing
+            End If
 
-          'Cancel this: Add a timer and poll the DB for updated status
+            FicaVerified = TIM_Response.status <> "ERROR"
+            Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
+            cProc.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
+            cProc.Parameters.AddWithValue("@FicaVerified", FicaVerified)
+            cProc.Parameters.AddWithValue("@ErrorMessage", TIM_Response.response.description)
+            cProc = cProc.Execute()
 
-          'If FICA status is verified immediately, then update FICA status on investor to true
-          ' Then Submit Investor to GLOBAL with Documents
+            Return True
 
-
-          ' CSLib.Investors.Investor.UpdateInvestorStatusHistory(inv.InvestorID)
-
+          Catch ex As Exception
+            Throw ex
+          End Try
         End If
-        ' If false, then do not submit, status will be checked in "Investor Controller" next time the investor is fetched from the DB
 
       End If
 
-      invList = CSLib.Investors.InvestorList.GetInvestorList()
-
-      Return invList
+      Return False
 
     End Function
 

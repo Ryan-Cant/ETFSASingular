@@ -231,6 +231,8 @@ Namespace API
       Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
       If ir.status <> "ERROR" Then response = TokenConfirmation(ir.response.tim_id, "C8A6582C-A83536A7-49740183")
 
+      Return ir
+
     End Function
 
     Public Shared Function VerificationStatus(tim_id As String, identity_number As String)

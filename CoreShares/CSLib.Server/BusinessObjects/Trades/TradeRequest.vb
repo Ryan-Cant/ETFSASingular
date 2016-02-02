@@ -89,20 +89,20 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared NoOfUnitsProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.NoOfUnits, "No Of Units", 0D)
-    ''' <summary>
-    ''' Gets and sets the No Of Units value
-    ''' </summary>
-    <Display(Name:="No Of Units", Description:=""),
-    Required(ErrorMessage:="No Of Units required")>
-  Public Property NoOfUnits() As Decimal
-      Get
-        Return GetProperty(NoOfUnitsProperty)
-      End Get
-      Set(ByVal Value As Decimal)
-        SetProperty(NoOfUnitsProperty, Value)
-      End Set
-    End Property
+    '  Public Shared NoOfUnitsProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.NoOfUnits, "No Of Units", 0D)
+    '  ''' <summary>
+    '  ''' Gets and sets the No Of Units value
+    '  ''' </summary>
+    '  <Display(Name:="No Of Units", Description:=""),
+    '  Required(ErrorMessage:="No Of Units required")>
+    'Public Property NoOfUnits() As Decimal
+    '    Get
+    '      Return GetProperty(NoOfUnitsProperty)
+    '    End Get
+    '    Set(ByVal Value As Decimal)
+    '      SetProperty(NoOfUnitsProperty, Value)
+    '    End Set
+    '  End Property
 
     Public Shared AmountProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.Amount, "Amount", 0D)
     ''' <summary>
@@ -212,9 +212,9 @@ Namespace Trades
           LoadProperty(InstrumentIDProperty, Singular.Misc.ZeroNothing(.GetInt32(3)))
           LoadProperty(TradeTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
           LoadProperty(RequestDateTimeProperty, .GetValue(5))
-          LoadProperty(NoOfUnitsProperty, .GetDecimal(6))
-          LoadProperty(AmountProperty, .GetDecimal(7))
-          LoadProperty(SubmittedDateTimeProperty, .GetValue(8))
+          'LoadProperty(NoOfUnitsProperty, .GetDecimal(6))
+          LoadProperty(AmountProperty, .GetDecimal(6))
+          LoadProperty(SubmittedDateTimeProperty, .GetValue(7))
         End With
       End Using
 
@@ -236,8 +236,8 @@ Namespace Trades
       cm.Parameters.AddWithValue("@PortfolioID", GetProperty(PortfolioIDProperty))
       cm.Parameters.AddWithValue("@InstrumentID", GetProperty(InstrumentIDProperty))
       cm.Parameters.AddWithValue("@TradeTypeID", GetProperty(TradeTypeIDProperty))
-      cm.Parameters.AddWithValue("@RequestDateTime", RequestDateTime)
-      cm.Parameters.AddWithValue("@NoOfUnits", GetProperty(NoOfUnitsProperty))
+      cm.Parameters.AddWithValue("@RequestDateTime", Singular.Misc.NothingDBNull(RequestDateTime))
+      'cm.Parameters.AddWithValue("@NoOfUnits", GetProperty(NoOfUnitsProperty))
       cm.Parameters.AddWithValue("@Amount", GetProperty(AmountProperty))
       cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
 

@@ -66,7 +66,8 @@ Namespace Investors
       Inherits CriteriaBase(Of Criteria)
 
       'Public GUID As Guid
-      'Public InvestorID As Integer = 0
+      Public InvestorID As Integer = 0
+      Public UserID As Integer = 0
 
       Public Sub New()
 
@@ -79,11 +80,11 @@ Namespace Investors
 
       'End Sub
 
-      'Public Sub New(ByVal InvestorID As Integer)
+      Public Sub New(ByVal InvestorID As Integer)
 
-      '  Me.InvestorID = InvestorID
+        Me.InvestorID = InvestorID
 
-      'End Sub
+      End Sub
 
     End Class
 
@@ -104,6 +105,18 @@ Namespace Investors
       Return DataPortal.Fetch(Of InvestorList)(New Criteria())
 
     End Function
+
+    Public Shared Function GetInvestorList(UserID As Integer) As InvestorList
+
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.UserID = UserID})
+
+    End Function
+
+    'Public Shared Function GetInvestorList(InvestorID) As InvestorList
+
+    '  Return DataPortal.Fetch(Of InvestorList)(New Criteria(InvestorID))
+
+    'End Function
 
     'Public Shared Function GetInvestorList(ByVal guid As Guid) As InvestorList
 
@@ -156,16 +169,18 @@ Namespace Investors
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getInvestorList"
-            cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
-            'If Not crit.GUID = Guid.Empty Then
-            '  cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
-            'Else
-            'If crit.InvestorID > 0 Then
-            '  cm.Parameters.AddWithValue("@InvestorID", Singular.Misc.NothingDBNull(crit.InvestorID))
-            'End If
+            If crit.UserID = 0 Then
+              cm.Parameters.AddWithValue("@UserID", CSLib.Security.CSWebSecurity.CurrentIdentity.UserID)
+            Else
+              cm.Parameters.AddWithValue("@UserID", crit.UserID)
+            End If
+
+            'If crit.InvestorID <> 0 Then cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
+
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using
+
           End Using
         Finally
           cn.Close()

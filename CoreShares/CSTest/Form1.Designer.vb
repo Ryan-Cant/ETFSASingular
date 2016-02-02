@@ -45,6 +45,8 @@ Partial Class Form1
     Me.tbRegGuid = New System.Windows.Forms.TextBox()
     Me.btnActivate = New System.Windows.Forms.Button()
     Me.TabPage2 = New System.Windows.Forms.TabPage()
+    Me.Label33 = New System.Windows.Forms.Label()
+    Me.tbProvinceID = New System.Windows.Forms.TextBox()
     Me.btFica = New System.Windows.Forms.Button()
     Me.Label14 = New System.Windows.Forms.Label()
     Me.tbFicaFailedReason = New System.Windows.Forms.TextBox()
@@ -138,8 +140,6 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.Label33 = New System.Windows.Forms.Label()
-    Me.tbProvinceID = New System.Windows.Forms.TextBox()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -425,6 +425,22 @@ Partial Class Form1
     Me.TabPage2.TabIndex = 1
     Me.TabPage2.Text = "Investors"
     Me.TabPage2.UseVisualStyleBackColor = True
+    '
+    'Label33
+    '
+    Me.Label33.AutoSize = True
+    Me.Label33.Location = New System.Drawing.Point(173, 272)
+    Me.Label33.Name = "Label33"
+    Me.Label33.Size = New System.Drawing.Size(60, 13)
+    Me.Label33.TabIndex = 89
+    Me.Label33.Text = "ProvinceID"
+    '
+    'tbProvinceID
+    '
+    Me.tbProvinceID.Location = New System.Drawing.Point(176, 288)
+    Me.tbProvinceID.Name = "tbProvinceID"
+    Me.tbProvinceID.Size = New System.Drawing.Size(112, 20)
+    Me.tbProvinceID.TabIndex = 88
     '
     'btFica
     '
@@ -1220,22 +1236,6 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Name = "tbTradeRequestGUID"
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
-    '
-    'Label33
-    '
-    Me.Label33.AutoSize = True
-    Me.Label33.Location = New System.Drawing.Point(173, 272)
-    Me.Label33.Name = "Label33"
-    Me.Label33.Size = New System.Drawing.Size(60, 13)
-    Me.Label33.TabIndex = 89
-    Me.Label33.Text = "ProvinceID"
-    '
-    'tbProvinceID
-    '
-    Me.tbProvinceID.Location = New System.Drawing.Point(176, 288)
-    Me.tbProvinceID.Name = "tbProvinceID"
-    Me.tbProvinceID.Size = New System.Drawing.Size(112, 20)
-    Me.tbProvinceID.TabIndex = 88
     '
     'Form1
     '
