@@ -37,7 +37,7 @@
 
   Private Sub ubtThisIsMe_Click(sender As Object, e As EventArgs) Handles ubtThisIsMe.Click
 
-    CSLib.Integration.InvestorIntegration.SubmitFICAVerification()
+    CSLib.Integration.InvestorIntegration.SubmitFICAVerification(Nothing)
 
     CSLib.API.ThisIsMeAPI.VerificationStatus("TIM_3519F31E-A923E44D-4D751F9C", "8303195068085")
 
