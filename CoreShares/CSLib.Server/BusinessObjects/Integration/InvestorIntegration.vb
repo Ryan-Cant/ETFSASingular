@@ -53,7 +53,10 @@ Namespace Integration
         Dim TIM_Response = ThisIsMe_VerifyFICA(Investor.IDNo, Investor.FirstName, Investor.Surname, Investor.EmailAddress, "", "",
                                                Investor.CellNo,
                                                Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City, CSLib.Maintenance.ROProvinceList.GetROProvinceList.Item(Investor.ProvinceID).Province, "South Africa",
-                                               "", "", "", "",
+                                               CSLib.CommonData.Lists.BankAccountTypeList.GetItem(Investor.InvestorBankDetailList(0).BankAccountTypeID).BankAccountType.ToLower,
+                                               CSLib.CommonData.Lists.BankList.GetItem(Investor.InvestorBankDetailList(0).BankID).BankName.ToLower,
+                                               Investor.InvestorBankDetailList(0).BranchCode,
+                                               Investor.InvestorBankDetailList(0).AccountNo,
                                                InvDocs)
 
         If Not IsNothing(TIM_Response) Then
@@ -68,9 +71,9 @@ Namespace Integration
               FicaVerified = Nothing
             End If
 
-            FicaVerified = TIM_Response.status <> API.ThisIsMeAPI.RESPONSE_STATUS.ERROR
+            'FicaVerified = TIM_Response.status <> API.ThisIsMeAPI.RESPONSE_STATUS.ERROR
             Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
-            cProc.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
+            cProc.Parameters.AddWithValue("@UserID", Investor.UserID)
             cProc.Parameters.AddWithValue("@FicaVerified", FicaVerified)
             cProc.Parameters.AddWithValue("@ErrorMessage", TIM_Response.response.description)
             cProc = cProc.Execute()
