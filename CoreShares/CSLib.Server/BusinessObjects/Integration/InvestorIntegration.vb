@@ -79,7 +79,7 @@ Namespace Integration
                                                 AccountNo,
                                                 InvDocs)
 
-        If Not IsNothing(TIM_Response) Then
+        If TIM_Response IsNot Nothing Then
           Try
             'Investor.tim_id = TIM_Response.response.tim_id
             'Dim IL As Investors.InvestorList = Investors.InvestorList.NewInvestorList
@@ -88,7 +88,7 @@ Namespace Integration
 
             Dim FicaVerified As Boolean?
             Dim tim_id As String = ""
-            If Not IsNothing(TIM_Response.response) Then tim_id = TIM_Response.response.tim_id
+            If Not IsNothing(TIM_Response.response) AndAlso Not String.IsNullOrEmpty(TIM_Response.response.tim_id) Then tim_id = TIM_Response.response.tim_id
 
 
             If TIM_Response.status = API.ThisIsMeAPI.RESPONSE_STATUS.ERROR Then
@@ -119,6 +119,12 @@ Namespace Integration
       Return False
 
     End Function
+
+    Shared Sub CheckVerificationStatus(investor As Investors.Investor)
+
+      API.ThisIsMeAPI.VerificationStatus(investor.tim_id)
+
+    End Sub
 
 
 #End Region

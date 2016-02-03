@@ -47,6 +47,18 @@ Namespace API
       Public Const [ERROR] As String = "ERROR"
     End Class
 
+    Public Class VERIFIVATION_STATUS
+      Public Const VS0 As String = "verification status pending"
+      Public Const VS1 As String = "The END-USER is fully verified for this item/module"
+      Public Const VS2 As String = "Incomplete Verification - The user is therefore not verified for this particular item/module"
+      Public Const VS3 As String = "The verification is valid, information has expired"
+      Public Const VS4 As String = "The user has not yet activated his or her ThisIsMe Profile"
+      Public Const VS5 As String = "User information does not match records"
+      Public Const VS6 As String = "No verification data for this particular module"
+      Public Const VS7 As String = "Module Data Unverified"
+      Public Const VS8 As String = "Validated but unverified. Automatic Processes completed with all fields passing Validity Checks."
+    End Class
+
 #End Region
 
 #Region " API Method Names "
@@ -228,7 +240,7 @@ Namespace API
                      account_type As String, bank_name As String, branch_code As String, account_number As String,
                      files As List(Of ThisIsMeFile), callback As String, activation_link As String, reason_text As String) As InviteResponse
 
-      Dim inv As New InviteRequest(first_name, last_name, email_address, gender, title, files, callback, activation_link, reason_text)
+      Dim inv As New InviteRequest(first_name, last_name, email_address, gender, title, files, activation_link, reason_text)
       Dim response As String = DeleteAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
       response = AddAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
       inv.SetIdentityModule(id_number, ThisIsMeAPI.id_type)
@@ -240,7 +252,7 @@ Namespace API
       Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
       response = AddAlert(inv.email_address, AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, ir.response.tim_id)
       If ir.status <> RESPONSE_STATUS.ERROR Then
-        response = TokenConfirmation(ir.response.tim_id, "1FF1C5DE-389A0044-20B573FF")
+        response = TokenConfirmation(ir.response.tim_id, "7F09BC2F-E174362B-AC1151F2")
       End If
 
       Return ir
@@ -263,13 +275,15 @@ Namespace API
 
     End Function
 
+    Public Shared Function VerificationStatus(tim_id As String, Optional identity_number As String = "") As VerificationStatusResponse
 
-    Public Shared Function VerificationStatus(tim_id As String, identity_number As String)
+      Dim response As String = GetHttpResponseString(VerificationStatusMethod, {"tim_id"}, {tim_id})
 
-      Dim response As String = GetHttpResponseString(VerificationStatusMethod, {"identity_number", "modules"}, {identity_number, "identity,address"})
+
+      'response = GetHttpResponseString(VerificationStatusMethod, {"identity_number", "modules"}, {identity_number, "identity,address"})
       Dim obj As VerificationStatusResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(VerificationStatusResponse), response)
 
-      Return response
+      Return obj
 
     End Function
 
@@ -423,35 +437,6 @@ Namespace API
       End If
       Dim response As IRestResponse = client.Execute(request)
       Return response.Content
-
-
-      'Dim data = New System.Text.StringBuilder
-      'For i As Integer = 0 To ParamNames.Count - 1
-      '  'data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
-      '  data.Append(String.Format("{0}={1}&", System.Net.WebUtility.UrlEncode(ParamNames(i)), System.Net.WebUtility.UrlEncode(ParamValues(i))))
-      'Next
-      'If Modules IsNot Nothing Then data.Append(String.Format("{0}={1}&", "modules", request.JsonSerializer.Serialize(Modules)))
-      'Dim data1 As String = data.ToString
-      'If data1.EndsWith("&") Then data1 = data1.Substring(0, data1.Length - 1)
-
-      'Dim req As System.Net.HttpWebRequest = System.Net.WebRequest.Create(address)
-      'req.Method = "POST"
-      'req.ClientCertificates.Add(certificate)
-      'Dim Bytes As Byte() = System.Text.Encoding.UTF8.GetBytes(data1)
-
-      'req.ContentLength = Bytes.Length
-      'Using stream As IO.Stream = req.GetRequestStream
-      '  stream.Write(Bytes, 0, Bytes.Length)
-      'End Using
-
-      'Dim result As String = ""
-      'Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-      '  Using sr As New IO.StreamReader(resp)
-      '    result = sr.ReadToEnd()
-      '  End Using
-      'End Using
-      'System.Diagnostics.Debug.Print(result)
-
 
     End Function
 
@@ -792,7 +777,7 @@ Namespace API
       Inherits PersonRequestBase
 
       Public Sub New(first_name As String, last_name As String, email_address As String, gender As String, title As String,
-                     files As List(Of ThisIsMeFile), callback As String, activation_link As String, reason_text As String)
+                     files As List(Of ThisIsMeFile), activation_link As String, reason_text As String)
 
         Me.first_name = first_name
         Me.last_name = last_name
@@ -800,14 +785,13 @@ Namespace API
         Me.gender = gender
         Me.title = title
         Me.files = files
-        Me.callback = callback
         Me.activation_link = activation_link
         Me.reason_text = reason_text
 
         modules = {}
         ReDim Preserve modules(modules.Length)
         modules(modules.Length - 1) = New c_module(ModuleTypes.identity, New c_identity)
-        modules(modules.Length - 1) = New c_module(ModuleTypes.bank_account, New c_bank_account)
+
       End Sub
 
       Public Property first_name As String = ""
@@ -816,7 +800,6 @@ Namespace API
       Public Property gender As String = ""
       Public Property title As String = ""
       Public Property files As List(Of ThisIsMeFile)
-      Public Property callback As String = ""
       Public Property activation_link As String = ""
       Public Property reason_text As String = ""
 
