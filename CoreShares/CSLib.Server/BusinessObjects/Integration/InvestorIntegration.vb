@@ -6,6 +6,7 @@ Namespace Integration
 
 #Region " Methods "
 
+#Region " FICA "
     'TODO: Delete this, should be replaced with This is me API Function
     Private Shared Function ThisIsMe_VerifyFICA(IDNo As String, FirstName As String, Surname As String, EmailAddress As String, gender As String, title As String,
                                                 CellNo As String,
@@ -42,7 +43,6 @@ Namespace Integration
 
     Public Shared Function SubmitFICAVerification(Investor As Investors.Investor) As Boolean
 
-      ' TODO: Fix this puppy (Changed for testing)
       If Investor.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.AllMandatesSigned _
         OrElse Investor.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.FICAFailed Then
         ' If 1 = 1 Then
@@ -126,8 +126,41 @@ Namespace Integration
 
     End Sub
 
+#End Region
+
+#Region " Trades "
+
+    ' Check what functionality needs to be added here and what can be handled using validation rules in the Business objects
+    Public Shared Function CheckAvailableBalance(UserID As Integer, Amount As Decimal) As Boolean
+
+      Dim TRL = Trades.ROTradeRequestList.GetROTradeRequestList(UserID, False)
+      Dim PendingAmount As Decimal = 0.0
+      Dim AvailableBalance As Decimal = 0
+
+      ' Get available Balance from Global
+      AvailableBalance = 100000
+      For Each tr In TRL
+        ' If tr.TradeRequestID <> Me.TradeRequestID Then
+        PendingAmount += tr.Amount
+        'End If
+      Next
+
+      If Amount > (AvailableBalance - PendingAmount) Then
+        Return False
+      Else
+        Return True
+      End If
+
+    End Function
+
+
 
 #End Region
+
+
+
+#End Region
+
 
   End Class
 

@@ -142,13 +142,10 @@ Public Class Form1
   Private Sub btSubmitDoc_Click(sender As Object, e As EventArgs) Handles btSubmitDoc.Click
 
     Dim Path As String
-    Path = "C:\CS\ID.pdf"
+    Path = tbDocPath.Text
 
     Dim FileBytes As Byte()
     FileBytes = File.ReadAllBytes(Path)
-
-    Dim FileName As String
-    FileName = "ID"
 
     If JsonToken <> "" Then
 
@@ -177,6 +174,7 @@ Public Class Form1
         Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
         Using streamReader = New StreamReader(httpResponse.GetResponseStream())
           Dim result = streamReader.ReadToEnd()
+          tbDocumentID.Text = result
           MessageBox.Show(result)
         End Using
       Catch ex As Exception
@@ -395,7 +393,7 @@ Public Class Form1
           dtpRequestDateTime.Value = .RequestDateTime
           ' tbNoOfUnits.Text = .NoOfUnits
           tbAmount.Text = .Amount
-          dtpSubmittedDateTime.Value = .SubmittedDateTime
+          'dtpSubmittedDateTime.Value = .SubmittedDateTime
 
         End With
 
@@ -429,8 +427,7 @@ Public Class Form1
       .TradeTypeID = tbTradeTypeID.Text,
       .PortfolioID = tbPortfolioID.Text,
       .RequestDateTime = dtpRequestDateTime.Value,
-      .Amount = tbAmount.Text,
-      .SubmittedDateTime = dtpSubmittedDateTime.Value
+      .Amount = tbAmount.Text
       }
       '.Guid = GUID,
 
@@ -521,6 +518,8 @@ Public Class Form1
     If LoggedIn() Then
       'If JsonToken <> "" Then
 
+
+
       Dim investor As New CSWeb.Api.Models.Investor() With {
         .FirstName = tbInvestorFirstname.Text,
         .Surname = tbInvestorSurname.Text,
@@ -528,7 +527,7 @@ Public Class Form1
         .OTPMethod = tbOTPMethod.Text,
         .CellNo = tbInvestorCellNo.Text,
         .IDNo = tbInvestorIDNo.Text,
-        .BirthDate = DateTime.Parse(tbBirthDate.Text),
+        .BirthDate = IIf(Singular.Misc.IsNullNothingOrEmpty(tbBirthDate.Text), Nothing, tbBirthDate.Text),
         .InvestorTypeID = tbInvestorTypeID.Text,
         .TaxNumber = tbTaxNumber.Text,
         .AddressLine1 = tbAddressLine1.Text,

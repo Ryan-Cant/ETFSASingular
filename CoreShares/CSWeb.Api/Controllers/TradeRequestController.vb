@@ -18,7 +18,25 @@ Public Class TradeRequestController
 
   Public Function PostTradeRequest(<FromBody()> ByVal Model As Api.Models.TradeRequest) As APIResponse
 
-    Return Post(Model)
+    If CSLib.Integration.InvestorIntegration.CheckAvailableBalance(CSLib.Security.CSWebSecurity.CurrentIdentity.UserID, Model.Amount) Then
+      Return Post(Model)
+    Else
+
+      Dim Response As New APIResponse()
+      Response.GUID = Model.Guid
+      Response.ObjectType = Model.GetType.Name
+      Response.Success = False
+
+      Dim ae = New APIValidationMessage()
+      ae.Detail = "insufficient Funds"
+      ae.PrimaryProperty = "Amount"
+      Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+      ApiErrorList.Add(ae)
+      Response.APIValidationMessageList = ApiErrorList
+
+      Return Response
+
+    End If
 
   End Function
 

@@ -35,6 +35,11 @@ Public Class InvestorController
 
   'End Sub
 
+
+  Public Function CheckInvestorBalance() As Boolean
+    Return True
+  End Function
+
   Public Function GetFICAVerified() As Api.Models.Investor
 
     CSLib.Integration.InvestorIntegration.SubmitFICAVerification(CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.UserID))

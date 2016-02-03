@@ -54,6 +54,9 @@ Namespace Trades
       Inherits CriteriaBase(Of Criteria)
 
       Public GUID As Guid
+      Public UserID As Integer
+      Public Submitted As Boolean? = Nothing
+
       Public Sub New()
 
 
@@ -86,6 +89,12 @@ Namespace Trades
 
     End Function
 
+    Public Shared Function GetTradeRequestList(UserID As Integer, Optional Submitted As Boolean? = Nothing) As TradeRequestList
+
+      Return DataPortal.Fetch(Of TradeRequestList)(New Criteria() With {.UserID = UserID, .Submitted = Submitted})
+
+    End Function
+
 
     Public Shared Function GetTradeRequestList(ByVal guid As Guid) As TradeRequestList
 
@@ -112,7 +121,13 @@ Namespace Trades
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getTradeRequestList"
-            cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
+            If crit.UserID = 0 Then
+              cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
+            Else
+              cm.Parameters.AddWithValue("@UserID", crit.UserID)
+            End If
+            cm.Parameters.AddWithValue("@Submitted", Singular.Misc.NothingDBNull(crit.Submitted))
+
             If Not crit.GUID = Guid.Empty Then
               cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
             End If

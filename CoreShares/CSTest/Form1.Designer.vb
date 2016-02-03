@@ -45,6 +45,8 @@ Partial Class Form1
     Me.tbRegGuid = New System.Windows.Forms.TextBox()
     Me.btnActivate = New System.Windows.Forms.Button()
     Me.TabPage2 = New System.Windows.Forms.TabPage()
+    Me.Label5 = New System.Windows.Forms.Label()
+    Me.tbDocPath = New System.Windows.Forms.TextBox()
     Me.Label33 = New System.Windows.Forms.Label()
     Me.tbProvinceID = New System.Windows.Forms.TextBox()
     Me.btFica = New System.Windows.Forms.Button()
@@ -163,7 +165,7 @@ Partial Class Form1
     Me.TextBox1.Name = "TextBox1"
     Me.TextBox1.Size = New System.Drawing.Size(100, 20)
     Me.TextBox1.TabIndex = 1
-    Me.TextBox1.Text = "superu"
+    Me.TextBox1.Text = "cgunther@singular.co.za"
     '
     'TextBox2
     '
@@ -359,6 +361,8 @@ Partial Class Form1
     '
     'TabPage2
     '
+    Me.TabPage2.Controls.Add(Me.Label5)
+    Me.TabPage2.Controls.Add(Me.tbDocPath)
     Me.TabPage2.Controls.Add(Me.Label33)
     Me.TabPage2.Controls.Add(Me.tbProvinceID)
     Me.TabPage2.Controls.Add(Me.btFica)
@@ -424,6 +428,22 @@ Partial Class Form1
     Me.TabPage2.Text = "Investors"
     Me.TabPage2.UseVisualStyleBackColor = True
     '
+    'Label5
+    '
+    Me.Label5.AutoSize = True
+    Me.Label5.Location = New System.Drawing.Point(321, 303)
+    Me.Label5.Name = "Label5"
+    Me.Label5.Size = New System.Drawing.Size(52, 13)
+    Me.Label5.TabIndex = 91
+    Me.Label5.Text = "Doc Path"
+    '
+    'tbDocPath
+    '
+    Me.tbDocPath.Location = New System.Drawing.Point(321, 319)
+    Me.tbDocPath.Name = "tbDocPath"
+    Me.tbDocPath.Size = New System.Drawing.Size(112, 20)
+    Me.tbDocPath.TabIndex = 90
+    '
     'Label33
     '
     Me.Label33.AutoSize = True
@@ -442,7 +462,7 @@ Partial Class Form1
     '
     'btFica
     '
-    Me.btFica.Location = New System.Drawing.Point(257, 407)
+    Me.btFica.Location = New System.Drawing.Point(468, 181)
     Me.btFica.Name = "btFica"
     Me.btFica.Size = New System.Drawing.Size(111, 23)
     Me.btFica.TabIndex = 87
@@ -502,7 +522,7 @@ Partial Class Form1
     'Label39
     '
     Me.Label39.AutoSize = True
-    Me.Label39.Location = New System.Drawing.Point(467, 332)
+    Me.Label39.Location = New System.Drawing.Point(467, 336)
     Me.Label39.Name = "Label39"
     Me.Label39.Size = New System.Drawing.Size(62, 13)
     Me.Label39.TabIndex = 80
@@ -510,14 +530,14 @@ Partial Class Form1
     '
     'tbDocumentTypeID
     '
-    Me.tbDocumentTypeID.Location = New System.Drawing.Point(467, 348)
+    Me.tbDocumentTypeID.Location = New System.Drawing.Point(467, 352)
     Me.tbDocumentTypeID.Name = "tbDocumentTypeID"
     Me.tbDocumentTypeID.Size = New System.Drawing.Size(112, 20)
     Me.tbDocumentTypeID.TabIndex = 79
     '
     'btSaveDoc
     '
-    Me.btSaveDoc.Location = New System.Drawing.Point(468, 426)
+    Me.btSaveDoc.Location = New System.Drawing.Point(468, 378)
     Me.btSaveDoc.Name = "btSaveDoc"
     Me.btSaveDoc.Size = New System.Drawing.Size(111, 23)
     Me.btSaveDoc.TabIndex = 78
@@ -544,7 +564,7 @@ Partial Class Form1
     '
     'btnGetDocumentList
     '
-    Me.btnGetDocumentList.Location = New System.Drawing.Point(299, 449)
+    Me.btnGetDocumentList.Location = New System.Drawing.Point(470, 452)
     Me.btnGetDocumentList.Name = "btnGetDocumentList"
     Me.btnGetDocumentList.Size = New System.Drawing.Size(111, 23)
     Me.btnGetDocumentList.TabIndex = 75
@@ -553,7 +573,7 @@ Partial Class Form1
     '
     'btSubmitDoc
     '
-    Me.btSubmitDoc.Location = New System.Drawing.Point(468, 397)
+    Me.btSubmitDoc.Location = New System.Drawing.Point(321, 345)
     Me.btSubmitDoc.Name = "btSubmitDoc"
     Me.btSubmitDoc.Size = New System.Drawing.Size(111, 23)
     Me.btSubmitDoc.TabIndex = 74
@@ -563,7 +583,7 @@ Partial Class Form1
     'Label31
     '
     Me.Label31.AutoSize = True
-    Me.Label31.Location = New System.Drawing.Point(325, 316)
+    Me.Label31.Location = New System.Drawing.Point(467, 132)
     Me.Label31.Name = "Label31"
     Me.Label31.Size = New System.Drawing.Size(86, 13)
     Me.Label31.TabIndex = 73
@@ -571,7 +591,7 @@ Partial Class Form1
     '
     'tbInvestorStatusID
     '
-    Me.tbInvestorStatusID.Location = New System.Drawing.Point(325, 332)
+    Me.tbInvestorStatusID.Location = New System.Drawing.Point(467, 148)
     Me.tbInvestorStatusID.Name = "tbInvestorStatusID"
     Me.tbInvestorStatusID.Size = New System.Drawing.Size(112, 20)
     Me.tbInvestorStatusID.TabIndex = 41
@@ -1055,14 +1075,14 @@ Partial Class Form1
     '
     'dtpSubmittedDateTime
     '
-    Me.dtpSubmittedDateTime.Location = New System.Drawing.Point(17, 342)
+    Me.dtpSubmittedDateTime.Location = New System.Drawing.Point(231, 142)
     Me.dtpSubmittedDateTime.Name = "dtpSubmittedDateTime"
     Me.dtpSubmittedDateTime.Size = New System.Drawing.Size(144, 21)
     Me.dtpSubmittedDateTime.TabIndex = 86
     '
     'dtpRequestDateTime
     '
-    Me.dtpRequestDateTime.Location = New System.Drawing.Point(17, 209)
+    Me.dtpRequestDateTime.Location = New System.Drawing.Point(17, 252)
     Me.dtpRequestDateTime.Name = "dtpRequestDateTime"
     Me.dtpRequestDateTime.Size = New System.Drawing.Size(144, 21)
     Me.dtpRequestDateTime.TabIndex = 85
@@ -1070,7 +1090,7 @@ Partial Class Form1
     'Label43
     '
     Me.Label43.AutoSize = True
-    Me.Label43.Location = New System.Drawing.Point(14, 326)
+    Me.Label43.Location = New System.Drawing.Point(228, 126)
     Me.Label43.Name = "Label43"
     Me.Label43.Size = New System.Drawing.Size(80, 13)
     Me.Label43.TabIndex = 83
@@ -1079,7 +1099,7 @@ Partial Class Form1
     'Label42
     '
     Me.Label42.AutoSize = True
-    Me.Label42.Location = New System.Drawing.Point(14, 193)
+    Me.Label42.Location = New System.Drawing.Point(14, 236)
     Me.Label42.Name = "Label42"
     Me.Label42.Size = New System.Drawing.Size(73, 13)
     Me.Label42.TabIndex = 81
@@ -1087,7 +1107,7 @@ Partial Class Form1
     '
     'tbAmount
     '
-    Me.tbAmount.Location = New System.Drawing.Point(17, 303)
+    Me.tbAmount.Location = New System.Drawing.Point(17, 202)
     Me.tbAmount.Name = "tbAmount"
     Me.tbAmount.Size = New System.Drawing.Size(112, 20)
     Me.tbAmount.TabIndex = 78
@@ -1095,7 +1115,7 @@ Partial Class Form1
     'Label41
     '
     Me.Label41.AutoSize = True
-    Me.Label41.Location = New System.Drawing.Point(14, 287)
+    Me.Label41.Location = New System.Drawing.Point(14, 186)
     Me.Label41.Name = "Label41"
     Me.Label41.Size = New System.Drawing.Size(43, 13)
     Me.Label41.TabIndex = 79
@@ -1103,7 +1123,7 @@ Partial Class Form1
     '
     'tbNoOfUnits
     '
-    Me.tbNoOfUnits.Location = New System.Drawing.Point(17, 256)
+    Me.tbNoOfUnits.Location = New System.Drawing.Point(231, 99)
     Me.tbNoOfUnits.Name = "tbNoOfUnits"
     Me.tbNoOfUnits.Size = New System.Drawing.Size(112, 20)
     Me.tbNoOfUnits.TabIndex = 76
@@ -1111,7 +1131,7 @@ Partial Class Form1
     'Label40
     '
     Me.Label40.AutoSize = True
-    Me.Label40.Location = New System.Drawing.Point(14, 240)
+    Me.Label40.Location = New System.Drawing.Point(228, 83)
     Me.Label40.Name = "Label40"
     Me.Label40.Size = New System.Drawing.Size(56, 13)
     Me.Label40.TabIndex = 77
@@ -1167,7 +1187,7 @@ Partial Class Form1
     '
     'btUpdTradeRequest
     '
-    Me.btUpdTradeRequest.Location = New System.Drawing.Point(152, 391)
+    Me.btUpdTradeRequest.Location = New System.Drawing.Point(231, 181)
     Me.btUpdTradeRequest.Name = "btUpdTradeRequest"
     Me.btUpdTradeRequest.Size = New System.Drawing.Size(132, 23)
     Me.btUpdTradeRequest.TabIndex = 67
@@ -1176,7 +1196,7 @@ Partial Class Form1
     '
     'btAddTradeRequest
     '
-    Me.btAddTradeRequest.Location = New System.Drawing.Point(17, 391)
+    Me.btAddTradeRequest.Location = New System.Drawing.Point(17, 298)
     Me.btAddTradeRequest.Name = "btAddTradeRequest"
     Me.btAddTradeRequest.Size = New System.Drawing.Size(118, 23)
     Me.btAddTradeRequest.TabIndex = 66
@@ -1356,5 +1376,7 @@ Partial Class Form1
   Friend WithEvents btFica As System.Windows.Forms.Button
   Friend WithEvents Label33 As System.Windows.Forms.Label
   Friend WithEvents tbProvinceID As System.Windows.Forms.TextBox
+  Friend WithEvents Label5 As System.Windows.Forms.Label
+  Friend WithEvents tbDocPath As System.Windows.Forms.TextBox
 
 End Class

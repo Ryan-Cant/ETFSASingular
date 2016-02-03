@@ -89,20 +89,20 @@ Namespace Trades
       End Set
     End Property
 
-    '  Public Shared NoOfUnitsProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.NoOfUnits, "No Of Units", 0D)
-    '  ''' <summary>
-    '  ''' Gets and sets the No Of Units value
-    '  ''' </summary>
-    '  <Display(Name:="No Of Units", Description:=""),
-    '  Required(ErrorMessage:="No Of Units required")>
-    'Public Property NoOfUnits() As Decimal
-    '    Get
-    '      Return GetProperty(NoOfUnitsProperty)
-    '    End Get
-    '    Set(ByVal Value As Decimal)
-    '      SetProperty(NoOfUnitsProperty, Value)
-    '    End Set
-    '  End Property
+    Public Shared NoOfUnitsProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.NoOfUnits, "No Of Units", 0D)
+    ''' <summary>
+    ''' Gets and sets the No Of Units value
+    ''' </summary>
+    <Display(Name:="No Of Units", Description:=""),
+    Required(ErrorMessage:="No Of Units required")>
+    Public Property NoOfUnits() As Decimal
+      Get
+        Return GetProperty(NoOfUnitsProperty)
+      End Get
+      Set(ByVal Value As Decimal)
+        SetProperty(NoOfUnitsProperty, Value)
+      End Set
+    End Property
 
     Public Shared AmountProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.Amount, "Amount", 0D)
     ''' <summary>
@@ -132,6 +132,35 @@ Namespace Trades
         SetProperty(SubmittedDateTimeProperty, Value)
       End Set
     End Property
+
+    Public Shared CancelledDateTimeProperty As PropertyInfo(Of Date?) = RegisterProperty(Of Date?)(Function(c) c.CancelledDateTime, "Cancelled Date Time", CType(Nothing, Date?))
+    ''' <summary>
+    ''' Gets and sets the Cancelled Date Time value
+    ''' </summary>
+    <Display(Name:="Cancelled Date Time", Description:="")>
+    Public Property CancelledDateTime As Date?
+      Get
+        Return GetProperty(CancelledDateTimeProperty)
+      End Get
+      Set(Value As Date?)
+        SetProperty(CancelledDateTimeProperty, Value)
+      End Set
+    End Property
+
+    Public Shared CancelledReasonProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.CancelledReason, "Cancelled Reason", "")
+    ''' <summary>
+    ''' Gets and sets the First Name value
+    ''' </summary>
+    <Display(Name:="Cancelled Reason", Description:="")>
+    Public Property CancelledReason() As String
+      Get
+        Return GetProperty(CancelledReasonProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(CancelledReasonProperty, Value)
+      End Set
+    End Property
+
 
 #End Region
 
@@ -166,8 +195,34 @@ Namespace Trades
     Protected Overrides Sub AddBusinessRules()
 
       '' TODO: Add this rule
-      'MyBase.AddBusinessRules()
-      'ValidationRules.AddRule(AddressOf Singular.CSLALib.Rules.CompareValue, New Singular.CSLALib.Rules.Args.CompareValueArgs("NoOfUnits", 0, ">"))
+      MyBase.AddBusinessRules()
+
+      Me.BusinessRules.AddRule(New Singular.Rules.DecimalIsNotZero(AmountProperty)) 'Activity server rule
+
+      ' With AddWebRule(AmountProperty)
+      ' .ServerRuleFunction = Function(c)
+      '                          If Me.TradeRequestID = 0 Then
+      '                            Dim TRL = Trades.ROTradeRequestList.GetROTradeRequestList(Singular.Security.CurrentIdentity.UserID, False)
+      '                            Dim PendingAmount As Decimal = 0.0
+      '                            Dim AvailableBalance As Decimal = 0
+
+      '                            ' Get available Balance from Global
+      '                            AvailableBalance = 100000
+      '                            For Each tr In TRL
+      '                              If tr.TradeRequestID <> Me.TradeRequestID Then
+      '                                PendingAmount += tr.Amount
+      '                              End If
+      '                            Next
+      '                            If c.Amount > (AvailableBalance - PendingAmount) Then
+      '                              Return "Insufiicient funds"
+      '                            Else
+      '                              Return ""
+      '                            End If
+      '                          End If
+      '                          Return ""
+      '                        End Function
+      'End With
+
 
     End Sub
 
@@ -212,9 +267,12 @@ Namespace Trades
           LoadProperty(InstrumentIDProperty, Singular.Misc.ZeroNothing(.GetInt32(3)))
           LoadProperty(TradeTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
           LoadProperty(RequestDateTimeProperty, .GetValue(5))
-          'LoadProperty(NoOfUnitsProperty, .GetDecimal(6))
-          LoadProperty(AmountProperty, .GetDecimal(6))
-          LoadProperty(SubmittedDateTimeProperty, .GetValue(7))
+          LoadProperty(NoOfUnitsProperty, .GetDecimal(6))
+          LoadProperty(AmountProperty, .GetDecimal(7))
+          LoadProperty(SubmittedDateTimeProperty, .GetValue(8))
+          LoadProperty(CancelledDateTimeProperty, .GetValue(9))
+          LoadProperty(CancelledReasonProperty, .GetString(10))
+
         End With
       End Using
 
@@ -228,18 +286,21 @@ Namespace Trades
 
       AddPrimaryKeyParam(cm, TradeRequestIDProperty)
 
+      cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
+
       If Me.IsNew Then
         cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
+        cm.Parameters.AddWithValue("@PortfolioID", GetProperty(PortfolioIDProperty))
+        cm.Parameters.AddWithValue("@InstrumentID", GetProperty(InstrumentIDProperty))
+        cm.Parameters.AddWithValue("@TradeTypeID", GetProperty(TradeTypeIDProperty))
+        cm.Parameters.AddWithValue("@RequestDateTime", Singular.Misc.NothingDBNull(RequestDateTime))
+        cm.Parameters.AddWithValue("@Amount", GetProperty(AmountProperty))
+      Else
+        cm.Parameters.AddWithValue("@NoOfUnits", Singular.Misc.ZeroNothingDBNull(NoOfUnits))
+        cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
+        cm.Parameters.AddWithValue("@CancelledDateTime", Singular.Misc.NothingDBNull(CancelledDateTime))
+        cm.Parameters.AddWithValue("@CancelledReason", GetProperty(CancelledReasonProperty))
       End If
-
-      cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
-      cm.Parameters.AddWithValue("@PortfolioID", GetProperty(PortfolioIDProperty))
-      cm.Parameters.AddWithValue("@InstrumentID", GetProperty(InstrumentIDProperty))
-      cm.Parameters.AddWithValue("@TradeTypeID", GetProperty(TradeTypeIDProperty))
-      cm.Parameters.AddWithValue("@RequestDateTime", Singular.Misc.NothingDBNull(RequestDateTime))
-      'cm.Parameters.AddWithValue("@NoOfUnits", GetProperty(NoOfUnitsProperty))
-      cm.Parameters.AddWithValue("@Amount", GetProperty(AmountProperty))
-      cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
 
 
       Return Sub()

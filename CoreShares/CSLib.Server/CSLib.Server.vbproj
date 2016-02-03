@@ -137,6 +137,8 @@
     <Compile Include="BusinessObjects\SystemSettings\CorrespondenceSettings.vb" />
     <Compile Include="BusinessObjects\SystemSettings\GeneralSettings.vb" />
     <Compile Include="BusinessObjects\SystemSettings\GlobalAPISettings.vb" />
+    <Compile Include="BusinessObjects\Trades\ROTradeRequest.vb" />
+    <Compile Include="BusinessObjects\Trades\ROTradeRequestList.vb" />
     <Compile Include="BusinessObjects\Trades\TradeRequest.vb" />
     <Compile Include="BusinessObjects\Trades\TradeRequestList.vb" />
     <Compile Include="CommonData.vb" />
