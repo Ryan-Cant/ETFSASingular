@@ -17,7 +17,7 @@ Public Class WebApiConfig
     )
     'defaults:=New With {.id = RouteParameter.Optional} _
 
-    config.Filters.Add(New AuthorisationFilter)
+    'config.Filters.Add(New AuthorisationFilter)
 
 
         
