@@ -54,10 +54,11 @@ Namespace API
     Private Const AvailableModulesMethod As String = "/available_modules/"
     Private Const VerificationStatusMethod As String = "/verification_status/"
     Private Const InviteMethod As String = "/invite/"
+    Private Const AppendMethod As String = "/append/"
+    Private Const UpdateMethod As String = "/update/"
     Private Const IDCheckMethod As String = "/id_check/"
     Private Const GetMethod As String = "/get/"
     Private Const AlertMethod As String = "/alerts/"
-    Private Const AppendMethod As String = "/append/"
     Private Const AlertsList As String = "/alerts/list/"
     Private Const AlertDelete As String = "/alerts/delete/"
 
@@ -227,8 +228,6 @@ Namespace API
                      account_type As String, bank_name As String, branch_code As String, account_number As String,
                      files As List(Of ThisIsMeFile), callback As String, activation_link As String, reason_text As String) As InviteResponse
 
-      'Dim inv As New InviteRequest With {.first_name = "Andrew", .gender = "M", .last_name = "Cronwright", .email_address = "acronwright@singular.co.za",
-      '                                  .title = "Mr"}
       Dim inv As New InviteRequest(first_name, last_name, email_address, gender, title, files, callback, activation_link, reason_text)
       Dim response As String = DeleteAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
       response = AddAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
@@ -237,23 +236,33 @@ Namespace API
       inv.SetAddressModule(postal_code, street_1, street_2, suburb, city, province, country)
       inv.SetBankAccountModule(account_type, bank_name, branch_code, account_number)
 
-      Dim p() = inv.GetType.GetProperties(System.Reflection.BindingFlags.Instance + System.Reflection.BindingFlags.Public).Where(Function(f) f.Name <> "files").ToArray
-      Dim ParamNames(p.Length - 1) As String, ParamValues(p.Length - 1) As String
-      For i As Integer = 0 To p.Length - 1
-        ParamNames(i) = p(i).Name
-        ParamValues(i) = CallByName(inv, p(i).Name, Microsoft.VisualBasic.CallType.Get, Nothing)
-      Next
-
-      response = GetHttpResponseString(InviteMethod, ParamNames, ParamValues, inv.GetModules, files)
+      response = GetHttpResponseString(InviteMethod, inv.GetParamNames, inv.GetParamValues, inv.GetModules, files)
       Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
+      response = AddAlert(inv.email_address, AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, ir.response.tim_id)
       If ir.status <> RESPONSE_STATUS.ERROR Then
-        response = TokenConfirmation(ir.response.tim_id, "8F597777-6F704393-B30045EA")
-        response = AddAlert(inv.email_address, AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, ir.response.tim_id)
+        response = TokenConfirmation(ir.response.tim_id, "1FF1C5DE-389A0044-20B573FF")
       End If
 
       Return ir
 
     End Function
+
+    Public Shared Function AppendBankDetails(tim_id As String, account_type As String, bank_name As String, branch_code As String, account_number As String) As InviteResponse
+
+      Dim app As New AppendRequest With {.tim_id = tim_id}
+      app.SetBankAccountModule(account_type, bank_name, branch_code, account_number)
+
+      Dim response As String = GetHttpResponseString(UpdateMethod, app.GetParamNames, app.GetParamValues, app.GetModules)
+      Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
+      If ir.status = RESPONSE_STATUS.ERROR Then
+        response = GetHttpResponseString(AppendMethod, app.GetParamNames, app.GetParamValues, app.GetModules)
+      End If
+      response = GetHttpResponseString(AppendMethod, app.GetParamNames, app.GetParamValues, app.GetModules)
+
+      Return ir
+
+    End Function
+
 
     Public Shared Function VerificationStatus(tim_id As String, identity_number As String)
 
@@ -593,6 +602,27 @@ Namespace API
       Public Function GetModules() As c_module()
         Return modules
       End Function
+
+      Protected Property ParamNames() As String()
+      Public Function GetParamNames() As String()
+        If ParamValues Is Nothing OrElse ParamNames Is Nothing Then PopulateParams()
+        Return ParamNames
+      End Function
+
+      Protected Property ParamValues() As String()
+      Public Function GetParamValues() As String()
+        If ParamValues Is Nothing OrElse ParamNames Is Nothing Then PopulateParams()
+        Return ParamValues
+      End Function
+
+      Private Sub PopulateParams()
+        Dim p() = Me.GetType.GetProperties(System.Reflection.BindingFlags.Instance + System.Reflection.BindingFlags.Public).Where(Function(f) f.Name <> "files").ToArray
+        ReDim ParamNames(p.Length - 1), ParamValues(p.Length - 1)
+        For i As Integer = 0 To p.Length - 1
+          ParamNames(i) = p(i).Name
+          ParamValues(i) = CallByName(Me, p(i).Name, Microsoft.VisualBasic.CallType.Get, Nothing)
+        Next
+      End Sub
 
       Public Function GetModule(mt As ModuleTypes) As c_modulebase
 

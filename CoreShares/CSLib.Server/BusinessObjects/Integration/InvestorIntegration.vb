@@ -81,6 +81,11 @@ Namespace Integration
 
         If Not IsNothing(TIM_Response) Then
           Try
+            Investor.tim_id = TIM_Response.response.tim_id
+            Dim IL As Investors.InvestorList = Investors.InvestorList.NewInvestorList
+            IL.Add(Investor)
+            IL.Save()
+
             Dim FicaVerified As Boolean?
 
             If TIM_Response.status = API.ThisIsMeAPI.RESPONSE_STATUS.ERROR Then

@@ -351,6 +351,21 @@ Namespace Investors
       End Get
     End Property
 
+    Public Shared tim_idProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.tim_id, "ThisIsMe ID", "")
+    ''' <summary>
+    ''' Gets and sets the Fica Failed Reason value
+    ''' </summary>
+    <Display(Name:="ThisIsMe ID", Description:="Unique identifier for the ThisIsMe API."),
+    StringLength(50, ErrorMessage:="ThisIsMe ID cannot be more than 50 characters")>
+    Public Property tim_id() As String
+      Get
+        Return GetProperty(tim_idProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(tim_idProperty, Value)
+      End Set
+    End Property
+
 
 #End Region
 
@@ -502,6 +517,7 @@ Namespace Investors
           End If
           LoadProperty(ReadyToInvestProperty, .GetBoolean(22))
           LoadProperty(InvestorStatusIDProperty, Singular.Misc.ZeroNothing(.GetInt32(23)))
+          LoadProperty(tim_idProperty, .GetString(24))
 
         End With
       End Using
@@ -538,6 +554,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@City", GetProperty(CityProperty))
       cm.Parameters.AddWithValue("@Suburb", GetProperty(SuburbProperty))
       cm.Parameters.AddWithValue("@PostalCode", GetProperty(PostalCodeProperty))
+      cm.Parameters.AddWithValue("@tim_id", GetProperty(tim_idProperty))
       'cm.Parameters.AddWithValue("@FicaSubmittedDate", Singular.Misc.NothingDBNull(FicaSubmittedDate))
       'cm.Parameters.AddWithValue("@FicaFailedReason", GetProperty(FicaFailedReasonProperty))
       'cm.Parameters.AddWithValue("@FicaVerified", Singular.Misc.NothingDBNull(GetProperty(FicaVerifiedProperty)))
