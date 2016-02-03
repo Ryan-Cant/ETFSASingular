@@ -142,13 +142,13 @@ Public Class Form1
   Private Sub btSubmitDoc_Click(sender As Object, e As EventArgs) Handles btSubmitDoc.Click
 
     Dim Path As String
-    Path = "C:\test.txt"
+    Path = "C:\CS\ID.pdf"
 
     Dim FileBytes As Byte()
     FileBytes = File.ReadAllBytes(Path)
 
     Dim FileName As String
-    FileName = "Test"
+    FileName = "ID"
 
     If JsonToken <> "" Then
 
@@ -160,7 +160,7 @@ Public Class Form1
       Dim ExpireDate As JToken = root("ExpiryDate")
 
       httpWebRequest.Headers.Set("Token", Token.ToString)
-      httpWebRequest.Headers.Set("X_FILENAME", "c:\test.txt")
+      httpWebRequest.Headers.Set("X_FILENAME", Path)
 
       httpWebRequest.Method = "POST"
       httpWebRequest.ContentLength = FileBytes.Length
