@@ -70,23 +70,26 @@ Namespace Integration
         End If
 
         Dim TIM_Response = ThisIsMe_VerifyFICA(Investor.IDNo, Investor.FirstName, Investor.Surname, Investor.EmailAddress, "", "",
-                                               Investor.CellNo,
-                                               Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City,
-                                               Province, "South Africa",
-                                               BankAccountType,
-                                               BankName,
-                                               BranchCode,
-                                               AccountNo,
-                                               InvDocs)
+                                                Investor.CellNo,
+                                                Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City,
+                                                Province, "South Africa",
+                                                BankAccountType,
+                                                BankName,
+                                                BranchCode,
+                                                AccountNo,
+                                                InvDocs)
 
         If Not IsNothing(TIM_Response) Then
           Try
-            Investor.tim_id = TIM_Response.response.tim_id
-            Dim IL As Investors.InvestorList = Investors.InvestorList.NewInvestorList
-            IL.Add(Investor)
-            IL.Save()
+            'Investor.tim_id = TIM_Response.response.tim_id
+            'Dim IL As Investors.InvestorList = Investors.InvestorList.NewInvestorList
+            'IL.Add(Investor)
+            'IL.Save()
 
             Dim FicaVerified As Boolean?
+            Dim tim_id As String = ""
+            If Not IsNothing(TIM_Response.response) Then tim_id = TIM_Response.response.tim_id
+
 
             If TIM_Response.status = API.ThisIsMeAPI.RESPONSE_STATUS.ERROR Then
               FicaVerified = False
@@ -101,6 +104,7 @@ Namespace Integration
             cProc.Parameters.AddWithValue("@UserID", Investor.UserID)
             cProc.Parameters.AddWithValue("@FicaVerified", FicaVerified)
             cProc.Parameters.AddWithValue("@ErrorMessage", TIM_Response.response.description)
+            cProc.Parameters.AddWithValue("@tim_id", tim_id)
             cProc = cProc.Execute()
 
             Return True
