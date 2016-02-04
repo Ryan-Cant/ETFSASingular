@@ -1,5 +1,5 @@
 ﻿Public Class TradeType
-  Inherits APIModelBaseBase
+  Inherits APIModelBase
 
   Public Property TradeTypeID As Integer
   Public Property TradeType As String

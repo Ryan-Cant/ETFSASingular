@@ -1,5 +1,5 @@
 ﻿Public Class InvestorStatus
-  Inherits APIModelBaseBase
+  Inherits APIModelBase
 
   Public Property InvestorStatusID As Integer
   Public Property InvestorStatus As String

@@ -2,18 +2,20 @@
 Imports System.Web.Http
 
 Public Class InstrumentController
-  Inherits ROAPIControllerBase(Of CSLib.Maintenance.Instrument, CSLib.Maintenance.InstrumentList, Api.Models.Instrument)
+  Inherits APIControllerBase(Of CSLib.Maintenance.Instrument, CSLib.Maintenance.InstrumentList, Api.Models.Instrument)
 
   Public Function GetInstrumentList() As List(Of Api.Models.Instrument)
 
-    Return GetList()
+    Return GetList(CSLib.Maintenance.InstrumentList.GetInstrumentList())
 
   End Function
 
-  Protected Overrides Function GetListFromBusinessObject() As CSLib.Maintenance.InstrumentList
+  Public Function GetTradeableInstrumentList(InstrumentID As Integer) As List(Of Api.Models.Instrument)
 
-    Return CSLib.Maintenance.InstrumentList.GetInstrumentList()
+    Return GetList(CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, False, False))
 
   End Function
+
+
 
 End Class

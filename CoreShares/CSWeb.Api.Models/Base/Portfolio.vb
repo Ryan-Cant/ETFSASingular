@@ -1,6 +1,7 @@
 ﻿Public Class Portfolio
   Inherits APIModelBase
 
+  Public Property Guid As Guid
   Public Property PortfolioID As Integer
   Public Property InvestorID As Integer
   Public Property PortfolioTypeID As Integer

@@ -6,13 +6,13 @@ Public Class PortfolioController
 
   Public Function GetPortfolio(ByVal guidString As String) As Api.Models.Portfolio
 
-    Return GetItem(guidString)
+    Return GetItem(GetPortfolioObject(guidString))
 
   End Function
 
   Public Function GetPortfolioList() As List(Of Api.Models.Portfolio)
 
-    Return GetList()
+    Return GetList(CSLib.Investors.PortfolioList.GetPortfolioList())
 
   End Function
 
@@ -24,38 +24,20 @@ Public Class PortfolioController
 
   Public Function PutPortfolio(ByVal guidString As String, <FromBody()> ByVal Model As Api.Models.Portfolio) As APIResponse
 
-    Return Put(guidString, Model)
+    Return Put(GetPortfolioObject(guidString), Model)
 
   End Function
 
   Public Sub DeletePortfolio(ByVal guidString As String)
 
-    Delete(guidString)
+    Delete(GetPortfolioObject(guidString))
 
   End Sub
 
-  Protected Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Investors.Portfolio
 
-    'Return CSLib.Investors.PortfolioList.GetPortfolioList(guid)
-
-    Dim portfolioList As CSLib.Investors.PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(guid)
-    Dim portfolio As CSLib.Investors.Portfolio = Nothing
-    If portfolioList.Count > 0 Then
-      portfolio = portfolioList(0)
-    End If
-    Return portfolio
-
+  Private Function GetPortfolioObject(guidString As String) As CSLib.Investors.Portfolio
+    Return CSLib.Investors.PortfolioList.GetPortfolioList(Guid.Parse(guidString)).GetItem(Guid.Parse(guidString))
   End Function
 
-  Protected Overrides Function GetListFromBusinessObject() As CSLib.Investors.PortfolioList
 
-    Return CSLib.Investors.PortfolioList.GetPortfolioList()
-
-  End Function
-
-  Protected Overrides Function GetItemFromObjectList(ByRef List As CSLib.Investors.PortfolioList, guid As Guid) As CSLib.Investors.Portfolio
-
-    Return CSLib.Investors.PortfolioList.GetPortfolioList().GetItem(guid)
-
-  End Function
 End Class

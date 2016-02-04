@@ -6,14 +6,9 @@ Public Class InvestorStatusController
 
   Public Function GetInvestorStatusList() As List(Of Api.Models.InvestorStatus)
 
-    Return GetList()
+    Return GetList(CSLib.Investors.ROInvestorStatusList.GetROInvestorStatusList())
 
   End Function
 
-  Protected Overrides Function GetListFromBusinessObject() As CSLib.Investors.ROInvestorStatusList
-
-    Return CSLib.Investors.ROInvestorStatusList.GetROInvestorStatusList()
-
-  End Function
 
 End Class

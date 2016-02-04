@@ -1,5 +1,5 @@
 ﻿Public Class Language
-  Inherits APIModelBaseBase
+  Inherits APIModelBase
 
   Public Property LanguageID As Integer
   Public Property Language As String

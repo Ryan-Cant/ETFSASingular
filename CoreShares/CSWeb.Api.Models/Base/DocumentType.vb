@@ -1,5 +1,5 @@
 ﻿Public Class DocumentType
-  Inherits APIModelBaseBase
+  Inherits APIModelBase
 
   Public Property DocumentTypeID As Integer
   Public Property DocumentType As String

@@ -1,5 +1,5 @@
 ﻿Public Class BankAccountType
-  Inherits APIModelBaseBase
+  Inherits APIModelBase
 
   Public Property BankAccountTypeID As Integer
   Public Property BankAccountType As String

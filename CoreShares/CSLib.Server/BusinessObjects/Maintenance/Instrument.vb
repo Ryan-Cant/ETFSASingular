@@ -61,6 +61,21 @@ Namespace Maintenance
       End Set
     End Property
 
+    Public Shared MoneyMarketIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.MoneyMarketInd, "Money Market", False)
+    ''' <summary>
+    ''' Gets and sets the Old value
+    ''' </summary>
+    <Display(Name:="Money Market", Description:="Identifies an Instrument as the Money Market instument that will be used to hold cash."),
+    Required(ErrorMessage:="Money Market required")>
+    Public Property MoneyMarketInd() As Boolean
+      Get
+        Return GetProperty(MoneyMarketIndProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(MoneyMarketIndProperty, Value)
+      End Set
+    End Property
+
     Public Shared OldIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.OldInd, "Old", False)
     ''' <summary>
     ''' Gets and sets the Old value
@@ -150,7 +165,8 @@ Namespace Maintenance
           LoadProperty(InstrumentIDProperty, .GetInt32(0))
           LoadProperty(InstrumentCodeProperty, .GetString(1))
           LoadProperty(InstrumentProperty, .GetString(2))
-          LoadProperty(OldIndProperty, .GetBoolean(3))
+          LoadProperty(MoneyMarketIndProperty, .GetBoolean(3))
+          LoadProperty(OldIndProperty, .GetBoolean(4))
         End With
       End Using
 
@@ -166,6 +182,7 @@ Namespace Maintenance
 
       cm.Parameters.AddWithValue("@InstrumentCode", GetProperty(InstrumentCodeProperty))
       cm.Parameters.AddWithValue("@Instrument", GetProperty(InstrumentProperty))
+      cm.Parameters.AddWithValue("@MoneyMarketInd", GetProperty(MoneyMarketIndProperty))
       cm.Parameters.AddWithValue("@OldInd", GetProperty(OldIndProperty))
 
       Return Sub()

@@ -2,18 +2,13 @@
 Imports System.Web.Http
 
 Public Class LanguageController
-  Inherits ROAPIControllerBase(Of CSLib.Maintenance.Language, CSLib.Maintenance.LanguageList, Api.Models.Language)
+  Inherits APIControllerBase(Of CSLib.Maintenance.Language, CSLib.Maintenance.LanguageList, Api.Models.Language)
 
   Public Function GetLanguageList() As List(Of Api.Models.Language)
 
-    Return GetList()
+    Return GetList(CSLib.Maintenance.LanguageList.GetLanguageList())
 
   End Function
 
-  Protected Overrides Function GetListFromBusinessObject() As CSLib.Maintenance.LanguageList
-
-    Return CSLib.Maintenance.LanguageList.GetLanguageList()
-
-  End Function
 
 End Class

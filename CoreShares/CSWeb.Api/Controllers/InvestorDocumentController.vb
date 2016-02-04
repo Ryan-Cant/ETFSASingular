@@ -6,13 +6,13 @@ Public Class InvestorDocumentController
 
   Public Function GetInvestorDocument(ByVal guidString As String) As Api.Models.InvestorDocument
 
-    Return GetItem(guidString)
+    Return GetItem(CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList(Guid.Parse(guidString)).GetItem(Guid.Parse(guidString)))
 
   End Function
 
   Public Function GetInvestorDocumentList() As List(Of Api.Models.InvestorDocument)
 
-    Return GetList()
+    Return GetList(CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList())
 
   End Function
 
@@ -23,26 +23,26 @@ Public Class InvestorDocumentController
   End Function
 
 
-  Protected Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Investors.InvestorDocument
+  'Protected Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Investors.InvestorDocument
 
-    Dim invDocList As CSLib.Investors.InvestorDocumentList = CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList(guid)
-    Dim invDoc As CSLib.Investors.InvestorDocument = Nothing
-    If invDocList.Count > 0 Then
-      invDoc = invDocList(0)
-    End If
-    Return invDoc
+  '  Dim invDocList As CSLib.Investors.InvestorDocumentList = CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList(guid)
+  '  Dim invDoc As CSLib.Investors.InvestorDocument = Nothing
+  '  If invDocList.Count > 0 Then
+  '    invDoc = invDocList(0)
+  '  End If
+  '  Return invDoc
 
-  End Function
+  'End Function
 
-  Protected Overrides Function GetListFromBusinessObject() As CSLib.Investors.InvestorDocumentList
+  'Protected Overrides Function GetListFromBusinessObject() As CSLib.Investors.InvestorDocumentList
 
-    Return CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList()
+  '  Return CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList()
 
-  End Function
+  'End Function
 
-  Protected Overrides Function GetItemFromObjectList(ByRef List As CSLib.Investors.InvestorDocumentList, guid As Guid) As CSLib.Investors.InvestorDocument
+  'Protected Overrides Function GetItemFromObjectList(ByRef List As CSLib.Investors.InvestorDocumentList, guid As Guid) As CSLib.Investors.InvestorDocument
 
-    Return CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList().GetItem(guid)
+  '  Return CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList().GetItem(guid)
 
-  End Function
+  'End Function
 End Class

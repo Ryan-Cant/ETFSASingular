@@ -6,13 +6,19 @@ Public Class TradeRequestController
 
   Public Function GetTradeRequest(ByVal guidString As String) As Api.Models.TradeRequest
 
-    Return GetItem(guidString)
+    Dim tradeRequestList As CSLib.Trades.TradeRequestList = CSLib.Trades.TradeRequestList.GetTradeRequestList(guidString)
+    Dim tradeRequest As CSLib.Trades.TradeRequest = Nothing
+    If tradeRequestList.Count > 0 Then
+      tradeRequest = tradeRequestList(0)
+    End If
+
+    Return GetItem(tradeRequest)
 
   End Function
 
   Public Function GetTradeRequestList() As List(Of Api.Models.TradeRequest)
 
-    Return GetList()
+    Return GetList(CSLib.Trades.TradeRequestList.GetTradeRequestList())
 
   End Function
 
@@ -52,28 +58,18 @@ Public Class TradeRequestController
 
   'End Sub
 
-  Protected Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Trades.TradeRequest
 
-    'Return CSLib.Trades.TradeRequestList.GetTradeRequestList(guid)
 
-    Dim tradeRequestList As CSLib.Trades.TradeRequestList = CSLib.Trades.TradeRequestList.GetTradeRequestList(guid)
-    Dim tradeRequest As CSLib.Trades.TradeRequest = Nothing
-    If tradeRequestList.Count > 0 Then
-      tradeRequest = tradeRequestList(0)
-    End If
-    Return tradeRequest
+  'Protected Overrides Function GetListFromBusinessObject() As CSLib.Trades.TradeRequestList
 
-  End Function
+  '  Return CSLib.Trades.TradeRequestList.GetTradeRequestList()
 
-  Protected Overrides Function GetListFromBusinessObject() As CSLib.Trades.TradeRequestList
+  'End Function
 
-    Return CSLib.Trades.TradeRequestList.GetTradeRequestList()
+  'Protected Overrides Function GetItemFromObjectList(ByRef List As CSLib.Trades.TradeRequestList, guid As Guid) As CSLib.Trades.TradeRequest
 
-  End Function
+  '  Return CSLib.Trades.TradeRequestList.GetTradeRequestList().GetItem(guid)
 
-  Protected Overrides Function GetItemFromObjectList(ByRef List As CSLib.Trades.TradeRequestList, guid As Guid) As CSLib.Trades.TradeRequest
+  'End Function
 
-    Return CSLib.Trades.TradeRequestList.GetTradeRequestList().GetItem(guid)
-
-  End Function
 End Class

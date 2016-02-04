@@ -759,7 +759,7 @@ Public Class Form1
 
   End Function
 
-  Private Sub Post(ControllerName As String, MethodName As String, Item As CSWeb.Api.Models.APIModelBaseBase)
+  Private Sub Post(ControllerName As String, MethodName As String, Item As CSWeb.Api.Models.APIModelBase)
 
     Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + ControllerName + "/" + MethodName), HttpWebRequest)
     httpWebRequest.ContentType = "application/json"
@@ -796,7 +796,7 @@ Public Class Form1
 
   End Sub
 
-  Private Sub Put(ControllerName As String, MethodName As String, Item As CSWeb.Api.Models.APIModelBaseBase, Optional guidString As String = "")
+  Private Sub Put(ControllerName As String, MethodName As String, Item As CSWeb.Api.Models.APIModelBase, Optional guidString As String = "")
 
     Dim RequestURL As String
     If guidString = "" Then
@@ -973,6 +973,22 @@ Public Class Form1
       GetList("Investor", "GetFICAVerified")
     End If
 
+  End Sub
+
+  Private Sub btGetPortfolioTypeList_Click(sender As Object, e As EventArgs) Handles btGetPortfolioTypeList.Click
+    If LoggedIn() Then
+
+      GetList("PortfolioType", "GetPortfolioTypeList")
+
+    End If
+  End Sub
+
+  Private Sub btGetInstrumentList_Click(sender As Object, e As EventArgs) Handles btGetInstrumentList.Click
+    If LoggedIn() Then
+
+      GetList("Instrument", "GetInstrumentList")
+
+    End If
   End Sub
 End Class
 

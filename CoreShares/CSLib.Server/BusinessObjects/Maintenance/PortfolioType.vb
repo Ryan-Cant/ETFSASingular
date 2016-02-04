@@ -45,12 +45,12 @@ Namespace Maintenance
       End Set
     End Property
 
-    Public Shared TaxFreeProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.TaxFree, "Watch List Indicator", False)
+    Public Shared TaxFreeProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.TaxFree, "Tax Free Indicator", False)
     ''' <summary>
     ''' Gets and sets the Watch List I value
     ''' </summary>
-    <Display(Name:="Watch List Indicator", Description:=""),
-    Required(ErrorMessage:="Watch List Indicator required")>
+    <Display(Name:="Tax Free Indicator", Description:=""),
+    Required(ErrorMessage:="Tax Free Indicator required")>
     Public Property TaxFree() As Boolean
       Get
         Return GetProperty(TaxFreeProperty)

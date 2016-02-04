@@ -6,7 +6,7 @@ Public Class InvestorController
 
   Public Function GetInvestor() As Api.Models.Investor
 
-    Dim list As List(Of Api.Models.Investor) = GetList()
+    Dim list As List(Of Api.Models.Investor) = GetList(GetListFromBusinessObject())
     Dim inv As Api.Models.Investor = Nothing
     If list.Count > 0 Then
       inv = list(0)
@@ -44,7 +44,7 @@ Public Class InvestorController
 
     CSLib.Integration.InvestorIntegration.SubmitFICAVerification(CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.UserID))
 
-    Dim list As List(Of Api.Models.Investor) = GetList()
+    Dim list As List(Of Api.Models.Investor) = GetList(GetListFromBusinessObject)
     Dim inv As Api.Models.Investor = Nothing
     If list.Count > 0 Then
       inv = list(0)
@@ -56,11 +56,6 @@ Public Class InvestorController
 
   End Function
 
-  Protected Overrides Function GetItemFromBusinessObject(ByRef guid As Guid) As CSLib.Investors.Investor
-
-    Return GetItemFromBusinessObject()
-
-  End Function
 
   Protected Overloads Function GetItemFromBusinessObject() As CSLib.Investors.Investor
 
@@ -75,7 +70,7 @@ Public Class InvestorController
 
   End Function
 
-  Protected Overrides Function GetListFromBusinessObject() As CSLib.Investors.InvestorList
+  Private Function GetListFromBusinessObject() As CSLib.Investors.InvestorList
 
     'Return CSLib.Investors.InvestorList.GetInvestorList()
 
@@ -98,11 +93,11 @@ Public Class InvestorController
 
   End Function
 
-  Protected Overrides Function GetItemFromObjectList(ByRef List As CSLib.Investors.InvestorList, guid As Guid) As CSLib.Investors.Investor
+  'Private Function GetItemFromObjectList(ByRef List As CSLib.Investors.InvestorList, guid As Guid) As CSLib.Investors.Investor
 
-    Return List(0)
+  '  Return List(0)
 
-  End Function
+  'End Function
 
   Protected Overrides Sub SetObjectCustomMappedProperties(ByRef BusinessObject As CSLib.Investors.Investor, ByVal Model As Api.Models.Investor)
 

@@ -6,13 +6,7 @@ Public Class ProvinceController
 
   Public Function GetProvinceList() As List(Of Api.Models.Province)
 
-    Return GetList()
-
-  End Function
-
-  Protected Overrides Function GetListFromBusinessObject() As CSLib.Maintenance.ROProvinceList
-
-    Return CSLib.Maintenance.ROProvinceList.GetROProvinceList()
+    Return GetList(CSLib.Maintenance.ROProvinceList.GetROProvinceList())
 
   End Function
 

@@ -41,6 +41,10 @@ Namespace Maintenance
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
+      Public InstrumentID As Integer = Nothing
+      Public MoneyMarketInd As Boolean? = Nothing
+      Public OldInd As Boolean? = Nothing
+
       Public Sub New()
 
 
@@ -66,6 +70,12 @@ Namespace Maintenance
 
     End Function
 
+    Public Shared Function GetInstrumentList(Optional InstrumentID As Integer = Nothing, Optional MoneyMarketInd As Boolean? = Nothing, Optional OldInd As Boolean? = Nothing) As InstrumentList
+
+      Return DataPortal.Fetch(Of InstrumentList)(New Criteria() With {.InstrumentID = InstrumentID, .MoneyMarketInd = MoneyMarketInd, .OldInd = OldInd})
+
+    End Function
+
     Private Sub Fetch(sdr As SafeDataReader)
 
       Me.RaiseListChangedEvents = False
@@ -85,6 +95,11 @@ Namespace Maintenance
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getInstrumentList"
+
+            cm.Parameters.AddWithValue("@InstrumentID", Singular.Misc.ZeroNothingDBNull(crit.InstrumentID))
+            cm.Parameters.AddWithValue("@MoneyMarketInd", Singular.Misc.NothingDBNull(crit.MoneyMarketInd))
+            cm.Parameters.AddWithValue("@OldInd", Singular.Misc.NothingDBNull(crit.OldInd))
+
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

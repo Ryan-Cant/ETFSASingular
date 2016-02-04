@@ -24,12 +24,16 @@
 
     For Each ModelProperty As System.Reflection.PropertyInfo In Model.GetType().GetProperties()
 
+      Dim GuidProperty As System.Reflection.PropertyInfo = Model.GetType().GetProperty("Guid")
+
+
       Dim ObjectProperty As System.Reflection.PropertyInfo = BusinessObject.GetType().GetProperty(ModelProperty.Name)
 
       ' Comment:  We do not want need to get the guid from the model if we are not creating a new object.
       '           If we are craeting a new object, we only want to use the model's guid if one has been supplied, otherwise the SingularBusinessBase will generate a guid for us. 
       '           This allows the users of the API to decide whether they want to generate the guid themselves or they want us to generate the guid for them (they must simply not supply a guid).
-      If ObjectProperty IsNot Nothing AndAlso ObjectProperty.CanWrite AndAlso (Not ObjectProperty.PropertyType = GetType(Guid) OrElse (BusinessObject.IsNew AndAlso Not Model.Guid = Guid.Empty)) Then
+      'If Model.
+      If ObjectProperty IsNot Nothing AndAlso ObjectProperty.CanWrite AndAlso (Not ObjectProperty.PropertyType = GetType(Guid) OrElse (BusinessObject.IsNew AndAlso GuidProperty IsNot Nothing AndAlso Not GuidProperty.GetValue(Model) = Guid.Empty)) Then
         ObjectProperty.SetValue(BusinessObject, ModelProperty.GetValue(Model))
       End If
 
@@ -38,7 +42,7 @@
   End Sub
 
 
-  Public Shared Sub BuildModelFromObject(ByRef Model As Api.Models.APIModelBaseBase, ByVal BusinessObject As Singular.ISingularBusinessBase)
+  Public Shared Sub BuildModelFromObject(ByRef Model As Api.Models.APIModelBase, ByVal BusinessObject As Singular.ISingularBusinessBase)
 
     For Each ModelProperty As System.Reflection.PropertyInfo In Model.GetType().GetProperties()
 
@@ -52,7 +56,7 @@
 
   End Sub
 
-  Public Shared Sub BuildReadOnlyModelFromObject(ByRef Model As Api.Models.APIModelBaseBase, ByVal BusinessObject As Singular.ISingularReadOnlyBase)
+  Public Shared Sub BuildReadOnlyModelFromObject(ByRef Model As Api.Models.APIModelBase, ByVal BusinessObject As Singular.ISingularReadOnlyBase)
 
     For Each ModelProperty As System.Reflection.PropertyInfo In Model.GetType().GetProperties()
 

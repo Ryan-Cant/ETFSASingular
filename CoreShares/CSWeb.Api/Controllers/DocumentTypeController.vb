@@ -2,18 +2,13 @@
 Imports System.Web.Http
 
 Public Class DocumentTypeController
-  Inherits ROAPIControllerBase(Of CSLib.Maintenance.DocumentType, CSLib.Maintenance.DocumentTypeList, Api.Models.DocumentType)
+  Inherits APIControllerBase(Of CSLib.Maintenance.DocumentType, CSLib.Maintenance.DocumentTypeList, Api.Models.DocumentType)
 
   Public Function GetDocumentTypeList() As List(Of Api.Models.DocumentType)
 
-    Return GetList()
+    Return GetList(CSLib.Maintenance.DocumentTypeList.GetDocumentTypeList())
 
   End Function
 
-  Protected Overrides Function GetListFromBusinessObject() As CSLib.Maintenance.DocumentTypeList
-
-    Return CSLib.Maintenance.DocumentTypeList.GetDocumentTypeList()
-
-  End Function
 
 End Class

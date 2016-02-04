@@ -105,6 +105,7 @@ Partial Class Form1
     Me.Label12 = New System.Windows.Forms.Label()
     Me.tbInvestorSurname = New System.Windows.Forms.TextBox()
     Me.TabPage3 = New System.Windows.Forms.TabPage()
+    Me.btGetPortfolioTypeList = New System.Windows.Forms.Button()
     Me.cbPrimary = New System.Windows.Forms.CheckBox()
     Me.lbInvestorID = New System.Windows.Forms.Label()
     Me.dtpTermsAcceptedDate = New Infragistics.Win.UltraWinEditors.UltraDateTimeEditor()
@@ -140,6 +141,7 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
+    Me.btGetInstrumentList = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -912,6 +914,7 @@ Partial Class Form1
     '
     'TabPage3
     '
+    Me.TabPage3.Controls.Add(Me.btGetPortfolioTypeList)
     Me.TabPage3.Controls.Add(Me.cbPrimary)
     Me.TabPage3.Controls.Add(Me.lbInvestorID)
     Me.TabPage3.Controls.Add(Me.dtpTermsAcceptedDate)
@@ -931,6 +934,15 @@ Partial Class Form1
     Me.TabPage3.TabIndex = 2
     Me.TabPage3.Text = "Portfolios"
     Me.TabPage3.UseVisualStyleBackColor = True
+    '
+    'btGetPortfolioTypeList
+    '
+    Me.btGetPortfolioTypeList.Location = New System.Drawing.Point(429, 86)
+    Me.btGetPortfolioTypeList.Name = "btGetPortfolioTypeList"
+    Me.btGetPortfolioTypeList.Size = New System.Drawing.Size(133, 23)
+    Me.btGetPortfolioTypeList.TabIndex = 89
+    Me.btGetPortfolioTypeList.Text = "Get Portfolio Type List"
+    Me.btGetPortfolioTypeList.UseVisualStyleBackColor = True
     '
     'cbPrimary
     '
@@ -1046,6 +1058,7 @@ Partial Class Form1
     '
     'TabPage4
     '
+    Me.TabPage4.Controls.Add(Me.btGetInstrumentList)
     Me.TabPage4.Controls.Add(Me.dtpSubmittedDateTime)
     Me.TabPage4.Controls.Add(Me.dtpRequestDateTime)
     Me.TabPage4.Controls.Add(Me.Label43)
@@ -1237,6 +1250,15 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
     '
+    'btGetInstrumentList
+    '
+    Me.btGetInstrumentList.Location = New System.Drawing.Point(437, 73)
+    Me.btGetInstrumentList.Name = "btGetInstrumentList"
+    Me.btGetInstrumentList.Size = New System.Drawing.Size(137, 23)
+    Me.btGetInstrumentList.TabIndex = 87
+    Me.btGetInstrumentList.Text = "Get Instrument List"
+    Me.btGetInstrumentList.UseVisualStyleBackColor = True
+    '
     'Form1
     '
     Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -1378,5 +1400,7 @@ Partial Class Form1
   Friend WithEvents tbProvinceID As System.Windows.Forms.TextBox
   Friend WithEvents Label5 As System.Windows.Forms.Label
   Friend WithEvents tbDocPath As System.Windows.Forms.TextBox
+  Friend WithEvents btGetPortfolioTypeList As System.Windows.Forms.Button
+  Friend WithEvents btGetInstrumentList As System.Windows.Forms.Button
 
 End Class
