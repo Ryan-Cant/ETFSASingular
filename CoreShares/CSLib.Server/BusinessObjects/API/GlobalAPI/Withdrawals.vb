@@ -4,7 +4,7 @@ Imports System.Net.Http.Headers
 Imports System.Threading.Tasks
 Imports System.Security.Cryptography
 
-Namespace GlobalAPI
+Namespace API.GlobalAPI
 
   Public Class Withdrawals
 
@@ -18,7 +18,7 @@ Namespace GlobalAPI
 
       Dim contract_number As String = Contract.GetContract(IDNo, TaxFreeInd).number
       Dim party_oid As String = Person.GetPersonOID(IDNo)
-      Dim i = CSLib.GlobalAPI.Instrument.GetInstruments(0).instrument
+      Dim i = CSLib.API.GlobalAPI.Instrument.GetInstruments(0).instrument
 
       Dim d As Date = Now
 

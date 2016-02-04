@@ -13,6 +13,7 @@ Namespace API
 
 #Region " API Details "
 
+    'Private Shared Property API_DOMAIN As String = "https://avs.thisisme.com/callback.php?source=andrew" ' "https://uat.api.thisisme.com"
     Private Shared Property API_DOMAIN As String = "https://uat.api.thisisme.com"
     Private Const CertificatePath As String = "C:\Clients\CoreShares\Development\CoreShares\CSLib.Server\mycert.pfx"
     Public Shared ReadOnly Property CertificatePassword As String
@@ -252,7 +253,7 @@ Namespace API
       Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
       response = AddAlert(inv.email_address, AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, ir.response.tim_id)
       If ir.status <> RESPONSE_STATUS.ERROR Then
-        response = TokenConfirmation(ir.response.tim_id, "7F09BC2F-E174362B-AC1151F2")
+        response = TokenConfirmation(ir.response.tim_id, "A88E1BE6-9CD45B41-679F149B")
       End If
 
       Return ir
@@ -333,22 +334,6 @@ Namespace API
 
       Dim response As String = GetHttpResponseString("/token_confirmation/", {"tim_id", "token", "password"}, {tim_id, token, "P@ssw0rd"})
       Return response
-
-    End Function
-
-    Public Function UpdateAddress(TimID As String, AppendAddressData As AppendAddressData) As AppendAddressResponse
-
-      'If Authenticate() Then
-      'Dim data = New System.Text.StringBuilder
-      'data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
-      'data.Append("&tim_id=" + System.Net.WebUtility.UrlEncode(TimID))
-      'Dim js As New Singular.Web.Data.JS.StatelessJSSerialiser(AppendAddressData)
-      'data.Append("&data=" + System.Net.WebUtility.UrlEncode(js.GetJSon))
-      'data.Append("&notify_on_action=" + System.Net.WebUtility.UrlEncode("True"))
-      'Dim response As String = GetHttpResponseString(BaseAddress, VerificationStatusMethod, data.ToString)
-      'Return Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(AppendAddressResponse), response)
-      'End If
-      'Return Nothing
 
     End Function
 
@@ -645,9 +630,9 @@ Namespace API
 
 #Region " modules"
 
-      Public Sub SetIdentityModule(identity_number As String, identity_type As String, Optional country_code As String = "ZA")
+      Public Sub SetIdentityModule(identity_number As String, identity_type As String, Optional identity_country As String = "ZA")
         DirectCast(GetModule(ModuleTypes.identity), c_identity).identity_number = identity_number
-        DirectCast(GetModule(ModuleTypes.identity), c_identity).identity_country = country_code
+        DirectCast(GetModule(ModuleTypes.identity), c_identity).identity_country = identity_country
         DirectCast(GetModule(ModuleTypes.identity), c_identity).identity_type = identity_type
       End Sub
 
@@ -888,21 +873,6 @@ Namespace API
 
     End Class
 
-    Public Class AppendAddressData
-
-      Public Property address_type As String = "RESIDENTIAL"
-      Public Property address_title As String = "CAPE TOWN HOME"
-      Public Property address_street_1 As String = "1 MANCHESTER COURT"
-      Public Property address_street_2 As String = "2 ROCHESTER ROAD"
-      Public Property address_suburb As String = "BANTRY BAY"
-      Public Property address_city As String = "CAPE TOWN"
-      Public Property address_province As String = "WESTERN CAPE"
-      Public Property address_state As String = "OREGON"
-      Public Property address_postal_code As String = "3089"
-      Public Property banking_account_type As String = "CHEQUE"
-
-    End Class
-
     Public Class ThisIsMeFile
 
       Public [module] As String
@@ -929,9 +899,19 @@ Namespace API
 
     End Class
 
+    Public Class Callback
+      Public Property timestamp As String
+      Public Property tim_id As String
+      Public Property [event] As String
+      Public Property trigger_parameters As CallbackParameter()
+
+      Public Class CallbackParameter
+        Public Property field As String
+        Public Property term As String
+      End Class
+    End Class
+
 #End Region
-
-
 
     'Public Class InviteRequest
     '  Inherits ThisIsMeResponseBase(Of InviteRequest)

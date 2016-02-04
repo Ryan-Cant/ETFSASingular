@@ -12,16 +12,16 @@
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
 
-    CSLib.GlobalAPI.Withdrawals.PostRecurringWithdrawal("8303195068085", True, Now, 6, 1000, "Monthly", "March", "162411061562066939", 100, 100)
+    CSLib.API.GlobalAPI.Withdrawals.PostRecurringWithdrawal("8303195068085", True, Now, 6, 1000, "Monthly", "March", "162411061562066939", 100, 100)
 
-    CSLib.GlobalAPI.Person.GetRoles("8303195068085")
+    CSLib.API.GlobalAPI.Person.GetRoles("8303195068085")
 
-    CSLib.GlobalAPI.Contract.PostContract("8303195068085", "162411061562066939", True)
-    CSLib.GlobalAPI.Contract.GetContract("8303195068085", False)
-    CSLib.GlobalAPI.Contributions.PostLumpSumContribution("8303195068085", False, 30000)
-    CSLib.GlobalAPI.Contributions.PostRecurringContribution("8303195068085", False, 2000)
-    CSLib.GlobalAPI.Contributions.GetRecurringContribution("8303195068085", False)
-    CSLib.GlobalAPI.Contributions.CancelRecurringContribution("8303195068085", False)
+    CSLib.API.GlobalAPI.Contract.PostContract("8303195068085", "162411061562066939", True)
+    CSLib.API.GlobalAPI.Contract.GetContract("8303195068085", False)
+    CSLib.API.GlobalAPI.Contributions.PostLumpSumContribution("8303195068085", False, 30000)
+    CSLib.API.GlobalAPI.Contributions.PostRecurringContribution("8303195068085", False, 2000)
+    CSLib.API.GlobalAPI.Contributions.GetRecurringContribution("8303195068085", False)
+    CSLib.API.GlobalAPI.Contributions.CancelRecurringContribution("8303195068085", False)
 
     'CSLib.API.GlobalAPI.PostPerson()
     ' CSLib.API.GlobalAPI.GetContractOptions()
@@ -69,6 +69,14 @@
     Dim str As String = InputBox("TIM Call back")
     str = System.Web.HttpUtility.UrlDecode(str)
     Debug.Print(str)
+
+  End Sub
+
+  Private Sub btnTIMCallbackData_Click(sender As Object, e As EventArgs) Handles btnTIMCallbackData.Click
+
+    Dim str As String = InputBox("TIM Call back")
+    Dim obj As CSLib.API.ThisIsMeAPI.Callback = Newtonsoft.Json.JsonConvert.DeserializeObject(Of CSLib.API.ThisIsMeAPI.Callback)(str)
+
 
   End Sub
 

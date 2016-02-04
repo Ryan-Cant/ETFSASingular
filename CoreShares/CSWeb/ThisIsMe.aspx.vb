@@ -109,11 +109,7 @@ Public Class ThisIsMeVM
           Dim s As String = x.GetFICA(Me.TimID)
         End If
       Case "Update"
-        If String.IsNullOrEmpty(Me.TimID) Then Exit Select
-        Dim data As New CSLib.API.ThisIsMeAPI.AppendAddressData
-        Dim r = CSLib.CommonData.Lists.ThisIsMe.UpdateAddress(Me.TimID, data)
-        Me.AddressUpdateStatus = r.status
-        Me.AddressUpdateError = r.error
+
     End Select
 
   End Sub

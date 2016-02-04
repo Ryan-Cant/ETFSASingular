@@ -4,7 +4,7 @@ Imports System.Net.Http.Headers
 Imports System.Threading.Tasks
 Imports System.Security.Cryptography
 
-Namespace GlobalAPI
+Namespace API.GlobalAPI
 
   Public Class Instrument
 

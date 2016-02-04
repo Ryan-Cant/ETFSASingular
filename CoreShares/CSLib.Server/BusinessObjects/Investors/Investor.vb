@@ -16,6 +16,10 @@ Namespace Investors
 
 #Region " Properties and Methods "
 
+    Property Title As String
+
+    Property Gender As String
+
 #Region " Properties "
 
     Public Shared InvestorIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorID, "ID", 0)
@@ -386,6 +390,7 @@ Namespace Investors
 #End Region
 
 #Region " Methods "
+
 
     Public Shared Sub UpdateInvestorStatusHistory()
       ' Run proc to check if Status has changed. If status has changed this proc will insert a new status history record

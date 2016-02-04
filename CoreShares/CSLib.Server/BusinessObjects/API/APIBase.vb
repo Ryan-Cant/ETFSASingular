@@ -1,9 +1,13 @@
-﻿
-Public MustInherit Class APIBase
+﻿Namespace API
 
-  Public Enum HttpWebRequestMethod
+  Public Enum HttpWebRequestType
     [GET]
-    [POST]
+    POST
+    DELETE
   End Enum
 
-End Class
+  Public MustInherit Class APIBase
+
+  End Class
+
+End Namespace

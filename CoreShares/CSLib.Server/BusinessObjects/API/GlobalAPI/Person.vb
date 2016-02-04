@@ -4,16 +4,16 @@ Imports System.Net.Http.Headers
 Imports System.Threading.Tasks
 Imports System.Security.Cryptography
 
-Namespace GlobalAPI
+Namespace API.GlobalAPI
 
   Public Class Person
 
-    Public Shared Sub PostPerson()
+    Public Shared Sub PostPerson(i As Investors.Investor)
 
       Dim result As String = ""
 
       Try
-        Dim person As New c_person_post("Chase", "Gunther", "8407225060000", "C", New Date(1984, 7, 22), "Male", "English", "Single", "Mr")
+        Dim person As New c_person_post(i.FirstName, i.Surname, i.IDNo, i.FirstName(0), i.BirthDate, i.Gender, "English", "Single", i.Title)
         'Dim person As New Person("Andrew", "Cronwright", "8303195060000", "AD", New Date(1983, 3, 19), "Male", "English", "Married", "Mr")
         Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(person, , False)
         'create the party
@@ -29,7 +29,7 @@ Namespace GlobalAPI
         Dim links As System.Web.Helpers.DynamicJsonArray = o.personal_detail.person.links
 
         'create the investor using the oid from the party
-        Dim investor As New Investor(person_oid, "South Africa", "456", person.personal_detail.id_number, "Email")
+        Dim investor As New Investor(person_oid, "South Africa", i.TaxNumber, person.personal_detail.id_number, "Email")
         InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(investor, , False)
         result = GlobalAPI.GetResponseStreamResult(investor.GetMethod, HttpWebRequestType.POST, InputJson)
 

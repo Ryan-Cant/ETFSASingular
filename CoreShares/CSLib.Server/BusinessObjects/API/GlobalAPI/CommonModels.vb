@@ -1,4 +1,4 @@
-﻿Namespace GlobalAPI
+﻿Namespace API.GlobalAPI
 
   Public Class CommonModels
 

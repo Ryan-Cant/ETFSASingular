@@ -4,13 +4,13 @@ Imports System.Net.Http.Headers
 Imports System.Threading.Tasks
 Imports System.Security.Cryptography
 
-Namespace GlobalAPI
+Namespace API.GlobalAPI
 
   Public Class Banks
 
     Public Shared Sub GetBankAccountOptions()
 
-        Dim result As String = GlobalAPI.GetResponseStreamResult("/rest/bank_accounts/options", HttpWebRequestType.GET)
+      Dim result As String = GlobalAPI.GetResponseStreamResult("/rest/bank_accounts/options", HttpWebRequestType.GET)
 
     End Sub
 

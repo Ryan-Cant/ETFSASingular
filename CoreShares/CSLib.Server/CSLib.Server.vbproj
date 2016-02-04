@@ -89,14 +89,14 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BusinessObjects\API\APIBase.vb" />
-    <Compile Include="BusinessObjects\API\GlobalAPI.vb" />
-    <Compile Include="BusinessObjects\API\Global\Banks.vb" />
-    <Compile Include="BusinessObjects\API\Global\CommonModels.vb" />
-    <Compile Include="BusinessObjects\API\Global\Contract.vb" />
-    <Compile Include="BusinessObjects\API\Global\Contributions.vb" />
-    <Compile Include="BusinessObjects\API\Global\Instrument.vb" />
-    <Compile Include="BusinessObjects\API\Global\Person.vb" />
-    <Compile Include="BusinessObjects\API\Global\Withdrawals.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\GlobalAPI.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Banks.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\CommonModels.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Contract.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Contributions.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Instrument.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Person.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Withdrawals.vb" />
     <Compile Include="BusinessObjects\API\test.vb" />
     <Compile Include="BusinessObjects\API\ThisIsMeAPI.vb" />
     <Compile Include="BusinessObjects\Integration\InvestorIntegration.vb" />

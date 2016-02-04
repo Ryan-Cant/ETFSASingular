@@ -25,6 +25,7 @@ Partial Class frmGlobalAPITest
     Me.ubtGlobal = New System.Windows.Forms.Button()
     Me.ubtThisIsMe = New System.Windows.Forms.Button()
     Me.btnTIMCallBack = New System.Windows.Forms.Button()
+    Me.btnTIMCallbackData = New System.Windows.Forms.Button()
     Me.SuspendLayout()
     '
     'ubtGlobal
@@ -54,11 +55,21 @@ Partial Class frmGlobalAPITest
     Me.btnTIMCallBack.Text = "TIM CallBack"
     Me.btnTIMCallBack.UseVisualStyleBackColor = True
     '
+    'btnTIMCallbackData
+    '
+    Me.btnTIMCallbackData.Location = New System.Drawing.Point(13, 116)
+    Me.btnTIMCallbackData.Name = "btnTIMCallbackData"
+    Me.btnTIMCallbackData.Size = New System.Drawing.Size(134, 23)
+    Me.btnTIMCallbackData.TabIndex = 3
+    Me.btnTIMCallbackData.Text = "TIM CallBack JSON"
+    Me.btnTIMCallbackData.UseVisualStyleBackColor = True
+    '
     'frmGlobalAPITest
     '
     Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
     Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
     Me.ClientSize = New System.Drawing.Size(284, 261)
+    Me.Controls.Add(Me.btnTIMCallbackData)
     Me.Controls.Add(Me.btnTIMCallBack)
     Me.Controls.Add(Me.ubtThisIsMe)
     Me.Controls.Add(Me.ubtGlobal)
@@ -70,4 +81,5 @@ Partial Class frmGlobalAPITest
   Friend WithEvents ubtGlobal As System.Windows.Forms.Button
   Friend WithEvents ubtThisIsMe As System.Windows.Forms.Button
   Friend WithEvents btnTIMCallBack As System.Windows.Forms.Button
+  Friend WithEvents btnTIMCallbackData As System.Windows.Forms.Button
 End Class

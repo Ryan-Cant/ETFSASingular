@@ -4,13 +4,7 @@ Imports System.Net.Http.Headers
 Imports System.Threading.Tasks
 Imports System.Security.Cryptography
 
-Namespace GlobalAPI
-
-  Friend Enum HttpWebRequestType
-    [GET]
-    POST
-    DELETE
-  End Enum
+Namespace API.GlobalAPI
 
   Public Class GlobalAPI
     Inherits APIBase
@@ -83,7 +77,7 @@ Namespace GlobalAPI
 
     Public Shared Function GetCountries() As Object
 
-      Return System.Web.Helpers.Json.Decode(GlobalAPI.GetResponseStreamResult("/role/investors/options", HttpWebRequestType.GET))
+      Return System.Web.Helpers.Json.Decode(GlobalAPI.GetResponseStreamResult("/role/investors/options", API.HttpWebRequestType.GET))
 
     End Function
 
@@ -100,7 +94,7 @@ Namespace GlobalAPI
     End Function
 
     Public Shared Sub GetStatement()
-   
+
       Dim result As String = GetResponseStreamResult("https://tau-gfa-demo.lautus.net/rest/statements/data/investor/urn:tau:natural:contract:201512140001/?start_date=2015-12-01&end_date=2015-12-14", HttpWebRequestType.GET)
 
     End Sub
@@ -275,7 +269,7 @@ Namespace GlobalAPI
 
 End Namespace
 
-Namespace GlobalAPI.Base
+Namespace API.GlobalAPI.Base
 
 #Region " Base Class "
 
