@@ -1,4 +1,5 @@
 ﻿Imports System
+Imports CSLib.API
 
 Namespace Integration
 
@@ -130,6 +131,47 @@ Namespace Integration
 
 #Region " Trades "
 
+
+    Public Shared Function SubmitPendingTrades(Investor As CSLib.Investors.Investor) As Boolean
+
+      Dim PendingTradeList = CSLib.Trades.ROTradeRequestList.GetROTradeRequestList(Investor.UserID, False)
+
+
+      For Each Trade In PendingTradeList
+        Select Case Trade.TradeTypeID
+          Case CommonData.Enums.TradeType.Purchase
+
+          Case CommonData.Enums.TradeType.Switch
+
+          Case CommonData.Enums.TradeType.Withdrawal
+
+
+        End Select
+
+      Next
+
+
+
+
+      ' Check if investor exists, if not insert investor
+      Dim Global_Person As String 'CSLib.API.GlobalAPI.Person
+      Global_Person = CSLib.API.GlobalAPI.Person.GetPersonOID(Investor.IDNo)
+      If Not IsNothing(Global_Person) Then
+        CSLib.API.GlobalAPI.Person.PostPerson(Investor)
+        Global_Person = CSLib.API.GlobalAPI.Person.GetPersonOID(Investor.IDNo)
+      End If
+
+      ' Create object from Global_Person
+
+      ' Submit trades (is thits a list that is sent or do we loop through each one?)
+
+
+      Return False
+
+
+    End Function
+
+
     ' Check what functionality needs to be added here and what can be handled using validation rules in the Business objects
     Public Shared Function CheckAvailableBalance(UserID As Integer, Amount As Decimal) As Boolean
 
@@ -137,8 +179,11 @@ Namespace Integration
       Dim PendingAmount As Decimal = 0.0
       Dim AvailableBalance As Decimal = 0
 
-      ' Get available Balance from Global
+      ' Get available Balance from Global Take Global's pending trades into account as well.
       AvailableBalance = 100000
+
+
+
       For Each tr In TRL
         ' If tr.TradeRequestID <> Me.TradeRequestID Then
         PendingAmount += tr.Amount

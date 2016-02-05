@@ -85,6 +85,12 @@ Public Class CommonData
 
     End Enum
 
+    Public Enum TradeType As Integer
+      Purchase = 1
+      Withdrawal = 2
+      Switch = 3
+    End Enum
+
   End Class
 
   Shared Sub New()
