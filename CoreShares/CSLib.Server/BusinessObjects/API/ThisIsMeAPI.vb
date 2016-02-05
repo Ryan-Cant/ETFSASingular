@@ -330,7 +330,7 @@ Namespace API
 
     End Function
 
-    Private Shared Function TokenConfirmation(tim_id As String, token As String) As String
+    Public Shared Function TokenConfirmation(tim_id As String, token As String) As String
 
       Dim response As String = GetHttpResponseString("/token_confirmation/", {"tim_id", "token", "password"}, {tim_id, token, "P@ssw0rd"})
       Return response

@@ -51,7 +51,13 @@ Namespace API.GlobalAPI
 
     End Sub
 
-    Public Shared Function GetPersonOID(IDNo As String) As String
+    Public Shared Function PersonExists(IDNo As String) As Boolean
+
+      Return Not String.IsNullOrEmpty(GetPersonOID(IDNo))
+
+    End Function
+
+    Friend Shared Function GetPersonOID(IDNo As String) As String
 
       Dim result As String = GlobalAPI.GetResponseStreamResult(String.Format("/rest/party/people/urn:tau:natural:person:{0}", IDNo), HttpWebRequestType.GET)
 
