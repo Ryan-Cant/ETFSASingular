@@ -46,30 +46,4 @@ Public Class TradeRequestController
 
   End Function
 
-  'Public Function PutTradeRequest(ByVal guidString As String, <FromBody()> ByVal Model As Api.Models.TradeRequest) As APIResponse
-
-  '  Return Put(guidString, Model)
-
-  'End Function
-
-  'Public Sub DeleteTradeRequest(ByVal guidString As String)
-
-  '  Delete(guidString)
-
-  'End Sub
-
-
-
-  'Protected Overrides Function GetListFromBusinessObject() As CSLib.Trades.TradeRequestList
-
-  '  Return CSLib.Trades.TradeRequestList.GetTradeRequestList()
-
-  'End Function
-
-  'Protected Overrides Function GetItemFromObjectList(ByRef List As CSLib.Trades.TradeRequestList, guid As Guid) As CSLib.Trades.TradeRequest
-
-  '  Return CSLib.Trades.TradeRequestList.GetTradeRequestList().GetItem(guid)
-
-  'End Function
-
 End Class

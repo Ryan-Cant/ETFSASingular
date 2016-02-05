@@ -219,7 +219,6 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Library\APIControllerBase.vb" />
-    <Compile Include="Library\ROAPIControllerBase.vb" />
     <Compile Include="Library\APIValidationMessage.vb" />
     <Compile Include="Library\APIResponse.vb" />
     <Compile Include="Library\APIHelpers.vb" />
