@@ -41,7 +41,7 @@ Namespace Trades
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
-      Public UserID As Integer
+      Public PortfolioID As Integer
       Public Submitted As Boolean? = Nothing
 
       Public Sub New()
@@ -70,9 +70,9 @@ Namespace Trades
     End Function
 
 
-    Public Shared Function GetROTradeRequestList(UserID As Integer, Optional Submitted As Boolean? = Nothing) As ROTradeRequestList
+    Public Shared Function GetROTradeRequestList(PortfolioID As Integer, Optional Submitted As Boolean? = Nothing) As ROTradeRequestList
 
-      Return DataPortal.Fetch(Of ROTradeRequestList)(New Criteria() With {.UserID = UserID, .Submitted = Submitted})
+      Return DataPortal.Fetch(Of ROTradeRequestList)(New Criteria() With {.PortfolioID = PortfolioID, .Submitted = Submitted})
 
     End Function
 
@@ -97,11 +97,9 @@ Namespace Trades
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getROTradeRequestList"
-            If crit.UserID = 0 Then
-              cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
-            Else
-              cm.Parameters.AddWithValue("@UserID", crit.UserID)
-            End If
+
+            cm.Parameters.AddWithValue("@PortfolioID", Singular.Misc.ZeroNothingDBNull(crit.PortfolioID))
+
             cm.Parameters.AddWithValue("@Submitted", Singular.Misc.NothingDBNull(crit.Submitted))
 
 

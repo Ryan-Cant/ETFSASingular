@@ -384,11 +384,11 @@ Public Class Form1
 
       If jsonResult IsNot Nothing Then
 
-        Dim TradeRequest = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.TradeRequest)(jsonResult)
+        Dim TradeRequest = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.TradeRequests.TradeRequest)(jsonResult)
         ' Set Fields Here
         With TradeRequest
           tbInstrumentID.Text = .InstrumentID
-          tbTradeTypeID.Text = .TradeTypeID
+          tbPaymentMethodID.Text = .TradeTypeID
           tbPortfolioID.Text = .PortfolioID
           dtpRequestDateTime.Value = .RequestDateTime
           ' tbNoOfUnits.Text = .NoOfUnits
@@ -422,16 +422,15 @@ Public Class Form1
       'GUID = GUID.NewGuid()
 
 
-      Dim TradeRequest As New CSWeb.Api.Models.TradeRequest() With {
+      Dim TradeRequest As New CSWeb.Api.Models.TradeRequests.Purchase() With {
       .InstrumentID = IIf(tbInstrumentID.Text = "", Nothing, tbInstrumentID.Text),
-      .TradeTypeID = tbTradeTypeID.Text,
       .PortfolioID = tbPortfolioID.Text,
-      .RequestDateTime = dtpRequestDateTime.Value,
+      .PaymentMothodID = tbPaymentMethodID.Text,
       .Amount = tbAmount.Text
       }
       '.Guid = GUID,
 
-      Post("TradeRequest", "PostTradeRequest", TradeRequest)
+      Post("TradeRequest", "PostPurchase", TradeRequest)
 
     End If
 

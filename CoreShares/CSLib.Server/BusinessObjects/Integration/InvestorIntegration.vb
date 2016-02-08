@@ -132,23 +132,52 @@ Namespace Integration
 #Region " Trades "
 
 
+    Public Shared Function CreatePurchaseTradeRequest(PortfolioID As Integer, InstrumentID As Integer, PaymentMothodID As Integer, Amount As Decimal) As CSLib.Trades.TradeRequest
+
+      'Dim trl As New CSLib.Trades.TradeRequestList
+      Dim tr As New CSLib.Trades.TradeRequest
+      ' trl.Add(tr)
+
+      With tr
+        .PortfolioID = PortfolioID
+        .InstrumentID = InstrumentID
+        .PaymentMethodID = PaymentMothodID
+        .Amount = Amount
+
+        If PaymentMothodID <> CSLib.CommonData.Enums.PaymentMethod.CashBalance Then
+          .TradeTypeID = CommonData.Enums.TradeType.Purchase
+          tr.ProcessBalanceCheck = False
+        Else
+          .TradeTypeID = CommonData.Enums.TradeType.Switch
+          tr.ProcessBalanceCheck = True
+        End If
+
+      End With
+
+
+      Return tr
+
+    End Function
+
     Public Shared Function SubmitPendingTrades(Investor As CSLib.Investors.Investor) As Boolean
 
-      Dim PendingTradeList = CSLib.Trades.ROTradeRequestList.GetROTradeRequestList(Investor.UserID, False)
 
 
-      For Each Trade In PendingTradeList
-        Select Case Trade.TradeTypeID
-          Case CommonData.Enums.TradeType.Purchase
 
-          Case CommonData.Enums.TradeType.Switch
+      'For Each Trade In PendingTradeList
+      '  Select Case Trade.TradeTypeID
+      '    Case CommonData.Enums.TradeType.Purchase
 
-          Case CommonData.Enums.TradeType.Withdrawal
+      '    Case CommonData.Enums.TradeType.Switch
+
+      '    Case CommonData.Enums.TradeType.Withdrawal
 
 
-        End Select
 
-      Next
+
+      '  End Select
+
+      'Next
 
 
 
@@ -173,12 +202,13 @@ Namespace Integration
 
 
     ' Check what functionality needs to be added here and what can be handled using validation rules in the Business objects
-    Public Shared Function CheckAvailableBalance(UserID As Integer, Amount As Decimal) As Boolean
+    Public Shared Function CheckAvailableBalance(PortfolioID As Integer, Amount As Decimal) As Boolean
 
-      Dim TRL = Trades.ROTradeRequestList.GetROTradeRequestList(UserID, False)
+      Dim TRL = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, False)
       Dim PendingAmount As Decimal = 0.0
       Dim AvailableBalance As Decimal = 0
 
+      'TODO: Get this from Global
       ' Get available Balance from Global Take Global's pending trades into account as well.
       AvailableBalance = 100000
 

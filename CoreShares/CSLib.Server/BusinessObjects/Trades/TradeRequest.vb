@@ -74,6 +74,20 @@ Namespace Trades
       End Set
     End Property
 
+    Public Shared PaymentMethodIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.PaymentMethodID, "Payment Method", Nothing)
+    ''' <summary>
+    ''' Gets and sets the Trade Type value
+    ''' </summary>
+    <Display(Name:="Payment Method", Description:="")>
+    Public Property PaymentMethodID() As Integer?
+      Get
+        Return GetProperty(PaymentMethodIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(PaymentMethodIDProperty, Value)
+      End Set
+    End Property
+
     Public Shared RequestDateTimeProperty As PropertyInfo(Of Date) = RegisterProperty(Of Date)(Function(c) c.RequestDateTime, "Request Date Time")
     ''' <summary>
     ''' Gets and sets the Request Date Time value
@@ -162,6 +176,23 @@ Namespace Trades
     End Property
 
 
+    ' Set this to true if a balance check needs to be processed before saving.
+    Public ProcessBalanceCheck As Boolean = False
+    'Public Shared ProcessBalanceCheckProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ProcessBalanceCheck, "Process Balance Check", False)
+    ' ''' <summary>
+    ' ''' Gets and sets the First Name value
+    ' ''' </summary>
+    '<Display(Name:="Process Balance Check", Description:="")>
+    'Public Property ProcessBalanceCheck() As Boolean
+    '  Get
+    '    Return GetProperty(ProcessBalanceCheckProperty)
+    '  End Get
+    '  Set(ByVal Value As Boolean)
+    '    SetProperty(ProcessBalanceCheckProperty, Value)
+    '  End Set
+    'End Property
+
+
 #End Region
 
 #Region " Methods "
@@ -199,29 +230,18 @@ Namespace Trades
 
       Me.BusinessRules.AddRule(New Singular.Rules.DecimalIsNotZero(AmountProperty)) 'Activity server rule
 
-      ' With AddWebRule(AmountProperty)
-      ' .ServerRuleFunction = Function(c)
-      '                          If Me.TradeRequestID = 0 Then
-      '                            Dim TRL = Trades.ROTradeRequestList.GetROTradeRequestList(Singular.Security.CurrentIdentity.UserID, False)
-      '                            Dim PendingAmount As Decimal = 0.0
-      '                            Dim AvailableBalance As Decimal = 0
-
-      '                            ' Get available Balance from Global
-      '                            AvailableBalance = 100000
-      '                            For Each tr In TRL
-      '                              If tr.TradeRequestID <> Me.TradeRequestID Then
-      '                                PendingAmount += tr.Amount
-      '                              End If
-      '                            Next
-      '                            If c.Amount > (AvailableBalance - PendingAmount) Then
-      '                              Return "Insufiicient funds"
-      '                            Else
-      '                              Return ""
-      '                            End If
-      '                          End If
-      '                          Return ""
-      '                        End Function
-      'End With
+      With AddWebRule(AmountProperty)
+        .ServerRuleFunction = Function(c)
+                                If ProcessBalanceCheck Then
+                                  If CSLib.Integration.InvestorIntegration.CheckAvailableBalance(PortfolioID, Amount) Then
+                                    Return ""
+                                  Else
+                                    Return "Insufiicient funds in trading account."
+                                  End If
+                                End If
+                                Return ""
+                              End Function
+      End With
 
 
     End Sub
@@ -266,12 +286,13 @@ Namespace Trades
           LoadProperty(PortfolioIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
           LoadProperty(InstrumentIDProperty, Singular.Misc.ZeroNothing(.GetInt32(3)))
           LoadProperty(TradeTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
-          LoadProperty(RequestDateTimeProperty, .GetValue(5))
-          LoadProperty(NoOfUnitsProperty, .GetDecimal(6))
-          LoadProperty(AmountProperty, .GetDecimal(7))
-          LoadProperty(SubmittedDateTimeProperty, .GetValue(8))
-          LoadProperty(CancelledDateTimeProperty, .GetValue(9))
-          LoadProperty(CancelledReasonProperty, .GetString(10))
+          LoadProperty(PaymentMethodIDProperty, Singular.Misc.ZeroNothing(.GetInt32(5)))
+          LoadProperty(RequestDateTimeProperty, .GetValue(6))
+          LoadProperty(NoOfUnitsProperty, .GetDecimal(7))
+          LoadProperty(AmountProperty, .GetDecimal(8))
+          LoadProperty(SubmittedDateTimeProperty, .GetValue(9))
+          LoadProperty(CancelledDateTimeProperty, .GetValue(10))
+          LoadProperty(CancelledReasonProperty, .GetString(11))
 
         End With
       End Using
@@ -293,7 +314,7 @@ Namespace Trades
         cm.Parameters.AddWithValue("@PortfolioID", GetProperty(PortfolioIDProperty))
         cm.Parameters.AddWithValue("@InstrumentID", GetProperty(InstrumentIDProperty))
         cm.Parameters.AddWithValue("@TradeTypeID", GetProperty(TradeTypeIDProperty))
-        cm.Parameters.AddWithValue("@RequestDateTime", Singular.Misc.NothingDBNull(RequestDateTime))
+        cm.Parameters.AddWithValue("@PaymentMethodID", Singular.Misc.ZeroNothingDBNull(PaymentMethodID))
         cm.Parameters.AddWithValue("@Amount", GetProperty(AmountProperty))
       Else
         cm.Parameters.AddWithValue("@NoOfUnits", Singular.Misc.ZeroNothingDBNull(NoOfUnits))

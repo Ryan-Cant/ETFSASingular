@@ -91,6 +91,13 @@ Public Class CommonData
       Switch = 3
     End Enum
 
+    Public Enum PaymentMethod As Integer
+      EFT = 1
+      DirectDebit = 2
+      RecurringDebit = 3
+      CashBalance = 4
+    End Enum
+
   End Class
 
   Shared Sub New()

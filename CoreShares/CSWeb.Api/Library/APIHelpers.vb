@@ -76,6 +76,23 @@
 
   End Function
 
+
+  'Public Shared Function BuildCustomAPIErrorList(ErrorMessages As String(), PropertyName As String) As List(Of APIValidationMessage)
+
+  '  Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+
+  '  For Each ErrorMessage In ErrorMessages
+  '    Dim ae = New APIValidationMessage()
+  '    ae.Detail = ErrorMessage
+  '    ae.PrimaryProperty = PropertyName
+  '    ApiErrorList.Add(ae)
+  '  Next
+
+  '  Return ApiErrorList
+
+  'End Function
+
+
   'Public Shared Sub AddCustomResponseHeaders(ByRef Response As System.Web.HttpResponse)
 
   '  Response.AddHeader("Access-Control-Allow-Origin", "*")
