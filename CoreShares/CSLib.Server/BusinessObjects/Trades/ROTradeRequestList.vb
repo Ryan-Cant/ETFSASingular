@@ -43,6 +43,7 @@ Namespace Trades
 
       Public PortfolioID As Integer
       Public Submitted As Boolean? = Nothing
+      Public SwitchInd As Boolean? = Nothing
 
       Public Sub New()
 
@@ -70,9 +71,9 @@ Namespace Trades
     End Function
 
 
-    Public Shared Function GetROTradeRequestList(PortfolioID As Integer, Optional Submitted As Boolean? = Nothing) As ROTradeRequestList
+    Public Shared Function GetROTradeRequestList(PortfolioID As Integer, Optional Submitted As Boolean? = Nothing, Optional SwitchInd As Boolean? = Nothing) As ROTradeRequestList
 
-      Return DataPortal.Fetch(Of ROTradeRequestList)(New Criteria() With {.PortfolioID = PortfolioID, .Submitted = Submitted})
+      Return DataPortal.Fetch(Of ROTradeRequestList)(New Criteria() With {.PortfolioID = PortfolioID, .Submitted = Submitted, .SwitchInd = SwitchInd})
 
     End Function
 
@@ -101,7 +102,7 @@ Namespace Trades
             cm.Parameters.AddWithValue("@PortfolioID", Singular.Misc.ZeroNothingDBNull(crit.PortfolioID))
 
             cm.Parameters.AddWithValue("@Submitted", Singular.Misc.NothingDBNull(crit.Submitted))
-
+            cm.Parameters.AddWithValue("@SwitchInd", Singular.Misc.NothingDBNull(crit.SwitchInd))
 
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)

@@ -430,10 +430,72 @@ Public Class Form1
       }
       '.Guid = GUID,
 
-      Post("TradeRequest", "PostPurchase", TradeRequest)
+      Post("TradeRequest", "Purchase", TradeRequest)
 
     End If
 
+  End Sub
+
+  Private Sub btAddSale_Click(sender As Object, e As EventArgs) Handles btAddSale.Click
+
+    If LoggedIn() Then
+      'If JsonToken <> "" Then
+
+      'Dim GUID As Guid
+      'GUID = GUID.NewGuid()
+
+
+      Dim TradeRequest As New CSWeb.Api.Models.TradeRequests.Sale() With {
+      .InstrumentID = IIf(tbInstrumentID.Text = "", Nothing, tbInstrumentID.Text),
+      .PortfolioID = tbPortfolioID.Text,
+      .NoOfUnits = tbNoOfUnits.Text
+      }
+      '.Guid = GUID,
+
+      Post("TradeRequest", "Sale", TradeRequest)
+
+    End If
+
+  End Sub
+
+  Private Sub btWithdrawal_Click(sender As Object, e As EventArgs) Handles btWithdrawal.Click
+
+    If LoggedIn() Then
+      'If JsonToken <> "" Then
+
+      'Dim GUID As Guid
+      'GUID = GUID.NewGuid()
+
+
+      Dim TradeRequest As New CSWeb.Api.Models.TradeRequests.Withdrawal() With {
+      .PortfolioID = tbPortfolioID.Text,
+      .Amount = tbAmount.Text
+      }
+      '.Guid = GUID,
+
+      Post("TradeRequest", "Withdrawal", TradeRequest)
+
+    End If
+
+  End Sub
+
+  Private Sub dtDepositFunds_Click(sender As Object, e As EventArgs) Handles dtDepositFunds.Click
+    If LoggedIn() Then
+      'If JsonToken <> "" Then
+
+      'Dim GUID As Guid
+      'GUID = GUID.NewGuid()
+
+
+      Dim TradeRequest As New CSWeb.Api.Models.TradeRequests.Withdrawal() With {
+      .PortfolioID = tbPortfolioID.Text,
+      .Amount = tbAmount.Text
+      }
+      '.Guid = GUID,
+
+      Post("TradeRequest", "DepositFunds", TradeRequest)
+
+    End If
   End Sub
 
 
@@ -989,6 +1051,10 @@ Public Class Form1
 
     End If
   End Sub
+
+
+
+
 End Class
 
 

@@ -122,9 +122,8 @@ Namespace Trades
     ''' <summary>
     ''' Gets and sets the Amount value
     ''' </summary>
-    <Display(Name:="Amount", Description:=""),
-    Required(ErrorMessage:="Amount required")>
-  Public Property Amount() As Decimal
+    <Display(Name:="Amount", Description:="")>
+    Public Property Amount() As Decimal
       Get
         Return GetProperty(AmountProperty)
       End Get
@@ -178,6 +177,7 @@ Namespace Trades
 
     ' Set this to true if a balance check needs to be processed before saving.
     Public ProcessBalanceCheck As Boolean = False
+    Public ProcessAvailableUnitCheck As Boolean = False
     'Public Shared ProcessBalanceCheckProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ProcessBalanceCheck, "Process Balance Check", False)
     ' ''' <summary>
     ' ''' Gets and sets the First Name value
@@ -225,15 +225,14 @@ Namespace Trades
 
     Protected Overrides Sub AddBusinessRules()
 
-      '' TODO: Add this rule
       MyBase.AddBusinessRules()
 
-      Me.BusinessRules.AddRule(New Singular.Rules.DecimalIsNotZero(AmountProperty)) 'Activity server rule
+      'Me.BusinessRules.AddRule(New Singular.Rules.DecimalIsNotZero(AmountProperty)) 'Activity server rule
 
       With AddWebRule(AmountProperty)
         .ServerRuleFunction = Function(c)
-                                If ProcessBalanceCheck Then
-                                  If CSLib.Integration.InvestorIntegration.CheckAvailableBalance(PortfolioID, Amount) Then
+                                If c.ProcessBalanceCheck Then
+                                  If CSLib.Integration.InvestorIntegration.CheckAvailableBalance(c.PortfolioID, c.Amount) Then
                                     Return ""
                                   Else
                                     Return "Insufiicient funds in trading account."
@@ -243,6 +242,19 @@ Namespace Trades
                               End Function
       End With
 
+
+      With AddWebRule(NoOfUnitsProperty)
+        .ServerRuleFunction = Function(c)
+                                If c.ProcessAvailableUnitCheck Then
+                                  If CSLib.Integration.InvestorIntegration.CheckAvailableUnits(c.InstrumentID, c.NoOfUnits) Then
+                                    Return ""
+                                  Else
+                                    Return "Insufiicient units available to sell.."
+                                  End If
+                                End If
+                                Return ""
+                              End Function
+      End With
 
     End Sub
 
@@ -315,9 +327,9 @@ Namespace Trades
         cm.Parameters.AddWithValue("@InstrumentID", GetProperty(InstrumentIDProperty))
         cm.Parameters.AddWithValue("@TradeTypeID", GetProperty(TradeTypeIDProperty))
         cm.Parameters.AddWithValue("@PaymentMethodID", Singular.Misc.ZeroNothingDBNull(PaymentMethodID))
-        cm.Parameters.AddWithValue("@Amount", GetProperty(AmountProperty))
-      Else
+        cm.Parameters.AddWithValue("@Amount", Singular.Misc.ZeroNothingDBNull(Amount))
         cm.Parameters.AddWithValue("@NoOfUnits", Singular.Misc.ZeroNothingDBNull(NoOfUnits))
+      Else
         cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
         cm.Parameters.AddWithValue("@CancelledDateTime", Singular.Misc.NothingDBNull(CancelledDateTime))
         cm.Parameters.AddWithValue("@CancelledReason", GetProperty(CancelledReasonProperty))

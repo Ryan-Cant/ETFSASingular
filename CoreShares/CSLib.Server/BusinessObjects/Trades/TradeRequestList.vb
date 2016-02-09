@@ -54,8 +54,10 @@ Namespace Trades
       Inherits CriteriaBase(Of Criteria)
 
       Public GUID As Guid
-      Public UserID As Integer
+      Public UserID As Integer = 0
+      Public PortfolioID As Integer = 0
       Public Submitted As Boolean? = Nothing
+      Public SwitchInd As Boolean? = Nothing
 
       Public Sub New()
 
@@ -89,9 +91,9 @@ Namespace Trades
 
     End Function
 
-    Public Shared Function GetTradeRequestList(UserID As Integer, Optional Submitted As Boolean? = Nothing) As TradeRequestList
+    Public Shared Function GetTradeRequestList(PortfolioID As Integer, Optional Submitted As Boolean? = Nothing, Optional SwitchInd As Boolean? = Nothing) As TradeRequestList
 
-      Return DataPortal.Fetch(Of TradeRequestList)(New Criteria() With {.UserID = UserID, .Submitted = Submitted})
+      Return DataPortal.Fetch(Of TradeRequestList)(New Criteria() With {.PortfolioID = PortfolioID, .Submitted = Submitted, .SwitchInd = SwitchInd})
 
     End Function
 
@@ -121,16 +123,19 @@ Namespace Trades
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getTradeRequestList"
+            If Not crit.GUID = Guid.Empty Then
+              cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
+            End If
             If crit.UserID = 0 Then
               cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
             Else
               cm.Parameters.AddWithValue("@UserID", crit.UserID)
             End If
+            cm.Parameters.AddWithValue("@PortfolioID", Singular.Misc.NothingDBNull(crit.PortfolioID))
             cm.Parameters.AddWithValue("@Submitted", Singular.Misc.NothingDBNull(crit.Submitted))
+            cm.Parameters.AddWithValue("@SwitchInd", Singular.Misc.NothingDBNull(crit.SwitchInd))
 
-            If Not crit.GUID = Guid.Empty Then
-              cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
-            End If
+
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

@@ -1,4 +1,5 @@
 ﻿Imports System
+Imports System.Math
 Imports CSLib.API
 
 Namespace Integration
@@ -134,15 +135,13 @@ Namespace Integration
 
     Public Shared Function CreatePurchaseTradeRequest(PortfolioID As Integer, InstrumentID As Integer, PaymentMothodID As Integer, Amount As Decimal) As CSLib.Trades.TradeRequest
 
-      'Dim trl As New CSLib.Trades.TradeRequestList
       Dim tr As New CSLib.Trades.TradeRequest
-      ' trl.Add(tr)
 
       With tr
         .PortfolioID = PortfolioID
         .InstrumentID = InstrumentID
         .PaymentMethodID = PaymentMothodID
-        .Amount = Amount
+        .Amount = Abs(Amount)
 
         If PaymentMothodID <> CSLib.CommonData.Enums.PaymentMethod.CashBalance Then
           .TradeTypeID = CommonData.Enums.TradeType.Purchase
@@ -152,12 +151,77 @@ Namespace Integration
           tr.ProcessBalanceCheck = True
         End If
 
+        .ProcessAvailableUnitCheck = False
+
       End With
 
 
       Return tr
 
     End Function
+
+    Public Shared Function CreateSaleTradeRequest(PortfolioID As Integer, InstrumentID As Integer, NoOfUnits As Integer) As CSLib.Trades.TradeRequest
+
+      ' Switch from Instrument to Money market
+
+      Dim tr As New CSLib.Trades.TradeRequest
+
+      With tr
+        .PortfolioID = PortfolioID
+        .InstrumentID = InstrumentID
+        .PaymentMethodID = Nothing
+        .TradeTypeID = CommonData.Enums.TradeType.Switch
+        .NoOfUnits = Abs(NoOfUnits)
+        .Amount = Nothing
+        .ProcessAvailableUnitCheck = True
+        .ProcessBalanceCheck = False
+      End With
+
+      Return tr
+
+    End Function
+
+
+    Public Shared Function CreateDepositTradeRequest(PortfolioID As Integer, Amount As Decimal) As CSLib.Trades.TradeRequest
+
+      Dim tr As New CSLib.Trades.TradeRequest
+      Dim MMInstrumentID = CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, True, False).FirstOrDefault.InstrumentID
+
+      With tr
+        .PortfolioID = PortfolioID
+        .InstrumentID = MMInstrumentID
+        .PaymentMethodID = CommonData.Enums.PaymentMethod.EFT
+        .Amount = Abs(Amount)
+        .TradeTypeID = CommonData.Enums.TradeType.Purchase
+        .ProcessBalanceCheck = False
+        .ProcessAvailableUnitCheck = False
+      End With
+
+      Return tr
+
+    End Function
+
+
+    Public Shared Function CreateWithdrawalTradeRequest(PortfolioID As Integer, Amount As Decimal) As CSLib.Trades.TradeRequest
+
+      Dim tr As New CSLib.Trades.TradeRequest
+      Dim MMInstrumentID = CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, True, False).FirstOrDefault.InstrumentID
+
+      With tr
+        .PortfolioID = PortfolioID
+        .InstrumentID = MMInstrumentID
+        .PaymentMethodID = Nothing
+        .Amount = -Abs(Amount)
+        .TradeTypeID = CommonData.Enums.TradeType.Withdrawal
+        .ProcessBalanceCheck = True
+        .ProcessAvailableUnitCheck = False
+      End With
+
+      Return tr
+
+    End Function
+
+
 
     Public Shared Function SubmitPendingTrades(Investor As CSLib.Investors.Investor) As Boolean
 
@@ -201,6 +265,13 @@ Namespace Integration
     End Function
 
 
+    Public Shared Function CheckAvailableUnits(InstrumentID As Integer, NoOfUnits As Integer) As Boolean
+
+      ' Do some Global magic here
+
+      Return True
+
+    End Function
     ' Check what functionality needs to be added here and what can be handled using validation rules in the Business objects
     Public Shared Function CheckAvailableBalance(PortfolioID As Integer, Amount As Decimal) As Boolean
 
