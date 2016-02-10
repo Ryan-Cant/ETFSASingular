@@ -72,6 +72,7 @@
   <ItemGroup>
     <Compile Include="Base\Bank.vb" />
     <Compile Include="Base\BankAccountType.vb" />
+    <Compile Include="Base\PaymentMethod.vb" />
     <Compile Include="Base\Province.vb" />
     <Compile Include="Base\DocumentType.vb" />
     <Compile Include="Base\Instrument.vb" />

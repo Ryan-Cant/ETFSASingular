@@ -748,6 +748,14 @@ Public Class Form1
 
 #End Region
 
+  Private Sub btGetPaymentMethodList_Click(sender As Object, e As EventArgs) Handles btGetPaymentMethodList.Click
+    If LoggedIn() Then
+
+      GetList("PaymentMethod", "GetPaymentMethodList")
+
+    End If
+  End Sub
+
 
   Private Function GetItem(ControllerName As String, MethodName As String, Optional RequestValue As String = "") As String
 
@@ -1051,6 +1059,7 @@ Public Class Form1
 
     End If
   End Sub
+
 
 
 

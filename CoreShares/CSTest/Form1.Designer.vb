@@ -120,6 +120,7 @@ Partial Class Form1
     Me.Label32 = New System.Windows.Forms.Label()
     Me.tbPortfolioGUID = New System.Windows.Forms.TextBox()
     Me.TabPage4 = New System.Windows.Forms.TabPage()
+    Me.dtDepositFunds = New System.Windows.Forms.Button()
     Me.btWithdrawal = New System.Windows.Forms.Button()
     Me.btAddSale = New System.Windows.Forms.Button()
     Me.btGetInstrumentList = New System.Windows.Forms.Button()
@@ -144,7 +145,7 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.dtDepositFunds = New System.Windows.Forms.Button()
+    Me.btGetPaymentMethodList = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -1061,6 +1062,7 @@ Partial Class Form1
     '
     'TabPage4
     '
+    Me.TabPage4.Controls.Add(Me.btGetPaymentMethodList)
     Me.TabPage4.Controls.Add(Me.dtDepositFunds)
     Me.TabPage4.Controls.Add(Me.btWithdrawal)
     Me.TabPage4.Controls.Add(Me.btAddSale)
@@ -1091,6 +1093,15 @@ Partial Class Form1
     Me.TabPage4.TabIndex = 3
     Me.TabPage4.Text = "Trade Requests"
     Me.TabPage4.UseVisualStyleBackColor = True
+    '
+    'dtDepositFunds
+    '
+    Me.dtDepositFunds.Location = New System.Drawing.Point(149, 271)
+    Me.dtDepositFunds.Name = "dtDepositFunds"
+    Me.dtDepositFunds.Size = New System.Drawing.Size(118, 23)
+    Me.dtDepositFunds.TabIndex = 90
+    Me.dtDepositFunds.Text = "Deposit"
+    Me.dtDepositFunds.UseVisualStyleBackColor = True
     '
     'btWithdrawal
     '
@@ -1283,14 +1294,14 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
     '
-    'dtDepositFunds
+    'btGetPaymentMethodList
     '
-    Me.dtDepositFunds.Location = New System.Drawing.Point(149, 271)
-    Me.dtDepositFunds.Name = "dtDepositFunds"
-    Me.dtDepositFunds.Size = New System.Drawing.Size(118, 23)
-    Me.dtDepositFunds.TabIndex = 90
-    Me.dtDepositFunds.Text = "Deposit"
-    Me.dtDepositFunds.UseVisualStyleBackColor = True
+    Me.btGetPaymentMethodList.Location = New System.Drawing.Point(256, 70)
+    Me.btGetPaymentMethodList.Name = "btGetPaymentMethodList"
+    Me.btGetPaymentMethodList.Size = New System.Drawing.Size(175, 23)
+    Me.btGetPaymentMethodList.TabIndex = 91
+    Me.btGetPaymentMethodList.Text = "Get Payment Methods"
+    Me.btGetPaymentMethodList.UseVisualStyleBackColor = True
     '
     'Form1
     '
@@ -1438,5 +1449,6 @@ End Sub
   Friend WithEvents btWithdrawal As System.Windows.Forms.Button
   Friend WithEvents btAddSale As System.Windows.Forms.Button
   Friend WithEvents dtDepositFunds As System.Windows.Forms.Button
+  Friend WithEvents btGetPaymentMethodList As System.Windows.Forms.Button
 
 End Class
