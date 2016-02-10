@@ -14,7 +14,7 @@
       
     </siteMapNode>
     <siteMapNode title="System">
-      <siteMapNode title="System Settings" roles="Maintenance.System Settings" url="~/System/SystemSettings.aspx"></siteMapNode>
+      <siteMapNode title="System Settings" roles="SystemSettings.Access" url="~/System/SystemSettings.aspx"></siteMapNode>
     </siteMapNode>
     
     <siteMapNode url="~/About.aspx" title="About" />
