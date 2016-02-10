@@ -22,6 +22,14 @@ Public Class MaintenanceVM
       .AddMaintenancePage(Of CSLib.Maintenance.PortfolioTypeList)("Portfolio Types").AddRefreshType(Of CSLib.Maintenance.PortfolioTypeList)()
       .AddMaintenancePage(Of CSLib.Maintenance.InstrumentList)("Instruments").AddRefreshType(Of CSLib.Maintenance.InstrumentList)()
       .AddMaintenancePage(Of CSLib.Maintenance.TradeTypeList)("Trade Types").AddRefreshType(Of CSLib.Maintenance.TradeTypeList)()
+      .AddMaintenancePage(Of CSLib.Maintenance.DocumentTypeList)("Document Types").AddRefreshType(Of CSLib.Maintenance.DocumentTypeList)()
+      '.AddMaintenancePage(Of CSLib.Maintenance.ROPaymentMethodList)("Payment Methods")
+      'With .AddMaintenancePage(Of CSLib.Maintenance.ROProvinceList)("Provinces")
+
+      '  .AllowAdd = False
+      '  .AllowRemove = False
+      'End With
+
 
 
     End With

@@ -25,6 +25,14 @@ Public Class CommonData
       End Get
     End Property
 
+    Public ReadOnly Property ProvinceList As CSLib.Maintenance.ROProvinceList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ProvinceList,
+                            Function()
+                              Return CSLib.Maintenance.ROProvinceList.GetROProvinceList
+                            End Function)
+      End Get
+    End Property
     Public ReadOnly Property BankAccountTypeList As CSLib.Maintenance.BankAccountTypeList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.BankAccountTypeList,
