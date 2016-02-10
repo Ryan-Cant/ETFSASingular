@@ -45,20 +45,21 @@ Namespace Maintenance
       End Set
     End Property
 
-    Public Shared SaleIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.SaleInd, "Sale", False)
-    ''' <summary>
-    ''' Gets and sets the Sale value
-    ''' </summary>
-    <Display(Name:="Sale", Description:="Tick indicates that this trade is a sale"),
-    Required(ErrorMessage:="Sale required")>
-  Public Property SaleInd() As Boolean
-      Get
-        Return GetProperty(SaleIndProperty)
-      End Get
-      Set(ByVal Value As Boolean)
-        SetProperty(SaleIndProperty, Value)
-      End Set
-    End Property
+
+    '  Public Shared SaleIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.SaleInd, "Sale", False)
+    '  ''' <summary>
+    '  ''' Gets and sets the Sale value
+    '  ''' </summary>
+    '  <Display(Name:="Sale", Description:="Tick indicates that this trade is a sale"),
+    '  Required(ErrorMessage:="Sale required")>
+    'Public Property SaleInd() As Boolean
+    '    Get
+    '      Return GetProperty(SaleIndProperty)
+    '    End Get
+    '    Set(ByVal Value As Boolean)
+    '      SetProperty(SaleIndProperty, Value)
+    '    End Set
+    '  End Property
 
 #End Region
 
@@ -133,7 +134,7 @@ Namespace Maintenance
         With sdr
           LoadProperty(TradeTypeIDProperty, .GetInt32(0))
           LoadProperty(TradeTypeProperty, .GetString(1))
-          LoadProperty(SaleIndProperty, .GetBoolean(2))
+          'LoadProperty(SaleIndProperty, .GetBoolean(2))
         End With
       End Using
 
@@ -148,7 +149,7 @@ Namespace Maintenance
       AddPrimaryKeyParam(cm, TradeTypeIDProperty)
 
       cm.Parameters.AddWithValue("@TradeType", GetProperty(TradeTypeProperty))
-      cm.Parameters.AddWithValue("@SaleInd", GetProperty(SaleIndProperty))
+      'cm.Parameters.AddWithValue("@SaleInd", GetProperty(SaleIndProperty))
 
       Return Sub()
                'Post Save
