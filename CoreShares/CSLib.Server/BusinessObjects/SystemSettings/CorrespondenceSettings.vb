@@ -20,17 +20,20 @@ Namespace SystemSettings
     <Display(Description:="Outgoing Mail Password")>
     Public Property OutgoingMailPassword As String = ""
 
+    
     Public Overrides ReadOnly Property Description As String
       Get
-
+        Return "Correspondence Settings"
       End Get
     End Property
 
     Public Overrides ReadOnly Property Name As String
       Get
-
+        Return "Correspondence Settings"
       End Get
     End Property
+
+
   End Class
 
 End Namespace
