@@ -135,6 +135,8 @@ Namespace API.GlobalAPI
 
     End Function
 
+#Region " Post Data Model "
+
     Public Class Post_RecurringContribution
       Inherits Base.GlobalAPIModelBase
 
@@ -158,16 +160,7 @@ Namespace API.GlobalAPI
       Public Property frequency As CommonModels.c_frequency
       Public Property investable_choice As CommonModels.c_investable_choice
 
-      Public Class c_initial_contribution
-        Inherits Base.GlobalAPIModelBase
-        Public Sub New(InitialContribution As Decimal)
-          Me.number = InitialContribution.ToString("0")
-        End Sub
-        Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
-        Public Property number As String
-        Public Property unit As CommonModels.c_unit = New CommonModels.c_unit("ZAR")
 
-      End Class
 
       Public Shadows Function GetMethod(contract_number As String) As String
         Return String.Format("/rest/contracts/urn:tau:natural:contract:{0}/recurring_contributions", contract_number)
@@ -202,51 +195,71 @@ Namespace API.GlobalAPI
       Public Property method_of_payment As c_method_of_payment
       Public Property deposit_date As String
 
-      Public Class c_instruction_owner
-        Inherits Base.GlobalAPIModelBase_WithID
-        Public Sub New(contract As String)
-          MyBase.New("contract", contract)
-        End Sub
-
-        Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-      End Class
-
-      Public Class c_contribution_type
-        Inherits Base.GlobalAPIModelBase_WithID
-
-        Public Sub New(Optional premium_type As String = "Single Investment")
-          MyBase.New("premium_type", premium_type)
-        End Sub
-        Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-      End Class
-
-      Public Class c_lump_sum_amount
-        Inherits Base.GlobalAPIModelBase
-
-        Public Sub New(lump_sum_amount As Integer)
-          Me.number = lump_sum_amount
-        End Sub
-        Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
-        Public Property number As String
-        Public Property unit As CommonModels.c_unit = New CommonModels.c_unit("ZAR")
-
-      End Class
-
-      Public Class c_method_of_payment
-        Inherits Base.GlobalAPIModelBase_WithID
-
-        Public Sub New(payment_method As String)
-          MyBase.New("payment_method", payment_method)
-        End Sub
-        Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-
-      End Class
 
       Public Overrides Function GetMethod() As String
         Return "/rest/instructions/lump_sum_contributions"
       End Function
 
     End Class
+
+    Public Class c_initial_contribution
+      Inherits Base.GlobalAPIModelBase
+
+      Public Sub New(InitialContribution As Decimal)
+        Me.number = InitialContribution.ToString("0")
+      End Sub
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
+      Public Property number As String
+      Public Property unit As CommonModels.c_unit = New CommonModels.c_unit("ZAR")
+
+    End Class
+
+    Public Class c_instruction_owner
+      Inherits Base.GlobalAPIModelBase_WithID
+
+      Public Sub New(contract As String)
+        MyBase.New("contract", contract)
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+    End Class
+
+    Public Class c_contribution_type
+      Inherits Base.GlobalAPIModelBase_WithID
+
+      Public Sub New(Optional premium_type As String = "Single Investment")
+        MyBase.New("premium_type", premium_type)
+      End Sub
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+    End Class
+
+    Public Class c_lump_sum_amount
+      Inherits Base.GlobalAPIModelBase
+
+      Public Sub New(lump_sum_amount As Integer)
+        Me.number = lump_sum_amount
+      End Sub
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
+      Public Property number As String
+      Public Property unit As CommonModels.c_unit = New CommonModels.c_unit("ZAR")
+
+    End Class
+
+    Public Class c_method_of_payment
+      Inherits Base.GlobalAPIModelBase_WithID
+
+      Public Sub New(payment_method As String)
+        MyBase.New("payment_method", payment_method)
+      End Sub
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+    End Class
+
+#End Region
+
+#Region " Get Data Model "
 
     Public Class Get_RecurringContribution
 
@@ -274,6 +287,8 @@ Namespace API.GlobalAPI
       End Sub
 
     End Class
+
+#End Region
 
   End Class
 

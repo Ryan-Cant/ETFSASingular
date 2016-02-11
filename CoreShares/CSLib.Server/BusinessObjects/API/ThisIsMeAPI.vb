@@ -251,8 +251,8 @@ Namespace API
 
       response = GetHttpResponseString(InviteMethod, inv.GetParamNames, inv.GetParamValues, inv.GetModules, files)
       Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
-      response = AddAlert(inv.email_address, AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, ir.response.tim_id)
       If ir.status <> RESPONSE_STATUS.ERROR Then
+        response = AddAlert(inv.email_address, AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, ir.response.tim_id)
         response = TokenConfirmation(ir.response.tim_id, "A88E1BE6-9CD45B41-679F149B")
       End If
 

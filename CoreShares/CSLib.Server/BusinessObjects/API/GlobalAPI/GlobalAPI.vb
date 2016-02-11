@@ -255,7 +255,7 @@ Namespace API.GlobalAPI
 
     End Class
 
-    Public Function GetMethod() As String
+    Public Overrides Function GetMethod() As String
       Return "/rest/role/investors"
     End Function
 

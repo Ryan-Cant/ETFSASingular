@@ -58,9 +58,13 @@ Namespace API.GlobalAPI
 
     End Function
 
+#Region " Post Data Model "
+
     Public Class Post_Contract
+      Inherits Base.GlobalAPIModelBase
 
       Public Sub New(commencement_date As Date, agency_name As String, ifa_name As String, investor_oid As String, fee_split_name As String, fee_structure_name As String, product_name As String)
+
         Me.agency = New c_agency(agency_name)
         Me.commencement_date = commencement_date.ToString("yyyy-MM-dd")
         Me.ifa = New c_ifa(ifa_name)
@@ -68,9 +72,10 @@ Namespace API.GlobalAPI
         Me.fee_split = New c_fee_split(fee_split_name)
         Me.fee_structure_name = New c_fee_structure_name(fee_structure_name)
         Me.product = New c_product(product_name)
+
       End Sub
 
-      Public Property media_type As String = "application/vnd.net.lautus.gls.contract.Contract+json"
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.contract.Contract+json"
       Public Property agency As c_agency
       Public Property commencement_date As String
       Public Property ifa As c_ifa
@@ -79,68 +84,84 @@ Namespace API.GlobalAPI
       Public Property fee_structure_name As c_fee_structure_name
       Public Property product As c_product
 
-      Public Class c_agency
-        Public Sub New(agency_name As String)
-          Me.id = "urn:tau:natural:agency:" + agency_name
-        End Sub
-
-        Public Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-        Public Property id As String
-      End Class
-
-      Public Class c_ifa
-        Public Sub New(ifa_name As String)
-          Me.id = "urn:tau:natural:ifa:" + ifa_name
-        End Sub
-
-        Public Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-        Public Property id As String
-      End Class
-
-      Public Class c_investor
-        Public Sub New(investor_oid As String)
-          Me.id = "urn:tau:persistent:" + investor_oid + ":0"
-        End Sub
-
-        Public Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-        Public Property id As String
-      End Class
-
-      Public Class c_fee_split
-        Public Sub New(fee_split_name As String)
-          Me.id = "urn:tau:natural:fee_split:" + fee_split_name
-
-          Me.id = String.Format("urn:tau:persistent:{0}:0", fee_split_name)
-
-        End Sub
-
-        Public Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-        Public Property id As String
-      End Class
-
-      Public Class c_fee_structure_name
-        Public Sub New(fee_structure_name As String)
-          Me.id = "urn:tau:natural:fee_structure_name:" + fee_structure_name
-        End Sub
-
-        Public Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-        Public Property id As String
-      End Class
-
-      Public Class c_product
-        Public Sub New(product_name As String)
-          Me.id = "urn:tau:natural:product:" + product_name
-        End Sub
-
-        Public Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-        Public Property id As String
-      End Class
-
-      Public Function GetMethod() As String
+      Public Overrides Function GetMethod() As String
         Return "/rest/contracts"
       End Function
 
     End Class
+
+    Public Class c_agency
+      Inherits Base.GlobalAPIModelBase_WithID
+
+      Public Sub New(agency_name As String)
+        MyBase.New("agency", agency_name)
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+    End Class
+
+    Public Class c_ifa
+      Inherits Base.GlobalAPIModelBase_WithID
+
+      Public Sub New(ifa_name As String)
+        MyBase.New("ifa", ifa_name)
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+    End Class
+
+    Public Class c_investor
+      Inherits Base.GlobalAPIModelBase_WithID
+
+      Public Sub New(investor_oid As String)
+        MyBase.New(investor_oid)
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+    End Class
+
+    Public Class c_fee_split
+      Inherits Base.GlobalAPIModelBase_WithID
+
+      Public Sub New(fee_split_name As String)
+        MyBase.New("fee_split", fee_split_name)
+        'Me.id = "urn:tau:natural:fee_split:" + fee_split_name
+        'MyBase.New(fee_split_name)
+        'Me.id = String.Format("urn:tau:persistent:{0}:0", fee_split_name)
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+    End Class
+
+    Public Class c_fee_structure_name
+      Inherits Base.GlobalAPIModelBase_WithID
+
+      Public Sub New(fee_structure_name As String)
+        MyBase.New("fee_structure_name", fee_structure_name)
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+    End Class
+
+    Public Class c_product
+      Inherits Base.GlobalAPIModelBase_WithID
+
+      Public Sub New(product_name As String)
+        MyBase.New("product", product_name)
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+    End Class
+
+#End Region
+
+#Region " Get Data Model "
 
     Public Class Get_Contract
 
@@ -159,6 +180,8 @@ Namespace API.GlobalAPI
       End Sub
 
     End Class
+
+#End Region
 
   End Class
 

@@ -14,9 +14,10 @@ Namespace API.GlobalAPI
 
     End Sub
 
-    Public Shared Function PostBankAccount(IDNo As String)
+    Public Shared Function PostBankAccount(account_holder_name As String, account_number As String, account_type As String,
+                   bank As String, branch As String, description As String, IDNo As String)
 
-      Dim ba As New BankAccounts("Andrew D Cronwright", "62155477124", "Current", "First National Bank (Test)", "010294", "Default bank account", IDNo)
+      Dim ba As New BankAccounts(account_holder_name, account_number, account_type, bank, branch, description, IDNo)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(ba, , False)
       Dim result As String = GlobalAPI.GetResponseStreamResult(ba.GetMethod, HttpWebRequestType.POST, InputJson)
       'confirm the create bank account by caling submit
@@ -57,50 +58,51 @@ Namespace API.GlobalAPI
     Public Property description As String
     Public Property owner As c_owner
 
-    Public Class c_account_type
-      Inherits Base.GlobalAPIModelBase_WithID
-
-      Public Sub New(account_type As String)
-        MyBase.New("bank_account_type", account_type)
-      End Sub
-
-      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-    End Class
-
-    Public Class c_bank
-      Inherits Base.GlobalAPIModelBase_WithID
-
-      Public Sub New(bank As String)
-        MyBase.New("bank", bank)
-      End Sub
-
-      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-    End Class
-
-    Public Class c_branch
-      Inherits Base.GlobalAPIModelBase_WithID
-
-      Public Sub New(branch As String)
-        MyBase.New("branch", branch)
-      End Sub
-
-      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-    End Class
-
-    Public Class c_owner
-      Inherits Base.GlobalAPIModelBase_WithID
-
-      Public Sub New(IDNo As String)
-        MyBase.New("person", IDNo)
-      End Sub
-
-      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-    End Class
-
     Public Overrides Function GetMethod() As String
       Return "/rest/bank_accounts"
     End Function
 
+  End Class
+
+  Public Class c_account_type
+    Inherits Base.GlobalAPIModelBase_WithID
+
+    Public Sub New(account_type As String)
+      MyBase.New("bank_account_type", account_type)
+    End Sub
+
+    Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+  End Class
+
+  Public Class c_bank
+    Inherits Base.GlobalAPIModelBase_WithID
+
+    Public Sub New(bank As String)
+      MyBase.New("bank", bank)
+    End Sub
+
+    Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+  End Class
+
+  Public Class c_branch
+    Inherits Base.GlobalAPIModelBase_WithID
+
+    Public Sub New(branch As String)
+      MyBase.New("branch", branch)
+    End Sub
+
+    Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+  End Class
+
+  Public Class c_owner
+    Inherits Base.GlobalAPIModelBase_WithID
+
+    Public Sub New(IDNo As String)
+      MyBase.New("person", IDNo)
+    End Sub
+
+    Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
   End Class
 
 End Namespace

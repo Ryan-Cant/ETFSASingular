@@ -53,95 +53,100 @@ Namespace API.GlobalAPI
       Public Property payee_breakdown As c_payee_breakdown
       Public Property investable_choice As CommonModels.c_investable_choice
 
-      Public Class c_initial_withdrawal
-        Inherits Base.GlobalAPIModelBase
-        Public Sub New(InitialWithdrawal As Decimal)
-          Me.number = InitialWithdrawal.ToString("0")
-        End Sub
-        Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
-        Public Property number As String
-        Public Property unit As CommonModels.c_unit = New CommonModels.c_unit("ZAR")
-
-      End Class
-
-      Public Class c_escalation_month
-        Inherits Base.GlobalAPIModelBase_WithID
-        Public Sub New(EscalationMonth As String)
-          MyBase.New("month", EscalationMonth)
-        End Sub
-        Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-
-      End Class
-
-      Public Class c_payee_breakdown
-        Inherits Base.GlobalAPIModelBase_WithID
-
-        Public Sub New(party_oid As String, bank_account_oid As String, percentage_allocation As Integer)
-          MyBase.New(party_oid)
-          Me.payee_allocations = New c_payee_allocations(bank_account_oid, percentage_allocation)
-        End Sub
-
-        Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.recurring.PayeeBreakdown+json"
-        Public Property payee_allocations As c_payee_allocations
-
-        Public Class c_payee_allocations
-          Inherits Base.GlobalAPIModelBase
-
-          Public Sub New(bank_account_oid As String, percentage_allocation As Integer)
-            Me.elements.Add(New c_element(bank_account_oid, percentage_allocation))
-          End Sub
-
-          Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.UnpaginatedList+json"
-          Public Property elements As New List(Of c_element)
-
-          Public Class c_element
-            Inherits Base.GlobalAPIModelBase
-
-            Public Sub New(bank_account_oid As String, percentage_allocation As Integer)
-              Me.bank_account = New c_bank_account(bank_account_oid)
-              Me.percentage_allocation = New c_percentage_allocation2(percentage_allocation)
-            End Sub
-
-            Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.recurring.PayeeAllocation+json"
-            Public Property bank_account As c_bank_account
-            Public Property percentage_allocation As c_percentage_allocation2
-
-            Public Class c_bank_account
-              Inherits Base.GlobalAPIModelBase_WithID
-
-              Public Sub New(bank_account_oid As String)
-                MyBase.New(bank_account_oid)
-              End Sub
-
-              Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-            End Class
-
-            Public Class c_percentage_allocation2
-              Inherits Base.GlobalAPIModelBase
-
-              Public Sub New(percentage_allocation As Integer)
-                Me.number = percentage_allocation.ToString("0")
-                Me.unit = New CommonModels.c_unit("Percent")
-              End Sub
-
-              Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
-              Public Property number As String
-              Public Property unit As CommonModels.c_unit
-
-            End Class
-
-          End Class
-
-        End Class
-
-      End Class
-
       Public Shadows Function GetMethod(contract_number As String) As String
         Return String.Format("/rest/contracts/urn:tau:natural:contract:{0}/recurring_withdrawals", contract_number)
       End Function
 
+    End Class
+
+    Public Class c_initial_withdrawal
+      Inherits Base.GlobalAPIModelBase
+
+      Public Sub New(InitialWithdrawal As Decimal)
+        Me.number = InitialWithdrawal.ToString("0")
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
+      Public Property number As String
+      Public Property unit As CommonModels.c_unit = New CommonModels.c_unit("ZAR")
 
     End Class
+
+    Public Class c_escalation_month
+      Inherits Base.GlobalAPIModelBase_WithID
+
+      Public Sub New(EscalationMonth As String)
+        MyBase.New("month", EscalationMonth)
+      End Sub
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+    End Class
+
+    Public Class c_payee_breakdown
+      Inherits Base.GlobalAPIModelBase_WithID
+
+      Public Sub New(party_oid As String, bank_account_oid As String, percentage_allocation As Integer)
+        MyBase.New(party_oid)
+        Me.payee_allocations = New c_payee_allocations(bank_account_oid, percentage_allocation)
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.recurring.PayeeBreakdown+json"
+      Public Property payee_allocations As c_payee_allocations
+
+    End Class
+
+    Public Class c_payee_allocations
+      Inherits Base.GlobalAPIModelBase
+
+      Public Sub New(bank_account_oid As String, percentage_allocation As Integer)
+        Me.elements.Add(New c_element(bank_account_oid, percentage_allocation))
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.UnpaginatedList+json"
+      Public Property elements As New List(Of c_element)
+
+    End Class
+
+    Public Class c_element
+      Inherits Base.GlobalAPIModelBase
+
+      Public Sub New(bank_account_oid As String, percentage_allocation As Integer)
+        Me.bank_account = New c_bank_account(bank_account_oid)
+        Me.percentage_allocation = New CommonModels.c_percentage_allocation(percentage_allocation, "Percent")
+        'Me.percentage_allocation = New c_percentage_allocation2(percentage_allocation)
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.recurring.PayeeAllocation+json"
+      Public Property bank_account As c_bank_account
+      Public Property percentage_allocation As CommonModels.c_percentage_allocation
+      'Public Property percentage_allocation As c_percentage_allocation2
+
+    End Class
+
+    Public Class c_bank_account
+      Inherits Base.GlobalAPIModelBase_WithID
+
+      Public Sub New(bank_account_oid As String)
+        MyBase.New(bank_account_oid)
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+    End Class
+
+    'Public Class c_percentage_allocation2
+    '  Inherits Base.GlobalAPIModelBase
+
+    '  Public Sub New(percentage_allocation As Integer)
+    '    Me.number = percentage_allocation.ToString("0")
+    '    Me.unit = New CommonModels.c_unit("Percent")
+    '  End Sub
+
+    '  Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
+    '  Public Property number As String
+    '  Public Property unit As CommonModels.c_unit
+
+    'End Class
 
   End Class
 

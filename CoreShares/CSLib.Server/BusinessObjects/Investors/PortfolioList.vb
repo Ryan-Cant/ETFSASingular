@@ -54,15 +54,10 @@ Namespace Investors
       Inherits CriteriaBase(Of Criteria)
 
       Public GUID As Guid
+      Public InvestorID As Object = Nothing
 
       Public Sub New()
 
-
-      End Sub
-
-      Public Sub New(GUID)
-
-        Me.GUID = GUID
 
       End Sub
 
@@ -86,9 +81,15 @@ Namespace Investors
 
     End Function
 
+    Public Shared Function GetPortfolioList(ByVal InvestorID As Integer) As PortfolioList
+
+      Return DataPortal.Fetch(Of PortfolioList)(New Criteria() With {.InvestorID = InvestorID})
+
+    End Function
+
     Public Shared Function GetPortfolioList(ByVal guid As Guid) As PortfolioList
 
-      Return DataPortal.Fetch(Of PortfolioList)(New Criteria(guid))
+      Return DataPortal.Fetch(Of PortfolioList)(New Criteria() With {.GUID = guid})
 
     End Function
 
@@ -111,10 +112,9 @@ Namespace Investors
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getPortfolioList"
-            cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
-            If Not crit.GUID = Guid.Empty Then
-              cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
-            End If
+            cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.InvestorID))
+            If Not crit.GUID = Guid.Empty Then cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
+
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

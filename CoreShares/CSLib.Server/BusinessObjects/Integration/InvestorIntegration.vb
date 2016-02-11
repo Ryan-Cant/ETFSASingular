@@ -250,7 +250,7 @@ Namespace Integration
       Dim Global_Person As String 'CSLib.API.GlobalAPI.Person
       Global_Person = CSLib.API.GlobalAPI.Person.GetPersonOID(Investor.IDNo)
       If Not IsNothing(Global_Person) Then
-        CSLib.API.GlobalAPI.Person.PostPerson(Investor)
+        CSLib.API.GlobalAPI.Person.PostPerson(Investor, CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID))
         Global_Person = CSLib.API.GlobalAPI.Person.GetPersonOID(Investor.IDNo)
       End If
 

@@ -8,14 +8,15 @@ Namespace API.GlobalAPI
 
   Public Class Person
 
-    Public Shared Sub PostPerson(i As Investors.Investor)
+    Public Shared Sub PostPerson(I As Investors.Investor, PL As Investors.PortfolioList)
 
       Dim result As String = ""
 
       Try
-        Dim person As New c_person_post(i.FirstName, i.Surname, i.IDNo, i.FirstName(0), i.BirthDate, i.Gender, "English", "Single", i.Title)
-        'Dim person As New Person("Andrew", "Cronwright", "8303195060000", "AD", New Date(1983, 3, 19), "Male", "English", "Married", "Mr")
+
+        Dim person As New c_person_post(I.FirstName, I.Surname, I.IDNo, I.FirstName(0), I.BirthDate, I.Gender, "English", "Single", I.Title)
         Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(person, , False)
+
         'create the party
         result = GlobalAPI.GetResponseStreamResult(person.GetMethod, HttpWebRequestType.POST, InputJson)
 
@@ -29,7 +30,7 @@ Namespace API.GlobalAPI
         Dim links As System.Web.Helpers.DynamicJsonArray = o.personal_detail.person.links
 
         'create the investor using the oid from the party
-        Dim investor As New Investor(person_oid, "South Africa", i.TaxNumber, person.personal_detail.id_number, "Email")
+        Dim investor As New Investor(person_oid, "South Africa", I.TaxNumber, person.personal_detail.id_number, "Email")
         InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(investor, , False)
         result = GlobalAPI.GetResponseStreamResult(investor.GetMethod, HttpWebRequestType.POST, InputJson)
 
@@ -38,7 +39,9 @@ Namespace API.GlobalAPI
         Dim investor_oid As String = ids(0).split(":")(3)
 
         'now create the contract
-        Contract.PostContract(person.personal_detail.id_number, investor_oid, False)
+        For Each p In PL
+          Contract.PostContract(person.personal_detail.id_number, investor_oid, CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree)
+        Next
 
       Catch ex As Net.WebException
         Dim err As String = ""
@@ -127,85 +130,85 @@ Namespace API.GlobalAPI
     Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.party.person.Person+json"
     Public Property personal_detail As c_personal_detail
 
-    Public Class c_personal_detail
-      Inherits Base.GlobalAPIModelBase
-
-      Public Sub New(first_names As String, surname As String, id_number As String, initials As String, date_of_birth As Date,
-                     gender As String, language As String, marital_status As String, title As String)
-
-
-        Me.first_names = first_names
-        Me.surname = surname
-        Me.id_number = id_number
-        Me.initials = initials
-        Me.date_of_birth = date_of_birth.ToString("yyyy-MM-dd")
-        Me.gender = New c_gender(gender, gender)
-        Me.language = New c_language(language, language)
-        Me.marital_status = New c_marital_status(marital_status, marital_status)
-        Me.title = New c_title(title, title)
-
-      End Sub
-
-      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.party.person.PersonalDetail+json"
-      Public Property first_names As String
-      Public Property surname As String
-      Public Property id_number As String
-      Public Property date_of_birth As String 'yyyy-MM-dd
-      Public Property gender As c_gender
-      Public Property initials As String
-      Public Property language As c_language
-      Public Property marital_status As c_marital_status
-      Public Property title As c_title
-
-      Public Class c_gender
-        Inherits Base.GlobalAPIModelBase_WithID_Text
-
-        Public Sub New(id As String, text As String)
-          MyBase.New("gender", id, text)
-        End Sub
-
-        Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-
-      End Class
-
-      Public Class c_language
-        Inherits Base.GlobalAPIModelBase_WithID_Text
-
-        Public Sub New(id As String, text As String)
-          MyBase.New("language", id, text)
-        End Sub
-
-        Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-
-      End Class
-
-      Public Class c_marital_status
-        Inherits Base.GlobalAPIModelBase_WithID_Text
-
-        Public Sub New(id As String, text As String)
-          MyBase.New("marital_status", id, text)
-        End Sub
-
-        Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-
-      End Class
-
-      Public Class c_title
-        Inherits Base.GlobalAPIModelBase_WithID_Text
-
-        Public Sub New(id As String, text As String)
-          MyBase.New("title", id, text)
-        End Sub
-
-        Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-
-      End Class
-
-    End Class
-
     Public Overrides Function GetMethod() As String
       Return "/rest/party/people"
     End Function
+
+  End Class
+
+  Public Class c_personal_detail
+    Inherits Base.GlobalAPIModelBase
+
+    Public Sub New(first_names As String, surname As String, id_number As String, initials As String, date_of_birth As Date,
+                   gender As String, language As String, marital_status As String, title As String)
+
+
+      Me.first_names = first_names
+      Me.surname = surname
+      Me.id_number = id_number
+      Me.initials = initials
+      Me.date_of_birth = date_of_birth.ToString("yyyy-MM-dd")
+      Me.gender = New c_gender(gender, gender)
+      Me.language = New c_language(language, language)
+      Me.marital_status = New c_marital_status(marital_status, marital_status)
+      Me.title = New c_title(title, title)
+
+    End Sub
+
+    Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.party.person.PersonalDetail+json"
+    Public Property first_names As String
+    Public Property surname As String
+    Public Property id_number As String
+    Public Property date_of_birth As String 'yyyy-MM-dd
+    Public Property gender As c_gender
+    Public Property initials As String
+    Public Property language As c_language
+    Public Property marital_status As c_marital_status
+    Public Property title As c_title
+
+  End Class
+
+  Public Class c_gender
+    Inherits Base.GlobalAPIModelBase_WithID_Text
+
+    Public Sub New(id As String, text As String)
+      MyBase.New("gender", id, text)
+    End Sub
+
+    Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+  End Class
+
+  Public Class c_language
+    Inherits Base.GlobalAPIModelBase_WithID_Text
+
+    Public Sub New(id As String, text As String)
+      MyBase.New("language", id, text)
+    End Sub
+
+    Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+  End Class
+
+  Public Class c_marital_status
+    Inherits Base.GlobalAPIModelBase_WithID_Text
+
+    Public Sub New(id As String, text As String)
+      MyBase.New("marital_status", id, text)
+    End Sub
+
+    Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+  End Class
+
+  Public Class c_title
+    Inherits Base.GlobalAPIModelBase_WithID_Text
+
+    Public Sub New(id As String, text As String)
+      MyBase.New("title", id, text)
+    End Sub
+
+    Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
 
   End Class
 
