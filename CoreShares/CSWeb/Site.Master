@@ -19,7 +19,8 @@
     <div class="page">
       <div class="header">
         <div class="title">
-          <h1>CoreShares</h1>
+          <%--<h1>CoreShares</h1>--%>
+          <img src="<%=VirtualPathUtility.ToAbsolute("~/Images/CoreSharesLogo.png")%>" alt ="CoreSharesLogo" style ="margin : 20px" />
         </div>
 
         <%-- Logged In Status --%>
@@ -27,13 +28,14 @@
           <singular:LoginStatus ID="loginStatus1" runat="server" ChangePasswordUrl="~/Account/ChangePassword.aspx" />
         </div>
 
-
-        <%-- Main Menu --%>
+           <%-- Main Menu --%>
         <div class="MenuContainer">
           <singular:SiteMapDataSource ID="SiteMapMain" runat="server" SiteMapProvider="SiteMapMain" />
           <asp:Menu ID="NavigationMenu" runat="server" DataSourceID="SiteMapMain" CssClass="menu" EnableViewState="false" IncludeStyleBlock="false" Orientation="Horizontal" SkipLinkText=""></asp:Menu>
         </div>
+     
       </div>
+      
 
       <%-- Page Content Placeholder --%>
       <div class="main UIContainer">

@@ -13,7 +13,7 @@
 }
 .MainSection .Heading
 {
-  background-color: #3A4F63;
+  background-color: #142E42;
   border-radius: 3px 3px 0 0;
   padding: 5px;
   font-size:16px;
@@ -28,7 +28,7 @@
 }
 .MainSection a:hover
 {
-  color: #BB1F1F;
+  color: #00b3c3;
 }
 .MainSection li
 {

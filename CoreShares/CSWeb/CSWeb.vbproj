@@ -120,6 +120,7 @@
     <Content Include="Account\Login.aspx" />
     <Content Include="Account\Register.aspx" />
     <Content Include="HttpHandlers\IdentityCheckHandler2.aspx" />
+    <Content Include="Images\CoreSharesLogo.png" />
     <Content Include="Images\JQuery\ui-bg_flat_0_aaaaaa_40x100.png" />
     <Content Include="Images\JQuery\ui-bg_flat_55_f2f2f2_40x100.png" />
     <Content Include="Images\JQuery\ui-bg_glass_33_586d7e_1x400.png" />

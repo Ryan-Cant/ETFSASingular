@@ -97,8 +97,8 @@ first child of the left and right table columns */
   position: relative;
   margin: 0px;
   padding: 0px;
-  background: #2B6795;
-  width: 100%;
+  background: #fff;
+  width: auto;
   z-index: 99;
 }
 
@@ -148,7 +148,7 @@ div.hideSkiplink
 }
 div.MenuContainer
 {
-  background-color: #1D4361;
+  background-color: #142E42;
   clear:both;
 }
 div.menu
@@ -238,6 +238,15 @@ div.accountInfo
     width: 42%;
 }
 
+.btn-primary {
+  background-color : #00b3c3;
+
+}
+.btn-primary:hover {
+  background-color : #142E42;
+  }
+
+
 /* MISC  
 ----------------------------------------------------------*/
 
@@ -260,22 +269,23 @@ div.accountInfo
     display: block;
     text-align: right;
     padding: 10px;
-    color: White;
+    font-weight : 600;
+    color: #00b3c3;
 }
 
 .loginDisplay a:link
 {
-    color: white;
+    color: #00b3c3;
 }
 
 .loginDisplay a:visited
 {
-    color: white;
+    color: #00b3c3;
 }
 
 .loginDisplay a:hover
 {
-    color: white;
+    color: #00b3c3;
 }
 
 .failureNotification
@@ -399,7 +409,7 @@ div.rowMulti
 }
 .Grid thead th
 {
-  background-color: #333333;
+  background-color: #142E42;
   padding: 3px;
 }
 .Grid thead

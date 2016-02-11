@@ -4,7 +4,7 @@
 <style type="text/css">
 .Heading
 {
-  background-color:#3A4F63;
+  background-color:#142E42;
   color: #fff;
   font-weight: bold;
   padding: 5px;
