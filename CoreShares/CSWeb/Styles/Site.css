@@ -173,6 +173,8 @@ div.menu ul li a, div.menu ul li a:visited
   padding: 4px 20px;
   text-decoration: none;
   white-space: nowrap;
+  font-weight : 900;
+
 }
 
 div.menu ul li a:hover
@@ -270,22 +272,22 @@ div.accountInfo
     text-align: right;
     padding: 10px;
     font-weight : 600;
-    color: #00b3c3;
+    color: black;
 }
 
 .loginDisplay a:link
 {
-    color: #00b3c3;
+    color: black;
 }
 
 .loginDisplay a:visited
 {
-    color: #00b3c3;
+    color: black;
 }
 
 .loginDisplay a:hover
 {
-    color: #00b3c3;
+    color: black;
 }
 
 .failureNotification
@@ -411,6 +413,7 @@ div.rowMulti
 {
   background-color: #142E42;
   padding: 3px;
+  text-align : left;
 }
 .Grid thead
 {

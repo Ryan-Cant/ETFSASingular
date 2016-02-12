@@ -98,6 +98,12 @@
     <Compile Include="BusinessObjects\API\GlobalAPI\Person.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Withdrawals.vb" />
     <Compile Include="BusinessObjects\API\ThisIsMeAPI.vb" />
+    <Compile Include="BusinessObjects\CallCentre\CallType.vb" />
+    <Compile Include="BusinessObjects\CallCentre\CallTypeList.vb" />
+    <Compile Include="BusinessObjects\CallCentre\ReadOnly\ROCallType.vb" />
+    <Compile Include="BusinessObjects\CallCentre\ReadOnly\ROCallTypeList.vb" />
+    <Compile Include="BusinessObjects\CallCentre\UserComment.vb" />
+    <Compile Include="BusinessObjects\CallCentre\UserCommentList.vb" />
     <Compile Include="BusinessObjects\Integration\InvestorIntegration.vb" />
     <Compile Include="BusinessObjects\Investors\Investor.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetail.vb" />
@@ -192,6 +198,7 @@
       <Name>Singular.Web.45</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

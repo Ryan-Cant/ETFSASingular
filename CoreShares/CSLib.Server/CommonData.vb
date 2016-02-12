@@ -32,6 +32,8 @@ Public Class CommonData
                               Return CSLib.Maintenance.ROProvinceList.GetROProvinceList
                             End Function)
       End Get
+
+
     End Property
     Public ReadOnly Property BankAccountTypeList As CSLib.Maintenance.BankAccountTypeList
       Get
@@ -68,6 +70,16 @@ Public Class CommonData
                             End Function)
       End Get
     End Property
+
+    Public ReadOnly Property CallTypeList As CSLib.CallCentre.ROCallTypeList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.CallTypeList,
+                            Function()
+                              Return CSLib.CallCentre.ROCallTypeList.GetROCallTypeList
+                            End Function)
+      End Get
+    End Property
+
 
   End Class
 
