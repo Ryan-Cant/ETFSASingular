@@ -29,13 +29,12 @@ Namespace CallCentre
       End Get
     End Property
 
-    Public Shared UserIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.UserID, "User", Nothing)
+    Public Shared UserIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.UserID, "User", Singular.Security.CurrentIdentity.UserID)
     ''' <summary>
     ''' Gets and sets the User value
     ''' </summary>
-    <Display(Name:="User", Description:="User who captured the comment."),
-    Required(ErrorMessage:="User required")>
-  Public Property UserID() As Integer?
+    <Display(Name:="User", Description:="User who captured the comment.")>
+    Public Property UserID() As Integer?
       Get
         Return GetProperty(UserIDProperty)
       End Get
@@ -49,7 +48,7 @@ Namespace CallCentre
     ''' Gets and sets the Call Type value
     ''' </summary>
     <Display(Name:="Call Type", Description:="The type of the that a user has recorded in the DB"),
-     Required(ErrorMessage:="Call Type required"), Singular.DataAnnotations.DropDownWeb(GetType(CallCentre.ROCallTypeList))>
+     Required(ErrorMessage:="Call Type required"), Singular.DataAnnotations.DropDownWeb(GetType(CallCentre.ROCallTypeList), valuemember:="CallTypeID")>
     Public Property CallTypeID() As Integer?
       Get
         Return GetProperty(CallTypeIDProperty)
@@ -227,10 +226,10 @@ Namespace CallCentre
           If Me.IsNew Then
             paramUserCommertID.Direction = ParameterDirection.Output
           End If
-          .Parameters.AddWithValue("@UserID", GetProperty(UserIDProperty))
+          .Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
           .Parameters.AddWithValue("@CallTypeID", GetProperty(CallTypeIDProperty))
           .Parameters.AddWithValue("@Comment", GetProperty(CommentProperty))
-          .Parameters.AddWithValue("@CommentDate", (New SmartDate(GetProperty(CommentDateProperty))).DBValue)
+          '.Parameters.AddWithValue("@CommentDate", (New SmartDate(GetProperty(CommentDateProperty))).DBValue)
 
           .ExecuteNonQuery()
 

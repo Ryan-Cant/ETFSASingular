@@ -141,6 +141,8 @@
     <Content Include="Maintenance\Maintenance.aspx" />
     <Content Include="Maintenance\Security.aspx" />
     <Content Include="Maintenance\Users.aspx" />
+    <Content Include="Reports\ReportData.aspx" />
+    <Content Include="Reports\Reports.aspx" />
     <Content Include="Silverlight.js" />
     <Content Include="Styles\jquery-ui-1.8.19.custom.css" />
     <Content Include="Styles\Site.css" />
@@ -283,6 +285,20 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="Reports\ReportData.aspx.designer.vb">
+      <DependentUpon>ReportData.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\ReportData.aspx.vb">
+      <DependentUpon>ReportData.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Reports\Reports.aspx.designer.vb">
+      <DependentUpon>Reports.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Reports.aspx.vb">
+      <DependentUpon>Reports.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="Site.Master.designer.vb">
       <DependentUpon>Site.Master</DependentUpon>
     </Compile>
@@ -351,6 +367,10 @@
     <ProjectReference Include="..\CSLib.Server\CSLib.Server.vbproj">
       <Project>{16f5d071-3939-42ac-bcd3-3008ca3185c6}</Project>
       <Name>CSLib.Server</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CSReports\CSReports.vbproj">
+      <Project>{49aafd07-d660-436d-9176-40b795b817b5}</Project>
+      <Name>CSReports</Name>
     </ProjectReference>
   </ItemGroup>
   <PropertyGroup>

@@ -14,9 +14,17 @@
       
     </siteMapNode>
     <siteMapNode title="Call Centre Admin">
-      <siteMapNode title="Operator Comments" url="~/CallCentre/OperatorComments.aspx"></siteMapNode>
+      <siteMapNode title="Operator Comments" url="~/CallCentre/OperatorComments.aspx" loggedin ="true"></siteMapNode>
       <!--roles="OperatorComments.Access"-->
     </siteMapNode>
+
+
+  <siteMapNode title="Reports">
+    <siteMapNode title="User Comment Report" url="~/Reports/Reports.aspx" loggedin ="true"></siteMapNode>
+    <!--roles="OperatorComments.Access"-->
+
+  </siteMapNode>
+  
     
     <siteMapNode title="System">
       <siteMapNode title="System Settings" roles="SystemSettings.Access" url="~/System/SystemSettings.aspx"></siteMapNode>
@@ -25,4 +33,5 @@
     <siteMapNode url="~/About.aspx" title="About" />
 
   </siteMapNode>
+ 
 </siteMap>

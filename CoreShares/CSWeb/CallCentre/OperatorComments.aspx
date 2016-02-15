@@ -4,17 +4,31 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 
   <%Using h = Helpers
+      
+      
+      With h.Toolbar
+        .Helpers.MessageHolder().Style.FloatRight()
+      End With
+    
+        
+        
+     
       With h.Div
+        .Helpers.Button(Singular.Web.DefinedButtonType.Save)
+        With .Helpers.Button(Singular.Web.DefinedButtonType.Undo)
+          .AddBinding(Singular.Web.KnockoutBindingString.enable, "$root.IsDirty")
+        End With
         .Helpers.HTML.Heading1("Operator Comments")
         .Helpers.HTML.NewLine()
         
-        With Helpers.TableFor(Of CSLib.CallCentre.UserComment)(Function(c) c.OperatorCommentList, True, True)
+        With Helpers.TableFor(Of CSLib.CallCentre.UserComment)(Function(c) c.UserCommentList, True, True)
           .Style.Width = "85%"
           With .FirstRow
             With .AddColumn(Function(c) c.CallTypeID, 150)
               .HeaderStyle.TextAlign = Singular.Web.TextAlign.left
             End With
             With .AddReadOnlyColumn(Function(c) c.CommentDate, 100)
+            
               .HeaderStyle.TextAlign = Singular.Web.TextAlign.left
        
             End With
@@ -22,13 +36,11 @@
               .HeaderStyle.TextAlign = Singular.Web.TextAlign.left
               .Editor.Style("width") = "100%"
  
-              .Style("rows") = "200"
-              .Style("cols") = "1000"
-        
               
             End With
             
           End With
+          
           'With .AddRow
           '  With .AddColumn(Function(c) c.Comment)
           '    .HeaderStyle.TextAlign = Singular.Web.TextAlign.left
@@ -37,7 +49,16 @@
           '  End With
           'End With
         End With
+      
+        
       End With
+      
+      With h.HTMLTag("p")
+        .Style.Height = "30px"
+      End With
+      
+        
+      
       
     
     End Using%>

@@ -19,7 +19,11 @@ Public Class Global_asax
     Singular.Documents.Settings.DocumentHashesEnabled = True
 
   End Sub
+  Public Overrides Sub Application_Start(sender As Object, e As EventArgs)
+    MyBase.Application_Start(sender, e)
+    Singular.Reporting.ProjectReportHierarchy = New CSReports.CSReportHierarchy
 
+  End Sub
   Overrides Sub Session_Start(ByVal sender As Object, ByVal e As EventArgs)
     MyBase.Session_Start(sender, e)
 

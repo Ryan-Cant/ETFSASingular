@@ -41,6 +41,18 @@ Namespace CallCentre
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
+      Public Property UserID As Object
+      Public Property CommentDate As Date
+      'Dim = Singular.Security.CurrentIdentity.UserID
+      'Dim commentDate As Date = Date.Today
+      Public Sub New(UserID As Integer, CommentDate As Date)
+        Me.UserID = UserID
+        Me.CommentDate = CommentDate
+
+      End Sub
+
+
+
       Public Sub New()
 
 
@@ -92,6 +104,12 @@ Namespace CallCentre
 
     End Function
 
+    Public Shared Function GetUserCommentList(UserID As Integer, CommentDate As Date) As UserCommentList
+
+      Return DataPortal.Fetch(Of UserCommentList)(New Criteria(UserID, CommentDate))
+
+    End Function
+
     Private Sub Fetch(sdr As SafeDataReader)
 
       Me.RaiseListChangedEvents = False
@@ -111,6 +129,8 @@ Namespace CallCentre
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getUserCommentList"
+            cm.Parameters.AddWithValue("UserID", crit.UserID)
+            cm.Parameters.AddWithValue("CommentDate", crit.CommentDate)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using
