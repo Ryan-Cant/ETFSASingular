@@ -6,17 +6,11 @@
     <siteMapNode url="~/Default.aspx" title="Home"  />    
     <siteMapNode url="~/Account/Register.aspx" title="Register" LoggedIn="false"  />
 
-    <siteMapNode title="Maintenance" roles="Maintenance.General">
 
-      <siteMapNode title="Maintenance" roles="Maintenance.Access" url="~/Maintenance/Maintenance.aspx" ></siteMapNode>
-      <siteMapNode title="Users" roles="Security.Users" url="~/Maintenance/Users.aspx"></siteMapNode>
-      <siteMapNode title="Security" roles="Security.Edit Roles" url="~/Maintenance/Security.aspx"></siteMapNode>
-      
-    </siteMapNode>
-    <siteMapNode title="Call Centre Admin">
+    <!--<siteMapNode title="Call Centre Admin">-->
       <siteMapNode title="Operator Comments" url="~/CallCentre/OperatorComments.aspx" loggedin ="true"></siteMapNode>
       <!--roles="OperatorComments.Access"-->
-    </siteMapNode>
+    <!--</siteMapNode>-->
 
 
   <siteMapNode title="Reports">
@@ -24,11 +18,19 @@
     <!--roles="OperatorComments.Access"-->
 
   </siteMapNode>
-  
-    
-    <siteMapNode title="System">
+
+    <siteMapNode title="Maintenance" roles="Maintenance.General">
+
+      <siteMapNode title="Maintenance" roles="Maintenance.Access" url="~/Maintenance/Maintenance.aspx" ></siteMapNode>
+      <siteMapNode title="Users" roles="Security.Users" url="~/Maintenance/Users.aspx"></siteMapNode>
+      <siteMapNode title="Security" roles="Security.Edit Roles" url="~/Maintenance/Security.aspx"></siteMapNode>
       <siteMapNode title="System Settings" roles="SystemSettings.Access" url="~/System/SystemSettings.aspx"></siteMapNode>
+
     </siteMapNode>
+    
+    <!--<siteMapNode title="System">
+
+    </siteMapNode>-->
     
     <siteMapNode url="~/About.aspx" title="About" />
 

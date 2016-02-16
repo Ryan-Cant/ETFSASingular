@@ -7,19 +7,27 @@
       
       
       With h.Toolbar
-        .Helpers.MessageHolder().Style.FloatRight()
+        '.Helpers.MessageHolder().Style.FloatRight()
+        .Helpers.HTML.Heading1("Operator Comments")
+        h.MessageHolder().AddBinding(Singular.Web.KnockoutBindingString.visible, "!$root.IsDirty()")
+        
+        .Helpers.Button(Singular.Web.DefinedButtonType.Save)
+        With .Helpers.Button(Singular.Web.DefinedButtonType.Undo)
+          .AddBinding(Singular.Web.KnockoutBindingString.enable, "$root.IsDirty")
+        End With
+        
+        '.Helpers.HTML.NewLine()
+        
+        
+        
+        
       End With
     
         
         
      
       With h.Div
-        .Helpers.Button(Singular.Web.DefinedButtonType.Save)
-        With .Helpers.Button(Singular.Web.DefinedButtonType.Undo)
-          .AddBinding(Singular.Web.KnockoutBindingString.enable, "$root.IsDirty")
-        End With
-        .Helpers.HTML.Heading1("Operator Comments")
-        .Helpers.HTML.NewLine()
+
         
         With Helpers.TableFor(Of CSLib.CallCentre.UserComment)(Function(c) c.UserCommentList, True, True)
           .Style.Width = "85%"

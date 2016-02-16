@@ -24,7 +24,6 @@ Public Class OperatorCommentsVM
 
   Protected Overrides Sub Setup()
     MyBase.Setup()
-
     UserCommentList = CSLib.CallCentre.UserCommentList.GetUserCommentList(Singular.Security.CurrentIdentity.UserID, Date.Today)
 
   End Sub
