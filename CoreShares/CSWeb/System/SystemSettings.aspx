@@ -30,6 +30,10 @@
   Using h = Helpers
     
     h.Control(New Singular.Web.SystemSettings.SystemSettingsControl)
+    
+    With h.HTMLTag("p")
+      .Style.Height = "30px"
+    End With
         
   End Using
   

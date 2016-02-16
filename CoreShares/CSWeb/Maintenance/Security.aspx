@@ -9,6 +9,10 @@
       
       h.Control(New Singular.Web.Security.SecurityControl)
       
+      With h.HTMLTag("p")
+        .Style.Height = "30px"
+      End With
+      
     End Using
     
     %>

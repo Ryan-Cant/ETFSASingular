@@ -10,7 +10,7 @@
     h.Control(New Singular.Web.Security.UsersControl(Of CSWeb.UsersVM, CSLib.Security.UserList, CSLib.Security.User))
     
     With h.HTMLTag("p")
-      .Style.Height = 50
+      .Style.Height = "30px"
     End With
   End Using
 
