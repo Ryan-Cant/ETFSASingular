@@ -7,8 +7,8 @@
       
        If Model.Report Is Nothing Then
          h.HTML.Heading2("Reports")
-      
          h.HTML("Please select a report below.")
+         h.HTML.NewLine()
          h.HTML.NewLine()
        End If
           
