@@ -103,17 +103,17 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared NoOfUnitsProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.NoOfUnits, "No Of Units", 0D)
+    Public Shared NoOfUnitsProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.NoOfUnits, "No Of Units", 0)
     ''' <summary>
     ''' Gets and sets the No Of Units value
     ''' </summary>
     <Display(Name:="No Of Units", Description:=""),
     Required(ErrorMessage:="No Of Units required")>
-    Public Property NoOfUnits() As Decimal
+    Public Property NoOfUnits() As Integer
       Get
         Return GetProperty(NoOfUnitsProperty)
       End Get
-      Set(ByVal Value As Decimal)
+      Set(ByVal Value As Integer)
         SetProperty(NoOfUnitsProperty, Value)
       End Set
     End Property
@@ -300,7 +300,7 @@ Namespace Trades
           LoadProperty(TradeTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
           LoadProperty(PaymentMethodIDProperty, Singular.Misc.ZeroNothing(.GetInt32(5)))
           LoadProperty(RequestDateTimeProperty, .GetValue(6))
-          LoadProperty(NoOfUnitsProperty, .GetDecimal(7))
+          LoadProperty(NoOfUnitsProperty, .GetInt32(7))
           LoadProperty(AmountProperty, .GetDecimal(8))
           LoadProperty(SubmittedDateTimeProperty, .GetValue(9))
           LoadProperty(CancelledDateTimeProperty, .GetValue(10))
@@ -322,13 +322,14 @@ Namespace Trades
       cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
 
       If Me.IsNew Then
-        cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
+        cm.Parameters.AddWithValue("@RecordUID", Guid)
         cm.Parameters.AddWithValue("@PortfolioID", GetProperty(PortfolioIDProperty))
         cm.Parameters.AddWithValue("@InstrumentID", GetProperty(InstrumentIDProperty))
         cm.Parameters.AddWithValue("@TradeTypeID", GetProperty(TradeTypeIDProperty))
         cm.Parameters.AddWithValue("@PaymentMethodID", Singular.Misc.ZeroNothingDBNull(PaymentMethodID))
         cm.Parameters.AddWithValue("@Amount", Singular.Misc.ZeroNothingDBNull(Amount))
         cm.Parameters.AddWithValue("@NoOfUnits", Singular.Misc.ZeroNothingDBNull(NoOfUnits))
+        ' Percentage
       Else
         cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
         cm.Parameters.AddWithValue("@CancelledDateTime", Singular.Misc.NothingDBNull(CancelledDateTime))
