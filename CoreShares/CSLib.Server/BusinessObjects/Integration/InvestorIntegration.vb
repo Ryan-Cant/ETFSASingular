@@ -135,7 +135,7 @@ Namespace Integration
 
     Public Shared Function CreatePurchaseTradeRequest(PortfolioID As Integer, InstrumentID As Integer, PaymentMothodID As Integer, Amount As Decimal) As CSLib.Trades.TradeRequest
 
-      Dim tr As New CSLib.Trades.TradeRequest
+      Dim tr = CSLib.Trades.TradeRequest.NewTradeRequest
 
       With tr
         .PortfolioID = PortfolioID
