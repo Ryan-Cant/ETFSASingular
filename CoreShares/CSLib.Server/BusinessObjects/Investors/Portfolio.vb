@@ -204,9 +204,11 @@ Namespace Investors
 
         cm.Parameters.AddWithValue("@PortfolioTypeID", GetProperty(PortfolioTypeIDProperty))
         cm.Parameters.AddWithValue("@PrimaryInd", GetProperty(PrimaryIndProperty))
+      Else
+        cm.Parameters.AddWithValue("@TermsAcceptedDate", Singular.Misc.NothingDBNull(TermsAcceptedDate))
       End If
 
-      cm.Parameters.AddWithValue("@TermsAcceptedDate", Singular.Misc.NothingDBNull(TermsAcceptedDate))
+
 
       Return Sub()
                'Post Save

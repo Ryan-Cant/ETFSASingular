@@ -317,9 +317,7 @@ Public Class Form1
         Dim Portfolio = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.Portfolio)(jsonResult)
         ' Set Fields Here
         With Portfolio
-          lbInvestorID.Text = "InvestorID: " & .InvestorID
           tbPortfolioTypeID.Text = .PortfolioTypeID
-          dtpTermsAcceptedDate.Value = .TermsAcceptedDate
         End With
 
       End If
@@ -345,8 +343,7 @@ Public Class Form1
       'GUID = GUID.NewGuid()
 
       Dim Portfolio As New CSWeb.Api.Models.Portfolio() With {
-        .PortfolioTypeID = tbPortfolioTypeID.Text,
-        .TermsAcceptedDate = dtpTermsAcceptedDate.Value
+        .PortfolioTypeID = tbPortfolioTypeID.Text
       }
       '.Guid = GUID,
       '.InvestorID = tbInvestorID.Text,
@@ -361,12 +358,11 @@ Public Class Form1
 
     If LoggedIn() Then
 
-      Dim Portfolio As New CSWeb.Api.Models.Portfolio() With {
-        .TermsAcceptedDate = dtpTermsAcceptedDate.Value,
-        .Password = TextBox2.Text
+      Dim PortfolioSign As New CSWeb.Api.Models.PortfolioSign() With {
+        .Password = tbPasswordSign.Text
       }
 
-      Put("Portfolio", "PutPortfolio", Portfolio, tbPortfolioGUID.Text)
+      Put("Portfolio", "PutPortfolioSign", PortfolioSign)
 
     End If
 

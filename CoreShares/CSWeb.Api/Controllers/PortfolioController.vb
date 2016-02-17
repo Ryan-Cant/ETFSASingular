@@ -24,39 +24,46 @@ Public Class PortfolioController
 
   Public Function PutPortfolioSign(ByVal guidString As String, <FromBody()> ByVal Model As Api.Models.PortfolioSign) As APIResponse
 
+
+    Dim Response As New APIResponse()
+    Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
     ' Verify Password
     Dim Validated As Boolean = CSLib.Integration.InvestorIntegration.ValidateUserPassword(CSLib.Security.CSWebSecurity.CurrentIdentity.UserID, Model.Password)
 
     If Validated Then
 
-      'TODO: Fix this with Portfolio ID parameter
-      Dim Portfolio = CSLib.Investors.PortfolioList.GetPortfolioList().FirstOrDefault
-      Dim Response As New APIResponse()
+      Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(Nothing, Model.PortfolioID)
+      Dim Portfolio As CSLib.Investors.Portfolio
 
-      With Portfolio.TrySave(GetType(CSLib.Investors.PortfolioList))
-        Response.Success = .Success
-        Response.GUID = Portfolio.Guid
-        If Not .Success Then
-          If .Error IsNot Nothing Then
-            Throw .Error
+      If PortfolioList.Count = 1 Then
+        Portfolio = PortfolioList(0)
+        Portfolio.TermsAcceptedDate = Now()
+
+        With Portfolio.TrySave(GetType(CSLib.Investors.PortfolioList))
+          Response.Success = .Success
+          Response.GUID = Portfolio.Guid
+          If Not .Success Then
+            If .Error IsNot Nothing Then
+              Throw .Error
+            End If
+
+            APIHelpers.BuildErrorLists(ApiErrorList, Portfolio)
+
+            Response.APIValidationMessageList = ApiErrorList
           End If
+        End With
 
-          Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+      Else
 
-          APIHelpers.BuildErrorLists(ApiErrorList, Portfolio)
 
-          Response.APIValidationMessageList = ApiErrorList
-        End If
-      End With
 
+      End If
 
       Return Response
 
     Else
       Throw New HttpResponseException(HttpStatusCode.Unauthorized)
     End If
-
-    'Return Put(GetPortfolioObject(guidString), Model)
 
   End Function
 
