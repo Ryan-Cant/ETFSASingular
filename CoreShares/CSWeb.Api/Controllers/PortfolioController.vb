@@ -22,9 +22,41 @@ Public Class PortfolioController
 
   End Function
 
-  Public Function PutPortfolio(ByVal guidString As String, <FromBody()> ByVal Model As Api.Models.Portfolio) As APIResponse
+  Public Function PutPortfolioSign(ByVal guidString As String, <FromBody()> ByVal Model As Api.Models.PortfolioSign) As APIResponse
 
-    Return Put(GetPortfolioObject(guidString), Model)
+    ' Verify Password
+    Dim Validated As Boolean = CSLib.Integration.InvestorIntegration.ValidateUserPassword(CSLib.Security.CSWebSecurity.CurrentIdentity.UserID, Model.Password)
+
+    If Validated Then
+
+      'TODO: Fix this with Portfolio ID parameter
+      Dim Portfolio = CSLib.Investors.PortfolioList.GetPortfolioList().FirstOrDefault
+      Dim Response As New APIResponse()
+
+      With Portfolio.TrySave(GetType(CSLib.Investors.PortfolioList))
+        Response.Success = .Success
+        Response.GUID = Portfolio.Guid
+        If Not .Success Then
+          If .Error IsNot Nothing Then
+            Throw .Error
+          End If
+
+          Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+
+          APIHelpers.BuildErrorLists(ApiErrorList, Portfolio)
+
+          Response.APIValidationMessageList = ApiErrorList
+        End If
+      End With
+
+
+      Return Response
+
+    Else
+      Throw New HttpResponseException(HttpStatusCode.Unauthorized)
+    End If
+
+    'Return Put(GetPortfolioObject(guidString), Model)
 
   End Function
 

@@ -45,6 +45,10 @@ Namespace Integration
 
     Public Shared Function SubmitFICAVerification(Investor As Investors.Investor) As Boolean
 
+      If IsNothing(Investor) Then
+        Return False
+      End If
+
       If Investor.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.AllMandatesSigned _
         OrElse Investor.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.FICAFailed Then
         ' If 1 = 1 Then
@@ -103,7 +107,7 @@ Namespace Integration
 
             'FicaVerified = TIM_Response.status <> API.ThisIsMeAPI.RESPONSE_STATUS.ERROR
             Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
-            cProc.Parameters.AddWithValue("@UserID", Investor.UserID)
+            cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
             cProc.Parameters.AddWithValue("@FicaVerified", FicaVerified)
             cProc.Parameters.AddWithValue("@ErrorMessage", TIM_Response.response.description)
             cProc.Parameters.AddWithValue("@tim_id", tim_id)
@@ -303,6 +307,32 @@ Namespace Integration
 
 
 #End Region
+
+#Region " User "
+
+
+    Public Shared Function ValidateUserPassword(UserID As Integer, Password As String) As Boolean
+
+      Dim cProc2 As Singular.CommandProc = Nothing
+      Dim cProc As New Singular.CommandProc("CmdProcs.cmdVerifyPassword", _
+                                         New String() {"@UserID", "@OldPassword"}, _
+                                         New Object() {UserID,
+                                                       Password})
+      cProc.CommandType = CommandType.StoredProcedure
+      cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+      cProc2 = cProc.Execute()
+
+      If IsNothing(cProc2) OrElse cProc2.DataRow(0) = 0 Then
+        Return False
+      Else
+        Return True
+      End If
+
+    End Function
+
+
+#End Region
+
 
 
 

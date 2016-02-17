@@ -163,8 +163,8 @@ Namespace Investors
 
       AddPrimaryKeyParam(cm, InvestorDocumentIDProperty)
 
-      cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
-      cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
+      cm.Parameters.AddWithValue("@RecordUID", Guid)
+      cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
       cm.Parameters.AddWithValue("@DocumentID", GetProperty(DocumentIDProperty))
       cm.Parameters.AddWithValue("@DocumentTypeID", GetProperty(DocumentTypeIDProperty))
 

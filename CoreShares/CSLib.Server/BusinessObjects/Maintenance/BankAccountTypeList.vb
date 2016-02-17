@@ -126,7 +126,7 @@ Namespace Maintenance
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getBankAccountTypeList"
             If crit.BankAccountTypeID > 0 Then
-              cm.Parameters.AddWithValue("@InvestorID", Singular.Misc.NothingDBNull(crit.BankAccountTypeID))
+              cm.Parameters.AddWithValue("@BankAccountTypeID", Singular.Misc.NothingDBNull(crit.BankAccountTypeID))
             End If
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)

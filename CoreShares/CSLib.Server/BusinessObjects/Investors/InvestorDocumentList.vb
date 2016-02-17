@@ -116,11 +116,11 @@ Namespace Investors
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getInvestorDocumentList"
-            If crit.InvestorID <> 0 Then
-              cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
-              cm.Parameters.AddWithValue("@UserID", DBNull.Value)
+
+            If Singular.Misc.IsNullNothing(crit.InvestorID, True) Then
+              cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
             Else
-              cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
+              cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
             End If
 
             If Not crit.GUID = Guid.Empty Then

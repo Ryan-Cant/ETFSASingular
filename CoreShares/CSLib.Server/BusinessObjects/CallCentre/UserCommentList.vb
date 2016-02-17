@@ -43,8 +43,6 @@ Namespace CallCentre
 
       Public Property UserID As Object
       Public Property CommentDate As Date
-      'Dim = Singular.Security.CurrentIdentity.UserID
-      'Dim commentDate As Date = Date.Today
       Public Sub New(UserID As Integer, CommentDate As Date)
         Me.UserID = UserID
         Me.CommentDate = CommentDate

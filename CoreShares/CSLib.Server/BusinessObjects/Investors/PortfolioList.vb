@@ -55,6 +55,7 @@ Namespace Investors
 
       Public GUID As Guid
       Public InvestorID As Object = Nothing
+      Public PortfolioID As Object = Nothing
 
       Public Sub New()
 
@@ -81,9 +82,9 @@ Namespace Investors
 
     End Function
 
-    Public Shared Function GetPortfolioList(ByVal InvestorID As Integer) As PortfolioList
+    Public Shared Function GetPortfolioList(ByVal InvestorID As Integer, Optional PortfolioID As Integer = Nothing) As PortfolioList
 
-      Return DataPortal.Fetch(Of PortfolioList)(New Criteria() With {.InvestorID = InvestorID})
+      Return DataPortal.Fetch(Of PortfolioList)(New Criteria() With {.InvestorID = InvestorID, .PortfolioID = PortfolioID})
 
     End Function
 
@@ -112,8 +113,14 @@ Namespace Investors
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getPortfolioList"
-            cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.InvestorID))
+
+            If Singular.Misc.IsNullNothing(crit.InvestorID, True) Then
+              cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+            Else
+              cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
+            End If
             If Not crit.GUID = Guid.Empty Then cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
+            cm.Parameters.AddWithValue("@PortfolioID", Singular.Misc.ZeroNothingDBNull(crit.PortfolioID))
 
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)

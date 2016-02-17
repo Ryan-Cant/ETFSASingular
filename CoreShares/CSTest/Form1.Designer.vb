@@ -45,6 +45,7 @@ Partial Class Form1
     Me.tbRegGuid = New System.Windows.Forms.TextBox()
     Me.btnActivate = New System.Windows.Forms.Button()
     Me.TabPage2 = New System.Windows.Forms.TabPage()
+    Me.tbBirthDate = New Infragistics.Win.UltraWinEditors.UltraDateTimeEditor()
     Me.Label5 = New System.Windows.Forms.Label()
     Me.tbDocPath = New System.Windows.Forms.TextBox()
     Me.Label33 = New System.Windows.Forms.Label()
@@ -94,7 +95,6 @@ Partial Class Form1
     Me.tbInvestorEmail = New System.Windows.Forms.TextBox()
     Me.Label17 = New System.Windows.Forms.Label()
     Me.tbInvestorCellNo = New System.Windows.Forms.TextBox()
-    Me.tbBirthDate = New System.Windows.Forms.TextBox()
     Me.Label15 = New System.Windows.Forms.Label()
     Me.tbInvestorTypeID = New System.Windows.Forms.TextBox()
     Me.Label13 = New System.Windows.Forms.Label()
@@ -120,6 +120,7 @@ Partial Class Form1
     Me.Label32 = New System.Windows.Forms.Label()
     Me.tbPortfolioGUID = New System.Windows.Forms.TextBox()
     Me.TabPage4 = New System.Windows.Forms.TabPage()
+    Me.btGetPaymentMethodList = New System.Windows.Forms.Button()
     Me.dtDepositFunds = New System.Windows.Forms.Button()
     Me.btWithdrawal = New System.Windows.Forms.Button()
     Me.btAddSale = New System.Windows.Forms.Button()
@@ -145,10 +146,11 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.btGetPaymentMethodList = New System.Windows.Forms.Button()
+    Me.btGetInvestorTypeList = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
+    CType(Me.tbBirthDate, System.ComponentModel.ISupportInitialize).BeginInit()
     Me.TabPage3.SuspendLayout()
     CType(Me.dtpTermsAcceptedDate, System.ComponentModel.ISupportInitialize).BeginInit()
     Me.TabPage4.SuspendLayout()
@@ -367,6 +369,8 @@ Partial Class Form1
     '
     'TabPage2
     '
+    Me.TabPage2.Controls.Add(Me.btGetInvestorTypeList)
+    Me.TabPage2.Controls.Add(Me.tbBirthDate)
     Me.TabPage2.Controls.Add(Me.Label5)
     Me.TabPage2.Controls.Add(Me.tbDocPath)
     Me.TabPage2.Controls.Add(Me.Label33)
@@ -416,7 +420,6 @@ Partial Class Form1
     Me.TabPage2.Controls.Add(Me.tbInvestorEmail)
     Me.TabPage2.Controls.Add(Me.Label17)
     Me.TabPage2.Controls.Add(Me.tbInvestorCellNo)
-    Me.TabPage2.Controls.Add(Me.tbBirthDate)
     Me.TabPage2.Controls.Add(Me.Label15)
     Me.TabPage2.Controls.Add(Me.tbInvestorTypeID)
     Me.TabPage2.Controls.Add(Me.Label13)
@@ -433,6 +436,13 @@ Partial Class Form1
     Me.TabPage2.TabIndex = 1
     Me.TabPage2.Text = "Investors"
     Me.TabPage2.UseVisualStyleBackColor = True
+    '
+    'tbBirthDate
+    '
+    Me.tbBirthDate.Location = New System.Drawing.Point(26, 371)
+    Me.tbBirthDate.Name = "tbBirthDate"
+    Me.tbBirthDate.Size = New System.Drawing.Size(113, 21)
+    Me.tbBirthDate.TabIndex = 92
     '
     'Label5
     '
@@ -478,7 +488,7 @@ Partial Class Form1
     'Label14
     '
     Me.Label14.AutoSize = True
-    Me.Label14.Location = New System.Drawing.Point(173, 356)
+    Me.Label14.Location = New System.Drawing.Point(464, 217)
     Me.Label14.Name = "Label14"
     Me.Label14.Size = New System.Drawing.Size(101, 13)
     Me.Label14.TabIndex = 86
@@ -486,7 +496,7 @@ Partial Class Form1
     '
     'tbFicaFailedReason
     '
-    Me.tbFicaFailedReason.Location = New System.Drawing.Point(176, 372)
+    Me.tbFicaFailedReason.Location = New System.Drawing.Point(467, 233)
     Me.tbFicaFailedReason.Name = "tbFicaFailedReason"
     Me.tbFicaFailedReason.Size = New System.Drawing.Size(112, 20)
     Me.tbFicaFailedReason.TabIndex = 85
@@ -836,13 +846,6 @@ Partial Class Form1
     Me.tbInvestorCellNo.Size = New System.Drawing.Size(112, 20)
     Me.tbInvestorCellNo.TabIndex = 24
     '
-    'tbBirthDate
-    '
-    Me.tbBirthDate.Location = New System.Drawing.Point(28, 371)
-    Me.tbBirthDate.Name = "tbBirthDate"
-    Me.tbBirthDate.Size = New System.Drawing.Size(112, 20)
-    Me.tbBirthDate.TabIndex = 26
-    '
     'Label15
     '
     Me.Label15.AutoSize = True
@@ -1094,6 +1097,15 @@ Partial Class Form1
     Me.TabPage4.Text = "Trade Requests"
     Me.TabPage4.UseVisualStyleBackColor = True
     '
+    'btGetPaymentMethodList
+    '
+    Me.btGetPaymentMethodList.Location = New System.Drawing.Point(256, 70)
+    Me.btGetPaymentMethodList.Name = "btGetPaymentMethodList"
+    Me.btGetPaymentMethodList.Size = New System.Drawing.Size(175, 23)
+    Me.btGetPaymentMethodList.TabIndex = 91
+    Me.btGetPaymentMethodList.Text = "Get Payment Methods"
+    Me.btGetPaymentMethodList.UseVisualStyleBackColor = True
+    '
     'dtDepositFunds
     '
     Me.dtDepositFunds.Location = New System.Drawing.Point(149, 271)
@@ -1294,36 +1306,37 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
     '
-    'btGetPaymentMethodList
+    'btGetInvestorTypeList
     '
-    Me.btGetPaymentMethodList.Location = New System.Drawing.Point(256, 70)
-    Me.btGetPaymentMethodList.Name = "btGetPaymentMethodList"
-    Me.btGetPaymentMethodList.Size = New System.Drawing.Size(175, 23)
-    Me.btGetPaymentMethodList.TabIndex = 91
-    Me.btGetPaymentMethodList.Text = "Get Payment Methods"
-    Me.btGetPaymentMethodList.UseVisualStyleBackColor = True
+    Me.btGetInvestorTypeList.Location = New System.Drawing.Point(27, 77)
+    Me.btGetInvestorTypeList.Name = "btGetInvestorTypeList"
+    Me.btGetInvestorTypeList.Size = New System.Drawing.Size(130, 23)
+    Me.btGetInvestorTypeList.TabIndex = 93
+    Me.btGetInvestorTypeList.Text = "Get Investor Type List"
+    Me.btGetInvestorTypeList.UseVisualStyleBackColor = True
     '
     'Form1
     '
-    Me.AutoScaleDimensions = New System.Drawing.SizeF(6!, 13!)
+    Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
     Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
     Me.ClientSize = New System.Drawing.Size(642, 525)
     Me.Controls.Add(Me.TabControl1)
     Me.Name = "Form1"
     Me.Text = "Form1"
-    Me.TabControl1.ResumeLayout(false)
-    Me.TabPage1.ResumeLayout(false)
-    Me.TabPage1.PerformLayout
-    Me.TabPage2.ResumeLayout(false)
-    Me.TabPage2.PerformLayout
-    Me.TabPage3.ResumeLayout(false)
-    Me.TabPage3.PerformLayout
-    CType(Me.dtpTermsAcceptedDate,System.ComponentModel.ISupportInitialize).EndInit
-    Me.TabPage4.ResumeLayout(false)
-    Me.TabPage4.PerformLayout
-    CType(Me.dtpSubmittedDateTime,System.ComponentModel.ISupportInitialize).EndInit
-    CType(Me.dtpRequestDateTime,System.ComponentModel.ISupportInitialize).EndInit
-    Me.ResumeLayout(false)
+    Me.TabControl1.ResumeLayout(False)
+    Me.TabPage1.ResumeLayout(False)
+    Me.TabPage1.PerformLayout()
+    Me.TabPage2.ResumeLayout(False)
+    Me.TabPage2.PerformLayout()
+    CType(Me.tbBirthDate, System.ComponentModel.ISupportInitialize).EndInit()
+    Me.TabPage3.ResumeLayout(False)
+    Me.TabPage3.PerformLayout()
+    CType(Me.dtpTermsAcceptedDate, System.ComponentModel.ISupportInitialize).EndInit()
+    Me.TabPage4.ResumeLayout(False)
+    Me.TabPage4.PerformLayout()
+    CType(Me.dtpSubmittedDateTime, System.ComponentModel.ISupportInitialize).EndInit()
+    CType(Me.dtpRequestDateTime, System.ComponentModel.ISupportInitialize).EndInit()
+    Me.ResumeLayout(False)
 
 End Sub
   Friend WithEvents Button1 As System.Windows.Forms.Button
@@ -1355,7 +1368,6 @@ End Sub
   Friend WithEvents tbInvestorEmail As System.Windows.Forms.TextBox
   Friend WithEvents Label17 As System.Windows.Forms.Label
   Friend WithEvents tbInvestorCellNo As System.Windows.Forms.TextBox
-  Friend WithEvents tbBirthDate As System.Windows.Forms.TextBox
   Friend WithEvents Label15 As System.Windows.Forms.Label
   Friend WithEvents tbInvestorTypeID As System.Windows.Forms.TextBox
   Friend WithEvents Label13 As System.Windows.Forms.Label
@@ -1450,5 +1462,7 @@ End Sub
   Friend WithEvents btAddSale As System.Windows.Forms.Button
   Friend WithEvents dtDepositFunds As System.Windows.Forms.Button
   Friend WithEvents btGetPaymentMethodList As System.Windows.Forms.Button
+  Friend WithEvents tbBirthDate As Infragistics.Win.UltraWinEditors.UltraDateTimeEditor
+  Friend WithEvents btGetInvestorTypeList As System.Windows.Forms.Button
 
 End Class

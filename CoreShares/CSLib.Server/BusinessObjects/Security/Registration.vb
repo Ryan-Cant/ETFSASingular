@@ -274,7 +274,7 @@ Namespace Security
 
       AddPrimaryKeyParam(cm, RegistrationIDProperty)
 
-      cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
+      cm.Parameters.AddWithValue("@RecordUID", Guid)
       cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
       cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))
       cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))

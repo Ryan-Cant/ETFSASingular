@@ -362,7 +362,8 @@ Public Class Form1
     If LoggedIn() Then
 
       Dim Portfolio As New CSWeb.Api.Models.Portfolio() With {
-        .TermsAcceptedDate = dtpTermsAcceptedDate.Value
+        .TermsAcceptedDate = dtpTermsAcceptedDate.Value,
+        .Password = TextBox2.Text
       }
 
       Put("Portfolio", "PutPortfolio", Portfolio, tbPortfolioGUID.Text)
@@ -588,7 +589,7 @@ Public Class Form1
         .OTPMethod = tbOTPMethod.Text,
         .CellNo = tbInvestorCellNo.Text,
         .IDNo = tbInvestorIDNo.Text,
-        .BirthDate = IIf(Singular.Misc.IsNullNothingOrEmpty(tbBirthDate.Text), Nothing, tbBirthDate.Text),
+        .BirthDate = tbBirthDate.Value,
         .InvestorTypeID = tbInvestorTypeID.Text,
         .TaxNumber = tbTaxNumber.Text,
         .AddressLine1 = tbAddressLine1.Text,
@@ -1062,8 +1063,15 @@ Public Class Form1
 
 
 
+  Private Sub btGetInvestorTypeList_Click(sender As Object, e As EventArgs) Handles btGetInvestorTypeList.Click
 
+    If LoggedIn() Then
 
+      GetList("InvestorType", "GetInvestorTypeList")
+
+    End If
+
+  End Sub
 End Class
 
 

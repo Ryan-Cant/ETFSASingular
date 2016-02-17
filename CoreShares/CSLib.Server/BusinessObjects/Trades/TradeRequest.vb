@@ -334,7 +334,7 @@ Namespace Trades
 
       AddPrimaryKeyParam(cm, TradeRequestIDProperty)
 
-      cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
+      cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
 
       If Me.IsNew Then
         cm.Parameters.AddWithValue("@RecordUID", Guid)

@@ -65,9 +65,7 @@ Namespace Investors
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
-      'Public GUID As Guid
-      Public InvestorID As Integer = 0
-      Public UserID As Integer = 0
+      Public InvestorID As Object = Nothing
 
       Public Sub New()
 
@@ -106,9 +104,9 @@ Namespace Investors
 
     End Function
 
-    Public Shared Function GetInvestorList(UserID As Integer) As InvestorList
+    Public Shared Function GetInvestorList(InvestorID As Integer) As InvestorList
 
-      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.UserID = UserID})
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.InvestorID = InvestorID})
 
     End Function
 
@@ -169,13 +167,12 @@ Namespace Investors
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getInvestorList"
-            If crit.UserID = 0 Then
-              cm.Parameters.AddWithValue("@UserID", CSLib.Security.CSWebSecurity.CurrentIdentity.UserID)
-            Else
-              cm.Parameters.AddWithValue("@UserID", crit.UserID)
-            End If
 
-            'If crit.InvestorID <> 0 Then cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
+            If Singular.Misc.IsNullNothing(crit.InvestorID, True) Then
+              cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+            Else
+              cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
+            End If
 
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)

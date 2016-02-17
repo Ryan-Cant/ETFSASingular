@@ -397,7 +397,7 @@ Namespace Investors
       Try
 
         Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
-        cProc.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
+        cProc.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
         'cProc.FetchType = CommandProc.FetchTypes.DataRow
         cProc = cProc.Execute()
 
@@ -451,9 +451,9 @@ Namespace Investors
 
 #Region " Data Access & Factory Methods "
 
-    Public Shared Function GetInvestor(UserID As Integer) As Investor
+    Public Shared Function GetInvestor(InvestorID As Integer) As Investor
 
-      Dim list As InvestorList = InvestorList.GetInvestorList(UserID)
+      Dim list As InvestorList = InvestorList.GetInvestorList(InvestorID)
       If list.Count = 1 Then
         Return list(0)
       Else
@@ -538,10 +538,9 @@ Namespace Investors
       AddPrimaryKeyParam(cm, InvestorIDProperty)
 
       If Me.IsNew Then
-        cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
+        cm.Parameters.AddWithValue("@RecordUID", Guid)
       End If
 
-      'cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
 
       cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
       cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))

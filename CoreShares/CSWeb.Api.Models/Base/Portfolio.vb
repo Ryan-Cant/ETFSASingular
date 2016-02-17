@@ -10,3 +10,12 @@
   Public Property Password As String
 
 End Class
+
+
+Public Class PortfolioSign
+  Inherits APIModelBase
+
+  Public Property PortfolioID As Integer
+  Public Property Password As String
+
+End Class

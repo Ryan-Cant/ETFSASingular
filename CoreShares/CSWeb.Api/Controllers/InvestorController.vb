@@ -42,7 +42,7 @@ Public Class InvestorController
 
   Public Function GetFICAVerified() As Api.Models.Investor
 
-    CSLib.Integration.InvestorIntegration.SubmitFICAVerification(CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.UserID))
+    CSLib.Integration.InvestorIntegration.SubmitFICAVerification(CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID))
 
     Dim list As List(Of Api.Models.Investor) = GetList(GetListFromBusinessObject)
     Dim inv As Api.Models.Investor = Nothing

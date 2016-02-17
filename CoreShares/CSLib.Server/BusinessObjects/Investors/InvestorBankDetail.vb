@@ -263,9 +263,13 @@ Namespace Investors
       cm.Parameters.AddWithValue("@AccountNo", GetProperty(AccountNoProperty))
       cm.Parameters.AddWithValue("@BankAccountTypeID", GetProperty(BankAccountTypeIDProperty))
       cm.Parameters.AddWithValue("@BranchCode", GetProperty(BranchCodeProperty))
+
+      'cm.Parameters.AddWithValue("@BankDetailAuthorisedDate", Singular.Misc.NothingDBNull(BankDetailAuthorisedDate))
+
+
       'Comment: AccountName will be the Investor's name, taken from the Investor table in the getInvestorBankDetailList proc
       'cm.Parameters.AddWithValue("@AccountName", GetProperty(AccountNameProperty))
-      'cm.Parameters.AddWithValue("@BankDetailAuthorisedDate", Singular.Misc.NothingDBNull(BankDetailAuthorisedDate))
+      '
       'cm.Parameters.AddWithValue("@OldInd", GetProperty(OldIndProperty))
 
       Return Sub()

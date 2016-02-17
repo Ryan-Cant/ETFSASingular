@@ -54,7 +54,7 @@ Namespace Trades
       Inherits CriteriaBase(Of Criteria)
 
       Public GUID As Guid
-      Public UserID As Integer = 0
+      Public InvestorID As Integer = 0
       Public PortfolioID As Integer = 0
       Public Submitted As Boolean? = Nothing
       Public SwitchInd As Boolean? = Nothing
@@ -126,10 +126,10 @@ Namespace Trades
             If Not crit.GUID = Guid.Empty Then
               cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
             End If
-            If crit.UserID = 0 Then
-              cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
+            If Singular.Misc.IsNullNothing(crit.InvestorID, True) Then
+              cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
             Else
-              cm.Parameters.AddWithValue("@UserID", crit.UserID)
+              cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
             End If
             cm.Parameters.AddWithValue("@PortfolioID", Singular.Misc.NothingDBNull(crit.PortfolioID))
             cm.Parameters.AddWithValue("@Submitted", Singular.Misc.NothingDBNull(crit.Submitted))

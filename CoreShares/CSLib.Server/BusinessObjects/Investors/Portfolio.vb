@@ -194,9 +194,14 @@ Namespace Investors
       AddPrimaryKeyParam(cm, PortfolioIDProperty)
 
       If Me.IsNew Then
-        cm.Parameters.AddWithValue("@RecordUID", GetProperty(GuidProperty))
-        'cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
-        cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
+        cm.Parameters.AddWithValue("@RecordUID", Guid)
+
+        If Singular.Misc.IsNullNothing(InvestorID, True) Then
+          cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+        Else
+          cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
+        End If
+
         cm.Parameters.AddWithValue("@PortfolioTypeID", GetProperty(PortfolioTypeIDProperty))
         cm.Parameters.AddWithValue("@PrimaryInd", GetProperty(PrimaryIndProperty))
       End If
