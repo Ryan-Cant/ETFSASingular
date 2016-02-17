@@ -137,6 +137,17 @@ Namespace Trades
       End Get
     End Property
 
+    Public Shared PercentageProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.Percentage, "Percentage", 0D)
+    ''' <summary>
+    ''' Gets the Percentage value
+    ''' </summary>
+    <Display(Name:="Percentage", Description:="")>
+    Public ReadOnly Property Percentage() As Decimal
+      Get
+        Return GetProperty(PercentageProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -178,9 +189,10 @@ Namespace Trades
         LoadProperty(RequestDateTimeProperty, .GetValue(5))
         LoadProperty(NoOfUnitsProperty, .GetDecimal(6))
         LoadProperty(AmountProperty, .GetDecimal(7))
-        LoadProperty(SubmittedDateTimeProperty, .GetValue(8))
-        LoadProperty(CancelledDateTimeProperty, .GetValue(9))
-        LoadProperty(CancelledReasonProperty, .GetString(10))
+        LoadProperty(PercentageProperty, .GetDecimal(8))
+        LoadProperty(SubmittedDateTimeProperty, .GetValue(9))
+        LoadProperty(CancelledDateTimeProperty, .GetValue(10))
+        LoadProperty(CancelledReasonProperty, .GetString(11))
       End With
 
     End Sub
