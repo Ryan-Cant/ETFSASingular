@@ -174,6 +174,20 @@ Namespace Trades
       End Set
     End Property
 
+    Public Shared PercentageProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.Percentage, "Percentage", 0D)
+    ''' <summary>
+    ''' Gets and sets the Amount value
+    ''' </summary>
+    <Display(Name:="Percentage", Description:="")>
+    Public Property Percentage() As Decimal
+      Get
+        Return GetProperty(PercentageProperty)
+      End Get
+      Set(ByVal Value As Decimal)
+        SetProperty(PercentageProperty, Value)
+      End Set
+    End Property
+
 
     ' Set this to true if a balance check needs to be processed before saving.
     Public ProcessBalanceCheck As Boolean = False
@@ -302,9 +316,10 @@ Namespace Trades
           LoadProperty(RequestDateTimeProperty, .GetValue(6))
           LoadProperty(NoOfUnitsProperty, .GetInt32(7))
           LoadProperty(AmountProperty, .GetDecimal(8))
-          LoadProperty(SubmittedDateTimeProperty, .GetValue(9))
-          LoadProperty(CancelledDateTimeProperty, .GetValue(10))
-          LoadProperty(CancelledReasonProperty, .GetString(11))
+          LoadProperty(PercentageProperty, .GetDecimal(9))
+          LoadProperty(SubmittedDateTimeProperty, .GetValue(10))
+          LoadProperty(CancelledDateTimeProperty, .GetValue(11))
+          LoadProperty(CancelledReasonProperty, .GetString(12))
 
         End With
       End Using
@@ -329,7 +344,7 @@ Namespace Trades
         cm.Parameters.AddWithValue("@PaymentMethodID", Singular.Misc.ZeroNothingDBNull(PaymentMethodID))
         cm.Parameters.AddWithValue("@Amount", Singular.Misc.ZeroNothingDBNull(Amount))
         cm.Parameters.AddWithValue("@NoOfUnits", Singular.Misc.ZeroNothingDBNull(NoOfUnits))
-        ' Percentage
+        cm.Parameters.AddWithValue("@Percentage", Singular.Misc.ZeroNothingDBNull(Percentage))
       Else
         cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
         cm.Parameters.AddWithValue("@CancelledDateTime", Singular.Misc.NothingDBNull(CancelledDateTime))

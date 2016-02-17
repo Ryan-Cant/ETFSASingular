@@ -202,7 +202,7 @@ Namespace Integration
     End Function
 
 
-    Public Shared Function CreateWithdrawalTradeRequest(PortfolioID As Integer, Amount As Decimal) As CSLib.Trades.TradeRequest
+    Public Shared Function CreateWithdrawalTradeRequest(PortfolioID As Integer, Amount As Decimal, Percentage As Decimal) As CSLib.Trades.TradeRequest
 
       Dim tr As New CSLib.Trades.TradeRequest
       Dim MMInstrumentID = CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, True, False).FirstOrDefault.InstrumentID
@@ -212,6 +212,7 @@ Namespace Integration
         .InstrumentID = MMInstrumentID
         .PaymentMethodID = Nothing
         .Amount = -Abs(Amount)
+        .Percentage = Percentage
         .TradeTypeID = CommonData.Enums.TradeType.Withdrawal
         .ProcessBalanceCheck = True
         .ProcessAvailableUnitCheck = False

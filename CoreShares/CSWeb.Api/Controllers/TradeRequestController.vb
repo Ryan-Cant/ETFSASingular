@@ -83,7 +83,13 @@ Public Class TradeRequestController
 
   Public Function Withdrawal(<FromBody()> ByVal Model As Api.Models.TradeRequests.Withdrawal) As APIResponse
 
-    Dim Tr = CSLib.Integration.InvestorIntegration.CreateWithdrawalTradeRequest(Model.PortfolioID, Model.Amount)
+    Dim mPercentage As Decimal? = Nothing
+    If Model.WithdrawAll Then
+      mPercentage = 100.0
+    End If
+
+
+    Dim Tr = CSLib.Integration.InvestorIntegration.CreateWithdrawalTradeRequest(Model.PortfolioID, Model.Amount, mPercentage)
 
 
     Dim Response As New APIResponse()

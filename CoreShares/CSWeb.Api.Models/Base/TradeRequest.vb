@@ -35,6 +35,7 @@
     Inherits APIModelBase
     Public Guid As Guid
     Public Property PortfolioID As Integer
+    Public Property WithdrawAll As Boolean
     Public Property Amount As Decimal
   End Class
 
