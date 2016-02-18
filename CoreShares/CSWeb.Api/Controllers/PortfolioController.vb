@@ -27,6 +27,7 @@ Public Class PortfolioController
 
     Dim Response As New APIResponse()
     Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+
     ' Verify Password
     Dim Validated As Boolean = CSLib.Integration.InvestorIntegration.ValidateUserPassword(CSLib.Security.CSWebSecurity.CurrentIdentity.UserID, Model.Password)
 
@@ -48,21 +49,16 @@ Public Class PortfolioController
             End If
 
             APIHelpers.BuildErrorLists(ApiErrorList, Portfolio)
-
             Response.APIValidationMessageList = ApiErrorList
+
           End If
         End With
-
       Else
-
-
-
+        Throw New HttpException(404, "Not Found")
       End If
-
       Return Response
-
     Else
-      Throw New HttpResponseException(HttpStatusCode.Unauthorized)
+      Throw New HttpException(401, "Unauthorised")
     End If
 
   End Function

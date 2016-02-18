@@ -123,15 +123,13 @@ Namespace Trades
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getTradeRequestList"
-            If Not crit.GUID = Guid.Empty Then
-              cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
-            End If
             If Singular.Misc.IsNullNothing(crit.InvestorID, True) Then
               cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
             Else
               cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
             End If
-            cm.Parameters.AddWithValue("@PortfolioID", Singular.Misc.NothingDBNull(crit.PortfolioID))
+            If Not crit.GUID = Guid.Empty Then cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
+            cm.Parameters.AddWithValue("@PortfolioID", Singular.Misc.ZeroNothingDBNull(crit.PortfolioID))
             cm.Parameters.AddWithValue("@Submitted", Singular.Misc.NothingDBNull(crit.Submitted))
             cm.Parameters.AddWithValue("@SwitchInd", Singular.Misc.NothingDBNull(crit.SwitchInd))
 

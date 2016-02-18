@@ -46,6 +46,8 @@
 
     For Each ModelProperty As System.Reflection.PropertyInfo In Model.GetType().GetProperties()
 
+      Dim GuidProperty As System.Reflection.PropertyInfo = Model.GetType().GetProperty("Guid")
+
       Dim ObjectProperty As System.Reflection.PropertyInfo = BusinessObject.GetType().GetProperty(ModelProperty.Name)
 
       If ObjectProperty IsNot Nothing Then

@@ -103,17 +103,17 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared NoOfUnitsProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.NoOfUnits, "No Of Units", 0)
+    Public Shared NoOfUnitsProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.NoOfUnits, "No Of Units", 0D)
     ''' <summary>
     ''' Gets and sets the No Of Units value
     ''' </summary>
     <Display(Name:="No Of Units", Description:=""),
     Required(ErrorMessage:="No Of Units required")>
-    Public Property NoOfUnits() As Integer
+    Public Property NoOfUnits() As Decimal
       Get
         Return GetProperty(NoOfUnitsProperty)
       End Get
-      Set(ByVal Value As Integer)
+      Set(ByVal Value As Decimal)
         SetProperty(NoOfUnitsProperty, Value)
       End Set
     End Property
@@ -174,16 +174,16 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared PercentageProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.Percentage, "Percentage", 0D)
+    Public Shared PercentageProperty As PropertyInfo(Of Decimal?) = RegisterProperty(Of Decimal?)(Function(c) c.Percentage, "Percentage", Nothing)
     ''' <summary>
     ''' Gets and sets the Amount value
     ''' </summary>
     <Display(Name:="Percentage", Description:="")>
-    Public Property Percentage() As Decimal
+    Public Property Percentage() As Decimal?
       Get
         Return GetProperty(PercentageProperty)
       End Get
-      Set(ByVal Value As Decimal)
+      Set(ByVal Value As Decimal?)
         SetProperty(PercentageProperty, Value)
       End Set
     End Property
@@ -314,7 +314,7 @@ Namespace Trades
           LoadProperty(TradeTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
           LoadProperty(PaymentMethodIDProperty, Singular.Misc.ZeroNothing(.GetInt32(5)))
           LoadProperty(RequestDateTimeProperty, .GetValue(6))
-          LoadProperty(NoOfUnitsProperty, .GetInt32(7))
+          LoadProperty(NoOfUnitsProperty, .GetDecimal(7))
           LoadProperty(AmountProperty, .GetDecimal(8))
           LoadProperty(PercentageProperty, .GetDecimal(9))
           LoadProperty(SubmittedDateTimeProperty, .GetValue(10))

@@ -4,19 +4,19 @@
 
   Public Class TradeRequest
     Inherits APIModelBase
-    Public Guid As Guid
+    Public Property Guid As Guid
     Public Property PortfolioID As Integer
     Public Property InstrumentID As Integer
     Public Property TradeTypeID As Integer
     Public Property PaymentMothodID As Integer
     Public Property RequestDateTime As Date
     Public Property Amount As Decimal
-    Public Property NoOfUnits As Integer
+    Public Property NoOfUnits As Decimal
   End Class
 
   Public Class Purchase
     Inherits APIModelBase
-    Public Guid As Guid
+    'Public Property Guid As Guid
     Public Property PortfolioID As Integer
     Public Property InstrumentID As Integer
     Public Property PaymentMothodID As Integer
@@ -25,15 +25,15 @@
 
   Public Class Sale
     Inherits APIModelBase
-    Public Guid As Guid
+    'Public Property Guid As Guid
     Public Property PortfolioID As Integer
     Public Property InstrumentID As Integer
-    Public Property NoOfUnits As Integer
+    Public Property NoOfUnits As Decimal
   End Class
 
   Public Class Withdrawal
     Inherits APIModelBase
-    Public Guid As Guid
+    'Public Property Guid As Guid
     Public Property PortfolioID As Integer
     Public Property WithdrawAll As Boolean
     Public Property Amount As Decimal

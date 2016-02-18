@@ -4,7 +4,7 @@
   <siteMapNode url="" title=""  description="">
     
     <siteMapNode url="~/Default.aspx" title="Home"  />    
-    <siteMapNode url="~/Account/Register.aspx" title="Register" LoggedIn="false"  />
+    <!--<siteMapNode url="~/Account/Register.aspx" title="Register" LoggedIn="false"  />-->
 
 
     <!--<siteMapNode title="Call Centre Admin">-->
@@ -13,11 +13,11 @@
     <!--</siteMapNode>-->
 
 
-  <siteMapNode title="Reports">
-    <siteMapNode title="User Comment Report" url="~/Reports/Reports.aspx" loggedin ="true"></siteMapNode>
+  <!--<siteMapNode title="Reports">-->
+    <siteMapNode title="Reports" url="~/Reports/Reports.aspx" loggedin ="true"></siteMapNode>
     <!--roles="OperatorComments.Access"-->
 
-  </siteMapNode>
+  <!--</siteMapNode>-->
 
     <siteMapNode title="Maintenance" roles="Maintenance.General">
 

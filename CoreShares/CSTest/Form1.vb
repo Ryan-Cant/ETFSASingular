@@ -359,6 +359,7 @@ Public Class Form1
     If LoggedIn() Then
 
       Dim PortfolioSign As New CSWeb.Api.Models.PortfolioSign() With {
+        .PortfolioID = tbPortfolioIDSign.Text,
         .Password = tbPasswordSign.Text
       }
 

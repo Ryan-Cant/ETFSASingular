@@ -61,7 +61,7 @@ Namespace Integration
         Dim Province = "", BankAccountType = "", BankName = "", BranchCode = "", AccountNo = ""
 
         If Investor.ProvinceID <> 0 Then
-          Province = CSLib.Maintenance.ROProvinceList.GetROProvinceList.Item(Investor.ProvinceID).Province
+          Province = CSLib.Maintenance.ROProvinceList.GetROProvinceList.GetItem(Investor.ProvinceID).Province
         End If
 
         If Investor.InvestorBankDetailList.Count > 0 Then

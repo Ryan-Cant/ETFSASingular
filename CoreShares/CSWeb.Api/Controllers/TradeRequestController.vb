@@ -83,7 +83,7 @@ Public Class TradeRequestController
 
   Public Function Withdrawal(<FromBody()> ByVal Model As Api.Models.TradeRequests.Withdrawal) As APIResponse
 
-    Dim mPercentage As Decimal? = Nothing
+    Dim mPercentage As Decimal = 0D
     If Model.WithdrawAll Then
       mPercentage = 100.0
     End If
