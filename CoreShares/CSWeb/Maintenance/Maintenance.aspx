@@ -13,7 +13,7 @@
 }
 .MainSection .Heading
 {
-  background-color: #142E42;
+  background-color: #00b3c3;
   border-radius: 3px 3px 0 0;
   padding: 5px;
   font-size:16px;

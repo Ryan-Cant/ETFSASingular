@@ -148,7 +148,8 @@ div.hideSkiplink
 }
 div.MenuContainer
 {
-  background-color: #142E42;
+  background-color: #f3f3f3;
+  border-bottom: 1px #dce3eb solid;
   clear:both;
 }
 div.menu
@@ -165,9 +166,9 @@ div.menu ul
 }
 div.menu ul li a, div.menu ul li a:visited
 {
-  background-color: #142E42;
-  border: 1px #142E42 solid;
-  color: #fff;
+  background-color: #f3f3f3;
+  border: double 1px #dce3eb solid;
+  color: #2c3f50;
   display: block;
   line-height: 1.35em;
   padding: 4px 20px;
@@ -179,14 +180,14 @@ div.menu ul li a, div.menu ul li a:visited
 
 div.menu ul li a:hover
 {
-  background-color: #bfcbd6;
-  color: #465c71;
+  /*background-color: #bfcbd6;*/
+  color: #00b3c3;
   text-decoration: none;
 }
 
 div.menu ul li a:active
 {
-    background-color: #465c71;
+    /*background-color: #465c71;*/
     color: #cfdbe6;
     text-decoration: none;
 }
@@ -411,9 +412,10 @@ div.rowMulti
 }
 .Grid thead th
 {
-  background-color: #142E42;
+  background-color: #00b3c3;
   padding: 3px;
   text-align : left;
+  border-bottom: 1px solid
 }
 .Grid thead
 {
@@ -444,7 +446,7 @@ div.rowMulti
 .DivToolbar
 {
   position: relative;
-  background-color: #EFF5F9;
+  /*background-color: #EFF5F9;*/
   border-bottom: 2px solid #2B6795;
   padding: 10px;
   margin: 10px 0 10px 0;
