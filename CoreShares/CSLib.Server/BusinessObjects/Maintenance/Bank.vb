@@ -109,7 +109,16 @@ Namespace Maintenance
     Protected Overrides Sub AddBusinessRules()
 
       MyBase.AddBusinessRules()
+      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of BankList, Bank)({BankNameProperty}))
 
+      With AddWebRule(BankNameProperty) 'checks BankName Duplicates
+        .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
+                              "for(var i = 0; i < list.length; i++) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].BankName().toLowerCase()  == Value.toLowerCase()) {" & vbCrLf &
+                              "    CtlError.AddError('Bank Name must be unique');" & vbCrLf &
+                              "  }" & vbCrLf &
+                              "}"
+      End With
     End Sub
 
 #End Region

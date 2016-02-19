@@ -77,6 +77,17 @@ Namespace Maintenance
     Protected Overrides Sub AddBusinessRules()
 
       MyBase.AddBusinessRules()
+      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of DocumentTypeList, DocumentType)({DocumentTypeProperty})) 'server side rule
+
+      With AddWebRule(DocumentTypeProperty) 'checks Document Type Duplicates
+        .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
+                              "for(var i = 0; i < list.length; i++) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].DocumentType().toLowerCase()  == Value.toLowerCase() ) {" & vbCrLf &
+                              "    CtlError.AddError('Document Type must be unique');" & vbCrLf &
+                              "  }" & vbCrLf &
+                              "}"
+      End With
+
 
     End Sub
 

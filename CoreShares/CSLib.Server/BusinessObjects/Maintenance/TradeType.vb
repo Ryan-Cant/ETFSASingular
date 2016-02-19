@@ -95,6 +95,17 @@ Namespace Maintenance
 
       MyBase.AddBusinessRules()
 
+      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of TradeTypeList, TradeType)({TradeTypeProperty})) 'server side rule
+
+      With AddWebRule(TradeTypeProperty) 'checks Trade Type Duplicates
+        .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
+                              "for(var i = 0; i < list.length; i++) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].TradeType().toLowerCase()  == Value.toLowerCase()) {" & vbCrLf &
+                              "    CtlError.AddError('Trade Type must be unique');" & vbCrLf &
+                              "  }" & vbCrLf &
+                              "}"
+      End With
+
     End Sub
 
 #End Region

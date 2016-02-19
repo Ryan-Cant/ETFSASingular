@@ -124,6 +124,17 @@ Namespace Maintenance
     Protected Overrides Sub AddBusinessRules()
 
       MyBase.AddBusinessRules()
+      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of InstrumentList, Instrument)({InstrumentCodeProperty}))
+
+      With AddWebRule(InstrumentCodeProperty)  'checks Instrument Code Duplicates
+        .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
+                              "for(var i = 0; i < list.length; i++) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].InstrumentCode().toLowerCase()  == Value.toLowerCase()) {" & vbCrLf &
+                              "    CtlError.AddError('Instrument Code must be unique');" & vbCrLf &
+                              "  }" & vbCrLf &
+                              "}"
+      End With
+
 
     End Sub
 

@@ -78,6 +78,19 @@ Namespace Maintenance
     Protected Overrides Sub AddBusinessRules()
 
       MyBase.AddBusinessRules()
+      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of InvestorTypeList, InvestorType)({InvestorTypeProperty})) 'server side rule
+
+      With AddWebRule(InvestorTypeProperty) 'checks Document Type Duplicates
+        .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
+                              "for(var i = 0; i < list.length; i++) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].InvestorType().toLowerCase()  == Value.toLowerCase() ) {" & vbCrLf &
+                              "    CtlError.AddError('Investor Type must be unique');" & vbCrLf &
+                              "  }" & vbCrLf &
+                              "}"
+      End With
+
+
+
 
     End Sub
 

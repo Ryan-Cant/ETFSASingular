@@ -34,8 +34,9 @@ Namespace CallCentre
     ''' Gets and sets the Call Type value
     ''' </summary>
     <Display(Name:="Call Type", Description:="Call Type that the user has answered"),
+    Required(ErrorMessage:="Call Type Required"),
     StringLength(100, ErrorMessage:="Call Type cannot be more than 100 characters")>
-  Public Property CallType() As String
+    Public Property CallType() As String
       Get
         Return GetProperty(CallTypeProperty)
       End Get
@@ -77,6 +78,16 @@ Namespace CallCentre
     Protected Overrides Sub AddBusinessRules()
 
       MyBase.AddBusinessRules()
+      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of CallTypeList, CallType)({CallTypeProperty}))
+
+      With AddWebRule(CallTypeProperty) 'checks Call Type Duplicates
+        .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
+                              "for(var i = 0; i < list.length; i++) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].CallType().toLowerCase()  == Value.toLowerCase()) {" & vbCrLf &
+                              "    CtlError.AddError('Call Type must be unique');" & vbCrLf &
+                              "  }" & vbCrLf &
+                              "}"
+      End With
 
     End Sub
 
