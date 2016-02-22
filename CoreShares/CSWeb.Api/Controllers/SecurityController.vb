@@ -28,7 +28,7 @@ Public Class SecurityController
 
       Dim Ident As Singular.Web.Security.IWebIdentity = Singular.Web.Security.GetPrinciple.Identity
 
-      Dim ExpiryDate As Date = Now.AddDays(7)
+      Dim ExpiryDate As Date = Now.AddMinutes(10)
 
       Return New LoginResult() With {.AuthToken = Ident.GetAuthToken(ExpiryDate), .ExpiryDate = ExpiryDate}
 

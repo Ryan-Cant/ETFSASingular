@@ -214,7 +214,6 @@
     <Compile Include="Controllers\PortfolioController.vb" />
     <Compile Include="Controllers\SecurityController.vb" />
     <Compile Include="Controllers\TradeTypeController.vb" />
-    <Compile Include="CSIdentity.vb" />
     <Compile Include="ExceptionFilter.vb" />
     <Compile Include="Global.asax.vb">
       <DependentUpon>Global.asax</DependentUpon>

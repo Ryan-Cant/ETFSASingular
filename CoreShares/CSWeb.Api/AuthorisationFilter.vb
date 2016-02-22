@@ -5,7 +5,7 @@ Public Class AuthorisationFilter
   Inherits ApiAuthFilter
 
   Public Overrides Function RefetchPrincipal(UserName As String) As Singular.Security.IPrincipal
-    Return Singular.Web.Security.WebPrinciple(Of CSIdentity).Refetch(UserName, Singular.Web.Security.AuthType.HTTPHeader)
+    Return Singular.Web.Security.WebPrinciple(Of CSLib.Security.CSIdentity).Refetch(UserName, Singular.Web.Security.AuthType.HTTPHeader)
   End Function
 
 End Class
