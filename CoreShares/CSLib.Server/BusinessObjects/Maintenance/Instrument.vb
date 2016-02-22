@@ -125,7 +125,7 @@ Namespace Maintenance
 
       MyBase.AddBusinessRules()
       Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of InstrumentList, Instrument)({InstrumentCodeProperty}))
-
+      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of InstrumentList, Instrument)({InstrumentProperty}))
       With AddWebRule(InstrumentCodeProperty)  'checks Instrument Code Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
@@ -134,6 +134,18 @@ Namespace Maintenance
                               "  }" & vbCrLf &
                               "}"
       End With
+
+
+
+      With AddWebRule(InstrumentProperty)  'checks Instrument Code Duplicates
+        .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
+                              "for(var i = 0; i < list.length; i++) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].Instrument().toLowerCase()  == Value.toLowerCase()) {" & vbCrLf &
+                              "    CtlError.AddError('Instrument must be unique');" & vbCrLf &
+                              "  }" & vbCrLf &
+                              "}"
+      End With
+
 
 
     End Sub

@@ -43,6 +43,7 @@
 <% Using h = Helpers
     
     h.Control(New Singular.Web.MaintenanceHelpers.MaintenanceStateControl)
+ 
     
   End Using%>
 

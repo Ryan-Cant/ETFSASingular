@@ -110,12 +110,21 @@ Namespace Maintenance
 
       MyBase.AddBusinessRules()
       Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of BankList, Bank)({BankNameProperty}))
-
+      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of BankList, Bank)({DefaultBranchCodeProperty}))
       With AddWebRule(BankNameProperty) 'checks BankName Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
                               "  if(list[i] != CtlError.Object && list[i].BankName().toLowerCase()  == Value.toLowerCase()) {" & vbCrLf &
                               "    CtlError.AddError('Bank Name must be unique');" & vbCrLf &
+                              "  }" & vbCrLf &
+                              "}"
+      End With
+
+      With AddWebRule(DefaultBranchCodeProperty) 'checks BankName Duplicates
+        .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
+                              "for(var i = 0; i < list.length; i++) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].DefaultBranchCode().toLowerCase()  == Value.toLowerCase()) {" & vbCrLf &
+                              "    CtlError.AddError('Default Branch Code must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"
       End With
