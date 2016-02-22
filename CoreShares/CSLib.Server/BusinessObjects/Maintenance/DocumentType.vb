@@ -34,8 +34,9 @@ Namespace Maintenance
     ''' Gets and sets the Document Type value
     ''' </summary>
     <Display(Name:="Document Type", Description:=""),
+     Required(ErrorMessage:="Document Type required"),
     StringLength(50, ErrorMessage:="Document Type cannot be more than 50 characters")>
-  Public Property DocumentType() As String
+    Public Property DocumentType() As String
       Get
         Return GetProperty(DocumentTypeProperty)
       End Get
