@@ -9,7 +9,10 @@
       With h.Toolbar
         '.Helpers.MessageHolder().Style.FloatRight()
         .Helpers.HTML.Heading1("Operator Comments")
-        h.MessageHolder().AddBinding(Singular.Web.KnockoutBindingString.visible, "!$root.IsDirty()")
+        With h.MessageHolder()
+          '.AddBinding(Singular.Web.KnockoutBindingString.visible, "!$root.IsDirty()")
+        End With
+        
         
         .Helpers.Button(Singular.Web.DefinedButtonType.Save)
         With .Helpers.Button(Singular.Web.DefinedButtonType.Undo)
