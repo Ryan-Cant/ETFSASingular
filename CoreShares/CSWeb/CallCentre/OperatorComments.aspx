@@ -10,7 +10,7 @@
         '.Helpers.MessageHolder().Style.FloatRight()
         .Helpers.HTML.Heading1("Operator Comments")
         With h.MessageHolder()
-          '.AddBinding(Singular.Web.KnockoutBindingString.visible, "!$root.IsDirty()")
+          .AddBinding(Singular.Web.KnockoutBindingString.visible, "!$root.IsDirty()")
         End With
         
         
