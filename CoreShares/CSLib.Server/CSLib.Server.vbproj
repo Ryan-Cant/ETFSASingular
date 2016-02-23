@@ -97,7 +97,8 @@
     <Compile Include="BusinessObjects\API\GlobalAPI\Instrument.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Person.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Withdrawals.vb" />
-    <Compile Include="BusinessObjects\API\ThisIsMeAPI.vb" />
+    <Compile Include="BusinessObjects\API\ThisIsMe\CallBacks.vb" />
+    <Compile Include="BusinessObjects\API\ThisIsMe\ThisIsMeAPI.vb" />
     <Compile Include="BusinessObjects\CallCentre\CallType.vb" />
     <Compile Include="BusinessObjects\CallCentre\CallTypeList.vb" />
     <Compile Include="BusinessObjects\CallCentre\ReadOnly\ROCallType.vb" />

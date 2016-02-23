@@ -253,7 +253,7 @@ Namespace API
       Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
       If ir.status <> RESPONSE_STATUS.ERROR Then
         response = AddAlert(inv.email_address, AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, ir.response.tim_id)
-        response = TokenConfirmation(ir.response.tim_id, "A88E1BE6-9CD45B41-679F149B")
+        response = TokenConfirmation(ir.response.tim_id, "E7A4C491-2E13F316-5F5FE67C")
       End If
 
       Return ir
@@ -414,7 +414,7 @@ Namespace API
       For i As Integer = 0 To ParamNames.Count - 1
         If Not String.IsNullOrEmpty(ParamValues(i)) Then request.AddParameter(ParamNames(i), ParamValues(i), ParameterType.GetOrPost)
       Next
-      If Modules IsNot Nothing Then request.AddParameter("modules", request.JsonSerializer.Serialize(Modules), ParameterType.QueryString)
+      If Modules IsNot Nothing Then request.AddParameter("modules", request.JsonSerializer.Serialize(Modules), ParameterType.GetOrPost)
       If files IsNot Nothing Then
         For Each f In files
           request.AddFile(String.Format("{0}[]", f.module), f.file, f.filename)

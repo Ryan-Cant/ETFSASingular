@@ -12,6 +12,9 @@
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
 
+    Dim str As String = "[{""info"": {""update_from"": ""VS0"", ""update_to"": ""VS1"", ""update_type"": ""PROFILE VERIFICATION STATUS CHANGE""}, ""timestamp"": ""2016-02-15T14:32:36.368429+00:00"", ""triggered_alert"": ""WHEN A USERS VERIFICATION STATUS CHANGES"", ""tim_id"": ""TIM_9DFF707B-84589E67-1D575E2A"", ""module"": null}]"
+    Dim obj As CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange() = Newtonsoft.Json.JsonConvert.DeserializeObject(Of CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange())(str)
+
     CSLib.API.GlobalAPI.Withdrawals.PostRecurringWithdrawal("8303195068085", True, Now, 6, 1000, "Monthly", "March", "162411061562066939", 100, 100)
 
     CSLib.API.GlobalAPI.Person.GetRoles("8303195068085")
@@ -79,5 +82,7 @@
 
 
   End Sub
+
+
 
 End Class

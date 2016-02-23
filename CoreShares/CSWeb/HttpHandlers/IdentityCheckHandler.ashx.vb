@@ -1,5 +1,6 @@
 ﻿Imports System.Web
 Imports System.Web.Services
+Imports CSLib.API.ThisIsMe.CallBacks
 
 Public Class IdentityCheckHandler
   Implements System.Web.IHttpHandler
@@ -11,13 +12,23 @@ Public Class IdentityCheckHandler
 
       context.Response.ContentType = "text/plain"
 
-      'context.Response.Write("Hello World!")
       Using resp As IO.Stream = context.Request.InputStream
         Using sr As New IO.StreamReader(resp)
-
-          cmd = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", "@Response", sr.ReadToEnd())
-          cmd.Execute()
-          cmd = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", "@Response", context.Request.Form("results"))
+          Dim str As String = context.Request.Form("results")
+          cmd = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", "@Response", str)
+          Dim obj As VerificationStatusChange() = Newtonsoft.Json.JsonConvert.DeserializeObject(Of VerificationStatusChange())(str)
+          If obj.Count > 0 Then
+            Dim FICAVerified As Boolean = False
+            If obj(0).info.update_to = CSLib.API.ThisIsMeAPI.VERIFIVATION_STATUS.VS1 Then
+              FICAVerified = True
+            End If
+            Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
+            cProc.Parameters.AddWithValue("@UserID", DBNull.Value)
+            cProc.Parameters.AddWithValue("@FicaVerified", FICAVerified)
+            cProc.Parameters.AddWithValue("@ErrorMessage", obj(0).info.update_type)
+            cProc.Parameters.AddWithValue("@tim_id", obj(0).tim_id)
+            cProc = cProc.Execute()
+          End If
           cmd.Execute()
         End Using
       End Using
