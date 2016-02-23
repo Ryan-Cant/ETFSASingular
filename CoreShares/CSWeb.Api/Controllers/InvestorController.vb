@@ -155,4 +155,43 @@ Public Class InvestorController
 
   End Sub
 
+
+  Public Function ChangePassword(<FromBody()> ByVal Model As Api.Models.ChangePassword) As APIResponse
+
+
+    Dim Response As New APIResponse()
+    Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+
+    ' Verify Password
+    Dim ChangePasswordRequest = New CSLib.Security.ChangePassword
+    With ChangePasswordRequest
+      .OldPassword = Model.OldPassword
+      .NewPassword = Model.NewPassword
+    End With
+    If Not ChangePasswordRequest.IsValid Then
+      APIHelpers.BuildErrorLists(ApiErrorList, ChangePasswordRequest)
+      Response.APIValidationMessageList = ApiErrorList
+    Else
+      Try
+        Dim ChangePasswordResult = ChangePasswordRequest.SaveNewPassword()
+        If ChangePasswordResult = "" Then
+          Response.Success = True
+        Else
+          Dim ae = New APIValidationMessage()
+          ae.Detail = ChangePasswordResult
+          ae.PrimaryProperty = "ChangePassword"
+          ApiErrorList.Add(ae)
+          Response.APIValidationMessageList = ApiErrorList
+        End If
+      Catch ex As Exception
+        'Throw New HttpException(401, "Unauthorised")
+        Throw ex
+      End Try
+
+    End If
+
+    Return Response
+
+  End Function
+
 End Class

@@ -1069,6 +1069,26 @@ Public Class Form1
     End If
 
   End Sub
+
+  Private Sub btChangePassword_Click(sender As Object, e As EventArgs) Handles btChangePassword.Click
+    If LoggedIn() Then
+
+      'Dim GUID As Guid
+      'GUID = GUID.NewGuid()
+
+      Dim ChangePassword As New CSWeb.Api.Models.ChangePassword() With {
+        .OldPassword = tbOldPassword.Text,
+        .NewPassword = tbNewPassword.Text
+      }
+      '.Guid = GUID,
+      '.InvestorID = tbInvestorID.Text,
+
+      Post("Investor", "ChangePassword", ChangePassword)
+
+    End If
+
+
+  End Sub
 End Class
 
 
