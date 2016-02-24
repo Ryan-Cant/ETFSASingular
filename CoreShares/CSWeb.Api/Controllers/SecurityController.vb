@@ -1,5 +1,6 @@
 ﻿Imports System.Net
 Imports System.Web.Http
+Imports CSLib.Security
 
 
 Public Class SecurityController
@@ -80,10 +81,22 @@ Public Class SecurityController
           Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
           ApiErrorList.Add(ae)
           Response.APIValidationMessageList = ApiErrorList
+        Else
+
+          If Not CSLib.Integration.InvestorIntegration.GenerateRegistrationEmail(Reg) Then
+            Dim ae = New APIValidationMessage()
+            ae.Detail = "Verification Email not sent"
+            ae.PrimaryProperty = "Registration"
+            Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+            ApiErrorList.Add(ae)
+            Response.APIValidationMessageList = ApiErrorList
+          End If
+
         End If
       End With
 
       Return Response
+
     Catch DataPortalEx As Csla.DataPortalException
       Dim InnerEx = DataPortalEx.InnerException
       If InnerEx.InnerException IsNot Nothing AndAlso InnerEx.InnerException.GetType() = GetType(System.Data.SqlClient.SqlException) Then

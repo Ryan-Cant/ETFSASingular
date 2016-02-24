@@ -336,6 +336,87 @@ Namespace Integration
 #End Region
 
 
+#Region " Correspondence "
+
+    Public Shared Function GenerateVerificationEmailSalt(RecordUID As Guid, EmailAddress As String) As String
+
+      'Create Email Verification and return Salt
+
+      Try
+
+        Dim NewSalt = Uri.EscapeDataString(Convert.ToBase64String(CSLib.Security.Crypto.CreateSalt()))
+        Dim EmailVerification = CSLib.Security.EmailVerification.NewEmailVerification
+        With EmailVerification
+          .EmailAddress = EmailAddress
+          .RecordUID = RecordUID
+          .Salt = NewSalt
+        End With
+
+        Dim Save As Singular.SaveHelper = EmailVerification.TrySave(GetType(CSLib.Security.EmailVerificationList))
+        With Save
+          If Not .Success Then
+            Throw .Error
+          Else
+            ' Verification Email Created
+            Return EmailVerification.Salt
+          End If
+        End With
+
+        Return ""
+
+      Catch ex As Exception
+        Throw ex
+      End Try
+
+    End Function
+
+
+    Public Shared Function GenerateRegistrationEmail(Registration As CSLib.Security.Registration) As Boolean
+      ' Creates a registration confirmation Email that will be sent by the scheduler.
+      Dim Success As Boolean = False
+      Try
+        Dim Salt As String = GenerateVerificationEmailSalt(Registration.Guid, Registration.EmailAddress)
+        Dim RegLink As String
+        RegLink = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).RegistrationVerificationURL
+        RegLink += Salt
+
+        Singular.Emails.EMailBuilder.Create(Registration.EmailAddress, RegLink).Save()
+
+        Success = True
+
+      Catch ex As Exception
+        Throw ex
+      End Try
+
+      Return Success
+
+    End Function
+
+
+    Public Shared Function SendOTP(Investor As CSLib.Investors.Investor) As Boolean
+
+      Dim OTP = CSLib.Security.Crypto.GenerateOTP()
+
+      If Not IsNothing(Investor) Then
+      If Investor.OTPMethod = CommonData.Enums.OTPMethod.Email Then
+        'Generate Email OTP
+          ' Do we store OTP in a table or do it live in code, does it need a timeout ???
+
+      Else
+        'Generate SMS OTP
+          ' Do we store OTP in a table or do it live in code, does it need a timeout ???
+
+      End If
+      Else
+
+        Return False
+      End If
+
+      Return True
+
+    End Function
+
+#End Region
 
 
 #End Region

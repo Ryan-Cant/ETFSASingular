@@ -18,8 +18,8 @@ Namespace Installer
       serviceInstaller = New ServiceInstaller()
 
       'Configure Installers
-      processInstaller.Account = ServiceAccount.NetworkService
-      'processInstaller.Username = "Singular\"
+      processInstaller.Account = ServiceAccount.User
+      'processInstaller.Username = ""
       'processInstaller.Password = ""
 
       serviceInstaller.StartType = ServiceStartMode.Automatic

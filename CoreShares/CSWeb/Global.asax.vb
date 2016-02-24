@@ -16,6 +16,7 @@ Public Class Global_asax
     Singular.SystemSettings.RegisterSettingsClass(Of CSLib.SystemSettings.GeneralSettings)()
     Singular.SystemSettings.RegisterSettingsClass(Of CSLib.SystemSettings.GlobalAPISettings)()
     Singular.SystemSettings.RegisterSettingsClass(Of CSLib.SystemSettings.CorrespondenceSettings)()
+    Singular.SystemSettings.RegisterSettingsClass(Of CSLib.SystemSettings.CodeFuncAPISettings)()
     Singular.Documents.Settings.DocumentHashesEnabled = True
 
   End Sub

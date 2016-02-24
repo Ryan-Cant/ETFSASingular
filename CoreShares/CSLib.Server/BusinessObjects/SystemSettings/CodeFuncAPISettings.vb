@@ -1,0 +1,33 @@
+﻿Imports System.ComponentModel.DataAnnotations
+Imports System.ComponentModel
+
+Namespace SystemSettings
+
+  <Serializable>
+  Public Class CodeFuncAPISettings
+    Inherits Singular.SystemSettings.SettingsSection(Of CodeFuncAPISettings)
+
+
+    <Display(Description:="Website Base URL")>
+    Public Property WebsiteBaseURL As String = ""
+
+    <Display(Description:="Registration Verification URL")>
+    Public Property RegistrationVerificationURL As String = ""
+
+
+    Public Overrides ReadOnly Property Description As String
+      Get
+        Return "CodeFunc API Settings"
+      End Get
+    End Property
+
+    Public Overrides ReadOnly Property Name As String
+      Get
+        Return "CodeFunc API Settings"
+      End Get
+    End Property
+
+
+  End Class
+
+End Namespace

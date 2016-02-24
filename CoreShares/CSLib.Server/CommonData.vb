@@ -87,6 +87,11 @@ Public Class CommonData
 
   Public Shadows Class Enums
 
+    Public Enum OTPMethod As Integer
+      Email = 1
+      SMS = 2
+    End Enum
+
     Public Enum InvestorStatus
       EmailConfirmed = 1
       InvestorTypeSelected = 2
