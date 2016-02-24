@@ -16,7 +16,7 @@ Namespace API.GlobalAPI
     ''' <param name="TaxFreeInd"></param>
     ''' <returns></returns>
     ''' <remarks></remarks>
-    Public Shared Function PostContract(IDNo As String, investor_oid As String, TaxFreeInd As Boolean)
+    Public Shared Function PostContract(IDNo As String, TaxFreeInd As Boolean, Optional investor_oid As String = "")
 
       Dim product_name As String = GlobalAPI.GetProductName(TaxFreeInd)
       If GetContracts(IDNo).Where(Function(f) f.product = product_name).FirstOrDefault IsNot Nothing Then
@@ -55,6 +55,42 @@ Namespace API.GlobalAPI
 
       Dim product_name As String = GlobalAPI.GetProductName(TaxFreeInd)
       Return GetContracts(IDNo).Where(Function(f) f.product = product_name).FirstOrDefault
+
+    End Function
+
+    Public Shared Function CheckContract(Investor As Investors.Investor, PortfolioID As Integer)
+
+      Try
+        Dim PortfolioList As Investors.PortfolioList = Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
+        Dim Portfolio As Investors.Portfolio = PortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).First
+        Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
+        Dim contract = CSLib.API.GlobalAPI.Contract.GetContract(Investor.IDNo, TaxFree)
+        If contract Is Nothing Then
+          'create it
+          Dim PersonOID = CSLib.API.GlobalAPI.Person.GetPersonOID(Investor.IDNo)
+          If String.IsNullOrEmpty(PersonOID) Then
+            'create person if they don't exist on Global API
+            CSLib.API.GlobalAPI.Person.PostPerson(Investor, PortfolioList)
+          Else
+            'create the contract
+            CSLib.API.GlobalAPI.Contract.PostContract(Investor.IDNo, TaxFree)
+          End If
+        End If
+        Return True
+      Catch ex As Exception
+        'log error and return message
+        Return False
+      End Try
+
+    End Function
+
+    Shared Function GetContractBalance(IDNo As String, TaxFreeInd As Boolean) As Decimal
+
+      Dim contract_oid As String = GetContract(IDNo, TaxFreeInd).id
+      'Dim result As String = GlobalAPI.GetResponseStreamResult(String.Format("/rest/contracts/urn:tau:natural:contract:{0}/portfolio/available/?cash=Yes&date={1}", contract_oid, Now.ToString("yyyy-MM-dd")), HttpWebRequestType.GET)
+      Dim result As String = GlobalAPI.GetResponseStreamResult(String.Format("/rest/contracts/urn:tau:persistent:{0}:0/portfolio/available/?cash=Yes&date={1}", contract_oid, Now.ToString("yyyy-MM-dd")), HttpWebRequestType.GET)
+      Dim obj = System.Web.Helpers.Json.Decode(result)
+      Return obj.cash_value.total.number
 
     End Function
 

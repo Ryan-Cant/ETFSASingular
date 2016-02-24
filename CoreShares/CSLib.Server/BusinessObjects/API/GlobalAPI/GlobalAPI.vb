@@ -27,7 +27,7 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Private Shared Function GetRequest(address As String, HttpWebRequestType As HttpWebRequestType, Json As String) As System.Net.HttpWebRequest
+    Friend Shared Function GetRequest(address As String, HttpWebRequestType As HttpWebRequestType, Json As String) As System.Net.HttpWebRequest
 
       Dim req As System.Net.HttpWebRequest
       If address.ToLower.StartsWith("https") Then
@@ -48,6 +48,26 @@ Namespace API.GlobalAPI
       End If
 
       Return req
+
+    End Function
+
+    Friend Shared Function GetResponseStream(address As String, HttpWebRequestType As HttpWebRequestType, Optional Json As String = "", Optional ByRef [error] As String = "") As IO.Stream
+
+      Dim req = GlobalAPI.GetRequest(address, HttpWebRequestType, Json)
+      Dim result As String = ""
+      Try
+        Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "", result)
+          Return resp
+        End Using
+      Catch ex As Net.WebException
+        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
+          [error] = sr.ReadToEnd()
+          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "Error", result)
+          System.Diagnostics.Debug.Print([error])
+        End Using
+      End Try
+      Return Nothing
 
     End Function
 
@@ -163,9 +183,11 @@ Namespace API.GlobalAPI
 
     Friend Shared Function GetProductName(TaxFreeInd As Boolean) As String
 
-      Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).NormalInvestmentPlanName
+      Dim product_name As String = ""
       If TaxFreeInd Then
         product_name = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).TaxFreeSavingsPlanName
+      Else
+        product_name = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).NormalInvestmentPlanName
       End If
       Return product_name
 

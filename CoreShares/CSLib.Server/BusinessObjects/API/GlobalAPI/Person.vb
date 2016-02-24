@@ -40,7 +40,7 @@ Namespace API.GlobalAPI
 
         'now create the contract
         For Each p In PL
-          Contract.PostContract(person.personal_detail.id_number, investor_oid, CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree)
+          Contract.PostContract(person.personal_detail.id_number, CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree, investor_oid)
         Next
 
       Catch ex As Net.WebException

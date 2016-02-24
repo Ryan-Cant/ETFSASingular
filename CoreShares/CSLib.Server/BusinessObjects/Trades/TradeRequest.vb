@@ -249,7 +249,7 @@ Namespace Trades
                                   If CSLib.Integration.InvestorIntegration.CheckAvailableBalance(c.PortfolioID, c.Amount) Then
                                     Return ""
                                   Else
-                                    Return "Insufiicient funds in trading account."
+                                    Return "Insufficient funds in trading account."
                                   End If
                                 End If
                                 Return ""
@@ -263,7 +263,7 @@ Namespace Trades
                                   If CSLib.Integration.InvestorIntegration.CheckAvailableUnits(c.InstrumentID, c.NoOfUnits) Then
                                     Return ""
                                   Else
-                                    Return "Insufiicient units available to sell.."
+                                    Return "Insufficient units available to sell.."
                                   End If
                                 End If
                                 Return ""

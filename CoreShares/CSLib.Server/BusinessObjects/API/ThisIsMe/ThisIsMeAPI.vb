@@ -242,8 +242,8 @@ Namespace API
                      files As List(Of ThisIsMeFile), callback As String, activation_link As String, reason_text As String) As InviteResponse
 
       Dim inv As New InviteRequest(first_name, last_name, email_address, gender, title, files, activation_link, reason_text)
-      Dim response As String = DeleteAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
-      response = AddAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
+      Dim response As String '= DeleteAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
+      'response = AddAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
       inv.SetIdentityModule(id_number, ThisIsMeAPI.id_type)
       inv.SetMobileNumberModule(mobile_number)
       inv.SetAddressModule(postal_code, street_1, street_2, suburb, city, province, country)

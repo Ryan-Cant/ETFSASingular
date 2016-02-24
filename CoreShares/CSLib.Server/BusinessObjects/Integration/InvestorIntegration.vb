@@ -136,7 +136,6 @@ Namespace Integration
 
 #Region " Trades "
 
-
     Public Shared Function CreatePurchaseTradeRequest(PortfolioID As Integer, InstrumentID As Integer, PaymentMothodID As Integer, Amount As Decimal) As CSLib.Trades.TradeRequest
 
       Dim tr = CSLib.Trades.TradeRequest.NewTradeRequest
@@ -185,7 +184,6 @@ Namespace Integration
 
     End Function
 
-
     Public Shared Function CreateDepositTradeRequest(PortfolioID As Integer, Amount As Decimal) As CSLib.Trades.TradeRequest
 
       Dim tr As New CSLib.Trades.TradeRequest
@@ -204,7 +202,6 @@ Namespace Integration
       Return tr
 
     End Function
-
 
     Public Shared Function CreateWithdrawalTradeRequest(PortfolioID As Integer, Amount As Decimal, Percentage As Decimal) As CSLib.Trades.TradeRequest
 
@@ -225,8 +222,6 @@ Namespace Integration
       Return tr
 
     End Function
-
-
 
     Public Shared Function SubmitPendingTrades(Investor As CSLib.Investors.Investor) As Boolean
 
@@ -269,7 +264,6 @@ Namespace Integration
 
     End Function
 
-
     Public Shared Function CheckAvailableUnits(InstrumentID As Integer, NoOfUnits As Integer) As Boolean
 
       ' Do some Global magic here
@@ -279,6 +273,12 @@ Namespace Integration
     End Function
     ' Check what functionality needs to be added here and what can be handled using validation rules in the Business objects
     Public Shared Function CheckAvailableBalance(PortfolioID As Integer, Amount As Decimal) As Boolean
+      'delete this
+    End Function
+
+    Public Shared Function CheckAvailableBalance(Investor As Investors.Investor, PortfolioID As Integer, Amount As Decimal) As Boolean
+
+      If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID) Then Return False
 
       Dim TRL = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, False)
       Dim PendingAmount As Decimal = 0.0
@@ -286,7 +286,10 @@ Namespace Integration
 
       'TODO: Get this from Global
       ' Get available Balance from Global Take Global's pending trades into account as well.
-      AvailableBalance = 100000
+      Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
+      Dim Portfolio = PortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).First
+      Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
+      AvailableBalance = API.GlobalAPI.Contract.GetContractBalance(Investor.IDNo, TaxFree)
 
 
 
@@ -303,7 +306,6 @@ Namespace Integration
       End If
 
     End Function
-
 
 
 #End Region
