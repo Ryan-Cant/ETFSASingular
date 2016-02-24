@@ -9,6 +9,11 @@
     'WriteProgress("LoggingEnabled = False")
     Singular.Service.LogFile.LoggingEnabled = False
 
+    Try
+      WriteProgress("Break here")
+    Catch ex As Exception
+      mEventLog.WriteEntry(Singular.Debug.RecurseExceptionMessage(ex))
+    End Try
     Me.AddProgram(New SystemProgram)
     Me.AddProgram(New CSEmailScheduledProgram)
     Me.AddProgram(New CSGlobalProgram)
