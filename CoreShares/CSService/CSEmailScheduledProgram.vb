@@ -4,7 +4,7 @@ Public Class CSEmailScheduledProgram
   Inherits Singular.Service.EmailScheduleBase
 
   Public Sub New()
-    MyBase.New("Email Sender", 1)
+    MyBase.New("Email Sender", 2)
   End Sub
 
   Protected Overrides Function DefaultMailCredential() As Singular.Emails.SingularMailSettings.MailCredential

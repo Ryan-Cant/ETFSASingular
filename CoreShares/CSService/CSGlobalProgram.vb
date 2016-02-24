@@ -6,11 +6,11 @@
   End Sub
 
   Protected Overrides Function StartSchedule() As Boolean
-
+    Return True
   End Function
 
   Protected Overrides Function StopSchedule() As Boolean
-
+    Return True
   End Function
 
   Protected Overrides Sub TimeUp()

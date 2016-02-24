@@ -5,13 +5,21 @@
 
   Protected Overrides Sub AddServerPrograms()
 
-    'Singular.Service.LogFile.WriteLogEntry("Adding Programs")
-
     'Log file breaks things... Cannot write to log file cause its being used by another process.
+    'WriteProgress("LoggingEnabled = False")
     Singular.Service.LogFile.LoggingEnabled = False
 
     Me.AddProgram(New SystemProgram)
     Me.AddProgram(New CSEmailScheduledProgram)
+    Me.AddProgram(New CSGlobalProgram)
+
+
+  End Sub
+
+  Protected Overrides Sub PreSetup()
+    MyBase.PreSetup()
+
+    Singular.Settings.OverridingPath = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData) & "\CoreSharesService"
 
   End Sub
 
@@ -26,6 +34,10 @@
       Return SchedulerVersionNo
     End Get
   End Property
+
+  Protected Overrides Function HideConnectionPassword() As String
+    Return True
+  End Function
 
   ' The main entry point for the process
   <MTAThread()> _

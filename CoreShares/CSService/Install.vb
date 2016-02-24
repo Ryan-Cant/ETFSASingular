@@ -18,9 +18,9 @@ Namespace Installer
       serviceInstaller = New ServiceInstaller()
 
       'Configure Installers
-      processInstaller.Account = ServiceAccount.LocalSystem
-      'processInstaller.Username = "EESchedulerGeneral@equityexpress.co.za"
-      'processInstaller.Password = "Singular1"
+      processInstaller.Account = ServiceAccount.NetworkService
+      'processInstaller.Username = "Singular\"
+      'processInstaller.Password = ""
 
       serviceInstaller.StartType = ServiceStartMode.Automatic
       serviceInstaller.ServiceName = SchedulerServiceName
