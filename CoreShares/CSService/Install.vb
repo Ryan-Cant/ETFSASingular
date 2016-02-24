@@ -13,6 +13,22 @@ Namespace Installer
       ' Setup Base Class
       MyBase.New()
 
+      'Instantiate Installers
+      processInstaller = New ServiceProcessInstaller()
+      serviceInstaller = New ServiceInstaller()
+
+      'Configure Installers
+      processInstaller.Account = ServiceAccount.LocalSystem
+      'processInstaller.Username = "EESchedulerGeneral@equityexpress.co.za"
+      'processInstaller.Password = "Singular1"
+
+      serviceInstaller.StartType = ServiceStartMode.Automatic
+      serviceInstaller.ServiceName = SchedulerServiceName
+      'serviceInstaller.ServicesDependedOn = New String() {"MSSQL$SQL2012"}
+
+      'Add them to the list of installers to install
+      Installers.Add(serviceInstaller)
+      Installers.Add(processInstaller)
     End Sub
 
   End Class
