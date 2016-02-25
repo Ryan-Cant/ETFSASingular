@@ -143,6 +143,41 @@ Public Class SecurityController
 
   End Function
 
+  ' PUT api/Register
+  <AllowAnonymous>
+  Public Function ActivateRegistationEmail(ByVal QueryString As String) As APIResponse
+
+    ' Verify Email Address
+
+    Dim cProc As New Singular.CommandProc("[updProcs].[updRegistration]")
+    cProc.Parameters.AddWithValue("@QueryString", QueryString)
+    cProc.CommandType = CommandType.StoredProcedure
+    cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+    cProc = cProc.Execute()
+
+    Dim Response As New APIResponse()
+    'Response.GUID = guid
+    Response.ObjectType = "RegistrationActivation"
+
+    If cProc.DataRow(0) = 0 Then
+      Response.Success = False
+
+      Dim ae = New APIValidationMessage()
+      ae.Detail = cProc.DataRow(1).ToString
+      ae.PrimaryProperty = "RegistrationActivation"
+      Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+      ApiErrorList.Add(ae)
+      Response.APIValidationMessageList = ApiErrorList
+
+    Else
+      Response.Success = True
+    End If
+
+    Return Response
+
+  End Function
+
+
   <AllowAnonymous>
   Public Function ThrowException(ByVal ThrowEx As Boolean) As APIResponse
 
