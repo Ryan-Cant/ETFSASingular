@@ -271,9 +271,12 @@ Namespace Integration
       Return True
 
     End Function
-    ' Check what functionality needs to be added here and what can be handled using validation rules in the Business objects
+
     Public Shared Function CheckAvailableBalance(PortfolioID As Integer, Amount As Decimal) As Boolean
-      'delete this
+
+      Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+      Return CheckAvailableBalance(Investor, PortfolioID, Amount)
+
     End Function
 
     Public Shared Function CheckAvailableBalance(Investor As Investors.Investor, PortfolioID As Integer, Amount As Decimal) As Boolean
@@ -289,8 +292,11 @@ Namespace Integration
       Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
       Dim Portfolio = PortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).First
       Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
-      AvailableBalance = API.GlobalAPI.Contract.GetContractBalance(Investor.IDNo, TaxFree)
 
+      'TODO: IMpliment Global Balance Checks
+
+      'Dim x = API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, TaxFree)
+      'x.Instruments(0).
 
 
       For Each tr In TRL
