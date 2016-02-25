@@ -380,7 +380,17 @@ Namespace Integration
         RegLink = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).RegistrationVerificationURL
         RegLink += Salt
 
-        Singular.Emails.EMailBuilder.Create(Registration.EmailAddress, RegLink).Save()
+
+
+        '  Singular.Emails.EMailBuilder.Create(Registration.EmailAddress, RegLink)
+
+        ' Dim row = Singular.CommandProc.GetDataRow("CmdProcs.cmdFireSellInfo", {"@OrderID"}, {OrderID})
+
+        Singular.Emails.EMailBuilder.Create(Registration.EmailAddress, "Core Shares Registration Confirmation") _
+          .AddParagraph("Please click the following link to confirm your email address: {0}.", RegLink) _
+          .AddParagraph("Thanks") _
+        .Save()
+
 
         Success = True
 
