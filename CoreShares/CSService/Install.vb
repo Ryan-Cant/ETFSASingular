@@ -19,8 +19,9 @@ Namespace Installer
 
       'Configure Installers
       processInstaller.Account = ServiceAccount.User
-      'processInstaller.Username = ""
+      'processInstaller.Username = "Singular\CGunther"
       'processInstaller.Password = ""
+      'Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).GetDecryptedOutgoingMailPassword.ToString
 
       serviceInstaller.StartType = ServiceStartMode.Automatic
       serviceInstaller.ServiceName = SchedulerServiceName
