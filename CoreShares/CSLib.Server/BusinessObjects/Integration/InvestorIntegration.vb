@@ -279,11 +279,14 @@ Namespace Integration
 
     End Function
 
+
+
+
     Public Shared Function CheckAvailableBalance(Investor As Investors.Investor, PortfolioID As Integer, Amount As Decimal) As Boolean
 
       If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID) Then Return False
 
-      Dim TRL = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, False)
+      Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, False)
       Dim PendingAmount As Decimal = 0.0
       Dim AvailableBalance As Decimal = 0
 
@@ -295,11 +298,11 @@ Namespace Integration
 
       'TODO: IMpliment Global Balance Checks
 
-      'Dim x = API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, TaxFree)
-      'x.Instruments(0).
+      'Dim cb = API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, TaxFree)
+      ' cb.Instruments(0).
 
 
-      For Each tr In TRL
+      For Each tr In PendingTrades
         ' If tr.TradeRequestID <> Me.TradeRequestID Then
         PendingAmount += tr.Amount
         'End If
@@ -315,6 +318,48 @@ Namespace Integration
 
 
 #End Region
+
+
+#Region " Portfolio Balance "
+
+    Public Shared Function GetInvestorPortfolioBalance(Investor As CSLib.Investors.Investor, PortfolioID As Integer) As GlobalAPI.Contract.PortfolioBalance
+
+      If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID) Then Return New GlobalAPI.Contract.PortfolioBalance
+
+      Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, False)
+      Dim PendingAmount As Decimal = 0.0
+      Dim AvailableBalance As Decimal = 0
+
+      ' Get available Balance from Global Take Global's pending trades into account as well.
+      Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
+      Dim Portfolio = PortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).First
+      Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
+
+      Dim ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, TaxFree)
+
+      If Not IsNothing(ContractBalances) Then
+          For Each Instrument In ContractBalances.Instruments
+            With Instrument
+              For Each tr In PendingTrades
+                If CSLib.Maintenance.InstrumentList.GetInstrumentList(tr.InstrumentID).First.InstrumentCode = Instrument.InstrumentCode Then
+                .ValuePending += tr.Amount
+                .UnitsPending += tr.NoOfUnits
+                ContractBalances.PendingBalance += .ValuePending
+                End If
+              Next
+            End With
+          Next
+      End If
+
+
+      Return ContractBalances
+
+    End Function
+
+
+
+#End Region
+
 
 #Region " User "
 
@@ -409,15 +454,15 @@ Namespace Integration
       Dim OTP = CSLib.Security.Crypto.GenerateOTP()
 
       If Not IsNothing(Investor) Then
-      If Investor.OTPMethod = CommonData.Enums.OTPMethod.Email Then
-        'Generate Email OTP
+        If Investor.OTPMethod = CommonData.Enums.OTPMethod.Email Then
+          'Generate Email OTP
           ' Do we store OTP in a table or do it live in code, does it need a timeout ???
 
-      Else
-        'Generate SMS OTP
+        Else
+          'Generate SMS OTP
           ' Do we store OTP in a table or do it live in code, does it need a timeout ???
 
-      End If
+        End If
       Else
 
         Return False

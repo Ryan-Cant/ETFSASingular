@@ -75,4 +75,32 @@ Public Class PortfolioController
   End Function
 
 
+  Public Function GetPortfolioBalance(ByVal guidString As String) As Api.Models.PortfolioBalance
+
+    Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+    Dim Portfolio = GetPortfolioObject(guidString)
+    Dim InvestorPortfolioBalance = CSLib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(Investor, Portfolio.PortfolioID)
+
+    Dim PortfolioBalance = New Api.Models.PortfolioBalance
+
+
+    APIHelpers.BuildModelFromObject(PortfolioBalance, InvestorPortfolioBalance)
+
+    If Not IsNothing(PortfolioBalance) Then
+      With PortfolioBalance
+        For Each Instrument In InvestorPortfolioBalance.Instruments
+          Dim InstrumentBalance = New Api.Models.PortfolioBalance.InstrumentBalance
+          APIHelpers.BuildModelFromObject(InstrumentBalance, Instrument)
+          .Instruments.Add(InstrumentBalance)
+        Next
+      End With
+
+    End If
+
+
+    Return PortfolioBalance
+
+  End Function
+
+
 End Class

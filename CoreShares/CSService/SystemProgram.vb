@@ -18,5 +18,11 @@
 
   Protected Overrides Sub TimeUp()
     WriteProgress("CoreShares System Service running")
+
+    Dim cProc As New Singular.CommandProc("[cmdProcs].[cmdClearOldProgramLogs]")
+    cProc.CommandType = CommandType.StoredProcedure
+    cProc = cProc.Execute()
+
+    WriteProgress("Old Logs Cleared")
   End Sub
 End Class

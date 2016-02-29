@@ -137,6 +137,7 @@ Namespace API.GlobalAPI
       Public Property AvailableBalance As Decimal = 0
       Public Property Instruments As New List(Of InstrumentBalance)
       Public Property ValuationDate As Date
+      Public Property PendingBalance As Decimal = 0
 
       Public Class InstrumentBalance
 
@@ -151,6 +152,8 @@ Namespace API.GlobalAPI
         Public Property ValueAvailable As Decimal = 0
         Public Property ValueAccrued As Decimal = 0
         Public Property PriceDate As Date
+        Public Property UnitsPending As Decimal = 0
+        Public Property ValuePending As Decimal = 0
       End Class
 
     End Class

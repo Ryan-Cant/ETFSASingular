@@ -1,0 +1,30 @@
+﻿Public Class PortfolioBalance
+  Inherits APIModelBase
+
+  Public Property TaxFreeInd As Boolean
+  Public Property CashAvailable As Decimal = 0
+  Public Property TotalBalance As Decimal = 0
+  Public Property AvailableBalance As Decimal = 0
+  Public Property Instruments As New List(Of InstrumentBalance)
+  Public Property ValuationDate As Date
+  Public Property PendingBalance As Decimal = 0
+
+  Public Class InstrumentBalance
+    Inherits APIModelBase
+    Public Property Instrument As String = ""
+    Public Property InstrumentCode As String = ""
+    Public Property Price As Decimal = 0
+    Public Property UnitsAvailable As Decimal = 0
+    Public Property UnitsTotal As Decimal = 0
+    Public Property UnitsReserved As Decimal = 0
+    Public Property ValueTotal As Decimal = 0
+    Public Property ValueReserved As Decimal = 0
+    Public Property ValueAvailable As Decimal = 0
+    Public Property ValueAccrued As Decimal = 0
+    Public Property PriceDate As Date
+    Public Property UnitsPending As Decimal = 0
+    Public Property ValuePending As Decimal = 0
+
+  End Class
+
+End Class

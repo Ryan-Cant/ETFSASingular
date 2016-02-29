@@ -18,7 +18,7 @@ Public Class Form1
 
   Private ReadOnly Property BaseURI As String
     Get
-      'Return "http://196.28.41.18/api/"
+      ' Return "http://196.28.41.18/api/"
       'Return "http://192.168.16.5/api/"
       Return "http://localhost:49534/api/" 'Plus Controller/ plus parameters
       'Return "http://localhost/api/" 'Plus Controller/ plus parameters
@@ -795,9 +795,11 @@ Public Class Form1
 
         Dim jsonResult = reader.ReadToEnd().ToString()
 
+        MessageBox.Show(jsonResult)
+
         Return jsonResult
 
-        MessageBox.Show(jsonResult)
+
 
         'Dim mydocpath As String = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)
         'mydocpath += "\RESPONSE.txt"
@@ -1087,6 +1089,15 @@ Public Class Form1
     End If
 
 
+  End Sub
+
+  Private Sub btGetPortfolioBalanceList_Click(sender As Object, e As EventArgs) Handles btGetPortfolioBalanceList.Click
+
+    If LoggedIn() Then
+
+      GetItem("Portfolio", "GetPortfolioBalance", tbPortfolioGUID.Text)
+
+    End If
   End Sub
 End Class
 

@@ -153,6 +153,7 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
+    Me.btGetPortfolioBalanceList = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -985,6 +986,7 @@ Partial Class Form1
     '
     'TabPage3
     '
+    Me.TabPage3.Controls.Add(Me.btGetPortfolioBalanceList)
     Me.TabPage3.Controls.Add(Me.Label29)
     Me.TabPage3.Controls.Add(Me.tbPasswordSign)
     Me.TabPage3.Controls.Add(Me.tbPortfolioIDSign)
@@ -1379,6 +1381,15 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
     '
+    'btGetPortfolioBalanceList
+    '
+    Me.btGetPortfolioBalanceList.Location = New System.Drawing.Point(388, 162)
+    Me.btGetPortfolioBalanceList.Name = "btGetPortfolioBalanceList"
+    Me.btGetPortfolioBalanceList.Size = New System.Drawing.Size(149, 23)
+    Me.btGetPortfolioBalanceList.TabIndex = 94
+    Me.btGetPortfolioBalanceList.Text = "Get Portfolio Balance List"
+    Me.btGetPortfolioBalanceList.UseVisualStyleBackColor = True
+    '
     'Form1
     '
     Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -1533,5 +1544,6 @@ Partial Class Form1
   Friend WithEvents tbOldPassword As System.Windows.Forms.TextBox
   Friend WithEvents Label46 As System.Windows.Forms.Label
   Friend WithEvents btChangePassword As System.Windows.Forms.Button
+  Friend WithEvents btGetPortfolioBalanceList As System.Windows.Forms.Button
 
 End Class

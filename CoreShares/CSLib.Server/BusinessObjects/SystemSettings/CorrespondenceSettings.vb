@@ -32,14 +32,14 @@ Namespace SystemSettings
       End Get
       Set(ByVal Value As String)
         If Value <> Password_Mask Then
-          mOutgoingMailPassword = Singular.Encryption.EncryptString(Value)
+          mOutgoingMailPassword = Value ' = Singular.Encryption.EncryptString(Value)
         End If
       End Set
     End Property
 
     Public Function GetDecryptedOutgoingMailPassword() As String
-
-      Return Singular.Encryption.DecryptString(mOutgoingMailPassword)
+      Return mOutgoingMailPassword
+      'Return Singular.Encryption.DecryptString(mOutgoingMailPassword)
 
     End Function
 

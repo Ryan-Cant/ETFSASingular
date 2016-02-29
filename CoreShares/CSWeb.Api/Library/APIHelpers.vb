@@ -42,7 +42,7 @@
   End Sub
 
 
-  Public Shared Sub BuildModelFromObject(ByRef Model As Api.Models.APIModelBase, ByVal BusinessObject As Singular.ISingularBusinessBase)
+  Public Shared Sub BuildModelFromObject(ByRef Model As Api.Models.APIModelBase, ByVal BusinessObject As Object)
 
     For Each ModelProperty As System.Reflection.PropertyInfo In Model.GetType().GetProperties()
 
@@ -50,7 +50,7 @@
 
       Dim ObjectProperty As System.Reflection.PropertyInfo = BusinessObject.GetType().GetProperty(ModelProperty.Name)
 
-      If ObjectProperty IsNot Nothing Then
+      If ObjectProperty IsNot Nothing AndAlso Not ObjectProperty.PropertyType.IsClass Then
         ModelProperty.SetValue(Model, ObjectProperty.GetValue(BusinessObject))
       End If
 
