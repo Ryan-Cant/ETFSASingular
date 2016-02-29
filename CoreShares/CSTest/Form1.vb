@@ -1099,6 +1099,84 @@ Public Class Form1
 
     End If
   End Sub
+
+  Private Sub btForgotPassword_Click(sender As Object, e As EventArgs) Handles btForgotPassword.Click
+
+
+    Dim ForgotPassword As New CSWeb.Api.Models.ForgotPassword() With {
+      .EmailAddress = TextBox1.Text
+    }
+
+    'Post("Security", "ForgotPassword", ForgotPassword)
+
+
+    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security/ForgotPassword"), HttpWebRequest)
+    httpWebRequest.ContentType = "application/json"
+    httpWebRequest.Method = "POST"
+
+    Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+      streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(ForgotPassword))
+      streamWriter.Flush()
+      streamWriter.Close()
+
+    End Using
+    Try
+
+      TestUtils.OverrideCertificateValidation()
+
+      Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+      Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+        Dim result = streamReader.ReadToEnd()
+        'tbRegGuid.Text = GUID.ToString
+        MessageBox.Show(result)
+      End Using
+    Catch ex As Exception
+      MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Error")
+    End Try
+
+
+
+  End Sub
+
+  Private Sub btUpdatePassword_Click(sender As Object, e As EventArgs) Handles btUpdatePassword.Click
+
+
+    Dim UpdatePassword As New CSWeb.Api.Models.UpdatePassword() With {
+      .QueryString = tbQueryString.Text,
+      .NewPassword = tbNewPassword.Text
+}
+
+    'Post("Security", "ForgotPassword", ForgotPassword)
+
+
+    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security/UpdatePassword"), HttpWebRequest)
+    httpWebRequest.ContentType = "application/json"
+    httpWebRequest.Method = "POST"
+
+    Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+      streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(UpdatePassword))
+      streamWriter.Flush()
+      streamWriter.Close()
+
+    End Using
+    Try
+
+      TestUtils.OverrideCertificateValidation()
+
+      Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+      Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+        Dim result = streamReader.ReadToEnd()
+        'tbRegGuid.Text = GUID.ToString
+        MessageBox.Show(result)
+      End Using
+    Catch ex As Exception
+      MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Error")
+    End Try
+
+
+  End Sub
 End Class
 
 

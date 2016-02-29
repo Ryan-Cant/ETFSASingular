@@ -143,7 +143,7 @@ Public Class SecurityController
 
   End Function
 
-  ' PUT api/Register
+
   <AllowAnonymous>
   Public Function ActivateRegistationEmail(ByVal QueryString As String) As APIResponse
 
@@ -177,6 +177,62 @@ Public Class SecurityController
 
   End Function
 
+
+  <AllowAnonymous>
+  Public Function ForgotPassword(<FromBody> ByVal ForgotPasswordModel As Api.Models.ForgotPassword) As APIResponse
+
+
+    Dim Response As New APIResponse()
+
+    If Not CSLib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(ForgotPasswordModel.EmailAddress) Then
+      Dim ae = New APIValidationMessage()
+      ae.Detail = "Forgot Password Email not sent"
+      ae.PrimaryProperty = "ForgotPassword"
+      Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+      ApiErrorList.Add(ae)
+      Response.APIValidationMessageList = ApiErrorList
+    Else
+      Response.Success = True
+    End If
+
+    Return Response
+
+  End Function
+
+
+  <AllowAnonymous>
+  Public Function UpdatePassword(<FromBody> ByVal UpdatePasswordModel As Api.Models.UpdatePassword) As APIResponse
+
+    ' Verify Email Address
+
+    Dim cProc As New Singular.CommandProc("[cmdProcs].[cmdUpdatePassword]")
+    cProc.Parameters.AddWithValue("@QueryString", UpdatePasswordModel.QueryString)
+    cProc.Parameters.AddWithValue("@NewPassword", UpdatePasswordModel.NewPassword)
+    cProc.CommandType = CommandType.StoredProcedure
+    cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+    cProc = cProc.Execute()
+
+    Dim Response As New APIResponse()
+    'Response.GUID = guid
+    Response.ObjectType = "UpdatePassword"
+
+    If cProc.DataRow(0) = 0 Then
+      Response.Success = False
+
+      Dim ae = New APIValidationMessage()
+      ae.Detail = cProc.DataRow(1).ToString
+      ae.PrimaryProperty = "UpdatePassword"
+      Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+      ApiErrorList.Add(ae)
+      Response.APIValidationMessageList = ApiErrorList
+
+    Else
+      Response.Success = True
+    End If
+
+    Return Response
+
+  End Function
 
   <AllowAnonymous>
   Public Function ThrowException(ByVal ThrowEx As Boolean) As APIResponse

@@ -41,6 +41,7 @@ Partial Class Form1
     Me.btThrowException = New System.Windows.Forms.Button()
     Me.TabControl1 = New System.Windows.Forms.TabControl()
     Me.TabPage1 = New System.Windows.Forms.TabPage()
+    Me.btForgotPassword = New System.Windows.Forms.Button()
     Me.tbNewPassword = New System.Windows.Forms.TextBox()
     Me.Label47 = New System.Windows.Forms.Label()
     Me.tbOldPassword = New System.Windows.Forms.TextBox()
@@ -111,6 +112,7 @@ Partial Class Form1
     Me.Label12 = New System.Windows.Forms.Label()
     Me.tbInvestorSurname = New System.Windows.Forms.TextBox()
     Me.TabPage3 = New System.Windows.Forms.TabPage()
+    Me.btGetPortfolioBalanceList = New System.Windows.Forms.Button()
     Me.Label29 = New System.Windows.Forms.Label()
     Me.tbPasswordSign = New System.Windows.Forms.TextBox()
     Me.tbPortfolioIDSign = New System.Windows.Forms.TextBox()
@@ -153,7 +155,8 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.btGetPortfolioBalanceList = New System.Windows.Forms.Button()
+    Me.tbQueryString = New System.Windows.Forms.TextBox()
+    Me.btUpdatePassword = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -320,6 +323,9 @@ Partial Class Form1
     '
     'TabPage1
     '
+    Me.TabPage1.Controls.Add(Me.btUpdatePassword)
+    Me.TabPage1.Controls.Add(Me.tbQueryString)
+    Me.TabPage1.Controls.Add(Me.btForgotPassword)
     Me.TabPage1.Controls.Add(Me.tbNewPassword)
     Me.TabPage1.Controls.Add(Me.Label47)
     Me.TabPage1.Controls.Add(Me.tbOldPassword)
@@ -352,6 +358,15 @@ Partial Class Form1
     Me.TabPage1.TabIndex = 0
     Me.TabPage1.Text = "Security"
     Me.TabPage1.UseVisualStyleBackColor = True
+    '
+    'btForgotPassword
+    '
+    Me.btForgotPassword.Location = New System.Drawing.Point(213, 113)
+    Me.btForgotPassword.Name = "btForgotPassword"
+    Me.btForgotPassword.Size = New System.Drawing.Size(136, 23)
+    Me.btForgotPassword.TabIndex = 28
+    Me.btForgotPassword.Text = "Forgot Password"
+    Me.btForgotPassword.UseVisualStyleBackColor = True
     '
     'tbNewPassword
     '
@@ -1009,6 +1024,15 @@ Partial Class Form1
     Me.TabPage3.Text = "Portfolios"
     Me.TabPage3.UseVisualStyleBackColor = True
     '
+    'btGetPortfolioBalanceList
+    '
+    Me.btGetPortfolioBalanceList.Location = New System.Drawing.Point(413, 136)
+    Me.btGetPortfolioBalanceList.Name = "btGetPortfolioBalanceList"
+    Me.btGetPortfolioBalanceList.Size = New System.Drawing.Size(149, 23)
+    Me.btGetPortfolioBalanceList.TabIndex = 94
+    Me.btGetPortfolioBalanceList.Text = "Get Portfolio Balance List"
+    Me.btGetPortfolioBalanceList.UseVisualStyleBackColor = True
+    '
     'Label29
     '
     Me.Label29.AutoSize = True
@@ -1381,14 +1405,21 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
     '
-    'btGetPortfolioBalanceList
+    'tbQueryString
     '
-    Me.btGetPortfolioBalanceList.Location = New System.Drawing.Point(388, 162)
-    Me.btGetPortfolioBalanceList.Name = "btGetPortfolioBalanceList"
-    Me.btGetPortfolioBalanceList.Size = New System.Drawing.Size(149, 23)
-    Me.btGetPortfolioBalanceList.TabIndex = 94
-    Me.btGetPortfolioBalanceList.Text = "Get Portfolio Balance List"
-    Me.btGetPortfolioBalanceList.UseVisualStyleBackColor = True
+    Me.tbQueryString.Location = New System.Drawing.Point(213, 142)
+    Me.tbQueryString.Name = "tbQueryString"
+    Me.tbQueryString.Size = New System.Drawing.Size(349, 20)
+    Me.tbQueryString.TabIndex = 29
+    '
+    'btUpdatePassword
+    '
+    Me.btUpdatePassword.Location = New System.Drawing.Point(213, 168)
+    Me.btUpdatePassword.Name = "btUpdatePassword"
+    Me.btUpdatePassword.Size = New System.Drawing.Size(136, 23)
+    Me.btUpdatePassword.TabIndex = 30
+    Me.btUpdatePassword.Text = "Update Password"
+    Me.btUpdatePassword.UseVisualStyleBackColor = True
     '
     'Form1
     '
@@ -1545,5 +1576,8 @@ Partial Class Form1
   Friend WithEvents Label46 As System.Windows.Forms.Label
   Friend WithEvents btChangePassword As System.Windows.Forms.Button
   Friend WithEvents btGetPortfolioBalanceList As System.Windows.Forms.Button
+  Friend WithEvents btForgotPassword As System.Windows.Forms.Button
+  Friend WithEvents btUpdatePassword As System.Windows.Forms.Button
+  Friend WithEvents tbQueryString As System.Windows.Forms.TextBox
 
 End Class

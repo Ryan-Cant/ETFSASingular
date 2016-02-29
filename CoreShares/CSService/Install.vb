@@ -23,7 +23,7 @@ Namespace Installer
       'processInstaller.Password = ""
       'Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).GetDecryptedOutgoingMailPassword.ToString
 
-      serviceInstaller.StartType = ServiceStartMode.Automatic
+      serviceInstaller.StartType = ServiceStartMode.Manual
       serviceInstaller.ServiceName = SchedulerServiceName
       'serviceInstaller.ServicesDependedOn = New String() {"MSSQL$SQL2012"}
 

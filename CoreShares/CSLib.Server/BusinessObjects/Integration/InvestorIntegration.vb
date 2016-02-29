@@ -434,7 +434,35 @@ Namespace Integration
 
         Singular.Emails.EMailBuilder.Create(Registration.EmailAddress, "Core Shares Registration Confirmation") _
           .AddParagraph("Please click the following link to confirm your email address: {0}.", RegLink) _
-          .AddParagraph("Thanks") _
+          .AddParagraph("Thank You") _
+        .Save()
+
+
+        Success = True
+
+      Catch ex As Exception
+        Throw ex
+      End Try
+
+      Return Success
+
+    End Function
+
+
+    Public Shared Function GenerateForgotPasswordEmail(EmailAddress As String) As Boolean
+
+      Dim Success As Boolean = False
+      Try
+        Dim Salt As String = GenerateVerificationEmailSalt(Guid.NewGuid, EmailAddress)
+        Dim RegLink As String
+        ' TODO: Update link
+        RegLink = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).RegistrationVerificationURL
+        RegLink += Salt
+
+
+        Singular.Emails.EMailBuilder.Create(EmailAddress, "Coreshares - Forgot Password") _
+          .AddParagraph("Please click the following link to reset your password: {0}.", RegLink) _
+          .AddParagraph("Thank You") _
         .Save()
 
 
