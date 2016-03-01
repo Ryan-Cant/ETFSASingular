@@ -1,0 +1,246 @@
+﻿' Generated 26 Feb 2016 08:50 - Singular Systems Object Generator Version 2.2.677
+Imports Csla
+Imports Csla.Serialization
+Imports Csla.Data
+Imports System.ComponentModel
+Imports System.ComponentModel.DataAnnotations
+Imports System.Data.SqlClient
+Imports CSLib.Trades
+
+Namespace Scheduler
+
+  <Serializable()> _
+  Public Class SchedulerTradeRequestList
+    Inherits SingularBusinessListBase(Of SchedulerTradeRequestList, SchedulerTradeRequest)
+
+#Region " Business Methods "
+
+    Public Function GetItem(PortfolioID As Integer, InstrumentID As Integer, TradeTypeID As Integer, PaymentMethodID As Integer, SellInd As Boolean) As SchedulerTradeRequest
+
+      For Each child As SchedulerTradeRequest In Me
+        If child.PortfolioID = PortfolioID AndAlso child.InstrumentID = InstrumentID AndAlso child.TradeTypeID = TradeTypeID AndAlso
+          child.PaymentMethodID = PaymentMethodID AndAlso child.SellInd = SellInd Then
+          Return child
+        End If
+      Next
+      Return Nothing
+
+    End Function
+
+    Private Sub MarkAsSent(InvestorID As Integer, PortfolioID As Integer, PaymentMethodID As Integer, TradeTypeID As Integer)
+
+      For Each trParent In Me.Where(Function(f) f.InvestorID = InvestorID AndAlso f.PortfolioID = PortfolioID AndAlso f.PaymentMethodID = PaymentMethodID AndAlso f.TradeTypeID = TradeTypeID)
+        trParent.SubmittedDateTime = Now
+        For Each tr In trParent.TradeRequestList
+          tr.SubmittedDateTime = Now
+        Next
+      Next
+
+    End Sub
+
+    Public Shared Sub SubmitTradesToGlobal()
+
+      Dim SwitchList = SchedulerTradeRequestList.GetSchedulerTradeRequestList(CommonData.Enums.TradeType.Switch)
+      SubmitPurchases()
+
+    End Sub
+
+    Private Shared Sub SubmitPurchases()
+
+      Dim PurchaseList = SchedulerTradeRequestList.GetSchedulerTradeRequestList(CommonData.Enums.TradeType.Purchase)
+      Dim PurchaseQuery = From trade In PurchaseList
+                          Where trade.PaymentMethodID = CommonData.Enums.PaymentMethod.DirectDebit
+                          Group By trade.InvestorID, trade.PortfolioID, trade.Instrument, trade.InstrumentCode, trade.IDNo, trade.PaymentMethodID, trade.PaymentMethod, trade.TradeTypeID, trade.TradeType, trade.TaxFree
+                          Into TotalAmount = Sum(trade.Amount), TotalNoOfUnits = Sum(trade.NoOfUnits)
+                          Select New With {.InvestorID = InvestorID,
+                                           .PortfolioID = PortfolioID,
+                                           .Instrument = Instrument,
+                                           .InstrumentCode = InstrumentCode,
+                                           .IDNo = IDNo,
+                                           .PaymentMethodID = PaymentMethodID,
+                                           .PaymentMethod = PaymentMethod,
+                                           .TradeTypeID = TradeTypeID,
+                                           .TradeType = TradeType,
+                                           .TotalAmount = TotalAmount,
+                                           .TotalNoOfUnits = TotalNoOfUnits,
+                                           .TaxFree = TaxFree}
+
+
+      For Each obj In PurchaseQuery
+        Dim InstrumentAmounts = (From p In PurchaseList
+                                 Where p.InvestorID = obj.InvestorID And p.PortfolioID = obj.PortfolioID And p.PaymentMethodID = obj.PaymentMethodID And p.TradeTypeID = obj.TradeTypeID
+                                 Select p.InstrumentCode, p.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / obj.TotalAmount * 100, 2))
+
+        Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
+        If TotalAmountSplit <> 100 Then
+          Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
+          InstrumentAmounts(max) += (100 - TotalAmountSplit)
+        End If
+
+        API.GlobalAPI.Contributions.PostLumpSumContribution(obj.IDNo, obj.TaxFree, obj.TotalAmount, obj.PaymentMethod, InstrumentAmounts)
+
+        PurchaseList.MarkAsSent(obj.InvestorID, obj.PortfolioID, obj.PaymentMethodID, obj.TradeTypeID)
+      Next
+
+
+
+      For Each purchase In PurchaseList.Where(Function(f) Not f.SubmittedDateTime.HasValue)
+        purchase.SubmitTradeToGlobal()
+      Next
+      PurchaseList.Save()
+
+    End Sub
+
+    Private Shared Sub SubmitSales()
+
+      Dim SaleList = SchedulerTradeRequestList.GetSchedulerTradeRequestList(CommonData.Enums.TradeType.Withdrawal)
+      Dim SaleQuery = From trade In SaleList
+                      Where trade.PaymentMethodID = CommonData.Enums.PaymentMethod.DirectDebit
+                      Group By trade.InvestorID, trade.PortfolioID, trade.Instrument, trade.InstrumentCode, trade.IDNo, trade.PaymentMethodID, trade.PaymentMethod, trade.TradeTypeID, trade.TradeType, trade.TaxFree
+                      Into TotalAmount = Sum(trade.Amount), TotalNoOfUnits = Sum(trade.NoOfUnits)
+                      Select New With {.InvestorID = InvestorID,
+                                       .PortfolioID = PortfolioID,
+                                       .Instrument = Instrument,
+                                       .InstrumentCode = InstrumentCode,
+                                       .IDNo = IDNo,
+                                       .PaymentMethodID = PaymentMethodID,
+                                       .PaymentMethod = PaymentMethod,
+                                       .TradeTypeID = TradeTypeID,
+                                       .TradeType = TradeType,
+                                       .TotalAmount = TotalAmount,
+                                       .TotalNoOfUnits = TotalNoOfUnits,
+                                       .TaxFree = TaxFree}
+
+      For Each obj In SaleQuery
+        Dim InstrumentAmounts = (From p In SaleList
+                                 Where p.InvestorID = obj.InvestorID And p.PortfolioID = obj.PortfolioID And p.PaymentMethodID = obj.PaymentMethodID And p.TradeTypeID = obj.TradeTypeID
+                                 Select p.Instrument, p.Amount).ToDictionary(Function(f) f.Instrument, Function(f) CDec(f.Amount))
+        'Dim bankoid As String = API.GlobalAPI.Banks.PostBankAccount
+        API.GlobalAPI.Withdrawals.PostWithdrawal(obj.IDNo, obj.TaxFree, Now, obj.TotalAmount, "", 100, InstrumentAmounts)
+
+        SaleList.MarkAsSent(obj.InvestorID, obj.PortfolioID, obj.PaymentMethodID, obj.TradeTypeID)
+      Next
+
+    End Sub
+
+    Public Overrides Function ToString() As String
+
+      Return "S"
+
+    End Function
+
+    Public Function GetTradeRequest(TradeRequestID As Integer) As TradeRequest
+
+      Dim obj As TradeRequest = Nothing
+      For Each parent As SchedulerTradeRequest In Me
+        obj = parent.TradeRequestList.GetItem(TradeRequestID)
+        If obj IsNot Nothing Then
+          Return obj
+        End If
+      Next
+      Return Nothing
+
+    End Function
+
+#End Region
+
+#Region " Data Access "
+
+    <Serializable()> _
+    Public Class Criteria
+      Inherits CriteriaBase(Of Criteria)
+
+      Public Property TradeTypeID As Integer = -1
+
+      Public Sub New()
+
+
+      End Sub
+
+    End Class
+
+    Public Shared Function NewSchedulerTradeRequestList() As SchedulerTradeRequestList
+
+      Return New SchedulerTradeRequestList()
+
+    End Function
+
+    Public Sub New()
+
+      ' must have parameter-less constructor
+
+    End Sub
+
+    Public Shared Function GetSchedulerTradeRequestList(TradeTypeID As Integer) As SchedulerTradeRequestList
+
+      Return DataPortal.Fetch(Of SchedulerTradeRequestList)(New Criteria() With {.TradeTypeID = TradeTypeID})
+
+    End Function
+
+    Public Shared Function GetSchedulerTradeRequestList() As SchedulerTradeRequestList
+
+      Return DataPortal.Fetch(Of SchedulerTradeRequestList)(New Criteria())
+
+    End Function
+
+    Private Sub Fetch(sdr As SafeDataReader)
+
+      Me.RaiseListChangedEvents = False
+      While sdr.Read
+        Me.Add(SchedulerTradeRequest.GetSchedulerTradeRequest(sdr))
+      End While
+      Me.RaiseListChangedEvents = True
+
+      Dim parent As SchedulerTradeRequest = Nothing
+      If sdr.NextResult() Then
+        While sdr.Read
+          If parent Is Nothing OrElse parent.PortfolioID <> sdr.GetInt32(2) OrElse parent.InstrumentID <> sdr.GetInt32(3) OrElse
+            parent.TradeTypeID <> sdr.GetInt32(4) OrElse parent.PaymentMethodID <> sdr.GetInt32(5) OrElse parent.SellInd <> sdr.GetBoolean(13) Then
+            parent = Me.GetItem(sdr.GetInt32(2), sdr.GetInt32(3), sdr.GetInt32(4), sdr.GetInt32(5), sdr.GetBoolean(13))
+          End If
+          parent.TradeRequestList.RaiseListChangedEvents = False
+          parent.TradeRequestList.Add(TradeRequest.GetTradeRequest(sdr))
+          parent.TradeRequestList.RaiseListChangedEvents = True
+        End While
+      End If
+
+
+      For Each child As SchedulerTradeRequest In Me
+        child.CheckRules()
+        For Each TradeRequest As TradeRequest In child.TradeRequestList
+          TradeRequest.CheckRules()
+        Next
+      Next
+
+    End Sub
+
+    Protected Overrides Sub DataPortal_Fetch(criteria As Object)
+
+      Dim crit As Criteria = criteria
+      Using cn As New SqlConnection(Singular.Settings.ConnectionString)
+        cn.Open()
+        Try
+          Using cm As SqlCommand = cn.CreateCommand
+            cm.CommandType = CommandType.StoredProcedure
+            cm.CommandText = "GetProcs.getSchedulerTradeRequestList"
+            If crit.TradeTypeID <> -1 Then cm.Parameters.AddWithValue("@TradeTypeID", crit.TradeTypeID)
+            Using sdr As New SafeDataReader(cm.ExecuteReader)
+              Fetch(sdr)
+            End Using
+          End Using
+        Finally
+          cn.Close()
+        End Try
+      End Using
+
+    End Sub
+
+    Protected Overrides Sub UpdateTransactional(UpdateMethod As Action)
+      MyBase.UpdateTransactional(UpdateMethod)
+    End Sub
+
+#End Region
+
+  End Class
+
+End Namespace

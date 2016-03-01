@@ -14,6 +14,12 @@ Namespace API.GlobalAPI
 
     End Sub
 
+    Public Shared Function GetBankAccount(account_number As String)
+
+      Dim result As String = GlobalAPI.GetResponseStreamResult(String.Format("/rest/bank_accounts/account_number/{0}", account_number), HttpWebRequestType.GET)
+
+    End Function
+
     Public Shared Function PostBankAccount(account_holder_name As String, account_number As String, account_type As String,
                    bank As String, branch As String, description As String, IDNo As String)
 
@@ -34,6 +40,37 @@ Namespace API.GlobalAPI
   End Class
 
   Public Class BankAccounts
+    Inherits Base.GlobalAPIModelBase
+
+    Public Sub New(account_holder_name As String, account_number As String, account_type As String,
+                   bank As String, branch As String, description As String, IDNo As String)
+
+      Me.account_holder_name = account_holder_name
+      Me.account_number = account_number
+      Me.account_type = New c_account_type(account_type)
+      Me.bank = New c_bank(bank)
+      Me.branch = New c_branch(branch)
+      Me.description = description
+      Me.owner = New c_owner(IDNo)
+
+    End Sub
+
+    Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.party.bankaccount.BankAccount+json"
+    Public Property account_holder_name As String
+    Public Property account_number As String
+    Public Property account_type As c_account_type
+    Public Property bank As c_bank
+    Public Property branch As c_branch
+    Public Property description As String
+    Public Property owner As c_owner
+
+    Public Overrides Function GetMethod() As String
+      Return "/rest/bank_accounts"
+    End Function
+
+  End Class
+
+  Public Class Get_BankAccounts
     Inherits Base.GlobalAPIModelBase
 
     Public Sub New(account_holder_name As String, account_number As String, account_type As String,

@@ -8,9 +8,8 @@ Namespace API.GlobalAPI
 
   Public Class Withdrawals
 
-    Public Shared Sub PostRecurringWithdrawal(IDNo As String, TaxFreeInd As Boolean, StartDate As Date, EscalationPercentage As Decimal, InitialWithdrawal As Decimal,
-                                              Frequency As String, EscalationMonth As String, bank_account_oid As String,
-                                              payee_breakdown_percentage_allocation As Integer, investable_choice_percentage_allocation As Integer)
+    Public Shared Sub PostWithdrawal(IDNo As String, TaxFreeInd As Boolean, WithdrawalDate As Date, WithdrawalAmount As Decimal,
+                                     bank_account_oid As String, payee_breakdown_percentage_allocation As Integer, InstrumentAmounts As Dictionary(Of String, Decimal))
 
       'need to follow up with Faan regarding the default bank account
 
@@ -18,11 +17,32 @@ Namespace API.GlobalAPI
 
       Dim contract_number As String = Contract.GetContract(IDNo, TaxFreeInd).number
       Dim party_oid As String = Person.GetPersonOID(IDNo)
-      Dim i = CSLib.API.GlobalAPI.Instrument.GetInstruments(0).instrument
+      'Dim i = CSLib.API.GlobalAPI.Instrument.GetInstruments(0).instrument
 
       Dim d As Date = Now
 
-      Dim RecurringWithdrawal As New Post_RecurringWithdrawal(StartDate, EscalationPercentage, InitialWithdrawal, Frequency, EscalationMonth, party_oid, bank_account_oid, payee_breakdown_percentage_allocation, i, investable_choice_percentage_allocation)
+      'Dim Withdrawal As New Post_RecurringWithdrawal(WithdrawalDate, WithdrawalAmount, party_oid, bank_account_oid, payee_breakdown_percentage_allocation, InstrumentAmounts)
+      'Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(Withdrawal, , False)
+      'result = GlobalAPI.GetResponseStreamResult(Withdrawal.GetMethod(contract_number), HttpWebRequestType.POST, InputJson)
+      'result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+
+    End Sub
+
+    Public Shared Sub PostRecurringWithdrawal(IDNo As String, TaxFreeInd As Boolean, StartDate As Date, EscalationPercentage As Decimal, InitialWithdrawal As Decimal,
+                                              Frequency As String, EscalationMonth As String, bank_account_oid As String,
+                                              payee_breakdown_percentage_allocation As Integer, InstrumentAmounts As Dictionary(Of String, Decimal))
+
+      'need to follow up with Faan regarding the default bank account
+
+      Dim result As String = ""
+
+      Dim contract_number As String = Contract.GetContract(IDNo, TaxFreeInd).number
+      Dim party_oid As String = Person.GetPersonOID(IDNo)
+      'Dim i = CSLib.API.GlobalAPI.Instrument.GetInstruments(0).instrument
+
+      Dim d As Date = Now
+
+      Dim RecurringWithdrawal As New Post_RecurringWithdrawal(StartDate, EscalationPercentage, InitialWithdrawal, Frequency, EscalationMonth, party_oid, bank_account_oid, payee_breakdown_percentage_allocation, InstrumentAmounts)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(RecurringWithdrawal, , False)
       result = GlobalAPI.GetResponseStreamResult(RecurringWithdrawal.GetMethod(contract_number), HttpWebRequestType.POST, InputJson)
       result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
@@ -34,14 +54,15 @@ Namespace API.GlobalAPI
 
       Public Sub New(StartDate As Date, EscalationPercentage As Decimal, InitialWithdrawal As Decimal, Frequency As String, EscalationMonth As String,
                      party_oid As String, bank_account_oid As String, payee_breakdown_percentage_allocation As Integer,
-                     instrument As String, investable_choice_percentage_allocation As Integer)
+                     InstrumentAmounts As Dictionary(Of String, Decimal))
         Me.start_date = StartDate.ToString("yyyy-MM-dd")
         Me.escalation_percentage = New CommonModels.c_escalation_percentage(EscalationPercentage, "Percent")
         Me.initial_withdrawal = New c_initial_withdrawal(InitialWithdrawal)
         Me.frequency = New CommonModels.c_frequency(Frequency)
         Me.escalation_month = New c_escalation_month(EscalationMonth)
         Me.payee_breakdown = New c_payee_breakdown(party_oid, bank_account_oid, payee_breakdown_percentage_allocation)
-        Me.investable_choice = New CommonModels.c_investable_choice(instrument, investable_choice_percentage_allocation, "Percent")
+        Me.investable_choice = New CommonModels.c_investable_choice(InstrumentAmounts, "ZAR")
+
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.recurring.RecurringWithdrawal+json"

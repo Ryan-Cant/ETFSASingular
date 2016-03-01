@@ -17,8 +17,8 @@
     Public Class c_investable_choice
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(instrument As String, percentage_allocation As Integer, unit_code As String)
-        Me.investable_selections = New c_investable_selections(instrument, percentage_allocation, unit_code)
+      Public Sub New(InstrumentAmounts As Dictionary(Of String, Decimal), unit_code As String)
+        Me.investable_selections = New c_investable_selections(InstrumentAmounts, unit_code)
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.investmentchoice.InvestableChoice+json"
@@ -54,8 +54,12 @@
     Public Class c_investable_selections
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(instrument As String, percentage_allocation As Integer, unit_code As String)
-        elements.Add(New c_element(instrument, percentage_allocation, unit_code))
+      Public Sub New(InstrumentAmounts As Dictionary(Of String, Decimal), unit_code As String)
+
+        For Each obj In InstrumentAmounts
+          elements.Add(New c_element(obj.Key, obj.Value, unit_code))
+        Next
+
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.UnpaginatedList+json"
@@ -66,15 +70,14 @@
     Public Class c_element
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(instrument As String, percentage_allocation As Integer, unit_code As String)
+      Public Sub New(instrument As String, percentage_allocation As Decimal, unit_code As String)
         Me.investable = New c_investable(instrument)
-        Me.percentage_allocation = New c_percentage_allocation(percentage_allocation, unit_code)
+        Me.percentage_allocation = New c_percentage_allocation(percentage_allocation.ToString("0.00"), unit_code)
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instrument.InvestableSelection+json"
       Public Property investable As c_investable
       Public Property percentage_allocation As c_percentage_allocation
-
 
     End Class
 

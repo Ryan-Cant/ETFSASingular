@@ -12,25 +12,36 @@
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
 
+    'still to test
+    CSLib.API.GlobalAPI.Instrument.GetInstruments()
+    'CSLib.API.GlobalAPI.Banks.GetBankAccount("62102477123")
+
+
+    CSLib.Scheduler.SchedulerTradeRequestList.SubmitTradesToGlobal()
+    'Exit Sub
+
     'Dim str As String = "[{""info"": {""update_from"": ""VS0"", ""update_to"": ""VS1"", ""update_type"": ""PROFILE VERIFICATION STATUS CHANGE""}, ""timestamp"": ""2016-02-15T14:32:36.368429+00:00"", ""triggered_alert"": ""WHEN A USERS VERIFICATION STATUS CHANGES"", ""tim_id"": ""TIM_9DFF707B-84589E67-1D575E2A"", ""module"": null}]"
     'Dim obj As CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange() = Newtonsoft.Json.JsonConvert.DeserializeObject(Of CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange())(str)
+
     Dim Investor = CSLib.Investors.Investor.GetInvestor(106)
+    Dim x = CSLib.API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, True)
+    x = CSLib.API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, False)
     Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
     For Each p In PortfolioList
       Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree
-      'CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, Singular.Misc.Dates.DateMonthStart(Now), Singular.Misc.Dates.DateMonthEnd(Now))
-      'CSLib.API.GlobalAPI.Statement.GetSummaryStatement(Investor.IDNo, TaxFree, Singular.Misc.Dates.DateMonthStart(Now), Singular.Misc.Dates.DateMonthEnd(Now))
-      CSLib.Integration.InvestorIntegration.CheckAvailableBalance(Investor, p.PortfolioID, 0)
+      CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, Singular.Misc.Dates.DateMonthStart(Now), Singular.Misc.Dates.DateMonthEnd(Now))
+      CSLib.API.GlobalAPI.Statement.GetSummaryStatement(Investor.IDNo, TaxFree, Singular.Misc.Dates.DateMonthStart(Now), Singular.Misc.Dates.DateMonthEnd(Now))
+      'CSLib.Integration.InvestorIntegration.CheckAvailableBalance(Investor, p.PortfolioID, 0)
     Next
 
-    CSLib.API.GlobalAPI.Withdrawals.PostRecurringWithdrawal("8303195068085", True, Now, 6, 1000, "Monthly", "March", "162411061562066939", 100, 100)
+    'CSLib.API.GlobalAPI.Withdrawals.PostRecurringWithdrawal("8303195068085", True, Now, 6, 1000, "Monthly", "March", "162411061562066939", 100, {""}, {100})
 
     CSLib.API.GlobalAPI.Person.GetRoles("8303195068085")
 
     CSLib.API.GlobalAPI.Contract.PostContract("8303195068085", True, "162411061562066939")
     CSLib.API.GlobalAPI.Contract.GetContract("8303195068085", False)
-    CSLib.API.GlobalAPI.Contributions.PostLumpSumContribution("8303195068085", False, 30000)
-    CSLib.API.GlobalAPI.Contributions.PostRecurringContribution("8303195068085", False, 2000)
+    'CSLib.API.GlobalAPI.Contributions.PostLumpSumContribution("8303195068085", False, 30000)
+    'CSLib.API.GlobalAPI.Contributions.PostRecurringContribution("8303195068085", False, 2000)
     CSLib.API.GlobalAPI.Contributions.GetRecurringContribution("8303195068085", False)
     CSLib.API.GlobalAPI.Contributions.CancelRecurringContribution("8303195068085", False)
 
@@ -91,6 +102,12 @@
 
   End Sub
 
+  Private Sub SubmitTrades()
+
+    Dim TRL As CSLib.Trades.ROTradeRequestList = CSLib.Trades.ROTradeRequestList.GetROTradeRequestList()
+
+
+  End Sub
 
 
 End Class

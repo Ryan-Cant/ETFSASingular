@@ -8,12 +8,12 @@ Namespace API.GlobalAPI
 
   Public Class Contributions
 
-    Public Shared Sub PostLumpSumContribution(IDNo As String, TaxFreeInd As Boolean, Amount As Integer)
+    Public Shared Sub PostLumpSumContribution(IDNo As String, TaxFreeInd As Boolean, TotalAmount As Integer, PaymentMethod As String,
+                                              InstrumentAmounts As Dictionary(Of String, Decimal))
 
       Dim result As String = ""
 
       Dim contract_number As String = Contract.GetContract(IDNo, TaxFreeInd).number
-      Dim i = Instrument.GetInstruments(0).instrument
 
       Dim d As Date = Now
 
@@ -35,29 +35,28 @@ Namespace API.GlobalAPI
         elements = System.Web.Helpers.Json.Decode(l).elements
         Dim LifetimeLimit As Decimal = elements(0).amount.number
 
-        If AnnualLimit + Amount > AnnualTotal Then
+        If AnnualLimit + InstrumentAmounts.Sum(Function(f) f.Value) > AnnualTotal Then
           Throw New Exception(String.Format("Cannot load lump sum payment as this will exceed the annual limit of {0}. The maximum contribution allowed is {1}", AnnualLimit.ToString("R #,##0.00"), (AnnualLimit - AnnualTotal).ToString("R #,##0.00")))
-        ElseIf LifetimeTotal + Amount > LifetimeLimit Then
+        ElseIf LifetimeTotal + InstrumentAmounts.Sum(Function(f) f.Value) > LifetimeLimit Then
           Throw New Exception(String.Format("Cannot load lump sum payment as this will exceed the lifetime limit of {0}. The maximum contribution allowed is {1}", LifetimeLimit.ToString("R #,##0.00"), (LifetimeLimit - LifetimeTotal).ToString("R #,##0.00")))
         End If
 
       End If
 
-      Dim LumpSumContribution As New Post_LumpSumContribution(Now.Date, "Premium Instruction", Now.Date, contract_number, i, 100, Amount)
+      Dim LumpSumContribution As New Post_LumpSumContribution(Now.Date, "Premium Instruction", Now.Date, contract_number, InstrumentAmounts, TotalAmount, , PaymentMethod)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(LumpSumContribution, , False)
       result = GlobalAPI.GetResponseStreamResult(LumpSumContribution.GetMethod, HttpWebRequestType.POST, InputJson)
       result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
 
     End Sub
 
-    Public Shared Sub PostRecurringContribution(IDNo As String, TaxFreeInd As Boolean, Amount As Integer)
+    Public Shared Sub PostRecurringContribution(IDNo As String, TaxFreeInd As Boolean, Amount As Integer, InstrumentAmounts As Dictionary(Of String, Decimal))
 
       'need to follow up with Faan regarding the default bank account
 
       Dim result As String = ""
 
       Dim contract_number As String = Contract.GetContract(IDNo, TaxFreeInd).number
-      Dim i = Instrument.GetInstruments(0).instrument
 
       Dim d As Date = Now
 
@@ -88,7 +87,7 @@ Namespace API.GlobalAPI
       End If
 
 
-      Dim RecurringContribution As New Post_RecurringContribution(Now.Date, Now.Date.AddMonths(12), 20000, "Monthly", True, 6, i, 100)
+      Dim RecurringContribution As New Post_RecurringContribution(Now.Date, Now.Date.AddMonths(12), 20000, "Monthly", True, 6, InstrumentAmounts)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(RecurringContribution, , False)
       result = GlobalAPI.GetResponseStreamResult(RecurringContribution.GetMethod(contract_number), HttpWebRequestType.POST, InputJson)
       result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
@@ -141,14 +140,14 @@ Namespace API.GlobalAPI
       Inherits Base.GlobalAPIModelBase
 
       Public Sub New(StartDate As Date, EndDate As Date, InitialContribution As Decimal, Frequency As String,
-                     ForceTerminationofOpen As Boolean, EscalationPercentage As Decimal, instrument As String, percentage_allocation As Integer)
+                     ForceTerminationofOpen As Boolean, EscalationPercentage As Decimal, InstrumentAmounts As Dictionary(Of String, Decimal))
         Me.start_date = StartDate.ToString("yyyy-MM-dd")
         'Me.end_date = EndDate.ToString("yyyy-MM-dd")
         Me.force_termination_of_open = ForceTerminationofOpen.ToString.ToLower
         Me.escalation_percentage = New CommonModels.c_escalation_percentage(EscalationPercentage, "Percent")
         Me.initial_contribution = New c_initial_contribution(InitialContribution)
         Me.frequency = New CommonModels.c_frequency(Frequency)
-        Me.investable_choice = New CommonModels.c_investable_choice(instrument, percentage_allocation, "Percent")
+        Me.investable_choice = New CommonModels.c_investable_choice(InstrumentAmounts, "ZAR")
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.recurring.RecurringContribution+json"
@@ -172,17 +171,18 @@ Namespace API.GlobalAPI
       Inherits Base.GlobalAPIModelBase
 
       Public Sub New(contribution_date As Date, instruction_type As String, deposit_date As Date,
-                     contract As String, instrument As String, percentage_allocation As Integer, lump_sum_amount As Integer,
+                     contract As String, InstrumentAmounts As Dictionary(Of String, Decimal), lump_sum_amount As Integer,
                      Optional premium_type As String = "Single Investment", Optional payment_method As String = "EFT")
         Me.contribution_date = contribution_date.ToString("yyyy-MM-dd")
         Me.instruction_type = instruction_type
         Me.deposit_date = deposit_date.ToString("yyyy-MM-dd")
 
         Me.instruction_owner = New c_instruction_owner(contract)
-        Me.investable_choice = New CommonModels.c_investable_choice(instrument, percentage_allocation, "Percent")
+        Me.investable_choice = New CommonModels.c_investable_choice(InstrumentAmounts, "Percent")
         Me.contribution_type = New c_contribution_type(premium_type)
         Me.lump_sum_amount = New c_lump_sum_amount(lump_sum_amount)
         Me.method_of_payment = New c_method_of_payment(payment_method)
+
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.lumpsum.LumpSumContribution+json"

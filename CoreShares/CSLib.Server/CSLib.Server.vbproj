@@ -139,6 +139,8 @@
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROProvinceList.vb" />
     <Compile Include="BusinessObjects\Maintenance\TradeType.vb" />
     <Compile Include="BusinessObjects\Maintenance\TradeTypeList.vb" />
+    <Compile Include="BusinessObjects\Scheduler\SchedulerTradeRequest.vb" />
+    <Compile Include="BusinessObjects\Scheduler\SchedulerTradeRequestList.vb" />
     <Compile Include="BusinessObjects\Security\ChangePassword.vb" />
     <Compile Include="BusinessObjects\Security\EmailVerification.vb" />
     <Compile Include="BusinessObjects\Security\EmailVerificationList.vb" />

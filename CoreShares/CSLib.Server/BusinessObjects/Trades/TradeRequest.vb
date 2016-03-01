@@ -211,6 +211,20 @@ Namespace Trades
 
 #Region " Methods "
 
+    Public Function GetParent() As Scheduler.SchedulerTradeRequest
+
+      If Me.Parent Is Nothing Then
+        Return Nothing
+      ElseIf CType(Me.Parent, TradeRequestList).Parent Is Nothing Then
+        Return Nothing
+      ElseIf TypeOf CType(Me.Parent, TradeRequestList).Parent Is Scheduler.SchedulerTradeRequest Then
+        Return CType(Me.Parent, TradeRequestList).Parent
+      Else
+        Return Nothing
+      End If
+
+    End Function
+
     Protected Overrides Function GetIdValue() As Object
 
       Return GetProperty(TradeRequestIDProperty)
@@ -334,7 +348,11 @@ Namespace Trades
 
       AddPrimaryKeyParam(cm, TradeRequestIDProperty)
 
-      cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+      If GetParent() Is Nothing Then
+        cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+      Else
+        cm.Parameters.AddWithValue("@InvestorID", GetParent.InvestorID)
+      End If
 
       If Me.IsNew Then
         cm.Parameters.AddWithValue("@RecordUID", Guid)
