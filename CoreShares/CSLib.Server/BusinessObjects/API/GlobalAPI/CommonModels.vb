@@ -51,6 +51,17 @@
 
     End Class
 
+    Public Class c_bank_account
+      Inherits Base.GlobalAPIModelBase_WithID
+
+      Public Sub New(id As String)
+        MyBase.New(id)
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+    End Class
+
     Public Class c_investable_selections
       Inherits Base.GlobalAPIModelBase
 

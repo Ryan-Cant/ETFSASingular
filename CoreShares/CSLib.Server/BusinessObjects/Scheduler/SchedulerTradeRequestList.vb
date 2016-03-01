@@ -27,6 +27,17 @@ Namespace Scheduler
 
     End Function
 
+    Public Function GetItem(PortfolioID As Integer) As SchedulerTradeRequest
+
+      For Each child As SchedulerTradeRequest In Me
+        If child.PortfolioID = PortfolioID  Then
+          Return child
+        End If
+      Next
+      Return Nothing
+
+    End Function
+
     Private Sub MarkAsSent(InvestorID As Integer, PortfolioID As Integer, PaymentMethodID As Integer, TradeTypeID As Integer)
 
       For Each trParent In Me.Where(Function(f) f.InvestorID = InvestorID AndAlso f.PortfolioID = PortfolioID AndAlso f.PaymentMethodID = PaymentMethodID AndAlso f.TradeTypeID = TradeTypeID)
@@ -50,7 +61,7 @@ Namespace Scheduler
       Dim PurchaseList = SchedulerTradeRequestList.GetSchedulerTradeRequestList(CommonData.Enums.TradeType.Purchase)
       Dim PurchaseQuery = From trade In PurchaseList
                           Where trade.PaymentMethodID = CommonData.Enums.PaymentMethod.DirectDebit
-                          Group By trade.InvestorID, trade.PortfolioID, trade.Instrument, trade.InstrumentCode, trade.IDNo, trade.PaymentMethodID, trade.PaymentMethod, trade.TradeTypeID, trade.TradeType, trade.TaxFree
+                          Group By trade.InvestorID, trade.PortfolioID, trade.Instrument, trade.InstrumentCode, trade.IDNo, trade.PaymentMethodID, trade.PaymentMethod, trade.TradeTypeID, trade.TradeType, trade.TaxFree, trade.AccountNo
                           Into TotalAmount = Sum(trade.Amount), TotalNoOfUnits = Sum(trade.NoOfUnits)
                           Select New With {.InvestorID = InvestorID,
                                            .PortfolioID = PortfolioID,
@@ -63,7 +74,8 @@ Namespace Scheduler
                                            .TradeType = TradeType,
                                            .TotalAmount = TotalAmount,
                                            .TotalNoOfUnits = TotalNoOfUnits,
-                                           .TaxFree = TaxFree}
+                                           .TaxFree = TaxFree,
+                                           .AccountNo = AccountNo}
 
 
       For Each obj In PurchaseQuery
@@ -77,12 +89,12 @@ Namespace Scheduler
           InstrumentAmounts(max) += (100 - TotalAmountSplit)
         End If
 
-        API.GlobalAPI.Contributions.PostLumpSumContribution(obj.IDNo, obj.TaxFree, obj.TotalAmount, obj.PaymentMethod, InstrumentAmounts)
+        Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(obj.AccountNo).id
+
+        API.GlobalAPI.Contributions.PostLumpSumContribution(obj.IDNo, obj.TaxFree, obj.TotalAmount, obj.PaymentMethod, InstrumentAmounts, bank_oid)
 
         PurchaseList.MarkAsSent(obj.InvestorID, obj.PortfolioID, obj.PaymentMethodID, obj.TradeTypeID)
       Next
-
-
 
       For Each purchase In PurchaseList.Where(Function(f) Not f.SubmittedDateTime.HasValue)
         purchase.SubmitTradeToGlobal()
@@ -204,6 +216,16 @@ Namespace Scheduler
         End While
       End If
 
+      If sdr.NextResult() Then
+        While sdr.Read
+          If parent Is Nothing OrElse parent.PortfolioID <> sdr.GetInt32(4) Then
+            parent = Me.GetItem(sdr.GetInt32(4))
+          End If
+          parent.RecurringTradeRequestDetailList.RaiseListChangedEvents = False
+          parent.RecurringTradeRequestDetailList.Add(RecurringTradeRequestDetail.GetRecurringTradeRequestDetail(sdr))
+          parent.RecurringTradeRequestDetailList.RaiseListChangedEvents = True
+        End While
+      End If
 
       For Each child As SchedulerTradeRequest In Me
         child.CheckRules()
@@ -233,10 +255,6 @@ Namespace Scheduler
         End Try
       End Using
 
-    End Sub
-
-    Protected Overrides Sub UpdateTransactional(UpdateMethod As Action)
-      MyBase.UpdateTransactional(UpdateMethod)
     End Sub
 
 #End Region

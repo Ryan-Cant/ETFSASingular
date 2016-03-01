@@ -9,7 +9,7 @@ Namespace API.GlobalAPI
   Public Class Contributions
 
     Public Shared Sub PostLumpSumContribution(IDNo As String, TaxFreeInd As Boolean, TotalAmount As Integer, PaymentMethod As String,
-                                              InstrumentAmounts As Dictionary(Of String, Decimal))
+                                              InstrumentAmounts As Dictionary(Of String, Decimal), Optional bank_oid As String = "")
 
       Dim result As String = ""
 
@@ -43,14 +43,15 @@ Namespace API.GlobalAPI
 
       End If
 
-      Dim LumpSumContribution As New Post_LumpSumContribution(Now.Date, "Premium Instruction", Now.Date, contract_number, InstrumentAmounts, TotalAmount, , PaymentMethod)
+      Dim LumpSumContribution As New Post_LumpSumContribution(Now.Date, "Premium Instruction", Now.Date, contract_number, InstrumentAmounts, TotalAmount, , PaymentMethod, bank_oid)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(LumpSumContribution, , False)
       result = GlobalAPI.GetResponseStreamResult(LumpSumContribution.GetMethod, HttpWebRequestType.POST, InputJson)
       result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
 
     End Sub
 
-    Public Shared Sub PostRecurringContribution(IDNo As String, TaxFreeInd As Boolean, Amount As Integer, InstrumentAmounts As Dictionary(Of String, Decimal))
+    Public Shared Sub PostRecurringContribution(IDNo As String, TaxFreeInd As Boolean, Amount As Integer, StartDate As Date,
+                                                InstrumentAmounts As Dictionary(Of String, Decimal), bank_oid As String)
 
       'need to follow up with Faan regarding the default bank account
 
@@ -87,7 +88,7 @@ Namespace API.GlobalAPI
       End If
 
 
-      Dim RecurringContribution As New Post_RecurringContribution(Now.Date, Now.Date.AddMonths(12), 20000, "Monthly", True, 6, InstrumentAmounts)
+      Dim RecurringContribution As New Post_RecurringContribution(StartDate, StartDate.AddMonths(1200), Amount, "Monthly", True, 0, InstrumentAmounts, bank_oid)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(RecurringContribution, , False)
       result = GlobalAPI.GetResponseStreamResult(RecurringContribution.GetMethod(contract_number), HttpWebRequestType.POST, InputJson)
       result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
@@ -123,7 +124,7 @@ Namespace API.GlobalAPI
           link = String.Format("{0}&termination_date={1}", link, Now.Date.ToString("yyyy-MM-dd"))
           Dim [error] As String = ""
           Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.DELETE, [error])
-          result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+          If Not String.IsNullOrEmpty(result) Then result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
           Return ""
         Else
           Return String.Format("Error while cancelling the recurring contribution {0} for the product {1}. No cancel link found.", IDNo, product_name)
@@ -140,14 +141,18 @@ Namespace API.GlobalAPI
       Inherits Base.GlobalAPIModelBase
 
       Public Sub New(StartDate As Date, EndDate As Date, InitialContribution As Decimal, Frequency As String,
-                     ForceTerminationofOpen As Boolean, EscalationPercentage As Decimal, InstrumentAmounts As Dictionary(Of String, Decimal))
+                     ForceTerminationofOpen As Boolean, EscalationPercentage As Decimal, InstrumentAmounts As Dictionary(Of String, Decimal),
+                      bank_oid As String)
+
         Me.start_date = StartDate.ToString("yyyy-MM-dd")
         'Me.end_date = EndDate.ToString("yyyy-MM-dd")
         Me.force_termination_of_open = ForceTerminationofOpen.ToString.ToLower
         Me.escalation_percentage = New CommonModels.c_escalation_percentage(EscalationPercentage, "Percent")
         Me.initial_contribution = New c_initial_contribution(InitialContribution)
         Me.frequency = New CommonModels.c_frequency(Frequency)
-        Me.investable_choice = New CommonModels.c_investable_choice(InstrumentAmounts, "ZAR")
+        Me.investable_choice = New CommonModels.c_investable_choice(InstrumentAmounts, "Percent")
+        Me.bank_account = New CommonModels.c_bank_account(bank_oid)
+
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.recurring.RecurringContribution+json"
@@ -158,8 +163,7 @@ Namespace API.GlobalAPI
       Public Property initial_contribution As c_initial_contribution
       Public Property frequency As CommonModels.c_frequency
       Public Property investable_choice As CommonModels.c_investable_choice
-
-
+      Public Property bank_account As CommonModels.c_bank_account
 
       Public Shadows Function GetMethod(contract_number As String) As String
         Return String.Format("/rest/contracts/urn:tau:natural:contract:{0}/recurring_contributions", contract_number)
@@ -172,7 +176,8 @@ Namespace API.GlobalAPI
 
       Public Sub New(contribution_date As Date, instruction_type As String, deposit_date As Date,
                      contract As String, InstrumentAmounts As Dictionary(Of String, Decimal), lump_sum_amount As Integer,
-                     Optional premium_type As String = "Single Investment", Optional payment_method As String = "EFT")
+                     Optional premium_type As String = "Single Investment", Optional payment_method As String = "EFT",
+                     Optional bank_account As String = "")
         Me.contribution_date = contribution_date.ToString("yyyy-MM-dd")
         Me.instruction_type = instruction_type
         Me.deposit_date = deposit_date.ToString("yyyy-MM-dd")
@@ -182,6 +187,7 @@ Namespace API.GlobalAPI
         Me.contribution_type = New c_contribution_type(premium_type)
         Me.lump_sum_amount = New c_lump_sum_amount(lump_sum_amount)
         Me.method_of_payment = New c_method_of_payment(payment_method)
+        If Not String.IsNullOrEmpty(bank_account) Then Me.bank_account = New CommonModels.c_bank_account(bank_account)
 
       End Sub
 
@@ -193,6 +199,7 @@ Namespace API.GlobalAPI
       Public Property instruction_type As String
       Public Property lump_sum_amount As c_lump_sum_amount
       Public Property method_of_payment As c_method_of_payment
+      Public Property bank_account As CommonModels.c_bank_account
       Public Property deposit_date As String
 
 

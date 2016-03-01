@@ -199,6 +199,17 @@ Namespace Scheduler
       End Set
     End Property
 
+    Public Shared AccountNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AccountNo, "Account No")
+    ''' <summary>
+    ''' Gets the ID No value
+    ''' </summary>
+    <Display(Name:="Account No", Description:="")>
+    Public ReadOnly Property AccountNo() As String
+      Get
+        Return GetProperty(AccountNoProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Child Lists "
@@ -211,6 +222,17 @@ Namespace Scheduler
           LoadProperty(TradeRequestListProperty, TradeRequestList.NewTradeRequestList())
         End If
         Return GetProperty(TradeRequestListProperty)
+      End Get
+    End Property
+
+    Public Shared RecurringTradeRequestDetailListProperty As PropertyInfo(Of RecurringTradeRequestDetailList) = RegisterProperty(Of RecurringTradeRequestDetailList)(Function(c) c.RecurringTradeRequestDetailList, "Recurring Trade Request Detail List")
+
+    Public ReadOnly Property RecurringTradeRequestDetailList() As RecurringTradeRequestDetailList
+      Get
+        If GetProperty(RecurringTradeRequestDetailListProperty) Is Nothing Then
+          LoadProperty(RecurringTradeRequestDetailListProperty, RecurringTradeRequestDetailList.NewRecurringTradeRequestDetailList())
+        End If
+        Return GetProperty(RecurringTradeRequestDetailListProperty)
       End Get
     End Property
 
@@ -229,8 +251,23 @@ Namespace Scheduler
         End If
 
       ElseIf TradeTypeID = CommonData.Enums.TradeType.Purchase Then
+        Select Case PaymentMethodID
+          Case CommonData.Enums.PaymentMethod.RecurringDebit
+            API.GlobalAPI.Contributions.CancelRecurringContribution(IDNo, TaxFree)
+            Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(AccountNo).id
+            Dim InstrumentAmounts = (From rtrd In Me.RecurringTradeRequestDetailList
+                                     Join i In CommonData.Lists.InstrumentList On rtrd.InstrumentID Equals i.InstrumentID
+                                     Select i.InstrumentCode, rtrd.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / Me.Amount * 100, 2))
 
-        API.GlobalAPI.Contributions.PostLumpSumContribution(IDNo, TaxFree, Amount, PaymentMethod, New Dictionary(Of String, Decimal) From {{InstrumentCode, 100.0}})
+            Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
+            If TotalAmountSplit <> 100 Then
+              Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
+              InstrumentAmounts(max) += (100 - TotalAmountSplit)
+            End If
+            API.GlobalAPI.Contributions.PostRecurringContribution(IDNo, TaxFree, Amount, Now.Date, InstrumentAmounts, bank_oid)
+          Case Else
+            API.GlobalAPI.Contributions.PostLumpSumContribution(IDNo, TaxFree, Amount, PaymentMethod, New Dictionary(Of String, Decimal) From {{InstrumentCode, 100.0}})
+        End Select
 
         Me.SubmittedDateTime = Now
 
@@ -330,6 +367,7 @@ Namespace Scheduler
           LoadProperty(IDNoProperty, .GetString(12))
           LoadProperty(SellIndProperty, .GetBoolean(13))
           LoadProperty(MoneyMarketIndProperty, .GetBoolean(14))
+          LoadProperty(AccountNoProperty, .GetString(15))
         End With
       End Using
 
@@ -339,15 +377,36 @@ Namespace Scheduler
 
     End Sub
 
-    Protected Overrides Sub InsertUpdate(cm As SqlCommand)
-      SaveChildren()
-    End Sub
+    Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
+
+      cm.Parameters.AddWithValue("@PortfolioID", GetProperty(PortfolioIDProperty))
+      cm.Parameters.AddWithValue("@TradeTypeID", GetProperty(TradeTypeIDProperty))
+      cm.Parameters.AddWithValue("@InstrumentID", GetProperty(InstrumentIDProperty))
+      cm.Parameters.AddWithValue("@PaymentMethodID", GetProperty(PaymentMethodIDProperty))
+      cm.Parameters.AddWithValue("@SubmittedDateTime", GetProperty(SubmittedDateTimeProperty))
+      Return Sub()
+               'Post Save
+
+             End Sub
+
+    End Function
 
     Protected Overrides Sub SaveChildren()
 
       UpdateChild(GetProperty(TradeRequestListProperty))
+      UpdateChild(GetProperty(RecurringTradeRequestDetailListProperty))
 
     End Sub
+
+    Protected Overrides Function CanUpdate() As UpdateType
+
+      If Me.TradeTypeID = CommonData.Enums.TradeType.Purchase AndAlso Me.PaymentMethodID = CommonData.Enums.PaymentMethod.RecurringDebit Then
+        Return MyBase.CanUpdate()
+      Else
+        Return UpdateType.ChildrenOnly
+      End If
+
+    End Function
 
     Protected Overrides Sub SetupDeleteCommand(cm As SqlCommand)
       cm.Parameters.AddWithValue("@PortfolioID", GetProperty(PortfolioIDProperty))

@@ -13,8 +13,8 @@
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
 
     'still to test
-    CSLib.API.GlobalAPI.Instrument.GetInstruments()
-    'CSLib.API.GlobalAPI.Banks.GetBankAccount("62102477123")
+    'CSLib.API.GlobalAPI.Instrument.GetInstruments()
+    CSLib.API.GlobalAPI.Banks.GetBankAccount("62155477123")
 
 
     CSLib.Scheduler.SchedulerTradeRequestList.SubmitTradesToGlobal()
