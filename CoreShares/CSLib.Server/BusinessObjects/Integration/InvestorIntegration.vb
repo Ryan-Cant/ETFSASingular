@@ -338,17 +338,17 @@ Namespace Integration
       Dim ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, TaxFree)
 
       If Not IsNothing(ContractBalances) Then
-          For Each Instrument In ContractBalances.Instruments
-            With Instrument
-              For Each tr In PendingTrades
-                If CSLib.Maintenance.InstrumentList.GetInstrumentList(tr.InstrumentID).First.InstrumentCode = Instrument.InstrumentCode Then
+        For Each Instrument In ContractBalances.Instruments
+          With Instrument
+            For Each tr In PendingTrades
+              If CSLib.Maintenance.InstrumentList.GetInstrumentList(tr.InstrumentID).First.InstrumentCode = Instrument.InstrumentCode Then
                 .ValuePending += tr.Amount
                 .UnitsPending += tr.NoOfUnits
                 ContractBalances.PendingBalance += .ValuePending
-                End If
-              Next
-            End With
-          Next
+              End If
+            Next
+          End With
+        Next
       End If
 
 

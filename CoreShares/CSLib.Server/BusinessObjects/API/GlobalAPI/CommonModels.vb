@@ -117,6 +117,32 @@
 
     End Class
 
+    Public Class c_instruction_owner
+      Inherits Base.GlobalAPIModelBase_WithID
+
+      Public Sub New(contract As String)
+        MyBase.New("contract", contract)
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+    End Class
+
+    Public Class c_generic_with_id
+      Inherits Base.GlobalAPIModelBase_WithID
+
+      Public Sub New(id As String)
+        MyBase.New(id)
+      End Sub
+
+      Public Sub New(NaturalURNKey As String, id As String)
+        MyBase.New(NaturalURNKey, id)
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+    End Class
+
   End Class
 
 End Namespace

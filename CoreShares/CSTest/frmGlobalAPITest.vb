@@ -14,8 +14,8 @@
 
     'still to test
     'CSLib.API.GlobalAPI.Instrument.GetInstruments()
-    CSLib.API.GlobalAPI.Banks.GetBankAccount("62155477123")
-
+    'CSLib.API.GlobalAPI.Banks.GetBankAccount("62155477123")
+    CSLib.API.GlobalAPI.Switch.PostSwitch("8303195068085", False, "ABSAMM", 57, "AVF")
 
     CSLib.Scheduler.SchedulerTradeRequestList.SubmitTradesToGlobal()
     'Exit Sub
@@ -59,8 +59,8 @@
 
   Private Sub ubtThisIsMe_Click(sender As Object, e As EventArgs) Handles ubtThisIsMe.Click
 
-    CSLib.Integration.InvestorIntegration.SubmitFICAVerification(CSLib.Investors.Investor.GetInvestor(CInt(InputBox("UserID"))))
-    CSLib.Integration.InvestorIntegration.CheckVerificationStatus(CSLib.Investors.Investor.GetInvestor(CInt(InputBox("UserID"))))
+    CSLib.Integration.InvestorIntegration.SubmitFICAVerification(CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID"))))
+    CSLib.Integration.InvestorIntegration.CheckVerificationStatus(CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID"))))
 
     CSLib.API.ThisIsMeAPI.VerificationStatus("TIM_3519F31E-A923E44D-4D751F9C", "8407225013084")
 

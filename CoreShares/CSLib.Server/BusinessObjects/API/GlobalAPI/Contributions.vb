@@ -182,7 +182,7 @@ Namespace API.GlobalAPI
         Me.instruction_type = instruction_type
         Me.deposit_date = deposit_date.ToString("yyyy-MM-dd")
 
-        Me.instruction_owner = New c_instruction_owner(contract)
+        Me.instruction_owner = New CommonModels.c_instruction_owner(contract)
         Me.investable_choice = New CommonModels.c_investable_choice(InstrumentAmounts, "Percent")
         Me.contribution_type = New c_contribution_type(premium_type)
         Me.lump_sum_amount = New c_lump_sum_amount(lump_sum_amount)
@@ -192,7 +192,7 @@ Namespace API.GlobalAPI
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.lumpsum.LumpSumContribution+json"
-      Public Property instruction_owner As c_instruction_owner
+      Public Property instruction_owner As CommonModels.c_instruction_owner
       Public Property investable_choice As CommonModels.c_investable_choice
       Public Property contribution_date As String
       Public Property contribution_type As c_contribution_type
@@ -218,17 +218,6 @@ Namespace API.GlobalAPI
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
       Public Property number As String
       Public Property unit As CommonModels.c_unit = New CommonModels.c_unit("ZAR")
-
-    End Class
-
-    Public Class c_instruction_owner
-      Inherits Base.GlobalAPIModelBase_WithID
-
-      Public Sub New(contract As String)
-        MyBase.New("contract", contract)
-      End Sub
-
-      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
 
     End Class
 
