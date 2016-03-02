@@ -136,17 +136,17 @@ Namespace Integration
 
 #Region " Trades "
 
-    Public Shared Function CreatePurchaseTradeRequest(PortfolioID As Integer, InstrumentID As Integer, PaymentMothodID As Integer, Amount As Decimal) As CSLib.Trades.TradeRequest
+    Public Shared Function CreatePurchaseTradeRequest(PortfolioID As Integer, InstrumentID As Integer, PaymentMethodID As Integer, Amount As Decimal) As CSLib.Trades.TradeRequest
 
       Dim tr = CSLib.Trades.TradeRequest.NewTradeRequest
 
       With tr
         .PortfolioID = PortfolioID
         .InstrumentID = InstrumentID
-        .PaymentMethodID = PaymentMothodID
+        .PaymentMethodID = PaymentMethodID
         .Amount = Abs(Amount)
 
-        If PaymentMothodID <> CSLib.CommonData.Enums.PaymentMethod.CashBalance Then
+        If PaymentMethodID <> CSLib.CommonData.Enums.PaymentMethod.CashBalance Then
           .TradeTypeID = CommonData.Enums.TradeType.Purchase
           tr.ProcessBalanceCheck = False
         Else

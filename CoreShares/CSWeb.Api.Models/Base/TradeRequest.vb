@@ -19,7 +19,7 @@
     'Public Property Guid As Guid
     Public Property PortfolioID As Integer
     Public Property InstrumentID As Integer
-    Public Property PaymentMothodID As Integer
+    Public Property PaymentMethodID As Integer
     Public Property Amount As Decimal
   End Class
 

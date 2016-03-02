@@ -5,11 +5,11 @@
   Public Property CashAvailable As Decimal = 0
   Public Property TotalBalance As Decimal = 0
   Public Property AvailableBalance As Decimal = 0
-  Public Property Instruments As New List(Of InstrumentBalance)
+  Public Property Instruments As New List(Of PortfolioInstrumentBalance)
   Public Property ValuationDate As Date
   Public Property PendingBalance As Decimal = 0
 
-  Public Class InstrumentBalance
+  Public Class PortfolioInstrumentBalance
     Inherits APIModelBase
     Public Property Instrument As String = ""
     Public Property InstrumentCode As String = ""

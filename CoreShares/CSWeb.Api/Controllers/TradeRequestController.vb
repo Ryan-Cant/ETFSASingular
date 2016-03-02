@@ -28,7 +28,7 @@ Public Class TradeRequestController
 
   Public Function Purchase(<FromBody()> ByVal Model As Api.Models.TradeRequests.Purchase) As APIResponse
 
-    Dim Tr = CSLib.Integration.InvestorIntegration.CreatePurchaseTradeRequest(Model.PortfolioID, Model.InstrumentID, Model.PaymentMothodID, Model.Amount)
+    Dim Tr = CSLib.Integration.InvestorIntegration.CreatePurchaseTradeRequest(Model.PortfolioID, Model.InstrumentID, Model.PaymentMethodID, Model.Amount)
     Dim Response As New APIResponse()
 
 

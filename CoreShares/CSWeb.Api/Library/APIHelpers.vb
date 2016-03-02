@@ -50,8 +50,30 @@
 
       Dim ObjectProperty As System.Reflection.PropertyInfo = BusinessObject.GetType().GetProperty(ModelProperty.Name)
 
-      If ObjectProperty IsNot Nothing AndAlso Not ObjectProperty.PropertyType.IsClass Then
-        ModelProperty.SetValue(Model, ObjectProperty.GetValue(BusinessObject))
+      If ObjectProperty IsNot Nothing Then
+
+        Dim t As Type = ObjectProperty.PropertyType
+
+        If IsCollection(t) Then
+          ' ''	 IS an ICollection<>
+          'Dim list As Object = Activator.CreateInstance(ModelProperty.PropertyType)
+
+          ' ''For each collection in this collection - set the properties
+          'For Each collectionItem As Object In ObjectProperty.GetValue(BusinessObject)
+          'Dim newItem As Object = Activator.CreateInstance(ModelProperty.PropertyType.BaseType.GenericTypeArguments(0))
+          '  SetNewItemProperties(newItem, collectionItem)
+          '  list.Add(newItem)
+          '  'For each child property - see if it contains a collection (via recursion)
+          '  BuildModelFromObject(newItem, collectionItem)
+          'Next
+
+          'ModelProperty.SetValue(Model, list)
+
+        Else
+          ''	 is NOT an ICollection<>
+          ModelProperty.SetValue(Model, ObjectProperty.GetValue(BusinessObject))
+        End If
+
       End If
 
     Next
@@ -78,28 +100,37 @@
 
   End Function
 
+  Private Shared Function IsCollection(t As Type) As Boolean
 
-  'Public Shared Function BuildCustomAPIErrorList(ErrorMessages As String(), PropertyName As String) As List(Of APIValidationMessage)
+    Dim tColl As Type = GetType(ICollection(Of ))  'System.Collections.Generic.ICollection
 
-  '  Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+    If t.IsGenericType AndAlso tColl.IsAssignableFrom(t.GetGenericTypeDefinition()) OrElse t.GetInterfaces().Any(Function(c) c.IsGenericType AndAlso c.GetGenericTypeDefinition() = tColl) Then
+      Return True
+    Else
+      Return False
+    End If
 
-  '  For Each ErrorMessage In ErrorMessages
-  '    Dim ae = New APIValidationMessage()
-  '    ae.Detail = ErrorMessage
-  '    ae.PrimaryProperty = PropertyName
-  '    ApiErrorList.Add(ae)
-  '  Next
+  End Function
 
-  '  Return ApiErrorList
+  ''' <summary>
+  ''' Takes newly instantiated newItem - and sets the properties of this newItem from the collectionItem
+  ''' The collectionItem will come from either a ObjectProperty or a ModelProperty, depending on the flow (whether it is a GET or a POST/PUT)
+  ''' Common code between ModelToBusinessObject and BusinessObjectToModel
+  ''' </summary>
+  ''' <remarks></remarks>
+  Private Shared Sub SetNewItemProperties(newItem As Object, collectionItem As Object)
 
-  'End Function
+    For Each ChildProperty As System.Reflection.PropertyInfo In newItem.GetType().GetProperties()
 
+      Dim pi As Reflection.PropertyInfo = Singular.Reflection.GetProperty(collectionItem.GetType(), ChildProperty.Name)
 
-  'Public Shared Sub AddCustomResponseHeaders(ByRef Response As System.Web.HttpResponse)
+      If pi IsNot Nothing Then
+        ChildProperty.SetValue(newItem, pi.GetValue(collectionItem))
+      End If
 
-  '  Response.AddHeader("Access-Control-Allow-Origin", "*")
-  '  Response.AddHeader("Access-Control-Allow-Methods", "POST, GET, OPTIONS")
+    Next
 
-  'End Sub
+  End Sub
+
 
 End Class
