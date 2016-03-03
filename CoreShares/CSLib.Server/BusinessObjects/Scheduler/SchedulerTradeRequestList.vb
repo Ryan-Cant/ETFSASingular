@@ -115,7 +115,10 @@ Namespace Scheduler
             API.GlobalAPI.Contributions.PostLumpSumContribution(purchase.IDNo, purchase.TaxFree, purchase.Amount, purchase.PaymentMethod, New Dictionary(Of String, Decimal) From {{purchase.InstrumentCode, 100.0}})
         End Select
 
-        Me.SubmittedDateTime = Now
+        purchase.SubmittedDateTime = Now
+        For Each tr In purchase.TradeRequestList
+          tr.SubmittedDateTime = Now
+        Next
       Next
       PurchaseList.Save()
 
