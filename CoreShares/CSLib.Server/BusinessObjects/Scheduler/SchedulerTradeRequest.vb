@@ -240,45 +240,6 @@ Namespace Scheduler
 
 #Region " Methods "
 
-    Friend Sub SubmitTradeToGlobal()
-
-      If TradeTypeID = CommonData.Enums.TradeType.Switch Then
-        'switch to or from an instrument to a money mark account
-        If SellInd Then
-
-        Else
-
-        End If
-
-      ElseIf TradeTypeID = CommonData.Enums.TradeType.Purchase Then
-        Select Case PaymentMethodID
-          Case CommonData.Enums.PaymentMethod.RecurringDebit
-            API.GlobalAPI.Contributions.CancelRecurringContribution(IDNo, TaxFree)
-            Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(AccountNo).id
-            Dim InstrumentAmounts = (From rtrd In Me.RecurringTradeRequestDetailList
-                                     Join i In CommonData.Lists.InstrumentList On rtrd.InstrumentID Equals i.InstrumentID
-                                     Select i.InstrumentCode, rtrd.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / Me.Amount * 100, 2))
-
-            Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
-            If TotalAmountSplit <> 100 Then
-              Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
-              InstrumentAmounts(max) += (100 - TotalAmountSplit)
-            End If
-            API.GlobalAPI.Contributions.PostRecurringContribution(IDNo, TaxFree, Amount, Now.Date, InstrumentAmounts, bank_oid)
-          Case Else
-            API.GlobalAPI.Contributions.PostLumpSumContribution(IDNo, TaxFree, Amount, PaymentMethod, New Dictionary(Of String, Decimal) From {{InstrumentCode, 100.0}})
-        End Select
-
-        Me.SubmittedDateTime = Now
-
-
-      ElseIf TradeTypeID = CommonData.Enums.TradeType.Withdrawal Then
-
-
-      End If
-
-    End Sub
-
     Protected Overrides Function GetIdValue() As Object
 
       Return GetProperty(PortfolioIDProperty)

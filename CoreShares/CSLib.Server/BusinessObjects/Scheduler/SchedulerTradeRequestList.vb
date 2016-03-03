@@ -51,7 +51,6 @@ Namespace Scheduler
 
     Public Shared Sub SubmitTradesToGlobal()
 
-      Dim SwitchList = SchedulerTradeRequestList.GetSchedulerTradeRequestList(CommonData.Enums.TradeType.Switch)
       SubmitPurchases()
 
     End Sub
@@ -77,7 +76,7 @@ Namespace Scheduler
                                            .TaxFree = TaxFree,
                                            .AccountNo = AccountNo}
 
-
+      'process the direct debit puchases
       For Each obj In PurchaseQuery
         Dim InstrumentAmounts = (From p In PurchaseList
                                  Where p.InvestorID = obj.InvestorID And p.PortfolioID = obj.PortfolioID And p.PaymentMethodID = obj.PaymentMethodID And p.TradeTypeID = obj.TradeTypeID
@@ -97,7 +96,26 @@ Namespace Scheduler
       Next
 
       For Each purchase In PurchaseList.Where(Function(f) Not f.SubmittedDateTime.HasValue)
-        purchase.SubmitTradeToGlobal()
+        Select Case purchase.PaymentMethodID
+          Case CommonData.Enums.PaymentMethod.RecurringDebit
+            API.GlobalAPI.Contributions.CancelRecurringContribution(purchase.IDNo, purchase.TaxFree)
+            Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(purchase.AccountNo).id
+            Dim InstrumentAmounts = (From rtrd In purchase.RecurringTradeRequestDetailList
+                                     Join i In CommonData.Lists.InstrumentList On rtrd.InstrumentID Equals i.InstrumentID
+                                     Select i.InstrumentCode, rtrd.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / purchase.Amount * 100, 2))
+
+            Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
+            If TotalAmountSplit <> 100 Then
+              Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
+              InstrumentAmounts(max) += (100 - TotalAmountSplit)
+            End If
+            API.GlobalAPI.Contributions.PostRecurringContribution(purchase.IDNo, purchase.TaxFree, purchase.Amount, Now.Date, InstrumentAmounts, bank_oid)
+          Case CommonData.Enums.PaymentMethod.EFT
+            'this will be an EFT payment method
+            API.GlobalAPI.Contributions.PostLumpSumContribution(purchase.IDNo, purchase.TaxFree, purchase.Amount, purchase.PaymentMethod, New Dictionary(Of String, Decimal) From {{purchase.InstrumentCode, 100.0}})
+        End Select
+
+        Me.SubmittedDateTime = Now
       Next
       PurchaseList.Save()
 
@@ -108,7 +126,7 @@ Namespace Scheduler
       Dim SaleList = SchedulerTradeRequestList.GetSchedulerTradeRequestList(CommonData.Enums.TradeType.Withdrawal)
       Dim SaleQuery = From trade In SaleList
                       Where trade.PaymentMethodID = CommonData.Enums.PaymentMethod.DirectDebit
-                      Group By trade.InvestorID, trade.PortfolioID, trade.Instrument, trade.InstrumentCode, trade.IDNo, trade.PaymentMethodID, trade.PaymentMethod, trade.TradeTypeID, trade.TradeType, trade.TaxFree
+                      Group By trade.InvestorID, trade.PortfolioID, trade.Instrument, trade.InstrumentCode, trade.IDNo, trade.PaymentMethodID, trade.PaymentMethod, trade.TradeTypeID, trade.TradeType, trade.TaxFree, trade.AccountNo
                       Into TotalAmount = Sum(trade.Amount), TotalNoOfUnits = Sum(trade.NoOfUnits)
                       Select New With {.InvestorID = InvestorID,
                                        .PortfolioID = PortfolioID,
@@ -121,17 +139,38 @@ Namespace Scheduler
                                        .TradeType = TradeType,
                                        .TotalAmount = TotalAmount,
                                        .TotalNoOfUnits = TotalNoOfUnits,
+                                       .AccountNo = AccountNo,
                                        .TaxFree = TaxFree}
 
       For Each obj In SaleQuery
         Dim InstrumentAmounts = (From p In SaleList
                                  Where p.InvestorID = obj.InvestorID And p.PortfolioID = obj.PortfolioID And p.PaymentMethodID = obj.PaymentMethodID And p.TradeTypeID = obj.TradeTypeID
                                  Select p.Instrument, p.Amount).ToDictionary(Function(f) f.Instrument, Function(f) CDec(f.Amount))
-        'Dim bankoid As String = API.GlobalAPI.Banks.PostBankAccount
-        API.GlobalAPI.Withdrawals.PostWithdrawal(obj.IDNo, obj.TaxFree, Now, obj.TotalAmount, "", 100, InstrumentAmounts)
+        Dim bankoid As String = API.GlobalAPI.Banks.GetBankAccount(obj.AccountNo).id
+        API.GlobalAPI.Withdrawals.PostWithdrawal(obj.IDNo, obj.TaxFree, Now, obj.TotalAmount, bankoid, 100, InstrumentAmounts)
 
         SaleList.MarkAsSent(obj.InvestorID, obj.PortfolioID, obj.PaymentMethodID, obj.TradeTypeID)
       Next
+      SaleList.Save()
+
+    End Sub
+
+    Private Shared Sub SubmitSwitches()
+
+      Dim SwitchList = SchedulerTradeRequestList.GetSchedulerTradeRequestList(CommonData.Enums.TradeType.Switch)
+      For Each switch In SwitchList
+        Dim i = CommonData.Lists.InstrumentList.Where(Function(f) f.MoneyMarketInd And Not f.OldInd).First
+        If switch.Amount > 0 Then
+          API.GlobalAPI.Switch.PostSwitch(switch.IDNo, switch.TaxFree, switch.Instrument, switch.Amount, i.Instrument)
+        Else
+          API.GlobalAPI.Switch.PostSwitch(switch.IDNo, switch.TaxFree, i.Instrument, -switch.Amount, switch.Instrument)
+        End If
+        switch.SubmittedDateTime = Now
+        For Each tr In switch.TradeRequestList
+          tr.SubmittedDateTime = Now
+        Next
+      Next
+      SwitchList.Save()
 
     End Sub
 
