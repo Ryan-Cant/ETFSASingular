@@ -42,14 +42,17 @@ Public Class InvestorController
 
   Public Function GetFICAVerified() As Api.Models.Investor
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-    'CSLib.Integration.InvestorIntegration.SubmitFICAVerification(Investor)
-    'todo: Put this back
-    Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
-    cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
-    cProc.Parameters.AddWithValue("@FicaVerified", 1)
-    cProc.Parameters.AddWithValue("@ErrorMessage", "")
-    cProc.Parameters.AddWithValue("@tim_id", "")
-    cProc = cProc.Execute()
+
+    If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).BypassFicaSubmit Then
+      Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
+      cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
+      cProc.Parameters.AddWithValue("@FicaVerified", 1)
+      cProc.Parameters.AddWithValue("@ErrorMessage", "")
+      cProc.Parameters.AddWithValue("@tim_id", "")
+      cProc = cProc.Execute()
+    Else
+      CSLib.Integration.InvestorIntegration.SubmitFICAVerification(Investor)
+    End If
 
 
     Dim list As List(Of Api.Models.Investor) = GetList(GetListFromBusinessObject)

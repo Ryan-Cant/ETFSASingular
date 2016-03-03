@@ -96,6 +96,11 @@ Public Class CommonData
 
   Public Shadows Class Enums
 
+    Public Enum EmailVerificationType As Integer
+      Registration = 1
+      ForgotPassword = 2
+    End Enum
+
     Public Enum OTPMethod As Integer
       Email = 1
       SMS = 2

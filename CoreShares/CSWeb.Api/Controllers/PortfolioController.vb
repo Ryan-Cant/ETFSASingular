@@ -86,16 +86,16 @@ Public Class PortfolioController
 
     APIHelpers.BuildModelFromObject(PortfolioBalance, InvestorPortfolioBalance)
 
-    'If Not IsNothing(PortfolioBalance) Then
-    '  With PortfolioBalance
-    '    For Each Instrument In InvestorPortfolioBalance.Instruments
-    '      Dim InstrumentBalance = New Api.Models.PortfolioBalance.PortfolioInstrumentBalance
-    '      APIHelpers.BuildModelFromObject(InstrumentBalance, Instrument)
-    '      .Instruments.Add(InstrumentBalance)
-    '    Next
-    '  End With
+    If Not IsNothing(PortfolioBalance) Then
+      With PortfolioBalance
+        For Each Instrument In InvestorPortfolioBalance.Instruments
+          Dim InstrumentBalance = New Api.Models.PortfolioBalance.PortfolioInstrumentBalance
+          APIHelpers.BuildModelFromObject(InstrumentBalance, Instrument)
+          .Instruments.Add(InstrumentBalance)
+        Next
+      End With
 
-    'End If
+    End If
 
 
     Return PortfolioBalance

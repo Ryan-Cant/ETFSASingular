@@ -41,6 +41,9 @@ Partial Class Form1
     Me.btThrowException = New System.Windows.Forms.Button()
     Me.TabControl1 = New System.Windows.Forms.TabControl()
     Me.TabPage1 = New System.Windows.Forms.TabPage()
+    Me.btActivateEmail = New System.Windows.Forms.Button()
+    Me.btUpdatePassword = New System.Windows.Forms.Button()
+    Me.tbQueryString = New System.Windows.Forms.TextBox()
     Me.btForgotPassword = New System.Windows.Forms.Button()
     Me.tbNewPassword = New System.Windows.Forms.TextBox()
     Me.Label47 = New System.Windows.Forms.Label()
@@ -155,8 +158,6 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.tbQueryString = New System.Windows.Forms.TextBox()
-    Me.btUpdatePassword = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -182,7 +183,7 @@ Partial Class Form1
     Me.TextBox1.Name = "TextBox1"
     Me.TextBox1.Size = New System.Drawing.Size(100, 20)
     Me.TextBox1.TabIndex = 1
-    Me.TextBox1.Text = "cgunther@singular.co.za"
+    Me.TextBox1.Text = "chase.gunther@gmail.com"
     '
     'TextBox2
     '
@@ -323,6 +324,7 @@ Partial Class Form1
     '
     'TabPage1
     '
+    Me.TabPage1.Controls.Add(Me.btActivateEmail)
     Me.TabPage1.Controls.Add(Me.btUpdatePassword)
     Me.TabPage1.Controls.Add(Me.tbQueryString)
     Me.TabPage1.Controls.Add(Me.btForgotPassword)
@@ -358,6 +360,31 @@ Partial Class Form1
     Me.TabPage1.TabIndex = 0
     Me.TabPage1.Text = "Security"
     Me.TabPage1.UseVisualStyleBackColor = True
+    '
+    'btActivateEmail
+    '
+    Me.btActivateEmail.Location = New System.Drawing.Point(307, 329)
+    Me.btActivateEmail.Name = "btActivateEmail"
+    Me.btActivateEmail.Size = New System.Drawing.Size(146, 23)
+    Me.btActivateEmail.TabIndex = 31
+    Me.btActivateEmail.Text = "Activate From Email"
+    Me.btActivateEmail.UseVisualStyleBackColor = True
+    '
+    'btUpdatePassword
+    '
+    Me.btUpdatePassword.Location = New System.Drawing.Point(213, 168)
+    Me.btUpdatePassword.Name = "btUpdatePassword"
+    Me.btUpdatePassword.Size = New System.Drawing.Size(136, 23)
+    Me.btUpdatePassword.TabIndex = 30
+    Me.btUpdatePassword.Text = "Update Password"
+    Me.btUpdatePassword.UseVisualStyleBackColor = True
+    '
+    'tbQueryString
+    '
+    Me.tbQueryString.Location = New System.Drawing.Point(213, 142)
+    Me.tbQueryString.Name = "tbQueryString"
+    Me.tbQueryString.Size = New System.Drawing.Size(349, 20)
+    Me.tbQueryString.TabIndex = 29
     '
     'btForgotPassword
     '
@@ -1405,22 +1432,6 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
     '
-    'tbQueryString
-    '
-    Me.tbQueryString.Location = New System.Drawing.Point(213, 142)
-    Me.tbQueryString.Name = "tbQueryString"
-    Me.tbQueryString.Size = New System.Drawing.Size(349, 20)
-    Me.tbQueryString.TabIndex = 29
-    '
-    'btUpdatePassword
-    '
-    Me.btUpdatePassword.Location = New System.Drawing.Point(213, 168)
-    Me.btUpdatePassword.Name = "btUpdatePassword"
-    Me.btUpdatePassword.Size = New System.Drawing.Size(136, 23)
-    Me.btUpdatePassword.TabIndex = 30
-    Me.btUpdatePassword.Text = "Update Password"
-    Me.btUpdatePassword.UseVisualStyleBackColor = True
-    '
     'Form1
     '
     Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -1579,5 +1590,6 @@ Partial Class Form1
   Friend WithEvents btForgotPassword As System.Windows.Forms.Button
   Friend WithEvents btUpdatePassword As System.Windows.Forms.Button
   Friend WithEvents tbQueryString As System.Windows.Forms.TextBox
+  Friend WithEvents btActivateEmail As System.Windows.Forms.Button
 
 End Class

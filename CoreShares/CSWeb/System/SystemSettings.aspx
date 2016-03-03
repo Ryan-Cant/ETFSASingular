@@ -20,6 +20,12 @@
   
 }
 
+input[type='text']
+{
+  width:700px;
+}
+
+
 </style>
 
 </asp:Content>

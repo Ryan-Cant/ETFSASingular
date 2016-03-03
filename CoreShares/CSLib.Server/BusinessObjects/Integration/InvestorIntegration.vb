@@ -94,22 +94,29 @@ Namespace Integration
 
             Dim FicaVerified As Boolean?
             Dim tim_id As String = ""
+            Dim ResponseDescription As String = ""
+
             If Not IsNothing(TIM_Response.response) AndAlso Not String.IsNullOrEmpty(TIM_Response.response.tim_id) Then tim_id = TIM_Response.response.tim_id
 
-
-            If TIM_Response.status = API.ThisIsMeAPI.RESPONSE_STATUS.ERROR Then
-              FicaVerified = False
-            ElseIf TIM_Response.status = API.ThisIsMeAPI.RESPONSE_STATUS.SUCCESS Then
+            If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).BypassFicaVerification Then
               FicaVerified = True
             Else
-              FicaVerified = Nothing
+              If TIM_Response.status = API.ThisIsMeAPI.RESPONSE_STATUS.ERROR Then
+                FicaVerified = False
+              ElseIf TIM_Response.status = API.ThisIsMeAPI.RESPONSE_STATUS.SUCCESS Then
+                FicaVerified = True
+              Else
+                FicaVerified = Nothing
+              End If
+              If Not IsNothing(TIM_Response.response) Then ResponseDescription = TIM_Response.response.description
             End If
+
 
             'FicaVerified = TIM_Response.status <> API.ThisIsMeAPI.RESPONSE_STATUS.ERROR
             Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
             cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
             cProc.Parameters.AddWithValue("@FicaVerified", FicaVerified)
-            cProc.Parameters.AddWithValue("@ErrorMessage", TIM_Response.response.description)
+            cProc.Parameters.AddWithValue("@ErrorMessage", ResponseDescription)
             cProc.Parameters.AddWithValue("@tim_id", tim_id)
             cProc = cProc.Execute()
 
@@ -389,7 +396,7 @@ Namespace Integration
 
 #Region " Correspondence "
 
-    Public Shared Function GenerateVerificationEmailSalt(RecordUID As Guid, EmailAddress As String) As String
+    Public Shared Function GenerateVerificationEmailSalt(EmailAddress As String, EmailVerificationTypeID As Integer, Optional PrimaryKeyID As Integer = 0) As String
 
       'Create Email Verification and return Salt
 
@@ -399,7 +406,8 @@ Namespace Integration
         Dim EmailVerification = CSLib.Security.EmailVerification.NewEmailVerification
         With EmailVerification
           .EmailAddress = EmailAddress
-          .RecordUID = RecordUID
+          .EmailVerificationTypeID = EmailVerificationTypeID
+          .PrimaryKeyID = PrimaryKeyID
           .Salt = NewSalt
         End With
 
@@ -426,7 +434,7 @@ Namespace Integration
       ' Creates a registration confirmation Email that will be sent by the scheduler.
       Dim Success As Boolean = False
       Try
-        Dim Salt As String = GenerateVerificationEmailSalt(Registration.Guid, Registration.EmailAddress)
+        Dim Salt As String = GenerateVerificationEmailSalt(Registration.EmailAddress, CommonData.Enums.EmailVerificationType.Registration, Registration.RegistrationID)
         Dim RegLink As String
         RegLink = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).RegistrationVerificationURL
         RegLink += Salt
@@ -453,7 +461,7 @@ Namespace Integration
 
       Dim Success As Boolean = False
       Try
-        Dim Salt As String = GenerateVerificationEmailSalt(Guid.NewGuid, EmailAddress)
+        Dim Salt As String = GenerateVerificationEmailSalt(EmailAddress, CommonData.Enums.EmailVerificationType.ForgotPassword)
         Dim RegLink As String
         ' TODO: Update link
         RegLink = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).RegistrationVerificationURL

@@ -68,7 +68,7 @@ Public Class SecurityController
       With Save
         Response.Success = .Success
         Response.ObjectType = "Registration"
-
+        Dim NewReg As CSLib.Security.Registration = Save.SavedObject
         If Not .Success Then
 
           If .Error IsNot Nothing AndAlso (Not TypeOf .Error Is Csla.DataPortalException OrElse .ErrorText <> "User already registered") Then
@@ -83,7 +83,7 @@ Public Class SecurityController
           Response.APIValidationMessageList = ApiErrorList
         Else
 
-          If Not CSLib.Integration.InvestorIntegration.GenerateRegistrationEmail(Reg) Then
+          If Not CSLib.Integration.InvestorIntegration.GenerateRegistrationEmail(NewReg) Then
             Dim ae = New APIValidationMessage()
             ae.Detail = "Verification Email not sent"
             ae.PrimaryProperty = "Registration"
@@ -150,7 +150,7 @@ Public Class SecurityController
     ' Verify Email Address
 
     Dim cProc As New Singular.CommandProc("[updProcs].[updRegistration]")
-    cProc.Parameters.AddWithValue("@QueryString", QueryString)
+    cProc.Parameters.AddWithValue("@QueryString", Uri.EscapeDataString(QueryString))
     cProc.CommandType = CommandType.StoredProcedure
     cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
     cProc = cProc.Execute()

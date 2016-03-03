@@ -44,18 +44,31 @@ Namespace Security
       End Set
     End Property
 
-    Public Shared RecordUIDProperty As PropertyInfo(Of Guid) = RegisterProperty(Of Guid)(Function(c) c.RecordUID, "Record U", Guid.Empty)
+    Public Shared EmailVerificationTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.EmailVerificationTypeID, "Primary Key ID", 0)
     ''' <summary>
-    ''' Gets and sets the Record U value
+    ''' Gets and sets the EmailVerificationTypeID
     ''' </summary>
-    <Display(Name:="Record U", Description:="This will link back to the line item from the relevant table that the verification has been created for."),
-    Required(ErrorMessage:="Record U required")>
-  Public Property RecordUID() As Guid
+    <Display(Name:="Email Verification Type", Description:="Defines the verification process")>
+    Public Property EmailVerificationTypeID() As Integer
       Get
-        Return GetProperty(RecordUIDProperty)
+        Return GetProperty(EmailVerificationTypeIDProperty)
       End Get
-      Set(ByVal Value As Guid)
-        SetProperty(RecordUIDProperty, Value)
+      Set(ByVal Value As Integer)
+        SetProperty(EmailVerificationTypeIDProperty, Value)
+      End Set
+    End Property
+
+    Public Shared PrimaryKeyIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.PrimaryKeyID, "Primary Key ID", 0)
+    ''' <summary>
+    ''' Gets and sets the PrimaryKeyID
+    ''' </summary>
+    <Display(Name:="Primary Key ID", Description:="This will link back to the line item from the relevant table that the verification has been created for.")>
+    Public Property PrimaryKeyID() As Integer
+      Get
+        Return GetProperty(PrimaryKeyIDProperty)
+      End Get
+      Set(ByVal Value As Integer)
+        SetProperty(PrimaryKeyIDProperty, Value)
       End Set
     End Property
 
@@ -147,8 +160,9 @@ Namespace Security
         With sdr
           LoadProperty(EmailVerificationIDProperty, .GetInt32(0))
           LoadProperty(EmailAddressProperty, .GetString(1))
-          LoadProperty(RecordUIDProperty, .GetGuid(2))
-          LoadProperty(SaltProperty, .GetString(3))
+          LoadProperty(EmailVerificationTypeIDProperty, .GetInt32(2))
+          LoadProperty(PrimaryKeyIDProperty, .GetInt32(3))
+          LoadProperty(SaltProperty, .GetString(4))
         End With
       End Using
 
@@ -163,7 +177,8 @@ Namespace Security
       AddPrimaryKeyParam(cm, EmailVerificationIDProperty)
 
       cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))
-      cm.Parameters.AddWithValue("@RecordUID", GetProperty(RecordUIDProperty))
+      cm.Parameters.AddWithValue("@EmailVerificationTypeID", Singular.Misc.ZeroNothingDBNull(EmailVerificationTypeID))
+      cm.Parameters.AddWithValue("@PrimaryKeyID", Singular.Misc.ZeroNothingDBNull(PrimaryKeyID))
       cm.Parameters.AddWithValue("@Salt", GetProperty(SaltProperty))
 
       Return Sub()

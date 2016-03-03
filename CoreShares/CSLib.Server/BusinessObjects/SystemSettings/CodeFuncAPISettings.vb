@@ -14,6 +14,12 @@ Namespace SystemSettings
     <Display(Description:="Registration Verification URL")>
     Public Property RegistrationVerificationURL As String = ""
 
+    <Display(Description:="Bypass Fica Verification")>
+    Public Property BypassFicaVerification As Boolean = False
+
+    <Display(Description:="Bypass submitting Fica information")>
+    Public Property BypassFicaSubmit As Boolean = False
+
 
     Public Overrides ReadOnly Property Description As String
       Get

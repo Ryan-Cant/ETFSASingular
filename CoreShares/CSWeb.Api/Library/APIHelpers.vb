@@ -55,12 +55,16 @@
         Dim t As Type = ObjectProperty.PropertyType
 
         If IsCollection(t) Then
+
+          ' TODO: Chase - Look into implimenting this functionality (Currently this is handled manually on our existing child lists.)
+
           ' ''	 IS an ICollection<>
           'Dim list As Object = Activator.CreateInstance(ModelProperty.PropertyType)
 
           ' ''For each collection in this collection - set the properties
           'For Each collectionItem As Object In ObjectProperty.GetValue(BusinessObject)
-          'Dim newItem As Object = Activator.CreateInstance(ModelProperty.PropertyType.BaseType.GenericTypeArguments(0))
+          '  'Dim newItem As Object = Activator.CreateInstance(ModelProperty.PropertyType.BaseType.GenericTypeArguments(0))
+          '  Dim newItem As Object = Activator.CreateInstance(ModelProperty.PropertyType)
           '  SetNewItemProperties(newItem, collectionItem)
           '  list.Add(newItem)
           '  'For each child property - see if it contains a collection (via recursion)
