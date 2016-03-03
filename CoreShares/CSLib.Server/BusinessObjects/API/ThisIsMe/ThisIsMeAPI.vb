@@ -243,7 +243,7 @@ Namespace API
 
       Dim inv As New InviteRequest(first_name, last_name, email_address, gender, title, files, activation_link, reason_text)
       Dim response As String = DeleteAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
-      response = AddAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
+      'response = AddAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
       inv.SetIdentityModule(id_number, ThisIsMeAPI.id_type)
       inv.SetMobileNumberModule(mobile_number)
       inv.SetAddressModule(postal_code, street_1, street_2, suburb, city, province, country)
