@@ -158,6 +158,9 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
+    Me.btRequestOTP = New System.Windows.Forms.Button()
+    Me.btVerifyOTP = New System.Windows.Forms.Button()
+    Me.tbOTP = New System.Windows.Forms.TextBox()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -467,6 +470,9 @@ Partial Class Form1
     '
     'TabPage2
     '
+    Me.TabPage2.Controls.Add(Me.tbOTP)
+    Me.TabPage2.Controls.Add(Me.btVerifyOTP)
+    Me.TabPage2.Controls.Add(Me.btRequestOTP)
     Me.TabPage2.Controls.Add(Me.btGetInvestorTypeList)
     Me.TabPage2.Controls.Add(Me.tbBirthDate)
     Me.TabPage2.Controls.Add(Me.Label5)
@@ -1432,6 +1438,32 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
     '
+    'btRequestOTP
+    '
+    Me.btRequestOTP.Location = New System.Drawing.Point(208, 393)
+    Me.btRequestOTP.Name = "btRequestOTP"
+    Me.btRequestOTP.Size = New System.Drawing.Size(111, 23)
+    Me.btRequestOTP.TabIndex = 94
+    Me.btRequestOTP.Text = "Request OTP"
+    Me.btRequestOTP.UseVisualStyleBackColor = True
+    '
+    'btVerifyOTP
+    '
+    Me.btVerifyOTP.Location = New System.Drawing.Point(208, 452)
+    Me.btVerifyOTP.Name = "btVerifyOTP"
+    Me.btVerifyOTP.Size = New System.Drawing.Size(111, 23)
+    Me.btVerifyOTP.TabIndex = 95
+    Me.btVerifyOTP.Text = "Verify OTP"
+    Me.btVerifyOTP.UseVisualStyleBackColor = True
+    '
+    'tbOTP
+    '
+    Me.tbOTP.Location = New System.Drawing.Point(208, 426)
+    Me.tbOTP.Name = "tbOTP"
+    Me.tbOTP.Size = New System.Drawing.Size(112, 20)
+    Me.tbOTP.TabIndex = 96
+    Me.tbOTP.Text = "1234"
+    '
     'Form1
     '
     Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -1591,5 +1623,8 @@ Partial Class Form1
   Friend WithEvents btUpdatePassword As System.Windows.Forms.Button
   Friend WithEvents tbQueryString As System.Windows.Forms.TextBox
   Friend WithEvents btActivateEmail As System.Windows.Forms.Button
+  Friend WithEvents tbOTP As System.Windows.Forms.TextBox
+  Friend WithEvents btVerifyOTP As System.Windows.Forms.Button
+  Friend WithEvents btRequestOTP As System.Windows.Forms.Button
 
 End Class

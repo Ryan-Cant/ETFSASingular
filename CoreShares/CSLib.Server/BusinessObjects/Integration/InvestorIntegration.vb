@@ -490,21 +490,55 @@ Namespace Integration
       Dim OTP = CSLib.Security.Crypto.GenerateOTP()
 
       If Not IsNothing(Investor) Then
+
+        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdCreateOTP]")
+        cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
+        cProc.Parameters.AddWithValue("@OTP", OTP)
+        cProc.Parameters.AddWithValue("@MinutesToExpire", 60) ' Hour to Expire
+        cProc.CommandType = CommandType.StoredProcedure
+        cProc = cProc.Execute()
+
         If Investor.OTPMethod = CommonData.Enums.OTPMethod.Email Then
           'Generate Email OTP
-          ' Do we store OTP in a table or do it live in code, does it need a timeout ???
+
+          Singular.Emails.EMailBuilder.Create(Investor.EmailAddress, "Coreshares - OTP") _
+          .AddParagraph("Your one-time PIN is: {0}.", OTP) _
+          .Save()
+
+          Return True
 
         Else
           'Generate SMS OTP
           ' Do we store OTP in a table or do it live in code, does it need a timeout ???
 
+          Return True
+
         End If
       Else
-
         Return False
       End If
 
-      Return True
+    End Function
+
+    Public Shared Function VerifyOTP(Investor As CSLib.Investors.Investor, OTP As Integer) As Boolean
+
+      If Not IsNothing(Investor) Then
+
+        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdVerifyOTP]")
+        cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
+        cProc.Parameters.AddWithValue("@OTP", OTP)
+        cProc.CommandType = CommandType.StoredProcedure
+        cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+        cProc = cProc.Execute()
+
+        If cProc.DataRow(0) = 0 Then
+          Return False
+        Else
+          Return True
+        End If
+      Else
+        Return False
+      End If
 
     End Function
 

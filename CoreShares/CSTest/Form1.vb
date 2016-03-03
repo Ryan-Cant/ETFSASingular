@@ -1216,6 +1216,82 @@ Public Class Form1
 
 
   End Sub
+
+  Private Sub btRequestOTP_Click(sender As Object, e As EventArgs) Handles btRequestOTP.Click
+
+    If LoggedIn() Then
+      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Investor/RequestOTP"), HttpWebRequest)
+      httpWebRequest.ContentType = "application/json"
+
+      Dim root As JToken = JObject.Parse(JsonToken)
+      Dim Token As JToken = root("AuthToken")
+      Dim ExpireDate As JToken = root("ExpiryDate")
+
+      httpWebRequest.Headers.Set("Token", Token.ToString)
+      httpWebRequest.Method = "POST"
+
+
+      Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+        streamWriter.Write(False)
+        streamWriter.Flush()
+        streamWriter.Close()
+
+      End Using
+      Try
+
+        TestUtils.OverrideCertificateValidation()
+
+        Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+        Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+          Dim result = streamReader.ReadToEnd()
+          MessageBox.Show(result)
+        End Using
+      Catch ex As Exception
+        MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Error")
+      End Try
+    End If
+  End Sub
+
+
+  Private Sub btVerifyOTP_Click(sender As Object, e As EventArgs) Handles btVerifyOTP.Click
+    If LoggedIn() Then
+      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Investor/VerifyOTP?OTP=" + tbOTP.Text), HttpWebRequest)
+      httpWebRequest.ContentType = "application/json"
+
+      Dim root As JToken = JObject.Parse(JsonToken)
+      Dim Token As JToken = root("AuthToken")
+      Dim ExpireDate As JToken = root("ExpiryDate")
+
+      httpWebRequest.Headers.Set("Token", Token.ToString)
+      httpWebRequest.Method = "POST"
+
+
+      Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+        streamWriter.Write(False)
+        streamWriter.Flush()
+        streamWriter.Close()
+
+      End Using
+      Try
+
+        TestUtils.OverrideCertificateValidation()
+
+        Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+        Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+          Dim result = streamReader.ReadToEnd()
+          MessageBox.Show(result)
+        End Using
+      Catch ex As Exception
+        MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Error")
+      End Try
+    End If
+  End Sub
+
+
+
+
 End Class
 
 

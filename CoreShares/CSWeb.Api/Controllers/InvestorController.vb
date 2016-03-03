@@ -197,4 +197,61 @@ Public Class InvestorController
 
   End Function
 
+
+  Public Function RequestOTP() As APIResponse
+
+    Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+
+    Dim result = CSLib.Integration.InvestorIntegration.SendOTP(Investor)
+
+    Dim Response As New APIResponse()
+
+    Response.ObjectType = "RequestOTP"
+
+    If result = 0 Then
+      Response.Success = False
+
+      Dim ae = New APIValidationMessage()
+      ae.Detail = "One time pin failed to generate"
+      ae.PrimaryProperty = "OTP"
+      Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+      ApiErrorList.Add(ae)
+      Response.APIValidationMessageList = ApiErrorList
+
+    Else
+      Response.Success = True
+    End If
+
+    Return Response
+
+  End Function
+
+
+  Public Function VerifyOTP(ByVal OTP As String) As APIResponse
+
+    Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+    'TODO: Test This URI Thing
+    Dim result = CSLib.Integration.InvestorIntegration.VerifyOTP(Investor, Uri.EscapeDataString(OTP))
+
+    Dim Response As New APIResponse()
+    Response.ObjectType = "VerifyOTP"
+
+    If result = 0 Then
+      Response.Success = False
+
+      Dim ae = New APIValidationMessage()
+      ae.Detail = "Invalid OTP or OTP Expired"
+      ae.PrimaryProperty = "OTP"
+      Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+      ApiErrorList.Add(ae)
+      Response.APIValidationMessageList = ApiErrorList
+
+    Else
+      Response.Success = True
+    End If
+
+    Return Response
+
+  End Function
+
 End Class

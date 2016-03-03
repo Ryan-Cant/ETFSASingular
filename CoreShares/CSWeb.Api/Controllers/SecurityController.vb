@@ -199,7 +199,6 @@ Public Class SecurityController
 
   End Function
 
-
   <AllowAnonymous>
   Public Function UpdatePassword(<FromBody> ByVal UpdatePasswordModel As Api.Models.UpdatePassword) As APIResponse
 
@@ -233,6 +232,8 @@ Public Class SecurityController
     Return Response
 
   End Function
+
+
 
   <AllowAnonymous>
   Public Function ThrowException(ByVal ThrowEx As Boolean) As APIResponse
