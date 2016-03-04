@@ -14,6 +14,9 @@ Namespace SystemSettings
     <Display(Description:="Registration Verification URL")>
     Public Property RegistrationVerificationURL As String = ""
 
+    <Display(Description:="Forgot Password URL")>
+    Public Property ForgotPasswordURL As String = ""
+
     <Display(Description:="Bypass Fica Verification")>
     Public Property BypassFicaVerification As Boolean = False
 

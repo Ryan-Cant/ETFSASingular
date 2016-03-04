@@ -464,7 +464,7 @@ Namespace Integration
         Dim Salt As String = GenerateVerificationEmailSalt(EmailAddress, CommonData.Enums.EmailVerificationType.ForgotPassword)
         Dim RegLink As String
         ' TODO: Update link
-        RegLink = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).RegistrationVerificationURL
+        RegLink = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).ForgotPasswordURL
         RegLink += Salt
 
 
