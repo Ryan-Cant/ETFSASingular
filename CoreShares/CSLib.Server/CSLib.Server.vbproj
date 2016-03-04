@@ -134,6 +134,8 @@
     <Compile Include="BusinessObjects\Maintenance\LanguageList.vb" />
     <Compile Include="BusinessObjects\Maintenance\PortfolioType.vb" />
     <Compile Include="BusinessObjects\Maintenance\PortfolioTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrument.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrumentList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROPaymentMethod.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROPaymentMethodList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROProvince.vb" />
@@ -159,6 +161,8 @@
     <Compile Include="BusinessObjects\Trades\RecurringTradeRequestList.vb" />
     <Compile Include="BusinessObjects\Trades\ROTradeRequest.vb" />
     <Compile Include="BusinessObjects\Trades\ROTradeRequestList.vb" />
+    <Compile Include="BusinessObjects\Trades\ROTradeType.vb" />
+    <Compile Include="BusinessObjects\Trades\ROTradeTypeList.vb" />
     <Compile Include="BusinessObjects\Trades\TradeRequest.vb" />
     <Compile Include="BusinessObjects\Trades\TradeRequestList.vb" />
     <Compile Include="CommonData.vb" />

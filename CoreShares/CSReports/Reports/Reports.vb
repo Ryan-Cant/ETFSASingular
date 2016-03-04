@@ -27,8 +27,66 @@ Public Class UserCommentList
 
   Protected Overrides Sub SetupCommandProc(cmd As Singular.CommandProc)
     cmd.CommandText = "RptProcs.rptUserCommentList"
-    'cmd.Parameters("@StartDate").Value = ReportCriteria.EndDate
-    'cmd.Parameters("@EndDate").Value = ReportCriteria.EndDate
+
+  End Sub
+End Class
+
+Public Class InvestorCriteria
+  Inherits DefaultCriteria
+
+  <ComponentModel.DataAnnotations.Display(Name:="Investor Status"), Singular.DataAnnotations.DropDownWeb(GetType(CSLib.Investors.ROInvestorStatusList),
+    DisplayMember:="InvestorStatus", ValueMember:="InvestorStatusID")>
+  Public Property InvestorStatusID As Integer?
+
+
+
+
+
+End Class
+
+Public Class InvestorsReport
+  Inherits ReportBase(Of InvestorCriteria)
+
+  Public Overrides ReadOnly Property ReportName As String
+    Get
+      Return "Investors Report"
+    End Get
+  End Property
+
+  Protected Overrides Sub SetupCommandProc(cmd As Singular.CommandProc)
+    cmd.CommandText = "RptProcs.rptInvestorReport"
+  End Sub
+End Class
+
+Public Class TradeCriteria
+  Inherits DefaultCriteria
+
+  <ComponentModel.DataAnnotations.Display(Name:="Trade Type"), Singular.DataAnnotations.DropDownWeb(GetType(CSLib.Trades.ROTradeTypeList),
+  DisplayMember:="TradeType", ValueMember:="TradeTypeID")>
+  Public Property TradeTypeID As Integer?
+
+  <ComponentModel.DataAnnotations.Display(Name:="Instrument"), Singular.DataAnnotations.DropDownWeb(GetType(CSLib.Maintenance.ROInstrumentList),
+    DisplayMember:="Instrument", ValueMember:="InstrumentID")>
+  Public Property InstrumentID As Integer?
+
+
+
+
+
+End Class
+
+
+Public Class TradesReport
+  Inherits ReportBase(Of TradeCriteria)
+
+  Public Overrides ReadOnly Property ReportName As String
+    Get
+      Return "Trades Report"
+    End Get
+  End Property
+
+  Protected Overrides Sub SetupCommandProc(cmd As Singular.CommandProc)
+    cmd.CommandText = "RptProcs.rptTradeReport"
   End Sub
 End Class
 

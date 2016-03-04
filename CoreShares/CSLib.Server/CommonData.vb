@@ -92,6 +92,38 @@ Public Class CommonData
     End Property
 
 
+    Public ReadOnly Property ROInvestorStatusList As CSLib.Investors.ROInvestorStatusList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInvestorStatusList,
+                            Function()
+                              Return CSLib.Investors.ROInvestorStatusList.GetROInvestorStatusList
+                            End Function)
+      End Get
+    End Property
+
+
+
+    Public ReadOnly Property ROTradeTypeList As CSLib.Trades.ROTradeTypeList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROTradeTypeList,
+                            Function()
+                            Return CSLib.Trades.ROTradeTypeList.GetROTradeTypeList
+                          End Function)
+      End Get
+    End Property
+
+
+
+
+    Public ReadOnly Property ROInstrumentList As CSLib.Maintenance.ROInstrumentList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentList,
+                            Function()
+                              Return CSLib.Maintenance.ROInstrumentList.GetROInstrumentList
+                            End Function)
+      End Get
+    End Property
+
   End Class
 
   Public Shadows Class Enums
