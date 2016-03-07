@@ -446,6 +446,7 @@ Namespace API
       client.ClientCertificates.Add(certificate)
       If JsonModel IsNot Nothing Then request.AddJsonBody(JsonModel)
       Dim response As IRestResponse = client.Execute(request)
+      GlobalAPI.GlobalAPI.LogJsonResponse(address, "Error", String.Format("{0} - {1} - {2}", response.ErrorMessage, Singular.Debug.RecurseExceptionMessage(response.ErrorException), response.Content))
       Return response.Content
 
     End Function
