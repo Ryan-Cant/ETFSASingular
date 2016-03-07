@@ -318,10 +318,10 @@ Namespace API
     Public Shared Function DeleteAlert(EmailAddress As String, AlertType As String)
 
       Dim response As String = GetHttpResponseString(AlertsList, Nothing)
+      Dim base As AlertResponseBase = Newtonsoft.Json.JsonConvert.DeserializeObject(Of AlertResponseBase)(response)
 
-      Dim obj As AlertListResponse = Newtonsoft.Json.JsonConvert.DeserializeObject(Of AlertListResponse)(response)
-      If obj.status = RESPONSE_STATUS.SUCCESS Then
-        'obj.response
+      If base IsNot Nothing AndAlso base.status = RESPONSE_STATUS.SUCCESS Then
+        Dim obj As AlertListResponse = Newtonsoft.Json.JsonConvert.DeserializeObject(Of AlertListResponse)(response)
         For Each item In obj.response.Where(Function(f) f.alert_type = AlertType) 'also need to filter on email address
           response = GetHttpResponseString(AlertDelete, {"alert_id"}, {item.alert_id})
         Next
@@ -638,7 +638,7 @@ Namespace API
 
       Sub SetMobileNumberModule(mobile_number As String, Optional country_code As String = "ZA")
         DirectCast(GetModule(ModuleTypes.mobile_number), c_mobile_number).mobile_number = mobile_number
-        DirectCast(GetModule(ModuleTypes.mobile_number), c_mobile_number).country_code = country_code
+        DirectCast(GetModule(ModuleTypes.mobile_number), c_mobile_number).mobile_country = country_code
       End Sub
 
       Sub SetEmailAddressModule(email_address As String)
@@ -704,7 +704,7 @@ Namespace API
         End Sub
 
         Public Property mobile_number As String = ""
-        Public Property country_code As String = "ZA"
+        Public Property mobile_country As String = "ZA"
 
       End Class
 
@@ -806,6 +806,10 @@ Namespace API
 
     End Class
 
+    Public Class AlertResponseBase
+      Inherits ThisIsMeBase
+    End Class
+
     Public Class AlertListResponse
       Inherits ThisIsMeBase
       Public Property response As AlertResponse()
@@ -816,7 +820,6 @@ Namespace API
         Public Property alert_type As String
         Public Property [module] As Object
         Public Property callback_url As String
-
       End Class
 
     End Class
