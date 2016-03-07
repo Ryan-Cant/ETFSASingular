@@ -15,7 +15,18 @@ Namespace API
 
     'Private Shared Property API_DOMAIN As String = "https://avs.thisisme.com/callback.php?source=andrew" ' "https://uat.api.thisisme.com"
     Private Shared Property API_DOMAIN As String = "https://uat.api.thisisme.com"
-    Private Const CertificatePath As String = "C:\Websites\CoreShares_Dev\bin\mycert.pfx"
+    'Private Const CertificatePath As String = "C:\Websites\CoreShares_Dev\bin\mycert.pfx"
+    Public Shared ReadOnly Property CertificatePath As String
+      Get
+        Select Case Environment.MachineName
+          Case "CRONWRIGHTA", "GUNTHERCH"
+            Return "C:\Clients\CoreShares\Development\CoreShares\CSLib.Server\mycert.pfx"
+          Case Else
+            Return "C:\Websites\CoreShares_Dev\bin\mycert.pfx"
+        End Select
+      End Get
+    End Property
+
     Public Shared ReadOnly Property CertificatePassword As String
       Get
         If Environment.MachineName = "CRONWRIGHTA" Then
@@ -253,7 +264,7 @@ Namespace API
       Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
       If ir.status <> RESPONSE_STATUS.ERROR Then
         response = AddAlert(inv.email_address, AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, ir.response.tim_id)
-        response = TokenConfirmation(ir.response.tim_id, "EAE91FA9-0F3D1690-D207F271")
+        'response = TokenConfirmation(ir.response.tim_id, "EAE91FA9-0F3D1690-D207F271")
       End If
 
       Return ir
