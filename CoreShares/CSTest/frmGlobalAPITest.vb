@@ -59,8 +59,7 @@
 
   Private Sub ubtThisIsMe_Click(sender As Object, e As EventArgs) Handles ubtThisIsMe.Click
 
-    Dim x As New CoreShares.Service.CSGlobalProgram
-    x.RunNow()
+    CSLib.API.ThisIsMeAPI.TokenConfirmation("TIM_75147024-53E709EE-347CBA8F", "87E4D994-28822EB8-9710DF53")
 
     CSLib.Integration.InvestorIntegration.SubmitFICAVerification(CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID"))))
     CSLib.Integration.InvestorIntegration.CheckVerificationStatus(CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID"))))
