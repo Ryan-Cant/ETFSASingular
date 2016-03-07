@@ -18,10 +18,9 @@ Public Class Form1
 
   Private ReadOnly Property BaseURI As String
     Get
+      'Return "http://196.28.41.17/CoreSharesAPI_Dev/api/"
       ' Return "http://196.28.41.18/api/"
-      'Return "http://192.168.16.5/api/"
       Return "http://localhost:49534/api/" 'Plus Controller/ plus parameters
-      'Return "http://localhost/api/" 'Plus Controller/ plus parameters
     End Get
   End Property
 
@@ -836,7 +835,8 @@ Public Class Form1
     Dim Token As JToken = root("AuthToken")
     Dim ExpireDate As JToken = root("ExpiryDate")
 
-    httpWebRequest.Headers.Set("Token", Token.ToString)
+    'httpWebRequest.Headers.Set("Token", Token.ToString)
+    httpWebRequest.Headers.Set("Token", "asdf23")
     httpWebRequest.Method = "POST"
 
     Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())

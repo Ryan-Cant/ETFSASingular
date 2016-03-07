@@ -54,6 +54,9 @@ Partial Class Form1
     Me.tbRegGuid = New System.Windows.Forms.TextBox()
     Me.btnActivate = New System.Windows.Forms.Button()
     Me.TabPage2 = New System.Windows.Forms.TabPage()
+    Me.tbOTP = New System.Windows.Forms.TextBox()
+    Me.btVerifyOTP = New System.Windows.Forms.Button()
+    Me.btRequestOTP = New System.Windows.Forms.Button()
     Me.btGetInvestorTypeList = New System.Windows.Forms.Button()
     Me.tbBirthDate = New Infragistics.Win.UltraWinEditors.UltraDateTimeEditor()
     Me.Label5 = New System.Windows.Forms.Label()
@@ -158,9 +161,6 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.btRequestOTP = New System.Windows.Forms.Button()
-    Me.btVerifyOTP = New System.Windows.Forms.Button()
-    Me.tbOTP = New System.Windows.Forms.TextBox()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -195,7 +195,7 @@ Partial Class Form1
     Me.TextBox2.PasswordChar = Global.Microsoft.VisualBasic.ChrW(42)
     Me.TextBox2.Size = New System.Drawing.Size(100, 20)
     Me.TextBox2.TabIndex = 2
-    Me.TextBox2.Text = "p"
+    Me.TextBox2.Text = "P@ssw0rd"
     '
     'tbEmail
     '
@@ -540,6 +540,32 @@ Partial Class Form1
     Me.TabPage2.TabIndex = 1
     Me.TabPage2.Text = "Investors"
     Me.TabPage2.UseVisualStyleBackColor = True
+    '
+    'tbOTP
+    '
+    Me.tbOTP.Location = New System.Drawing.Point(208, 426)
+    Me.tbOTP.Name = "tbOTP"
+    Me.tbOTP.Size = New System.Drawing.Size(112, 20)
+    Me.tbOTP.TabIndex = 96
+    Me.tbOTP.Text = "1234"
+    '
+    'btVerifyOTP
+    '
+    Me.btVerifyOTP.Location = New System.Drawing.Point(208, 452)
+    Me.btVerifyOTP.Name = "btVerifyOTP"
+    Me.btVerifyOTP.Size = New System.Drawing.Size(111, 23)
+    Me.btVerifyOTP.TabIndex = 95
+    Me.btVerifyOTP.Text = "Verify OTP"
+    Me.btVerifyOTP.UseVisualStyleBackColor = True
+    '
+    'btRequestOTP
+    '
+    Me.btRequestOTP.Location = New System.Drawing.Point(208, 393)
+    Me.btRequestOTP.Name = "btRequestOTP"
+    Me.btRequestOTP.Size = New System.Drawing.Size(111, 23)
+    Me.btRequestOTP.TabIndex = 94
+    Me.btRequestOTP.Text = "Request OTP"
+    Me.btRequestOTP.UseVisualStyleBackColor = True
     '
     'btGetInvestorTypeList
     '
@@ -1437,32 +1463,6 @@ Partial Class Form1
     Me.tbTradeRequestGUID.Name = "tbTradeRequestGUID"
     Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbTradeRequestGUID.TabIndex = 62
-    '
-    'btRequestOTP
-    '
-    Me.btRequestOTP.Location = New System.Drawing.Point(208, 393)
-    Me.btRequestOTP.Name = "btRequestOTP"
-    Me.btRequestOTP.Size = New System.Drawing.Size(111, 23)
-    Me.btRequestOTP.TabIndex = 94
-    Me.btRequestOTP.Text = "Request OTP"
-    Me.btRequestOTP.UseVisualStyleBackColor = True
-    '
-    'btVerifyOTP
-    '
-    Me.btVerifyOTP.Location = New System.Drawing.Point(208, 452)
-    Me.btVerifyOTP.Name = "btVerifyOTP"
-    Me.btVerifyOTP.Size = New System.Drawing.Size(111, 23)
-    Me.btVerifyOTP.TabIndex = 95
-    Me.btVerifyOTP.Text = "Verify OTP"
-    Me.btVerifyOTP.UseVisualStyleBackColor = True
-    '
-    'tbOTP
-    '
-    Me.tbOTP.Location = New System.Drawing.Point(208, 426)
-    Me.tbOTP.Name = "tbOTP"
-    Me.tbOTP.Size = New System.Drawing.Size(112, 20)
-    Me.tbOTP.TabIndex = 96
-    Me.tbOTP.Text = "1234"
     '
     'Form1
     '

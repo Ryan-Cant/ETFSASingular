@@ -19,6 +19,10 @@ Public Class TradeRequestController
 
   Public Function GetTradeRequestList() As List(Of Api.Models.TradeRequests.TradeRequest)
 
+    ' TODO: Remove, Just testing
+    ' Issues with fetching Contract from Global.
+    CSLib.Scheduler.SchedulerTradeRequestList.SubmitTradesToGlobal()
+
     Return GetList(CSLib.Trades.TradeRequestList.GetTradeRequestList())
 
   End Function

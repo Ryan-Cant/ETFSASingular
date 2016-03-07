@@ -53,40 +53,40 @@ Namespace Integration
         OrElse Investor.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.FICAFailed Then
         ' If 1 = 1 Then
         'Fetch latest Investor documents for each type: PoD, ID & Bank Statement
+        Try
 
-        Dim InvDocs = CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList(Investor.InvestorID)
+          Dim InvDocs = CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList(Investor.InvestorID)
 
-        'Get bank details and drop down items if available
-        Dim InvestorBankDetail As New CSLib.Investors.InvestorBankDetail
-        Dim Province = "", BankAccountType = "", BankName = "", BranchCode = "", AccountNo = ""
+          'Get bank details and drop down items if available
+          Dim InvestorBankDetail As New CSLib.Investors.InvestorBankDetail
+          Dim Province = "", BankAccountType = "", BankName = "", BranchCode = "", AccountNo = ""
 
-        If Investor.ProvinceID <> 0 Then
-          Province = CSLib.Maintenance.ROProvinceList.GetROProvinceList.GetItem(Investor.ProvinceID).Province
-        End If
+          If Investor.ProvinceID <> 0 Then
+            Province = CSLib.Maintenance.ROProvinceList.GetROProvinceList.GetItem(Investor.ProvinceID).Province
+          End If
 
-        If Investor.InvestorBankDetailList.Count > 0 Then
-          InvestorBankDetail = Investor.InvestorBankDetailList(0)
-          With InvestorBankDetail
-            BankAccountType = CSLib.CommonData.Lists.BankAccountTypeList.GetItem(.BankAccountTypeID).BankAccountType.ToLower
-            BankName = CSLib.CommonData.Lists.BankList.GetItem(.BankID).BankName.ToLower()
-            BranchCode = .BranchCode
-            AccountNo = .AccountNo
-          End With
+          If Investor.InvestorBankDetailList.Count > 0 Then
+            InvestorBankDetail = Investor.InvestorBankDetailList(0)
+            With InvestorBankDetail
+              BankAccountType = CSLib.CommonData.Lists.BankAccountTypeList.GetItem(.BankAccountTypeID).BankAccountType.ToLower
+              BankName = CSLib.CommonData.Lists.BankList.GetItem(.BankID).BankName.ToLower()
+              BranchCode = .BranchCode
+              AccountNo = .AccountNo
+            End With
 
-        End If
+          End If
 
-        Dim TIM_Response = ThisIsMe_VerifyFICA(Investor.IDNo, Investor.FirstName, Investor.Surname, Investor.EmailAddress, "", "",
-                                                Investor.CellNo,
-                                                Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City,
-                                                Province, "South Africa",
-                                                BankAccountType,
-                                                BankName,
-                                                BranchCode,
-                                                AccountNo,
-                                                InvDocs)
+          Dim TIM_Response = ThisIsMe_VerifyFICA(Investor.IDNo, Investor.FirstName, Investor.Surname, Investor.EmailAddress, "", "",
+                                                  Investor.CellNo,
+                                                  Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City,
+                                                  Province, "South Africa",
+                                                  BankAccountType,
+                                                  BankName,
+                                                  BranchCode,
+                                                  AccountNo,
+                                                  InvDocs)
 
-        If TIM_Response IsNot Nothing Then
-          Try
+          If TIM_Response IsNot Nothing Then
             'Investor.tim_id = TIM_Response.response.tim_id
             'Dim IL As Investors.InvestorList = Investors.InvestorList.NewInvestorList
             'IL.Add(Investor)
@@ -122,11 +122,12 @@ Namespace Integration
 
             Return True
 
-          Catch ex As Exception
-            Throw ex
-          End Try
-        End If
 
+          End If
+        Catch ex As Exception
+          Singular.Web.WebError.LogError(ex)
+          Throw ex
+        End Try
       End If
 
       Return False
