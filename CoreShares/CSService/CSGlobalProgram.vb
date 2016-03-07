@@ -1,6 +1,8 @@
 ﻿Public Class CSGlobalProgram
   Inherits Singular.Service.ScheduleProgramBase
 
+  Dim WriteNowAction As Action(Of String) = AddressOf WriteProgress
+
   Public Sub New()
     MyBase.New(3, "Global Program")
   End Sub
@@ -17,7 +19,14 @@
 
   Protected Overrides Sub TimeUp()
     'fetch unsent trades and send them to Global
-    WriteProgress("Global Timer up")
+
+    Try
+      CSLib.Scheduler.SchedulerTradeRequestList.SubmitTradesToGlobal(WriteNowAction)
+    Catch ex As Exception
+      WriteProgress(String.Format("Error during submitting trades: {0}", Singular.Debug.RecurseExceptionMessage(ex)), ProgressType.Failure)
+    End Try
+
+
   End Sub
 
 End Class

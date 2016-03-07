@@ -49,15 +49,19 @@ Namespace Scheduler
 
     End Sub
 
-    Public Shared Sub SubmitTradesToGlobal()
+    Public Shared Sub SubmitTradesToGlobal(Optional WriteProgress As Action(Of String) = Nothing)
 
-      SubmitPurchases()
+      SubmitPurchases(WriteProgress)
+      SubmitSales(WriteProgress)
+      SubmitSwitches(WriteProgress)
 
     End Sub
 
-    Private Shared Sub SubmitPurchases()
+    Private Shared Sub SubmitPurchases(Optional WriteProgress As Action(Of String) = Nothing)
 
       Dim PurchaseList = SchedulerTradeRequestList.GetSchedulerTradeRequestList(CommonData.Enums.TradeType.Purchase)
+      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} purchases", PurchaseList.Count))
+
       Dim PurchaseQuery = From trade In PurchaseList
                           Where trade.PaymentMethodID = CommonData.Enums.PaymentMethod.DirectDebit
                           Group By trade.InvestorID, trade.PortfolioID, trade.Instrument, trade.InstrumentCode, trade.IDNo, trade.PaymentMethodID, trade.PaymentMethod, trade.TradeTypeID, trade.TradeType, trade.TaxFree, trade.AccountNo
@@ -124,9 +128,10 @@ Namespace Scheduler
 
     End Sub
 
-    Private Shared Sub SubmitSales()
+    Private Shared Sub SubmitSales(Optional WriteProgress As Action(Of String) = Nothing)
 
       Dim SaleList = SchedulerTradeRequestList.GetSchedulerTradeRequestList(CommonData.Enums.TradeType.Withdrawal)
+      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} sales", SaleList.Count))
       Dim SaleQuery = From trade In SaleList
                       Where trade.PaymentMethodID = CommonData.Enums.PaymentMethod.DirectDebit
                       Group By trade.InvestorID, trade.PortfolioID, trade.Instrument, trade.InstrumentCode, trade.IDNo, trade.PaymentMethodID, trade.PaymentMethod, trade.TradeTypeID, trade.TradeType, trade.TaxFree, trade.AccountNo
@@ -158,9 +163,10 @@ Namespace Scheduler
 
     End Sub
 
-    Private Shared Sub SubmitSwitches()
+    Private Shared Sub SubmitSwitches(Optional WriteProgress As Action(Of String) = Nothing)
 
       Dim SwitchList = SchedulerTradeRequestList.GetSchedulerTradeRequestList(CommonData.Enums.TradeType.Switch)
+      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} switches", SwitchList.Count))
       For Each switch In SwitchList
         Dim i = CommonData.Lists.InstrumentList.Where(Function(f) f.MoneyMarketInd And Not f.OldInd).First
         If switch.Amount > 0 Then
