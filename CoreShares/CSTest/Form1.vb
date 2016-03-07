@@ -835,8 +835,8 @@ Public Class Form1
     Dim Token As JToken = root("AuthToken")
     Dim ExpireDate As JToken = root("ExpiryDate")
 
-    'httpWebRequest.Headers.Set("Token", Token.ToString)
-    httpWebRequest.Headers.Set("Token", "asdf23")
+    httpWebRequest.Headers.Set("Token", Token.ToString)
+    'httpWebRequest.Headers.Set("Token", "asdf23")
     httpWebRequest.Method = "POST"
 
     Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())

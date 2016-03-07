@@ -16,7 +16,7 @@
     'CSLib.API.GlobalAPI.Instrument.GetInstruments()
     CSLib.API.GlobalAPI.Banks.GetBankAccount("62155477123")
     CSLib.API.GlobalAPI.Switch.PostSwitch("8303195068085", False, "ABSAMM", 57, "AVF")
-
+    CSLib.API.GlobalAPI.Contract.CheckContract(CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID"))), CInt(InputBox("PortfolioID")))
     CSLib.Scheduler.SchedulerTradeRequestList.SubmitTradesToGlobal()
     'Exit Sub
 
