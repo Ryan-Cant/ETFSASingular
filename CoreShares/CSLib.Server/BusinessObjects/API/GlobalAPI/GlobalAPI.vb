@@ -206,7 +206,7 @@ Namespace API.GlobalAPI
 
       MyBase.New(person_oid)
       Me.tax_residence_configuration = New c_tax_residence_configuration(tax_number, country)
-      Me.party = New c_party(party)
+      Me.party = New c_party(person_oid) 'party)
       Me.delivery_preference = New c_delivery_preference(delivery_preference)
 
     End Sub
@@ -220,7 +220,8 @@ Namespace API.GlobalAPI
       Inherits Base.GlobalAPIModelBase_WithID
 
       Public Sub New(party As String)
-        MyBase.New("party", party)
+        'MyBase.New("party", party)
+        MyBase.New(party)
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.party.PartySummary+json"
@@ -268,7 +269,8 @@ Namespace API.GlobalAPI
           Public Class c_country
             Inherits Base.GlobalAPIModelBase_WithID
             Public Sub New(country As String)
-              MyBase.New("country", country)
+              MyBase.New(country)
+              'MyBase.New("country", country)
             End Sub
             Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
           End Class

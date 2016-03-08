@@ -8,11 +8,12 @@ Namespace API.GlobalAPI
 
   Public Class Banks
 
-    Public Shared Sub GetBankAccountOptions()
+    Public Shared Function GetBankAccountOptions()
 
       Dim result As String = GlobalAPI.GetResponseStreamResult("/rest/bank_accounts/options", HttpWebRequestType.GET)
+      Return result
 
-    End Sub
+    End Function
 
     Public Shared Function GetBankAccount(account_number As String) As Get_BankAccounts
 

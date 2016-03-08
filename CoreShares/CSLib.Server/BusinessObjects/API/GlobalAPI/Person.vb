@@ -30,7 +30,7 @@ Namespace API.GlobalAPI
         Dim links As System.Web.Helpers.DynamicJsonArray = o.personal_detail.person.links
 
         'create the investor using the oid from the party
-        Dim investor As New Investor(person_oid, "South Africa", I.TaxNumber, person.personal_detail.id_number, "Email")
+        Dim investor As New Investor(person_oid, "3377699720528288", I.TaxNumber, person.personal_detail.id_number, "Email")
         InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(investor, , False)
         result = GlobalAPI.GetResponseStreamResult(investor.GetMethod, HttpWebRequestType.POST, InputJson)
 
