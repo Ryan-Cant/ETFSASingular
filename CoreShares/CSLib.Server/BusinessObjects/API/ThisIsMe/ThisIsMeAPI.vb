@@ -213,18 +213,20 @@ Namespace API
 
     End Function
 
-    Public Shared Function GetAlertsList()
+    Public Shared Function GetAlertsList() As AlertListResponse
 
       Dim response As String = GetHttpResponseString(AlertsList, Nothing)
-
-      Dim obj = System.Web.Helpers.Json.Decode(response) ' Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(AlertListResponse), response)
-      'obj.response
-      For Each item In obj.Response
-        response = GetHttpResponseString(AlertDelete, {"alert_id"}, {item.alert_id})
-
-        System.Diagnostics.Debug.Print(item.alert_id)
-      Next
-      Return response
+      Dim base As AlertResponseBase = Newtonsoft.Json.JsonConvert.DeserializeObject(Of AlertResponseBase)(response)
+      If base IsNot Nothing AndAlso base.status = RESPONSE_STATUS.SUCCESS Then
+        Dim obj As AlertListResponse = Newtonsoft.Json.JsonConvert.DeserializeObject(Of AlertListResponse)(response)
+        'obj.response
+        For Each item In obj.response
+          'response = GetHttpResponseString(AlertDelete, {"alert_id"}, {item.alert_id})
+          System.Diagnostics.Debug.Print(item.alert_id)
+        Next
+        Return obj
+      End If
+      Return Nothing
 
     End Function
 
@@ -253,7 +255,8 @@ Namespace API
                      files As List(Of ThisIsMeFile), callback As String, activation_link As String, reason_text As String) As InviteResponse
 
       Dim inv As New InviteRequest(first_name, last_name, email_address, gender, title, files, activation_link, reason_text)
-      Dim response As String = DeleteAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
+      Dim response As String
+      'Dim response As String = DeleteAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
       'response = AddAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
       inv.SetIdentityModule(id_number, ThisIsMeAPI.id_type)
       inv.SetMobileNumberModule(mobile_number)
@@ -446,7 +449,6 @@ Namespace API
       client.ClientCertificates.Add(certificate)
       If JsonModel IsNot Nothing Then request.AddJsonBody(JsonModel)
       Dim response As IRestResponse = client.Execute(request)
-      GlobalAPI.GlobalAPI.LogJsonResponse(address, "Error", String.Format("{0} - {1} - {2}", response.ErrorMessage, Singular.Debug.RecurseExceptionMessage(response.ErrorException), response.Content))
       Return response.Content
 
     End Function

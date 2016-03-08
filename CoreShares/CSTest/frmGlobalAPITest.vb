@@ -6,7 +6,7 @@
     InitializeComponent()
 
     ' Add any initialization after the InitializeComponent() call.
-    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012;Integrated Security=false;database=CoreShares;uid=acronwright;password=cronwright")
+    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012;Integrated Security=true;database=CoreShares;uid=acronwright;password=cronwright")
 
   End Sub
 
@@ -14,6 +14,7 @@
 
     'still to test
     'CSLib.API.GlobalAPI.Instrument.GetInstruments()
+    CSLib.API.GlobalAPI.Person.PostPerson(CSLib.Investors.Investor.GetInvestor(113), CSLib.Investors.PortfolioList.GetPortfolioList(113))
     CSLib.API.GlobalAPI.Banks.GetBankAccount("62155477123")
     CSLib.API.GlobalAPI.Switch.PostSwitch("8303195068085", False, "ABSAMM", 57, "AVF")
     CSLib.API.GlobalAPI.Contract.CheckContract(CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID"))), CInt(InputBox("PortfolioID")))
@@ -59,6 +60,13 @@
 
   Private Sub ubtThisIsMe_Click(sender As Object, e As EventArgs) Handles ubtThisIsMe.Click
 
+    Try
+      CSLib.API.ThisIsMeAPI.GetAlertsList()
+    Catch ex As Exception
+      MsgBox(Singular.Debug.RecurseExceptionMessage(ex) & vbCrLf & CSLib.API.ThisIsMeAPI.CertificatePath & vbCrLf & ex.StackTrace)
+    End Try
+    Exit Sub
+
     CSLib.API.ThisIsMeAPI.TokenConfirmation("TIM_75147024-53E709EE-347CBA8F", "87E4D994-28822EB8-9710DF53")
 
     CSLib.Integration.InvestorIntegration.SubmitFICAVerification(CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID"))))
@@ -66,7 +74,6 @@
 
     CSLib.API.ThisIsMeAPI.VerificationStatus("TIM_3519F31E-A923E44D-4D751F9C", "8407225013084")
 
-    CSLib.API.ThisIsMeAPI.GetAlertsList()
 
     Dim filename As String = "Andrew Cronwright ID.pdf"
     Dim files As New List(Of CSLib.API.ThisIsMeAPI.ThisIsMeFile)
