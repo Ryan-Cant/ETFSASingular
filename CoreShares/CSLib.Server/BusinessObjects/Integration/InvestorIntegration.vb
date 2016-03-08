@@ -33,8 +33,14 @@ Namespace Integration
         Next
       End With
 
+      gender = Singular.Misc.IDNumber.GetGenderFromIDNumber(IDNo, "Male", "Female")
+      If gender = "Male" Then
+        title = "Mr"
+      Else
+        title = "Ms"
+      End If
 
-      Return CSLib.API.ThisIsMeAPI.Invite(IDNo, FirstName, Surname, EmailAddress, "", "",
+      Return CSLib.API.ThisIsMeAPI.Invite(IDNo, FirstName, Surname, EmailAddress, gender, title,
                                           CellNo,
                                           PostalCode, AddressLine1, AddressLine2, Suburb, City, Province, Country,
                                           account_type, bank_name, branch_code, account_number,
