@@ -18,8 +18,8 @@ Public Class Form1
 
   Private ReadOnly Property BaseURI As String
     Get
-      Return "http://196.28.41.17/CoreSharesAPI_Dev/api/"
-      ' Return "http://196.28.41.18/api/"
+      'Return "http://196.28.41.17/CoreSharesAPI_Dev/api/"
+      Return "http://196.28.41.18/api/"
       'Return "http://localhost:49534/api/" 'Plus Controller/ plus parameters
     End Get
   End Property
