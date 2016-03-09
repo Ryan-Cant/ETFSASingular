@@ -8,7 +8,7 @@
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectVersion>4.1</ProjectVersion>
     <ProjectGuid>{a20965ac-cdfc-453c-b9c5-527abca005dd}</ProjectGuid>
-    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql120DatabaseSchemaProvider</DSP>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql110DatabaseSchemaProvider</DSP>
     <OutputType>Database</OutputType>
     <RootPath>
     </RootPath>
@@ -27,6 +27,7 @@
     <SccProvider>SAK</SccProvider>
     <SccAuxPath>SAK</SccAuxPath>
     <SccLocalPath>SAK</SccLocalPath>
+    <ValidateCasingOnIdentifiers>False</ValidateCasingOnIdentifiers>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <OutputPath>bin\Release\</OutputPath>
@@ -199,7 +200,7 @@
     <Build Include="InsProcs\Stored Procedures\insPortfolio.sql" />
     <Build Include="InsProcs\Stored Procedures\insRecurringTradeRequest.sql" />
     <Build Include="InsProcs\Stored Procedures\insTradeRequest.sql" />
-    <Build Include="InsProcs\Stored Procedures\InsWebGridLayout.sql" />
+    <Build Include="InsProcs\Stored Procedures\insWebGridLayout.sql" />
     <Build Include="InsProcs\Stored Procedures\insRegistration.sql" />
     <Build Include="InsProcs\Stored Procedures\insUserComment.sql" />
     <Build Include="InsProcs\Stored Procedures\insTradeType.sql" />
@@ -305,5 +306,14 @@
     <Build Include="Security\DelProcs.sql" />
     <Build Include="Security\CmdProcs.sql" />
     <Build Include="Security\Checks.sql" />
+    <Build Include="dbo\Tables\WebGridUserInfo.sql" />
+    <Build Include="dbo\Tables\WebGridInfo.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <ArtifactReference Include="$(DacPacRootPath)\Extensions\Microsoft\SQLDB\Extensions\SqlServer\120\SqlSchemas\master.dacpac">
+      <HintPath>$(DacPacRootPath)\Extensions\Microsoft\SQLDB\Extensions\SqlServer\120\SqlSchemas\master.dacpac</HintPath>
+      <SuppressMissingDependenciesErrors>False</SuppressMissingDependenciesErrors>
+      <DatabaseVariableLiteralValue>master</DatabaseVariableLiteralValue>
+    </ArtifactReference>
   </ItemGroup>
 </Project>
