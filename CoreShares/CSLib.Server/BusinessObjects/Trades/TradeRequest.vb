@@ -1,4 +1,4 @@
-﻿' Generated 17 Dec 2015 12:19 - Singular Systems Object Generator Version 2.2.677
+﻿' Generated 09 Mar 2016 14:01 - Singular Systems Object Generator Version 2.2.677
 Imports Csla
 Imports Csla.Serialization
 Imports Csla.Data
@@ -29,19 +29,30 @@ Namespace Trades
       End Get
     End Property
 
-    Public Shared PortfolioIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.PortfolioID, "Portfolio", Nothing)
+    Public Shared RecordUIDProperty As PropertyInfo(Of Guid) = RegisterProperty(Of Guid)(Function(c) c.RecordUID, "Record U", Guid.Empty)
     ''' <summary>
-    ''' Gets and sets the Portfolio value
+    ''' Gets and sets the Record U value
     ''' </summary>
-    <Display(Name:="Portfolio", Description:=""),
-    Required(ErrorMessage:="Portfolio required")>
-  Public Property PortfolioID() As Integer?
+    <Display(Name:="Record U", Description:="GUID to unquely identify records with the font end application"),
+    Required(ErrorMessage:="Record U required")>
+  Public Property RecordUID() As Guid
       Get
-        Return GetProperty(PortfolioIDProperty)
+        Return GetProperty(RecordUIDProperty)
       End Get
-      Set(ByVal Value As Integer?)
-        SetProperty(PortfolioIDProperty, Value)
+      Set(ByVal Value As Guid)
+        SetProperty(RecordUIDProperty, Value)
       End Set
+    End Property
+
+    Public Shared TradeBatchIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.TradeBatchID, "Trade Batch", Nothing)
+    ''' <summary>
+    ''' Gets the Trade Batch value
+    ''' </summary>
+    <Display(AutoGenerateField:=False)>
+  Public ReadOnly Property TradeBatchID() As Integer?
+      Get
+        Return GetProperty(TradeBatchIDProperty)
+      End Get
     End Property
 
     Public Shared InstrumentIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InstrumentID, "Instrument", Nothing)
@@ -56,35 +67,6 @@ Namespace Trades
       End Get
       Set(ByVal Value As Integer?)
         SetProperty(InstrumentIDProperty, Value)
-      End Set
-    End Property
-
-    Public Shared TradeTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.TradeTypeID, "Trade Type", Nothing)
-    ''' <summary>
-    ''' Gets and sets the Trade Type value
-    ''' </summary>
-    <Display(Name:="Trade Type", Description:=""),
-    Required(ErrorMessage:="Trade Type required")>
-  Public Property TradeTypeID() As Integer?
-      Get
-        Return GetProperty(TradeTypeIDProperty)
-      End Get
-      Set(ByVal Value As Integer?)
-        SetProperty(TradeTypeIDProperty, Value)
-      End Set
-    End Property
-
-    Public Shared PaymentMethodIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.PaymentMethodID, "Payment Method", Nothing)
-    ''' <summary>
-    ''' Gets and sets the Trade Type value
-    ''' </summary>
-    <Display(Name:="Payment Method", Description:="")>
-    Public Property PaymentMethodID() As Integer?
-      Get
-        Return GetProperty(PaymentMethodIDProperty)
-      End Get
-      Set(ByVal Value As Integer?)
-        SetProperty(PaymentMethodIDProperty, Value)
       End Set
     End Property
 
@@ -103,13 +85,13 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared NoOfUnitsProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.NoOfUnits, "No Of Units", 0D)
+    Public Shared NoOfUnitsProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.NoOfUnits, "No Of Units", CDec(0))
     ''' <summary>
     ''' Gets and sets the No Of Units value
     ''' </summary>
     <Display(Name:="No Of Units", Description:=""),
     Required(ErrorMessage:="No Of Units required")>
-    Public Property NoOfUnits() As Decimal
+  Public Property NoOfUnits() As Decimal
       Get
         Return GetProperty(NoOfUnitsProperty)
       End Get
@@ -118,12 +100,13 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared AmountProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.Amount, "Amount", 0D)
+    Public Shared AmountProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.Amount, "Amount", CDec(0))
     ''' <summary>
     ''' Gets and sets the Amount value
     ''' </summary>
-    <Display(Name:="Amount", Description:="")>
-    Public Property Amount() As Decimal
+    <Display(Name:="Amount", Description:=""),
+    Required(ErrorMessage:="Amount required")>
+  Public Property Amount() As Decimal
       Get
         Return GetProperty(AmountProperty)
       End Get
@@ -132,40 +115,50 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared SubmittedDateTimeProperty As PropertyInfo(Of Date?) = RegisterProperty(Of Date?)(Function(c) c.SubmittedDateTime, "Submitted Date Time", CType(Nothing, Date?))
+    Public Shared PercentageProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.Percentage, "Percentage", CDec(0))
     ''' <summary>
-    ''' Gets and sets the Submitted Date Time value
+    ''' Gets and sets the Percentage value
     ''' </summary>
-    <Display(Name:="Submitted Date Time", Description:="")>
-    Public Property SubmittedDateTime As Date?
+    <Display(Name:="Percentage", Description:="Maximum amount in Percentage"),
+    Required(ErrorMessage:="Percentage required")>
+  Public Property Percentage() As Decimal
       Get
-        Return GetProperty(SubmittedDateTimeProperty)
+        Return GetProperty(PercentageProperty)
       End Get
-      Set(Value As Date?)
-        SetProperty(SubmittedDateTimeProperty, Value)
+      Set(ByVal Value As Decimal)
+        SetProperty(PercentageProperty, Value)
       End Set
     End Property
 
-    Public Shared CancelledDateTimeProperty As PropertyInfo(Of Date?) = RegisterProperty(Of Date?)(Function(c) c.CancelledDateTime, "Cancelled Date Time", CType(Nothing, Date?))
+    Public Shared SubmittedDateTimeProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.SubmittedDateTime, "Submitted Date Time")
+    ''' <summary>
+    ''' Gets and sets the Submitted Date Time value
+    ''' </summary>
+    <Display(Name:="Submitted Date Time", Description:="Date the Trade request was successfully submitted to Global.")>
+  Public Property SubmittedDateTime As DateTime?
+      Get
+      End Get
+End Set
+    End Property
+
+    Public Shared CancelledDateTimeProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.CancelledDateTime, "Cancelled Date Time")
     ''' <summary>
     ''' Gets and sets the Cancelled Date Time value
     ''' </summary>
-    <Display(Name:="Cancelled Date Time", Description:="")>
-    Public Property CancelledDateTime As Date?
+    <Display(Name:="Cancelled Date Time", Description:="Date and time the request failed to submit")>
+  Public Property CancelledDateTime As DateTime?
       Get
-        Return GetProperty(CancelledDateTimeProperty)
       End Get
-      Set(Value As Date?)
-        SetProperty(CancelledDateTimeProperty, Value)
-      End Set
+End Set
     End Property
 
     Public Shared CancelledReasonProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.CancelledReason, "Cancelled Reason", "")
     ''' <summary>
-    ''' Gets and sets the First Name value
+    ''' Gets and sets the Cancelled Reason value
     ''' </summary>
-    <Display(Name:="Cancelled Reason", Description:="")>
-    Public Property CancelledReason() As String
+    <Display(Name:="Cancelled Reason", Description:="reason/error for failed submission of trade request"),
+    StringLength(200, ErrorMessage:="Cancelled Reason cannot be more than 200 characters")>
+  Public Property CancelledReason() As String
       Get
         Return GetProperty(CancelledReasonProperty)
       End Get
@@ -174,54 +167,13 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared PercentageProperty As PropertyInfo(Of Decimal?) = RegisterProperty(Of Decimal?)(Function(c) c.Percentage, "Percentage", Nothing)
-    ''' <summary>
-    ''' Gets and sets the Amount value
-    ''' </summary>
-    <Display(Name:="Percentage", Description:="")>
-    Public Property Percentage() As Decimal?
-      Get
-        Return GetProperty(PercentageProperty)
-      End Get
-      Set(ByVal Value As Decimal?)
-        SetProperty(PercentageProperty, Value)
-      End Set
-    End Property
-
-
-    ' Set this to true if a balance check needs to be processed before saving.
-    Public ProcessBalanceCheck As Boolean = False
-    Public ProcessAvailableUnitCheck As Boolean = False
-    'Public Shared ProcessBalanceCheckProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ProcessBalanceCheck, "Process Balance Check", False)
-    ' ''' <summary>
-    ' ''' Gets and sets the First Name value
-    ' ''' </summary>
-    '<Display(Name:="Process Balance Check", Description:="")>
-    'Public Property ProcessBalanceCheck() As Boolean
-    '  Get
-    '    Return GetProperty(ProcessBalanceCheckProperty)
-    '  End Get
-    '  Set(ByVal Value As Boolean)
-    '    SetProperty(ProcessBalanceCheckProperty, Value)
-    '  End Set
-    'End Property
-
-
 #End Region
 
 #Region " Methods "
 
-    Public Function GetParent() As Scheduler.SchedulerTradeRequest
+    Public Function GetParent() As TradeBatch
 
-      If Me.Parent Is Nothing Then
-        Return Nothing
-      ElseIf CType(Me.Parent, TradeRequestList).Parent Is Nothing Then
-        Return Nothing
-      ElseIf TypeOf CType(Me.Parent, TradeRequestList).Parent Is Scheduler.SchedulerTradeRequest Then
-        Return CType(Me.Parent, TradeRequestList).Parent
-      Else
-        Return Nothing
-      End If
+      Return CType(CType(Me.Parent, TradeRequestList).Parent, TradeBatch)
 
     End Function
 
@@ -254,35 +206,7 @@ Namespace Trades
     Protected Overrides Sub AddBusinessRules()
 
       MyBase.AddBusinessRules()
-
-      'Me.BusinessRules.AddRule(New Singular.Rules.DecimalIsNotZero(AmountProperty)) 'Activity server rule
-
-      With AddWebRule(AmountProperty)
-        .ServerRuleFunction = Function(c)
-                                If c.ProcessBalanceCheck Then
-                                  If CSLib.Integration.InvestorIntegration.CheckAvailableBalance(c.PortfolioID, c.Amount) Then
-                                    Return ""
-                                  Else
-                                    Return "Insufficient funds in trading account."
-                                  End If
-                                End If
-                                Return ""
-                              End Function
-      End With
-
-
-      With AddWebRule(NoOfUnitsProperty)
-        .ServerRuleFunction = Function(c)
-                                If c.ProcessAvailableUnitCheck Then
-                                  If CSLib.Integration.InvestorIntegration.CheckAvailableUnits(c.InstrumentID, c.NoOfUnits) Then
-                                    Return ""
-                                  Else
-                                    Return "Insufficient units available to sell.."
-                                  End If
-                                End If
-                                Return ""
-                              End Function
-      End With
+      ' Unknown Rule - DB Constraint Text = "([NoOfUnits]<>(0) AND [Amount]=(0) AND [Percentage]=(0) OR [NoOfUnits]=(0) AND [Amount]<>(0) AND [Percentage]=(0) OR [NoOfUnits]=(0) AND [Amount]=(0) AND [Percentage]<>(0))"
 
     End Sub
 
@@ -322,19 +246,16 @@ Namespace Trades
       Using BypassPropertyChecks
         With sdr
           LoadProperty(TradeRequestIDProperty, .GetInt32(0))
-          LoadProperty(GuidProperty, .GetGuid(1))
-          LoadProperty(PortfolioIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
+          LoadProperty(RecordUIDProperty, .GetGuid(1))
+          LoadProperty(TradeBatchIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
           LoadProperty(InstrumentIDProperty, Singular.Misc.ZeroNothing(.GetInt32(3)))
-          LoadProperty(TradeTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
-          LoadProperty(PaymentMethodIDProperty, Singular.Misc.ZeroNothing(.GetInt32(5)))
-          LoadProperty(RequestDateTimeProperty, .GetValue(6))
-          LoadProperty(NoOfUnitsProperty, .GetDecimal(7))
-          LoadProperty(AmountProperty, .GetDecimal(8))
-          LoadProperty(PercentageProperty, .GetDecimal(9))
-          LoadProperty(SubmittedDateTimeProperty, .GetValue(10))
-          LoadProperty(CancelledDateTimeProperty, .GetValue(11))
-          LoadProperty(CancelledReasonProperty, .GetString(12))
-
+          LoadProperty(RequestDateTimeProperty, .GetValue(4))
+          LoadProperty(NoOfUnitsProperty, .GetDecimal(5))
+          LoadProperty(AmountProperty, .GetDecimal(6))
+          LoadProperty(PercentageProperty, .GetDecimal(7))
+          LoadProperty(SubmittedDateTimeProperty, .GetValue(8))
+          LoadProperty(CancelledDateTimeProperty, .GetValue(9))
+          LoadProperty(CancelledReasonProperty, .GetString(10))
         End With
       End Using
 
@@ -348,27 +269,16 @@ Namespace Trades
 
       AddPrimaryKeyParam(cm, TradeRequestIDProperty)
 
-      If GetParent() Is Nothing Then
-        cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-      Else
-        cm.Parameters.AddWithValue("@InvestorID", GetParent.InvestorID)
-      End If
-
-      If Me.IsNew Then
-        cm.Parameters.AddWithValue("@RecordUID", Guid)
-        cm.Parameters.AddWithValue("@PortfolioID", GetProperty(PortfolioIDProperty))
-        cm.Parameters.AddWithValue("@InstrumentID", GetProperty(InstrumentIDProperty))
-        cm.Parameters.AddWithValue("@TradeTypeID", GetProperty(TradeTypeIDProperty))
-        cm.Parameters.AddWithValue("@PaymentMethodID", Singular.Misc.ZeroNothingDBNull(PaymentMethodID))
-        cm.Parameters.AddWithValue("@Amount", Singular.Misc.ZeroNothingDBNull(Amount))
-        cm.Parameters.AddWithValue("@NoOfUnits", Singular.Misc.ZeroNothingDBNull(NoOfUnits))
-        cm.Parameters.AddWithValue("@Percentage", Singular.Misc.ZeroNothingDBNull(Percentage))
-      Else
-        cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
-        cm.Parameters.AddWithValue("@CancelledDateTime", Singular.Misc.NothingDBNull(CancelledDateTime))
-        cm.Parameters.AddWithValue("@CancelledReason", GetProperty(CancelledReasonProperty))
-      End If
-
+      cm.Parameters.AddWithValue("@RecordUID", GetProperty(RecordUIDProperty))
+      cm.Parameters.AddWithValue("@TradeBatchID", Me.GetParent().TradeBatchID)
+      cm.Parameters.AddWithValue("@InstrumentID", GetProperty(InstrumentIDProperty))
+      cm.Parameters.AddWithValue("@RequestDateTime", RequestDateTime)
+      cm.Parameters.AddWithValue("@NoOfUnits", GetProperty(NoOfUnitsProperty))
+      cm.Parameters.AddWithValue("@Amount", GetProperty(AmountProperty))
+      cm.Parameters.AddWithValue("@Percentage", GetProperty(PercentageProperty))
+      cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
+      cm.Parameters.AddWithValue("@CancelledDateTime", Singular.Misc.NothingDBNull(CancelledDateTime))
+      cm.Parameters.AddWithValue("@CancelledReason", GetProperty(CancelledReasonProperty))
 
       Return Sub()
                'Post Save
