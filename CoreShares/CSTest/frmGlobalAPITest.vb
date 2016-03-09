@@ -6,11 +6,14 @@
     InitializeComponent()
 
     ' Add any initialization after the InitializeComponent() call.
-    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012;Integrated Security=true;database=CoreShares;uid=acronwright;password=cronwright")
+    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012prod;Integrated Security=false;database=CoreShares;uid=acronwright;password=cronwright")
 
   End Sub
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
+
+    Dim aax As New CoreShares.Service.CSGlobalProgram
+    aax.RunNow()
 
     'still to test
     'CSLib.API.GlobalAPI.Instrument.GetInstruments()
@@ -65,16 +68,15 @@
 
   Private Sub ubtThisIsMe_Click(sender As Object, e As EventArgs) Handles ubtThisIsMe.Click
 
-    Try
-      CSLib.API.ThisIsMeAPI.GetAlertsList()
-    Catch ex As Exception
-      MsgBox(Singular.Debug.RecurseExceptionMessage(ex) & vbCrLf & CSLib.API.ThisIsMeAPI.CertificatePath & vbCrLf & ex.StackTrace)
-    End Try
+
+    'CSLib.API.ThisIsMeAPI.TokenConfirmation("TIM_75147024-53E709EE-347CBA8F", "87E4D994-28822EB8-9710DF53")
+
+    MsgBox(Singular.Settings.ConnectionString)
+    Dim i = CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID")))
+    MsgBox(i.ToString)
+    CSLib.Integration.InvestorIntegration.SubmitFICAVerification(i)
     Exit Sub
 
-    CSLib.API.ThisIsMeAPI.TokenConfirmation("TIM_75147024-53E709EE-347CBA8F", "87E4D994-28822EB8-9710DF53")
-
-    CSLib.Integration.InvestorIntegration.SubmitFICAVerification(CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID"))))
     CSLib.Integration.InvestorIntegration.CheckVerificationStatus(CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID"))))
 
     CSLib.API.ThisIsMeAPI.VerificationStatus("TIM_3519F31E-A923E44D-4D751F9C", "8407225013084")

@@ -125,6 +125,7 @@ Namespace Scheduler
         Next
       Next
       PurchaseList.Save()
+      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Done submitting {0} purchases", PurchaseList.Count))
 
     End Sub
 
@@ -160,6 +161,7 @@ Namespace Scheduler
         SaleList.MarkAsSent(obj.InvestorID, obj.PortfolioID, obj.PaymentMethodID, obj.TradeTypeID)
       Next
       SaleList.Save()
+      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Done submitting {0} sales", SaleList.Count))
 
     End Sub
 
@@ -180,6 +182,7 @@ Namespace Scheduler
         Next
       Next
       SwitchList.Save()
+      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Done submitting {0} switches", SwitchList.Count))
 
     End Sub
 
