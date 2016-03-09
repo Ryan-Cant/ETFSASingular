@@ -43,6 +43,7 @@ Namespace Maintenance
 
       Public InstrumentID As Integer = Nothing
       Public MoneyMarketInd As Boolean? = Nothing
+      Public CashInd As Boolean? = Nothing
       Public OldInd As Boolean? = Nothing
 
       Public Sub New()
@@ -70,9 +71,10 @@ Namespace Maintenance
 
     End Function
 
-    Public Shared Function GetInstrumentList(Optional InstrumentID As Integer = Nothing, Optional MoneyMarketInd As Boolean? = Nothing, Optional OldInd As Boolean? = Nothing) As InstrumentList
+    Public Shared Function GetInstrumentList(Optional InstrumentID As Integer = Nothing, Optional MoneyMarketInd As Boolean? = Nothing, _
+                                             Optional CashInd As Boolean? = Nothing, Optional OldInd As Boolean? = Nothing) As InstrumentList
 
-      Return DataPortal.Fetch(Of InstrumentList)(New Criteria() With {.InstrumentID = InstrumentID, .MoneyMarketInd = MoneyMarketInd, .OldInd = OldInd})
+      Return DataPortal.Fetch(Of InstrumentList)(New Criteria() With {.InstrumentID = InstrumentID, .MoneyMarketInd = MoneyMarketInd, .CashInd = CashInd, .OldInd = OldInd})
 
     End Function
 
@@ -98,6 +100,7 @@ Namespace Maintenance
 
             cm.Parameters.AddWithValue("@InstrumentID", Singular.Misc.ZeroNothingDBNull(crit.InstrumentID))
             cm.Parameters.AddWithValue("@MoneyMarketInd", Singular.Misc.NothingDBNull(crit.MoneyMarketInd))
+            cm.Parameters.AddWithValue("@CashInd", Singular.Misc.NothingDBNull(crit.CashInd))
             cm.Parameters.AddWithValue("@OldInd", Singular.Misc.NothingDBNull(crit.OldInd))
 
             Using sdr As New SafeDataReader(cm.ExecuteReader)

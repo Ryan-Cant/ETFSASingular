@@ -62,6 +62,17 @@ Namespace Maintenance
       End Get
     End Property
 
+    Public Shared CashIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.CashInd, "Cash", False)
+    ''' <summary>
+    ''' Gets the Cash value
+    ''' </summary>
+    <Display(Name:="Cash", Description:="Indicates that this Instrument is a cash holding instrument.")>
+    Public ReadOnly Property CashInd() As Boolean
+      Get
+        Return GetProperty(CashIndProperty)
+      End Get
+    End Property
+
     Public Shared OldIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.OldInd, "Old", False)
     ''' <summary>
     ''' Gets the Old value
@@ -124,7 +135,8 @@ Namespace Maintenance
         LoadProperty(InstrumentCodeProperty, .GetString(1))
         LoadProperty(InstrumentProperty, .GetString(2))
         LoadProperty(MoneyMarketIndProperty, .GetBoolean(3))
-        LoadProperty(OldIndProperty, .GetBoolean(4))
+        LoadProperty(CashIndProperty, .GetBoolean(4))
+        LoadProperty(OldIndProperty, .GetBoolean(5))
       End With
 
     End Sub

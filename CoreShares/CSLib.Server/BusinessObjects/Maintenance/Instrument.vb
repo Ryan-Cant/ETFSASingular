@@ -76,6 +76,20 @@ Namespace Maintenance
       End Set
     End Property
 
+    Public Shared CashIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.CashInd, "Cash", False)
+    ''' <summary>
+    ''' Gets the Cash value
+    ''' </summary>
+    <Display(Name:="Cash", Description:="Indicates that this Instrument is a cash holding instrument.")>
+    Public Property CashInd() As Boolean
+      Get
+        Return GetProperty(CashIndProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(MoneyMarketIndProperty, Value)
+      End Set
+    End Property
+
     Public Shared OldIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.OldInd, "Old", False)
     ''' <summary>
     ''' Gets and sets the Old value
@@ -189,7 +203,8 @@ Namespace Maintenance
           LoadProperty(InstrumentCodeProperty, .GetString(1))
           LoadProperty(InstrumentProperty, .GetString(2))
           LoadProperty(MoneyMarketIndProperty, .GetBoolean(3))
-          LoadProperty(OldIndProperty, .GetBoolean(4))
+          LoadProperty(CashIndProperty, .GetBoolean(4))
+          LoadProperty(OldIndProperty, .GetBoolean(5))
         End With
       End Using
 
@@ -206,6 +221,7 @@ Namespace Maintenance
       cm.Parameters.AddWithValue("@InstrumentCode", GetProperty(InstrumentCodeProperty))
       cm.Parameters.AddWithValue("@Instrument", GetProperty(InstrumentProperty))
       cm.Parameters.AddWithValue("@MoneyMarketInd", GetProperty(MoneyMarketIndProperty))
+      cm.Parameters.AddWithValue("@CashInd", GetProperty(CashIndProperty))
       cm.Parameters.AddWithValue("@OldInd", GetProperty(OldIndProperty))
 
       Return Sub()

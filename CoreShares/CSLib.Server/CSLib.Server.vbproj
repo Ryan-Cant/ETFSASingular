@@ -167,8 +167,6 @@
     <Compile Include="BusinessObjects\Trades\TradeBatchList.vb" />
     <Compile Include="BusinessObjects\Trades\TradeRequest.vb" />
     <Compile Include="BusinessObjects\Trades\TradeRequestList.vb" />
-    <Compile Include="BusinessObjects\Trades\TradeRequest_OLD.vb" />
-    <Compile Include="BusinessObjects\Trades\TradeRequestList_OLD.vb" />
     <Compile Include="CommonData.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">

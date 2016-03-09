@@ -2,28 +2,28 @@
 Imports System.Web.Http
 
 Public Class TradeRequestController
-  Inherits APIControllerBase(Of CSLib.Trades.TradeRequest, CSLib.Trades.TradeRequestList, Api.Models.TradeRequests.TradeRequest)
+  Inherits APIControllerBase(Of CSLib.Trades.TradeBatch, CSLib.Trades.TradeBatchList, Api.Models.TradeRequests.TradeRequest)
 
 
   Public Function GetTradeRequest(ByVal guidString As String) As Api.Models.TradeRequests.TradeRequest
 
-    Dim tradeRequestList As CSLib.Trades.TradeRequestList = CSLib.Trades.TradeRequestList.GetTradeRequestList(guidString)
-    Dim tradeRequest As CSLib.Trades.TradeRequest = Nothing
-    If tradeRequestList.Count > 0 Then
-      tradeRequest = tradeRequestList(0)
+    'TODO: do some magic here to get the batch to return a trade request
+    Dim TradeBatchList As CSLib.Trades.TradeBatchList = CSLib.Trades.TradeBatchList.GetTradeBatchList(guidString)
+    Dim TradeBatch As CSLib.Trades.TradeBatch = Nothing
+    If TradeBatchList.Count > 0 Then
+      TradeBatch = TradeBatchList(0)
     End If
 
-    Return GetItem(tradeRequest)
+    Return GetItem(TradeBatch)
 
   End Function
 
   Public Function GetTradeRequestList() As List(Of Api.Models.TradeRequests.TradeRequest)
 
-    ' TODO: Remove, Just testing
-    ' Issues with fetching Contract from Global.
-    CSLib.Scheduler.SchedulerTradeRequestList.SubmitTradesToGlobal()
+    'TODO: do some magic here to get the batch to return a trade request
 
-    Return GetList(CSLib.Trades.TradeRequestList.GetTradeRequestList())
+
+    Return GetList(CSLib.Trades.TradeBatchList.GetTradeBatchList())
 
   End Function
 

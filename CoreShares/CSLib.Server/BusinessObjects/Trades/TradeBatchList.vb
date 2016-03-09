@@ -27,6 +27,17 @@ Namespace Trades
 
     End Function
 
+    Public Function GetItem(guid As Guid) As TradeBatch
+
+      For Each child As TradeBatch In Me
+        If child.Guid = guid Then
+          Return child
+        End If
+      Next
+      Return Nothing
+
+    End Function
+
     Public Overrides Function ToString() As String
 
       Return "Trade Batches"
@@ -54,8 +65,20 @@ Namespace Trades
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
+      Public GUID As Guid
+      Public InvestorID As Integer = 0
+      Public PortfolioID As Integer = 0
+      Public Submitted As Boolean? = Nothing
+      Public SwitchInd As Boolean? = Nothing
+
       Public Sub New()
 
+
+      End Sub
+
+      Public Sub New(GUID)
+
+        Me.GUID = GUID
 
       End Sub
 
@@ -78,6 +101,21 @@ Namespace Trades
       Return DataPortal.Fetch(Of TradeBatchList)(New Criteria())
 
     End Function
+
+    Public Shared Function GetTradeBatchList(ByVal guid As Guid) As TradeBatchList
+
+      Return DataPortal.Fetch(Of TradeBatchList)(New Criteria(guid))
+
+    End Function
+
+    Public Shared Function GetTradeBatchList(PortfolioID As Integer, Optional Submitted As Boolean? = Nothing, Optional SwitchInd As Boolean? = Nothing) As TradeBatchList
+
+      Return DataPortal.Fetch(Of TradeBatchList)(New Criteria() With {.PortfolioID = PortfolioID, .Submitted = Submitted, .SwitchInd = SwitchInd})
+
+    End Function
+
+
+
 
     Private Sub Fetch(sdr As SafeDataReader)
 
@@ -118,6 +156,17 @@ Namespace Trades
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getTradeBatchList"
+
+            If Singular.Misc.IsNullNothing(crit.InvestorID, True) Then
+              cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+            Else
+              cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
+            End If
+            If Not crit.GUID = Guid.Empty Then cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
+            cm.Parameters.AddWithValue("@PortfolioID", Singular.Misc.ZeroNothingDBNull(crit.PortfolioID))
+            cm.Parameters.AddWithValue("@Submitted", Singular.Misc.NothingDBNull(crit.Submitted))
+            cm.Parameters.AddWithValue("@SwitchInd", Singular.Misc.NothingDBNull(crit.SwitchInd))
+
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

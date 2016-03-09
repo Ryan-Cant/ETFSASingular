@@ -153,22 +153,22 @@ Namespace Integration
     Public Shared Function CreatePurchaseTradeRequest(PortfolioID As Integer, InstrumentID As Integer, PaymentMethodID As Integer, Amount As Decimal) As CSLib.Trades.TradeRequest
 
       Dim tr = CSLib.Trades.TradeRequest.NewTradeRequest
-
+      ' TODO: Create Batched Trade Request (Purchase)
       With tr
-        .PortfolioID = PortfolioID
-        .InstrumentID = InstrumentID
-        .PaymentMethodID = PaymentMethodID
-        .Amount = Abs(Amount)
+        '.PortfolioID = PortfolioID
+        '.InstrumentID = InstrumentID
+        '.PaymentMethodID = PaymentMethodID
+        '.Amount = Abs(Amount)
 
-        If PaymentMethodID <> CSLib.CommonData.Enums.PaymentMethod.CashBalance Then
-          .TradeTypeID = CommonData.Enums.TradeType.Purchase
-          tr.ProcessBalanceCheck = False
-        Else
-          .TradeTypeID = CommonData.Enums.TradeType.Switch
-          tr.ProcessBalanceCheck = True
-        End If
+        'If PaymentMethodID <> CSLib.CommonData.Enums.PaymentMethod.CashBalance Then
+        '  .TradeTypeID = CommonData.Enums.TradeType.Purchase
+        '  tr.ProcessBalanceCheck = False
+        'Else
+        '  .TradeTypeID = CommonData.Enums.TradeType.Switch
+        '  tr.ProcessBalanceCheck = True
+        'End If
 
-        .ProcessAvailableUnitCheck = False
+        '.ProcessAvailableUnitCheck = False
 
       End With
 
@@ -182,16 +182,16 @@ Namespace Integration
       ' Switch from Instrument to Money market
 
       Dim tr As New CSLib.Trades.TradeRequest
-
+      'TODO: Trade
       With tr
-        .PortfolioID = PortfolioID
-        .InstrumentID = InstrumentID
-        .PaymentMethodID = Nothing
-        .TradeTypeID = CommonData.Enums.TradeType.Switch
-        .NoOfUnits = Abs(NoOfUnits)
-        .Amount = Nothing
-        .ProcessAvailableUnitCheck = True
-        .ProcessBalanceCheck = False
+        '.PortfolioID = PortfolioID
+        '.InstrumentID = InstrumentID
+        '.PaymentMethodID = Nothing
+        '.TradeTypeID = CommonData.Enums.TradeType.Switch
+        '.NoOfUnits = Abs(NoOfUnits)
+        '.Amount = Nothing
+        '.ProcessAvailableUnitCheck = True
+        '.ProcessBalanceCheck = False
       End With
 
       Return tr
@@ -201,16 +201,16 @@ Namespace Integration
     Public Shared Function CreateDepositTradeRequest(PortfolioID As Integer, Amount As Decimal) As CSLib.Trades.TradeRequest
 
       Dim tr As New CSLib.Trades.TradeRequest
-      Dim MMInstrumentID = CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, True, False).FirstOrDefault.InstrumentID
-
+      Dim MMInstrumentID = CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, True, False, False).FirstOrDefault.InstrumentID
+      'TODO: Trade
       With tr
-        .PortfolioID = PortfolioID
-        .InstrumentID = MMInstrumentID
-        .PaymentMethodID = CommonData.Enums.PaymentMethod.EFT
-        .Amount = Abs(Amount)
-        .TradeTypeID = CommonData.Enums.TradeType.Purchase
-        .ProcessBalanceCheck = False
-        .ProcessAvailableUnitCheck = False
+        '.PortfolioID = PortfolioID
+        '.InstrumentID = MMInstrumentID
+        '.PaymentMethodID = CommonData.Enums.PaymentMethod.EFT
+        '.Amount = Abs(Amount)
+        '.TradeTypeID = CommonData.Enums.TradeType.Purchase
+        '.ProcessBalanceCheck = False
+        '.ProcessAvailableUnitCheck = False
       End With
 
       Return tr
@@ -220,58 +220,44 @@ Namespace Integration
     Public Shared Function CreateWithdrawalTradeRequest(PortfolioID As Integer, Amount As Decimal, Percentage As Decimal) As CSLib.Trades.TradeRequest
 
       Dim tr As New CSLib.Trades.TradeRequest
-      Dim MMInstrumentID = CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, True, False).FirstOrDefault.InstrumentID
-
+      Dim MMInstrumentID = CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, True, False, False).FirstOrDefault.InstrumentID
+      'TODO: Trade
       With tr
-        .PortfolioID = PortfolioID
-        .InstrumentID = MMInstrumentID
-        .PaymentMethodID = Nothing
-        .Amount = -Abs(Amount)
-        .Percentage = Percentage
-        .TradeTypeID = CommonData.Enums.TradeType.Withdrawal
-        .ProcessBalanceCheck = True
-        .ProcessAvailableUnitCheck = False
+        '.PortfolioID = PortfolioID
+        '.InstrumentID = MMInstrumentID
+        '.PaymentMethodID = Nothing
+        '.Amount = -Abs(Amount)
+        '.Percentage = Percentage
+        '.TradeTypeID = CommonData.Enums.TradeType.Withdrawal
+        '.ProcessBalanceCheck = True
+        '.ProcessAvailableUnitCheck = False
       End With
 
       Return tr
 
     End Function
 
-    Public Shared Function SubmitPendingTrades(Investor As CSLib.Investors.Investor) As Boolean
+    Public Shared Function SubmitPendingTrades_NOTUSED(Investor As CSLib.Investors.Investor) As Boolean
 
+      ''For Each Trade In PendingTradeList
+      ''  Select Case Trade.TradeTypeID
+      ''    Case CommonData.Enums.TradeType.Purchase
+      ''    Case CommonData.Enums.TradeType.Switch
+      ''    Case CommonData.Enums.TradeType.Withdrawal
+      ''  End Select
+      ''Next
 
+      '' Check if investor exists, if not insert investor
+      'Dim Global_Person As String 'CSLib.API.GlobalAPI.Person
+      'Global_Person = CSLib.API.GlobalAPI.Person.GetPersonOID(Investor.IDNo)
+      'If Not IsNothing(Global_Person) Then
+      '  CSLib.API.GlobalAPI.Person.PostPerson(Investor, CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID))
+      '  Global_Person = CSLib.API.GlobalAPI.Person.GetPersonOID(Investor.IDNo)
+      'End If
 
+      '' Create object from Global_Person
 
-      'For Each Trade In PendingTradeList
-      '  Select Case Trade.TradeTypeID
-      '    Case CommonData.Enums.TradeType.Purchase
-
-      '    Case CommonData.Enums.TradeType.Switch
-
-      '    Case CommonData.Enums.TradeType.Withdrawal
-
-
-
-
-      '  End Select
-
-      'Next
-
-
-
-
-      ' Check if investor exists, if not insert investor
-      Dim Global_Person As String 'CSLib.API.GlobalAPI.Person
-      Global_Person = CSLib.API.GlobalAPI.Person.GetPersonOID(Investor.IDNo)
-      If Not IsNothing(Global_Person) Then
-        CSLib.API.GlobalAPI.Person.PostPerson(Investor, CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID))
-        Global_Person = CSLib.API.GlobalAPI.Person.GetPersonOID(Investor.IDNo)
-      End If
-
-      ' Create object from Global_Person
-
-      ' Submit trades (is thits a list that is sent or do we loop through each one?)
-
+      '' Submit trades (is thits a list that is sent or do we loop through each one?)
 
       Return False
 
@@ -280,7 +266,7 @@ Namespace Integration
 
     Public Shared Function CheckAvailableUnits(InstrumentID As Integer, NoOfUnits As Integer) As Boolean
 
-      ' Do some Global magic here
+      'TODO: Chase - Do some Global magic here
 
       Return True
 
@@ -292,9 +278,6 @@ Namespace Integration
       Return CheckAvailableBalance(Investor, PortfolioID, Amount)
 
     End Function
-
-
-
 
     Public Shared Function CheckAvailableBalance(Investor As Investors.Investor, PortfolioID As Integer, Amount As Decimal) As Boolean
 

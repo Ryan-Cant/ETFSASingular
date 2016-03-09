@@ -40,14 +40,14 @@ Namespace Maintenance
       End Get
     End Property
 
-    Public Shared SwitchIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.SwitchInd, "Switch", False)
+    Public Shared CashIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.CashInd, "Switch", False)
     ''' <summary>
     ''' Gets the Switch value
     ''' </summary>
-    <Display(Name:="Switch", Description:="Indicates that this payment method involves switching funds from the Money marked account.")>
-  Public ReadOnly Property SwitchInd() As Boolean
+    <Display(Name:="Cash", Description:="Indicates that this payment method involves switching funds from a cash holding instrument.")>
+    Public ReadOnly Property CashInd() As Boolean
       Get
-        Return GetProperty(SwitchIndProperty)
+        Return GetProperty(CashIndProperty)
       End Get
     End Property
 
@@ -86,7 +86,7 @@ Namespace Maintenance
       With sdr
         LoadProperty(PaymentMethodIDProperty, .GetInt32(0))
         LoadProperty(PaymentMethodProperty, .GetString(1))
-        LoadProperty(SwitchIndProperty, .GetBoolean(2))
+        LoadProperty(CashIndProperty, .GetBoolean(2))
       End With
 
     End Sub

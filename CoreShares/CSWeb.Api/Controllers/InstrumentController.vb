@@ -12,7 +12,7 @@ Public Class InstrumentController
 
   Public Function GetTradeableInstrumentList(InstrumentID As Integer) As List(Of Api.Models.Instrument)
 
-    Return GetList(CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, False, False))
+    Return GetList(CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, True, False, False))
 
   End Function
 
