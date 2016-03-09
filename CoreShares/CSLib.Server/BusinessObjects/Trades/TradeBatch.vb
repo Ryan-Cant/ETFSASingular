@@ -88,15 +88,18 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared SubmittedDateTimeProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.SubmittedDateTime, "Submitted Date Time")
+    Public Shared SubmittedDateTimeProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.SubmittedDateTime, "Submitted Date Time", CType(Nothing, DateTime?))
     ''' <summary>
     ''' Gets and sets the Submitted Date Time value
     ''' </summary>
     <Display(Name:="Submitted Date Time", Description:="Date the Trade request was successfully submitted to Global.")>
-  Public Property SubmittedDateTime As DateTime?
+    Public Property SubmittedDateTime As DateTime?
       Get
+        Return GetProperty(SubmittedDateTimeProperty)
       End Get
-End Set
+      Set(Value As DateTime?)
+        SetProperty(SubmittedDateTimeProperty, Value)
+      End Set
     End Property
 
     Public Shared CreatedDateProperty As PropertyInfo(Of SmartDate) = RegisterProperty(Of SmartDate)(Function(c) c.CreatedDate, "Created Date", New SmartDate(DateTime.Now()))
@@ -110,15 +113,18 @@ End Set
       End Get
     End Property
 
-    Public Shared CancelledDateTimeProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.CancelledDateTime, "Cancelled Date Time")
+    Public Shared CancelledDateTimeProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.CancelledDateTime, "Cancelled Date Time", CType(Nothing, DateTime?))
     ''' <summary>
     ''' Gets and sets the Cancelled Date Time value
     ''' </summary>
     <Display(Name:="Cancelled Date Time", Description:="Date and time the request failed to submit")>
   Public Property CancelledDateTime As DateTime?
       Get
+        Return GetProperty(CancelledDateTimeProperty)
       End Get
-End Set
+      Set(Value As DateTime?)
+        SetProperty(CancelledDateTimeProperty, Value)
+      End Set
     End Property
 
     Public Shared CancelledReasonProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.CancelledReason, "Cancelled Reason", "")
@@ -271,7 +277,7 @@ End Set
 
     Protected Overrides Sub SaveChildren()
 
-UpdateChild(GetProperty(TradeRequestListProperty)
+      UpdateChild(GetProperty(TradeRequestListProperty))
 
     End Sub
 
