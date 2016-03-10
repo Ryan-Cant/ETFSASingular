@@ -260,7 +260,7 @@ Namespace API
       'Dim response As String = DeleteAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
       'response = AddAlert(inv.email_address, AlertType.ON_USER_REGISTRATION)
       inv.SetIdentityModule(id_number, ThisIsMeAPI.id_type)
-      inv.SetMobileNumberModule(mobile_number)
+      If Not String.IsNullOrEmpty(mobile_number) Then inv.SetMobileNumberModule(mobile_number)
       inv.SetAddressModule(postal_code, street_1, street_2, suburb, city, province, country)
       inv.SetBankAccountModule(account_type, bank_name, branch_code, account_number)
 
