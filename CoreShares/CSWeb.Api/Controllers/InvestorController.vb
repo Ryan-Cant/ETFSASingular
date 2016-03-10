@@ -43,6 +43,7 @@ Public Class InvestorController
   Public Function GetFICAVerified() As Api.Models.Investor
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
 
+    Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
     If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).BypassFicaSubmit Then
       Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
       cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)

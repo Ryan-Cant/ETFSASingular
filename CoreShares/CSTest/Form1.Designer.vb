@@ -195,7 +195,7 @@ Partial Class Form1
     Me.TextBox2.PasswordChar = Global.Microsoft.VisualBasic.ChrW(42)
     Me.TextBox2.Size = New System.Drawing.Size(100, 20)
     Me.TextBox2.TabIndex = 2
-    Me.TextBox2.Text = "P@ssw0rd"
+    Me.TextBox2.Text = "p"
     '
     'tbEmail
     '

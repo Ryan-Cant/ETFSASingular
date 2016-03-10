@@ -98,7 +98,7 @@ Namespace Integration
             Dim ResponseDescription As String = ""
 
             If Not IsNothing(TIM_Response.response) AndAlso Not String.IsNullOrEmpty(TIM_Response.response.tim_id) Then tim_id = TIM_Response.response.tim_id
-
+            Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
             If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).BypassFicaVerification Then
               FicaVerified = True
             Else
@@ -121,16 +121,20 @@ Namespace Integration
             cProc.Parameters.AddWithValue("@tim_id", tim_id)
             cProc = cProc.Execute()
 
+            Singular.Web.WebError.LogError("SubmitFICAVerification", "", "", "No Error Thrown", ErrorLog)
             Return True
 
 
           End If
         Catch ex As Exception
-          Singular.Web.WebError.LogError(ex)
+          Singular.Web.WebError.LogError(ex, "SubmitFICAVerification", ErrorLog)
           Throw ex
         End Try
       Else
         ErrorLog &= vbCrLf & "Incorrect status to submit"
+      End If
+      If ErrorLog <> "" Then
+        Singular.Web.WebError.LogError("SubmitFICAVerification", "", "", "Error while submitting FICA", ErrorLog)
       End If
 
       Return False
