@@ -65,7 +65,7 @@ Namespace Trades
     ''' </summary>
     <Display(Name:="Trade Type", Description:=""),
     Required(ErrorMessage:="Trade Type required")>
-  Public Property TradeTypeID() As Integer
+    Public Property TradeTypeID() As Integer
       Get
         Return GetProperty(TradeTypeIDProperty)
       End Get
@@ -79,7 +79,7 @@ Namespace Trades
     ''' Gets and sets the Payment Method value
     ''' </summary>
     <Display(Name:="Payment Method", Description:="Payment method that will be used to action the trade.")>
-  Public Property PaymentMethodID() As Integer
+    Public Property PaymentMethodID() As Integer
       Get
         Return GetProperty(PaymentMethodIDProperty)
       End Get
@@ -142,6 +142,10 @@ Namespace Trades
       End Set
     End Property
 
+    Public ProcessBalanceCheck As Boolean = False
+    Public ProcessAvailableUnitCheck As Boolean = False
+
+
 #End Region
 
 #Region " Child Lists "
@@ -188,6 +192,7 @@ Namespace Trades
       End Get
     End Property
 
+
 #End Region
 
 #End Region
@@ -199,6 +204,34 @@ Namespace Trades
       MyBase.AddBusinessRules()
       ' Unknown Rule - DB Constraint Text = "(isnull([PaymentMethodID],(0))<>(3))"
 
+      ' TODO: Add these rules
+      With AddWebRule(TradeRequestList)
+        .ServerRuleFunction = Function(c)
+                                'If c.ProcessBalanceCheck Then
+                                '  If CSLib.Integration.InvestorIntegration.CheckAvailableBalance(c.PortfolioID, 1) Then
+                                '    Return ""
+                                '  Else
+                                '    Return "Insufficient funds in trading account."
+                                '  End If
+                                'End If
+                                Return ""
+                              End Function
+
+      End With
+
+
+      With AddWebRule(TradeRequestList)
+        .ServerRuleFunction = Function(c)
+                                'If c.ProcessAvailableUnitCheck Then
+                                '  If CSLib.Integration.InvestorIntegration.CheckAvailableUnits(c.InstrumentID, c.NoOfUnits) Then
+                                '    Return ""
+                                '  Else
+                                '    Return "Insufficient units available to sell.."
+                                '  End If
+                                'End If
+                                Return ""
+                              End Function
+      End With
     End Sub
 
 #End Region

@@ -16,10 +16,6 @@ Namespace Investors
 
 #Region " Properties and Methods "
 
-    Property Title As String
-
-    Property Gender As String
-
 #Region " Properties "
 
     Public Shared InvestorIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorID, "ID", 0)
@@ -137,9 +133,40 @@ Namespace Investors
       End Get
       Set(ByVal Value As String)
         SetProperty(IDNoProperty, Value)
+        SetGenderTitle()
       End Set
     End Property
 
+
+    Public Shared TitleProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Title, "Title", "")
+    ''' <summary>
+    ''' Gets and sets the Title value
+    ''' </summary>
+    <Display(Name:="Title", Description:=""),
+    StringLength(20, ErrorMessage:="Title cannot be more than 20 characters")>
+    Public Property Title() As String
+      Get
+        Return GetProperty(TitleProperty)
+      End Get
+      Set(value As String)
+        SetProperty(TitleProperty, value)
+      End Set
+    End Property
+
+    Public Shared GenderProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Gender, "Gender", "")
+    ''' <summary>
+    ''' Gets and sets the Title value
+    ''' </summary>
+    <Display(Name:="Gender", Description:=""),
+    StringLength(20, ErrorMessage:="Gender cannot be more than 20 characters")>
+    Public Property Gender() As String
+      Get
+        Return GetProperty(GenderProperty)
+      End Get
+      Set(value As String)
+        SetProperty(GenderProperty, value)
+      End Set
+    End Property
 
     Public Shared BirthDateProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.BirthDate, "Birth Date")
     ''' <summary>
@@ -391,6 +418,16 @@ Namespace Investors
 
 #Region " Methods "
 
+
+    Private Sub SetGenderTitle()
+      Gender = Singular.Misc.IDNumber.GetGenderFromIDNumber(IDNo, "Male", "Female")
+      If Gender = "Male" Then
+        Title = "Mr"
+      Else
+        Title = "Ms"
+      End If
+    End Sub
+
     Sub SetInvestorStatusID(InvestorStatusID As Integer?)
       SetProperty(InvestorStatusIDProperty, InvestorStatusID)
     End Sub
@@ -505,27 +542,29 @@ Namespace Investors
           LoadProperty(OTPMethodProperty, Singular.Misc.ZeroNothing(.GetInt32(6)))
           LoadProperty(CellNoProperty, .GetString(7))
           LoadProperty(IDNoProperty, .GetString(8))
-          LoadProperty(BirthDateProperty, .GetValue(9))
-          LoadProperty(InvestorTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(10)))
-          LoadProperty(TaxNumberProperty, .GetString(11))
-          LoadProperty(CountryIDProperty, Singular.Misc.ZeroNothing(.GetInt32(12)))
-          LoadProperty(ProvinceIDProperty, .GetInt32(13))
-          LoadProperty(AddressLine1Property, .GetString(14))
-          LoadProperty(AddressLine2Property, .GetString(15))
-          LoadProperty(CityProperty, .GetString(16))
-          LoadProperty(SuburbProperty, .GetString(17))
-          LoadProperty(PostalCodeProperty, .GetString(18))
-          LoadProperty(FicaSubmittedDateProperty, .GetValue(19))
-          LoadProperty(FicaFailedReasonProperty, .GetString(20))
-          Dim tmpFicaVerified = .GetValue(21)
+          LoadProperty(TitleProperty, .GetString(9))
+          LoadProperty(GenderProperty, .GetString(10))
+          LoadProperty(BirthDateProperty, .GetValue(11))
+          LoadProperty(InvestorTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(12)))
+          LoadProperty(TaxNumberProperty, .GetString(13))
+          LoadProperty(CountryIDProperty, Singular.Misc.ZeroNothing(.GetInt32(14)))
+          LoadProperty(ProvinceIDProperty, .GetInt32(15))
+          LoadProperty(AddressLine1Property, .GetString(16))
+          LoadProperty(AddressLine2Property, .GetString(17))
+          LoadProperty(CityProperty, .GetString(18))
+          LoadProperty(SuburbProperty, .GetString(19))
+          LoadProperty(PostalCodeProperty, .GetString(20))
+          LoadProperty(FicaSubmittedDateProperty, .GetValue(21))
+          LoadProperty(FicaFailedReasonProperty, .GetString(22))
+          Dim tmpFicaVerified = .GetValue(23)
           If IsDBNull(tmpFicaVerified) Then
             LoadProperty(FicaVerifiedProperty, Nothing)
           Else
             LoadProperty(FicaVerifiedProperty, tmpFicaVerified)
           End If
-          LoadProperty(ReadyToInvestProperty, .GetBoolean(22))
-          LoadProperty(InvestorStatusIDProperty, Singular.Misc.ZeroNothing(.GetInt32(23)))
-          LoadProperty(tim_idProperty, .GetString(24))
+          LoadProperty(ReadyToInvestProperty, .GetBoolean(24))
+          LoadProperty(InvestorStatusIDProperty, Singular.Misc.ZeroNothing(.GetInt32(25)))
+          LoadProperty(tim_idProperty, .GetString(26))
 
         End With
       End Using
@@ -551,6 +590,8 @@ Namespace Investors
       cm.Parameters.AddWithValue("@OTPMethod", Singular.Misc.ZeroNothingDBNull(OTPMethod))
       cm.Parameters.AddWithValue("@CellNo", GetProperty(CellNoProperty))
       cm.Parameters.AddWithValue("@IDNo", GetProperty(IDNoProperty))
+      cm.Parameters.AddWithValue("@Title", GetProperty(TitleProperty))
+      cm.Parameters.AddWithValue("@Gender", GetProperty(GenderProperty))
       cm.Parameters.AddWithValue("@BirthDate", Singular.Misc.NothingDBNull(BirthDate))
       cm.Parameters.AddWithValue("@InvestorTypeID", Singular.Misc.ZeroNothingDBNull(InvestorTypeID))
       cm.Parameters.AddWithValue("@TaxNumber", GetProperty(TaxNumberProperty))

@@ -34,13 +34,6 @@ Namespace Integration
         Next
       End With
 
-      gender = Singular.Misc.IDNumber.GetGenderFromIDNumber(IDNo, "Male", "Female")
-      If gender = "Male" Then
-        title = "Mr"
-      Else
-        title = "Ms"
-      End If
-
       Return CSLib.API.ThisIsMeAPI.Invite(IDNo, FirstName, Surname, EmailAddress, gender, title,
                                           CellNo,
                                           PostalCode, AddressLine1, AddressLine2, Suburb, City, Province, Country,
@@ -83,7 +76,7 @@ Namespace Integration
 
           End If
 
-          Dim TIM_Response = ThisIsMe_VerifyFICA(Investor.IDNo, Investor.FirstName, Investor.Surname, Investor.EmailAddress, "", "",
+          Dim TIM_Response = ThisIsMe_VerifyFICA(Investor.IDNo, Investor.FirstName, Investor.Surname, Investor.EmailAddress, Investor.Gender, Investor.Title,
                                                   Investor.CellNo,
                                                   Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City,
                                                   Province, "South Africa",
