@@ -87,6 +87,8 @@ Namespace Integration
                                                   InvDocs,
                                                   ErrorLog)
 
+          ErrorLog &= vbCrLf & "After ThisIsMe_VerifyFICA Call"
+
           If TIM_Response IsNot Nothing Then
             'Investor.tim_id = TIM_Response.response.tim_id
             'Dim IL As Investors.InvestorList = Investors.InvestorList.NewInvestorList
@@ -98,6 +100,9 @@ Namespace Integration
             Dim ResponseDescription As String = ""
 
             If Not IsNothing(TIM_Response.response) AndAlso Not String.IsNullOrEmpty(TIM_Response.response.tim_id) Then tim_id = TIM_Response.response.tim_id
+
+            ErrorLog &= vbCrLf & "Before BypassFicaVerification Check"
+
             Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
             If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).BypassFicaVerification Then
               FicaVerified = True
@@ -112,6 +117,7 @@ Namespace Integration
               If Not IsNothing(TIM_Response.response) Then ResponseDescription = TIM_Response.response.description
             End If
 
+            ErrorLog &= vbCrLf & "Before cmdUpdateFicaStatus call"
 
             'FicaVerified = TIM_Response.status <> API.ThisIsMeAPI.RESPONSE_STATUS.ERROR
             Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
