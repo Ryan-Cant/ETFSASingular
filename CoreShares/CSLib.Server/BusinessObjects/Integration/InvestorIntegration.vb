@@ -14,7 +14,8 @@ Namespace Integration
                                                 CellNo As String,
                                                 PostalCode As String, AddressLine1 As String, AddressLine2 As String, Suburb As String, City As String, Province As String, Country As String,
                                                 account_type As String, bank_name As String, branch_code As String, account_number As String,
-                                                FICADocs As CSLib.Investors.InvestorDocumentList) As CSLib.API.ThisIsMeAPI.InviteResponse
+                                                FICADocs As CSLib.Investors.InvestorDocumentList,
+                                                ByRef ErrorLog As String) As CSLib.API.ThisIsMeAPI.InviteResponse
       'InvestorIntegration details as well
 
       Dim TIMFiles As New List(Of CSLib.API.ThisIsMeAPI.ThisIsMeFile)
@@ -44,12 +45,12 @@ Namespace Integration
                                           CellNo,
                                           PostalCode, AddressLine1, AddressLine2, Suburb, City, Province, Country,
                                           account_type, bank_name, branch_code, account_number,
-                                          TIMFiles, API.ThisIsMeAPI.CallbackURL, "", "")
+                                          TIMFiles, API.ThisIsMeAPI.CallbackURL, "", "", ErrorLog)
 
 
     End Function
 
-    Public Shared Function SubmitFICAVerification(Investor As Investors.Investor) As Boolean
+    Public Shared Function SubmitFICAVerification(Investor As Investors.Investor, Optional ByRef ErrorLog As String = "") As Boolean
 
       If IsNothing(Investor) Then
         Return False
@@ -57,8 +58,8 @@ Namespace Integration
 
       If Investor.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.AllMandatesSigned _
         OrElse Investor.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.FICAFailed Then
-        ' If 1 = 1 Then
-        'Fetch latest Investor documents for each type: PoD, ID & Bank Statement
+        ErrorLog &= vbCrLf & "Correct status to submit"
+
         Try
 
           Dim InvDocs = CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList(Investor.InvestorID)
@@ -90,7 +91,8 @@ Namespace Integration
                                                   BankName,
                                                   BranchCode,
                                                   AccountNo,
-                                                  InvDocs)
+                                                  InvDocs,
+                                                  ErrorLog)
 
           If TIM_Response IsNot Nothing Then
             'Investor.tim_id = TIM_Response.response.tim_id
@@ -134,6 +136,8 @@ Namespace Integration
           Singular.Web.WebError.LogError(ex)
           Throw ex
         End Try
+      Else
+        ErrorLog &= vbCrLf & "Incorrect status to submit"
       End If
 
       Return False

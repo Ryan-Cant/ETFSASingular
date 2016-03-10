@@ -391,6 +391,9 @@ Namespace Investors
 
 #Region " Methods "
 
+    Sub SetInvestorStatusID(InvestorStatusID As Integer?)
+      SetProperty(InvestorStatusIDProperty, InvestorStatusID)
+    End Sub
 
     Public Shared Sub UpdateInvestorStatusHistory()
       ' Run proc to check if Status has changed. If status has changed this proc will insert a new status history record

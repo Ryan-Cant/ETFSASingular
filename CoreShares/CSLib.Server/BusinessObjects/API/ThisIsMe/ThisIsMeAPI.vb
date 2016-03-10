@@ -252,7 +252,8 @@ Namespace API
                      mobile_number As String,
                      postal_code As String, street_1 As String, street_2 As String, suburb As String, city As String, province As String, country As String,
                      account_type As String, bank_name As String, branch_code As String, account_number As String,
-                     files As List(Of ThisIsMeFile), callback As String, activation_link As String, reason_text As String) As InviteResponse
+                     files As List(Of ThisIsMeFile), callback As String, activation_link As String, reason_text As String,
+                     ByRef ErrorLog As String) As InviteResponse
 
       Dim inv As New InviteRequest(first_name, last_name, email_address, gender, title, files, activation_link, reason_text)
       Dim response As String
@@ -263,7 +264,8 @@ Namespace API
       inv.SetAddressModule(postal_code, street_1, street_2, suburb, city, province, country)
       inv.SetBankAccountModule(account_type, bank_name, branch_code, account_number)
 
-      response = GetHttpResponseString(InviteMethod, inv.GetParamNames, inv.GetParamValues, inv.GetModules, files)
+      ErrorLog &= vbCrLf & "Before GetHttpResponseString"
+      response = GetHttpResponseString(InviteMethod, inv.GetParamNames, inv.GetParamValues, inv.GetModules, files, ErrorLog)
       Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
       If ir.status <> RESPONSE_STATUS.ERROR Then
         response = AddAlert(inv.email_address, AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, ir.response.tim_id)
@@ -417,14 +419,17 @@ Namespace API
 #Region " Helpers "
 
     Public Shared Function GetHttpResponseString(MethodName As String, ParamNames() As String, ParamValues() As String,
-                                                 Optional Modules As Object = Nothing, Optional files As List(Of ThisIsMeFile) = Nothing) As String
+                                                 Optional Modules As Object = Nothing, Optional files As List(Of ThisIsMeFile) = Nothing,
+                                                 Optional ByRef ErrorLog As String = "") As String
 
       Dim address As String = API_DOMAIN & MethodName
       Dim client = New RestClient(address)
       Dim request = New RestRequest(Method.POST)
+      ErrorLog &= vbCrLf & "Creating certificate"
       Dim certificate As X509Certificate2 = New X509Certificate2(CertificatePath, CertificatePassword)
       client.ClientCertificates = New System.Security.Cryptography.X509Certificates.X509CertificateCollection
       client.ClientCertificates.Add(certificate)
+      ErrorLog &= vbCrLf & String.Format("Cert. details: {0}", certificate.ToString)
       For i As Integer = 0 To ParamNames.Count - 1
         If Not String.IsNullOrEmpty(ParamValues(i)) Then request.AddParameter(ParamNames(i), ParamValues(i), ParameterType.GetOrPost)
       Next
@@ -434,7 +439,22 @@ Namespace API
           request.AddFile(String.Format("{0}[]", f.module), f.file, f.filename)
         Next
       End If
-      Dim response As IRestResponse = client.Execute(request)
+      ErrorLog &= vbCrLf & "Request Parameters"
+      For Each p In request.Parameters
+        ErrorLog &= vbCrLf & String.Format("{0}{1}", vbTab, p.ToString)
+      Next
+
+      Dim response As IRestResponse
+      Try
+        response = client.Execute(request)
+      Catch ex As Exception
+        ErrorLog &= vbCrLf & vbCrLf & String.Format("Error during sending request: {0}", Singular.Debug.RecurseExceptionMessage(ex))
+        Throw ex
+      End Try
+      If response.ErrorException IsNot Nothing Then
+        ErrorLog &= vbCrLf & vbCrLf & String.Format("Request errors: {0} - {1}", response.ErrorMessage, Singular.Debug.RecurseExceptionMessage(response.ErrorException))
+      End If
+      ErrorLog &= vbCrLf & vbCrLf & String.Format("Response Content: {0}", response.Content)
       Return response.Content
 
     End Function
