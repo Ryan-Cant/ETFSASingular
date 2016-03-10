@@ -135,9 +135,10 @@ Partial Class Form1
     Me.Label32 = New System.Windows.Forms.Label()
     Me.tbPortfolioGUID = New System.Windows.Forms.TextBox()
     Me.TabPage4 = New System.Windows.Forms.TabPage()
+    Me.tbInstrumentID_From = New System.Windows.Forms.TextBox()
+    Me.Label48 = New System.Windows.Forms.Label()
     Me.btGetPaymentMethodList = New System.Windows.Forms.Button()
-    Me.dtDepositFunds = New System.Windows.Forms.Button()
-    Me.btWithdrawal = New System.Windows.Forms.Button()
+    Me.btSwitch = New System.Windows.Forms.Button()
     Me.btAddSale = New System.Windows.Forms.Button()
     Me.btGetInstrumentList = New System.Windows.Forms.Button()
     Me.dtpSubmittedDateTime = New Infragistics.Win.UltraWinEditors.UltraDateTimeEditor()
@@ -1223,9 +1224,10 @@ Partial Class Form1
     '
     'TabPage4
     '
+    Me.TabPage4.Controls.Add(Me.tbInstrumentID_From)
+    Me.TabPage4.Controls.Add(Me.Label48)
     Me.TabPage4.Controls.Add(Me.btGetPaymentMethodList)
-    Me.TabPage4.Controls.Add(Me.dtDepositFunds)
-    Me.TabPage4.Controls.Add(Me.btWithdrawal)
+    Me.TabPage4.Controls.Add(Me.btSwitch)
     Me.TabPage4.Controls.Add(Me.btAddSale)
     Me.TabPage4.Controls.Add(Me.btGetInstrumentList)
     Me.TabPage4.Controls.Add(Me.dtpSubmittedDateTime)
@@ -1255,6 +1257,22 @@ Partial Class Form1
     Me.TabPage4.Text = "Trade Requests"
     Me.TabPage4.UseVisualStyleBackColor = True
     '
+    'tbInstrumentID_From
+    '
+    Me.tbInstrumentID_From.Location = New System.Drawing.Point(81, 274)
+    Me.tbInstrumentID_From.Name = "tbInstrumentID_From"
+    Me.tbInstrumentID_From.Size = New System.Drawing.Size(112, 20)
+    Me.tbInstrumentID_From.TabIndex = 92
+    '
+    'Label48
+    '
+    Me.Label48.AutoSize = True
+    Me.Label48.Location = New System.Drawing.Point(78, 258)
+    Me.Label48.Name = "Label48"
+    Me.Label48.Size = New System.Drawing.Size(96, 13)
+    Me.Label48.TabIndex = 93
+    Me.Label48.Text = "Instrument ID From"
+    '
     'btGetPaymentMethodList
     '
     Me.btGetPaymentMethodList.Location = New System.Drawing.Point(256, 70)
@@ -1264,23 +1282,14 @@ Partial Class Form1
     Me.btGetPaymentMethodList.Text = "Get Payment Methods"
     Me.btGetPaymentMethodList.UseVisualStyleBackColor = True
     '
-    'dtDepositFunds
+    'btSwitch
     '
-    Me.dtDepositFunds.Location = New System.Drawing.Point(149, 271)
-    Me.dtDepositFunds.Name = "dtDepositFunds"
-    Me.dtDepositFunds.Size = New System.Drawing.Size(118, 23)
-    Me.dtDepositFunds.TabIndex = 90
-    Me.dtDepositFunds.Text = "Deposit"
-    Me.dtDepositFunds.UseVisualStyleBackColor = True
-    '
-    'btWithdrawal
-    '
-    Me.btWithdrawal.Location = New System.Drawing.Point(11, 271)
-    Me.btWithdrawal.Name = "btWithdrawal"
-    Me.btWithdrawal.Size = New System.Drawing.Size(118, 23)
-    Me.btWithdrawal.TabIndex = 89
-    Me.btWithdrawal.Text = "Withdrawal"
-    Me.btWithdrawal.UseVisualStyleBackColor = True
+    Me.btSwitch.Location = New System.Drawing.Point(75, 298)
+    Me.btSwitch.Name = "btSwitch"
+    Me.btSwitch.Size = New System.Drawing.Size(118, 23)
+    Me.btSwitch.TabIndex = 89
+    Me.btSwitch.Text = "Switch"
+    Me.btSwitch.UseVisualStyleBackColor = True
     '
     'btAddSale
     '
@@ -1603,9 +1612,8 @@ Partial Class Form1
   Friend WithEvents tbDocPath As System.Windows.Forms.TextBox
   Friend WithEvents btGetPortfolioTypeList As System.Windows.Forms.Button
   Friend WithEvents btGetInstrumentList As System.Windows.Forms.Button
-  Friend WithEvents btWithdrawal As System.Windows.Forms.Button
+  Friend WithEvents btSwitch As System.Windows.Forms.Button
   Friend WithEvents btAddSale As System.Windows.Forms.Button
-  Friend WithEvents dtDepositFunds As System.Windows.Forms.Button
   Friend WithEvents btGetPaymentMethodList As System.Windows.Forms.Button
   Friend WithEvents tbBirthDate As Infragistics.Win.UltraWinEditors.UltraDateTimeEditor
   Friend WithEvents btGetInvestorTypeList As System.Windows.Forms.Button
@@ -1626,5 +1634,7 @@ Partial Class Form1
   Friend WithEvents tbOTP As System.Windows.Forms.TextBox
   Friend WithEvents btVerifyOTP As System.Windows.Forms.Button
   Friend WithEvents btRequestOTP As System.Windows.Forms.Button
+  Friend WithEvents tbInstrumentID_From As System.Windows.Forms.TextBox
+  Friend WithEvents Label48 As System.Windows.Forms.Label
 
 End Class

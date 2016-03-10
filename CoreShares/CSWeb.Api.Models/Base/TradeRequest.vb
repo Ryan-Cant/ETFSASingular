@@ -16,7 +16,6 @@
 
   Public Class Purchase
     Inherits APIModelBase
-    'Public Property Guid As Guid
     Public Property PortfolioID As Integer
     Public Property InstrumentID As Integer
     Public Property PaymentMethodID As Integer
@@ -25,17 +24,16 @@
 
   Public Class Sale
     Inherits APIModelBase
-    'Public Property Guid As Guid
     Public Property PortfolioID As Integer
     Public Property InstrumentID As Integer
     Public Property NoOfUnits As Decimal
   End Class
 
-  Public Class Withdrawal
+  Public Class Switch
     Inherits APIModelBase
-    'Public Property Guid As Guid
     Public Property PortfolioID As Integer
-    Public Property WithdrawAll As Boolean
+    Public Property InstrumentID_From As Integer
+    Public Property InstrumentID_To As Integer
     Public Property Amount As Decimal
   End Class
 

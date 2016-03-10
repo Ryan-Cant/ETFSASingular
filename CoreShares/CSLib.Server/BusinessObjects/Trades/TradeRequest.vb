@@ -29,21 +29,6 @@ Namespace Trades
       End Get
     End Property
 
-    Public Shared RecordUIDProperty As PropertyInfo(Of Guid) = RegisterProperty(Of Guid)(Function(c) c.RecordUID, "Record U", Guid.Empty)
-    ''' <summary>
-    ''' Gets and sets the Record U value
-    ''' </summary>
-    <Display(Name:="Record U", Description:="GUID to unquely identify records with the font end application"),
-    Required(ErrorMessage:="Record U required")>
-  Public Property RecordUID() As Guid
-      Get
-        Return GetProperty(RecordUIDProperty)
-      End Get
-      Set(ByVal Value As Guid)
-        SetProperty(RecordUIDProperty, Value)
-      End Set
-    End Property
-
     Public Shared TradeBatchIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.TradeBatchID, "Trade Batch", Nothing)
     ''' <summary>
     ''' Gets the Trade Batch value
@@ -70,17 +55,17 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared RequestDateTimeProperty As PropertyInfo(Of Date) = RegisterProperty(Of Date)(Function(c) c.RequestDateTime, "Request Date Time")
+    Public Shared RequestDateTimeProperty As PropertyInfo(Of DateTime) = RegisterProperty(Of DateTime)(Function(c) c.RequestDateTime, "Request Date Time")
     ''' <summary>
     ''' Gets and sets the Request Date Time value
     ''' </summary>
     <Display(Name:="Request Date Time", Description:=""),
     Required(ErrorMessage:="Request Date Time required")>
-  Public Property RequestDateTime As Date
+    Public Property RequestDateTime As DateTime
       Get
         Return GetProperty(RequestDateTimeProperty)
       End Get
-      Set(ByVal Value As Date)
+      Set(ByVal Value As DateTime)
         SetProperty(RequestDateTimeProperty, Value)
       End Set
     End Property
@@ -252,7 +237,7 @@ Namespace Trades
       Using BypassPropertyChecks
         With sdr
           LoadProperty(TradeRequestIDProperty, .GetInt32(0))
-          LoadProperty(RecordUIDProperty, .GetGuid(1))
+          LoadProperty(GuidProperty, .GetGuid(1))
           LoadProperty(TradeBatchIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
           LoadProperty(InstrumentIDProperty, Singular.Misc.ZeroNothing(.GetInt32(3)))
           LoadProperty(RequestDateTimeProperty, .GetValue(4))
@@ -275,10 +260,14 @@ Namespace Trades
 
       AddPrimaryKeyParam(cm, TradeRequestIDProperty)
 
-      cm.Parameters.AddWithValue("@RecordUID", GetProperty(RecordUIDProperty))
+      If Not Me.IsNew Then
+        cm.Parameters.AddWithValue("@RequestDateTime", RequestDateTime)
+      End If
+
+      cm.Parameters.AddWithValue("@RecordUID", Guid)
       cm.Parameters.AddWithValue("@TradeBatchID", Me.GetParent().TradeBatchID)
       cm.Parameters.AddWithValue("@InstrumentID", GetProperty(InstrumentIDProperty))
-      cm.Parameters.AddWithValue("@RequestDateTime", RequestDateTime)
+
       cm.Parameters.AddWithValue("@NoOfUnits", GetProperty(NoOfUnitsProperty))
       cm.Parameters.AddWithValue("@Amount", GetProperty(AmountProperty))
       cm.Parameters.AddWithValue("@Percentage", GetProperty(PercentageProperty))

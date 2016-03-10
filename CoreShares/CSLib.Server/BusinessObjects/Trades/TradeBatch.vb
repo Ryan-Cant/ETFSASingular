@@ -29,21 +29,6 @@ Namespace Trades
       End Get
     End Property
 
-    Public Shared RecordUIDProperty As PropertyInfo(Of Guid) = RegisterProperty(Of Guid)(Function(c) c.RecordUID, "Record U", Guid.Empty)
-    ''' <summary>
-    ''' Gets and sets the Record U value
-    ''' </summary>
-    <Display(Name:="Record U", Description:="GUID to unquely identify records with the font end application"),
-    Required(ErrorMessage:="Record U required")>
-  Public Property RecordUID() As Guid
-      Get
-        Return GetProperty(RecordUIDProperty)
-      End Get
-      Set(ByVal Value As Guid)
-        SetProperty(RecordUIDProperty, Value)
-      End Set
-    End Property
-
     Public Shared PortfolioIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.PortfolioID, "Portfolio", 0)
     ''' <summary>
     ''' Gets and sets the Portfolio value
@@ -74,16 +59,16 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared PaymentMethodIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.PaymentMethodID, "Payment Method", 0)
+    Public Shared PaymentMethodIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.PaymentMethodID, "Payment Method", Nothing)
     ''' <summary>
     ''' Gets and sets the Payment Method value
     ''' </summary>
     <Display(Name:="Payment Method", Description:="Payment method that will be used to action the trade.")>
-    Public Property PaymentMethodID() As Integer
+    Public Property PaymentMethodID() As Integer?
       Get
         Return GetProperty(PaymentMethodIDProperty)
       End Get
-      Set(ByVal Value As Integer)
+      Set(ByVal Value As Integer?)
         SetProperty(PaymentMethodIDProperty, Value)
       End Set
     End Property
@@ -205,7 +190,7 @@ Namespace Trades
       ' Unknown Rule - DB Constraint Text = "(isnull([PaymentMethodID],(0))<>(3))"
 
       ' TODO: Add these rules
-      With AddWebRule(TradeRequestList)
+      With AddWebRule(TradeRequestListProperty)
         .ServerRuleFunction = Function(c)
                                 'If c.ProcessBalanceCheck Then
                                 '  If CSLib.Integration.InvestorIntegration.CheckAvailableBalance(c.PortfolioID, 1) Then
@@ -220,7 +205,7 @@ Namespace Trades
       End With
 
 
-      With AddWebRule(TradeRequestList)
+      With AddWebRule(TradeRequestListProperty)
         .ServerRuleFunction = Function(c)
                                 'If c.ProcessAvailableUnitCheck Then
                                 '  If CSLib.Integration.InvestorIntegration.CheckAvailableUnits(c.InstrumentID, c.NoOfUnits) Then
@@ -270,7 +255,7 @@ Namespace Trades
       Using BypassPropertyChecks
         With sdr
           LoadProperty(TradeBatchIDProperty, .GetInt32(0))
-          LoadProperty(RecordUIDProperty, .GetGuid(1))
+          LoadProperty(GuidProperty, .GetGuid(1))
           LoadProperty(PortfolioIDProperty, .GetInt32(2))
           LoadProperty(TradeTypeIDProperty, .GetInt32(3))
           LoadProperty(PaymentMethodIDProperty, .GetInt32(4))
@@ -291,18 +276,25 @@ Namespace Trades
 
       AddPrimaryKeyParam(cm, TradeBatchIDProperty)
 
-      cm.Parameters.AddWithValue("@RecordUID", GetProperty(RecordUIDProperty))
+      If Me.IsNew Then
+        ' This could be an output parameter if the Batch already exists, otherwise we will insert a new one
+        cm.Parameters.AddWithValue("@RecordUID", Guid).Direction = ParameterDirection.InputOutput
+      Else
+        cm.Parameters.AddWithValue("@RecordUID", Guid)
+        cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
+        cm.Parameters.AddWithValue("@CancelledDateTime", Singular.Misc.NothingDBNull(CancelledDateTime))
+        cm.Parameters.AddWithValue("@CancelledReason", GetProperty(CancelledReasonProperty))
+      End If
+
       cm.Parameters.AddWithValue("@PortfolioID", GetProperty(PortfolioIDProperty))
       cm.Parameters.AddWithValue("@TradeTypeID", GetProperty(TradeTypeIDProperty))
-      cm.Parameters.AddWithValue("@PaymentMethodID", GetProperty(PaymentMethodIDProperty))
-      cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
-      cm.Parameters.AddWithValue("@CancelledDateTime", Singular.Misc.NothingDBNull(CancelledDateTime))
-      cm.Parameters.AddWithValue("@CancelledReason", GetProperty(CancelledReasonProperty))
+      cm.Parameters.AddWithValue("@PaymentMethodID", Singular.Misc.NothingDBNull(PaymentMethodID))
 
       Return Sub()
                'Post Save
                If Me.IsNew Then
                  LoadProperty(TradeBatchIDProperty, cm.Parameters("@TradeBatchID").Value)
+                 LoadProperty(GuidProperty, cm.Parameters("@RecordUID").Value)
                End If
              End Sub
 

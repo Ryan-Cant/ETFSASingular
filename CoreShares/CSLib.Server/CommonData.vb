@@ -168,7 +168,6 @@ Public Class CommonData
       EFT = 1
       DirectDebit = 2
       RecurringDebit = 3
-      CashBalance = 4
     End Enum
 
   End Class
