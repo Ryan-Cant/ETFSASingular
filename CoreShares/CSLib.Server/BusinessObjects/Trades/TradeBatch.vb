@@ -127,10 +127,6 @@ Namespace Trades
       End Set
     End Property
 
-    Public ProcessBalanceCheck As Boolean = False
-    Public ProcessAvailableUnitCheck As Boolean = False
-
-
 #End Region
 
 #Region " Child Lists "
@@ -187,36 +183,19 @@ Namespace Trades
     Protected Overrides Sub AddBusinessRules()
 
       MyBase.AddBusinessRules()
-      ' Unknown Rule - DB Constraint Text = "(isnull([PaymentMethodID],(0))<>(3))"
 
-      ' TODO: Add these rules
-      With AddWebRule(TradeRequestListProperty)
+      With AddWebRule(PaymentMethodIDProperty)
         .ServerRuleFunction = Function(c)
-                                'If c.ProcessBalanceCheck Then
-                                '  If CSLib.Integration.InvestorIntegration.CheckAvailableBalance(c.PortfolioID, 1) Then
-                                '    Return ""
-                                '  Else
-                                '    Return "Insufficient funds in trading account."
-                                '  End If
-                                'End If
-                                Return ""
+                                If c.PaymentMethodID = 3 Then
+                                  Return "Recurring debir orders cannot be created from a trade request."
+                                Else
+                                  Return ""
+                                End If
                               End Function
 
       End With
 
 
-      With AddWebRule(TradeRequestListProperty)
-        .ServerRuleFunction = Function(c)
-                                'If c.ProcessAvailableUnitCheck Then
-                                '  If CSLib.Integration.InvestorIntegration.CheckAvailableUnits(c.InstrumentID, c.NoOfUnits) Then
-                                '    Return ""
-                                '  Else
-                                '    Return "Insufficient units available to sell.."
-                                '  End If
-                                'End If
-                                Return ""
-                              End Function
-      End With
     End Sub
 
 #End Region

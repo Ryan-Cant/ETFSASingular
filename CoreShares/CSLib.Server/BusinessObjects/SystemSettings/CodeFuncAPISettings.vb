@@ -23,6 +23,9 @@ Namespace SystemSettings
     <Display(Description:="Bypass submitting Fica information")>
     Public Property BypassFicaSubmit As Boolean = False
 
+    <Display(Description:="Do applicable balance checks before submitting trades")>
+    Public Property ProcessBalanceCheck As Boolean = True
+
 
     Public Overrides ReadOnly Property Description As String
       Get

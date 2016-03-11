@@ -18,6 +18,8 @@ Namespace Trades
 
 #Region " Properties "
 
+    Public ProcessBalanceCheck As Boolean = False
+
     Public Shared TradeRequestIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.TradeRequestID, "ID", 0)
     ''' <summary>
     ''' Gets the ID value
@@ -164,7 +166,11 @@ Namespace Trades
 
     Public Function GetParent() As TradeBatch
 
-      Return CType(CType(Me.Parent, TradeRequestList).Parent, TradeBatch)
+      If IsNothing(Me.Parent) Then
+        Return Nothing
+      Else
+        Return CType(CType(Me.Parent, TradeRequestList).Parent, TradeBatch)
+      End If
 
     End Function
 
@@ -197,7 +203,32 @@ Namespace Trades
     Protected Overrides Sub AddBusinessRules()
 
       MyBase.AddBusinessRules()
-      ' Unknown Rule - DB Constraint Text = "([NoOfUnits]<>(0) AND [Amount]=(0) AND [Percentage]=(0) OR [NoOfUnits]=(0) AND [Amount]<>(0) AND [Percentage]=(0) OR [NoOfUnits]=(0) AND [Amount]=(0) AND [Percentage]<>(0))"
+
+      With AddWebRule(AmountProperty)
+        .AddTriggerProperties({NoOfUnitsProperty, PercentageProperty})
+        .ServerRuleFunction = Function(c)
+                                If c.ProcessBalanceCheck AndAlso c.GetParent() IsNot Nothing Then
+                                  If CSLib.Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, c.Amount, c.NoOfUnits) Then
+                                    Return ""
+                                  Else
+                                    Return "Insufficient available balance on instrument.."
+                                  End If
+                                End If
+                                Return ""
+                              End Function
+      End With
+
+
+      With AddWebRule(AmountProperty)
+        .AddTriggerProperties({NoOfUnitsProperty, PercentageProperty})
+        .ServerRuleFunction = Function(c)
+                                If (NoOfUnits <> 0 And Amount = 0 And Percentage = 0) Or (NoOfUnits = 0 And Amount <> 0 And Percentage = 0) Or (NoOfUnits = 0 And Amount = 0 And Percentage <> 0) Then
+                                  Return ""
+                                Else
+                                  Return "A trade value must be supplied for only one of the Value fields. (NoOfUnits or Amount or Percentage)"
+                                End If
+                              End Function
+      End With
 
     End Sub
 

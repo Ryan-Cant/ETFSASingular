@@ -166,13 +166,13 @@ Namespace Integration
         .PortfolioID = PortfolioID
         .PaymentMethodID = PaymentMethodID
         .TradeTypeID = CommonData.Enums.TradeType.Purchase
-        .ProcessBalanceCheck = False
-        .ProcessAvailableUnitCheck = False
+
 
         ' Create Purchase Trade Request
         With tb.TradeRequestList
-          Dim tr As New Trades.TradeRequest
+          Dim tr As Trades.TradeRequest = .AddNew()
           With tr
+            .ProcessBalanceCheck = False
             .InstrumentID = InstrumentID
             .Amount = Abs(Amount)
           End With
@@ -194,19 +194,18 @@ Namespace Integration
         .PortfolioID = PortfolioID
         .PaymentMethodID = Nothing
         .TradeTypeID = CommonData.Enums.TradeType.Withdrawal
-        .ProcessAvailableUnitCheck = True
-        .ProcessBalanceCheck = False
 
         ' Create Sale Trade Request
         With tb.TradeRequestList
-          Dim tr As New Trades.TradeRequest
+          Dim tr As Trades.TradeRequest = .AddNew()
           With tr
+            Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
+            .ProcessBalanceCheck = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).ProcessBalanceCheck
             .InstrumentID = InstrumentID
             .NoOfUnits = -Abs(NoOfUnits)
             .Amount = 0
             .Percentage = Percentage
           End With
-          .Add(tr)
         End With
 
       End With
@@ -224,20 +223,21 @@ Namespace Integration
         .PortfolioID = PortfolioID
         .PaymentMethodID = Nothing
         .TradeTypeID = CommonData.Enums.TradeType.Switch
-        .ProcessBalanceCheck = True
-        .ProcessAvailableUnitCheck = True
 
         ' Create Switch Trade Request
         With tb.TradeRequestList
-          Dim tr_from As New Trades.TradeRequest
+          Dim tr_from As Trades.TradeRequest = .AddNew()
           With tr_from
-            .InstrumentID = InstrumentID_From
-            .Amount = -Abs(Amount)
+            Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
+            .ProcessBalanceCheck = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).ProcessBalanceCheck
+              .InstrumentID = InstrumentID_From
+              .Amount = -Abs(Amount)
           End With
           .Add(tr_from)
 
-          Dim tr_to As New Trades.TradeRequest
+          Dim tr_to As Trades.TradeRequest = .AddNew()
           With tr_to
+            .ProcessBalanceCheck = False
             .InstrumentID = InstrumentID_To
             .Amount = Abs(Amount)
           End With
@@ -252,44 +252,7 @@ Namespace Integration
     End Function
 
 
-    'Public Shared Function CreateDepositTradeRequest(PortfolioID As Integer, Amount As Decimal) As CSLib.Trades.TradeRequest
-
-    '  Dim tr As New CSLib.Trades.TradeRequest
-    '  Dim MMInstrumentID = CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, True, False, False).FirstOrDefault.InstrumentID
-    '  'TODO: Trade
-    '  With tr
-    '    '.PortfolioID = PortfolioID
-    '    '.InstrumentID = MMInstrumentID
-    '    '.PaymentMethodID = CommonData.Enums.PaymentMethod.EFT
-    '    '.Amount = Abs(Amount)
-    '    '.TradeTypeID = CommonData.Enums.TradeType.Purchase
-    '    '.ProcessBalanceCheck = False
-    '    '.ProcessAvailableUnitCheck = False
-    '  End With
-
-    '  Return tr
-
-    'End Function
-
-    'Public Shared Function CreateWithdrawalTradeRequest(PortfolioID As Integer, Amount As Decimal, Percentage As Decimal) As CSLib.Trades.TradeRequest
-
-    '  Dim tr As New CSLib.Trades.TradeRequest
-    '  Dim MMInstrumentID = CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, True, False, False).FirstOrDefault.InstrumentID
-    '  'TODO: Trade
-    '  With tr
-    '    '.PortfolioID = PortfolioID
-    '    '.InstrumentID = MMInstrumentID
-    '    '.PaymentMethodID = Nothing
-    '    '.Amount = -Abs(Amount)
-    '    '.Percentage = Percentage
-    '    '.TradeTypeID = CommonData.Enums.TradeType.Withdrawal
-    '    '.ProcessBalanceCheck = True
-    '    '.ProcessAvailableUnitCheck = False
-    '  End With
-
-    '  Return tr
-
-    'End Function
+    
 
     Public Shared Function SubmitPendingTrades_NOTUSED(Investor As CSLib.Investors.Investor) As Boolean
 
@@ -318,52 +281,54 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CheckAvailableUnits(InstrumentID As Integer, NoOfUnits As Integer) As Boolean
+    'Public Shared Function CheckAvailableUnits(PortfolioID As Integer, InstrumentID As Integer, NoOfUnits As Integer) As Boolean
 
-      'TODO: Chase - Do some Global magic here
+    '  'TODO: Chase - Do some Global magic here
 
-      Return True
+    '  Return True
 
-    End Function
+    'End Function
 
-    Public Shared Function CheckAvailableBalance(PortfolioID As Integer, Amount As Decimal) As Boolean
+    Public Shared Function CheckAvailableBalance(PortfolioID As Integer, InstrumentID As Integer, Amount As Decimal, NoOfUnits As Decimal) As Boolean
 
       Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-      Return CheckAvailableBalance(Investor, PortfolioID, Amount)
+      Return CheckAvailableBalance(Investor, PortfolioID, InstrumentID, Amount, NoOfUnits)
 
     End Function
 
-    Public Shared Function CheckAvailableBalance(Investor As Investors.Investor, PortfolioID As Integer, Amount As Decimal) As Boolean
+    Public Shared Function CheckAvailableBalance(Investor As Investors.Investor, PortfolioID As Integer, InstrumentID As Integer, Amount As Decimal, NoOfUnits As Decimal) As Boolean
 
       If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID) Then Return False
 
-      Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, False)
+      Dim PendingInstrumentTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, False).Where(Function(f) f.InstrumentID = InstrumentID)
       Dim PendingAmount As Decimal = 0.0
-      Dim AvailableBalance As Decimal = 0
+      Dim PendingUnits As Decimal = 0
 
-      'TODO: Get this from Global
       ' Get available Balance from Global Take Global's pending trades into account as well.
-      Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
-      Dim Portfolio = PortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).First
+      Dim Portfolio = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID).Where(Function(f) f.PortfolioID = PortfolioID).First
       Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
+      Dim Instrument = CSLib.Maintenance.InstrumentList.GetInstrumentList(InstrumentID).FirstOrDefault
 
-      'TODO: IMpliment Global Balance Checks
+      Dim GlobalBalance = GetInvestorPortfolioBalance(Investor, PortfolioID)
 
-      'Dim cb = API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, TaxFree)
-      ' cb.Instruments(0).
+      Dim GlobalInstrumentBalance As CSLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
+      If GlobalBalance.Instruments.Count > 0 Then
+        GlobalInstrumentBalance = GlobalBalance.Instruments.Where(Function(f) f.InstrumentCode = Instrument.InstrumentCode).First
 
+        For Each tr In PendingInstrumentTrades
+          ' If tr.TradeRequestID <> Me.TradeRequestID Then
+          PendingAmount += tr.Amount
+          PendingUnits += tr.NoOfUnits
+          'End If
+        Next
 
-      For Each tr In PendingTrades
-        ' If tr.TradeRequestID <> Me.TradeRequestID Then
-        PendingAmount += tr.Amount
-        'End If
-      Next
-
-      If Amount > (AvailableBalance - PendingAmount) Then
-        Return False
-      Else
-        Return True
+        If Amount > (GlobalInstrumentBalance.ValueAvailable - PendingAmount) Or NoOfUnits > (GlobalInstrumentBalance.UnitsAvailable - PendingUnits) Then
+          Return False
+        Else
+          Return True
+        End If
       End If
+      Return False
 
     End Function
 
