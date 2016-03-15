@@ -104,6 +104,11 @@ Namespace Integration
           ErrorLog &= vbCrLf & "After ThisIsMe_VerifyFICA Call"
 
           If TIM_Response IsNot Nothing Then
+            If Not String.IsNullOrEmpty(TIM_Response.error) Then
+              ErrorLog &= vbCrLf & TIM_Response.error
+              Return False
+            End If
+
             'Investor.tim_id = TIM_Response.response.tim_id
             'Dim IL As Investors.InvestorList = Investors.InvestorList.NewInvestorList
             'IL.Add(Investor)

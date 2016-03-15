@@ -21,6 +21,8 @@ Namespace API
         Select Case Environment.MachineName
           Case "CRONWRIGHTA", "GUNTHERCH"
             Return "C:\Clients\CoreShares\Development\CoreShares\CSLib.Server\mycert.pfx"
+          Case "SINGULARWEBS1"
+            Return "C:\Certificates\CoreShares_ThisIsMe.pfx"
           Case Else
             Return "C:\Websites\CoreShares_Dev\bin\mycert.pfx"
         End Select
