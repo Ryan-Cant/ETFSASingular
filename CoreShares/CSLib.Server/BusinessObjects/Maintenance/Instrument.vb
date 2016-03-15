@@ -61,6 +61,34 @@ Namespace Maintenance
       End Set
     End Property
 
+    Public Shared BuyPriceProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.BuyPrice, "Buy Price", CDec(0))
+    ''' <summary>
+    ''' Gets and sets the Buy Price value
+    ''' </summary>
+    <Display(Name:="Buy Price", Description:="")>
+    Public Property BuyPrice() As Decimal
+      Get
+        Return GetProperty(BuyPriceProperty)
+      End Get
+      Set(ByVal Value As Decimal)
+        SetProperty(BuyPriceProperty, Value)
+      End Set
+    End Property
+
+    Public Shared SellPriceProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.SellPrice, "Sell Price", CDec(0))
+    ''' <summary>
+    ''' Gets and sets the Sell Price value
+    ''' </summary>
+    <Display(Name:="Sell Price", Description:="")>
+    Public Property SellPrice() As Decimal
+      Get
+        Return GetProperty(SellPriceProperty)
+      End Get
+      Set(ByVal Value As Decimal)
+        SetProperty(SellPriceProperty, Value)
+      End Set
+    End Property
+
     Public Shared MoneyMarketIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.MoneyMarketInd, "Money Market", False)
     ''' <summary>
     ''' Gets and sets the Old value

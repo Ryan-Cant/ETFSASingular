@@ -74,6 +74,7 @@ Namespace Integration
           'Get bank details and drop down items if available
           Dim InvestorBankDetail As New CSLib.Investors.InvestorBankDetail
           Dim Province = "", BankAccountType = "", BankName = "", BranchCode = "", AccountNo = ""
+          Dim TIMResponseError As Boolean = False
 
           If Investor.ProvinceID <> 0 Then
             Province = CSLib.Maintenance.ROProvinceList.GetROProvinceList.GetItem(Investor.ProvinceID).Province
@@ -104,15 +105,11 @@ Namespace Integration
           ErrorLog &= vbCrLf & "After ThisIsMe_VerifyFICA Call"
 
           If TIM_Response IsNot Nothing Then
+
             If Not String.IsNullOrEmpty(TIM_Response.error) Then
               ErrorLog &= vbCrLf & TIM_Response.error
-              Return False
+              TIMResponseError = True
             End If
-
-            'Investor.tim_id = TIM_Response.response.tim_id
-            'Dim IL As Investors.InvestorList = Investors.InvestorList.NewInvestorList
-            'IL.Add(Investor)
-            'IL.Save()
 
             Dim FicaVerified As Boolean?
             Dim tim_id As String = ""
@@ -128,6 +125,7 @@ Namespace Integration
             Else
               If TIM_Response.status = API.ThisIsMeAPI.RESPONSE_STATUS.ERROR Then
                 FicaVerified = False
+                TIMResponseError = True
               ElseIf TIM_Response.status = API.ThisIsMeAPI.RESPONSE_STATUS.SUCCESS Then
                 FicaVerified = True
               Else
@@ -147,8 +145,7 @@ Namespace Integration
             cProc = cProc.Execute()
 
             Singular.Web.WebError.LogError("SubmitFICAVerification", "", "", "No Error Thrown", ErrorLog)
-            Return True
-
+            Return Not TIMResponseError
 
           End If
         Catch ex As Exception
@@ -269,44 +266,6 @@ Namespace Integration
       Return tb
 
     End Function
-
-
-
-
-    Public Shared Function SubmitPendingTrades_NOTUSED(Investor As CSLib.Investors.Investor) As Boolean
-
-      ''For Each Trade In PendingTradeList
-      ''  Select Case Trade.TradeTypeID
-      ''    Case CommonData.Enums.TradeType.Purchase
-      ''    Case CommonData.Enums.TradeType.Switch
-      ''    Case CommonData.Enums.TradeType.Withdrawal
-      ''  End Select
-      ''Next
-
-      '' Check if investor exists, if not insert investor
-      'Dim Global_Person As String 'CSLib.API.GlobalAPI.Person
-      'Global_Person = CSLib.API.GlobalAPI.Person.GetPersonOID(Investor.IDNo)
-      'If Not IsNothing(Global_Person) Then
-      '  CSLib.API.GlobalAPI.Person.PostPerson(Investor, CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID))
-      '  Global_Person = CSLib.API.GlobalAPI.Person.GetPersonOID(Investor.IDNo)
-      'End If
-
-      '' Create object from Global_Person
-
-      '' Submit trades (is thits a list that is sent or do we loop through each one?)
-
-      Return False
-
-
-    End Function
-
-    'Public Shared Function CheckAvailableUnits(PortfolioID As Integer, InstrumentID As Integer, NoOfUnits As Integer) As Boolean
-
-    '  'TODO: Chase - Do some Global magic here
-
-    '  Return True
-
-    'End Function
 
     Public Shared Function CheckAvailableBalance(PortfolioID As Integer, InstrumentID As Integer, Amount As Decimal, NoOfUnits As Decimal) As Boolean
 
@@ -569,6 +528,31 @@ Namespace Integration
       End If
 
     End Function
+
+#End Region
+
+#Region " Instruments "
+
+    Public Shared Sub UpdateInstrumentListPrices(ByVal InstrumentList As CSLib.Maintenance.InstrumentList)
+      ' Fetch Instrument list from Global and match instruments on Code.
+      ' Then update the Prices on Instrument List
+
+      Dim GlobalInstrumentList As CSLib.API.GlobalAPI.Instrument.Get_InstrumentList
+      GlobalInstrumentList = CSLib.API.GlobalAPI.Instrument.GetInstruments
+
+      For Each Instrument In InstrumentList
+        With Instrument
+          For Each GI In GlobalInstrumentList
+            If .InstrumentCode = GI.instrument Then
+              .BuyPrice = GI.buy_price
+              .SellPrice = GI.sell_price
+            End If
+          Next
+        End With
+      Next
+
+
+    End Sub
 
 #End Region
 

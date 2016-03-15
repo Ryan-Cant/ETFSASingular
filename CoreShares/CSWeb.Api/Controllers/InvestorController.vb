@@ -52,6 +52,7 @@ Public Class InvestorController
       cProc.Parameters.AddWithValue("@tim_id", "")
       cProc = cProc.Execute()
     Else
+      'TODO: Handle false response and build API response error list
       CSLib.Integration.InvestorIntegration.SubmitFICAVerification(Investor)
     End If
 

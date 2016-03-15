@@ -6,13 +6,19 @@ Public Class InstrumentController
 
   Public Function GetInstrumentList() As List(Of Api.Models.Instrument)
 
-    Return GetList(CSLib.Maintenance.InstrumentList.GetInstrumentList())
+    Dim InstrumentList = CSLib.Maintenance.InstrumentList.GetInstrumentList()
+    CSLib.Integration.InvestorIntegration.UpdateInstrumentListPrices(InstrumentList)
+
+    Return GetList(InstrumentList)
 
   End Function
 
   Public Function GetTradeableInstrumentList(InstrumentID As Integer) As List(Of Api.Models.Instrument)
 
-    Return GetList(CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, True, False, False))
+    Dim InstrumentList = CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, True, False, False)
+    CSLib.Integration.InvestorIntegration.UpdateInstrumentListPrices(InstrumentList)
+
+    Return GetList(InstrumentList)
 
   End Function
 

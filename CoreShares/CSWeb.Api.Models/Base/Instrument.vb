@@ -4,6 +4,8 @@
   Public Property InstrumentID As Integer
   Public Property InstrumentCode As String
   Public Property Instrument As String
+  Public Property BuyPrice As Decimal
+  Public Property SellPrice As Decimal
   Public Property MoneyMarketInd As Boolean
   Public Property OldInd As Boolean
 
