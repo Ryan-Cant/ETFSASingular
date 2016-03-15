@@ -59,6 +59,11 @@ Namespace API
       Public Const [ERROR] As String = "ERROR"
     End Class
 
+    Public Class VITAL_STATUS
+      Public Const ALIVE As String = "ALIVE"
+      Public Const DECEASED As String = "DECEASED"
+    End Class
+
     Public Class VERIFIVATION_STATUS
       Public Const VS0 As String = "verification status pending"
       Public Const VS1 As String = "The END-USER is fully verified for this item/module"
@@ -268,7 +273,10 @@ Namespace API
       response = GetHttpResponseString(InviteMethod, inv.GetParamNames, inv.GetParamValues, inv.GetModules, files, ErrorLog)
       Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
       If ir.status <> RESPONSE_STATUS.ERROR Then
-        response = AddAlert(inv.email_address, AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, ir.response.tim_id)
+        AddAlert(inv.email_address, AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, ir.response.tim_id)
+        AddAlert(inv.email_address, AlertType.WHEN_USER_ADDS_SPECIFIED_MODULE_TO_PROFILE, ir.response.tim_id, {"identity", "mobile_number", "email_address", "bank_account", "address"})
+        AddAlert(inv.email_address, AlertType.WHEN_USER_DELETES_SPECIFIED_MODULE_FROM_PROFILE, ir.response.tim_id, {"identity", "mobile_number", "email_address", "bank_account", "address"})
+        AddAlert(inv.email_address, AlertType.WHEN_USER_UPDATES_SPECIFIED_MODULE_IN_PROFILE, ir.response.tim_id, {"identity", "mobile_number", "email_address", "bank_account", "address"})
         'response = TokenConfirmation(ir.response.tim_id, "EAE91FA9-0F3D1690-D207F271")
       End If
 
@@ -309,8 +317,8 @@ Namespace API
       Dim app As New AppendRequest With {.tim_id = tim_id}
       app.SetMobileNumberModule("0845928047")
       app.SetAddressModule("1682", "2911 Midmar Drive", "Maxwell Drive", "Waterfall Country Village", "Johannesburg", "Gauteng", "South Africa")
-      Dim response As String = AddAlert("", AlertType.WHEN_USER_ADDS_SPECIFIED_MODULE_TO_PROFILE, app.tim_id)
-      response = AddAlert("", AlertType.WHEN_USER_UPDATES_SPECIFIED_MODULE_IN_PROFILE, app.tim_id)
+      AddAlert("", AlertType.WHEN_USER_ADDS_SPECIFIED_MODULE_TO_PROFILE, app.tim_id)
+      AddAlert("", AlertType.WHEN_USER_UPDATES_SPECIFIED_MODULE_IN_PROFILE, app.tim_id)
 
       Dim p() = app.GetType.GetProperties(System.Reflection.BindingFlags.Instance + System.Reflection.BindingFlags.Public)
       Dim ParamNames(p.Length - 1) As String, ParamValues(p.Length - 1) As String
@@ -318,18 +326,24 @@ Namespace API
         ParamNames(i) = p(i).Name
         ParamValues(i) = CallByName(app, p(i).Name, Microsoft.VisualBasic.CallType.Get, Nothing)
       Next
-      response = GetHttpResponseString("/append/", ParamNames, ParamValues, app.GetModules)
+      Dim response As String = GetHttpResponseString("/append/", ParamNames, ParamValues, app.GetModules)
       Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
 
 
     End Function
 
-    Public Shared Function AddAlert(EmailAddress As String, AlertType As String, Optional tim_id As String = "") As String
+    Public Shared Sub AddAlert(EmailAddress As String, AlertType As String, Optional tim_id As String = "", Optional Modules As String() = Nothing)
 
-      Dim response As String = GetHttpResponseString(AlertMethod, {"alert_type", "callback_url", "email_address", "tim_id"}, {AlertType, CallbackURL, EmailAddress, tim_id})
-      Return response
+      If Modules IsNot Nothing AndAlso Modules.Count > 0 Then
+        For Each m In Modules
+          Dim response As String = GetHttpResponseString(AlertMethod, {"alert_type", "callback_url", "email_address", "tim_id", "module"}, {AlertType, CallbackURL, EmailAddress, tim_id, m})
+        Next
+      Else
+        Dim response As String = GetHttpResponseString(AlertMethod, {"alert_type", "callback_url", "email_address", "tim_id"}, {AlertType, CallbackURL, EmailAddress, tim_id})
+      End If
+      'Return response
 
-    End Function
+    End Sub
 
     Public Shared Function DeleteAlert(EmailAddress As String, AlertType As String)
 
@@ -873,15 +887,15 @@ Namespace API
 
         Public Property identity_type As String '(STRING, e.g. ID, DRIVERS, PASSPORT)
         Public Property identity_number As String '
-        Public Property country_of_issue As String '(ISO 3166-1 alpha-2 Country Code)
+        Public Property issuing_country As String '(ISO 3166-1 alpha-2 Country Code)
         Public Property citizenship As String '(STRING, e.g. CITIZEN, RESIDENT, NON_RESIDENT)
         Public Property first_name As String '(STRING - ALPHA, DASH and SPACE)
         Public Property second_names As String '(STRING - ALPHA, DASH and SPACE)
         Public Property last_name As String '(STRING - ALPHA, DASH and SPACE)
         Public Property gender As String '(STRING - M or F)
         Public Property date_of_birth As String '(DATE - YYYYMMDD)
-        Public Property age As Integer '(INTEGER)
-        Public Property deceased_status As String '(STRING, e.g DECEASED, ALIVE)
+        Public Property age As String '(INTEGER)
+        Public Property vital_status As String '(STRING, e.g DECEASED, ALIVE)
         Public Property has_tim_profile As String '(BOOL - TRUE or FALSE)
         Public Property photo As String '- URL Encoded Base64 string of the image data of the identity photo,
 

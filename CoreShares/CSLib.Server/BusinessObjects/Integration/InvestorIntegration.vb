@@ -18,6 +18,19 @@ Namespace Integration
                                                 ByRef ErrorLog As String) As CSLib.API.ThisIsMeAPI.InviteResponse
       'InvestorIntegration details as well
 
+      Dim ir As New ThisIsMeAPI.InviteResponse
+
+      'Verify the ID number
+      Dim IDCheck = ThisIsMeAPI.IDCheck(IDNo)
+      If IDCheck.status = ThisIsMeAPI.RESPONSE_STATUS.ERROR Then
+        ir.error = String.Format("Error validating the ID number: {0}", IDCheck.error)
+        Return ir
+      ElseIf IDCheck.response.vital_status <> ThisIsMeAPI.VITAL_STATUS.ALIVE Then
+        'Verify this is not a deceased person's ID number
+        ir.error = String.Format("ID number does not belong to a person of status 'ALIVE'")
+        Return ir
+      End If
+
       Dim TIMFiles As New List(Of CSLib.API.ThisIsMeAPI.ThisIsMeFile)
       With TIMFiles
         For Each Doc In FICADocs
@@ -34,12 +47,13 @@ Namespace Integration
         Next
       End With
 
-      Return CSLib.API.ThisIsMeAPI.Invite(IDNo, FirstName, Surname, EmailAddress, gender, title,
+      ir = CSLib.API.ThisIsMeAPI.Invite(IDNo, FirstName, Surname, EmailAddress, gender, title,
                                           CellNo,
                                           PostalCode, AddressLine1, AddressLine2, Suburb, City, Province, Country,
                                           account_type, bank_name, branch_code, account_number,
                                           TIMFiles, API.ThisIsMeAPI.CallbackURL, "", "", ErrorLog)
 
+      Return ir
 
     End Function
 
@@ -230,8 +244,8 @@ Namespace Integration
           With tr_from
             Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
             .ProcessBalanceCheck = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).ProcessBalanceCheck
-              .InstrumentID = InstrumentID_From
-              .Amount = -Abs(Amount)
+            .InstrumentID = InstrumentID_From
+            .Amount = -Abs(Amount)
           End With
           .Add(tr_from)
 
@@ -252,7 +266,7 @@ Namespace Integration
     End Function
 
 
-    
+
 
     Public Shared Function SubmitPendingTrades_NOTUSED(Investor As CSLib.Investors.Investor) As Boolean
 

@@ -6,7 +6,7 @@
     InitializeComponent()
 
     ' Add any initialization after the InitializeComponent() call.
-    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012prod;Integrated Security=false;database=CoreShares;uid=acronwright;password=cronwright")
+    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012;Integrated Security=true;database=CoreShares;uid=acronwright;password=cronwright")
 
   End Sub
 
@@ -71,9 +71,9 @@
 
     'CSLib.API.ThisIsMeAPI.TokenConfirmation("TIM_75147024-53E709EE-347CBA8F", "87E4D994-28822EB8-9710DF53")
 
-    MsgBox(Singular.Settings.ConnectionString)
+    'MsgBox(Singular.Settings.ConnectionString)
     Dim i = CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID")))
-    MsgBox(i.ToString)
+    'MsgBox(i.ToString)
     CSLib.Integration.InvestorIntegration.SubmitFICAVerification(i)
     Exit Sub
 

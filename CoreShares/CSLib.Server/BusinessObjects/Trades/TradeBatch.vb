@@ -35,7 +35,7 @@ Namespace Trades
     ''' </summary>
     <Display(Name:="Portfolio", Description:=""),
     Required(ErrorMessage:="Portfolio required")>
-  Public Property PortfolioID() As Integer
+    Public Property PortfolioID() As Integer
       Get
         Return GetProperty(PortfolioIDProperty)
       End Get
@@ -92,7 +92,7 @@ Namespace Trades
     ''' Gets the Created Date value
     ''' </summary>
     <Display(AutoGenerateField:=False)>
-  Public ReadOnly Property CreatedDate() As SmartDate
+    Public ReadOnly Property CreatedDate() As SmartDate
       Get
         Return GetProperty(CreatedDateProperty)
       End Get
@@ -103,7 +103,7 @@ Namespace Trades
     ''' Gets and sets the Cancelled Date Time value
     ''' </summary>
     <Display(Name:="Cancelled Date Time", Description:="Date and time the request failed to submit")>
-  Public Property CancelledDateTime As DateTime?
+    Public Property CancelledDateTime As DateTime?
       Get
         Return GetProperty(CancelledDateTimeProperty)
       End Get
@@ -118,7 +118,7 @@ Namespace Trades
     ''' </summary>
     <Display(Name:="Cancelled Reason", Description:="reason/error for failed submission of trade request"),
     StringLength(200, ErrorMessage:="Cancelled Reason cannot be more than 200 characters")>
-  Public Property CancelledReason() As String
+    Public Property CancelledReason() As String
       Get
         Return GetProperty(CancelledReasonProperty)
       End Get
