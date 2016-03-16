@@ -170,6 +170,17 @@ Namespace Investors
 
     End Function
 
+    Public Shared Function GetPortfolio(PortfolioID As Integer) As Portfolio
+
+      Dim list = PortfolioList.GetPortfolioList(0, PortfolioID)
+      If list.Count = 0 Then
+        Return Nothing
+      Else
+        Return list(0)
+      End If
+
+    End Function
+
     Protected Sub Fetch(sdr As SafeDataReader)
 
       Using BypassPropertyChecks

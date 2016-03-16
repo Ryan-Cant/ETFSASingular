@@ -147,6 +147,15 @@ Namespace Trades
 
 #Region " Methods "
 
+    Sub MarkAsSent()
+
+      Me.SubmittedDateTime = Now
+      For Each tr In Me.TradeRequestList
+        tr.SubmittedDateTime = Now
+      Next
+
+    End Sub
+
     Protected Overrides Function GetIdValue() As Object
 
       Return GetProperty(TradeBatchIDProperty)

@@ -49,87 +49,127 @@ Namespace Scheduler
 
     End Sub
 
-    Public Shared Sub SubmitTradesToGlobal(Optional WriteProgress As Action(Of String) = Nothing)
+    Private mInvestorList As Investors.InvestorList = Investors.InvestorList.NewInvestorList
+    Public ReadOnly Property Investor(InvestorID As Integer) As Investors.Investor
+      Get
+        Dim obj = mInvestorList.Where(Function(f) f.InvestorID = InvestorID).FirstOrDefault
+        If obj Is Nothing Then
+          obj = Investors.Investor.GetInvestor(InvestorID)
+          mInvestorList.Add(obj)
+        End If
+        Return obj
+      End Get
+    End Property
+
+    Private mPortfolioList As Investors.PortfolioList = Investors.PortfolioList.NewPortfolioList
+    Public ReadOnly Property Portfolio(PortfolioID As Integer) As Investors.Portfolio
+      Get
+        Dim obj = mPortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).FirstOrDefault
+        If obj Is Nothing Then
+          obj = Investors.Portfolio.GetPortfolio(PortfolioID)
+          mPortfolioList.Add(obj)
+        End If
+        Return obj
+      End Get
+    End Property
+
+    Public Sub SubmitTradesToGlobal(Optional WriteProgress As Action(Of String) = Nothing)
 
       SubmitPurchases(WriteProgress)
+      SubmitRecurringContributions(WriteProgress)
       SubmitSales(WriteProgress)
       SubmitSwitches(WriteProgress)
 
     End Sub
 
-    Private Shared Sub SubmitPurchases(Optional WriteProgress As Action(Of String) = Nothing)
+    Private Sub SubmitPurchases(Optional WriteProgress As Action(Of String) = Nothing)
 
-      Dim PurchaseList = SchedulerTradeRequestList.GetSchedulerTradeRequestList(CommonData.Enums.TradeType.Purchase)
+      Dim PurchaseList = CSLib.Trades.TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Purchase)
+
+      Dim PurchaseList1 = SchedulerTradeRequestList.GetSchedulerTradeRequestList(CommonData.Enums.TradeType.Purchase)
       If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} purchases", PurchaseList.Count))
 
-      Dim PurchaseQuery = From trade In PurchaseList
-                          Where trade.PaymentMethodID = CommonData.Enums.PaymentMethod.DirectDebit
-                          Group By trade.InvestorID, trade.PortfolioID, trade.Instrument, trade.InstrumentCode, trade.IDNo, trade.PaymentMethodID, trade.PaymentMethod, trade.TradeTypeID, trade.TradeType, trade.TaxFree, trade.AccountNo
-                          Into TotalAmount = Sum(trade.Amount), TotalNoOfUnits = Sum(trade.NoOfUnits)
-                          Select New With {.InvestorID = InvestorID,
-                                           .PortfolioID = PortfolioID,
-                                           .Instrument = Instrument,
-                                           .InstrumentCode = InstrumentCode,
-                                           .IDNo = IDNo,
-                                           .PaymentMethodID = PaymentMethodID,
-                                           .PaymentMethod = PaymentMethod,
-                                           .TradeTypeID = TradeTypeID,
-                                           .TradeType = TradeType,
-                                           .TotalAmount = TotalAmount,
-                                           .TotalNoOfUnits = TotalNoOfUnits,
-                                           .TaxFree = TaxFree,
-                                           .AccountNo = AccountNo}
-
-      'process the direct debit puchases
-      For Each obj In PurchaseQuery
-        Dim InstrumentAmounts = (From p In PurchaseList
-                                 Where p.InvestorID = obj.InvestorID And p.PortfolioID = obj.PortfolioID And p.PaymentMethodID = obj.PaymentMethodID And p.TradeTypeID = obj.TradeTypeID
-                                 Select p.InstrumentCode, p.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / obj.TotalAmount * 100, 2))
-
-        Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
-        If TotalAmountSplit <> 100 Then
-          Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
-          InstrumentAmounts(max) += (100 - TotalAmountSplit)
-        End If
-
-        Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(obj.AccountNo).id
-
-        API.GlobalAPI.Contributions.PostLumpSumContribution(obj.IDNo, obj.TaxFree, obj.TotalAmount, obj.PaymentMethod, InstrumentAmounts, bank_oid)
-
-        PurchaseList.MarkAsSent(obj.InvestorID, obj.PortfolioID, obj.PaymentMethodID, obj.TradeTypeID)
-      Next
-
-      For Each purchase In PurchaseList.Where(Function(f) Not f.SubmittedDateTime.HasValue)
+      For Each purchase In PurchaseList
+        Dim portfolio = Investors.Portfolio.GetPortfolio(purchase.PortfolioID)
+        Dim investor = Investors.Investor.GetInvestor(portfolio.InvestorID)
+        Dim pm = CommonData.Lists.ROPaymentMethodList.GetItem(purchase.PaymentMethodID)
+        Dim portfoliotype = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
+        Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
         Select Case purchase.PaymentMethodID
-          Case CommonData.Enums.PaymentMethod.RecurringDebit
-            API.GlobalAPI.Contributions.CancelRecurringContribution(purchase.IDNo, purchase.TaxFree)
-            Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(purchase.AccountNo).id
-            Dim InstrumentAmounts = (From rtrd In purchase.RecurringTradeRequestDetailList
-                                     Join i In CommonData.Lists.InstrumentList On rtrd.InstrumentID Equals i.InstrumentID
-                                     Select i.InstrumentCode, rtrd.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / purchase.Amount * 100, 2))
+          Case CommonData.Enums.PaymentMethod.DirectDebit
+            Dim PurchaseQaery = From trade In purchase.TradeRequestList
+                                Join instrument In CommonData.Lists.InstrumentList On instrument.InstrumentID Equals trade.InstrumentID
+                                Select New With {.Instrument = instrument,
+                                                 .InstrumentCode = instrument.InstrumentCode,
+                                                 .Amount = trade.Amount}
+            'process the direct debit puchases
+            Dim TotalAmount = PurchaseQaery.Sum(Function(f) f.Amount)
+            Dim InstrumentAmounts = (From p In PurchaseQaery
+                                     Select p.InstrumentCode, p.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / TotalAmount * 100, 2))
 
             Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
             If TotalAmountSplit <> 100 Then
               Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
               InstrumentAmounts(max) += (100 - TotalAmountSplit)
             End If
-            API.GlobalAPI.Contributions.PostRecurringContribution(purchase.IDNo, purchase.TaxFree, purchase.Amount, Now.Date, InstrumentAmounts, bank_oid)
+
+            Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank.AccountNo).id
+
+            API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, TotalAmount, pm.PaymentMethod, InstrumentAmounts, bank_oid)
+
+            purchase.MarkAsSent()
+
+
           Case CommonData.Enums.PaymentMethod.EFT
-            'this will be an EFT payment method
-            API.GlobalAPI.Contributions.PostLumpSumContribution(purchase.IDNo, purchase.TaxFree, purchase.Amount, purchase.PaymentMethod, New Dictionary(Of String, Decimal) From {{purchase.InstrumentCode, 100.0}})
+            For Each tr In purchase.TradeRequestList
+              Dim instrument = CommonData.Lists.InstrumentList.GetItem(tr.InstrumentID)
+              API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, tr.Amount, pm.PaymentMethod, New Dictionary(Of String, Decimal) From {{instrument.InstrumentCode, 100.0}})
+            Next
         End Select
 
-        purchase.SubmittedDateTime = Now
-        For Each tr In purchase.TradeRequestList
-          tr.SubmittedDateTime = Now
-        Next
       Next
+
       PurchaseList.Save()
       If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Done submitting {0} purchases", PurchaseList.Count))
 
     End Sub
 
-    Private Shared Sub SubmitSales(Optional WriteProgress As Action(Of String) = Nothing)
+    Private Sub SubmitRecurringContributions(Optional WriteProgress As Action(Of String) = Nothing)
+
+      Dim RecurringTradeRequestList = CSLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList()
+      Dim RecurringTradeRequestList_Active = CSLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Nothing, True)
+      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} recurring purchases", RecurringTradeRequestList.Count))
+
+      For Each rtr In RecurringTradeRequestList
+        Dim p = Me.Portfolio(rtr.PortfolioID)
+        Dim i = Me.Investor(p.InvestorID)
+        Dim pt = CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID)
+        Dim bank = i.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
+
+        Dim rtr_Active = RecurringTradeRequestList_Active.Where(Function(f) f.PortfolioID = rtr.PortfolioID).FirstOrDefault
+        If rtr_Active IsNot Nothing Then
+          'cancel existing recurring contribution
+          CSLib.API.GlobalAPI.Contributions.CancelRecurringContribution(i.IDNo, pt.TaxFree)
+
+        End If
+
+        Dim TotalAmount = rtr.RecurringTradeRequestDetailList.Sum(Function(f) f.Amount)
+        Dim InstrumentAmounts = (From rtrd In rtr.RecurringTradeRequestDetailList
+                                 Join ins In CommonData.Lists.InstrumentList On rtrd.InstrumentID Equals ins.InstrumentID
+                                 Select ins.InstrumentCode, rtrd.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / TotalAmount * 100, 2))
+
+        Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank.AccountNo).id
+        CSLib.API.GlobalAPI.Contributions.PostRecurringContribution(i.IDNo, pt.TaxFree, TotalAmount, rtr.StartDate, InstrumentAmounts, bank_oid)
+      Next
+
+      RecurringTradeRequestList.Save()
+      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Done submitting {0} recurring purchases", RecurringTradeRequestList.Count))
+
+
+    End Sub
+
+
+    Private Sub SubmitSales(Optional WriteProgress As Action(Of String) = Nothing)
 
       Dim SaleList = SchedulerTradeRequestList.GetSchedulerTradeRequestList(CommonData.Enums.TradeType.Withdrawal)
       If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} sales", SaleList.Count))
@@ -165,7 +205,7 @@ Namespace Scheduler
 
     End Sub
 
-    Private Shared Sub SubmitSwitches(Optional WriteProgress As Action(Of String) = Nothing)
+    Private Sub SubmitSwitches(Optional WriteProgress As Action(Of String) = Nothing)
 
       Dim SwitchList = SchedulerTradeRequestList.GetSchedulerTradeRequestList(CommonData.Enums.TradeType.Switch)
       If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} switches", SwitchList.Count))

@@ -12,6 +12,9 @@
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
 
+    Dim TBL = CSLib.Trades.TradeBatchList.GetTradeBatchList
+
+
     Dim aax As New CoreShares.Service.CSGlobalProgram
     aax.RunNow()
 
@@ -24,7 +27,7 @@
                                               CSLib.CommonData.Lists.BankList.GetItem(b.BankID).BankID, b.BranchCode, "Default bank account", i.IDNo)
     CSLib.API.GlobalAPI.Switch.PostSwitch("8303195068085", False, "ABSAMM", 57, "AVF")
     CSLib.API.GlobalAPI.Contract.CheckContract(CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID"))), CInt(InputBox("PortfolioID")))
-    CSLib.Scheduler.SchedulerTradeRequestList.SubmitTradesToGlobal()
+    ' CSLib.Scheduler.SchedulerTradeRequestList.SubmitTradesToGlobal()
     'Exit Sub
 
     CSLib.API.GlobalAPI.Banks.GetBankAccount("62155477123")

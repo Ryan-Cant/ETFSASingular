@@ -71,6 +71,9 @@ Namespace Trades
       Public Submitted As Boolean? = Nothing
       Public SwitchInd As Boolean? = Nothing
 
+      Public TradeTypeID As Integer = 0
+      Public UnsentTrades As Boolean = False
+
       Public Sub New()
 
 
@@ -81,6 +84,7 @@ Namespace Trades
         Me.GUID = GUID
 
       End Sub
+
 
     End Class
 
@@ -95,6 +99,12 @@ Namespace Trades
       ' must have parameter-less constructor
 
     End Sub
+
+    Public Shared Function GetUnsentTradeBatchList(TradeTypeID As Integer) As TradeBatchList
+
+      Return DataPortal.Fetch(Of TradeBatchList)(New Criteria() With {.TradeTypeID = TradeTypeID, .UnsentTrades = True})
+
+    End Function
 
     Public Shared Function GetTradeBatchList() As TradeBatchList
 
@@ -157,15 +167,20 @@ Namespace Trades
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getTradeBatchList"
 
-            If Singular.Misc.IsNullNothing(crit.InvestorID, True) Then
-              cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+            If crit.UnsentTrades Then
+              cm.Parameters.AddWithValue("@TradeTypeID", crit.TradeTypeID)
+              cm.Parameters.AddWithValue("@Submitted", False)
             Else
-              cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
+              If Singular.Misc.IsNullNothing(crit.InvestorID, True) Then
+                cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+              Else
+                cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
+              End If
+              If Not crit.GUID = Guid.Empty Then cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
+              cm.Parameters.AddWithValue("@PortfolioID", Singular.Misc.ZeroNothingDBNull(crit.PortfolioID))
+              cm.Parameters.AddWithValue("@Submitted", Singular.Misc.NothingDBNull(crit.Submitted))
+              cm.Parameters.AddWithValue("@SwitchInd", Singular.Misc.NothingDBNull(crit.SwitchInd))
             End If
-            If Not crit.GUID = Guid.Empty Then cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
-            cm.Parameters.AddWithValue("@PortfolioID", Singular.Misc.ZeroNothingDBNull(crit.PortfolioID))
-            cm.Parameters.AddWithValue("@Submitted", Singular.Misc.NothingDBNull(crit.Submitted))
-            cm.Parameters.AddWithValue("@SwitchInd", Singular.Misc.NothingDBNull(crit.SwitchInd))
 
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)

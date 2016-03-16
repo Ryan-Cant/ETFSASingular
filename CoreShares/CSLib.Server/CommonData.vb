@@ -9,6 +9,15 @@ Public Class CommonData
   Public Class CSCachedLists
     Inherits Singular.CommonData.CommonDataBase(Of CSCachedLists).CachedLists
 
+    Public ReadOnly Property ROPaymentMethodList As CSLib.Maintenance.ROPaymentMethodList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROPaymentMethodList,
+                            Function()
+                              Return CSLib.Maintenance.ROPaymentMethodList.GetROPaymentMethodList
+                            End Function)
+      End Get
+    End Property
+
     Public ReadOnly Property InstrumentList As CSLib.Maintenance.InstrumentList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.InstrumentList,
@@ -46,6 +55,7 @@ Public Class CommonData
 
 
     End Property
+
     Public ReadOnly Property BankAccountTypeList As CSLib.Maintenance.BankAccountTypeList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.BankAccountTypeList,
