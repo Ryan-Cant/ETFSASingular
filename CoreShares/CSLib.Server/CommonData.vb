@@ -117,8 +117,8 @@ Public Class CommonData
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROTradeTypeList,
                             Function()
-                            Return CSLib.Trades.ROTradeTypeList.GetROTradeTypeList
-                          End Function)
+                              Return CSLib.Trades.ROTradeTypeList.GetROTradeTypeList
+                            End Function)
       End Get
     End Property
 
@@ -179,6 +179,11 @@ Public Class CommonData
       DirectDebit = 2
       RecurringDebit = 3
     End Enum
+
+    Public Enum DebitOrderFrequency As Integer
+      Monthly = 1
+    End Enum
+
 
   End Class
 

@@ -173,6 +173,64 @@ Namespace Integration
 
 #Region " Trades "
 
+    Public Shared Function CreateRecurringTradeRequest(PortfolioID As Integer, DebitOrderDate As Date, InstrumentID As Integer, Amount As Decimal) As CSLib.Trades.RecurringTradeRequest
+
+      ' First Create/find Existing Recurring Trade Requests
+      Dim rtrl = CSLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(PortfolioID)
+      Dim rtr As CSLib.Trades.RecurringTradeRequest
+
+      If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
+        rtrl = CSLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(PortfolioID, True)
+        ' Check that there is only one record returned. Otherwise we have a problem.
+        If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
+          ' New Trade Recurring Request
+          rtr = CSLib.Trades.RecurringTradeRequest.NewRecurringTradeRequest
+        Else
+          ' Submitted Active Recurring Trade Request
+          ' Dont overwrite, create a new Recurring Trade Request
+          rtrl.MarkAllNew()
+          rtr = rtrl(0)
+
+        End If
+      Else
+        ' Unsubmitted Recurring Trade Request
+        rtr = rtrl(0)
+      End If
+
+      With rtr
+
+        .SubmittedDateTime = Nothing
+        .EndDate = Nothing
+        .StartDate = Nothing
+        .PortfolioID = PortfolioID
+        .DebitOrderDate = DebitOrderDate
+        .DebitOrderFrequencyID = CommonData.Enums.DebitOrderFrequency.Monthly
+
+
+        ' Create Purchase Trade Request
+        With rtr.RecurringTradeRequestDetailList
+          If .Count > 0 AndAlso Not .Where(Function(f) f.InstrumentID = InstrumentID).FirstOrDefault Is Nothing Then
+            ' Update
+            Dim Detail = .Where(Function(f) f.InstrumentID = InstrumentID).First
+            Detail.Amount = Abs(Amount)
+
+          Else
+            ' Add new
+            Dim rtrd As Trades.RecurringTradeRequestDetail = .AddNew()
+            With rtrd
+              .InstrumentID = InstrumentID
+              .Amount = Abs(Amount)
+            End With
+            .Add(rtrd)
+          End If
+        End With
+
+      End With
+
+      Return rtr
+
+    End Function
+
     Public Shared Function CreatePurchaseTradeRequest(PortfolioID As Integer, InstrumentID As Integer, PaymentMethodID As Integer, Amount As Decimal) As CSLib.Trades.TradeBatch
 
       ' First Create/find batch
@@ -276,7 +334,7 @@ Namespace Integration
 
     Public Shared Function CheckAvailableBalance(Investor As Investors.Investor, PortfolioID As Integer, InstrumentID As Integer, Amount As Decimal, NoOfUnits As Decimal) As Boolean
 
-      If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID) Then Return False
+      If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then Return False
 
       Dim PendingInstrumentTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, False).Where(Function(f) f.InstrumentID = InstrumentID)
       Dim PendingAmount As Decimal = 0.0
@@ -318,7 +376,7 @@ Namespace Integration
 
     Public Shared Function GetInvestorPortfolioBalance(Investor As CSLib.Investors.Investor, PortfolioID As Integer) As GlobalAPI.Contract.PortfolioBalance
 
-      If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID) Then Return New GlobalAPI.Contract.PortfolioBalance
+      If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then Return New GlobalAPI.Contract.PortfolioBalance
 
       Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, False)
       Dim PendingAmount As Decimal = 0.0
@@ -534,22 +592,26 @@ Namespace Integration
 #Region " Instruments "
 
     Public Shared Sub UpdateInstrumentListPrices(ByVal InstrumentList As CSLib.Maintenance.InstrumentList)
+
       ' Fetch Instrument list from Global and match instruments on Code.
       ' Then update the Prices on Instrument List
 
       Dim GlobalInstrumentList As CSLib.API.GlobalAPI.Instrument.Get_InstrumentList
       GlobalInstrumentList = CSLib.API.GlobalAPI.Instrument.GetInstruments
 
-      For Each Instrument In InstrumentList
-        With Instrument
-          For Each GI In GlobalInstrumentList
-            If .InstrumentCode = GI.instrument Then
-              .BuyPrice = GI.buy_price
-              .SellPrice = GI.sell_price
-            End If
-          Next
-        End With
-      Next
+      If Not GlobalInstrumentList Is Nothing AndAlso Not InstrumentList Is Nothing Then
+        For Each Instrument In InstrumentList
+          With Instrument
+            For Each GI In GlobalInstrumentList
+              If .InstrumentCode = GI.instrument Then
+                .BuyPrice = GI.buy_price
+                .SellPrice = GI.sell_price
+              End If
+            Next
+          End With
+        Next
+      End If
+
 
 
     End Sub

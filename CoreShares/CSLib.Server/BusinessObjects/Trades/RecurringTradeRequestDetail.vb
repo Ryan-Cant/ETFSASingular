@@ -100,6 +100,12 @@ Namespace Trades
 
     End Function
 
+    Public Sub MarkAsNew()
+
+      Me.MarkNew()
+
+    End Sub
+
 #End Region
 
 #End Region

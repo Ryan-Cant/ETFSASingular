@@ -25,7 +25,7 @@
     Dim b = i.InvestorBankDetailList(0)
     CSLib.API.GlobalAPI.Banks.PostBankAccount(b.AccountName, b.AccountNo, CSLib.CommonData.Lists.BankAccountTypeList.GetItem(b.BankAccountTypeID).BankAccountType,
                                               CSLib.CommonData.Lists.BankList.GetItem(b.BankID).BankID, b.BranchCode, "Default bank account", i.IDNo)
-    CSLib.API.GlobalAPI.Contract.CheckContract(CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID"))), CInt(InputBox("PortfolioID")))
+    CSLib.API.GlobalAPI.Contract.CheckContract(CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID"))), CInt(InputBox("PortfolioID")), False)
     ' CSLib.Scheduler.SchedulerTradeRequestList.SubmitTradesToGlobal()
     'Exit Sub
 

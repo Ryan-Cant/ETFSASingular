@@ -89,17 +89,16 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared StartDateProperty As PropertyInfo(Of Date) = RegisterProperty(Of Date)(Function(c) c.StartDate, "Start Date")
+    Public Shared StartDateProperty As PropertyInfo(Of Date?) = RegisterProperty(Of Date?)(Function(c) c.StartDate, "Start Date")
     ''' <summary>
     ''' Gets and sets the Start Date value
     ''' </summary>
-    <Display(Name:="Start Date", Description:="Date that the debit order is set to start"),
-    Required(ErrorMessage:="Start Date required")>
-  Public Property StartDate As Date
+    <Display(Name:="Start Date", Description:="Date that the debit order is set to start")>
+    Public Property StartDate As Date?
       Get
         Return GetProperty(StartDateProperty)
       End Get
-      Set(ByVal Value As Date)
+      Set(ByVal Value As Date?)
         SetProperty(StartDateProperty, Value)
       End Set
     End Property
@@ -177,6 +176,12 @@ Namespace Trades
     Sub MarkAsSent()
 
       Me.SubmittedDateTime = Now
+
+    End Sub
+
+    Public Sub MarkAsNew()
+
+      Me.MarkNew()
 
     End Sub
 
@@ -293,8 +298,8 @@ Namespace Trades
       cm.Parameters.AddWithValue("@PortfolioID", GetProperty(PortfolioIDProperty))
       cm.Parameters.AddWithValue("@DebitOrderFrequencyID", GetProperty(DebitOrderFrequencyIDProperty))
       cm.Parameters.AddWithValue("@EscalationPercentage", GetProperty(EscalationPercentageProperty))
-      cm.Parameters.AddWithValue("@DebitOrderDate", DebitOrderDate)
-      cm.Parameters.AddWithValue("@StartDate", StartDate)
+      cm.Parameters.AddWithValue("@DebitOrderDate", New SmartDate(GetProperty(DebitOrderDateProperty)).DBValue)
+      cm.Parameters.AddWithValue("@StartDate", New SmartDate(GetProperty(StartDateProperty)).DBValue)
       cm.Parameters.AddWithValue("@EndDate", Singular.Misc.NothingDBNull(EndDate))
       cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
 

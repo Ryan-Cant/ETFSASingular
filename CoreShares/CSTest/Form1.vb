@@ -1288,6 +1288,29 @@ Public Class Form1
     End If
 
   End Sub
+
+  Private Sub btCreateRecurringTrade_Click(sender As Object, e As EventArgs) Handles btCreateRecurringTrade.Click
+
+    If LoggedIn() Then
+      'If JsonToken <> "" Then
+
+      'Dim GUID As Guid
+      'GUID = GUID.NewGuid()
+
+
+      Dim RecurringTradeRequest As New CSWeb.Api.Models.RecurringTradeRequest() With {
+      .InstrumentID = IIf(tbInstrumentID.Text = "", Nothing, tbInstrumentID.Text),
+      .PortfolioID = tbPortfolioID.Text,
+      .DebitOrderDate = udDODate.Value,
+      .Amount = tbAmount.Text
+      }
+      '.Guid = GUID,
+
+      Post("RecurringTradeRequest", "PostRecurringTradeRequest", RecurringTradeRequest)
+
+    End If
+
+  End Sub
 End Class
 
 

@@ -46,6 +46,15 @@ Namespace Trades
 
     End Function
 
+    Public Sub MarkAllNew()
+
+      For Each parent As RecurringTradeRequest In Me
+        parent.MarkAsNew()
+        parent.RecurringTradeRequestDetailList.MarkAllNew()
+      Next
+
+    End Sub
+
 #End Region
 
 #Region " Data Access "
@@ -54,7 +63,7 @@ Namespace Trades
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
-      Public UnsentTrades As Boolean? = False
+      Public Submitted As Boolean? = Nothing
       Public PortfolioID As Integer? = Nothing
       Public IsActive As Boolean? = Nothing
 
@@ -77,9 +86,9 @@ Namespace Trades
 
     End Sub
 
-    Public Shared Function GetUnsentRecurringTradeRequestList() As RecurringTradeRequestList
+    Public Shared Function GetUnsentRecurringTradeRequestList(Optional PortfolioID As Integer? = Nothing) As RecurringTradeRequestList
 
-      Return DataPortal.Fetch(Of RecurringTradeRequestList)(New Criteria() With {.UnsentTrades = True})
+      Return DataPortal.Fetch(Of RecurringTradeRequestList)(New Criteria() With {.Submitted = False, .PortfolioID = PortfolioID})
 
     End Function
 
@@ -135,7 +144,7 @@ Namespace Trades
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getRecurringTradeRequestList"
             If crit.PortfolioID.HasValue Then cm.Parameters.AddWithValue("@PortfolioID", crit.PortfolioID.Value)
-            If crit.UnsentTrades.HasValue Then cm.Parameters.AddWithValue("@UnsentTrades", crit.UnsentTrades.Value)
+            If crit.Submitted.HasValue Then cm.Parameters.AddWithValue("@Submitted", crit.Submitted.Value)
             If crit.IsActive.HasValue Then cm.Parameters.AddWithValue("@IsActive", crit.IsActive.Value)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)

@@ -33,6 +33,15 @@ Namespace Trades
 
     End Function
 
+    Public Sub MarkAllNew()
+
+      For Each parent As RecurringTradeRequestDetail In Me
+        parent.MarkAsNew()
+      Next
+
+    End Sub
+
+
 #End Region
 
 #Region " Data Access "
