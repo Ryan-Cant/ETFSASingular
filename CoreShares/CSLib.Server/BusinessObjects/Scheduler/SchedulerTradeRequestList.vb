@@ -153,16 +153,19 @@ Namespace Scheduler
         If rtr_Active IsNot Nothing Then
           'cancel existing recurring contribution
           CSLib.API.GlobalAPI.Contributions.CancelRecurringContribution(i.IDNo, pt.TaxFree)
-
         End If
 
-        Dim TotalAmount = rtr.RecurringTradeRequestDetailList.Sum(Function(f) f.Amount)
-        Dim InstrumentAmounts = (From rtrd In rtr.RecurringTradeRequestDetailList
-                                 Join ins In CommonData.Lists.InstrumentList On rtrd.InstrumentID Equals ins.InstrumentID
-                                 Select ins.InstrumentCode, rtrd.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / TotalAmount * 100, 2))
+        If rtr.RecurringTradeRequestDetailList.Count = 0 Then
+          'do nothing, just cancel the old one
+        Else
+          Dim TotalAmount = rtr.RecurringTradeRequestDetailList.Sum(Function(f) f.Amount)
+          Dim InstrumentAmounts = (From rtrd In rtr.RecurringTradeRequestDetailList
+                                   Join ins In CommonData.Lists.InstrumentList On rtrd.InstrumentID Equals ins.InstrumentID
+                                   Select ins.InstrumentCode, rtrd.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / TotalAmount * 100, 2))
 
-        Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, i, True).id
-        CSLib.API.GlobalAPI.Contributions.PostRecurringContribution(i.IDNo, pt.TaxFree, TotalAmount, rtr.StartDate, InstrumentAmounts, bank_oid)
+          Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, i, True).id
+          CSLib.API.GlobalAPI.Contributions.PostRecurringContribution(i.IDNo, pt.TaxFree, TotalAmount, rtr.StartDate, InstrumentAmounts, bank_oid)
+        End If
         rtr.MarkAsSent()
       Next
 
