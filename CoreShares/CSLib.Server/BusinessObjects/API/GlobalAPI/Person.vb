@@ -8,7 +8,7 @@ Namespace API.GlobalAPI
 
   Public Class Person
 
-    Public Shared Sub PostPerson(I As Investors.Investor, PL As Investors.PortfolioList)
+    Public Shared Sub PostPerson(I As Investors.Investor, P As Investors.Portfolio)
 
       Dim result As String = ""
 
@@ -39,9 +39,7 @@ Namespace API.GlobalAPI
         Dim investor_oid As String = ids(0).split(":")(3)
 
         'now create the contract
-        For Each p In PL
-          Contract.PostContract(person.personal_detail.id_number, CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree, investor_oid)
-        Next
+        Contract.PostContract(person.personal_detail.id_number, CommonData.Lists.PortFolioTypeList.GetItem(P.PortfolioTypeID).TaxFree, investor_oid)
 
       Catch ex As Net.WebException
         Dim err As String = ""

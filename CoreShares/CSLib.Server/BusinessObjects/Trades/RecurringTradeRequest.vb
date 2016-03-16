@@ -174,6 +174,12 @@ Namespace Trades
 
 #Region " Methods "
 
+    Sub MarkAsSent()
+
+      Me.SubmittedDateTime = Now
+
+    End Sub
+
     Public Function GetParent() As Scheduler.SchedulerTradeRequest
 
       If Me.Parent Is Nothing Then

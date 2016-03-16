@@ -15,13 +15,25 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Public Shared Function GetBankAccount(account_number As String) As Get_BankAccounts
+    Public Shared Function GetBankAccount(bank As CSLib.Investors.InvestorBankDetail, investor As CSLib.Investors.Investor, AutoAdd As Boolean) As Get_BankAccounts
 
-      Dim result As String = GlobalAPI.GetResponseStreamResult(String.Format("/rest/bank_accounts/account_number/{0}", account_number), HttpWebRequestType.GET)
-      If String.IsNullOrEmpty(result) Then Return Nothing
-      Dim obj = System.Web.Helpers.Json.Decode(result)
-      Dim ba As New Get_BankAccounts(obj.account_holder_name, obj.account_number, obj.description, obj.id.split(":")(3))
-      Return ba
+      Dim result As String = GlobalAPI.GetResponseStreamResult(String.Format("/rest/bank_accounts/account_number/{0}", bank.AccountNo), HttpWebRequestType.GET)
+      If String.IsNullOrEmpty(result) Then
+        If AutoAdd Then
+          Dim bat = CommonData.Lists.BankAccountTypeList.GetItem(bank.BankAccountTypeID)
+          Dim b = CommonData.Lists.BankList.GetItem(bank.BankID)
+          result = Banks.PostBankAccount(bank.AccountName, bank.AccountNo, bat.BankAccountType, b.BankName, bank.BranchCode, bank.AccountName, investor.IDNo)
+          Dim obj = System.Web.Helpers.Json.Decode(result)
+          Dim ba As New Get_BankAccounts(obj.account_holder_name, obj.account_number, obj.description, obj.id.split(":")(3))
+        Else
+          Return Nothing
+        End If
+      Else
+        Dim obj = System.Web.Helpers.Json.Decode(result)
+        Dim ba As New Get_BankAccounts(obj.account_holder_name, obj.account_number, obj.description, obj.id.split(":")(3))
+        Return ba
+      End If
+      Return Nothing
 
     End Function
 
@@ -33,6 +45,7 @@ Namespace API.GlobalAPI
       Dim result As String = GlobalAPI.GetResponseStreamResult(ba.GetMethod, HttpWebRequestType.POST, InputJson)
       'confirm the create bank account by caling submit
       result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+      Return result
 
     End Function
 

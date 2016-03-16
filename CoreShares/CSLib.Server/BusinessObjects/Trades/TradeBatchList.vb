@@ -71,8 +71,7 @@ Namespace Trades
       Public Submitted As Boolean? = Nothing
       Public SwitchInd As Boolean? = Nothing
 
-      Public TradeTypeID As Integer = 0
-      Public UnsentTrades As Boolean = False
+      Public TradeTypeID As Integer? = Nothing
 
       Public Sub New()
 
@@ -102,7 +101,7 @@ Namespace Trades
 
     Public Shared Function GetUnsentTradeBatchList(TradeTypeID As Integer) As TradeBatchList
 
-      Return DataPortal.Fetch(Of TradeBatchList)(New Criteria() With {.TradeTypeID = TradeTypeID, .UnsentTrades = True})
+      Return DataPortal.Fetch(Of TradeBatchList)(New Criteria() With {.TradeTypeID = TradeTypeID, .Submitted = False})
 
     End Function
 
@@ -167,8 +166,8 @@ Namespace Trades
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getTradeBatchList"
 
-            If crit.UnsentTrades Then
-              cm.Parameters.AddWithValue("@TradeTypeID", crit.TradeTypeID)
+            If crit.TradeTypeID.HasValue Then
+              cm.Parameters.AddWithValue("@TradeTypeID", crit.TradeTypeID.Value)
               cm.Parameters.AddWithValue("@Submitted", False)
             Else
               If Singular.Misc.IsNullNothing(crit.InvestorID, True) Then

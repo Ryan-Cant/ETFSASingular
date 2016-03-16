@@ -58,29 +58,41 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Public Shared Function CheckContract(Investor As Investors.Investor, PortfolioID As Integer)
+    Public Shared Function CheckContract(Investor As Investors.Investor, PortfolioID As Integer, AutoAdd As Boolean) As Boolean
 
       Try
         Dim PortfolioList As Investors.PortfolioList = Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
         Dim Portfolio As Investors.Portfolio = PortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).First
-        Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
-        Dim contract = CSLib.API.GlobalAPI.Contract.GetContract(Investor.IDNo, TaxFree)
-        If contract Is Nothing Then
+        Return CheckContract(Investor, Portfolio, AutoAdd)
+      Catch ex As Exception
+        'log error and return message
+        Return False
+      End Try
+      Return False
+
+    End Function
+
+    Public Shared Function CheckContract(Investor As Investors.Investor, Portfolio As Investors.Portfolio, AutoAdd As Boolean) As Boolean
+
+      Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
+      Dim contract = CSLib.API.GlobalAPI.Contract.GetContract(Investor.IDNo, TaxFree)
+      If contract Is Nothing Then
+        If AutoAdd Then
           'create it
           Dim PersonOID = CSLib.API.GlobalAPI.Person.GetPersonOID(Investor.IDNo)
           If String.IsNullOrEmpty(PersonOID) Then
             'create person if they don't exist on Global API
-            CSLib.API.GlobalAPI.Person.PostPerson(Investor, PortfolioList)
+            CSLib.API.GlobalAPI.Person.PostPerson(Investor, Portfolio)
           Else
             'create the contract
             CSLib.API.GlobalAPI.Contract.PostContract(Investor.IDNo, TaxFree)
           End If
         End If
-        Return True
-      Catch ex As Exception
-        'log error and return message
+      Else
         Return False
-      End Try
+      End If
+
+      Return True
 
     End Function
 
