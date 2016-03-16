@@ -515,37 +515,6 @@ Namespace API
 
     End Function
 
-    Public Sub x()
-
-      Dim client = New RestClient("https://uat.api.thisisme.com/invite/")
-      Dim request = New RestRequest(Method.POST)
-      request.AddHeader("postman-token", "cdb5eb00-3297-4789-40c9-e00c9efae90f")
-      request.AddHeader("cache-control", "no-cache")
-      request.AddHeader("content-type", "multipart/form-data; boundary=---011000010111000001101001")
-      request.AddParameter("multipart/form-data; boundary=---011000010111000001101001",
-                           "-----011000010111000001101001" & vbCrLf &
-                           "Content-Disposition: form-data; name=""email_address""" & vbCrLf & vbCrLf & "gadija@devcanvas.com" & vbCrLf &
-                           "-----011000010111000001101001" & vbCrLf &
-                           "Content-Disposition: form-data; name=""title""" & vbCrLf & vbCrLf & "Mrs" & vbCrLf &
-                           "-----011000010111000001101001" & vbCrLf &
-                           "Content-Disposition: form-data; name=""first_name""" & vbCrLf & vbCrLf & "Gadija" & vbCrLf &
-                           "-----011000010111000001101001" & vbCrLf &
-                           "Content-Disposition: form-data; name=""last_name""" & vbCrLf & vbCrLf & "Phillips" & vbCrLf &
-                           "-----011000010111000001101001" & vbCrLf &
-                           "Content-Disposition: form-data; name=""gender""" & vbCrLf & vbCrLf & "F" & vbCrLf &
-                           "-----011000010111000001101001" & vbCrLf &
-                           "Content-Disposition: form-data; name=""country_code""" & vbCrLf & vbCrLf & "ZA" & vbCrLf &
-                           "-----011000010111000001101001" & vbCrLf &
-                           "Content-Disposition: form-data; name=""modules""" & vbCrLf & vbCrLf & "[{""module"": ""identity"", ""data"": {""identity_number"": ""4112240346089"", ""identity_type"": ""ID"", ""country_code"": ""ZA""}}]" & vbCrLf &
-                           "-----011000010111000001101001" & vbCrLf &
-                           "Content-Disposition: form-data; name=""identity[]""; filename=""amien-id.jpg""" & vbCrLf &
-                           "Content-Type: image/jpeg" & vbCrLf & vbCrLf & vbCrLf & "-----011000010111000001101001--", ParameterType.RequestBody)
-      Dim response As IRestResponse = client.Execute(request)
-
-
-    End Sub
-
-
 #End Region
 
 #Region " JSON Objects "
