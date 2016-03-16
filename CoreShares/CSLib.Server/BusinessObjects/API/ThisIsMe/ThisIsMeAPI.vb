@@ -271,9 +271,10 @@ Namespace API
       inv.SetAddressModule(postal_code, street_1, street_2, suburb, city, province, country)
       inv.SetBankAccountModule(account_type, bank_name, branch_code, account_number)
 
-      ErrorLog &= vbCrLf & "Before GetHttpResponseString"
+      ErrorLog &= vbCrLf & "Before Register call"
       response = GetHttpResponseString(InviteMethod, inv.GetParamNames, inv.GetParamValues, inv.GetModules, files, ErrorLog)
       Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
+      ErrorLog &= vbCrLf & "After Register call"
       If ir.status <> RESPONSE_STATUS.ERROR Then
         AddAlert(inv.email_address, AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, ir.response.tim_id)
         AddAlert(inv.email_address, AlertType.WHEN_USER_ADDS_SPECIFIED_MODULE_TO_PROFILE, ir.response.tim_id, {"identity", "mobile_number", "email_address", "bank_account", "address"})
