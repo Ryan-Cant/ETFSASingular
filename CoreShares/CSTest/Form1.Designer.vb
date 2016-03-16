@@ -135,6 +135,11 @@ Partial Class Form1
     Me.Label32 = New System.Windows.Forms.Label()
     Me.tbPortfolioGUID = New System.Windows.Forms.TextBox()
     Me.TabPage4 = New System.Windows.Forms.TabPage()
+    Me.btGetRecurringTradeRequests = New System.Windows.Forms.Button()
+    Me.btCancelRecurring = New System.Windows.Forms.Button()
+    Me.udDODate = New Infragistics.Win.UltraWinEditors.UltraDateTimeEditor()
+    Me.Label49 = New System.Windows.Forms.Label()
+    Me.btCreateRecurringTrade = New System.Windows.Forms.Button()
     Me.tbInstrumentID_From = New System.Windows.Forms.TextBox()
     Me.Label48 = New System.Windows.Forms.Label()
     Me.btGetPaymentMethodList = New System.Windows.Forms.Button()
@@ -160,20 +165,17 @@ Partial Class Form1
     Me.btGetTradeRequestList = New System.Windows.Forms.Button()
     Me.btGetTradeRequest = New System.Windows.Forms.Button()
     Me.Label35 = New System.Windows.Forms.Label()
-    Me.tbTradeRequestGUID = New System.Windows.Forms.TextBox()
+    Me.tbQueryGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.btCreateRecurringTrade = New System.Windows.Forms.Button()
-    Me.udDODate = New Infragistics.Win.UltraWinEditors.UltraDateTimeEditor()
-    Me.Label49 = New System.Windows.Forms.Label()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
     CType(Me.tbBirthDate, System.ComponentModel.ISupportInitialize).BeginInit()
     Me.TabPage3.SuspendLayout()
     Me.TabPage4.SuspendLayout()
+    CType(Me.udDODate, System.ComponentModel.ISupportInitialize).BeginInit()
     CType(Me.dtpSubmittedDateTime, System.ComponentModel.ISupportInitialize).BeginInit()
     CType(Me.dtpRequestDateTime, System.ComponentModel.ISupportInitialize).BeginInit()
-    CType(Me.udDODate, System.ComponentModel.ISupportInitialize).BeginInit()
     Me.SuspendLayout()
     '
     'Button1
@@ -1228,6 +1230,8 @@ Partial Class Form1
     '
     'TabPage4
     '
+    Me.TabPage4.Controls.Add(Me.btGetRecurringTradeRequests)
+    Me.TabPage4.Controls.Add(Me.btCancelRecurring)
     Me.TabPage4.Controls.Add(Me.udDODate)
     Me.TabPage4.Controls.Add(Me.Label49)
     Me.TabPage4.Controls.Add(Me.btCreateRecurringTrade)
@@ -1256,13 +1260,56 @@ Partial Class Form1
     Me.TabPage4.Controls.Add(Me.btGetTradeRequestList)
     Me.TabPage4.Controls.Add(Me.btGetTradeRequest)
     Me.TabPage4.Controls.Add(Me.Label35)
-    Me.TabPage4.Controls.Add(Me.tbTradeRequestGUID)
+    Me.TabPage4.Controls.Add(Me.tbQueryGUID)
     Me.TabPage4.Location = New System.Drawing.Point(4, 22)
     Me.TabPage4.Name = "TabPage4"
     Me.TabPage4.Size = New System.Drawing.Size(623, 496)
     Me.TabPage4.TabIndex = 3
     Me.TabPage4.Text = "Trade Requests"
     Me.TabPage4.UseVisualStyleBackColor = True
+    '
+    'btGetRecurringTradeRequests
+    '
+    Me.btGetRecurringTradeRequests.Location = New System.Drawing.Point(253, 111)
+    Me.btGetRecurringTradeRequests.Name = "btGetRecurringTradeRequests"
+    Me.btGetRecurringTradeRequests.Size = New System.Drawing.Size(175, 23)
+    Me.btGetRecurringTradeRequests.TabIndex = 98
+    Me.btGetRecurringTradeRequests.Text = "Get Recurring TradeRequests"
+    Me.btGetRecurringTradeRequests.UseVisualStyleBackColor = True
+    '
+    'btCancelRecurring
+    '
+    Me.btCancelRecurring.Location = New System.Drawing.Point(143, 379)
+    Me.btCancelRecurring.Name = "btCancelRecurring"
+    Me.btCancelRecurring.Size = New System.Drawing.Size(118, 23)
+    Me.btCancelRecurring.TabIndex = 97
+    Me.btCancelRecurring.Text = "Cancel Recurring Trade"
+    Me.btCancelRecurring.UseVisualStyleBackColor = True
+    '
+    'udDODate
+    '
+    Me.udDODate.Location = New System.Drawing.Point(7, 352)
+    Me.udDODate.Name = "udDODate"
+    Me.udDODate.Size = New System.Drawing.Size(144, 21)
+    Me.udDODate.TabIndex = 96
+    '
+    'Label49
+    '
+    Me.Label49.AutoSize = True
+    Me.Label49.Location = New System.Drawing.Point(4, 336)
+    Me.Label49.Name = "Label49"
+    Me.Label49.Size = New System.Drawing.Size(49, 13)
+    Me.Label49.TabIndex = 95
+    Me.Label49.Text = "DO Date"
+    '
+    'btCreateRecurringTrade
+    '
+    Me.btCreateRecurringTrade.Location = New System.Drawing.Point(7, 379)
+    Me.btCreateRecurringTrade.Name = "btCreateRecurringTrade"
+    Me.btCreateRecurringTrade.Size = New System.Drawing.Size(118, 23)
+    Me.btCreateRecurringTrade.TabIndex = 94
+    Me.btCreateRecurringTrade.Text = "Create Recurring Trade"
+    Me.btCreateRecurringTrade.UseVisualStyleBackColor = True
     '
     'tbInstrumentID_From
     '
@@ -1469,41 +1516,16 @@ Partial Class Form1
     Me.Label35.AutoSize = True
     Me.Label35.Location = New System.Drawing.Point(14, 15)
     Me.Label35.Name = "Label35"
-    Me.Label35.Size = New System.Drawing.Size(103, 13)
+    Me.Label35.Size = New System.Drawing.Size(29, 13)
     Me.Label35.TabIndex = 64
-    Me.Label35.Text = "Trade Request Guid"
+    Me.Label35.Text = "Guid"
     '
-    'tbTradeRequestGUID
+    'tbQueryGUID
     '
-    Me.tbTradeRequestGUID.Location = New System.Drawing.Point(17, 31)
-    Me.tbTradeRequestGUID.Name = "tbTradeRequestGUID"
-    Me.tbTradeRequestGUID.Size = New System.Drawing.Size(280, 20)
-    Me.tbTradeRequestGUID.TabIndex = 62
-    '
-    'btCreateRecurringTrade
-    '
-    Me.btCreateRecurringTrade.Location = New System.Drawing.Point(7, 379)
-    Me.btCreateRecurringTrade.Name = "btCreateRecurringTrade"
-    Me.btCreateRecurringTrade.Size = New System.Drawing.Size(118, 23)
-    Me.btCreateRecurringTrade.TabIndex = 94
-    Me.btCreateRecurringTrade.Text = "Create Recurring Trade"
-    Me.btCreateRecurringTrade.UseVisualStyleBackColor = True
-    '
-    'udDODate
-    '
-    Me.udDODate.Location = New System.Drawing.Point(7, 352)
-    Me.udDODate.Name = "udDODate"
-    Me.udDODate.Size = New System.Drawing.Size(144, 21)
-    Me.udDODate.TabIndex = 96
-    '
-    'Label49
-    '
-    Me.Label49.AutoSize = True
-    Me.Label49.Location = New System.Drawing.Point(4, 336)
-    Me.Label49.Name = "Label49"
-    Me.Label49.Size = New System.Drawing.Size(49, 13)
-    Me.Label49.TabIndex = 95
-    Me.Label49.Text = "DO Date"
+    Me.tbQueryGUID.Location = New System.Drawing.Point(17, 31)
+    Me.tbQueryGUID.Name = "tbQueryGUID"
+    Me.tbQueryGUID.Size = New System.Drawing.Size(280, 20)
+    Me.tbQueryGUID.TabIndex = 62
     '
     'Form1
     '
@@ -1523,9 +1545,9 @@ Partial Class Form1
     Me.TabPage3.PerformLayout()
     Me.TabPage4.ResumeLayout(False)
     Me.TabPage4.PerformLayout()
+    CType(Me.udDODate, System.ComponentModel.ISupportInitialize).EndInit()
     CType(Me.dtpSubmittedDateTime, System.ComponentModel.ISupportInitialize).EndInit()
     CType(Me.dtpRequestDateTime, System.ComponentModel.ISupportInitialize).EndInit()
-    CType(Me.udDODate, System.ComponentModel.ISupportInitialize).EndInit()
     Me.ResumeLayout(False)
 
   End Sub
@@ -1608,7 +1630,7 @@ Partial Class Form1
   Friend WithEvents btGetTradeRequestList As System.Windows.Forms.Button
   Friend WithEvents btGetTradeRequest As System.Windows.Forms.Button
   Friend WithEvents Label35 As System.Windows.Forms.Label
-  Friend WithEvents tbTradeRequestGUID As System.Windows.Forms.TextBox
+  Friend WithEvents tbQueryGUID As System.Windows.Forms.TextBox
   Friend WithEvents tbPaymentMethodID As System.Windows.Forms.TextBox
   Friend WithEvents Label36 As System.Windows.Forms.Label
   Friend WithEvents tbInstrumentID As System.Windows.Forms.TextBox
@@ -1672,5 +1694,7 @@ Partial Class Form1
   Friend WithEvents udDODate As Infragistics.Win.UltraWinEditors.UltraDateTimeEditor
   Friend WithEvents Label49 As System.Windows.Forms.Label
   Friend WithEvents btCreateRecurringTrade As System.Windows.Forms.Button
+  Friend WithEvents btCancelRecurring As System.Windows.Forms.Button
+  Friend WithEvents btGetRecurringTradeRequests As System.Windows.Forms.Button
 
 End Class

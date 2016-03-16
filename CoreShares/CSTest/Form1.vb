@@ -925,7 +925,7 @@ Public Class Form1
 
   End Sub
 
-  Private Sub GetList(ControllerName As String, MethodName As String)
+  Private Sub GetList(ControllerName As String, MethodName As String, Optional RequestValue As String = "")
 
     Try
 
@@ -935,7 +935,15 @@ Public Class Form1
       Dim Token As JToken = root("AuthToken")
       Dim ExpireDate As JToken = root("ExpiryDate")
 
-      Dim request = DirectCast(WebRequest.Create(BaseURI + ControllerName + "/" + MethodName), HttpWebRequest)
+      Dim RequestURL As String
+      If RequestValue = "" Then
+        RequestURL = BaseURI + ControllerName + "/" + MethodName
+      Else
+        RequestURL = BaseURI + ControllerName + "/" + MethodName + "?guidString=" + RequestValue
+      End If
+
+
+      Dim request = DirectCast(WebRequest.Create(RequestURL), HttpWebRequest)
       request.ContentType = "application/json" 'replace xml with Json to use json
       request.Headers.Set("Token", Token.ToString)
 
@@ -1311,6 +1319,31 @@ Public Class Form1
     End If
 
   End Sub
+
+  Private Sub btCancelRecurring_Click(sender As Object, e As EventArgs) Handles btCancelRecurring.Click
+    If LoggedIn() Then
+
+
+      Dim RecurringTradeRequest As New CSWeb.Api.Models.RecurringTradeRequest() With {
+      .InstrumentID = IIf(tbInstrumentID.Text = "", Nothing, tbInstrumentID.Text),
+      .PortfolioID = tbPortfolioID.Text
+      }
+      '.Guid = GUID,
+
+      Post("RecurringTradeRequest", "CancelRecurringTradeRequest", RecurringTradeRequest)
+
+    End If
+  End Sub
+
+  Private Sub btGetRecurringTradeRequests_Click(sender As Object, e As EventArgs) Handles btGetRecurringTradeRequests.Click
+    If LoggedIn() Then
+
+      GetList("RecurringTradeRequest", "GetRecurringTradeRequestList", tbQueryGUID.Text)
+
+    End If
+
+  End Sub
+
 End Class
 
 

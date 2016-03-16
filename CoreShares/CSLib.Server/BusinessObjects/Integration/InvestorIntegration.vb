@@ -231,6 +231,51 @@ Namespace Integration
 
     End Function
 
+    Public Shared Function CancelRecurringTradeRequest(PortfolioID As Integer, InstrumentID As Integer) As CSLib.Trades.RecurringTradeRequest
+
+      ' First Create/find Existing Recurring Trade Requests
+      Dim rtrl = CSLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(PortfolioID)
+      Dim rtr As CSLib.Trades.RecurringTradeRequest
+
+      If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
+        rtrl = CSLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(PortfolioID, True)
+        ' Check that there is only one record returned. Otherwise we have a problem.
+        If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
+          rtr = Nothing
+        Else
+          ' Submitted Active Recurring Trade Request
+          ' Dont overwrite, create a new Recurring Trade Request
+          rtrl.MarkAllNew()
+          rtr = rtrl(0)
+
+        End If
+      Else
+        ' Unsubmitted Recurring Trade Request
+        rtr = rtrl(0)
+      End If
+
+      With rtr
+
+        .SubmittedDateTime = Nothing
+        .EndDate = Nothing
+
+        ' Create Purchase Trade Request
+        With rtr.RecurringTradeRequestDetailList
+          If .Count > 0 AndAlso Not .Where(Function(f) f.InstrumentID = InstrumentID).FirstOrDefault Is Nothing Then
+            ' Update
+            Dim Detail = .Where(Function(f) f.InstrumentID = InstrumentID).First
+            rtr.RecurringTradeRequestDetailList.Remove(Detail)
+          Else
+            Return Nothing
+          End If
+        End With
+
+      End With
+
+      Return rtr
+
+    End Function
+
     Public Shared Function CreatePurchaseTradeRequest(PortfolioID As Integer, InstrumentID As Integer, PaymentMethodID As Integer, Amount As Decimal) As CSLib.Trades.TradeBatch
 
       ' First Create/find batch
@@ -615,6 +660,14 @@ Namespace Integration
 
 
     End Sub
+
+#End Region
+
+#Region " Generic "
+
+    Public Shared Function GetPortfolioObject(guidString As String) As CSLib.Investors.Portfolio
+      Return CSLib.Investors.PortfolioList.GetPortfolioList(Guid.Parse(guidString)).GetItem(Guid.Parse(guidString))
+    End Function
 
 #End Region
 

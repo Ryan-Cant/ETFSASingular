@@ -6,7 +6,7 @@ Public Class PortfolioController
 
   Public Function GetPortfolio(ByVal guidString As String) As Api.Models.Portfolio
 
-    Return GetItem(GetPortfolioObject(guidString))
+    Return GetItem(CSLib.Integration.InvestorIntegration.GetPortfolioObject(guidString))
 
   End Function
 
@@ -65,20 +65,16 @@ Public Class PortfolioController
 
   Public Sub DeletePortfolio(ByVal guidString As String)
 
-    Delete(GetPortfolioObject(guidString))
+    Delete(CSLib.Integration.InvestorIntegration.GetPortfolioObject(guidString))
 
   End Sub
 
-
-  Private Function GetPortfolioObject(guidString As String) As CSLib.Investors.Portfolio
-    Return CSLib.Investors.PortfolioList.GetPortfolioList(Guid.Parse(guidString)).GetItem(Guid.Parse(guidString))
-  End Function
 
 
   Public Function GetPortfolioBalance(ByVal guidString As String) As Api.Models.PortfolioBalance
 
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-    Dim Portfolio = GetPortfolioObject(guidString)
+    Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(guidString)
     Dim InvestorPortfolioBalance = CSLib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(Investor, Portfolio.PortfolioID)
 
     Dim PortfolioBalance = New Api.Models.PortfolioBalance
