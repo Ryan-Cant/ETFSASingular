@@ -170,9 +170,9 @@ Namespace Investors
 
     End Function
 
-    Public Shared Function GetPortfolio(PortfolioID As Integer) As Portfolio
+    Public Shared Function GetPortfolio(InvestorID As Integer, PortfolioID As Integer) As Portfolio
 
-      Dim list = PortfolioList.GetPortfolioList(0, PortfolioID)
+      Dim list = PortfolioList.GetPortfolioList(InvestorID, PortfolioID)
       If list.Count = 0 Then
         Return Nothing
       Else

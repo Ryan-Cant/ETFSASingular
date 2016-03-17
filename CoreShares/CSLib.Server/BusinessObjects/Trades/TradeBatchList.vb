@@ -169,6 +169,7 @@ Namespace Trades
             If crit.TradeTypeID.HasValue Then
               cm.Parameters.AddWithValue("@TradeTypeID", crit.TradeTypeID.Value)
               cm.Parameters.AddWithValue("@Submitted", False)
+              cm.Parameters.AddWithValue("@InvestorID", DBNull.Value)
             Else
               If Singular.Misc.IsNullNothing(crit.InvestorID, True) Then
                 cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)

@@ -127,6 +127,17 @@ Namespace Trades
       End Set
     End Property
 
+    Public Shared InvestorIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorID, "Investor", Nothing)
+    ''' <summary>
+    ''' Gets and sets the Investor value
+    ''' </summary>
+    <Display(Name:="Investor"), Browsable(False)>
+    Public ReadOnly Property InvestorID() As Integer
+      Get
+        Return GetProperty(InvestorIDProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Child Lists "
@@ -251,6 +262,7 @@ Namespace Trades
           LoadProperty(CreatedDateProperty, .GetSmartDate(6))
           LoadProperty(CancelledDateTimeProperty, .GetValue(7))
           LoadProperty(CancelledReasonProperty, .GetString(8))
+          LoadProperty(InvestorIDProperty, .GetInt32(9))
         End With
       End Using
 

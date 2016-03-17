@@ -114,11 +114,11 @@ Namespace Investors
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getPortfolioList"
 
-            If Singular.Misc.IsNullNothing(crit.InvestorID, True) Then
-              cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-            Else
-              cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
-            End If
+              If Singular.Misc.IsNullNothing(crit.InvestorID, True) Then
+                cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+              Else
+                cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
+              End If
             If Not crit.GUID = Guid.Empty Then cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
             cm.Parameters.AddWithValue("@PortfolioID", Singular.Misc.ZeroNothingDBNull(crit.PortfolioID))
 

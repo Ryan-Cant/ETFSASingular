@@ -13,367 +13,222 @@ Namespace Scheduler
   Public Class SchedulerTradeRequest
     Inherits SingularBusinessBase(Of SchedulerTradeRequest)
 
-#Region " Properties and Methods "
+#Region " Business Methods "
 
-#Region " Properties "
-
-    Public Shared PortfolioIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.PortfolioID, "ID")
-    ''' <summary>
-    ''' Gets the ID value
-    ''' </summary>
-    <Display(AutoGenerateField:=False), Key>
-  Public ReadOnly Property PortfolioID() As Integer
+    Private mInvestorList As Investors.InvestorList = Investors.InvestorList.NewInvestorList
+    Public ReadOnly Property Investor(InvestorID As Integer) As Investors.Investor
       Get
-        Return GetProperty(PortfolioIDProperty)
-      End Get
-    End Property
-
-    Public Shared InstrumentIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InstrumentID, "Instrument")
-    ''' <summary>
-    ''' Gets the Instrument value
-    ''' </summary>
-    <Display(Name:="Instrument", Description:="")>
-  Public ReadOnly Property InstrumentID() As Integer
-      Get
-        Return GetProperty(InstrumentIDProperty)
-      End Get
-    End Property
-
-    Public Shared InstrumentProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Instrument, "Instrument")
-    ''' <summary>
-    ''' Gets the Instrument value
-    ''' </summary>
-    <Display(Name:="Instrument", Description:="")>
-  Public ReadOnly Property Instrument() As String
-      Get
-        Return GetProperty(InstrumentProperty)
-      End Get
-    End Property
-
-    Public Shared InstrumentCodeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.InstrumentCode, "ID")
-    ''' <summary>
-    ''' Gets the ID value
-    ''' </summary>
-    <Display(Name:="ID", Description:="")>
-  Public ReadOnly Property InstrumentCode() As String
-      Get
-        Return GetProperty(InstrumentCodeProperty)
-      End Get
-    End Property
-
-    Public Shared PaymentMethodIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.PaymentMethodID, "Payment Method")
-    ''' <summary>
-    ''' Gets the Payment Method value
-    ''' </summary>
-    <Display(Name:="Payment Method", Description:="")>
-  Public ReadOnly Property PaymentMethodID() As Integer
-      Get
-        Return GetProperty(PaymentMethodIDProperty)
-      End Get
-    End Property
-
-    Public Shared PaymentMethodProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.PaymentMethod, "Payment Method")
-    ''' <summary>
-    ''' Gets the Payment Method value
-    ''' </summary>
-    <Display(Name:="Payment Method", Description:="")>
-  Public ReadOnly Property PaymentMethod() As String
-      Get
-        Return GetProperty(PaymentMethodProperty)
-      End Get
-    End Property
-
-    Public Shared TradeTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.TradeTypeID, "Trade Type")
-    ''' <summary>
-    ''' Gets the Trade Type value
-    ''' </summary>
-    <Display(Name:="Trade Type", Description:="")>
-  Public ReadOnly Property TradeTypeID() As Integer
-      Get
-        Return GetProperty(TradeTypeIDProperty)
-      End Get
-    End Property
-
-    Public Shared TradeTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.TradeType, "Trade Type")
-    ''' <summary>
-    ''' Gets the Trade Type value
-    ''' </summary>
-    <Display(Name:="Trade Type", Description:="")>
-  Public ReadOnly Property TradeType() As String
-      Get
-        Return GetProperty(TradeTypeProperty)
-      End Get
-    End Property
-
-    Public Shared AmountProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.Amount, "Amount")
-    ''' <summary>
-    ''' Gets the Amount value
-    ''' </summary>
-    <Display(Name:="Amount", Description:="")>
-  Public ReadOnly Property Amount() As Decimal
-      Get
-        Return GetProperty(AmountProperty)
-      End Get
-    End Property
-
-    Public Shared NoOfUnitsProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.NoOfUnits, "No Of Units")
-    ''' <summary>
-    ''' Gets the NoOfUnits value
-    ''' </summary>
-    <Display(Name:="No Of Units", Description:="")>
-    Public ReadOnly Property NoOfUnits() As Decimal
-      Get
-        Return GetProperty(NoOfUnitsProperty)
-      End Get
-    End Property
-
-    Public Shared TaxFreeProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.TaxFree, "Tax Free", False)
-    ''' <summary>
-    ''' Gets the Tax Free value
-    ''' </summary>
-    <Display(Name:="Tax Free", Description:="")>
-  Public ReadOnly Property TaxFree() As Boolean
-      Get
-        Return GetProperty(TaxFreeProperty)
-      End Get
-    End Property
-
-    Public Shared InvestorIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorID, "Investor")
-    ''' <summary>
-    ''' Gets the Investor value
-    ''' </summary>
-    <Display(Name:="Investor", Description:="")>
-  Public ReadOnly Property InvestorID() As Integer
-      Get
-        Return GetProperty(InvestorIDProperty)
-      End Get
-    End Property
-
-    Public Shared IDNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.IDNo, "ID No")
-    ''' <summary>
-    ''' Gets the ID No value
-    ''' </summary>
-    <Display(Name:="ID No", Description:="")>
-  Public ReadOnly Property IDNo() As String
-      Get
-        Return GetProperty(IDNoProperty)
-      End Get
-    End Property
-
-    Public Shared SellIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.SellInd, "Sell")
-    ''' <summary>
-    ''' Gets the Sell value
-    ''' </summary>
-    <Display(Name:="Sell", Description:="")>
-    Public ReadOnly Property SellInd() As Boolean
-      Get
-        Return GetProperty(SellIndProperty)
-      End Get
-    End Property
-
-    Public Shared MoneyMarketIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.MoneyMarketInd, "Money Market")
-    ''' <summary>
-    ''' Gets the Money Market value
-    ''' </summary>
-    <Display(Name:="Money Market", Description:="")>
-    Public ReadOnly Property MoneyMarketInd() As Boolean
-      Get
-        Return GetProperty(MoneyMarketIndProperty)
-      End Get
-    End Property
-
-    Public Shared SubmittedDateTimeProperty As PropertyInfo(Of Date?) = RegisterProperty(Of Date?)(Function(c) c.SubmittedDateTime, "Submitted Date Time", CType(Nothing, Date?))
-    ''' <summary>
-    ''' Gets and sets the Submitted Date Time value
-    ''' </summary>
-    <Display(Name:="Submitted Date Time", Description:="")>
-    Public Property SubmittedDateTime As Date?
-      Get
-        Return GetProperty(SubmittedDateTimeProperty)
-      End Get
-      Set(Value As Date?)
-        SetProperty(SubmittedDateTimeProperty, Value)
-        For Each tr In TradeRequestList
-          tr.SubmittedDateTime = Now
-        Next
-      End Set
-    End Property
-
-    Public Shared AccountNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AccountNo, "Account No")
-    ''' <summary>
-    ''' Gets the ID No value
-    ''' </summary>
-    <Display(Name:="Account No", Description:="")>
-    Public ReadOnly Property AccountNo() As String
-      Get
-        Return GetProperty(AccountNoProperty)
-      End Get
-    End Property
-
-#End Region
-
-#Region " Child Lists "
-
-    Public Shared TradeRequestListProperty As PropertyInfo(Of TradeRequestList) = RegisterProperty(Of TradeRequestList)(Function(c) c.TradeRequestList, "Trade Request List")
-
-    Public ReadOnly Property TradeRequestList() As TradeRequestList
-      Get
-        If GetProperty(TradeRequestListProperty) Is Nothing Then
-          LoadProperty(TradeRequestListProperty, TradeRequestList.NewTradeRequestList())
+        Dim obj = mInvestorList.Where(Function(f) f.InvestorID = InvestorID).FirstOrDefault
+        If obj Is Nothing Then
+          obj = Investors.Investor.GetInvestor(InvestorID)
+          mInvestorList.Add(obj)
         End If
-        Return GetProperty(TradeRequestListProperty)
+        Return obj
       End Get
     End Property
 
-    Public Shared RecurringTradeRequestDetailListProperty As PropertyInfo(Of RecurringTradeRequestDetailList) = RegisterProperty(Of RecurringTradeRequestDetailList)(Function(c) c.RecurringTradeRequestDetailList, "Recurring Trade Request Detail List")
-
-    Public ReadOnly Property RecurringTradeRequestDetailList() As RecurringTradeRequestDetailList
+    Private mPortfolioList As Investors.PortfolioList = Investors.PortfolioList.NewPortfolioList
+    Public ReadOnly Property Portfolio(InvestorID As Integer, PortfolioID As Integer) As Investors.Portfolio
       Get
-        If GetProperty(RecurringTradeRequestDetailListProperty) Is Nothing Then
-          LoadProperty(RecurringTradeRequestDetailListProperty, RecurringTradeRequestDetailList.NewRecurringTradeRequestDetailList())
+        Dim obj = mPortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).FirstOrDefault
+        If obj Is Nothing Then
+          obj = Investors.Portfolio.GetPortfolio(InvestorID, PortfolioID)
+          mPortfolioList.Add(obj)
         End If
-        Return GetProperty(RecurringTradeRequestDetailListProperty)
+        Return obj
       End Get
     End Property
 
-#End Region
+    Public Sub SubmitTradesToGlobal(Optional WriteProgress As Action(Of String) = Nothing)
 
-#Region " Methods "
+      SubmitPurchases(WriteProgress)
+      SubmitRecurringContributions(WriteProgress)
+      SubmitSales(WriteProgress)
+      SubmitSwitches(WriteProgress)
 
-    Protected Overrides Function GetIdValue() As Object
+    End Sub
 
-      Return GetProperty(PortfolioIDProperty)
+    Private Sub SubmitPurchases(Optional WriteProgress As Action(Of String) = Nothing)
 
-    End Function
+      Dim PurchaseList = CSLib.Trades.TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Purchase)
 
-    Public Overrides Function ToString() As String
+      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} purchases", PurchaseList.Count))
 
-      If Me.Instrument.Length = 0 Then
-        If Me.IsNew Then
-          Return String.Format("New {0}", "Scheduler Trade Request")
+      For Each purchase In PurchaseList
+        Dim portfolio = Investors.Portfolio.GetPortfolio(purchase.InvestorID, purchase.PortfolioID)
+        Dim investor = Investors.Investor.GetInvestor(portfolio.InvestorID)
+        If Not CSLib.API.GlobalAPI.Contract.CheckContract(investor, portfolio, True) Then
+          'this will check if the person exists and then if the contract exists. If either do not exist they will be added
+          purchase.CancelledDateTime = Now
+          purchase.CancelledReason = "Unable to create contract"
+        End If
+
+
+        Dim pm = CommonData.Lists.ROPaymentMethodList.GetItem(purchase.PaymentMethodID)
+        Dim portfoliotype = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
+        Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
+        Select Case purchase.PaymentMethodID
+          Case CommonData.Enums.PaymentMethod.DirectDebit
+            Dim PurchaseQuery = From trade In purchase.TradeRequestList
+                                Join instrument In CommonData.Lists.InstrumentList On instrument.InstrumentID Equals trade.InstrumentID
+                                Select New With {.Instrument = instrument,
+                                                 .InstrumentCode = instrument.InstrumentCode,
+                                                 .Amount = trade.Amount}
+            'process the direct debit puchases
+            Dim TotalAmount = PurchaseQuery.Sum(Function(f) f.Amount)
+            Dim InstrumentAmounts = (From p In PurchaseQuery
+                                     Select p.InstrumentCode, p.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / TotalAmount * 100, 2))
+
+            Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
+            If TotalAmountSplit <> 100 Then
+              Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
+              InstrumentAmounts(max) += (100 - TotalAmountSplit)
+            End If
+
+            Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, investor, True).id
+
+            API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, TotalAmount, pm.PaymentMethod, InstrumentAmounts, bank_oid)
+
+          Case CommonData.Enums.PaymentMethod.EFT
+            For Each tr In purchase.TradeRequestList
+              Dim instrument = CommonData.Lists.InstrumentList.GetItem(tr.InstrumentID)
+              API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, tr.Amount, pm.PaymentMethod, New Dictionary(Of String, Decimal) From {{instrument.InstrumentCode, 100.0}})
+            Next
+        End Select
+        purchase.MarkAsSent()
+      Next
+
+      PurchaseList.Save()
+      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Done submitting {0} purchases", PurchaseList.Count))
+
+    End Sub
+
+    Private Sub SubmitRecurringContributions(Optional WriteProgress As Action(Of String) = Nothing)
+
+      Dim RecurringTradeRequestList = CSLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList()
+      Dim RecurringTradeRequestList_Active = CSLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Nothing, True)
+      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} recurring purchases", RecurringTradeRequestList.Count))
+
+      For Each rtr In RecurringTradeRequestList
+        Dim p = Me.Portfolio(rtr.InvestorID, rtr.PortfolioID)
+        Dim i = Me.Investor(p.InvestorID)
+        Dim pt = CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID)
+        Dim bank = i.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
+
+        Dim rtr_Active = RecurringTradeRequestList_Active.Where(Function(f) f.PortfolioID = rtr.PortfolioID).FirstOrDefault
+        If rtr_Active IsNot Nothing Then
+          'cancel existing recurring contribution
+          CSLib.API.GlobalAPI.Contributions.CancelRecurringContribution(i.IDNo, pt.TaxFree)
+        End If
+
+        If rtr.RecurringTradeRequestDetailList.Count = 0 Then
+          'do nothing, just cancel the old one
         Else
-          Return String.Format("Blank {0}", "Scheduler Trade Request")
+          Dim TotalAmount = rtr.RecurringTradeRequestDetailList.Sum(Function(f) f.Amount)
+          Dim InstrumentAmounts = (From rtrd In rtr.RecurringTradeRequestDetailList
+                                   Join ins In CommonData.Lists.InstrumentList On rtrd.InstrumentID Equals ins.InstrumentID
+                                   Select ins.InstrumentCode, rtrd.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / TotalAmount * 100, 2))
+
+          Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, i, True).id
+          CSLib.API.GlobalAPI.Contributions.PostRecurringContribution(i.IDNo, pt.TaxFree, TotalAmount, rtr.StartDate, InstrumentAmounts, bank_oid)
         End If
-      Else
-        Return Me.Instrument
-      End If
+        rtr.MarkAsSent()
+      Next
 
-    End Function
+      RecurringTradeRequestList.Save()
+      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Done submitting {0} recurring purchases", RecurringTradeRequestList.Count))
 
-    Protected Overrides ReadOnly Property TableReferencesToIgnore() As String()
-      Get
-        Return New String() {""}
-      End Get
-    End Property
 
-#End Region
+    End Sub
 
-#End Region
+    Private Sub SubmitSales(Optional WriteProgress As Action(Of String) = Nothing)
 
-#Region " Validation Rules "
+      Dim SaleList = CSLib.Trades.TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Withdrawal)
+      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} sales", SaleList.Count))
+      For Each sale In SaleList
+        Dim portfolio = Investors.Portfolio.GetPortfolio(sale.InvestorID, sale.PortfolioID)
+        Dim investor = Investors.Investor.GetInvestor(portfolio.InvestorID)
+        Dim pm = CommonData.Lists.ROPaymentMethodList.GetItem(sale.PaymentMethodID)
+        Dim portfoliotype = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
+        Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
 
-    Protected Overrides Sub AddBusinessRules()
+        Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, investor, True).id
 
-      MyBase.AddBusinessRules()
+        Dim TotalAmount = sale.TradeRequestList.Sum(Function(f) f.Amount)
+        Dim InstrumentAmounts = (From s In sale.TradeRequestList
+                                 Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
+                                 Select ins.InstrumentCode, s.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / TotalAmount * 100, 2))
+
+        Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
+        If TotalAmountSplit <> 100 Then
+          Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
+          InstrumentAmounts(max) += (100 - TotalAmountSplit)
+        End If
+
+        API.GlobalAPI.Withdrawals.PostWithdrawal(investor.IDNo, portfoliotype.TaxFree, Now, TotalAmount, bank_oid, 100, InstrumentAmounts)
+
+        sale.MarkAsSent()
+      Next
+
+      SaleList.Save()
+      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Done submitting {0} sales", SaleList.Count))
+
+    End Sub
+
+    Private Sub SubmitSwitches(Optional WriteProgress As Action(Of String) = Nothing)
+
+      Dim SwitchList = CSLib.Trades.TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Switch)
+      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} switches", SwitchList.Count))
+      For Each switch In SwitchList
+        Dim TotalAmount = switch.TradeRequestList.Sum(Function(f) f.Amount)
+        If TotalAmount <> 0 Then
+          switch.CancelledDateTime = Now
+          switch.CancelledReason = "Switches must sum to zero. Total instrument amount to 'sell' must equal instrument amount to 'buy'"
+          Continue For
+        End If
+
+        Dim portfolio = Investors.Portfolio.GetPortfolio(switch.InvestorID, switch.PortfolioID)
+        Dim investor = Investors.Investor.GetInvestor(portfolio.InvestorID)
+        Dim pm = CommonData.Lists.ROPaymentMethodList.GetItem(switch.PaymentMethodID)
+        Dim portfoliotype = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
+        Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
+
+        Dim InstrumentAmountSell = (From s In switch.TradeRequestList
+                                    Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
+                                    Where s.Amount < 0
+                                    Select ins.InstrumentCode, s.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) f.Amount)
+
+        Dim InstrumentAmountBuy = (From s In switch.TradeRequestList
+                                   Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
+                                   Where s.Amount < 0
+                                   Select ins.InstrumentCode, s.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) f.Amount)
+        API.GlobalAPI.Switch.PostSwitch(investor.IDNo, portfoliotype.TaxFree, InstrumentAmountBuy, InstrumentAmountSell)
+
+        switch.MarkAsSent()
+      Next
+      SwitchList.Save()
+      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Done submitting {0} switches", SwitchList.Count))
 
     End Sub
 
 #End Region
 
-#Region " Data Access & Factory Methods "
-
-    Protected Overrides Sub OnCreate()
-
-      'This is called when a new object is created
-      'Set any variables here, not in the constructor or NewSchedulerTradeRequest() method.
-
-    End Sub
+#Region " Data Access "
 
     Public Shared Function NewSchedulerTradeRequest() As SchedulerTradeRequest
 
-      Return DataPortal.CreateChild(Of SchedulerTradeRequest)()
+      Return New SchedulerTradeRequest()
 
     End Function
 
     Public Sub New()
 
-      MarkAsChild()
+      ' must have parameter-less constructor
 
-    End Sub
-
-    Friend Shared Function GetSchedulerTradeRequest(dr As SafeDataReader) As SchedulerTradeRequest
-
-      Dim s As New SchedulerTradeRequest()
-      s.Fetch(dr)
-      Return s
-
-    End Function
-
-    Protected Sub Fetch(sdr As SafeDataReader)
-
-      Using BypassPropertyChecks
-        With sdr
-          LoadProperty(PortfolioIDProperty, .GetInt32(0))
-          LoadProperty(InstrumentIDProperty, Singular.Misc.ZeroNothing(.GetInt32(1)))
-          LoadProperty(InstrumentProperty, .GetString(2))
-          LoadProperty(InstrumentCodeProperty, .GetString(3))
-          LoadProperty(PaymentMethodIDProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
-          LoadProperty(PaymentMethodProperty, .GetString(5))
-          LoadProperty(TradeTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(6)))
-          LoadProperty(TradeTypeProperty, .GetString(7))
-          LoadProperty(AmountProperty, .GetDecimal(8))
-          LoadProperty(NoOfUnitsProperty, .GetDecimal(9))
-          LoadProperty(TaxFreeProperty, .GetBoolean(10))
-          LoadProperty(InvestorIDProperty, Singular.Misc.ZeroNothing(.GetInt32(11)))
-          LoadProperty(IDNoProperty, .GetString(12))
-          LoadProperty(SellIndProperty, .GetBoolean(13))
-          LoadProperty(MoneyMarketIndProperty, .GetBoolean(14))
-          LoadProperty(AccountNoProperty, .GetString(15))
-        End With
-      End Using
-
-      MarkAsChild()
-      MarkOld()
-      BusinessRules.CheckRules()
-
-    End Sub
-
-    Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
-
-      cm.Parameters.AddWithValue("@PortfolioID", GetProperty(PortfolioIDProperty))
-      cm.Parameters.AddWithValue("@TradeTypeID", GetProperty(TradeTypeIDProperty))
-      cm.Parameters.AddWithValue("@InstrumentID", GetProperty(InstrumentIDProperty))
-      cm.Parameters.AddWithValue("@PaymentMethodID", GetProperty(PaymentMethodIDProperty))
-      cm.Parameters.AddWithValue("@SubmittedDateTime", GetProperty(SubmittedDateTimeProperty))
-      Return Sub()
-               'Post Save
-
-             End Sub
-
-    End Function
-
-    Protected Overrides Sub SaveChildren()
-
-      UpdateChild(GetProperty(TradeRequestListProperty))
-      UpdateChild(GetProperty(RecurringTradeRequestDetailListProperty))
-
-    End Sub
-
-    Protected Overrides Function CanUpdate() As UpdateType
-
-      If Me.TradeTypeID = CommonData.Enums.TradeType.Purchase AndAlso Me.PaymentMethodID = CommonData.Enums.PaymentMethod.RecurringDebit Then
-        Return MyBase.CanUpdate()
-      Else
-        Return UpdateType.ChildrenOnly
-      End If
-
-    End Function
-
-    Protected Overrides Sub SetupDeleteCommand(cm As SqlCommand)
-      cm.Parameters.AddWithValue("@PortfolioID", GetProperty(PortfolioIDProperty))
     End Sub
 
 #End Region
+
 
   End Class
 

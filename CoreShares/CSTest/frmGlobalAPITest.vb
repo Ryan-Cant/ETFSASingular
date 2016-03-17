@@ -6,11 +6,16 @@
     InitializeComponent()
 
     ' Add any initialization after the InitializeComponent() call.
-    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012prod;Integrated Security=true;database=CoreShares_dev;uid=acronwright;password=cronwright")
+    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012;Integrated Security=true;database=CoreShares;uid=acronwright;password=cronwright")
 
   End Sub
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
+
+    Dim asd = CSLib.Scheduler.SchedulerTradeRequest.NewSchedulerTradeRequest
+    asd.SubmitTradesToGlobal(Nothing)
+
+
 
     Dim TBL = CSLib.Trades.TradeBatchList.GetTradeBatchList
 
