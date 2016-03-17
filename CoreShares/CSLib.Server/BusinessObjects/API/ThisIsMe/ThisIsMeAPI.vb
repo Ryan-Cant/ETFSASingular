@@ -39,7 +39,7 @@ Namespace API
       End Get
     End Property
     'Private CertificatePassword As String = "" ' "password"
-    Public Const CallbackURL As String = "https://www.singularwebsites.co.za/coresharestest/HttpHandlers/IdentityCheckHandler.ashx/"
+    Public Const CallbackURL As String = "https://www.singularwebsites.co.za/CoreShares_Dev/HttpHandlers/IdentityCheckHandler.ashx/"
 
     Private Const id_type As String = "ID"
 
@@ -66,7 +66,7 @@ Namespace API
       Public Const DECEASED As String = "DECEASED"
     End Class
 
-    Public Class VERIFIVATION_STATUS
+    Public Class VERIFIVATION_STATUS_REASONS
       Public Const VS0 As String = "verification status pending"
       Public Const VS1 As String = "The END-USER is fully verified for this item/module"
       Public Const VS2 As String = "Incomplete Verification - The user is therefore not verified for this particular item/module"
@@ -76,6 +76,18 @@ Namespace API
       Public Const VS6 As String = "No verification data for this particular module"
       Public Const VS7 As String = "Module Data Unverified"
       Public Const VS8 As String = "Validated but unverified. Automatic Processes completed with all fields passing Validity Checks."
+    End Class
+
+    Public Class VERIFIVATION_STATUS
+      Public Const VS0 As String = "VS0"
+      Public Const VS1 As String = "VS1"
+      Public Const VS2 As String = "VS2"
+      Public Const VS3 As String = "VS3"
+      Public Const VS4 As String = "VS4"
+      Public Const VS5 As String = "VS5"
+      Public Const VS6 As String = "VS6"
+      Public Const VS7 As String = "VS7"
+      Public Const VS8 As String = "VS8"
     End Class
 
 #End Region
@@ -276,6 +288,7 @@ Namespace API
       Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
       ErrorLog &= vbCrLf & "After Register call"
       If ir.status <> RESPONSE_STATUS.ERROR Then
+        ErrorLog &= vbCrLf & "Adding alerts"
         AddAlert(inv.email_address, AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, ir.response.tim_id)
         AddAlert(inv.email_address, AlertType.WHEN_USER_ADDS_SPECIFIED_MODULE_TO_PROFILE, ir.response.tim_id, {"identity", "mobile_number", "email_address", "bank_account", "address"})
         AddAlert(inv.email_address, AlertType.WHEN_USER_DELETES_SPECIFIED_MODULE_FROM_PROFILE, ir.response.tim_id, {"identity", "mobile_number", "email_address", "bank_account", "address"})
@@ -312,6 +325,16 @@ Namespace API
       Dim obj As VerificationStatusResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(VerificationStatusResponse), response)
 
       Return obj
+
+    End Function
+
+    Public Shared Function Update(tim_id As String, modules() As ThisIsMeAPI.PersonRequestBase.c_modulebase)
+
+      Dim upd As New UpdateRequest(tim_id, modules)
+      Dim response As String
+      response = GetHttpResponseString(UpdateMethod, upd.GetParamNames, upd.GetParamValues, upd.GetModules)
+      Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
+
 
     End Function
 
@@ -775,6 +798,22 @@ Namespace API
       End Class
 
 #End Region
+
+    End Class
+
+    Public Class UpdateRequest
+      Inherits PersonRequestBase
+
+      Public Sub New(tim_id As String, modules() As c_modulebase)
+
+        Me.tim_id = tim_id
+        For i As Integer = 0 To modules.Length - 1
+          Me.SetModule(modules(i))
+        Next
+
+      End Sub
+
+      Public Property tim_id As String = ""
 
     End Class
 

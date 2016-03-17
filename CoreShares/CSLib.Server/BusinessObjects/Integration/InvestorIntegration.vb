@@ -111,7 +111,7 @@ Namespace Integration
               TIMResponseError = True
             End If
 
-            Dim FicaVerified As Boolean?
+            Dim FicaVerified As Boolean? = Nothing
             Dim tim_id As String = ""
             Dim ResponseDescription As String = ""
 
@@ -127,8 +127,6 @@ Namespace Integration
                 FicaVerified = False
                 TIMResponseError = True
               ElseIf TIM_Response.status = API.ThisIsMeAPI.RESPONSE_STATUS.SUCCESS Then
-                FicaVerified = True
-              Else
                 FicaVerified = Nothing
               End If
               If Not IsNothing(TIM_Response.response) Then ResponseDescription = TIM_Response.response.description

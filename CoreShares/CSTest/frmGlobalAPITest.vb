@@ -6,7 +6,7 @@
     InitializeComponent()
 
     ' Add any initialization after the InitializeComponent() call.
-    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012;Integrated Security=true;database=CoreShares;uid=acronwright;password=cronwright")
+    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012prod;Integrated Security=true;database=CoreShares_dev;uid=acronwright;password=cronwright")
 
   End Sub
 
@@ -68,20 +68,56 @@
     MsgBox("Done")
   End Sub
 
+  Private Sub TestCallBack()
+
+    Dim str As String = "[{""info"": {""update_from"": ""VS8"", ""update_to"": ""VS1"", ""update_type"": ""MODULE VERIFICATION STATUS CHANGE""}, ""timestamp"": ""2016-03-17T14:11:27.360830+00:00"", ""triggered_alert"": ""WHEN USER UPDATES SPECIFIED MODULE IN PROFILE"", ""tim_id"": ""TIM_1EB2863F-D6B107B1-98F5C1A0"", ""module"": null}]"
+    Dim cmd As Singular.CommandProc = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", "@Response", str)
+    Dim obj As CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange() = Newtonsoft.Json.JsonConvert.DeserializeObject(Of CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange())(str)
+    If obj.Count > 0 Then
+      Dim FICAVerified As Boolean = False
+      If obj(0).info.update_to = CSLib.API.ThisIsMeAPI.VERIFIVATION_STATUS.VS1 Then
+        FICAVerified = True
+      Else
+        FICAVerified = False
+      End If
+      Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
+      cProc.Parameters.AddWithValue("@InvestorID", DBNull.Value)
+      cProc.Parameters.AddWithValue("@FicaVerified", FICAVerified)
+      cProc.Parameters.AddWithValue("@ErrorMessage", IIf(FICAVerified, "", obj(0).info.update_type))
+      cProc.Parameters.AddWithValue("@tim_id", obj(0).tim_id)
+      cProc = cProc.Execute()
+    End If
+    cmd.Execute()
+
+
+  End Sub
+
   Private Sub ubtThisIsMe_Click(sender As Object, e As EventArgs) Handles ubtThisIsMe.Click
+
+    TestCallBack()
 
 
     'CSLib.API.ThisIsMeAPI.TokenConfirmation("TIM_75147024-53E709EE-347CBA8F", "87E4D994-28822EB8-9710DF53")
+    CSLib.API.ThisIsMeAPI.AddAlert("acronwright@singular.co.za", CSLib.API.ThisIsMeAPI.AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, "TIM_1EB2863F-D6B107B1-98F5C1A0")
+    CSLib.API.ThisIsMeAPI.AddAlert("acronwright@singular.co.za", CSLib.API.ThisIsMeAPI.AlertType.WHEN_USER_ADDS_SPECIFIED_MODULE_TO_PROFILE, "TIM_1EB2863F-D6B107B1-98F5C1A0", {"identity", "mobile_number", "email_address", "bank_account", "address"})
+    CSLib.API.ThisIsMeAPI.AddAlert("acronwright@singular.co.za", CSLib.API.ThisIsMeAPI.AlertType.WHEN_USER_DELETES_SPECIFIED_MODULE_FROM_PROFILE, "TIM_1EB2863F-D6B107B1-98F5C1A0", {"identity", "mobile_number", "email_address", "bank_account", "address"})
+    CSLib.API.ThisIsMeAPI.AddAlert("acronwright@singular.co.za", CSLib.API.ThisIsMeAPI.AlertType.WHEN_USER_UPDATES_SPECIFIED_MODULE_IN_PROFILE, "TIM_1EB2863F-D6B107B1-98F5C1A0", {"identity", "mobile_number", "email_address", "bank_account", "address"})
+
+    Dim modules As New List(Of CSLib.API.ThisIsMeAPI.PersonRequestBase.c_modulebase)
+    modules.Add(New CSLib.API.ThisIsMeAPI.PersonRequestBase.c_email_address() With {.email_address = "acronwright@gmail.com"})
+    CSLib.API.ThisIsMeAPI.Update("TIM_1EB2863F-D6B107B1-98F5C1A0", modules.ToArray)
 
     'MsgBox(Singular.Settings.ConnectionString)
+    CSLib.API.ThisIsMeAPI.GetAlertsList()
     Dim i = CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID")))
     'MsgBox(i.ToString)
     CSLib.Integration.InvestorIntegration.SubmitFICAVerification(i)
+    CSLib.API.ThisIsMeAPI.VerificationStatus("TIM_1EB2863F-D6B107B1-98F5C1A0", "8303195068085")
+    CSLib.API.ThisIsMeAPI.TokenConfirmation("TIM_1EB2863F-D6B107B1-98F5C1A0", "299153D7-12FB74A3-479F991D")
     Exit Sub
 
     CSLib.Integration.InvestorIntegration.CheckVerificationStatus(CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID"))))
 
-    CSLib.API.ThisIsMeAPI.VerificationStatus("TIM_3519F31E-A923E44D-4D751F9C", "8407225013084")
 
 
     Dim filename As String = "Andrew Cronwright ID.pdf"

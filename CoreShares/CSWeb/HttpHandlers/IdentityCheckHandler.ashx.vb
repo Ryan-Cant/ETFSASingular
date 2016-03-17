@@ -21,11 +21,13 @@ Public Class IdentityCheckHandler
             Dim FICAVerified As Boolean = False
             If obj(0).info.update_to = CSLib.API.ThisIsMeAPI.VERIFIVATION_STATUS.VS1 Then
               FICAVerified = True
+            Else
+              FICAVerified = False
             End If
             Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
-            cProc.Parameters.AddWithValue("@UserID", DBNull.Value)
+            cProc.Parameters.AddWithValue("@InvestorID", DBNull.Value)
             cProc.Parameters.AddWithValue("@FicaVerified", FICAVerified)
-            cProc.Parameters.AddWithValue("@ErrorMessage", obj(0).info.update_type)
+            cProc.Parameters.AddWithValue("@ErrorMessage", IIf(FICAVerified, "", obj(0).info.update_type))
             cProc.Parameters.AddWithValue("@tim_id", obj(0).tim_id)
             cProc = cProc.Execute()
           End If

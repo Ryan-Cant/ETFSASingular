@@ -108,7 +108,7 @@ Namespace Trades
     ''' Gets and sets the End Date value
     ''' </summary>
     <Display(Name:="End Date", Description:="Date the recurring debit order was cancelled")>
-  Public Property EndDate As DateTime?
+    Public Property EndDate As DateTime?
       Get
         Return GetProperty(EndDateProperty)
       End Get
@@ -122,7 +122,7 @@ Namespace Trades
     ''' Gets and sets the Submitted Date Time value
     ''' </summary>
     <Display(Name:="Submitted Date Time", Description:="Date and time the scheduler sent the recurring debit order instruction to Global")>
-  Public Property SubmittedDateTime As DateTime?
+    Public Property SubmittedDateTime As DateTime?
       Get
         Return GetProperty(SubmittedDateTimeProperty)
       End Get
@@ -136,7 +136,7 @@ Namespace Trades
     ''' Gets the Created Date Time value
     ''' </summary>
     <Display(AutoGenerateField:=False)>
-  Public ReadOnly Property CreatedDateTime() As SmartDate
+    Public ReadOnly Property CreatedDateTime() As SmartDate
       Get
         Return GetProperty(CreatedDateTimeProperty)
       End Get
@@ -147,7 +147,7 @@ Namespace Trades
     ''' Gets the Modified Date Time value
     ''' </summary>
     <Display(AutoGenerateField:=False)>
-  Public ReadOnly Property ModifiedDateTime() As SmartDate
+    Public ReadOnly Property ModifiedDateTime() As SmartDate
       Get
         Return GetProperty(ModifiedDateTimeProperty)
       End Get
