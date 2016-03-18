@@ -8,8 +8,9 @@ Namespace API.GlobalAPI
 
   Public Class Contributions
 
-    Public Shared Sub PostLumpSumContribution(IDNo As String, TaxFreeInd As Boolean, TotalAmount As Integer, PaymentMethod As String,
-                                              InstrumentAmounts As Dictionary(Of String, Decimal), Optional bank_oid As String = "")
+    Public Shared Function PostLumpSumContribution(IDNo As String, TaxFreeInd As Boolean, TotalAmount As Integer, PaymentMethod As String,
+                                              InstrumentAmounts As Dictionary(Of String, Decimal), Optional bank_oid As String = "",
+                                                    Optional ByRef FailedReason As String = "") As Boolean
 
       Dim result As String = ""
 
@@ -22,8 +23,13 @@ Namespace API.GlobalAPI
         Dim l = String.Format("/rest/role/investors/urn:tau:persistent:{0}:0/tax_free_contributions", invetor_oid)
         l = GlobalAPI.GetResponseStreamResult(l, HttpWebRequestType.GET)
         Dim elements As System.Web.Helpers.DynamicJsonArray = System.Web.Helpers.Json.Decode(l).elements
-        Dim AnnualTotal As Decimal = elements(0).year_total.number
-        Dim LifetimeTotal As Decimal = elements(0).lifetime_total.number
+        Dim AnnualTotal As Decimal = 0
+        Dim LifetimeTotal As Decimal = 0
+
+        If elements.Length > 0 Then
+          AnnualTotal = elements(0).year_total.number
+          LifetimeTotal = elements(0).lifetime_total.number
+        End If
 
         Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).TaxFreeSavingsPlanName
         l = String.Format("/rest/products/urn:tau:natural:product:{0}/tax_free_limit_annual", product_name)
@@ -36,9 +42,11 @@ Namespace API.GlobalAPI
         Dim LifetimeLimit As Decimal = elements(0).amount.number
 
         If AnnualLimit + InstrumentAmounts.Sum(Function(f) f.Value) > AnnualTotal Then
-          Throw New Exception(String.Format("Cannot load lump sum payment as this will exceed the annual limit of {0}. The maximum contribution allowed is {1}", AnnualLimit.ToString("R #,##0.00"), (AnnualLimit - AnnualTotal).ToString("R #,##0.00")))
+          FailedReason = String.Format("Cannot load lump sum payment as this will exceed the annual limit of {0}. The maximum contribution allowed is {1}", AnnualLimit.ToString("R #,##0.00"), (AnnualLimit - AnnualTotal).ToString("R #,##0.00"))
+          Return False
         ElseIf LifetimeTotal + InstrumentAmounts.Sum(Function(f) f.Value) > LifetimeLimit Then
-          Throw New Exception(String.Format("Cannot load lump sum payment as this will exceed the lifetime limit of {0}. The maximum contribution allowed is {1}", LifetimeLimit.ToString("R #,##0.00"), (LifetimeLimit - LifetimeTotal).ToString("R #,##0.00")))
+          FailedReason = String.Format("Cannot load lump sum payment as this will exceed the lifetime limit of {0}. The maximum contribution allowed is {1}", LifetimeLimit.ToString("R #,##0.00"), (LifetimeLimit - LifetimeTotal).ToString("R #,##0.00"))
+          Return False
         End If
 
       End If
@@ -46,9 +54,18 @@ Namespace API.GlobalAPI
       Dim LumpSumContribution As New Post_LumpSumContribution(Now.Date, "Premium Instruction", Now.Date, contract_number, InstrumentAmounts, TotalAmount, , PaymentMethod, bank_oid)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(LumpSumContribution, , False)
       result = GlobalAPI.GetResponseStreamResult(LumpSumContribution.GetMethod, HttpWebRequestType.POST, InputJson)
-      result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+      If String.IsNullOrEmpty(result) Then
+        Return False
+      Else
+        result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+        If String.IsNullOrEmpty(result) Then
+          Return False
+        Else
+          Return True
+        End If
+      End If
 
-    End Sub
+    End Function
 
     Public Shared Sub PostRecurringContribution(IDNo As String, TaxFreeInd As Boolean, Amount As Integer, StartDate As Date,
                                                 InstrumentAmounts As Dictionary(Of String, Decimal), bank_oid As String)

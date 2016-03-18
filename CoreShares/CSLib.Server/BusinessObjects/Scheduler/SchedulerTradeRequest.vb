@@ -92,13 +92,20 @@ Namespace Scheduler
           Case CommonData.Enums.PaymentMethod.EFT
             For Each tr In purchase.TradeRequestList
               Dim instrument = CommonData.Lists.InstrumentList.GetItem(tr.InstrumentID)
-              API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, tr.Amount, pm.PaymentMethod, New Dictionary(Of String, Decimal) From {{instrument.InstrumentCode, 100.0}})
+              Dim FailedReason As String = ""
+              If API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, tr.Amount, pm.PaymentMethod,
+                                                                     New Dictionary(Of String, Decimal) From {{instrument.InstrumentCode, 100.0}}, "", FailedReason) Then
+
+                purchase.MarkAsSent()
+              Else
+                tr.CancelledDateTime = Now
+                tr.CancelledReason = FailedReason
+              End If
             Next
         End Select
-        purchase.MarkAsSent()
+        PurchaseList.Save()
       Next
 
-      PurchaseList.Save()
       If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Done submitting {0} purchases", PurchaseList.Count))
 
     End Sub

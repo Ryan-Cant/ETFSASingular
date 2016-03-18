@@ -89,10 +89,10 @@ Namespace API.GlobalAPI
           End If
         End If
       Else
-        Return False
+        Return True
       End If
 
-      Return True
+      Return False
 
     End Function
 
