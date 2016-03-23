@@ -1328,7 +1328,6 @@ Public Class Form1
       .InstrumentID = IIf(tbInstrumentID.Text = "", Nothing, tbInstrumentID.Text),
       .PortfolioID = tbPortfolioID.Text
       }
-      '.Guid = GUID,
 
       Post("RecurringTradeRequest", "CancelRecurringTradeRequest", RecurringTradeRequest)
 
