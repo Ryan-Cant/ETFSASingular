@@ -23,9 +23,16 @@ Public Class InvestorController
 
   'End Function
 
-  Public Function PutInvestor(<FromBody()> ByVal Model As Api.Models.Investor) As APIResponse
+  Public Function PutInvestor(<FromBody()> ByVal Model As Api.Models.InvestorSign) As APIResponse
 
-    Return Put(GetItemFromBusinessObject(), Model)
+    Dim Investor As CSLib.Investors.Investor = GetItemFromBusinessObject()
+
+    If Investor.InvestorStatusID >= 8 AndAlso _
+        Not CSLib.Integration.InvestorIntegration.ValidateUserPassword(CSLib.Security.CSWebSecurity.CurrentIdentity.UserID, Model.Password) Then
+      Throw New HttpException(401, "Unauthorised")
+    Else
+      Return Put(Investor, Model)
+    End If
 
   End Function
 

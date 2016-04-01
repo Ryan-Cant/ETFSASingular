@@ -32,3 +32,10 @@
 
 
 End Class
+
+Public Class InvestorSign
+  Inherits Investor
+
+  Public Property Password As String
+
+End Class

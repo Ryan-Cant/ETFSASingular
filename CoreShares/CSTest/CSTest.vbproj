@@ -123,6 +123,12 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="frmPasswordVerification.Designer.vb">
+      <DependentUpon>frmPasswordVerification.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmPasswordVerification.vb">
+      <SubType>Form</SubType>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Form1.resx">
@@ -140,6 +146,9 @@
       <LastGenOutput>Resources.Designer.vb</LastGenOutput>
       <CustomToolNamespace>My.Resources</CustomToolNamespace>
       <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPasswordVerification.resx">
+      <DependentUpon>frmPasswordVerification.vb</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

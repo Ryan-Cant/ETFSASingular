@@ -555,9 +555,7 @@ Public Class Form1
     If LoggedIn() Then
       'If JsonToken <> "" Then
 
-
-
-      Dim investor As New CSWeb.Api.Models.Investor() With {
+      Dim investor As New CSWeb.Api.Models.InvestorSign() With {
         .FirstName = tbInvestorFirstname.Text,
         .Surname = tbInvestorSurname.Text,
         .EmailAddress = tbInvestorEmail.Text,
@@ -577,6 +575,15 @@ Public Class Form1
         .BankAccountTypeID = tbBankAccountTypeID.Text,
       .BranchCode = tbBranchCode.Text
       }
+
+      If CInt(tbInvestorStatusID.Text) >= 8 Then
+        Dim PwdVerify = New frmPasswordVerification()
+        If PwdVerify.ShowDialog = Windows.Forms.DialogResult.OK Then
+          investor.Password = PwdVerify.tbVerifyPassword.Text
+        Else
+          Exit Sub
+        End If
+      End If
 
       Put("Investor", "PutInvestor", investor) ', TextBox5.Text)
 
