@@ -89,6 +89,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CSGlobalProgram.vb" />
+    <Compile Include="CSSMSScheduledProgram.vb" />
     <Compile Include="Install.vb">
       <SubType>Component</SubType>
     </Compile>

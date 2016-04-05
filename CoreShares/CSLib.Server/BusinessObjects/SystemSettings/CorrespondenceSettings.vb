@@ -7,21 +7,22 @@ Namespace SystemSettings
   Public Class CorrespondenceSettings
     Inherits Singular.SystemSettings.SettingsSection(Of CorrespondenceSettings)
 
+#Region " E-Mail settings "
+
     Protected Const Password_Mask As String = "********"
 
-    <Display(Description:="Outgoing MailServer")>
+    <Category("Email Settings"), Display(Description:="Outgoing MailServer")>
     Public Property OutgoingMailServer As String = ""
 
-    <Display(Description:="Outgoing Mail Address")>
+    <Category("Email Settings"), Display(Description:="Outgoing Mail Address")>
     Public Property OutgoingMailAddress As String = ""
 
-    <Display(Description:="Outgoing Mail Username")>
+    <Category("Email Settings"), Display(Description:="Outgoing Mail Username")>
     Public Property OutgoingMailUsername As String = ""
-
 
     Private mOutgoingMailPassword As String
 
-    <Display(Description:="Outgoing Mail Password"), PasswordPropertyText()>
+    <Category("Email Settings"), Display(Description:="Outgoing Mail Password"), PasswordPropertyText(True)>
     Public Property OutgoingMailPassword As String
       Get
         If Me.ReturnUnMaskedPassword Then
@@ -43,6 +44,23 @@ Namespace SystemSettings
 
     End Function
 
+#End Region
+
+#Region " SMS settings "
+
+    <Category("SMS Settings"), Display(Description:="Sender ID")>
+    Public Property SenderID As String = ""
+
+    <Category("SMS Settings"), Display(Description:="User Name")>
+    Public Property UserName As String = ""
+
+    <Category("SMS Settings"), Display(Description:="Password"), PasswordPropertyText(True)>
+    Public Property Password As String = ""
+
+    <Category("SMS Settings"), Display(Description:="Gateway")>
+    Public Property SMSGateway As Singular.SmsSending.SMSProviderType = Singular.SmsSending.SMSProviderType.Clickatell
+
+#End Region
 
     Public Overrides ReadOnly Property Description As String
       Get
