@@ -57,7 +57,7 @@ Namespace SystemSettings
     <Category("SMS Settings"), Display(Description:="Password"), PasswordPropertyText(True)>
     Public Property Password As String = ""
 
-    <Category("SMS Settings"), Display(Description:="Gateway")>
+    <Category("SMS Settings"), Display(Description:="Gateway"), Singular.DataAnnotations.DropDownWeb(GetType(Singular.SmsSending.SMSProviderType))>
     Public Property SMSGateway As Singular.SmsSending.SMSProviderType = Singular.SmsSending.SMSProviderType.Clickatell
 
 #End Region
