@@ -12,4 +12,13 @@
 
   End Sub
 
+  Private Sub btnSchedulerTest_Click(sender As Object, e As EventArgs) Handles btnSchedulerTest.Click
+
+    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012;Integrated Security=true;database=CoreShares;uid=acronwright;password=cronwright")
+    Dim x As New CoreShares.Service.CSSMSScheduledProgram()
+    x.TestStartSchedule()
+    x.TestTimeUp()
+
+  End Sub
+
 End Class

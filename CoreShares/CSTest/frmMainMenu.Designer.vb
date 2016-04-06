@@ -24,6 +24,7 @@ Partial Class frmMainMenu
     Private Sub InitializeComponent()
     Me.btnUITest = New System.Windows.Forms.Button()
     Me.btnGlobalAPITest = New System.Windows.Forms.Button()
+    Me.btnSchedulerTest = New System.Windows.Forms.Button()
     Me.SuspendLayout()
     '
     'btnUITest
@@ -46,11 +47,22 @@ Partial Class frmMainMenu
     Me.btnGlobalAPITest.Text = "Global API Test"
     Me.btnGlobalAPITest.UseVisualStyleBackColor = True
     '
+    'btnSchedulerTest
+    '
+    Me.btnSchedulerTest.Dock = System.Windows.Forms.DockStyle.Top
+    Me.btnSchedulerTest.Location = New System.Drawing.Point(0, 80)
+    Me.btnSchedulerTest.Name = "btnSchedulerTest"
+    Me.btnSchedulerTest.Size = New System.Drawing.Size(284, 40)
+    Me.btnSchedulerTest.TabIndex = 2
+    Me.btnSchedulerTest.Text = "Scheduler Test"
+    Me.btnSchedulerTest.UseVisualStyleBackColor = True
+    '
     'frmMainMenu
     '
     Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
     Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
     Me.ClientSize = New System.Drawing.Size(284, 261)
+    Me.Controls.Add(Me.btnSchedulerTest)
     Me.Controls.Add(Me.btnGlobalAPITest)
     Me.Controls.Add(Me.btnUITest)
     Me.Name = "frmMainMenu"
@@ -60,4 +72,5 @@ Partial Class frmMainMenu
   End Sub
   Friend WithEvents btnUITest As System.Windows.Forms.Button
   Friend WithEvents btnGlobalAPITest As System.Windows.Forms.Button
+  Friend WithEvents btnSchedulerTest As System.Windows.Forms.Button
 End Class
