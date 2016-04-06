@@ -20,7 +20,7 @@
     Dim TBL = CSLib.Trades.TradeBatchList.GetTradeBatchList
 
 
-    Dim aax As New CoreShares.Service.CSGlobalProgram
+    Dim aax As New CoreShares.Service.GlobalScheduleProgram
     aax.RunNow()
 
     'still to test

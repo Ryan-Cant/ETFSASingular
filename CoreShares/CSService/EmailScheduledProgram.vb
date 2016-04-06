@@ -1,6 +1,6 @@
 ﻿Imports CSLib
 
-Public Class CSEmailScheduledProgram
+Public Class EmailScheduledProgram
   Inherits Singular.Service.EmailScheduleBase
 
   Public Sub New()

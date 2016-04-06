@@ -1,4 +1,4 @@
-﻿Public Class CSGlobalProgram
+﻿Public Class GlobalScheduleProgram
   Inherits Singular.Service.ScheduleProgramBase
 
   Dim WriteNowAction As Action(Of String) = AddressOf WriteProgress

@@ -88,8 +88,9 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="CSGlobalProgram.vb" />
-    <Compile Include="CSSMSScheduledProgram.vb" />
+    <Compile Include="GlobalScheduleProgram.vb" />
+    <Compile Include="HyphenScheduleProgram.vb" />
+    <Compile Include="SMSScheduledProgram.vb" />
     <Compile Include="Install.vb">
       <SubType>Component</SubType>
     </Compile>
@@ -100,7 +101,7 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Application.myapp</DependentUpon>
     </Compile>
-    <Compile Include="CSEmailScheduledProgram.vb" />
+    <Compile Include="EmailScheduledProgram.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Resources.Designer.vb">
       <AutoGen>True</AutoGen>

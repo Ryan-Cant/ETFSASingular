@@ -11,8 +11,10 @@
 
 
     Me.AddProgram(New SystemProgram)
-    Me.AddProgram(New CSEmailScheduledProgram)
-    Me.AddProgram(New CSGlobalProgram)
+    Me.AddProgram(New EmailScheduledProgram)
+    Me.AddProgram(New GlobalScheduleProgram)
+    Me.AddProgram(New SMSScheduledProgram)
+    Me.AddProgram(New HyphenScheduleProgram)
     'Try
     '  WriteProgress("Break here")
     'Catch ex As Exception

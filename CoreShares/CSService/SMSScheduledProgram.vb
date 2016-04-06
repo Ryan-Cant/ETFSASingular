@@ -1,4 +1,4 @@
-﻿Public Class CSSMSScheduledProgram
+﻿Public Class SMSScheduledProgram
   Inherits Singular.Service.SmsScheduleBase
 
   Public Sub New()
