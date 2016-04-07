@@ -19,7 +19,7 @@
         With .Helpers.Button(Singular.Web.DefinedButtonType.Undo)
           .AddBinding(Singular.Web.KnockoutBindingString.enable, "$root.IsDirty")
         End With '
-        
+       
       End With
       
       With h.Div
