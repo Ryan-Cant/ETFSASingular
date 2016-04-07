@@ -103,13 +103,13 @@ Namespace API.GlobalAPI
 
     Public Shared Function GetPartyIFAOptions() As Object
 
-      Return GetResponseStreamResult(String.Format("/rest/party/ifas/options/advisor_id=urn:tau:natural:ifa:{0}", Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).IFAName), HttpWebRequestType.GET)
+      Return GetResponseStreamResult(String.Format("/rest/party/ifas/options/advisor_id=urn:tau:natural:ifa:{0}", Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).IFAName), HttpWebRequestType.GET)
 
     End Function
 
     Public Shared Function GetContractOptions() As Object
 
-      Return GetResponseStreamResult(String.Format("/rest/contracts/options/?advisor_id=urn:tau:natural:{0}", Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).IFAName), HttpWebRequestType.GET)
+      Return GetResponseStreamResult(String.Format("/rest/contracts/options/?advisor_id=urn:tau:natural:{0}", Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).IFAName), HttpWebRequestType.GET)
 
     End Function
 
@@ -156,7 +156,7 @@ Namespace API.GlobalAPI
 
     Friend Shared Sub LogJsonResponse(Address As String, InputJson As String, OutputJson As String)
 
-      If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).EnableGlobalAPILogging Then
+      If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).EnableGlobalAPILogging Then
 
         Dim cmd As New Singular.CommandProc("CmdProcs.cmdLogJsonResponse", {"@Address", "@InputJson", "@OutputJson"}, {Address, InputJson, OutputJson})
         Try
@@ -185,9 +185,9 @@ Namespace API.GlobalAPI
 
       Dim product_name As String = ""
       If TaxFreeInd Then
-        product_name = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).TaxFreeSavingsPlanName
+        product_name = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).TaxFreeSavingsPlanName
       Else
-        product_name = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).NormalInvestmentPlanName
+        product_name = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).NormalInvestmentPlanName
       End If
       Return product_name
 

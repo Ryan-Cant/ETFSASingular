@@ -14,7 +14,7 @@ Public Class Global_asax
     Singular.Web.Controls.DefaultButtonPostBackType = Singular.Web.PostBackType.Ajax
     Singular.Web.Controls.DefaultDropDownType = Singular.DataAnnotations.DropDownWeb.SelectType.Combo
     Singular.SystemSettings.RegisterSettingsClass(Of CSLib.SystemSettings.GeneralSettings)()
-    Singular.SystemSettings.RegisterSettingsClass(Of CSLib.SystemSettings.GlobalAPISettings)()
+    Singular.SystemSettings.RegisterSettingsClass(Of CSLib.SystemSettings.APISettings)()
     Singular.SystemSettings.RegisterSettingsClass(Of CSLib.SystemSettings.CorrespondenceSettings)()
     Singular.SystemSettings.RegisterSettingsClass(Of CSLib.SystemSettings.CodeFuncAPISettings)()
     Singular.Documents.Settings.DocumentHashesEnabled = True

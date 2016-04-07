@@ -24,16 +24,16 @@ Namespace API.GlobalAPI
       End If
       If String.IsNullOrEmpty(investor_oid) Then investor_oid = Person.GetInvestorOID(IDNo)
 
-      Dim agency_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).AgencyName '"CIA!" '"87538717757028807" '"Peaceful Valley (PVC)"
-      Dim ifa_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).IFAName '"IFA-123!" '86975767803606690
-      Dim fee_split_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).FeeSplitName '"177329235327730624" '"Standard"
-      Dim fee_structure_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).FeeStructureName '"Default Fee Structure"
+      Dim agency_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).AgencyName '"CIA!" '"87538717757028807" '"Peaceful Valley (PVC)"
+      Dim ifa_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).IFAName '"IFA-123!" '86975767803606690
+      Dim fee_split_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).FeeSplitName '"177329235327730624" '"Standard"
+      Dim fee_structure_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).FeeStructureName '"Default Fee Structure"
 
       Dim contract As New Contract.Post_Contract(Now.Date, agency_name, ifa_name, investor_oid, fee_split_name, fee_structure_name, product_name)
       Dim InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(contract, , False)
       Dim result As String = GlobalAPI.GetResponseStreamResult(contract.GetMethod, HttpWebRequestType.POST, InputJson)
 
-      If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).AutoApproveContract Then GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+      If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).AutoApproveContract Then GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
 
     End Function
 

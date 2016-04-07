@@ -157,7 +157,7 @@
     <Compile Include="BusinessObjects\SystemSettings\CodeFuncAPISettings.vb" />
     <Compile Include="BusinessObjects\SystemSettings\CorrespondenceSettings.vb" />
     <Compile Include="BusinessObjects\SystemSettings\GeneralSettings.vb" />
-    <Compile Include="BusinessObjects\SystemSettings\GlobalAPISettings.vb" />
+    <Compile Include="BusinessObjects\SystemSettings\APISettings.vb" />
     <Compile Include="BusinessObjects\Trades\RecurringTradeRequest.vb" />
     <Compile Include="BusinessObjects\Trades\RecurringTradeRequestDetail.vb" />
     <Compile Include="BusinessObjects\Trades\RecurringTradeRequestDetailList.vb" />

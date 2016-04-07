@@ -23,7 +23,7 @@ Namespace API.GlobalAPI
         Dim o As Object = System.Web.Helpers.Json.Decode(result)
 
         'confirm the create party by caling submit
-        If Not Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).AutoApprovePerson Then result = GlobalAPI.GetAndExecuteLink(o.links, "submit_request")
+        If Not Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).AutoApprovePerson Then result = GlobalAPI.GetAndExecuteLink(o.links, "submit_request")
 
         Dim ids As System.Web.Helpers.DynamicJsonArray = o.all_ids
         Dim person_oid As String = ids(0).split(":")(3)

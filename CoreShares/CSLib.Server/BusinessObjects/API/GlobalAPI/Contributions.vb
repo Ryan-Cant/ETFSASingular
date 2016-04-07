@@ -31,7 +31,7 @@ Namespace API.GlobalAPI
           LifetimeTotal = elements(0).lifetime_total.number
         End If
 
-        Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).TaxFreeSavingsPlanName
+        Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).TaxFreeSavingsPlanName
         l = String.Format("/rest/products/urn:tau:natural:product:{0}/tax_free_limit_annual", product_name)
         l = GlobalAPI.GetResponseStreamResult(l, HttpWebRequestType.GET)
         elements = System.Web.Helpers.Json.Decode(l).elements
@@ -86,7 +86,7 @@ Namespace API.GlobalAPI
         Dim AnnualTotal As Decimal = elements(0).year_total.number
         Dim LifetimeTotal As Decimal = elements(0).lifetime_total.number
 
-        Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GlobalAPISettings).TaxFreeSavingsPlanName
+        Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).TaxFreeSavingsPlanName
         l = String.Format("/rest/products/urn:tau:natural:product:{0}/tax_free_limit_annual", product_name)
         l = GlobalAPI.GetResponseStreamResult(l, HttpWebRequestType.GET)
         elements = System.Web.Helpers.Json.Decode(l).elements
