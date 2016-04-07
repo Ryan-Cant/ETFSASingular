@@ -14,7 +14,6 @@ Public Class DocumentController
 
   Public Function GetDocument(DocumentID As Integer) As Singular.Documents.Document
 
-
     Return Singular.Documents.Document.GetDocument(DocumentID)
 
   End Function

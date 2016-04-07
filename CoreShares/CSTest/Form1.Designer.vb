@@ -118,6 +118,7 @@ Partial Class Form1
     Me.Label12 = New System.Windows.Forms.Label()
     Me.tbInvestorSurname = New System.Windows.Forms.TextBox()
     Me.TabPage3 = New System.Windows.Forms.TabPage()
+    Me.btGetStatement = New System.Windows.Forms.Button()
     Me.btGetPortfolioBalanceList = New System.Windows.Forms.Button()
     Me.Label29 = New System.Windows.Forms.Label()
     Me.tbPasswordSign = New System.Windows.Forms.TextBox()
@@ -1067,6 +1068,7 @@ Partial Class Form1
     '
     'TabPage3
     '
+    Me.TabPage3.Controls.Add(Me.btGetStatement)
     Me.TabPage3.Controls.Add(Me.btGetPortfolioBalanceList)
     Me.TabPage3.Controls.Add(Me.Label29)
     Me.TabPage3.Controls.Add(Me.tbPasswordSign)
@@ -1089,6 +1091,15 @@ Partial Class Form1
     Me.TabPage3.TabIndex = 2
     Me.TabPage3.Text = "Portfolios"
     Me.TabPage3.UseVisualStyleBackColor = True
+    '
+    'btGetStatement
+    '
+    Me.btGetStatement.Location = New System.Drawing.Point(19, 272)
+    Me.btGetStatement.Name = "btGetStatement"
+    Me.btGetStatement.Size = New System.Drawing.Size(95, 23)
+    Me.btGetStatement.TabIndex = 95
+    Me.btGetStatement.Text = "Get Statement"
+    Me.btGetStatement.UseVisualStyleBackColor = True
     '
     'btGetPortfolioBalanceList
     '
@@ -1696,5 +1707,6 @@ Partial Class Form1
   Friend WithEvents btCreateRecurringTrade As System.Windows.Forms.Button
   Friend WithEvents btCancelRecurring As System.Windows.Forms.Button
   Friend WithEvents btGetRecurringTradeRequests As System.Windows.Forms.Button
+  Friend WithEvents btGetStatement As System.Windows.Forms.Button
 
 End Class
