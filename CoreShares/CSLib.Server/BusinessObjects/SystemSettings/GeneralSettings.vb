@@ -28,6 +28,32 @@ Namespace SystemSettings
     <Category("Hyphen Settings"), Display(Description:="Key")>
     Public Property HyphenKey As String = ""
 
+    <Category("Trade Cost"), Display(description:="Strate Cost Percentage")>
+    Public Property StrateCostPercentage As Decimal
+
+    <Category("Trade Cost"), Display(description:="Minimum Strate Cost")>
+    Public Property StrateCostMin As Decimal
+
+    <Category("Trade Cost"), Display(description:="Maximum Strate Cost")>
+    Public Property StrateCostMax As Decimal
+
+    <Category("Trade Cost"), Display(description:="Investor Protection Levy")>
+    Public Property InvestorProtectionLevy As Decimal
+
+    <Category("Trade Cost"), Display(description:="VAT")>
+    Public Property Vat As Decimal
+
+    <Category("Trade Cost"), Display(description:="STT")>
+    Public Property STT As Decimal
+
+    <Category("Trade Cost"), Display(description:="CSDP Cost")>
+    Public Property CSDPCost As Decimal
+
+    <Category("Trade Cost"), Display(description:="Brokerage")>
+    Public Property Brokerage As Decimal
+
+
+
   End Class
 
 End Namespace

@@ -138,6 +138,7 @@
     <Content Include="Images\JQuery\ui-icons_f4f5f5_256x240.png" />
     <Content Include="Images\JQuery\ui-icons_ffffff_256x240.png" />
     <Content Include="Library\WebStats.aspx" />
+    <Content Include="Maintenance\FAQ.aspx" />
     <Content Include="Maintenance\Maintenance.aspx" />
     <Content Include="Maintenance\Security.aspx" />
     <Content Include="Maintenance\Users.aspx" />
@@ -246,6 +247,14 @@
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Library\CSViewModel.vb" />
+    <Compile Include="Maintenance\FAQ.aspx.designer.vb">
+      <DependentUpon>FAQ.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Maintenance\FAQ.aspx.vb">
+      <DependentUpon>FAQ.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Maintenance\FAQVM.vb" />
     <Compile Include="Maintenance\Maintenance.aspx.designer.vb">
       <DependentUpon>Maintenance.aspx</DependentUpon>
     </Compile>
