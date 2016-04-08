@@ -1353,12 +1353,6 @@ Public Class Form1
   
   Private Sub btGetStatement_Click(sender As Object, e As EventArgs) Handles btGetStatement.Click
 
-    ' TODO: Become a better developer and learn to write some code that works so you can go home at a normal time like the rest of the world. #HeavyLosers
-
-
-    'Dim FileBytes As Byte()
-    'FileBytes = File.ReadAllBytes(Path)
-
     If JsonToken <> "" Then
       Dim RequestValue As String
       RequestValue = tbPortfolioGUID.Text
@@ -1372,14 +1366,6 @@ Public Class Form1
 
       httpWebRequest.Headers.Set("Token", Token.ToString)
 
-
-      'httpWebRequest.Headers.Set("X_FILENAME", Path)
-      'httpWebRequest.Method = "POST"
-      'httpWebRequest.ContentLength = FileBytes.Length
-
-
-      'File.WriteAllBytes("C:\test123.pdf", str)
-
       Try
 
         TestUtils.OverrideCertificateValidation()
@@ -1387,21 +1373,15 @@ Public Class Form1
         Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
         Dim ms As New IO.MemoryStream
         Using resp = httpResponse.GetResponseStream()
-          Dim x As New IO.FileStream("contract_detailed_statement_pdf.txt", IO.FileMode.Create)
+          
+          Dim x As New IO.FileStream("C:\" + httpResponse.Headers("X_FILENAME"), IO.FileMode.Create)
           resp.CopyTo(x)
           x.Close()
           resp.CopyTo(ms)
         End Using
 
-        MessageBox.Show(ms.ToString)
+        MessageBox.Show("C:\" + httpResponse.Headers("X_FILENAME"))
 
-        'Using streamReader = New StreamReader(httpResponse.GetResponseStream())
-        '  'Dim result = streamReader.ReadToEnd()
-        '  Dim a = streamReader.Read(, 0, httpResponse.Length)
-        '  'Save Result to file
-        '  MessageBox.Show(result.ToString())
-
-        'End Using
       Catch ex As Exception
         Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
           Dim err = sr.ReadToEnd()
@@ -1416,6 +1396,13 @@ Public Class Form1
   End Sub
 
 
+  Private Sub btGetFAQs_Click(sender As Object, e As EventArgs) Handles btGetFAQs.Click
+    If LoggedIn() Then
+
+      GetList("FAQ", "GetFAQList")
+
+    End If
+  End Sub
 End Class
 
 

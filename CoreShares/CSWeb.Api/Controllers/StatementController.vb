@@ -5,40 +5,38 @@ Imports System.Net.Http
 Public Class StatementController
   Inherits ApiController
 
-  '<HttpPost>
-  'Public Function InsertDocument(Document As Singular.Documents.Document) As Integer
 
-  '  Return Document.Save.DocumentID
+  Public Function GetStatement(PortfolioGuidString As String) As Singular.Documents.Document
 
-  'End Function
 
-  Public Function GetStatement(PortfolioGuidString As String) As Byte()
-
-    Dim DetailedStatement As Byte()
-    Dim SummaryStatement As Byte()
+    'Dim SummaryStatement As Byte()
     Dim StartDate As Date = Singular.Misc.Dates.DateMonthStart(Now)
     Dim EndDate As Date = Singular.Misc.Dates.DateMonthEnd(Now)
+    Dim DetailedStatement = New Singular.Documents.Document
+    DetailedStatement = Singular.Documents.Document.GetDocument(15)
 
-    Return Singular.Documents.Document.GetDocument(18).Document
+    If DetailedStatement Is Nothing Then
+      Try
+        Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+        Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioGuidString)
 
-    'Try
-    '  Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-    '  Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioGuidString)
+        With Portfolio
+          Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
+          DetailedStatement.Document = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, StartDate, EndDate)
+          '
+          ' TODO: Remove or create seperate method, using for testing...
+          'SummaryStatement = CSLib.API.GlobalAPI.Statement.GetSummaryStatement(Investor.IDNo, TaxFree, StartDate, EndDate)
 
-    '  With Portfolio
-    '    Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
-    'DetailedStatement = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, StartDate, EndDate)
+        End With
 
-    '    ' TODO: Remove or create seperate method, using for testing...
-    '    SummaryStatement = CSLib.API.GlobalAPI.Statement.GetSummaryStatement(Investor.IDNo, TaxFree, StartDate, EndDate)
+      Catch ex As Exception
+        'Throw New HttpException(500, "Internal Server error: " + ex.Message)
+        Throw New HttpResponseException(HttpStatusCode.InternalServerError)
+      End Try
+    End If
 
-    '  End With
 
-    'Catch ex As Exception
-    '  Throw New HttpResponseException(HttpStatusCode.Unauthorized)
-    'End Try
-
-    'Return DetailedStatement
+    Return DetailedStatement
 
   End Function
 

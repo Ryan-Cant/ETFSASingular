@@ -604,8 +604,8 @@ Namespace Investors
       cm.Parameters.AddWithValue("@PostalCode", GetProperty(PostalCodeProperty))
       cm.Parameters.AddWithValue("@tim_id", GetProperty(tim_idProperty))
       'cm.Parameters.AddWithValue("@FicaSubmittedDate", Singular.Misc.NothingDBNull(FicaSubmittedDate))
-      'cm.Parameters.AddWithValue("@FicaFailedReason", GetProperty(FicaFailedReasonProperty))
-      'cm.Parameters.AddWithValue("@FicaVerified", Singular.Misc.NothingDBNull(GetProperty(FicaVerifiedProperty)))
+      cm.Parameters.AddWithValue("@FicaFailedReason", GetProperty(FicaFailedReasonProperty))
+      cm.Parameters.AddWithValue("@FicaVerified", Singular.Misc.NothingDBNull(GetProperty(FicaVerifiedProperty)))
       'cm.Parameters.AddWithValue("@ReadyToInvest", GetProperty(ReadyToInvestProperty))
       'cm.Parameters.AddWithValue("@InvestorStatusID", GetProperty(InvestorStatusIDProperty))
 

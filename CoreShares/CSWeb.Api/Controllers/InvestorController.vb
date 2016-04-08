@@ -31,6 +31,10 @@ Public Class InvestorController
         Not CSLib.Integration.InvestorIntegration.ValidateUserPassword(CSLib.Security.CSWebSecurity.CurrentIdentity.UserID, Model.Password) Then
       Throw New HttpException(401, "Unauthorised")
     Else
+      If Investor.InvestorStatusID >= 8 Then
+        Investor.FicaFailedReason = "User Details updated, FICA must be re-submitted"
+        Investor.FicaVerified = False
+      End If
       Return Put(Investor, Model)
     End If
 

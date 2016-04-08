@@ -199,6 +199,7 @@
     <Compile Include="AuthorisationFilter.vb" />
     <Compile Include="Controllers\BankAccountTypeController.vb" />
     <Compile Include="Controllers\BankController.vb" />
+    <Compile Include="Controllers\FAQController.vb" />
     <Compile Include="Controllers\StatementController.vb" />
     <Compile Include="Controllers\RecurringTradeRequestController.vb" />
     <Compile Include="Controllers\PaymentMethodsController.vb" />

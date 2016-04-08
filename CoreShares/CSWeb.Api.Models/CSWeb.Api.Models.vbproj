@@ -73,6 +73,7 @@
     <Compile Include="Base\Bank.vb" />
     <Compile Include="Base\BankAccountType.vb" />
     <Compile Include="Base\ChangePassword.vb" />
+    <Compile Include="Base\FAQ.vb" />
     <Compile Include="Base\Statement.vb" />
     <Compile Include="Base\RecurringTradeRequest.vb" />
     <Compile Include="Base\UpdatePassword.vb" />
