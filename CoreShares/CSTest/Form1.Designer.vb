@@ -54,6 +54,7 @@ Partial Class Form1
     Me.tbRegGuid = New System.Windows.Forms.TextBox()
     Me.btnActivate = New System.Windows.Forms.Button()
     Me.TabPage2 = New System.Windows.Forms.TabPage()
+    Me.btGetFAQs = New System.Windows.Forms.Button()
     Me.tbOTP = New System.Windows.Forms.TextBox()
     Me.btVerifyOTP = New System.Windows.Forms.Button()
     Me.btRequestOTP = New System.Windows.Forms.Button()
@@ -168,7 +169,7 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbQueryGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.btGetFAQs = New System.Windows.Forms.Button()
+    Me.btAddAndSignPortfolio = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -550,6 +551,15 @@ Partial Class Form1
     Me.TabPage2.TabIndex = 1
     Me.TabPage2.Text = "Investors"
     Me.TabPage2.UseVisualStyleBackColor = True
+    '
+    'btGetFAQs
+    '
+    Me.btGetFAQs.Location = New System.Drawing.Point(335, 393)
+    Me.btGetFAQs.Name = "btGetFAQs"
+    Me.btGetFAQs.Size = New System.Drawing.Size(122, 23)
+    Me.btGetFAQs.TabIndex = 97
+    Me.btGetFAQs.Text = "Get FAQs"
+    Me.btGetFAQs.UseVisualStyleBackColor = True
     '
     'tbOTP
     '
@@ -1070,6 +1080,7 @@ Partial Class Form1
     '
     'TabPage3
     '
+    Me.TabPage3.Controls.Add(Me.btAddAndSignPortfolio)
     Me.TabPage3.Controls.Add(Me.btGetStatement)
     Me.TabPage3.Controls.Add(Me.btGetPortfolioBalanceList)
     Me.TabPage3.Controls.Add(Me.Label29)
@@ -1540,14 +1551,14 @@ Partial Class Form1
     Me.tbQueryGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbQueryGUID.TabIndex = 62
     '
-    'btGetFAQs
+    'btAddAndSignPortfolio
     '
-    Me.btGetFAQs.Location = New System.Drawing.Point(335, 393)
-    Me.btGetFAQs.Name = "btGetFAQs"
-    Me.btGetFAQs.Size = New System.Drawing.Size(122, 23)
-    Me.btGetFAQs.TabIndex = 97
-    Me.btGetFAQs.Text = "Get FAQs"
-    Me.btGetFAQs.UseVisualStyleBackColor = True
+    Me.btAddAndSignPortfolio.Location = New System.Drawing.Point(19, 230)
+    Me.btAddAndSignPortfolio.Name = "btAddAndSignPortfolio"
+    Me.btAddAndSignPortfolio.Size = New System.Drawing.Size(123, 23)
+    Me.btAddAndSignPortfolio.TabIndex = 96
+    Me.btAddAndSignPortfolio.Text = "Add And Sign"
+    Me.btAddAndSignPortfolio.UseVisualStyleBackColor = True
     '
     'Form1
     '
@@ -1720,5 +1731,6 @@ Partial Class Form1
   Friend WithEvents btGetRecurringTradeRequests As System.Windows.Forms.Button
   Friend WithEvents btGetStatement As System.Windows.Forms.Button
   Friend WithEvents btGetFAQs As System.Windows.Forms.Button
+  Friend WithEvents btAddAndSignPortfolio As System.Windows.Forms.Button
 
 End Class

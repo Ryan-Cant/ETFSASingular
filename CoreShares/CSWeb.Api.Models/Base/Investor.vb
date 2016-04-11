@@ -18,7 +18,7 @@
   Public Property City As String
   Public Property Suburb As String
   Public Property PostalCode As String
-  Public Property FicaFailedReason As String
+  Public Property FicaStatusReason As String
   Public Property InvestorStatusID As Integer
 
   ' InvestorBankeDetails

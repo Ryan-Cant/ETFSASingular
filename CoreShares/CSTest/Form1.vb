@@ -621,7 +621,7 @@ Public Class Form1
           tbProvinceID.Text = .ProvinceID
           tbPostalCode.Text = .PostalCode
 
-          tbFicaFailedReason.Text = .FicaFailedReason
+          tbFicaFailedReason.Text = .FicaStatusReason
           'ReadyToInvest. = .ReadyToInvest
 
           tbBankID.Text = .BankID
@@ -1400,6 +1400,22 @@ Public Class Form1
     If LoggedIn() Then
 
       GetList("FAQ", "GetFAQList")
+
+    End If
+  End Sub
+
+  Private Sub btAddAndSignPortfolio_Click(sender As Object, e As EventArgs) Handles btAddAndSignPortfolio.Click
+    If LoggedIn() Then
+
+
+      Dim Portfolio As New CSWeb.Api.Models.PortfolioOpenAndSign() With {
+        .PortfolioTypeID = tbPortfolioTypeID.Text,
+        .Password = tbPasswordSign.Text
+      }
+      '.Guid = GUID,
+      '.InvestorID = tbInvestorID.Text,
+
+      Post("Portfolio", "PortfolioOpenAndSign", Portfolio)
 
     End If
   End Sub

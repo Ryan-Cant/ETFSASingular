@@ -415,7 +415,7 @@ Namespace Integration
 #End Region
 
 
-#Region " Portfolio Balance "
+#Region " Portfolio "
 
     Public Shared Function GetInvestorPortfolioBalance(Investor As CSLib.Investors.Investor, PortfolioID As Integer) As GlobalAPI.Contract.PortfolioBalance
 
@@ -451,6 +451,32 @@ Namespace Integration
 
     End Function
 
+
+
+    Public Shared Function CreateAndSignPortfolio(Investor As CSLib.Investors.Investor, PortfolioTypeID As Integer) As Guid
+
+      Dim OTP = CSLib.Security.Crypto.GenerateOTP()
+
+      If Not IsNothing(Investor) Then
+
+        Dim cProc2 As Singular.CommandProc = Nothing
+        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdCreateAndSignPortfolio]")
+        cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
+        cProc.Parameters.AddWithValue("@PortfolioTypeID", PortfolioTypeID)
+        cProc.CommandType = CommandType.StoredProcedure
+        cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+        cProc2 = cProc.Execute()
+
+        If IsNothing(cProc2) OrElse cProc2.DataRow(0) = "" Then
+          Return Guid.Empty
+        Else
+          Return Guid.Parse(cProc2.DataRow(0))
+        End If
+      Else
+        Return Guid.Empty
+      End If
+
+    End Function
 
 
 #End Region

@@ -99,4 +99,44 @@ Public Class PortfolioController
   End Function
 
 
+  Public Function PortfolioOpenAndSign(<FromBody()> ByVal Model As Api.Models.PortfolioOpenAndSign) As APIResponse
+
+
+    Dim Response As New APIResponse()
+    Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+
+    ' Verify Password
+    Dim Validated As Boolean = CSLib.Integration.InvestorIntegration.ValidateUserPassword(CSLib.Security.CSWebSecurity.CurrentIdentity.UserID, Model.Password)
+
+    If Validated Then
+
+      Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+
+      Dim NewPortfolioGuid = CSLib.Integration.InvestorIntegration.CreateAndSignPortfolio(Investor, Model.PortfolioTypeID)
+
+      If NewPortfolioGuid <> Guid.Empty Then
+
+        Response.Success = True
+        Response.GUID = NewPortfolioGuid
+        'If Not .Success Then
+        '  If .Error IsNot Nothing Then
+        '    Throw .Error
+        '  End If
+
+        '  APIHelpers.BuildErrorLists(ApiErrorList, Portfolio)
+        '  Response.APIValidationMessageList = ApiErrorList
+
+        'End If
+        'End With
+      Else
+        Throw New HttpException(404, "Not Found")
+      End If
+      Return Response
+    Else
+      Throw New HttpException(401, "Unauthorised")
+    End If
+
+  End Function
+
+
 End Class

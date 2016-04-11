@@ -157,6 +157,9 @@ Public Class InvestorController
 
     If BusinessObject.InvestorBankDetailList IsNot Nothing AndAlso BusinessObject.InvestorBankDetailList.Count > 0 Then
       With Model
+
+        .FicaStatusReason = BusinessObject.FicaFailedReason
+
         .BankID = BusinessObject.InvestorBankDetailList(0).BankID
         .AccountNo = BusinessObject.InvestorBankDetailList(0).AccountNo
         .BranchCode = BusinessObject.InvestorBankDetailList(0).BranchCode
