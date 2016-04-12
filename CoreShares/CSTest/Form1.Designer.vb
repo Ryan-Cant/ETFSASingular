@@ -119,6 +119,8 @@ Partial Class Form1
     Me.Label12 = New System.Windows.Forms.Label()
     Me.tbInvestorSurname = New System.Windows.Forms.TextBox()
     Me.TabPage3 = New System.Windows.Forms.TabPage()
+    Me.btCloseAccount = New System.Windows.Forms.Button()
+    Me.btAddAndSignPortfolio = New System.Windows.Forms.Button()
     Me.btGetStatement = New System.Windows.Forms.Button()
     Me.btGetPortfolioBalanceList = New System.Windows.Forms.Button()
     Me.Label29 = New System.Windows.Forms.Label()
@@ -169,7 +171,8 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbQueryGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.btAddAndSignPortfolio = New System.Windows.Forms.Button()
+    Me.tbOTPClose = New System.Windows.Forms.TextBox()
+    Me.Label50 = New System.Windows.Forms.Label()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -1080,6 +1083,9 @@ Partial Class Form1
     '
     'TabPage3
     '
+    Me.TabPage3.Controls.Add(Me.tbOTPClose)
+    Me.TabPage3.Controls.Add(Me.Label50)
+    Me.TabPage3.Controls.Add(Me.btCloseAccount)
     Me.TabPage3.Controls.Add(Me.btAddAndSignPortfolio)
     Me.TabPage3.Controls.Add(Me.btGetStatement)
     Me.TabPage3.Controls.Add(Me.btGetPortfolioBalanceList)
@@ -1104,6 +1110,24 @@ Partial Class Form1
     Me.TabPage3.TabIndex = 2
     Me.TabPage3.Text = "Portfolios"
     Me.TabPage3.UseVisualStyleBackColor = True
+    '
+    'btCloseAccount
+    '
+    Me.btCloseAccount.Location = New System.Drawing.Point(19, 350)
+    Me.btCloseAccount.Name = "btCloseAccount"
+    Me.btCloseAccount.Size = New System.Drawing.Size(123, 23)
+    Me.btCloseAccount.TabIndex = 97
+    Me.btCloseAccount.Text = "Close Account"
+    Me.btCloseAccount.UseVisualStyleBackColor = True
+    '
+    'btAddAndSignPortfolio
+    '
+    Me.btAddAndSignPortfolio.Location = New System.Drawing.Point(19, 230)
+    Me.btAddAndSignPortfolio.Name = "btAddAndSignPortfolio"
+    Me.btAddAndSignPortfolio.Size = New System.Drawing.Size(123, 23)
+    Me.btAddAndSignPortfolio.TabIndex = 96
+    Me.btAddAndSignPortfolio.Text = "Add And Sign"
+    Me.btAddAndSignPortfolio.UseVisualStyleBackColor = True
     '
     'btGetStatement
     '
@@ -1551,14 +1575,21 @@ Partial Class Form1
     Me.tbQueryGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbQueryGUID.TabIndex = 62
     '
-    'btAddAndSignPortfolio
+    'tbOTPClose
     '
-    Me.btAddAndSignPortfolio.Location = New System.Drawing.Point(19, 230)
-    Me.btAddAndSignPortfolio.Name = "btAddAndSignPortfolio"
-    Me.btAddAndSignPortfolio.Size = New System.Drawing.Size(123, 23)
-    Me.btAddAndSignPortfolio.TabIndex = 96
-    Me.btAddAndSignPortfolio.Text = "Add And Sign"
-    Me.btAddAndSignPortfolio.UseVisualStyleBackColor = True
+    Me.tbOTPClose.Location = New System.Drawing.Point(19, 324)
+    Me.tbOTPClose.Name = "tbOTPClose"
+    Me.tbOTPClose.Size = New System.Drawing.Size(112, 20)
+    Me.tbOTPClose.TabIndex = 98
+    '
+    'Label50
+    '
+    Me.Label50.AutoSize = True
+    Me.Label50.Location = New System.Drawing.Point(16, 308)
+    Me.Label50.Name = "Label50"
+    Me.Label50.Size = New System.Drawing.Size(58, 13)
+    Me.Label50.TabIndex = 99
+    Me.Label50.Text = "OTP Close"
     '
     'Form1
     '
@@ -1732,5 +1763,8 @@ Partial Class Form1
   Friend WithEvents btGetStatement As System.Windows.Forms.Button
   Friend WithEvents btGetFAQs As System.Windows.Forms.Button
   Friend WithEvents btAddAndSignPortfolio As System.Windows.Forms.Button
+  Friend WithEvents btCloseAccount As System.Windows.Forms.Button
+  Friend WithEvents tbOTPClose As System.Windows.Forms.TextBox
+  Friend WithEvents Label50 As System.Windows.Forms.Label
 
 End Class

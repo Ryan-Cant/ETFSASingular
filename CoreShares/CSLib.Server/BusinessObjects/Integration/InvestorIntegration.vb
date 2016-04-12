@@ -468,12 +468,15 @@ Namespace Integration
         cProc2 = cProc.Execute()
 
         If IsNothing(cProc2) OrElse cProc2.DataRow(0) = "" Then
+
           Return Guid.Empty
         Else
           Return Guid.Parse(cProc2.DataRow(0))
         End If
       Else
+
         Return Guid.Empty
+
       End If
 
     End Function

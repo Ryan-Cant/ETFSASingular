@@ -7,6 +7,7 @@
   Public Property PortfolioTypeID As Integer
   'Public Property PrimaryInd As Boolean
   Public Property TermsAcceptedDate As Date?
+  Public Property ClosedDate As Date?
   Public Property Password As String
 
 End Class
@@ -25,5 +26,15 @@ Public Class PortfolioOpenAndSign
 
   Public Property PortfolioTypeID As Integer
   Public Property Password As String
+
+End Class
+
+Public Class PortfolioClose
+  Inherits APIModelBase
+
+  Public Property Guid As Guid
+  Public Property PortfolioTypeID As Integer
+  Public Property Password As String
+  Public Property OTP As String
 
 End Class

@@ -1419,6 +1419,24 @@ Public Class Form1
 
     End If
   End Sub
+
+  Private Sub btCloseAccount_Click(sender As Object, e As EventArgs) Handles btCloseAccount.Click
+    If LoggedIn() Then
+
+
+      Dim PortfolioClose As New CSWeb.Api.Models.PortfolioClose() With {
+        .Guid = Guid.Parse(tbPortfolioGUID.Text),
+        .PortfolioTypeID = tbPortfolioTypeID.Text,
+        .Password = tbPasswordSign.Text,
+        .OTP = tbOTPClose.Text
+      }
+      '.Guid = GUID,
+      '.InvestorID = tbInvestorID.Text,
+
+      Post("Portfolio", "CloseAccount", PortfolioClose)
+
+    End If
+  End Sub
 End Class
 
 

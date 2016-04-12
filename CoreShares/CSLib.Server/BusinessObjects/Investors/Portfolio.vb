@@ -103,6 +103,21 @@ Namespace Investors
 
     End Property
 
+    Public Shared ClosedDateProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.ClosedDate, "Closed Date")
+    ''' <summary>
+    ''' Gets and sets the Closed Date value
+    ''' </summary>
+    <Display(Name:="Closed Date", Description:="Date the portfolio was closed, when closing a portfolio, all instruments will be sold.")>
+    Public Property ClosedDate As DateTime?
+      Get
+        Return GetProperty(ClosedDateProperty)
+      End Get
+      Set(value As DateTime?)
+        SetProperty(ClosedDateProperty, value)
+      End Set
+
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -191,6 +206,7 @@ Namespace Investors
           LoadProperty(PortfolioTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(3)))
           LoadProperty(PrimaryIndProperty, .GetBoolean(4))
           LoadProperty(TermsAcceptedDateProperty, .GetValue(5))
+          LoadProperty(ClosedDateProperty, .GetValue(6))
         End With
       End Using
 
@@ -217,6 +233,7 @@ Namespace Investors
         cm.Parameters.AddWithValue("@PrimaryInd", GetProperty(PrimaryIndProperty))
       Else
         cm.Parameters.AddWithValue("@TermsAcceptedDate", Singular.Misc.NothingDBNull(TermsAcceptedDate))
+        cm.Parameters.AddWithValue("@ClosedDate", Singular.Misc.NothingDBNull(ClosedDate))
       End If
 
 
