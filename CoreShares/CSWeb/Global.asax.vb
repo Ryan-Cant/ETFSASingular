@@ -19,6 +19,12 @@ Public Class Global_asax
     Singular.SystemSettings.RegisterSettingsClass(Of CSLib.SystemSettings.CodeFuncAPISettings)()
     Singular.Documents.Settings.DocumentHashesEnabled = True
 
+
+    'Set Default mail credentials for email sending
+    Singular.Emails.MailSettings.DefaultCredential = New Singular.Emails.SingularMailSettings.MailCredential() With {.FromServer = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).OutgoingMailServer,
+                                                                       .FromAddress = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).OutgoingMailAddress,
+                                                                       .FromPassword = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).GetDecryptedOutgoingMailPassword,
+                                                                       .FromAccount = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername}
   End Sub
   Public Overrides Sub Application_Start(sender As Object, e As EventArgs)
     MyBase.Application_Start(sender, e)

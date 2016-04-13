@@ -618,22 +618,27 @@ Namespace Integration
         If Investor.OTPMethod = CommonData.Enums.OTPMethod.Email Then
           'Generate Email OTP
 
+
           Singular.Emails.EMailBuilder.Create(Investor.EmailAddress, "Coreshares - OTP") _
           .AddParagraph("Your one-time PIN is: {0}.", OTP) _
-          .Save()
+          .SendAndSave(True)
 
           Return True
-
-        Else
+        ElseIf Investor.OTPMethod = CommonData.Enums.OTPMethod.SMS Then
           'Generate SMS OTP
-          ' Do we store OTP in a table or do it live in code, does it need a timeout ???
+
+          Dim Sms = Singular.SmsSending.Sms.NewSms()
+          Sms.Message = "Your one-time PIN is: " & OTP
+          Sms.AddRecipient(Investor.CellNo, Investor.FirstName & " " & Investor.Surname)
+          Sms.SendAndSave()
+
 
           Return True
+          End If
 
-        End If
-      Else
-        Return False
       End If
+
+      Return False
 
     End Function
 
