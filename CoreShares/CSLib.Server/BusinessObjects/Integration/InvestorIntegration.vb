@@ -634,7 +634,7 @@ Namespace Integration
 
 
           Return True
-          End If
+        End If
 
       End If
 
@@ -661,6 +661,43 @@ Namespace Integration
       Else
         Return False
       End If
+
+    End Function
+
+    Public Shared Function GenerateStatementEmails() As Boolean
+
+      Dim Success As Boolean = False
+      Try
+
+        'Set Default mail credentials for email sending
+        Singular.Emails.MailSettings.DefaultCredential = New Singular.Emails.SingularMailSettings.MailCredential() With {.FromServer = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).OutgoingMailServer,
+                                                                           .FromAddress = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).OutgoingMailAddress,
+                                                                           .FromPassword = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).GetDecryptedOutgoingMailPassword,
+                                                                           .FromAccount = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername}
+
+        ' TODO: Turn off hardcoding and Fix document being stored in DB.
+        Dim InvestorList = CSLib.Investors.InvestorList.GetInvestorList(113)
+        For Each Investor In InvestorList
+
+
+
+          Dim DetailedStatement = Singular.Documents.Document.GetDocument(15)
+          Singular.Emails.EMailBuilder.Create(Investor.EmailAddress, "Monthly Statement") _
+            .AddParagraph("Please find you attached statement") _
+            .AddParagraph("Thank You") _
+            .AddAttatchment(DetailedStatement) _
+            .Save()
+
+
+        Next
+
+        Success = True
+
+      Catch ex As Exception
+        Throw ex
+      End Try
+
+      Return Success
 
     End Function
 

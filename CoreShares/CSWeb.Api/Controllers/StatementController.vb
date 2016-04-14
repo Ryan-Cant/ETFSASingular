@@ -15,6 +15,8 @@ Public Class StatementController
     Dim DetailedStatement = New Singular.Documents.Document
     DetailedStatement = Singular.Documents.Document.GetDocument(15)
 
+    CSLib.Integration.InvestorIntegration.GenerateStatementEmails()
+
     If DetailedStatement Is Nothing Then
       Try
         Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
@@ -34,7 +36,6 @@ Public Class StatementController
         Throw New HttpResponseException(HttpStatusCode.InternalServerError)
       End Try
     End If
-
 
     Return DetailedStatement
 

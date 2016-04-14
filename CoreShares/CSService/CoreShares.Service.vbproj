@@ -88,6 +88,7 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="StatementScheduleProgram.vb" />
     <Compile Include="GlobalScheduleProgram.vb" />
     <Compile Include="HyphenScheduleProgram.vb" />
     <Compile Include="SMSScheduledProgram.vb" />
