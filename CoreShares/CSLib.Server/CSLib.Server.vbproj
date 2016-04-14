@@ -115,6 +115,8 @@
     <Compile Include="BusinessObjects\Investors\Investor.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetail.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailList.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorCommunicationPreference.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorCommunicationPreferenceList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorDocument.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorDocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorList.vb" />
@@ -128,6 +130,8 @@
     <Compile Include="BusinessObjects\Maintenance\BankAccountType.vb" />
     <Compile Include="BusinessObjects\Maintenance\BankAccountTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\BankList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\CommunicationType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\CommunicationTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\DocumentType.vb" />
     <Compile Include="BusinessObjects\Maintenance\DocumentTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\FAQ.vb" />
