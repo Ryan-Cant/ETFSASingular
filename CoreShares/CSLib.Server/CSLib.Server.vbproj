@@ -130,8 +130,6 @@
     <Compile Include="BusinessObjects\Maintenance\BankAccountType.vb" />
     <Compile Include="BusinessObjects\Maintenance\BankAccountTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\BankList.vb" />
-    <Compile Include="BusinessObjects\Maintenance\CommunicationType.vb" />
-    <Compile Include="BusinessObjects\Maintenance\CommunicationTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\DocumentType.vb" />
     <Compile Include="BusinessObjects\Maintenance\DocumentTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\FAQ.vb" />
