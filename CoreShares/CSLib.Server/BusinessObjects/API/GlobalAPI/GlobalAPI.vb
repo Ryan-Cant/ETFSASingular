@@ -195,6 +195,23 @@ Namespace API.GlobalAPI
 
 #End Region
 
+    Public Shadows Function CalculateTradeCosts(InstrumentCode As String, NoOfUnits As Integer, TotalAmount As Decimal)
+      '•	STRATE settlement costs of 0.005459% of the value of shares traded (Min R10.92 / Max R54.59). 
+      '•	Investor Protection Levy of 0.0002% of the value of shares traded. 
+      '•	VAT of 14% is payable on the brokerage, the settlement costs and the protection levy. 
+      '•	STT (Securities Transfer Tax) is charged at 0.25% on the value of share traded, but is levied only on share purchases.
+      '•	CSDP cost of R 50 per trade (not sure when this is charged though)
+      '•	Brokerage of 0.10% per trade
+
+      Dim i = Instrument.GetInstruments(Now).Where(Function(f) f.instrument = InstrumentCode).FirstOrDefault
+      If i Is Nothing Then Return 0
+
+      If NoOfUnits = 0 And TotalAmount <> 0 And i.buy_price <> 0 Then
+        NoOfUnits = Math.Floor(TotalAmount / i.buy_price)
+      End If
+
+    End Function
+
   End Class
 
 #Region " Post Models "
