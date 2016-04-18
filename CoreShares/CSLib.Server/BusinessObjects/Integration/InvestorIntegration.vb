@@ -615,11 +615,11 @@ Namespace Integration
         cProc.CommandType = CommandType.StoredProcedure
         cProc = cProc.Execute()
 
-        Dim OTPPreferenceTypeID As Investors.InvestorCommunicationPreference = Investor.InvestorCommunicationPreferenceList.GetItemByType(1) ' OTP Communication Preference
-        If OTPPreferenceTypeID IsNot Nothing Then
+        Dim OTPPreference As Investors.InvestorCommunicationPreference = Investor.InvestorCommunicationPreferenceList.GetItemByType(CommonData.Enums.CommunicationTypes.OTP)
+        If OTPPreference IsNot Nothing Then
           ' Send OTP
 
-          If Investor.InvestorCommunicationPreferenceList.GetItemByType(1).CommunicationPreferenceTypeID = 2 Then ' OTP preference is Email
+          If OTPPreference.CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email Then
             'If Investor.OTPMethod = CommonData.Enums.OTPMethod.Email Then
             'Generate Email OTP
 
@@ -628,7 +628,7 @@ Namespace Integration
             .SendAndSave(True)
 
             Return True
-          ElseIf Investor.InvestorCommunicationPreferenceList.GetItemByType(1).CommunicationPreferenceTypeID = 1 Then ' OTP preference is SMS
+          ElseIf OTPPreference.CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS Then
             'ElseIf Investor.OTPMethod = CommonData.Enums.OTPMethod.SMS Then
             'Generate SMS OTP
 

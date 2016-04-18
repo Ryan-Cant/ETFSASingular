@@ -143,9 +143,20 @@ Public Class CommonData
       ForgotPassword = 2
     End Enum
 
-    Public Enum OTPMethod As Integer
+    ' These should match the data in the CommunicationPreferenceTypes table
+    Public Enum CommunicationPreferenceType As Integer
       Email = 1
       SMS = 2
+      Both = 3
+    End Enum
+
+    ' These should match the data in the CommunicationPreferenceTypes table
+    Public Enum CommunicationTypes As Integer
+      OTP = 1
+      Statement = 2
+      TradeInstructionNotification = 3
+      CashDepositsOrWithdrawalsNotification = 4
+      LoginNotification = 5
     End Enum
 
     Public Enum InvestorStatus

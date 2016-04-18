@@ -160,13 +160,15 @@ Public Class InvestorController
     If BusinessObject.InvestorCommunicationPreferenceList IsNot Nothing AndAlso BusinessObject.InvestorCommunicationPreferenceList.Count > 0 Then
       For Each icp As CSLib.Investors.InvestorCommunicationPreference In BusinessObject.InvestorCommunicationPreferenceList
         Select Case icp.CommunicationTypeID
-          Case 1 ' OTP
+          Case CSLib.CommonData.Enums.CommunicationTypes.OTP ' OTP
             icp.CommunicationPreferenceTypeID = Model.OTPMethod
-          Case 2 ' Statement
-            icp.CommunicationPreferenceTypeID = 2 ' Statements can only be sent by Email
-          Case 3 ' Trade Instruction Notification
+          Case CSLib.CommonData.Enums.CommunicationTypes.Statement ' Statement
+            icp.CommunicationPreferenceTypeID = CSLib.CommonData.Enums.CommunicationPreferenceType.Email ' Statements can only be sent by Email
+          Case CSLib.CommonData.Enums.CommunicationTypes.TradeInstructionNotification ' Trade Instruction Notification
             icp.CommunicationPreferenceTypeID = Model.OTPMethod
-          Case 4 ' Cash Deposits/Withdrawals Notification
+          Case CSLib.CommonData.Enums.CommunicationTypes.CashDepositsOrWithdrawalsNotification ' Cash Deposits/Withdrawals Notification
+            icp.CommunicationPreferenceTypeID = Model.OTPMethod
+          Case CSLib.CommonData.Enums.CommunicationTypes.LoginNotification ' Login Notification
             icp.CommunicationPreferenceTypeID = Model.OTPMethod
         End Select
       Next
@@ -174,22 +176,27 @@ Public Class InvestorController
       If Model.OTPMethod <> 0 Then
         ' OTP
         With BusinessObject.InvestorCommunicationPreferenceList.AddNew()
-          .CommunicationTypeID = 1
+          .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.OTP
           .CommunicationPreferenceTypeID = Model.OTPMethod
         End With
         ' Statement
         With BusinessObject.InvestorCommunicationPreferenceList.AddNew()
-          .CommunicationTypeID = 2
-          .CommunicationPreferenceTypeID = 2
+          .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.Statement
+          .CommunicationPreferenceTypeID = CSLib.CommonData.Enums.CommunicationPreferenceType.Email
         End With
         ' Trade Instruction Notification
         With BusinessObject.InvestorCommunicationPreferenceList.AddNew()
-          .CommunicationTypeID = 3
+          .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.TradeInstructionNotification
           .CommunicationPreferenceTypeID = Model.OTPMethod
         End With
         ' Cash Deposits/Withdrawals Notification
         With BusinessObject.InvestorCommunicationPreferenceList.AddNew()
-          .CommunicationTypeID = 4
+          .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.CashDepositsOrWithdrawalsNotification
+          .CommunicationPreferenceTypeID = Model.OTPMethod
+        End With
+        ' Login Notification
+        With BusinessObject.InvestorCommunicationPreferenceList.AddNew()
+          .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.LoginNotification
           .CommunicationPreferenceTypeID = Model.OTPMethod
         End With
       End If
@@ -218,7 +225,7 @@ Public Class InvestorController
 
     If BusinessObject.InvestorCommunicationPreferenceList IsNot Nothing AndAlso BusinessObject.InvestorCommunicationPreferenceList.Count > 0 Then
       With Model
-        .OTPMethod = BusinessObject.InvestorCommunicationPreferenceList.GetItemByType(1).CommunicationPreferenceTypeID
+        .OTPMethod = BusinessObject.InvestorCommunicationPreferenceList.GetItemByType(CSLib.CommonData.Enums.CommunicationTypes.OTP).CommunicationPreferenceTypeID
       End With
     End If
 
