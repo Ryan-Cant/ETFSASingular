@@ -8,34 +8,18 @@ Public Class StatementController
 
   Public Function GetStatement(PortfolioGuidString As String) As Singular.Documents.Document
 
-
-    'Dim SummaryStatement As Byte()
-    Dim StartDate As Date = Singular.Misc.Dates.DateMonthStart(Now)
-    Dim EndDate As Date = Singular.Misc.Dates.DateMonthEnd(Now)
-    Dim DetailedStatement = New Singular.Documents.Document
-    DetailedStatement = Singular.Documents.Document.GetDocument(15)
-
+    ' --------------For testing --------------------------
     CSLib.Integration.InvestorIntegration.GenerateStatementEmails()
+    ' --------------For testing --------------------------
+    Dim DetailedStatement = New Singular.Documents.Document
 
-    If DetailedStatement Is Nothing Then
-      Try
-        Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-        Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioGuidString)
-
-        With Portfolio
-          Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
-          DetailedStatement.Document = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, StartDate, EndDate)
-          '
-          ' TODO: Remove or create seperate method, using for testing...
-          'SummaryStatement = CSLib.API.GlobalAPI.Statement.GetSummaryStatement(Investor.IDNo, TaxFree, StartDate, EndDate)
-
-        End With
-
-      Catch ex As Exception
-        'Throw New HttpException(500, "Internal Server error: " + ex.Message)
-        Throw New HttpResponseException(HttpStatusCode.InternalServerError)
-      End Try
-    End If
+    Try
+      Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+      DetailedStatement = CSLib.Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, PortfolioGuidString)
+    Catch ex As Exception
+      'Throw New HttpException(500, "Internal Server error: " + ex.Message)
+      Throw New HttpResponseException(HttpStatusCode.InternalServerError)
+    End Try
 
     Return DetailedStatement
 

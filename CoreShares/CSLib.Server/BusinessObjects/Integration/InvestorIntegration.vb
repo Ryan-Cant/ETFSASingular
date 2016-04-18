@@ -671,6 +671,38 @@ Namespace Integration
 
     End Function
 
+    Public Shared Function GetDetailedStatementFromGlobal(Investor As CSLib.Investors.Investor, PortfolioGuidString As String) As Singular.Documents.Document
+
+      Dim StartDate As Date = Singular.Misc.Dates.DateMonthStart(Now)
+      Dim EndDate As Date = Singular.Misc.Dates.DateMonthEnd(Now)
+
+      ' TODO: Change this to use global instead of local doc.
+      Dim DetailedStatement = New Singular.Documents.Document
+      DetailedStatement = Singular.Documents.Document.GetDocument(15)
+
+      If DetailedStatement Is Nothing Then
+        Try
+          Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioGuidString)
+
+          With Portfolio
+            Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
+            DetailedStatement.Document = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, StartDate, EndDate)
+            '
+            ' TODO: Remove or create seperate method, using for testing...
+            'SummaryStatement = CSLib.API.GlobalAPI.Statement.GetSummaryStatement(Investor.IDNo, TaxFree, StartDate, EndDate)
+
+          End With
+
+        Catch ex As Exception
+          Throw ex
+        End Try
+      End If
+
+      Return DetailedStatement
+
+    End Function
+
+
     Public Shared Function GenerateStatementEmails() As Boolean
 
       Dim Success As Boolean = False
@@ -683,19 +715,20 @@ Namespace Integration
                                                                            .FromAccount = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername}
 
         ' TODO: Turn off hardcoding and Fix document being stored in DB.
+
         Dim InvestorList = CSLib.Investors.InvestorList.GetInvestorList(113)
         For Each Investor In InvestorList
+          Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
+          For Each Portfolio In PortfolioList
+            Dim DetailedStatement As Singular.Documents.Document
+            DetailedStatement = CSLib.Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, Portfolio.Guid.ToString)
 
-
-
-          Dim DetailedStatement = Singular.Documents.Document.GetDocument(15)
-          Singular.Emails.EMailBuilder.Create(Investor.EmailAddress, "Monthly Statement") _
-            .AddParagraph("Please find you attached statement") _
-            .AddParagraph("Thank You") _
-            .AddAttatchment(DetailedStatement) _
-            .Save()
-
-
+            Singular.Emails.EMailBuilder.Create(Investor.EmailAddress, "Monthly Statement") _
+              .AddParagraph("Please find you attached statement") _
+              .AddParagraph("Thank You") _
+              .AddAttatchment(DetailedStatement) _
+              .Save()
+          Next
         Next
 
         Success = True
