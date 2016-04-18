@@ -615,25 +615,32 @@ Namespace Integration
         cProc.CommandType = CommandType.StoredProcedure
         cProc = cProc.Execute()
 
-        If Investor.OTPMethod = CommonData.Enums.OTPMethod.Email Then
-          'Generate Email OTP
+        Dim OTPPreferenceTypeID As Investors.InvestorCommunicationPreference = Investor.InvestorCommunicationPreferenceList.GetItemByType(1) ' OTP Communication Preference
+        If OTPPreferenceTypeID IsNot Nothing Then
+          ' Send OTP
+
+          If Investor.InvestorCommunicationPreferenceList.GetItemByType(1).CommunicationPreferenceTypeID = 2 Then ' OTP preference is Email
+            'If Investor.OTPMethod = CommonData.Enums.OTPMethod.Email Then
+            'Generate Email OTP
+
+            Singular.Emails.EMailBuilder.Create(Investor.EmailAddress, "Coreshares - OTP") _
+            .AddParagraph("Your one-time PIN is: {0}.", OTP) _
+            .SendAndSave(True)
+
+            Return True
+          ElseIf Investor.InvestorCommunicationPreferenceList.GetItemByType(1).CommunicationPreferenceTypeID = 1 Then ' OTP preference is SMS
+            'ElseIf Investor.OTPMethod = CommonData.Enums.OTPMethod.SMS Then
+            'Generate SMS OTP
+
+            Dim Sms = Singular.SmsSending.Sms.NewSms()
+            Sms.Message = "Your one-time PIN is: " & OTP
+            Sms.AddRecipient(Investor.CellNo, Investor.FirstName & " " & Investor.Surname)
+            Sms.SendAndSave()
 
 
-          Singular.Emails.EMailBuilder.Create(Investor.EmailAddress, "Coreshares - OTP") _
-          .AddParagraph("Your one-time PIN is: {0}.", OTP) _
-          .SendAndSave(True)
+            Return True
+          End If
 
-          Return True
-        ElseIf Investor.OTPMethod = CommonData.Enums.OTPMethod.SMS Then
-          'Generate SMS OTP
-
-          Dim Sms = Singular.SmsSending.Sms.NewSms()
-          Sms.Message = "Your one-time PIN is: " & OTP
-          Sms.AddRecipient(Investor.CellNo, Investor.FirstName & " " & Investor.Surname)
-          Sms.SendAndSave()
-
-
-          Return True
         End If
 
       End If

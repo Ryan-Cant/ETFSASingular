@@ -27,6 +27,17 @@ Namespace Investors
 
     End Function
 
+    Function GetItemByType(CommunicationTypeID As Integer) As InvestorCommunicationPreference
+
+      For Each child As InvestorCommunicationPreference In Me
+        If child.CommunicationTypeID = CommunicationTypeID Then
+          Return child
+        End If
+      Next
+      Return Nothing
+
+    End Function
+
     Public Overrides Function ToString() As String
 
       Return "Investor Communication Preferences"

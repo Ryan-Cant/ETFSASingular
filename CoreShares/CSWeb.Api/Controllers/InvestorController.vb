@@ -121,10 +121,11 @@ Public Class InvestorController
 
   '  Return List(0)
 
-  'End Function
+  'Eunction
 
   Protected Overrides Sub SetObjectCustomMappedProperties(ByRef BusinessObject As CSLib.Investors.Investor, ByVal Model As Api.Models.Investor)
 
+    ' Bank Details
     If BusinessObject.InvestorBankDetailList IsNot Nothing AndAlso BusinessObject.InvestorBankDetailList.Count > 0 Then
       With BusinessObject.InvestorBankDetailList(0)
         .BankID = Model.BankID
@@ -151,6 +152,49 @@ Public Class InvestorController
       End If
     End If
 
+    ' Communication Preferences
+    ' BBishop: At the time of implementing, OTP was the only communication preference exposed to the front end
+    ' and all other communication preferences were defaulted to the same as the OTP preference. 
+    ' This fuctionality has been future proofed using the CommunicationPreferenceType and AllowedCommunicationPreferenceType objects 
+    ' which should be used when more communication preferences are exposed
+    If BusinessObject.InvestorCommunicationPreferenceList IsNot Nothing AndAlso BusinessObject.InvestorCommunicationPreferenceList.Count > 0 Then
+      For Each icp As CSLib.Investors.InvestorCommunicationPreference In BusinessObject.InvestorCommunicationPreferenceList
+        Select Case icp.CommunicationTypeID
+          Case 1 ' OTP
+            icp.CommunicationPreferenceTypeID = Model.OTPMethod
+          Case 2 ' Statement
+            icp.CommunicationPreferenceTypeID = 2 ' Statements can only be sent by Email
+          Case 3 ' Trade Instruction Notification
+            icp.CommunicationPreferenceTypeID = Model.OTPMethod
+          Case 4 ' Cash Deposits/Withdrawals Notification
+            icp.CommunicationPreferenceTypeID = Model.OTPMethod
+        End Select
+      Next
+    Else
+      If Model.OTPMethod <> 0 Then
+        ' OTP
+        With BusinessObject.InvestorCommunicationPreferenceList.AddNew()
+          .CommunicationTypeID = 1
+          .CommunicationPreferenceTypeID = Model.OTPMethod
+        End With
+        ' Statement
+        With BusinessObject.InvestorCommunicationPreferenceList.AddNew()
+          .CommunicationTypeID = 2
+          .CommunicationPreferenceTypeID = 2
+        End With
+        ' Trade Instruction Notification
+        With BusinessObject.InvestorCommunicationPreferenceList.AddNew()
+          .CommunicationTypeID = 3
+          .CommunicationPreferenceTypeID = Model.OTPMethod
+        End With
+        ' Cash Deposits/Withdrawals Notification
+        With BusinessObject.InvestorCommunicationPreferenceList.AddNew()
+          .CommunicationTypeID = 4
+          .CommunicationPreferenceTypeID = Model.OTPMethod
+        End With
+      End If
+    End If
+
   End Sub
 
   Protected Overrides Sub SetModelCustomMappedProperties(ByRef Model As Api.Models.Investor, ByVal BusinessObject As CSLib.Investors.Investor)
@@ -169,6 +213,12 @@ Public Class InvestorController
         '.AccountName = BusinessObject.InvestorBankDetailList(0).AccountName
 
         .BankDetailAuthorisedDate = BusinessObject.InvestorBankDetailList(0).BankDetailAuthorisedDate
+      End With
+    End If
+
+    If BusinessObject.InvestorCommunicationPreferenceList IsNot Nothing AndAlso BusinessObject.InvestorCommunicationPreferenceList.Count > 0 Then
+      With Model
+        .OTPMethod = BusinessObject.InvestorCommunicationPreferenceList.GetItemByType(1).CommunicationPreferenceTypeID
       End With
     End If
 

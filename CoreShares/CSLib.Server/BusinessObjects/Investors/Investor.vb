@@ -92,19 +92,19 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared OTPMethodProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.OTPMethod, "OTP Method", Nothing)
-    ''' <summary>
-    ''' Gets and sets the OTP Method value
-    ''' </summary>
-    <Display(Name:="OTP Method", Description:="One Time Pin Method")>
-    Public Property OTPMethod() As Integer?
-      Get
-        Return GetProperty(OTPMethodProperty)
-      End Get
-      Set(ByVal Value As Integer?)
-        SetProperty(OTPMethodProperty, Value)
-      End Set
-    End Property
+    'Public Shared OTPMethodProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.OTPMethod, "OTP Method", Nothing)
+    ' ''' <summary>
+    ' ''' Gets and sets the OTP Method value
+    ' ''' </summary>
+    '<Display(Name:="OTP Method", Description:="One Time Pin Method")>
+    'Public Property OTPMethod() As Integer?
+    '  Get
+    '    Return GetProperty(OTPMethodProperty)
+    '  End Get
+    '  Set(ByVal Value As Integer?)
+    '    SetProperty(OTPMethodProperty, Value)
+    '  End Set
+    'End Property
 
     Public Shared CellNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.CellNo, "Cell No", "")
     ''' <summary>
@@ -414,6 +414,18 @@ Namespace Investors
       End Get
     End Property
 
+    Public Shared InvestorCommunicationPreferenceListProperty As PropertyInfo(Of InvestorCommunicationPreferenceList) = RegisterProperty(Of InvestorCommunicationPreferenceList)(Function(c) c.InvestorCommunicationPreferenceList, "Investor Communication Preference List")
+
+    <Display(AutoGenerateField:=False)> _
+    Public ReadOnly Property InvestorCommunicationPreferenceList() As InvestorCommunicationPreferenceList
+      Get
+        If GetProperty(InvestorCommunicationPreferenceListProperty) Is Nothing Then
+          LoadProperty(InvestorCommunicationPreferenceListProperty, Investors.InvestorCommunicationPreferenceList.NewInvestorCommunicationPreferenceList())
+        End If
+        Return GetProperty(InvestorCommunicationPreferenceListProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -539,32 +551,32 @@ Namespace Investors
           LoadProperty(FirstNameProperty, .GetString(3))
           LoadProperty(SurnameProperty, .GetString(4))
           LoadProperty(EmailAddressProperty, .GetString(5))
-          LoadProperty(OTPMethodProperty, Singular.Misc.ZeroNothing(.GetInt32(6)))
-          LoadProperty(CellNoProperty, .GetString(7))
-          LoadProperty(IDNoProperty, .GetString(8))
-          LoadProperty(TitleProperty, .GetString(9))
-          LoadProperty(GenderProperty, .GetString(10))
-          LoadProperty(BirthDateProperty, .GetValue(11))
-          LoadProperty(InvestorTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(12)))
-          LoadProperty(TaxNumberProperty, .GetString(13))
-          LoadProperty(CountryIDProperty, Singular.Misc.ZeroNothing(.GetInt32(14)))
-          LoadProperty(ProvinceIDProperty, .GetInt32(15))
-          LoadProperty(AddressLine1Property, .GetString(16))
-          LoadProperty(AddressLine2Property, .GetString(17))
-          LoadProperty(CityProperty, .GetString(18))
-          LoadProperty(SuburbProperty, .GetString(19))
-          LoadProperty(PostalCodeProperty, .GetString(20))
-          LoadProperty(FicaSubmittedDateProperty, .GetValue(21))
-          LoadProperty(FicaFailedReasonProperty, .GetString(22))
-          Dim tmpFicaVerified = .GetValue(23)
+          'LoadProperty(OTPMethodProperty, Singular.Misc.ZeroNothing(.GetInt32(6)))
+          LoadProperty(CellNoProperty, .GetString(6))
+          LoadProperty(IDNoProperty, .GetString(7))
+          LoadProperty(TitleProperty, .GetString(8))
+          LoadProperty(GenderProperty, .GetString(9))
+          LoadProperty(BirthDateProperty, .GetValue(10))
+          LoadProperty(InvestorTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(11)))
+          LoadProperty(TaxNumberProperty, .GetString(12))
+          LoadProperty(CountryIDProperty, Singular.Misc.ZeroNothing(.GetInt32(13)))
+          LoadProperty(ProvinceIDProperty, .GetInt32(14))
+          LoadProperty(AddressLine1Property, .GetString(15))
+          LoadProperty(AddressLine2Property, .GetString(16))
+          LoadProperty(CityProperty, .GetString(17))
+          LoadProperty(SuburbProperty, .GetString(18))
+          LoadProperty(PostalCodeProperty, .GetString(19))
+          LoadProperty(FicaSubmittedDateProperty, .GetValue(20))
+          LoadProperty(FicaFailedReasonProperty, .GetString(21))
+          Dim tmpFicaVerified = .GetValue(22)
           If IsDBNull(tmpFicaVerified) Then
             LoadProperty(FicaVerifiedProperty, Nothing)
           Else
             LoadProperty(FicaVerifiedProperty, tmpFicaVerified)
           End If
-          LoadProperty(ReadyToInvestProperty, .GetBoolean(24))
-          LoadProperty(InvestorStatusIDProperty, Singular.Misc.ZeroNothing(.GetInt32(25)))
-          LoadProperty(tim_idProperty, .GetString(26))
+          LoadProperty(ReadyToInvestProperty, .GetBoolean(23))
+          LoadProperty(InvestorStatusIDProperty, Singular.Misc.ZeroNothing(.GetInt32(24)))
+          LoadProperty(tim_idProperty, .GetString(25))
 
         End With
       End Using
@@ -587,7 +599,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
       cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))
       cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))
-      cm.Parameters.AddWithValue("@OTPMethod", Singular.Misc.ZeroNothingDBNull(OTPMethod))
+      'cm.Parameters.AddWithValue("@OTPMethod", Singular.Misc.ZeroNothingDBNull(OTPMethod))
       cm.Parameters.AddWithValue("@CellNo", GetProperty(CellNoProperty))
       cm.Parameters.AddWithValue("@IDNo", GetProperty(IDNoProperty))
       cm.Parameters.AddWithValue("@Title", GetProperty(TitleProperty))
@@ -636,6 +648,9 @@ Namespace Investors
         UpdateChild(GetProperty(InvestorBankDetailListProperty))
       End If
 
+      If Me.InvestorCommunicationPreferenceList IsNot Nothing AndAlso Me.InvestorCommunicationPreferenceList.IsDirty Then
+        UpdateChild(GetProperty(InvestorCommunicationPreferenceListProperty))
+      End If
 
     End Sub
 

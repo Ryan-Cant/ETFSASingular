@@ -33,15 +33,11 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Investor value
     ''' </summary>
-    <Display(Name:="Investor", Description:="References the Investor in the Investor table to whom this preference applies to"),
-    Required(ErrorMessage:="Investor required")>
-  Public Property InvestorID() As Integer?
+    <Display(AutoGenerateField:=False)>
+    Public ReadOnly Property InvestorID() As Integer?
       Get
         Return GetProperty(InvestorIDProperty)
       End Get
-      Set(ByVal Value As Integer?)
-        SetProperty(InvestorIDProperty, Value)
-      End Set
     End Property
 
     Public Shared CommunicationTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.CommunicationTypeID, "Communication Type", Nothing)
@@ -59,24 +55,30 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared SMSIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.SMSInd, "SMS", False)
+    Public Shared CommunicationPreferenceTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.CommunicationPreferenceTypeID, "SMS", Nothing)
     ''' <summary>
     ''' Gets and sets the SMS value
     ''' </summary>
-    <Display(Name:="SMS", Description:="True (1) if investor prefers an SMS for this type of communication. Investor prefers an email if SMSInd is False (0)."),
-    Required(ErrorMessage:="SMS required")>
-  Public Property SMSInd() As Boolean
+    <Display(Name:="Communication Preference Type", Description:="References the CommunicationPreferenceType indicating the investor's Communication Preference for the associated Communication Type"),
+    Required(ErrorMessage:="CommunicationPreferenceType required")>
+    Public Property CommunicationPreferenceTypeID() As Integer?
       Get
-        Return GetProperty(SMSIndProperty)
+        Return GetProperty(CommunicationPreferenceTypeIDProperty)
       End Get
-      Set(ByVal Value As Boolean)
-        SetProperty(SMSIndProperty, Value)
+      Set(ByVal Value As Integer?)
+        SetProperty(CommunicationPreferenceTypeIDProperty, Value)
       End Set
     End Property
 
 #End Region
 
 #Region " Methods "
+
+    Public Function GetParent() As Investor
+
+      Return CType(CType(Me.Parent, InvestorCommunicationPreferenceList).Parent, Investor)
+
+    End Function
 
     Protected Overrides Function GetIdValue() As Object
 
@@ -148,7 +150,7 @@ Namespace Investors
           LoadProperty(InvestorCommunicationPreferenceIDProperty, .GetInt32(0))
           LoadProperty(InvestorIDProperty, Singular.Misc.ZeroNothing(.GetInt32(1)))
           LoadProperty(CommunicationTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
-          LoadProperty(SMSIndProperty, .GetBoolean(3))
+          LoadProperty(CommunicationPreferenceTypeIDProperty, .GetInt32(3))
         End With
       End Using
 
@@ -162,9 +164,9 @@ Namespace Investors
 
       AddPrimaryKeyParam(cm, InvestorCommunicationPreferenceIDProperty)
 
-      cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
+      cm.Parameters.AddWithValue("@InvestorID", Me.GetParent().InvestorID)
       cm.Parameters.AddWithValue("@CommunicationTypeID", GetProperty(CommunicationTypeIDProperty))
-      cm.Parameters.AddWithValue("@SMSInd", GetProperty(SMSIndProperty))
+      cm.Parameters.AddWithValue("@CommunicationPreferenceTypeID", GetProperty(CommunicationPreferenceTypeIDProperty))
 
       Return Sub()
                'Post Save

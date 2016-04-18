@@ -148,11 +148,29 @@ Namespace Investors
         End While
       End If
 
-
       For Each child As Investor In Me
         child.CheckRules()
         For Each InvestorBankDetail As InvestorBankDetail In child.InvestorBankDetailList
           InvestorBankDetail.CheckRules()
+        Next
+      Next
+
+      parent = Nothing
+      If sdr.NextResult() Then
+        While sdr.Read
+          If parent Is Nothing OrElse parent.InvestorID <> sdr.GetInt32(1) Then
+            parent = Me.GetItem(sdr.GetInt32(1))
+          End If
+          parent.InvestorCommunicationPreferenceList.RaiseListChangedEvents = False
+          parent.InvestorCommunicationPreferenceList.Add(InvestorCommunicationPreference.GetInvestorCommunicationPreference(sdr))
+          parent.InvestorCommunicationPreferenceList.RaiseListChangedEvents = True
+        End While
+      End If
+
+      For Each child As Investor In Me
+        child.CheckRules()
+        For Each InvestorCommunicationPreference As InvestorCommunicationPreference In child.InvestorCommunicationPreferenceList
+          InvestorCommunicationPreference.CheckRules()
         Next
       Next
 
