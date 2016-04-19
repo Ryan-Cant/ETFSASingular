@@ -727,7 +727,7 @@ Namespace Integration
               .AddParagraph("Please find you attached statement") _
               .AddParagraph("Thank You") _
               .AddAttatchment(DetailedStatement.DocumentName, DetailedStatement.Document) _
-              .Save()
+              .SendAndSave(True)
           Next
         Next
 
