@@ -48,8 +48,8 @@ Namespace Maintenance
     ''' <summary>
     ''' Gets and sets the Email Template value
     ''' </summary>
-    <Display(Name:="Email Template", Description:="Template Email body text for this type of communication")>
-  Public Property EmailTemplate() As String
+    <Display(Name:="Email Template", Description:="Template Email body text for this type of communication"), Singular.DataAnnotations.TextField(True, True, 3)>
+    Public Property EmailTemplate() As String
       Get
         Return GetProperty(EmailTemplateProperty)
       End Get
@@ -62,8 +62,8 @@ Namespace Maintenance
     ''' <summary>
     ''' Gets and sets the SMS Template value
     ''' </summary>
-    <Display(Name:="SMS Template", Description:="Template SMS text for this type of communication")>
-  Public Property SMSTemplate() As String
+    <Display(Name:="SMS Template", Description:="Template SMS text for this type of communication"), Singular.DataAnnotations.TextField(True, True, 3)>
+    Public Property SMSTemplate() As String
       Get
         Return GetProperty(SMSTemplateProperty)
       End Get
