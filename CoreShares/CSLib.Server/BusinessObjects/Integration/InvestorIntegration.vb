@@ -678,21 +678,21 @@ Namespace Integration
 
       ' TODO: Change this to use global instead of local doc.
       Dim DetailedStatement = Singular.Documents.Document.NewDocument
-      'DetailedStatement = Singular.Documents.Document.GetDocument(15)
+      DetailedStatement = Singular.Documents.Document.GetDocument(17)
 
-      'If DetailedStatement Is Nothing Then
-      Try
-        Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioGuidString)
+      ''If DetailedStatement Is Nothing Then
+      'Try
+      '  Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioGuidString)
 
-        With Portfolio
-          Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
-          DetailedStatement.Document = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, StartDate, EndDate)
+      '  With Portfolio
+      '    Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
+      '    DetailedStatement.Document = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, StartDate, EndDate)
 
-        End With
+      '  End With
 
-      Catch ex As Exception
-        Throw ex
-      End Try
+      'Catch ex As Exception
+      '  Throw ex
+      'End Try
       'End If
 
       Return DetailedStatement
