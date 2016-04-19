@@ -190,7 +190,7 @@ Public Class PortfolioController
         'End If
         'End With
       Else
-        Throw New HttpException(404, "Not Found")
+        Throw New HttpException(409, "Portfolio already exists")
       End If
       Return Response
     Else

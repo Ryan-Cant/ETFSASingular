@@ -673,30 +673,27 @@ Namespace Integration
 
     Public Shared Function GetDetailedStatementFromGlobal(Investor As CSLib.Investors.Investor, PortfolioGuidString As String) As Singular.Documents.Document
 
-      Dim StartDate As Date = Singular.Misc.Dates.DateMonthStart(Now)
-      Dim EndDate As Date = Singular.Misc.Dates.DateMonthEnd(Now)
+      Dim StartDate As Date = Singular.Misc.Dates.DateMonthStart(DateAdd(DateInterval.Month, -1, Now))
+      Dim EndDate As Date = Singular.Misc.Dates.DateMonthEnd(StartDate)
 
       ' TODO: Change this to use global instead of local doc.
-      Dim DetailedStatement = New Singular.Documents.Document
-      DetailedStatement = Singular.Documents.Document.GetDocument(15)
+      Dim DetailedStatement = Singular.Documents.Document.NewDocument
+      'DetailedStatement = Singular.Documents.Document.GetDocument(15)
 
-      If DetailedStatement Is Nothing Then
-        Try
-          Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioGuidString)
+      'If DetailedStatement Is Nothing Then
+      Try
+        Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioGuidString)
 
-          With Portfolio
-            Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
-            DetailedStatement.Document = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, StartDate, EndDate)
-            '
-            ' TODO: Remove or create seperate method, using for testing...
-            'SummaryStatement = CSLib.API.GlobalAPI.Statement.GetSummaryStatement(Investor.IDNo, TaxFree, StartDate, EndDate)
+        With Portfolio
+          Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
+          DetailedStatement.Document = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, StartDate, EndDate)
 
-          End With
+        End With
 
-        Catch ex As Exception
-          Throw ex
-        End Try
-      End If
+      Catch ex As Exception
+        Throw ex
+      End Try
+      'End If
 
       Return DetailedStatement
 
@@ -708,15 +705,15 @@ Namespace Integration
       Dim Success As Boolean = False
       Try
 
-        'Set Default mail credentials for email sending
-        Singular.Emails.MailSettings.DefaultCredential = New Singular.Emails.SingularMailSettings.MailCredential() With {.FromServer = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).OutgoingMailServer,
-                                                                           .FromAddress = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).OutgoingMailAddress,
-                                                                           .FromPassword = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).GetDecryptedOutgoingMailPassword,
-                                                                           .FromAccount = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername}
+        ''Set Default mail credentials for email sending
+        'Singular.Emails.MailSettings.DefaultCredential = New Singular.Emails.SingularMailSettings.MailCredential() With {.FromServer = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).OutgoingMailServer,
+        '                                                                   .FromAddress = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).OutgoingMailAddress,
+        '                                                                   .FromPassword = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).GetDecryptedOutgoingMailPassword,
+        '                                                                   .FromAccount = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername}
 
         ' TODO: Turn off hardcoding and Fix document being stored in DB.
 
-        Dim InvestorList = CSLib.Investors.InvestorList.GetInvestorList(113)
+        Dim InvestorList = CSLib.Investors.InvestorList.GetInvestorList(113).Where(Function(f) f.InvestorStatusID >= 8)
         For Each Investor In InvestorList
           Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
           For Each Portfolio In PortfolioList
@@ -727,7 +724,7 @@ Namespace Integration
               .AddParagraph("Please find you attached statement") _
               .AddParagraph("Thank You") _
               .AddAttatchment(DetailedStatement.DocumentName, DetailedStatement.Document) _
-              .SendAndSave(True)
+              .Save()
           Next
         Next
 

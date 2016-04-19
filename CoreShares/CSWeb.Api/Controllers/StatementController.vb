@@ -9,9 +9,9 @@ Public Class StatementController
   Public Function GetStatement(PortfolioGuidString As String) As Singular.Documents.Document
 
     ' --------------For testing --------------------------
-    CSLib.Integration.InvestorIntegration.GenerateStatementEmails()
+    'CSLib.Integration.InvestorIntegration.GenerateStatementEmails()
     ' --------------For testing --------------------------
-    Dim DetailedStatement = New Singular.Documents.Document
+    Dim DetailedStatement As Singular.Documents.Document
 
     Try
       Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)

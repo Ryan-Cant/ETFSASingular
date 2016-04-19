@@ -22,8 +22,13 @@ Public Class StatementScheduleProgram
     WriteProgress("Statement Email TimeUp")
     Try
 
-      CSLib.Integration.InvestorIntegration.GenerateStatementEmails()
-      WriteProgress("Statements Generated.")
+      Dim Success = CSLib.Integration.InvestorIntegration.GenerateStatementEmails()
+      If Success Then
+        WriteProgress("Statements Generated.")
+      Else
+        WriteProgress("Statements Generation Failed.")
+      End If
+
 
     Catch ex As Exception
       WriteProgress(String.Format("Error during Statement Generation: {0}", Singular.Debug.RecurseExceptionMessage(ex)))
