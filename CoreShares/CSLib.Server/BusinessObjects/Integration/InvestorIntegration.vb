@@ -726,7 +726,7 @@ Namespace Integration
             Singular.Emails.EMailBuilder.Create(Investor.EmailAddress, "Monthly Statement") _
               .AddParagraph("Please find you attached statement") _
               .AddParagraph("Thank You") _
-              .AddAttatchment(DetailedStatement) _
+              .AddAttatchment(DetailedStatement.DocumentName, DetailedStatement.Document) _
               .Save()
           Next
         Next
