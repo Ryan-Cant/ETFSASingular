@@ -15,6 +15,7 @@
     Me.AddProgram(New GlobalScheduleProgram)
     Me.AddProgram(New SMSScheduledProgram)
     Me.AddProgram(New HyphenScheduleProgram)
+    Me.AddProgram(New StatementScheduleProgram)
     'Try
     '  WriteProgress("Break here")
     'Catch ex As Exception
