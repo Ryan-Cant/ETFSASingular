@@ -12,21 +12,15 @@
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
 
-    Dim asd = CSLib.Scheduler.SchedulerTradeRequest.NewSchedulerTradeRequest
-    asd.SubmitTradesToGlobal(Nothing)
-
-
-
-    Dim TBL = CSLib.Trades.TradeBatchList.GetTradeBatchList
-
-
-    Dim aax As New CoreShares.Service.GlobalScheduleProgram
-    aax.RunNow()
-
     'still to test
     'CSLib.API.GlobalAPI.Instrument.GetInstruments()
     'CSLib.API.GlobalAPI.Person.PostPerson(CSLib.Investors.Investor.GetInvestor(113), CSLib.Investors.PortfolioList.GetPortfolioList(113))
-    Dim i = CSLib.Investors.Investor.GetInvestor(113)
+    Dim i = CSLib.Investors.Investor.GetInvestor(109)
+    Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(i.InvestorID)
+    For Each p In PortfolioList
+      CSLib.API.GlobalAPI.Person.PostPerson(i, p)
+    Next
+
     Dim b = i.InvestorBankDetailList(0)
     CSLib.API.GlobalAPI.Banks.PostBankAccount(b.AccountName, b.AccountNo, CSLib.CommonData.Lists.BankAccountTypeList.GetItem(b.BankAccountTypeID).BankAccountType,
                                               CSLib.CommonData.Lists.BankList.GetItem(b.BankID).BankID, b.BranchCode, "Default bank account", i.IDNo)
@@ -42,7 +36,6 @@
     Dim Investor = CSLib.Investors.Investor.GetInvestor(106)
     Dim x = CSLib.API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, True)
     x = CSLib.API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, False)
-    Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
     For Each p In PortfolioList
       Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree
       CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, Singular.Misc.Dates.DateMonthStart(Now), Singular.Misc.Dates.DateMonthEnd(Now))

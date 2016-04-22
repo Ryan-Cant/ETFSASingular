@@ -11,9 +11,9 @@ Namespace API.GlobalAPI
 
 #Region " API Details "
 
-    Private Shared API_USERNAME As String = "Singular_CoreShares"
-    Private Shared API_PASSWORD As String = "Password1"
-    Private Shared API_DOMAIN As String = "https://tau-gfa-demo.lautus.net"
+    Private Shared API_USERNAME As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).API_UserName
+    Private Shared API_PASSWORD As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).API_Password
+    Private Shared API_DOMAIN As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).API_Domain
 
 #End Region
 

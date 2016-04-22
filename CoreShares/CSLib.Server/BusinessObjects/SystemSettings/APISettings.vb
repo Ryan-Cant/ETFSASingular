@@ -21,6 +21,15 @@ Namespace SystemSettings
 
 #Region " Global API "
 
+    <Category("Global API Settings"), Display(Description:="Global API Domain")>
+    Public Property API_Domain As String
+
+    <Category("Global API Settings"), Display(Description:="Global API UserName")>
+    Public Property API_UserName As String
+
+    <Category("Global API Settings"), Display(Description:="Global API Password"), PasswordPropertyText()>
+    Public Property API_Password As String
+
     <Category("Global API Settings"), Display(Description:="Enable Global API Logging of JSON requests/responses")>
     Public Property EnableGlobalAPILogging As Boolean = False
 
