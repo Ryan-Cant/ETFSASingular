@@ -188,6 +188,7 @@
     <Compile Include="Areas\HelpPage\HelpPageAreaRegistration.vb" />
     <Compile Include="Areas\HelpPage\HelpPageConfigurationExtensions.vb" />
     <Compile Include="Areas\HelpPage\Models\HelpPageApiModel.vb" />
+    <Compile Include="Areas\HelpPage\MultipleXmlDocumentationProvider.vb" />
     <Compile Include="Areas\HelpPage\SampleGeneration\HelpPageSampleGenerator.vb" />
     <Compile Include="Areas\HelpPage\SampleGeneration\HelpPageSampleKey.vb" />
     <Compile Include="Areas\HelpPage\SampleGeneration\ImageSample.vb" />
@@ -427,7 +428,7 @@
         <WebProjectProperties>
           <UseIIS>True</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>0</DevelopmentServerPort>
+          <DevelopmentServerPort>52154</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>http://localhost:49534/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>

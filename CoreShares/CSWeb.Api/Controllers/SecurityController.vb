@@ -71,8 +71,9 @@ Public Class SecurityController
         Dim NewReg As CSLib.Security.Registration = Save.SavedObject
         If Not .Success Then
 
-          If .Error IsNot Nothing AndAlso (Not TypeOf .Error Is Csla.DataPortalException OrElse .ErrorText <> "User already registered") Then
-            Throw .Error
+          If .Error IsNot Nothing AndAlso (Not TypeOf .Error Is Csla.DataPortalException OrElse .ErrorText <> "") Then
+            'Throw .Error
+            Throw New HttpException(403, "User Registration Failed")
           End If
 
           Dim ae = New APIValidationMessage()
@@ -84,12 +85,15 @@ Public Class SecurityController
         Else
 
           If Not CSLib.Integration.InvestorIntegration.GenerateRegistrationEmail(NewReg) Then
+
+            ' Throw New HttpException(500, "Verification Email not sent")
             Dim ae = New APIValidationMessage()
             ae.Detail = "Verification Email not sent"
             ae.PrimaryProperty = "Registration"
             Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
             ApiErrorList.Add(ae)
             Response.APIValidationMessageList = ApiErrorList
+
           End If
 
         End If
