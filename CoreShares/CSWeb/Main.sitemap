@@ -7,10 +7,10 @@
     <!--<siteMapNode url="~/Account/Register.aspx" title="Register" LoggedIn="false"  />-->
 
 
-    <!--<siteMapNode title="Call Centre Admin">-->
-      <siteMapNode title="Operator Comments" url="~/CallCentre/OperatorComments.aspx" loggedin ="true"></siteMapNode>
-      <!--roles="OperatorComments.Access"-->
-    <!--</siteMapNode>-->
+    <siteMapNode title="Call Centre Admin">
+      <siteMapNode title="Operator Comments" roles="OperatorComments.Access" url="~/CallCentre/OperatorComments.aspx" loggedin ="true"></siteMapNode>
+      <siteMapNode title="Document Authorisation" roles="DocumentAuthorisation.Access" url="~/CallCentre/DocumentAuthorisation.aspx" loggedin ="true"></siteMapNode>
+    </siteMapNode>
 
 
   <!--<siteMapNode title="Reports">-->

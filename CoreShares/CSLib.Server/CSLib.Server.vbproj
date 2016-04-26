@@ -107,6 +107,12 @@
     <Compile Include="BusinessObjects\CallCentre\CallTypeList.vb" />
     <Compile Include="BusinessObjects\CallCentre\ReadOnly\ROCallType.vb" />
     <Compile Include="BusinessObjects\CallCentre\ReadOnly\ROCallTypeList.vb" />
+    <Compile Include="BusinessObjects\CallCentre\ROBankDetail.vb" />
+    <Compile Include="BusinessObjects\CallCentre\ROBankDetailList.vb" />
+    <Compile Include="BusinessObjects\CallCentre\RODocument.vb" />
+    <Compile Include="BusinessObjects\CallCentre\RODocumentList.vb" />
+    <Compile Include="BusinessObjects\CallCentre\ROInvestor.vb" />
+    <Compile Include="BusinessObjects\CallCentre\ROInvestorList.vb" />
     <Compile Include="BusinessObjects\CallCentre\UserComment.vb" />
     <Compile Include="BusinessObjects\CallCentre\UserCommentList.vb" />
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerification.vb" />
