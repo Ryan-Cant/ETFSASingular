@@ -2,7 +2,10 @@
 Imports System.Web.Http
 Imports CSLib.Security
 
-
+''' <summary>
+''' handles security related issues.
+''' </summary>
+''' <remarks></remarks>
 Public Class SecurityController
   Inherits ApiController
 
@@ -11,6 +14,13 @@ Public Class SecurityController
     Public Property ExpiryDate As Date
   End Class
 
+  ''' <summary>
+  ''' Method used to get authentication token
+  ''' </summary>
+  ''' <param name="UserName"></param>
+  ''' <param name="Password"></param>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   <AllowAnonymous>
   Public Function Login(UserName As String, Password As String) As LoginResult
 
