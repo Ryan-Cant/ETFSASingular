@@ -8,13 +8,6 @@ Public Class Investor
   ''' <returns></returns>
   ''' <remarks></remarks>
   Public Property Guid As Guid
-
-  ''' <summary>
-  ''' Investor First Name
-  ''' </summary>
-  ''' <value></value>
-  ''' <returns></returns>
-  ''' <remarks></remarks>
   Public Property FirstName As String
   Public Property Surname As String
   Public Property EmailAddress As String

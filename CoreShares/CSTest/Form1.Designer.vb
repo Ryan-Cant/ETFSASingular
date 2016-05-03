@@ -119,6 +119,8 @@ Partial Class Form1
     Me.Label12 = New System.Windows.Forms.Label()
     Me.tbInvestorSurname = New System.Windows.Forms.TextBox()
     Me.TabPage3 = New System.Windows.Forms.TabPage()
+    Me.tbOTPClose = New System.Windows.Forms.TextBox()
+    Me.Label50 = New System.Windows.Forms.Label()
     Me.btCloseAccount = New System.Windows.Forms.Button()
     Me.btAddAndSignPortfolio = New System.Windows.Forms.Button()
     Me.btGetStatement = New System.Windows.Forms.Button()
@@ -171,8 +173,6 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbQueryGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.tbOTPClose = New System.Windows.Forms.TextBox()
-    Me.Label50 = New System.Windows.Forms.Label()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -208,7 +208,7 @@ Partial Class Form1
     Me.TextBox2.PasswordChar = Global.Microsoft.VisualBasic.ChrW(42)
     Me.TextBox2.Size = New System.Drawing.Size(100, 20)
     Me.TextBox2.TabIndex = 2
-    Me.TextBox2.Text = "p"
+    Me.TextBox2.Text = "P@ssw0rd"
     '
     'tbEmail
     '
@@ -1111,6 +1111,22 @@ Partial Class Form1
     Me.TabPage3.Text = "Portfolios"
     Me.TabPage3.UseVisualStyleBackColor = True
     '
+    'tbOTPClose
+    '
+    Me.tbOTPClose.Location = New System.Drawing.Point(19, 324)
+    Me.tbOTPClose.Name = "tbOTPClose"
+    Me.tbOTPClose.Size = New System.Drawing.Size(112, 20)
+    Me.tbOTPClose.TabIndex = 98
+    '
+    'Label50
+    '
+    Me.Label50.AutoSize = True
+    Me.Label50.Location = New System.Drawing.Point(16, 308)
+    Me.Label50.Name = "Label50"
+    Me.Label50.Size = New System.Drawing.Size(58, 13)
+    Me.Label50.TabIndex = 99
+    Me.Label50.Text = "OTP Close"
+    '
     'btCloseAccount
     '
     Me.btCloseAccount.Location = New System.Drawing.Point(19, 350)
@@ -1574,22 +1590,6 @@ Partial Class Form1
     Me.tbQueryGUID.Name = "tbQueryGUID"
     Me.tbQueryGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbQueryGUID.TabIndex = 62
-    '
-    'tbOTPClose
-    '
-    Me.tbOTPClose.Location = New System.Drawing.Point(19, 324)
-    Me.tbOTPClose.Name = "tbOTPClose"
-    Me.tbOTPClose.Size = New System.Drawing.Size(112, 20)
-    Me.tbOTPClose.TabIndex = 98
-    '
-    'Label50
-    '
-    Me.Label50.AutoSize = True
-    Me.Label50.Location = New System.Drawing.Point(16, 308)
-    Me.Label50.Name = "Label50"
-    Me.Label50.Size = New System.Drawing.Size(58, 13)
-    Me.Label50.TabIndex = 99
-    Me.Label50.Text = "OTP Close"
     '
     'Form1
     '

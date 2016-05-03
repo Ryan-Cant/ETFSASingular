@@ -81,10 +81,10 @@ Public Class SecurityController
         Dim NewReg As CSLib.Security.Registration = Save.SavedObject
         If Not .Success Then
 
-          If .Error IsNot Nothing AndAlso (Not TypeOf .Error Is Csla.DataPortalException OrElse .ErrorText <> "") Then
-            'Throw .Error
-            Throw New HttpException(403, "User Registration Failed")
-          End If
+          'If .Error IsNot Nothing AndAlso (Not TypeOf .Error Is Csla.DataPortalException OrElse .ErrorText <> "") Then
+          '  'Throw .Error
+          '  Throw New HttpException(403, "User Registration Failed")
+          'End If
 
           Dim ae = New APIValidationMessage()
           ae.Detail = .ErrorText

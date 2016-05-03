@@ -240,6 +240,7 @@
     <Compile Include="Library\APIValidationMessage.vb" />
     <Compile Include="Library\APIResponse.vb" />
     <Compile Include="Library\APIHelpers.vb" />
+    <Compile Include="Library\ResponseMediaFormatter.vb" />
     <Compile Include="Library\FileMediaFormatter.vb" />
     <Compile Include="Library\APIReadOnlyControllerBase.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
