@@ -17,24 +17,24 @@ Public Class SecurityController
   ''' <summary>
   ''' Method used to get authentication token
   ''' </summary>
-  ''' <param name="UserName"></param>
-  ''' <param name="Password"></param>
   ''' <returns></returns>
   ''' <remarks></remarks>
   <AllowAnonymous>
-  Public Function Login(UserName As String, Password As String) As LoginResult
+  Public Function Login(<FromBody> ByVal LoginDetails As Api.Models.LoginDetails) As LoginResult
+
+    'Public Function Login(UserName As String, Password As String) As LoginResult
 
     'Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
     'APIHelpers.AddCustomResponseHeaders(HttpResponse)
 
-    If Singular.Misc.IsNullNothingOrEmpty(UserName) OrElse Singular.Misc.IsNullNothingOrEmpty(Password) Then
+    If Singular.Misc.IsNullNothingOrEmpty(LoginDetails.UserName) OrElse Singular.Misc.IsNullNothingOrEmpty(LoginDetails.Password) Then
       Throw New HttpResponseException(HttpStatusCode.BadRequest)
     End If
 
     'Login 
     ''Singular.Encryption.GetStringHash(Password, True)},
     If Singular.Web.Security.WebPrinciple(Of CSLib.Security.CSIdentity).Login(
-        New Singular.Security.IdentityCriterea With {.Username = UserName, .Password = Password},
+        New Singular.Security.IdentityCriterea With {.Username = LoginDetails.UserName, .Password = LoginDetails.Password},
         Singular.Web.Security.AuthType.HTTPHeader) Then
 
       Dim Ident As Singular.Web.Security.IWebIdentity = Singular.Web.Security.GetPrinciple.Identity
@@ -49,7 +49,14 @@ Public Class SecurityController
 
   End Function
 
-  ' POST api/Register
+  ''' <summary>
+  ''' Method used to request a Verification email in order to register a new Investor.
+  ''' A new Email will be sent if the registration is still pending confirmation.
+  ''' If the email address links to a registered user, the registration will fail.
+  ''' </summary>
+  ''' <param name="RegisterModel"></param>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   <AllowAnonymous>
   Public Function Register(<FromBody> ByVal RegisterModel As Api.Models.Registration) As APIResponse
 
@@ -125,6 +132,15 @@ Public Class SecurityController
   End Function
 
   ' PUT api/Register
+  ''' <summary>
+  ''' !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  ''' Temporary method used to Override the Email Verification process.
+  ''' This will not be included in the final API.
+  ''' !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  ''' </summary>
+  ''' <param name="EmailAddress"></param>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   <AllowAnonymous>
   Public Function ActivateRegistation(ByVal EmailAddress As String) As APIResponse
 
@@ -157,7 +173,14 @@ Public Class SecurityController
 
   End Function
 
-
+  ''' <summary>
+  ''' This method accepts the query string that is included in the URL that is emailed to the user.
+  ''' If the Query String is valid and matches a Registration request that is pending Verification, the request will be Verified.
+  ''' Once this step is complete, the Investor can log in.
+  ''' </summary>
+  ''' <param name="QueryString"></param>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   <AllowAnonymous>
   Public Function ActivateRegistationEmail(ByVal QueryString As String) As APIResponse
 
@@ -191,7 +214,13 @@ Public Class SecurityController
 
   End Function
 
-
+  ''' <summary>
+  ''' Generates a Forgot password email to the specified email address.
+  ''' The email will contain a URL that will redirect the user to a page where they are able to reset their password.
+  ''' </summary>
+  ''' <param name="ForgotPasswordModel"></param>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   <AllowAnonymous>
   Public Function ForgotPassword(<FromBody> ByVal ForgotPasswordModel As Api.Models.ForgotPassword) As APIResponse
 
@@ -213,6 +242,13 @@ Public Class SecurityController
 
   End Function
 
+  ''' <summary>
+  ''' Method used to reset an Investor's Password.
+  ''' This method requires the Query String that is included in the URL supplied in the Forgot Password Email, as well as the new Password.
+  ''' </summary>
+  ''' <param name="UpdatePasswordModel"></param>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   <AllowAnonymous>
   Public Function UpdatePassword(<FromBody> ByVal UpdatePasswordModel As Api.Models.UpdatePassword) As APIResponse
 

@@ -1,14 +1,51 @@
-﻿Public Class Portfolio
+﻿
+Public Class Portfolio
   Inherits APIModelBase
 
+  ''' <summary>
+  ''' GUID created in the Coreshares database when creating a new portfolio
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Property Guid As Guid
+
+  ''' <summary>
+  ''' Unique Portfolio identifier defined in the Coreshares database.
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Property PortfolioID As Integer
-  Public Property InvestorID As Integer
+
+  ''' <summary>
+  ''' Unique Portfolio Type Identifier from the Portfolio Types list.
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Property PortfolioTypeID As Integer
-  'Public Property PrimaryInd As Boolean
+
+  ''' <summary>
+  ''' This date will be populated once the user has accepted the Terms for the specific portfolio type.
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Property TermsAcceptedDate As Date?
-  Public Property ClosedDate As Date?
-  Public Property Password As String
+
+End Class
+
+
+Public Class PostPortfolio
+
+  ''' <summary>
+  ''' Unique Portfolio Type Identifier from the Portfolio Types list.
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property PortfolioTypeID As Integer
 
 End Class
 
@@ -16,25 +53,52 @@ End Class
 Public Class PortfolioSign
   Inherits APIModelBase
 
-  Public Property PortfolioID As Integer
+  ''' <summary>
+  ''' GUID relating to the Portfolio that the user is accepting the terms for. 
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property Guid As Guid
+
+  ''' <summary>
+  ''' User's password, required to verify the user when accepting terms.
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Property Password As String
 
 End Class
+
 
 Public Class PortfolioOpenAndSign
   Inherits APIModelBase
 
+  ''' <summary>
+  ''' Unique Portfolio Type Identifier from the Portfolio Types list.
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Property PortfolioTypeID As Integer
+
+  ''' <summary>
+  ''' User's password, required to verify the user when accepting terms.
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Property Password As String
 
 End Class
 
-Public Class PortfolioClose
-  Inherits APIModelBase
+'Public Class PortfolioClose
+'  Inherits APIModelBase
 
-  Public Property Guid As Guid
-  Public Property PortfolioTypeID As Integer
-  Public Property Password As String
-  Public Property OTP As String
+'  Public Property Guid As Guid
+'  Public Property PortfolioTypeID As Integer
+'  Public Property Password As String
+'  Public Property OTP As String
 
-End Class
+'End Class

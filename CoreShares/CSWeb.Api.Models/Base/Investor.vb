@@ -11,6 +11,13 @@ Public Class Investor
   Public Property FirstName As String
   Public Property Surname As String
   Public Property EmailAddress As String
+
+  ''' <summary>
+  ''' One Time Pin Method (1 - Email ; 2 - SMS)
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Property OTPMethod As Integer
   Public Property CellNo As String
   Public Property IDNo As String

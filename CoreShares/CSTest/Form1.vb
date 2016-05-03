@@ -28,13 +28,22 @@ Public Class Form1
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
 
-    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security/Login?UserName=" + TextBox1.Text + "&Password=" + TextBox2.Text), HttpWebRequest)
+    'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security/Login?UserName=" + TextBox1.Text + "&Password=" + TextBox2.Text), HttpWebRequest)
+
+
+    Dim LoginDetails As New CSWeb.Api.Models.LoginDetails With {
+      .UserName = TextBox1.Text,
+      .Password = TextBox2.Text
+    }
+
+    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security/Login"), HttpWebRequest)
+
     httpWebRequest.ContentType = "application/json"
     httpWebRequest.Method = "POST"
 
     Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
 
-      streamWriter.Write(False)
+      streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(LoginDetails))
       streamWriter.Flush()
       streamWriter.Close()
 
@@ -357,7 +366,7 @@ Public Class Form1
     If LoggedIn() Then
 
       Dim PortfolioSign As New CSWeb.Api.Models.PortfolioSign() With {
-        .PortfolioID = tbPortfolioIDSign.Text,
+        .Guid = Guid.Parse(tbPortfolioGUID.Text),
         .Password = tbPasswordSign.Text
       }
 
@@ -1067,21 +1076,21 @@ Public Class Form1
   End Sub
 
   Private Sub btChangePassword_Click(sender As Object, e As EventArgs) Handles btChangePassword.Click
-    If LoggedIn() Then
+    ' If LoggedIn() Then
 
-      'Dim GUID As Guid
-      'GUID = GUID.NewGuid()
+    'Dim GUID As Guid
+    'GUID = GUID.NewGuid()
 
-      Dim ChangePassword As New CSWeb.Api.Models.ChangePassword() With {
-        .OldPassword = tbOldPassword.Text,
-        .NewPassword = tbNewPassword.Text
-      }
-      '.Guid = GUID,
-      '.InvestorID = tbInvestorID.Text,
+    Dim ChangePassword As New CSWeb.Api.Models.ChangePassword() With {
+      .OldPassword = tbOldPassword.Text,
+      .NewPassword = tbNewPassword.Text
+    }
+    '.Guid = GUID,
+    '.InvestorID = tbInvestorID.Text,
 
-      Post("Investor", "ChangePassword", ChangePassword)
+    Post("Investor", "ChangePassword", ChangePassword)
 
-    End If
+    ' End If
 
 
   End Sub
@@ -1140,7 +1149,7 @@ Public Class Form1
     Dim UpdatePassword As New CSWeb.Api.Models.UpdatePassword() With {
       .QueryString = tbQueryString.Text,
       .NewPassword = tbNewPassword.Text
-}
+  }
 
     'Post("Security", "ForgotPassword", ForgotPassword)
 
@@ -1350,7 +1359,7 @@ Public Class Form1
 
   End Sub
 
-  
+
   Private Sub btGetStatement_Click(sender As Object, e As EventArgs) Handles btGetStatement.Click
 
     If JsonToken <> "" Then
@@ -1373,7 +1382,7 @@ Public Class Form1
         Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
         Dim ms As New IO.MemoryStream
         Using resp = httpResponse.GetResponseStream()
-          
+
           Dim x As New IO.FileStream("C:\" + httpResponse.Headers("X_FILENAME"), IO.FileMode.Create)
           resp.CopyTo(x)
           x.Close()
@@ -1420,23 +1429,24 @@ Public Class Form1
     End If
   End Sub
 
-  Private Sub btCloseAccount_Click(sender As Object, e As EventArgs) Handles btCloseAccount.Click
-    If LoggedIn() Then
+  'Private Sub btCloseAccount_Click(sender As Object, e As EventArgs) Handles btCloseAccount.Click
+  '  If LoggedIn() Then
 
 
-      Dim PortfolioClose As New CSWeb.Api.Models.PortfolioClose() With {
-        .Guid = Guid.Parse(tbPortfolioGUID.Text),
-        .PortfolioTypeID = tbPortfolioTypeID.Text,
-        .Password = tbPasswordSign.Text,
-        .OTP = tbOTPClose.Text
-      }
-      '.Guid = GUID,
-      '.InvestorID = tbInvestorID.Text,
+  '    Dim PortfolioClose As New CSWeb.Api.Models.PortfolioClose() With {
+  '      .Guid = Guid.Parse(tbPortfolioGUID.Text),
+  '      .PortfolioTypeID = tbPortfolioTypeID.Text,
+  '      .Password = tbPasswordSign.Text,
+  '      .OTP = tbOTPClose.Text
+  '    }
+  '    '.Guid = GUID,
+  '    '.InvestorID = tbInvestorID.Text,
 
-      Post("Portfolio", "CloseAccount", PortfolioClose)
+  '    Post("Portfolio", "CloseAccount", PortfolioClose)
 
-    End If
-  End Sub
+  '  End If
+  'End Sub
+
 End Class
 
 

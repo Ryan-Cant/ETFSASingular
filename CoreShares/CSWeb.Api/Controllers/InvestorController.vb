@@ -47,9 +47,9 @@ Public Class InvestorController
   'End Sub
 
 
-  Public Function CheckInvestorBalance() As Boolean
-    Return True
-  End Function
+  'Public Function CheckInvestorBalance() As Boolean
+  '  Return True
+  'End Function
 
   Public Function GetFICAVerified() As Api.Models.Investor
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
