@@ -42,6 +42,9 @@ Namespace SystemSettings
     <Category("Global API Settings"), Display(Description:="Constant Fee Split Name")>
     Public Property FeeSplitName As String
 
+    <Category("Global API Settings"), Display(Description:="Constant Fee Split OID")>
+    Public Property FeeSplitOID As String
+
     <Category("Global API Settings"), Display(Description:="Constant Fee Structure Name")>
     Public Property FeeStructureName As String
 

@@ -24,12 +24,13 @@ Namespace API.GlobalAPI
       End If
       If String.IsNullOrEmpty(investor_oid) Then investor_oid = Person.GetInvestorOID(IDNo)
 
-      Dim agency_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).AgencyName '"CIA!" '"87538717757028807" '"Peaceful Valley (PVC)"
-      Dim ifa_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).IFAName '"IFA-123!" '86975767803606690
-      Dim fee_split_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).FeeSplitName '"177329235327730624" '"Standard"
-      Dim fee_structure_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).FeeStructureName '"Default Fee Structure"
+      Dim agency_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).AgencyName
+      Dim ifa_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).IFAName
+      Dim fee_split_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).FeeSplitOID
+      Dim fee_split As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).FeeSplitOID
+      Dim fee_structure_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).FeeStructureName
 
-      Dim contract As New Contract.Post_Contract(Now.Date, agency_name, ifa_name, investor_oid, fee_split_name, fee_structure_name, product_name)
+      Dim contract As New Contract.Post_Contract(Now.Date, agency_name, ifa_name, investor_oid, fee_split, fee_structure_name, product_name)
       Dim InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(contract, , False)
       Dim result As String = GlobalAPI.GetResponseStreamResult(contract.GetMethod, HttpWebRequestType.POST, InputJson)
 
@@ -43,7 +44,7 @@ Namespace API.GlobalAPI
       Dim contractsLink As String = Person.GetRoles_Link(IDNo, "contracts")
       Dim [error] As String = ""
       Dim result As String = GlobalAPI.GetResponseStreamResult(contractsLink, HttpWebRequestType.GET, [error])
-      If String.IsNullOrEmpty([error]) Then
+      If String.IsNullOrEmpty([error]) AndAlso Not String.IsNullOrEmpty(result) Then
         list = (From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
                 Select New Get_Contract(e.number, e.id.split(":")(3), e.product, e.links)).ToList
       End If

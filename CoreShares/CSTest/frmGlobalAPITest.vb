@@ -15,12 +15,12 @@
     'still to test
     'CSLib.API.GlobalAPI.Instrument.GetInstruments()
     'CSLib.API.GlobalAPI.Person.PostPerson(CSLib.Investors.Investor.GetInvestor(113), CSLib.Investors.PortfolioList.GetPortfolioList(113))
-    Dim i = CSLib.Investors.Investor.GetInvestor(109)
+    Dim i = CSLib.Investors.Investor.GetInvestor(119)
     Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(i.InvestorID)
     For Each p In PortfolioList
       CSLib.API.GlobalAPI.Person.PostPerson(i, p)
     Next
-
+    Debug.Print(CSLib.API.GlobalAPI.GlobalAPI.GetCountries)
     Dim b = i.InvestorBankDetailList(0)
     CSLib.API.GlobalAPI.Banks.PostBankAccount(b.AccountName, b.AccountNo, CSLib.CommonData.Lists.BankAccountTypeList.GetItem(b.BankAccountTypeID).BankAccountType,
                                               CSLib.CommonData.Lists.BankList.GetItem(b.BankID).BankID, b.BranchCode, "Default bank account", i.IDNo)

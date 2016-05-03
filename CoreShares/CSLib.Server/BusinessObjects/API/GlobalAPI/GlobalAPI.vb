@@ -97,7 +97,9 @@ Namespace API.GlobalAPI
 
     Public Shared Function GetCountries() As Object
 
-      Return System.Web.Helpers.Json.Decode(GlobalAPI.GetResponseStreamResult("/role/investors/options", API.HttpWebRequestType.GET))
+      Dim obj = System.Web.Helpers.Json.Decode(GlobalAPI.GetResponseStreamResult("/rest/party/people/options", API.HttpWebRequestType.GET))
+      Dim c_oid As String = CType(obj.country.elements, System.Web.Helpers.DynamicJsonArray).Where(Function(f) f.text = "South Africa").FirstOrDefault.id
+      Return c_oid.Split(":")(3)
 
     End Function
 

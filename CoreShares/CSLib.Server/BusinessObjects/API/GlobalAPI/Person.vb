@@ -17,26 +17,29 @@ Namespace API.GlobalAPI
         Dim person As New c_person_post(I.FirstName, I.Surname, I.IDNo, I.FirstName(0), I.BirthDate, I.Gender, "English", "Single", I.Title)
         Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(person, , False)
 
-        'create the party
-        result = GlobalAPI.GetResponseStreamResult(person.GetMethod, HttpWebRequestType.POST, InputJson)
+        Dim person_oid As String = ""
+        Dim o As Object
+        Dim ids As System.Web.Helpers.DynamicJsonArray
+        Dim investor_oid As String
+        If Not PersonExists(I.IDNo, person_oid) Then
+          'create the party
+          result = GlobalAPI.GetResponseStreamResult(person.GetMethod, HttpWebRequestType.POST, InputJson)
+          o = System.Web.Helpers.Json.Decode(result)
+          'confirm the create party by caling submit
+          If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).AutoApprovePerson Then result = GlobalAPI.GetAndExecuteLink(o.links, "submit_request")
+          ids = o.all_ids
+          person_oid = ids(0).split(":")(3)
+          'create the investor using the oid from the party
+          Dim investor As New Investor(person_oid, GlobalAPI.GetCountries, I.TaxNumber, person.personal_detail.id_number, "Email")
+          InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(investor, , False)
+          result = GlobalAPI.GetResponseStreamResult(investor.GetMethod, HttpWebRequestType.POST, InputJson)
 
-        Dim o As Object = System.Web.Helpers.Json.Decode(result)
-
-        'confirm the create party by caling submit
-        If Not Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).AutoApprovePerson Then result = GlobalAPI.GetAndExecuteLink(o.links, "submit_request")
-
-        Dim ids As System.Web.Helpers.DynamicJsonArray = o.all_ids
-        Dim person_oid As String = ids(0).split(":")(3)
-        Dim links As System.Web.Helpers.DynamicJsonArray = o.personal_detail.person.links
-
-        'create the investor using the oid from the party
-        Dim investor As New Investor(person_oid, "3377699720528288", I.TaxNumber, person.personal_detail.id_number, "Email")
-        InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(investor, , False)
-        result = GlobalAPI.GetResponseStreamResult(investor.GetMethod, HttpWebRequestType.POST, InputJson)
-
-        o = System.Web.Helpers.Json.Decode(result)
-        ids = o.all_ids
-        Dim investor_oid As String = ids(0).split(":")(3)
+          o = System.Web.Helpers.Json.Decode(result)
+          ids = o.all_ids
+          investor_oid = ids(0).split(":")(3)
+        Else
+          investor_oid = GetInvestorOID(I.IDNo)
+        End If
 
         'now create the contract
         Contract.PostContract(person.personal_detail.id_number, CommonData.Lists.PortFolioTypeList.GetItem(P.PortfolioTypeID).TaxFree, investor_oid)
@@ -52,9 +55,10 @@ Namespace API.GlobalAPI
 
     End Sub
 
-    Public Shared Function PersonExists(IDNo As String) As Boolean
+    Public Shared Function PersonExists(IDNo As String, ByRef person_oid As String) As Boolean
 
-      Return Not String.IsNullOrEmpty(GetPersonOID(IDNo))
+      person_oid = GetPersonOID(IDNo)
+      Return Not String.IsNullOrEmpty(person_oid)
 
     End Function
 
