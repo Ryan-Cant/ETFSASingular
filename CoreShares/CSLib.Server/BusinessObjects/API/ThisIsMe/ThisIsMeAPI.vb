@@ -411,6 +411,56 @@ Namespace API
 
     End Function
 
+    Public Shared Function Invite(id_number As String, first_name As String, last_name As String, email_address As String, gender As String, title As String,
+                     callback As String, activation_link As String, reason_text As String, ByRef ErrorLog As String) As InviteResponse
+
+      Dim inv As New InviteRequest(first_name, last_name, email_address, gender, title, New List(Of ThisIsMeFile), activation_link, reason_text)
+      Dim response As String
+
+      ErrorLog &= vbCrLf & "Before Register call"
+      response = GetHttpResponseString(InviteMethod, inv.GetParamNames, inv.GetParamValues, inv.GetModules, inv.files, ErrorLog)
+      Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
+      ErrorLog &= vbCrLf & "After Register call"
+      Return ir
+
+    End Function
+
+    Public Shared Function AppendIdentityModule(tim_id As String, email_address As String, id_number As String, id_copy As ThisIsMeFile)
+
+      Dim app As New AppendRequest With {.tim_id = tim_id}
+
+      app.SetIdentityModule(id_number, ThisIsMeAPI.id_type)
+      If id_copy IsNot Nothing Then app.files = New List(Of ThisIsMeFile) From {id_copy}
+      Dim response As String = GetHttpResponseString(AppendMethod, app.GetParamNames, app.GetParamValues, app.GetModules, app.files, "")
+
+      CSLib.API.ThisIsMeAPI.AddAlert(email_address, CSLib.API.ThisIsMeAPI.AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, tim_id, {ModuleTypeNames.identity})
+      Return response
+      'Dim p() = app.GetType.GetProperties(System.Reflection.BindingFlags.Instance + System.Reflection.BindingFlags.Public)
+      'Dim ParamNames(p.Length - 1) As String, ParamValues(p.Length - 1) As String
+      'For i As Integer = 0 To p.Length - 1
+      '  ParamNames(i) = p(i).Name
+      '  ParamValues(i) = CallByName(app, p(i).Name, Microsoft.VisualBasic.CallType.Get, Nothing)
+      'Next
+      'Dim response As String = GetHttpResponseString("/append/", ParamNames, ParamValues, app.GetModules)
+      'Dim ir As AppendResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
+
+
+    End Function
+
+    Public Shared Function AppendAddressModule(tim_id As String, email_address As String,
+                                               postal_code As String, street_1 As String, street_2 As String, suburb As String, city As String, province As String, country As String,
+                                               proof_of_address As ThisIsMeFile)
+
+      Dim app As New AppendRequest With {.tim_id = tim_id}
+      app.SetAddressModule(postal_code, street_1, street_2, suburb, city, province, country)
+      If proof_of_address IsNot Nothing Then app.files = New List(Of ThisIsMeFile) From {proof_of_address}
+      Dim response As String = GetHttpResponseString(AppendMethod, app.GetParamNames, app.GetParamValues, app.GetModules, app.files, "")
+
+      CSLib.API.ThisIsMeAPI.AddAlert(email_address, CSLib.API.ThisIsMeAPI.AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, tim_id, {ModuleTypeNames.address})
+      Return response
+
+    End Function
+
     'Public Async Sub TestInvite()
 
     '  If Not Authenticate() Then Exit Sub
@@ -887,6 +937,7 @@ Namespace API
       Inherits PersonRequestBase
 
       Public Property tim_id As String = ""
+      Public Property files As List(Of ThisIsMeFile)
 
     End Class
 

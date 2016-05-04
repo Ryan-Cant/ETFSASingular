@@ -12,6 +12,8 @@
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
 
+    CSLib.API.GlobalAPI.Instrument.GetInstruments()
+
     'still to test
     'CSLib.API.GlobalAPI.Instrument.GetInstruments()
     'CSLib.API.GlobalAPI.Person.PostPerson(CSLib.Investors.Investor.GetInvestor(113), CSLib.Investors.PortfolioList.GetPortfolioList(113))
@@ -92,6 +94,28 @@
 
   Private Sub ubtThisIsMe_Click(sender As Object, e As EventArgs) Handles ubtThisIsMe.Click
 
+    Dim i = CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID")))
+    Dim InvDocs = CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList(i.InvestorID)
+    Dim id_doc = InvDocs.Where(Function(f) f.DocumentTypeID = CSLib.CommonData.Enums.DocumentType.Identity).FirstOrDefault
+    Dim id_file As CSLib.API.ThisIsMeAPI.ThisIsMeFile = Nothing
+    If id_doc IsNot Nothing Then
+      Dim Document = Singular.Documents.Document.GetDocument(id_doc.DocumentID)
+      id_file = New CSLib.API.ThisIsMeAPI.ThisIsMeFile(CSLib.API.ThisIsMeAPI.module.identity, Document.Document, Document.DocumentName)
+    End If
+    Dim address_doc = InvDocs.Where(Function(f) f.DocumentTypeID = CSLib.CommonData.Enums.DocumentType.ProofOfAddress).FirstOrDefault
+    Dim address_file As CSLib.API.ThisIsMeAPI.ThisIsMeFile = Nothing
+    If address_doc IsNot Nothing Then
+      Dim Document = Singular.Documents.Document.GetDocument(address_doc.DocumentID)
+      address_file = New CSLib.API.ThisIsMeAPI.ThisIsMeFile(CSLib.API.ThisIsMeAPI.module.address, Document.Document, Document.DocumentName)
+    End If
+    Dim Province = ""
+    If i.ProvinceID <> 0 Then Province = CSLib.Maintenance.ROProvinceList.GetROProvinceList.GetItem(i.ProvinceID).Province
+
+    'MsgBox(i.ToString)
+    Dim ir As CSLib.API.ThisIsMeAPI.InviteResponse = CSLib.API.ThisIsMeAPI.Invite(i.IDNo, i.FirstName, i.Surname, i.EmailAddress, i.Gender, i.Title, CSLib.API.ThisIsMeAPI.CallbackURL, "", "", "")
+    Dim r As String = CSLib.API.ThisIsMeAPI.AppendIdentityModule(ir.response.tim_id, i.EmailAddress, i.IDNo, id_file)
+    r = CSLib.API.ThisIsMeAPI.AppendAddressModule(ir.response.tim_id, i.EmailAddress, i.PostalCode, i.AddressLine1, i.AddressLine2, i.Suburb, i.City, Province, "South Africa", address_file)
+
     TestCallBack()
 
 
@@ -107,9 +131,6 @@
 
     'MsgBox(Singular.Settings.ConnectionString)
     CSLib.API.ThisIsMeAPI.GetAlertsList()
-    Dim i = CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID")))
-    'MsgBox(i.ToString)
-    CSLib.Integration.InvestorIntegration.SubmitFICAVerification(i)
     CSLib.API.ThisIsMeAPI.VerificationStatus("TIM_1EB2863F-D6B107B1-98F5C1A0", "8303195068085")
     CSLib.API.ThisIsMeAPI.TokenConfirmation("TIM_1EB2863F-D6B107B1-98F5C1A0", "299153D7-12FB74A3-479F991D")
     Exit Sub
