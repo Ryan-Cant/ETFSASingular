@@ -5,16 +5,9 @@ Imports System.Net.Http
 Public Class ResponseMediaFormatter
   Inherits Http.Formatting.MediaTypeFormatter
 
-  Private ReadOnly _serializerSettings As JsonSerializerSettings
-  Private _serializer As JsonSerializer
-  Private _defaultEncoding As UTF8Encoding
-
   Public Sub New()
-    _serializerSettings = If(_serializerSettings, New JsonSerializerSettings())
     SupportedMediaTypes.Add(New System.Net.Http.Headers.MediaTypeHeaderValue("text/json"))
     SupportedMediaTypes.Add(New System.Net.Http.Headers.MediaTypeHeaderValue("application/json"))
-    _serializer = JsonSerializer.Create(_serializerSettings)
-    _defaultEncoding = New UTF8Encoding(False, True)
   End Sub
 
   Public Overrides Function CanReadType(type As Type) As Boolean
