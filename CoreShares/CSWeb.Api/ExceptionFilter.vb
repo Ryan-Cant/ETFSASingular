@@ -12,7 +12,7 @@ Public Class ExceptionFilter
       Dim ErrorPagePath As String = actionExecutedContext.Request.RequestUri.ToString
       Dim ErrorID = Singular.Web.WebError.LogError(actionExecutedContext.Exception, actionExecutedContext.Request.Method.ToString & " " & ErrorPagePath.Substring(ErrorPagePath.LastIndexOf("/") + 1))
 
-      If TypeOf actionExecutedContext.Exception Is HttpException OrElse TypeOf actionExecutedContext.Exception Is InvalidOperationException Then
+      If TypeOf actionExecutedContext.Exception Is HttpException Then
         actionExecutedContext.Exception = New HttpResponseException(New HttpResponseMessage(CType(actionExecutedContext.Exception, HttpException).GetHttpCode()) With
                                                                     {
                                                                       .Content = New StringContent(CSWeb.Api.Models.Helpers.Serialize(actionExecutedContext.Exception.Message & " ErrorID: " & ErrorID))
