@@ -26,7 +26,7 @@ Public Class WebApiApplication
     Singular.Documents.Settings.DocumentHashesEnabled = True
 
     GlobalConfiguration.Configuration.Formatters.Add(New FileMediaFormatter)
-    'GlobalConfiguration.Configuration.Formatters.Insert(0, New ResponseMediaFormatter)
+    GlobalConfiguration.Configuration.Formatters.Insert(0, New ResponseMediaFormatter)
 
     'Set Default mail credentials for email sending
     Singular.Emails.MailSettings.DefaultCredential = New Singular.Emails.SingularMailSettings.MailCredential() With {.FromServer = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).OutgoingMailServer,

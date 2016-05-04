@@ -79,7 +79,7 @@ Public Class SecurityController
       Dim Response As New APIResponse()
       Response.GUID = Reg.Guid
       Response.ObjectType = RegisterModel.GetType.Name
-      
+
       Dim Save As Singular.SaveHelper = Reg.TrySave(GetType(CSLib.Security.RegistrationList))
 
       With Save
