@@ -30,16 +30,8 @@ Public Class ResponseMediaFormatter
     If TypeOf value Is APIResponse AndAlso Not DirectCast(value, APIResponse).Success Then
       HttpContext.Current.Response.StatusCode = 400
     End If
-
-    'Create task writing the serialized content
-    Return Threading.Tasks.Task.Factory.StartNew(
-      Sub()
-        Dim Encoding As Encoding = _defaultEncoding
-        Using jsonTextWriter As JsonTextWriter = New JsonTextWriter(New IO.StreamWriter(writeStream, Encoding)) With {.CloseOutput = False}
-          _serializer.Serialize(jsonTextWriter, value)
-          jsonTextWriter.Flush()
-        End Using
-      End Sub)
+    Dim jsonFormatter As System.Net.Http.Formatting.JsonMediaTypeFormatter = System.Web.Http.GlobalConfiguration.Configuration.Formatters.Where(Function(f) TypeOf f Is System.Net.Http.Formatting.JsonMediaTypeFormatter).FirstOrDefault
+    Return jsonFormatter.WriteToStreamAsync(type, value, writeStream, content, transportContext)
 
   End Function
 
