@@ -24,14 +24,21 @@ Public MustInherit Class ApiAuthFilter
 
         Dim AuthHeader = actionContext.Request.Headers.GetValues("Token")
 
-        If Singular.Misc.IsNullNothingOrEmpty(AuthHeader) Then
+        If Singular.Misc.IsNullNothingOrEmpty(AuthHeader) OrElse Singular.Misc.IsNullNothingOrEmpty(AuthHeader(0)) Then
           'actionContext.Response.StatusCode = Net.HttpStatusCode.Unauthorized
-          Throw New HttpException(HttpStatusCode.Unauthorized, "Invalid Token.")
+          Throw New HttpException(HttpStatusCode.Unauthorized, "Token header is empty.")
           HttpContext.Current.Response.StatusCode = Net.HttpStatusCode.Unauthorized
         Else
 
           Dim Param = AuthHeader(0)
-          Dim ti As Singular.Web.Security.TokenInfo = Singular.Web.Security.GetTokenInfo(Param)
+          Dim ti As Singular.Web.Security.TokenInfo
+
+          Try
+            ti = Singular.Web.Security.GetTokenInfo(Param)
+          Catch ex As Exception
+            Throw New HttpException(HttpStatusCode.Unauthorized, "Invalid Token")
+          End Try
+
           If ti.ExpiryDate > Now Then
 
             Dim SUser As Singular.Security.IPrincipal
