@@ -8,7 +8,7 @@ Namespace API.GlobalAPI
 
   Public Class Contract
 
-    Public Shared Function GetIRRCalculation()
+    Public Shared Function GetIRRCalculation(I As Investors.Investor)
 
       Dim conn As New MySql.Data.MySqlClient.MySqlConnection
       Dim myConnectionString As String
@@ -24,7 +24,7 @@ Namespace API.GlobalAPI
             "inner join tau_live.investor i on p.id = i.party_id" & vbCrLf &
             "inner join tau_live.contract c on i.id = c.investor_id" & vbCrLf &
             "inner join tau_live.transaction_summary_report tsr on tsr.policy_no = c.policy_no" & vbCrLf &
-            "where p.id_no = '';"
+            "where p.id_no = '" & I.IDNo & "';"
           cmd.CommandType = CommandType.Text
           Dim reader As MySql.Data.MySqlClient.MySqlDataReader = cmd.ExecuteReader
           While reader.Read()
