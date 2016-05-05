@@ -22,11 +22,17 @@ Namespace SystemSettings
     <Display(Description:="Enable Global API Logging of JSON requests/responses")>
     Public Property Test As Boolean = False
 
+#Region " Hyphen Settings "
+
     <Category("Hyphen Settings"), Display(Description:="User Profile")>
     Public Property HyphenUserProfile As String = ""
 
     <Category("Hyphen Settings"), Display(Description:="Key")>
     Public Property HyphenKey As String = ""
+
+#End Region
+
+#Region " Trade Cost "
 
     <Category("Trade Cost"), Display(description:="Strate Cost Percentage")>
     Public Property StrateCostPercentage As Decimal
@@ -52,7 +58,33 @@ Namespace SystemSettings
     <Category("Trade Cost"), Display(description:="Brokerage")>
     Public Property Brokerage As Decimal
 
+#End Region
 
+#Region " MySQL Replication database settings "
+
+    <Category("MySQL Replication"), Display(name:="Server")>
+    Public Property MySQLReplicationServer As String
+
+    <Category("MySQL Replication"), Display(name:="Port")>
+    Public Property MySQLReplicationPort As String
+
+    <Category("MySQL Replication"), Display(name:="Username")>
+    Public Property MySQLReplicationUsername As String
+
+    <Category("MySQL Replication"), Display(name:="Password"), PasswordPropertyText(True)>
+    Public Property MySQLReplicationPassword As String
+
+    <Category("MySQL Replication"), Display(name:="Database")>
+    Public Property MySQLReplicationDatabase As String
+
+    <Category("MySQL Replication"), Display(name:="Connection String")>
+    Public ReadOnly Property MySQLReplicationDatabaseConnectionString As String
+      Get
+        Return Singular.Data.MySQL.ConnectionString(MySQLReplicationServer, MySQLReplicationDatabase, MySQLReplicationUsername, MySQLReplicationPassword, MySQLReplicationPort)
+      End Get
+    End Property
+
+#End Region
 
   End Class
 

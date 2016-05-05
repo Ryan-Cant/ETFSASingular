@@ -12,6 +12,8 @@
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
 
+    CSLib.API.GlobalAPI.Contract.GetIRRCalculation()
+
     CSLib.API.GlobalAPI.Instrument.GetInstruments()
 
     'still to test

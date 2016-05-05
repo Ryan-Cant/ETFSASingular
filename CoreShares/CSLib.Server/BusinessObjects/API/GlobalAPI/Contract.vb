@@ -8,6 +8,40 @@ Namespace API.GlobalAPI
 
   Public Class Contract
 
+    Public Shared Function GetIRRCalculation()
+
+      Dim conn As New MySql.Data.MySqlClient.MySqlConnection
+      Dim myConnectionString As String
+
+      myConnectionString = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GeneralSettings).MySQLReplicationDatabaseConnectionString
+
+      Try
+        conn.ConnectionString = myConnectionString
+        conn.Open()
+        Using cmd = conn.CreateCommand()
+          cmd.CommandText = "select p.id_no, tsr.*" & vbCrLf &
+            "from tau_live.party p" & vbCrLf &
+            "inner join tau_live.investor i on p.id = i.party_id" & vbCrLf &
+            "inner join tau_live.contract c on i.id = c.investor_id" & vbCrLf &
+            "inner join tau_live.transaction_summary_report tsr on tsr.policy_no = c.policy_no" & vbCrLf &
+            "where p.id_no = '';"
+          cmd.CommandType = CommandType.Text
+          Dim reader As MySql.Data.MySqlClient.MySqlDataReader = cmd.ExecuteReader
+          While reader.Read()
+            System.Diagnostics.Debug.WriteLine(reader(0) & " - " & reader(1) & " - " & reader(2))
+          End While
+
+        End Using
+
+
+      Catch ex As MySql.Data.MySqlClient.MySqlException
+        Throw ex
+      Finally
+        conn.Close()
+      End Try
+
+    End Function
+
     ''' <summary>
     ''' This will create a contract for the investor. If 'investor_oid' is left blank the IDNo will be used to fetch it
     ''' </summary>
@@ -145,9 +179,9 @@ Namespace API.GlobalAPI
     Public Class PortfolioBalance
 
       Public Property TaxFreeInd As Boolean
-      Public Property CashAvailable As Decimal = 0
-      Public Property TotalBalance As Decimal = 0
-      Public Property AvailableBalance As Decimal = 0
+      Public Property CashAvailable As Decimal = 0 'Share cash balance from dividends and left over bits from trades
+      'Public Property TotalBalance As Decimal = 0
+      Public Property AvailableBalance As Decimal = 0 'Value of ETFs to switch or sell (take cash)
       Public Property Instruments As New List(Of InstrumentBalance)
       Public Property ValuationDate As Date
       Public Property PendingBalance As Decimal = 0
