@@ -53,6 +53,12 @@ Namespace API.GlobalAPI
     Public Shared Function PostContract(IDNo As String, TaxFreeInd As Boolean, Optional investor_oid As String = "")
 
       Dim product_name As String = GlobalAPI.GetProductName(TaxFreeInd)
+      Dim c As List(Of Get_Contract) = Nothing
+      Try
+        c = GetContracts(IDNo)
+      Catch ex As Exception
+
+      End Try
       If GetContracts(IDNo).Where(Function(f) f.product = product_name).FirstOrDefault IsNot Nothing Then
         Throw New Exception(String.Format("'{0}' already exists for person: {1}", product_name, IDNo))
       End If
@@ -60,7 +66,7 @@ Namespace API.GlobalAPI
 
       Dim agency_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).AgencyName
       Dim ifa_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).IFAName
-      Dim fee_split_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).FeeSplitOID
+      Dim fee_split_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).FeeSplitName
       Dim fee_split As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).FeeSplitOID
       Dim fee_structure_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).FeeStructureName
 
@@ -160,7 +166,8 @@ Namespace API.GlobalAPI
       For Each portfolio_values In obj.portfolio_values.elements
         For Each unit_values In portfolio_values.unit_values.elements
 
-          Dim ib = pb.Instruments.Where(Function(f) f.InstrumentCode = unit_values.instrument.code).First
+          Dim ib = pb.Instruments.Where(Function(f) f.InstrumentCode = unit_values.instrument.code).FirstOrDefault
+          If ib Is Nothing Then Continue For
           With ib
             .UnitsTotal = unit_values.units_total.number
             .ValueTotal = unit_values.value_total.number

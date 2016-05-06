@@ -47,6 +47,7 @@ Namespace API.GlobalAPI
         Instrument.sell_price = obj.elements(obj.elements.Length - 1).sell_price.number
       Next
 
+
       Return list
 
     End Function

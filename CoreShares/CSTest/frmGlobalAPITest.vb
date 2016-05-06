@@ -12,14 +12,19 @@
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
 
-    CSLib.API.GlobalAPI.Contract.GetIRRCalculation()
+    Dim s = CSLib.Scheduler.SchedulerTradeRequest.NewSchedulerTradeRequest
+    s.SubmitTradesToGlobal(Nothing)
+    'Dim s As New CoreShares.Service.GlobalScheduleProgram
+    's.TestTimeUp()
+
+    Dim i = CSLib.Investors.Investor.GetInvestor(109)
+    CSLib.API.GlobalAPI.Contract.GetIRRCalculation(i)
 
     CSLib.API.GlobalAPI.Instrument.GetInstruments()
 
     'still to test
     'CSLib.API.GlobalAPI.Instrument.GetInstruments()
     'CSLib.API.GlobalAPI.Person.PostPerson(CSLib.Investors.Investor.GetInvestor(113), CSLib.Investors.PortfolioList.GetPortfolioList(113))
-    Dim i = CSLib.Investors.Investor.GetInvestor(119)
     Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(i.InvestorID)
     For Each p In PortfolioList
       CSLib.API.GlobalAPI.Person.PostPerson(i, p)
@@ -37,14 +42,22 @@
     'Dim str As String = "[{""info"": {""update_from"": ""VS0"", ""update_to"": ""VS1"", ""update_type"": ""PROFILE VERIFICATION STATUS CHANGE""}, ""timestamp"": ""2016-02-15T14:32:36.368429+00:00"", ""triggered_alert"": ""WHEN A USERS VERIFICATION STATUS CHANGES"", ""tim_id"": ""TIM_9DFF707B-84589E67-1D575E2A"", ""module"": null}]"
     'Dim obj As CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange() = Newtonsoft.Json.JsonConvert.DeserializeObject(Of CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange())(str)
 
-    Dim Investor = CSLib.Investors.Investor.GetInvestor(106)
-    Dim x = CSLib.API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, True)
+    Dim Investor = CSLib.Investors.Investor.GetInvestor(109)
+    Dim x = CSLib.API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, False)
     x = CSLib.API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, False)
     For Each p In PortfolioList
       Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree
-      CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, Singular.Misc.Dates.DateMonthStart(Now), Singular.Misc.Dates.DateMonthEnd(Now))
-      CSLib.API.GlobalAPI.Statement.GetSummaryStatement(Investor.IDNo, TaxFree, Singular.Misc.Dates.DateMonthStart(Now), Singular.Misc.Dates.DateMonthEnd(Now))
+      Dim b1 = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, Singular.Misc.Dates.DateMonthStart(Now), Singular.Misc.Dates.DateMonthEnd(Now))
+      Dim b2 = CSLib.API.GlobalAPI.Statement.GetSummaryStatement(Investor.IDNo, TaxFree, Singular.Misc.Dates.DateMonthStart(Now), Singular.Misc.Dates.DateMonthEnd(Now))
       'CSLib.Integration.InvestorIntegration.CheckAvailableBalance(Investor, p.PortfolioID, 0)
+      Dim ms As New IO.MemoryStream(b1)
+      Dim file As New IO.FileStream("contract_detailed_statement_pdf.pdf", IO.FileMode.Create)
+      ms.CopyTo(file)
+      file.Close()
+      ms = New IO.MemoryStream(b2)
+      file = New IO.FileStream("contract_summary_statement_pdf.pdf", IO.FileMode.Create)
+      ms.CopyTo(file)
+      file.Close()
     Next
 
     'CSLib.API.GlobalAPI.Withdrawals.PostRecurringWithdrawal("8303195068085", True, Now, 6, 1000, "Monthly", "March", "162411061562066939", 100, {""}, {100})
