@@ -1328,15 +1328,15 @@ Public Class Form1
       'GUID = GUID.NewGuid()
 
 
-      Dim RecurringTradeRequest As New CSWeb.Api.Models.RecurringTradeRequest() With {
+      Dim RecurringTradeRequestPost As New CSWeb.Api.Models.RecurringTradeRequestPost() With {
       .InstrumentID = IIf(tbInstrumentID.Text = "", Nothing, tbInstrumentID.Text),
       .PortfolioID = tbPortfolioID.Text,
-      .DebitOrderDate = udDODate.Value,
+      .DebitOrderDay = tbDoD.Text,
       .Amount = tbAmount.Text
       }
       '.Guid = GUID,
 
-      Post("RecurringTradeRequest", "PostRecurringTradeRequest", RecurringTradeRequest)
+      Post("RecurringTradeRequest", "PostRecurringTradeRequest", RecurringTradeRequestPost)
 
     End If
 
@@ -1346,12 +1346,12 @@ Public Class Form1
     If LoggedIn() Then
 
 
-      Dim RecurringTradeRequest As New CSWeb.Api.Models.RecurringTradeRequest() With {
+      Dim RecurringTradeRequestCancel As New CSWeb.Api.Models.RecurringTradeRequestCancel() With {
       .InstrumentID = IIf(tbInstrumentID.Text = "", Nothing, tbInstrumentID.Text),
       .PortfolioID = tbPortfolioID.Text
       }
 
-      Post("RecurringTradeRequest", "CancelRecurringTradeRequest", RecurringTradeRequest)
+      Post("RecurringTradeRequest", "CancelRecurringTradeRequest", RecurringTradeRequestCancel)
 
     End If
   End Sub
@@ -1367,13 +1367,27 @@ Public Class Form1
 
 
   Private Sub btGetStatement_Click(sender As Object, e As EventArgs) Handles btGetStatement.Click
+    '.StartDate = tbStartDate.Text,
+    '.EndDate = tbEndDate.Text
+
+    Dim GetStatement As New CSWeb.Api.Models.GetStatement() With {
+      .PortfolioGuid = Guid.Parse(tbPortfolioGUID.Text)
+    }
+
+
+
 
     If JsonToken <> "" Then
       Dim RequestValue As String
       RequestValue = tbPortfolioGUID.Text
 
-      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Statement/GetStatement?PortfolioGuidString=" + RequestValue), HttpWebRequest)
+      'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Statement/GetStatement?PortfolioGuidString=" + RequestValue), HttpWebRequest)
+
+      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Statement/PostStatement"), HttpWebRequest)
+
       httpWebRequest.ContentType = "application/octet-stream"
+      httpWebRequest.ContentType = "application/json"
+      httpWebRequest.Method = "POST"
 
       Dim root As JToken = JObject.Parse(JsonToken)
       Dim Token As JToken = root("AuthToken")
@@ -1381,9 +1395,18 @@ Public Class Form1
 
       httpWebRequest.Headers.Set("Token", Token.ToString)
 
+
       Try
 
         TestUtils.OverrideCertificateValidation()
+
+        Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+          streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(GetStatement))
+          streamWriter.Flush()
+          streamWriter.Close()
+
+        End Using
 
         Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
         Dim ms As New IO.MemoryStream
@@ -1419,6 +1442,8 @@ Public Class Form1
     End If
   End Sub
 
+
+
   Private Sub btAddAndSignPortfolio_Click(sender As Object, e As EventArgs) Handles btAddAndSignPortfolio.Click
     If LoggedIn() Then
 
@@ -1453,6 +1478,13 @@ Public Class Form1
   '  End If
   'End Sub
 
+  Private Sub btGetDoD_Click(sender As Object, e As EventArgs) Handles btGetDoD.Click
+
+    If LoggedIn() Then
+      GetList("RecurringTradeRequest", "GetDebitOrderDaysList")
+    End If
+
+  End Sub
 End Class
 
 

@@ -29,7 +29,7 @@ Public Class RecurringTradeRequestController
       Dim RecurringTradeRequest = New Api.Models.RecurringTradeRequest
       RecurringTradeRequest.RecurringTradeRequestID = Detail.GetParent().RecurringTradeRequestID
       RecurringTradeRequest.PortfolioID = Detail.GetParent().PortfolioID
-      RecurringTradeRequest.DebitOrderDate = Detail.GetParent().DebitOrderDate
+      RecurringTradeRequest.DebitOrderDay = Detail.GetParent().DebitOrderDay
       RecurringTradeRequest.InstrumentID = Detail.InstrumentID
       RecurringTradeRequest.Amount = Detail.Amount
       RecurringTradeRequestList.Add(RecurringTradeRequest)
@@ -40,9 +40,9 @@ Public Class RecurringTradeRequestController
   End Function
 
 
-  Public Function PostRecurringTradeRequest(<FromBody()> ByVal Model As Api.Models.RecurringTradeRequest) As APIResponse
+  Public Function PostRecurringTradeRequest(<FromBody()> ByVal Model As Api.Models.RecurringTradeRequestPost) As APIResponse
 
-    Dim rtr = CSLib.Integration.InvestorIntegration.CreateRecurringTradeRequest(Model.PortfolioID, Model.DebitOrderDate, Model.InstrumentID, Model.Amount)
+    Dim rtr = CSLib.Integration.InvestorIntegration.CreateRecurringTradeRequest(Model.PortfolioID, Model.DebitOrderDay, Model.InstrumentID, Model.Amount)
     Dim Response As New APIResponse()
 
 
@@ -69,7 +69,7 @@ Public Class RecurringTradeRequestController
   End Function
 
 
-  Public Function CancelRecurringTradeRequest(<FromBody()> ByVal Model As Api.Models.RecurringTradeRequest) As APIResponse
+  Public Function CancelRecurringTradeRequest(<FromBody()> ByVal Model As Api.Models.RecurringTradeRequestCancel) As APIResponse
 
     ' TODO: Change this to CancelRecurringTradeRequest
     Dim rtr = CSLib.Integration.InvestorIntegration.CancelRecurringTradeRequest(Model.PortfolioID, Model.InstrumentID)
@@ -105,5 +105,23 @@ Public Class RecurringTradeRequestController
 
   End Function
 
+
+
+  Public Function GetDebitOrderDaysList() As List(Of Api.Models.DebitOrderDays)
+
+    ' Return Enum to the API
+    Dim Dod = System.Enum.GetValues(GetType(CSLib.CommonData.Enums.DebitOrderDays))
+    Dim DebitOrderDaysList = New List(Of Api.Models.DebitOrderDays)
+
+    For Each Detail In Dod
+      Dim DebitOrderDay = New Api.Models.DebitOrderDays
+      DebitOrderDay.DayOfMonth = Detail.GetHashCode
+      DebitOrderDay.Description = Detail.ToString
+      DebitOrderDaysList.Add(DebitOrderDay)
+    Next
+
+    Return DebitOrderDaysList
+
+  End Function
 
 End Class

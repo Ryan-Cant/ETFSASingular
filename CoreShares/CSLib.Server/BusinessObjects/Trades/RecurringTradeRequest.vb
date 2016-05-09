@@ -44,7 +44,7 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared DebitOrderFrequencyIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.DebitOrderFrequencyID, "Debit Order Frequency", Nothing)
+    Public Shared DebitOrderFrequencyIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.DebitOrderFrequencyID, "Debit Order Frequency", 1)
     ''' <summary>
     ''' Gets and sets the Debit Order Frequency value
     ''' </summary>
@@ -74,18 +74,19 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared DebitOrderDateProperty As PropertyInfo(Of Date) = RegisterProperty(Of Date)(Function(c) c.DebitOrderDate, "Debit Order Date")
+
+    Public Shared DebitOrderDayProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.DebitOrderDay, "Debit Order Day")
     ''' <summary>
-    ''' Gets and sets the Debit Order Date value
+    ''' Gets and sets the Debit Order Day value
     ''' </summary>
-    <Display(Name:="Debit Order Date", Description:="Day of the month that the debit order must go off the investors bank account"),
-    Required(ErrorMessage:="Debit Order Date required")>
-  Public Property DebitOrderDate As Date
+    <Display(Name:="Debit Order Day", Description:="Day of the month that the debit order must go off the investors bank account"),
+    Required(ErrorMessage:="Debit Order Day required")>
+    Public Property DebitOrderDay As Integer
       Get
-        Return GetProperty(DebitOrderDateProperty)
+        Return GetProperty(DebitOrderDayProperty)
       End Get
-      Set(ByVal Value As Date)
-        SetProperty(DebitOrderDateProperty, Value)
+      Set(ByVal Value As Integer)
+        SetProperty(DebitOrderDayProperty, Value)
       End Set
     End Property
 
@@ -287,7 +288,7 @@ Namespace Trades
           LoadProperty(PortfolioIDProperty, Singular.Misc.ZeroNothing(.GetInt32(1)))
           LoadProperty(DebitOrderFrequencyIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
           LoadProperty(EscalationPercentageProperty, .GetDecimal(3))
-          LoadProperty(DebitOrderDateProperty, .GetValue(4))
+          LoadProperty(DebitOrderDayProperty, .GetInt32(4))
           LoadProperty(StartDateProperty, .GetValue(5))
           LoadProperty(EndDateProperty, .GetValue(6))
           LoadProperty(SubmittedDateTimeProperty, .GetValue(7))
@@ -310,7 +311,7 @@ Namespace Trades
       cm.Parameters.AddWithValue("@PortfolioID", GetProperty(PortfolioIDProperty))
       cm.Parameters.AddWithValue("@DebitOrderFrequencyID", GetProperty(DebitOrderFrequencyIDProperty))
       cm.Parameters.AddWithValue("@EscalationPercentage", GetProperty(EscalationPercentageProperty))
-      cm.Parameters.AddWithValue("@DebitOrderDate", New SmartDate(GetProperty(DebitOrderDateProperty)).DBValue)
+      cm.Parameters.AddWithValue("@DebitOrderDay", GetProperty(DebitOrderDayProperty))
       cm.Parameters.AddWithValue("@StartDate", New SmartDate(GetProperty(StartDateProperty)).DBValue)
       cm.Parameters.AddWithValue("@EndDate", Singular.Misc.NothingDBNull(EndDate))
       cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))

@@ -6,7 +6,7 @@ Public Class StatementController
   Inherits ApiController
 
 
-  Public Function GetStatement(PortfolioGuidString As String) As Singular.Documents.Document
+  Public Function PostStatement(<FromBody()> ByVal Model As Api.Models.GetStatement) As Singular.Documents.Document
 
     ' --------------For testing --------------------------
     'CSLib.Integration.InvestorIntegration.GenerateStatementEmails()
@@ -15,10 +15,11 @@ Public Class StatementController
 
     Try
       Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-      DetailedStatement = CSLib.Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, PortfolioGuidString)
+      DetailedStatement = CSLib.Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, Model.PortfolioGuid.ToString, Model.StartDate, Model.EndDate)
     Catch ex As Exception
       'Throw New HttpException(500, "Internal Server error: " + ex.Message)
-      Throw New HttpResponseException(HttpStatusCode.InternalServerError)
+      Throw New HttpException(HttpStatusCode.InternalServerError, "Statement not Found")
+      'Throw New HttpResponseException(HttpStatusCode.InternalServerError)
     End Try
 
     Return DetailedStatement

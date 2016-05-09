@@ -171,7 +171,7 @@ Namespace Integration
 
 #Region " Trades "
 
-    Public Shared Function CreateRecurringTradeRequest(PortfolioID As Integer, DebitOrderDate As Date, InstrumentID As Integer, Amount As Decimal) As CSLib.Trades.RecurringTradeRequest
+    Public Shared Function CreateRecurringTradeRequest(PortfolioID As Integer, DebitOrderDay As Integer, InstrumentID As Integer, Amount As Decimal) As CSLib.Trades.RecurringTradeRequest
 
       ' First Create/find Existing Recurring Trade Requests
       Dim rtrl = CSLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(PortfolioID)
@@ -201,7 +201,7 @@ Namespace Integration
         .EndDate = Nothing
         .StartDate = Nothing
         .PortfolioID = PortfolioID
-        .DebitOrderDate = DebitOrderDate
+        .DebitOrderDay = DebitOrderDay
         .DebitOrderFrequencyID = CommonData.Enums.DebitOrderFrequency.Monthly
 
 
@@ -671,28 +671,28 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function GetDetailedStatementFromGlobal(Investor As CSLib.Investors.Investor, PortfolioGuidString As String) As Singular.Documents.Document
+    Public Shared Function GetDetailedStatementFromGlobal(Investor As CSLib.Investors.Investor, PortfolioGuidString As String, StartDate As Date, EndDate As Date) As Singular.Documents.Document
 
-      Dim StartDate As Date = Singular.Misc.Dates.DateMonthStart(DateAdd(DateInterval.Month, -1, Now))
-      Dim EndDate As Date = Singular.Misc.Dates.DateMonthEnd(StartDate)
+      ' TODO: Remove these Date Overrides
+      StartDate = Singular.Misc.Dates.DateMonthStart(DateAdd(DateInterval.Month, -1, Now))
+      EndDate = Singular.Misc.Dates.DateMonthEnd(StartDate)
 
-      ' TODO: Change this to use global instead of local doc.
       Dim DetailedStatement = Singular.Documents.Document.NewDocument
-      DetailedStatement = Singular.Documents.Document.GetDocument(17)
+      'DetailedStatement = Singular.Documents.Document.GetDocument(17)
 
-      ''If DetailedStatement Is Nothing Then
-      'Try
-      '  Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioGuidString)
+      'If DetailedStatement Is Nothing Then
+      Try
+        Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioGuidString)
 
-      '  With Portfolio
-      '    Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
-      '    DetailedStatement.Document = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, StartDate, EndDate)
+        With Portfolio
+          Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
+          DetailedStatement.Document = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, StartDate, EndDate)
 
-      '  End With
+        End With
 
-      'Catch ex As Exception
-      '  Throw ex
-      'End Try
+      Catch ex As Exception
+        Throw ex
+      End Try
       'End If
 
       Return DetailedStatement
@@ -713,12 +713,15 @@ Namespace Integration
 
         ' TODO: Turn off hardcoding and Fix document being stored in DB.
 
+        Dim StartDate As Date = Singular.Misc.Dates.DateMonthStart(DateAdd(DateInterval.Month, -1, Now))
+        Dim EndDate As Date = Singular.Misc.Dates.DateMonthEnd(StartDate)
+
         Dim InvestorList = CSLib.Investors.InvestorList.GetInvestorList(113).Where(Function(f) f.InvestorStatusID >= 8)
         For Each Investor In InvestorList
           Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
           For Each Portfolio In PortfolioList
             Dim DetailedStatement As Singular.Documents.Document
-            DetailedStatement = CSLib.Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, Portfolio.Guid.ToString)
+            DetailedStatement = CSLib.Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, Portfolio.Guid.ToString, StartDate, EndDate)
 
             Singular.Emails.EMailBuilder.Create(Investor.EmailAddress, "Monthly Statement") _
               .AddParagraph("Please find you attached statement") _

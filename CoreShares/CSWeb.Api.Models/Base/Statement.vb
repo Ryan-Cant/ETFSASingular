@@ -1,7 +1,8 @@
-﻿Public Class Statement
+﻿Public Class GetStatement
   Inherits APIModelBase
 
-  Public Property Guid As Guid
-  Public Property Document As Byte()
+  Public Property PortfolioGuid As Guid
+  Public Property StartDate As Date
+  Public Property EndDate As Date
 
 End Class

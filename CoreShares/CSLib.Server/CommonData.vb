@@ -195,6 +195,12 @@ Public Class CommonData
       Monthly = 1
     End Enum
 
+    Public Enum DebitOrderDays As Integer
+      FirstOfMonth = 1
+      MidMonth = 15
+      MonthEnd = 31
+    End Enum
+
 
   End Class
 
