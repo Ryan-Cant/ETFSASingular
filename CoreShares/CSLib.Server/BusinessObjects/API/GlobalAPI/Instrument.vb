@@ -43,8 +43,9 @@ Namespace API.GlobalAPI
 
 
         If String.IsNullOrEmpty(result) Or obj.elements.Length = 0 Then Continue For
-        Instrument.buy_price = obj.elements(obj.elements.Length - 1).buy_price.number
-        Instrument.sell_price = obj.elements(obj.elements.Length - 1).sell_price.number
+        Decimal.TryParse(obj.elements(obj.elements.Length - 1).buy_price.number, Instrument.buy_price)
+        Decimal.TryParse(obj.elements(obj.elements.Length - 1).sell_price.number, Instrument.sell_price)
+
       Next
 
 

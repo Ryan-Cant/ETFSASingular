@@ -21,6 +21,8 @@
     CSLib.API.GlobalAPI.Contract.GetIRRCalculation(i)
 
     CSLib.API.GlobalAPI.Instrument.GetInstruments()
+    Dim InstrumentList = CSLib.Maintenance.InstrumentList.GetInstrumentList()
+    CSLib.Integration.InvestorIntegration.UpdateInstrumentListPrices(InstrumentList)
 
     'still to test
     'CSLib.API.GlobalAPI.Instrument.GetInstruments()

@@ -757,6 +757,7 @@ Namespace Integration
               If .InstrumentCode = GI.instrument Then
                 .BuyPrice = GI.buy_price
                 .SellPrice = GI.sell_price
+                Exit For
               End If
             Next
           End With
