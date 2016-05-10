@@ -162,7 +162,7 @@ Public Class Form1
 
     If JsonToken <> "" Then
 
-      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Document/InsertDocument"), HttpWebRequest)
+      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Document/InsertIDDocument"), HttpWebRequest)
       httpWebRequest.ContentType = "application/octet-stream"
 
       Dim root As JToken = JObject.Parse(JsonToken)
@@ -1383,7 +1383,7 @@ Public Class Form1
 
       'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Statement/GetStatement?PortfolioGuidString=" + RequestValue), HttpWebRequest)
 
-      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Statement/PostStatement"), HttpWebRequest)
+      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Statement/RequestStatement"), HttpWebRequest)
 
       httpWebRequest.ContentType = "application/octet-stream"
       httpWebRequest.ContentType = "application/json"
@@ -1483,6 +1483,58 @@ Public Class Form1
     If LoggedIn() Then
       GetList("RecurringTradeRequest", "GetDebitOrderDaysList")
     End If
+
+  End Sub
+
+  Private Sub btSubmitPoR_Click(sender As Object, e As EventArgs) Handles btSubmitPoR.Click
+
+    Dim Path As String
+    Path = tbDocPath.Text
+
+    Dim FileBytes As Byte()
+    FileBytes = File.ReadAllBytes(Path)
+
+    If JsonToken <> "" Then
+
+      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Document/InsertPoRDocument"), HttpWebRequest)
+      httpWebRequest.ContentType = "application/octet-stream"
+
+      Dim root As JToken = JObject.Parse(JsonToken)
+      Dim Token As JToken = root("AuthToken")
+      Dim ExpireDate As JToken = root("ExpiryDate")
+
+      httpWebRequest.Headers.Set("Token", Token.ToString)
+      httpWebRequest.Headers.Set("X_FILENAME", Path)
+
+      httpWebRequest.Method = "POST"
+      httpWebRequest.ContentLength = FileBytes.Length
+
+
+      Dim str = httpWebRequest.GetRequestStream()
+      str.Write(FileBytes, 0, FileBytes.Length)
+
+
+      Try
+
+        TestUtils.OverrideCertificateValidation()
+
+        Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+        Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+          Dim result = streamReader.ReadToEnd()
+          tbDocumentID.Text = result
+          MessageBox.Show(result)
+        End Using
+      Catch ex As Exception
+        Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+          Dim err = sr.ReadToEnd()
+          MessageBox.Show(err)
+        End Using
+      End Try
+
+    Else
+      MessageBox.Show("Please Login first")
+    End If
+
 
   End Sub
 End Class

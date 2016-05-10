@@ -141,6 +141,8 @@ Partial Class Form1
     Me.Label32 = New System.Windows.Forms.Label()
     Me.tbPortfolioGUID = New System.Windows.Forms.TextBox()
     Me.TabPage4 = New System.Windows.Forms.TabPage()
+    Me.tbDoD = New System.Windows.Forms.TextBox()
+    Me.Label49 = New System.Windows.Forms.Label()
     Me.btGetDoD = New System.Windows.Forms.Button()
     Me.btGetRecurringTradeRequests = New System.Windows.Forms.Button()
     Me.btCancelRecurring = New System.Windows.Forms.Button()
@@ -172,8 +174,7 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbQueryGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.tbDoD = New System.Windows.Forms.TextBox()
-    Me.Label49 = New System.Windows.Forms.Label()
+    Me.btSubmitPoR = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -483,6 +484,7 @@ Partial Class Form1
     '
     'TabPage2
     '
+    Me.TabPage2.Controls.Add(Me.btSubmitPoR)
     Me.TabPage2.Controls.Add(Me.btGetFAQs)
     Me.TabPage2.Controls.Add(Me.tbOTP)
     Me.TabPage2.Controls.Add(Me.btVerifyOTP)
@@ -751,11 +753,11 @@ Partial Class Form1
     '
     'btSubmitDoc
     '
-    Me.btSubmitDoc.Location = New System.Drawing.Point(321, 345)
+    Me.btSubmitDoc.Location = New System.Drawing.Point(350, 345)
     Me.btSubmitDoc.Name = "btSubmitDoc"
     Me.btSubmitDoc.Size = New System.Drawing.Size(111, 23)
     Me.btSubmitDoc.TabIndex = 74
-    Me.btSubmitDoc.Text = "Submit Document"
+    Me.btSubmitDoc.Text = "Submit ID Doc"
     Me.btSubmitDoc.UseVisualStyleBackColor = True
     '
     'Label31
@@ -1333,6 +1335,22 @@ Partial Class Form1
     Me.TabPage4.Text = "Trade Requests"
     Me.TabPage4.UseVisualStyleBackColor = True
     '
+    'tbDoD
+    '
+    Me.tbDoD.Location = New System.Drawing.Point(11, 352)
+    Me.tbDoD.Name = "tbDoD"
+    Me.tbDoD.Size = New System.Drawing.Size(112, 20)
+    Me.tbDoD.TabIndex = 100
+    '
+    'Label49
+    '
+    Me.Label49.AutoSize = True
+    Me.Label49.Location = New System.Drawing.Point(8, 336)
+    Me.Label49.Name = "Label49"
+    Me.Label49.Size = New System.Drawing.Size(83, 13)
+    Me.Label49.TabIndex = 101
+    Me.Label49.Text = "Debit Order Day"
+    '
     'btGetDoD
     '
     Me.btGetDoD.Location = New System.Drawing.Point(174, 350)
@@ -1585,21 +1603,14 @@ Partial Class Form1
     Me.tbQueryGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbQueryGUID.TabIndex = 62
     '
-    'tbDoD
+    'btSubmitPoR
     '
-    Me.tbDoD.Location = New System.Drawing.Point(11, 352)
-    Me.tbDoD.Name = "tbDoD"
-    Me.tbDoD.Size = New System.Drawing.Size(112, 20)
-    Me.tbDoD.TabIndex = 100
-    '
-    'Label49
-    '
-    Me.Label49.AutoSize = True
-    Me.Label49.Location = New System.Drawing.Point(8, 336)
-    Me.Label49.Name = "Label49"
-    Me.Label49.Size = New System.Drawing.Size(83, 13)
-    Me.Label49.TabIndex = 101
-    Me.Label49.Text = "Debit Order Day"
+    Me.btSubmitPoR.Location = New System.Drawing.Point(233, 345)
+    Me.btSubmitPoR.Name = "btSubmitPoR"
+    Me.btSubmitPoR.Size = New System.Drawing.Size(111, 23)
+    Me.btSubmitPoR.TabIndex = 98
+    Me.btSubmitPoR.Text = "Submit PoR Doc"
+    Me.btSubmitPoR.UseVisualStyleBackColor = True
     '
     'Form1
     '
@@ -1776,5 +1787,6 @@ Partial Class Form1
   Friend WithEvents btGetDoD As System.Windows.Forms.Button
   Friend WithEvents tbDoD As System.Windows.Forms.TextBox
   Friend WithEvents Label49 As System.Windows.Forms.Label
+  Friend WithEvents btSubmitPoR As System.Windows.Forms.Button
 
 End Class

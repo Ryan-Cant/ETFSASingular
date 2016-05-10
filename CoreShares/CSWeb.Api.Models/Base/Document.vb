@@ -1,5 +1,5 @@
 ﻿
-Public Class Document
+Public Class Document_OLD
   Inherits APIModelBase
 
   Public Property Guid As Guid

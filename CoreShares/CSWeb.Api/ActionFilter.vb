@@ -3,6 +3,16 @@
 Public Class ActionFilter
   Inherits Filters.ActionFilterAttribute
 
+  Public Overrides Sub OnActionExecuted(actionExecutedContext As Filters.HttpActionExecutedContext)
+    MyBase.OnActionExecuted(actionExecutedContext)
+
+    Dim ResponseString As String = ""
+    ResponseString = actionExecutedContext.Response.Content.ReadAsStringAsync.Status.ToString + "; " + actionExecutedContext.Response.Content.ReadAsStringAsync.Result.ToString
+
+    LogEvent(actionExecutedContext.Request.RequestUri.ToString, actionExecutedContext.Request.Method.ToString, ResponseString)
+
+  End Sub
+
   Public Overrides Sub OnActionExecuting(actionContext As Controllers.HttpActionContext)
     MyBase.OnActionExecuting(actionContext)
 

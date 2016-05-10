@@ -5,10 +5,100 @@ Imports System.Net.Http
 Public Class DocumentController
   Inherits ApiController
 
+  ''' <summary>
+  ''' Inserts the supplied document and creates an Investor Document of Type ID Document
+  ''' </summary>
+  ''' <param name="Document"></param>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   <HttpPost>
-  Public Function InsertDocument(Document As Singular.Documents.Document) As Integer
+  Public Function InsertIDDocument(Document As Singular.Documents.Document) As APIResponse
 
-    Return Document.Save.DocumentID
+    Dim Response As New APIResponse()
+    Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+
+    Try
+      ' First Save Document
+      Dim Doc = Document.Save
+      If Not IsNothing(Doc) Then
+
+        Dim InvestorDocument = CSLib.Investors.InvestorDocument.NewInvestorDocument
+        InvestorDocument.DocumentID = Doc.DocumentID
+        InvestorDocument.DocumentTypeID = 1 ' ID
+
+        With InvestorDocument.TrySave(GetType(CSLib.Investors.InvestorDocumentList))
+          Response.Success = .Success
+          Response.GUID = InvestorDocument.Guid
+          If Not .Success Then
+            If .Error IsNot Nothing Then
+              Throw .Error
+            End If
+
+            APIHelpers.BuildErrorLists(ApiErrorList, InvestorDocument)
+            Response.APIValidationMessageList = ApiErrorList
+
+          End If
+        End With
+
+      Else
+        Throw New HttpException(HttpStatusCode.NotFound, "Document Not Found")
+      End If
+
+
+    Catch ex As Exception
+      Throw New HttpException(HttpStatusCode.InternalServerError, "Document Failed to save")
+    End Try
+
+    Return Response
+
+  End Function
+
+
+  ''' <summary>
+  ''' Inserts the supplied document and creates an Investor Document of Type Proof of Residence Document
+  ''' </summary>
+  ''' <param name="Document"></param>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  <HttpPost>
+  Public Function InsertPoRDocument(Document As Singular.Documents.Document) As APIResponse
+
+    Dim Response As New APIResponse()
+    Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+
+    Try
+      ' First Save Document
+      Dim Doc = Document.Save
+      If Not IsNothing(Doc) Then
+
+        Dim InvestorDocument = CSLib.Investors.InvestorDocument.NewInvestorDocument
+        InvestorDocument.DocumentID = Doc.DocumentID
+        InvestorDocument.DocumentTypeID = 2 ' ID
+
+        With InvestorDocument.TrySave(GetType(CSLib.Investors.InvestorDocumentList))
+          Response.Success = .Success
+          Response.GUID = InvestorDocument.Guid
+          If Not .Success Then
+            If .Error IsNot Nothing Then
+              Throw .Error
+            End If
+
+            APIHelpers.BuildErrorLists(ApiErrorList, InvestorDocument)
+            Response.APIValidationMessageList = ApiErrorList
+
+          End If
+        End With
+
+      Else
+        Throw New HttpException(HttpStatusCode.NotFound, "Document Not Found")
+      End If
+
+
+    Catch ex As Exception
+      Throw New HttpException(HttpStatusCode.InternalServerError, "Document Failed to save")
+    End Try
+
+    Return Response
 
   End Function
 

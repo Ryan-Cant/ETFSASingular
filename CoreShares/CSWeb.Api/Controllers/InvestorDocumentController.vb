@@ -16,10 +16,10 @@ Public Class InvestorDocumentController
 
   End Function
 
-  Public Function PostInvestorDocument(<FromBody()> ByVal Model As Api.Models.InvestorDocument) As APIResponse
+  'Public Function PostInvestorDocument(<FromBody()> ByVal Model As Api.Models.InvestorDocument) As APIResponse
 
-    Return Post(Model)
+  '  Return Post(Model)
 
-  End Function
+  'End Function
 
 End Class
