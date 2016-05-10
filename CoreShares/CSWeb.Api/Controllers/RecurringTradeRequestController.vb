@@ -4,7 +4,12 @@ Imports System.Web.Http
 Public Class RecurringTradeRequestController
   Inherits APIControllerBase(Of CSLib.Trades.RecurringTradeRequest, CSLib.Trades.RecurringTradeRequestList, Api.Models.RecurringTradeRequest)
 
-
+  ''' <summary>
+  ''' Returns a list of all recurring trade requests for the specified Portfolio GUID.
+  ''' </summary>
+  ''' <param name="guidString">Portfolio GUID</param>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Function GetRecurringTradeRequestList(ByVal guidString As String) As List(Of Api.Models.RecurringTradeRequest)
 
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)

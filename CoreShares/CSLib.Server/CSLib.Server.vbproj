@@ -149,6 +149,8 @@
     <Compile Include="BusinessObjects\Maintenance\FAQList.vb" />
     <Compile Include="BusinessObjects\Maintenance\Instrument.vb" />
     <Compile Include="BusinessObjects\Maintenance\InstrumentList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InstrumentRiskRating.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InstrumentRiskRatingList.vb" />
     <Compile Include="BusinessObjects\Maintenance\InvestorType.vb" />
     <Compile Include="BusinessObjects\Maintenance\InvestorTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\Language.vb" />

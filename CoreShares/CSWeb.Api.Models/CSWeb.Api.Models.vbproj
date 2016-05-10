@@ -74,6 +74,7 @@
     <Compile Include="Base\Bank.vb" />
     <Compile Include="Base\BankAccountType.vb" />
     <Compile Include="Base\ChangePassword.vb" />
+    <Compile Include="Base\InstrumentRiskRating.vb" />
     <Compile Include="Base\LoginDetails.vb" />
     <Compile Include="Base\FAQ.vb" />
     <Compile Include="Base\Statement.vb" />

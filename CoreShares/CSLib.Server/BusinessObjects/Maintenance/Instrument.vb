@@ -133,6 +133,17 @@ Namespace Maintenance
       End Set
     End Property
 
+    'Public Shared InstrumentImageProperty As PropertyInfo(Of Byte()) = RegisterProperty(Of Byte())(Function(c) c.InstrumentImage, "Instrument Image")
+    '<Display(Name:="Instrument Image", Description:="")>
+    'Public Property InstrumentImage() As Byte()
+    '  Get
+    '    Return GetProperty(InstrumentImageProperty)
+    '  End Get
+    '  Set(ByVal Value As Byte())
+    '    SetProperty(InstrumentImageProperty, Value)
+    '  End Set
+    'End Property
+
 #End Region
 
 #Region " Methods "

@@ -875,7 +875,8 @@ Public Class Form1
       RequestURL = BaseURI + ControllerName + "/" + MethodName + "?guidString=" + guidString
     End If
 
-    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + ControllerName + "/" + MethodName + "?guidString=" + guidString), HttpWebRequest)
+    'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + ControllerName + "/" + MethodName + "?guidString=" + guidString), HttpWebRequest)
+    Dim httpWebRequest = DirectCast(WebRequest.Create(RequestURL), HttpWebRequest)
     httpWebRequest.ContentType = "application/json"
 
     Dim root As JToken = JObject.Parse(JsonToken)
