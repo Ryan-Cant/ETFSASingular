@@ -146,6 +146,7 @@
     <Content Include="Maintenance\CommunicationTypes.aspx" />
     <Content Include="Maintenance\FAQ.aspx" />
     <Content Include="Maintenance\Maintenance.aspx" />
+    <Content Include="Maintenance\MaintenanceDocuments.aspx" />
     <Content Include="Maintenance\Security.aspx" />
     <Content Include="Maintenance\Users.aspx" />
     <Content Include="Reports\ReportData.aspx" />
@@ -283,6 +284,14 @@
       <DependentUpon>Maintenance.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="Maintenance\MaintenanceDocuments.aspx.designer.vb">
+      <DependentUpon>MaintenanceDocuments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Maintenance\MaintenanceDocuments.aspx.vb">
+      <DependentUpon>MaintenanceDocuments.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Maintenance\MaintenanceDocumentsVM.vb" />
     <Compile Include="Maintenance\Security.aspx.designer.vb">
       <DependentUpon>Security.aspx</DependentUpon>
     </Compile>

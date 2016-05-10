@@ -1,0 +1,237 @@
+﻿' Generated 10 May 2016 12:52 - Singular Systems Object Generator Version 2.1.676
+Imports Csla
+Imports Csla.Serialization
+Imports Csla.Data
+Imports System.ComponentModel
+Imports System.ComponentModel.DataAnnotations
+#If SILVERLIGHT = False Then
+Imports System.Data.SqlClient
+#End If
+
+Namespace Maintenance
+
+  <Serializable()> _
+  Public Class MaintenanceDocument
+    Inherits CSBusinessBase(Of MaintenanceDocument)
+
+#Region " Properties and Methods "
+
+#Region " Properties "
+
+    Public Shared MaintenanceDocumentIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.MaintenanceDocumentID, "ID", 0)
+    ''' <summary>
+    ''' Gets the ID value
+    ''' </summary>
+    <Display(AutoGenerateField:=False), Key>
+  Public ReadOnly Property MaintenanceDocumentID() As Integer
+      Get
+        Return GetProperty(MaintenanceDocumentIDProperty)
+      End Get
+    End Property
+
+    Public Shared DocumentIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.DocumentID, "Document", Nothing)
+    ''' <summary>
+    ''' Gets the Document value
+    ''' </summary>
+    <Display(Name:="Document", Description:="")>
+  Public ReadOnly Property DocumentID() As Integer?
+      Get
+        Return GetProperty(DocumentIDProperty)
+      End Get
+    End Property
+
+    Public Shared MaintenanceDocTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.MaintenanceDocTypeID, "Maintenance Doc Type", Nothing)
+    ''' <summary>
+    ''' Gets the Maintenance Doc Type value
+    ''' </summary>
+    <Display(Name:="Maintenance Doc Type", Description:="")>
+  Public ReadOnly Property MaintenanceDocTypeID() As Integer?
+      Get
+        Return GetProperty(MaintenanceDocTypeIDProperty)
+      End Get
+    End Property
+
+#End Region
+
+#Region " Methods "
+
+    Protected Overrides Function GetIdValue() As Object
+
+      Return GetProperty(MaintenanceDocumentIDProperty)
+
+    End Function
+
+    Public Overrides Function ToString() As String
+
+      If Me.DocumentID.ToString().Length = 0 Then
+        If Me.IsNew Then
+          Return String.Format("New {0}", "Maintenance Document")
+        Else
+          Return String.Format("Blank {0}", "Maintenance Document")
+        End If
+      Else
+        Return Me.DocumentID.ToString()
+      End If
+
+    End Function
+
+#End Region
+
+#End Region
+
+#Region " Validation Rules "
+
+    Protected Overrides Sub AddBusinessRules()
+
+      MyBase.AddBusinessRules()
+
+    End Sub
+
+#End Region
+
+#Region " Data Access & Factory Methods "
+
+#Region " Common "
+
+    Protected Overrides Sub OnCreate()
+
+      'This is called when a new object is created
+      'Set any variables here, not in the constructor or NewMaintenanceDocument() method.
+
+    End Sub
+
+    Public Shared Function NewMaintenanceDocument() As MaintenanceDocument
+
+      Return DataPortal.CreateChild(Of MaintenanceDocument)()
+
+    End Function
+
+    Public Sub New()
+
+      MarkAsChild()
+
+    End Sub
+
+#End Region
+
+#Region " Silverlight "
+
+#If SILVERLIGHT Then
+
+#End Region
+
+#Region " .NET Data Access "
+
+#Else
+
+#End Region
+
+#Region " .Net Data Access "
+
+    Friend Shared Function GetMaintenanceDocument(dr As SafeDataReader) As MaintenanceDocument
+
+      Dim m As New MaintenanceDocument()
+      m.Fetch(dr)
+      Return m
+
+    End Function
+
+    Protected Sub Fetch(sdr As SafeDataReader)
+
+      Using BypassPropertyChecks
+        With sdr
+          LoadProperty(MaintenanceDocumentIDProperty, .GetInt32(0))
+          LoadProperty(DocumentIDProperty, Singular.Misc.ZeroNothing(.GetInt32(1)))
+          LoadProperty(MaintenanceDocTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
+        End With
+      End Using
+
+      MarkAsChild()
+      MarkOld()
+      BusinessRules.CheckRules()
+
+    End Sub
+
+    Friend Sub Insert()
+
+      ' if we're not dirty then don't update the database
+      Using cm As SqlCommand = New SqlCommand
+        cm.CommandText = "InsProcs.insMaintenanceDocument"
+
+        DoInsertUpdateChild(cm)
+      End Using
+
+    End Sub
+
+    Friend Sub Update()
+
+      ' if we're not dirty then don't update the database
+      Using cm As SqlCommand = New SqlCommand
+        cm.CommandText = "UpdProcs.updMaintenanceDocument"
+
+        DoInsertUpdateChild(cm)
+      End Using
+
+    End Sub
+
+    Protected Overrides Sub InsertUpdate(cm As SqlCommand)
+
+      If Me.IsSelfDirty Then
+
+        With cm
+          .CommandType = CommandType.StoredProcedure
+
+          Dim paramMaintenanceDocumentID As SqlParameter = .Parameters.Add("@MaintenanceDocumentID", SqlDbType.Int)
+          paramMaintenanceDocumentID.Value = GetProperty(MaintenanceDocumentIDProperty)
+          If Me.IsNew Then
+            paramMaintenanceDocumentID.Direction = ParameterDirection.Output
+          End If
+          .Parameters.AddWithValue("@DocumentID", GetProperty(DocumentIDProperty))
+          .Parameters.AddWithValue("@MaintenanceDocTypeID", GetProperty(MaintenanceDocTypeIDProperty))
+
+          .ExecuteNonQuery()
+
+          If Me.IsNew Then
+            LoadProperty(MaintenanceDocumentIDProperty, paramMaintenanceDocumentID.Value)
+          End If
+          ' update child objects
+          ' mChildList.Update()
+          MarkOld()
+        End With
+      Else
+      End If
+
+    End Sub
+
+    Friend Sub DeleteSelf()
+
+      ' if we're not dirty then don't update the database
+      If Me.IsNew Then Exit Sub
+
+      Using cm As SqlCommand = New SqlCommand
+        cm.CommandText = "DelProcs.delMaintenanceDocument"
+        cm.CommandType = CommandType.StoredProcedure
+        cm.Parameters.AddWithValue("@MaintenanceDocumentID", GetProperty(MaintenanceDocumentIDProperty))
+        DoDeleteChild(cm)
+      End Using
+
+    End Sub
+
+    Protected Overrides Sub DeleteFromDB(cm As SqlCommand)
+
+      If Me.IsNew Then Exit Sub
+
+      cm.ExecuteNonQuery()
+      MarkNew()
+
+    End Sub
+
+#End If
+
+#End Region
+
+#End Region
+
+  End Class
+
+End Namespace
