@@ -170,7 +170,7 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
     Catch DataPortalEx As Csla.DataPortalException
       Dim InnerEx = DataPortalEx.InnerException
       If InnerEx.InnerException IsNot Nothing AndAlso InnerEx.InnerException.GetType() = GetType(System.Data.SqlClient.SqlException) Then
-        Throw New HttpException(500, "A database error occured.")
+        Throw New HttpException(500, "A database error occured: (" + Singular.Debug.RecurseExceptionMessage(InnerEx) + ")")
       Else
         Throw DataPortalEx
       End If

@@ -60,7 +60,8 @@ Namespace Investors
     ''' Gets and sets the Account No value
     ''' </summary>
     <Display(Name:="Account No", Description:=""),
-    StringLength(30, ErrorMessage:="Account No cannot be more than 30 characters")>
+    StringLength(30, ErrorMessage:="Account No cannot be more than 30 characters"),
+    Required(ErrorMessage:="Account Number Required")>
     Public Property AccountNo() As String
       Get
         Return GetProperty(AccountNoProperty)

@@ -41,6 +41,7 @@ Partial Class Form1
     Me.btThrowException = New System.Windows.Forms.Button()
     Me.TabControl1 = New System.Windows.Forms.TabControl()
     Me.TabPage1 = New System.Windows.Forms.TabPage()
+    Me.btCleanInvestor = New System.Windows.Forms.Button()
     Me.btActivateEmail = New System.Windows.Forms.Button()
     Me.btUpdatePassword = New System.Windows.Forms.Button()
     Me.tbQueryString = New System.Windows.Forms.TextBox()
@@ -54,6 +55,7 @@ Partial Class Form1
     Me.tbRegGuid = New System.Windows.Forms.TextBox()
     Me.btnActivate = New System.Windows.Forms.Button()
     Me.TabPage2 = New System.Windows.Forms.TabPage()
+    Me.btReadyToInvest = New System.Windows.Forms.Button()
     Me.btSubmitPoR = New System.Windows.Forms.Button()
     Me.btGetFAQs = New System.Windows.Forms.Button()
     Me.tbOTP = New System.Windows.Forms.TextBox()
@@ -176,7 +178,8 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbQueryGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.btReadyToInvest = New System.Windows.Forms.Button()
+    Me.tbEmailDelete = New System.Windows.Forms.TextBox()
+    Me.Label51 = New System.Windows.Forms.Label()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -219,6 +222,7 @@ Partial Class Form1
     Me.tbEmail.Name = "tbEmail"
     Me.tbEmail.Size = New System.Drawing.Size(112, 20)
     Me.tbEmail.TabIndex = 7
+    Me.tbEmail.Text = "cgunther@singular.co.za"
     '
     'Label1
     '
@@ -287,6 +291,7 @@ Partial Class Form1
     Me.tbPassword.Name = "tbPassword"
     Me.tbPassword.Size = New System.Drawing.Size(112, 20)
     Me.tbPassword.TabIndex = 6
+    Me.tbPassword.Text = "P@ssw0rd"
     '
     'Label7
     '
@@ -303,6 +308,7 @@ Partial Class Form1
     Me.tbSurname.Name = "tbSurname"
     Me.tbSurname.Size = New System.Drawing.Size(112, 20)
     Me.tbSurname.TabIndex = 5
+    Me.tbSurname.Text = "Gunther"
     '
     'Label8
     '
@@ -319,6 +325,7 @@ Partial Class Form1
     Me.tbFirstname.Name = "tbFirstname"
     Me.tbFirstname.Size = New System.Drawing.Size(112, 20)
     Me.tbFirstname.TabIndex = 4
+    Me.tbFirstname.Text = "Chase"
     '
     'btThrowException
     '
@@ -343,6 +350,9 @@ Partial Class Form1
     '
     'TabPage1
     '
+    Me.TabPage1.Controls.Add(Me.Label51)
+    Me.TabPage1.Controls.Add(Me.tbEmailDelete)
+    Me.TabPage1.Controls.Add(Me.btCleanInvestor)
     Me.TabPage1.Controls.Add(Me.btActivateEmail)
     Me.TabPage1.Controls.Add(Me.btUpdatePassword)
     Me.TabPage1.Controls.Add(Me.tbQueryString)
@@ -379,6 +389,15 @@ Partial Class Form1
     Me.TabPage1.TabIndex = 0
     Me.TabPage1.Text = "Security"
     Me.TabPage1.UseVisualStyleBackColor = True
+    '
+    'btCleanInvestor
+    '
+    Me.btCleanInvestor.Location = New System.Drawing.Point(436, 240)
+    Me.btCleanInvestor.Name = "btCleanInvestor"
+    Me.btCleanInvestor.Size = New System.Drawing.Size(143, 23)
+    Me.btCleanInvestor.TabIndex = 32
+    Me.btCleanInvestor.Text = "Delete Investor Data"
+    Me.btCleanInvestor.UseVisualStyleBackColor = True
     '
     'btActivateEmail
     '
@@ -559,6 +578,15 @@ Partial Class Form1
     Me.TabPage2.TabIndex = 1
     Me.TabPage2.Text = "Investors"
     Me.TabPage2.UseVisualStyleBackColor = True
+    '
+    'btReadyToInvest
+    '
+    Me.btReadyToInvest.Location = New System.Drawing.Point(467, 259)
+    Me.btReadyToInvest.Name = "btReadyToInvest"
+    Me.btReadyToInvest.Size = New System.Drawing.Size(111, 23)
+    Me.btReadyToInvest.TabIndex = 99
+    Me.btReadyToInvest.Text = "Ready To Invest"
+    Me.btReadyToInvest.UseVisualStyleBackColor = True
     '
     'btSubmitPoR
     '
@@ -1625,14 +1653,22 @@ Partial Class Form1
     Me.tbQueryGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbQueryGUID.TabIndex = 62
     '
-    'btReadyToInvest
+    'tbEmailDelete
     '
-    Me.btReadyToInvest.Location = New System.Drawing.Point(467, 259)
-    Me.btReadyToInvest.Name = "btReadyToInvest"
-    Me.btReadyToInvest.Size = New System.Drawing.Size(111, 23)
-    Me.btReadyToInvest.TabIndex = 99
-    Me.btReadyToInvest.Text = "Ready To Invest"
-    Me.btReadyToInvest.UseVisualStyleBackColor = True
+    Me.tbEmailDelete.Location = New System.Drawing.Point(436, 216)
+    Me.tbEmailDelete.Name = "tbEmailDelete"
+    Me.tbEmailDelete.Size = New System.Drawing.Size(143, 20)
+    Me.tbEmailDelete.TabIndex = 33
+    Me.tbEmailDelete.Text = "cgunther@singular.co.za"
+    '
+    'Label51
+    '
+    Me.Label51.AutoSize = True
+    Me.Label51.Location = New System.Drawing.Point(433, 200)
+    Me.Label51.Name = "Label51"
+    Me.Label51.Size = New System.Drawing.Size(82, 13)
+    Me.Label51.TabIndex = 34
+    Me.Label51.Text = "Email To Delete"
     '
     'Form1
     '
@@ -1812,5 +1848,8 @@ Partial Class Form1
   Friend WithEvents btSubmitPoR As System.Windows.Forms.Button
   Friend WithEvents btTaxCert As System.Windows.Forms.Button
   Friend WithEvents btReadyToInvest As System.Windows.Forms.Button
+  Friend WithEvents btCleanInvestor As System.Windows.Forms.Button
+  Friend WithEvents Label51 As System.Windows.Forms.Label
+  Friend WithEvents tbEmailDelete As System.Windows.Forms.TextBox
 
 End Class

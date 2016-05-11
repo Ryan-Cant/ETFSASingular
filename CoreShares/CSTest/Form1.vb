@@ -1641,6 +1641,35 @@ Public Class Form1
       End Try
     End If
   End Sub
+
+  Private Sub btCleanInvestor_Click(sender As Object, e As EventArgs) Handles btCleanInvestor.Click
+
+    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security/ClearInvestorData?EmailAddress=" + tbEmailDelete.Text), HttpWebRequest)
+    httpWebRequest.ContentType = "application/json"
+    httpWebRequest.Method = "POST"
+
+
+    Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+      streamWriter.Write(False)
+      streamWriter.Flush()
+      streamWriter.Close()
+
+    End Using
+    Try
+
+      TestUtils.OverrideCertificateValidation()
+
+      Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+      Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+        Dim result = streamReader.ReadToEnd()
+        MessageBox.Show(result)
+      End Using
+    Catch ex As Exception
+      MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Error")
+    End Try
+  End Sub
+
 End Class
 
 
