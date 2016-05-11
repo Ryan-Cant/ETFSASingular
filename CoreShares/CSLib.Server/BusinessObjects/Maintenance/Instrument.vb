@@ -65,7 +65,7 @@ Namespace Maintenance
     ''' <summary>
     ''' Gets and sets the Buy Price value
     ''' </summary>
-    <Display(Name:="Buy Price", Description:="")>
+    <Display(Name:="Buy Price", Description:="", AutoGenerateField:=False)>
     Public Property BuyPrice() As Decimal
       Get
         Return GetProperty(BuyPriceProperty)
@@ -79,7 +79,7 @@ Namespace Maintenance
     ''' <summary>
     ''' Gets and sets the Sell Price value
     ''' </summary>
-    <Display(Name:="Sell Price", Description:="")>
+    <Display(Name:="Sell Price", Description:="", AutoGenerateField:=False)>
     Public Property SellPrice() As Decimal
       Get
         Return GetProperty(SellPriceProperty)
@@ -130,6 +130,35 @@ Namespace Maintenance
       End Get
       Set(ByVal Value As Boolean)
         SetProperty(OldIndProperty, Value)
+      End Set
+    End Property
+
+    Public Shared InstrumentDescriptionProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.InstrumentDescription, "Instrument Description", "")
+    ''' <summary>
+    ''' Gets and Sets Instrument Description
+    ''' </summary>
+    <Display(Name:="Instrument Description", Description:="Description of the Instrument")>
+    Public Property InstrumentDescription() As String
+      Get
+        Return GetProperty(InstrumentDescriptionProperty)
+      End Get
+      Set(value As String)
+        SetProperty(InstrumentDescriptionProperty, value)
+      End Set
+    End Property
+
+    Public Shared InstrumentRiskRatingIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InstrumentRiskRatingID, "Risk Rating", Nothing)
+    ''' <summary>
+    ''' Gets and sets the Call Type value
+    ''' </summary>
+    <Display(Name:="Risk Rating", Description:="The risk rating of the Instrument."),
+     Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROInstrumentRiskRatingList), valuemember:="InstrumentRiskRatingID")>
+    Public Property InstrumentRiskRatingID() As Integer?
+      Get
+        Return GetProperty(InstrumentRiskRatingIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(InstrumentRiskRatingIDProperty, Value)
       End Set
     End Property
 
@@ -234,6 +263,9 @@ Namespace Maintenance
           LoadProperty(MoneyMarketIndProperty, .GetBoolean(3))
           LoadProperty(CashIndProperty, .GetBoolean(4))
           LoadProperty(OldIndProperty, .GetBoolean(5))
+          LoadProperty(InstrumentDescriptionProperty, .GetString(6))
+          LoadProperty(InstrumentRiskRatingIDProperty, .GetInt32(7))
+
         End With
       End Using
 
@@ -252,6 +284,9 @@ Namespace Maintenance
       cm.Parameters.AddWithValue("@MoneyMarketInd", GetProperty(MoneyMarketIndProperty))
       cm.Parameters.AddWithValue("@CashInd", GetProperty(CashIndProperty))
       cm.Parameters.AddWithValue("@OldInd", GetProperty(OldIndProperty))
+      cm.Parameters.AddWithValue("@InstrumentDescription", GetProperty(InstrumentDescriptionProperty))
+      cm.Parameters.AddWithValue("@InstrumentRiskRatingID", GetProperty(InstrumentRiskRatingIDProperty))
+
 
       Return Sub()
                'Post Save

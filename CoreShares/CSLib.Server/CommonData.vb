@@ -122,7 +122,14 @@ Public Class CommonData
       End Get
     End Property
 
-
+    Public ReadOnly Property ROInstrumentRiskRatingList As CSLib.Maintenance.ROInstrumentRiskRatingList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentRiskRatingList,
+                            Function()
+                              Return CSLib.Maintenance.ROInstrumentRiskRatingList.GetROInstrumentRiskRatingList
+                            End Function)
+      End Get
+    End Property
 
 
     Public ReadOnly Property ROInstrumentList As CSLib.Maintenance.ROInstrumentList

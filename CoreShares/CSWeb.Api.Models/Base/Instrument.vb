@@ -8,5 +8,8 @@
   Public Property SellPrice As Decimal
   Public Property MoneyMarketInd As Boolean
   Public Property OldInd As Boolean
+  Public Property InstrumentDescription As String
+  Public Property InstrumentRiskRatingID As Integer
+
 
 End Class
