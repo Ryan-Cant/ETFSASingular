@@ -419,30 +419,39 @@ Namespace Integration
 
     Public Shared Function GetInvestorPortfolioBalance(Investor As CSLib.Investors.Investor, PortfolioID As Integer) As GlobalAPI.Contract.PortfolioBalance
 
-      If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then Return New GlobalAPI.Contract.PortfolioBalance
+      Dim ContractBalances As GlobalAPI.Contract.PortfolioBalance
 
-      Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, False)
-      Dim PendingAmount As Decimal = 0.0
-      Dim AvailableBalance As Decimal = 0
-
-      ' Get available Balance from Global Take Global's pending trades into account as well.
       Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
       Dim Portfolio = PortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).First
       Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
+      Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, False)
+      Dim Instruments = CSLib.Maintenance.ROInstrumentList.GetROInstrumentList()
 
-      Dim ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, TaxFree)
+      If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then
+        ContractBalances = New GlobalAPI.Contract.PortfolioBalance
+      Else
+        ' Get available Balance from Global Take Global's pending trades into account as well.
+        ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, TaxFree)
+      End If
 
-      If Not IsNothing(ContractBalances) Then
-        For Each Instrument In ContractBalances.Instruments
-          With Instrument
-            For Each tr In PendingTrades
-              If CSLib.Maintenance.InstrumentList.GetInstrumentList(tr.InstrumentID).First.InstrumentCode = Instrument.InstrumentCode Then
-                .ValuePending += tr.Amount
-                .UnitsPending += tr.NoOfUnits
-                ContractBalances.PendingBalance += .ValuePending
-              End If
-            Next
-          End With
+      If Not IsNothing(PendingTrades) Then
+        For Each tr In PendingTrades ' ContractBalances.Instruments
+          Dim ins = ContractBalances.Instruments.Where(Function(f) f.InstrumentCode = Instruments.GetItem(tr.InstrumentID).InstrumentCode).FirstOrDefault
+          If ins IsNot Nothing Then
+            ins.ValuePending += tr.Amount
+            ins.UnitsPending += tr.NoOfUnits
+            ContractBalances.PendingBalance += tr.Amount
+          Else
+            Dim iNew As New GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
+            With iNew
+              .Instrument = Instruments.GetItem(tr.InstrumentID).Instrument
+              .InstrumentCode = Instruments.GetItem(tr.InstrumentID).InstrumentCode
+              .ValuePending += tr.Amount
+              .UnitsPending += tr.NoOfUnits
+            End With
+            ContractBalances.Instruments.Add(iNew)
+            ContractBalances.PendingBalance += tr.Amount
+          End If
         Next
       End If
 
