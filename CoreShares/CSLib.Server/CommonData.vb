@@ -141,6 +141,18 @@ Public Class CommonData
       End Get
     End Property
 
+
+    Public ReadOnly Property ROMaintenanceDocumentTypeList As CSLib.Maintenance.ROMaintenanceDocTypeList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROMaintenanceDocumentTypeList,
+                            Function()
+                              Return CSLib.Maintenance.ROMaintenanceDocTypeList.GetROMaintenanceDocTypeList
+                            End Function)
+      End Get
+    End Property
+
+
+
   End Class
 
   Public Shadows Class Enums
