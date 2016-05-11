@@ -207,7 +207,7 @@ Public Class Form1
 
   '  If JsonToken <> "" Then
 
-  '    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Document/GetDocument?DocumentID=3"), HttpWebRequest)
+  '    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Document/GetDocument?DocumentID=21"), HttpWebRequest)
   '    httpWebRequest.ContentType = "application/octet-stream"
 
   '    Dim root As JToken = JObject.Parse(JsonToken)
@@ -1536,6 +1536,74 @@ Public Class Form1
       MessageBox.Show("Please Login first")
     End If
 
+
+  End Sub
+
+  Private Sub btTaxCert_Click(sender As Object, e As EventArgs) Handles btTaxCert.Click
+    '.StartDate = tbStartDate.Text,
+    '.EndDate = tbEndDate.Text
+
+    Dim GetStatement As New CSWeb.Api.Models.GetStatement() With {
+      .PortfolioGuid = Guid.Parse(tbPortfolioGUID.Text)
+    }
+
+
+
+
+    If JsonToken <> "" Then
+      Dim RequestValue As String
+      RequestValue = tbPortfolioGUID.Text
+
+      'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Statement/GetStatement?PortfolioGuidString=" + RequestValue), HttpWebRequest)
+
+      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Statement/RequestTaxCertificate"), HttpWebRequest)
+
+      httpWebRequest.ContentType = "application/octet-stream"
+      httpWebRequest.ContentType = "application/json"
+      httpWebRequest.Method = "POST"
+      httpWebRequest.Headers.Set("X_FILENAME", "")
+
+      Dim root As JToken = JObject.Parse(JsonToken)
+      Dim Token As JToken = root("AuthToken")
+      Dim ExpireDate As JToken = root("ExpiryDate")
+
+      httpWebRequest.Headers.Set("Token", Token.ToString)
+
+
+      Try
+
+        TestUtils.OverrideCertificateValidation()
+
+        Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+          streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(GetStatement))
+          streamWriter.Flush()
+          streamWriter.Close()
+
+        End Using
+
+        Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+        Dim ms As New IO.MemoryStream
+        Using resp = httpResponse.GetResponseStream()
+
+          Dim x As New IO.FileStream("C:\CS\DL\" + "File1.pdf", IO.FileMode.Create)
+          resp.CopyTo(x)
+          x.Close()
+          resp.CopyTo(ms)
+        End Using
+
+        MessageBox.Show("C:\CS\DL\" + "File1.pdf")
+
+      Catch ex As Exception
+        Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+          Dim err = sr.ReadToEnd()
+          MessageBox.Show(err)
+        End Using
+      End Try
+
+    Else
+      MessageBox.Show("Please Login first")
+    End If
 
   End Sub
 End Class

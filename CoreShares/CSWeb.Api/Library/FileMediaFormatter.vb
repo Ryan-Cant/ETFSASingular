@@ -9,6 +9,7 @@ Public Class FileMediaFormatter
   Public Sub New()
     SupportedMediaTypes.Add(New Http.Headers.MediaTypeHeaderValue("application/octet-stream"))
     SupportedMediaTypes.Add(New Http.Headers.MediaTypeHeaderValue("multipart/form-data"))
+    'SupportedMediaTypes.Add(New Http.Headers.MediaTypeHeaderValue("text/html"))
   End Sub
 
   Public Overrides Function CanReadType(type As Type) As Boolean

@@ -54,6 +54,7 @@ Partial Class Form1
     Me.tbRegGuid = New System.Windows.Forms.TextBox()
     Me.btnActivate = New System.Windows.Forms.Button()
     Me.TabPage2 = New System.Windows.Forms.TabPage()
+    Me.btSubmitPoR = New System.Windows.Forms.Button()
     Me.btGetFAQs = New System.Windows.Forms.Button()
     Me.tbOTP = New System.Windows.Forms.TextBox()
     Me.btVerifyOTP = New System.Windows.Forms.Button()
@@ -174,7 +175,7 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbQueryGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.btSubmitPoR = New System.Windows.Forms.Button()
+    Me.btTaxCert = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -556,6 +557,15 @@ Partial Class Form1
     Me.TabPage2.TabIndex = 1
     Me.TabPage2.Text = "Investors"
     Me.TabPage2.UseVisualStyleBackColor = True
+    '
+    'btSubmitPoR
+    '
+    Me.btSubmitPoR.Location = New System.Drawing.Point(233, 345)
+    Me.btSubmitPoR.Name = "btSubmitPoR"
+    Me.btSubmitPoR.Size = New System.Drawing.Size(111, 23)
+    Me.btSubmitPoR.TabIndex = 98
+    Me.btSubmitPoR.Text = "Submit PoR Doc"
+    Me.btSubmitPoR.UseVisualStyleBackColor = True
     '
     'btGetFAQs
     '
@@ -1085,6 +1095,7 @@ Partial Class Form1
     '
     'TabPage3
     '
+    Me.TabPage3.Controls.Add(Me.btTaxCert)
     Me.TabPage3.Controls.Add(Me.tbOTPClose)
     Me.TabPage3.Controls.Add(Me.Label50)
     Me.TabPage3.Controls.Add(Me.btCloseAccount)
@@ -1603,14 +1614,14 @@ Partial Class Form1
     Me.tbQueryGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbQueryGUID.TabIndex = 62
     '
-    'btSubmitPoR
+    'btTaxCert
     '
-    Me.btSubmitPoR.Location = New System.Drawing.Point(233, 345)
-    Me.btSubmitPoR.Name = "btSubmitPoR"
-    Me.btSubmitPoR.Size = New System.Drawing.Size(111, 23)
-    Me.btSubmitPoR.TabIndex = 98
-    Me.btSubmitPoR.Text = "Submit PoR Doc"
-    Me.btSubmitPoR.UseVisualStyleBackColor = True
+    Me.btTaxCert.Location = New System.Drawing.Point(145, 272)
+    Me.btTaxCert.Name = "btTaxCert"
+    Me.btTaxCert.Size = New System.Drawing.Size(95, 23)
+    Me.btTaxCert.TabIndex = 100
+    Me.btTaxCert.Text = "Tax Certificate"
+    Me.btTaxCert.UseVisualStyleBackColor = True
     '
     'Form1
     '
@@ -1788,5 +1799,6 @@ Partial Class Form1
   Friend WithEvents tbDoD As System.Windows.Forms.TextBox
   Friend WithEvents Label49 As System.Windows.Forms.Label
   Friend WithEvents btSubmitPoR As System.Windows.Forms.Button
+  Friend WithEvents btTaxCert As System.Windows.Forms.Button
 
 End Class

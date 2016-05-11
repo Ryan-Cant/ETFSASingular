@@ -102,10 +102,11 @@ Public Class DocumentController
 
   End Function
 
-  Public Function GetDocument(DocumentID As Integer) As Singular.Documents.Document
+  Public Function GetDocument(DocumentID As Integer) As System.Net.Http.HttpResponseMessage 'Singular.Documents.Document
 
-    Return Singular.Documents.Document.GetDocument(DocumentID)
+    Dim Document = Singular.Documents.Document.GetDocument(DocumentID)
 
+    Return Request.CreateResponse(HttpStatusCode.OK, Document, New FileMediaFormatter())
   End Function
 
 

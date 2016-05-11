@@ -9,11 +9,11 @@ Public Class ActionFilter
   '  Dim ResponseString As String = ""
   '  ResponseString = actionExecutedContext.Response.Content.ReadAsStringAsync.Status.ToString + "; " + actionExecutedContext.Response.Content.ReadAsStringAsync.Result.ToString
 
-  '  If TypeOf Response.Revalue Is APIResponse AndAlso Not DirectCast(value, APIResponse).Success Then
-  '    HttpContext.Current.Response.StatusCode = 400
-  '  End If
-  '  Dim jsonFormatter As System.Net.Http.Formatting.JsonMediaTypeFormatter = System.Web.Http.GlobalConfiguration.Configuration.Formatters.Where(Function(f) TypeOf f Is System.Net.Http.Formatting.JsonMediaTypeFormatter).FirstOrDefault
-  '  Return jsonFormatter.WriteToStreamAsync(Type, value, writeStream, Content, transportContext)
+  '  'If TypeOf Response.Revalue Is APIResponse AndAlso Not DirectCast(value, APIResponse).Success Then
+  '  '  HttpContext.Current.Response.StatusCode = 400
+  '  'End If
+  '  'Dim jsonFormatter As System.Net.Http.Formatting.JsonMediaTypeFormatter = System.Web.Http.GlobalConfiguration.Configuration.Formatters.Where(Function(f) TypeOf f Is System.Net.Http.Formatting.JsonMediaTypeFormatter).FirstOrDefault
+  '  'Return jsonFormatter.WriteToStreamAsync(Type, value, writeStream, Content, transportContext)
 
   '  LogEvent(actionExecutedContext.Request.RequestUri.ToString, actionExecutedContext.Request.Method.ToString, ResponseString)
 

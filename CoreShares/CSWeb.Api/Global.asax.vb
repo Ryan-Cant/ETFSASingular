@@ -25,7 +25,7 @@ Public Class WebApiApplication
     Singular.Web.WebError.SupportsWebError = True
     Singular.Documents.Settings.DocumentHashesEnabled = True
 
-    GlobalConfiguration.Configuration.Formatters.Add(New FileMediaFormatter)
+    GlobalConfiguration.Configuration.Formatters.Insert(0, New FileMediaFormatter)
     GlobalConfiguration.Configuration.Formatters.Insert(0, New ResponseMediaFormatter)
 
     'Set Default mail credentials for email sending

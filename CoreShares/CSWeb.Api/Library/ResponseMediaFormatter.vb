@@ -24,6 +24,8 @@ Public Class ResponseMediaFormatter
       HttpContext.Current.Response.StatusCode = 400
     End If
 
+    'Dim a = content.
+
     Dim jsonFormatter As System.Net.Http.Formatting.JsonMediaTypeFormatter = System.Web.Http.GlobalConfiguration.Configuration.Formatters.Where(Function(f) TypeOf f Is System.Net.Http.Formatting.JsonMediaTypeFormatter).FirstOrDefault
 
     Return jsonFormatter.WriteToStreamAsync(type, value, writeStream, content, transportContext)
