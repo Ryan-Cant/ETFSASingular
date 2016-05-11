@@ -1606,6 +1606,41 @@ Public Class Form1
     End If
 
   End Sub
+
+  Private Sub btReadyToInvest_Click(sender As Object, e As EventArgs) Handles btReadyToInvest.Click
+    If LoggedIn() Then
+      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Investor/PutReadyToInvest"), HttpWebRequest)
+      httpWebRequest.ContentType = "application/json"
+
+      Dim root As JToken = JObject.Parse(JsonToken)
+      Dim Token As JToken = root("AuthToken")
+      Dim ExpireDate As JToken = root("ExpiryDate")
+
+      httpWebRequest.Headers.Set("Token", Token.ToString)
+      httpWebRequest.Method = "PUT"
+
+
+      Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+        streamWriter.Write(False)
+        streamWriter.Flush()
+        streamWriter.Close()
+
+      End Using
+      Try
+
+        TestUtils.OverrideCertificateValidation()
+
+        Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+        Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+          Dim result = streamReader.ReadToEnd()
+          MessageBox.Show(result)
+        End Using
+      Catch ex As Exception
+        MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Error")
+      End Try
+    End If
+  End Sub
 End Class
 
 

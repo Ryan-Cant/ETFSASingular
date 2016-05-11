@@ -327,4 +327,36 @@ Public Class InvestorController
 
   End Function
 
+  ''' <summary>
+  ''' Updates the Investor Status to "Ready to Invest", provided the user has been FICA verified.
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Function PutReadyToInvest() As APIResponse
+    Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+
+    Dim result = CSLib.Integration.InvestorIntegration.MarkReadyToInvest(Investor)
+
+    Dim Response As New APIResponse()
+
+    Response.ObjectType = "SetReadyToInvest"
+
+    If result = 0 Then
+      Response.Success = False
+
+      Dim ae = New APIValidationMessage()
+      ae.Detail = "Failed to update Investor status."
+      ae.PrimaryProperty = "InvestorStatus"
+      Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+      ApiErrorList.Add(ae)
+      Response.APIValidationMessageList = ApiErrorList
+
+    Else
+      Response.Success = True
+    End If
+
+    Return Response
+
+  End Function
+
 End Class

@@ -779,6 +779,24 @@ Namespace Integration
       Return CSLib.Investors.PortfolioList.GetPortfolioList(Guid.Parse(guidString)).GetItem(Guid.Parse(guidString))
     End Function
 
+    Public Shared Function MarkReadyToInvest(Investor As CSLib.Investors.Investor) As Boolean
+
+      Try
+        If Investor.InvestorStatusID = 8 Then
+          Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdReadyToInvest]")
+          cProc.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+          'cProc.FetchType = CommandProc.FetchTypes.DataRow
+          cProc = cProc.Execute()
+        Else
+          Return False
+        End If
+      Catch ex As Exception
+        Return False
+      End Try
+      Return True
+    End Function
+
+
 #End Region
 
 

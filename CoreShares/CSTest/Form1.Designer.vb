@@ -120,6 +120,7 @@ Partial Class Form1
     Me.Label12 = New System.Windows.Forms.Label()
     Me.tbInvestorSurname = New System.Windows.Forms.TextBox()
     Me.TabPage3 = New System.Windows.Forms.TabPage()
+    Me.btTaxCert = New System.Windows.Forms.Button()
     Me.tbOTPClose = New System.Windows.Forms.TextBox()
     Me.Label50 = New System.Windows.Forms.Label()
     Me.btCloseAccount = New System.Windows.Forms.Button()
@@ -175,7 +176,7 @@ Partial Class Form1
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbQueryGUID = New System.Windows.Forms.TextBox()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.btTaxCert = New System.Windows.Forms.Button()
+    Me.btReadyToInvest = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -485,6 +486,7 @@ Partial Class Form1
     '
     'TabPage2
     '
+    Me.TabPage2.Controls.Add(Me.btReadyToInvest)
     Me.TabPage2.Controls.Add(Me.btSubmitPoR)
     Me.TabPage2.Controls.Add(Me.btGetFAQs)
     Me.TabPage2.Controls.Add(Me.tbOTP)
@@ -1124,6 +1126,15 @@ Partial Class Form1
     Me.TabPage3.Text = "Portfolios"
     Me.TabPage3.UseVisualStyleBackColor = True
     '
+    'btTaxCert
+    '
+    Me.btTaxCert.Location = New System.Drawing.Point(145, 272)
+    Me.btTaxCert.Name = "btTaxCert"
+    Me.btTaxCert.Size = New System.Drawing.Size(95, 23)
+    Me.btTaxCert.TabIndex = 100
+    Me.btTaxCert.Text = "Tax Certificate"
+    Me.btTaxCert.UseVisualStyleBackColor = True
+    '
     'tbOTPClose
     '
     Me.tbOTPClose.Location = New System.Drawing.Point(19, 324)
@@ -1614,14 +1625,14 @@ Partial Class Form1
     Me.tbQueryGUID.Size = New System.Drawing.Size(280, 20)
     Me.tbQueryGUID.TabIndex = 62
     '
-    'btTaxCert
+    'btReadyToInvest
     '
-    Me.btTaxCert.Location = New System.Drawing.Point(145, 272)
-    Me.btTaxCert.Name = "btTaxCert"
-    Me.btTaxCert.Size = New System.Drawing.Size(95, 23)
-    Me.btTaxCert.TabIndex = 100
-    Me.btTaxCert.Text = "Tax Certificate"
-    Me.btTaxCert.UseVisualStyleBackColor = True
+    Me.btReadyToInvest.Location = New System.Drawing.Point(467, 259)
+    Me.btReadyToInvest.Name = "btReadyToInvest"
+    Me.btReadyToInvest.Size = New System.Drawing.Size(111, 23)
+    Me.btReadyToInvest.TabIndex = 99
+    Me.btReadyToInvest.Text = "Ready To Invest"
+    Me.btReadyToInvest.UseVisualStyleBackColor = True
     '
     'Form1
     '
@@ -1800,5 +1811,6 @@ Partial Class Form1
   Friend WithEvents Label49 As System.Windows.Forms.Label
   Friend WithEvents btSubmitPoR As System.Windows.Forms.Button
   Friend WithEvents btTaxCert As System.Windows.Forms.Button
+  Friend WithEvents btReadyToInvest As System.Windows.Forms.Button
 
 End Class
