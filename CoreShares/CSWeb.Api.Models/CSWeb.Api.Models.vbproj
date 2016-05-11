@@ -77,6 +77,7 @@
     <Compile Include="Base\InstrumentRiskRating.vb" />
     <Compile Include="Base\LoginDetails.vb" />
     <Compile Include="Base\FAQ.vb" />
+    <Compile Include="Base\MaintenanceDocument.vb" />
     <Compile Include="Base\Statement.vb" />
     <Compile Include="Base\RecurringTradeRequest.vb" />
     <Compile Include="Base\UpdatePassword.vb" />

@@ -216,6 +216,7 @@
     <Compile Include="Controllers\BankController.vb" />
     <Compile Include="Controllers\InstrumentRistRatingController.vb" />
     <Compile Include="Controllers\FAQController.vb" />
+    <Compile Include="Controllers\MaintenanceDocumentController.vb" />
     <Compile Include="Controllers\StatementController.vb" />
     <Compile Include="Controllers\RecurringTradeRequestController.vb" />
     <Compile Include="Controllers\PaymentMethodsController.vb" />
