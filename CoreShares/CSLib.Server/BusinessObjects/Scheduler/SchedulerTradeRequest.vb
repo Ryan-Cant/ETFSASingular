@@ -137,7 +137,12 @@ Namespace Scheduler
                                    Select ins.InstrumentCode, rtrd.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / TotalAmount * 100, 2))
 
           Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, i, True).id
-          CSLib.API.GlobalAPI.Contributions.PostRecurringContribution(i.IDNo, pt.TaxFree, TotalAmount, rtr.StartDate, InstrumentAmounts, bank_oid)
+
+          Dim StartDate As Date = New Date(rtr.StartDate.Value.Year, rtr.StartDate.Value.Month, rtr.DebitOrderDay)
+          While StartDate < Now
+            StartDate = StartDate.AddMonths(1)
+          End While
+          CSLib.API.GlobalAPI.Contributions.PostRecurringContribution(i.IDNo, pt.TaxFree, TotalAmount, StartDate, InstrumentAmounts, bank_oid)
         End If
         rtr.MarkAsSent()
       Next
@@ -188,6 +193,7 @@ Namespace Scheduler
       If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} switches", SwitchList.Count))
       For Each switch In SwitchList
         Dim TotalAmount = switch.TradeRequestList.Sum(Function(f) f.Amount)
+        Dim TotalAmountBuy = switch.TradeRequestList.Where(Function(f) f.Amount > 0).Sum(Function(f) f.Amount)
         If TotalAmount <> 0 Then
           switch.CancelledDateTime = Now
           switch.CancelledReason = "Switches must sum to zero. Total instrument amount to 'sell' must equal instrument amount to 'buy'"
@@ -196,7 +202,6 @@ Namespace Scheduler
 
         Dim portfolio = Investors.Portfolio.GetPortfolio(switch.InvestorID, switch.PortfolioID)
         Dim investor = Investors.Investor.GetInvestor(portfolio.InvestorID)
-        Dim pm = CommonData.Lists.ROPaymentMethodList.GetItem(switch.PaymentMethodID)
         Dim portfoliotype = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
         Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
 
@@ -207,8 +212,14 @@ Namespace Scheduler
 
         Dim InstrumentAmountBuy = (From s In switch.TradeRequestList
                                    Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
-                                   Where s.Amount < 0
-                                   Select ins.InstrumentCode, s.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) f.Amount)
+                                   Where s.Amount > 0
+                                   Select ins.InstrumentCode, s.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / TotalAmountBuy * 100, 2))
+        Dim TotalAmountSplit As Decimal = InstrumentAmountBuy.Sum(Function(f) f.Value)
+        If TotalAmountSplit <> 100 Then
+          Dim max = InstrumentAmountBuy.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
+          InstrumentAmountBuy(max) += (100 - TotalAmountSplit)
+        End If
+
         API.GlobalAPI.Switch.PostSwitch(investor.IDNo, portfoliotype.TaxFree, InstrumentAmountBuy, InstrumentAmountSell)
 
         switch.MarkAsSent()

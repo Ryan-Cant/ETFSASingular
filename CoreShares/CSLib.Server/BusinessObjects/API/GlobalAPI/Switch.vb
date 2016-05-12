@@ -42,7 +42,7 @@ Namespace API.GlobalAPI
       Me.sells = New c_sells(Sell_InstrumentAmounts, portfolio_id)
     End Sub
 
-    Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.recurring.RecurringContribution+json"
+    Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.switche.SwitchInstruction+json"
     Public Property instruction_owner As CommonModels.c_instruction_owner
     Public Property buys As c_buys
     Public Property sells As c_sells
@@ -59,7 +59,7 @@ Namespace API.GlobalAPI
     Public Sub New(InstrumentAmounts As Dictionary(Of String, Decimal), portfolio_id As String)
       Me.elements = New List(Of c_sells_element)
       For Each ia In InstrumentAmounts
-        Me.elements.Add(New c_sells_element(ia.Value, ia.Key, portfolio_id))
+        Me.elements.Add(New c_sells_element(Math.Abs(ia.Value), ia.Key, portfolio_id))
       Next
     End Sub
 

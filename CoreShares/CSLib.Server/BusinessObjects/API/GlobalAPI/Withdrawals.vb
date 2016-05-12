@@ -72,7 +72,7 @@ Namespace API.GlobalAPI
 
 
       Public Shadows Function GetMethod(contract_number As String) As String
-        Return String.Format("/rest/contracts/urn:tau:natural:contract:{0}/recurring_withdrawals", contract_number)
+        Return "/rest/instructions/withdrawals"
       End Function
 
     End Class
@@ -83,12 +83,12 @@ Namespace API.GlobalAPI
       Inherits Base.GlobalAPIModelBase
 
       Public Sub New(Withdrawal As Decimal, InstrumentAmounts As Dictionary(Of String, Decimal))
-        'Me.cash = New c_cash(0)
+        Me.cash = New c_cash(0)
         Me.fund_raising_items = New c_fund_raising_items(InstrumentAmounts)
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.withdrawal.RaiseFunds+json"
-      'Public Property cash As c_cash
+      Public Property cash As c_cash
       Public Property fund_raising_items As c_fund_raising_items
 
     End Class
@@ -139,7 +139,7 @@ Namespace API.GlobalAPI
       Inherits Base.GlobalAPIModelBase
 
       Public Sub New(Withdrawal As Decimal)
-        Me.number = Withdrawal.ToString("0")
+        Me.number = Withdrawal.ToString("0.00")
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
@@ -323,7 +323,7 @@ Namespace API.GlobalAPI
       Public Sub New(WithdrawalType_OID As String)
         MyBase.New(WithdrawalType_OID)
       End Sub
-      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"""
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
 
     End Class
 

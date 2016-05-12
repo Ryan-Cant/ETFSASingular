@@ -68,7 +68,7 @@
       Public Sub New(InstrumentAmounts As Dictionary(Of String, Decimal), unit_code As String)
 
         For Each obj In InstrumentAmounts
-          elements.Add(New c_element(obj.Key, obj.Value, unit_code))
+          elements.Add(New c_element(obj.Key, Math.Abs(obj.Value), unit_code))
         Next
 
       End Sub

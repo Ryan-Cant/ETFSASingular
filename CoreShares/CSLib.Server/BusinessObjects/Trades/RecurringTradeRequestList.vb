@@ -145,7 +145,14 @@ Namespace Trades
             cm.CommandText = "GetProcs.getRecurringTradeRequestList"
             If crit.PortfolioID.HasValue Then cm.Parameters.AddWithValue("@PortfolioID", crit.PortfolioID.Value)
             If crit.Submitted.HasValue Then cm.Parameters.AddWithValue("@Submitted", crit.Submitted.Value)
-            If crit.IsActive.HasValue Then cm.Parameters.AddWithValue("@IsActive", crit.IsActive.Value)
+            If crit.IsActive.HasValue Then
+              cm.Parameters.AddWithValue("@IsActive", crit.IsActive.Value)
+              If cm.Parameters.Contains("@Submitted") Then
+                cm.Parameters("@Submitted").Value = True
+              Else
+                cm.Parameters.AddWithValue("@Submitted", True)
+              End If
+            End If
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

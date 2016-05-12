@@ -257,7 +257,7 @@ Namespace Trades
           LoadProperty(GuidProperty, .GetGuid(1))
           LoadProperty(PortfolioIDProperty, .GetInt32(2))
           LoadProperty(TradeTypeIDProperty, .GetInt32(3))
-          LoadProperty(PaymentMethodIDProperty, .GetInt32(4))
+          LoadProperty(PaymentMethodIDProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
           LoadProperty(SubmittedDateTimeProperty, .GetValue(5))
           LoadProperty(CreatedDateProperty, .GetSmartDate(6))
           LoadProperty(CancelledDateTimeProperty, .GetValue(7))
