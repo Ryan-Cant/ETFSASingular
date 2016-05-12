@@ -15,27 +15,32 @@ Public Class IdentityCheckHandler
       Using resp As IO.Stream = context.Request.InputStream
         Using sr As New IO.StreamReader(resp)
           Dim str As String = context.Request.Form("results")
-          cmd = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", "@Response", str)
-          Dim obj As VerificationStatusChange() = Newtonsoft.Json.JsonConvert.DeserializeObject(Of VerificationStatusChange())(str)
-          If obj.Count > 0 Then
-            Dim FICAVerified As Boolean = False
-            If obj(0).info.update_to = CSLib.API.ThisIsMeAPI.VERIFIVATION_STATUS.VS1 Then
-              FICAVerified = True
-            Else
-              FICAVerified = False
+          If String.IsNullOrEmpty(str) Then
+            cmd = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", {"@Response", "@Address"}, {"Response empty", context.Request.UserAgent})
+            cmd.Execute()
+          Else
+            cmd = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", {"@Response", "@Address"}, {str, context.Request.UserAgent})
+            cmd.Execute()
+            Dim obj As VerificationStatusChange() = Newtonsoft.Json.JsonConvert.DeserializeObject(Of VerificationStatusChange())(str)
+            If obj.Count > 0 Then
+              Dim FICAVerified As Boolean = False
+              If obj(0).info.update_to = CSLib.API.ThisIsMeAPI.VERIFIVATION_STATUS.VS1 Then
+                FICAVerified = True
+              Else
+                FICAVerified = False
+              End If
+              Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
+              cProc.Parameters.AddWithValue("@InvestorID", DBNull.Value)
+              cProc.Parameters.AddWithValue("@FicaVerified", FICAVerified)
+              cProc.Parameters.AddWithValue("@ErrorMessage", IIf(FICAVerified, "", obj(0).info.update_type))
+              cProc.Parameters.AddWithValue("@tim_id", obj(0).tim_id)
+              cProc = cProc.Execute()
             End If
-            Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
-            cProc.Parameters.AddWithValue("@InvestorID", DBNull.Value)
-            cProc.Parameters.AddWithValue("@FicaVerified", FICAVerified)
-            cProc.Parameters.AddWithValue("@ErrorMessage", IIf(FICAVerified, "", obj(0).info.update_type))
-            cProc.Parameters.AddWithValue("@tim_id", obj(0).tim_id)
-            cProc = cProc.Execute()
           End If
-          cmd.Execute()
         End Using
       End Using
     Catch ex As Exception
-      cmd = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", "@Response", ex.ToString & vbCrLf & ex.Message)
+      cmd = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", {"@Response", "@Address"}, {ex.ToString & vbCrLf & ex.Message & vbCrLf & ex.StackTrace, "Exception"})
       cmd.Execute()
     End Try
 

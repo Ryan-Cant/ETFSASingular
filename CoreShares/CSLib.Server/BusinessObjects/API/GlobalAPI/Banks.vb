@@ -25,6 +25,7 @@ Namespace API.GlobalAPI
           result = Banks.PostBankAccount(bank.AccountName, bank.AccountNo, bat.BankAccountType, b.BankName, bank.BranchCode, bank.AccountName, investor.IDNo)
           Dim obj = System.Web.Helpers.Json.Decode(result)
           Dim ba As New Get_BankAccounts(obj.account_holder_name, obj.account_number, obj.description, obj.id.split(":")(3))
+          Return ba
         Else
           Return Nothing
         End If

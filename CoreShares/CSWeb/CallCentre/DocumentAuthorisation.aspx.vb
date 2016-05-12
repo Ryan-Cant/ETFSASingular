@@ -40,7 +40,7 @@ Public Class DocumentAuthorisationVM
     End Select
   End Sub
 
-  Public Shared Function Update(EmployeeBEEDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer) As Singular.Web.Result
+  Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer) As Singular.Web.Result
 
     Return New Singular.Web.Result(
       Function()
@@ -50,32 +50,14 @@ Public Class DocumentAuthorisationVM
             Return New Singular.Web.Result(False, "Missing reject reason")
           Else
 
-
             'Update the document.
             Dim cProc As New Singular.CommandProc(
               "UpdProcs.UpdROCallCentreInvestorDocumentList",
               {"@InvestorDocumentID", "@AuthType", "@RejectReason", "@UserID", "@BranchCode", "@AccountNo", "@BankID"},
-              {EmployeeBEEDocumentID, AuthType, RejectReason, Singular.Security.CurrentIdentity.UserID, BranchCode, AccNo, BankID})
+              {InvestorDocumentID, AuthType, RejectReason, Singular.Security.CurrentIdentity.UserID, BranchCode, AccNo, BankID})
             cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
 
-            cProc = cProc.ExecuteBatch("AuthDocument")
-
-            'Authorise Employee
-            If cProc.DataRow("EmployeeToCreate") IsNot DBNull.Value Then
-              AuthoriseEmployee(cProc.DataRow("EmployeeToCreate"))
-
-            Else
-
-              'Send  sms
-              Singular.CommandProc.CommitBatch("AuthDocument")
-              If cProc.DataRow("SmsID") IsNot DBNull.Value Then
-                If Debugger.IsAttached Then
-                  Singular.SmsSending.SmsRecipient.OverrideCellNumber = "0836523379"
-                End If
-                Singular.SmsSending.Sms.SendImmediate(cProc.DataRow("SmsID"))
-              End If
-
-            End If
+            cProc = cProc.Execute
 
             Return New Singular.Web.Result(True)
           End If
@@ -86,33 +68,6 @@ Public Class DocumentAuthorisationVM
       End Function)
 
   End Function
-
-  Private Shared Sub AuthoriseEmployee(EmployeeID As Integer)
-
-    Dim PasswordClearText As String = Singular.Misc.Password.CreateRandomEasyPassword(6)
-    Dim Password As String = Singular.Encryption.EncryptString(PasswordClearText)
-
-
-    Dim cProc As New Singular.CommandProc("CmdProcs.cmdBEEAuthoriseEmployee",
-                                          {"@EmployeeID", "@UserID", "@RandomPassword", "@RandomPasswordClearText", "@SmsID"},
-                                          {EmployeeID, Singular.Security.CurrentIdentity.UserID, Password, PasswordClearText, 0}, Singular.CommandProc.FetchTypes.DataRow)
-    cProc.Parameters("@SmsID").Direction = ParameterDirection.Output
-
-    cProc = cProc.ExecuteBatch("AuthDocument")
-
-    Singular.CommandProc.CommitBatch("AuthDocument")
-
-    Dim SmsID As Object = cProc.Parameters("@SmsID").Value
-    If Not Singular.Misc.IsNullNothing(SmsID) Then
-
-      If Debugger.IsAttached Then
-        Singular.SmsSending.SmsRecipient.OverrideCellNumber = "0836523379"
-      End If
-      Singular.SmsSending.Sms.SendImmediate(SmsID)
-    End If
-
-
-  End Sub
 
   Public Function RefreshLock() As Singular.Web.Result
     Return New Singular.Web.Result(

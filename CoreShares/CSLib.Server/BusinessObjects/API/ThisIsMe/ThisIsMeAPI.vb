@@ -53,6 +53,7 @@ Namespace API
       Public Const WHEN_USER_DELETES_SPECIFIED_MODULE_FROM_PROFILE As String = "WHEN USER DELETES SPECIFIED MODULE FROM PROFILE"
       Public Const WHEN_USER_EDITS_FILES_IN_SPECIFIED_MODULE_IN_PROFILE As String = "WHEN USER EDITS FILES IN SPECIFIED MODULE IN PROFILE"
       Public Const WHEN_A_USERS_VERIFICATION_STATUS_CHANGES As String = "WHEN A USER'S VERIFICATION STATUS CHANGES"
+      Public Const USER_MODULE_STATUS_CHANGE As String = "MODULE_VS_UPDATE"
     End Class
 
     Public Class RESPONSE_STATUS
@@ -378,7 +379,7 @@ Namespace API
 
       If base IsNot Nothing AndAlso base.status = RESPONSE_STATUS.SUCCESS Then
         Dim obj As AlertListResponse = Newtonsoft.Json.JsonConvert.DeserializeObject(Of AlertListResponse)(response)
-        For Each item In obj.response.Where(Function(f) f.alert_type = AlertType) 'also need to filter on email address
+        For Each item In obj.response.Where(Function(f) String.IsNullOrEmpty(AlertType) OrElse f.alert_type = AlertType) 'also need to filter on email address
           response = GetHttpResponseString(AlertDelete, {"alert_id"}, {item.alert_id})
         Next
       End If
@@ -411,7 +412,7 @@ Namespace API
 
     End Function
 
-    Public Shared Function Invite(id_number As String, first_name As String, last_name As String, email_address As String, gender As String, title As String,
+    Public Shared Function Invite(first_name As String, last_name As String, email_address As String, gender As String, title As String,
                      callback As String, activation_link As String, reason_text As String, ByRef ErrorLog As String) As InviteResponse
 
       Dim inv As New InviteRequest(first_name, last_name, email_address, gender, title, New List(Of ThisIsMeFile), activation_link, reason_text)
@@ -433,17 +434,8 @@ Namespace API
       If id_copy IsNot Nothing Then app.files = New List(Of ThisIsMeFile) From {id_copy}
       Dim response As String = GetHttpResponseString(AppendMethod, app.GetParamNames, app.GetParamValues, app.GetModules, app.files, "")
 
-      CSLib.API.ThisIsMeAPI.AddAlert(email_address, CSLib.API.ThisIsMeAPI.AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, tim_id, {ModuleTypeNames.identity})
+      CSLib.API.ThisIsMeAPI.AddAlert(email_address, CSLib.API.ThisIsMeAPI.AlertType.USER_MODULE_STATUS_CHANGE, tim_id, {ModuleTypeNames.identity})
       Return response
-      'Dim p() = app.GetType.GetProperties(System.Reflection.BindingFlags.Instance + System.Reflection.BindingFlags.Public)
-      'Dim ParamNames(p.Length - 1) As String, ParamValues(p.Length - 1) As String
-      'For i As Integer = 0 To p.Length - 1
-      '  ParamNames(i) = p(i).Name
-      '  ParamValues(i) = CallByName(app, p(i).Name, Microsoft.VisualBasic.CallType.Get, Nothing)
-      'Next
-      'Dim response As String = GetHttpResponseString("/append/", ParamNames, ParamValues, app.GetModules)
-      'Dim ir As AppendResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
-
 
     End Function
 
@@ -456,7 +448,7 @@ Namespace API
       If proof_of_address IsNot Nothing Then app.files = New List(Of ThisIsMeFile) From {proof_of_address}
       Dim response As String = GetHttpResponseString(AppendMethod, app.GetParamNames, app.GetParamValues, app.GetModules, app.files, "")
 
-      CSLib.API.ThisIsMeAPI.AddAlert(email_address, CSLib.API.ThisIsMeAPI.AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, tim_id, {ModuleTypeNames.address})
+      CSLib.API.ThisIsMeAPI.AddAlert(email_address, CSLib.API.ThisIsMeAPI.AlertType.USER_MODULE_STATUS_CHANGE, tim_id, {ModuleTypeNames.address})
       Return response
 
     End Function
@@ -523,7 +515,7 @@ Namespace API
       For i As Integer = 0 To ParamNames.Count - 1
         If Not String.IsNullOrEmpty(ParamValues(i)) Then request.AddParameter(ParamNames(i), ParamValues(i), ParameterType.GetOrPost)
       Next
-      If Modules IsNot Nothing Then request.AddParameter("modules", request.JsonSerializer.Serialize(Modules), ParameterType.GetOrPost)
+      If Modules IsNot Nothing AndAlso (Not Modules.GetType.IsArray OrElse Modules.GetType.IsArray AndAlso Modules.Length > 0) Then request.AddParameter("modules", request.JsonSerializer.Serialize(Modules), ParameterType.GetOrPost)
       If files IsNot Nothing Then
         For Each f In files
           request.AddFile(String.Format("{0}[]", f.module), f.file, f.filename)
@@ -883,8 +875,8 @@ Namespace API
         Me.reason_text = reason_text
 
         modules = {}
-        ReDim Preserve modules(modules.Length)
-        modules(modules.Length - 1) = New c_module(ModuleTypes.identity, New c_identity)
+        'ReDim Preserve modules(modules.Length)
+        'modules(modules.Length - 1) = New c_module(ModuleTypes.identity, New c_identity)
 
       End Sub
 

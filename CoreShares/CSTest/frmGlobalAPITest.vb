@@ -6,7 +6,7 @@
     InitializeComponent()
 
     ' Add any initialization after the InitializeComponent() call.
-    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012;Integrated Security=false;database=CoreShares;uid=acronwright;password=cronwright")
+    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012prod;Integrated Security=false;database=CoreShares_dev;uid=acronwright;password=cronwright")
 
   End Sub
 
@@ -17,7 +17,7 @@
     'Dim s As New CoreShares.Service.GlobalScheduleProgram
     's.TestTimeUp()
 
-    Dim i = CSLib.Investors.Investor.GetInvestor(109)
+    Dim i = CSLib.Investors.Investor.GetInvestor(102)
     CSLib.API.GlobalAPI.Contract.GetIRRCalculation(i)
 
     CSLib.API.GlobalAPI.Instrument.GetInstruments()
@@ -30,6 +30,8 @@
     Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(i.InvestorID)
     For Each p In PortfolioList
       CSLib.API.GlobalAPI.Person.PostPerson(i, p)
+      Dim y = CSLib.API.GlobalAPI.Contract.GetContractBalances(i.IDNo, CSLib.CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree)
+
     Next
     Debug.Print(CSLib.API.GlobalAPI.GlobalAPI.GetCountries)
     Dim b = i.InvestorBankDetailList(0)
@@ -112,6 +114,9 @@
   Private Sub ubtThisIsMe_Click(sender As Object, e As EventArgs) Handles ubtThisIsMe.Click
 
     Dim i = CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID")))
+
+    CSLib.API.ThisIsMeAPI.DeleteAlert(i.EmailAddress, "")
+
     Dim InvDocs = CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList(i.InvestorID)
     Dim id_doc = InvDocs.Where(Function(f) f.DocumentTypeID = CSLib.CommonData.Enums.DocumentType.Identity).FirstOrDefault
     Dim id_file As CSLib.API.ThisIsMeAPI.ThisIsMeFile = Nothing
@@ -129,7 +134,13 @@
     If i.ProvinceID <> 0 Then Province = CSLib.Maintenance.ROProvinceList.GetROProvinceList.GetItem(i.ProvinceID).Province
 
     'MsgBox(i.ToString)
-    Dim ir As CSLib.API.ThisIsMeAPI.InviteResponse = CSLib.API.ThisIsMeAPI.Invite(i.IDNo, i.FirstName, i.Surname, i.EmailAddress, i.Gender, i.Title, CSLib.API.ThisIsMeAPI.CallbackURL, "", "", "")
+    Dim ir As CSLib.API.ThisIsMeAPI.InviteResponse = CSLib.API.ThisIsMeAPI.Invite(i.FirstName, i.Surname, i.EmailAddress, i.Gender, i.Title, CSLib.API.ThisIsMeAPI.CallbackURL, "", "", "")
+    If ir Is Nothing Then
+      ir = New CSLib.API.ThisIsMeAPI.InviteResponse
+      ir.response = New CSLib.API.ThisIsMeAPI.InviteResponse.ResponseObjectClass
+      ir.response.tim_id = i.tim_id
+    End If
+
     Dim r As String = CSLib.API.ThisIsMeAPI.AppendIdentityModule(ir.response.tim_id, i.EmailAddress, i.IDNo, id_file)
     r = CSLib.API.ThisIsMeAPI.AppendAddressModule(ir.response.tim_id, i.EmailAddress, i.PostalCode, i.AddressLine1, i.AddressLine2, i.Suburb, i.City, Province, "South Africa", address_file)
 

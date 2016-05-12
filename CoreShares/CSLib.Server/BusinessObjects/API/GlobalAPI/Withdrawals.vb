@@ -8,8 +8,8 @@ Namespace API.GlobalAPI
 
   Public Class Withdrawals
 
-    Public Shared Sub PostWithdrawal(IDNo As String, TaxFreeInd As Boolean, WithdrawalDate As Date, WithdrawalAmount As Decimal,
-                                     bank_account_oid As String, payee_breakdown_percentage_allocation As Integer, InstrumentAmounts As Dictionary(Of String, Decimal))
+    Public Shared Sub PostWithdrawal(IDNo As String, TaxFreeInd As Boolean, RequestedPaymentDate As Date, WithdrawalAmount As Decimal,
+                                     bank_account_oid As String, InstrumentAmounts As Dictionary(Of String, Decimal))
 
       'need to follow up with Faan regarding the default bank account
 
@@ -17,14 +17,15 @@ Namespace API.GlobalAPI
 
       Dim contract_number As String = Contract.GetContract(IDNo, TaxFreeInd).number
       Dim party_oid As String = Person.GetPersonOID(IDNo)
+
       'Dim i = CSLib.API.GlobalAPI.Instrument.GetInstruments(0).instrument
 
       Dim d As Date = Now
 
-      'Dim Withdrawal As New Post_RecurringWithdrawal(WithdrawalDate, WithdrawalAmount, party_oid, bank_account_oid, payee_breakdown_percentage_allocation, InstrumentAmounts)
-      'Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(Withdrawal, , False)
-      'result = GlobalAPI.GetResponseStreamResult(Withdrawal.GetMethod(contract_number), HttpWebRequestType.POST, InputJson)
-      'result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+      Dim Withdrawal As New Post_Withdrawal(contract_number, RequestedPaymentDate, bank_account_oid, InstrumentAmounts)
+      Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(Withdrawal, , False)
+      result = GlobalAPI.GetResponseStreamResult(Withdrawal.GetMethod(contract_number), HttpWebRequestType.POST, InputJson)
+      result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
 
     End Sub
 
@@ -48,6 +49,165 @@ Namespace API.GlobalAPI
       result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
 
     End Sub
+
+    Public Class Post_Withdrawal
+      Inherits Base.GlobalAPIModelBase
+
+      Public Sub New(contract As String, requested_payment_date As Date, bank_account_oid As String,
+                     InstrumentAmounts As Dictionary(Of String, Decimal))
+        Me.instruction_owner = New CommonModels.c_instruction_owner(contract)
+        Me.type = New c_withdrawal_type("42502721483310623")
+        Me.raise_funds = New c_raise_funds(InstrumentAmounts.Sum(Function(f) f.Value), InstrumentAmounts)
+        Me.payments = New c_payments(requested_payment_date, bank_account_oid)
+
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.withdrawal.WithdrawalInstruction+json"
+      Public Property instruction_owner As CommonModels.c_instruction_owner
+      Public Property instruction_type As String = "Withdrawal Instruction"
+      Public Property type As c_withdrawal_type
+      Public Property description As String = "Withdrawal"
+      Public Property raise_funds As c_raise_funds
+      Public Property payments As c_payments
+
+
+      Public Shadows Function GetMethod(contract_number As String) As String
+        Return String.Format("/rest/contracts/urn:tau:natural:contract:{0}/recurring_withdrawals", contract_number)
+      End Function
+
+    End Class
+
+#Region " Withdrawal "
+
+    Public Class c_raise_funds
+      Inherits Base.GlobalAPIModelBase
+
+      Public Sub New(Withdrawal As Decimal, InstrumentAmounts As Dictionary(Of String, Decimal))
+        'Me.cash = New c_cash(0)
+        Me.fund_raising_items = New c_fund_raising_items(InstrumentAmounts)
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.withdrawal.RaiseFunds+json"
+      'Public Property cash As c_cash
+      Public Property fund_raising_items As c_fund_raising_items
+
+    End Class
+
+    Public Class c_payments
+      Inherits Base.GlobalAPIModelBase
+
+      Public Sub New(requested_payment_date As Date, bank_account_oid As String)
+        Me.percentage_items = New c_percentage_items(requested_payment_date, bank_account_oid)
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.withdrawal.Payments+json"
+      Public Property percentage_items As c_percentage_items
+
+    End Class
+
+    Public Class c_percentage_items
+      Inherits Base.GlobalAPIModelBase
+
+      Public Sub New(requested_payment_date As Date, bank_account_oid As String)
+        Me.elements.Add(New c_elements_percentage_items(requested_payment_date, bank_account_oid))
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.UnpaginatedList+json"
+      Public Property elements As New List(Of c_elements_percentage_items)
+
+    End Class
+
+    Public Class c_elements_percentage_items
+      Inherits Base.GlobalAPIModelBase
+
+      Public Sub New(requested_payment_date As Date, bank_account_oid As String)
+        Me.requested_payment_date = requested_payment_date.ToString("yyyy-MM-dd")
+        Me.bank_account = New c_bank_account(bank_account_oid)
+        Me.percentage = New CommonModels.c_percentage_allocation(100, "Percent")
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.withdrawal.PercentagePaymentItem+json"
+      Public Property bank_account As c_bank_account
+      Public Property percentage As CommonModels.c_percentage_allocation
+
+      Public Property requested_payment_date As String
+      Public Property description As String = "Withdrawal"
+
+    End Class
+
+    Public Class c_cash
+      Inherits Base.GlobalAPIModelBase
+
+      Public Sub New(Withdrawal As Decimal)
+        Me.number = Withdrawal.ToString("0")
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
+      Public Property number As String
+      Public Property unit As CommonModels.c_unit = New CommonModels.c_unit("ZAR")
+
+    End Class
+
+    Public Class c_fund_raising_items
+      Inherits Base.GlobalAPIModelBase
+
+      Public Sub New(InstrumentAmounts As Dictionary(Of String, Decimal))
+        For Each e In InstrumentAmounts
+          Me.elements.Add(New c_element_fund_raising_item(e.Value, e.Key))
+        Next
+
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.UnpaginatedList+json"
+      Public Property elements As New List(Of c_element_fund_raising_item)
+
+
+    End Class
+
+    Public Class c_element_fund_raising_item
+      Inherits Base.GlobalAPIModelBase
+
+      Public Sub New(Withdrawal As Decimal, instrument_code As String)
+        Me.amount = New c_amount(Withdrawal)
+        Me.instrument = New CommonModels.c_investable(instrument_code)
+        Me.portfolio = New c_portfolio()
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.FundRaisingAmount+json"
+      Public Property amount As c_amount
+      Public Property instrument As CommonModels.c_investable
+      Public Property portfolio As c_portfolio
+
+    End Class
+
+    Public Class c_amount
+      Inherits Base.GlobalAPIModelBase
+
+      Public Sub New(Withdrawal As Decimal)
+        Me.number = Withdrawal.ToString("0")
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
+      Public Property number As String
+      Public Property unit As CommonModels.c_unit = New CommonModels.c_unit("ZAR")
+
+    End Class
+
+    Public Class c_portfolio
+      Inherits Base.GlobalAPIModelBase_WithID
+
+      Public Sub New()
+        MyBase.New("106116066219925711")
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+    End Class
+
+#End Region
+
+
+#Region " Recurring Withdrawal "
 
     Public Class Post_RecurringWithdrawal
       Inherits Base.GlobalAPIModelBase
@@ -79,6 +239,8 @@ Namespace API.GlobalAPI
       End Function
 
     End Class
+
+#End Region
 
     Public Class c_initial_withdrawal
       Inherits Base.GlobalAPIModelBase
@@ -152,6 +314,16 @@ Namespace API.GlobalAPI
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+    End Class
+
+    Public Class c_withdrawal_type
+      Inherits Base.GlobalAPIModelBase_WithID
+
+      Public Sub New(WithdrawalType_OID As String)
+        MyBase.New(WithdrawalType_OID)
+      End Sub
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"""
 
     End Class
 
