@@ -155,6 +155,8 @@ Public Class PortfolioController
 
     If Not IsNothing(PortfolioBalance) Then
       With PortfolioBalance
+        .PortfolioID = Portfolio.PortfolioID
+        .PortfolioTypeID = Portfolio.PortfolioTypeID
         For Each Instrument In InvestorPortfolioBalance.Instruments
           Dim InstrumentBalance = New Api.Models.PortfolioBalance.PortfolioInstrumentBalance
           APIHelpers.BuildModelFromObject(InstrumentBalance, Instrument)

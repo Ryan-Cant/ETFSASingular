@@ -1656,6 +1656,19 @@ Public Class Form1
       streamWriter.Close()
 
     End Using
+    'Try
+
+    '  TestUtils.OverrideCertificateValidation()
+
+    '  Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+    '  Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+    '    Dim result = streamReader.ReadToEnd()
+    '    MessageBox.Show(result)
+    '  End Using
+    'Catch ex As Exception
+    '  MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Error")
+    'End Try
+
     Try
 
       TestUtils.OverrideCertificateValidation()
@@ -1663,11 +1676,20 @@ Public Class Form1
       Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
       Using streamReader = New StreamReader(httpResponse.GetResponseStream())
         Dim result = streamReader.ReadToEnd()
+        'tbRegGuid.Text = GUID.ToString
         MessageBox.Show(result)
+      End Using
+    Catch ex As System.Net.WebException
+      Using streamReader = New StreamReader(ex.Response.GetResponseStream())
+        Dim result = streamReader.ReadToEnd()
+        'tbRegGuid.Text = GUID.ToString
+        MessageBox.Show(String.Format("{0}{1}{2}", ex.Message, vbCrLf, result))
       End Using
     Catch ex As Exception
       MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Error")
     End Try
+
+
   End Sub
 
 End Class

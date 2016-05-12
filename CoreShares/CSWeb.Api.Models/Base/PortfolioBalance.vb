@@ -1,6 +1,8 @@
 ﻿Public Class PortfolioBalance
   Inherits APIModelBase
 
+  Public Property PortfolioID As Integer
+  Public Property PortfolioTypeID As Integer
   Public Property TaxFreeInd As Boolean
   Public Property CashAvailable As Decimal = 0
   Public Property TotalBalance As Decimal = 0
@@ -8,6 +10,10 @@
   Public Property Instruments As New List(Of PortfolioInstrumentBalance)
   Public Property ValuationDate As Date
   Public Property PendingBalance As Decimal = 0
+  Public Property IRR As Decimal = 0
+  Public Property NetContributions As Decimal = 0
+  Public Property Dividends As Decimal = 0
+
 
   Public Class PortfolioInstrumentBalance
     Inherits APIModelBase
