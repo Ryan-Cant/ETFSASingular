@@ -695,7 +695,7 @@ Namespace HyphenVerification
       cm.Parameters.AddWithValue("@AccountAcceptsCredits", Singular.Misc.NothingDBNull(GetProperty(AccountAcceptsCreditsProperty)))
       cm.Parameters.AddWithValue("@AccountAcceptsDebits", Singular.Misc.NothingDBNull(GetProperty(AccountAcceptsDebitsProperty)))
       cm.Parameters.AddWithValue("@AccountOpenGreaterThreeMonths", Singular.Misc.NothingDBNull(GetProperty(AccountOpenGreaterThreeMonthsProperty)))
-      cm.Parameters.AddWithValue("@RecultCode", GetProperty(ResultCodeProperty))
+      cm.Parameters.AddWithValue("@ResultCode", GetProperty(ResultCodeProperty))
       cm.Parameters.AddWithValue("@ResultMessage", GetProperty(ResultMessageProperty))
 
       Return Sub()

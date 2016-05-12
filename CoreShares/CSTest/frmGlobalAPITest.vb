@@ -210,5 +210,51 @@
 
   End Sub
 
+  Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles Button1.Click
+
+TimeUp
+
+  End Sub
+
+  Protected Sub TimeUp()
+
+    Dim list As CSLib.HyphenVerification.HyphenVerificationList = CSLib.HyphenVerification.HyphenVerificationList.GetHyphenVerificationList(False, Nothing)
+    Dim obj As Singular.SaveHelper
+    If list.Count > 0 Then
+      Try
+        list.Verify()
+      Catch ex As Exception
+        MsgBox(ex.Message)
+        'WriteProgress(String.Format("Error during bank details query: {0}", Singular.Debug.RecurseExceptionMessage(ex)))
+      Finally
+        obj = list.TrySave
+      End Try
+      list = obj.SavedObject
+      If obj.Success Then
+        'WriteProgress(String.Format("{0} bank details to submitted for verification", list.Where(Function(f) f.RequestSentDateTime.HasValue).Count))
+      Else
+        'WriteProgress(String.Format("Error submitting: {0}", obj.ErrorText))
+      End If
+    End If
+
+    list = CSLib.HyphenVerification.HyphenVerificationList.GetHyphenVerificationList(Nothing, False)
+    If list.Count > 0 Then
+      'WriteProgress(String.Format("Found {0} bank details to query", list.Count))
+      Try
+        list.Query()
+      Catch ex As Exception
+        'WriteProgress(String.Format("Error during bank details query: {0}", Singular.Debug.RecurseExceptionMessage(ex)))
+      Finally
+        obj = list.TrySave
+      End Try
+      list = obj.SavedObject
+      If obj.Success Then
+        'WriteProgress(String.Format("{0} bank details' status queried", list.Where(Function(f) f.ResponseDateTime.HasValue).Count))
+      Else
+        'WriteProgress(String.Format("Error querying: {0}", obj.ErrorText))
+      End If
+    End If
+
+  End Sub
 
 End Class
