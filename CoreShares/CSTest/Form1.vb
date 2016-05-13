@@ -1692,6 +1692,23 @@ Public Class Form1
 
   End Sub
 
+	Private Sub GetMaintenanceDocumentList1_Click(sender As Object, e As EventArgs) Handles GetMaintenanceDocumentList1.Click
+		If LoggedIn() Then
+
+			GetList("MaintenanceDocument", "GetMaintenanceDocumentList")
+
+			'Dim Portfolio = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.Portfolio)(jsonResult)
+			'' Set Fields Here
+			'With Portfolio
+			'  lbInvestorID.Text &= .InvestorID
+			'  tbPortfolioTypeID.Text = .PortfolioTypeID
+			'  dtpTermsAcceptedDate.Value = .TermsAcceptedDate
+			'  cbPrimary.Checked = .PrimaryInd
+			'  'tbInvestorSurname.Text = .Surname
+			'End With
+
+		End If
+	End Sub
 End Class
 
 

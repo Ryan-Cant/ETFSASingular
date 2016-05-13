@@ -2,12 +2,31 @@
 Imports System.Web.Http
 
 Public Class MaintenanceDocumentController
-  Inherits APIReadOnlyControllerBase(Of CSLib.Maintenance.ROMaintenanceDocument, CSLib.Maintenance.ROMaintenanceDocumentList, Api.Models.MaintenanceDocument)
+	Inherits APIControllerBase(Of CSLib.Maintenance.MaintenanceDocument, CSLib.Maintenance.MaintenanceDocumentList, Api.Models.MaintenanceDocument)
 
-  'Public Function GetMaintenanceDocumentList() As List(Of Api.Models.MaintenanceDocument)
+	''' <summary>
+	''' Returns Document  of a specific Type ID
+	''' </summary>
+	''' <returns></returns>
+	''' <remarks></remarks>
+	Public Function GetMaintenanceDocument(MaintanaceDocumentTypeID As Integer) As Api.Models.MaintenanceDocument
 
-  '  Return GetList(CSLib.Maintenance.ROMaintenanceDocumentList.GetROMaintenanceDocumentList())
+		Return GetItem(CSLib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList(MaintanaceDocumentTypeID).FirstOrDefault)
+	
+	End Function
 
-  'End Function
+
+	''' <summary>
+	''' Returns Document  of a specific Type ID
+	''' </summary>
+	''' <returns></returns>
+	''' <remarks></remarks>
+	Public Function GetMaintenanceDocumentList() As List(Of Api.Models.MaintenanceDocument)
+
+		Return GetList(CSLib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList())
+
+	End Function
 
 End Class
+
+
