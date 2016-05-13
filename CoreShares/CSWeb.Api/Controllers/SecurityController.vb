@@ -320,11 +320,12 @@ Public Class SecurityController
     'Response.GUID = guid
     Response.ObjectType = "CleanAllInvestorData"
 
-    If cProc.DataRow(0) = 0 Then
+    If Singular.Misc.IsNullNothingOrEmpty(cProc.DataRow(0)) OrElse cProc.DataRow(0) = 0 Then
+
       Response.Success = False
 
       Dim ae = New APIValidationMessage()
-      ae.Detail = cProc.DataRow(1).ToString
+      ae.Detail = "No Investor linked to Email Address: " + EmailAddress
       ae.PrimaryProperty = "CleanAllInvestorData"
       Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
       ApiErrorList.Add(ae)
