@@ -23,7 +23,7 @@ Namespace Maintenance
     ''' Gets the ID value
     ''' </summary>
     <Display(AutoGenerateField:=False), Key>
-  Public ReadOnly Property MaintenanceDocumentID() As Integer
+    Public ReadOnly Property MaintenanceDocumentID() As Integer
       Get
         Return GetProperty(MaintenanceDocumentIDProperty)
       End Get
@@ -34,20 +34,101 @@ Namespace Maintenance
     ''' Gets the Document value
     ''' </summary>
     <Display(Name:="Document", Description:="")>
-  Public ReadOnly Property DocumentID() As Integer?
+    Public Property DocumentID() As Integer?
       Get
         Return GetProperty(DocumentIDProperty)
       End Get
+      Set(value As Integer?)
+        LoadProperty(DocumentIDProperty, value)
+      End Set
     End Property
 
     Public Shared MaintenanceDocTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.MaintenanceDocTypeID, "Maintenance Doc Type", Nothing)
     ''' <summary>
     ''' Gets the Maintenance Doc Type value
     ''' </summary>
-    <Display(Name:="Maintenance Doc Type", Description:="")>
-  Public ReadOnly Property MaintenanceDocTypeID() As Integer?
+    <Display(Name:="Maintenance Doc Type", Description:=""), Required(ErrorMessage:="Maintenance Document Type Required"), Singular.DataAnnotations.DropDownWeb(GetType(ROMaintenanceDocTypeList))>
+    Public Property MaintenanceDocTypeID() As Integer?
       Get
         Return GetProperty(MaintenanceDocTypeIDProperty)
+      End Get
+
+      Set(value As Integer?)
+        LoadProperty(MaintenanceDocumentIDProperty, value)
+      End Set
+    End Property
+
+
+    Public Shared DocumentNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DocumentName, "Document Name", "")
+    ''' <summary>
+    ''' Gets and sets the Document Name value
+    ''' </summary>
+    <Display(Name:="Document Name", Description:="Name of Document within this Document Pack  (Defaults to Document's Name)"),
+    StringLength(255, ErrorMessage:="Document Name cannot be more than 255 characters")>
+    Public Property DocumentName() As String
+      Get
+        Return GetProperty(DocumentNameProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(DocumentNameProperty, Value)
+      End Set
+    End Property
+
+
+    Public Shared DocumentProperty As PropertyInfo(Of Singular.Documents.TemporaryDocumentNotRequired) = RegisterProperty(Of Singular.Documents.TemporaryDocumentNotRequired)(Function(c) c.Document, "Document")
+
+    <Singular.DataAnnotations.ObjectProperty(True)>
+    Public Property Document As Singular.Documents.TemporaryDocumentNotRequired
+      Get
+        Return GetProperty(DocumentProperty)
+      End Get
+      Set(value As Singular.Documents.TemporaryDocumentNotRequired)
+        SetProperty(DocumentProperty, value)
+      End Set
+    End Property
+
+    Public Shared ModifiedByProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.ModifiedBy, "Modified By", Nothing)
+    ''' <summary>
+    ''' Gets the Modified By value
+    ''' </summary>
+    <Display(AutoGenerateField:=False)>
+    Public ReadOnly Property ModifiedBy() As Integer?
+      Get
+        Return GetProperty(ModifiedByProperty)
+      End Get
+    End Property
+
+    Public Shared ModifiedDateTimeProperty As PropertyInfo(Of SmartDate) = RegisterProperty(Of SmartDate)(Function(c) c.ModifiedDateTime, "Modified Date Time", New SmartDate(DateTime.Now()))
+    ''' <summary>
+    ''' Gets the Modified Date Time value
+    ''' </summary>
+    <Display(AutoGenerateField:=False)>
+    Public ReadOnly Property ModifiedDateTime() As SmartDate
+      Get
+        Return GetProperty(ModifiedDateTimeProperty)
+      End Get
+    End Property
+
+
+    Public Shared CreatedByProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.CreatedBy, "Created By", Nothing)
+    ''' <summary>
+    ''' Gets the Created By value
+    ''' </summary>
+    <Display(AutoGenerateField:=False)>
+    Public ReadOnly Property CreatedBy() As Integer?
+      Get
+        Return GetProperty(CreatedByProperty)
+      End Get
+    End Property
+
+    Public Shared CreatedDateTimeProperty As PropertyInfo(Of SmartDate) = RegisterProperty(Of SmartDate)(Function(c) c.CreatedDateTime, "Created Date Time", New SmartDate(DateTime.Now()))
+    ''' <summary>
+    ''' Gets the Created Date Time value
+    ''' </summary>
+    <Display(AutoGenerateField:=False)>
+    Public ReadOnly Property CreatedDateTime() As SmartDate
+      Get
+        Return GetProperty(CreatedDateTimeProperty)
       End Get
     End Property
 
@@ -143,6 +224,15 @@ Namespace Maintenance
           LoadProperty(MaintenanceDocumentIDProperty, .GetInt32(0))
           LoadProperty(DocumentIDProperty, Singular.Misc.ZeroNothing(.GetInt32(1)))
           LoadProperty(MaintenanceDocTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
+          LoadProperty(CreatedByProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
+          LoadProperty(CreatedDateTimeProperty, .GetSmartDate(5))
+          LoadProperty(ModifiedByProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
+          LoadProperty(CreatedDateTimeProperty, .GetSmartDate(5))
+
+          LoadProperty(DocumentProperty, New Singular.Documents.TemporaryDocumentNotRequired)
+          Document.SetDocument(.GetInt32(1), .GetString(3))
+
+
         End With
       End Using
 
