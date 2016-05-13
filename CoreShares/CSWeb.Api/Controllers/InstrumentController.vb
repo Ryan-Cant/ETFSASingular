@@ -4,6 +4,12 @@ Imports System.Web.Http
 Public Class InstrumentController
   Inherits APIControllerBase(Of CSLib.Maintenance.Instrument, CSLib.Maintenance.InstrumentList, Api.Models.Instrument)
 
+    ''' <summary>
+    '''Returns all Intruments
+    ''' </summary>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+
   Public Function GetInstrumentList() As List(Of Api.Models.Instrument)
 
     Dim InstrumentList = CSLib.Maintenance.InstrumentList.GetInstrumentList()

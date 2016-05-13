@@ -44,7 +44,11 @@ Public Class RecurringTradeRequestController
 
   End Function
 
-
+    ''' <summary>
+	''' This method sends the Trade Requests
+    ''' </summary>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
   Public Function PostRecurringTradeRequest(<FromBody()> ByVal Model As Api.Models.RecurringTradeRequestPost) As APIResponse
 
     Dim rtr = CSLib.Integration.InvestorIntegration.CreateRecurringTradeRequest(Model.PortfolioID, Model.DebitOrderDay, Model.InstrumentID, Model.Amount)
@@ -72,7 +76,10 @@ Public Class RecurringTradeRequestController
 
 
   End Function
-
+	''' <summary>This method cancels the recurring Trade requests
+	''' </summary>
+	''' <returns></returns>
+	''' <remarks></remarks>
 
   Public Function CancelRecurringTradeRequest(<FromBody()> ByVal Model As Api.Models.RecurringTradeRequestCancel) As APIResponse
 
@@ -111,7 +118,11 @@ Public Class RecurringTradeRequestController
   End Function
 
 
-
+	''' <summary>
+	''' Returns all Debit Order Days
+	''' </summary>
+	''' <returns></returns>
+	''' <remarks></remarks>
   Public Function GetDebitOrderDaysList() As List(Of Api.Models.DebitOrderDays)
 
     ' Return Enum to the API

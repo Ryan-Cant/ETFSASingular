@@ -4,6 +4,11 @@ Imports System.Web.Http
 Public Class InvestorController
   Inherits APIControllerBase(Of CSLib.Investors.Investor, CSLib.Investors.InvestorList, Api.Models.Investor)
 
+    ''' <summary>
+    ''' This methods returns an Investor
+    ''' </summary>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
   Public Function GetInvestor() As Api.Models.Investor
 
     Dim list As List(Of Api.Models.Investor) = GetList(GetListFromBusinessObject())
@@ -21,7 +26,14 @@ Public Class InvestorController
 
   '  Return Post(Model)
 
-  'End Function
+    'End Function
+
+
+    ''' <summary>
+    ''' This Method is used to insert users in the Investors ; provided the user has been FICA verified.
+    ''' </summary>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
 
   Public Function PutInvestor(<FromBody()> ByVal Model As Api.Models.InvestorSign) As APIResponse
 
@@ -49,7 +61,14 @@ Public Class InvestorController
 
   'Public Function CheckInvestorBalance() As Boolean
   '  Return True
-  'End Function
+    'End Function
+
+
+    ''' <summary>
+    ''' This Method verifies the FICA  for a certain Investor
+    ''' </summary>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
 
   Public Function GetFICAVerified() As Api.Models.Investor
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
@@ -231,6 +250,11 @@ Public Class InvestorController
 
   End Sub
 
+    ''' <summary>
+    ''' This method is used to Change Password
+    ''' </summary>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
 
   Public Function ChangePassword(<FromBody()> ByVal Model As Api.Models.ChangePassword) As APIResponse
 
@@ -271,6 +295,12 @@ Public Class InvestorController
   End Function
 
 
+    ''' <summary>
+	''' This method used to generate one time password
+    ''' </summary>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+
   Public Function RequestOTP() As APIResponse
 
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
@@ -300,6 +330,13 @@ Public Class InvestorController
   End Function
 
 
+
+
+    ''' <summary>
+	''' This method used to get authentication token
+    ''' </summary>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
   Public Function VerifyOTP(ByVal OTP As String) As APIResponse
 
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
