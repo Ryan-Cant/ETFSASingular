@@ -160,7 +160,6 @@ Namespace Scheduler
       For Each sale In SaleList
         Dim portfolio = Investors.Portfolio.GetPortfolio(sale.InvestorID, sale.PortfolioID)
         Dim investor = Investors.Investor.GetInvestor(portfolio.InvestorID)
-        Dim pm = CommonData.Lists.ROPaymentMethodList.GetItem(sale.PaymentMethodID)
         Dim portfoliotype = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
         Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
 

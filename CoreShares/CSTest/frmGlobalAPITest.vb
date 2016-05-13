@@ -17,7 +17,7 @@
     'Dim s As New CoreShares.Service.GlobalScheduleProgram
     's.TestTimeUp()
 
-    Dim i = CSLib.Investors.Investor.GetInvestor(102)
+    Dim i = CSLib.Investors.Investor.GetInvestor(139)
     CSLib.API.GlobalAPI.Contract.GetIRRCalculation(i)
 
     CSLib.API.GlobalAPI.Instrument.GetInstruments()
@@ -46,7 +46,7 @@
     'Dim str As String = "[{""info"": {""update_from"": ""VS0"", ""update_to"": ""VS1"", ""update_type"": ""PROFILE VERIFICATION STATUS CHANGE""}, ""timestamp"": ""2016-02-15T14:32:36.368429+00:00"", ""triggered_alert"": ""WHEN A USERS VERIFICATION STATUS CHANGES"", ""tim_id"": ""TIM_9DFF707B-84589E67-1D575E2A"", ""module"": null}]"
     'Dim obj As CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange() = Newtonsoft.Json.JsonConvert.DeserializeObject(Of CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange())(str)
 
-    Dim Investor = CSLib.Investors.Investor.GetInvestor(109)
+    Dim Investor = CSLib.Investors.Investor.GetInvestor(139)
     Dim x = CSLib.API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, False)
     x = CSLib.API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, False)
     For Each p In PortfolioList
