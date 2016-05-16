@@ -113,19 +113,19 @@ Namespace Maintenance
 
       Dim crit As Criteria = criteria
       Using cn As New SqlConnection(Singular.Settings.ConnectionString)
-        cn.Open()
-        Try
-          Using cm As SqlCommand = cn.CreateCommand
-            cm.CommandType = CommandType.StoredProcedure
+				cn.Open()
+				Try
+					Using cm As SqlCommand = cn.CreateCommand
+						cm.CommandType = CommandType.StoredProcedure
 						cm.CommandText = "GetProcs.getMaintenanceDocumentList"
-						cm.Parameters.AddWithValue("@MaintenanceDocTypeID", Singular.Misc.NothingDBNull(crit.MaintenanceDocTypeID))
-            Using sdr As New SafeDataReader(cm.ExecuteReader)
-              Fetch(sdr)
-            End Using
-          End Using
-        Finally
-          cn.Close()
-        End Try
+						cm.Parameters.AddWithValue("@MaintenanceDocTypeID", Singular.Misc.ZeroNothingDBNull(crit.MaintenanceDocTypeID))
+						Using sdr As New SafeDataReader(cm.ExecuteReader)
+							Fetch(sdr)
+						End Using
+					End Using
+				Finally
+					cn.Close()
+				End Try
       End Using
 
     End Sub

@@ -1,8 +1,12 @@
 ﻿Public Class MaintenanceDocument
 	Inherits APIModelBase
 
-	Public Property MaintenanceDocumentIDProperty As Integer?
-	Public Property DocumentIDProperty As Integer?
-	Public Property MaintenanceDocTypeIDProperty As Integer?
+	Public Property MaintenanceDocumentID As Integer
+	Public Property DocumentID As Integer?
+	Public Property MaintenanceDocTypeID As Integer?
+	Public Property DocumentName As String
+	'Public Property Document As Singular.Documents.TemporaryDocumentNotRequired
+
+
 
 End Class
