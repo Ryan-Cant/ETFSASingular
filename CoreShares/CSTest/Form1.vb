@@ -1692,7 +1692,7 @@ Public Class Form1
 
   End Sub
 
-	Private Sub GetMaintenanceDocumentList1_Click(sender As Object, e As EventArgs) Handles GetMaintenanceDocumentList1.Click
+	Private Sub btGetMaintenanceDocumentList_Click(sender As Object, e As EventArgs) Handles btGetMaintenanceDocumentList.Click
 		If LoggedIn() Then
 
 			GetList("MaintenanceDocument", "GetMaintenanceDocumentList")

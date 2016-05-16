@@ -57,7 +57,7 @@ Partial Class Form1
 		Me.tbRegGuid = New System.Windows.Forms.TextBox()
 		Me.btnActivate = New System.Windows.Forms.Button()
 		Me.TabPage2 = New System.Windows.Forms.TabPage()
-		Me.GetMaintenanceDocumentList1 = New System.Windows.Forms.Button()
+		Me.btGetMaintenanceDocumentList = New System.Windows.Forms.Button()
 		Me.btReadyToInvest = New System.Windows.Forms.Button()
 		Me.btSubmitPoR = New System.Windows.Forms.Button()
 		Me.btGetFAQs = New System.Windows.Forms.Button()
@@ -523,7 +523,7 @@ Partial Class Form1
 		'
 		'TabPage2
 		'
-		Me.TabPage2.Controls.Add(Me.GetMaintenanceDocumentList1)
+		Me.TabPage2.Controls.Add(Me.btGetMaintenanceDocumentList)
 		Me.TabPage2.Controls.Add(Me.btReadyToInvest)
 		Me.TabPage2.Controls.Add(Me.btSubmitPoR)
 		Me.TabPage2.Controls.Add(Me.btGetFAQs)
@@ -598,14 +598,14 @@ Partial Class Form1
 		Me.TabPage2.Text = "Investors"
 		Me.TabPage2.UseVisualStyleBackColor = True
 		'
-		'GetMaintenanceDocumentList1
+		'btGetMaintenanceDocumentList
 		'
-		Me.GetMaintenanceDocumentList1.Location = New System.Drawing.Point(350, 452)
-		Me.GetMaintenanceDocumentList1.Name = "GetMaintenanceDocumentList1"
-		Me.GetMaintenanceDocumentList1.Size = New System.Drawing.Size(125, 23)
-		Me.GetMaintenanceDocumentList1.TabIndex = 100
-		Me.GetMaintenanceDocumentList1.Text = "GetMaintananceList"
-		Me.GetMaintenanceDocumentList1.UseVisualStyleBackColor = True
+		Me.btGetMaintenanceDocumentList.Location = New System.Drawing.Point(335, 452)
+		Me.btGetMaintenanceDocumentList.Name = "btGetMaintenanceDocumentList"
+		Me.btGetMaintenanceDocumentList.Size = New System.Drawing.Size(125, 23)
+		Me.btGetMaintenanceDocumentList.TabIndex = 100
+		Me.btGetMaintenanceDocumentList.Text = "GetMaintananceList"
+		Me.btGetMaintenanceDocumentList.UseVisualStyleBackColor = True
 		'
 		'btReadyToInvest
 		'
@@ -1862,6 +1862,6 @@ Partial Class Form1
 	Friend WithEvents btCleanInvestor As System.Windows.Forms.Button
 	Friend WithEvents Label51 As System.Windows.Forms.Label
 	Friend WithEvents tbEmailDelete As System.Windows.Forms.TextBox
-	Friend WithEvents GetMaintenanceDocumentList1 As System.Windows.Forms.Button
+	Friend WithEvents btGetMaintenanceDocumentList As System.Windows.Forms.Button
 
 End Class
