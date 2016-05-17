@@ -6,6 +6,7 @@
     Inherits APIModelBase
     Public Property Guid As Guid
     Public Property PortfolioID As Integer
+    Public Property PortfolioTypeID As Integer
     Public Property InstrumentID As Integer
     Public Property TradeTypeID As Integer
     Public Property PaymentMothodID As Integer
@@ -16,7 +17,7 @@
 
   Public Class Purchase
     Inherits APIModelBase
-    Public Property PortfolioID As Integer
+    Public Property PortfolioTypeID As Integer
     Public Property InstrumentID As Integer
     Public Property PaymentMethodID As Integer
     Public Property Amount As Decimal
@@ -24,14 +25,14 @@
 
   Public Class Sale
     Inherits APIModelBase
-    Public Property PortfolioID As Integer
+    Public Property PortfolioTypeID As Integer
     Public Property InstrumentID As Integer
     Public Property NoOfUnits As Decimal
   End Class
 
   Public Class Switch
     Inherits APIModelBase
-    Public Property PortfolioID As Integer
+    Public Property PortfolioTypeID As Integer
     Public Property InstrumentID_From As Integer
     Public Property InstrumentID_To As Integer
     Public Property Amount As Decimal

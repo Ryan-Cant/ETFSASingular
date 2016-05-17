@@ -5,14 +5,14 @@ Public Class PortfolioController
   Inherits APIControllerBase(Of CSLib.Investors.Portfolio, CSLib.Investors.PortfolioList, Api.Models.Portfolio)
 
   ''' <summary>
-  ''' Returns a single Portfolio based on the GUID supplied.
+  ''' Returns a single Portfolio based on the PortfolioTypeID supplied.
   ''' </summary>
-  ''' <param name="guidString"></param>
+  ''' <param name="PortfolioTypeID"></param>
   ''' <returns></returns>
   ''' <remarks></remarks>
-  Public Function GetPortfolio(ByVal guidString As String) As Api.Models.Portfolio
+  Public Function GetPortfolio(ByVal PortfolioTypeID As Integer) As Api.Models.Portfolio
 
-    Return GetItem(CSLib.Integration.InvestorIntegration.GetPortfolioObject(guidString))
+    Return GetItem(CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID))
 
   End Function
 
@@ -60,11 +60,11 @@ Public Class PortfolioController
 
     If Validated Then
 
-      Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(Model.Guid)
-      Dim Portfolio As CSLib.Investors.Portfolio
 
-      If PortfolioList.Count = 1 Then
-        Portfolio = PortfolioList(0)
+      Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID)
+
+      If Portfolio IsNot Nothing Then
+
         Portfolio.TermsAcceptedDate = Now()
 
         With Portfolio.TrySave(GetType(CSLib.Investors.PortfolioList))
@@ -98,7 +98,7 @@ Public Class PortfolioController
   ''' <param name="Model"></param>
   ''' <returns></returns>
   ''' <remarks></remarks>
-  Public Function PortfolioOpenAndSign(<FromBody()> ByVal Model As Api.Models.PortfolioOpenAndSign) As APIResponse
+  Public Function PortfolioOpenAndSign(<FromBody()> ByVal Model As Api.Models.PortfolioSign) As APIResponse
 
     Dim Response As New APIResponse()
     Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
@@ -142,10 +142,11 @@ Public Class PortfolioController
   ''' <param name="guidString"></param>
   ''' <returns></returns>
   ''' <remarks></remarks>
-  Public Function GetPortfolioBalance(ByVal guidString As String) As Api.Models.PortfolioBalance
+  Public Function GetPortfolioBalance(ByVal PortfolioTypeID As Integer) As Api.Models.PortfolioBalance
+
 
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-    Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(guidString)
+    Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
     Dim InvestorPortfolioBalance = CSLib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(Investor, Portfolio.PortfolioID)
 
     Dim PortfolioBalance = New Api.Models.PortfolioBalance

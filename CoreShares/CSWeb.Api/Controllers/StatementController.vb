@@ -15,7 +15,7 @@ Public Class StatementController
 
     Try
       Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-      DetailedStatement = CSLib.Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, Model.PortfolioGuid.ToString, Model.StartDate, Model.EndDate)
+      DetailedStatement = CSLib.Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, Model.PortfolioTypeID, Model.StartDate, Model.EndDate)
     Catch ex As Exception
       'Throw New HttpException(500, "Internal Server error: " + ex.Message)
       Throw New HttpException(HttpStatusCode.InternalServerError, "Statement not Found")

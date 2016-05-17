@@ -3,6 +3,13 @@
 
   Public Property RecurringTradeRequestID As Integer
   Public Property PortfolioID As Integer
+  ''' <summary>
+  ''' Unique Portfolio Type Identifier from the Portfolio Types list.
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property PortfolioTypeID As Integer
   Public Property DebitOrderDay As Integer
   Public Property InstrumentID As Integer
   Public Property Amount As Decimal
@@ -13,7 +20,13 @@ End Class
 Public Class RecurringTradeRequestPost
   Inherits APIModelBase
 
-  Public Property PortfolioID As Integer
+  ''' <summary>
+  ''' Unique Portfolio Type Identifier from the Portfolio Types list.
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property PortfolioTypeID As Integer
   Public Property DebitOrderDay As Integer
   Public Property InstrumentID As Integer
   Public Property Amount As Decimal
@@ -24,7 +37,13 @@ End Class
 Public Class RecurringTradeRequestCancel
   Inherits APIModelBase
 
-  Public Property PortfolioID As Integer
+  ''' <summary>
+  ''' Unique Portfolio Type Identifier from the Portfolio Types list.
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property PortfolioTypeID As Integer
   Public Property InstrumentID As Integer
 
 End Class

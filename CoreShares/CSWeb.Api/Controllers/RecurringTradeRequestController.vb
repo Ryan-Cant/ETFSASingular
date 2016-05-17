@@ -5,15 +5,15 @@ Public Class RecurringTradeRequestController
   Inherits APIControllerBase(Of CSLib.Trades.RecurringTradeRequest, CSLib.Trades.RecurringTradeRequestList, Api.Models.RecurringTradeRequest)
 
   ''' <summary>
-  ''' Returns a list of all recurring trade requests for the specified Portfolio GUID.
+  ''' Returns a list of all recurring trade requests for the specified PortfolioTypeID.
   ''' </summary>
-  ''' <param name="guidString">Portfolio GUID</param>
+  ''' <param name="PortfolioTypeID"></param>
   ''' <returns></returns>
   ''' <remarks></remarks>
-  Public Function GetRecurringTradeRequestList(ByVal guidString As String) As List(Of Api.Models.RecurringTradeRequest)
+  Public Function GetRecurringTradeRequestList(ByVal PortfolioTypeID As Integer) As List(Of Api.Models.RecurringTradeRequest)
 
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-    Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(guidString)
+    Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
     ' First Create/find Existing Recurring Trade Requests
     Dim rtr As CSLib.Trades.RecurringTradeRequest
@@ -37,6 +37,7 @@ Public Class RecurringTradeRequestController
       RecurringTradeRequest.DebitOrderDay = Detail.GetParent().DebitOrderDay
       RecurringTradeRequest.InstrumentID = Detail.InstrumentID
       RecurringTradeRequest.Amount = Detail.Amount
+      RecurringTradeRequest.PortfolioTypeID = PortfolioTypeID
       RecurringTradeRequestList.Add(RecurringTradeRequest)
     Next
 
@@ -51,7 +52,7 @@ Public Class RecurringTradeRequestController
     ''' <remarks></remarks>
   Public Function PostRecurringTradeRequest(<FromBody()> ByVal Model As Api.Models.RecurringTradeRequestPost) As APIResponse
 
-    Dim rtr = CSLib.Integration.InvestorIntegration.CreateRecurringTradeRequest(Model.PortfolioID, Model.DebitOrderDay, Model.InstrumentID, Model.Amount)
+    Dim rtr = CSLib.Integration.InvestorIntegration.CreateRecurringTradeRequest(Model.PortfolioTypeID, Model.DebitOrderDay, Model.InstrumentID, Model.Amount)
     Dim Response As New APIResponse()
 
 
@@ -84,7 +85,7 @@ Public Class RecurringTradeRequestController
   Public Function CancelRecurringTradeRequest(<FromBody()> ByVal Model As Api.Models.RecurringTradeRequestCancel) As APIResponse
 
     ' TODO: Change this to CancelRecurringTradeRequest
-    Dim rtr = CSLib.Integration.InvestorIntegration.CancelRecurringTradeRequest(Model.PortfolioID, Model.InstrumentID)
+    Dim rtr = CSLib.Integration.InvestorIntegration.CancelRecurringTradeRequest(Model.PortfolioTypeID, Model.InstrumentID)
 
     Dim Response As New APIResponse()
 

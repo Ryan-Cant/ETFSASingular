@@ -171,200 +171,256 @@ Namespace Integration
 
 #Region " Trades "
 
-    Public Shared Function CreateRecurringTradeRequest(PortfolioID As Integer, DebitOrderDay As Integer, InstrumentID As Integer, Amount As Decimal) As CSLib.Trades.RecurringTradeRequest
+    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, InstrumentID As Integer, Amount As Decimal) As CSLib.Trades.RecurringTradeRequest
+      Try
 
-      ' First Create/find Existing Recurring Trade Requests
-      Dim rtrl = CSLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(PortfolioID)
-      Dim rtr As CSLib.Trades.RecurringTradeRequest
+        Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
-      If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
-        rtrl = CSLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(PortfolioID, True)
-        ' Check that there is only one record returned. Otherwise we have a problem.
-        If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
-          ' New Trade Recurring Request
-          rtr = CSLib.Trades.RecurringTradeRequest.NewRecurringTradeRequest
-        Else
-          ' Submitted Active Recurring Trade Request
-          ' Dont overwrite, create a new Recurring Trade Request
-          rtrl.MarkAllNew()
-          rtr = rtrl(0)
+        If Portfolio IsNot Nothing Then
+          ' First Create/find Existing Recurring Trade Requests
+          Dim rtrl = CSLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(Portfolio.PortfolioID)
+          Dim rtr As CSLib.Trades.RecurringTradeRequest
 
-        End If
-      Else
-        ' Unsubmitted Recurring Trade Request
-        rtr = rtrl(0)
-      End If
+          If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
+            rtrl = CSLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Portfolio.PortfolioID, True)
+            ' Check that there is only one record returned. Otherwise we have a problem.
+            If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
+              ' New Trade Recurring Request
+              rtr = CSLib.Trades.RecurringTradeRequest.NewRecurringTradeRequest
+            Else
+              ' Submitted Active Recurring Trade Request
+              ' Dont overwrite, create a new Recurring Trade Request
+              rtrl.MarkAllNew()
+              rtr = rtrl(0)
 
-      With rtr
-
-        .SubmittedDateTime = Nothing
-        .EndDate = Nothing
-        .StartDate = Nothing
-        .PortfolioID = PortfolioID
-        .DebitOrderDay = DebitOrderDay
-        .DebitOrderFrequencyID = CommonData.Enums.DebitOrderFrequency.Monthly
-
-
-        ' Create Purchase Trade Request
-        With rtr.RecurringTradeRequestDetailList
-          If .Count > 0 AndAlso Not .Where(Function(f) f.InstrumentID = InstrumentID).FirstOrDefault Is Nothing Then
-            ' Update
-            Dim Detail = .Where(Function(f) f.InstrumentID = InstrumentID).First
-            Detail.Amount = Abs(Amount)
-
+            End If
           Else
-            ' Add new
-            Dim rtrd As Trades.RecurringTradeRequestDetail = .AddNew()
-            With rtrd
-              .InstrumentID = InstrumentID
-              .Amount = Abs(Amount)
+            ' Unsubmitted Recurring Trade Request
+            rtr = rtrl(0)
+          End If
+
+          With rtr
+
+            .SubmittedDateTime = Nothing
+            .EndDate = Nothing
+            .StartDate = Nothing
+            .PortfolioID = Portfolio.PortfolioID
+            .DebitOrderDay = DebitOrderDay
+            .DebitOrderFrequencyID = CommonData.Enums.DebitOrderFrequency.Monthly
+
+
+            ' Create Purchase Trade Request
+            With rtr.RecurringTradeRequestDetailList
+              If .Count > 0 AndAlso Not .Where(Function(f) f.InstrumentID = InstrumentID).FirstOrDefault Is Nothing Then
+                ' Update
+                Dim Detail = .Where(Function(f) f.InstrumentID = InstrumentID).First
+                Detail.Amount = Abs(Amount)
+
+              Else
+                ' Add new
+                Dim rtrd As Trades.RecurringTradeRequestDetail = .AddNew()
+                With rtrd
+                  .InstrumentID = InstrumentID
+                  .Amount = Abs(Amount)
+                End With
+                .Add(rtrd)
+              End If
             End With
-            .Add(rtrd)
-          End If
-        End With
 
-      End With
+          End With
 
-      Return rtr
-
-    End Function
-
-    Public Shared Function CancelRecurringTradeRequest(PortfolioID As Integer, InstrumentID As Integer) As CSLib.Trades.RecurringTradeRequest
-
-      ' First Create/find Existing Recurring Trade Requests
-      Dim rtrl = CSLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(PortfolioID)
-      Dim rtr As CSLib.Trades.RecurringTradeRequest
-
-      If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
-        rtrl = CSLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(PortfolioID, True)
-        ' Check that there is only one record returned. Otherwise we have a problem.
-        If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
-          rtr = Nothing
+          Return rtr
         Else
-          ' Submitted Active Recurring Trade Request
-          ' Dont overwrite, create a new Recurring Trade Request
-          rtrl.MarkAllNew()
-          rtr = rtrl(0)
-
+          Return Nothing
         End If
-      Else
-        ' Unsubmitted Recurring Trade Request
-        rtr = rtrl(0)
-      End If
+      Catch ex As Exception
+        Throw ex
+      End Try
 
-      With rtr
 
-        .SubmittedDateTime = Nothing
-        .EndDate = Nothing
+    End Function
 
-        ' Create Purchase Trade Request
-        With rtr.RecurringTradeRequestDetailList
-          If .Count > 0 AndAlso Not .Where(Function(f) f.InstrumentID = InstrumentID).FirstOrDefault Is Nothing Then
-            ' Update
-            Dim Detail = .Where(Function(f) f.InstrumentID = InstrumentID).First
-            rtr.RecurringTradeRequestDetailList.Remove(Detail)
+    Public Shared Function CancelRecurringTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer) As CSLib.Trades.RecurringTradeRequest
+      Try
+
+        Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
+
+        If Portfolio IsNot Nothing Then
+          ' First Create/find Existing Recurring Trade Requests
+          Dim rtrl = CSLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(Portfolio.PortfolioID)
+          Dim rtr As CSLib.Trades.RecurringTradeRequest
+
+          If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
+            rtrl = CSLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Portfolio.PortfolioID, True)
+            ' Check that there is only one record returned. Otherwise we have a problem.
+            If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
+              rtr = Nothing
+            Else
+              ' Submitted Active Recurring Trade Request
+              ' Dont overwrite, create a new Recurring Trade Request
+              rtrl.MarkAllNew()
+              rtr = rtrl(0)
+
+            End If
           Else
-            Return Nothing
+            ' Unsubmitted Recurring Trade Request
+            rtr = rtrl(0)
           End If
-        End With
 
-      End With
+          With rtr
 
-      Return rtr
+            .SubmittedDateTime = Nothing
+            .EndDate = Nothing
+
+            ' Create Purchase Trade Request
+            With rtr.RecurringTradeRequestDetailList
+              If .Count > 0 AndAlso Not .Where(Function(f) f.InstrumentID = InstrumentID).FirstOrDefault Is Nothing Then
+                ' Update
+                Dim Detail = .Where(Function(f) f.InstrumentID = InstrumentID).First
+                rtr.RecurringTradeRequestDetailList.Remove(Detail)
+              Else
+                Return Nothing
+              End If
+            End With
+
+          End With
+
+          Return rtr
+        Else
+          Return Nothing
+        End If
+      Catch ex As Exception
+        Throw ex
+      End Try
 
     End Function
 
-    Public Shared Function CreatePurchaseTradeRequest(PortfolioID As Integer, InstrumentID As Integer, PaymentMethodID As Integer, Amount As Decimal) As CSLib.Trades.TradeBatch
+    Public Shared Function CreatePurchaseTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, PaymentMethodID As Integer, Amount As Decimal) As CSLib.Trades.TradeBatch
 
-      ' First Create/find batch
-      Dim tb = CSLib.Trades.TradeBatch.NewTradeBatch
-      With tb
+      Try
 
-        .PortfolioID = PortfolioID
-        .PaymentMethodID = PaymentMethodID
-        .TradeTypeID = CommonData.Enums.TradeType.Purchase
+        Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
+
+        If Portfolio IsNot Nothing Then
+          ' First Create/find batch
+          Dim tb = CSLib.Trades.TradeBatch.NewTradeBatch
+          With tb
+
+            .PortfolioID = Portfolio.PortfolioID
+            .PaymentMethodID = PaymentMethodID
+            .TradeTypeID = CommonData.Enums.TradeType.Purchase
 
 
-        ' Create Purchase Trade Request
-        With tb.TradeRequestList
-          Dim tr As Trades.TradeRequest = .AddNew()
-          With tr
-            .ProcessBalanceCheck = False
-            .InstrumentID = InstrumentID
-            .Amount = Abs(Amount)
+            ' Create Purchase Trade Request
+            With tb.TradeRequestList
+              Dim tr As Trades.TradeRequest = .AddNew()
+              With tr
+                .ProcessBalanceCheck = False
+                .InstrumentID = InstrumentID
+                .Amount = Abs(Amount)
+              End With
+              .Add(tr)
+            End With
+
           End With
-          .Add(tr)
-        End With
 
-      End With
-
-      Return tb
+          Return tb
+        Else
+          Return Nothing
+        End If
+      Catch ex As Exception
+        Throw ex
+      End Try
 
     End Function
 
-    Public Shared Function CreateSaleTradeRequest(PortfolioID As Integer, InstrumentID As Integer, Optional NoOfUnits As Integer = 0, Optional Percentage As Decimal = 0.0) As CSLib.Trades.TradeBatch
+    Public Shared Function CreateSaleTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, Optional NoOfUnits As Integer = 0, Optional Percentage As Decimal = 0.0) As CSLib.Trades.TradeBatch
 
-      ' First Create/find batch
-      Dim tb = CSLib.Trades.TradeBatch.NewTradeBatch
-      With tb
+      Try
 
-        .PortfolioID = PortfolioID
-        .PaymentMethodID = Nothing
-        .TradeTypeID = CommonData.Enums.TradeType.Withdrawal
+        Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
-        ' Create Sale Trade Request
-        With tb.TradeRequestList
-          Dim tr As Trades.TradeRequest = .AddNew()
-          With tr
-            Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
-            .ProcessBalanceCheck = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).ProcessBalanceCheck
-            .InstrumentID = InstrumentID
-            .NoOfUnits = -Abs(NoOfUnits)
-            .Amount = 0
-            .Percentage = Percentage
+        If Portfolio IsNot Nothing Then
+          ' First Create/find batch
+          Dim tb = CSLib.Trades.TradeBatch.NewTradeBatch
+          With tb
+
+            .PortfolioID = Portfolio.PortfolioID
+            .PaymentMethodID = Nothing
+            .TradeTypeID = CommonData.Enums.TradeType.Withdrawal
+
+            ' Create Sale Trade Request
+            With tb.TradeRequestList
+              Dim tr As Trades.TradeRequest = .AddNew()
+              With tr
+                Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
+                .ProcessBalanceCheck = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).ProcessBalanceCheck
+                .InstrumentID = InstrumentID
+                .NoOfUnits = -Abs(NoOfUnits)
+                .Amount = 0
+                .Percentage = Percentage
+              End With
+            End With
+
           End With
-        End With
 
-      End With
-
-      Return tb
+          Return tb
+        Else
+          Return Nothing
+        End If
+      Catch ex As Exception
+        Throw ex
+      End Try
 
     End Function
 
-    Public Shared Function CreateSwitchTradeRequest(PortfolioID As Integer, InstrumentID_From As Integer, InstrumentID_To As Integer, Amount As Decimal) As CSLib.Trades.TradeBatch
+    Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, InstrumentID_To As Integer, Amount As Decimal) As CSLib.Trades.TradeBatch
 
-      ' First Create/find batch
-      Dim tb = CSLib.Trades.TradeBatch.NewTradeBatch
-      With tb
+      Try
 
-        .PortfolioID = PortfolioID
-        .PaymentMethodID = Nothing
-        .TradeTypeID = CommonData.Enums.TradeType.Switch
 
-        ' Create Switch Trade Request
-        With tb.TradeRequestList
-          Dim tr_from As Trades.TradeRequest = .AddNew()
-          With tr_from
-            Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
-            .ProcessBalanceCheck = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).ProcessBalanceCheck
-            .InstrumentID = InstrumentID_From
-            .Amount = -Abs(Amount)
+        Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
+
+        If Portfolio IsNot Nothing Then
+
+          ' First Create/find batch
+          Dim tb = CSLib.Trades.TradeBatch.NewTradeBatch
+          With tb
+
+            .PortfolioID = Portfolio.PortfolioID
+            .PaymentMethodID = Nothing
+            .TradeTypeID = CommonData.Enums.TradeType.Switch
+
+            ' Create Switch Trade Request
+            With tb.TradeRequestList
+              Dim tr_from As Trades.TradeRequest = .AddNew()
+              With tr_from
+                Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
+                .ProcessBalanceCheck = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).ProcessBalanceCheck
+                .InstrumentID = InstrumentID_From
+                .Amount = -Abs(Amount)
+              End With
+              .Add(tr_from)
+
+              Dim tr_to As Trades.TradeRequest = .AddNew()
+              With tr_to
+                .ProcessBalanceCheck = False
+                .InstrumentID = InstrumentID_To
+                .Amount = Abs(Amount)
+              End With
+              .Add(tr_to)
+
+            End With
+
           End With
-          .Add(tr_from)
 
-          Dim tr_to As Trades.TradeRequest = .AddNew()
-          With tr_to
-            .ProcessBalanceCheck = False
-            .InstrumentID = InstrumentID_To
-            .Amount = Abs(Amount)
-          End With
-          .Add(tr_to)
-
-        End With
-
-      End With
-
-      Return tb
+          Return tb
+        Else
+          Return Nothing
+        End If
+      Catch ex As Exception
+        Throw ex
+      End Try
 
     End Function
 
@@ -690,7 +746,7 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function GetDetailedStatementFromGlobal(Investor As CSLib.Investors.Investor, PortfolioGuidString As String, StartDate As Date, EndDate As Date) As Singular.Documents.Document
+    Public Shared Function GetDetailedStatementFromGlobal(Investor As CSLib.Investors.Investor, PortfolioTypeID As Integer, StartDate As Date, EndDate As Date) As Singular.Documents.Document
 
       ' TODO: Remove these Date Overrides
       StartDate = Singular.Misc.Dates.DateMonthStart(DateAdd(DateInterval.Month, -1, Now))
@@ -701,7 +757,7 @@ Namespace Integration
 
       'If DetailedStatement Is Nothing Then
       Try
-        Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioGuidString)
+        Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
         With Portfolio
           Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
@@ -796,6 +852,10 @@ Namespace Integration
 
     Public Shared Function GetPortfolioObject(guidString As String) As CSLib.Investors.Portfolio
       Return CSLib.Investors.PortfolioList.GetPortfolioList(Guid.Parse(guidString)).GetItem(Guid.Parse(guidString))
+    End Function
+
+    Public Shared Function GetPortfolioObject(PortfolioTypeID As Integer) As CSLib.Investors.Portfolio
+      Return CSLib.Investors.PortfolioList.GetPortfolioList().Where(Function(f) f.PortfolioTypeID = PortfolioTypeID).FirstOrDefault
     End Function
 
     Public Shared Function MarkReadyToInvest(Investor As CSLib.Investors.Investor) As Boolean

@@ -28,7 +28,7 @@ Public Class TradeRequestController
 
   Public Function Purchase(<FromBody()> ByVal Model As Api.Models.TradeRequests.Purchase) As APIResponse
 
-    Dim tb = CSLib.Integration.InvestorIntegration.CreatePurchaseTradeRequest(Model.PortfolioID, Model.InstrumentID, Model.PaymentMethodID, Model.Amount)
+    Dim tb = CSLib.Integration.InvestorIntegration.CreatePurchaseTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.PaymentMethodID, Model.Amount)
     Dim Response As New APIResponse()
 
 
@@ -56,7 +56,7 @@ Public Class TradeRequestController
 
   Public Function Sale(<FromBody()> ByVal Model As Api.Models.TradeRequests.Sale) As APIResponse
 
-    Dim tb = CSLib.Integration.InvestorIntegration.CreateSaleTradeRequest(Model.PortfolioID, Model.InstrumentID, Model.NoOfUnits)
+    Dim tb = CSLib.Integration.InvestorIntegration.CreateSaleTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.NoOfUnits)
     Dim Response As New APIResponse()
 
     With tb.TrySave(GetType(CSLib.Trades.TradeBatchList))
@@ -88,7 +88,7 @@ Public Class TradeRequestController
     '  mPercentage = 100.0
     'End If
 
-    Dim tb = CSLib.Integration.InvestorIntegration.CreateSwitchTradeRequest(Model.PortfolioID, Model.InstrumentID_From, Model.InstrumentID_To, Model.Amount)
+    Dim tb = CSLib.Integration.InvestorIntegration.CreateSwitchTradeRequest(Model.PortfolioTypeID, Model.InstrumentID_From, Model.InstrumentID_To, Model.Amount)
 
 
     Dim Response As New APIResponse()

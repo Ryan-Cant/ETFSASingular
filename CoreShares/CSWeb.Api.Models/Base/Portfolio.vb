@@ -50,29 +50,29 @@ Public Class PostPortfolio
 End Class
 
 
+'Public Class PortfolioSign
+'  Inherits APIModelBase
+
+'  ''' <summary>
+'  ''' GUID relating to the Portfolio that the user is accepting the terms for. 
+'  ''' </summary>
+'  ''' <value></value>
+'  ''' <returns></returns>
+'  ''' <remarks></remarks>
+'  Public Property Guid As Guid
+
+'  ''' <summary>
+'  ''' User's password, required to verify the user when accepting terms.
+'  ''' </summary>
+'  ''' <value></value>
+'  ''' <returns></returns>
+'  ''' <remarks></remarks>
+'  Public Property Password As String
+
+'End Class
+
+
 Public Class PortfolioSign
-  Inherits APIModelBase
-
-  ''' <summary>
-  ''' GUID relating to the Portfolio that the user is accepting the terms for. 
-  ''' </summary>
-  ''' <value></value>
-  ''' <returns></returns>
-  ''' <remarks></remarks>
-  Public Property Guid As Guid
-
-  ''' <summary>
-  ''' User's password, required to verify the user when accepting terms.
-  ''' </summary>
-  ''' <value></value>
-  ''' <returns></returns>
-  ''' <remarks></remarks>
-  Public Property Password As String
-
-End Class
-
-
-Public Class PortfolioOpenAndSign
   Inherits APIModelBase
 
   ''' <summary>
