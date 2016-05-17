@@ -12,7 +12,7 @@ Namespace Maintenance
 
   <Serializable()> _
   Public Class MaintenanceDocumentList
-    Inherits CSBusinessListBase(Of MaintenanceDocumentList, MaintenanceDocument)
+    Inherits Singular.Documents.DocumentProviderListBase(Of MaintenanceDocumentList, MaintenanceDocument)
 
 #Region " Business Methods "
 
@@ -20,6 +20,18 @@ Namespace Maintenance
 
       For Each child As MaintenanceDocument In Me
         If child.MaintenanceDocumentID = MaintenanceDocumentID Then
+          Return child
+        End If
+      Next
+      Return Nothing
+
+    End Function
+
+
+    Public Function GetItemByMaintenanceByID(MaintenanceDocTypeID As Integer) As MaintenanceDocument
+
+      For Each child As MaintenanceDocument In Me
+        If child.MaintenanceDocTypeID = MaintenanceDocTypeID Then
           Return child
         End If
       Next
@@ -41,11 +53,11 @@ Namespace Maintenance
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
-			Public Property MaintenanceDocTypeID As Integer
+      Public Property MaintenanceDocTypeID As Integer
 
-			Public Sub New()
+      Public Sub New()
 
-			End Sub
+      End Sub
 
     End Class
 
@@ -91,17 +103,17 @@ Namespace Maintenance
 
       Return DataPortal.Fetch(Of MaintenanceDocumentList)(New Criteria())
 
-		End Function
+    End Function
 
-		Public Shared Function GetMaintenanceDocumentList(MaintenanceDocumentTypeID As Integer) As MaintenanceDocumentList
+    Public Shared Function GetMaintenanceDocumentList(MaintenanceDocumentTypeID As Integer) As MaintenanceDocumentList
 
-			Return DataPortal.Fetch(Of MaintenanceDocumentList)(New Criteria() With {.MaintenanceDocTypeID = MaintenanceDocumentTypeID})
+      Return DataPortal.Fetch(Of MaintenanceDocumentList)(New Criteria() With {.MaintenanceDocTypeID = MaintenanceDocumentTypeID})
 
-		End Function
+    End Function
 
     Private Sub Fetch(sdr As SafeDataReader)
 
-			Me.RaiseListChangedEvents = False
+      Me.RaiseListChangedEvents = False
       While sdr.Read
         Me.Add(MaintenanceDocument.GetMaintenanceDocument(sdr))
       End While
@@ -113,24 +125,24 @@ Namespace Maintenance
 
       Dim crit As Criteria = criteria
       Using cn As New SqlConnection(Singular.Settings.ConnectionString)
-				cn.Open()
-				Try
-					Using cm As SqlCommand = cn.CreateCommand
-						cm.CommandType = CommandType.StoredProcedure
-						cm.CommandText = "GetProcs.getMaintenanceDocumentList"
-						cm.Parameters.AddWithValue("@MaintenanceDocTypeID", Singular.Misc.ZeroNothingDBNull(crit.MaintenanceDocTypeID))
-						Using sdr As New SafeDataReader(cm.ExecuteReader)
-							Fetch(sdr)
-						End Using
-					End Using
-				Finally
-					cn.Close()
-				End Try
+        cn.Open()
+        Try
+          Using cm As SqlCommand = cn.CreateCommand
+            cm.CommandType = CommandType.StoredProcedure
+            cm.CommandText = "GetProcs.getMaintenanceDocumentList"
+            cm.Parameters.AddWithValue("@MaintenanceDocTypeID", Singular.Misc.ZeroNothingDBNull(crit.MaintenanceDocTypeID))
+            Using sdr As New SafeDataReader(cm.ExecuteReader)
+              Fetch(sdr)
+            End Using
+          End Using
+        Finally
+          cn.Close()
+        End Try
       End Using
 
     End Sub
 
-    Friend Sub Update()
+    Public Overloads Sub Update()
 
       Me.RaiseListChangedEvents = False
       Try
