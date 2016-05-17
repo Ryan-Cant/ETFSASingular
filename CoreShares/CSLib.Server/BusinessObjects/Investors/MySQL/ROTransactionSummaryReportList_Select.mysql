@@ -1,0 +1,10 @@
+select s.policy_no, s.product, s.transaction_type, s.transaction_sub_type, s.order_type, s.amount, s.settlement_date
+from tau_test.party p
+inner join tau_test.investor i ON p.id = i.party_id
+inner join tau_test.contract c ON i.id = c.investor_id
+inner join tau_test.transaction_summary_report s ON s.policy_no = c.policy_no
+where p.id_no = @IDNo
+	and s.state <> 'failed'
+    and ((s.transaction_type = 'Premium Instruction' and (s.order_type = 'Deposit Order' or s.order_type = 'Collection Order')
+		or s.transaction_type = 'Withdrawal Instruction' and s.order_type = 'Payment Order'))
+order by s.settlement_date;

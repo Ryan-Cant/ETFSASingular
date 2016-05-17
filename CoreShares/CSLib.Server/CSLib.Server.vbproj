@@ -135,6 +135,8 @@
     <Compile Include="BusinessObjects\Investors\PortfolioList.vb" />
     <Compile Include="BusinessObjects\Investors\ROInvestorStatus.vb" />
     <Compile Include="BusinessObjects\Investors\ROInvestorStatusList.vb" />
+    <Compile Include="BusinessObjects\Investors\ROTransactionSummaryReport.vb" />
+    <Compile Include="BusinessObjects\Investors\ROTransactionSummaryReportList.vb" />
     <Compile Include="BusinessObjects\Library\CSBusinessBase.vb" />
     <Compile Include="BusinessObjects\Library\CSReadOnlyBase.vb" />
     <Compile Include="BusinessObjects\Maintenance\Bank.vb" />
@@ -204,6 +206,7 @@
     <Compile Include="BusinessObjects\Trades\TradeRequest.vb" />
     <Compile Include="BusinessObjects\Trades\TradeRequestList.vb" />
     <Compile Include="CommonData.vb" />
+    <Compile Include="Helpers\MySqlEmbeddedResource.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>
@@ -286,6 +289,9 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.vb</LastGenOutput>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="BusinessObjects\Investors\MySQL\ROTransactionSummaryReportList_Select.mysql" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

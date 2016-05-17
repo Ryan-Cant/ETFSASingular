@@ -8,36 +8,19 @@ Namespace API.GlobalAPI
 
   Public Class Contract
 
-    Public Shared Function GetIRRCalculation(I As Investors.Investor)
-
-      Dim conn As New MySql.Data.MySqlClient.MySqlConnection
-      Dim myConnectionString As String
-
-      myConnectionString = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GeneralSettings).MySQLReplicationDatabaseConnectionString
+    Public Shared Function GetIRRCalculation(IDNo As String, TaxFreeInd As Boolean) As Decimal
 
       Try
-        conn.ConnectionString = myConnectionString
-        conn.Open()
-        Using cmd = conn.CreateCommand()
-          cmd.CommandText = "select p.id_no, tsr.*" & vbCrLf &
-            "from tau_live.party p" & vbCrLf &
-            "inner join tau_live.investor i on p.id = i.party_id" & vbCrLf &
-            "inner join tau_live.contract c on i.id = c.investor_id" & vbCrLf &
-            "inner join tau_live.transaction_summary_report tsr on tsr.policy_no = c.policy_no" & vbCrLf &
-            "where p.id_no = '" & I.IDNo & "';"
-          cmd.CommandType = CommandType.Text
-          Dim reader As MySql.Data.MySqlClient.MySqlDataReader = cmd.ExecuteReader
-          While reader.Read()
-            System.Diagnostics.Debug.WriteLine(reader(0) & " - " & reader(1) & " - " & reader(2))
-          End While
+        Dim list = CSLib.Investors.ROTransactionSummaryReportList.GetROTransactionSummaryReportList(IDNo)
+        Dim c As CSLib.API.GlobalAPI.Contract.Get_Contract = Nothing
+        Dim obj = CSLib.API.GlobalAPI.Contract.GetContractBalances(IDNo, TaxFreeInd, c)
+        If obj Is Nothing Then Return 0.0
 
-        End Using
-
-
-      Catch ex As MySql.Data.MySqlClient.MySqlException
-        Throw ex
-      Finally
-        conn.Close()
+        Dim rate = list.CalculateIRR(c.number, obj.ValuationDate, obj.TotalBalance)
+        Return rate
+      Catch ex As Exception
+        GlobalAPI.LogJsonResponse("API.GlobalAPI.Contract.GetIRRCalculation", "Error", ex.Message)
+        Return 0
       End Try
 
     End Function
@@ -137,11 +120,15 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Shared Function GetContractBalances(IDNo As String, TaxFreeInd As Boolean) As PortfolioBalance
+    Shared Function GetContractBalances(IDNo As String, TaxFreeInd As Boolean, Optional ByRef c As Get_Contract = Nothing) As PortfolioBalance
 
-      Dim contract_oid As String = GetContract(IDNo, TaxFreeInd).id
-      'Dim result As String = GlobalAPI.GetResponseStreamResult(String.Format("/rest/contracts/urn:tau:natural:contract:{0}/portfolio/available/?cash=Yes&date={1}", contract_oid, Now.ToString("yyyy-MM-dd")), HttpWebRequestType.GET)
+      If c Is Nothing Then c = GetContract(IDNo, TaxFreeInd)
+      If c Is Nothing Then Return Nothing
+
+      Dim contract_oid As String = c.id
       Dim result As String = GlobalAPI.GetResponseStreamResult(String.Format("/rest/contracts/urn:tau:persistent:{0}:0/portfolio/available/?cash=Yes&date={1}", contract_oid, Now.ToString("yyyy-MM-dd")), HttpWebRequestType.GET)
+      If String.IsNullOrEmpty(result) Then Return Nothing
+
       Dim obj = System.Web.Helpers.Json.Decode(result)
 
       Dim pb As New PortfolioBalance With {.TaxFreeInd = TaxFreeInd, .CashAvailable = obj.cash_value.total.number,
@@ -163,6 +150,8 @@ Namespace API.GlobalAPI
 
       result = GlobalAPI.GetResponseStreamResult(String.Format("/rest/contracts/urn:tau:persistent:{0}:0/portfolio/total/?cash=Yes&date={1}", contract_oid, Now.ToString("yyyy-MM-dd")), HttpWebRequestType.GET)
       obj = System.Web.Helpers.Json.Decode(result)
+      If obj.cash_value.cash_values.elements.length > 0 Then pb.CashAvailable += obj.cash_value.cash_values.elements(0).amount.number
+      pb.TotalBalance = obj.total.number
       For Each portfolio_values In obj.portfolio_values.elements
         For Each unit_values In portfolio_values.unit_values.elements
 
@@ -178,7 +167,6 @@ Namespace API.GlobalAPI
         Next
       Next
 
-
       Return pb
 
     End Function
@@ -189,6 +177,7 @@ Namespace API.GlobalAPI
       Public Property CashAvailable As Decimal = 0 'Share cash balance from dividends and left over bits from trades
       'Public Property TotalBalance As Decimal = 0
       Public Property AvailableBalance As Decimal = 0 'Value of ETFs to switch or sell (take cash)
+      Public Property TotalBalance As Decimal = 0 'Value of ETFs to switch or sell (take cash)
       Public Property Instruments As New List(Of InstrumentBalance)
       Public Property ValuationDate As Date
       Public Property PendingBalance As Decimal = 0

@@ -435,6 +435,7 @@ Namespace API
       Dim response As String = GetHttpResponseString(AppendMethod, app.GetParamNames, app.GetParamValues, app.GetModules, app.files, "")
 
       CSLib.API.ThisIsMeAPI.AddAlert(email_address, CSLib.API.ThisIsMeAPI.AlertType.USER_MODULE_STATUS_CHANGE, tim_id, {ModuleTypeNames.identity})
+      CSLib.API.ThisIsMeAPI.AddAlert(email_address, CSLib.API.ThisIsMeAPI.AlertType.WHEN_USER_UPDATES_SPECIFIED_MODULE_IN_PROFILE, tim_id, {ModuleTypeNames.identity})
       Return response
 
     End Function
@@ -449,6 +450,7 @@ Namespace API
       Dim response As String = GetHttpResponseString(AppendMethod, app.GetParamNames, app.GetParamValues, app.GetModules, app.files, "")
 
       CSLib.API.ThisIsMeAPI.AddAlert(email_address, CSLib.API.ThisIsMeAPI.AlertType.USER_MODULE_STATUS_CHANGE, tim_id, {ModuleTypeNames.address})
+      CSLib.API.ThisIsMeAPI.AddAlert(email_address, CSLib.API.ThisIsMeAPI.AlertType.WHEN_USER_UPDATES_SPECIFIED_MODULE_IN_PROFILE, tim_id, {ModuleTypeNames.address})
       Return response
 
     End Function

@@ -1,0 +1,123 @@
+' Generated 17 May 2016 12:26 - Singular Systems Object Generator Version 2.2.677
+Imports Csla
+Imports Csla.Serialization
+Imports Csla.Data
+Imports System.ComponentModel
+Imports System.ComponentModel.DataAnnotations
+#If SILVERLIGHT = False Then
+Imports MySql.Data.MySqlClient
+#End If
+
+Namespace Investors
+
+  <Serializable()> _
+  Public Class ROTransactionSummaryReportList
+    Inherits SingularReadOnlyListBase(Of ROTransactionSummaryReportList, ROTransactionSummaryReport)
+
+#Region " Business Methods "
+
+    Public Function CalculateIRR(PolicyNo As String, EndDate As Date, ClosingBalance As Decimal) As Decimal
+
+      Dim MaxIterations As Integer = 100
+
+      Dim calc(MaxIterations - 1) As Decimal
+      Dim rate As Decimal = 1
+      Dim delta As Decimal = -0.5
+      Dim tolerance As Decimal = 0.0000001
+      Dim i As Integer = 0
+      Dim list = Me.Where(Function(f) f.policy_no = PolicyNo)
+      Dim StartDate As Date = list.Min(Function(f) f.settlement_date).AddDays(-1), OpeningBalance As Decimal = 0
+      For i = 0 To 100
+        calc(i) = 0
+        calc(i) += -OpeningBalance / Math.Pow(1 + rate, DateDiff(DateInterval.Day, StartDate, StartDate) / 365)
+        For Each ROTransactionSummaryReport In List
+          calc(i) += ROTransactionSummaryReport.amount / Math.Pow(1 + rate, DateDiff(DateInterval.Day, StartDate, ROTransactionSummaryReport.settlement_date) / 365)
+        Next
+        calc(i) += -ClosingBalance / Math.Pow(1 + rate, DateDiff(DateInterval.Day, StartDate, EndDate) / 365)
+
+        If i > 0 AndAlso (calc(i - 1) < 0 AndAlso calc(i) > 0 OrElse calc(i - 1) > 0 AndAlso calc(i) < 0) Then
+          delta = -delta / 2
+        ElseIf i >= 2 AndAlso
+          (calc(i) < 0 AndAlso calc(i - 1) < 0 AndAlso calc(i) < calc(i - 1) OrElse
+          calc(i) > 0 AndAlso calc(i - 1) > 0 AndAlso calc(i) > calc(i - 1)) Then
+          delta = -delta
+        End If
+        rate += delta
+        If Math.Abs(calc(i)) < tolerance OrElse rate = -1 Then Exit For
+      Next
+      Return rate
+
+    End Function
+
+#End Region
+
+#Region " Data Access "
+
+    <Serializable()> _
+    Public Class Criteria
+      Inherits CriteriaBase(Of Criteria)
+
+      Public Property IDNo As String = ""
+
+      Public Sub New(IDNo As String)
+        Me.IDNo = IDNo
+      End Sub
+
+    End Class
+
+    Public Shared Function NewROTransactionSummaryReportList() As ROTransactionSummaryReportList
+
+      Return New ROTransactionSummaryReportList()
+
+    End Function
+
+    Public Sub New()
+
+      ' must have parameter-less constructor
+
+    End Sub
+
+    Public Shared Function GetROTransactionSummaryReportList(IDNo As String) As ROTransactionSummaryReportList
+
+      Return DataPortal.Fetch(Of ROTransactionSummaryReportList)(New Criteria(IDNo))
+
+    End Function
+
+    Private Sub Fetch(sdr As SafeDataReader)
+
+      Me.RaiseListChangedEvents = False
+      Me.IsReadOnly = False
+      While sdr.Read
+        Me.Add(ROTransactionSummaryReport.GetROTransactionSummaryReport(sdr))
+      End While
+      Me.IsReadOnly = True
+      Me.RaiseListChangedEvents = True
+
+    End Sub
+
+    Protected Overrides Sub DataPortal_Fetch(criteria As Object)
+
+      Dim crit As Criteria = criteria
+      Using cn As New MySqlConnection(Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GeneralSettings).MySQLReplicationDatabaseConnectionString)
+        cn.Open()
+        Try
+          Using cm As MySqlCommand = cn.CreateCommand
+            cm.CommandType = CommandType.Text
+            cm.CommandText = MySqlEmbeddedResource.DefaultMySqlEmbeddedResource.GetString("ROTransactionSummaryReportList_Select.mysql")
+            cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
+            Using sdr As New SafeDataReader(cm.ExecuteReader)
+              Fetch(sdr)
+            End Using
+          End Using
+        Finally
+          cn.Close()
+        End Try
+      End Using
+
+    End Sub
+
+#End Region
+
+  End Class
+
+End Namespace

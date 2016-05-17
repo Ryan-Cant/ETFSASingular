@@ -6,19 +6,21 @@
     InitializeComponent()
 
     ' Add any initialization after the InitializeComponent() call.
-    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012prod;Integrated Security=false;database=CoreShares_dev;uid=acronwright;password=cronwright")
+    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012;Integrated Security=true;database=CoreShares;uid=acronwright;password=cronwright")
 
   End Sub
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
+
 
     Dim s = CSLib.Scheduler.SchedulerTradeRequest.NewSchedulerTradeRequest
     s.SubmitTradesToGlobal(Nothing)
     'Dim s As New CoreShares.Service.GlobalScheduleProgram
     's.TestTimeUp()
 
-    Dim i = CSLib.Investors.Investor.GetInvestor(139)
-    CSLib.API.GlobalAPI.Contract.GetIRRCalculation(i)
+    Dim i = CSLib.Investors.Investor.GetInvestor(121)
+    Dim rate = CSLib.API.GlobalAPI.Contract.GetIRRCalculation(i.IDNo, True)
+    rate = CSLib.API.GlobalAPI.Contract.GetIRRCalculation(i.IDNo, False)
 
     CSLib.API.GlobalAPI.Instrument.GetInstruments()
     Dim InstrumentList = CSLib.Maintenance.InstrumentList.GetInstrumentList()
@@ -139,6 +141,9 @@
       ir = New CSLib.API.ThisIsMeAPI.InviteResponse
       ir.response = New CSLib.API.ThisIsMeAPI.InviteResponse.ResponseObjectClass
       ir.response.tim_id = i.tim_id
+    Else
+      i.tim_id = ir.response.tim_id
+      i = i.SaveDirectly
     End If
 
     Dim r As String = CSLib.API.ThisIsMeAPI.AppendIdentityModule(ir.response.tim_id, i.EmailAddress, i.IDNo, id_file)
@@ -198,7 +203,21 @@
   Private Sub btnTIMCallbackData_Click(sender As Object, e As EventArgs) Handles btnTIMCallbackData.Click
 
     Dim str As String = InputBox("TIM Call back")
-    Dim obj As CSLib.API.ThisIsMeAPI.Callback = Newtonsoft.Json.JsonConvert.DeserializeObject(Of CSLib.API.ThisIsMeAPI.Callback)(str)
+    Dim obj1 As CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange() = Newtonsoft.Json.JsonConvert.DeserializeObject(Of CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange())(str)
+    If obj1.Count > 0 Then
+      Dim FICAVerified As Boolean = False
+      If obj1(0).info.update_to = CSLib.API.ThisIsMeAPI.VERIFIVATION_STATUS.VS1 Then
+        FICAVerified = True
+      Else
+        FICAVerified = False
+      End If
+      Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
+      cProc.Parameters.AddWithValue("@InvestorID", DBNull.Value)
+      cProc.Parameters.AddWithValue("@FicaVerified", FICAVerified)
+      cProc.Parameters.AddWithValue("@ErrorMessage", IIf(FICAVerified, "", obj1(0).info.update_type))
+      cProc.Parameters.AddWithValue("@tim_id", obj1(0).tim_id)
+      cProc = cProc.Execute()
+    End If
 
 
   End Sub
