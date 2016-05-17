@@ -9,10 +9,17 @@ Public Class MaintenanceDocumentController
 	''' </summary>
 	''' <returns></returns>
 	''' <remarks></remarks>
-	Public Function GetMaintenanceDocument(MaintanaceDocumentTypeID As Integer) As Api.Models.MaintenanceDocument
+	Public Function GetMaintenanceDocumentList(MaintanaceDocumentTypeID As Integer) As Api.Models.MaintenanceDocument
 
-		Return GetItem(CSLib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList(MaintanaceDocumentTypeID).FirstOrDefault)
-	
+		Dim MaintenanceDocumentList = CSLib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList()
+		Dim Doc = MaintenanceDocumentList.GetItemByMaintenanceDocumentTypeID(MaintanaceDocumentTypeID)
+
+		If Doc Is Nothing Then
+			Throw New HttpException(410, "Maintenance document not found for MaintenanceDocumentTypeID " & MaintanaceDocumentTypeID & ".")
+		End If
+
+		Return GetItem(Doc)
+
 	End Function
 
 

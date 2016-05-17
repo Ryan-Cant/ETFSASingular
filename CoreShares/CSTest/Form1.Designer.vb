@@ -181,6 +181,8 @@ Partial Class Form1
 		Me.Label35 = New System.Windows.Forms.Label()
 		Me.tbQueryGUID = New System.Windows.Forms.TextBox()
 		Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
+		Me.tbMaintenanceDoc = New System.Windows.Forms.TextBox()
+		Me.btGetMaintenanceDocumentTypeList = New System.Windows.Forms.Button()
 		Me.TabControl1.SuspendLayout()
 		Me.TabPage1.SuspendLayout()
 		Me.TabPage2.SuspendLayout()
@@ -523,6 +525,8 @@ Partial Class Form1
 		'
 		'TabPage2
 		'
+		Me.TabPage2.Controls.Add(Me.btGetMaintenanceDocumentTypeList)
+		Me.TabPage2.Controls.Add(Me.tbMaintenanceDoc)
 		Me.TabPage2.Controls.Add(Me.btGetMaintenanceDocumentList)
 		Me.TabPage2.Controls.Add(Me.btReadyToInvest)
 		Me.TabPage2.Controls.Add(Me.btSubmitPoR)
@@ -600,11 +604,11 @@ Partial Class Form1
 		'
 		'btGetMaintenanceDocumentList
 		'
-		Me.btGetMaintenanceDocumentList.Location = New System.Drawing.Point(335, 452)
+		Me.btGetMaintenanceDocumentList.Location = New System.Drawing.Point(307, 452)
 		Me.btGetMaintenanceDocumentList.Name = "btGetMaintenanceDocumentList"
-		Me.btGetMaintenanceDocumentList.Size = New System.Drawing.Size(125, 23)
+		Me.btGetMaintenanceDocumentList.Size = New System.Drawing.Size(150, 23)
 		Me.btGetMaintenanceDocumentList.TabIndex = 100
-		Me.btGetMaintenanceDocumentList.Text = "GetMaintananceList"
+		Me.btGetMaintenanceDocumentList.Text = "Get Maintence Doc List"
 		Me.btGetMaintenanceDocumentList.UseVisualStyleBackColor = True
 		'
 		'btReadyToInvest
@@ -627,7 +631,7 @@ Partial Class Form1
 		'
 		'btGetFAQs
 		'
-		Me.btGetFAQs.Location = New System.Drawing.Point(335, 393)
+		Me.btGetFAQs.Location = New System.Drawing.Point(350, 378)
 		Me.btGetFAQs.Name = "btGetFAQs"
 		Me.btGetFAQs.Size = New System.Drawing.Size(122, 23)
 		Me.btGetFAQs.TabIndex = 97
@@ -636,7 +640,7 @@ Partial Class Form1
 		'
 		'tbOTP
 		'
-		Me.tbOTP.Location = New System.Drawing.Point(208, 426)
+		Me.tbOTP.Location = New System.Drawing.Point(148, 410)
 		Me.tbOTP.Name = "tbOTP"
 		Me.tbOTP.Size = New System.Drawing.Size(112, 20)
 		Me.tbOTP.TabIndex = 96
@@ -644,7 +648,7 @@ Partial Class Form1
 		'
 		'btVerifyOTP
 		'
-		Me.btVerifyOTP.Location = New System.Drawing.Point(208, 452)
+		Me.btVerifyOTP.Location = New System.Drawing.Point(148, 433)
 		Me.btVerifyOTP.Name = "btVerifyOTP"
 		Me.btVerifyOTP.Size = New System.Drawing.Size(111, 23)
 		Me.btVerifyOTP.TabIndex = 95
@@ -653,7 +657,7 @@ Partial Class Form1
 		'
 		'btRequestOTP
 		'
-		Me.btRequestOTP.Location = New System.Drawing.Point(208, 393)
+		Me.btRequestOTP.Location = New System.Drawing.Point(148, 378)
 		Me.btRequestOTP.Name = "btRequestOTP"
 		Me.btRequestOTP.Size = New System.Drawing.Size(111, 23)
 		Me.btRequestOTP.TabIndex = 94
@@ -1681,6 +1685,22 @@ Partial Class Form1
 		Me.tbQueryGUID.Size = New System.Drawing.Size(280, 20)
 		Me.tbQueryGUID.TabIndex = 62
 		'
+		'tbMaintenanceDoc
+		'
+		Me.tbMaintenanceDoc.Location = New System.Drawing.Point(307, 426)
+		Me.tbMaintenanceDoc.Name = "tbMaintenanceDoc"
+		Me.tbMaintenanceDoc.Size = New System.Drawing.Size(154, 20)
+		Me.tbMaintenanceDoc.TabIndex = 101
+		'
+		'btGetMaintenanceDocumentTypeList
+		'
+		Me.btGetMaintenanceDocumentTypeList.Location = New System.Drawing.Point(30, 462)
+		Me.btGetMaintenanceDocumentTypeList.Name = "btGetMaintenanceDocumentTypeList"
+		Me.btGetMaintenanceDocumentTypeList.Size = New System.Drawing.Size(150, 23)
+		Me.btGetMaintenanceDocumentTypeList.TabIndex = 102
+		Me.btGetMaintenanceDocumentTypeList.Text = "Get Maintence Doc Type List"
+		Me.btGetMaintenanceDocumentTypeList.UseVisualStyleBackColor = True
+		'
 		'Form1
 		'
 		Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -1863,5 +1883,7 @@ Partial Class Form1
 	Friend WithEvents Label51 As System.Windows.Forms.Label
 	Friend WithEvents tbEmailDelete As System.Windows.Forms.TextBox
 	Friend WithEvents btGetMaintenanceDocumentList As System.Windows.Forms.Button
+	Friend WithEvents tbMaintenanceDoc As System.Windows.Forms.TextBox
+	Friend WithEvents btGetMaintenanceDocumentTypeList As System.Windows.Forms.Button
 
 End Class

@@ -120,7 +120,7 @@ Namespace Maintenance
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getMaintenanceDocTypeList"
-            cm.Parameters.AddWithValue("@MaintenanceDocTypeID", Singular.Misc.ZeroNothingDBNull(crit.MaintenanceDocumentTypeID))
+						cm.Parameters.AddWithValue("@MaintenanceDocumentTypeID", Singular.Misc.ZeroNothingDBNull(crit.MaintenanceDocumentTypeID))
 
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
