@@ -41,6 +41,9 @@ Namespace Maintenance
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
+      Public Property MaintenanceDocumentTypeID As Integer
+
+
       Public Sub New()
 
 
@@ -92,6 +95,12 @@ Namespace Maintenance
 
     End Function
 
+    Public Shared Function GetMaintenanceDocTypeList(MaintenanceDocumentTypeID As Integer) As MaintenanceDocTypeList
+
+      Return DataPortal.Fetch(Of MaintenanceDocTypeList)(New Criteria() With {.MaintenanceDocumentTypeID = MaintenanceDocumentTypeID})
+
+    End Function
+
     Private Sub Fetch(sdr As SafeDataReader)
 
       Me.RaiseListChangedEvents = False
@@ -111,6 +120,8 @@ Namespace Maintenance
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getMaintenanceDocTypeList"
+            cm.Parameters.AddWithValue("@MaintenanceDocTypeID", Singular.Misc.ZeroNothingDBNull(crit.MaintenanceDocumentTypeID))
+
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using
