@@ -12,7 +12,7 @@ Namespace Maintenance
 
   <Serializable()> _
   Public Class MaintenanceDocument
-    Inherits CSBusinessBase(Of MaintenanceDocument)
+    Inherits Singular.Documents.DocumentProviderBase(Of MaintenanceDocument)
 
 #Region " Properties and Methods "
 
@@ -22,139 +22,143 @@ Namespace Maintenance
     ''' <summary>
     ''' Gets the ID value
     ''' </summary>
-		<Display(AutoGenerateField:=False), Key>
-		Public ReadOnly Property MaintenanceDocumentID() As Integer
-			Get
-				Return GetProperty(MaintenanceDocumentIDProperty)
-			End Get
-		End Property
+    <Display(AutoGenerateField:=False), Key>
+    Public ReadOnly Property MaintenanceDocumentID() As Integer
+      Get
+        Return GetProperty(MaintenanceDocumentIDProperty)
+      End Get
+    End Property
 
-		Public Shared DocumentIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.DocumentID, "Document", Nothing)
-		''' <summary>
-		''' Gets the Document value
-		''' </summary>
-		<Display(Name:="Document", Description:="")>
-		Public Property DocumentID() As Integer?
-			Get
-				Return GetProperty(DocumentIDProperty)
-			End Get
-			Set(value As Integer?)
-				LoadProperty(DocumentIDProperty, value)
-			End Set
-		End Property
+    'Public Shared DocumentIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.DocumentID, "Document", Nothing)
+    ' ''' <summary>
+    ' ''' Gets the Document value
+    ' ''' </summary>
+    '<Display(Name:="Document", Description:="")>
+    'Public Property DocumentID() As Integer?
+    '  Get
+    '    Return GetProperty(DocumentIDProperty)
+    '  End Get
+    '  Set(value As Integer?)
+    '    LoadProperty(DocumentIDProperty, value)
+    '  End Set
+    'End Property
 
-		Public Shared MaintenanceDocTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.MaintenanceDocTypeID, "Maintenance Doc Type", Nothing)
-		''' <summary>
-		''' Gets the Maintenance Doc Type value
-		''' </summary>
-		<Display(Name:="Maintenance Doc Type", Description:=""), Required(ErrorMessage:="Maintenance Document Type Required"), Singular.DataAnnotations.DropDownWeb(GetType(ROMaintenanceDocTypeList))>
-		Public Property MaintenanceDocTypeID() As Integer?
-			Get
-				Return GetProperty(MaintenanceDocTypeIDProperty)
-			End Get
+    Public Shared MaintenanceDocTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.MaintenanceDocTypeID, "Maintenance Doc Type", Nothing)
+    ''' <summary>
+    ''' Gets the Maintenance Doc Type value
+    ''' </summary>
+    <Display(Name:="Maintenance Doc Type", Description:=""), Required(ErrorMessage:="Maintenance Document Type Required"), Singular.DataAnnotations.DropDownWeb(GetType(ROMaintenanceDocTypeList))>
+    Public Property MaintenanceDocTypeID() As Integer?
+      Get
+        Return GetProperty(MaintenanceDocTypeIDProperty)
+      End Get
 
-			Set(value As Integer?)
-				LoadProperty(MaintenanceDocumentIDProperty, value)
-			End Set
-		End Property
-
-
-		Public Shared DocumentNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DocumentName, "Document Name", "")
-		''' <summary>
-		''' Gets and sets the Document Name value
-		''' </summary>
-		<Display(Name:="Document Name", Description:="Name of Document within this Document Pack  (Defaults to Document's Name)"),
-		StringLength(255, ErrorMessage:="Document Name cannot be more than 255 characters")>
-		Public Property DocumentName() As String
-			Get
-				Return GetProperty(DocumentNameProperty)
-			End Get
-			Set(ByVal Value As String)
-				SetProperty(DocumentNameProperty, Value)
-			End Set
-		End Property
+      Set(value As Integer?)
+        LoadProperty(MaintenanceDocTypeIDProperty, value)
+      End Set
+    End Property
 
 
-		Public Shared DocumentProperty As PropertyInfo(Of Singular.Documents.TemporaryDocumentNotRequired) = RegisterProperty(Of Singular.Documents.TemporaryDocumentNotRequired)(Function(c) c.Document, "Document")
-
-		<Singular.DataAnnotations.ObjectProperty(True)>
-		Public Property Document As Singular.Documents.TemporaryDocumentNotRequired
-			Get
-				Return GetProperty(DocumentProperty)
-			End Get
-			Set(value As Singular.Documents.TemporaryDocumentNotRequired)
-				SetProperty(DocumentProperty, value)
-			End Set
-		End Property
-
-		Public Shared ModifiedByProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.ModifiedBy, "Modified By", Nothing)
-		''' <summary>
-		''' Gets the Modified By value
-		''' </summary>
-		<Display(AutoGenerateField:=False)>
-		Public ReadOnly Property ModifiedBy() As Integer?
-			Get
-				Return GetProperty(ModifiedByProperty)
-			End Get
-		End Property
-
-		Public Shared ModifiedDateTimeProperty As PropertyInfo(Of SmartDate) = RegisterProperty(Of SmartDate)(Function(c) c.ModifiedDateTime, "Modified Date Time", New SmartDate(DateTime.Now()))
-		''' <summary>
-		''' Gets the Modified Date Time value
-		''' </summary>
-		<Display(AutoGenerateField:=False)>
-		Public ReadOnly Property ModifiedDateTime() As SmartDate
-			Get
-				Return GetProperty(ModifiedDateTimeProperty)
-			End Get
-		End Property
 
 
-		Public Shared CreatedByProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.CreatedBy, "Created By", Nothing)
-		''' <summary>
-		''' Gets the Created By value
-		''' </summary>
-		<Display(AutoGenerateField:=False)>
-		Public ReadOnly Property CreatedBy() As Integer?
-			Get
-				Return GetProperty(CreatedByProperty)
-			End Get
-		End Property
 
-		Public Shared CreatedDateTimeProperty As PropertyInfo(Of SmartDate) = RegisterProperty(Of SmartDate)(Function(c) c.CreatedDateTime, "Created Date Time", New SmartDate(DateTime.Now()))
-		''' <summary>
-		''' Gets the Created Date Time value
-		''' </summary>
-		<Display(AutoGenerateField:=False)>
-		Public ReadOnly Property CreatedDateTime() As SmartDate
-			Get
-				Return GetProperty(CreatedDateTimeProperty)
-			End Get
-		End Property
+
+    'Public Shared DocumentNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DocumentName, "Document Name", "")
+    ' ''' <summary>
+    ' ''' Gets and sets the Document Name value
+    ' ''' </summary>
+    '<Display(Name:="Document Name", Description:="Name of Document within this Document Pack  (Defaults to Document's Name)"),
+    'StringLength(255, ErrorMessage:="Document Name cannot be more than 255 characters")>
+    'Public Property DocumentName() As String
+    '  Get
+    '    Return GetProperty(DocumentNameProperty)
+    '  End Get
+    '  Set(ByVal Value As String)
+    '    SetProperty(DocumentNameProperty, Value)
+    '  End Set
+    'End Property
+
+
+    '  Public Shared DocumentProperty As PropertyInfo(Of Singular.Documents.TemporaryDocument) = RegisterProperty(Of Singular.Documents.TemporaryDocument)(Function(c) c.Document, "Document")
+
+    '<Singular.DataAnnotations.ObjectProperty(True)>
+    'Public Property Document As Singular.Documents.TemporaryDocument
+    '  Get
+    '    Return GetProperty(DocumentProperty)
+    '  End Get
+    '  Set(value As Singular.Documents.TemporaryDocument)
+    '    SetProperty(DocumentProperty, value)
+    '  End Set
+    'End Property
+
+    Public Shared ModifiedByProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.ModifiedBy, "Modified By", Singular.Security.CurrentIdentity.UserID)
+    ''' <summary>
+    ''' Gets the Modified By value
+    ''' </summary>
+    <Display(AutoGenerateField:=False)>
+    Public ReadOnly Property ModifiedBy() As Integer?
+      Get
+        Return GetProperty(ModifiedByProperty)
+      End Get
+    End Property
+
+    Public Shared ModifiedDateTimeProperty As PropertyInfo(Of SmartDate) = RegisterProperty(Of SmartDate)(Function(c) c.ModifiedDateTime, "Modified Date Time", New SmartDate(DateTime.Now()))
+    ''' <summary>
+    ''' Gets the Modified Date Time value
+    ''' </summary>
+    <Display(AutoGenerateField:=False)>
+    Public ReadOnly Property ModifiedDateTime() As SmartDate
+      Get
+        Return GetProperty(ModifiedDateTimeProperty)
+      End Get
+    End Property
+
+
+    Public Shared CreatedByProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.CreatedBy, "Created By", Singular.Security.CurrentIdentity.UserID)
+    ''' <summary>
+    ''' Gets the Created By value
+    ''' </summary>
+    <Display(AutoGenerateField:=False)>
+    Public ReadOnly Property CreatedBy() As Integer?
+      Get
+        Return GetProperty(CreatedByProperty)
+      End Get
+    End Property
+
+    Public Shared CreatedDateTimeProperty As PropertyInfo(Of SmartDate) = RegisterProperty(Of SmartDate)(Function(c) c.CreatedDateTime, "Created Date Time", New SmartDate(DateTime.Now()))
+    ''' <summary>
+    ''' Gets the Created Date Time value
+    ''' </summary>
+    <Display(AutoGenerateField:=False)>
+    Public ReadOnly Property CreatedDateTime() As SmartDate
+      Get
+        Return GetProperty(CreatedDateTimeProperty)
+      End Get
+    End Property
 
 #End Region
 
 #Region " Methods "
 
-		Protected Overrides Function GetIdValue() As Object
+    Protected Overrides Function GetIdValue() As Object
 
-			Return GetProperty(MaintenanceDocumentIDProperty)
+      Return GetProperty(MaintenanceDocumentIDProperty)
 
-		End Function
+    End Function
 
-		Public Overrides Function ToString() As String
+    Public Overrides Function ToString() As String
 
-			If Me.DocumentID.ToString().Length = 0 Then
-				If Me.IsNew Then
-					Return String.Format("New {0}", "Maintenance Document")
-				Else
-					Return String.Format("Blank {0}", "Maintenance Document")
-				End If
-			Else
-				Return Me.DocumentID.ToString()
-			End If
+      If Me.DocumentID.ToString().Length = 0 Then
+        If Me.IsNew Then
+          Return String.Format("New {0}", "Maintenance Document")
+        Else
+          Return String.Format("Blank {0}", "Maintenance Document")
+        End If
+      Else
+        Return Me.DocumentID.ToString()
+      End If
 
-		End Function
+    End Function
 
 #End Region
 
@@ -162,11 +166,36 @@ Namespace Maintenance
 
 #Region " Validation Rules "
 
-		Protected Overrides Sub AddBusinessRules()
+    Protected Overrides Sub AddBusinessRules()
 
-			MyBase.AddBusinessRules()
+      MyBase.AddBusinessRules()
 
-		End Sub
+      'Check duplicate Maintanance Document Type
+
+      'With AddWebRule(MaintenanceDocTypeIDProperty)
+      '  .ASyncBusyText = "Checking Maintanance Document Type......"
+      '  .ServerRuleFunction = Function(c)
+      '                          Dim dl = CommonData.Lists.ROMaintenanceDocTypeList.Where(Function(d) d.MaintenanceDocTypeID = c.MaintenanceDocTypeID).ToList
+      '                          If dl.Count > 0 Then
+      '                            Return "Maintenance Document Type must be unique"
+      '                          End If
+      '                          Return ""
+      '                        End Function
+      'End With
+
+      With AddWebRule(MaintenanceDocTypeIDProperty) 'checks Factory Duplicates
+        .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
+                              "for(var i = 0; i < list.length; i++) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].MaintenanceDocTypeID() == Value) {" & vbCrLf &
+                              "    CtlError.AddError('Maintenance Document Type Name must be unique');" & vbCrLf &
+                              "  }" & vbCrLf &
+                              "}"
+      End With
+
+
+
+
+    End Sub
 
 #End Region
 
@@ -174,24 +203,24 @@ Namespace Maintenance
 
 #Region " Common "
 
-		Protected Overrides Sub OnCreate()
+    Protected Overrides Sub OnCreate()
 
-			'This is called when a new object is created
-			'Set any variables here, not in the constructor or NewMaintenanceDocument() method.
+      'This is called when a new object is created
+      'Set any variables here, not in the constructor or NewMaintenanceDocument() method.
 
-		End Sub
+    End Sub
 
-		Public Shared Function NewMaintenanceDocument() As MaintenanceDocument
+    Public Shared Function NewMaintenanceDocument() As MaintenanceDocument
 
-			Return DataPortal.CreateChild(Of MaintenanceDocument)()
+      Return DataPortal.CreateChild(Of MaintenanceDocument)()
 
-		End Function
+    End Function
 
-		Public Sub New()
+    Public Sub New()
 
-			MarkAsChild()
+      MarkAsChild()
 
-		End Sub
+    End Sub
 
 #End Region
 
@@ -209,112 +238,130 @@ Namespace Maintenance
 
 #Region " .Net Data Access "
 
-		Friend Shared Function GetMaintenanceDocument(dr As SafeDataReader) As MaintenanceDocument
 
-			Dim m As New MaintenanceDocument()
-			m.Fetch(dr)
-			Return m
+    Protected Overrides Sub CallSaveDocument()
+      Me.SaveDocument()
+    End Sub
 
-		End Function
-
-		Protected Sub Fetch(sdr As SafeDataReader)
-
-			Using BypassPropertyChecks
-				With sdr
-					LoadProperty(MaintenanceDocumentIDProperty, .GetInt32(0))
-					LoadProperty(DocumentIDProperty, Singular.Misc.ZeroNothing(.GetInt32(1)))
-					LoadProperty(MaintenanceDocTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
-					LoadProperty(CreatedByProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
-					LoadProperty(CreatedDateTimeProperty, .GetSmartDate(5))
-					LoadProperty(ModifiedByProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
-					LoadProperty(CreatedDateTimeProperty, .GetSmartDate(5))
-
-					LoadProperty(DocumentProperty, New Singular.Documents.TemporaryDocumentNotRequired)
-					Document.SetDocument(.GetInt32(1), .GetString(3))
+    Friend Shared Function GetMaintenanceDocument(dr As SafeDataReader) As MaintenanceDocument
 
 
-				End With
-			End Using
+      Dim m As New MaintenanceDocument()
+      m.Fetch(dr)
+      Return m
 
-			MarkAsChild()
-			MarkOld()
-			BusinessRules.CheckRules()
+    End Function
 
-		End Sub
+    Protected Sub Fetch(sdr As SafeDataReader)
 
-		Friend Sub Insert()
+      Using BypassPropertyChecks
+        With sdr
+          LoadProperty(MaintenanceDocumentIDProperty, .GetInt32(0))
+          LoadProperty(DocumentIDProperty, Singular.Misc.ZeroNothing(.GetInt32(1)))
+          LoadProperty(MaintenanceDocTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
+          LoadProperty(DocumentNameProperty, .GetString(3))
+          LoadProperty(CreatedByProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
+          LoadProperty(CreatedDateTimeProperty, .GetSmartDate(5))
+          LoadProperty(ModifiedByProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
+          LoadProperty(CreatedDateTimeProperty, .GetSmartDate(5))
 
-			' if we're not dirty then don't update the database
-			Using cm As SqlCommand = New SqlCommand
-				cm.CommandText = "InsProcs.insMaintenanceDocument"
+          '  LoadProperty(DocumentProperty, New Singular.Documents.TemporaryDocument)
+          '  Document.SetDocument(.GetInt32(1), .GetString(3))
 
-				DoInsertUpdateChild(cm)
-			End Using
 
-		End Sub
+        End With
+      End Using
 
-		Friend Sub Update()
+      MarkAsChild()
+      MarkOld()
+      BusinessRules.CheckRules()
 
-			' if we're not dirty then don't update the database
-			Using cm As SqlCommand = New SqlCommand
-				cm.CommandText = "UpdProcs.updMaintenanceDocument"
+    End Sub
 
-				DoInsertUpdateChild(cm)
-			End Using
+    Public Overrides Sub Insert()
 
-		End Sub
+      ' if we're not dirty then don't update the database
+      Using cm As SqlCommand = New SqlCommand
+        cm.CommandText = "InsProcs.insMaintenanceDocument"
 
-		Protected Overrides Sub InsertUpdate(cm As SqlCommand)
+        DoInsertUpdateChild(cm)
+      End Using
 
-			If Me.IsSelfDirty Then
+    End Sub
 
-				With cm
-					.CommandType = CommandType.StoredProcedure
+    Public Overrides Sub Update()
 
-					Dim paramMaintenanceDocumentID As SqlParameter = .Parameters.Add("@MaintenanceDocumentID", SqlDbType.Int)
-					paramMaintenanceDocumentID.Value = GetProperty(MaintenanceDocumentIDProperty)
-					If Me.IsNew Then
-						paramMaintenanceDocumentID.Direction = ParameterDirection.Output
-					End If
-					.Parameters.AddWithValue("@DocumentID", GetProperty(DocumentIDProperty))
-					.Parameters.AddWithValue("@MaintenanceDocTypeID", GetProperty(MaintenanceDocTypeIDProperty))
+      ' if we're not dirty then don't update the database
+      Using cm As SqlCommand = New SqlCommand
+        cm.CommandText = "UpdProcs.updMaintenanceDocument"
 
-					.ExecuteNonQuery()
+        DoInsertUpdateChild(cm)
+      End Using
 
-					If Me.IsNew Then
-						LoadProperty(MaintenanceDocumentIDProperty, paramMaintenanceDocumentID.Value)
-					End If
-					' update child objects
-					' mChildList.Update()
-					MarkOld()
-				End With
-			Else
-			End If
+    End Sub
 
-		End Sub
+    Protected Overrides Sub InsertUpdate(cm As SqlCommand)
 
-		Friend Sub DeleteSelf()
+      CallSaveDocument()
 
-			' if we're not dirty then don't update the database
-			If Me.IsNew Then Exit Sub
+      If Me.IsSelfDirty Then
 
-			Using cm As SqlCommand = New SqlCommand
-				cm.CommandText = "DelProcs.delMaintenanceDocument"
-				cm.CommandType = CommandType.StoredProcedure
-				cm.Parameters.AddWithValue("@MaintenanceDocumentID", GetProperty(MaintenanceDocumentIDProperty))
-				DoDeleteChild(cm)
-			End Using
+        With cm
+          .CommandType = CommandType.StoredProcedure
 
-		End Sub
+          Dim paramMaintenanceDocumentID As SqlParameter = .Parameters.Add("@MaintenanceDocumentID", SqlDbType.Int)
+          paramMaintenanceDocumentID.Value = GetProperty(MaintenanceDocumentIDProperty)
+          If Me.IsNew Then
+            paramMaintenanceDocumentID.Direction = ParameterDirection.Output
+          End If
+          '          .Parameters.AddWithValue("@DocumentID", Document.DocumentID)
 
-		Protected Overrides Sub DeleteFromDB(cm As SqlCommand)
+          .Parameters.AddWithValue("@DocumentID", GetProperty(DocumentIDProperty))
+          .Parameters.AddWithValue("@MaintenanceDocTypeID", GetProperty(MaintenanceDocTypeIDProperty))
+          '  .Parameters.AddWithValue("@DocumentName", GetProperty(DocumentNameProperty))
+          .Parameters.AddWithValue("@CreatedBy", GetProperty(CreatedByProperty))
+          .Parameters.AddWithValue("@ModifiedBy", GetProperty(ModifiedByProperty))
 
-			If Me.IsNew Then Exit Sub
 
-			cm.ExecuteNonQuery()
-			MarkNew()
 
-		End Sub
+
+
+          .ExecuteNonQuery()
+
+          If Me.IsNew Then
+            LoadProperty(MaintenanceDocumentIDProperty, paramMaintenanceDocumentID.Value)
+          End If
+          ' update child objects
+          ' mChildList.Update()
+          MarkOld()
+        End With
+      Else
+      End If
+
+    End Sub
+
+    Public Overrides Sub DeleteSelf()
+
+      ' if we're not dirty then don't update the database
+      If Me.IsNew Then Exit Sub
+
+      Using cm As SqlCommand = New SqlCommand
+        cm.CommandText = "DelProcs.delMaintenanceDocument"
+        cm.CommandType = CommandType.StoredProcedure
+        cm.Parameters.AddWithValue("@MaintenanceDocumentID", GetProperty(MaintenanceDocumentIDProperty))
+        DoDeleteChild(cm)
+      End Using
+
+    End Sub
+
+    Protected Overrides Sub DeleteFromDB(cm As SqlCommand)
+
+      If Me.IsNew Then Exit Sub
+
+      cm.ExecuteNonQuery()
+      MarkNew()
+
+    End Sub
 
 #End If
 

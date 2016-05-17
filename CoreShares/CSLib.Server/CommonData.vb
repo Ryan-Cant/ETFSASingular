@@ -142,9 +142,9 @@ Public Class CommonData
     End Property
 
 
-    Public ReadOnly Property ROMaintenanceDocumentTypeList As CSLib.Maintenance.ROMaintenanceDocTypeList
+    Public ReadOnly Property ROMaintenanceDocTypeList As CSLib.Maintenance.ROMaintenanceDocTypeList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROMaintenanceDocumentTypeList,
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROMaintenanceDocTypeList,
                             Function()
                               Return CSLib.Maintenance.ROMaintenanceDocTypeList.GetROMaintenanceDocTypeList
                             End Function)
