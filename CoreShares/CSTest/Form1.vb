@@ -18,7 +18,7 @@ Public Class Form1
 
   Private ReadOnly Property BaseURI As String
     Get
-      'Return "http://196.28.41.17/CoreSharesAPI_Dev/api/"
+      ' Return "http://196.28.41.17/CoreSharesAPI_Dev/api/"
       'Return "http://196.28.41.18/api/"
       Return "http://localhost/CSWeb.Api/api/" 'Plus Controller/ plus parameters
     End Get
@@ -1692,23 +1692,23 @@ Public Class Form1
 
   End Sub
 
-	Private Sub btGetMaintenanceDocumentList_Click(sender As Object, e As EventArgs) Handles btGetMaintenanceDocumentList.Click
-		If LoggedIn() Then
+  Private Sub btGetMaintenanceDocumentList_Click(sender As Object, e As EventArgs) Handles btGetMaintenanceDocumentList.Click
+    If LoggedIn() Then
 
-			GetList("MaintenanceDocument", "GetMaintenanceDocumentList")
+      GetList("MaintenanceDocument", "GetMaintenanceDocumentList")
 
-			'Dim Portfolio = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.Portfolio)(jsonResult)
-			'' Set Fields Here
-			'With Portfolio
-			'  lbInvestorID.Text &= .InvestorID
-			'  tbPortfolioTypeID.Text = .PortfolioTypeID
-			'  dtpTermsAcceptedDate.Value = .TermsAcceptedDate
-			'  cbPrimary.Checked = .PrimaryInd
-			'  'tbInvestorSurname.Text = .Surname
-			'End With
+      'Dim Portfolio = JsonConvert.DeserializeObject(Of CSWeb.Api.Models.Portfolio)(jsonResult)
+      '' Set Fields Here
+      'With Portfolio
+      '  lbInvestorID.Text &= .InvestorID
+      '  tbPortfolioTypeID.Text = .PortfolioTypeID
+      '  dtpTermsAcceptedDate.Value = .TermsAcceptedDate
+      '  cbPrimary.Checked = .PrimaryInd
+      '  'tbInvestorSurname.Text = .Surname
+      'End With
 
-		End If
-	End Sub
+    End If
+  End Sub
 End Class
 
 
