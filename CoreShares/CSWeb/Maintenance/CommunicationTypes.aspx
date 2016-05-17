@@ -20,7 +20,7 @@
       End With
       With h.Div
         With h.TableFor(Of CSLib.Maintenance.CommunicationType)(Function(c) c.CommunicationTypeList, False, False)
-          .Style.Width = "90%"
+          .Style.Width = "100%"
           .FirstRow.AddReadOnlyColumn(Function(c) c.CommunicationType).Style.Width = "237px"
           .FirstRow.AddColumn(Function(c) c.EmailTemplate)
           .FirstRow.AddColumn(Function(c) c.SMSTemplate)

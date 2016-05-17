@@ -631,10 +631,20 @@ Namespace Integration
           If OTPPreference.CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email Then
             'If Investor.OTPMethod = CommonData.Enums.OTPMethod.Email Then
             'Generate Email OTP
+            Dim OTPTemplate = Maintenance.CommunicationTypeList.GetCommunicationTypeList().Where(Function(c) c.CommunicationTypeID = CommonData.Enums.CommunicationTypes.OTP).FirstOrDefault.EmailTemplate
 
-            Singular.Emails.EMailBuilder.Create(Investor.EmailAddress, "Coreshares - OTP") _
-            .AddParagraph("Your one-time PIN is: {0}.", OTP) _
-            .SendAndSave(True)
+            OTPTemplate = OTPTemplate.Replace("<OTP>", OTP)
+            Dim Email = Singular.Emails.Email.NewEmail
+            With Email
+              .ToEmailAddress = Investor.EmailAddress
+              .Subject = "OTP"
+              .Body = OTPTemplate
+              .SendAndSave()
+            End With
+
+            'Singular.Emails.EMailBuilder.Create(Investor.EmailAddress, "Coreshares - OTP") _
+            '.AddParagraph(OTPTemplate) _
+            '.SendAndSave(True)
 
             Return True
           ElseIf OTPPreference.CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS Then
