@@ -58,25 +58,29 @@ Namespace Maintenance
       End Set
     End Property
 
+    Protected Overrides ReadOnly Property DocumentRequired As Boolean
+      Get
+        Return False
+      End Get
+    End Property
 
 
 
-
-
-    'Public Shared DocumentNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DocumentName, "Document Name", "")
-    ' ''' <summary>
-    ' ''' Gets and sets the Document Name value
-    ' ''' </summary>
-    '<Display(Name:="Document Name", Description:="Name of Document within this Document Pack  (Defaults to Document's Name)"),
-    'StringLength(255, ErrorMessage:="Document Name cannot be more than 255 characters")>
-    'Public Property DocumentName() As String
-    '  Get
-    '    Return GetProperty(DocumentNameProperty)
-    '  End Get
-    '  Set(ByVal Value As String)
-    '    SetProperty(DocumentNameProperty, Value)
-    '  End Set
-    'End Property
+    Public Shared NameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Name, "Document Name", "")
+    ''' <summary>
+    ''' Gets and sets the Document Name value
+    ''' </summary>
+    <Display(Name:="Document Name", Description:="Name of Document within this Document Pack  (Defaults to Document's Name)"),
+    StringLength(255, ErrorMessage:="Document Name cannot be more than 255 characters")>
+    Public Property Name() As String
+      Get
+        Return GetProperty(DocumentNameProperty)
+      End Get
+      Set(ByVal Value As String)
+        'SetProperty(NameProperty, Value)
+        SetProperty(DocumentNameProperty, Value)
+      End Set
+    End Property
 
 
     '  Public Shared DocumentProperty As PropertyInfo(Of Singular.Documents.TemporaryDocument) = RegisterProperty(Of Singular.Documents.TemporaryDocument)(Function(c) c.Document, "Document")
@@ -280,6 +284,11 @@ Namespace Maintenance
 
     Public Overrides Sub Insert()
 
+
+      If Me.MaintenanceDocumentID = 0 Then
+        Me.MarkNew()
+      End If
+
       ' if we're not dirty then don't update the database
       Using cm As SqlCommand = New SqlCommand
         cm.CommandText = "InsProcs.insMaintenanceDocument"
@@ -302,10 +311,9 @@ Namespace Maintenance
 
     Protected Overrides Sub InsertUpdate(cm As SqlCommand)
 
-      CallSaveDocument()
+      ' CallSaveDocument()
 
       If Me.IsSelfDirty Then
-
         With cm
           .CommandType = CommandType.StoredProcedure
 

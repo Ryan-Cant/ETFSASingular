@@ -34,6 +34,7 @@ Public Class OperatorCommentsVM
     Select Case Command
 
       Case "Save"
+
         Dim mUserCommentList As New CSLib.CallCentre.UserCommentList
         With TrySave(UserCommentList, True, True)
           If .Success Then
@@ -42,6 +43,7 @@ Public Class OperatorCommentsVM
           End If
 
         End With
+       
       Case "Undo"
         LoadProperty(UserCommentListProperty, CSLib.CallCentre.UserCommentList.GetUserCommentList(Singular.Security.CurrentIdentity.UserID, Date.Today))
 

@@ -10,13 +10,15 @@
         '.Helpers.MessageHolder().Style.FloatRight()
         .Helpers.HTML.Heading1("Operator Comments")
         With h.MessageHolder()
-          .AddBinding(Singular.Web.KnockoutBindingString.visible, "!$root.IsDirty()")
+          .AddBinding(Singular.Web.KnockoutBindingString.enable, "!$root.IsDirty()")
         End With
         
         
-        .Helpers.Button(Singular.Web.DefinedButtonType.Save)
+        With .Helpers.Button(Singular.Web.DefinedButtonType.Save)
+          .AddBinding(Singular.Web.KnockoutBindingString.enable, "$root.IsDirty()")
+        End With
         With .Helpers.Button(Singular.Web.DefinedButtonType.Undo)
-          .AddBinding(Singular.Web.KnockoutBindingString.enable, "$root.IsDirty")
+          .AddBinding(Singular.Web.KnockoutBindingString.enable, "$root.IsDirty()")
         End With
         
         '.Helpers.HTML.NewLine()

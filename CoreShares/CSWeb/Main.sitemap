@@ -27,7 +27,9 @@
       <siteMapNode title="System Settings" roles="SystemSettings.Access" url="~/System/SystemSettings.aspx"></siteMapNode>
       <siteMapNode title="Service Schedule" roles="Maintenance.System Settings" url="~/System/ServiceSchedule.aspx"></siteMapNode>
       <siteMapNode title="Communication Types"  url="~/Maintenance/CommunicationTypes.aspx"></siteMapNode>
+      <siteMapNode title="Maintenance Documents"  url="~/Maintenance/MaintenanceDocuments.aspx"></siteMapNode>
       <siteMapNode title="Frequently Asked Questions"  url="~/Maintenance/FAQ.aspx"></siteMapNode>
+      
     </siteMapNode>
     
     <!--<siteMapNode title="System">
