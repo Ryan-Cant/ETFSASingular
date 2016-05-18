@@ -7,12 +7,12 @@
   Public Property CashAvailable As Decimal = 0
   Public Property TotalBalance As Decimal = 0
   Public Property AvailableBalance As Decimal = 0
-  Public Property Instruments As New List(Of PortfolioInstrumentBalance)
   Public Property ValuationDate As Date
   Public Property PendingBalance As Decimal = 0
   Public Property IRR As Decimal = 0
   Public Property NetContributions As Decimal = 0
   Public Property Dividends As Decimal = 0
+  Public Property Instruments As New List(Of PortfolioInstrumentBalance)
 
 
   Public Class PortfolioInstrumentBalance

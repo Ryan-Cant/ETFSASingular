@@ -27,7 +27,8 @@
     Inherits APIModelBase
     Public Property PortfolioTypeID As Integer
     Public Property InstrumentID As Integer
-    Public Property NoOfUnits As Decimal
+    Public Property Amount As Decimal
+    'Public Property NoOfUnits As Decimal
   End Class
 
   Public Class Switch

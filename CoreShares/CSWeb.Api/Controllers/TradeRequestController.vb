@@ -56,7 +56,7 @@ Public Class TradeRequestController
 
   Public Function Sale(<FromBody()> ByVal Model As Api.Models.TradeRequests.Sale) As APIResponse
 
-    Dim tb = CSLib.Integration.InvestorIntegration.CreateSaleTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.NoOfUnits)
+    Dim tb = CSLib.Integration.InvestorIntegration.CreateSaleTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.Amount)
     Dim Response As New APIResponse()
 
     With tb.TrySave(GetType(CSLib.Trades.TradeBatchList))

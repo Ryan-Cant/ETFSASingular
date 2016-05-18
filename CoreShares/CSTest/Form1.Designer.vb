@@ -159,8 +159,6 @@ Partial Class Form1
     Me.Label42 = New System.Windows.Forms.Label()
     Me.tbAmount = New System.Windows.Forms.TextBox()
     Me.Label41 = New System.Windows.Forms.Label()
-    Me.tbNoOfUnits = New System.Windows.Forms.TextBox()
-    Me.Label40 = New System.Windows.Forms.Label()
     Me.tbPortfolioTypeID_Trade = New System.Windows.Forms.TextBox()
     Me.Label38 = New System.Windows.Forms.Label()
     Me.tbPaymentMethodID = New System.Windows.Forms.TextBox()
@@ -1310,8 +1308,6 @@ Partial Class Form1
     Me.TabPage4.Controls.Add(Me.Label42)
     Me.TabPage4.Controls.Add(Me.tbAmount)
     Me.TabPage4.Controls.Add(Me.Label41)
-    Me.TabPage4.Controls.Add(Me.tbNoOfUnits)
-    Me.TabPage4.Controls.Add(Me.Label40)
     Me.TabPage4.Controls.Add(Me.tbPortfolioTypeID_Trade)
     Me.TabPage4.Controls.Add(Me.Label38)
     Me.TabPage4.Controls.Add(Me.tbPaymentMethodID)
@@ -1489,22 +1485,6 @@ Partial Class Form1
     Me.Label41.Size = New System.Drawing.Size(43, 13)
     Me.Label41.TabIndex = 79
     Me.Label41.Text = "Amount"
-    '
-    'tbNoOfUnits
-    '
-    Me.tbNoOfUnits.Location = New System.Drawing.Point(480, 457)
-    Me.tbNoOfUnits.Name = "tbNoOfUnits"
-    Me.tbNoOfUnits.Size = New System.Drawing.Size(112, 20)
-    Me.tbNoOfUnits.TabIndex = 76
-    '
-    'Label40
-    '
-    Me.Label40.AutoSize = True
-    Me.Label40.Location = New System.Drawing.Point(477, 441)
-    Me.Label40.Name = "Label40"
-    Me.Label40.Size = New System.Drawing.Size(56, 13)
-    Me.Label40.TabIndex = 77
-    Me.Label40.Text = "NoOfUnits"
     '
     'tbPortfolioTypeID_Trade
     '
@@ -1694,8 +1674,6 @@ Partial Class Form1
   Friend WithEvents Label42 As System.Windows.Forms.Label
   Friend WithEvents tbAmount As System.Windows.Forms.TextBox
   Friend WithEvents Label41 As System.Windows.Forms.Label
-  Friend WithEvents tbNoOfUnits As System.Windows.Forms.TextBox
-  Friend WithEvents Label40 As System.Windows.Forms.Label
   Friend WithEvents tbPortfolioTypeID_Trade As System.Windows.Forms.TextBox
   Friend WithEvents Label38 As System.Windows.Forms.Label
   Friend WithEvents DirectoryEntry1 As System.DirectoryServices.DirectoryEntry

@@ -334,7 +334,7 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreateSaleTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, Optional NoOfUnits As Integer = 0, Optional Percentage As Decimal = 0.0) As CSLib.Trades.TradeBatch
+    Public Shared Function CreateSaleTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, Amount As Decimal, Optional Percentage As Decimal = 0.0) As CSLib.Trades.TradeBatch
 
       Try
 
@@ -356,8 +356,8 @@ Namespace Integration
                 Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
                 .ProcessBalanceCheck = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).ProcessBalanceCheck
                 .InstrumentID = InstrumentID
-                .NoOfUnits = -Abs(NoOfUnits)
-                .Amount = 0
+                '.NoOfUnits = -Abs(NoOfUnits)
+                .Amount = -Abs(Amount)
                 .Percentage = Percentage
               End With
             End With
@@ -431,6 +431,13 @@ Namespace Integration
 
     End Function
 
+    Public Shared Function CheckReadyToInvest() As Boolean
+
+      Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+      Return (Investor.InvestorStatusID >= CSLib.CommonData.Enums.InvestorStatus.ReadyToInvest)
+
+    End Function
+
     Public Shared Function CheckAvailableBalance(Investor As Investors.Investor, PortfolioID As Integer, InstrumentID As Integer, Amount As Decimal, NoOfUnits As Decimal) As Boolean
 
       If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then Return False
@@ -438,6 +445,13 @@ Namespace Integration
       Dim PendingInstrumentTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, False).Where(Function(f) f.InstrumentID = InstrumentID)
       Dim PendingAmount As Decimal = 0.0
       Dim PendingUnits As Decimal = 0
+
+      For Each tr In PendingInstrumentTrades
+        ' If tr.TradeRequestID <> Me.TradeRequestID Then
+        PendingAmount += tr.Amount
+        PendingUnits += tr.NoOfUnits
+        'End If
+      Next
 
       ' Get available Balance from Global Take Global's pending trades into account as well.
       Dim Portfolio = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID).Where(Function(f) f.PortfolioID = PortfolioID).First
@@ -447,22 +461,20 @@ Namespace Integration
       Dim GlobalBalance = GetInvestorPortfolioBalance(Investor, PortfolioID)
 
       Dim GlobalInstrumentBalance As CSLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
-      If GlobalBalance.Instruments.Count > 0 Then
-        GlobalInstrumentBalance = GlobalBalance.Instruments.Where(Function(f) f.InstrumentCode = Instrument.InstrumentCode).First
 
-        For Each tr In PendingInstrumentTrades
-          ' If tr.TradeRequestID <> Me.TradeRequestID Then
-          PendingAmount += tr.Amount
-          PendingUnits += tr.NoOfUnits
-          'End If
-        Next
+      If GlobalBalance IsNot Nothing AndAlso GlobalBalance.Instruments.Count > 0 Then
 
-        If Amount > (GlobalInstrumentBalance.ValueAvailable - PendingAmount) Or NoOfUnits > (GlobalInstrumentBalance.UnitsAvailable - PendingUnits) Then
-          Return False
-        Else
+        GlobalInstrumentBalance = GlobalBalance.Instruments.Where(Function(f) f.InstrumentCode = Instrument.InstrumentCode).FirstOrDefault
+
+        ' Check the balance is less than the trade threshold before allowing the trade to be processed.
+        If GlobalInstrumentBalance IsNot Nothing AndAlso Abs(Amount) <= (GlobalInstrumentBalance.ValueAvailable + PendingAmount) Then
           Return True
+        Else
+          Return False
         End If
+
       End If
+
       Return False
 
     End Function
@@ -483,12 +495,16 @@ Namespace Integration
       Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, False)
       Dim Instruments = CSLib.Maintenance.ROInstrumentList.GetROInstrumentList()
 
+      Dim IRR = CSLib.API.GlobalAPI.Contract.GetIRRCalculation(Investor.IDNo, TaxFree)
+
       If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then
         ContractBalances = New GlobalAPI.Contract.PortfolioBalance
       Else
         ' Get available Balance from Global Take Global's pending trades into account as well.
         ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, TaxFree)
       End If
+
+      ContractBalances.IRR = IRR
 
       If Not IsNothing(PendingTrades) Then
         For Each tr In PendingTrades ' ContractBalances.Instruments

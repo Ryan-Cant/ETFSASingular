@@ -247,6 +247,19 @@ Namespace Trades
 
       MyBase.AddBusinessRules()
 
+      With AddWebRule(PortfolioIDProperty)
+        .ServerRuleFunction = Function(c)
+                                If c IsNot Nothing Then
+                                  If CSLib.Integration.InvestorIntegration.CheckReadyToInvest() Then
+                                    Return ""
+                                  Else
+                                    Return "Investor FICA status incomplete, this is required in order to process a trade."
+                                  End If
+                                End If
+                                Return ""
+                              End Function
+      End With
+
     End Sub
 
 #End Region

@@ -181,6 +181,9 @@ Namespace API.GlobalAPI
       Public Property Instruments As New List(Of InstrumentBalance)
       Public Property ValuationDate As Date
       Public Property PendingBalance As Decimal = 0
+      Public Property IRR As Decimal = 0
+      Public Property NetContributions As Decimal = 0
+      Public Property Dividends As Decimal = 0
 
       Public Class InstrumentBalance
 

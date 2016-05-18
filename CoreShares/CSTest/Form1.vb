@@ -459,7 +459,7 @@ Public Class Form1
       Dim TradeRequest As New CSWeb.Api.Models.TradeRequests.Sale() With {
       .InstrumentID = IIf(tbInstrumentID.Text = "", Nothing, tbInstrumentID.Text),
       .PortfolioTypeID = tbPortfolioTypeID_Trade.Text,
-      .NoOfUnits = tbNoOfUnits.Text
+      .Amount = tbAmount.Text
       }
       '.Guid = GUID,
 

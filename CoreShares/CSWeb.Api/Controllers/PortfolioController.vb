@@ -149,6 +149,7 @@ Public Class PortfolioController
     Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
     Dim InvestorPortfolioBalance = CSLib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(Investor, Portfolio.PortfolioID)
 
+
     Dim PortfolioBalance = New Api.Models.PortfolioBalance
 
 
