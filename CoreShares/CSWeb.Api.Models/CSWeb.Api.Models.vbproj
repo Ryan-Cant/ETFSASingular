@@ -81,6 +81,7 @@
     <Compile Include="Base\MaintenanceDocument.vb" />
     <Compile Include="Base\Statement.vb" />
     <Compile Include="Base\RecurringTradeRequest.vb" />
+    <Compile Include="Base\TradeCost.vb" />
     <Compile Include="Base\UpdatePassword.vb" />
     <Compile Include="Base\ForgotPassword.vb" />
     <Compile Include="Base\PortfolioBalance.vb" />
