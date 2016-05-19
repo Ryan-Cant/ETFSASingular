@@ -203,7 +203,7 @@ Namespace Investors
     ''' Gets and sets the Tax Number value
     ''' </summary>
     <Display(Name:="Tax Number", Description:=""),
-    StringLength(50, ErrorMessage:="Tax Number cannot be more than 50 characters")>
+    StringLength(50, ErrorMessage:="Tax Number cannot be more than 10 characters")>
     Public Property TaxNumber() As String
       Get
         Return GetProperty(TaxNumberProperty)
@@ -398,6 +398,20 @@ Namespace Investors
     End Property
 
 
+
+    Public Shared OriginalIDNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.OriginalIDNo, "ID No", "")
+    ''' <summary>
+    ''' Gets and sets the ID No value
+    ''' </summary>
+    <Display(Name:="ID No", Description:=""),
+    StringLength(13, ErrorMessage:="ID No cannot be more than 13 characters")>
+    Public ReadOnly Property OriginalIDNo() As String
+      Get
+        Return GetProperty(OriginalIDNoProperty)
+      End Get
+   
+    End Property
+
 #End Region
 
 #Region " Child Lists "
@@ -497,6 +511,50 @@ Namespace Investors
 
       MyBase.AddBusinessRules()
 
+      With AddWebRule(TaxNumberProperty)
+        .ServerRuleFunction = Function(c)
+                                If Not Singular.Misc.IsNullNothingOrEmpty(c.TaxNumber) Then
+                                  If c.TaxNumber.Length <> 10 Then
+                                    Return "Tax  Number must be 10 characters."
+                                  ElseIf Not IsNumeric(c.TaxNumber) Then
+                                    Return "Tax  Number cannot contact non alpha-numeric characters."
+                                  ElseIf Not (c.TaxNumber.StartsWith("0") Or c.TaxNumber.StartsWith("1") Or c.TaxNumber.StartsWith("2") Or c.TaxNumber.StartsWith("3")) Then
+                                    Return "Tax  Number must begin with 0, 1, 2 or 3."
+                                  End If
+                                Else
+                                  If c.InvestorStatusID >= 6 Then
+                                    Return "Tax Number is required."
+                                  End If
+                                End If
+                                Return ""
+                              End Function
+      End With
+
+
+
+      'Validates the ID Number regardless of the Investor Status
+      With AddWebRule(IDNoProperty)
+        .AddTriggerProperty(InvestorStatusIDProperty)
+        .ServerRuleFunction = Function(c)
+                                Dim errors As String = ""
+                                If Not Singular.Misc.IsNullNothingOrEmpty(c.IDNo) Then
+                                  If Not Singular.Misc.IDNumber.ValidIDNumber(c.IDNo, errors) Then
+                                    Return errors
+                                  Else
+                                    If c.InvestorStatusID >= 6 AndAlso c.IDNo <> c.OriginalIDNo Then
+
+                                      Return "You are not allowed to change your ID Number once FICA documents have been submitted."
+                                    End If
+                                  End If
+                                Else
+                                  If c.InvestorStatusID >= 6 Then
+                                    Return "ID Number is required"
+                                  End If
+                                End If
+                                Return ""
+                              End Function
+      End With
+
     End Sub
 
 #End Region
@@ -577,6 +635,7 @@ Namespace Investors
           LoadProperty(ReadyToInvestProperty, .GetBoolean(23))
           LoadProperty(InvestorStatusIDProperty, Singular.Misc.ZeroNothing(.GetInt32(24)))
           LoadProperty(tim_idProperty, .GetString(25))
+          LoadProperty(OriginalIDNoProperty, .GetString(26))
 
         End With
       End Using

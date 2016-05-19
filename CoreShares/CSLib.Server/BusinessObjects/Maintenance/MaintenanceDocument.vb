@@ -187,6 +187,8 @@ Namespace Maintenance
       '                        End Function
       'End With
 
+   
+
       With AddWebRule(MaintenanceDocTypeIDProperty) 'checks Factory Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
