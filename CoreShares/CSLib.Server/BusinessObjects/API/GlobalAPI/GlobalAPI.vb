@@ -71,7 +71,7 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Friend Shared Function GetResponseStreamResult(address As String, HttpWebRequestType As HttpWebRequestType, Optional Json As String = "", Optional ByRef [error] As String = "") As String
+    Public Shared Function GetResponseStreamResult(address As String, HttpWebRequestType As HttpWebRequestType, Optional Json As String = "", Optional ByRef [error] As String = "") As String
 
       Dim req = GlobalAPI.GetRequest(address, HttpWebRequestType, Json)
       Dim result As String = ""
@@ -170,6 +170,15 @@ Namespace API.GlobalAPI
       End If
 
     End Sub
+
+    Friend Shared Function GetLink(links As System.Web.Helpers.DynamicJsonArray, LinkName As String) As String
+
+      If links Is Nothing Then Return ""
+      Dim l = links.Where(Function(f) f.rel = LinkName).FirstOrDefault
+      Dim link As String = l.href
+      Return link
+
+    End Function
 
     Friend Shared Function GetAndExecuteLink(links As System.Web.Helpers.DynamicJsonArray, LinkName As String) As String
 

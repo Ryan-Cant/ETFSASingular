@@ -151,12 +151,27 @@ Namespace Trades
     ''' </summary>
     <Display(Name:="Cancelled Reason", Description:="reason/error for failed submission of trade request"),
     StringLength(200, ErrorMessage:="Cancelled Reason cannot be more than 200 characters")>
-  Public Property CancelledReason() As String
+    Public Property CancelledReason() As String
       Get
         Return GetProperty(CancelledReasonProperty)
       End Get
       Set(ByVal Value As String)
         SetProperty(CancelledReasonProperty, Value)
+      End Set
+    End Property
+
+    Public Shared self_linkProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.self_link, "Cancelled Reason", "")
+    ''' <summary>
+    ''' Gets and sets the Cancelled Reason value
+    ''' </summary>
+    <Display(Name:="self_link", Description:="Link to the trade on the Global system"),
+    StringLength(500, ErrorMessage:="self_link cannot be more than 500 characters")>
+    Public Property self_link() As String
+      Get
+        Return GetProperty(self_linkProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(self_linkProperty, Value)
       End Set
     End Property
 
@@ -280,6 +295,7 @@ Namespace Trades
           LoadProperty(SubmittedDateTimeProperty, .GetValue(8))
           LoadProperty(CancelledDateTimeProperty, .GetValue(9))
           LoadProperty(CancelledReasonProperty, .GetString(10))
+          LoadProperty(self_linkProperty, .GetString(11))
         End With
       End Using
 
@@ -307,6 +323,7 @@ Namespace Trades
       cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
       cm.Parameters.AddWithValue("@CancelledDateTime", Singular.Misc.NothingDBNull(CancelledDateTime))
       cm.Parameters.AddWithValue("@CancelledReason", GetProperty(CancelledReasonProperty))
+      cm.Parameters.AddWithValue("@self_link", GetProperty(self_linkProperty))
 
       Return Sub()
                'Post Save

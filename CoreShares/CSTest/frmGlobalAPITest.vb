@@ -12,7 +12,10 @@
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
 
+    Dim amt As Decimal = 0
+    If CSLib.API.GlobalAPI.Contributions.PendingDirectDebitTradeDone("https://tau-gfa-clone.lautus.net/rest/instructions/lump_sum_contributions/urn:tau:persistent:209417382764309364:0", amt) Then
 
+    End If
     Dim s = CSLib.Scheduler.SchedulerTradeRequest.NewSchedulerTradeRequest
     s.SubmitTradesToGlobal(Nothing)
     'Dim s As New CoreShares.Service.GlobalScheduleProgram

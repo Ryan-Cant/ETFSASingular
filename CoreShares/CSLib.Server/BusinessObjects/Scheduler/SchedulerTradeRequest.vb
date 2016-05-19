@@ -86,7 +86,15 @@ Namespace Scheduler
 
               Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, investor, True).id
 
-              API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, TotalAmount, pm.PaymentMethod, InstrumentAmounts, bank_oid)
+              Dim self_link As String = ""
+              Dim FailedReason As String = ""
+              API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, TotalAmount, pm.PaymentMethod, InstrumentAmounts, bank_oid, FailedReason, self_link)
+              For Each tr In purchase.TradeRequestList
+                tr.self_link = self_link
+                If Not String.IsNullOrEmpty(FailedReason) Then tr.CancelledDateTime = Now
+                tr.CancelledReason = FailedReason
+              Next
+              purchase.MarkAsSent()
 
             Case CommonData.Enums.PaymentMethod.EFT
               For Each tr In purchase.TradeRequestList

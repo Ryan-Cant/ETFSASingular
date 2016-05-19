@@ -102,6 +102,7 @@
     <Compile Include="BusinessObjects\API\GlobalAPI\Contract.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Contributions.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Instrument.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\JSON\LumpSumContribution.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Person.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Statement.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Switch.vb" />

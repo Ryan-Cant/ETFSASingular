@@ -8,9 +8,26 @@ Namespace API.GlobalAPI
 
   Public Class Contributions
 
+    Public Shared Function PendingDirectDebitTradeDone(self_link As String, ByRef PendingAmount As Decimal) As Boolean
+
+      If String.IsNullOrEmpty(self_link) Then Return False
+
+      Dim result As String = CSLib.API.GlobalAPI.GlobalAPI.GetResponseStreamResult(self_link, CSLib.API.HttpWebRequestType.GET)
+      Dim base As CSLib.API.GlobalAPI.JSON.LumpSumContribution.Trade = Newtonsoft.Json.JsonConvert.DeserializeObject(Of CSLib.API.GlobalAPI.JSON.LumpSumContribution.Trade)(result)
+
+      If base.instruction_state = "Done" Then
+        Return True
+      Else
+        PendingAmount = base.lump_sum_amount.number
+        Return False
+      End If
+
+    End Function
+
     Public Shared Function PostLumpSumContribution(IDNo As String, TaxFreeInd As Boolean, TotalAmount As Integer, PaymentMethod As String,
                                               InstrumentAmounts As Dictionary(Of String, Decimal), Optional bank_oid As String = "",
-                                                    Optional ByRef FailedReason As String = "") As Boolean
+                                                    Optional ByRef FailedReason As String = "",
+                                                    Optional ByRef self_link As String = "") As Boolean
 
       Dim result As String = ""
 
@@ -57,6 +74,7 @@ Namespace API.GlobalAPI
       If String.IsNullOrEmpty(result) Then
         Return False
       Else
+        self_link = GlobalAPI.GetLink(System.Web.Helpers.Json.Decode(result).links, "self")
         result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
         If String.IsNullOrEmpty(result) Then
           Return False
