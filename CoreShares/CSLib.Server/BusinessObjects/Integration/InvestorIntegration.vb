@@ -440,17 +440,19 @@ Namespace Integration
 
     Public Shared Function CheckAvailableBalance(Investor As Investors.Investor, PortfolioID As Integer, InstrumentID As Integer, Amount As Decimal, NoOfUnits As Decimal) As Boolean
 
+      ' NB!!!! This currently only applies to a sale, if this changes,then we will need to include the Trade type in this function.
+
       If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then Return False
 
       Dim PendingInstrumentTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, True).Where(Function(f) f.InstrumentID = InstrumentID)
       Dim PendingAmount As Decimal = 0.0
-      Dim PendingUnits As Decimal = 0
+      'Dim PendingUnits As Decimal = 0
 
       For Each tr In PendingInstrumentTrades
-        ' If tr.TradeRequestID <> Me.TradeRequestID Then
-        PendingAmount += tr.Amount
-        PendingUnits += tr.NoOfUnits
-        'End If
+        If tr.Amount < 0 Then
+          PendingAmount += tr.Amount
+          ' PendingUnits += tr.NoOfUnits
+        End If
       Next
 
       ' Get available Balance from Global Take Global's pending trades into account as well.
