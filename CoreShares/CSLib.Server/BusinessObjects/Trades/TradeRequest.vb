@@ -160,7 +160,7 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared self_linkProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.self_link, "Cancelled Reason", "")
+    Public Shared self_linkProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.self_link, "self_link", "")
     ''' <summary>
     ''' Gets and sets the Cancelled Reason value
     ''' </summary>

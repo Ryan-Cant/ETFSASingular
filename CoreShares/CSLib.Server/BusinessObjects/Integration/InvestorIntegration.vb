@@ -442,7 +442,7 @@ Namespace Integration
 
       If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then Return False
 
-      Dim PendingInstrumentTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, False).Where(Function(f) f.InstrumentID = InstrumentID)
+      Dim PendingInstrumentTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, True).Where(Function(f) f.InstrumentID = InstrumentID)
       Dim PendingAmount As Decimal = 0.0
       Dim PendingUnits As Decimal = 0
 
@@ -492,7 +492,7 @@ Namespace Integration
       Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
       Dim Portfolio = PortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).First
       Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
-      Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, False)
+      Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, True)
       Dim Instruments = CSLib.Maintenance.ROInstrumentList.GetROInstrumentList()
 
       Dim IRR = CSLib.API.GlobalAPI.Contract.GetIRRCalculation(Investor.IDNo, TaxFree)
@@ -506,8 +506,34 @@ Namespace Integration
 
       ContractBalances.IRR = IRR
 
+      Dim links = (From pt In PendingTrades
+                  Where Not String.IsNullOrEmpty(pt.self_link)
+                  Group By pt.self_link Into Group
+                  Select self_link).ToList
+
+      For Each link In links
+        Dim amt As Decimal = 0
+        If API.GlobalAPI.Contributions.PendingDirectDebitTradeDone(link, amt) Then
+
+          Dim cmd2 As Singular.CommandProc = Nothing
+          Dim cmd As New Singular.CommandProc("[CmdProcs].[cmdUpdTradeLinks]")
+          cmd.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
+          cmd.Parameters.AddWithValue("@self_link", link)
+          cmd.CommandType = CommandType.StoredProcedure
+          cmd.FetchType = Singular.CommandProc.FetchTypes.DataRow
+          cmd2 = cmd.Execute()
+
+          If IsNothing(cmd2) OrElse Singular.Misc.IsNullNothingOrEmpty(cmd2.DataRow(0)) Then
+            Throw New Exception("Pending Trade links not updated.")
+          End If
+
+          PendingTrades.ClearLinks(link)
+        End If
+      Next
+
+
       If Not IsNothing(PendingTrades) Then
-        For Each tr In PendingTrades ' ContractBalances.Instruments
+        For Each tr In PendingTrades.Where(Function(f) Not String.IsNullOrEmpty(f.self_link) OrElse Singular.Misc.IsNullNothingOrEmpty(f.SubmittedDateTime)) ' ContractBalances.Instruments
           Dim ins = ContractBalances.Instruments.Where(Function(f) f.InstrumentCode = Instruments.GetItem(tr.InstrumentID).InstrumentCode).FirstOrDefault
           If ins IsNot Nothing Then
             ins.ValuePending += tr.Amount

@@ -113,6 +113,7 @@ Namespace Trades
     <Display(Name:="Submitted Date Time", Description:="Date the Trade request was successfully submitted to Global.")>
   Public ReadOnly Property SubmittedDateTime As DateTime?
       Get
+        Return GetProperty(SubmittedDateTimeProperty)
       End Get
     End Property
 
@@ -123,6 +124,7 @@ Namespace Trades
     <Display(Name:="Cancelled Date Time", Description:="Date and time the request failed to submit")>
   Public ReadOnly Property CancelledDateTime As DateTime?
       Get
+        Return GetProperty(CancelledDateTimeProperty)
       End Get
     End Property
 
@@ -148,9 +150,24 @@ Namespace Trades
       End Get
     End Property
 
+    Public Shared self_linkProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.self_link, "self_link", "")
+    ''' <summary>
+    ''' Gets and sets the Cancelled Reason value
+    ''' </summary>
+    <Display(Name:="self_link", Description:="Link to the trade on the Global system")>
+    Public ReadOnly Property self_link() As String
+      Get
+        Return GetProperty(self_linkProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
+
+    Friend Sub ClearLink()
+      LoadProperty(self_linkProperty, "")
+    End Sub
 
     Protected Overrides Function GetIdValue() As Object
 
@@ -193,6 +210,8 @@ Namespace Trades
         LoadProperty(SubmittedDateTimeProperty, .GetValue(9))
         LoadProperty(CancelledDateTimeProperty, .GetValue(10))
         LoadProperty(CancelledReasonProperty, .GetString(11))
+        LoadProperty(self_linkProperty, .GetString(12))
+
       End With
 
     End Sub

@@ -16,6 +16,14 @@ Namespace Trades
 
 #Region " Business Methods "
 
+    Sub ClearLinks(link As String)
+
+      For Each obj In Me.Where(Function(f) f.self_link = link)
+        obj.ClearLink()
+      Next
+
+    End Sub
+
     Public Function GetItem(TradeRequestID As Integer) As ROTradeRequest
 
       For Each child As ROTradeRequest In Me
