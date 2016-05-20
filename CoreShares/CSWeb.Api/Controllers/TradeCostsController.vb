@@ -6,19 +6,34 @@ Imports System.Net.Http
 Public Class TradeCostsController
 	Inherits ApiController
 
-	Public Function getTradeCostsList() As Api.Models.TradeCost
+	''' <summary>
+	''' Returns all Trade Costs
+	''' </summary>
+	''' <returns></returns>
+	''' <remarks></remarks>
+	Public Function GetTradeCostsList() As Api.Models.TradeCost
+
 		Dim Model As New CSWeb.Api.Models.TradeCost()
+		Dim obj = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GeneralSettings)()
 
-		Model.StrateCostPercentage = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GeneralSettings).StrateCostPercentage
-		Model.StrateCostMin = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GeneralSettings).StrateCostMin
-		Model.StrateCostMax = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GeneralSettings).StrateCostMax
-		Model.InvestorProtectionLevy = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GeneralSettings).InvestorProtectionLevy	'
-		Model.Vat = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GeneralSettings).Vat
-		Model.STT = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GeneralSettings).STT
-		Model.CSDPCost = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GeneralSettings).CSDPCost
-		Model.Brokerage = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GeneralSettings).Brokerage
+		Try
+			Model.StrateCostPercentage = obj.StrateCostPercentage
+			Model.StrateCostMin = obj.StrateCostMin
+			Model.StrateCostMax = obj.StrateCostMax
+			Model.InvestorProtectionLevy = obj.InvestorProtectionLevy	'
+			Model.Vat = obj.Vat
+			Model.STT = obj.STT
+			Model.CSDPCost = obj.CSDPCost
+			Model.Brokerage = obj.Brokerage
 
-		Return Model
+			Return Model
+
+		Catch ex As Exception
+			Throw ex
+		End Try
+
+
+
 	End Function
 
 End Class
