@@ -22,19 +22,13 @@ Public Class InvestorController
 
   End Function
 
-  'Public Function PostInvestor(<FromBody()> ByVal Model As Api.Models.Investor) As APIResponse
 
-  '  Return Post(Model)
-
-    'End Function
-
-
-    ''' <summary>
-    ''' This Method is used to insert users in the Investors ; provided the user has been FICA verified.
-    ''' </summary>
-    ''' <returns></returns>
-    ''' <remarks></remarks>
-
+  ''' <summary>
+  ''' Updates investor details and validates rules based on current investor status.
+  ''' Password is required if the investor
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Function PutInvestor(<FromBody()> ByVal Model As Api.Models.InvestorSign) As APIResponse
 
     Dim Investor As CSLib.Investors.Investor = GetItemFromBusinessObject()
@@ -52,25 +46,20 @@ Public Class InvestorController
 
   End Function
 
-  'Public Sub DeleteInvestor(ByVal guidString As String)
 
-  '  Delete(guidString)
-
-  'End Sub
-
-
-  'Public Function CheckInvestorBalance() As Boolean
-  '  Return True
-    'End Function
-
-
-    ''' <summary>
-    ''' This Method verifies the FICA  for a certain Investor
-    ''' </summary>
-    ''' <returns></returns>
-    ''' <remarks></remarks>
-
+  ''' <summary>
+  ''' This Method verifies the FICA  for a certain Investor
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Function GetFICAVerified() As Api.Models.Investor
+
+    '  TODO: Chase - Change this to be 2 seperate methods, one for ID and one for Address\
+    ' It should use the same function as it does below, but should include an extra perameter for document type to be authorised.
+    ' Then the function below should only send that doc
+    ' Once all that is done, call the cmdUpdateFicaStatus Stored proc to do the update.
+    ' Update these two procs (UpdROCallCentreInvestorDocumentList, updHyphenVerification) to update the IDApproved and AddressApproved status to use cmdUpdateFicaStatus
+    ' Also update the UpdInvestor proc and API method to rather use this when changing fica status if possible.
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
 
     Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
@@ -136,11 +125,6 @@ Public Class InvestorController
 
   End Function
 
-  'Private Function GetItemFromObjectList(ByRef List As CSLib.Investors.InvestorList, guid As Guid) As CSLib.Investors.Investor
-
-  '  Return List(0)
-
-  'Eunction
 
   Protected Overrides Sub SetObjectCustomMappedProperties(ByRef BusinessObject As CSLib.Investors.Investor, ByVal Model As Api.Models.Investor)
 
@@ -250,12 +234,12 @@ Public Class InvestorController
 
   End Sub
 
-    ''' <summary>
-    ''' This method is used to Change Password
-    ''' </summary>
-    ''' <returns></returns>
-    ''' <remarks></remarks>
 
+  ''' <summary>
+  ''' This method is used to Change Password
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Function ChangePassword(<FromBody()> ByVal Model As Api.Models.ChangePassword) As APIResponse
 
 
@@ -295,12 +279,11 @@ Public Class InvestorController
   End Function
 
 
-    ''' <summary>
-	''' This method used to generate one time password
-    ''' </summary>
-    ''' <returns></returns>
-    ''' <remarks></remarks>
-
+  ''' <summary>
+  ''' This method used to generate one time password
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Function RequestOTP() As APIResponse
 
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
@@ -332,7 +315,7 @@ Public Class InvestorController
 
 
 
-    ''' <summary>
+  ''' <summary>
 	''' This method used to get authentication token
     ''' </summary>
     ''' <returns></returns>
@@ -363,6 +346,7 @@ Public Class InvestorController
     Return Response
 
   End Function
+
 
   ''' <summary>
   ''' Updates the Investor Status to "Ready to Invest", provided the user has been FICA verified.

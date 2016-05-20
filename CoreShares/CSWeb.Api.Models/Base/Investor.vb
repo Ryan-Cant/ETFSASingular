@@ -33,6 +33,8 @@ Public Class Investor
   Public Property PostalCode As String
   Public Property FicaStatusReason As String
   Public Property InvestorStatusID As Integer
+  Public Property IDApproved As Boolean
+  Public Property AddressApproved As Boolean
 
   ' InvestorBankeDetails
   Public Property BankID As Integer

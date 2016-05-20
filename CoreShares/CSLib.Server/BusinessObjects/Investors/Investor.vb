@@ -345,6 +345,34 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared IDApprovedProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.IDApproved, "ID Approved", False)
+    ''' <summary>
+    ''' Gets and sets the ID Approved value
+    ''' </summary>
+    <Display(Name:="ID Approved", Description:="Will be updated to true once ID document has been validated.")>
+    Public ReadOnly Property IDApproved() As Boolean
+      Get
+        Return GetProperty(IDApprovedProperty)
+      End Get
+      'Set(ByVal Value As Boolean)
+      '  SetProperty(IDApprovedProperty, Value)
+      'End Set
+    End Property
+
+    Public Shared AddressApprovedProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.AddressApproved, "Address Approved", False)
+    ''' <summary>
+    ''' Gets and sets the Address Approved value
+    ''' </summary>
+    <Display(Name:="Address Approved", Description:="Will be updated to true once Proof of Address document has been validated.")>
+    Public ReadOnly Property AddressApproved() As Boolean
+      Get
+        Return GetProperty(AddressApprovedProperty)
+      End Get
+      'Set(ByVal Value As Boolean)
+      '  SetProperty(AddressApprovedProperty, Value)
+      'End Set
+    End Property
+
     Public Shared FicaVerifiedProperty As PropertyInfo(Of Boolean?) = RegisterProperty(Of Boolean?)(Function(c) c.FicaVerified, "Fica Verified", CType(Nothing, Boolean?))
     ''' <summary>
     ''' Gets and sets the Fica Verified value
@@ -358,6 +386,8 @@ Namespace Investors
         SetProperty(FicaVerifiedProperty, value)
       End Set
     End Property
+
+
 
     Public Shared ReadyToInvestProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ReadyToInvest, "Fica Verified")
     ''' <summary>
@@ -409,7 +439,7 @@ Namespace Investors
       Get
         Return GetProperty(OriginalIDNoProperty)
       End Get
-   
+
     End Property
 
 #End Region
@@ -626,16 +656,18 @@ Namespace Investors
           LoadProperty(PostalCodeProperty, .GetString(19))
           LoadProperty(FicaSubmittedDateProperty, .GetValue(20))
           LoadProperty(FicaFailedReasonProperty, .GetString(21))
-          Dim tmpFicaVerified = .GetValue(22)
+          LoadProperty(IDApprovedProperty, .GetBoolean(22))
+          LoadProperty(AddressApprovedProperty, .GetBoolean(23))
+          Dim tmpFicaVerified = .GetValue(24)
           If IsDBNull(tmpFicaVerified) Then
             LoadProperty(FicaVerifiedProperty, Nothing)
           Else
             LoadProperty(FicaVerifiedProperty, tmpFicaVerified)
           End If
-          LoadProperty(ReadyToInvestProperty, .GetBoolean(23))
-          LoadProperty(InvestorStatusIDProperty, Singular.Misc.ZeroNothing(.GetInt32(24)))
-          LoadProperty(tim_idProperty, .GetString(25))
-          LoadProperty(OriginalIDNoProperty, .GetString(26))
+          LoadProperty(ReadyToInvestProperty, .GetBoolean(25))
+          LoadProperty(InvestorStatusIDProperty, Singular.Misc.ZeroNothing(.GetInt32(26)))
+          LoadProperty(tim_idProperty, .GetString(27))
+          LoadProperty(OriginalIDNoProperty, .GetString(28))
 
         End With
       End Using
@@ -676,6 +708,8 @@ Namespace Investors
       cm.Parameters.AddWithValue("@tim_id", GetProperty(tim_idProperty))
       'cm.Parameters.AddWithValue("@FicaSubmittedDate", Singular.Misc.NothingDBNull(FicaSubmittedDate))
       cm.Parameters.AddWithValue("@FicaFailedReason", GetProperty(FicaFailedReasonProperty))
+      'cm.Parameters.AddWithValue("@IDApproved", GetProperty(IDApprovedProperty))
+      'cm.Parameters.AddWithValue("@AddressApproved", GetProperty(AddressApprovedProperty))
       cm.Parameters.AddWithValue("@FicaVerified", Singular.Misc.NothingDBNull(GetProperty(FicaVerifiedProperty)))
       'cm.Parameters.AddWithValue("@ReadyToInvest", GetProperty(ReadyToInvestProperty))
       'cm.Parameters.AddWithValue("@InvestorStatusID", GetProperty(InvestorStatusIDProperty))

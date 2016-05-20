@@ -646,6 +646,8 @@ Public Class Form1
           tbBankDetailAuthorisedDate.Text = Singular.Misc.IsNull(.BankDetailAuthorisedDate, "")
 
           tbInvestorStatusID.Text = .InvestorStatusID
+          tbIDApproved.Text = .IDApproved
+          tbAddressApproved.Text = .AddressApproved
 
         End With
 
@@ -1757,11 +1759,12 @@ Public Class Form1
     End If
   End Sub
 
-	Private Sub btGetTradeCosts_Click(sender As Object, e As EventArgs) Handles btGetTradeCosts.Click
+  Private Sub btGetTradeCosts_Click(sender As Object, e As EventArgs) Handles btGetTradeCosts.Click
 
-		GetList("TradeCosts", "GetTradeCostsList")
+    GetList("TradeCosts", "GetTradeCostsList")
 
-	End Sub
+  End Sub
+
 End Class
 
 
