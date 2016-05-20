@@ -1741,13 +1741,13 @@ Public Class Form1
 
   End Sub
 
-  Private Sub tbMaintenaceDoc_TextChanged(sender As Object, e As EventArgs) Handles tbMaintenanceDoc.TextChanged
 
-  End Sub
 
-  Private Sub btGetMaintenanceDocumentTypeList_Click(sender As Object, e As EventArgs) Handles btGetMaintenanceDocumentTypeList.Click
-    GetList("MaintenanceDocType", "GetMaintenanceDocumentTypeList")
-  End Sub
+	Private Sub btGetMaintenanceDocumentTypeList_Click(sender As Object, e As EventArgs) Handles btGetMaintenanceDocumentTypeList.Click
+
+		GetList("MaintenanceDocType", "GetMaintenanceDocumentTypeList")
+
+	End Sub
 
   Private Sub btGetPortfolioTypeList_Trade_Click(sender As Object, e As EventArgs) Handles btGetPortfolioTypeList_Trade.Click
     If LoggedIn() Then
@@ -1756,6 +1756,12 @@ Public Class Form1
 
     End If
   End Sub
+
+	Private Sub btGetTradeCosts_Click(sender As Object, e As EventArgs) Handles btGetTradeCosts.Click
+
+		GetList("TradeCosts", "GetTradeCostsList")
+
+	End Sub
 End Class
 
 
