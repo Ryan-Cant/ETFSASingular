@@ -158,7 +158,6 @@
     <Content Include="Global.asax" />
     <Content Include="System\ServiceSchedule.aspx" />
     <Content Include="System\SystemSettings.aspx" />
-    <Content Include="ThisIsMe.aspx" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -358,13 +357,6 @@
     </Compile>
     <Compile Include="System\SystemSettings.aspx.vb">
       <DependentUpon>SystemSettings.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ThisIsMe.aspx.designer.vb">
-      <DependentUpon>ThisIsMe.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ThisIsMe.aspx.vb">
-      <DependentUpon>ThisIsMe.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
   </ItemGroup>
