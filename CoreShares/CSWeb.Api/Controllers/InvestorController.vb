@@ -48,7 +48,10 @@ Public Class InvestorController
 
 
   ''' <summary>
-  ''' This Method verifies the FICA  for a certain Investor
+  ''' FOR TESTING PURPOSES! TO BE REMOVED!
+  ''' This Method updates both ID and Proof od address to FICA verified without posting to TIM.
+  ''' Bank Details must be verified as well before the investor is FICA approved.
+  ''' The correct process is to submit a document. Each ducument will be submitted to TIM and then verified.
   ''' </summary>
   ''' <returns></returns>
   ''' <remarks></remarks>
@@ -62,18 +65,19 @@ Public Class InvestorController
     ' Also update the UpdInvestor proc and API method to rather use this when changing fica status if possible.
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
 
-    Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
-    If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).BypassFicaSubmit Then
-      Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
-      cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
-      cProc.Parameters.AddWithValue("@FicaVerified", 1)
-      cProc.Parameters.AddWithValue("@ErrorMessage", "")
-      cProc.Parameters.AddWithValue("@tim_id", "")
-      cProc = cProc.Execute()
-    Else
-      'TODO: Handle false response and build API response error list
-      CSLib.Integration.InvestorIntegration.SubmitFICAVerification(Investor)
-    End If
+    ' Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
+    ' If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).BypassFicaSubmit Then
+    Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
+    cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
+    cProc.Parameters.AddWithValue("@IDApproved", 1)
+    cProc.Parameters.AddWithValue("@AddressApproved", 1)
+    cProc.Parameters.AddWithValue("@ErrorMessage", "")
+    cProc.Parameters.AddWithValue("@tim_id", "")
+    cProc = cProc.Execute()
+    'Else
+    'TODO: Handle false response and build API response error list
+    'CSLib.Integration.InvestorIntegration.SubmitFICAVerification(Investor)
+    'End If
 
 
     Dim list As List(Of Api.Models.Investor) = GetList(GetListFromBusinessObject)
