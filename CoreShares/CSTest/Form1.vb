@@ -1745,11 +1745,11 @@ Public Class Form1
 
 
 
-	Private Sub btGetMaintenanceDocumentTypeList_Click(sender As Object, e As EventArgs) Handles btGetMaintenanceDocumentTypeList.Click
+  Private Sub btGetMaintenanceDocumentTypeList_Click(sender As Object, e As EventArgs) Handles btGetMaintenanceDocumentTypeList.Click
 
-		GetList("MaintenanceDocType", "GetMaintenanceDocumentTypeList")
+    GetList("MaintenanceDocType", "GetMaintenanceDocumentTypeList")
 
-	End Sub
+  End Sub
 
   Private Sub btGetPortfolioTypeList_Trade_Click(sender As Object, e As EventArgs) Handles btGetPortfolioTypeList_Trade.Click
     If LoggedIn() Then

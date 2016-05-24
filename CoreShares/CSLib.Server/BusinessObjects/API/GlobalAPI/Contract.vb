@@ -150,20 +150,30 @@ Namespace API.GlobalAPI
 
       result = GlobalAPI.GetResponseStreamResult(String.Format("/rest/contracts/urn:tau:persistent:{0}:0/portfolio/total/?cash=Yes&date={1}", contract_oid, Now.ToString("yyyy-MM-dd")), HttpWebRequestType.GET)
       obj = System.Web.Helpers.Json.Decode(result)
-      If obj.cash_value.cash_values.elements.length > 0 Then pb.CashAvailable += obj.cash_value.cash_values.elements(0).amount.number
       pb.TotalBalance = obj.total.number
+      If obj.cash_value.cash_values.elements.length > 0 Then
+        Dim cash = CType(obj.cash_value.cash_values.elements, System.Web.Helpers.DynamicJsonArray).Where(Function(f) f.type = "Not Available").FirstOrDefault
+        If cash IsNot Nothing Then pb.CashReserved += cash.amount.number
+      End If
+
       For Each portfolio_values In obj.portfolio_values.elements
         For Each unit_values In portfolio_values.unit_values.elements
+          If unit_values.instrument.type = "Share Cash" Then
+            For Each unit_values_ShareChase In unit_values.unit_values.elements
+              pb.CashAvailable += unit_values_ShareChase.value.number
+            Next
+          Else
 
-          Dim ib = pb.Instruments.Where(Function(f) f.InstrumentCode = unit_values.instrument.code).FirstOrDefault
-          If ib Is Nothing Then Continue For
-          With ib
-            .UnitsTotal = unit_values.units_total.number
-            .ValueTotal = unit_values.value_total.number
-            If unit_values.accrued IsNot Nothing Then .ValueAccrued = unit_values.accrued.number
-            .ValueReserved = unit_values.units_in_transit.number
-            .UnitsReserved = unit_values.value_in_transit.number
-          End With
+            Dim ib = pb.Instruments.Where(Function(f) f.InstrumentCode = unit_values.instrument.code).FirstOrDefault
+            If ib Is Nothing Then Continue For
+            With ib
+              .UnitsTotal = unit_values.units_total.number
+              .ValueTotal = unit_values.value_total.number
+              If unit_values.accrued IsNot Nothing Then .ValueAccrued = unit_values.accrued.number
+              .ValueReserved = unit_values.units_in_transit.number
+              .UnitsReserved = unit_values.value_in_transit.number
+            End With
+          End If
         Next
       Next
 
@@ -175,6 +185,7 @@ Namespace API.GlobalAPI
 
       Public Property TaxFreeInd As Boolean
       Public Property CashAvailable As Decimal = 0 'Share cash balance from dividends and left over bits from trades
+      Public Property CashReserved As Decimal = 0 'Share cash balance from dividends and left over bits from trades
       'Public Property TotalBalance As Decimal = 0
       Public Property AvailableBalance As Decimal = 0 'Value of ETFs to switch or sell (take cash)
       Public Property TotalBalance As Decimal = 0 'Value of ETFs to switch or sell (take cash)

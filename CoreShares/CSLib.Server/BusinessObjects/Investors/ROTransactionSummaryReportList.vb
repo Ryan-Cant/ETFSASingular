@@ -18,6 +18,8 @@ Namespace Investors
 
     Public Function CalculateIRR(PolicyNo As String, EndDate As Date, ClosingBalance As Decimal) As Decimal
 
+      If Me.Count = 0 Then Return 0
+
       Dim MaxIterations As Integer = 100
 
       Dim calc(MaxIterations - 1) As Decimal
@@ -30,7 +32,7 @@ Namespace Investors
       For i = 0 To 100
         calc(i) = 0
         calc(i) += -OpeningBalance / Math.Pow(1 + rate, DateDiff(DateInterval.Day, StartDate, StartDate) / 365)
-        For Each ROTransactionSummaryReport In List
+        For Each ROTransactionSummaryReport In list
           calc(i) += ROTransactionSummaryReport.amount / Math.Pow(1 + rate, DateDiff(DateInterval.Day, StartDate, ROTransactionSummaryReport.settlement_date) / 365)
         Next
         calc(i) += -ClosingBalance / Math.Pow(1 + rate, DateDiff(DateInterval.Day, StartDate, EndDate) / 365)
@@ -42,6 +44,7 @@ Namespace Investors
           calc(i) > 0 AndAlso calc(i - 1) > 0 AndAlso calc(i) > calc(i - 1)) Then
           delta = -delta
         End If
+        If delta + rate <= -1 Then delta = delta / 2
         rate += delta
         If Math.Abs(calc(i)) < tolerance OrElse rate = -1 Then Exit For
       Next

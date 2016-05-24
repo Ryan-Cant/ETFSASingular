@@ -27,7 +27,9 @@ Public Class MySqlEmbeddedResource
       If sr Is Nothing Then
         Throw New Exception("Resource with name " & name & " not found")
       End If
-      Return sr.ReadToEnd()
+      Dim val As String = sr.ReadToEnd()
+      val = val.Replace("{database_name}", Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GeneralSettings).MySQLReplicationDatabase)
+      Return val
     End Using
   End Function
 
