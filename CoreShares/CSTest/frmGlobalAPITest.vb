@@ -6,7 +6,7 @@
     InitializeComponent()
 
     ' Add any initialization after the InitializeComponent() call.
-    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012;Integrated Security=true;database=CoreShares;uid=acronwright;password=cronwright")
+    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012prod;Integrated Security=true;database=CoreShares_dev;uid=acronwright;password=cronwright")
 
   End Sub
 
@@ -233,12 +233,46 @@
   End Sub
 
   Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles Button1.Click
-
-TimeUp
+    CreateMdsClient("")
+    TimeUp()
 
   End Sub
 
+  Private Shared mMDSCommonAssembly As System.Reflection.Assembly
+
+  Public Shared Function GetMDSAssembly() As System.Reflection.Assembly
+
+    If mMDSCommonAssembly Is Nothing Then
+      Dim MDSFileName As String = IO.Path.Combine(System.Reflection.Assembly.GetEntryAssembly().Location.Substring(0, System.Reflection.Assembly.GetEntryAssembly().Location.LastIndexOf("\")), "CoreShares.Service.exe")
+      If IO.File.Exists(MDSFileName) Then
+        mMDSCommonAssembly = System.Reflection.Assembly.LoadFrom(MDSFileName)
+      Else
+        Throw New Exception("CoreShares.Service.exe not found at '" & MDSFileName & "'")
+      End If
+    End If
+    Return mMDSCommonAssembly
+
+  End Function
+
+  Private Shared mMdsClientType As Type = Nothing
+
+  Private Shared Function CreateMdsClient(SourceApplicationName As String) As Object
+
+    If mMdsClientType Is Nothing Then
+      mMdsClientType = GetMDSAssembly().GetType("CoreShares.Service.HyphenScheduleProgram")
+
+
+    End If
+
+    Return Activator.CreateInstance(mMdsClientType)
+
+  End Function
+
+
   Protected Sub TimeUp()
+
+    Dim s As New CoreShares.Service.HyphenScheduleProgram
+    s.TestTimeUp()
 
     Dim list As CSLib.HyphenVerification.HyphenVerificationList = CSLib.HyphenVerification.HyphenVerificationList.GetHyphenVerificationList(False, Nothing)
     Dim obj As Singular.SaveHelper
