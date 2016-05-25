@@ -168,6 +168,8 @@
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrumentList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrumentRiskRating.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrumentRiskRatingList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInvestorFICAStatus.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInvestorFICAStatusList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROMaintenanceDocType.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROMaintenanceDocTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROMaintenanceDocument.vb" />

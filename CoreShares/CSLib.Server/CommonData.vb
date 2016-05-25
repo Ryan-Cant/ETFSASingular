@@ -220,6 +220,12 @@ Public Class CommonData
       MonthEnd = 31
     End Enum
 
+    Public Enum FICAStatus As Integer
+      NotSent = 1
+      PendingApproval = 2
+      Rejected = 3
+      Approved = 4
+    End Enum
 
   End Class
 
