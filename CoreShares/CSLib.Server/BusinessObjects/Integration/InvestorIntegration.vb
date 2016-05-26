@@ -57,95 +57,93 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function SubmitFICAVerification(Investor As Investors.Investor, Optional ByRef ErrorLog As String = "") As Boolean
+    Public Shared Function SubmitFICAVerification(Investor As Investors.Investor, DocumentTypeID As Integer, Optional ByRef ErrorLog As String = "") As Boolean
 
       If IsNothing(Investor) Then
         Return False
       End If
 
-      If Investor.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.AllMandatesSigned _
-        OrElse Investor.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.FICAFailed Then
+      If Investor.InvestorStatusID >= CSLib.CommonData.Enums.InvestorStatus.AllMandatesSigned Then
+        'OrElse Investor.InvestorStatusID = CSLib.CommonData.Enums.InvestorStatus.FICAFailed Then
         ErrorLog &= vbCrLf & "Correct status to submit"
-
         Try
 
-          Dim InvDocs = CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList(Investor.InvestorID)
+          Dim InvDocs = CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList(Investor.InvestorID).Where(Function(c) c.DocumentTypeID = DocumentTypeID).FirstOrDefault
 
           'Get bank details and drop down items if available
-          Dim InvestorBankDetail As New CSLib.Investors.InvestorBankDetail
-          Dim Province = "", BankAccountType = "", BankName = "", BranchCode = "", AccountNo = ""
+          ' Dim InvestorBankDetail As New CSLib.Investors.InvestorBankDetail
+          Dim Province = ""
+
+          ', BankAccountType = "", BankName = "", BranchCode = "", AccountNo = ""
+
           Dim TIMResponseError As Boolean = False
 
-          If Investor.ProvinceID <> 0 Then
-            Province = CSLib.Maintenance.ROProvinceList.GetROProvinceList.GetItem(Investor.ProvinceID).Province
+          If DocumentTypeID = CSLib.CommonData.Enums.DocumentType.Identity Then
+            'CSLib.API.ThisIsMeAPI.AppendIdentityModule()
+          ElseIf DocumentTypeID = CSLib.CommonData.Enums.DocumentType.ProofOfAddress Then
+            'CSLib.API.ThisIsMeAPI.AppendAddressModule()
+          Else
+            Return False
           End If
 
-          If Investor.InvestorBankDetailList.Count > 0 Then
-            InvestorBankDetail = Investor.InvestorBankDetailList(0)
-            With InvestorBankDetail
-              BankAccountType = CSLib.CommonData.Lists.BankAccountTypeList.GetItem(.BankAccountTypeID).BankAccountType.ToLower
-              BankName = CSLib.CommonData.Lists.BankList.GetItem(.BankID).BankName.ToLower()
-              BranchCode = .BranchCode
-              AccountNo = .AccountNo
-            End With
 
-          End If
 
-          Dim TIM_Response = ThisIsMe_VerifyFICA(Investor.IDNo, Investor.FirstName, Investor.Surname, Investor.EmailAddress, Investor.Gender, Investor.Title,
-                                                  Investor.CellNo,
-                                                  Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City,
-                                                  Province, "South Africa",
-                                                  BankAccountType,
-                                                  BankName,
-                                                  BranchCode,
-                                                  AccountNo,
-                                                  InvDocs,
-                                                  ErrorLog)
+
+
+          'Dim TIM_Response = ThisIsMe_VerifyFICA(Investor.IDNo, Investor.FirstName, Investor.Surname, Investor.EmailAddress, Investor.Gender, Investor.Title,
+          '                                        Investor.CellNo,
+          '                                        Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City,
+          '                                        Province, "South Africa",
+          '                                        BankAccountType,
+          '                                        BankName,
+          '                                        BranchCode,
+          '                                        AccountNo,
+          '                                        InvDocs,
+          '                                        ErrorLog)
 
           ErrorLog &= vbCrLf & "After ThisIsMe_VerifyFICA Call"
 
-          If TIM_Response IsNot Nothing Then
+          'If TIM_Response IsNot Nothing Then
 
-            If Not String.IsNullOrEmpty(TIM_Response.error) Then
-              ErrorLog &= vbCrLf & TIM_Response.error
-              TIMResponseError = True
-            End If
+          '  If Not String.IsNullOrEmpty(TIM_Response.error) Then
+          '    ErrorLog &= vbCrLf & TIM_Response.error
+          '    TIMResponseError = True
+          '  End If
 
-            Dim FicaVerified As Boolean? = Nothing
-            Dim tim_id As String = ""
-            Dim ResponseDescription As String = ""
+          '  Dim FicaVerified As Boolean? = Nothing
+          '  Dim tim_id As String = ""
+          '  Dim ResponseDescription As String = ""
 
-            If Not IsNothing(TIM_Response.response) AndAlso Not String.IsNullOrEmpty(TIM_Response.response.tim_id) Then tim_id = TIM_Response.response.tim_id
+          '  If Not IsNothing(TIM_Response.response) AndAlso Not String.IsNullOrEmpty(TIM_Response.response.tim_id) Then tim_id = TIM_Response.response.tim_id
 
-            ErrorLog &= vbCrLf & "Before BypassFicaVerification Check"
+          '  ErrorLog &= vbCrLf & "Before BypassFicaVerification Check"
 
-            Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
-            If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).BypassFicaVerification Then
-              FicaVerified = True
-            Else
-              If TIM_Response.status = API.ThisIsMeAPI.RESPONSE_STATUS.ERROR Then
-                FicaVerified = False
-                TIMResponseError = True
-              ElseIf TIM_Response.status = API.ThisIsMeAPI.RESPONSE_STATUS.SUCCESS Then
-                FicaVerified = Nothing
-              End If
-              If Not IsNothing(TIM_Response.response) Then ResponseDescription = TIM_Response.response.description
-            End If
+          '  Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
+          '  If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).BypassFicaVerification Then
+          '    FicaVerified = True
+          '  Else
+          '    If TIM_Response.status = API.ThisIsMeAPI.RESPONSE_STATUS.ERROR Then
+          '      FicaVerified = False
+          '      TIMResponseError = True
+          '    ElseIf TIM_Response.status = API.ThisIsMeAPI.RESPONSE_STATUS.SUCCESS Then
+          '      FicaVerified = Nothing
+          '    End If
+          '    If Not IsNothing(TIM_Response.response) Then ResponseDescription = TIM_Response.response.description
+          '  End If
 
-            ErrorLog &= vbCrLf & "Before cmdUpdateFicaStatus call"
+          'ErrorLog &= vbCrLf & "Before cmdUpdateFicaStatus call"
 
-            'FicaVerified = TIM_Response.status <> API.ThisIsMeAPI.RESPONSE_STATUS.ERROR
-            Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
-            cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
-            cProc.Parameters.AddWithValue("@FicaVerified", FicaVerified)
-            cProc.Parameters.AddWithValue("@ErrorMessage", ResponseDescription)
-            cProc.Parameters.AddWithValue("@tim_id", tim_id)
-            cProc = cProc.Execute()
+          ''FicaVerified = TIM_Response.status <> API.ThisIsMeAPI.RESPONSE_STATUS.ERROR
+          'Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
+          'cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
+          'cProc.Parameters.AddWithValue("@FicaVerified", FicaVerified)
+          'cProc.Parameters.AddWithValue("@ErrorMessage", ResponseDescription)
+          'cProc.Parameters.AddWithValue("@tim_id", tim_id)
+          'cProc = cProc.Execute()
 
-            Singular.Web.WebError.LogError("SubmitFICAVerification", "", "", "No Error Thrown", ErrorLog)
-            Return Not TIMResponseError
+          Singular.Web.WebError.LogError("SubmitFICAVerification", "", "", "No Error Thrown", ErrorLog)
+          Return Not TIMResponseError
 
-          End If
         Catch ex As Exception
           Singular.Web.WebError.LogError(ex, "SubmitFICAVerification", ErrorLog)
           Throw ex
