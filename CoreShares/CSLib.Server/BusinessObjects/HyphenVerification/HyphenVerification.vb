@@ -425,7 +425,7 @@ Namespace HyphenVerification
       Else
         'Error
         Me.ProcessHyphenFailure(Response)
-        Return True
+        Return False
       End If
 
     End Function

@@ -234,9 +234,8 @@ Public Class InvestorController
           .InvestorBankDetailStatus = CSLib.CommonData.Enums.InvestorFICAStatus.Approved
 
           ' TODO: Add check for Failed Bank Details
-          'ElseIf Singular.Misc.IsNullNothingOrEmpty(BusinessObject.InvestorBankDetailList(0).BankDetailAuthorisedDate) Then
-          '  .InvestorBankDetailStatus = CSLib.CommonData.Enums.InvestorFICAStatus.Rejected
-
+        ElseIf Not Singular.Misc.IsNullNothingOrEmpty(BusinessObject.InvestorBankDetailList(0).FailedMessage) Then
+          .InvestorBankDetailStatus = CSLib.CommonData.Enums.InvestorFICAStatus.Rejected
         Else
           .InvestorBankDetailStatus = CSLib.CommonData.Enums.InvestorFICAStatus.PendingApproval
         End If

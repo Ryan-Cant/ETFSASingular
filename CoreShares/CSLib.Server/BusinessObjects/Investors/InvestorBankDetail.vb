@@ -160,6 +160,22 @@ Namespace Investors
       'End Set
     End Property
 
+    Public Shared FailedMessageProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.FailedMessage, "Failed Message", "")
+    ''' <summary>
+    ''' Gets the Failed Message value
+    ''' </summary>
+    <Display(Name:="Failed Message", Description:="")>
+    Public ReadOnly Property FailedMessage() As String
+      Get
+        Return GetProperty(FailedMessageProperty)
+      End Get
+      'Set(ByVal Value As String)
+      '  SetProperty(AccountNameProperty, Value)
+      'End Set
+    End Property
+
+
+
 #End Region
 
 #Region " Methods "
@@ -246,6 +262,7 @@ Namespace Investors
           LoadProperty(AccountNameProperty, .GetString(6))
           LoadProperty(BankDetailAuthorisedDateProperty, .GetValue(7))
           LoadProperty(OldIndProperty, .GetBoolean(8))
+          LoadProperty(FailedMessageProperty, .GetString(9))
         End With
       End Using
 
