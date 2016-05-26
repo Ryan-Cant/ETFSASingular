@@ -69,8 +69,8 @@ Public Class InvestorController
     ' If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).BypassFicaSubmit Then
     Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
     cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
-    cProc.Parameters.AddWithValue("@IDApproved", 1)
-    cProc.Parameters.AddWithValue("@AddressApproved", 1)
+    cProc.Parameters.AddWithValue("@InvestorFICAStatusIDIdentity", CSLib.CommonData.Enums.InvestorFICAStatus.Approved)
+    cProc.Parameters.AddWithValue("@InvestorFICAStatusIDAddress", CSLib.CommonData.Enums.InvestorFICAStatus.Approved)
     cProc.Parameters.AddWithValue("@ErrorMessage", "")
     cProc.Parameters.AddWithValue("@tim_id", "")
     cProc = cProc.Execute()
@@ -212,9 +212,10 @@ Public Class InvestorController
   End Sub
 
   Protected Overrides Sub SetModelCustomMappedProperties(ByRef Model As Api.Models.Investor, ByVal BusinessObject As CSLib.Investors.Investor)
+    With Model
 
-    If BusinessObject.InvestorBankDetailList IsNot Nothing AndAlso BusinessObject.InvestorBankDetailList.Count > 0 Then
-      With Model
+      If BusinessObject.InvestorBankDetailList IsNot Nothing AndAlso BusinessObject.InvestorBankDetailList.Count > 0 Then
+
 
         .FicaStatusReason = BusinessObject.FicaFailedReason
 
@@ -227,8 +228,29 @@ Public Class InvestorController
         '.AccountName = BusinessObject.InvestorBankDetailList(0).AccountName
 
         .BankDetailAuthorisedDate = BusinessObject.InvestorBankDetailList(0).BankDetailAuthorisedDate
-      End With
-    End If
+
+        ' Check Bank Details For this status.
+        If Not Singular.Misc.IsNullNothingOrEmpty(BusinessObject.InvestorBankDetailList(0).BankDetailAuthorisedDate) Then
+          .InvestorBankDetailStatus = CSLib.CommonData.Enums.InvestorFICAStatus.Approved
+
+          ' TODO: Add check for Failed Bank Details
+          'ElseIf Singular.Misc.IsNullNothingOrEmpty(BusinessObject.InvestorBankDetailList(0).BankDetailAuthorisedDate) Then
+          '  .InvestorBankDetailStatus = CSLib.CommonData.Enums.InvestorFICAStatus.Rejected
+
+        Else
+          .InvestorBankDetailStatus = CSLib.CommonData.Enums.InvestorFICAStatus.PendingApproval
+        End If
+
+      Else
+        .InvestorBankDetailStatus = CSLib.CommonData.Enums.InvestorFICAStatus.NotSent
+
+      End If
+
+      .InvestorFICAStatusIdentity = BusinessObject.InvestorFICAStatusIDIdentity
+      .InvestorFICAStatusAddress = BusinessObject.InvestorFICAStatusIDAddress
+
+    End With
+
 
     If BusinessObject.InvestorCommunicationPreferenceList IsNot Nothing AndAlso BusinessObject.InvestorCommunicationPreferenceList.Count > 0 Then
       With Model

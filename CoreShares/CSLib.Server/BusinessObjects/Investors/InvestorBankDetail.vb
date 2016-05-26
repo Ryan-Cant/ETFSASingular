@@ -145,6 +145,7 @@ Namespace Investors
       End Set
     End Property
 
+
     Public Shared OldIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.OldInd, "Old", False)
     ''' <summary>
     ''' Gets and sets the Old value

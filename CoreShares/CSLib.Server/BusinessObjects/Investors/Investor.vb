@@ -345,33 +345,28 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared IDApprovedProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.IDApproved, "ID Approved", False)
+    Public Shared InvestorFICAStatusIDIdentityProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorFICAStatusIDIdentity, "FICA Status Identity", 1)
     ''' <summary>
-    ''' Gets and sets the ID Approved value
+    ''' Gets and sets the Investor Status ID value
     ''' </summary>
-    <Display(Name:="ID Approved", Description:="Will be updated to true once ID document has been validated.")>
-    Public ReadOnly Property IDApproved() As Boolean
+    <Display(Name:="FICA Status Identity", Description:="FICA Status Identity")>
+    Public ReadOnly Property InvestorFICAStatusIDIdentity() As Integer
       Get
-        Return GetProperty(IDApprovedProperty)
+        Return GetProperty(InvestorFICAStatusIDIdentityProperty)
       End Get
-      'Set(ByVal Value As Boolean)
-      '  SetProperty(IDApprovedProperty, Value)
-      'End Set
     End Property
 
-    Public Shared AddressApprovedProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.AddressApproved, "Address Approved", False)
+    Public Shared InvestorFICAStatusIDAddressProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorFICAStatusIDAddress, "FICA Status Address", 1)
     ''' <summary>
-    ''' Gets and sets the Address Approved value
+    ''' Gets and sets the Investor Status ID value
     ''' </summary>
-    <Display(Name:="Address Approved", Description:="Will be updated to true once Proof of Address document has been validated.")>
-    Public ReadOnly Property AddressApproved() As Boolean
+    <Display(Name:="FICA Status Address", Description:="FICA Status Address")>
+    Public ReadOnly Property InvestorFICAStatusIDAddress() As Integer
       Get
-        Return GetProperty(AddressApprovedProperty)
+        Return GetProperty(InvestorFICAStatusIDAddressProperty)
       End Get
-      'Set(ByVal Value As Boolean)
-      '  SetProperty(AddressApprovedProperty, Value)
-      'End Set
     End Property
+
 
     Public Shared FicaVerifiedProperty As PropertyInfo(Of Boolean?) = RegisterProperty(Of Boolean?)(Function(c) c.FicaVerified, "Fica Verified", CType(Nothing, Boolean?))
     ''' <summary>
@@ -656,8 +651,8 @@ Namespace Investors
           LoadProperty(PostalCodeProperty, .GetString(19))
           LoadProperty(FicaSubmittedDateProperty, .GetValue(20))
           LoadProperty(FicaFailedReasonProperty, .GetString(21))
-          LoadProperty(IDApprovedProperty, .GetBoolean(22))
-          LoadProperty(AddressApprovedProperty, .GetBoolean(23))
+          LoadProperty(InvestorFICAStatusIDIdentityProperty, .GetInt32(22))
+          LoadProperty(InvestorFICAStatusIDAddressProperty, .GetInt32(23))
           Dim tmpFicaVerified = .GetValue(24)
           If IsDBNull(tmpFicaVerified) Then
             LoadProperty(FicaVerifiedProperty, Nothing)

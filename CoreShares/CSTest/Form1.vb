@@ -646,8 +646,10 @@ Public Class Form1
           tbBankDetailAuthorisedDate.Text = Singular.Misc.IsNull(.BankDetailAuthorisedDate, "")
 
           tbInvestorStatusID.Text = .InvestorStatusID
-          tbIDApproved.Text = .IDApproved
-          tbAddressApproved.Text = .AddressApproved
+          tbIDApproved.Text = .InvestorFICAStatusIdentity
+          tbAddressApproved.Text = .InvestorFICAStatusAddress
+          tbBankApproved.Text = .InvestorBankDetailStatus
+
 
         End With
 
@@ -1765,6 +1767,14 @@ Public Class Form1
 
   End Sub
 
+  Private Sub btGetFICAStatus_Click(sender As Object, e As EventArgs) Handles btGetFICAStatus.Click
+
+    If LoggedIn() Then
+
+      GetList("InvestorFICAStatus", "GetInvestorFICAStatusList")
+
+    End If
+  End Sub
 End Class
 
 
