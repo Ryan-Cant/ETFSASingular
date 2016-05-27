@@ -137,9 +137,8 @@ Public Class PortfolioController
   End Function
 
   ''' <summary>
-  ''' Returns the specified Portfolio's balance from Global.
+	''' Returns the specified Portfolio's balance from Global based on the PortfolioTypeID supplied.
   ''' </summary>
-  ''' <param name="guidString"></param>
   ''' <returns></returns>
   ''' <remarks></remarks>
   Public Function GetPortfolioBalance(ByVal PortfolioTypeID As Integer) As Api.Models.PortfolioBalance

@@ -6,6 +6,11 @@ Public Class StatementController
   Inherits ApiController
 
 
+	''' <summary>
+	'''This method Request a statemnt
+	''' </summary>
+	''' <returns></returns>
+	''' <remarks></remarks>
   Public Function RequestStatement(<FromBody()> ByVal Model As Api.Models.GetStatement) As System.Net.Http.HttpResponseMessage 'Singular.Documents.Document
 
     ' --------------For testing --------------------------
@@ -26,6 +31,12 @@ Public Class StatementController
 
   End Function
 
+
+	''' <summary>
+	'''This method Request the Tax certificate
+	''' </summary>
+	''' <returns></returns>
+	''' <remarks></remarks>
   Public Function RequestTaxCertificate(<FromBody()> ByVal Model As Api.Models.GetStatement) As System.Net.Http.HttpResponseMessage 'Singular.Documents.Document
 
     ' --------------For testing --------------------------

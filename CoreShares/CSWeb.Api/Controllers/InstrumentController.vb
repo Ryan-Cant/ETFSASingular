@@ -19,6 +19,12 @@ Public Class InstrumentController
 
   End Function
 
+
+	''' <summary>
+	'''Returns all Tradabele Instruments of a specified InstrumentID
+	''' </summary>
+	''' <returns></returns>
+	''' <remarks></remarks>
   Public Function GetTradeableInstrumentList(InstrumentID As Integer) As List(Of Api.Models.Instrument)
 
     Dim InstrumentList = CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, True, False, False)

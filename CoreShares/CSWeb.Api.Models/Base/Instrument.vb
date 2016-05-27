@@ -1,15 +1,59 @@
 ﻿Public Class Instrument
   Inherits APIModelBase
 
+	''' <summary>
+	'''Unique Identifier used to identify an Instrument
+	''' </summary>
+	''' <returns></returns>
+	''' <remarks></remarks>
   Public Property InstrumentID As Integer
-  Public Property InstrumentCode As String
-  Public Property Instrument As String
+
+	''' <summary>
+	'''Instrument Name
+	''' </summary>
+	''' <returns></returns>
+	''' <remarks></remarks>
+	Public Property Instrument As String
+	'chase
   Public Property BuyPrice As Decimal
-  Public Property SellPrice As Decimal
-  Public Property MoneyMarketInd As Boolean
-  Public Property OldInd As Boolean
-  Public Property InstrumentDescription As String
-  Public Property InstrumentRiskRatingID As Integer
+	Public Property SellPrice As Decimal
+
+
+	''' <summary>
+	'''Identifies an Instrument as the Money Market instument that will be used to hold cash.
+	''' </summary>
+	''' <returns></returns>
+	''' <remarks></remarks>
+	Public Property MoneyMarketInd As Boolean
+
+	''' <summary>
+	'''Used to mark instruments that are no longer available.
+	''' </summary>
+	''' <returns></returns>
+	''' <remarks></remarks>
+	Public Property OldInd As Boolean
+
+	''' <summary>
+	'''Description of the Instrument
+	''' </summary>
+	''' <returns></returns>
+	''' <remarks></remarks>
+	Public Property InstrumentDescription As String
+
+	''' <summary>
+	'''Unique Identifier used to identify an InstrumentRiskTaking
+	''' </summary>
+	''' <returns></returns>
+	''' <remarks></remarks>
+	Public Property InstrumentRiskRatingID As Integer
+
+
+	''' <summary>
+	'''Indicates that this Instrument is a cash holding instrument
+	''' </summary>
+	''' <returns></returns>
+	''' <remarks></remarks>
+	Public Property CashInd As Boolean
 
 
 End Class
