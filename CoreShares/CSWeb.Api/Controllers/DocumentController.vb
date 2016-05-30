@@ -103,11 +103,11 @@ Public Class DocumentController
   End Function
 
 
-	''' <summary>
-	''' Returns the Document of a Specified DocumentID
-	''' </summary>
-	''' <returns></returns>
-	''' <remarks></remarks>
+  ''' <summary>
+  ''' Returns the Document of a Specified DocumentID
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Function GetDocument(DocumentID As Integer) As System.Net.Http.HttpResponseMessage 'Singular.Documents.Document
 
     Dim Document = Singular.Documents.Document.GetDocument(DocumentID)
