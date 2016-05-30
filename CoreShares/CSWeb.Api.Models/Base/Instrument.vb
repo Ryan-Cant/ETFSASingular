@@ -14,8 +14,20 @@
 	''' <returns></returns>
 	''' <remarks></remarks>
 	Public Property Instrument As String
-	'chase
-  Public Property BuyPrice As Decimal
+
+
+	''' <summary>
+	'''Latest  buying price from global
+	''' </summary>
+	''' <returns></returns>
+	''' <remarks></remarks>
+	Public Property BuyPrice As Decimal
+
+	''' <summary>
+	'''Latest  purchase price
+	''' </summary>
+	''' <returns></returns>
+	''' <remarks></remarks>
 	Public Property SellPrice As Decimal
 
 
