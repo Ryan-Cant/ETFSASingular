@@ -60,6 +60,9 @@ Partial Class Form1
     Me.btChangePassword = New System.Windows.Forms.Button()
     Me.btnActivate = New System.Windows.Forms.Button()
     Me.TabPage2 = New System.Windows.Forms.TabPage()
+    Me.Label40 = New System.Windows.Forms.Label()
+    Me.tbBankApproved = New System.Windows.Forms.TextBox()
+    Me.btGetFICAStatus = New System.Windows.Forms.Button()
     Me.Label35 = New System.Windows.Forms.Label()
     Me.tbAddressApproved = New System.Windows.Forms.TextBox()
     Me.Label32 = New System.Windows.Forms.Label()
@@ -77,7 +80,7 @@ Partial Class Form1
     Me.tbProvinceID = New System.Windows.Forms.TextBox()
     Me.btFica = New System.Windows.Forms.Button()
     Me.Label14 = New System.Windows.Forms.Label()
-    Me.tbFicaFailedReason = New System.Windows.Forms.TextBox()
+    Me.tbAddressFailedReason = New System.Windows.Forms.TextBox()
     Me.btGetProvinceList = New System.Windows.Forms.Button()
     Me.btGetInvestorStatusList = New System.Windows.Forms.Button()
     Me.Label44 = New System.Windows.Forms.Label()
@@ -175,9 +178,10 @@ Partial Class Form1
     Me.btGetTradeRequestList = New System.Windows.Forms.Button()
     Me.btGetTradeRequest = New System.Windows.Forms.Button()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.btGetFICAStatus = New System.Windows.Forms.Button()
-    Me.Label40 = New System.Windows.Forms.Label()
-    Me.tbBankApproved = New System.Windows.Forms.TextBox()
+    Me.Label45 = New System.Windows.Forms.Label()
+    Me.tbIDFailedReason = New System.Windows.Forms.TextBox()
+    Me.Label50 = New System.Windows.Forms.Label()
+    Me.tbBankFailedReason = New System.Windows.Forms.TextBox()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -551,6 +555,10 @@ Partial Class Form1
     '
     'TabPage2
     '
+    Me.TabPage2.Controls.Add(Me.Label50)
+    Me.TabPage2.Controls.Add(Me.tbBankFailedReason)
+    Me.TabPage2.Controls.Add(Me.Label45)
+    Me.TabPage2.Controls.Add(Me.tbIDFailedReason)
     Me.TabPage2.Controls.Add(Me.Label40)
     Me.TabPage2.Controls.Add(Me.tbBankApproved)
     Me.TabPage2.Controls.Add(Me.btGetFICAStatus)
@@ -571,7 +579,7 @@ Partial Class Form1
     Me.TabPage2.Controls.Add(Me.tbProvinceID)
     Me.TabPage2.Controls.Add(Me.btFica)
     Me.TabPage2.Controls.Add(Me.Label14)
-    Me.TabPage2.Controls.Add(Me.tbFicaFailedReason)
+    Me.TabPage2.Controls.Add(Me.tbAddressFailedReason)
     Me.TabPage2.Controls.Add(Me.btGetProvinceList)
     Me.TabPage2.Controls.Add(Me.btGetInvestorStatusList)
     Me.TabPage2.Controls.Add(Me.Label44)
@@ -631,10 +639,35 @@ Partial Class Form1
     Me.TabPage2.Text = "Investors"
     Me.TabPage2.UseVisualStyleBackColor = True
     '
+    'Label40
+    '
+    Me.Label40.AutoSize = True
+    Me.Label40.Location = New System.Drawing.Point(486, 219)
+    Me.Label40.Name = "Label40"
+    Me.Label40.Size = New System.Drawing.Size(81, 13)
+    Me.Label40.TabIndex = 109
+    Me.Label40.Text = "Bank Approved"
+    '
+    'tbBankApproved
+    '
+    Me.tbBankApproved.Location = New System.Drawing.Point(486, 235)
+    Me.tbBankApproved.Name = "tbBankApproved"
+    Me.tbBankApproved.Size = New System.Drawing.Size(112, 20)
+    Me.tbBankApproved.TabIndex = 108
+    '
+    'btGetFICAStatus
+    '
+    Me.btGetFICAStatus.Location = New System.Drawing.Point(308, 6)
+    Me.btGetFICAStatus.Name = "btGetFICAStatus"
+    Me.btGetFICAStatus.Size = New System.Drawing.Size(143, 23)
+    Me.btGetFICAStatus.TabIndex = 107
+    Me.btGetFICAStatus.Text = "GetInvestorFicaStatusList"
+    Me.btGetFICAStatus.UseVisualStyleBackColor = True
+    '
     'Label35
     '
     Me.Label35.AutoSize = True
-    Me.Label35.Location = New System.Drawing.Point(468, 251)
+    Me.Label35.Location = New System.Drawing.Point(485, 137)
     Me.Label35.Name = "Label35"
     Me.Label35.Size = New System.Drawing.Size(94, 13)
     Me.Label35.TabIndex = 106
@@ -642,7 +675,7 @@ Partial Class Form1
     '
     'tbAddressApproved
     '
-    Me.tbAddressApproved.Location = New System.Drawing.Point(468, 267)
+    Me.tbAddressApproved.Location = New System.Drawing.Point(485, 153)
     Me.tbAddressApproved.Name = "tbAddressApproved"
     Me.tbAddressApproved.Size = New System.Drawing.Size(112, 20)
     Me.tbAddressApproved.TabIndex = 105
@@ -650,7 +683,7 @@ Partial Class Form1
     'Label32
     '
     Me.Label32.AutoSize = True
-    Me.Label32.Location = New System.Drawing.Point(468, 207)
+    Me.Label32.Location = New System.Drawing.Point(485, 48)
     Me.Label32.Name = "Label32"
     Me.Label32.Size = New System.Drawing.Size(67, 13)
     Me.Label32.TabIndex = 104
@@ -658,7 +691,7 @@ Partial Class Form1
     '
     'tbIDApproved
     '
-    Me.tbIDApproved.Location = New System.Drawing.Point(468, 223)
+    Me.tbIDApproved.Location = New System.Drawing.Point(485, 64)
     Me.tbIDApproved.Name = "tbIDApproved"
     Me.tbIDApproved.Size = New System.Drawing.Size(112, 20)
     Me.tbIDApproved.TabIndex = 103
@@ -685,12 +718,12 @@ Partial Class Form1
     Me.btGetMaintenanceDocumentList.Name = "btGetMaintenanceDocumentList"
     Me.btGetMaintenanceDocumentList.Size = New System.Drawing.Size(150, 23)
     Me.btGetMaintenanceDocumentList.TabIndex = 100
-    Me.btGetMaintenanceDocumentList.Text = "Get Maintence Doc List"
+    Me.btGetMaintenanceDocumentList.Text = "Get Maintence Doc"
     Me.btGetMaintenanceDocumentList.UseVisualStyleBackColor = True
     '
     'btReadyToInvest
     '
-    Me.btReadyToInvest.Location = New System.Drawing.Point(467, 172)
+    Me.btReadyToInvest.Location = New System.Drawing.Point(486, 317)
     Me.btReadyToInvest.Name = "btReadyToInvest"
     Me.btReadyToInvest.Size = New System.Drawing.Size(111, 23)
     Me.btReadyToInvest.TabIndex = 99
@@ -756,7 +789,7 @@ Partial Class Form1
     '
     'btFica
     '
-    Me.btFica.Location = New System.Drawing.Point(468, 94)
+    Me.btFica.Location = New System.Drawing.Point(486, 18)
     Me.btFica.Name = "btFica"
     Me.btFica.Size = New System.Drawing.Size(111, 23)
     Me.btFica.TabIndex = 87
@@ -766,18 +799,18 @@ Partial Class Form1
     'Label14
     '
     Me.Label14.AutoSize = True
-    Me.Label14.Location = New System.Drawing.Point(464, 130)
+    Me.Label14.Location = New System.Drawing.Point(482, 173)
     Me.Label14.Name = "Label14"
-    Me.Label14.Size = New System.Drawing.Size(101, 13)
+    Me.Label14.Size = New System.Drawing.Size(116, 13)
     Me.Label14.TabIndex = 86
-    Me.Label14.Text = "FICA Failed Reason"
+    Me.Label14.Text = "Address Failed Reason"
     '
-    'tbFicaFailedReason
+    'tbAddressFailedReason
     '
-    Me.tbFicaFailedReason.Location = New System.Drawing.Point(467, 146)
-    Me.tbFicaFailedReason.Name = "tbFicaFailedReason"
-    Me.tbFicaFailedReason.Size = New System.Drawing.Size(112, 20)
-    Me.tbFicaFailedReason.TabIndex = 85
+    Me.tbAddressFailedReason.Location = New System.Drawing.Point(485, 189)
+    Me.tbAddressFailedReason.Name = "tbAddressFailedReason"
+    Me.tbAddressFailedReason.Size = New System.Drawing.Size(112, 20)
+    Me.tbAddressFailedReason.TabIndex = 85
     '
     'btGetProvinceList
     '
@@ -790,7 +823,7 @@ Partial Class Form1
     '
     'btGetInvestorStatusList
     '
-    Me.btGetInvestorStatusList.Location = New System.Drawing.Point(471, 6)
+    Me.btGetInvestorStatusList.Location = New System.Drawing.Point(270, 311)
     Me.btGetInvestorStatusList.Name = "btGetInvestorStatusList"
     Me.btGetInvestorStatusList.Size = New System.Drawing.Size(143, 23)
     Me.btGetInvestorStatusList.TabIndex = 83
@@ -877,7 +910,7 @@ Partial Class Form1
     'Label31
     '
     Me.Label31.AutoSize = True
-    Me.Label31.Location = New System.Drawing.Point(467, 45)
+    Me.Label31.Location = New System.Drawing.Point(270, 346)
     Me.Label31.Name = "Label31"
     Me.Label31.Size = New System.Drawing.Size(86, 13)
     Me.Label31.TabIndex = 73
@@ -885,7 +918,7 @@ Partial Class Form1
     '
     'tbInvestorStatusID
     '
-    Me.tbInvestorStatusID.Location = New System.Drawing.Point(467, 61)
+    Me.tbInvestorStatusID.Location = New System.Drawing.Point(270, 362)
     Me.tbInvestorStatusID.Name = "tbInvestorStatusID"
     Me.tbInvestorStatusID.Size = New System.Drawing.Size(112, 20)
     Me.tbInvestorStatusID.TabIndex = 41
@@ -1627,30 +1660,37 @@ Partial Class Form1
     Me.btGetTradeRequest.Text = "Get Trade Request"
     Me.btGetTradeRequest.UseVisualStyleBackColor = True
     '
-    'btGetFICAStatus
+    'Label45
     '
-    Me.btGetFICAStatus.Location = New System.Drawing.Point(308, 6)
-    Me.btGetFICAStatus.Name = "btGetFICAStatus"
-    Me.btGetFICAStatus.Size = New System.Drawing.Size(143, 23)
-    Me.btGetFICAStatus.TabIndex = 107
-    Me.btGetFICAStatus.Text = "GetInvestorFicaStatusList"
-    Me.btGetFICAStatus.UseVisualStyleBackColor = True
+    Me.Label45.AutoSize = True
+    Me.Label45.Location = New System.Drawing.Point(485, 87)
+    Me.Label45.Name = "Label45"
+    Me.Label45.Size = New System.Drawing.Size(89, 13)
+    Me.Label45.TabIndex = 111
+    Me.Label45.Text = "ID Failed Reason"
     '
-    'Label40
+    'tbIDFailedReason
     '
-    Me.Label40.AutoSize = True
-    Me.Label40.Location = New System.Drawing.Point(468, 295)
-    Me.Label40.Name = "Label40"
-    Me.Label40.Size = New System.Drawing.Size(81, 13)
-    Me.Label40.TabIndex = 109
-    Me.Label40.Text = "Bank Approved"
+    Me.tbIDFailedReason.Location = New System.Drawing.Point(485, 103)
+    Me.tbIDFailedReason.Name = "tbIDFailedReason"
+    Me.tbIDFailedReason.Size = New System.Drawing.Size(112, 20)
+    Me.tbIDFailedReason.TabIndex = 110
     '
-    'tbBankApproved
+    'Label50
     '
-    Me.tbBankApproved.Location = New System.Drawing.Point(468, 311)
-    Me.tbBankApproved.Name = "tbBankApproved"
-    Me.tbBankApproved.Size = New System.Drawing.Size(112, 20)
-    Me.tbBankApproved.TabIndex = 108
+    Me.Label50.AutoSize = True
+    Me.Label50.Location = New System.Drawing.Point(482, 257)
+    Me.Label50.Name = "Label50"
+    Me.Label50.Size = New System.Drawing.Size(103, 13)
+    Me.Label50.TabIndex = 113
+    Me.Label50.Text = "Bank Failed Reason"
+    '
+    'tbBankFailedReason
+    '
+    Me.tbBankFailedReason.Location = New System.Drawing.Point(485, 273)
+    Me.tbBankFailedReason.Name = "tbBankFailedReason"
+    Me.tbBankFailedReason.Size = New System.Drawing.Size(112, 20)
+    Me.tbBankFailedReason.TabIndex = 112
     '
     'Form1
     '
@@ -1773,7 +1813,7 @@ Partial Class Form1
   Friend WithEvents btGetInvestorStatusList As System.Windows.Forms.Button
   Friend WithEvents btGetProvinceList As System.Windows.Forms.Button
   Friend WithEvents Label14 As System.Windows.Forms.Label
-  Friend WithEvents tbFicaFailedReason As System.Windows.Forms.TextBox
+  Friend WithEvents tbAddressFailedReason As System.Windows.Forms.TextBox
   Friend WithEvents btFica As System.Windows.Forms.Button
   Friend WithEvents Label33 As System.Windows.Forms.Label
   Friend WithEvents tbProvinceID As System.Windows.Forms.TextBox
@@ -1831,5 +1871,9 @@ Partial Class Form1
   Friend WithEvents Label40 As System.Windows.Forms.Label
   Friend WithEvents tbBankApproved As System.Windows.Forms.TextBox
   Friend WithEvents btGetFICAStatus As System.Windows.Forms.Button
+  Friend WithEvents Label50 As System.Windows.Forms.Label
+  Friend WithEvents tbBankFailedReason As System.Windows.Forms.TextBox
+  Friend WithEvents Label45 As System.Windows.Forms.Label
+  Friend WithEvents tbIDFailedReason As System.Windows.Forms.TextBox
 
 End Class

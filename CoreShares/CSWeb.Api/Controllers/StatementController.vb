@@ -44,7 +44,9 @@ Public Class StatementController
     ' --------------For testing --------------------------
     Dim DetailedStatement As Singular.Documents.Document
     'Dim DetailedStatement = Singular.Documents.Document.NewDocument
-    DetailedStatement = Singular.Documents.Document.GetDocument(21)
+
+    ''DetailedStatement = Singular.Documents.Document.GetDocument(21)
+
     'Try
     '  Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
     '  DetailedStatement = CSLib.Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, Model.PortfolioGuid.ToString, Model.StartDate, Model.EndDate)

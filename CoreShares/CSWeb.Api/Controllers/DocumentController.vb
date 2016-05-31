@@ -116,4 +116,27 @@ Public Class DocumentController
   End Function
 
 
+  ''' <summary>
+  ''' Returns Document  of a specific Type ID
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Function RequestMaintenanceDocument(MaintanaceDocumentTypeID As Integer) As System.Net.Http.HttpResponseMessage
+
+    Dim MaintenanceDocumentList = CSLib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList()
+    Dim MaintDoc = MaintenanceDocumentList.GetItemByMaintenanceDocumentTypeID(MaintanaceDocumentTypeID)
+
+    ' --------------For testing --------------------------
+    Dim doc As Singular.Documents.Document
+    doc = Singular.Documents.Document.GetDocument(MaintDoc.DocumentID)
+
+
+    If doc Is Nothing Then
+      Throw New HttpException(410, "Maintenance document not found for MaintenanceDocumentTypeID " & MaintanaceDocumentTypeID & ".")
+    End If
+
+    Return Request.CreateResponse(HttpStatusCode.OK, doc, New FileMediaFormatter())
+
+  End Function
+
 End Class

@@ -54,7 +54,7 @@ Public Class Investor
 	''' <value></value>
 	''' <returns></returns>
 	''' <remarks></remarks>
-  Public Property FicaStatusReason As String
+
 	Public Property InvestorStatusID As Integer
 	''' <summary>
 	''' 		FICA Status Identity
@@ -63,8 +63,11 @@ Public Class Investor
 	''' <returns></returns>
 	''' <remarks></remarks>
   Public Property InvestorFICAStatusIdentity As Integer
+  Public Property IdentityStatusReason As String
   Public Property InvestorFICAStatusAddress As Integer
+  Public Property AddressStatusReason As String
   Public Property InvestorBankDetailStatus As Integer
+  Public Property BankDetailStatusReason As String
   ' InvestorBankeDetails
   Public Property BankID As Integer
   Public Property AccountNo As String

@@ -330,20 +330,7 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared FicaFailedReasonProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.FicaFailedReason, "Fica Failed Reason", "")
-    ''' <summary>
-    ''' Gets and sets the Fica Failed Reason value
-    ''' </summary>
-    <Display(Name:="Fica Failed Reason", Description:="Reason for the FICA information being rejected by external party."),
-    StringLength(255, ErrorMessage:="Fica Failed Reason cannot be more than 255 characters")>
-    Public Property FicaFailedReason() As String
-      Get
-        Return GetProperty(FicaFailedReasonProperty)
-      End Get
-      Set(ByVal Value As String)
-        SetProperty(FicaFailedReasonProperty, value)
-      End Set
-    End Property
+
 
     Public Shared InvestorFICAStatusIDIdentityProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorFICAStatusIDIdentity, "FICA Status Identity", 1)
     ''' <summary>
@@ -353,6 +340,18 @@ Namespace Investors
     Public ReadOnly Property InvestorFICAStatusIDIdentity() As Integer
       Get
         Return GetProperty(InvestorFICAStatusIDIdentityProperty)
+      End Get
+    End Property
+
+    Public Shared IdentityFailedReasonProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.IdentityFailedReason, "Identity Failed Reason", "")
+    ''' <summary>
+    ''' Gets and sets the Identity Failed Reason value
+    ''' </summary>
+    <Display(Name:="Identity Failed Reason", Description:="Reason for the FICA Identity information being rejected by external party."),
+    StringLength(255, ErrorMessage:="Fica Identity Failed Reason cannot be more than 255 characters")>
+    Public ReadOnly Property IdentityFailedReason() As String
+      Get
+        Return GetProperty(IdentityFailedReasonProperty)
       End Get
     End Property
 
@@ -367,6 +366,20 @@ Namespace Investors
       End Get
     End Property
 
+    Public Shared AddressFailedReasonProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressFailedReason, "Address Failed Reason", "")
+    ''' <summary>
+    ''' Gets and sets the Address Failed Reason value
+    ''' </summary>
+    <Display(Name:="Address Failed Reason", Description:="Reason for the FICA Address information being rejected by external party."),
+    StringLength(255, ErrorMessage:="Fica Address Failed Reason cannot be more than 255 characters")>
+    Public Property AddressFailedReason() As String
+      Get
+        Return GetProperty(AddressFailedReasonProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(AddressFailedReasonProperty, Value)
+      End Set
+    End Property
 
     Public Shared FicaVerifiedProperty As PropertyInfo(Of Boolean?) = RegisterProperty(Of Boolean?)(Function(c) c.FicaVerified, "Fica Verified", CType(Nothing, Boolean?))
     ''' <summary>
@@ -650,19 +663,23 @@ Namespace Investors
           LoadProperty(SuburbProperty, .GetString(18))
           LoadProperty(PostalCodeProperty, .GetString(19))
           LoadProperty(FicaSubmittedDateProperty, .GetValue(20))
-          LoadProperty(FicaFailedReasonProperty, .GetString(21))
-          LoadProperty(InvestorFICAStatusIDIdentityProperty, .GetInt32(22))
+
+          LoadProperty(InvestorFICAStatusIDIdentityProperty, .GetInt32(21))
+          LoadProperty(IdentityFailedReasonProperty, .GetString(22))
+
           LoadProperty(InvestorFICAStatusIDAddressProperty, .GetInt32(23))
-          Dim tmpFicaVerified = .GetValue(24)
+          LoadProperty(AddressFailedReasonProperty, .GetString(24))
+
+          Dim tmpFicaVerified = .GetValue(25)
           If IsDBNull(tmpFicaVerified) Then
             LoadProperty(FicaVerifiedProperty, Nothing)
           Else
             LoadProperty(FicaVerifiedProperty, tmpFicaVerified)
           End If
-          LoadProperty(ReadyToInvestProperty, .GetBoolean(25))
-          LoadProperty(InvestorStatusIDProperty, Singular.Misc.ZeroNothing(.GetInt32(26)))
-          LoadProperty(tim_idProperty, .GetString(27))
-          LoadProperty(OriginalIDNoProperty, .GetString(28))
+          LoadProperty(ReadyToInvestProperty, .GetBoolean(26))
+          LoadProperty(InvestorStatusIDProperty, Singular.Misc.ZeroNothing(.GetInt32(27)))
+          LoadProperty(tim_idProperty, .GetString(28))
+          LoadProperty(OriginalIDNoProperty, .GetString(29))
 
         End With
       End Using
@@ -702,7 +719,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@PostalCode", GetProperty(PostalCodeProperty))
       cm.Parameters.AddWithValue("@tim_id", GetProperty(tim_idProperty))
       'cm.Parameters.AddWithValue("@FicaSubmittedDate", Singular.Misc.NothingDBNull(FicaSubmittedDate))
-      cm.Parameters.AddWithValue("@FicaFailedReason", GetProperty(FicaFailedReasonProperty))
+      cm.Parameters.AddWithValue("@AddressFailedReason", GetProperty(AddressFailedReasonProperty))
       'cm.Parameters.AddWithValue("@IDApproved", GetProperty(IDApprovedProperty))
       'cm.Parameters.AddWithValue("@AddressApproved", GetProperty(AddressApprovedProperty))
       cm.Parameters.AddWithValue("@FicaVerified", Singular.Misc.NothingDBNull(GetProperty(FicaVerifiedProperty)))

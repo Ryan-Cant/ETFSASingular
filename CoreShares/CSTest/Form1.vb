@@ -636,7 +636,10 @@ Public Class Form1
           tbProvinceID.Text = .ProvinceID
           tbPostalCode.Text = .PostalCode
 
-          tbFicaFailedReason.Text = .FicaStatusReason
+          tbAddressFailedReason.Text = .AddressStatusReason
+          tbIDFailedReason.Text = .IdentityStatusReason
+          tbBankFailedReason.Text = .BankDetailStatusReason
+
           'ReadyToInvest. = .ReadyToInvest
 
           tbBankID.Text = .BankID
@@ -1707,30 +1710,45 @@ Public Class Form1
 
       Else
 
+        Dim RequestURL = BaseURI + "Document/RequestMaintenanceDocument" + "?MaintanaceDocumentTypeID=" + tbMaintenanceDoc.Text
+
+        Dim httpWebRequest = DirectCast(WebRequest.Create(RequestURL), HttpWebRequest)
+
+        httpWebRequest.ContentType = "application/octet-stream"
+        httpWebRequest.ContentType = "application/json"
+        httpWebRequest.Method = "POST"
+        httpWebRequest.Headers.Set("X_FILENAME", "")
+
+        Dim root As JToken = JObject.Parse(JsonToken)
+        Dim Token As JToken = root("AuthToken")
+        Dim ExpireDate As JToken = root("ExpiryDate")
+
+        httpWebRequest.Headers.Set("Token", Token.ToString)
+
 
         Try
 
           TestUtils.OverrideCertificateValidation()
 
-          Dim root As JToken = JObject.Parse(JsonToken)
-          Dim Token As JToken = root("AuthToken")
-          Dim ExpireDate As JToken = root("ExpiryDate")
+          Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
 
-          Dim RequestURL As String
+            streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(Nothing))
+            streamWriter.Flush()
+            streamWriter.Close()
 
-          RequestURL = BaseURI + "MaintenanceDocument/GetMaintenanceDocumentList" + "?MaintanaceDocumentTypeID=" + tbMaintenanceDoc.Text
+          End Using
 
-          Dim request = DirectCast(WebRequest.Create(RequestURL), HttpWebRequest)
-          request.ContentType = "application/json" 'replace xml with Json to use json
-          request.Headers.Set("Token", Token.ToString)
+          Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+          Dim ms As New IO.MemoryStream
+          Using resp = httpResponse.GetResponseStream()
 
-          ' Get response  
-          Dim response As HttpWebResponse = DirectCast(request.GetResponse(), HttpWebResponse)
+            Dim x As New IO.FileStream("C:\CS\DL\" + "File1.pdf", IO.FileMode.Create)
+            resp.CopyTo(x)
+            x.Close()
+            resp.CopyTo(ms)
+          End Using
 
-          ' Get the response stream into a reader  
-          Dim reader = New StreamReader(response.GetResponseStream())
-          Dim result = reader.ReadToEnd().ToString()
-          MessageBox.Show(result)
+          MessageBox.Show("C:\CS\DL\" + "File1.pdf")
 
         Catch ex As Exception
           Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
@@ -1739,9 +1757,12 @@ Public Class Form1
           End Using
         End Try
 
-      End If
 
+
+      End If
     End If
+
+
 
   End Sub
 

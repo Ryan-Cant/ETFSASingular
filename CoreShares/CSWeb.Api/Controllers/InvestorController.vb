@@ -38,7 +38,7 @@ Public Class InvestorController
       Throw New HttpException(401, "Unauthorised")
     Else
       If Investor.InvestorStatusID >= 8 Then
-        Investor.FicaFailedReason = "User Details updated, FICA must be re-submitted"
+        Investor.AddressFailedReason = "User Details updated, Address must be re-submitted"
         Investor.FicaVerified = False
       End If
       Return Put(Investor, Model)
@@ -214,10 +214,16 @@ Public Class InvestorController
   Protected Overrides Sub SetModelCustomMappedProperties(ByRef Model As Api.Models.Investor, ByVal BusinessObject As CSLib.Investors.Investor)
     With Model
 
+      .InvestorFICAStatusIdentity = BusinessObject.InvestorFICAStatusIDIdentity
+      .IdentityStatusReason = BusinessObject.IdentityFailedReason
+
+      .InvestorFICAStatusAddress = BusinessObject.InvestorFICAStatusIDAddress
+      .AddressStatusReason = BusinessObject.AddressFailedReason
+
       If BusinessObject.InvestorBankDetailList IsNot Nothing AndAlso BusinessObject.InvestorBankDetailList.Count > 0 Then
 
 
-        .FicaStatusReason = BusinessObject.FicaFailedReason
+
 
         .BankID = BusinessObject.InvestorBankDetailList(0).BankID
         .AccountNo = BusinessObject.InvestorBankDetailList(0).AccountNo
@@ -229,6 +235,7 @@ Public Class InvestorController
 
         .BankDetailAuthorisedDate = BusinessObject.InvestorBankDetailList(0).BankDetailAuthorisedDate
 
+        .BankDetailStatusReason = ""
         ' Check Bank Details For this status.
         If Not Singular.Misc.IsNullNothingOrEmpty(BusinessObject.InvestorBankDetailList(0).BankDetailAuthorisedDate) Then
           .InvestorBankDetailStatus = CSLib.CommonData.Enums.InvestorFICAStatus.Approved
@@ -236,6 +243,7 @@ Public Class InvestorController
           ' TODO: Add check for Failed Bank Details
         ElseIf Not Singular.Misc.IsNullNothingOrEmpty(BusinessObject.InvestorBankDetailList(0).FailedMessage) Then
           .InvestorBankDetailStatus = CSLib.CommonData.Enums.InvestorFICAStatus.Rejected
+          .BankDetailStatusReason = BusinessObject.InvestorBankDetailList(0).FailedMessage
         Else
           .InvestorBankDetailStatus = CSLib.CommonData.Enums.InvestorFICAStatus.PendingApproval
         End If
@@ -245,8 +253,7 @@ Public Class InvestorController
 
       End If
 
-      .InvestorFICAStatusIdentity = BusinessObject.InvestorFICAStatusIDIdentity
-      .InvestorFICAStatusAddress = BusinessObject.InvestorFICAStatusIDAddress
+
 
     End With
 
