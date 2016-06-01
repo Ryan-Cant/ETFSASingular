@@ -709,7 +709,7 @@ Namespace Integration
     End Function
 
 
-    Public Shared Function SendOTP(Investor As CSLib.Investors.Investor) As Boolean
+    Public Shared Function SendOTP(Investor As CSLib.Investors.Investor, Optional CommunicationPreferenceTypeID As Integer = 0) As Boolean
 
       Dim OTP = CSLib.Security.Crypto.GenerateOTP()
 
@@ -719,14 +719,19 @@ Namespace Integration
         cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
         cProc.Parameters.AddWithValue("@OTP", OTP)
         cProc.Parameters.AddWithValue("@MinutesToExpire", 60) ' Hour to Expire
+        cProc.Parameters.AddWithValue("@CommunicationPreferenceTypeID", Singular.Misc.ZeroNothingDBNull(CommunicationPreferenceTypeID))
         cProc.CommandType = CommandType.StoredProcedure
         cProc = cProc.Execute()
 
-        Dim OTPPreference As Investors.InvestorCommunicationPreference = Investor.InvestorCommunicationPreferenceList.GetItemByType(CommonData.Enums.CommunicationTypes.OTP)
-        If OTPPreference IsNot Nothing Then
+        If Singular.Misc.IsNullNothing(CommunicationPreferenceTypeID, True) Then
+          Dim OTPPreference As Investors.InvestorCommunicationPreference = Investor.InvestorCommunicationPreferenceList.GetItemByType(CommonData.Enums.CommunicationTypes.OTP)
+          CommunicationPreferenceTypeID = OTPPreference.CommunicationPreferenceTypeID
+        End If
+
+        If Not Singular.Misc.IsNullNothing(CommunicationPreferenceTypeID, True) Then
           ' Send OTP
 
-          If OTPPreference.CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email Then
+          If CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email Then
             'If Investor.OTPMethod = CommonData.Enums.OTPMethod.Email Then
             'Generate Email OTP
             Dim OTPTemplate = Maintenance.CommunicationTypeList.GetCommunicationTypeList().Where(Function(c) c.CommunicationTypeID = CommonData.Enums.CommunicationTypes.OTP).FirstOrDefault.EmailTemplate
@@ -745,7 +750,7 @@ Namespace Integration
             '.SendAndSave(True)
 
             Return True
-          ElseIf OTPPreference.CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS Then
+          ElseIf CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS Then
             'ElseIf Investor.OTPMethod = CommonData.Enums.OTPMethod.SMS Then
             'Generate SMS OTP
 

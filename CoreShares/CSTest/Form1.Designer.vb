@@ -60,6 +60,10 @@ Partial Class Form1
     Me.btChangePassword = New System.Windows.Forms.Button()
     Me.btnActivate = New System.Windows.Forms.Button()
     Me.TabPage2 = New System.Windows.Forms.TabPage()
+    Me.Label50 = New System.Windows.Forms.Label()
+    Me.tbBankFailedReason = New System.Windows.Forms.TextBox()
+    Me.Label45 = New System.Windows.Forms.Label()
+    Me.tbIDFailedReason = New System.Windows.Forms.TextBox()
     Me.Label40 = New System.Windows.Forms.Label()
     Me.tbBankApproved = New System.Windows.Forms.TextBox()
     Me.btGetFICAStatus = New System.Windows.Forms.Button()
@@ -178,10 +182,7 @@ Partial Class Form1
     Me.btGetTradeRequestList = New System.Windows.Forms.Button()
     Me.btGetTradeRequest = New System.Windows.Forms.Button()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.Label45 = New System.Windows.Forms.Label()
-    Me.tbIDFailedReason = New System.Windows.Forms.TextBox()
-    Me.Label50 = New System.Windows.Forms.Label()
-    Me.tbBankFailedReason = New System.Windows.Forms.TextBox()
+    Me.btUpdateOTPMethod = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -555,6 +556,7 @@ Partial Class Form1
     '
     'TabPage2
     '
+    Me.TabPage2.Controls.Add(Me.btUpdateOTPMethod)
     Me.TabPage2.Controls.Add(Me.Label50)
     Me.TabPage2.Controls.Add(Me.tbBankFailedReason)
     Me.TabPage2.Controls.Add(Me.Label45)
@@ -638,6 +640,38 @@ Partial Class Form1
     Me.TabPage2.TabIndex = 1
     Me.TabPage2.Text = "Investors"
     Me.TabPage2.UseVisualStyleBackColor = True
+    '
+    'Label50
+    '
+    Me.Label50.AutoSize = True
+    Me.Label50.Location = New System.Drawing.Point(482, 257)
+    Me.Label50.Name = "Label50"
+    Me.Label50.Size = New System.Drawing.Size(103, 13)
+    Me.Label50.TabIndex = 113
+    Me.Label50.Text = "Bank Failed Reason"
+    '
+    'tbBankFailedReason
+    '
+    Me.tbBankFailedReason.Location = New System.Drawing.Point(485, 273)
+    Me.tbBankFailedReason.Name = "tbBankFailedReason"
+    Me.tbBankFailedReason.Size = New System.Drawing.Size(112, 20)
+    Me.tbBankFailedReason.TabIndex = 112
+    '
+    'Label45
+    '
+    Me.Label45.AutoSize = True
+    Me.Label45.Location = New System.Drawing.Point(485, 87)
+    Me.Label45.Name = "Label45"
+    Me.Label45.Size = New System.Drawing.Size(89, 13)
+    Me.Label45.TabIndex = 111
+    Me.Label45.Text = "ID Failed Reason"
+    '
+    'tbIDFailedReason
+    '
+    Me.tbIDFailedReason.Location = New System.Drawing.Point(485, 103)
+    Me.tbIDFailedReason.Name = "tbIDFailedReason"
+    Me.tbIDFailedReason.Size = New System.Drawing.Size(112, 20)
+    Me.tbIDFailedReason.TabIndex = 110
     '
     'Label40
     '
@@ -750,7 +784,7 @@ Partial Class Form1
     '
     'tbBirthDate
     '
-    Me.tbBirthDate.Location = New System.Drawing.Point(9, 316)
+    Me.tbBirthDate.Location = New System.Drawing.Point(9, 271)
     Me.tbBirthDate.Name = "tbBirthDate"
     Me.tbBirthDate.Size = New System.Drawing.Size(113, 21)
     Me.tbBirthDate.TabIndex = 92
@@ -1071,7 +1105,7 @@ Partial Class Form1
     'Label20
     '
     Me.Label20.AutoSize = True
-    Me.Label20.Location = New System.Drawing.Point(4, 346)
+    Me.Label20.Location = New System.Drawing.Point(4, 301)
     Me.Label20.Name = "Label20"
     Me.Label20.Size = New System.Drawing.Size(65, 13)
     Me.Label20.TabIndex = 49
@@ -1079,7 +1113,7 @@ Partial Class Form1
     '
     'tbTaxNumber
     '
-    Me.tbTaxNumber.Location = New System.Drawing.Point(7, 362)
+    Me.tbTaxNumber.Location = New System.Drawing.Point(7, 317)
     Me.tbTaxNumber.Name = "tbTaxNumber"
     Me.tbTaxNumber.Size = New System.Drawing.Size(112, 20)
     Me.tbTaxNumber.TabIndex = 28
@@ -1087,7 +1121,7 @@ Partial Class Form1
     'Label19
     '
     Me.Label19.AutoSize = True
-    Me.Label19.Location = New System.Drawing.Point(7, 172)
+    Me.Label19.Location = New System.Drawing.Point(24, 347)
     Me.Label19.Name = "Label19"
     Me.Label19.Size = New System.Drawing.Size(68, 13)
     Me.Label19.TabIndex = 47
@@ -1095,7 +1129,7 @@ Partial Class Form1
     '
     'tbOTPMethod
     '
-    Me.tbOTPMethod.Location = New System.Drawing.Point(10, 188)
+    Me.tbOTPMethod.Location = New System.Drawing.Point(27, 363)
     Me.tbOTPMethod.Name = "tbOTPMethod"
     Me.tbOTPMethod.Size = New System.Drawing.Size(112, 20)
     Me.tbOTPMethod.TabIndex = 23
@@ -1130,7 +1164,7 @@ Partial Class Form1
     'Label16
     '
     Me.Label16.AutoSize = True
-    Me.Label16.Location = New System.Drawing.Point(10, 217)
+    Me.Label16.Location = New System.Drawing.Point(10, 172)
     Me.Label16.Name = "Label16"
     Me.Label16.Size = New System.Drawing.Size(41, 13)
     Me.Label16.TabIndex = 38
@@ -1153,7 +1187,7 @@ Partial Class Form1
     '
     'tbInvestorCellNo
     '
-    Me.tbInvestorCellNo.Location = New System.Drawing.Point(10, 233)
+    Me.tbInvestorCellNo.Location = New System.Drawing.Point(10, 188)
     Me.tbInvestorCellNo.Name = "tbInvestorCellNo"
     Me.tbInvestorCellNo.Size = New System.Drawing.Size(112, 20)
     Me.tbInvestorCellNo.TabIndex = 24
@@ -1161,7 +1195,7 @@ Partial Class Form1
     'Label15
     '
     Me.Label15.AutoSize = True
-    Me.Label15.Location = New System.Drawing.Point(8, 300)
+    Me.Label15.Location = New System.Drawing.Point(8, 255)
     Me.Label15.Name = "Label15"
     Me.Label15.Size = New System.Drawing.Size(54, 13)
     Me.Label15.TabIndex = 32
@@ -1201,7 +1235,7 @@ Partial Class Form1
     '
     'tbInvestorIDNo
     '
-    Me.tbInvestorIDNo.Location = New System.Drawing.Point(10, 273)
+    Me.tbInvestorIDNo.Location = New System.Drawing.Point(10, 228)
     Me.tbInvestorIDNo.Name = "tbInvestorIDNo"
     Me.tbInvestorIDNo.Size = New System.Drawing.Size(112, 20)
     Me.tbInvestorIDNo.TabIndex = 25
@@ -1209,7 +1243,7 @@ Partial Class Form1
     'Label11
     '
     Me.Label11.AutoSize = True
-    Me.Label11.Location = New System.Drawing.Point(7, 257)
+    Me.Label11.Location = New System.Drawing.Point(7, 212)
     Me.Label11.Name = "Label11"
     Me.Label11.Size = New System.Drawing.Size(35, 13)
     Me.Label11.TabIndex = 20
@@ -1660,37 +1694,14 @@ Partial Class Form1
     Me.btGetTradeRequest.Text = "Get Trade Request"
     Me.btGetTradeRequest.UseVisualStyleBackColor = True
     '
-    'Label45
+    'btUpdateOTPMethod
     '
-    Me.Label45.AutoSize = True
-    Me.Label45.Location = New System.Drawing.Point(485, 87)
-    Me.Label45.Name = "Label45"
-    Me.Label45.Size = New System.Drawing.Size(89, 13)
-    Me.Label45.TabIndex = 111
-    Me.Label45.Text = "ID Failed Reason"
-    '
-    'tbIDFailedReason
-    '
-    Me.tbIDFailedReason.Location = New System.Drawing.Point(485, 103)
-    Me.tbIDFailedReason.Name = "tbIDFailedReason"
-    Me.tbIDFailedReason.Size = New System.Drawing.Size(112, 20)
-    Me.tbIDFailedReason.TabIndex = 110
-    '
-    'Label50
-    '
-    Me.Label50.AutoSize = True
-    Me.Label50.Location = New System.Drawing.Point(482, 257)
-    Me.Label50.Name = "Label50"
-    Me.Label50.Size = New System.Drawing.Size(103, 13)
-    Me.Label50.TabIndex = 113
-    Me.Label50.Text = "Bank Failed Reason"
-    '
-    'tbBankFailedReason
-    '
-    Me.tbBankFailedReason.Location = New System.Drawing.Point(485, 273)
-    Me.tbBankFailedReason.Name = "tbBankFailedReason"
-    Me.tbBankFailedReason.Size = New System.Drawing.Size(112, 20)
-    Me.tbBankFailedReason.TabIndex = 112
+    Me.btUpdateOTPMethod.Location = New System.Drawing.Point(138, 360)
+    Me.btUpdateOTPMethod.Name = "btUpdateOTPMethod"
+    Me.btUpdateOTPMethod.Size = New System.Drawing.Size(95, 23)
+    Me.btUpdateOTPMethod.TabIndex = 114
+    Me.btUpdateOTPMethod.Text = "Update OTP"
+    Me.btUpdateOTPMethod.UseVisualStyleBackColor = True
     '
     'Form1
     '
@@ -1875,5 +1886,6 @@ Partial Class Form1
   Friend WithEvents tbBankFailedReason As System.Windows.Forms.TextBox
   Friend WithEvents Label45 As System.Windows.Forms.Label
   Friend WithEvents tbIDFailedReason As System.Windows.Forms.TextBox
+  Friend WithEvents btUpdateOTPMethod As System.Windows.Forms.Button
 
 End Class

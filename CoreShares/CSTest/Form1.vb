@@ -1652,7 +1652,10 @@ Public Class Form1
 
   Private Sub btCleanInvestor_Click(sender As Object, e As EventArgs) Handles btCleanInvestor.Click
 
-    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security/ClearInvestorData?EmailAddress=" + tbEmailDelete.Text), HttpWebRequest)
+    Dim EmailEscaped As String
+    EmailEscaped = Uri.EscapeDataString(tbEmailDelete.Text)
+
+    Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Security/ClearInvestorData?EmailAddress=" + EmailEscaped), HttpWebRequest)
     httpWebRequest.ContentType = "application/json"
     httpWebRequest.Method = "POST"
 
@@ -1794,6 +1797,45 @@ Public Class Form1
 
       GetList("InvestorFICAStatus", "GetInvestorFICAStatusList")
 
+    End If
+  End Sub
+
+  Private Sub btUpdateOTPMethod_Click(sender As Object, e As EventArgs) Handles btUpdateOTPMethod.Click
+
+    If LoggedIn() Then
+
+      Dim RequestURL = BaseURI + "Investor/RequestOTPChange" + "?CommunicationPreferenceTypeID=" + tbOTPMethod.Text
+
+      Dim httpWebRequest = DirectCast(WebRequest.Create(RequestURL), HttpWebRequest)
+      httpWebRequest.ContentType = "application/json"
+
+      Dim root As JToken = JObject.Parse(JsonToken)
+      Dim Token As JToken = root("AuthToken")
+      Dim ExpireDate As JToken = root("ExpiryDate")
+
+      httpWebRequest.Headers.Set("Token", Token.ToString)
+      httpWebRequest.Method = "POST"
+
+
+      Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+        streamWriter.Write(False)
+        streamWriter.Flush()
+        streamWriter.Close()
+
+      End Using
+      Try
+
+        TestUtils.OverrideCertificateValidation()
+
+        Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+        Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+          Dim result = streamReader.ReadToEnd()
+          MessageBox.Show(result)
+        End Using
+      Catch ex As Exception
+        MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Error")
+      End Try
     End If
   End Sub
 End Class
