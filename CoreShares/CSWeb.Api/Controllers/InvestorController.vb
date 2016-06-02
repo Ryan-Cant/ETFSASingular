@@ -346,26 +346,57 @@ Public Class InvestorController
 
 
   ''' <summary>
-  ''' This method used to generate one time password
+  ''' Method used to Change the Investor's CellNo.
+  ''' An OTP will be sent to the new number, and Notifications will be sent to The old number and Email.
   ''' </summary>
+  ''' <param name="CellNo"></param>
   ''' <returns></returns>
   ''' <remarks></remarks>
-  Public Function RequestOTPChange(ByVal CommunicationPreferenceTypeID As Integer) As APIResponse
+  Public Function ChangeCellNo(ByVal CellNo As String) As APIResponse
 
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
 
-    Dim result = CSLib.Integration.InvestorIntegration.SendOTP(Investor, CommunicationPreferenceTypeID)
+    Dim result = CSLib.Integration.InvestorIntegration.SendOTP(Investor, Nothing, CellNo)
 
     Dim Response As New APIResponse()
 
-    Response.ObjectType = "RequestOTPChange"
+    Response.ObjectType = "ChangeCellNo"
 
     If result = 0 Then
       Response.Success = False
 
       Dim ae = New APIValidationMessage()
-      ae.Detail = "One time pin Change failed to generate"
-      ae.PrimaryProperty = "OTP"
+      ae.Detail = "Cell Number Change failed."
+      ae.PrimaryProperty = "CellNo"
+      Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+      ApiErrorList.Add(ae)
+      Response.APIValidationMessageList = ApiErrorList
+
+    Else
+      Response.Success = True
+    End If
+
+    Return Response
+
+  End Function
+
+
+  Public Function ChangeOTPMethod(ByVal CommunicationPreferenceTypeID As Integer) As APIResponse
+
+    Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+
+    Dim result = CSLib.Integration.InvestorIntegration.SendOTP(Investor, CommunicationPreferenceTypeID, Nothing)
+
+    Dim Response As New APIResponse()
+
+    Response.ObjectType = "ChangeOTPMethod"
+
+    If result = 0 Then
+      Response.Success = False
+
+      Dim ae = New APIValidationMessage()
+      ae.Detail = "OTP Method Change failed."
+      ae.PrimaryProperty = "CommunicationPreferenceTypeID"
       Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
       ApiErrorList.Add(ae)
       Response.APIValidationMessageList = ApiErrorList
@@ -385,7 +416,7 @@ Public Class InvestorController
     ''' </summary>
     ''' <returns></returns>
     ''' <remarks></remarks>
-  Public Function VerifyOTP(ByVal OTP As String) As APIResponse
+  Public Function VerifyCellNo(ByVal OTP As String) As APIResponse
 
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
     'TODO: Test This URI Thing

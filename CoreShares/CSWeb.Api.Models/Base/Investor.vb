@@ -22,11 +22,19 @@ Public Class Investor
 
   ''' <summary>
   ''' One Time Pin Method (1 - Email ; 2 - SMS)
+  ''' (Updated Via ChangeCommunicationPreference Method.)
   ''' </summary>
   ''' <value></value>
   ''' <returns></returns>
   ''' <remarks></remarks>
   Public Property OTPMethod As Integer
+
+  ''' <summary>
+  ''' Read only Investor Cell Phone number. (Updated Via ChangeCommunicationPreference Method.)
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Property CellNo As String
   Public Property IDNo As String
   Public Property BirthDate As Date?

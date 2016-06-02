@@ -8,6 +8,14 @@
 	''' <remarks></remarks>
   Public Property InstrumentID As Integer
 
+  ''' <summary>
+  ''' Code used to uniquely identify and match an instrument to Global.
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property InstrumentCode As String
+
 	''' <summary>
 	'''Instrument Name
 	''' </summary>

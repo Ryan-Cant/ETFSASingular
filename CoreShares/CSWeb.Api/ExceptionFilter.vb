@@ -18,7 +18,14 @@ Public Class ExceptionFilter
                                                                     .Content = New StringContent(CSWeb.Api.Models.Helpers.Serialize(Singular.Debug.RecurseExceptionMessage(actionExecutedContext.Exception) & " ErrorID: " & ErrorID))
                                                                   })
     Else
-      actionExecutedContext.Exception = New Exception("An unhandled error occured (" & ErrorID & ") : " & Singular.Debug.RecurseExceptionMessage(actionExecutedContext.Exception))
+
+      actionExecutedContext.Exception = New HttpResponseException(New HttpResponseMessage(500) With
+                                                            {
+                                                              .Content = New StringContent("An unhandled error occured. ErrorID: (" & ErrorID & ") : " & Singular.Debug.RecurseExceptionMessage(actionExecutedContext.Exception))
+                                                            })
+
+
+      'actionExecutedContext.Exception = New Exception("An unhandled error occured (" & ErrorID & ") : " & Singular.Debug.RecurseExceptionMessage(actionExecutedContext.Exception))
     End If
 
     'End If

@@ -708,8 +708,16 @@ Namespace Integration
 
     End Function
 
-
-    Public Shared Function SendOTP(Investor As CSLib.Investors.Investor, Optional CommunicationPreferenceTypeID As Integer = 0) As Boolean
+    ''' <summary>
+    ''' Function used to Generate an OTP via the investor's OTP Communication Preference Type.
+    ''' If a Cell phone number is supplied, then the CellNo will be updated on confirmation of the OTP.
+    ''' An OTP will be sent to the new number, and Notifications will be sent to The old number and Email.
+    ''' </summary>
+    ''' <param name="Investor"></param>
+    ''' <param name="CellNo">If Update is Required</param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function SendOTP(Investor As CSLib.Investors.Investor, Optional CommunicationPreferenceTypeID As Integer = 0, Optional CellNo As String = "") As Boolean
 
       Dim OTP = CSLib.Security.Crypto.GenerateOTP()
 
@@ -720,6 +728,7 @@ Namespace Integration
         cProc.Parameters.AddWithValue("@OTP", OTP)
         cProc.Parameters.AddWithValue("@MinutesToExpire", 60) ' Hour to Expire
         cProc.Parameters.AddWithValue("@CommunicationPreferenceTypeID", Singular.Misc.ZeroNothingDBNull(CommunicationPreferenceTypeID))
+        cProc.Parameters.AddWithValue("@CellNo", CellNo)
         cProc.CommandType = CommandType.StoredProcedure
         cProc = cProc.Execute()
 
@@ -770,6 +779,79 @@ Namespace Integration
       Return False
 
     End Function
+
+
+    Public Shared Function SendOTPChangeCellNo(Investor As CSLib.Investors.Investor, CellNo As String) As Boolean
+
+      Dim OTPEmail = CSLib.Security.Crypto.GenerateOTP()
+      Dim OTPSMS = CSLib.Security.Crypto.GenerateOTP()
+
+      If Not IsNothing(Investor) Then
+
+        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdCreateOTP]")
+        cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
+        cProc.Parameters.AddWithValue("@OTP", OTPEmail & OTPSMS)
+        cProc.Parameters.AddWithValue("@MinutesToExpire", 60) ' Hour to Expire
+        cProc.Parameters.AddWithValue("@CellNo", CellNo)
+        cProc.CommandType = CommandType.StoredProcedure
+        cProc = cProc.Execute()
+
+
+        'Generate Email OTP
+        Dim OTPTemplate = Maintenance.CommunicationTypeList.GetCommunicationTypeList().Where(Function(c) c.CommunicationTypeID = CommonData.Enums.CommunicationTypes.OTP).FirstOrDefault.EmailTemplate
+
+        OTPTemplate = OTPTemplate.Replace("<OTP>", OTPEmail)
+        Dim Email = Singular.Emails.Email.NewEmail
+        With Email
+          .ToEmailAddress = Investor.EmailAddress
+          .Subject = "OTP"
+          .Body = OTPTemplate
+          .SendAndSave()
+        End With
+
+        'Generate SMS OTP
+
+        Dim Sms = Singular.SmsSending.Sms.NewSms()
+        Sms.Message = "Your one-time PIN is: " & OTPSMS
+        Sms.AddRecipient(CellNo, Investor.FirstName & " " & Investor.Surname)
+        Sms.SendAndSave()
+
+        Return True
+      End If
+
+      Return False
+
+    End Function
+
+
+    Public Shared Function SendOTPChangeOTPMethod(Investor As CSLib.Investors.Investor, CommunicationPreferenceTypeID As Integer) As Boolean
+
+      Dim OTP = CSLib.Security.Crypto.GenerateOTP()
+
+      If Not IsNothing(Investor) Then
+
+        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdCreateOTP]")
+        cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
+        cProc.Parameters.AddWithValue("@OTP", OTP)
+        cProc.Parameters.AddWithValue("@MinutesToExpire", 60) ' Hour to Expire
+        cProc.Parameters.AddWithValue("@CommunicationPreferenceTypeID", Singular.Misc.ZeroNothingDBNull(CommunicationPreferenceTypeID))
+        cProc.CommandType = CommandType.StoredProcedure
+        cProc = cProc.Execute()
+
+        'Generate SMS OTP
+
+        Dim Sms = Singular.SmsSending.Sms.NewSms()
+        Sms.Message = "Change default OTP Method to " & CommonData.Enums.CommunicationPreferenceType.Email & " Your one-time PIN is: " & OTP
+        Sms.AddRecipient(Investor.CellNo, Investor.FirstName & " " & Investor.Surname)
+        Sms.SendAndSave()
+
+        Return True
+      End If
+
+      Return False
+
+    End Function
+
 
     Public Shared Function VerifyOTP(Investor As CSLib.Investors.Investor, OTP As Integer) As Boolean
 
