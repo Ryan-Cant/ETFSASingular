@@ -356,24 +356,23 @@ Public Class InvestorController
 
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
 
-    Dim result = CSLib.Integration.InvestorIntegration.SendOTP(Investor, Nothing, CellNo)
+    Dim result = CSLib.Integration.InvestorIntegration.SendOTPChangeCellNo(Investor, CellNo)
 
     Dim Response As New APIResponse()
 
     Response.ObjectType = "ChangeCellNo"
 
-    If result = 0 Then
+    If result = "Success" Then
+      Response.Success = True
+    Else
       Response.Success = False
 
       Dim ae = New APIValidationMessage()
-      ae.Detail = "Cell Number Change failed."
+      ae.Detail = result
       ae.PrimaryProperty = "CellNo"
       Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
       ApiErrorList.Add(ae)
       Response.APIValidationMessageList = ApiErrorList
-
-    Else
-      Response.Success = True
     End If
 
     Return Response
@@ -420,23 +419,22 @@ Public Class InvestorController
 
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
     'TODO: Test This URI Thing
-    Dim result = CSLib.Integration.InvestorIntegration.VerifyOTP(Investor, Uri.EscapeDataString(OTP))
+    Dim result = CSLib.Integration.InvestorIntegration.VerifyOTPCellNo(Investor, Uri.EscapeDataString(OTP))
 
     Dim Response As New APIResponse()
     Response.ObjectType = "VerifyOTP"
 
-    If result = 0 Then
+    If result = "Success" Then
+      Response.Success = True
+    Else
       Response.Success = False
 
       Dim ae = New APIValidationMessage()
-      ae.Detail = "Invalid OTP or OTP Expired"
+      ae.Detail = result
       ae.PrimaryProperty = "OTP"
       Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
       ApiErrorList.Add(ae)
       Response.APIValidationMessageList = ApiErrorList
-
-    Else
-      Response.Success = True
     End If
 
     Return Response

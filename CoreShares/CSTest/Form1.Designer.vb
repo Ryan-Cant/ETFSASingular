@@ -60,6 +60,10 @@ Partial Class Form1
     Me.btChangePassword = New System.Windows.Forms.Button()
     Me.btnActivate = New System.Windows.Forms.Button()
     Me.TabPage2 = New System.Windows.Forms.TabPage()
+    Me.btVerifyCellNo = New System.Windows.Forms.Button()
+    Me.btChangeCellNo = New System.Windows.Forms.Button()
+    Me.btVerifyOTPMethod = New System.Windows.Forms.Button()
+    Me.btUpdateOTPMethod = New System.Windows.Forms.Button()
     Me.Label50 = New System.Windows.Forms.Label()
     Me.tbBankFailedReason = New System.Windows.Forms.TextBox()
     Me.Label45 = New System.Windows.Forms.Label()
@@ -125,7 +129,6 @@ Partial Class Form1
     Me.Label18 = New System.Windows.Forms.Label()
     Me.Label16 = New System.Windows.Forms.Label()
     Me.tbInvestorEmail = New System.Windows.Forms.TextBox()
-    Me.Label17 = New System.Windows.Forms.Label()
     Me.tbInvestorCellNo = New System.Windows.Forms.TextBox()
     Me.Label15 = New System.Windows.Forms.Label()
     Me.tbInvestorTypeID = New System.Windows.Forms.TextBox()
@@ -182,7 +185,6 @@ Partial Class Form1
     Me.btGetTradeRequestList = New System.Windows.Forms.Button()
     Me.btGetTradeRequest = New System.Windows.Forms.Button()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.btUpdateOTPMethod = New System.Windows.Forms.Button()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -556,6 +558,9 @@ Partial Class Form1
     '
     'TabPage2
     '
+    Me.TabPage2.Controls.Add(Me.btVerifyCellNo)
+    Me.TabPage2.Controls.Add(Me.btChangeCellNo)
+    Me.TabPage2.Controls.Add(Me.btVerifyOTPMethod)
     Me.TabPage2.Controls.Add(Me.btUpdateOTPMethod)
     Me.TabPage2.Controls.Add(Me.Label50)
     Me.TabPage2.Controls.Add(Me.tbBankFailedReason)
@@ -622,7 +627,6 @@ Partial Class Form1
     Me.TabPage2.Controls.Add(Me.Label18)
     Me.TabPage2.Controls.Add(Me.Label16)
     Me.TabPage2.Controls.Add(Me.tbInvestorEmail)
-    Me.TabPage2.Controls.Add(Me.Label17)
     Me.TabPage2.Controls.Add(Me.tbInvestorCellNo)
     Me.TabPage2.Controls.Add(Me.Label15)
     Me.TabPage2.Controls.Add(Me.tbInvestorTypeID)
@@ -640,6 +644,42 @@ Partial Class Form1
     Me.TabPage2.TabIndex = 1
     Me.TabPage2.Text = "Investors"
     Me.TabPage2.UseVisualStyleBackColor = True
+    '
+    'btVerifyCellNo
+    '
+    Me.btVerifyCellNo.Location = New System.Drawing.Point(104, 341)
+    Me.btVerifyCellNo.Name = "btVerifyCellNo"
+    Me.btVerifyCellNo.Size = New System.Drawing.Size(95, 23)
+    Me.btVerifyCellNo.TabIndex = 117
+    Me.btVerifyCellNo.Text = "Verify CellNo"
+    Me.btVerifyCellNo.UseVisualStyleBackColor = True
+    '
+    'btChangeCellNo
+    '
+    Me.btChangeCellNo.Location = New System.Drawing.Point(9, 341)
+    Me.btChangeCellNo.Name = "btChangeCellNo"
+    Me.btChangeCellNo.Size = New System.Drawing.Size(95, 23)
+    Me.btChangeCellNo.TabIndex = 116
+    Me.btChangeCellNo.Text = "Change CellNo"
+    Me.btChangeCellNo.UseVisualStyleBackColor = True
+    '
+    'btVerifyOTPMethod
+    '
+    Me.btVerifyOTPMethod.Location = New System.Drawing.Point(225, 385)
+    Me.btVerifyOTPMethod.Name = "btVerifyOTPMethod"
+    Me.btVerifyOTPMethod.Size = New System.Drawing.Size(95, 23)
+    Me.btVerifyOTPMethod.TabIndex = 115
+    Me.btVerifyOTPMethod.Text = "Update OTP"
+    Me.btVerifyOTPMethod.UseVisualStyleBackColor = True
+    '
+    'btUpdateOTPMethod
+    '
+    Me.btUpdateOTPMethod.Location = New System.Drawing.Point(129, 386)
+    Me.btUpdateOTPMethod.Name = "btUpdateOTPMethod"
+    Me.btUpdateOTPMethod.Size = New System.Drawing.Size(95, 23)
+    Me.btUpdateOTPMethod.TabIndex = 114
+    Me.btUpdateOTPMethod.Text = "Update OTP"
+    Me.btUpdateOTPMethod.UseVisualStyleBackColor = True
     '
     'Label50
     '
@@ -784,7 +824,7 @@ Partial Class Form1
     '
     'tbBirthDate
     '
-    Me.tbBirthDate.Location = New System.Drawing.Point(9, 271)
+    Me.tbBirthDate.Location = New System.Drawing.Point(9, 228)
     Me.tbBirthDate.Name = "tbBirthDate"
     Me.tbBirthDate.Size = New System.Drawing.Size(113, 21)
     Me.tbBirthDate.TabIndex = 92
@@ -1105,7 +1145,7 @@ Partial Class Form1
     'Label20
     '
     Me.Label20.AutoSize = True
-    Me.Label20.Location = New System.Drawing.Point(4, 301)
+    Me.Label20.Location = New System.Drawing.Point(4, 258)
     Me.Label20.Name = "Label20"
     Me.Label20.Size = New System.Drawing.Size(65, 13)
     Me.Label20.TabIndex = 49
@@ -1113,7 +1153,7 @@ Partial Class Form1
     '
     'tbTaxNumber
     '
-    Me.tbTaxNumber.Location = New System.Drawing.Point(7, 317)
+    Me.tbTaxNumber.Location = New System.Drawing.Point(7, 274)
     Me.tbTaxNumber.Name = "tbTaxNumber"
     Me.tbTaxNumber.Size = New System.Drawing.Size(112, 20)
     Me.tbTaxNumber.TabIndex = 28
@@ -1121,7 +1161,7 @@ Partial Class Form1
     'Label19
     '
     Me.Label19.AutoSize = True
-    Me.Label19.Location = New System.Drawing.Point(24, 347)
+    Me.Label19.Location = New System.Drawing.Point(8, 372)
     Me.Label19.Name = "Label19"
     Me.Label19.Size = New System.Drawing.Size(68, 13)
     Me.Label19.TabIndex = 47
@@ -1129,7 +1169,7 @@ Partial Class Form1
     '
     'tbOTPMethod
     '
-    Me.tbOTPMethod.Location = New System.Drawing.Point(27, 363)
+    Me.tbOTPMethod.Location = New System.Drawing.Point(11, 388)
     Me.tbOTPMethod.Name = "tbOTPMethod"
     Me.tbOTPMethod.Size = New System.Drawing.Size(112, 20)
     Me.tbOTPMethod.TabIndex = 23
@@ -1164,7 +1204,7 @@ Partial Class Form1
     'Label16
     '
     Me.Label16.AutoSize = True
-    Me.Label16.Location = New System.Drawing.Point(10, 172)
+    Me.Label16.Location = New System.Drawing.Point(9, 303)
     Me.Label16.Name = "Label16"
     Me.Label16.Size = New System.Drawing.Size(41, 13)
     Me.Label16.TabIndex = 38
@@ -1177,17 +1217,9 @@ Partial Class Form1
     Me.tbInvestorEmail.Size = New System.Drawing.Size(112, 20)
     Me.tbInvestorEmail.TabIndex = 22
     '
-    'Label17
-    '
-    Me.Label17.AutoSize = True
-    Me.Label17.Location = New System.Drawing.Point(24, 191)
-    Me.Label17.Name = "Label17"
-    Me.Label17.Size = New System.Drawing.Size(0, 13)
-    Me.Label17.TabIndex = 36
-    '
     'tbInvestorCellNo
     '
-    Me.tbInvestorCellNo.Location = New System.Drawing.Point(10, 188)
+    Me.tbInvestorCellNo.Location = New System.Drawing.Point(9, 319)
     Me.tbInvestorCellNo.Name = "tbInvestorCellNo"
     Me.tbInvestorCellNo.Size = New System.Drawing.Size(112, 20)
     Me.tbInvestorCellNo.TabIndex = 24
@@ -1195,7 +1227,7 @@ Partial Class Form1
     'Label15
     '
     Me.Label15.AutoSize = True
-    Me.Label15.Location = New System.Drawing.Point(8, 255)
+    Me.Label15.Location = New System.Drawing.Point(8, 212)
     Me.Label15.Name = "Label15"
     Me.Label15.Size = New System.Drawing.Size(54, 13)
     Me.Label15.TabIndex = 32
@@ -1235,7 +1267,7 @@ Partial Class Form1
     '
     'tbInvestorIDNo
     '
-    Me.tbInvestorIDNo.Location = New System.Drawing.Point(10, 228)
+    Me.tbInvestorIDNo.Location = New System.Drawing.Point(10, 185)
     Me.tbInvestorIDNo.Name = "tbInvestorIDNo"
     Me.tbInvestorIDNo.Size = New System.Drawing.Size(112, 20)
     Me.tbInvestorIDNo.TabIndex = 25
@@ -1243,7 +1275,7 @@ Partial Class Form1
     'Label11
     '
     Me.Label11.AutoSize = True
-    Me.Label11.Location = New System.Drawing.Point(7, 212)
+    Me.Label11.Location = New System.Drawing.Point(7, 169)
     Me.Label11.Name = "Label11"
     Me.Label11.Size = New System.Drawing.Size(35, 13)
     Me.Label11.TabIndex = 20
@@ -1694,15 +1726,6 @@ Partial Class Form1
     Me.btGetTradeRequest.Text = "Get Trade Request"
     Me.btGetTradeRequest.UseVisualStyleBackColor = True
     '
-    'btUpdateOTPMethod
-    '
-    Me.btUpdateOTPMethod.Location = New System.Drawing.Point(138, 360)
-    Me.btUpdateOTPMethod.Name = "btUpdateOTPMethod"
-    Me.btUpdateOTPMethod.Size = New System.Drawing.Size(95, 23)
-    Me.btUpdateOTPMethod.TabIndex = 114
-    Me.btUpdateOTPMethod.Text = "Update OTP"
-    Me.btUpdateOTPMethod.UseVisualStyleBackColor = True
-    '
     'Form1
     '
     Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -1753,7 +1776,6 @@ Partial Class Form1
   Friend WithEvents Label12 As System.Windows.Forms.Label
   Friend WithEvents tbInvestorSurname As System.Windows.Forms.TextBox
   Friend WithEvents tbInvestorEmail As System.Windows.Forms.TextBox
-  Friend WithEvents Label17 As System.Windows.Forms.Label
   Friend WithEvents tbInvestorCellNo As System.Windows.Forms.TextBox
   Friend WithEvents Label15 As System.Windows.Forms.Label
   Friend WithEvents tbInvestorTypeID As System.Windows.Forms.TextBox
@@ -1887,5 +1909,8 @@ Partial Class Form1
   Friend WithEvents Label45 As System.Windows.Forms.Label
   Friend WithEvents tbIDFailedReason As System.Windows.Forms.TextBox
   Friend WithEvents btUpdateOTPMethod As System.Windows.Forms.Button
+  Friend WithEvents btVerifyCellNo As System.Windows.Forms.Button
+  Friend WithEvents btChangeCellNo As System.Windows.Forms.Button
+  Friend WithEvents btVerifyOTPMethod As System.Windows.Forms.Button
 
 End Class

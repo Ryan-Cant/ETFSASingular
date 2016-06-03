@@ -24,7 +24,8 @@ Public Class TradeCostsController
 			Model.Vat = obj.Vat
 			Model.STT = obj.STT
 			Model.CSDPCost = obj.CSDPCost
-			Model.Brokerage = obj.Brokerage
+      Model.Brokerage = obj.Brokerage
+      Model.MoneyMarkedRate = obj.MoneyMarkedRate
 
 			Return Model
 

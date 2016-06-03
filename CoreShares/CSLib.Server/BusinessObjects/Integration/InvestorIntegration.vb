@@ -781,45 +781,59 @@ Namespace Integration
     End Function
 
 
-    Public Shared Function SendOTPChangeCellNo(Investor As CSLib.Investors.Investor, CellNo As String) As Boolean
+    Public Shared Function SendOTPChangeCellNo(Investor As CSLib.Investors.Investor, CellNo As String) As String
 
-      Dim OTPEmail = CSLib.Security.Crypto.GenerateOTP()
-      Dim OTPSMS = CSLib.Security.Crypto.GenerateOTP()
+      Dim OTPEmail As String = ""
+      Dim OTPSMS As String = ""
+      Dim OTPCombined As String = ""
+      'Dim OTPPreference As Investors.InvestorCommunicationPreference = Investor.InvestorCommunicationPreferenceList.GetItemByType(CommonData.Enums.CommunicationTypes.OTP)
 
       If Not IsNothing(Investor) Then
 
+        If Singular.Misc.IsNullNothingOrEmpty(CellNo) OrElse Investor.CellNo = CellNo Then Return "Cell Number Has Not Changed, or was not supplied."
+
+        'Always verify Cell No with an SMS.
+        OTPSMS = CSLib.Security.Crypto.GenerateOTP()
+        ' If the user is Capturing their Cell for the first time, we only verify VIA SMS.
+        If Not Singular.Misc.IsNullNothingOrEmpty(Investor.CellNo) Then
+          OTPEmail = CSLib.Security.Crypto.GenerateOTP()
+        End If
+        OTPCombined = OTPSMS & OTPEmail
+
         Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdCreateOTP]")
         cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
-        cProc.Parameters.AddWithValue("@OTP", OTPEmail & OTPSMS)
+        cProc.Parameters.AddWithValue("@OTP", OTPCombined)
         cProc.Parameters.AddWithValue("@MinutesToExpire", 60) ' Hour to Expire
         cProc.Parameters.AddWithValue("@CellNo", CellNo)
         cProc.CommandType = CommandType.StoredProcedure
         cProc = cProc.Execute()
 
+        If OTPEmail <> "" Then
+          'Generate Email OTP
+          Dim OTPTemplate = Maintenance.CommunicationTypeList.GetCommunicationTypeList().Where(Function(c) c.CommunicationTypeID = CommonData.Enums.CommunicationTypes.OTP).FirstOrDefault.EmailTemplate
 
-        'Generate Email OTP
-        Dim OTPTemplate = Maintenance.CommunicationTypeList.GetCommunicationTypeList().Where(Function(c) c.CommunicationTypeID = CommonData.Enums.CommunicationTypes.OTP).FirstOrDefault.EmailTemplate
+          OTPTemplate = OTPTemplate.Replace("<OTP>", OTPEmail)
+          Dim Email = Singular.Emails.Email.NewEmail
+          With Email
+            .ToEmailAddress = Investor.EmailAddress
+            .Subject = "OTP"
+            .Body = OTPTemplate
+            .SendAndSave()
+          End With
+        End If
 
-        OTPTemplate = OTPTemplate.Replace("<OTP>", OTPEmail)
-        Dim Email = Singular.Emails.Email.NewEmail
-        With Email
-          .ToEmailAddress = Investor.EmailAddress
-          .Subject = "OTP"
-          .Body = OTPTemplate
-          .SendAndSave()
-        End With
 
-        'Generate SMS OTP
-
+        'Always Generate SMS OTP
         Dim Sms = Singular.SmsSending.Sms.NewSms()
         Sms.Message = "Your one-time PIN is: " & OTPSMS
         Sms.AddRecipient(CellNo, Investor.FirstName & " " & Investor.Surname)
         Sms.SendAndSave()
 
-        Return True
+        Return "Success"
+
       End If
 
-      Return False
+      Return "Investor Not Found"
 
     End Function
 
@@ -853,24 +867,20 @@ Namespace Integration
     End Function
 
 
-    Public Shared Function VerifyOTP(Investor As CSLib.Investors.Investor, OTP As Integer) As Boolean
+    Public Shared Function VerifyOTPCellNo(Investor As CSLib.Investors.Investor, OTP As Integer) As String
 
       If Not IsNothing(Investor) Then
 
-        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdVerifyOTP]")
+        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdVerifyOTPCellNo]")
         cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
         cProc.Parameters.AddWithValue("@OTP", OTP)
         cProc.CommandType = CommandType.StoredProcedure
         cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
         cProc = cProc.Execute()
 
-        If cProc.DataRow(0) = 0 Then
-          Return False
-        Else
-          Return True
-        End If
+        Return cProc.DataRow(0).ToString
       Else
-        Return False
+        Return ""
       End If
 
     End Function

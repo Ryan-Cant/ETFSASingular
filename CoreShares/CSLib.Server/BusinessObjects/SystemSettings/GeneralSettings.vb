@@ -58,6 +58,9 @@ Namespace SystemSettings
     <Category("Trade Cost"), Display(description:="Brokerage")>
     Public Property Brokerage As Decimal
 
+    <Category("Trade Cost"), Display(description:="Money Marked Rate")>
+    Public Property MoneyMarkedRate As Decimal
+
 #End Region
 
 #Region " MySQL Replication database settings "

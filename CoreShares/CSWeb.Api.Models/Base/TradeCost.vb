@@ -45,7 +45,16 @@
 	''' </summary>
 	''' <returns></returns>
 	''' <remarks></remarks>
-	Public Property Brokerage As Decimal
+  Public Property Brokerage As Decimal
+
+  ''' <summary>
+  '''Money Marked Rate
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property MoneyMarkedRate As Decimal
+
+
 
 
 End Class
