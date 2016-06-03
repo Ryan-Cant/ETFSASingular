@@ -1804,7 +1804,7 @@ Public Class Form1
 
     If LoggedIn() Then
 
-      Dim RequestURL = BaseURI + "Investor/RequestOTPChange" + "?CommunicationPreferenceTypeID=" + tbOTPMethod.Text
+      Dim RequestURL = BaseURI + "Investor/ChangeOTPMethod" + "?CommunicationPreferenceTypeID=" + tbOTPMethod.Text
 
       Dim httpWebRequest = DirectCast(WebRequest.Create(RequestURL), HttpWebRequest)
       httpWebRequest.ContentType = "application/json"
@@ -1831,7 +1831,14 @@ Public Class Form1
         Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
         Using streamReader = New StreamReader(httpResponse.GetResponseStream())
           Dim result = streamReader.ReadToEnd()
+          'tbRegGuid.Text = GUID.ToString
           MessageBox.Show(result)
+        End Using
+      Catch ex As System.Net.WebException
+        Using streamReader = New StreamReader(ex.Response.GetResponseStream())
+          Dim result = streamReader.ReadToEnd()
+          'tbRegGuid.Text = GUID.ToString
+          MessageBox.Show(String.Format("{0}{1}{2}", ex.Message, vbCrLf, result))
         End Using
       Catch ex As Exception
         MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Error")
@@ -1891,6 +1898,7 @@ Public Class Form1
 
       Dim RequestURL = BaseURI + "Investor/VerifyCellNo" + "?OTP=" + tbInvestorCellNo.Text
 
+
       Dim httpWebRequest = DirectCast(WebRequest.Create(RequestURL), HttpWebRequest)
       httpWebRequest.ContentType = "application/json"
 
@@ -1916,7 +1924,60 @@ Public Class Form1
         Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
         Using streamReader = New StreamReader(httpResponse.GetResponseStream())
           Dim result = streamReader.ReadToEnd()
+          'tbRegGuid.Text = GUID.ToString
           MessageBox.Show(result)
+        End Using
+      Catch ex As System.Net.WebException
+        Using streamReader = New StreamReader(ex.Response.GetResponseStream())
+          Dim result = streamReader.ReadToEnd()
+          'tbRegGuid.Text = GUID.ToString
+          MessageBox.Show(String.Format("{0}{1}{2}", ex.Message, vbCrLf, result))
+        End Using
+      Catch ex As Exception
+        MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Error")
+      End Try
+    End If
+  End Sub
+
+  Private Sub btVerifyOTPMethod_Click(sender As Object, e As EventArgs) Handles btVerifyOTPMethod.Click
+    If LoggedIn() Then
+
+      Dim RequestURL = BaseURI + "Investor/VerifyOTPMethod" + "?OTP=" + tbOTPMethod.Text
+
+
+      Dim httpWebRequest = DirectCast(WebRequest.Create(RequestURL), HttpWebRequest)
+      httpWebRequest.ContentType = "application/json"
+
+      Dim root As JToken = JObject.Parse(JsonToken)
+      Dim Token As JToken = root("AuthToken")
+      Dim ExpireDate As JToken = root("ExpiryDate")
+
+      httpWebRequest.Headers.Set("Token", Token.ToString)
+      httpWebRequest.Method = "POST"
+
+
+      Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+        streamWriter.Write(False)
+        streamWriter.Flush()
+        streamWriter.Close()
+
+      End Using
+      Try
+
+        TestUtils.OverrideCertificateValidation()
+
+        Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+        Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+          Dim result = streamReader.ReadToEnd()
+          'tbRegGuid.Text = GUID.ToString
+          MessageBox.Show(result)
+        End Using
+      Catch ex As System.Net.WebException
+        Using streamReader = New StreamReader(ex.Response.GetResponseStream())
+          Dim result = streamReader.ReadToEnd()
+          'tbRegGuid.Text = GUID.ToString
+          MessageBox.Show(String.Format("{0}{1}{2}", ex.Message, vbCrLf, result))
         End Using
       Catch ex As Exception
         MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Error")

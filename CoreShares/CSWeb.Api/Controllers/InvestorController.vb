@@ -384,24 +384,23 @@ Public Class InvestorController
 
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
 
-    Dim result = CSLib.Integration.InvestorIntegration.SendOTP(Investor, CommunicationPreferenceTypeID, Nothing)
+    Dim result = CSLib.Integration.InvestorIntegration.SendOTPChangeOTPMethod(Investor, CommunicationPreferenceTypeID)
 
     Dim Response As New APIResponse()
 
     Response.ObjectType = "ChangeOTPMethod"
 
-    If result = 0 Then
+    If result = "Success" Then
+      Response.Success = True
+    Else
       Response.Success = False
 
       Dim ae = New APIValidationMessage()
-      ae.Detail = "OTP Method Change failed."
+      ae.Detail = result
       ae.PrimaryProperty = "CommunicationPreferenceTypeID"
       Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
       ApiErrorList.Add(ae)
       Response.APIValidationMessageList = ApiErrorList
-
-    Else
-      Response.Success = True
     End If
 
     Return Response
@@ -420,6 +419,38 @@ Public Class InvestorController
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
     'TODO: Test This URI Thing
     Dim result = CSLib.Integration.InvestorIntegration.VerifyOTPCellNo(Investor, Uri.EscapeDataString(OTP))
+
+    Dim Response As New APIResponse()
+    Response.ObjectType = "VerifyOTP"
+
+    If result = "Success" Then
+      Response.Success = True
+    Else
+      Response.Success = False
+
+      Dim ae = New APIValidationMessage()
+      ae.Detail = result
+      ae.PrimaryProperty = "OTP"
+      Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+      ApiErrorList.Add(ae)
+      Response.APIValidationMessageList = ApiErrorList
+    End If
+
+    Return Response
+
+  End Function
+
+
+  ''' <summary>
+  ''' This method used to get authentication token
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Function VerifyOTPMethod(ByVal OTP As String) As APIResponse
+
+    Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+    'TODO: Test This URI Thing
+    Dim result = CSLib.Integration.InvestorIntegration.VerifyOTPMethod(Investor, Uri.EscapeDataString(OTP))
 
     Dim Response As New APIResponse()
     Response.ObjectType = "VerifyOTP"

@@ -790,6 +790,7 @@ Namespace Integration
 
       If Not IsNothing(Investor) Then
 
+
         If Singular.Misc.IsNullNothingOrEmpty(CellNo) OrElse Investor.CellNo = CellNo Then Return "Cell Number Has Not Changed, or was not supplied."
 
         'Always verify Cell No with an SMS.
@@ -825,7 +826,7 @@ Namespace Integration
 
         'Always Generate SMS OTP
         Dim Sms = Singular.SmsSending.Sms.NewSms()
-        Sms.Message = "Your one-time PIN is: " & OTPSMS
+        Sms.Message = "Part 1 of Your one-time PIN is: " & OTPSMS
         Sms.AddRecipient(CellNo, Investor.FirstName & " " & Investor.Surname)
         Sms.SendAndSave()
 
@@ -838,11 +839,18 @@ Namespace Integration
     End Function
 
 
-    Public Shared Function SendOTPChangeOTPMethod(Investor As CSLib.Investors.Investor, CommunicationPreferenceTypeID As Integer) As Boolean
+    Public Shared Function SendOTPChangeOTPMethod(Investor As CSLib.Investors.Investor, CommunicationPreferenceTypeID As Integer) As String
 
       Dim OTP = CSLib.Security.Crypto.GenerateOTP()
 
+
       If Not IsNothing(Investor) Then
+        Dim OTPPreference As Investors.InvestorCommunicationPreference = Investor.InvestorCommunicationPreferenceList.GetItemByType(CommonData.Enums.CommunicationTypes.OTP)
+
+        If Singular.Misc.IsNullNothing(CommunicationPreferenceTypeID, True) OrElse OTPPreference.CommunicationPreferenceTypeID = CommunicationPreferenceTypeID Then
+          Return "OTP Method Has Not Changed, or was not supplied."
+        End If
+
 
         Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdCreateOTP]")
         cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
@@ -853,16 +861,18 @@ Namespace Integration
         cProc = cProc.Execute()
 
         'Generate SMS OTP
+        Dim OTPType As String = ""
+        OTPType = IIf(CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email, "Email", "SMS")
 
         Dim Sms = Singular.SmsSending.Sms.NewSms()
-        Sms.Message = "Change default OTP Method to " & CommonData.Enums.CommunicationPreferenceType.Email & " Your one-time PIN is: " & OTP
+        Sms.Message = "Change default OTP Method to " & OTPType & " Your one-time PIN is: " & OTP
         Sms.AddRecipient(Investor.CellNo, Investor.FirstName & " " & Investor.Surname)
         Sms.SendAndSave()
 
-        Return True
+        Return "Success"
       End If
 
-      Return False
+      Return "Investor Not Found"
 
     End Function
 
@@ -880,10 +890,29 @@ Namespace Integration
 
         Return cProc.DataRow(0).ToString
       Else
-        Return ""
+        Return "Investor Not Found"
       End If
 
     End Function
+
+    Public Shared Function VerifyOTPMethod(Investor As CSLib.Investors.Investor, OTP As Integer) As String
+
+      If Not IsNothing(Investor) Then
+
+        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdVerifyOTPMethod]")
+        cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
+        cProc.Parameters.AddWithValue("@OTP", OTP)
+        cProc.CommandType = CommandType.StoredProcedure
+        cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+        cProc = cProc.Execute()
+
+        Return cProc.DataRow(0).ToString
+      Else
+        Return "Investor Not Found"
+      End If
+
+    End Function
+
 
     Public Shared Function GetDetailedStatementFromGlobal(Investor As CSLib.Investors.Investor, PortfolioTypeID As Integer, StartDate As Date, EndDate As Date) As Singular.Documents.Document
 

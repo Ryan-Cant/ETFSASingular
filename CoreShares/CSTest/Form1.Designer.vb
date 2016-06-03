@@ -665,20 +665,20 @@ Partial Class Form1
     '
     'btVerifyOTPMethod
     '
-    Me.btVerifyOTPMethod.Location = New System.Drawing.Point(225, 385)
+    Me.btVerifyOTPMethod.Location = New System.Drawing.Point(254, 385)
     Me.btVerifyOTPMethod.Name = "btVerifyOTPMethod"
-    Me.btVerifyOTPMethod.Size = New System.Drawing.Size(95, 23)
+    Me.btVerifyOTPMethod.Size = New System.Drawing.Size(126, 23)
     Me.btVerifyOTPMethod.TabIndex = 115
-    Me.btVerifyOTPMethod.Text = "Update OTP"
+    Me.btVerifyOTPMethod.Text = "Verify OTP Method"
     Me.btVerifyOTPMethod.UseVisualStyleBackColor = True
     '
     'btUpdateOTPMethod
     '
     Me.btUpdateOTPMethod.Location = New System.Drawing.Point(129, 386)
     Me.btUpdateOTPMethod.Name = "btUpdateOTPMethod"
-    Me.btUpdateOTPMethod.Size = New System.Drawing.Size(95, 23)
+    Me.btUpdateOTPMethod.Size = New System.Drawing.Size(121, 23)
     Me.btUpdateOTPMethod.TabIndex = 114
-    Me.btUpdateOTPMethod.Text = "Update OTP"
+    Me.btUpdateOTPMethod.Text = "Update OTP Method"
     Me.btUpdateOTPMethod.UseVisualStyleBackColor = True
     '
     'Label50
