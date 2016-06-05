@@ -734,6 +734,7 @@ Namespace Integration
 
         If Singular.Misc.IsNullNothing(CommunicationPreferenceTypeID, True) Then
           Dim OTPPreference As Investors.InvestorCommunicationPreference = Investor.InvestorCommunicationPreferenceList.GetItemByType(CommonData.Enums.CommunicationTypes.OTP)
+          If OTPPreference Is Nothing Then Return False
           CommunicationPreferenceTypeID = OTPPreference.CommunicationPreferenceTypeID
         End If
 
@@ -786,6 +787,7 @@ Namespace Integration
       Dim OTPEmail As String = ""
       Dim OTPSMS As String = ""
       Dim OTPCombined As String = ""
+      Dim SMSMessage As String = ""
       'Dim OTPPreference As Investors.InvestorCommunicationPreference = Investor.InvestorCommunicationPreferenceList.GetItemByType(CommonData.Enums.CommunicationTypes.OTP)
 
       If Not IsNothing(Investor) Then
@@ -810,7 +812,7 @@ Namespace Integration
         cProc = cProc.Execute()
 
         If OTPEmail <> "" Then
-          'Generate Email OTP
+          'Generate Email OTP Part 2
           Dim OTPTemplate = Maintenance.CommunicationTypeList.GetCommunicationTypeList().Where(Function(c) c.CommunicationTypeID = CommonData.Enums.CommunicationTypes.OTP).FirstOrDefault.EmailTemplate
 
           OTPTemplate = OTPTemplate.Replace("<OTP>", OTPEmail)
@@ -821,14 +823,19 @@ Namespace Integration
             .Body = OTPTemplate
             .SendAndSave()
           End With
+
+          ' Generate SMS OTP Part 1
+          Dim Sms = Singular.SmsSending.Sms.NewSms()
+          Sms.Message = "Part 1 of Your one-time PIN is: " & OTPSMS
+          Sms.AddRecipient(CellNo, Investor.FirstName & " " & Investor.Surname)
+          Sms.SendAndSave()
+        Else
+          ' Generate SMS OTP
+          Dim Sms = Singular.SmsSending.Sms.NewSms()
+          Sms.Message = "Your one-time PIN is: " & OTPSMS
+          Sms.AddRecipient(CellNo, Investor.FirstName & " " & Investor.Surname)
+          Sms.SendAndSave()
         End If
-
-
-        'Always Generate SMS OTP
-        Dim Sms = Singular.SmsSending.Sms.NewSms()
-        Sms.Message = "Part 1 of Your one-time PIN is: " & OTPSMS
-        Sms.AddRecipient(CellNo, Investor.FirstName & " " & Investor.Surname)
-        Sms.SendAndSave()
 
         Return "Success"
 
@@ -843,31 +850,46 @@ Namespace Integration
 
       Dim OTP = CSLib.Security.Crypto.GenerateOTP()
 
+      ' We need to ensure that this method checks to see if its the first time we are setting the method, in which case we only need to verify if its SMS.
 
       If Not IsNothing(Investor) Then
         Dim OTPPreference As Investors.InvestorCommunicationPreference = Investor.InvestorCommunicationPreferenceList.GetItemByType(CommonData.Enums.CommunicationTypes.OTP)
 
-        If Singular.Misc.IsNullNothing(CommunicationPreferenceTypeID, True) OrElse OTPPreference.CommunicationPreferenceTypeID = CommunicationPreferenceTypeID Then
-          Return "OTP Method Has Not Changed, or was not supplied."
+        If Singular.Misc.IsNullNothing(CommunicationPreferenceTypeID, True) Then
+          Return "OTP Method was not supplied."
+        ElseIf Not IsNothing(OTPPreference) AndAlso OTPPreference.CommunicationPreferenceTypeID = CommunicationPreferenceTypeID Then
+          Return "OTP Method was not changed."
         End If
 
+        If CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS AndAlso Singular.Misc.IsNullNothingOrEmpty(Investor.CellNo) Then
+          Return "A Cell Number must be Supplied and Verified before SMS OTP Method can be selected."
+        End If
 
-        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdCreateOTP]")
-        cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
-        cProc.Parameters.AddWithValue("@OTP", OTP)
-        cProc.Parameters.AddWithValue("@MinutesToExpire", 60) ' Hour to Expire
-        cProc.Parameters.AddWithValue("@CommunicationPreferenceTypeID", Singular.Misc.ZeroNothingDBNull(CommunicationPreferenceTypeID))
-        cProc.CommandType = CommandType.StoredProcedure
-        cProc = cProc.Execute()
+        If Not IsNothing(OTPPreference) Then
 
-        'Generate SMS OTP
-        Dim OTPType As String = ""
-        OTPType = IIf(CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email, "Email", "SMS")
+          ' We have an OTP method, therefore we must verify any changes.
+          Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdCreateOTP]")
+          cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
+          cProc.Parameters.AddWithValue("@OTP", OTP)
+          cProc.Parameters.AddWithValue("@MinutesToExpire", 60) ' Hour to Expire
+          cProc.Parameters.AddWithValue("@CommunicationPreferenceTypeID", Singular.Misc.ZeroNothingDBNull(CommunicationPreferenceTypeID))
+          cProc.CommandType = CommandType.StoredProcedure
+          cProc = cProc.Execute()
 
-        Dim Sms = Singular.SmsSending.Sms.NewSms()
-        Sms.Message = "Change default OTP Method to " & OTPType & " Your one-time PIN is: " & OTP
-        Sms.AddRecipient(Investor.CellNo, Investor.FirstName & " " & Investor.Surname)
-        Sms.SendAndSave()
+          'Generate SMS OTP
+          Dim OTPType As String = ""
+          OTPType = IIf(CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email, "Email", "SMS")
+
+          Dim Sms = Singular.SmsSending.Sms.NewSms()
+          Sms.Message = "Change default OTP Method to " & OTPType & " Your one-time PIN is: " & OTP
+          Sms.AddRecipient(Investor.CellNo, Investor.FirstName & " " & Investor.Surname)
+          Sms.SendAndSave()
+
+        Else
+          'We do not have a default OTP method yet, therefore we must create the defaults without sending verification.
+          UpdateInvestorCommunicationPreferences(Investor, CommunicationPreferenceTypeID)
+          Investor.TrySave(GetType(CSLib.Investors.InvestorList))
+        End If
 
         Return "Success"
       End If
@@ -906,7 +928,15 @@ Namespace Integration
         cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
         cProc = cProc.Execute()
 
+        If cProc.DataRow(0).ToString = "Success" Then
+          Dim UpdatedInvestor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+          Dim OTPPreference As Investors.InvestorCommunicationPreference = UpdatedInvestor.InvestorCommunicationPreferenceList.GetItemByType(CommonData.Enums.CommunicationTypes.OTP)
+          UpdateInvestorCommunicationPreferences(UpdatedInvestor, OTPPreference.CommunicationPreferenceTypeID)
+          Investor.TrySave(GetType(CSLib.Investors.InvestorList))
+        End If
+
         Return cProc.DataRow(0).ToString
+
       Else
         Return "Investor Not Found"
       End If
@@ -983,6 +1013,60 @@ Namespace Integration
       Return Success
 
     End Function
+
+
+    Public Shared Sub UpdateInvestorCommunicationPreferences(ByRef Investor As CSLib.Investors.Investor, OTPMethod As Integer)
+      ' Communication Preferences
+      ' BBishop: At the time of implementing, OTP was the only communication preference exposed to the front end
+      ' and all other communication preferences were defaulted to the same as the OTP preference. 
+      ' This fuctionality has been future proofed using the CommunicationPreferenceType and AllowedCommunicationPreferenceType objects 
+      ' which should be used when more communication preferences are exposed
+      If Investor.InvestorCommunicationPreferenceList IsNot Nothing AndAlso Investor.InvestorCommunicationPreferenceList.Count > 0 Then
+        For Each icp As CSLib.Investors.InvestorCommunicationPreference In Investor.InvestorCommunicationPreferenceList
+          Select Case icp.CommunicationTypeID
+            Case CSLib.CommonData.Enums.CommunicationTypes.OTP ' OTP
+              icp.CommunicationPreferenceTypeID = OTPMethod
+            Case CSLib.CommonData.Enums.CommunicationTypes.Statement ' Statement
+              icp.CommunicationPreferenceTypeID = CSLib.CommonData.Enums.CommunicationPreferenceType.Email ' Statements can only be sent by Email
+            Case CSLib.CommonData.Enums.CommunicationTypes.TradeInstructionNotification ' Trade Instruction Notification
+              icp.CommunicationPreferenceTypeID = OTPMethod
+            Case CSLib.CommonData.Enums.CommunicationTypes.CashDepositsOrWithdrawalsNotification ' Cash Deposits/Withdrawals Notification
+              icp.CommunicationPreferenceTypeID = OTPMethod
+            Case CSLib.CommonData.Enums.CommunicationTypes.LoginNotification ' Login Notification
+              icp.CommunicationPreferenceTypeID = OTPMethod
+          End Select
+        Next
+      Else
+        If OTPMethod <> 0 Then
+          ' OTP
+          With Investor.InvestorCommunicationPreferenceList.AddNew()
+            .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.OTP
+            .CommunicationPreferenceTypeID = OTPMethod
+          End With
+          ' Statement
+          With Investor.InvestorCommunicationPreferenceList.AddNew()
+            .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.Statement
+            .CommunicationPreferenceTypeID = CSLib.CommonData.Enums.CommunicationPreferenceType.Email
+          End With
+          ' Trade Instruction Notification
+          With Investor.InvestorCommunicationPreferenceList.AddNew()
+            .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.TradeInstructionNotification
+            .CommunicationPreferenceTypeID = OTPMethod
+          End With
+          ' Cash Deposits/Withdrawals Notification
+          With Investor.InvestorCommunicationPreferenceList.AddNew()
+            .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.CashDepositsOrWithdrawalsNotification
+            .CommunicationPreferenceTypeID = OTPMethod
+          End With
+          ' Login Notification
+          With Investor.InvestorCommunicationPreferenceList.AddNew()
+            .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.LoginNotification
+            .CommunicationPreferenceTypeID = OTPMethod
+          End With
+        End If
+      End If
+
+    End Sub
 
 #End Region
 

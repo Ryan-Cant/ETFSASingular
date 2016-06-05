@@ -729,7 +729,7 @@ Partial Class Form1
     '
     'btGetFICAStatus
     '
-    Me.btGetFICAStatus.Location = New System.Drawing.Point(308, 6)
+    Me.btGetFICAStatus.Location = New System.Drawing.Point(325, 314)
     Me.btGetFICAStatus.Name = "btGetFICAStatus"
     Me.btGetFICAStatus.Size = New System.Drawing.Size(143, 23)
     Me.btGetFICAStatus.TabIndex = 107
@@ -886,7 +886,7 @@ Partial Class Form1
     '
     'btGetInvestorStatusList
     '
-    Me.btGetInvestorStatusList.Location = New System.Drawing.Point(270, 311)
+    Me.btGetInvestorStatusList.Location = New System.Drawing.Point(336, 18)
     Me.btGetInvestorStatusList.Name = "btGetInvestorStatusList"
     Me.btGetInvestorStatusList.Size = New System.Drawing.Size(143, 23)
     Me.btGetInvestorStatusList.TabIndex = 83

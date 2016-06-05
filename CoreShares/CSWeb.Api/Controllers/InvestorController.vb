@@ -71,55 +71,55 @@ Public Class InvestorController
       End If
     End If
 
-    ' Communication Preferences
-    ' BBishop: At the time of implementing, OTP was the only communication preference exposed to the front end
-    ' and all other communication preferences were defaulted to the same as the OTP preference. 
-    ' This fuctionality has been future proofed using the CommunicationPreferenceType and AllowedCommunicationPreferenceType objects 
-    ' which should be used when more communication preferences are exposed
-    If BusinessObject.InvestorCommunicationPreferenceList IsNot Nothing AndAlso BusinessObject.InvestorCommunicationPreferenceList.Count > 0 Then
-      For Each icp As CSLib.Investors.InvestorCommunicationPreference In BusinessObject.InvestorCommunicationPreferenceList
-        Select Case icp.CommunicationTypeID
-          Case CSLib.CommonData.Enums.CommunicationTypes.OTP ' OTP
-            icp.CommunicationPreferenceTypeID = Model.OTPMethod
-          Case CSLib.CommonData.Enums.CommunicationTypes.Statement ' Statement
-            icp.CommunicationPreferenceTypeID = CSLib.CommonData.Enums.CommunicationPreferenceType.Email ' Statements can only be sent by Email
-          Case CSLib.CommonData.Enums.CommunicationTypes.TradeInstructionNotification ' Trade Instruction Notification
-            icp.CommunicationPreferenceTypeID = Model.OTPMethod
-          Case CSLib.CommonData.Enums.CommunicationTypes.CashDepositsOrWithdrawalsNotification ' Cash Deposits/Withdrawals Notification
-            icp.CommunicationPreferenceTypeID = Model.OTPMethod
-          Case CSLib.CommonData.Enums.CommunicationTypes.LoginNotification ' Login Notification
-            icp.CommunicationPreferenceTypeID = Model.OTPMethod
-        End Select
-      Next
-    Else
-      If Model.OTPMethod <> 0 Then
-        ' OTP
-        With BusinessObject.InvestorCommunicationPreferenceList.AddNew()
-          .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.OTP
-          .CommunicationPreferenceTypeID = Model.OTPMethod
-        End With
-        ' Statement
-        With BusinessObject.InvestorCommunicationPreferenceList.AddNew()
-          .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.Statement
-          .CommunicationPreferenceTypeID = CSLib.CommonData.Enums.CommunicationPreferenceType.Email
-        End With
-        ' Trade Instruction Notification
-        With BusinessObject.InvestorCommunicationPreferenceList.AddNew()
-          .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.TradeInstructionNotification
-          .CommunicationPreferenceTypeID = Model.OTPMethod
-        End With
-        ' Cash Deposits/Withdrawals Notification
-        With BusinessObject.InvestorCommunicationPreferenceList.AddNew()
-          .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.CashDepositsOrWithdrawalsNotification
-          .CommunicationPreferenceTypeID = Model.OTPMethod
-        End With
-        ' Login Notification
-        With BusinessObject.InvestorCommunicationPreferenceList.AddNew()
-          .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.LoginNotification
-          .CommunicationPreferenceTypeID = Model.OTPMethod
-        End With
-      End If
-    End If
+    '' Communication Preferences
+    '' BBishop: At the time of implementing, OTP was the only communication preference exposed to the front end
+    '' and all other communication preferences were defaulted to the same as the OTP preference. 
+    '' This fuctionality has been future proofed using the CommunicationPreferenceType and AllowedCommunicationPreferenceType objects 
+    '' which should be used when more communication preferences are exposed
+    'If BusinessObject.InvestorCommunicationPreferenceList IsNot Nothing AndAlso BusinessObject.InvestorCommunicationPreferenceList.Count > 0 Then
+    '  For Each icp As CSLib.Investors.InvestorCommunicationPreference In BusinessObject.InvestorCommunicationPreferenceList
+    '    Select Case icp.CommunicationTypeID
+    '      Case CSLib.CommonData.Enums.CommunicationTypes.OTP ' OTP
+    '        icp.CommunicationPreferenceTypeID = Model.OTPMethod
+    '      Case CSLib.CommonData.Enums.CommunicationTypes.Statement ' Statement
+    '        icp.CommunicationPreferenceTypeID = CSLib.CommonData.Enums.CommunicationPreferenceType.Email ' Statements can only be sent by Email
+    '      Case CSLib.CommonData.Enums.CommunicationTypes.TradeInstructionNotification ' Trade Instruction Notification
+    '        icp.CommunicationPreferenceTypeID = Model.OTPMethod
+    '      Case CSLib.CommonData.Enums.CommunicationTypes.CashDepositsOrWithdrawalsNotification ' Cash Deposits/Withdrawals Notification
+    '        icp.CommunicationPreferenceTypeID = Model.OTPMethod
+    '      Case CSLib.CommonData.Enums.CommunicationTypes.LoginNotification ' Login Notification
+    '        icp.CommunicationPreferenceTypeID = Model.OTPMethod
+    '    End Select
+    '  Next
+    'Else
+    '  If Model.OTPMethod <> 0 Then
+    '    ' OTP
+    '    With BusinessObject.InvestorCommunicationPreferenceList.AddNew()
+    '      .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.OTP
+    '      .CommunicationPreferenceTypeID = Model.OTPMethod
+    '    End With
+    '    ' Statement
+    '    With BusinessObject.InvestorCommunicationPreferenceList.AddNew()
+    '      .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.Statement
+    '      .CommunicationPreferenceTypeID = CSLib.CommonData.Enums.CommunicationPreferenceType.Email
+    '    End With
+    '    ' Trade Instruction Notification
+    '    With BusinessObject.InvestorCommunicationPreferenceList.AddNew()
+    '      .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.TradeInstructionNotification
+    '      .CommunicationPreferenceTypeID = Model.OTPMethod
+    '    End With
+    '    ' Cash Deposits/Withdrawals Notification
+    '    With BusinessObject.InvestorCommunicationPreferenceList.AddNew()
+    '      .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.CashDepositsOrWithdrawalsNotification
+    '      .CommunicationPreferenceTypeID = Model.OTPMethod
+    '    End With
+    '    ' Login Notification
+    '    With BusinessObject.InvestorCommunicationPreferenceList.AddNew()
+    '      .CommunicationTypeID = CSLib.CommonData.Enums.CommunicationTypes.LoginNotification
+    '      .CommunicationPreferenceTypeID = Model.OTPMethod
+    '    End With
+    '  End If
+    'End If
 
   End Sub
 
