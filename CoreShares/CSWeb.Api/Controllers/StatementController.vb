@@ -7,7 +7,7 @@ Public Class StatementController
 
 
 	''' <summary>
-	'''This method Request a statemnt
+  ''' Requests a statement from Global and returns the Statement as a Byte Array.
 	''' </summary>
 	''' <returns></returns>
 	''' <remarks></remarks>
@@ -33,7 +33,9 @@ Public Class StatementController
 
 
 	''' <summary>
-	'''This method Request the Tax certificate
+  ''' Requests a Tax Certificate from Global and returns as a Byte Array.
+  ''' Currently not Functioning as there is no functionality for this at Global.
+  ''' A notification should be displayed to the user to contact the call centre.
 	''' </summary>
 	''' <returns></returns>
 	''' <remarks></remarks>
@@ -42,8 +44,8 @@ Public Class StatementController
     ' --------------For testing --------------------------
     'CSLib.Integration.InvestorIntegration.GenerateStatementEmails()
     ' --------------For testing --------------------------
-    Dim DetailedStatement As Singular.Documents.Document
-    'Dim DetailedStatement = Singular.Documents.Document.NewDocument
+    'Dim DetailedStatement As Singular.Documents.Document
+    Dim DetailedStatement = Singular.Documents.Document.NewDocument
 
     ''DetailedStatement = Singular.Documents.Document.GetDocument(21)
 

@@ -7,7 +7,7 @@ Public Class TradeCostsController
 	Inherits ApiController
 
 	''' <summary>
-	''' Returns all Trade Costs
+  ''' Returns all Trade Costs and Rates
 	''' </summary>
 	''' <returns></returns>
 	''' <remarks></remarks>

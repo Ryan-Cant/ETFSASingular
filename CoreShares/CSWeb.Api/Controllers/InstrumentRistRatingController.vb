@@ -4,10 +4,8 @@ Imports System.Web.Http
 Public Class InstrumentRiskRatingController
   Inherits APIControllerBase(Of CSLib.Maintenance.InstrumentRiskRating, CSLib.Maintenance.InstrumentRiskRatingList, Api.Models.InstrumentRiskRating)
 
-
-
 	''' <summary>
-	''' Returns all Instrument Ratings
+  ''' Returns all Instrument Risk Ratings
 	''' <returns></returns>
 	''' <remarks></remarks>
 	''' </summary>

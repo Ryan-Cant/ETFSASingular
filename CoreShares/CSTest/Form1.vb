@@ -1052,7 +1052,7 @@ Public Class Form1
 
 
 
-  Private Sub btFica_Click(sender As Object, e As EventArgs) Handles btFica.Click
+  Private Sub btFica_Click(sender As Object, e As EventArgs)
 
     If LoggedIn() Then
       'Dim a = CSLib.Integration.InvestorIntegration.SubmitFICAVerification()

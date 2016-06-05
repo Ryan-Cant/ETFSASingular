@@ -4,94 +4,7 @@ Imports System.Web.Http
 Public Class InvestorController
   Inherits APIControllerBase(Of CSLib.Investors.Investor, CSLib.Investors.InvestorList, Api.Models.Investor)
 
-    ''' <summary>
-    ''' This methods returns an Investor
-    ''' </summary>
-    ''' <returns></returns>
-    ''' <remarks></remarks>
-  Public Function GetInvestor() As Api.Models.Investor
-
-    Dim list As List(Of Api.Models.Investor) = GetList(GetListFromBusinessObject())
-    Dim inv As Api.Models.Investor = Nothing
-    If list.Count > 0 Then
-      inv = list(0)
-    Else
-      Throw New HttpException(410, "Investor not found.")
-    End If
-    Return inv
-
-  End Function
-
-
-  ''' <summary>
-  ''' Updates investor details and validates rules based on current investor status.
-  ''' Password is required if the investor
-  ''' </summary>
-  ''' <returns></returns>
-  ''' <remarks></remarks>
-  Public Function PutInvestor(<FromBody()> ByVal Model As Api.Models.InvestorSign) As APIResponse
-
-    Dim Investor As CSLib.Investors.Investor = GetItemFromBusinessObject()
-
-    If Investor.InvestorStatusID >= 8 AndAlso _
-        Not CSLib.Integration.InvestorIntegration.ValidateUserPassword(CSLib.Security.CSWebSecurity.CurrentIdentity.UserID, Model.Password) Then
-      Throw New HttpException(401, "Unauthorised")
-    Else
-      If Investor.InvestorStatusID >= 8 Then
-        Investor.AddressFailedReason = "User Details updated, Address must be re-submitted"
-        Investor.FicaVerified = False
-      End If
-      Return Put(Investor, Model)
-    End If
-
-  End Function
-
-
-  ''' <summary>
-  ''' FOR TESTING PURPOSES! TO BE REMOVED!
-  ''' This Method updates both ID and Proof od address to FICA verified without posting to TIM.
-  ''' Bank Details must be verified as well before the investor is FICA approved.
-  ''' The correct process is to submit a document. Each ducument will be submitted to TIM and then verified.
-  ''' </summary>
-  ''' <returns></returns>
-  ''' <remarks></remarks>
-  Public Function GetFICAVerified() As Api.Models.Investor
-
-    '  TODO: Chase - Change this to be 2 seperate methods, one for ID and one for Address\
-    ' It should use the same function as it does below, but should include an extra perameter for document type to be authorised.
-    ' Then the function below should only send that doc
-    ' Once all that is done, call the cmdUpdateFicaStatus Stored proc to do the update.
-    ' Update these two procs (UpdROCallCentreInvestorDocumentList, updHyphenVerification) to update the IDApproved and AddressApproved status to use cmdUpdateFicaStatus
-    ' Also update the UpdInvestor proc and API method to rather use this when changing fica status if possible.
-    Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-
-    ' Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
-    ' If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).BypassFicaSubmit Then
-    Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
-    cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
-    cProc.Parameters.AddWithValue("@InvestorFICAStatusIDIdentity", CSLib.CommonData.Enums.InvestorFICAStatus.Approved)
-    cProc.Parameters.AddWithValue("@InvestorFICAStatusIDAddress", CSLib.CommonData.Enums.InvestorFICAStatus.Approved)
-    cProc.Parameters.AddWithValue("@ErrorMessage", "")
-    cProc.Parameters.AddWithValue("@tim_id", "")
-    cProc = cProc.Execute()
-    'Else
-    'TODO: Handle false response and build API response error list
-    'CSLib.Integration.InvestorIntegration.SubmitFICAVerification(Investor)
-    'End If
-
-
-    Dim list As List(Of Api.Models.Investor) = GetList(GetListFromBusinessObject)
-    Dim inv As Api.Models.Investor = Nothing
-    If list.Count > 0 Then
-      inv = list(0)
-    Else
-      Throw New HttpException(410, "Investor not found.")
-    End If
-
-    Return inv
-
-  End Function
-
+#Region " Investor Helpers "
 
   Protected Overloads Function GetItemFromBusinessObject() As CSLib.Investors.Investor
 
@@ -128,7 +41,6 @@ Public Class InvestorController
     Return invList
 
   End Function
-
 
   Protected Overrides Sub SetObjectCustomMappedProperties(ByRef BusinessObject As CSLib.Investors.Investor, ByVal Model As Api.Models.Investor)
 
@@ -266,14 +178,108 @@ Public Class InvestorController
 
   End Sub
 
+#End Region
+
+
+
+
 
   ''' <summary>
-  ''' This method is used to Change Password
+  ''' This methods returns the current logged in Investor.
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Function GetInvestor() As Api.Models.Investor
+
+    Dim list As List(Of Api.Models.Investor) = GetList(GetListFromBusinessObject())
+    Dim inv As Api.Models.Investor = Nothing
+    If list.Count > 0 Then
+      inv = list(0)
+    Else
+      Throw New HttpException(410, "Investor not found.")
+    End If
+    Return inv
+
+  End Function
+
+
+  ''' <summary>
+  ''' Updates investor details and validates rules based on current investor status.
+  ''' Password is required if the investor
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Function PutInvestor(<FromBody()> ByVal Model As Api.Models.InvestorSign) As APIResponse
+
+    Dim Investor As CSLib.Investors.Investor = GetItemFromBusinessObject()
+
+    If Investor.InvestorStatusID >= 8 AndAlso _
+        Not CSLib.Integration.InvestorIntegration.ValidateUserPassword(CSLib.Security.CSWebSecurity.CurrentIdentity.UserID, Model.Password) Then
+      Throw New HttpException(401, "Unauthorised")
+    Else
+      If Investor.InvestorStatusID >= 8 Then
+        Investor.AddressFailedReason = "User Details updated, Address must be re-submitted"
+        Investor.FicaVerified = False
+      End If
+      Return Put(Investor, Model)
+    End If
+
+  End Function
+
+
+  ' ''' <summary>
+  ' ''' FOR TESTING PURPOSES! TO BE REMOVED!
+  ' ''' This Method updates both ID and Proof od address to FICA verified without posting to TIM.
+  ' ''' Bank Details must be verified as well before the investor is FICA approved.
+  ' ''' The correct process is to submit a document. Each ducument will be submitted to TIM and then verified.
+  ' ''' </summary>
+  ' ''' <returns></returns>
+  ' ''' <remarks></remarks>
+  'Public Function GetFICAVerified() As Api.Models.Investor
+
+  '  '  TODO: Chase - Change this to be 2 seperate methods, one for ID and one for Address\
+  '  ' It should use the same function as it does below, but should include an extra perameter for document type to be authorised.
+  '  ' Then the function below should only send that doc
+  '  ' Once all that is done, call the cmdUpdateFicaStatus Stored proc to do the update.
+  '  ' Update these two procs (UpdROCallCentreInvestorDocumentList, updHyphenVerification) to update the IDApproved and AddressApproved status to use cmdUpdateFicaStatus
+  '  ' Also update the UpdInvestor proc and API method to rather use this when changing fica status if possible.
+  '  Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+
+  '  ' Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
+  '  ' If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).BypassFicaSubmit Then
+  '  Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
+  '  cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
+  '  cProc.Parameters.AddWithValue("@InvestorFICAStatusIDIdentity", CSLib.CommonData.Enums.InvestorFICAStatus.Approved)
+  '  cProc.Parameters.AddWithValue("@InvestorFICAStatusIDAddress", CSLib.CommonData.Enums.InvestorFICAStatus.Approved)
+  '  cProc.Parameters.AddWithValue("@ErrorMessage", "")
+  '  cProc.Parameters.AddWithValue("@tim_id", "")
+  '  cProc = cProc.Execute()
+  '  'Else
+  '  'TODO: Handle false response and build API response error list
+  '  'CSLib.Integration.InvestorIntegration.SubmitFICAVerification(Investor)
+  '  'End If
+
+
+  '  Dim list As List(Of Api.Models.Investor) = GetList(GetListFromBusinessObject)
+  '  Dim inv As Api.Models.Investor = Nothing
+  '  If list.Count > 0 Then
+  '    inv = list(0)
+  '  Else
+  '    Throw New HttpException(410, "Investor not found.")
+  '  End If
+
+  '  Return inv
+
+  'End Function
+
+
+  ''' <summary>
+  ''' This method is used to Change the Investor's Password
+  ''' Investor Must be Logged in to change pasword.
   ''' </summary>
   ''' <returns></returns>
   ''' <remarks></remarks>
   Public Function ChangePassword(<FromBody()> ByVal Model As Api.Models.ChangePassword) As APIResponse
-
 
     Dim Response As New APIResponse()
     Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
@@ -312,7 +318,8 @@ Public Class InvestorController
 
 
   ''' <summary>
-  ''' This method used to generate one time password
+  ''' This is the Generic method used to Generate and Send an OTP to the Investor.
+  ''' The Investor's Default OTP Communication Method will be used (Email / SMS).
   ''' </summary>
   ''' <returns></returns>
   ''' <remarks></remarks>
@@ -346,8 +353,9 @@ Public Class InvestorController
 
 
   ''' <summary>
-  ''' Method used to Change the Investor's CellNo.
-  ''' An OTP will be sent to the new number, and Notifications will be sent to The old number and Email.
+  ''' Method used to Change the Investor's Cell Number.
+  ''' An OTP will be generated and split, the first half is sent to the new number and the other half to the Email Address.
+  ''' Notifications will be sent to The old number and Email.
   ''' </summary>
   ''' <param name="CellNo"></param>
   ''' <returns></returns>
@@ -380,6 +388,13 @@ Public Class InvestorController
   End Function
 
 
+  ''' <summary>
+  ''' Method used to Change the Investor's Default OTP Communication Preference.
+  ''' An OTP will be generated and sent to the investor's Current Cell Number.
+  ''' </summary>
+  ''' <param name="CommunicationPreferenceTypeID"></param>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Function ChangeOTPMethod(ByVal CommunicationPreferenceTypeID As Integer) As APIResponse
 
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
@@ -410,10 +425,12 @@ Public Class InvestorController
 
 
   ''' <summary>
-	''' This method used to get authentication token
-    ''' </summary>
-    ''' <returns></returns>
-    ''' <remarks></remarks>
+  ''' This method is used to verify the Investor's new Cell Number.
+  ''' The OTP provided will be the concatenated OTP from the SMS and the Email.
+  ''' </summary>
+  ''' <param name="OTP"></param>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Function VerifyCellNo(ByVal OTP As String) As APIResponse
 
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
@@ -442,8 +459,9 @@ Public Class InvestorController
 
 
   ''' <summary>
-  ''' This method used to get authentication token
+  ''' This method is used to verify the Investor's default OTP method change.
   ''' </summary>
+  ''' <param name="OTP"></param>
   ''' <returns></returns>
   ''' <remarks></remarks>
   Public Function VerifyOTPMethod(ByVal OTP As String) As APIResponse

@@ -10,7 +10,7 @@
 	Public Property BankAccountTypeID As Integer
 
 	''' <summary>
-	'''A type of a Bank Account
+  ''' The type of a Bank Account
 	''' </summary>
 	''' <returns></returns>
 	''' <remarks></remarks>

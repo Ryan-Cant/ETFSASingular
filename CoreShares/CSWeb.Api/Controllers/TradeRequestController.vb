@@ -4,33 +4,9 @@ Imports System.Web.Http
 Public Class TradeRequestController
   Inherits APIControllerBase(Of CSLib.Trades.TradeBatch, CSLib.Trades.TradeBatchList, Api.Models.TradeRequests.TradeRequest)
 
-  'Public Function GetTradeRequest(ByVal guidString As String) As Api.Models.TradeRequests.TradeRequest
-
-  '  'TODO: do some magic here to get the batch to return a trade request
-  '  Dim TradeBatchList As CSLib.Trades.TradeBatchList = CSLib.Trades.TradeBatchList.GetTradeBatchList(guidString)
-  '  Dim TradeBatch As CSLib.Trades.TradeBatch = Nothing
-  '  If TradeBatchList.Count > 0 Then
-  '    TradeBatch = TradeBatchList(0)
-  '  End If
-
-  '  Return GetItem(TradeBatch)
-
-  'End Function
-
-  'Public Function GetTradeRequestList() As List(Of Api.Models.TradeRequests.TradeRequest)
-
-  '  'TODO: do some magic here to get the batch to return a trade request
-
-
-  '  Return GetList(CSLib.Trades.TradeBatchList.GetTradeBatchList())
-
-  'End Function
-
-
-
 
 	''' <summary>
-	''' 	''' 	''' This method creats a purchase to submit at a later stage
+  ''' This method creats a purchase to be submitted to global when the scheduler runs.
 	''' <returns></returns>
 	''' <remarks></remarks>
 	''' </summary>
@@ -65,7 +41,7 @@ Public Class TradeRequestController
 
 
 	''' <summary>
-	''' This method sells the existing ETFs
+  ''' This method creats a Sale Request to be submitted to global when the scheduler runs.
 	''' <returns></returns>
 	''' <remarks></remarks>
 	''' </summary>
@@ -99,7 +75,8 @@ Public Class TradeRequestController
 
 
 	''' <summary>
-	''' This method is used to transfer one instrument to another
+  ''' This method is used to transfer one instrument to another.
+  '''Currently only used the switch from the Money market Instrument but can be used for any switch. 
 	''' <returns></returns>
 	''' <remarks></remarks>
 	''' </summary>
@@ -137,34 +114,6 @@ Public Class TradeRequestController
 
   End Function
 
-  'Public Function DepositFunds(<FromBody()> ByVal Model As Api.Models.TradeRequests.Withdrawal) As APIResponse
-
-  '  Dim Tr = CSLib.Integration.InvestorIntegration.CreateDepositTradeRequest(Model.PortfolioID, Model.Amount)
-
-
-  '  Dim Response As New APIResponse()
-
-  '  With Tr.TrySave(GetType(CSLib.Trades.TradeRequestList))
-  '    Response.Success = .Success
-  '    Response.GUID = Tr.Guid
-  '    If Not .Success Then
-  '      If .Error IsNot Nothing Then
-  '        Throw .Error
-  '      End If
-
-  '      Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
-
-  '      APIHelpers.BuildErrorLists(ApiErrorList, Tr)
-
-  '      Response.APIValidationMessageList = ApiErrorList
-  '    End If
-  '  End With
-
-
-  '  Return Response
-
-
-  'End Function
 
 End Class
 

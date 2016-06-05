@@ -27,10 +27,5 @@ Public Class InvestorDocumentController
 
   End Function
 
-  'Public Function PostInvestorDocument(<FromBody()> ByVal Model As Api.Models.InvestorDocument) As APIResponse
-
-  '  Return Post(Model)
-
-  'End Function
 
 End Class

@@ -86,7 +86,6 @@ Partial Class Form1
     Me.tbDocPath = New System.Windows.Forms.TextBox()
     Me.Label33 = New System.Windows.Forms.Label()
     Me.tbProvinceID = New System.Windows.Forms.TextBox()
-    Me.btFica = New System.Windows.Forms.Button()
     Me.Label14 = New System.Windows.Forms.Label()
     Me.tbAddressFailedReason = New System.Windows.Forms.TextBox()
     Me.btGetProvinceList = New System.Windows.Forms.Button()
@@ -584,7 +583,6 @@ Partial Class Form1
     Me.TabPage2.Controls.Add(Me.tbDocPath)
     Me.TabPage2.Controls.Add(Me.Label33)
     Me.TabPage2.Controls.Add(Me.tbProvinceID)
-    Me.TabPage2.Controls.Add(Me.btFica)
     Me.TabPage2.Controls.Add(Me.Label14)
     Me.TabPage2.Controls.Add(Me.tbAddressFailedReason)
     Me.TabPage2.Controls.Add(Me.btGetProvinceList)
@@ -861,15 +859,6 @@ Partial Class Form1
     Me.tbProvinceID.Size = New System.Drawing.Size(112, 20)
     Me.tbProvinceID.TabIndex = 88
     '
-    'btFica
-    '
-    Me.btFica.Location = New System.Drawing.Point(486, 18)
-    Me.btFica.Name = "btFica"
-    Me.btFica.Size = New System.Drawing.Size(111, 23)
-    Me.btFica.TabIndex = 87
-    Me.btFica.Text = "Submit Fica"
-    Me.btFica.UseVisualStyleBackColor = True
-    '
     'Label14
     '
     Me.Label14.AutoSize = True
@@ -984,7 +973,7 @@ Partial Class Form1
     'Label31
     '
     Me.Label31.AutoSize = True
-    Me.Label31.Location = New System.Drawing.Point(270, 346)
+    Me.Label31.Location = New System.Drawing.Point(485, 6)
     Me.Label31.Name = "Label31"
     Me.Label31.Size = New System.Drawing.Size(86, 13)
     Me.Label31.TabIndex = 73
@@ -992,7 +981,7 @@ Partial Class Form1
     '
     'tbInvestorStatusID
     '
-    Me.tbInvestorStatusID.Location = New System.Drawing.Point(270, 362)
+    Me.tbInvestorStatusID.Location = New System.Drawing.Point(485, 22)
     Me.tbInvestorStatusID.Name = "tbInvestorStatusID"
     Me.tbInvestorStatusID.Size = New System.Drawing.Size(112, 20)
     Me.tbInvestorStatusID.TabIndex = 41
@@ -1847,7 +1836,6 @@ Partial Class Form1
   Friend WithEvents btGetProvinceList As System.Windows.Forms.Button
   Friend WithEvents Label14 As System.Windows.Forms.Label
   Friend WithEvents tbAddressFailedReason As System.Windows.Forms.TextBox
-  Friend WithEvents btFica As System.Windows.Forms.Button
   Friend WithEvents Label33 As System.Windows.Forms.Label
   Friend WithEvents tbProvinceID As System.Windows.Forms.TextBox
   Friend WithEvents Label5 As System.Windows.Forms.Label

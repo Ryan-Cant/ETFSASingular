@@ -45,11 +45,12 @@ Public Class RecurringTradeRequestController
 
   End Function
 
-    ''' <summary>
-	''' This method sends the Trade Requests
-    ''' </summary>
-    ''' <returns></returns>
-    ''' <remarks></remarks>
+  ''' <summary>
+  ''' Inserts or Updates the recurring trade request.
+  ''' </summary>
+  ''' <param name="Model"></param>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Function PostRecurringTradeRequest(<FromBody()> ByVal Model As Api.Models.RecurringTradeRequestPost) As APIResponse
 
     Dim rtr = CSLib.Integration.InvestorIntegration.CreateRecurringTradeRequest(Model.PortfolioTypeID, Model.DebitOrderDay, Model.InstrumentID, Model.Amount)
@@ -77,11 +78,11 @@ Public Class RecurringTradeRequestController
 
 
   End Function
-	''' <summary>This method cancels the recurring Trade requests
-	''' </summary>
-	''' <returns></returns>
-	''' <remarks></remarks>
 
+  ''' <summary>This method cancels the recurring Trade requests
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Function CancelRecurringTradeRequest(<FromBody()> ByVal Model As Api.Models.RecurringTradeRequestCancel) As APIResponse
 
     ' TODO: Change this to CancelRecurringTradeRequest

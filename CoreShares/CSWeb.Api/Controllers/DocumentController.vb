@@ -103,21 +103,21 @@ Public Class DocumentController
   End Function
 
 
+  ' ''' <summary>
+  ' ''' Returns the Document of a Specified DocumentID
+  ' ''' </summary>
+  ' ''' <returns></returns>
+  ' ''' <remarks></remarks>
+  'Public Function GetDocument(DocumentID As Integer) As System.Net.Http.HttpResponseMessage 'Singular.Documents.Document
+
+  '  Dim Document = Singular.Documents.Document.GetDocument(DocumentID)
+
+  '  Return Request.CreateResponse(HttpStatusCode.OK, Document, New FileMediaFormatter())
+  'End Function
+
+
   ''' <summary>
-  ''' Returns the Document of a Specified DocumentID
-  ''' </summary>
-  ''' <returns></returns>
-  ''' <remarks></remarks>
-  Public Function GetDocument(DocumentID As Integer) As System.Net.Http.HttpResponseMessage 'Singular.Documents.Document
-
-    Dim Document = Singular.Documents.Document.GetDocument(DocumentID)
-
-    Return Request.CreateResponse(HttpStatusCode.OK, Document, New FileMediaFormatter())
-  End Function
-
-
-  ''' <summary>
-  ''' Returns Document  of a specific Type ID
+  ''' Returns Maintenance Document  of a specific Type ID
   ''' </summary>
   ''' <returns></returns>
   ''' <remarks></remarks>

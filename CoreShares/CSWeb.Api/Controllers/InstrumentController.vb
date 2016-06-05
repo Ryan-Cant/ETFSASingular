@@ -4,12 +4,11 @@ Imports System.Web.Http
 Public Class InstrumentController
   Inherits APIControllerBase(Of CSLib.Maintenance.Instrument, CSLib.Maintenance.InstrumentList, Api.Models.Instrument)
 
-    ''' <summary>
-    '''Returns all Intruments
-    ''' </summary>
-    ''' <returns></returns>
-    ''' <remarks></remarks>
-
+  ''' <summary>
+  '''Returns all Intruments Including Instrument information from Global.
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Function GetInstrumentList() As List(Of Api.Models.Instrument)
 
     Dim InstrumentList = CSLib.Maintenance.InstrumentList.GetInstrumentList()
@@ -21,11 +20,11 @@ Public Class InstrumentController
 
 
 	''' <summary>
-	'''Returns all Tradabele Instruments of a specified InstrumentID
+  '''Returns all Tradabele Instruments.
 	''' </summary>
 	''' <returns></returns>
 	''' <remarks></remarks>
-  Public Function GetTradeableInstrumentList(InstrumentID As Integer) As List(Of Api.Models.Instrument)
+  Public Function GetTradeableInstrumentList() As List(Of Api.Models.Instrument)
 
     Dim InstrumentList = CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, True, False, False)
     CSLib.Integration.InvestorIntegration.UpdateInstrumentListPrices(InstrumentList)

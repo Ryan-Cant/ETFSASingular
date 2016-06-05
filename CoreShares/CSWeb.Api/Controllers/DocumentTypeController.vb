@@ -1,9 +1,6 @@
 ﻿Imports System.Net
 Imports System.Web.Http
 
-
-
-
 Public Class DocumentTypeController
   Inherits APIControllerBase(Of CSLib.Maintenance.DocumentType, CSLib.Maintenance.DocumentTypeList, Api.Models.DocumentType)
 

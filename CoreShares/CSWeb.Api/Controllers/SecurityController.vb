@@ -15,7 +15,7 @@ Public Class SecurityController
   End Class
 
   ''' <summary>
-  ''' Method used to get authentication token
+  ''' Method used to get authentication token required for any requests that require authentication.
   ''' </summary>
   ''' <returns></returns>
   ''' <remarks></remarks>
@@ -285,19 +285,21 @@ Public Class SecurityController
 
 
 
-  <AllowAnonymous>
-  Public Function ThrowException(ByVal ThrowEx As Boolean) As APIResponse
+  '<AllowAnonymous>
+  'Public Function ThrowException(ByVal ThrowEx As Boolean) As APIResponse
 
-    'Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
-    'APIHelpers.AddCustomResponseHeaders(HttpResponse)
+  '  'Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
+  '  'APIHelpers.AddCustomResponseHeaders(HttpResponse)
 
-    If ThrowEx Then
-      Throw New HttpResponseException(HttpStatusCode.Conflict)
-    Else
-      Return New APIResponse()
-    End If
+  '  If ThrowEx Then
+  '    Throw New HttpResponseException(HttpStatusCode.Conflict)
+  '  Else
+  '    Return New APIResponse()
+  '  End If
 
-  End Function
+  'End Function
+
+
 
   ''' <summary>
   ''' !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! FOR TESTING ONLY !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!

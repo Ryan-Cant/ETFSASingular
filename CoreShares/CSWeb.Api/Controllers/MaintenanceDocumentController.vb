@@ -5,10 +5,8 @@ Public Class MaintenanceDocumentController
 	Inherits APIControllerBase(Of CSLib.Maintenance.MaintenanceDocument, CSLib.Maintenance.MaintenanceDocumentList, Api.Models.MaintenanceDocument)
 
 
-
-
 	''' <summary>
-	''' Returns Document  of a specific Type ID
+  ''' Returns a list of Maintenance documents.
 	''' </summary>
 	''' <returns></returns>
 	''' <remarks></remarks>

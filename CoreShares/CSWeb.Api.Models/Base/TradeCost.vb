@@ -48,7 +48,7 @@
   Public Property Brokerage As Decimal
 
   ''' <summary>
-  '''Money Marked Rate
+  '''Money Marked Instrument Rate 
   ''' </summary>
   ''' <returns></returns>
   ''' <remarks></remarks>
