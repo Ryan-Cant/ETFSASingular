@@ -19,38 +19,38 @@ Public Class HyphenScheduleProgram
 
   Protected Overrides Sub TimeUp()
 
-    Dim list As HyphenVerificationList = HyphenVerificationList.GetHyphenVerificationList(False, Nothing)
+    Dim listSubmit As HyphenVerificationList = HyphenVerificationList.GetHyphenVerificationList(False, Nothing)
+    Dim listResponse As HyphenVerificationList = HyphenVerificationList.GetHyphenVerificationList(True, False)
     Dim obj As Singular.SaveHelper
-    If list.Count > 0 Then
-      WriteProgress(String.Format("Found {0} bank details to submit", list.Count))
+    If listSubmit.Count > 0 Then
+      WriteProgress(String.Format("Found {0} bank details to submit", listSubmit.Count))
       Try
-        list.Verify()
+        listSubmit.Verify()
       Catch ex As Exception
         WriteProgress(String.Format("Error during bank details query: {0}", Singular.Debug.RecurseExceptionMessage(ex)))
       Finally
-        obj = list.TrySave
+        obj = listSubmit.TrySave
       End Try
-      list = obj.SavedObject
+      listSubmit = obj.SavedObject
       If obj.Success Then
-        WriteProgress(String.Format("{0} bank details to submitted for verification", list.Where(Function(f) f.RequestSentDateTime.HasValue).Count))
+        WriteProgress(String.Format("{0} bank details to submitted for verification", listSubmit.Where(Function(f) f.RequestSentDateTime.HasValue).Count))
       Else
         WriteProgress(String.Format("Error submitting: {0}", obj.ErrorText))
       End If
     End If
 
-    list = HyphenVerificationList.GetHyphenVerificationList(Nothing, False)
-    If list.Count > 0 Then
-      WriteProgress(String.Format("Found {0} bank details to query", list.Count))
+    If listResponse.Count > 0 Then
+      WriteProgress(String.Format("Found {0} bank details to query", listResponse.Count))
       Try
-        list.Query()
+        listResponse.Query()
       Catch ex As Exception
         WriteProgress(String.Format("Error during bank details query: {0}", Singular.Debug.RecurseExceptionMessage(ex)))
       Finally
-        obj = list.TrySave
+        obj = listResponse.TrySave
       End Try
-      list = obj.SavedObject
+      listResponse = obj.SavedObject
       If obj.Success Then
-        WriteProgress(String.Format("{0} bank details' status queried", list.Where(Function(f) f.ResponseDateTime.HasValue).Count))
+        WriteProgress(String.Format("{0} bank details' status queried", listResponse.Where(Function(f) f.ResponseDateTime.HasValue).Count))
       Else
         WriteProgress(String.Format("Error querying: {0}", obj.ErrorText))
       End If
