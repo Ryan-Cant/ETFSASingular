@@ -947,13 +947,18 @@ Namespace API
         Public Property citizenship As String '(STRING, e.g. CITIZEN, RESIDENT, NON_RESIDENT)
         Public Property first_name As String '(STRING - ALPHA, DASH and SPACE)
         Public Property second_names As String '(STRING - ALPHA, DASH and SPACE)
-        Public Property last_name As String '(STRING - ALPHA, DASH and SPACE)
+        Public Property surname As String '(STRING - ALPHA, DASH and SPACE)
         Public Property gender As String '(STRING - M or F)
-        Public Property date_of_birth As String '(DATE - YYYYMMDD)
-        Public Property age As String '(INTEGER)
+        Public Property date_of_birth As Date '(DATE - YYYYMMDD)
+        Public Property age As Integer '(INTEGER)
         Public Property vital_status As String '(STRING, e.g DECEASED, ALIVE)
-        Public Property has_tim_profile As String '(BOOL - TRUE or FALSE)
+        Public ReadOnly Property has_tim_profile As Boolean '(BOOL - TRUE or FALSE)
+          Get
+            Return Not String.IsNullOrEmpty(tim_id)
+          End Get
+        End Property
         Public Property photo As String '- URL Encoded Base64 string of the image data of the identity photo,
+        Public Property tim_id As String '(STRING, e.g. ID, DRIVERS, PASSPORT)
 
       End Class
 

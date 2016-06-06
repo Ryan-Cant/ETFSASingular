@@ -139,6 +139,9 @@
     If i.ProvinceID <> 0 Then Province = CSLib.Maintenance.ROProvinceList.GetROProvinceList.GetItem(i.ProvinceID).Province
 
     'MsgBox(i.ToString)
+
+    Dim check = CSLib.API.ThisIsMeAPI.IDCheck(i.IDNo)
+
     Dim ir As CSLib.API.ThisIsMeAPI.InviteResponse = CSLib.API.ThisIsMeAPI.Invite(i.FirstName, i.Surname, i.EmailAddress, i.Gender, i.Title, CSLib.API.ThisIsMeAPI.CallbackURL, "", "", "")
     If ir Is Nothing Then
       ir = New CSLib.API.ThisIsMeAPI.InviteResponse
