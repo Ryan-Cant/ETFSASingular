@@ -121,7 +121,7 @@ Public Class DocumentController
   ''' </summary>
   ''' <returns></returns>
   ''' <remarks></remarks>
-  Public Function RequestMaintenanceDocument(MaintanaceDocumentTypeID As Integer) As System.Net.Http.HttpResponseMessage
+  Public Function GetMaintenanceDocument(MaintanaceDocumentTypeID As Integer) As System.Net.Http.HttpResponseMessage
 
     Dim MaintenanceDocumentList = CSLib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList()
     Dim MaintDoc = MaintenanceDocumentList.GetItemByMaintenanceDocumentTypeID(MaintanaceDocumentTypeID)

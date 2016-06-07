@@ -1714,13 +1714,13 @@ Public Class Form1
 
       Else
 
-        Dim RequestURL = BaseURI + "Document/RequestMaintenanceDocument" + "?MaintanaceDocumentTypeID=" + tbMaintenanceDoc.Text
+        Dim RequestURL = BaseURI + "Document/GetMaintenanceDocument" + "?MaintanaceDocumentTypeID=" + tbMaintenanceDoc.Text
 
         Dim httpWebRequest = DirectCast(WebRequest.Create(RequestURL), HttpWebRequest)
 
         httpWebRequest.ContentType = "application/octet-stream"
         httpWebRequest.ContentType = "application/json"
-        httpWebRequest.Method = "POST"
+        'httpWebRequest.Method = "POST"
         httpWebRequest.Headers.Set("X_FILENAME", "")
 
         Dim root As JToken = JObject.Parse(JsonToken)
@@ -1732,15 +1732,22 @@ Public Class Form1
 
         Try
 
+          'Dim response As HttpWebResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+
+          '' Get the response stream into a reader  
+          'Dim reader = New StreamReader(response.GetResponseStream())
+          'Dim result = reader.ReadToEnd().ToString()
+          'MessageBox.Show(result)
+
           TestUtils.OverrideCertificateValidation()
 
-          Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+          'Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
 
-            streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(Nothing))
-            streamWriter.Flush()
-            streamWriter.Close()
+          '  streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(Nothing))
+          '  streamWriter.Flush()
+          '  streamWriter.Close()
 
-          End Using
+          'End Using
 
           Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
           Dim ms As New IO.MemoryStream
