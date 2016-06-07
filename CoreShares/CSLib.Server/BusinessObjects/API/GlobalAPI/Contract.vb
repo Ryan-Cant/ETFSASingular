@@ -111,6 +111,9 @@ Namespace API.GlobalAPI
             'create the contract
             CSLib.API.GlobalAPI.Contract.PostContract(Investor.IDNo, TaxFree)
           End If
+          'check again if the contract has been created
+          contract = CSLib.API.GlobalAPI.Contract.GetContract(Investor.IDNo, TaxFree)
+          If contract IsNot Nothing Then Return True
         End If
       Else
         Return True

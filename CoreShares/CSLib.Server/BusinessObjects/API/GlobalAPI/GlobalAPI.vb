@@ -235,13 +235,13 @@ Namespace API.GlobalAPI
       MyBase.New(person_oid)
       Me.tax_residence_configuration = New c_tax_residence_configuration(tax_number, country)
       Me.party = New c_party(person_oid) 'party)
-      Me.delivery_preference = New c_delivery_preference(delivery_preference)
+      Me.delivery_communication_preference = New c_delivery_communication_preference(delivery_preference)
 
     End Sub
 
     Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.contract.Investor+json"
     Public Property party As c_party
-    Public Property delivery_preference As c_delivery_preference
+    Public Property delivery_communication_preference As c_delivery_communication_preference
     Public Property tax_residence_configuration As c_tax_residence_configuration
 
     Public Class c_party
@@ -256,14 +256,14 @@ Namespace API.GlobalAPI
 
     End Class
 
-    Public Class c_delivery_preference
+    Public Class c_delivery_communication_preference
       Inherits Base.GlobalAPIModelBase_WithID
 
       Public Sub New(delivery_preference As String)
         MyBase.New("delivery_preference", delivery_preference)
       End Sub
 
-      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.party.DeliveryCommunicationPreference+json"
     End Class
 
     Public Class c_tax_residence_configuration

@@ -107,6 +107,8 @@ Namespace Scheduler
                 Else
                   tr.CancelledDateTime = Now
                   tr.CancelledReason = FailedReason
+                  purchase.CancelledDateTime = Now
+                  purchase.CancelledReason = FailedReason
                 End If
               Next
           End Select
