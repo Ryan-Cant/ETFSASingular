@@ -222,12 +222,15 @@ Namespace Investors
                                 ' CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
                                 If Not IsNothing(c.Parent) AndAlso Not Singular.Misc.IsNullNothingOrEmpty(c.AccountNo) Then
                                   Dim Investor = c.GetParent()
-                                  If Not IsNothing(Investor) Then
+                                  If Not IsNothing(Investor) AndAlso c.IsDirty Then
                                     If Singular.Misc.IsNullNothingOrEmpty(Investor.IDNo) Then
                                       Return "ID Number is required before bank details can be verified."
                                     End If
                                     If Not Investor.InvestorFICAStatusIDIdentity >= CSLib.CommonData.Enums.InvestorFICAStatus.PendingApproval Then
                                       Return "Your Identity Document Must be submitted before your bank details can be submitted for verified."
+                                    End If
+                                    If Not Investor.InvestorStatusID >= CSLib.CommonData.Enums.InvestorStatus.FICAPending Then
+                                      Return "You have not completed the required sign on steps."
                                     End If
                                   End If
                                 End If
