@@ -955,7 +955,7 @@ Public Class Form1
 
   End Sub
 
-  Private Sub GetList(ControllerName As String, MethodName As String, Optional RequestValue As String = "")
+  Private Sub GetList(ControllerName As String, MethodName As String, Optional RequestValue As String = "", Optional ParameterName As String = "guidString")
 
     Try
 
@@ -969,8 +969,9 @@ Public Class Form1
       If RequestValue = "" Then
         RequestURL = BaseURI + ControllerName + "/" + MethodName
       Else
-        RequestURL = BaseURI + ControllerName + "/" + MethodName + "?guidString=" + RequestValue
+        RequestURL = BaseURI + ControllerName + "/" + MethodName + "?" + ParameterName + "=" + RequestValue
       End If
+
 
 
       Dim request = DirectCast(WebRequest.Create(RequestURL), HttpWebRequest)
@@ -1368,7 +1369,7 @@ Public Class Form1
     If LoggedIn() Then
 
       'GetList("RecurringTradeRequest", "GetRecurringTradeRequestList", tbQueryGUID.Text)
-      GetList("RecurringTradeRequest", "GetRecurringTradeRequestList", tbPortfolioTypeID_Trade.Text)
+      GetList("RecurringTradeRequest", "GetRecurringTradeRequestList", tbPortfolioTypeID_Trade.Text, "PortfolioTypeID")
 
     End If
 

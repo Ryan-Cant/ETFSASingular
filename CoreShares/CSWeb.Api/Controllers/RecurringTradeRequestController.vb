@@ -10,36 +10,50 @@ Public Class RecurringTradeRequestController
   ''' <param name="PortfolioTypeID"></param>
   ''' <returns></returns>
   ''' <remarks></remarks>
-  Public Function GetRecurringTradeRequestList(ByVal PortfolioTypeID As Integer) As List(Of Api.Models.RecurringTradeRequest)
+  Public Function GetRecurringTradeRequestList(Optional ByVal PortfolioTypeID As Integer = Nothing) As List(Of Api.Models.RecurringTradeRequest)
 
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
     Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
+    Dim PortfolioID As Integer? = Nothing
+    Dim rtrl As CSLib.Trades.RecurringTradeRequestList
+    Dim rtr As CSLib.Trades.RecurringTradeRequest
 
     ' First Create/find Existing Recurring Trade Requests
-    Dim rtr As CSLib.Trades.RecurringTradeRequest
-    Dim rtrl = CSLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(Portfolio.PortfolioID)
-    If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
-      rtrl = CSLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Portfolio.PortfolioID, True)
-    End If
-
-    If Not Singular.Misc.IsNullNothingOrEmpty(rtrl) AndAlso rtrl.Count = 1 Then
-      rtr = rtrl(0)
+    ' TODO: Ensure that this fetches all Active Debit Orders. It currently only fetches the First portfolio if one is Sent and the other is not. (Only works if the portfolioID is supplied)
+    ' Think we need a new method and fetch login in the Business object.
+    ' Also the Index in the table will not work with the submitted date, EndDate and Portfolio ID. Not sure how to sort that out.
+    If Not IsNothing(Portfolio) Then
+      PortfolioID = Portfolio.PortfolioID
+      rtrl = CSLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(PortfolioID)
+      If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
+        rtrl = CSLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(PortfolioID, True)
+      End If
     Else
-      Return New List(Of Api.Models.RecurringTradeRequest)
+      PortfolioID = Singular.Misc.ZeroNothing(PortfolioID)
+      rtrl = CSLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(Nothing, Investor.InvestorID)
+      If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
+        rtrl = CSLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Nothing, True, Investor.InvestorID)
+      End If
     End If
 
     Dim RecurringTradeRequestList = New List(Of Api.Models.RecurringTradeRequest)
+    If Not Singular.Misc.IsNullNothingOrEmpty(rtrl) AndAlso rtrl.Count >= 1 Then
+      'rtr = rtrl(0)
 
-    For Each Detail In rtr.RecurringTradeRequestDetailList
-      Dim RecurringTradeRequest = New Api.Models.RecurringTradeRequest
-      RecurringTradeRequest.RecurringTradeRequestID = Detail.GetParent().RecurringTradeRequestID
-      RecurringTradeRequest.PortfolioID = Detail.GetParent().PortfolioID
-      RecurringTradeRequest.DebitOrderDay = Detail.GetParent().DebitOrderDay
-      RecurringTradeRequest.InstrumentID = Detail.InstrumentID
-      RecurringTradeRequest.Amount = Detail.Amount
-      RecurringTradeRequest.PortfolioTypeID = PortfolioTypeID
-      RecurringTradeRequestList.Add(RecurringTradeRequest)
-    Next
+      For Each rtr In rtrl
+        For Each Detail In rtr.RecurringTradeRequestDetailList
+          Dim RecurringTradeRequest = New Api.Models.RecurringTradeRequest
+          RecurringTradeRequest.RecurringTradeRequestID = Detail.GetParent().RecurringTradeRequestID
+          RecurringTradeRequest.PortfolioID = Detail.GetParent().PortfolioID
+          RecurringTradeRequest.DebitOrderDay = Detail.GetParent().DebitOrderDay
+          RecurringTradeRequest.InstrumentID = Detail.InstrumentID
+          RecurringTradeRequest.Amount = Detail.Amount
+          RecurringTradeRequest.PortfolioTypeID = PortfolioTypeID
+          RecurringTradeRequestList.Add(RecurringTradeRequest)
+        Next
+      Next
+
+    End If
 
     Return RecurringTradeRequestList
 

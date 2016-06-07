@@ -65,6 +65,7 @@ Namespace Trades
 
       Public Submitted As Boolean? = Nothing
       Public PortfolioID As Integer? = Nothing
+      Public InvestorID As Integer? = Nothing
       Public IsActive As Boolean? = Nothing
 
       Public Sub New()
@@ -86,15 +87,16 @@ Namespace Trades
 
     End Sub
 
-    Public Shared Function GetUnsentRecurringTradeRequestList(Optional PortfolioID As Integer? = Nothing) As RecurringTradeRequestList
 
-      Return DataPortal.Fetch(Of RecurringTradeRequestList)(New Criteria() With {.Submitted = False, .PortfolioID = PortfolioID})
+    Public Shared Function GetUnsentRecurringTradeRequestList(Optional PortfolioID As Integer? = Nothing, Optional InvestorID As Integer? = Nothing) As RecurringTradeRequestList
+
+      Return DataPortal.Fetch(Of RecurringTradeRequestList)(New Criteria() With {.Submitted = False, .PortfolioID = PortfolioID, .InvestorID = InvestorID})
 
     End Function
 
-    Public Shared Function GetRecurringTradeRequestList(PortfolioID As Integer?, IsActive As Boolean) As RecurringTradeRequestList
+    Public Shared Function GetRecurringTradeRequestList(PortfolioID As Integer?, IsActive As Boolean, Optional InvestorID As Integer? = Nothing) As RecurringTradeRequestList
 
-      Return DataPortal.Fetch(Of RecurringTradeRequestList)(New Criteria() With {.PortfolioID = PortfolioID, .IsActive = IsActive})
+      Return DataPortal.Fetch(Of RecurringTradeRequestList)(New Criteria() With {.PortfolioID = PortfolioID, .IsActive = IsActive, .InvestorID = InvestorID})
 
     End Function
 
@@ -143,6 +145,7 @@ Namespace Trades
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getRecurringTradeRequestList"
+            If crit.InvestorID.HasValue Then cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID.Value)
             If crit.PortfolioID.HasValue Then cm.Parameters.AddWithValue("@PortfolioID", crit.PortfolioID.Value)
             If crit.Submitted.HasValue Then cm.Parameters.AddWithValue("@Submitted", crit.Submitted.Value)
             If crit.IsActive.HasValue Then
