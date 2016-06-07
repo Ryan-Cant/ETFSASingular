@@ -666,12 +666,17 @@ Namespace Integration
         RegLink = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).RegistrationVerificationURL
         RegLink += Salt
 
+        Dim Email = Singular.Emails.Email.NewEmail
+        With Email
+          .ToEmailAddress = Registration.EmailAddress
+          .Subject = "Core Shares Registration Confirmation"
+          .Body = CommonData.Lists.CommunicationTypeList.GetItem(CommonData.Enums.CommunicationTypes.NewUserActivation).GetEmailTemplate({"ActivationLink", "FirstName"}, {RegLink, Registration.FirstName})
+          .SendAndSave()
+        End With
 
-        Singular.Emails.EMailBuilder.Create(Registration.EmailAddress, "Core Shares Registration Confirmation") _
-          .AddParagraph("Please click the following link to confirm your email address: {0}.", RegLink) _
-          .AddParagraph("Thank You") _
-        .Save()
-
+        'Singular.Emails.EMailBuilder.Create(Registration.EmailAddress, "Core Shares Registration Confirmation") _
+        '  .AddParagraph(CommonData.Lists.CommunicationTypeList.GetItem(CommonData.Enums.CommunicationTypes.NewUserActivation).GetEmailTemplate({"RegistrationLink"}, {RegLink})) _
+        '  .Save()
 
         Success = True
 

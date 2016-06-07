@@ -92,6 +92,26 @@ Namespace Maintenance
 
 #Region " Methods "
 
+    Public Function GetEmailTemplate(ByVal PlaceHolders As String(), ByVal Values As String())
+
+      Dim Email As String = EmailTemplate
+
+      If PlaceHolders IsNot Nothing AndAlso PlaceHolders.Count > 0 Then
+
+        If Values Is Nothing OrElse PlaceHolders.Count > Values.Count Then
+          Throw New Exception("Error generating template: insufficient values")
+        End If
+
+        For i As Integer = 0 To PlaceHolders.Count - 1
+          Email = Email.Replace("<" & PlaceHolders(i) & ">", Values(i))
+        Next
+
+      End If
+
+      Return Email
+
+    End Function
+
     Protected Overrides Function GetIdValue() As Object
 
       Return GetProperty(CommunicationTypeIDProperty)

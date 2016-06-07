@@ -151,7 +151,14 @@ Public Class CommonData
       End Get
     End Property
 
-
+    Public ReadOnly Property CommunicationTypeList As CSLib.Maintenance.CommunicationTypeList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.CommunicationTypeList,
+                            Function()
+                              Return CSLib.Maintenance.CommunicationTypeList.GetCommunicationTypeList
+                            End Function)
+      End Get
+    End Property
 
   End Class
 
@@ -176,6 +183,7 @@ Public Class CommonData
       TradeInstructionNotification = 3
       CashDepositsOrWithdrawalsNotification = 4
       LoginNotification = 5
+      NewUserActivation = 6
     End Enum
 
     Public Enum InvestorStatus
