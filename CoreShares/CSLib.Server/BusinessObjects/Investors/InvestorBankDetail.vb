@@ -216,6 +216,26 @@ Namespace Investors
 
       MyBase.AddBusinessRules()
 
+      With AddWebRule(AccountNoProperty)
+        .ServerRuleFunction = Function(c)
+                                Dim errors As String = ""
+                                ' CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+                                If Not IsNothing(c.Parent) AndAlso Not Singular.Misc.IsNullNothingOrEmpty(c.AccountNo) Then
+                                  Dim Investor = c.GetParent()
+                                  If Not IsNothing(Investor) Then
+                                    If Singular.Misc.IsNullNothingOrEmpty(Investor.IDNo) Then
+                                      Return "ID Number is required before bank details can be verified."
+                                    End If
+                                    If Not Investor.InvestorFICAStatusIDIdentity >= CSLib.CommonData.Enums.InvestorFICAStatus.PendingApproval Then
+                                      Return "Your Identity Document Must be submitted before your bank details can be submitted for verified."
+                                    End If
+                                  End If
+                                End If
+                                Return ""
+                              End Function
+      End With
+
+
     End Sub
 
 #End Region

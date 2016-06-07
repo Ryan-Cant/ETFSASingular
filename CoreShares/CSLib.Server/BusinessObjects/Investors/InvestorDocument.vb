@@ -108,6 +108,19 @@ Namespace Investors
 
       MyBase.AddBusinessRules()
 
+      With AddWebRule(DocumentTypeIDProperty)
+        .ServerRuleFunction = Function(c)
+                                Dim errors As String = ""
+                                Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+                                If Not Singular.Misc.IsNullNothing(c.DocumentTypeID, True) AndAlso Not IsNothing(Investor) Then
+                                  If Singular.Misc.IsNullNothingOrEmpty(Investor.IDNo) Then
+                                    Return "ID Number is required before a document can be submitted for verification."
+                                  End If
+                                End If
+                                Return ""
+                              End Function
+      End With
+
     End Sub
 
 #End Region

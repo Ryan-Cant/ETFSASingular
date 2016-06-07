@@ -284,8 +284,8 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
   ' !!!!! NB: Any changes made to this Function should possibly be made in APIReadOnlyControllerBase as well. Please bare this in mind !!!!!
   Protected Friend Sub BuildModel(ByRef Model As M, ByVal BusinessObject As O)
 
-    SetModelCustomMappedProperties(Model, BusinessObject)
     APIHelpers.BuildModelFromObject(Model, BusinessObject)
+    SetModelCustomMappedProperties(Model, BusinessObject)
 
   End Sub
 
@@ -298,8 +298,8 @@ Public MustInherit Class APIControllerBase(Of O As {New, Singular.SingularBusine
 
   Private Sub BuildObject(ByRef BusinessObject As O, ByVal Model As M)
 
-    SetObjectCustomMappedProperties(BusinessObject, Model)
     APIHelpers.BuildObjectFromModel(BusinessObject, Model)
+    SetObjectCustomMappedProperties(BusinessObject, Model)
 
   End Sub
 

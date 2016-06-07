@@ -562,7 +562,7 @@ Namespace Investors
                                   End If
                                 Else
                                   If c.InvestorStatusID >= 6 Then
-                                    Return "Tax Number is required."
+                                    Return "" '"Tax Number is required."
                                   End If
                                 End If
                                 Return ""
@@ -586,7 +586,7 @@ Namespace Investors
                                     End If
                                   End If
                                 Else
-                                  If c.InvestorStatusID >= 6 Then
+                                  If c.InvestorStatusID >= 5 Then
                                     Return "ID Number is required"
                                   End If
                                 End If
