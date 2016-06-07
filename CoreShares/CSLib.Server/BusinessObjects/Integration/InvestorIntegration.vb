@@ -431,6 +431,9 @@ Namespace Integration
 
     Public Shared Function CheckReadyToInvest() As Boolean
 
+      'this will only happen when running from the scheduler
+      If System.Web.HttpContext.Current Is Nothing AndAlso Singular.Settings.CurrentUserID = 0 Then Return True
+
       Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
       Return (Investor.InvestorStatusID >= CSLib.CommonData.Enums.InvestorStatus.ReadyToInvest)
 

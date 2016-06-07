@@ -247,8 +247,9 @@
 
   Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles Button1.Click
     'CreateMdsClient("")
-    TimeUp()
-
+    'TimeUp()
+    Dim x As New CoreShares.Service.GlobalScheduleProgram
+    x.TestTimeUp()
   End Sub
 
   Private Shared mMDSCommonAssembly As System.Reflection.Assembly
