@@ -337,6 +337,7 @@ Public Class SecurityController
       Response.Success = True
     End If
 
+    'cProc.Dispose()
     Return Response
 
   End Function

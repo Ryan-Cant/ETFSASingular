@@ -19,6 +19,7 @@ Public Class Form1
   Private ReadOnly Property BaseURI As String
     Get
       'Return "http://196.28.41.17/CoreSharesAPI_Dev/api/"
+      'Return "http://192.168.16.4/CoreSharesAPI_Dev/api/"
       'Return "http://196.28.41.18/api/"
       Return "http://localhost/CSWeb.Api/api/" 'Plus Controller/ plus parameters
     End Get
@@ -1690,12 +1691,14 @@ Public Class Form1
         Dim result = streamReader.ReadToEnd()
         'tbRegGuid.Text = GUID.ToString
         MessageBox.Show(result)
+        streamReader.Close()
       End Using
     Catch ex As System.Net.WebException
       Using streamReader = New StreamReader(ex.Response.GetResponseStream())
         Dim result = streamReader.ReadToEnd()
         'tbRegGuid.Text = GUID.ToString
         MessageBox.Show(String.Format("{0}{1}{2}", ex.Message, vbCrLf, result))
+        streamReader.Close()
       End Using
     Catch ex As Exception
       MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Error")

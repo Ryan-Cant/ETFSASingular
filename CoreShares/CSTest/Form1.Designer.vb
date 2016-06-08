@@ -842,6 +842,7 @@ Partial Class Form1
     Me.tbDocPath.Name = "tbDocPath"
     Me.tbDocPath.Size = New System.Drawing.Size(178, 20)
     Me.tbDocPath.TabIndex = 90
+    Me.tbDocPath.Text = "C:\CS\Chase_Bill_New.PDF"
     '
     'Label33
     '

@@ -173,13 +173,10 @@ Namespace Investors
     ''' Gets and sets the Birth Date value
     ''' </summary>
     <Display(Name:="Birth Date", Description:="")>
-    Public Property BirthDate As DateTime?
+    Public ReadOnly Property BirthDate As DateTime?
       Get
         Return GetProperty(BirthDateProperty)
       End Get
-      Set(ByVal Value As DateTime?)
-        SetProperty(BirthDateProperty, Value)
-      End Set
     End Property
 
 
@@ -699,6 +696,10 @@ Namespace Investors
         cm.Parameters.AddWithValue("@RecordUID", Guid)
       End If
 
+      Dim BirthdateFromIDNumber As Date? = Nothing
+      If Not Singular.Misc.IDNumber.GetBirthDateFromIDNumber(IDNo).IsEmpty Then
+        BirthdateFromIDNumber = Singular.Misc.IDNumber.GetBirthDateFromIDNumber(IDNo).Date
+      End If
 
       cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
       cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))
@@ -708,7 +709,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@IDNo", GetProperty(IDNoProperty))
       cm.Parameters.AddWithValue("@Title", GetProperty(TitleProperty))
       cm.Parameters.AddWithValue("@Gender", GetProperty(GenderProperty))
-      cm.Parameters.AddWithValue("@BirthDate", Singular.Misc.NothingDBNull(BirthDate))
+      cm.Parameters.AddWithValue("@BirthDate", Singular.Misc.NothingDBNull(BirthdateFromIDNumber))
       cm.Parameters.AddWithValue("@InvestorTypeID", Singular.Misc.ZeroNothingDBNull(InvestorTypeID))
       cm.Parameters.AddWithValue("@TaxNumber", GetProperty(TaxNumberProperty))
       cm.Parameters.AddWithValue("@CountryID", Singular.Misc.ZeroNothingDBNull(CountryID))

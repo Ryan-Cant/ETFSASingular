@@ -10,7 +10,7 @@ Public Class RecurringTradeRequestController
   ''' <param name="PortfolioTypeID"></param>
   ''' <returns></returns>
   ''' <remarks></remarks>
-  Public Function GetRecurringTradeRequestList(Optional ByVal PortfolioTypeID As Integer = Nothing) As List(Of Api.Models.RecurringTradeRequest)
+  Public Function GetRecurringTradeRequestList(ByVal PortfolioTypeID As Integer) As List(Of Api.Models.RecurringTradeRequest)
 
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
     Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
@@ -19,7 +19,7 @@ Public Class RecurringTradeRequestController
     Dim rtr As CSLib.Trades.RecurringTradeRequest
 
     ' First Create/find Existing Recurring Trade Requests
-    ' TODO: Ensure that this fetches all Active Debit Orders. It currently only fetches the First portfolio if one is Sent and the other is not. (Only works if the portfolioID is supplied)
+    ' TODO: CHASE Ensure that this fetches all Active Debit Orders. It currently only fetches the First portfolio if one is Sent and the other is not. (Only works if the portfolioID is supplied)
     ' Think we need a new method and fetch login in the Business object.
     ' Also the Index in the table will not work with the submitted date, EndDate and Portfolio ID. Not sure how to sort that out.
     If Not IsNothing(Portfolio) Then

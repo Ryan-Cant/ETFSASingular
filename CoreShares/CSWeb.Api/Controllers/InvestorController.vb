@@ -212,15 +212,24 @@ Public Class InvestorController
   Public Function PutInvestor(<FromBody()> ByVal Model As Api.Models.InvestorSign) As APIResponse
 
     Dim Investor As CSLib.Investors.Investor = GetItemFromBusinessObject()
+    Dim FICAChanged As Boolean = False
 
     If Investor.InvestorStatusID >= 8 AndAlso _
         Not CSLib.Integration.InvestorIntegration.ValidateUserPassword(CSLib.Security.CSWebSecurity.CurrentIdentity.UserID, Model.Password) Then
       Throw New HttpException(401, "Unauthorised")
     Else
-      If Investor.InvestorStatusID >= 8 Then
-        Investor.AddressFailedReason = "User Details updated, Address must be re-submitted"
-        Investor.FicaVerified = False
-      End If
+      'If Investor.InvestorStatusID >= 8 Then
+
+      '  If Model.FirstName <> Investor.FirstName Then FICAChanged = True
+      '  If Model.Surname <> Investor.Surname Then FICAChanged = True
+
+
+      '  If FICAChanged Then
+      '    Investor.AddressFailedReason = "User Details updated, Address must be re-submitted"
+      '    Investor.FicaVerified = False
+      '  End If
+
+      'End If
       Return Put(Investor, Model)
     End If
 
