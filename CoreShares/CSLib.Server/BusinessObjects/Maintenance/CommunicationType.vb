@@ -92,23 +92,35 @@ Namespace Maintenance
 
 #Region " Methods "
 
-    Public Function GetEmailTemplate(ByVal PlaceHolders As String(), ByVal Values As String())
+    Public Function GetMessageFromTemplate(ByVal Preference As CommonData.Enums.CommunicationPreferenceType, ByVal PlaceHolders As String(), ByVal Values As String())
 
-      Dim Email As String = EmailTemplate
+      Dim MessageText As String
+      Select Case Preference
+        Case CommonData.Enums.CommunicationPreferenceType.Email
+          MessageText = EmailTemplate
+        Case CommonData.Enums.CommunicationPreferenceType.SMS
+          MessageText = SMSTemplate
+        Case Else
+          Throw New Exception("Error generating correspondence message: must specify email or sms for template")
+      End Select
+
+      If MessageText.Trim(" ") = "" Then
+        Throw New Exception("Error generating correspondence message: " & Preference.ToString & " template not setup")
+      End If
 
       If PlaceHolders IsNot Nothing AndAlso PlaceHolders.Count > 0 Then
 
         If Values Is Nothing OrElse PlaceHolders.Count > Values.Count Then
-          Throw New Exception("Error generating template: insufficient values")
+          Throw New Exception("Error generating correspondence message: insufficient values")
         End If
 
         For i As Integer = 0 To PlaceHolders.Count - 1
-          Email = Email.Replace("<" & PlaceHolders(i) & ">", Values(i))
+          MessageText = MessageText.Replace("<" & PlaceHolders(i) & ">", Values(i))
         Next
 
       End If
 
-      Return Email
+      Return MessageText
 
     End Function
 

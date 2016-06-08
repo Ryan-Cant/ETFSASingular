@@ -46,6 +46,17 @@ Namespace Maintenance
 
     End Function
 
+    Public Function GetMessageFromTemplates(ByVal CommunicationType As CommonData.Enums.CommunicationTypes, ByVal Preference As CommonData.Enums.CommunicationPreferenceType, ByVal PlaceHolders As String(), ByVal Values As String()) As String
+
+      Dim CommType = GetItem(CommunicationType)
+      If CommType Is Nothing Then
+        Throw New Exception("Error generating message: CommunicationType " & CommunicationType.ToString & " not found")
+      End If
+      Return CommType.GetMessageFromTemplate(Preference, PlaceHolders, Values)
+
+    End Function
+
+
 #End Region
 
 #Region " Data Access "

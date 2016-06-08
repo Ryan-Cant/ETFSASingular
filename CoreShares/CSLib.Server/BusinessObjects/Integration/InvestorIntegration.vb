@@ -670,7 +670,7 @@ Namespace Integration
         With Email
           .ToEmailAddress = Registration.EmailAddress
           .Subject = "Core Shares Registration Confirmation"
-          .Body = CommonData.Lists.CommunicationTypeList.GetItem(CommonData.Enums.CommunicationTypes.NewUserActivation).GetEmailTemplate({"ActivationLink", "FirstName"}, {RegLink, Registration.FirstName})
+          .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.NewUserActivation, CommonData.Enums.CommunicationPreferenceType.Email, {"ActivationLink", "FirstName"}, {RegLink, Registration.FirstName})
           .SendAndSave()
         End With
 
@@ -694,17 +694,24 @@ Namespace Integration
       Dim Success As Boolean = False
       Try
         Dim Salt As String = GenerateVerificationEmailSalt(EmailAddress, CommonData.Enums.EmailVerificationType.ForgotPassword)
-        Dim RegLink As String
+        Dim ForgotPasswordLink As String
         ' TODO: Update link
-        RegLink = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).ForgotPasswordURL
-        RegLink += Salt
+        ForgotPasswordLink = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).ForgotPasswordURL
+        ForgotPasswordLink += Salt
 
+        Dim Email = Singular.Emails.Email.NewEmail
+        With Email
+          .ToEmailAddress = EmailAddress
+          .Subject = "Coreshares - Forgot Password"
+          .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ForgotPassword, _
+                                                                                 CommonData.Enums.CommunicationPreferenceType.Email, {"ResetPasswordLink"}, {ForgotPasswordLink})
+          .SendAndSave()
+        End With
 
-        Singular.Emails.EMailBuilder.Create(EmailAddress, "Coreshares - Forgot Password") _
-          .AddParagraph("Please click the following link to reset your password: {0}.", RegLink) _
-          .AddParagraph("Thank You") _
-        .Save()
-
+        'Singular.Emails.EMailBuilder.Create(EmailAddress, "Coreshares - Forgot Password") _
+        '  .AddParagraph("Please click the following link to reset your password: {0}.", ForgotPasswordLink) _
+        '  .AddParagraph("Thank You") _
+        '.Save()
 
         Success = True
 
@@ -752,14 +759,12 @@ Namespace Integration
           If CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email Then
             'If Investor.OTPMethod = CommonData.Enums.OTPMethod.Email Then
             'Generate Email OTP
-            Dim OTPTemplate = Maintenance.CommunicationTypeList.GetCommunicationTypeList().Where(Function(c) c.CommunicationTypeID = CommonData.Enums.CommunicationTypes.OTP).FirstOrDefault.EmailTemplate
-
-            OTPTemplate = OTPTemplate.Replace("<OTP>", OTP)
             Dim Email = Singular.Emails.Email.NewEmail
             With Email
               .ToEmailAddress = Investor.EmailAddress
               .Subject = "OTP"
-              .Body = OTPTemplate
+              .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP, _
+                                                                                             CommonData.Enums.CommunicationPreferenceType.Email, {"OTP"}, {OTP})
               .SendAndSave()
             End With
 
@@ -773,10 +778,10 @@ Namespace Integration
             'Generate SMS OTP
 
             Dim Sms = Singular.SmsSending.Sms.NewSms()
-            Sms.Message = "Your one-time PIN is: " & OTP
+            Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP, _
+                                                                                             CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP", "DateTime"}, {OTP, Now.ToString("dd-MM-yyy hh:mm:ss tt")})
             Sms.AddRecipient(Investor.CellNo, Investor.FirstName & " " & Investor.Surname)
             Sms.SendAndSave()
-
 
             Return True
           End If
@@ -821,26 +826,29 @@ Namespace Integration
 
         If OTPEmail <> "" Then
           'Generate Email OTP Part 2
-          Dim OTPTemplate = Maintenance.CommunicationTypeList.GetCommunicationTypeList().Where(Function(c) c.CommunicationTypeID = CommonData.Enums.CommunicationTypes.OTP).FirstOrDefault.EmailTemplate
+          'Dim OTPTemplate = Maintenance.CommunicationTypeList.GetCommunicationTypeList().Where(Function(c) c.CommunicationTypeID = CommonData.Enums.CommunicationTypes.OTP).FirstOrDefault.EmailTemplate
 
-          OTPTemplate = OTPTemplate.Replace("<OTP>", OTPEmail)
+          'OTPTemplate = OTPTemplate.Replace("<OTP>", OTPEmail)
           Dim Email = Singular.Emails.Email.NewEmail
           With Email
             .ToEmailAddress = Investor.EmailAddress
             .Subject = "OTP"
-            .Body = OTPTemplate
+            .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ChangePhoneNumber, _
+                                                                                             CommonData.Enums.CommunicationPreferenceType.Email, {"OTP", "FirstName"}, {OTPEmail, Investor.FirstName})
             .SendAndSave()
           End With
 
           ' Generate SMS OTP Part 1
           Dim Sms = Singular.SmsSending.Sms.NewSms()
-          Sms.Message = "Part 1 of Your one-time PIN is: " & OTPSMS
+          Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ChangePhoneNumber, _
+                                                                                             CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP"}, {OTPSMS})
           Sms.AddRecipient(CellNo, Investor.FirstName & " " & Investor.Surname)
           Sms.SendAndSave()
         Else
           ' Generate SMS OTP
           Dim Sms = Singular.SmsSending.Sms.NewSms()
-          Sms.Message = "Your one-time PIN is: " & OTPSMS
+          Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ChangePhoneNumber, _
+                                                                                             CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP"}, {OTPSMS})
           Sms.AddRecipient(CellNo, Investor.FirstName & " " & Investor.Surname)
           Sms.SendAndSave()
         End If
@@ -885,11 +893,13 @@ Namespace Integration
           cProc = cProc.Execute()
 
           'Generate SMS OTP
-          Dim OTPType As String = ""
-          OTPType = IIf(CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email, "Email", "SMS")
+          'Dim OTPType As String = ""
+          'OTPType = IIf(CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email, "Email", "SMS")
 
+          ' We are sending OTPs for OTP Preference Changes only via SMS as email is not secure
           Dim Sms = Singular.SmsSending.Sms.NewSms()
-          Sms.Message = "Change default OTP Method to " & OTPType & " Your one-time PIN is: " & OTP
+          Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTPPreferenceConfirmation, _
+                                                                                               CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP", "DateTime"}, {OTP, Now.ToString("dd-MM-yyy hh:mm:ss tt")})
           Sms.AddRecipient(Investor.CellNo, Investor.FirstName & " " & Investor.Surname)
           Sms.SendAndSave()
 
@@ -940,7 +950,7 @@ Namespace Integration
           Dim UpdatedInvestor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
           Dim OTPPreference As Investors.InvestorCommunicationPreference = UpdatedInvestor.InvestorCommunicationPreferenceList.GetItemByType(CommonData.Enums.CommunicationTypes.OTP)
           UpdateInvestorCommunicationPreferences(UpdatedInvestor, OTPPreference.CommunicationPreferenceTypeID)
-          Investor.TrySave(GetType(CSLib.Investors.InvestorList))
+          UpdatedInvestor.TrySave(GetType(CSLib.Investors.InvestorList))
         End If
 
         Return cProc.DataRow(0).ToString

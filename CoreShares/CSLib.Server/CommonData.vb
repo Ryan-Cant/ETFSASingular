@@ -184,6 +184,19 @@ Public Class CommonData
       CashDepositsOrWithdrawalsNotification = 4
       LoginNotification = 5
       NewUserActivation = 6
+      UserAlreadyExists = 7
+      ForgotPassword = 8
+      FICASuccessful = 9
+      FICAFailed = 10
+      ChangeOTPPreference = 11
+      OTPPreferenceConfirmation = 12
+      ETFOrderSuccessful = 13
+      TradeViaEFT = 14
+      ChangeUserDetail = 15
+      Reinvestment = 16
+      ReadyToTrade = 17
+      ChangePassword = 18
+      ChangePhoneNumber = 19
     End Enum
 
     Public Enum InvestorStatus
