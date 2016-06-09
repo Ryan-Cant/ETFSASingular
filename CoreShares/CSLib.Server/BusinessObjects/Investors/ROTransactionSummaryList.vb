@@ -16,6 +16,11 @@ Namespace Investors
 
 #Region " Business Methods "
 
+    Public Function GetNetAmount() As Decimal
+
+      Return Me.Sum(Function(f) f.total_amount)
+
+    End Function
 
 #End Region
 

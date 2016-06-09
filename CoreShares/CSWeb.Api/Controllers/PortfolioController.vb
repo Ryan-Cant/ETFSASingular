@@ -148,6 +148,10 @@ Public Class PortfolioController
     Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
     Dim InvestorPortfolioBalance = CSLib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(Investor, Portfolio.PortfolioID)
 
+    '' TODO: Move this to CSLib.Integration.InvestorIntegration.GetInvestorPortfolioBalance
+    'Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
+    'Dim ROTranSummary = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList(Investor.IDNo, TaxFree)
+    'Dim NetContributions = ROTranSummary.GetNetAmount()
 
     Dim PortfolioBalance = New Api.Models.PortfolioBalance
 
@@ -158,6 +162,7 @@ Public Class PortfolioController
       With PortfolioBalance
         .PortfolioID = Portfolio.PortfolioID
         .PortfolioTypeID = Portfolio.PortfolioTypeID
+        '.NetContributions = NetContributions
         For Each Instrument In InvestorPortfolioBalance.Instruments
           Dim InstrumentBalance = New Api.Models.PortfolioBalance.PortfolioInstrumentBalance
           APIHelpers.BuildModelFromObject(InstrumentBalance, Instrument)

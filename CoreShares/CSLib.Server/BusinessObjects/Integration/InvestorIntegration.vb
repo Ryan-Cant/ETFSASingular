@@ -499,6 +499,8 @@ Namespace Integration
       Dim Instruments = CSLib.Maintenance.ROInstrumentList.GetROInstrumentList()
 
       Dim IRR = CSLib.API.GlobalAPI.Contract.GetIRRCalculation(Investor.IDNo, TaxFree)
+      Dim ROTranSummary = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList(Investor.IDNo, TaxFree)
+      Dim NetContributions = ROTranSummary.GetNetAmount()
 
       If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then
         ContractBalances = New GlobalAPI.Contract.PortfolioBalance
@@ -508,6 +510,7 @@ Namespace Integration
       End If
 
       ContractBalances.IRR = IRR
+      ContractBalances.NetContributions = NetContributions
 
       Dim links = (From pt In PendingTrades
                   Where Not String.IsNullOrEmpty(pt.self_link)
