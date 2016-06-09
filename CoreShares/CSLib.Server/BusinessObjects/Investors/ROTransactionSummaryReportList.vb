@@ -11,8 +11,8 @@ Imports MySql.Data.MySqlClient
 Namespace Investors
 
   <Serializable()> _
-  Public Class ROTransactionSummaryReportList
-    Inherits SingularReadOnlyListBase(Of ROTransactionSummaryReportList, ROTransactionSummaryReport)
+  Public Class ROTransactionReportList
+    Inherits SingularReadOnlyListBase(Of ROTransactionReportList, ROTransactionReport)
 
 #Region " Business Methods "
 
@@ -20,7 +20,7 @@ Namespace Investors
 
       If Me.Count = 0 Then Return 0
 
-      Dim MaxIterations As Integer = 100
+      Dim MaxIterations As Integer = 10000
 
       Dim calc(MaxIterations - 1) As Decimal
       Dim rate As Decimal = 1
@@ -28,8 +28,9 @@ Namespace Investors
       Dim tolerance As Decimal = 0.0000001
       Dim i As Integer = 0
       Dim list = Me.Where(Function(f) f.policy_no = PolicyNo)
+      If list.Count = 0 Then Return 0
       Dim StartDate As Date = list.Min(Function(f) f.settlement_date).AddDays(-1), OpeningBalance As Decimal = 0
-      For i = 0 To 100
+      For i = 0 To MaxIterations - 1
         calc(i) = 0
         calc(i) += -OpeningBalance / Math.Pow(1 + rate, DateDiff(DateInterval.Day, StartDate, StartDate) / 365)
         For Each ROTransactionSummaryReport In list
@@ -43,6 +44,8 @@ Namespace Investors
           (calc(i) < 0 AndAlso calc(i - 1) < 0 AndAlso calc(i) < calc(i - 1) OrElse
           calc(i) > 0 AndAlso calc(i - 1) > 0 AndAlso calc(i) > calc(i - 1)) Then
           delta = -delta
+        ElseIf i > 0 AndAlso Math.Abs((calc(i - 1) - calc(i)) / calc(i)) < 0.1 Then
+          delta = delta * 2
         End If
         If delta + rate <= -1 Then delta = delta / 2
         rate += delta
@@ -68,9 +71,9 @@ Namespace Investors
 
     End Class
 
-    Public Shared Function NewROTransactionSummaryReportList() As ROTransactionSummaryReportList
+    Public Shared Function NewROTransactionReportList() As ROTransactionReportList
 
-      Return New ROTransactionSummaryReportList()
+      Return New ROTransactionReportList()
 
     End Function
 
@@ -80,9 +83,9 @@ Namespace Investors
 
     End Sub
 
-    Public Shared Function GetROTransactionSummaryReportList(IDNo As String) As ROTransactionSummaryReportList
+    Public Shared Function GetROTransactionReportList(IDNo As String) As ROTransactionReportList
 
-      Return DataPortal.Fetch(Of ROTransactionSummaryReportList)(New Criteria(IDNo))
+      Return DataPortal.Fetch(Of ROTransactionReportList)(New Criteria(IDNo))
 
     End Function
 
@@ -91,7 +94,7 @@ Namespace Investors
       Me.RaiseListChangedEvents = False
       Me.IsReadOnly = False
       While sdr.Read
-        Me.Add(ROTransactionSummaryReport.GetROTransactionSummaryReport(sdr))
+        Me.Add(ROTransactionReport.GetROTransactionReport(sdr))
       End While
       Me.IsReadOnly = True
       Me.RaiseListChangedEvents = True
@@ -106,7 +109,7 @@ Namespace Investors
         Try
           Using cm As MySqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.Text
-            cm.CommandText = MySqlEmbeddedResource.DefaultMySqlEmbeddedResource.GetString("ROTransactionSummaryReportList_Select.mysql")
+            cm.CommandText = MySqlEmbeddedResource.DefaultMySqlEmbeddedResource.GetString("ROTransactionReportList_Select.mysql")
             cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)

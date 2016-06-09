@@ -125,6 +125,8 @@
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerification.vb" />
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerificationList.vb" />
     <Compile Include="BusinessObjects\Integration\InvestorIntegration.vb" />
+    <Compile Include="BusinessObjects\Investors\ROTransactionSummary.vb" />
+    <Compile Include="BusinessObjects\Investors\ROTransactionSummaryList.vb" />
     <Compile Include="BusinessObjects\Investors\Investor.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetail.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailList.vb" />
@@ -245,6 +247,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+    <EmbeddedResource Include="BusinessObjects\Investors\MySQL\ROTransactionSummaryList_Select.mysql" />
     <None Include="My Project\Application.myapp">
       <Generator>MyApplicationCodeGenerator</Generator>
       <LastGenOutput>Application.Designer.vb</LastGenOutput>
@@ -295,7 +298,7 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="BusinessObjects\Investors\MySQL\ROTransactionSummaryReportList_Select.mysql" />
+    <EmbeddedResource Include="BusinessObjects\Investors\MySQL\ROTransactionReportList_Select.mysql" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

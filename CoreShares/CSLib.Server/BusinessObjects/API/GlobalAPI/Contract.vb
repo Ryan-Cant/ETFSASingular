@@ -11,7 +11,7 @@ Namespace API.GlobalAPI
     Public Shared Function GetIRRCalculation(IDNo As String, TaxFreeInd As Boolean) As Decimal
 
       Try
-        Dim list = CSLib.Investors.ROTransactionSummaryReportList.GetROTransactionSummaryReportList(IDNo)
+        Dim list = CSLib.Investors.ROTransactionReportList.GetROTransactionReportList(IDNo)
         Dim c As CSLib.API.GlobalAPI.Contract.Get_Contract = Nothing
         Dim obj = CSLib.API.GlobalAPI.Contract.GetContractBalances(IDNo, TaxFreeInd, c)
         If obj Is Nothing Then Return 0.0
@@ -179,6 +179,11 @@ Namespace API.GlobalAPI
           End If
         Next
       Next
+
+      result = GlobalAPI.GetResponseStreamResult(String.Format("/rest/contracts/urn:tau:persistent:{0}:0/instructions", contract_oid, Now.ToString("yyyy-MM-dd")), HttpWebRequestType.GET)
+      obj = System.Web.Helpers.Json.Decode(result)
+      Dim list = CType(obj.elements, System.Web.Helpers.DynamicJsonArray).Where(Function(f) f.instruction_state = "Awaiting cash confirmation").ToList
+      'For Each obj
 
       Return pb
 

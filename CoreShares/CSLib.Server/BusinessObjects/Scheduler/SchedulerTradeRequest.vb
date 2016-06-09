@@ -123,8 +123,17 @@ Namespace Scheduler
     Private Sub SubmitRecurringContributions(Optional WriteProgress As Action(Of String) = Nothing)
 
       Dim RecurringTradeRequestList = CSLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList()
-      Dim RecurringTradeRequestList_Active = CSLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Nothing, True)
+      Dim RecurringTradeRequestList_Active = CSLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Nothing, False)
       If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} recurring purchases", RecurringTradeRequestList.Count))
+
+      For Each rtr In RecurringTradeRequestList_Active
+        Dim p = Me.Portfolio(rtr.InvestorID, rtr.PortfolioID)
+        Dim i = Me.Investor(p.InvestorID)
+        Dim pt = CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID)
+        CSLib.API.GlobalAPI.Contributions.CancelRecurringContribution(i.IDNo, pt.TaxFree)
+        rtr.CancelSubmittedDateTime = Now
+      Next
+      RecurringTradeRequestList_Active.TrySave()
 
       For Each rtr In RecurringTradeRequestList
         Dim p = Me.Portfolio(rtr.InvestorID, rtr.PortfolioID)
@@ -132,11 +141,11 @@ Namespace Scheduler
         Dim pt = CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID)
         Dim bank = i.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
 
-        Dim rtr_Active = RecurringTradeRequestList_Active.Where(Function(f) f.PortfolioID = rtr.PortfolioID).FirstOrDefault
-        If rtr_Active IsNot Nothing Then
-          'cancel existing recurring contribution
-          CSLib.API.GlobalAPI.Contributions.CancelRecurringContribution(i.IDNo, pt.TaxFree)
-        End If
+        'Dim rtr_Active = RecurringTradeRequestList_Active.Where(Function(f) f.PortfolioID = rtr.PortfolioID).FirstOrDefault
+        'If rtr_Active IsNot Nothing Then
+        'cancel existing recurring contribution
+        'CSLib.API.GlobalAPI.Contributions.CancelRecurringContribution(i.IDNo, pt.TaxFree)
+        'End If
 
         If rtr.RecurringTradeRequestDetailList.Count = 0 Then
           'do nothing, just cancel the old one

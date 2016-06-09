@@ -165,6 +165,20 @@ Namespace Trades
       End Get
     End Property
 
+    Public Shared CancelSubmittedDateTimeProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.CancelSubmittedDateTime, "Cancel Submitted Date Time")
+    ''' <summary>
+    ''' Gets and sets the Submitted Date Time value
+    ''' </summary>
+    <Display(Name:="Cancel Submitted Date Time", Description:="Date and time the scheduler sent the cancel recurring debit order instruction to Global")>
+    Public Property CancelSubmittedDateTime As DateTime?
+      Get
+        Return GetProperty(CancelSubmittedDateTimeProperty)
+      End Get
+      Set(value As DateTime?)
+        SetProperty(CancelSubmittedDateTimeProperty, value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Child Lists "
@@ -308,6 +322,7 @@ Namespace Trades
           LoadProperty(CreatedDateTimeProperty, .GetSmartDate(8))
           LoadProperty(ModifiedDateTimeProperty, .GetSmartDate(9))
           LoadProperty(InvestorIDProperty, .GetInt32(10))
+          LoadProperty(CancelSubmittedDateTimeProperty, .GetValue(11))
         End With
       End Using
 
@@ -328,6 +343,7 @@ Namespace Trades
       cm.Parameters.AddWithValue("@StartDate", New SmartDate(GetProperty(StartDateProperty)).DBValue)
       cm.Parameters.AddWithValue("@EndDate", Singular.Misc.NothingDBNull(EndDate))
       cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
+      cm.Parameters.AddWithValue("@CancelSubmittedDateTime", Singular.Misc.NothingDBNull(CancelSubmittedDateTime))
 
       Return Sub()
                'Post Save

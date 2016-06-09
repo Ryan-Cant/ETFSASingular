@@ -11,8 +11,8 @@ Imports MySql.Data.MySqlClient
 Namespace Investors
 
   <Serializable()> _
-  Public Class ROTransactionSummaryReport
-    Inherits SingularReadOnlyBase(Of ROTransactionSummaryReport)
+  Public Class ROTransactionReport
+    Inherits SingularReadOnlyBase(Of ROTransactionReport)
 
 #Region " Properties and Methods "
 
@@ -73,12 +73,12 @@ Namespace Investors
       End Get
     End Property
 
-    Public Shared amountProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.amount, "amount", 0)
+    Public Shared amountProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.amount, "amount", 0)
     ''' <summary>
     ''' Gets the amount value
     ''' </summary>
     <Display(Name:="amount", Description:="")>
-    Public ReadOnly Property amount() As String
+    Public ReadOnly Property amount() As Decimal
       Get
         Return GetProperty(amountProperty)
       End Get
@@ -106,9 +106,9 @@ Namespace Investors
 
 #Region " Data Access & Factory Methods "
 
-    Friend Shared Function GetROTransactionSummaryReport(dr As SafeDataReader) As ROTransactionSummaryReport
+    Friend Shared Function GetROTransactionReport(dr As SafeDataReader) As ROTransactionReport
 
-      Dim r As New ROTransactionSummaryReport()
+      Dim r As New ROTransactionReport()
       r.Fetch(dr)
       Return r
 
@@ -122,7 +122,9 @@ Namespace Investors
         LoadProperty(transaction_typeProperty, .GetString(2))
         LoadProperty(transaction_sub_typeProperty, .GetString(3))
         LoadProperty(order_typeProperty, .GetString(4))
-        LoadProperty(amountProperty, .GetString(5))
+        Dim tmp_amount As Decimal = 0
+        Decimal.TryParse(.GetString(5), tmp_amount)
+        LoadProperty(amountProperty, tmp_amount)
         LoadProperty(settlement_dateProperty, .GetDateTime(6))
       End With
 
