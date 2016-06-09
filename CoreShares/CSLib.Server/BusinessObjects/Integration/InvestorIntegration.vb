@@ -499,8 +499,17 @@ Namespace Integration
       Dim Instruments = CSLib.Maintenance.ROInstrumentList.GetROInstrumentList()
 
       Dim IRR = CSLib.API.GlobalAPI.Contract.GetIRRCalculation(Investor.IDNo, TaxFree)
-      Dim ROTranSummary = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList(Investor.IDNo, TaxFree)
-      Dim NetContributions = ROTranSummary.GetNetAmount()
+      Dim ROTranSummary As CSLib.Investors.ROTransactionSummaryList
+
+      ' MYSQL Issue Workaround, not sure what should happen if this fails in live.
+      Dim NetContributions As Decimal
+      Try
+        ROTranSummary = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList(Investor.IDNo, TaxFree)
+        NetContributions = ROTranSummary.GetNetAmount()
+      Catch ex As Exception
+        NetContributions = 0.0
+      End Try
+
 
       If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then
         ContractBalances = New GlobalAPI.Contract.PortfolioBalance
