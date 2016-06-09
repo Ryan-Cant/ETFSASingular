@@ -847,7 +847,7 @@ Namespace Integration
         Else
           ' Generate SMS OTP
           Dim Sms = Singular.SmsSending.Sms.NewSms()
-          Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ChangePhoneNumber, _
+          Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.FirstPhoneNumber, _
                                                                                              CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP"}, {OTPSMS})
           Sms.AddRecipient(CellNo, Investor.FirstName & " " & Investor.Surname)
           Sms.SendAndSave()
@@ -1082,6 +1082,25 @@ Namespace Integration
             .CommunicationPreferenceTypeID = OTPMethod
           End With
         End If
+      End If
+
+    End Sub
+
+    Public Shared Sub SendUserAlreadyRegisteredEmail(EmailAddress As String)
+
+      Dim reg As Security.Registration = Security.RegistrationList.GetRegistrationList().Where(Function(r) r.EmailAddress = EmailAddress).FirstOrDefault()
+
+      If reg IsNot Nothing Then
+
+        Dim Email = Singular.Emails.Email.NewEmail
+        With Email
+          .ToEmailAddress = EmailAddress
+          .Subject = "Account Already Exists"
+          .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.UserAlreadyExists, _
+                                                                                 CommonData.Enums.CommunicationPreferenceType.Email, {"FirstName"}, {reg.FirstName})
+          .SendAndSave()
+        End With
+
       End If
 
     End Sub

@@ -190,13 +190,12 @@ Public Class CommonData
       FICAFailed = 10
       ChangeOTPPreference = 11
       OTPPreferenceConfirmation = 12
-      ETFOrderSuccessful = 13
-      TradeViaEFT = 14
+      TradeOrderSuccessful = 13
+      RecurringTradeOrderSuccessful = 14
       ChangeUserDetail = 15
-      Reinvestment = 16
-      ReadyToTrade = 17
-      ChangePassword = 18
-      ChangePhoneNumber = 19
+      ChangePassword = 16
+      ChangePhoneNumber = 17
+      FirstPhoneNumber = 18
     End Enum
 
     Public Enum InvestorStatus

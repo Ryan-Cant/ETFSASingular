@@ -256,11 +256,12 @@ Namespace Security
       Using BypassPropertyChecks
         With sdr
           LoadProperty(RegistrationIDProperty, .GetInt32(0))
-          LoadProperty(FirstNameProperty, .GetString(1))
-          LoadProperty(SurnameProperty, .GetString(2))
-          LoadProperty(EmailAddressProperty, .GetString(3))
+          LoadProperty(GuidProperty, .GetGuid(1))
+          LoadProperty(FirstNameProperty, .GetString(2))
+          LoadProperty(SurnameProperty, .GetString(3))
+          LoadProperty(EmailAddressProperty, .GetString(4))
           LoadProperty(PasswordProperty, Password_Mask)
-          LoadProperty(CreatedDateProperty, .GetSmartDate(5))
+          LoadProperty(CreatedDateProperty, .GetSmartDate(6))
         End With
       End Using
 

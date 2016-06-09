@@ -99,6 +99,10 @@ Public Class SecurityController
           Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
           ApiErrorList.Add(ae)
           Response.APIValidationMessageList = ApiErrorList
+          If .ErrorText.Contains("User already registered") Then
+            CSLib.Integration.InvestorIntegration.SendUserAlreadyRegisteredEmail(RegisterModel.EmailAddress)
+          End If
+
         Else
 
           If Not CSLib.Integration.InvestorIntegration.GenerateRegistrationEmail(NewReg) Then
