@@ -26,7 +26,7 @@
     'Dim s As New CoreShares.Service.GlobalScheduleProgram
     's.TestTimeUp()
 
-    Dim i = CSLib.Investors.Investor.GetInvestor(315)
+    Dim i = CSLib.Investors.Investor.GetInvestor(293)
     Dim rate = CSLib.API.GlobalAPI.Contract.GetIRRCalculation(i.IDNo, True)
     rate = CSLib.API.GlobalAPI.Contract.GetIRRCalculation(i.IDNo, False)
 
