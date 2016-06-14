@@ -111,6 +111,9 @@ Namespace Investors
       With AddWebRule(DocumentTypeIDProperty)
         .ServerRuleFunction = Function(c)
                                 Dim errors As String = ""
+
+                                If System.Web.HttpContext.Current Is Nothing AndAlso Singular.Settings.CurrentUserID = 0 Then Return ""
+
                                 Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
                                 If Not Singular.Misc.IsNullNothing(c.DocumentTypeID, True) AndAlso Not IsNothing(Investor) Then
                                   If Singular.Misc.IsNullNothingOrEmpty(Investor.IDNo) Then
