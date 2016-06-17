@@ -499,16 +499,16 @@ Namespace Integration
       Dim Instruments = CSLib.Maintenance.ROInstrumentList.GetROInstrumentList()
 
       Dim IRR = CSLib.API.GlobalAPI.Contract.GetIRRCalculation(Investor.IDNo, TaxFree)
-      'Dim ROTranSummary As CSLib.Investors.ROTransactionSummaryList
+      Dim ROTranSummary As CSLib.Investors.ROTransactionSummaryList
 
       '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
-      'Dim NetContributions As Decimal
-      'Try
-      '  ROTranSummary = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList(Investor.IDNo, TaxFree)
-      '  NetContributions = ROTranSummary.GetNetAmount()
-      'Catch ex As Exception
-      '  NetContributions = 0.0
-      'End Try
+      Dim NetContributions As Decimal
+      Try
+        ROTranSummary = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList(Investor.IDNo, TaxFree)
+        NetContributions = ROTranSummary.GetNetAmount()
+      Catch ex As Exception
+        NetContributions = 0.0
+      End Try
 
 
       If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then
@@ -519,7 +519,7 @@ Namespace Integration
       End If
 
       ContractBalances.IRR = IRR
-      ' ContractBalances.NetContributions = NetContributions
+      ContractBalances.NetContributions = NetContributions
 
       Dim links = (From pt In PendingTrades
                   Where Not String.IsNullOrEmpty(pt.self_link)
