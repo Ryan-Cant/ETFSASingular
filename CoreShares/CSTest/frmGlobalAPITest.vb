@@ -142,12 +142,14 @@
     Dim id_file As CSLib.API.ThisIsMeAPI.ThisIsMeFile = Nothing
     If id_doc IsNot Nothing Then
       Dim Document = Singular.Documents.Document.GetDocument(id_doc.DocumentID)
+      IO.File.WriteAllBytes(Document.DocumentName, Document.Document)
       id_file = New CSLib.API.ThisIsMeAPI.ThisIsMeFile(CSLib.API.ThisIsMeAPI.module.identity, Document.Document, Document.DocumentName)
     End If
     Dim address_doc = InvDocs.Where(Function(f) f.DocumentTypeID = CSLib.CommonData.Enums.DocumentType.ProofOfAddress).FirstOrDefault
     Dim address_file As CSLib.API.ThisIsMeAPI.ThisIsMeFile = Nothing
     If address_doc IsNot Nothing Then
       Dim Document = Singular.Documents.Document.GetDocument(address_doc.DocumentID)
+      IO.File.WriteAllBytes(Document.DocumentName, Document.Document)
       address_file = New CSLib.API.ThisIsMeAPI.ThisIsMeFile(CSLib.API.ThisIsMeAPI.module.address, Document.Document, Document.DocumentName)
     End If
     Dim Province = ""
@@ -167,8 +169,8 @@
       i = i.SaveDirectly
     End If
 
-    Dim r As String = CSLib.API.ThisIsMeAPI.AppendIdentityModule(ir.response.tim_id, i.EmailAddress, i.IDNo, id_file)
-    r = CSLib.API.ThisIsMeAPI.AppendAddressModule(ir.response.tim_id, i.EmailAddress, i.PostalCode, i.AddressLine1, i.AddressLine2, i.Suburb, i.City, Province, "South Africa", address_file)
+    Dim r = CSLib.API.ThisIsMeAPI.AppendAddressModule(ir.response.tim_id, i.EmailAddress, i.PostalCode, i.AddressLine1, i.AddressLine2, i.Suburb, i.City, Province, "South Africa", address_file)
+    r = CSLib.API.ThisIsMeAPI.AppendIdentityModule(ir.response.tim_id, i.EmailAddress, i.IDNo, id_file)
 
     TestCallBack()
 
