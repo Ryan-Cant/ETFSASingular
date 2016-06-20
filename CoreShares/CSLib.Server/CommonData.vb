@@ -160,6 +160,15 @@ Public Class CommonData
       End Get
     End Property
 
+    Public ReadOnly Property RODocumentRejectionReasonList As CSLib.Maintenance.RODocumentRejectionReasonList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.RODocumentRejectionReasonList,
+                            Function()
+                              Return CSLib.Maintenance.RODocumentRejectionReasonList.GetRODocumentRejectionReasonList
+                            End Function)
+      End Get
+    End Property
+
   End Class
 
   Public Shadows Class Enums
