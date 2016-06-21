@@ -21,10 +21,19 @@ Public Class IdentityCheckHandler
           Else
             cmd = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", {"@Response", "@Address"}, {str, context.Request.UserAgent})
             cmd.Execute()
-            Dim obj As VerificationStatusChange() = Newtonsoft.Json.JsonConvert.DeserializeObject(Of VerificationStatusChange())(str)
+
+            Dim obj As CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange() = Nothing
+            Try
+              obj = Newtonsoft.Json.JsonConvert.DeserializeObject(Of CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange())(str)
+            Catch ex As Exception
+
+            End Try
+
             Dim InvestorFICAStatusIDIdentity As Integer? = Nothing
             Dim InvestorFICAStatusIDAddress As Integer? = Nothing
-            If obj.Count > 0 Then
+
+            If obj IsNot Nothing AndAlso obj.Count > 0 AndAlso obj(0).triggered_alert = CSLib.API.ThisIsMeAPI.AlertType.WHEN_USER_UPDATES_SPECIFIED_MODULE_IN_PROFILE AndAlso
+              obj(0).info IsNot Nothing AndAlso obj(0).info.update_type.StartsWith(CSLib.API.ThisIsMeAPI.AlertType.USER_MODULE_STATUS_CHANGE) Then
               If obj(0).info.update_to = CSLib.API.ThisIsMeAPI.VERIFIVATION_STATUS.VS1 Then
                 If obj(0).info.module = CSLib.API.ThisIsMeAPI.ModuleTypeNames.identity Then InvestorFICAStatusIDIdentity = CSLib.CommonData.Enums.InvestorFICAStatus.Approved
                 If obj(0).info.module = CSLib.API.ThisIsMeAPI.ModuleTypeNames.address Then InvestorFICAStatusIDAddress = CSLib.CommonData.Enums.InvestorFICAStatus.Approved

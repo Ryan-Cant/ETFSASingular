@@ -99,18 +99,20 @@
 
   Private Sub TestCallBack()
 
-    Dim str1 As String = "[{""info"": {""update_from"": ""VS8"", ""update_to"": ""VS1"", ""update_type"": ""MODULE_VS_UPDATE`"", ""module"": ""identity"", ""tim_id"": ""TIM_E83731D2-A1408EF3-DB3C11F1""}, ""timestamp"": ""2016-06-06T09:48:27.063196+00:00"", ""triggered_alert"": ""WHEN USER UPDATES SPECIFIED MODULE IN PROFILE"", ""tim_id"": ""TIM_E83731D2-A1408EF3-DB3C11F1"", ""module"": null}]"
-    Dim str2 As String = "[{""info"": {""update_from"": ""VS8"", ""update_to"": ""VS1"", ""update_type"": ""MODULE_VS_UPDATE`"", ""module"": ""identity"", ""tim_id"": ""TIM_E83731D2-A1408EF3-DB3C11F1""}, ""timestamp"": ""2016-06-06T09:48:25.968855+00:00"", ""triggered_alert"": ""WHEN USER UPDATES SPECIFIED MODULE IN PROFILE"", ""tim_id"": ""TIM_E83731D2-A1408EF3-DB3C11F1"", ""module"": null}]"
-    Dim str3 As String = "[{""info"": {""update_from"": ""VS0"", ""update_to"": ""VS1"", ""update_type"": ""MODULE_VS_UPDATE`"", ""module"": ""address"", ""tim_id"": ""TIM_E83731D2-A1408EF3-DB3C11F1""}, ""timestamp"": ""2016-06-06T09:47:31.298203+00:00"", ""triggered_alert"": ""WHEN USER UPDATES SPECIFIED MODULE IN PROFILE"", ""tim_id"": ""TIM_E83731D2-A1408EF3-DB3C11F1"", ""module"": null}]"
-    Dim str4 As String = "[{""info"": {""update_from"": ""VS0"", ""update_to"": ""VS1"", ""update_type"": ""MODULE_VS_UPDATE`"", ""module"": ""address"", ""tim_id"": ""TIM_E83731D2-A1408EF3-DB3C11F1""}, ""timestamp"": ""2016-06-06T09:47:29.696501+00:00"", ""triggered_alert"": ""WHEN USER UPDATES SPECIFIED MODULE IN PROFILE"", ""tim_id"": ""TIM_E83731D2-A1408EF3-DB3C11F1"", ""module"": null}]"
+    Dim str = InputBox("Callback string")
 
+    Dim cmd As Singular.CommandProc = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", "@Response", str)
+    Dim obj As CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange() = Nothing
+    Try
+      obj = Newtonsoft.Json.JsonConvert.DeserializeObject(Of CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange())(str)
+    Catch ex As Exception
 
-    Dim cmd As Singular.CommandProc = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", "@Response", str1)
-    Dim obj As CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange() = Newtonsoft.Json.JsonConvert.DeserializeObject(Of CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange())(str1)
+    End Try
     Dim InvestorFICAStatusIDIdentity As Integer? = Nothing
     Dim InvestorFICAStatusIDAddress As Integer? = Nothing
 
-    If obj.Count > 0 Then
+    If obj IsNot Nothing AndAlso obj.Count > 0 AndAlso obj(0).triggered_alert = CSLib.API.ThisIsMeAPI.AlertType.WHEN_USER_UPDATES_SPECIFIED_MODULE_IN_PROFILE AndAlso
+      obj(0).info IsNot Nothing AndAlso obj(0).info.update_type.StartsWith(CSLib.API.ThisIsMeAPI.AlertType.USER_MODULE_STATUS_CHANGE) Then
       If obj(0).info.update_to = CSLib.API.ThisIsMeAPI.VERIFIVATION_STATUS.VS1 Then
         If obj(0).info.module = CSLib.API.ThisIsMeAPI.ModuleTypeNames.identity Then InvestorFICAStatusIDIdentity = CSLib.CommonData.Enums.InvestorFICAStatus.Approved
         If obj(0).info.module = CSLib.API.ThisIsMeAPI.ModuleTypeNames.address Then InvestorFICAStatusIDAddress = CSLib.CommonData.Enums.InvestorFICAStatus.Approved
@@ -126,7 +128,7 @@
       cProc.Parameters.AddWithValue("@tim_id", obj(0).tim_id)
       cProc = cProc.Execute()
     End If
-    cmd.Execute()
+    'cmd.Execute()
 
 
   End Sub
