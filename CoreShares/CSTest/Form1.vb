@@ -1377,28 +1377,30 @@ Public Class Form1
   End Sub
 
 
+
+
   Private Sub btGetStatement_Click(sender As Object, e As EventArgs) Handles btGetStatement.Click
     '.StartDate = tbStartDate.Text,
     '.EndDate = tbEndDate.Text
 
-    Dim GetStatement As New CSWeb.Api.Models.GetStatement() With {
-     .PortfolioTypeID = tbPortfolioTypeID.Text
-    }
+    'Dim GetStatement As New CSWeb.Api.Models.GetStatement() With {
+    ' .PortfolioTypeID = tbPortfolioTypeID.Text,
+    ' .StartDate = DateAdd(DateInterval.Year, -1, Now()),
+    ' .EndDate = Now()
+    '}
+
+    If LoggedIn() Then
 
 
+      Dim RequestURL = BaseURI + "Statement/GetStatementDocument" + "?StartDate=" + DateAdd(DateInterval.Year, -1, Now()).Date.ToString("dd-MM-yyyy") + "&PortfolioTypeID=" + tbPortfolioTypeID.Text + "&EndDate=" + Now().Date.ToString("dd-MM-yyyy")
+      'Dim RequestURL = BaseURI + "Statement/GetStatementDocument" + "?PortfolioTypeID=" + tbPortfolioTypeID.Text
 
-
-    If JsonToken <> "" Then
-      'Dim RequestValue As String
-      'RequestValue = tbPortfolioGUID.Text
-
-      'Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Statement/GetStatement?PortfolioGuidString=" + RequestValue), HttpWebRequest)
-
-      Dim httpWebRequest = DirectCast(WebRequest.Create(BaseURI + "Statement/RequestStatement"), HttpWebRequest)
+      Dim httpWebRequest = DirectCast(WebRequest.Create(RequestURL), HttpWebRequest)
 
       httpWebRequest.ContentType = "application/octet-stream"
       httpWebRequest.ContentType = "application/json"
-      httpWebRequest.Method = "POST"
+      'httpWebRequest.Method = "POST"
+      httpWebRequest.Headers.Set("X_FILENAME", "")
 
       Dim root As JToken = JObject.Parse(JsonToken)
       Dim Token As JToken = root("AuthToken")
@@ -1411,25 +1413,17 @@ Public Class Form1
 
         TestUtils.OverrideCertificateValidation()
 
-        Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
-
-          streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(GetStatement))
-          streamWriter.Flush()
-          streamWriter.Close()
-
-        End Using
-
         Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
         Dim ms As New IO.MemoryStream
         Using resp = httpResponse.GetResponseStream()
 
-          Dim x As New IO.FileStream("C:\" + httpResponse.Headers("X_FILENAME"), IO.FileMode.Create)
+          Dim x As New IO.FileStream("C:\CS\DL\" + "Statement.pdf", IO.FileMode.Create)
           resp.CopyTo(x)
           x.Close()
           resp.CopyTo(ms)
         End Using
 
-        MessageBox.Show("C:\" + httpResponse.Headers("X_FILENAME"))
+        MessageBox.Show("C:\CS\DL\" + "Statement.pdf")
 
       Catch ex As Exception
         Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
@@ -1438,8 +1432,6 @@ Public Class Form1
         End Using
       End Try
 
-    Else
-      MessageBox.Show("Please Login first")
     End If
 
   End Sub

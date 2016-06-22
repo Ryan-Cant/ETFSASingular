@@ -568,6 +568,15 @@ Namespace Integration
         Next
       End If
 
+      With ContractBalances
+        For Each i In ContractBalances.Instruments
+          If i.InstrumentCode = CSLib.Maintenance.InstrumentList.GetInstrumentList(, True, , ).FirstOrDefault.InstrumentCode Then
+            .AvailableBalance += -i.ValueAvailable
+            .CashAvailable += i.ValueTotal
+          End If
+        Next
+
+      End With
 
       Return ContractBalances
 
