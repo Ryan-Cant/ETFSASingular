@@ -15,7 +15,10 @@ Namespace Integration
       Dim TimResponse As Object = Nothing
       Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
       Dim check = CSLib.API.ThisIsMeAPI.IDCheck(Investor.IDNo)
+      If Not String.IsNullOrEmpty(check.response.tim_id) Then
+        'throw exception. already registered
 
+      End If
 
       'Dim InvDocs = CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList(Investor.InvestorID)
       'Dim id_doc = InvDocs.Where(Function(f) f.DocumentTypeID = CSLib.CommonData.Enums.DocumentType.Identity).FirstOrDefault
