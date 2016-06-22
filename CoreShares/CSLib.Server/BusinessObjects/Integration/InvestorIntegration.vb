@@ -589,11 +589,13 @@ Namespace Integration
           End If
 
           PendingTrades.ClearLinks(link)
+        Else
+
         End If
       Next
 
 
-      If Not IsNothing(PendingTrades) Then
+      If PendingTrades IsNot Nothing Then
         For Each tr In PendingTrades.Where(Function(f) Not String.IsNullOrEmpty(f.self_link) OrElse Singular.Misc.IsNullNothingOrEmpty(f.SubmittedDateTime)) ' ContractBalances.Instruments
           Dim ins = ContractBalances.Instruments.Where(Function(f) f.InstrumentCode = Instruments.GetItem(tr.InstrumentID).InstrumentCode).FirstOrDefault
           If ins IsNot Nothing Then

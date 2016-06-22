@@ -11,9 +11,9 @@ Namespace API.GlobalAPI
     Public Shared Function GetIRRCalculation(IDNo As String, TaxFreeInd As Boolean) As Decimal
 
       Try
-        Dim list = CSLib.Investors.ROTransactionReportList.GetROTransactionReportList(IDNo)
         Dim c As CSLib.API.GlobalAPI.Contract.Get_Contract = Nothing
         Dim obj = CSLib.API.GlobalAPI.Contract.GetContractBalances(IDNo, TaxFreeInd, c)
+        Dim list = CSLib.Investors.ROTransactionReportList.GetROTransactionReportList(IDNo, c.number)
         If obj Is Nothing Then Return 0.0
 
         Dim rate = list.CalculateIRR(c.number, obj.ValuationDate, obj.TotalBalance)

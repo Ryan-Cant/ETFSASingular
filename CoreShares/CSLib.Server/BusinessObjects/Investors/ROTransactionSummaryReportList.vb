@@ -64,10 +64,7 @@ Namespace Investors
       Inherits CriteriaBase(Of Criteria)
 
       Public Property IDNo As String = ""
-
-      Public Sub New(IDNo As String)
-        Me.IDNo = IDNo
-      End Sub
+      Public Property policy_no As String = ""
 
     End Class
 
@@ -83,9 +80,9 @@ Namespace Investors
 
     End Sub
 
-    Public Shared Function GetROTransactionReportList(IDNo As String) As ROTransactionReportList
+    Public Shared Function GetROTransactionReportList(IDNo As String, policy_no As String) As ROTransactionReportList
 
-      Return DataPortal.Fetch(Of ROTransactionReportList)(New Criteria(IDNo))
+      Return DataPortal.Fetch(Of ROTransactionReportList)(New Criteria() With {.IDNo = IDNo, .policy_no = policy_no})
 
     End Function
 
@@ -111,6 +108,7 @@ Namespace Investors
             cm.CommandType = CommandType.Text
             cm.CommandText = MySqlEmbeddedResource.DefaultMySqlEmbeddedResource.GetString("ROTransactionReportList_Select.mysql")
             cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
+            cm.Parameters.AddWithValue("@policy_no", crit.policy_no)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using
