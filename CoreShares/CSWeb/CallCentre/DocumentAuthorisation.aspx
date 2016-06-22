@@ -47,10 +47,11 @@
         'Auth / Reject
           .FirstRow.AddColumn(Function(c) c.AuthType, 100).Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
       
-          With .FirstRow.AddColumn(Function(c) c.DocumentRejectionReasonID)
-            .Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected)
-            .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
-          End With
+          'With .FirstRow.AddColumn(Function(c) c.RejectReason)
+          '  .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
+          '  '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected)
+          '  '.Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
+          'End With
 
             
           'Update
@@ -68,18 +69,36 @@
               .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 2)
             End With
           End With
-          
-          'With .AddRow
-          '  'Rejected Reason
-          '  .IncludeInHeader = False
-          '  .AddBinding(Singular.Web.KnockoutBindingString.if, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected)
+          '"$data.IsSelfDirty()"
+          With .AddRow
+            'Rejected Reason
+            .IncludeInHeader = False
+            .AddBinding(Singular.Web.KnockoutBindingString.if, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected AndAlso Not c.Done)
             
-          '  With .AddColumn(Function(c) c.RejectReason)
-          '    .Editor.AddBinding(Singular.Web.KnockoutBindingString.InlineLabel, "'Rejected Reason'")
-          '    .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
-          '    .ColSpan = 4
-          '  End With
-          'End With
+            With .AddColumn(Function(c) c.DocumentRejectionReasonID)
+              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.InlineLabel, "'Rejected Reason'")
+              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
+              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected AndAlso "$data.IsDirty()")
+              .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
+              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected AndAlso Not c.Done)
+              .ColSpan = 4
+            End With
+          End With
+          
+          With .AddRow
+            'Rejected Reason
+            .IncludeInHeader = False
+            .AddBinding(Singular.Web.KnockoutBindingString.if, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected AndAlso c.Done)
+       
+            With .AddColumn(Function(c) c.RejectReason)
+              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.InlineLabel, "'Rejected Reason'")
+              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
+              ' .Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected AndAlso "!$data.IsDirty()")
+              .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
+              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected AndAlso c.Done)
+              .ColSpan = 4
+            End With
+          End With
           
           With .AddRow
             'Bank details
@@ -148,7 +167,7 @@
             doc.Done(1);
           ViewModel.CallServerMethod('Update', 
             {
-              InvestorDocumentID: doc.InvestorDocumentID(), AuthType: doc.AuthType(), DocumentRejectionReasonID: doc.DocumentRejectionReasonID(),
+              InvestorDocumentID: doc.InvestorDocumentID(), AuthType: doc.AuthType(), RejectReason: doc.RejectReason(),
             BranchCode: Parent.BranchCode(), AccNo: Parent.AccountNo(), BankID: Parent.BankID()
             },
               function (args) {

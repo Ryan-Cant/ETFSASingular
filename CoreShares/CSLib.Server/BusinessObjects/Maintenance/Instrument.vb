@@ -201,7 +201,7 @@ Namespace Maintenance
       With AddWebRule(InstrumentCodeProperty)  'checks Instrument Code Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].InstrumentCode().toLowerCase()  == Value.toLowerCase()) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].InstrumentCode().toLowerCase().trim() == Value.toLowerCase().trim()) {" & vbCrLf &
                               "    CtlError.AddError('Instrument Code must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"
@@ -212,7 +212,7 @@ Namespace Maintenance
       With AddWebRule(InstrumentProperty)  'checks Instrument Code Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].Instrument().toLowerCase()  == Value.toLowerCase()) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].Instrument()toLowerCase().trim() == Value.toLowerCase().trim()) {" & vbCrLf &
                               "    CtlError.AddError('Instrument must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"

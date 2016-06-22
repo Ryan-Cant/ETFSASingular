@@ -98,7 +98,7 @@ Namespace Maintenance
       With AddWebRule(PortfolioTypeProperty) 'checks PortfolioType Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].PortfolioType().toLowerCase()  == Value.toLowerCase() ) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].PortfolioType().toLowerCase().trim() == Value.toLowerCase().trim() ) {" & vbCrLf &
                               "    CtlError.AddError('Portfolio Type must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"

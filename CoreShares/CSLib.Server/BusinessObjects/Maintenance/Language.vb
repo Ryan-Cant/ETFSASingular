@@ -100,7 +100,7 @@ Namespace Maintenance
       With AddWebRule(LanguageProperty) 'checks Language Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].Language().toLowerCase() == Value.toLowerCase()) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].Language().toLowerCase().trim() == Value.toLowerCase().trim()) {" & vbCrLf &
                               "    CtlError.AddError('Language must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"
@@ -109,7 +109,7 @@ Namespace Maintenance
       With AddWebRule(CultureCodeProperty) 'checks Language Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].CultureCode().toLowerCase() == Value.toLowerCase()) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].CultureCode().toLowerCase().trim() == Value.toLowerCase().trim()) {" & vbCrLf &
                               "    CtlError.AddError('Culture Code must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"

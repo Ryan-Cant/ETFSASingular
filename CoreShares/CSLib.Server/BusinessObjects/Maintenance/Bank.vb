@@ -114,7 +114,7 @@ Namespace Maintenance
       With AddWebRule(BankNameProperty) 'checks BankName Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].BankName().toLowerCase()  == Value.toLowerCase()) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].BankName().toLowerCase().trim()  == Value.toLowerCase().trim()) {" & vbCrLf &
                               "    CtlError.AddError('Bank Name must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"
@@ -123,7 +123,7 @@ Namespace Maintenance
       With AddWebRule(DefaultBranchCodeProperty) 'checks BankName Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].DefaultBranchCode().toLowerCase()  == Value.toLowerCase()) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].DefaultBranchCode().toLowerCase().trim()  == Value.toLowerCase().trim()) {" & vbCrLf &
                               "    CtlError.AddError('Default Branch Code must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"

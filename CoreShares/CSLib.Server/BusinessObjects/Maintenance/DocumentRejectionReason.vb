@@ -81,7 +81,7 @@ Namespace Maintenance
       With AddWebRule(DocumentRejectionReasonProperty) 'checks Document Rejection Reason Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].DocumentRejectionReason() == Value) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].DocumentRejectionReason().toLowerCase().trim() == Value.toLowerCase().trim()) {" & vbCrLf &
                               "    CtlError.AddError('Document Rejection Reason must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"

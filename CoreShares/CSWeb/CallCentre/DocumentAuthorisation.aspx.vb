@@ -40,21 +40,21 @@ Public Class DocumentAuthorisationVM
     End Select
   End Sub
 
-  Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, DocumentRejectionReasonID As Integer, BranchCode As String, AccNo As String, BankID As Integer) As Singular.Web.Result
+  Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer) As Singular.Web.Result
 
     Return New Singular.Web.Result(
       Function()
 
         Try
-          Dim RejectReason As String = ""
-          If AuthType = Documents.AuthTypes.Rejected Then
-            For Each rejReason In CSLib.CommonData.Lists.RODocumentRejectionReasonList
-              If rejReason.DocumentRejectionReasonID = DocumentRejectionReasonID Then
-                RejectReason = rejReason.DocumentRejectionReason
-                Exit For
-              End If
-            Next
-          End If
+          'Dim RejectReason As String = ""
+          'If AuthType = Documents.AuthTypes.Rejected Then
+          '  For Each rejReason In CSLib.CommonData.Lists.RODocumentRejectionReasonList
+          '    If rejReason.DocumentRejectionReasonID = DocumentRejectionReasonID Then
+          '      RejectReason = rejReason.DocumentRejectionReason
+          '      Exit For
+          '    End If
+          '  Next
+          'End If
           If AuthType = Documents.AuthTypes.Rejected AndAlso Singular.Misc.IsNullNothingOrEmpty(RejectReason) Then
             Return New Singular.Web.Result(False, "Missing reject reason")
           Else

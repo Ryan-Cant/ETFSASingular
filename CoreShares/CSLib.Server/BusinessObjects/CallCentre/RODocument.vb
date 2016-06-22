@@ -170,14 +170,14 @@ Namespace CallCentre.Documents
         AuthType = .GetInt32(7)
         Done = If(AuthType = 0, 0, 2)
         RejectReason = .GetString(8)
-        If AuthType = Documents.AuthTypes.Rejected Then
-          For Each rejReason In CSLib.CommonData.Lists.RODocumentRejectionReasonList
-            If rejReason.DocumentRejectionReason = .GetString(8) Then
-              DocumentRejectionReasonID = rejReason.DocumentRejectionReasonID
-              Exit For
-            End If
-          Next
-        End If
+        'If AuthType = Documents.AuthTypes.Rejected Then
+        '  For Each rejReason In CSLib.CommonData.Lists.RODocumentRejectionReasonList
+        '    If rejReason.DocumentRejectionReason = .GetString(8) Then
+        '      DocumentRejectionReasonID = rejReason.DocumentRejectionReasonID
+        '      Exit For
+        '    End If
+        '  Next
+        'End If
         mIsIDDocument = .GetBoolean(9)
       End With
 

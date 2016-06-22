@@ -101,7 +101,7 @@ Namespace Maintenance
 
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].TradeType().toLowerCase()  == Value.toLowerCase()) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].TradeType().toLowerCase().trim()  == Value.toLowerCase().trim()) {" & vbCrLf &
                               "    CtlError.AddError('Trade Type must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"
