@@ -14,39 +14,47 @@ Namespace Integration
 
       Dim TimResponse As Object = Nothing
       Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-      Dim check = CSLib.API.ThisIsMeAPI.IDCheck(Investor.IDNo)
-      If Not String.IsNullOrEmpty(check.response.tim_id) Then
-        'throw exception. already registered
+
+      If Not IsNothing(Investor) Then
+
+        ' Check if we already have a Tim_ID.
+        If Singular.Misc.IsNullNothingOrEmpty(Investor.tim_id) Then
+
+          ' If Not then check if the Investor already exists at TIM and store the Tim_ID.
+          Dim check = CSLib.API.ThisIsMeAPI.IDCheck(Investor.IDNo)
+          If Not IsNothing(check) AndAlso Not String.IsNullOrEmpty(check.response.tim_id) Then
+            ' Save TimID to investor
+            Investor.tim_id = check.response.tim_id
+            Investor = Investor.SaveDirectly
+          Else
+            ' If they dont exist then cerate them and save the Tim_ID to the investor.
+            Dim ir As CSLib.API.ThisIsMeAPI.InviteResponse = CSLib.API.ThisIsMeAPI.Invite(Investor.FirstName, Investor.Surname, Investor.EmailAddress, Investor.Gender, Investor.Title,
+                                                                              CSLib.API.ThisIsMeAPI.CallbackURL, "", "", "")
+            Investor.tim_id = ir.response.tim_id
+            Investor = Investor.SaveDirectly
+        End If
+
 
       End If
 
-      'Dim InvDocs = CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList(Investor.InvestorID)
-      'Dim id_doc = InvDocs.Where(Function(f) f.DocumentTypeID = CSLib.CommonData.Enums.DocumentType.Identity).FirstOrDefault
-      Dim tim_file As CSLib.API.ThisIsMeAPI.ThisIsMeFile = Nothing
-      If Document IsNot Nothing Then
-        IO.File.WriteAllBytes(Document.DocumentName, Document.Document)
-        tim_file = New CSLib.API.ThisIsMeAPI.ThisIsMeFile(CSLib.API.ThisIsMeAPI.module.identity, Document.Document, Document.DocumentName)
-      End If
+        If Not Singular.Misc.IsNullNothingOrEmpty(Investor.tim_id) Then
+          ' Prepare the Document in the Required TIM format.
+          Dim tim_file As CSLib.API.ThisIsMeAPI.ThisIsMeFile = Nothing
+          If Document IsNot Nothing Then
+            tim_file = New CSLib.API.ThisIsMeAPI.ThisIsMeFile(CSLib.API.ThisIsMeAPI.module.identity, Document.Document, Document.DocumentName)
+          End If
 
-      Dim ir As CSLib.API.ThisIsMeAPI.InviteResponse = CSLib.API.ThisIsMeAPI.Invite(Investor.FirstName, Investor.Surname, Investor.EmailAddress, Investor.Gender, Investor.Title,
-                                                                                    CSLib.API.ThisIsMeAPI.CallbackURL, "", "", "")
-      If ir Is Nothing Then
-        ir = New CSLib.API.ThisIsMeAPI.InviteResponse
-        ir.response = New CSLib.API.ThisIsMeAPI.InviteResponse.ResponseObjectClass
-        ir.response.tim_id = Investor.tim_id
-      Else
-        Investor.tim_id = ir.response.tim_id
-        Investor = Investor.SaveDirectly
-      End If
+          ' Once we have a tim_id then submit the document to TIM for verification based on its type.
+          If DocumentTypeID = 1 Then
+            ' ID
+            TimResponse = CSLib.API.ThisIsMeAPI.AppendIdentityModule(Investor.tim_id, Investor.EmailAddress, Investor.IDNo, tim_file)
+          Else
+            ' POR
+            Dim Province = CSLib.Maintenance.ROProvinceList.GetROProvinceList().GetItem(Investor.ProvinceID).Province
+            TimResponse = CSLib.API.ThisIsMeAPI.AppendAddressModule(Investor.tim_id, Investor.EmailAddress, Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City, Province, "South Africa", tim_file)
+          End If
 
-
-      If DocumentTypeID = 1 Then
-        ' ID
-        TimResponse = CSLib.API.ThisIsMeAPI.AppendIdentityModule(ir.response.tim_id, Investor.EmailAddress, Investor.IDNo, tim_file)
-      Else
-        ' POR
-        Dim Province = CSLib.Maintenance.ROProvinceList.GetROProvinceList().GetItem(Investor.ProvinceID).Province
-        TimResponse = CSLib.API.ThisIsMeAPI.AppendAddressModule(ir.response.tim_id, Investor.EmailAddress, Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City, Province, "South Africa", tim_file)
+        End If
       End If
 
       Return TimResponse

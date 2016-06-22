@@ -40,7 +40,15 @@ Public Class DocumentController
 
           Else
             ' Verify Document using This Is Me Method
-            CSLib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 1)
+            Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
+            If Not Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).BypassFicaSubmit Then
+              Try
+                CSLib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 1)
+              Catch ex As Exception
+                Throw New HttpException(HttpStatusCode.InternalServerError, "Automated FICA Verification Failed: Please Contact the call center for manual document verification.")
+              End Try
+            End If
+
           End If
         End With
 
@@ -91,12 +99,19 @@ Public Class DocumentController
             Response.APIValidationMessageList = ApiErrorList
           Else
             ' Verify Document using This Is Me Method
-            CSLib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 2)
+            Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
+            If Not Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).BypassFicaSubmit Then
+              Try
+                CSLib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 2)
+              Catch ex As Exception
+                Throw New HttpException(HttpStatusCode.InternalServerError, "Automated FICA Verification Failed: Please Contact the call center for manual document verification.")
+              End Try
+            End If
           End If
         End With
 
       Else
-        Throw New HttpException(HttpStatusCode.NotFound, "Document Not Found")
+
       End If
 
 
