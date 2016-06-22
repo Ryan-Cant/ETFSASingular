@@ -149,6 +149,8 @@
     <Compile Include="BusinessObjects\Maintenance\BankList.vb" />
     <Compile Include="BusinessObjects\Maintenance\CommunicationType.vb" />
     <Compile Include="BusinessObjects\Maintenance\CommunicationTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\DocumentRejectionReason.vb" />
+    <Compile Include="BusinessObjects\Maintenance\DocumentRejectionReasonList.vb" />
     <Compile Include="BusinessObjects\Maintenance\DocumentType.vb" />
     <Compile Include="BusinessObjects\Maintenance\DocumentTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\FAQ.vb" />
@@ -185,6 +187,8 @@
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROFAQList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ROAllowedCommunicationPreferenceType.vb" />
     <Compile Include="BusinessObjects\Maintenance\ROAllowedCommunicationPreferenceTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\RODocumentRejectionReason.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\RODocumentRejectionReasonList.vb" />
     <Compile Include="BusinessObjects\Maintenance\TradeType.vb" />
     <Compile Include="BusinessObjects\Maintenance\TradeTypeList.vb" />
     <Compile Include="BusinessObjects\Scheduler\SchedulerTradeRequest.vb" />

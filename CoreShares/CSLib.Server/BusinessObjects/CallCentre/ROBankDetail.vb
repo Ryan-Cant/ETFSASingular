@@ -23,6 +23,9 @@ Namespace CallCentre.Documents
 
     Public Property Done As Integer = 0 '0=No, 1=Busy, 2=Yes
 
+    <Display(name:="Document Rejection Reason"), Singular.DataAnnotations.DropDownWeb(GetType(CSLib.Maintenance.RODocumentRejectionReasonList))>
+    Public Property DocumentRejectionReasonID As Integer
+
     Public Property RejectReason As String
 
   End Class

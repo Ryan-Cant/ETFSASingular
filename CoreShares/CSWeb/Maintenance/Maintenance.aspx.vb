@@ -48,6 +48,10 @@ Public Class MaintenanceVM
         .AddRefreshType(Of CSLib.Maintenance.ROInstrumentRiskRatingList)()
         .AddRefreshType(Of CSLib.Maintenance.InstrumentRiskRatingList)()
       End With
+      With .AddMaintenancePage(Of CSLib.Maintenance.DocumentRejectionReasonList)("Document Rejection Reasons")
+        .AddRefreshType(Of CSLib.Maintenance.RODocumentRejectionReasonList)()
+        .AddRefreshType(Of CSLib.Maintenance.DocumentRejectionReasonList)()
+      End With
       '.AddMaintenancePage(Of CSLib.Maintenance.ROPaymentMethodList)("Payment Methods")
       'With .AddMaintenancePage(Of CSLib.Maintenance.ROProvinceList)("Provinces")
 

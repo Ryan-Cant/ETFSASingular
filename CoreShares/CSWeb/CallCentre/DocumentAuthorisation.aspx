@@ -45,54 +45,61 @@
           .Helpers.LinkFor(, Function(c) c.DocumentName, "#").AddBinding(Singular.Web.KnockoutBindingString.click, "Singular.DoPostBack('GetDocument', DocumentID())")
         End With
         'Auth / Reject
-        .FirstRow.AddColumn(Function(c) c.AuthType, 100).Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
-        'Update
-        With .FirstRow.AddColumn("")
-          With .Helpers.Button("Update")
-            .Image.SrcDefined = Singular.Web.DefinedImageType.Disk
-            .AddBinding(Singular.Web.KnockoutBindingString.click, "Update($data)")
-            .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 0)
+          .FirstRow.AddColumn(Function(c) c.AuthType, 100).Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
+      
+          With .FirstRow.AddColumn(Function(c) c.DocumentRejectionReasonID)
+            .Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected)
+            .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
           End With
-          With .Helpers.HTMLTag("span", "Updating...")
-            .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 1)
+
+            
+          'Update
+          With .FirstRow.AddColumn("")
+            With .Helpers.Button("Update")
+              .Image.SrcDefined = Singular.Web.DefinedImageType.Disk
+              .AddBinding(Singular.Web.KnockoutBindingString.click, "Update($data)")
+              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 0)
+            End With
+            With .Helpers.HTMLTag("span", "Updating...")
+              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 1)
+            End With
+            With .Helpers.Image
+              .AddBinding(Singular.Web.KnockoutBindingString.src, "'../Singular/Images/' + (AuthType() == 1 ? 'IconAuth.png' : 'IconError.png')")
+              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 2)
+            End With
           End With
-          With .Helpers.Image
-            .AddBinding(Singular.Web.KnockoutBindingString.src, "'../Singular/Images/' + (AuthType() == 1 ? 'IconAuth.png' : 'IconError.png')")
-            .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 2)
-          End With
-        End With
           
-        With .AddRow
-          'Rejected Reason
-          .IncludeInHeader = False
-          .AddBinding(Singular.Web.KnockoutBindingString.if, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected)
+          'With .AddRow
+          '  'Rejected Reason
+          '  .IncludeInHeader = False
+          '  .AddBinding(Singular.Web.KnockoutBindingString.if, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected)
             
-          With .AddColumn(Function(c) c.RejectReason)
-            .Editor.AddBinding(Singular.Web.KnockoutBindingString.InlineLabel, "'Rejected Reason'")
-            .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
-            .ColSpan = 4
-          End With
-        End With
+          '  With .AddColumn(Function(c) c.RejectReason)
+          '    .Editor.AddBinding(Singular.Web.KnockoutBindingString.InlineLabel, "'Rejected Reason'")
+          '    .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
+          '    .ColSpan = 4
+          '  End With
+          'End With
           
-        With .AddRow
-          'Bank details
-          .IncludeInHeader = False
-          .AddBinding(Singular.Web.KnockoutBindingString.if, Function(c) c.IsBankStatement)
+          With .AddRow
+            'Bank details
+            .IncludeInHeader = False
+            .AddBinding(Singular.Web.KnockoutBindingString.if, Function(c) c.IsBankStatement)
             
             
-          With .AddColumn("")
-            .ColSpan = 4
-            .AddBinding(Singular.Web.KnockoutBindingString.enableChildren, Function(c) c.Done = 0)
+            With .AddColumn("")
+              .ColSpan = 4
+              .AddBinding(Singular.Web.KnockoutBindingString.enableChildren, Function(c) c.Done = 0)
                             
-            .Helpers.EditorRowFor(Function(c) c.GetParent.BankID).Editor.Style.Width = 150
-            .Helpers.EditorRowFor(Function(c) c.GetParent.BranchCode).Editor.Style.Width = 150
+              .Helpers.EditorRowFor(Function(c) c.GetParent.BankID).Editor.Style.Width = 150
+              .Helpers.EditorRowFor(Function(c) c.GetParent.BranchCode).Editor.Style.Width = 150
               .Helpers.EditorRowFor(Function(c) c.GetParent.AccountNo).Editor.Style.Width = 150
               
-          End With
+            End With
             
-        End With
+          End With
                     
-      End With
+        End With
         
       End With
       
@@ -133,14 +140,15 @@
       if (!doc.Done()) {
         if (doc.AuthType()) {
           var Parent = doc.GetParent();
-          if (doc.AuthType() == 2 && !doc.RejectReason()) {
-            Singular.ShowMessage('Update', 'Please enter a rejected reason.');
+          if (doc.AuthType() == 2 && !doc.DocumentRejectionReasonID()) {
+            Singular.ShowMessage('Update', 'Please select a rejected reason.');
           } else if (doc.AuthType() == 1 && doc.DocumentTypeID() == 6 && (!Parent.BranchCode() || !Parent.AccountNo() || !Parent.BankID())) {
             Singular.ShowMessage('Update', 'Please enter the bank details that are in the document.');
           } else {
             doc.Done(1);
           ViewModel.CallServerMethod('Update', 
-            { InvestorDocumentID: doc.InvestorDocumentID(), AuthType: doc.AuthType(), RejectReason: doc.RejectReason(),
+            {
+              InvestorDocumentID: doc.InvestorDocumentID(), AuthType: doc.AuthType(), DocumentRejectionReasonID: doc.DocumentRejectionReasonID(),
             BranchCode: Parent.BranchCode(), AccNo: Parent.AccountNo(), BankID: Parent.BankID()
             },
               function (args) {
@@ -159,6 +167,7 @@
 
     }
 
+    //RejectReason: doc.RejectReason(),
     var Refetch = function () {
       Singular.SendROCommand('Find', ViewModel.FindIDNo(), function (data) {
         var x = 1;
