@@ -17,6 +17,7 @@ Public Class DocumentController
     Dim Response As New APIResponse()
     Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
 
+
     Try
       ' First Save Document
       Dim Doc = Document.Save
@@ -37,6 +38,9 @@ Public Class DocumentController
             APIHelpers.BuildErrorLists(ApiErrorList, InvestorDocument)
             Response.APIValidationMessageList = ApiErrorList
 
+          Else
+            ' Verify Document using This Is Me Method
+            CSLib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 1)
           End If
         End With
 
@@ -85,7 +89,9 @@ Public Class DocumentController
 
             APIHelpers.BuildErrorLists(ApiErrorList, InvestorDocument)
             Response.APIValidationMessageList = ApiErrorList
-
+          Else
+            ' Verify Document using This Is Me Method
+            CSLib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 2)
           End If
         End With
 

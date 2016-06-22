@@ -8,6 +8,52 @@ Namespace Integration
 
 #Region " Methods "
 
+#Region " This Is Me "
+
+    Public Shared Function VerifyFicaDocument(Document As Singular.Documents.Document, DocumentTypeID As Integer) As Object
+
+      Dim TimResponse As Object = Nothing
+      Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+      Dim check = CSLib.API.ThisIsMeAPI.IDCheck(Investor.IDNo)
+
+
+      'Dim InvDocs = CSLib.Investors.InvestorDocumentList.GetInvestorDocumentList(Investor.InvestorID)
+      'Dim id_doc = InvDocs.Where(Function(f) f.DocumentTypeID = CSLib.CommonData.Enums.DocumentType.Identity).FirstOrDefault
+      Dim tim_file As CSLib.API.ThisIsMeAPI.ThisIsMeFile = Nothing
+      If Document IsNot Nothing Then
+        IO.File.WriteAllBytes(Document.DocumentName, Document.Document)
+        tim_file = New CSLib.API.ThisIsMeAPI.ThisIsMeFile(CSLib.API.ThisIsMeAPI.module.identity, Document.Document, Document.DocumentName)
+      End If
+
+      Dim ir As CSLib.API.ThisIsMeAPI.InviteResponse = CSLib.API.ThisIsMeAPI.Invite(Investor.FirstName, Investor.Surname, Investor.EmailAddress, Investor.Gender, Investor.Title,
+                                                                                    CSLib.API.ThisIsMeAPI.CallbackURL, "", "", "")
+      If ir Is Nothing Then
+        ir = New CSLib.API.ThisIsMeAPI.InviteResponse
+        ir.response = New CSLib.API.ThisIsMeAPI.InviteResponse.ResponseObjectClass
+        ir.response.tim_id = Investor.tim_id
+      Else
+        Investor.tim_id = ir.response.tim_id
+        Investor = Investor.SaveDirectly
+      End If
+
+
+      If DocumentTypeID = 1 Then
+        ' ID
+        TimResponse = CSLib.API.ThisIsMeAPI.AppendIdentityModule(ir.response.tim_id, Investor.EmailAddress, Investor.IDNo, tim_file)
+      Else
+        ' POR
+        Dim Province = CSLib.Maintenance.ROProvinceList.GetROProvinceList().GetItem(Investor.ProvinceID).Province
+        TimResponse = CSLib.API.ThisIsMeAPI.AppendAddressModule(ir.response.tim_id, Investor.EmailAddress, Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City, Province, "South Africa", tim_file)
+      End If
+
+      Return TimResponse
+
+    End Function
+
+
+
+#End Region
+
 #Region " FICA "
     'TODO: Delete this, should be replaced with This is me API Function
     Private Shared Function ThisIsMe_VerifyFICA(IDNo As String, FirstName As String, Surname As String, EmailAddress As String, gender As String, title As String,
