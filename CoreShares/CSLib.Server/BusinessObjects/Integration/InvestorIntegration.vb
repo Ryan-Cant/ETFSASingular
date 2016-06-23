@@ -32,10 +32,10 @@ Namespace Integration
                                                                               CSLib.API.ThisIsMeAPI.CallbackURL, "", "", "")
             Investor.tim_id = ir.response.tim_id
             Investor = Investor.SaveDirectly
+          End If
+
+
         End If
-
-
-      End If
 
         If Not Singular.Misc.IsNullNothingOrEmpty(Investor.tim_id) Then
           ' Prepare the Document in the Required TIM format.

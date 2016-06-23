@@ -1,4 +1,4 @@
-select s.policy_no, s.product, s.transaction_type, s.transaction_sub_type, s.order_type, s.amount, s.settlement_date
+select s.policy_no, s.product, s.transaction_type, s.transaction_sub_type, s.order_type, SUM(s.amount) AS amount, s.settlement_date 
 from {database_name}.party p
 inner join {database_name}.investor i ON p.id = i.party_id
 inner join {database_name}.contract c ON i.id = c.investor_id
@@ -8,4 +8,5 @@ where p.id_no = @IDNo
 	and s.state <> 'failed'
     and ((s.transaction_type = 'Premium Instruction' and (s.order_type = 'Deposit Order' or s.order_type = 'Collection Order')
 		or s.transaction_type = 'Withdrawal Instruction' and s.order_type = 'Payment Order'))
+group by s.policy_no, s.product, s.transaction_type, s.transaction_sub_type, s.order_type, s.settlement_date 
 order by s.settlement_date;
