@@ -28,12 +28,12 @@ Namespace Investors
       Me.StartDate = Me.Min(Function(f) f.settlement_date).AddDays(-1)
       If Me.Count = 0 Then Return 0
 
-      Dim MaxIterations As Integer = 1000000
+      Dim MaxIterations As Integer = 10000
 
       Dim calc As New List(Of Tuple(Of Decimal, Decimal))
       Dim rate As Decimal = 0.5
       Dim delta As Decimal = -0.1
-      Dim tolerance As Decimal = 0.0000001
+      Dim tolerance As Decimal = 0.00001
       Dim i As Integer = 0
 
       For i = 0 To MaxIterations - 1
