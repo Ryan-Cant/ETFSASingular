@@ -21,6 +21,7 @@
     Public Property InstrumentID As Integer
     Public Property PaymentMethodID As Integer
     Public Property Amount As Decimal
+    Public Property OTP As String
   End Class
 
   Public Class Sale

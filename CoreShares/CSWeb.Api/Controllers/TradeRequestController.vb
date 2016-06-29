@@ -12,7 +12,7 @@ Public Class TradeRequestController
 	''' </summary>
   Public Function Purchase(<FromBody()> ByVal Model As Api.Models.TradeRequests.Purchase) As APIResponse
 
-    Dim tb = CSLib.Integration.InvestorIntegration.CreatePurchaseTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.PaymentMethodID, Model.Amount)
+    Dim tb = CSLib.Integration.InvestorIntegration.CreatePurchaseTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.PaymentMethodID, Model.Amount) ', Model.OTP)
     Dim Response As New APIResponse()
 
 

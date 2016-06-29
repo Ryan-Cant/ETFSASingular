@@ -432,13 +432,14 @@ Public Class Form1
 
       'Dim GUID As Guid
       'GUID = GUID.NewGuid()
-
+      btRequestOTP.PerformClick()
 
       Dim TradeRequest As New CSWeb.Api.Models.TradeRequests.Purchase() With {
       .InstrumentID = IIf(tbInstrumentID.Text = "", Nothing, tbInstrumentID.Text),
       .PortfolioTypeID = tbPortfolioTypeID_Trade.Text,
       .PaymentMethodID = tbPaymentMethodID.Text,
-      .Amount = tbAmount.Text
+      .Amount = tbAmount.Text,
+      .OTP = tbTradeOTP.Text
       }
       '.Guid = GUID,
 

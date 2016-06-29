@@ -184,6 +184,8 @@ Partial Class Form1
     Me.btGetTradeRequestList = New System.Windows.Forms.Button()
     Me.btGetTradeRequest = New System.Windows.Forms.Button()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
+    Me.tbTradeOTP = New System.Windows.Forms.TextBox()
+    Me.Label17 = New System.Windows.Forms.Label()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -1425,6 +1427,8 @@ Partial Class Form1
     '
     'TabPage4
     '
+    Me.TabPage4.Controls.Add(Me.Label17)
+    Me.TabPage4.Controls.Add(Me.tbTradeOTP)
     Me.TabPage4.Controls.Add(Me.btGetTradeCosts)
     Me.TabPage4.Controls.Add(Me.btGetPortfolioTypeList_Trade)
     Me.TabPage4.Controls.Add(Me.tbDoD)
@@ -1716,6 +1720,23 @@ Partial Class Form1
     Me.btGetTradeRequest.Text = "Get Trade Request"
     Me.btGetTradeRequest.UseVisualStyleBackColor = True
     '
+    'tbTradeOTP
+    '
+    Me.tbTradeOTP.Location = New System.Drawing.Point(146, 163)
+    Me.tbTradeOTP.Name = "tbTradeOTP"
+    Me.tbTradeOTP.Size = New System.Drawing.Size(112, 20)
+    Me.tbTradeOTP.TabIndex = 105
+    Me.tbTradeOTP.Text = "1234"
+    '
+    'Label17
+    '
+    Me.Label17.AutoSize = True
+    Me.Label17.Location = New System.Drawing.Point(143, 147)
+    Me.Label17.Name = "Label17"
+    Me.Label17.Size = New System.Drawing.Size(60, 13)
+    Me.Label17.TabIndex = 106
+    Me.Label17.Text = "Trade OTP"
+    '
     'Form1
     '
     Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -1901,5 +1922,7 @@ Partial Class Form1
   Friend WithEvents btVerifyCellNo As System.Windows.Forms.Button
   Friend WithEvents btChangeCellNo As System.Windows.Forms.Button
   Friend WithEvents btVerifyOTPMethod As System.Windows.Forms.Button
+  Friend WithEvents Label17 As System.Windows.Forms.Label
+  Friend WithEvents tbTradeOTP As System.Windows.Forms.TextBox
 
 End Class
