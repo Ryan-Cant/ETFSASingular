@@ -11,6 +11,9 @@ Public Class TradeRequestController
 	''' <remarks></remarks>
 	''' </summary>
   Public Function Purchase(<FromBody()> ByVal Model As Api.Models.TradeRequests.Purchase) As APIResponse
+    ' First Check OTP
+    Dim OTPCheck = VerifyOTP(Model.OTP)
+    If Not OTPCheck.Success Then Return OTPCheck
 
     Dim tb = CSLib.Integration.InvestorIntegration.CreatePurchaseTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.PaymentMethodID, Model.Amount) ', Model.OTP)
     Dim Response As New APIResponse()
@@ -46,7 +49,9 @@ Public Class TradeRequestController
 	''' <remarks></remarks>
 	''' </summary>
   Public Function Sale(<FromBody()> ByVal Model As Api.Models.TradeRequests.Sale) As APIResponse
-
+    ' First Check OTP
+    Dim OTPCheck = VerifyOTP(Model.OTP)
+    If Not OTPCheck.Success Then Return OTPCheck
     Dim tb = CSLib.Integration.InvestorIntegration.CreateSaleTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.Amount)
     Dim Response As New APIResponse()
 
@@ -81,7 +86,9 @@ Public Class TradeRequestController
 	''' <remarks></remarks>
 	''' </summary>
   Public Function Switch(<FromBody()> ByVal Model As Api.Models.TradeRequests.Switch) As APIResponse
-
+    ' First Check OTP
+    Dim OTPCheck = VerifyOTP(Model.OTP)
+    If Not OTPCheck.Success Then Return OTPCheck
     'Dim mPercentage As Decimal = 0D
     'If Model.WithdrawAll Then
     '  mPercentage = 100.0
@@ -111,6 +118,31 @@ Public Class TradeRequestController
 
     Return Response
 
+
+  End Function
+
+  Private Function VerifyOTP(OTP As String) As APIResponse
+
+    Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+    Dim result = CSLib.Integration.InvestorIntegration.VerifyOTP(Investor, Uri.EscapeDataString(OTP))
+
+    Dim Response As New APIResponse()
+    Response.ObjectType = "VerifyOTP"
+
+    If result = "Success" Then
+      Response.Success = True
+    Else
+      Response.Success = False
+
+      Dim ae = New APIValidationMessage()
+      ae.Detail = result
+      ae.PrimaryProperty = "OTP"
+      Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+      ApiErrorList.Add(ae)
+      Response.APIValidationMessageList = ApiErrorList
+    End If
+
+    Return Response
 
   End Function
 

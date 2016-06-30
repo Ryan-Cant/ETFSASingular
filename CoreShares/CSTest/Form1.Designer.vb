@@ -153,6 +153,9 @@ Partial Class Form1
     Me.btGetPortfolioList = New System.Windows.Forms.Button()
     Me.btGetPortfolio = New System.Windows.Forms.Button()
     Me.TabPage4 = New System.Windows.Forms.TabPage()
+    Me.btRequestOTPTrade = New System.Windows.Forms.Button()
+    Me.Label17 = New System.Windows.Forms.Label()
+    Me.tbTradeOTP = New System.Windows.Forms.TextBox()
     Me.btGetTradeCosts = New System.Windows.Forms.Button()
     Me.btGetPortfolioTypeList_Trade = New System.Windows.Forms.Button()
     Me.tbDoD = New System.Windows.Forms.TextBox()
@@ -184,8 +187,6 @@ Partial Class Form1
     Me.btGetTradeRequestList = New System.Windows.Forms.Button()
     Me.btGetTradeRequest = New System.Windows.Forms.Button()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.tbTradeOTP = New System.Windows.Forms.TextBox()
-    Me.Label17 = New System.Windows.Forms.Label()
     Me.TabControl1.SuspendLayout()
     Me.TabPage1.SuspendLayout()
     Me.TabPage2.SuspendLayout()
@@ -211,7 +212,7 @@ Partial Class Form1
     Me.TextBox1.Name = "TextBox1"
     Me.TextBox1.Size = New System.Drawing.Size(161, 20)
     Me.TextBox1.TabIndex = 1
-    Me.TextBox1.Text = "chase.gunther@gmail.com"
+    Me.TextBox1.Text = "cgunther@singular.co.za"
     '
     'TextBox2
     '
@@ -228,7 +229,7 @@ Partial Class Form1
     Me.tbEmail.Name = "tbEmail"
     Me.tbEmail.Size = New System.Drawing.Size(112, 20)
     Me.tbEmail.TabIndex = 7
-    Me.tbEmail.Text = "cgunther@singular.co.za"
+    Me.tbEmail.Text = "chase.gunther@gmail.com"
     '
     'Label1
     '
@@ -458,7 +459,7 @@ Partial Class Form1
     Me.tbEmailDelete.Name = "tbEmailDelete"
     Me.tbEmailDelete.Size = New System.Drawing.Size(143, 20)
     Me.tbEmailDelete.TabIndex = 33
-    Me.tbEmailDelete.Text = "cgunther@singular.co.za"
+    Me.tbEmailDelete.Text = "chase.gunther@gmail.com"
     '
     'btCleanInvestor
     '
@@ -1363,6 +1364,7 @@ Partial Class Form1
     Me.tbPasswordSign.PasswordChar = Global.Microsoft.VisualBasic.ChrW(42)
     Me.tbPasswordSign.Size = New System.Drawing.Size(112, 20)
     Me.tbPasswordSign.TabIndex = 92
+    Me.tbPasswordSign.Text = "P@ssw0rd"
     '
     'btGetPortfolioTypeList
     '
@@ -1427,6 +1429,7 @@ Partial Class Form1
     '
     'TabPage4
     '
+    Me.TabPage4.Controls.Add(Me.btRequestOTPTrade)
     Me.TabPage4.Controls.Add(Me.Label17)
     Me.TabPage4.Controls.Add(Me.tbTradeOTP)
     Me.TabPage4.Controls.Add(Me.btGetTradeCosts)
@@ -1465,6 +1468,32 @@ Partial Class Form1
     Me.TabPage4.TabIndex = 3
     Me.TabPage4.Text = "Trade Requests"
     Me.TabPage4.UseVisualStyleBackColor = True
+    '
+    'btRequestOTPTrade
+    '
+    Me.btRequestOTPTrade.Location = New System.Drawing.Point(14, 186)
+    Me.btRequestOTPTrade.Name = "btRequestOTPTrade"
+    Me.btRequestOTPTrade.Size = New System.Drawing.Size(111, 23)
+    Me.btRequestOTPTrade.TabIndex = 107
+    Me.btRequestOTPTrade.Text = "Request OTP"
+    Me.btRequestOTPTrade.UseVisualStyleBackColor = True
+    '
+    'Label17
+    '
+    Me.Label17.AutoSize = True
+    Me.Label17.Location = New System.Drawing.Point(128, 173)
+    Me.Label17.Name = "Label17"
+    Me.Label17.Size = New System.Drawing.Size(60, 13)
+    Me.Label17.TabIndex = 106
+    Me.Label17.Text = "Trade OTP"
+    '
+    'tbTradeOTP
+    '
+    Me.tbTradeOTP.Location = New System.Drawing.Point(131, 189)
+    Me.tbTradeOTP.Name = "tbTradeOTP"
+    Me.tbTradeOTP.Size = New System.Drawing.Size(112, 20)
+    Me.tbTradeOTP.TabIndex = 105
+    Me.tbTradeOTP.Text = "1234"
     '
     'btGetTradeCosts
     '
@@ -1538,7 +1567,7 @@ Partial Class Form1
     '
     'tbInstrumentID_From
     '
-    Me.tbInstrumentID_From.Location = New System.Drawing.Point(84, 235)
+    Me.tbInstrumentID_From.Location = New System.Drawing.Point(84, 271)
     Me.tbInstrumentID_From.Name = "tbInstrumentID_From"
     Me.tbInstrumentID_From.Size = New System.Drawing.Size(112, 20)
     Me.tbInstrumentID_From.TabIndex = 92
@@ -1546,7 +1575,7 @@ Partial Class Form1
     'Label48
     '
     Me.Label48.AutoSize = True
-    Me.Label48.Location = New System.Drawing.Point(81, 219)
+    Me.Label48.Location = New System.Drawing.Point(81, 255)
     Me.Label48.Name = "Label48"
     Me.Label48.Size = New System.Drawing.Size(96, 13)
     Me.Label48.TabIndex = 93
@@ -1563,7 +1592,7 @@ Partial Class Form1
     '
     'btSwitch
     '
-    Me.btSwitch.Location = New System.Drawing.Point(84, 261)
+    Me.btSwitch.Location = New System.Drawing.Point(84, 297)
     Me.btSwitch.Name = "btSwitch"
     Me.btSwitch.Size = New System.Drawing.Size(118, 23)
     Me.btSwitch.TabIndex = 89
@@ -1572,7 +1601,7 @@ Partial Class Form1
     '
     'btAddSale
     '
-    Me.btAddSale.Location = New System.Drawing.Point(146, 189)
+    Me.btAddSale.Location = New System.Drawing.Point(146, 225)
     Me.btAddSale.Name = "btAddSale"
     Me.btAddSale.Size = New System.Drawing.Size(118, 23)
     Me.btAddSale.TabIndex = 88
@@ -1695,7 +1724,7 @@ Partial Class Form1
     '
     'btAddTradeRequest
     '
-    Me.btAddTradeRequest.Location = New System.Drawing.Point(13, 189)
+    Me.btAddTradeRequest.Location = New System.Drawing.Point(13, 225)
     Me.btAddTradeRequest.Name = "btAddTradeRequest"
     Me.btAddTradeRequest.Size = New System.Drawing.Size(118, 23)
     Me.btAddTradeRequest.TabIndex = 66
@@ -1719,23 +1748,6 @@ Partial Class Form1
     Me.btGetTradeRequest.TabIndex = 63
     Me.btGetTradeRequest.Text = "Get Trade Request"
     Me.btGetTradeRequest.UseVisualStyleBackColor = True
-    '
-    'tbTradeOTP
-    '
-    Me.tbTradeOTP.Location = New System.Drawing.Point(146, 163)
-    Me.tbTradeOTP.Name = "tbTradeOTP"
-    Me.tbTradeOTP.Size = New System.Drawing.Size(112, 20)
-    Me.tbTradeOTP.TabIndex = 105
-    Me.tbTradeOTP.Text = "1234"
-    '
-    'Label17
-    '
-    Me.Label17.AutoSize = True
-    Me.Label17.Location = New System.Drawing.Point(143, 147)
-    Me.Label17.Name = "Label17"
-    Me.Label17.Size = New System.Drawing.Size(60, 13)
-    Me.Label17.TabIndex = 106
-    Me.Label17.Text = "Trade OTP"
     '
     'Form1
     '
@@ -1924,5 +1936,6 @@ Partial Class Form1
   Friend WithEvents btVerifyOTPMethod As System.Windows.Forms.Button
   Friend WithEvents Label17 As System.Windows.Forms.Label
   Friend WithEvents tbTradeOTP As System.Windows.Forms.TextBox
+  Friend WithEvents btRequestOTPTrade As System.Windows.Forms.Button
 
 End Class

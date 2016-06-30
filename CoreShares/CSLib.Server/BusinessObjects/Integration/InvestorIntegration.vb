@@ -1,6 +1,7 @@
 ﻿Imports System
 Imports System.Math
 Imports CSLib.API
+Imports System.Data.SqlClient
 
 Namespace Integration
 
@@ -848,10 +849,6 @@ Namespace Integration
               .SendAndSave()
             End With
 
-            'Singular.Emails.EMailBuilder.Create(Investor.EmailAddress, "Coreshares - OTP") _
-            '.AddParagraph(OTPTemplate) _
-            '.SendAndSave(True)
-
             Return True
           ElseIf CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS Then
             'ElseIf Investor.OTPMethod = CommonData.Enums.OTPMethod.SMS Then
@@ -997,6 +994,32 @@ Namespace Integration
     End Function
 
 
+    Public Shared Function VerifyOTP(Investor As CSLib.Investors.Investor, OTP As Integer) As String
+
+      If Not IsNothing(Investor) Then
+
+        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdVerifyOTP]")
+        'Dim OTPMessage = New Singular.CommandProc.Parameter
+        With cProc
+          .CommandType = CommandType.StoredProcedure
+          .Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
+          .Parameters.AddWithValue("@OTP", OTP)
+          With .Parameters.AddWithValue("@Message", "")
+            .Direction = ParameterDirection.InputOutput
+            .Size = 100
+          End With
+          '  .Execute()
+          End With
+
+          cProc = cProc.Execute()
+
+        Return cProc.Parameters(2).Value ' cProc.DataRow(0).ToString
+      Else
+          Return "Investor Not Found"
+      End If
+
+    End Function
+
     Public Shared Function VerifyOTPCellNo(Investor As CSLib.Investors.Investor, OTP As Integer) As String
 
       If Not IsNothing(Investor) Then
@@ -1044,9 +1067,6 @@ Namespace Integration
 
     Public Shared Function GetDetailedStatementFromGlobal(Investor As CSLib.Investors.Investor, PortfolioTypeID As Integer, StartDate As Date, EndDate As Date) As Singular.Documents.Document
 
-      ' TODO: Remove these Date Overrides
-      StartDate = Singular.Misc.Dates.DateMonthStart(DateAdd(DateInterval.Month, -1, Now))
-      EndDate = Singular.Misc.Dates.DateMonthEnd(StartDate)
 
       Dim DetailedStatement = Singular.Documents.Document.NewDocument
       'DetailedStatement = Singular.Documents.Document.GetDocument(17)

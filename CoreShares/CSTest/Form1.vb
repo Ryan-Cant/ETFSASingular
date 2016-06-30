@@ -461,7 +461,8 @@ Public Class Form1
       Dim TradeRequest As New CSWeb.Api.Models.TradeRequests.Sale() With {
       .InstrumentID = IIf(tbInstrumentID.Text = "", Nothing, tbInstrumentID.Text),
       .PortfolioTypeID = tbPortfolioTypeID_Trade.Text,
-      .Amount = tbAmount.Text
+      .Amount = tbAmount.Text,
+      .OTP = tbTradeOTP.Text
       }
       '.Guid = GUID,
 
@@ -1320,7 +1321,8 @@ Public Class Form1
       .PortfolioTypeID = tbPortfolioTypeID_Trade.Text,
       .InstrumentID_From = IIf(tbInstrumentID_From.Text = "", Nothing, tbInstrumentID_From.Text),
       .InstrumentID_To = IIf(tbInstrumentID.Text = "", Nothing, tbInstrumentID.Text),
-      .Amount = tbAmount.Text
+      .Amount = tbAmount.Text,
+      .OTP = tbTradeOTP.Text
       }
       '.Guid = GUID,
 
@@ -1987,6 +1989,13 @@ Public Class Form1
         MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Error")
       End Try
     End If
+  End Sub
+
+
+
+  Private Sub btRequestOTPTrade_Click(sender As Object, e As EventArgs) Handles btRequestOTPTrade.Click
+
+    btRequestOTP_Click(sender, e)
   End Sub
 End Class
 

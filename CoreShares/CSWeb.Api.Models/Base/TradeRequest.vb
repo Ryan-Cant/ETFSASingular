@@ -29,6 +29,7 @@
     Public Property PortfolioTypeID As Integer
     Public Property InstrumentID As Integer
     Public Property Amount As Decimal
+    Public Property OTP As String
     'Public Property NoOfUnits As Decimal
   End Class
 
@@ -38,6 +39,7 @@
     Public Property InstrumentID_From As Integer
     Public Property InstrumentID_To As Integer
     Public Property Amount As Decimal
+    Public Property OTP As String
   End Class
 
 End Class
