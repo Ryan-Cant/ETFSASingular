@@ -209,13 +209,13 @@ Namespace Scheduler
           Dim TotalAmount = sale.TradeRequestList.Sum(Function(f) f.Amount)
           Dim InstrumentAmounts = (From s In sale.TradeRequestList
                                    Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
-                                   Select ins.InstrumentCode, s.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / TotalAmount * 100, 2))
+                                   Select ins.InstrumentCode, s.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Abs(f.Amount))
 
-          Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
-          If TotalAmountSplit <> 100 Then
-            Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
-            InstrumentAmounts(max) += (100 - TotalAmountSplit)
-          End If
+          'Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
+          'If TotalAmountSplit <> 100 Then
+          '  Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
+          '  InstrumentAmounts(max) += (100 - TotalAmountSplit)
+          'End If
 
           API.GlobalAPI.Withdrawals.PostWithdrawal(investor.IDNo, portfoliotype.TaxFree, Now, TotalAmount, bank_oid, InstrumentAmounts)
 

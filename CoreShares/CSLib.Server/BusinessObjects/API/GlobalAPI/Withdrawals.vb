@@ -25,9 +25,9 @@ Namespace API.GlobalAPI
       'need to follow up with Faan regarding the default bank account
 
       Dim result As String = ""
+      Dim c = Contract.GetContract(IDNo, TaxFreeInd)
+      Dim contract_number As String = c.number
 
-      Dim contract_number As String = Contract.GetContract(IDNo, TaxFreeInd).number
-      Dim party_oid As String = Person.GetPersonOID(IDNo)
 
       'Dim i = CSLib.API.GlobalAPI.Instrument.GetInstruments(0).instrument
 
@@ -94,7 +94,7 @@ Namespace API.GlobalAPI
       Inherits Base.GlobalAPIModelBase
 
       Public Sub New(Withdrawal As Decimal, InstrumentAmounts As Dictionary(Of String, Decimal))
-        Me.cash = New c_cash(Withdrawal)
+        Me.cash = New c_cash(0)
         Me.fund_raising_items = New c_fund_raising_items(InstrumentAmounts)
       End Sub
 
@@ -208,7 +208,7 @@ Namespace API.GlobalAPI
       Inherits Base.GlobalAPIModelBase_WithID
 
       Public Sub New()
-        MyBase.New("106116066219925711")
+        MyBase.New("106116066219925711") 'portfolio will always be "Instruments".  The OID is 106116066219925711
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
