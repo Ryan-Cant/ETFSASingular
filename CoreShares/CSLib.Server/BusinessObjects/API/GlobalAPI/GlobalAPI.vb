@@ -85,7 +85,7 @@ Namespace API.GlobalAPI
       Catch ex As Net.WebException
         Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
           [error] = sr.ReadToEnd()
-          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "Error", result)
+          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "Error", [error])
           System.Diagnostics.Debug.Print([error])
         End Using
       End Try

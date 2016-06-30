@@ -8,6 +8,17 @@ Namespace API.GlobalAPI
 
   Public Class Withdrawals
 
+    Public Shared Sub GetWithdrawalOptions(IDNo As String)
+
+      Dim b As Boolean = False
+      Dim contract_number As String = Contract.GetContract(IDNo, b).number
+      Dim party_oid As String = Person.GetPersonOID(IDNo)
+      Dim a = String.Format("/rest/instructions/withdrawals/options?contract_id=urn:tau:natural:contract:{0}", contract_number)
+      Dim result = GlobalAPI.GetResponseStreamResult(a, HttpWebRequestType.GET)
+
+
+    End Sub
+
     Public Shared Sub PostWithdrawal(IDNo As String, TaxFreeInd As Boolean, RequestedPaymentDate As Date, WithdrawalAmount As Decimal,
                                      bank_account_oid As String, InstrumentAmounts As Dictionary(Of String, Decimal))
 
@@ -22,7 +33,7 @@ Namespace API.GlobalAPI
 
       Dim d As Date = Now
 
-      Dim Withdrawal As New Post_Withdrawal(contract_number, RequestedPaymentDate, bank_account_oid, InstrumentAmounts)
+      Dim Withdrawal As New Post_Withdrawal(contract_number, RequestedPaymentDate, bank_account_oid, WithdrawalAmount, InstrumentAmounts)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(Withdrawal, , False)
       result = GlobalAPI.GetResponseStreamResult(Withdrawal.GetMethod(contract_number), HttpWebRequestType.POST, InputJson)
       result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
@@ -54,10 +65,10 @@ Namespace API.GlobalAPI
       Inherits Base.GlobalAPIModelBase
 
       Public Sub New(contract As String, requested_payment_date As Date, bank_account_oid As String,
-                     InstrumentAmounts As Dictionary(Of String, Decimal))
+                     WithdrawalAmount As Decimal, InstrumentAmounts As Dictionary(Of String, Decimal))
         Me.instruction_owner = New CommonModels.c_instruction_owner(contract)
-        Me.type = New c_withdrawal_type("42502721483310623")
-        Me.raise_funds = New c_raise_funds(InstrumentAmounts.Sum(Function(f) f.Value), InstrumentAmounts)
+        Me.type = New c_withdrawal_type(Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).WithdrawalTypeOID) '"42502721483310623"
+        Me.raise_funds = New c_raise_funds(Math.Abs(WithdrawalAmount), InstrumentAmounts)
         Me.payments = New c_payments(requested_payment_date, bank_account_oid)
 
       End Sub
@@ -83,7 +94,7 @@ Namespace API.GlobalAPI
       Inherits Base.GlobalAPIModelBase
 
       Public Sub New(Withdrawal As Decimal, InstrumentAmounts As Dictionary(Of String, Decimal))
-        Me.cash = New c_cash(0)
+        Me.cash = New c_cash(Withdrawal)
         Me.fund_raising_items = New c_fund_raising_items(InstrumentAmounts)
       End Sub
 

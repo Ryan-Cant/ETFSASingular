@@ -6,13 +6,14 @@
     InitializeComponent()
 
     ' Add any initialization after the InitializeComponent() call.
-    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012prod;Integrated Security=false;database=CoreShares_dev;uid=acronwright;password=cronwright")
+    Singular.Settings.SetConnectionString("server=.\sql2012;Integrated Security=true;database=CoreShares_dev;uid=acronwright;password=cronwright")
 
   End Sub
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
 
     Dim rsult = CSLib.API.GlobalAPI.GlobalAPI.GetResponseStreamResult("https://tau-gfa-clone.lautus.net/rest/instructions/lump_sum_contributions/urn:tau:persistent:209417382772505833:0", CSLib.API.HttpWebRequestType.GET)
+    CSLib.API.GlobalAPI.Withdrawals.GetWithdrawalOptions("7803215211087")
     Dim asd = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList("7704255088080", True)
     asd = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList("7704255088080", False)
 

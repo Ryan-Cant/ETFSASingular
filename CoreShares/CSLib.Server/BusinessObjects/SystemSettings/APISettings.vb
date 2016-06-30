@@ -60,6 +60,9 @@ Namespace SystemSettings
     <Category("Global API Settings"), Display(Description:="Auto Approve Person")>
     Public Property AutoApprovePerson As Boolean
 
+    <Category("Global API Settings"), Display(Description:="Withdrawal Type OID")>
+    Public Property WithdrawalTypeOID As String
+
 #End Region
 
   End Class
