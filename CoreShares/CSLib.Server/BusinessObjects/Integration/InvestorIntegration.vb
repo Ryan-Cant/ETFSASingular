@@ -41,15 +41,19 @@ Namespace Integration
         If Not Singular.Misc.IsNullNothingOrEmpty(Investor.tim_id) Then
           ' Prepare the Document in the Required TIM format.
           Dim tim_file As CSLib.API.ThisIsMeAPI.ThisIsMeFile = Nothing
-          If Document IsNot Nothing Then
-            tim_file = New CSLib.API.ThisIsMeAPI.ThisIsMeFile(CSLib.API.ThisIsMeAPI.module.identity, Document.Document, Document.DocumentName)
-          End If
+
 
           ' Once we have a tim_id then submit the document to TIM for verification based on its type.
           If DocumentTypeID = 1 Then
+            If Document IsNot Nothing Then
+              tim_file = New CSLib.API.ThisIsMeAPI.ThisIsMeFile(CSLib.API.ThisIsMeAPI.module.identity, Document.Document, Document.DocumentName)
+            End If
             ' ID
             TimResponse = CSLib.API.ThisIsMeAPI.AppendIdentityModule(Investor.tim_id, Investor.EmailAddress, Investor.IDNo, tim_file)
           Else
+            If Document IsNot Nothing Then
+              tim_file = New CSLib.API.ThisIsMeAPI.ThisIsMeFile(CSLib.API.ThisIsMeAPI.module.address, Document.Document, Document.DocumentName)
+            End If
             ' POR
             Dim Province = CSLib.Maintenance.ROProvinceList.GetROProvinceList().GetItem(Investor.ProvinceID).Province
             TimResponse = CSLib.API.ThisIsMeAPI.AppendAddressModule(Investor.tim_id, Investor.EmailAddress, Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City, Province, "South Africa", tim_file)
