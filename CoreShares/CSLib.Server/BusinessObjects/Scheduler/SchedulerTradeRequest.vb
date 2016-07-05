@@ -216,8 +216,11 @@ Namespace Scheduler
           '  Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
           '  InstrumentAmounts(max) += (100 - TotalAmountSplit)
           'End If
-
-          API.GlobalAPI.Withdrawals.PostWithdrawal(investor.IDNo, portfoliotype.TaxFree, Now, TotalAmount, bank_oid, InstrumentAmounts)
+          Dim self_link As String = ""
+          API.GlobalAPI.Withdrawals.PostWithdrawal(investor.IDNo, portfoliotype.TaxFree, Now, TotalAmount, bank_oid, InstrumentAmounts, self_link)
+          For Each tr In sale.TradeRequestList
+            tr.self_link = self_link
+          Next
 
           sale.MarkAsSent()
         Catch ex As Exception

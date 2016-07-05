@@ -20,7 +20,7 @@ Namespace API.GlobalAPI
     End Sub
 
     Public Shared Sub PostWithdrawal(IDNo As String, TaxFreeInd As Boolean, RequestedPaymentDate As Date, WithdrawalAmount As Decimal,
-                                     bank_account_oid As String, InstrumentAmounts As Dictionary(Of String, Decimal))
+                                     bank_account_oid As String, InstrumentAmounts As Dictionary(Of String, Decimal), ByRef self_link As String)
 
       'need to follow up with Faan regarding the default bank account
 
@@ -36,6 +36,7 @@ Namespace API.GlobalAPI
       Dim Withdrawal As New Post_Withdrawal(contract_number, RequestedPaymentDate, bank_account_oid, WithdrawalAmount, InstrumentAmounts)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(Withdrawal, , False)
       result = GlobalAPI.GetResponseStreamResult(Withdrawal.GetMethod(contract_number), HttpWebRequestType.POST, InputJson)
+      self_link = GlobalAPI.GetLink(System.Web.Helpers.Json.Decode(result).links, "self")
       result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
 
     End Sub

@@ -1013,13 +1013,13 @@ Namespace Integration
             .Size = 100
           End With
           '  .Execute()
-          End With
+        End With
 
-          cProc = cProc.Execute()
+        cProc = cProc.Execute()
 
         Return cProc.Parameters(2).Value ' cProc.DataRow(0).ToString
       Else
-          Return "Investor Not Found"
+        Return "Investor Not Found"
       End If
 
     End Function
