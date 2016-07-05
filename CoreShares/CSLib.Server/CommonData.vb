@@ -205,6 +205,8 @@ Public Class CommonData
       ChangePassword = 16
       ChangePhoneNumber = 17
       FirstPhoneNumber = 18
+      BankDetailSuccess = 19
+      BankDetailFailed = 20
     End Enum
 
     Public Enum InvestorStatus
