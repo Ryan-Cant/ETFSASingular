@@ -17,4 +17,13 @@
   ''' <remarks></remarks>
   Public Property BankName As String
 
+  ''' <summary>
+  ''' Default Branch code.
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property DefaultBranchCode As String
+
+
 End Class
