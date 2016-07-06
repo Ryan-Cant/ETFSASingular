@@ -18,7 +18,10 @@ Namespace API.GlobalAPI
       If base.instruction_state = "Done" Then
         Return True
       Else
-        PendingAmount = base.lump_sum_amount.number
+        ' Hacked it for now, but we will probably need the sale value to be returned.
+        If Not IsNothing(base.lump_sum_amount) Then
+          PendingAmount = base.lump_sum_amount.number
+        End If
         Return False
       End If
 
