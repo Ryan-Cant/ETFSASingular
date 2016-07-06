@@ -226,9 +226,9 @@ Namespace Trades
                                   If CSLib.Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, c.Amount, c.NoOfUnits) Then
                                     Return ""
                                   Else
-                                    Return "The sell instruction plus the related costs" & vbCrLf &
-                                           "exceed the amount in this account." & vbCrLf &
-                                           "Please enter a lower amount."
+                                    Return "Your sell instruction plus the related " & vbCrLf &
+                                           "costs exceed the amount in this " & vbCrLf &
+                                           "account. Please enter a lower amount."
                                   End If
                                 End If
                                 Return ""

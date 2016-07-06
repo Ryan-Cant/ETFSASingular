@@ -52,7 +52,7 @@ Namespace HyphenVerification
 
       Next
 
-      Me.Save()
+      'Me.Save()
 
     End Sub
 
@@ -70,7 +70,7 @@ Namespace HyphenVerification
 
       Next
 
-      Me.Save()
+      'Me.Save()
 
     End Sub
 
