@@ -1481,7 +1481,7 @@ Partial Class Form1
     'Label17
     '
     Me.Label17.AutoSize = True
-    Me.Label17.Location = New System.Drawing.Point(128, 173)
+    Me.Label17.Location = New System.Drawing.Point(130, 173)
     Me.Label17.Name = "Label17"
     Me.Label17.Size = New System.Drawing.Size(60, 13)
     Me.Label17.TabIndex = 106
@@ -1489,7 +1489,7 @@ Partial Class Form1
     '
     'tbTradeOTP
     '
-    Me.tbTradeOTP.Location = New System.Drawing.Point(131, 189)
+    Me.tbTradeOTP.Location = New System.Drawing.Point(133, 189)
     Me.tbTradeOTP.Name = "tbTradeOTP"
     Me.tbTradeOTP.Size = New System.Drawing.Size(112, 20)
     Me.tbTradeOTP.TabIndex = 105
