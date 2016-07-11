@@ -11,7 +11,7 @@
     <AssemblyName>CoreShares.Service</AssemblyName>
     <FileAlignment>512</FileAlignment>
     <MyType>Console</MyType>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
     <SccProjectName>SAK</SccProjectName>
     <SccLocalPath>SAK</SccLocalPath>
     <SccAuxPath>SAK</SccAuxPath>
@@ -147,11 +147,11 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Singular.Server\Singular.Server.45.vbproj">
       <Project>{2cb7ebc8-a8a2-441c-a6b8-a76f64b2158d}</Project>
-      <Name>Singular.Server.45</Name>
+      <Name>Singular.Server.461</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\Singular.Service\Singular.Service.45.vbproj">
       <Project>{ef6feada-aa15-462c-b346-13a840b0cb21}</Project>
-      <Name>Singular.Service.45</Name>
+      <Name>Singular.Service.461</Name>
     </ProjectReference>
     <ProjectReference Include="..\CSLib.Server\CSLib.Server.vbproj">
       <Project>{16f5d071-3939-42ac-bcd3-3008ca3185c6}</Project>

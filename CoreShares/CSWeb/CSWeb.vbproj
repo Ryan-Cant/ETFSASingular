@@ -13,7 +13,7 @@
     <OutputType>Library</OutputType>
     <RootNamespace>CSWeb</RootNamespace>
     <AssemblyName>CSWeb</AssemblyName>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
     <MyType>Custom</MyType>
     <UseIISExpress>false</UseIISExpress>
     <SccProjectName>SAK</SccProjectName>
@@ -280,7 +280,7 @@
     </Compile>
     <Compile Include="Maintenance\MaintenanceDocuments.aspx.vb">
       <DependentUpon>MaintenanceDocuments.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Maintenance\MaintenanceDocumentsVM.vb" />
     <Compile Include="Maintenance\Security.aspx.designer.vb">
@@ -321,14 +321,14 @@
     </Compile>
     <Compile Include="Reports\ReportData.aspx.vb">
       <DependentUpon>ReportData.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Reports\Reports.aspx.designer.vb">
       <DependentUpon>Reports.aspx</DependentUpon>
     </Compile>
     <Compile Include="Reports\Reports.aspx.vb">
       <DependentUpon>Reports.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Site.Master.designer.vb">
       <DependentUpon>Site.Master</DependentUpon>
@@ -387,13 +387,13 @@
     <Folder Include="Scripts\" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Singular.Server\Singular.Server.45.vbproj">
+    <ProjectReference Include="..\..\Singular.Server\Singular.Server.461.vbproj">
       <Project>{2cb7ebc8-a8a2-441c-a6b8-a76f64b2158d}</Project>
-      <Name>Singular.Server.45</Name>
+      <Name>Singular.Server.461</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\Singular.Web\Singular.Web.45.vbproj">
+    <ProjectReference Include="..\..\Singular.Web\Singular.Web.461.vbproj">
       <Project>{5f74ab00-b5e2-47a3-8dbe-f726cb3d03cd}</Project>
-      <Name>Singular.Web.45</Name>
+      <Name>Singular.Web.461</Name>
     </ProjectReference>
     <ProjectReference Include="..\CSLib.Server\CSLib.Server.vbproj">
       <Project>{16f5d071-3939-42ac-bcd3-3008ca3185c6}</Project>
