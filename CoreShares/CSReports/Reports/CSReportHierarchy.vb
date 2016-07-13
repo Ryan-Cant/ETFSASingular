@@ -4,7 +4,6 @@
 
   Protected Overrides Sub SetupHeirarchy()
     With MainSection("Operator Reports")
-
       .Report(New CSReports.UserCommentList)
     End With
 
