@@ -116,7 +116,12 @@ Public Class DocumentController
 
 
     Catch ex As Exception
-      Throw New HttpException(HttpStatusCode.InternalServerError, "Document Failed to save")
+      If TypeOf ex Is HttpException Then
+        Throw ex
+      Else
+        Throw New HttpException(HttpStatusCode.InternalServerError, "Document Failed to save")
+      End If
+
     End Try
 
     Return Response
