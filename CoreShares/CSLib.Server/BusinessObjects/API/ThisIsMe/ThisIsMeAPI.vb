@@ -14,20 +14,30 @@ Namespace API
 #Region " API Details "
 
     'Private Shared Property API_DOMAIN As String = "https://avs.thisisme.com/callback.php?source=andrew" ' "https://uat.api.thisisme.com"
-    Private Shared Property API_DOMAIN As String = "https://uat.api.thisisme.com"
+    Private Shared Property API_DOMAIN As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).ThiIsMeAPI_Domain ' "https://uat.api.thisisme.com"
     'Private Const CertificatePath As String = "C:\Websites\CoreShares_Dev\bin\mycert.pfx"
-    Public Shared ReadOnly Property CertificatePath As String
+    Public Shared ReadOnly Property CertificateFile As String
       Get
-        Select Case Environment.MachineName
-          Case "CRONWRIGHTA", "GUNTHERCH"
-            Return "C:\Clients\CoreShares\Development\CoreShares\CSLib.Server\mycert.pfx"
-          Case "SINGULARWEBS1"
-            Return "C:\Certificates\CoreShares_ThisIsMe.pfx"
-          Case Else
-            Return "C:\Websites\CoreShares_Dev\bin\mycert.pfx"
-        End Select
+        If String.IsNullOrEmpty(CertificatePath) OrElse String.IsNullOrEmpty(CertificateFileName) Then Return ""
+        Return IO.Path.Combine(CertificatePath, CertificateFileName)
       End Get
     End Property
+
+    Private Shared Property CertificateFileName As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).ThiIsMeAPI_CertificateFileName
+    Private Shared Property CertificatePath As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).ThiIsMeAPI_CertificatePath
+
+    'Public Shared ReadOnly Property CertificatePath As String
+    '  Get
+    '    Select Case Environment.MachineName
+    '      Case "CRONWRIGHTA", "GUNTHERCH"
+    '        Return "C:\Clients\CoreShares\Development\CoreShares\CSLib.Server\mycert.pfx"
+    '      Case "SINGULARWEBS1"
+    '        Return "C:\Certificates\CoreShares_ThisIsMe.pfx"
+    '      Case Else
+    '        Return "C:\Websites\CoreShares_Dev\bin\mycert.pfx"
+    '    End Select
+    '  End Get
+    'End Property
 
     Public Shared ReadOnly Property CertificatePassword As String
       Get
@@ -119,7 +129,7 @@ Namespace API
         req = System.Net.WebRequest.Create(API_DOMAIN + address)
       End If
       req.Method = "GET"
-      Dim certificate As X509Certificate2 = New X509Certificate2(CertificatePath, CertificatePassword)
+      Dim certificate As X509Certificate2 = New X509Certificate2(CertificateFile, CertificatePassword)
       req.ClientCertificates.Add(certificate)
 
       Return req
@@ -136,7 +146,7 @@ Namespace API
       End If
       req.Method = "POST"
       req.ContentType = "application/json"
-      Dim certificate As X509Certificate2 = New X509Certificate2(CertificatePath, CertificatePassword)
+      Dim certificate As X509Certificate2 = New X509Certificate2(CertificateFile, CertificatePassword)
       req.ClientCertificates.Add(certificate)
 
       If Not String.IsNullOrEmpty(Json) Then
@@ -510,7 +520,7 @@ Namespace API
       Dim client = New RestClient(address)
       Dim request = New RestRequest(Method.POST)
       ErrorLog &= vbCrLf & "Creating certificate"
-      Dim certificate As X509Certificate2 = New X509Certificate2(CertificatePath, CertificatePassword)
+      Dim certificate As X509Certificate2 = New X509Certificate2(CertificateFile, CertificatePassword)
       client.ClientCertificates = New System.Security.Cryptography.X509Certificates.X509CertificateCollection
       client.ClientCertificates.Add(certificate)
       ErrorLog &= vbCrLf & String.Format("Cert. details: {0}", certificate.ToString)
@@ -548,7 +558,7 @@ Namespace API
       Dim address As String = API_DOMAIN & MethodName
       Dim client = New RestClient(address)
       Dim request = New RestRequest(Method.POST)
-      Dim certificate As X509Certificate2 = New X509Certificate2(CertificatePath, CertificatePassword)
+      Dim certificate As X509Certificate2 = New X509Certificate2(CertificateFile, CertificatePassword)
       client.ClientCertificates = New System.Security.Cryptography.X509Certificates.X509CertificateCollection
       client.ClientCertificates.Add(certificate)
       If JsonModel IsNot Nothing Then request.AddJsonBody(JsonModel)
@@ -572,7 +582,7 @@ Namespace API
       If address.EndsWith("&") Then address = address.Substring(0, address.Length - 1)
 
       Dim req As System.Net.HttpWebRequest = System.Net.WebRequest.Create(address)
-      req.ClientCertificates.Add(System.Security.Cryptography.X509Certificates.X509Certificate.CreateFromCertFile(CertificatePath))
+      req.ClientCertificates.Add(System.Security.Cryptography.X509Certificates.X509Certificate.CreateFromCertFile(CertificateFile))
 
       req.Method = "GET"
       Using resp As IO.Stream = req.GetResponse.GetResponseStream()

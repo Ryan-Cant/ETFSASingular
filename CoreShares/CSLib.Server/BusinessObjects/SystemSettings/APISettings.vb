@@ -65,6 +65,19 @@ Namespace SystemSettings
 
 #End Region
 
+#Region " ThisIsMe API "
+
+    <Category("ThisIsMe API Settings"), Display(Description:="API Domain")>
+    Public Property ThiIsMeAPI_Domain As String
+
+    <Category("ThisIsMe API Settings"), Display(Description:="Certificate FileName")>
+    Public Property ThiIsMeAPI_CertificateFileName As String
+
+    <Category("ThisIsMe API Settings"), Display(Description:="CertificatePath")>
+    Public Property ThiIsMeAPI_CertificatePath As String
+
+#End Region
+
   End Class
 
 End Namespace
