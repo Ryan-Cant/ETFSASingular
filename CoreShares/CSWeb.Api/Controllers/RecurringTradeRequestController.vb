@@ -67,6 +67,10 @@ Public Class RecurringTradeRequestController
   ''' <remarks></remarks>
   Public Function PostRecurringTradeRequest(<FromBody()> ByVal Model As Api.Models.RecurringTradeRequestPost) As APIResponse
 
+    ' First Check OTP
+    Dim OTPCheck = APIHelpers.VerifyOTP(Model.OTP)
+    If Not OTPCheck.Success Then Return OTPCheck
+
     Dim rtr = CSLib.Integration.InvestorIntegration.CreateRecurringTradeRequest(Model.PortfolioTypeID, Model.DebitOrderDay, Model.InstrumentID, Model.Amount)
     Dim Response As New APIResponse()
 
@@ -98,6 +102,7 @@ Public Class RecurringTradeRequestController
   ''' <returns></returns>
   ''' <remarks></remarks>
   Public Function CancelRecurringTradeRequest(<FromBody()> ByVal Model As Api.Models.RecurringTradeRequestCancel) As APIResponse
+
 
     ' TODO: Change this to CancelRecurringTradeRequest
     Dim rtr = CSLib.Integration.InvestorIntegration.CancelRecurringTradeRequest(Model.PortfolioTypeID, Model.InstrumentID)

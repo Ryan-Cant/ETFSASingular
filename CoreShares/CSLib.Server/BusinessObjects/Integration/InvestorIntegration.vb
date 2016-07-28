@@ -756,6 +756,14 @@ Namespace Integration
           .ToEmailAddress = Registration.EmailAddress
           .Subject = "Core Shares Registration Confirmation"
           .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.NewUserActivation, CommonData.Enums.CommunicationPreferenceType.Email, {"ActivationLink", "FirstName"}, {RegLink, Registration.FirstName})
+
+          ''TODO: Test Code - Remove this
+          'Dim Doc = Singular.Documents.Document.NewDocument
+          'Dim ea = Singular.Emails.EmailAttachment.NewEmailAttachment
+          'ea.AttachmentData = Doc.Document
+          'ea.AttachmentName = Doc.DocumentName
+          '.EmailAttachmentList.Add(ea)
+
           .SendAndSave()
         End With
 

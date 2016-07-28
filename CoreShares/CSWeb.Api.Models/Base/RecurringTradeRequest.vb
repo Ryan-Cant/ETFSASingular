@@ -30,6 +30,7 @@ Public Class RecurringTradeRequestPost
   Public Property DebitOrderDay As Integer
   Public Property InstrumentID As Integer
   Public Property Amount As Decimal
+  Public Property OTP As String
 
 End Class
 

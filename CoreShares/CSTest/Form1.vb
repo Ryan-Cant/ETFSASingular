@@ -1345,7 +1345,8 @@ Public Class Form1
       .InstrumentID = IIf(tbInstrumentID.Text = "", Nothing, tbInstrumentID.Text),
       .PortfolioTypeID = tbPortfolioTypeID_Trade.Text,
       .DebitOrderDay = tbDoD.Text,
-      .Amount = tbAmount.Text
+      .Amount = tbAmount.Text,
+      .OTP = tbTradeOTP.Text
       }
       '.Guid = GUID,
 
