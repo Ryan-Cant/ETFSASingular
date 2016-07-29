@@ -27,7 +27,8 @@
   Protected Overrides Sub PreSetup()
     MyBase.PreSetup()
 
-    Singular.Settings.OverridingPath = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData) & "\CoreSharesService"
+    Singular.Settings.OverridingPath = IO.Path.GetDirectoryName(System.Reflection.Assembly.GetEntryAssembly().Location)
+    'Singular.Settings.OverridingPath = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData) & "\CoreSharesService"
 
   End Sub
 

@@ -1,2 +1,2 @@
-C:\Windows\Microsoft.NET\Framework\v4.0.30319\InstallUtil.exe CoreShares.Service.exe
+C:\Windows\Microsoft.NET\Framework\v4.0.30319\InstallUtil.exe %~dp0\CoreShares.Service.exe
 pause
