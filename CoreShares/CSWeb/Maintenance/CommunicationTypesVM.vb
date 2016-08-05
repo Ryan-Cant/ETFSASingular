@@ -34,10 +34,13 @@ Public Class CommunicationTypesVM
 
     Select Case Command
       Case "Save"
-        Dim mCommunicationTypeList As New CSLib.Maintenance.CommunicationTypeList
+        'Dim mCommunicationTypeList As New CSLib.Maintenance.CommunicationTypeList
+        If CommunicationTypeList Is Nothing Then
+          CommunicationTypeList = CSLib.Maintenance.CommunicationTypeList.NewCommunicationTypeList
+        End If
         With TrySave(CommunicationTypeList, True, True)
           If .Success Then
-            mCommunicationTypeList = CType(.SavedObject, CSLib.Maintenance.CommunicationTypeList)
+            'mCommunicationTypeList = CType(.SavedObject, CSLib.Maintenance.CommunicationTypeList)
             LoadProperty(CommunicationTypeListProperty, CSLib.Maintenance.CommunicationTypeList.GetCommunicationTypeList)
           End If
         End With

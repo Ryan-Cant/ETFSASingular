@@ -30,10 +30,13 @@
     Select Case Command
 
       Case "Save"
-        Dim mFAQList As New CSLib.Maintenance.FAQList
+        ' Dim mFAQList As New CSLib.Maintenance.FAQList
+        If FAQList Is Nothing Then
+          FAQList = CSLib.Maintenance.FAQList.NewFAQList
+        End If
         With TrySave(FAQList, True, True)
           If .Success Then
-            mFAQList = CType(.SavedObject, CSLib.Maintenance.FAQList)
+            ' mFAQList = CType(.SavedObject, CSLib.Maintenance.FAQList)
             LoadProperty(FAQListProperty, CSLib.Maintenance.FAQList.GetFAQList())
           End If
 
