@@ -41,6 +41,7 @@ Namespace API.GlobalAPI
     Public Shared Function PostBankAccount(account_holder_name As String, account_number As String, account_type As String,
                    bank As String, branch As String, description As String, IDNo As String)
 
+      If account_type.ToLower = "cheque" Then account_type = "current"
       Dim ba As New BankAccounts(account_holder_name, account_number, account_type, bank, branch, description, IDNo)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(ba, , False)
       Dim result As String = GlobalAPI.GetResponseStreamResult(ba.GetMethod, HttpWebRequestType.POST, InputJson)
