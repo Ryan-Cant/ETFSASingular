@@ -9,7 +9,7 @@ Namespace API.GlobalAPI
   Public Class Switch
 
     Public Shared Sub PostSwitch(IDNo As String, TaxFreeInd As Boolean, Buy_InstrumentAmounts As Dictionary(Of String, Decimal),
-                                 Sell_InstrumentAmounts As Dictionary(Of String, Decimal))
+                                 Sell_InstrumentAmounts As Dictionary(Of String, Decimal), ByRef self_link As String)
 
       Dim result As String = ""
 
@@ -24,6 +24,7 @@ Namespace API.GlobalAPI
                                     Sell_InstrumentAmounts, sell_portfolio_id)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(Switch, , False)
       result = GlobalAPI.GetResponseStreamResult(Switch.GetMethod, HttpWebRequestType.POST, InputJson)
+      self_link = GlobalAPI.GetLink(System.Web.Helpers.Json.Decode(result).links, "self")
       result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
 
     End Sub

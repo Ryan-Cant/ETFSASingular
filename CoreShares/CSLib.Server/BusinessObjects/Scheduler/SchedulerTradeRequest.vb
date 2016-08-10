@@ -269,8 +269,11 @@ Namespace Scheduler
             InstrumentAmountBuy(max) += (100 - TotalAmountSplit)
           End If
 
-          API.GlobalAPI.Switch.PostSwitch(investor.IDNo, portfoliotype.TaxFree, InstrumentAmountBuy, InstrumentAmountSell)
-
+          Dim self_link As String = ""
+          API.GlobalAPI.Switch.PostSwitch(investor.IDNo, portfoliotype.TaxFree, InstrumentAmountBuy, InstrumentAmountSell, self_link)
+          For Each tr In switch.TradeRequestList
+            tr.self_link = self_link
+          Next
           switch.MarkAsSent()
         Catch ex As Exception
           switch.CancelledReason = ex.Message

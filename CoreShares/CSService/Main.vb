@@ -16,11 +16,23 @@
     Me.AddProgram(New SMSScheduledProgram)
     Me.AddProgram(New HyphenScheduleProgram)
     Me.AddProgram(New StatementScheduleProgram)
-    'Try
-    '  WriteProgress("Break here")
-    'Catch ex As Exception
-    '  mEventLog.WriteEntry(Singular.Debug.RecurseExceptionMessage(ex))
-    'End Try
+
+    Dim newCI As System.Globalization.CultureInfo = System.Threading.Thread.CurrentThread.CurrentCulture.Clone()
+    newCI.NumberFormat.CurrencyDecimalSeparator = "."
+    newCI.NumberFormat.NumberDecimalSeparator = "."
+    newCI.NumberFormat.PercentDecimalSeparator = "."
+    newCI.NumberFormat.NumberGroupSeparator = " "
+
+    System.Threading.Thread.CurrentThread.CurrentCulture = newCI
+
+    newCI = System.Threading.Thread.CurrentThread.CurrentUICulture.Clone()
+    newCI.NumberFormat.CurrencyDecimalSeparator = "."
+    newCI.NumberFormat.NumberDecimalSeparator = "."
+    newCI.NumberFormat.PercentDecimalSeparator = "."
+    newCI.NumberFormat.NumberGroupSeparator = " "
+
+    System.Threading.Thread.CurrentThread.CurrentUICulture = newCI
+
 
   End Sub
 
