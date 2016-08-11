@@ -1085,11 +1085,15 @@ Namespace Integration
 
       'If DetailedStatement Is Nothing Then
       Try
-        Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
+        Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID, Investor.InvestorID)
 
         With Portfolio
           Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
-          DetailedStatement.Document = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, StartDate, EndDate)
+          Dim GlobalDoc As Object = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, StartDate, EndDate)
+          DetailedStatement.DocumentName = IIf(TaxFree, "TaxFree_", "Normal_") + "Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
+          If IsNothing(GlobalDoc) Then Return Nothing
+          DetailedStatement.Document = GlobalDoc
+
 
         End With
 
@@ -1119,18 +1123,21 @@ Namespace Integration
         Dim StartDate As Date = Singular.Misc.Dates.DateMonthStart(DateAdd(DateInterval.Month, -1, Now))
         Dim EndDate As Date = Singular.Misc.Dates.DateMonthEnd(StartDate)
 
-        Dim InvestorList = CSLib.Investors.InvestorList.GetInvestorList(113).Where(Function(f) f.InvestorStatusID >= 8)
+        Dim InvestorList = CSLib.Investors.InvestorList.GetInvestorListAll().Where(Function(f) f.InvestorStatusID >= CSLib.CommonData.Enums.InvestorStatus.ReadyToInvest)
         For Each Investor In InvestorList
           Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
           For Each Portfolio In PortfolioList
             Dim DetailedStatement As Singular.Documents.Document
-            DetailedStatement = CSLib.Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, Portfolio.Guid.ToString, StartDate, EndDate)
-
-            Singular.Emails.EMailBuilder.Create(Investor.EmailAddress, "Monthly Statement") _
-              .AddParagraph("Please find you attached statement") _
-              .AddParagraph("Thank You") _
-              .AddAttatchment(DetailedStatement.DocumentName, DetailedStatement.Document) _
+            ' DetailedStatement = CSLib.Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, Portfolio.Guid.ToString, StartDate, EndDate)
+            DetailedStatement = CSLib.Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, Portfolio.PortfolioTypeID, StartDate, EndDate)
+            If Not IsNothing(DetailedStatement) Then
+              Singular.Emails.EMailBuilder.Create(Investor.EmailAddress, "Monthly Statement") _
+                .AddParagraph("Please find your attached statement.") _
+                .AddParagraph("Regards,") _
+                .AddParagraph("The CoreShares team") _
+                .AddAttatchment(DetailedStatement.DocumentName, DetailedStatement.Document) _
               .Save()
+            End If
           Next
         Next
 
@@ -1257,6 +1264,10 @@ Namespace Integration
 
     Public Shared Function GetPortfolioObject(PortfolioTypeID As Integer) As CSLib.Investors.Portfolio
       Return CSLib.Investors.PortfolioList.GetPortfolioList().Where(Function(f) f.PortfolioTypeID = PortfolioTypeID).FirstOrDefault
+    End Function
+
+    Public Shared Function GetPortfolioObject(PortfolioTypeID As Integer, InvestorID As Integer) As CSLib.Investors.Portfolio
+      Return CSLib.Investors.PortfolioList.GetPortfolioList(InvestorID, Nothing).Where(Function(f) f.PortfolioTypeID = PortfolioTypeID).FirstOrDefault
     End Function
 
     Public Shared Function MarkReadyToInvest(Investor As CSLib.Investors.Investor) As Boolean

@@ -10,7 +10,10 @@ Namespace API.GlobalAPI
 
     Shared Function GetDetailedStatement(IDNo As String, TaxFreeInd As Boolean, StartDate As Date, EndDate As Date) As Byte()
 
-      Dim contract_oid As String = Contract.GetContract(IDNo, TaxFreeInd).id
+      Dim mContract As Object = Contract.GetContract(IDNo, TaxFreeInd)
+      If IsNothing(mContract) Then Return Nothing
+
+      Dim contract_oid As String = mContract.id
       Dim address As String = String.Format("/rest/contracts/contract_detailed_statement_pdf/?contract_id=urn:tau:persistent:{0}:0&start_date={1}&end_date={2}", contract_oid, StartDate.ToString("yyyy-MM-dd"), EndDate.ToString("yyyy-MM-dd"))
 
       Dim req = GlobalAPI.GetRequest(address, HttpWebRequestType.GET, "")

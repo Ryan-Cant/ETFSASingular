@@ -66,6 +66,7 @@ Namespace Investors
       Inherits CriteriaBase(Of Criteria)
 
       Public InvestorID As Object = Nothing
+      Public FetchAll As Boolean = False
 
       Public Sub New()
 
@@ -107,6 +108,16 @@ Namespace Investors
     Public Shared Function GetInvestorList(InvestorID As Integer) As InvestorList
 
       Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.InvestorID = InvestorID})
+
+    End Function
+    ''' <summary>
+    ''' Ensure that this method in not called directly by an investor, as it bypasses the logged in check.
+    ''' </summary>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function GetInvestorListAll() As InvestorList
+
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.FetchAll = True})
 
     End Function
 
@@ -186,11 +197,13 @@ Namespace Investors
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getInvestorList"
 
-            If Singular.Misc.IsNullNothing(crit.InvestorID, True) Then
+            If Singular.Misc.IsNullNothing(crit.InvestorID, True) AndAlso crit.FetchAll = False Then
               cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
             Else
               cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
             End If
+
+            cm.Parameters.AddWithValue("@FetchAll", crit.FetchAll)
 
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
