@@ -3,12 +3,46 @@ Imports System.Web.SessionState
 Public Class Global_asax
   Inherits Singular.Web.ApplicationSettings(Of CSLib.Security.CSIdentity)
 
+  Overrides Sub Application_BeginRequest(ByVal sender As Object, ByVal e As EventArgs)
+    ' Fires at the beginning of each request
+    Dim newCI As System.Globalization.CultureInfo = System.Threading.Thread.CurrentThread.CurrentCulture.Clone()
+    newCI.NumberFormat.CurrencyDecimalSeparator = "."
+    newCI.NumberFormat.NumberDecimalSeparator = "."
+    newCI.NumberFormat.PercentDecimalSeparator = "."
+    newCI.NumberFormat.NumberGroupSeparator = " "
+
+    System.Threading.Thread.CurrentThread.CurrentCulture = newCI
+
+    newCI = System.Threading.Thread.CurrentThread.CurrentUICulture.Clone()
+    newCI.NumberFormat.CurrencyDecimalSeparator = "."
+    newCI.NumberFormat.NumberDecimalSeparator = "."
+    newCI.NumberFormat.PercentDecimalSeparator = "."
+    newCI.NumberFormat.NumberGroupSeparator = " "
+
+  End Sub
+
   Protected Overrides Sub ApplicationSetup()
 
     'Set the Common Data Reset Time
     CSLib.CommonData.DefaultLifeTime = New TimeSpan(1, 0, 0)
     'Initialise Common Data Application Scope Lists
     CSLib.CommonData.GetCachedLists()
+
+    Dim newCI As System.Globalization.CultureInfo = System.Threading.Thread.CurrentThread.CurrentCulture.Clone()
+    newCI.NumberFormat.CurrencyDecimalSeparator = "."
+    newCI.NumberFormat.NumberDecimalSeparator = "."
+    newCI.NumberFormat.PercentDecimalSeparator = "."
+    newCI.NumberFormat.NumberGroupSeparator = " "
+
+    System.Threading.Thread.CurrentThread.CurrentCulture = newCI
+
+    newCI = System.Threading.Thread.CurrentThread.CurrentUICulture.Clone()
+    newCI.NumberFormat.CurrencyDecimalSeparator = "."
+    newCI.NumberFormat.NumberDecimalSeparator = "."
+    newCI.NumberFormat.PercentDecimalSeparator = "."
+    newCI.NumberFormat.NumberGroupSeparator = " "
+
+    System.Threading.Thread.CurrentThread.CurrentUICulture = newCI
 
     Singular.Web.Controls.DefaultButtonStyle = Singular.Web.ButtonStyle.Bootstrap
     Singular.Web.Controls.DefaultButtonPostBackType = Singular.Web.PostBackType.Ajax
@@ -33,6 +67,8 @@ Public Class Global_asax
     End Select
     Singular.SmsSending.SmsSender.Settings.UserName = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).UserName
     Singular.SmsSending.SmsSender.Settings.Password = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).Password
+
+
 
   End Sub
 

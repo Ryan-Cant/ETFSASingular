@@ -7,7 +7,21 @@ Imports System.Web.Optimization
 Public Class WebApiApplication
   Inherits System.Web.HttpApplication
 
+  Sub Application_BeginRequest(ByVal sender As Object, ByVal e As EventArgs)
+    Dim newCI As System.Globalization.CultureInfo = System.Threading.Thread.CurrentThread.CurrentCulture.Clone()
+    newCI.NumberFormat.CurrencyDecimalSeparator = "."
+    newCI.NumberFormat.NumberDecimalSeparator = "."
+    newCI.NumberFormat.PercentDecimalSeparator = "."
+    newCI.NumberFormat.NumberGroupSeparator = " "
 
+    System.Threading.Thread.CurrentThread.CurrentCulture = newCI
+
+    newCI = System.Threading.Thread.CurrentThread.CurrentUICulture.Clone()
+    newCI.NumberFormat.CurrencyDecimalSeparator = "."
+    newCI.NumberFormat.NumberDecimalSeparator = "."
+    newCI.NumberFormat.PercentDecimalSeparator = "."
+    newCI.NumberFormat.NumberGroupSeparator = " "
+  End Sub
 
   Sub Application_Start()
 
@@ -43,7 +57,6 @@ Public Class WebApiApplication
     End Select
     Singular.SmsSending.SmsSender.Settings.UserName = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).UserName
     Singular.SmsSending.SmsSender.Settings.Password = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).Password
-
 
   End Sub
 
