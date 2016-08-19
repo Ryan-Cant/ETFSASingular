@@ -18,10 +18,6 @@ Public Class RecurringTradeRequestController
     Dim rtrl As CSLib.Trades.RecurringTradeRequestList
     Dim rtr As CSLib.Trades.RecurringTradeRequest
 
-    ' First Create/find Existing Recurring Trade Requests
-    ' TODO: CHASE Ensure that this fetches all Active Debit Orders. It currently only fetches the First portfolio if one is Sent and the other is not. (Only works if the portfolioID is supplied)
-    ' Think we need a new method and fetch login in the Business object.
-    ' Also the Index in the table will not work with the submitted date, EndDate and Portfolio ID. Not sure how to sort that out.
     If Not IsNothing(Portfolio) Then
       PortfolioID = Portfolio.PortfolioID
       rtrl = CSLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(PortfolioID)
@@ -104,7 +100,6 @@ Public Class RecurringTradeRequestController
   Public Function CancelRecurringTradeRequest(<FromBody()> ByVal Model As Api.Models.RecurringTradeRequestCancel) As APIResponse
 
 
-    ' TODO: Change this to CancelRecurringTradeRequest
     Dim rtr = CSLib.Integration.InvestorIntegration.CancelRecurringTradeRequest(Model.PortfolioTypeID, Model.InstrumentID)
 
     Dim Response As New APIResponse()

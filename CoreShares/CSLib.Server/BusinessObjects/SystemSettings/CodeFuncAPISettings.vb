@@ -17,8 +17,8 @@ Namespace SystemSettings
     <Display(Description:="Forgot Password URL")>
     Public Property ForgotPasswordURL As String = ""
 
-    <Display(Description:="Bypass Fica Verification")>
-    Public Property BypassFicaVerification As Boolean = False
+    '<Display(Description:="Bypass Fica Verification")>
+    'Public Property BypassFicaVerification As Boolean = False
 
     <Display(Description:="Bypass submitting Fica information")>
     Public Property BypassFicaSubmit As Boolean = False

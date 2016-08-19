@@ -218,68 +218,10 @@ Public Class InvestorController
         Not CSLib.Integration.InvestorIntegration.ValidateUserPassword(CSLib.Security.CSWebSecurity.CurrentIdentity.UserID, Model.Password) Then
       Throw New HttpException(401, "Unauthorised")
     Else
-      'If Investor.InvestorStatusID >= 8 Then
-
-      '  If Model.FirstName <> Investor.FirstName Then FICAChanged = True
-      '  If Model.Surname <> Investor.Surname Then FICAChanged = True
-
-
-      '  If FICAChanged Then
-      '    Investor.AddressFailedReason = "User Details updated, Address must be re-submitted"
-      '    Investor.FicaVerified = False
-      '  End If
-
-      'End If
       Return Put(Investor, Model)
     End If
 
   End Function
-
-
-  ' ''' <summary>
-  ' ''' FOR TESTING PURPOSES! TO BE REMOVED!
-  ' ''' This Method updates both ID and Proof od address to FICA verified without posting to TIM.
-  ' ''' Bank Details must be verified as well before the investor is FICA approved.
-  ' ''' The correct process is to submit a document. Each ducument will be submitted to TIM and then verified.
-  ' ''' </summary>
-  ' ''' <returns></returns>
-  ' ''' <remarks></remarks>
-  'Public Function GetFICAVerified() As Api.Models.Investor
-
-  '  '  TODO: Chase - Change this to be 2 seperate methods, one for ID and one for Address\
-  '  ' It should use the same function as it does below, but should include an extra perameter for document type to be authorised.
-  '  ' Then the function below should only send that doc
-  '  ' Once all that is done, call the cmdUpdateFicaStatus Stored proc to do the update.
-  '  ' Update these two procs (UpdROCallCentreInvestorDocumentList, updHyphenVerification) to update the IDApproved and AddressApproved status to use cmdUpdateFicaStatus
-  '  ' Also update the UpdInvestor proc and API method to rather use this when changing fica status if possible.
-  '  Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-
-  '  ' Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
-  '  ' If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).BypassFicaSubmit Then
-  '  Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
-  '  cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
-  '  cProc.Parameters.AddWithValue("@InvestorFICAStatusIDIdentity", CSLib.CommonData.Enums.InvestorFICAStatus.Approved)
-  '  cProc.Parameters.AddWithValue("@InvestorFICAStatusIDAddress", CSLib.CommonData.Enums.InvestorFICAStatus.Approved)
-  '  cProc.Parameters.AddWithValue("@ErrorMessage", "")
-  '  cProc.Parameters.AddWithValue("@tim_id", "")
-  '  cProc = cProc.Execute()
-  '  'Else
-  '  'TODO: Handle false response and build API response error list
-  '  'CSLib.Integration.InvestorIntegration.SubmitFICAVerification(Investor)
-  '  'End If
-
-
-  '  Dim list As List(Of Api.Models.Investor) = GetList(GetListFromBusinessObject)
-  '  Dim inv As Api.Models.Investor = Nothing
-  '  If list.Count > 0 Then
-  '    inv = list(0)
-  '  Else
-  '    Throw New HttpException(410, "Investor not found.")
-  '  End If
-
-  '  Return inv
-
-  'End Function
 
 
   ''' <summary>
@@ -443,7 +385,6 @@ Public Class InvestorController
   Public Function VerifyCellNo(ByVal OTP As String) As APIResponse
 
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-    'TODO: Test This URI Thing
     Dim result = CSLib.Integration.InvestorIntegration.VerifyOTPCellNo(Investor, Uri.EscapeDataString(OTP))
 
     Dim Response As New APIResponse()
@@ -476,7 +417,6 @@ Public Class InvestorController
   Public Function VerifyOTPMethod(ByVal OTP As String) As APIResponse
 
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-    'TODO: Test This URI Thing
     Dim result = CSLib.Integration.InvestorIntegration.VerifyOTPMethod(Investor, Uri.EscapeDataString(OTP))
 
     Dim Response As New APIResponse()

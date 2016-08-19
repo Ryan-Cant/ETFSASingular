@@ -148,60 +148,7 @@ Namespace Integration
             Return False
           End If
 
-
-
-
-
-          'Dim TIM_Response = ThisIsMe_VerifyFICA(Investor.IDNo, Investor.FirstName, Investor.Surname, Investor.EmailAddress, Investor.Gender, Investor.Title,
-          '                                        Investor.CellNo,
-          '                                        Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City,
-          '                                        Province, "South Africa",
-          '                                        BankAccountType,
-          '                                        BankName,
-          '                                        BranchCode,
-          '                                        AccountNo,
-          '                                        InvDocs,
-          '                                        ErrorLog)
-
           ErrorLog &= vbCrLf & "After ThisIsMe_VerifyFICA Call"
-
-          'If TIM_Response IsNot Nothing Then
-
-          '  If Not String.IsNullOrEmpty(TIM_Response.error) Then
-          '    ErrorLog &= vbCrLf & TIM_Response.error
-          '    TIMResponseError = True
-          '  End If
-
-          '  Dim FicaVerified As Boolean? = Nothing
-          '  Dim tim_id As String = ""
-          '  Dim ResponseDescription As String = ""
-
-          '  If Not IsNothing(TIM_Response.response) AndAlso Not String.IsNullOrEmpty(TIM_Response.response.tim_id) Then tim_id = TIM_Response.response.tim_id
-
-          '  ErrorLog &= vbCrLf & "Before BypassFicaVerification Check"
-
-          '  Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
-          '  If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).BypassFicaVerification Then
-          '    FicaVerified = True
-          '  Else
-          '    If TIM_Response.status = API.ThisIsMeAPI.RESPONSE_STATUS.ERROR Then
-          '      FicaVerified = False
-          '      TIMResponseError = True
-          '    ElseIf TIM_Response.status = API.ThisIsMeAPI.RESPONSE_STATUS.SUCCESS Then
-          '      FicaVerified = Nothing
-          '    End If
-          '    If Not IsNothing(TIM_Response.response) Then ResponseDescription = TIM_Response.response.description
-          '  End If
-
-          'ErrorLog &= vbCrLf & "Before cmdUpdateFicaStatus call"
-
-          ''FicaVerified = TIM_Response.status <> API.ThisIsMeAPI.RESPONSE_STATUS.ERROR
-          'Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
-          'cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
-          'cProc.Parameters.AddWithValue("@FicaVerified", FicaVerified)
-          'cProc.Parameters.AddWithValue("@ErrorMessage", ResponseDescription)
-          'cProc.Parameters.AddWithValue("@tim_id", tim_id)
-          'cProc = cProc.Execute()
 
           Singular.Web.WebError.LogError("SubmitFICAVerification", "", "", "No Error Thrown", ErrorLog)
           Return Not TIMResponseError
@@ -497,7 +444,7 @@ Namespace Integration
       If System.Web.HttpContext.Current Is Nothing AndAlso Singular.Settings.CurrentUserID = 0 Then Return True
 
       Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-      Return (Investor.InvestorStatusID >= CSLib.CommonData.Enums.InvestorStatus.ReadyToInvest)
+      Return (Investor.InvestorStatusID >= CSLib.CommonData.Enums.InvestorStatus.FICAVerified)
 
     End Function
 
@@ -757,19 +704,8 @@ Namespace Integration
           .Subject = "Core Shares Registration Confirmation"
           .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.NewUserActivation, CommonData.Enums.CommunicationPreferenceType.Email, {"ActivationLink", "FirstName"}, {RegLink, Registration.FirstName})
 
-          ''TODO: Test Code - Remove this
-          'Dim Doc = Singular.Documents.Document.NewDocument
-          'Dim ea = Singular.Emails.EmailAttachment.NewEmailAttachment
-          'ea.AttachmentData = Doc.Document
-          'ea.AttachmentName = Doc.DocumentName
-          '.EmailAttachmentList.Add(ea)
-
           .SendAndSave()
         End With
-
-        'Singular.Emails.EMailBuilder.Create(Registration.EmailAddress, "Core Shares Registration Confirmation") _
-        '  .AddParagraph(CommonData.Lists.CommunicationTypeList.GetItem(CommonData.Enums.CommunicationTypes.NewUserActivation).GetEmailTemplate({"RegistrationLink"}, {RegLink})) _
-        '  .Save()
 
         Success = True
 
@@ -788,7 +724,6 @@ Namespace Integration
       Try
         Dim Salt As String = GenerateVerificationEmailSalt(EmailAddress, CommonData.Enums.EmailVerificationType.ForgotPassword)
         Dim ForgotPasswordLink As String
-        ' TODO: Update link
         ForgotPasswordLink = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).ForgotPasswordURL
         ForgotPasswordLink += Salt
 
@@ -800,11 +735,6 @@ Namespace Integration
                                                                                  CommonData.Enums.CommunicationPreferenceType.Email, {"ResetPasswordLink"}, {ForgotPasswordLink})
           .SendAndSave()
         End With
-
-        'Singular.Emails.EMailBuilder.Create(EmailAddress, "Coreshares - Forgot Password") _
-        '  .AddParagraph("Please click the following link to reset your password: {0}.", ForgotPasswordLink) _
-        '  .AddParagraph("Thank You") _
-        '.Save()
 
         Success = True
 
@@ -1112,14 +1042,6 @@ Namespace Integration
       Dim Success As Boolean = False
       Try
 
-        ''Set Default mail credentials for email sending
-        'Singular.Emails.MailSettings.DefaultCredential = New Singular.Emails.SingularMailSettings.MailCredential() With {.FromServer = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).OutgoingMailServer,
-        '                                                                   .FromAddress = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).OutgoingMailAddress,
-        '                                                                   .FromPassword = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).GetDecryptedOutgoingMailPassword,
-        '                                                                   .FromAccount = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername}
-
-        ' TODO: Turn off hardcoding and Fix document being stored in DB.
-
         Dim StartDate As Date = Singular.Misc.Dates.DateMonthStart(DateAdd(DateInterval.Month, -1, Now))
         Dim EndDate As Date = Singular.Misc.Dates.DateMonthEnd(StartDate)
 
@@ -1128,7 +1050,6 @@ Namespace Integration
           Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
           For Each Portfolio In PortfolioList
             Dim DetailedStatement As Singular.Documents.Document
-            ' DetailedStatement = CSLib.Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, Portfolio.Guid.ToString, StartDate, EndDate)
             DetailedStatement = CSLib.Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, Portfolio.PortfolioTypeID, StartDate, EndDate)
             If Not IsNothing(DetailedStatement) Then
               Singular.Emails.EMailBuilder.Create(Investor.EmailAddress, "Monthly Statement") _
