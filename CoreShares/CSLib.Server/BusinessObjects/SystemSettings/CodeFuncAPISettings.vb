@@ -21,7 +21,7 @@ Namespace SystemSettings
     'Public Property BypassFicaVerification As Boolean = False
 
     <Display(Description:="Bypass submitting Fica information")>
-    Public Property BypassFicaSubmit As Boolean = False
+    Public Property BypassFicaSubmit As Boolean = True
 
     <Display(Description:="Do applicable balance checks before submitting trades")>
     Public Property ProcessBalanceCheck As Boolean = True

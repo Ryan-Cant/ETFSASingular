@@ -936,7 +936,7 @@ Namespace Integration
     End Function
 
 
-    Public Shared Function VerifyOTP(Investor As CSLib.Investors.Investor, OTP As Integer) As String
+    Public Shared Function VerifyOTP(Investor As CSLib.Investors.Investor, OTP As String) As String
 
       If Not IsNothing(Investor) Then
 
@@ -962,7 +962,7 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function VerifyOTPCellNo(Investor As CSLib.Investors.Investor, OTP As Integer) As String
+    Public Shared Function VerifyOTPCellNo(Investor As CSLib.Investors.Investor, OTP As String) As String
 
       If Not IsNothing(Investor) Then
 
@@ -980,7 +980,7 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function VerifyOTPMethod(Investor As CSLib.Investors.Investor, OTP As Integer) As String
+    Public Shared Function VerifyOTPMethod(Investor As CSLib.Investors.Investor, OTP As String) As String
 
       If Not IsNothing(Investor) Then
 

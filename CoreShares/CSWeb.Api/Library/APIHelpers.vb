@@ -137,7 +137,7 @@
   End Sub
 
   Public Shared Function VerifyOTP(OTP As String) As APIResponse
-
+    OTP = Trim(OTP)
     Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
     Dim result = CSLib.Integration.InvestorIntegration.VerifyOTP(Investor, Uri.EscapeDataString(OTP))
 
