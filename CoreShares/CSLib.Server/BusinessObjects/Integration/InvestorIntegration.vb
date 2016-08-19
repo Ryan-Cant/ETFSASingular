@@ -834,7 +834,7 @@ Namespace Integration
         Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdCreateOTP]")
         cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
         cProc.Parameters.AddWithValue("@OTP", OTP)
-        cProc.Parameters.AddWithValue("@MinutesToExpire", 60) ' Hour to Expire
+        cProc.Parameters.AddWithValue("@MinutesToExpire", 5) ' Hour to Expire
         cProc.Parameters.AddWithValue("@CommunicationPreferenceTypeID", Singular.Misc.ZeroNothingDBNull(CommunicationPreferenceTypeID))
         cProc.Parameters.AddWithValue("@CellNo", CellNo)
         cProc.CommandType = CommandType.StoredProcedure
@@ -908,7 +908,7 @@ Namespace Integration
         Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdCreateOTP]")
         cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
         cProc.Parameters.AddWithValue("@OTP", OTPCombined)
-        cProc.Parameters.AddWithValue("@MinutesToExpire", 60) ' Hour to Expire
+        cProc.Parameters.AddWithValue("@MinutesToExpire", 5) ' Hour to Expire
         cProc.Parameters.AddWithValue("@CellNo", CellNo)
         cProc.CommandType = CommandType.StoredProcedure
         cProc = cProc.Execute()
@@ -976,7 +976,7 @@ Namespace Integration
           Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdCreateOTP]")
           cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
           cProc.Parameters.AddWithValue("@OTP", OTP)
-          cProc.Parameters.AddWithValue("@MinutesToExpire", 60) ' Hour to Expire
+          cProc.Parameters.AddWithValue("@MinutesToExpire", 5) ' Hour to Expire
           cProc.Parameters.AddWithValue("@CommunicationPreferenceTypeID", Singular.Misc.ZeroNothingDBNull(CommunicationPreferenceTypeID))
           cProc.CommandType = CommandType.StoredProcedure
           cProc = cProc.Execute()

@@ -289,62 +289,62 @@ Public Class SecurityController
 
 
 
-  '<AllowAnonymous>
-  'Public Function ThrowException(ByVal ThrowEx As Boolean) As APIResponse
+  <AllowAnonymous>
+  Public Function ThrowException(ByVal ThrowEx As Boolean) As APIResponse
 
-  '  'Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
-  '  'APIHelpers.AddCustomResponseHeaders(HttpResponse)
+    'Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
+    'APIHelpers.AddCustomResponseHeaders(HttpResponse)
 
-  '  If ThrowEx Then
-  '    Throw New HttpResponseException(HttpStatusCode.Conflict)
-  '  Else
-  '    Return New APIResponse()
-  '  End If
+    If ThrowEx Then
+      Throw New HttpResponseException(HttpStatusCode.Conflict)
+    Else
+      Return New APIResponse()
+    End If
 
-  'End Function
-
-
-
-  ' ''' <summary>
-  ' ''' !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! FOR TESTING ONLY !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-  ' ''' MUST BE REMOVED FROM LIVE BUILD
-  ' ''' </summary>
-  ' ''' <param name="EmailAddress"></param>
-  ' ''' <returns></returns>
-  ' ''' <remarks></remarks>
-  '<AllowAnonymous>
-  'Public Function ClearInvestorData(ByVal EmailAddress As String) As APIResponse
+  End Function
 
 
-  '  Dim cProc As New Singular.CommandProc("[cmdProcs].[cmdDeleteAllInvestorData]")
-  '  cProc.Parameters.AddWithValue("@EmailAddress", EmailAddress)
-  '  cProc.CommandType = CommandType.StoredProcedure
-  '  cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
-  '  cProc = cProc.Execute()
 
-  '  Dim Response As New APIResponse()
-  '  'Response.GUID = guid
-  '  Response.ObjectType = "CleanAllInvestorData"
+  ''' <summary>
+  ''' !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! FOR TESTING ONLY !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  ''' MUST BE REMOVED FROM LIVE BUILD
+  ''' </summary>
+  ''' <param name="EmailAddress"></param>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  <AllowAnonymous>
+  Public Function ClearInvestorData(ByVal EmailAddress As String) As APIResponse
 
-  '  If Singular.Misc.IsNullNothingOrEmpty(cProc.DataRow(0)) OrElse cProc.DataRow(0) = 0 Then
 
-  '    Response.Success = False
+    Dim cProc As New Singular.CommandProc("[cmdProcs].[cmdDeleteAllInvestorData]")
+    cProc.Parameters.AddWithValue("@EmailAddress", EmailAddress)
+    cProc.CommandType = CommandType.StoredProcedure
+    cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+    cProc = cProc.Execute()
 
-  '    Dim ae = New APIValidationMessage()
-  '    ae.Detail = "No Investor linked to Email Address: " + EmailAddress
-  '    ae.PrimaryProperty = "CleanAllInvestorData"
-  '    Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
-  '    ApiErrorList.Add(ae)
-  '    Response.APIValidationMessageList = ApiErrorList
+    Dim Response As New APIResponse()
+    'Response.GUID = guid
+    Response.ObjectType = "CleanAllInvestorData"
 
-  '  Else
-  '    Response.Success = True
-  '  End If
+    If Singular.Misc.IsNullNothingOrEmpty(cProc.DataRow(0)) OrElse cProc.DataRow(0) = 0 Then
 
-  '  'cProc.Dispose()
-  '  Return Response
+      Response.Success = False
 
-  'End Function
+      Dim ae = New APIValidationMessage()
+      ae.Detail = "No Investor linked to Email Address: " + EmailAddress
+      ae.PrimaryProperty = "CleanAllInvestorData"
+      Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+      ApiErrorList.Add(ae)
+      Response.APIValidationMessageList = ApiErrorList
+
+    Else
+      Response.Success = True
+    End If
+
+    'cProc.Dispose()
+    Return Response
+
+  End Function
 
 
 End Class
