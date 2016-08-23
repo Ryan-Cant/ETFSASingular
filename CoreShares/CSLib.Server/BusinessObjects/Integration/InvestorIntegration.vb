@@ -830,7 +830,7 @@ Namespace Integration
         'Always verify Cell No with an SMS.
         OTPSMS = CSLib.Security.Crypto.GenerateOTP()
         ' If the user is Capturing their Cell for the first time, we only verify VIA SMS.
-        If Not Singular.Misc.IsNullNothingOrEmpty(Investor.CellNo) Then
+        If Investor.InvestorStatusID > CommonData.Enums.InvestorStatus.OTPMethodDefined Then ' Not Singular.Misc.IsNullNothingOrEmpty(Investor.CellNo)
           OTPEmail = CSLib.Security.Crypto.GenerateOTP()
         End If
         OTPCombined = OTPSMS & OTPEmail
