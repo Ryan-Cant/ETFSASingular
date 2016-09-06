@@ -8,27 +8,27 @@
 
 
     <siteMapNode title="Call Centre Admin">
-      <siteMapNode title="Operator Comments" roles="OperatorComments.Access" url="~/CallCentre/OperatorComments.aspx" loggedin ="true"></siteMapNode>
-      <siteMapNode title="Document Authorisation" roles="DocumentAuthorisation.Access" url="~/CallCentre/DocumentAuthorisation.aspx" loggedin ="true"></siteMapNode>
+      <siteMapNode title="Operator Comments" roles="Call Centre Admin.Operator Comments" url="~/CallCentre/OperatorComments.aspx" loggedin ="true"></siteMapNode>
+      <siteMapNode title="Document Authorisation" roles="Call Centre Admin.Document Authorisation" url="~/CallCentre/DocumentAuthorisation.aspx" loggedin ="true"></siteMapNode>
     </siteMapNode>
 
 
   <!--<siteMapNode title="Reports">-->
-    <siteMapNode title="Reports" url="~/Reports/Reports.aspx" loggedin ="true"></siteMapNode>
+    <siteMapNode title="Reports" roles="Reports.Access" url="~/Reports/Reports.aspx" loggedin ="true"></siteMapNode>
     <!--roles="OperatorComments.Access"-->
 
   <!--</siteMapNode>-->
 
-    <siteMapNode title="Maintenance" roles="Maintenance.General">
-
-      <siteMapNode title="Maintenance" roles="Maintenance.Access" url="~/Maintenance/Maintenance.aspx" ></siteMapNode>
+    <!--<siteMapNode title="Maintenance" roles="Maintenance.General">-->
+    <siteMapNode title="Maintenance">
+      <siteMapNode title="Maintenance" roles="Maintenance.General" url="~/Maintenance/Maintenance.aspx" ></siteMapNode>
       <siteMapNode title="Users" roles="Security.Users" url="~/Maintenance/Users.aspx"></siteMapNode>
       <siteMapNode title="Security" roles="Security.Edit Roles" url="~/Maintenance/Security.aspx"></siteMapNode>
-      <siteMapNode title="System Settings" roles="SystemSettings.Access" url="~/System/SystemSettings.aspx"></siteMapNode>
-      <siteMapNode title="Service Schedule" roles="Maintenance.System Settings" url="~/System/ServiceSchedule.aspx"></siteMapNode>
-      <siteMapNode title="Communication Types"  url="~/Maintenance/CommunicationTypes.aspx"></siteMapNode>
-      <siteMapNode title="Maintenance Documents"  url="~/Maintenance/MaintenanceDocuments.aspx"></siteMapNode>
-      <siteMapNode title="Frequently Asked Questions"  url="~/Maintenance/FAQ.aspx"></siteMapNode>
+      <siteMapNode title="System Settings" roles="Maintenance.System Settings" url="~/System/SystemSettings.aspx"></siteMapNode>
+      <siteMapNode title="Service Schedule" roles="Maintenance.Service Schedule" url="~/System/ServiceSchedule.aspx"></siteMapNode>
+      <siteMapNode title="Communication Types" roles="Maintenance.Communication Types" url="~/Maintenance/CommunicationTypes.aspx"></siteMapNode>
+      <siteMapNode title="Maintenance Documents" roles="Maintenance.Maintenance Documents" url="~/Maintenance/MaintenanceDocuments.aspx"></siteMapNode>
+      <siteMapNode title="Frequently Asked Questions" roles="Maintenance.FAQ" url="~/Maintenance/FAQ.aspx"></siteMapNode>
       
     </siteMapNode>
     
