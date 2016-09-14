@@ -187,15 +187,16 @@ Partial Class Form1
     Me.btGetTradeRequestList = New System.Windows.Forms.Button()
     Me.btGetTradeRequest = New System.Windows.Forms.Button()
     Me.DirectoryEntry1 = New System.DirectoryServices.DirectoryEntry()
-    Me.TabControl1.SuspendLayout()
-    Me.TabPage1.SuspendLayout()
-    Me.TabPage2.SuspendLayout()
-    CType(Me.tbBirthDate, System.ComponentModel.ISupportInitialize).BeginInit()
-    Me.TabPage3.SuspendLayout()
-    Me.TabPage4.SuspendLayout()
-    CType(Me.dtpSubmittedDateTime, System.ComponentModel.ISupportInitialize).BeginInit()
-    CType(Me.dtpRequestDateTime, System.ComponentModel.ISupportInitialize).BeginInit()
-    Me.SuspendLayout()
+    Me.cbHideTour = New System.Windows.Forms.CheckBox()
+    Me.TabControl1.SuspendLayout
+    Me.TabPage1.SuspendLayout
+    Me.TabPage2.SuspendLayout
+    CType(Me.tbBirthDate,System.ComponentModel.ISupportInitialize).BeginInit
+    Me.TabPage3.SuspendLayout
+    Me.TabPage4.SuspendLayout
+    CType(Me.dtpSubmittedDateTime,System.ComponentModel.ISupportInitialize).BeginInit
+    CType(Me.dtpRequestDateTime,System.ComponentModel.ISupportInitialize).BeginInit
+    Me.SuspendLayout
     '
     'Button1
     '
@@ -204,7 +205,7 @@ Partial Class Form1
     Me.Button1.Size = New System.Drawing.Size(75, 23)
     Me.Button1.TabIndex = 3
     Me.Button1.Text = "Login"
-    Me.Button1.UseVisualStyleBackColor = True
+    Me.Button1.UseVisualStyleBackColor = true
     '
     'TextBox1
     '
@@ -233,7 +234,7 @@ Partial Class Form1
     '
     'Label1
     '
-    Me.Label1.AutoSize = True
+    Me.Label1.AutoSize = true
     Me.Label1.Location = New System.Drawing.Point(19, 195)
     Me.Label1.Name = "Label1"
     Me.Label1.Size = New System.Drawing.Size(32, 13)
@@ -242,7 +243,7 @@ Partial Class Form1
     '
     'Label2
     '
-    Me.Label2.AutoSize = True
+    Me.Label2.AutoSize = true
     Me.Label2.Location = New System.Drawing.Point(19, 12)
     Me.Label2.Name = "Label2"
     Me.Label2.Size = New System.Drawing.Size(57, 13)
@@ -251,7 +252,7 @@ Partial Class Form1
     '
     'Label3
     '
-    Me.Label3.AutoSize = True
+    Me.Label3.AutoSize = true
     Me.Label3.Location = New System.Drawing.Point(19, 55)
     Me.Label3.Name = "Label3"
     Me.Label3.Size = New System.Drawing.Size(53, 13)
@@ -265,11 +266,11 @@ Partial Class Form1
     Me.Button2.Size = New System.Drawing.Size(75, 23)
     Me.Button2.TabIndex = 9
     Me.Button2.Text = "Register"
-    Me.Button2.UseVisualStyleBackColor = True
+    Me.Button2.UseVisualStyleBackColor = true
     '
     'Label4
     '
-    Me.Label4.AutoSize = True
+    Me.Label4.AutoSize = true
     Me.Label4.Location = New System.Drawing.Point(200, 12)
     Me.Label4.Name = "Label4"
     Me.Label4.Size = New System.Drawing.Size(38, 13)
@@ -285,7 +286,7 @@ Partial Class Form1
     '
     'Label6
     '
-    Me.Label6.AutoSize = True
+    Me.Label6.AutoSize = true
     Me.Label6.Location = New System.Drawing.Point(19, 234)
     Me.Label6.Name = "Label6"
     Me.Label6.Size = New System.Drawing.Size(53, 13)
@@ -302,7 +303,7 @@ Partial Class Form1
     '
     'Label7
     '
-    Me.Label7.AutoSize = True
+    Me.Label7.AutoSize = true
     Me.Label7.Location = New System.Drawing.Point(19, 155)
     Me.Label7.Name = "Label7"
     Me.Label7.Size = New System.Drawing.Size(49, 13)
@@ -319,7 +320,7 @@ Partial Class Form1
     '
     'Label8
     '
-    Me.Label8.AutoSize = True
+    Me.Label8.AutoSize = true
     Me.Label8.Location = New System.Drawing.Point(19, 116)
     Me.Label8.Name = "Label8"
     Me.Label8.Size = New System.Drawing.Size(52, 13)
@@ -341,7 +342,7 @@ Partial Class Form1
     Me.btThrowException.Size = New System.Drawing.Size(98, 23)
     Me.btThrowException.TabIndex = 19
     Me.btThrowException.Text = "Throw Exception"
-    Me.btThrowException.UseVisualStyleBackColor = True
+    Me.btThrowException.UseVisualStyleBackColor = true
     '
     'TabControl1
     '
@@ -398,7 +399,7 @@ Partial Class Form1
     Me.TabPage1.Size = New System.Drawing.Size(623, 496)
     Me.TabPage1.TabIndex = 0
     Me.TabPage1.Text = "Security"
-    Me.TabPage1.UseVisualStyleBackColor = True
+    Me.TabPage1.UseVisualStyleBackColor = true
     '
     'btGetFAQs
     '
@@ -407,7 +408,7 @@ Partial Class Form1
     Me.btGetFAQs.Size = New System.Drawing.Size(122, 23)
     Me.btGetFAQs.TabIndex = 100
     Me.btGetFAQs.Text = "Get FAQs"
-    Me.btGetFAQs.UseVisualStyleBackColor = True
+    Me.btGetFAQs.UseVisualStyleBackColor = true
     '
     'tbOTP
     '
@@ -424,7 +425,7 @@ Partial Class Form1
     Me.btVerifyOTP.Size = New System.Drawing.Size(111, 23)
     Me.btVerifyOTP.TabIndex = 98
     Me.btVerifyOTP.Text = "Verify OTP"
-    Me.btVerifyOTP.UseVisualStyleBackColor = True
+    Me.btVerifyOTP.UseVisualStyleBackColor = true
     '
     'btRequestOTP
     '
@@ -433,11 +434,11 @@ Partial Class Form1
     Me.btRequestOTP.Size = New System.Drawing.Size(111, 23)
     Me.btRequestOTP.TabIndex = 97
     Me.btRequestOTP.Text = "Request OTP"
-    Me.btRequestOTP.UseVisualStyleBackColor = True
+    Me.btRequestOTP.UseVisualStyleBackColor = true
     '
     'Label10
     '
-    Me.Label10.AutoSize = True
+    Me.Label10.AutoSize = true
     Me.Label10.Location = New System.Drawing.Point(24, 349)
     Me.Label10.Name = "Label10"
     Me.Label10.Size = New System.Drawing.Size(62, 13)
@@ -446,7 +447,7 @@ Partial Class Form1
     '
     'Label51
     '
-    Me.Label51.AutoSize = True
+    Me.Label51.AutoSize = true
     Me.Label51.Location = New System.Drawing.Point(175, 176)
     Me.Label51.Name = "Label51"
     Me.Label51.Size = New System.Drawing.Size(82, 13)
@@ -468,7 +469,7 @@ Partial Class Form1
     Me.btCleanInvestor.Size = New System.Drawing.Size(143, 23)
     Me.btCleanInvestor.TabIndex = 32
     Me.btCleanInvestor.Text = "Delete Investor Data"
-    Me.btCleanInvestor.UseVisualStyleBackColor = True
+    Me.btCleanInvestor.UseVisualStyleBackColor = true
     '
     'btActivateEmail
     '
@@ -477,7 +478,7 @@ Partial Class Form1
     Me.btActivateEmail.Size = New System.Drawing.Size(146, 23)
     Me.btActivateEmail.TabIndex = 31
     Me.btActivateEmail.Text = "Activate From Email"
-    Me.btActivateEmail.UseVisualStyleBackColor = True
+    Me.btActivateEmail.UseVisualStyleBackColor = true
     '
     'btUpdatePassword
     '
@@ -486,7 +487,7 @@ Partial Class Form1
     Me.btUpdatePassword.Size = New System.Drawing.Size(136, 23)
     Me.btUpdatePassword.TabIndex = 30
     Me.btUpdatePassword.Text = "Update Password"
-    Me.btUpdatePassword.UseVisualStyleBackColor = True
+    Me.btUpdatePassword.UseVisualStyleBackColor = true
     '
     'tbQueryString
     '
@@ -502,7 +503,7 @@ Partial Class Form1
     Me.btForgotPassword.Size = New System.Drawing.Size(136, 23)
     Me.btForgotPassword.TabIndex = 28
     Me.btForgotPassword.Text = "Forgot Password"
-    Me.btForgotPassword.UseVisualStyleBackColor = True
+    Me.btForgotPassword.UseVisualStyleBackColor = true
     '
     'tbNewPassword
     '
@@ -515,7 +516,7 @@ Partial Class Form1
     '
     'Label47
     '
-    Me.Label47.AutoSize = True
+    Me.Label47.AutoSize = true
     Me.Label47.Location = New System.Drawing.Point(460, 111)
     Me.Label47.Name = "Label47"
     Me.Label47.Size = New System.Drawing.Size(78, 13)
@@ -533,7 +534,7 @@ Partial Class Form1
     '
     'Label46
     '
-    Me.Label46.AutoSize = True
+    Me.Label46.AutoSize = true
     Me.Label46.Location = New System.Drawing.Point(460, 68)
     Me.Label46.Name = "Label46"
     Me.Label46.Size = New System.Drawing.Size(72, 13)
@@ -547,7 +548,7 @@ Partial Class Form1
     Me.btChangePassword.Size = New System.Drawing.Size(136, 23)
     Me.btChangePassword.TabIndex = 23
     Me.btChangePassword.Text = "Change Password"
-    Me.btChangePassword.UseVisualStyleBackColor = True
+    Me.btChangePassword.UseVisualStyleBackColor = true
     '
     'btnActivate
     '
@@ -556,10 +557,11 @@ Partial Class Form1
     Me.btnActivate.Size = New System.Drawing.Size(75, 23)
     Me.btnActivate.TabIndex = 20
     Me.btnActivate.Text = "Activate"
-    Me.btnActivate.UseVisualStyleBackColor = True
+    Me.btnActivate.UseVisualStyleBackColor = true
     '
     'TabPage2
     '
+    Me.TabPage2.Controls.Add(Me.cbHideTour)
     Me.TabPage2.Controls.Add(Me.btVerifyCellNo)
     Me.TabPage2.Controls.Add(Me.btChangeCellNo)
     Me.TabPage2.Controls.Add(Me.btVerifyOTPMethod)
@@ -644,7 +646,7 @@ Partial Class Form1
     Me.TabPage2.Size = New System.Drawing.Size(623, 496)
     Me.TabPage2.TabIndex = 1
     Me.TabPage2.Text = "Investors"
-    Me.TabPage2.UseVisualStyleBackColor = True
+    Me.TabPage2.UseVisualStyleBackColor = true
     '
     'btVerifyCellNo
     '
@@ -653,7 +655,7 @@ Partial Class Form1
     Me.btVerifyCellNo.Size = New System.Drawing.Size(95, 23)
     Me.btVerifyCellNo.TabIndex = 117
     Me.btVerifyCellNo.Text = "Verify CellNo"
-    Me.btVerifyCellNo.UseVisualStyleBackColor = True
+    Me.btVerifyCellNo.UseVisualStyleBackColor = true
     '
     'btChangeCellNo
     '
@@ -662,7 +664,7 @@ Partial Class Form1
     Me.btChangeCellNo.Size = New System.Drawing.Size(95, 23)
     Me.btChangeCellNo.TabIndex = 116
     Me.btChangeCellNo.Text = "Change CellNo"
-    Me.btChangeCellNo.UseVisualStyleBackColor = True
+    Me.btChangeCellNo.UseVisualStyleBackColor = true
     '
     'btVerifyOTPMethod
     '
@@ -671,7 +673,7 @@ Partial Class Form1
     Me.btVerifyOTPMethod.Size = New System.Drawing.Size(126, 23)
     Me.btVerifyOTPMethod.TabIndex = 115
     Me.btVerifyOTPMethod.Text = "Verify OTP Method"
-    Me.btVerifyOTPMethod.UseVisualStyleBackColor = True
+    Me.btVerifyOTPMethod.UseVisualStyleBackColor = true
     '
     'btUpdateOTPMethod
     '
@@ -680,11 +682,11 @@ Partial Class Form1
     Me.btUpdateOTPMethod.Size = New System.Drawing.Size(121, 23)
     Me.btUpdateOTPMethod.TabIndex = 114
     Me.btUpdateOTPMethod.Text = "Update OTP Method"
-    Me.btUpdateOTPMethod.UseVisualStyleBackColor = True
+    Me.btUpdateOTPMethod.UseVisualStyleBackColor = true
     '
     'Label50
     '
-    Me.Label50.AutoSize = True
+    Me.Label50.AutoSize = true
     Me.Label50.Location = New System.Drawing.Point(482, 257)
     Me.Label50.Name = "Label50"
     Me.Label50.Size = New System.Drawing.Size(103, 13)
@@ -700,7 +702,7 @@ Partial Class Form1
     '
     'Label45
     '
-    Me.Label45.AutoSize = True
+    Me.Label45.AutoSize = true
     Me.Label45.Location = New System.Drawing.Point(485, 87)
     Me.Label45.Name = "Label45"
     Me.Label45.Size = New System.Drawing.Size(89, 13)
@@ -716,7 +718,7 @@ Partial Class Form1
     '
     'Label40
     '
-    Me.Label40.AutoSize = True
+    Me.Label40.AutoSize = true
     Me.Label40.Location = New System.Drawing.Point(486, 219)
     Me.Label40.Name = "Label40"
     Me.Label40.Size = New System.Drawing.Size(81, 13)
@@ -737,11 +739,11 @@ Partial Class Form1
     Me.btGetFICAStatus.Size = New System.Drawing.Size(143, 23)
     Me.btGetFICAStatus.TabIndex = 107
     Me.btGetFICAStatus.Text = "GetInvestorFicaStatusList"
-    Me.btGetFICAStatus.UseVisualStyleBackColor = True
+    Me.btGetFICAStatus.UseVisualStyleBackColor = true
     '
     'Label35
     '
-    Me.Label35.AutoSize = True
+    Me.Label35.AutoSize = true
     Me.Label35.Location = New System.Drawing.Point(485, 137)
     Me.Label35.Name = "Label35"
     Me.Label35.Size = New System.Drawing.Size(94, 13)
@@ -757,7 +759,7 @@ Partial Class Form1
     '
     'Label32
     '
-    Me.Label32.AutoSize = True
+    Me.Label32.AutoSize = true
     Me.Label32.Location = New System.Drawing.Point(485, 48)
     Me.Label32.Name = "Label32"
     Me.Label32.Size = New System.Drawing.Size(67, 13)
@@ -778,7 +780,7 @@ Partial Class Form1
     Me.btGetMaintenanceDocumentTypeList.Size = New System.Drawing.Size(150, 23)
     Me.btGetMaintenanceDocumentTypeList.TabIndex = 102
     Me.btGetMaintenanceDocumentTypeList.Text = "Get Maintence Doc Type List"
-    Me.btGetMaintenanceDocumentTypeList.UseVisualStyleBackColor = True
+    Me.btGetMaintenanceDocumentTypeList.UseVisualStyleBackColor = true
     '
     'tbMaintenanceDoc
     '
@@ -794,7 +796,7 @@ Partial Class Form1
     Me.btGetMaintenanceDocumentList.Size = New System.Drawing.Size(150, 23)
     Me.btGetMaintenanceDocumentList.TabIndex = 100
     Me.btGetMaintenanceDocumentList.Text = "Get Maintence Doc"
-    Me.btGetMaintenanceDocumentList.UseVisualStyleBackColor = True
+    Me.btGetMaintenanceDocumentList.UseVisualStyleBackColor = true
     '
     'btReadyToInvest
     '
@@ -803,7 +805,7 @@ Partial Class Form1
     Me.btReadyToInvest.Size = New System.Drawing.Size(111, 23)
     Me.btReadyToInvest.TabIndex = 99
     Me.btReadyToInvest.Text = "Ready To Invest"
-    Me.btReadyToInvest.UseVisualStyleBackColor = True
+    Me.btReadyToInvest.UseVisualStyleBackColor = true
     '
     'btSubmitPoR
     '
@@ -812,7 +814,7 @@ Partial Class Form1
     Me.btSubmitPoR.Size = New System.Drawing.Size(97, 23)
     Me.btSubmitPoR.TabIndex = 98
     Me.btSubmitPoR.Text = "Submit PoR Doc"
-    Me.btSubmitPoR.UseVisualStyleBackColor = True
+    Me.btSubmitPoR.UseVisualStyleBackColor = true
     '
     'btGetInvestorTypeList
     '
@@ -821,7 +823,7 @@ Partial Class Form1
     Me.btGetInvestorTypeList.Size = New System.Drawing.Size(130, 23)
     Me.btGetInvestorTypeList.TabIndex = 93
     Me.btGetInvestorTypeList.Text = "Get Investor Type List"
-    Me.btGetInvestorTypeList.UseVisualStyleBackColor = True
+    Me.btGetInvestorTypeList.UseVisualStyleBackColor = true
     '
     'tbBirthDate
     '
@@ -832,7 +834,7 @@ Partial Class Form1
     '
     'Label5
     '
-    Me.Label5.AutoSize = True
+    Me.Label5.AutoSize = true
     Me.Label5.Location = New System.Drawing.Point(416, 346)
     Me.Label5.Name = "Label5"
     Me.Label5.Size = New System.Drawing.Size(52, 13)
@@ -849,7 +851,7 @@ Partial Class Form1
     '
     'Label33
     '
-    Me.Label33.AutoSize = True
+    Me.Label33.AutoSize = true
     Me.Label33.Location = New System.Drawing.Point(135, 233)
     Me.Label33.Name = "Label33"
     Me.Label33.Size = New System.Drawing.Size(60, 13)
@@ -865,7 +867,7 @@ Partial Class Form1
     '
     'Label14
     '
-    Me.Label14.AutoSize = True
+    Me.Label14.AutoSize = true
     Me.Label14.Location = New System.Drawing.Point(482, 173)
     Me.Label14.Name = "Label14"
     Me.Label14.Size = New System.Drawing.Size(116, 13)
@@ -886,7 +888,7 @@ Partial Class Form1
     Me.btGetProvinceList.Size = New System.Drawing.Size(122, 23)
     Me.btGetProvinceList.TabIndex = 84
     Me.btGetProvinceList.Text = "Get Province List"
-    Me.btGetProvinceList.UseVisualStyleBackColor = True
+    Me.btGetProvinceList.UseVisualStyleBackColor = true
     '
     'btGetInvestorStatusList
     '
@@ -895,11 +897,11 @@ Partial Class Form1
     Me.btGetInvestorStatusList.Size = New System.Drawing.Size(143, 23)
     Me.btGetInvestorStatusList.TabIndex = 83
     Me.btGetInvestorStatusList.Text = "GetInvestorStatusList"
-    Me.btGetInvestorStatusList.UseVisualStyleBackColor = True
+    Me.btGetInvestorStatusList.UseVisualStyleBackColor = true
     '
     'Label44
     '
-    Me.Label44.AutoSize = True
+    Me.Label44.AutoSize = true
     Me.Label44.Location = New System.Drawing.Point(419, 382)
     Me.Label44.Name = "Label44"
     Me.Label44.Size = New System.Drawing.Size(67, 13)
@@ -915,7 +917,7 @@ Partial Class Form1
     '
     'Label39
     '
-    Me.Label39.AutoSize = True
+    Me.Label39.AutoSize = true
     Me.Label39.Location = New System.Drawing.Point(520, 382)
     Me.Label39.Name = "Label39"
     Me.Label39.Size = New System.Drawing.Size(62, 13)
@@ -936,7 +938,7 @@ Partial Class Form1
     Me.btSaveDoc.Size = New System.Drawing.Size(111, 23)
     Me.btSaveDoc.TabIndex = 78
     Me.btSaveDoc.Text = "Save Investor Doc"
-    Me.btSaveDoc.UseVisualStyleBackColor = True
+    Me.btSaveDoc.UseVisualStyleBackColor = true
     '
     'btGetBankAccountTypeList
     '
@@ -945,7 +947,7 @@ Partial Class Form1
     Me.btGetBankAccountTypeList.Size = New System.Drawing.Size(143, 23)
     Me.btGetBankAccountTypeList.TabIndex = 77
     Me.btGetBankAccountTypeList.Text = "GetBankAccountTypes"
-    Me.btGetBankAccountTypeList.UseVisualStyleBackColor = True
+    Me.btGetBankAccountTypeList.UseVisualStyleBackColor = true
     '
     'btGetBankList
     '
@@ -954,7 +956,7 @@ Partial Class Form1
     Me.btGetBankList.Size = New System.Drawing.Size(95, 23)
     Me.btGetBankList.TabIndex = 76
     Me.btGetBankList.Text = "GetBanks"
-    Me.btGetBankList.UseVisualStyleBackColor = True
+    Me.btGetBankList.UseVisualStyleBackColor = true
     '
     'btnGetDocumentList
     '
@@ -963,7 +965,7 @@ Partial Class Form1
     Me.btnGetDocumentList.Size = New System.Drawing.Size(111, 23)
     Me.btnGetDocumentList.TabIndex = 75
     Me.btnGetDocumentList.Text = "Get Document List"
-    Me.btnGetDocumentList.UseVisualStyleBackColor = True
+    Me.btnGetDocumentList.UseVisualStyleBackColor = true
     '
     'btSubmitDoc
     '
@@ -972,11 +974,11 @@ Partial Class Form1
     Me.btSubmitDoc.Size = New System.Drawing.Size(88, 23)
     Me.btSubmitDoc.TabIndex = 74
     Me.btSubmitDoc.Text = "Submit ID Doc"
-    Me.btSubmitDoc.UseVisualStyleBackColor = True
+    Me.btSubmitDoc.UseVisualStyleBackColor = true
     '
     'Label31
     '
-    Me.Label31.AutoSize = True
+    Me.Label31.AutoSize = true
     Me.Label31.Location = New System.Drawing.Point(485, 6)
     Me.Label31.Name = "Label31"
     Me.Label31.Size = New System.Drawing.Size(86, 13)
@@ -992,7 +994,7 @@ Partial Class Form1
     '
     'Label30
     '
-    Me.Label30.AutoSize = True
+    Me.Label30.AutoSize = true
     Me.Label30.Location = New System.Drawing.Point(281, 257)
     Me.Label30.Name = "Label30"
     Me.Label30.Size = New System.Drawing.Size(132, 13)
@@ -1008,7 +1010,7 @@ Partial Class Form1
     '
     'Label28
     '
-    Me.Label28.AutoSize = True
+    Me.Label28.AutoSize = true
     Me.Label28.Location = New System.Drawing.Point(281, 218)
     Me.Label28.Name = "Label28"
     Me.Label28.Size = New System.Drawing.Size(66, 13)
@@ -1024,7 +1026,7 @@ Partial Class Form1
     '
     'Label27
     '
-    Me.Label27.AutoSize = True
+    Me.Label27.AutoSize = true
     Me.Label27.Location = New System.Drawing.Point(281, 153)
     Me.Label27.Name = "Label27"
     Me.Label27.Size = New System.Drawing.Size(107, 13)
@@ -1040,7 +1042,7 @@ Partial Class Form1
     '
     'Label26
     '
-    Me.Label26.AutoSize = True
+    Me.Label26.AutoSize = true
     Me.Label26.Location = New System.Drawing.Point(281, 114)
     Me.Label26.Name = "Label26"
     Me.Label26.Size = New System.Drawing.Size(61, 13)
@@ -1056,7 +1058,7 @@ Partial Class Form1
     '
     'Label25
     '
-    Me.Label25.AutoSize = True
+    Me.Label25.AutoSize = true
     Me.Label25.Location = New System.Drawing.Point(281, 48)
     Me.Label25.Name = "Label25"
     Me.Label25.Size = New System.Drawing.Size(43, 13)
@@ -1072,7 +1074,7 @@ Partial Class Form1
     '
     'Label24
     '
-    Me.Label24.AutoSize = True
+    Me.Label24.AutoSize = true
     Me.Label24.Location = New System.Drawing.Point(135, 301)
     Me.Label24.Name = "Label24"
     Me.Label24.Size = New System.Drawing.Size(64, 13)
@@ -1088,7 +1090,7 @@ Partial Class Form1
     '
     'Label23
     '
-    Me.Label23.AutoSize = True
+    Me.Label23.AutoSize = true
     Me.Label23.Location = New System.Drawing.Point(135, 192)
     Me.Label23.Name = "Label23"
     Me.Label23.Size = New System.Drawing.Size(54, 13)
@@ -1105,7 +1107,7 @@ Partial Class Form1
     '
     'Label22
     '
-    Me.Label22.AutoSize = True
+    Me.Label22.AutoSize = true
     Me.Label22.Location = New System.Drawing.Point(135, 153)
     Me.Label22.Name = "Label22"
     Me.Label22.Size = New System.Drawing.Size(77, 13)
@@ -1121,7 +1123,7 @@ Partial Class Form1
     '
     'Label21
     '
-    Me.Label21.AutoSize = True
+    Me.Label21.AutoSize = true
     Me.Label21.Location = New System.Drawing.Point(135, 114)
     Me.Label21.Name = "Label21"
     Me.Label21.Size = New System.Drawing.Size(77, 13)
@@ -1137,7 +1139,7 @@ Partial Class Form1
     '
     'Label20
     '
-    Me.Label20.AutoSize = True
+    Me.Label20.AutoSize = true
     Me.Label20.Location = New System.Drawing.Point(4, 258)
     Me.Label20.Name = "Label20"
     Me.Label20.Size = New System.Drawing.Size(65, 13)
@@ -1153,7 +1155,7 @@ Partial Class Form1
     '
     'Label19
     '
-    Me.Label19.AutoSize = True
+    Me.Label19.AutoSize = true
     Me.Label19.Location = New System.Drawing.Point(8, 372)
     Me.Label19.Name = "Label19"
     Me.Label19.Size = New System.Drawing.Size(68, 13)
@@ -1174,7 +1176,7 @@ Partial Class Form1
     Me.btUpdateInvestor.Size = New System.Drawing.Size(95, 23)
     Me.btUpdateInvestor.TabIndex = 51
     Me.btUpdateInvestor.Text = "Update Investor"
-    Me.btUpdateInvestor.UseVisualStyleBackColor = True
+    Me.btUpdateInvestor.UseVisualStyleBackColor = true
     '
     'btGetInvestor
     '
@@ -1183,11 +1185,11 @@ Partial Class Form1
     Me.btGetInvestor.Size = New System.Drawing.Size(95, 23)
     Me.btGetInvestor.TabIndex = 17
     Me.btGetInvestor.Text = "GetInvestor"
-    Me.btGetInvestor.UseVisualStyleBackColor = True
+    Me.btGetInvestor.UseVisualStyleBackColor = true
     '
     'Label18
     '
-    Me.Label18.AutoSize = True
+    Me.Label18.AutoSize = true
     Me.Label18.Location = New System.Drawing.Point(10, 129)
     Me.Label18.Name = "Label18"
     Me.Label18.Size = New System.Drawing.Size(32, 13)
@@ -1196,7 +1198,7 @@ Partial Class Form1
     '
     'Label16
     '
-    Me.Label16.AutoSize = True
+    Me.Label16.AutoSize = true
     Me.Label16.Location = New System.Drawing.Point(9, 303)
     Me.Label16.Name = "Label16"
     Me.Label16.Size = New System.Drawing.Size(41, 13)
@@ -1219,7 +1221,7 @@ Partial Class Form1
     '
     'Label15
     '
-    Me.Label15.AutoSize = True
+    Me.Label15.AutoSize = true
     Me.Label15.Location = New System.Drawing.Point(8, 212)
     Me.Label15.Name = "Label15"
     Me.Label15.Size = New System.Drawing.Size(54, 13)
@@ -1235,7 +1237,7 @@ Partial Class Form1
     '
     'Label13
     '
-    Me.Label13.AutoSize = True
+    Me.Label13.AutoSize = true
     Me.Label13.Location = New System.Drawing.Point(135, 48)
     Me.Label13.Name = "Label13"
     Me.Label13.Size = New System.Drawing.Size(86, 13)
@@ -1244,7 +1246,7 @@ Partial Class Form1
     '
     'Label9
     '
-    Me.Label9.AutoSize = True
+    Me.Label9.AutoSize = true
     Me.Label9.Location = New System.Drawing.Point(7, 54)
     Me.Label9.Name = "Label9"
     Me.Label9.Size = New System.Drawing.Size(52, 13)
@@ -1267,7 +1269,7 @@ Partial Class Form1
     '
     'Label11
     '
-    Me.Label11.AutoSize = True
+    Me.Label11.AutoSize = true
     Me.Label11.Location = New System.Drawing.Point(7, 169)
     Me.Label11.Name = "Label11"
     Me.Label11.Size = New System.Drawing.Size(35, 13)
@@ -1276,7 +1278,7 @@ Partial Class Form1
     '
     'Label12
     '
-    Me.Label12.AutoSize = True
+    Me.Label12.AutoSize = true
     Me.Label12.Location = New System.Drawing.Point(7, 93)
     Me.Label12.Name = "Label12"
     Me.Label12.Size = New System.Drawing.Size(49, 13)
@@ -1310,7 +1312,7 @@ Partial Class Form1
     Me.TabPage3.Size = New System.Drawing.Size(623, 496)
     Me.TabPage3.TabIndex = 2
     Me.TabPage3.Text = "Portfolios"
-    Me.TabPage3.UseVisualStyleBackColor = True
+    Me.TabPage3.UseVisualStyleBackColor = true
     '
     'btTaxCert
     '
@@ -1319,7 +1321,7 @@ Partial Class Form1
     Me.btTaxCert.Size = New System.Drawing.Size(95, 23)
     Me.btTaxCert.TabIndex = 100
     Me.btTaxCert.Text = "Tax Certificate"
-    Me.btTaxCert.UseVisualStyleBackColor = True
+    Me.btTaxCert.UseVisualStyleBackColor = true
     '
     'btAddAndSignPortfolio
     '
@@ -1328,7 +1330,7 @@ Partial Class Form1
     Me.btAddAndSignPortfolio.Size = New System.Drawing.Size(123, 23)
     Me.btAddAndSignPortfolio.TabIndex = 96
     Me.btAddAndSignPortfolio.Text = "Add And Sign"
-    Me.btAddAndSignPortfolio.UseVisualStyleBackColor = True
+    Me.btAddAndSignPortfolio.UseVisualStyleBackColor = true
     '
     'btGetStatement
     '
@@ -1337,7 +1339,7 @@ Partial Class Form1
     Me.btGetStatement.Size = New System.Drawing.Size(95, 23)
     Me.btGetStatement.TabIndex = 95
     Me.btGetStatement.Text = "Get Statement"
-    Me.btGetStatement.UseVisualStyleBackColor = True
+    Me.btGetStatement.UseVisualStyleBackColor = true
     '
     'btGetPortfolioBalanceList
     '
@@ -1346,11 +1348,11 @@ Partial Class Form1
     Me.btGetPortfolioBalanceList.Size = New System.Drawing.Size(149, 23)
     Me.btGetPortfolioBalanceList.TabIndex = 94
     Me.btGetPortfolioBalanceList.Text = "Get Portfolio Balance List"
-    Me.btGetPortfolioBalanceList.UseVisualStyleBackColor = True
+    Me.btGetPortfolioBalanceList.UseVisualStyleBackColor = true
     '
     'Label29
     '
-    Me.Label29.AutoSize = True
+    Me.Label29.AutoSize = true
     Me.Label29.Location = New System.Drawing.Point(16, 147)
     Me.Label29.Name = "Label29"
     Me.Label29.Size = New System.Drawing.Size(87, 13)
@@ -1373,7 +1375,7 @@ Partial Class Form1
     Me.btGetPortfolioTypeList.Size = New System.Drawing.Size(133, 23)
     Me.btGetPortfolioTypeList.TabIndex = 89
     Me.btGetPortfolioTypeList.Text = "Get Portfolio Type List"
-    Me.btGetPortfolioTypeList.UseVisualStyleBackColor = True
+    Me.btGetPortfolioTypeList.UseVisualStyleBackColor = true
     '
     'btUpdatePortfolio
     '
@@ -1382,7 +1384,7 @@ Partial Class Form1
     Me.btUpdatePortfolio.Size = New System.Drawing.Size(123, 23)
     Me.btUpdatePortfolio.TabIndex = 67
     Me.btUpdatePortfolio.Text = "Sign Portfolio"
-    Me.btUpdatePortfolio.UseVisualStyleBackColor = True
+    Me.btUpdatePortfolio.UseVisualStyleBackColor = true
     '
     'btAddPortfolio
     '
@@ -1391,7 +1393,7 @@ Partial Class Form1
     Me.btAddPortfolio.Size = New System.Drawing.Size(95, 23)
     Me.btAddPortfolio.TabIndex = 66
     Me.btAddPortfolio.Text = "Add Portfolio"
-    Me.btAddPortfolio.UseVisualStyleBackColor = True
+    Me.btAddPortfolio.UseVisualStyleBackColor = true
     '
     'tbPortfolioTypeID
     '
@@ -1402,7 +1404,7 @@ Partial Class Form1
     '
     'Label34
     '
-    Me.Label34.AutoSize = True
+    Me.Label34.AutoSize = true
     Me.Label34.Location = New System.Drawing.Point(16, 17)
     Me.Label34.Name = "Label34"
     Me.Label34.Size = New System.Drawing.Size(86, 13)
@@ -1416,7 +1418,7 @@ Partial Class Form1
     Me.btGetPortfolioList.Size = New System.Drawing.Size(95, 23)
     Me.btGetPortfolioList.TabIndex = 61
     Me.btGetPortfolioList.Text = "Get Portfolio List"
-    Me.btGetPortfolioList.UseVisualStyleBackColor = True
+    Me.btGetPortfolioList.UseVisualStyleBackColor = true
     '
     'btGetPortfolio
     '
@@ -1425,7 +1427,7 @@ Partial Class Form1
     Me.btGetPortfolio.Size = New System.Drawing.Size(95, 23)
     Me.btGetPortfolio.TabIndex = 42
     Me.btGetPortfolio.Text = "Get Portfolio"
-    Me.btGetPortfolio.UseVisualStyleBackColor = True
+    Me.btGetPortfolio.UseVisualStyleBackColor = true
     '
     'TabPage4
     '
@@ -1467,7 +1469,7 @@ Partial Class Form1
     Me.TabPage4.Size = New System.Drawing.Size(623, 496)
     Me.TabPage4.TabIndex = 3
     Me.TabPage4.Text = "Trade Requests"
-    Me.TabPage4.UseVisualStyleBackColor = True
+    Me.TabPage4.UseVisualStyleBackColor = true
     '
     'btRequestOTPTrade
     '
@@ -1476,11 +1478,11 @@ Partial Class Form1
     Me.btRequestOTPTrade.Size = New System.Drawing.Size(111, 23)
     Me.btRequestOTPTrade.TabIndex = 107
     Me.btRequestOTPTrade.Text = "Request OTP"
-    Me.btRequestOTPTrade.UseVisualStyleBackColor = True
+    Me.btRequestOTPTrade.UseVisualStyleBackColor = true
     '
     'Label17
     '
-    Me.Label17.AutoSize = True
+    Me.Label17.AutoSize = true
     Me.Label17.Location = New System.Drawing.Point(130, 173)
     Me.Label17.Name = "Label17"
     Me.Label17.Size = New System.Drawing.Size(60, 13)
@@ -1502,7 +1504,7 @@ Partial Class Form1
     Me.btGetTradeCosts.Size = New System.Drawing.Size(150, 23)
     Me.btGetTradeCosts.TabIndex = 104
     Me.btGetTradeCosts.Text = "Get Trade Costs"
-    Me.btGetTradeCosts.UseVisualStyleBackColor = True
+    Me.btGetTradeCosts.UseVisualStyleBackColor = true
     '
     'btGetPortfolioTypeList_Trade
     '
@@ -1511,7 +1513,7 @@ Partial Class Form1
     Me.btGetPortfolioTypeList_Trade.Size = New System.Drawing.Size(132, 23)
     Me.btGetPortfolioTypeList_Trade.TabIndex = 102
     Me.btGetPortfolioTypeList_Trade.Text = "Get Portfolio Type List"
-    Me.btGetPortfolioTypeList_Trade.UseVisualStyleBackColor = True
+    Me.btGetPortfolioTypeList_Trade.UseVisualStyleBackColor = true
     '
     'tbDoD
     '
@@ -1522,7 +1524,7 @@ Partial Class Form1
     '
     'Label49
     '
-    Me.Label49.AutoSize = True
+    Me.Label49.AutoSize = true
     Me.Label49.Location = New System.Drawing.Point(8, 336)
     Me.Label49.Name = "Label49"
     Me.Label49.Size = New System.Drawing.Size(83, 13)
@@ -1536,7 +1538,7 @@ Partial Class Form1
     Me.btGetDoD.Size = New System.Drawing.Size(137, 23)
     Me.btGetDoD.TabIndex = 99
     Me.btGetDoD.Text = "Get Debit Order Days"
-    Me.btGetDoD.UseVisualStyleBackColor = True
+    Me.btGetDoD.UseVisualStyleBackColor = true
     '
     'btGetRecurringTradeRequests
     '
@@ -1545,7 +1547,7 @@ Partial Class Form1
     Me.btGetRecurringTradeRequests.Size = New System.Drawing.Size(175, 23)
     Me.btGetRecurringTradeRequests.TabIndex = 98
     Me.btGetRecurringTradeRequests.Text = "Get Recurring TradeRequests"
-    Me.btGetRecurringTradeRequests.UseVisualStyleBackColor = True
+    Me.btGetRecurringTradeRequests.UseVisualStyleBackColor = true
     '
     'btCancelRecurring
     '
@@ -1554,7 +1556,7 @@ Partial Class Form1
     Me.btCancelRecurring.Size = New System.Drawing.Size(118, 23)
     Me.btCancelRecurring.TabIndex = 97
     Me.btCancelRecurring.Text = "Cancel Recurring Trade"
-    Me.btCancelRecurring.UseVisualStyleBackColor = True
+    Me.btCancelRecurring.UseVisualStyleBackColor = true
     '
     'btCreateRecurringTrade
     '
@@ -1563,7 +1565,7 @@ Partial Class Form1
     Me.btCreateRecurringTrade.Size = New System.Drawing.Size(118, 23)
     Me.btCreateRecurringTrade.TabIndex = 94
     Me.btCreateRecurringTrade.Text = "Create Recurring Trade"
-    Me.btCreateRecurringTrade.UseVisualStyleBackColor = True
+    Me.btCreateRecurringTrade.UseVisualStyleBackColor = true
     '
     'tbInstrumentID_From
     '
@@ -1574,7 +1576,7 @@ Partial Class Form1
     '
     'Label48
     '
-    Me.Label48.AutoSize = True
+    Me.Label48.AutoSize = true
     Me.Label48.Location = New System.Drawing.Point(81, 255)
     Me.Label48.Name = "Label48"
     Me.Label48.Size = New System.Drawing.Size(96, 13)
@@ -1588,7 +1590,7 @@ Partial Class Form1
     Me.btGetPaymentMethodList.Size = New System.Drawing.Size(133, 23)
     Me.btGetPaymentMethodList.TabIndex = 91
     Me.btGetPaymentMethodList.Text = "Get Payment Methods"
-    Me.btGetPaymentMethodList.UseVisualStyleBackColor = True
+    Me.btGetPaymentMethodList.UseVisualStyleBackColor = true
     '
     'btSwitch
     '
@@ -1597,7 +1599,7 @@ Partial Class Form1
     Me.btSwitch.Size = New System.Drawing.Size(118, 23)
     Me.btSwitch.TabIndex = 89
     Me.btSwitch.Text = "Switch"
-    Me.btSwitch.UseVisualStyleBackColor = True
+    Me.btSwitch.UseVisualStyleBackColor = true
     '
     'btAddSale
     '
@@ -1606,7 +1608,7 @@ Partial Class Form1
     Me.btAddSale.Size = New System.Drawing.Size(118, 23)
     Me.btAddSale.TabIndex = 88
     Me.btAddSale.Text = "Create Sale"
-    Me.btAddSale.UseVisualStyleBackColor = True
+    Me.btAddSale.UseVisualStyleBackColor = true
     '
     'btGetInstrumentList
     '
@@ -1615,7 +1617,7 @@ Partial Class Form1
     Me.btGetInstrumentList.Size = New System.Drawing.Size(132, 23)
     Me.btGetInstrumentList.TabIndex = 87
     Me.btGetInstrumentList.Text = "Get Instrument List"
-    Me.btGetInstrumentList.UseVisualStyleBackColor = True
+    Me.btGetInstrumentList.UseVisualStyleBackColor = true
     '
     'dtpSubmittedDateTime
     '
@@ -1633,7 +1635,7 @@ Partial Class Form1
     '
     'Label43
     '
-    Me.Label43.AutoSize = True
+    Me.Label43.AutoSize = true
     Me.Label43.Location = New System.Drawing.Point(327, 211)
     Me.Label43.Name = "Label43"
     Me.Label43.Size = New System.Drawing.Size(80, 13)
@@ -1642,7 +1644,7 @@ Partial Class Form1
     '
     'Label42
     '
-    Me.Label42.AutoSize = True
+    Me.Label42.AutoSize = true
     Me.Label42.Location = New System.Drawing.Point(327, 143)
     Me.Label42.Name = "Label42"
     Me.Label42.Size = New System.Drawing.Size(73, 13)
@@ -1658,7 +1660,7 @@ Partial Class Form1
     '
     'Label41
     '
-    Me.Label41.AutoSize = True
+    Me.Label41.AutoSize = true
     Me.Label41.Location = New System.Drawing.Point(10, 144)
     Me.Label41.Name = "Label41"
     Me.Label41.Size = New System.Drawing.Size(43, 13)
@@ -1674,7 +1676,7 @@ Partial Class Form1
     '
     'Label38
     '
-    Me.Label38.AutoSize = True
+    Me.Label38.AutoSize = true
     Me.Label38.Location = New System.Drawing.Point(10, 18)
     Me.Label38.Name = "Label38"
     Me.Label38.Size = New System.Drawing.Size(86, 13)
@@ -1690,7 +1692,7 @@ Partial Class Form1
     '
     'Label36
     '
-    Me.Label36.AutoSize = True
+    Me.Label36.AutoSize = true
     Me.Label36.Location = New System.Drawing.Point(10, 105)
     Me.Label36.Name = "Label36"
     Me.Label36.Size = New System.Drawing.Size(95, 13)
@@ -1706,7 +1708,7 @@ Partial Class Form1
     '
     'Label37
     '
-    Me.Label37.AutoSize = True
+    Me.Label37.AutoSize = true
     Me.Label37.Location = New System.Drawing.Point(10, 58)
     Me.Label37.Name = "Label37"
     Me.Label37.Size = New System.Drawing.Size(70, 13)
@@ -1720,7 +1722,7 @@ Partial Class Form1
     Me.btUpdTradeRequest.Size = New System.Drawing.Size(132, 23)
     Me.btUpdTradeRequest.TabIndex = 67
     Me.btUpdTradeRequest.Text = "Update Trade Status"
-    Me.btUpdTradeRequest.UseVisualStyleBackColor = True
+    Me.btUpdTradeRequest.UseVisualStyleBackColor = true
     '
     'btAddTradeRequest
     '
@@ -1729,7 +1731,7 @@ Partial Class Form1
     Me.btAddTradeRequest.Size = New System.Drawing.Size(118, 23)
     Me.btAddTradeRequest.TabIndex = 66
     Me.btAddTradeRequest.Text = "Create Purchase"
-    Me.btAddTradeRequest.UseVisualStyleBackColor = True
+    Me.btAddTradeRequest.UseVisualStyleBackColor = true
     '
     'btGetTradeRequestList
     '
@@ -1738,7 +1740,7 @@ Partial Class Form1
     Me.btGetTradeRequestList.Size = New System.Drawing.Size(137, 23)
     Me.btGetTradeRequestList.TabIndex = 65
     Me.btGetTradeRequestList.Text = "Get Trade Request List"
-    Me.btGetTradeRequestList.UseVisualStyleBackColor = True
+    Me.btGetTradeRequestList.UseVisualStyleBackColor = true
     '
     'btGetTradeRequest
     '
@@ -1747,31 +1749,41 @@ Partial Class Form1
     Me.btGetTradeRequest.Size = New System.Drawing.Size(117, 23)
     Me.btGetTradeRequest.TabIndex = 63
     Me.btGetTradeRequest.Text = "Get Trade Request"
-    Me.btGetTradeRequest.UseVisualStyleBackColor = True
+    Me.btGetTradeRequest.UseVisualStyleBackColor = true
+    '
+    'cbHideTour
+    '
+    Me.cbHideTour.AutoSize = true
+    Me.cbHideTour.Location = New System.Drawing.Point(247, 347)
+    Me.cbHideTour.Name = "cbHideTour"
+    Me.cbHideTour.Size = New System.Drawing.Size(73, 17)
+    Me.cbHideTour.TabIndex = 118
+    Me.cbHideTour.Text = "Hide Tour"
+    Me.cbHideTour.UseVisualStyleBackColor = true
     '
     'Form1
     '
-    Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+    Me.AutoScaleDimensions = New System.Drawing.SizeF(6!, 13!)
     Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
     Me.ClientSize = New System.Drawing.Size(642, 525)
     Me.Controls.Add(Me.TabControl1)
     Me.Name = "Form1"
     Me.Text = "Form1"
-    Me.TabControl1.ResumeLayout(False)
-    Me.TabPage1.ResumeLayout(False)
-    Me.TabPage1.PerformLayout()
-    Me.TabPage2.ResumeLayout(False)
-    Me.TabPage2.PerformLayout()
-    CType(Me.tbBirthDate, System.ComponentModel.ISupportInitialize).EndInit()
-    Me.TabPage3.ResumeLayout(False)
-    Me.TabPage3.PerformLayout()
-    Me.TabPage4.ResumeLayout(False)
-    Me.TabPage4.PerformLayout()
-    CType(Me.dtpSubmittedDateTime, System.ComponentModel.ISupportInitialize).EndInit()
-    CType(Me.dtpRequestDateTime, System.ComponentModel.ISupportInitialize).EndInit()
-    Me.ResumeLayout(False)
+    Me.TabControl1.ResumeLayout(false)
+    Me.TabPage1.ResumeLayout(false)
+    Me.TabPage1.PerformLayout
+    Me.TabPage2.ResumeLayout(false)
+    Me.TabPage2.PerformLayout
+    CType(Me.tbBirthDate,System.ComponentModel.ISupportInitialize).EndInit
+    Me.TabPage3.ResumeLayout(false)
+    Me.TabPage3.PerformLayout
+    Me.TabPage4.ResumeLayout(false)
+    Me.TabPage4.PerformLayout
+    CType(Me.dtpSubmittedDateTime,System.ComponentModel.ISupportInitialize).EndInit
+    CType(Me.dtpRequestDateTime,System.ComponentModel.ISupportInitialize).EndInit
+    Me.ResumeLayout(false)
 
-  End Sub
+End Sub
   Friend WithEvents Button1 As System.Windows.Forms.Button
   Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
   Friend WithEvents TextBox2 As System.Windows.Forms.TextBox
@@ -1937,5 +1949,6 @@ Partial Class Form1
   Friend WithEvents Label17 As System.Windows.Forms.Label
   Friend WithEvents tbTradeOTP As System.Windows.Forms.TextBox
   Friend WithEvents btRequestOTPTrade As System.Windows.Forms.Button
+  Friend WithEvents cbHideTour As System.Windows.Forms.CheckBox
 
 End Class

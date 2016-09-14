@@ -18,10 +18,10 @@ Public Class Form1
 
   Private ReadOnly Property BaseURI As String
     Get
-      Return "http://196.28.41.17/CoreSharesAPI_Dev/api/"
+      'Return "http://196.28.41.17/CoreSharesAPI_Dev/api/"
       'Return "http://192.168.16.4/CoreSharesAPI_Dev/api/"
       'Return "http://196.28.41.18/api/"
-      'Return "http://localhost/CSWeb.Api/api/" 'Plus Controller/ plus parameters
+      Return "http://localhost/CSWeb.Api/api/" 'Plus Controller/ plus parameters
     End Get
   End Property
 
@@ -591,7 +591,8 @@ Public Class Form1
         .BankID = tbBankID.Text,
         .AccountNo = tbAccountNo.Text,
         .BankAccountTypeID = tbBankAccountTypeID.Text,
-      .BranchCode = tbBranchCode.Text
+      .BranchCode = tbBranchCode.Text,
+        .HideTour = cbHideTour.Checked
       }
 
       If CInt(tbInvestorStatusID.Text) >= 8 Then
@@ -642,6 +643,7 @@ Public Class Form1
           tbAddressFailedReason.Text = .AddressStatusReason
           tbIDFailedReason.Text = .IdentityStatusReason
           tbBankFailedReason.Text = .BankDetailStatusReason
+          cbHideTour.Checked = .HideTour
 
           'ReadyToInvest. = .ReadyToInvest
 
@@ -655,6 +657,7 @@ Public Class Form1
           tbIDApproved.Text = .InvestorFICAStatusIdentity
           tbAddressApproved.Text = .InvestorFICAStatusAddress
           tbBankApproved.Text = .InvestorBankDetailStatus
+
 
 
         End With
@@ -1705,72 +1708,75 @@ Public Class Form1
 
   Private Sub btGetMaintenanceDocumentList_Click(sender As Object, e As EventArgs) Handles btGetMaintenanceDocumentList.Click
 
-    If LoggedIn() Then
+    'If LoggedIn() Then
 
-      If tbMaintenanceDoc.Text = "" Then
+    If tbMaintenanceDoc.Text = "" Then
 
-        GetList("MaintenanceDocument", "GetMaintenanceDocumentList")
+      GetList("MaintenanceDocument", "GetMaintenanceDocumentList")
 
-      Else
+    Else
 
-        Dim RequestURL = BaseURI + "Document/GetMaintenanceDocument" + "?MaintanaceDocumentTypeID=" + tbMaintenanceDoc.Text
+      Dim RequestURL = BaseURI + "Document/GetMaintenanceDocument" + "?MaintanaceDocumentTypeID=" + tbMaintenanceDoc.Text
+      'Dim RequestURL = BaseURI + "Security/GetMaintenanceDocument" + "?MaintanaceDocumentTypeID=" + tbMaintenanceDoc.Text
 
-        Dim httpWebRequest = DirectCast(WebRequest.Create(RequestURL), HttpWebRequest)
+      Dim httpWebRequest = DirectCast(WebRequest.Create(RequestURL), HttpWebRequest)
 
-        httpWebRequest.ContentType = "application/octet-stream"
-        httpWebRequest.ContentType = "application/json"
-        'httpWebRequest.Method = "POST"
-        httpWebRequest.Headers.Set("X_FILENAME", "")
-
+      httpWebRequest.ContentType = "application/octet-stream"
+      httpWebRequest.ContentType = "application/json"
+      'httpWebRequest.Method = "POST"
+      httpWebRequest.Headers.Set("X_FILENAME", "")
+      If JsonToken <> "" Then
         Dim root As JToken = JObject.Parse(JsonToken)
         Dim Token As JToken = root("AuthToken")
         Dim ExpireDate As JToken = root("ExpiryDate")
 
         httpWebRequest.Headers.Set("Token", Token.ToString)
-
-
-        Try
-
-          'Dim response As HttpWebResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
-
-          '' Get the response stream into a reader  
-          'Dim reader = New StreamReader(response.GetResponseStream())
-          'Dim result = reader.ReadToEnd().ToString()
-          'MessageBox.Show(result)
-
-          TestUtils.OverrideCertificateValidation()
-
-          'Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
-
-          '  streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(Nothing))
-          '  streamWriter.Flush()
-          '  streamWriter.Close()
-
-          'End Using
-
-          Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
-          Dim ms As New IO.MemoryStream
-          Using resp = httpResponse.GetResponseStream()
-
-            Dim x As New IO.FileStream("C:\CS\DL\" + "File1.pdf", IO.FileMode.Create)
-            resp.CopyTo(x)
-            x.Close()
-            resp.CopyTo(ms)
-          End Using
-
-          MessageBox.Show("C:\CS\DL\" + "File1.pdf")
-
-        Catch ex As Exception
-          Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
-            Dim err = sr.ReadToEnd()
-            MessageBox.Show(err)
-          End Using
-        End Try
-
-
-
       End If
+
+
+
+      Try
+
+        'Dim response As HttpWebResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+
+        '' Get the response stream into a reader  
+        'Dim reader = New StreamReader(response.GetResponseStream())
+        'Dim result = reader.ReadToEnd().ToString()
+        'MessageBox.Show(result)
+
+        TestUtils.OverrideCertificateValidation()
+
+        'Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+        '  streamWriter.Write(CSWeb.Api.Models.Helpers.Serialize(Nothing))
+        '  streamWriter.Flush()
+        '  streamWriter.Close()
+
+        'End Using
+
+        Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+        Dim ms As New IO.MemoryStream
+        Using resp = httpResponse.GetResponseStream()
+
+          Dim x As New IO.FileStream("C:\CS\DL\" + "File1.pdf", IO.FileMode.Create)
+          resp.CopyTo(x)
+          x.Close()
+          resp.CopyTo(ms)
+        End Using
+
+        MessageBox.Show("C:\CS\DL\" + "File1.pdf")
+
+      Catch ex As Exception
+        Using sr As New StreamReader(CType(ex, WebException).Response.GetResponseStream())
+          Dim err = sr.ReadToEnd()
+          MessageBox.Show(err)
+        End Using
+      End Try
+
+
+
     End If
+    'End If
 
 
 

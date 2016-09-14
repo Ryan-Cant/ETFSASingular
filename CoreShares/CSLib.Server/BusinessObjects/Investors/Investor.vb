@@ -447,6 +447,20 @@ Namespace Investors
 
     End Property
 
+    Public Shared HideTourProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.HideTour, "Hide Tour")
+    ''' <summary>
+    ''' Gets and sets the Hide Tour value
+    ''' </summary>
+    <Display(Name:="Hides the ""Take a Tour"" info if this is selected.", Description:="")>
+    Public Property HideTour() As Boolean
+      Get
+        Return GetProperty(HideTourProperty)
+      End Get
+      Set(value As Boolean)
+        SetProperty(HideTourProperty, value)
+      End Set
+    End Property
+
 
 #End Region
 
@@ -678,6 +692,7 @@ Namespace Investors
           LoadProperty(InvestorStatusIDProperty, Singular.Misc.ZeroNothing(.GetInt32(27)))
           LoadProperty(tim_idProperty, .GetString(28))
           LoadProperty(OriginalIDNoProperty, .GetString(29))
+          LoadProperty(HideTourProperty, .GetBoolean(30))
 
         End With
       End Using
@@ -727,6 +742,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@FicaVerified", Singular.Misc.NothingDBNull(GetProperty(FicaVerifiedProperty)))
       'cm.Parameters.AddWithValue("@ReadyToInvest", GetProperty(ReadyToInvestProperty))
       'cm.Parameters.AddWithValue("@InvestorStatusID", GetProperty(InvestorStatusIDProperty))
+      cm.Parameters.AddWithValue("@HideTour", GetProperty(HideTourProperty))
 
       Return Sub()
                'Post Save

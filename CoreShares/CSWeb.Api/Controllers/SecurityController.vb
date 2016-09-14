@@ -1,6 +1,7 @@
 ﻿Imports System.Net
 Imports System.Web.Http
 Imports CSLib.Security
+Imports System.Net.Http
 
 ''' <summary>
 ''' handles security related issues.

@@ -238,6 +238,14 @@ Public Class Investor
   ''' <remarks></remarks>
   Public Property BankDetailAuthorisedDate As Date?
 
+  ''' <summary>
+  ''' Hides the "Take a Tour" info if this is selected. 
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property HideTour As Boolean
+
 
   'Comment: AccountName not required in the front end API, only needed by Global so will just use the Investor's name
   'Public Property AccountName As String
