@@ -95,7 +95,7 @@ Namespace Maintenance
     '  End Set
     'End Property
 
-    Public Shared ModifiedByProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.ModifiedBy, "Modified By", Singular.Security.CurrentIdentity.UserID)
+    Public Shared ModifiedByProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.ModifiedBy)
     ''' <summary>
     ''' Gets the Modified By value
     ''' </summary>
@@ -118,7 +118,7 @@ Namespace Maintenance
     End Property
 
 
-    Public Shared CreatedByProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.CreatedBy, "Created By", Singular.Security.CurrentIdentity.UserID)
+    Public Shared CreatedByProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.CreatedBy)
     ''' <summary>
     ''' Gets the Created By value
     ''' </summary>
@@ -329,12 +329,19 @@ Namespace Maintenance
           .Parameters.AddWithValue("@DocumentID", GetProperty(DocumentIDProperty))
           .Parameters.AddWithValue("@MaintenanceDocTypeID", GetProperty(MaintenanceDocTypeIDProperty))
           '  .Parameters.AddWithValue("@DocumentName", GetProperty(DocumentNameProperty))
-          .Parameters.AddWithValue("@CreatedBy", GetProperty(CreatedByProperty))
-          .Parameters.AddWithValue("@ModifiedBy", GetProperty(ModifiedByProperty))
 
 
-
-
+          If Not Singular.Misc.IsNullNothing(CSLib.Security.CSWebSecurity.CurrentIdentity) Then
+            If Me.IsNew Then
+              .Parameters.AddWithValue("@CreatedBy", CSLib.Security.CSWebSecurity.CurrentIdentity.UserID)
+            Else
+              .Parameters.AddWithValue("@CreatedBy", GetProperty(CreatedByProperty))
+            End If
+            .Parameters.AddWithValue("@ModifiedBy", CSLib.Security.CSWebSecurity.CurrentIdentity.UserID)
+          Else
+            .Parameters.AddWithValue("@CreatedBy", GetProperty(CreatedByProperty))
+            .Parameters.AddWithValue("@ModifiedBy", GetProperty(ModifiedByProperty))
+          End If
 
           .ExecuteNonQuery()
 
