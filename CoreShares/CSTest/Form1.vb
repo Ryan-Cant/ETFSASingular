@@ -967,10 +967,6 @@ Public Class Form1
 
       TestUtils.OverrideCertificateValidation()
 
-      Dim root As JToken = JObject.Parse(JsonToken)
-      Dim Token As JToken = root("AuthToken")
-      Dim ExpireDate As JToken = root("ExpiryDate")
-
       Dim RequestURL As String
       If RequestValue = "" Then
         RequestURL = BaseURI + ControllerName + "/" + MethodName
@@ -978,11 +974,16 @@ Public Class Form1
         RequestURL = BaseURI + ControllerName + "/" + MethodName + "?" + ParameterName + "=" + RequestValue
       End If
 
-
-
       Dim request = DirectCast(WebRequest.Create(RequestURL), HttpWebRequest)
       request.ContentType = "application/json" 'replace xml with Json to use json
-      request.Headers.Set("Token", Token.ToString)
+
+      If JsonToken <> "" Then
+        Dim root As JToken = JObject.Parse(JsonToken)
+        Dim Token As JToken = root("AuthToken")
+        Dim ExpireDate As JToken = root("ExpiryDate")
+        request.Headers.Set("Token", Token.ToString)
+      End If
+
 
       ' Get response  
       Dim response As HttpWebResponse = DirectCast(request.GetResponse(), HttpWebResponse)

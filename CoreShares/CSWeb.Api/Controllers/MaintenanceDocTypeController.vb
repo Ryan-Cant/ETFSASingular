@@ -9,12 +9,13 @@ Public Class MaintenanceDocTypeController
 	''' Returns all the Maintenance Document Types
 	''' <returns></returns>
 	''' <remarks></remarks>
-	''' </summary>
-	Public Function GetMaintenanceDocumentTypeList() As List(Of Api.Models.MaintenanceDocType)
+  ''' </summary>
+  <AllowAnonymous>
+   Public Function GetMaintenanceDocumentTypeList() As List(Of Api.Models.MaintenanceDocType)
 
-		Return GetList(CSLib.Maintenance.MaintenanceDocTypeList.GetMaintenanceDocTypeList())
+    Return GetList(CSLib.Maintenance.MaintenanceDocTypeList.GetMaintenanceDocTypeList())
 
-	End Function
+  End Function
 
 	
 End Class

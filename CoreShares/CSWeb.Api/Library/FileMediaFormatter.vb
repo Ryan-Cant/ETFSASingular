@@ -55,6 +55,8 @@ Public Class FileMediaFormatter
     Dim Doc As Singular.Documents.Document = value
     HttpContext.Current.Response.Headers.Add(FILENAME_HEADER, Doc.DocumentName)
 
+    HttpContext.Current.Response.ContentType = Singular.Web.WebServices.FileDownloadHandler.GetMimeType(Doc.DocumentName)
+
     Return writeStream.WriteAsync(Doc.Document, 0, Doc.Document.Length)
 
   End Function

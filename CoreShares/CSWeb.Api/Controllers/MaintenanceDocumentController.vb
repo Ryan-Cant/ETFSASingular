@@ -10,6 +10,7 @@ Public Class MaintenanceDocumentController
 	''' </summary>
 	''' <returns></returns>
   ''' <remarks></remarks>
+  <AllowAnonymous>
   Public Function GetMaintenanceDocumentList() As List(Of Api.Models.MaintenanceDocument)
 
     Return GetList(CSLib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList())
