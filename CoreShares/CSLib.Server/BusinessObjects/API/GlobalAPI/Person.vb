@@ -24,6 +24,7 @@ Namespace API.GlobalAPI
         If Not PersonExists(I.IDNo, person_oid) Then
           'create the party
           result = GlobalAPI.GetResponseStreamResult(person.GetMethod, HttpWebRequestType.POST, InputJson)
+          If String.IsNullOrEmpty(result) Then Throw New Exception(String.Format("Unable to post new person {0} to Global", I.IDNo))
           o = System.Web.Helpers.Json.Decode(result)
           'confirm the create party by caling submit
           If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).AutoApprovePerson Then result = GlobalAPI.GetAndExecuteLink(o.links, "submit_request")

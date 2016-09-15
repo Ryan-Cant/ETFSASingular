@@ -66,10 +66,12 @@ Namespace API.GlobalAPI
       Dim list As New List(Of Get_Contract)
       Dim contractsLink As String = Person.GetRoles_Link(IDNo, "contracts")
       Dim [error] As String = ""
-      Dim result As String = GlobalAPI.GetResponseStreamResult(contractsLink, HttpWebRequestType.GET, [error])
-      If String.IsNullOrEmpty([error]) AndAlso Not String.IsNullOrEmpty(result) Then
-        list = (From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
-                Select New Get_Contract(e.number, e.id.split(":")(3), e.product, e.links)).ToList
+      If Not String.IsNullOrEmpty(contractsLink) Then
+        Dim result As String = GlobalAPI.GetResponseStreamResult(contractsLink, HttpWebRequestType.GET, [error])
+        If String.IsNullOrEmpty([error]) AndAlso Not String.IsNullOrEmpty(result) Then
+          list = (From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
+                  Select New Get_Contract(e.number, e.id.split(":")(3), e.product, e.links)).ToList
+        End If
       End If
       Return list
 
