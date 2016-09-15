@@ -701,7 +701,7 @@ Namespace Integration
         Dim Email = Singular.Emails.Email.NewEmail
         With Email
           .ToEmailAddress = Registration.EmailAddress
-          .Subject = "Core Shares Registration Confirmation"
+          .Subject = "CoreShares Registration Confirmation"
           .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.NewUserActivation, CommonData.Enums.CommunicationPreferenceType.Email, {"ActivationLink", "FirstName"}, {RegLink, Registration.FirstName})
 
           .SendAndSave()
