@@ -247,9 +247,8 @@ Public Class CommonData
     End Enum
 
     Public Enum DebitOrderDays As Integer
-      FirstOfMonth = 1
-      MidMonth = 15
-      MonthEnd = 31
+      MonthStart = 3
+      MonthEnd = 27
     End Enum
 
     Public Enum InvestorFICAStatus As Integer
