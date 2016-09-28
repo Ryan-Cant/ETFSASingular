@@ -117,6 +117,7 @@ Namespace API.GlobalAPI
           contract = CSLib.API.GlobalAPI.Contract.GetContract(Investor.IDNo, TaxFree)
           If contract IsNot Nothing Then Return True
         End If
+        Threading.Thread.Sleep(500)
       Else
         Return True
       End If
