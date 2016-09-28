@@ -109,20 +109,24 @@ Namespace API.GlobalAPI
           If String.IsNullOrEmpty(PersonOID) Then
             'create person if they don't exist on Global API
             CSLib.API.GlobalAPI.Person.PostPerson(Investor, Portfolio)
+            Threading.Thread.Sleep(1000)
+            CSLib.API.GlobalAPI.Contract.PostContract(Investor.IDNo, TaxFree)
           Else
             'create the contract
             CSLib.API.GlobalAPI.Contract.PostContract(Investor.IDNo, TaxFree)
           End If
           'check again if the contract has been created
+          Threading.Thread.Sleep(1000)
           contract = CSLib.API.GlobalAPI.Contract.GetContract(Investor.IDNo, TaxFree)
           If contract IsNot Nothing Then Return True
         End If
-        Threading.Thread.Sleep(500)
       Else
         Return True
       End If
 
       Return False
+
+
 
     End Function
 
