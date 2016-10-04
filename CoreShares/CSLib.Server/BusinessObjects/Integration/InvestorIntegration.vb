@@ -1056,7 +1056,7 @@ Namespace Integration
                 .AddParagraph("Please find your attached statement.") _
                 .AddParagraph("Regards,") _
                 .AddParagraph("The CoreShares team") _
-                .AddAttatchment(DetailedStatement.DocumentName, DetailedStatement.Document) _
+                .AddAttachment(DetailedStatement.DocumentName, DetailedStatement.Document) _
               .Save()
             End If
           Next
