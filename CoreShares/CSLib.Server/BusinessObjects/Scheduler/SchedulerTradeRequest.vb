@@ -59,67 +59,71 @@ Namespace Scheduler
 
           Dim portfolio = Investors.Portfolio.GetPortfolio(purchase.InvestorID, purchase.PortfolioID)
           Dim investor = Investors.Investor.GetInvestor(portfolio.InvestorID)
-          If Not CSLib.API.GlobalAPI.Contract.CheckContract(investor, portfolio, True) Then
+          Dim WasAdded = False
+          If Not CSLib.API.GlobalAPI.Contract.CheckContract(investor, portfolio, True, WasAdded) Then
+
             'this will check if the person exists and then if the contract exists. If either do not exist they will be added
             purchase.CancelledDateTime = Now
             purchase.CancelledReason = "Unable to create contract"
           Else
+            ' This is to ensure that we give some time between submitting trades after creating the contract. (It will not run immediatly after creating the contract.)
+            If Not WasAdded Then
+              Dim pm = CommonData.Lists.ROPaymentMethodList.GetItem(purchase.PaymentMethodID)
+              Dim portfoliotype = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
+              Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
+              Select Case purchase.PaymentMethodID
+                Case CommonData.Enums.PaymentMethod.DirectDebit
+                  Dim PurchaseQuery = From trade In purchase.TradeRequestList
+                                      Join instrument In CommonData.Lists.InstrumentList On instrument.InstrumentID Equals trade.InstrumentID
+                                      Select New With {.Instrument = instrument,
+                                                       .InstrumentCode = instrument.InstrumentCode,
+                                                       .Amount = trade.Amount}
+                  'process the direct debit puchases
+                  Dim TotalAmount = PurchaseQuery.Sum(Function(f) f.Amount)
+                  Dim InstrumentAmounts = (From p In PurchaseQuery
+                                           Select p.InstrumentCode, p.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / TotalAmount * 100, 2))
 
-            Dim pm = CommonData.Lists.ROPaymentMethodList.GetItem(purchase.PaymentMethodID)
-            Dim portfoliotype = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
-            Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
-            Select Case purchase.PaymentMethodID
-              Case CommonData.Enums.PaymentMethod.DirectDebit
-                Dim PurchaseQuery = From trade In purchase.TradeRequestList
-                                    Join instrument In CommonData.Lists.InstrumentList On instrument.InstrumentID Equals trade.InstrumentID
-                                    Select New With {.Instrument = instrument,
-                                                     .InstrumentCode = instrument.InstrumentCode,
-                                                     .Amount = trade.Amount}
-                'process the direct debit puchases
-                Dim TotalAmount = PurchaseQuery.Sum(Function(f) f.Amount)
-                Dim InstrumentAmounts = (From p In PurchaseQuery
-                                         Select p.InstrumentCode, p.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / TotalAmount * 100, 2))
-
-                Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
-                If TotalAmountSplit <> 100 Then
-                  Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
-                  InstrumentAmounts(max) += (100 - TotalAmountSplit)
-                End If
-
-                Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, investor, True).id
-
-                Dim self_link As String = ""
-                Dim FailedReason As String = ""
-                API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, TotalAmount, pm.PaymentMethod, InstrumentAmounts, bank_oid, FailedReason, self_link)
-                For Each tr In purchase.TradeRequestList
-                  tr.self_link = self_link
-                  If Not String.IsNullOrEmpty(FailedReason) Then
-                    tr.CancelledDateTime = Now
-                    purchase.CancelledDateTime = Now
+                  Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
+                  If TotalAmountSplit <> 100 Then
+                    Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
+                    InstrumentAmounts(max) += (100 - TotalAmountSplit)
                   End If
-                  tr.CancelledReason = FailedReason
-                  purchase.CancelledReason = FailedReason
-                Next
-                If Not purchase.CancelledDateTime.HasValue Then purchase.MarkAsSent()
 
-              Case CommonData.Enums.PaymentMethod.EFT
-                For Each tr In purchase.TradeRequestList
-                  Dim instrument = CommonData.Lists.InstrumentList.GetItem(tr.InstrumentID)
+                  Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, investor, True).id
+
                   Dim self_link As String = ""
                   Dim FailedReason As String = ""
-                  If API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, tr.Amount, pm.PaymentMethod,
-                                                                         New Dictionary(Of String, Decimal) From {{instrument.InstrumentCode, 100.0}}, "", FailedReason, self_link) Then
-
+                  API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, TotalAmount, pm.PaymentMethod, InstrumentAmounts, bank_oid, FailedReason, self_link)
+                  For Each tr In purchase.TradeRequestList
                     tr.self_link = self_link
-                    purchase.MarkAsSent()
-                  Else
-                    tr.CancelledDateTime = Now
+                    If Not String.IsNullOrEmpty(FailedReason) Then
+                      tr.CancelledDateTime = Now
+                      purchase.CancelledDateTime = Now
+                    End If
                     tr.CancelledReason = FailedReason
-                    purchase.CancelledDateTime = Now
                     purchase.CancelledReason = FailedReason
-                  End If
-                Next
-            End Select
+                  Next
+                  If Not purchase.CancelledDateTime.HasValue Then purchase.MarkAsSent()
+
+                Case CommonData.Enums.PaymentMethod.EFT
+                  For Each tr In purchase.TradeRequestList
+                    Dim instrument = CommonData.Lists.InstrumentList.GetItem(tr.InstrumentID)
+                    Dim self_link As String = ""
+                    Dim FailedReason As String = ""
+                    If API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, tr.Amount, pm.PaymentMethod,
+                                                                           New Dictionary(Of String, Decimal) From {{instrument.InstrumentCode, 100.0}}, "", FailedReason, self_link) Then
+
+                      tr.self_link = self_link
+                      purchase.MarkAsSent()
+                    Else
+                      tr.CancelledDateTime = Now
+                      tr.CancelledReason = FailedReason
+                      purchase.CancelledDateTime = Now
+                      purchase.CancelledReason = FailedReason
+                    End If
+                  Next
+              End Select
+            End If
           End If
         Catch ex As Exception
           purchase.CancelledReason = ex.Message

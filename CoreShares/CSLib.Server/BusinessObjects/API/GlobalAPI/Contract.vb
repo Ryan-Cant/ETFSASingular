@@ -84,12 +84,12 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Public Shared Function CheckContract(Investor As Investors.Investor, PortfolioID As Integer, AutoAdd As Boolean) As Boolean
+    Public Shared Function CheckContract(Investor As Investors.Investor, PortfolioID As Integer, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False) As Boolean
 
       Try
         Dim PortfolioList As Investors.PortfolioList = Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
         Dim Portfolio As Investors.Portfolio = PortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).First
-        Return CheckContract(Investor, Portfolio, AutoAdd)
+        Return CheckContract(Investor, Portfolio, AutoAdd, WasAdded)
       Catch ex As Exception
         'log error and return message
         Return False
@@ -98,7 +98,7 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Public Shared Function CheckContract(Investor As Investors.Investor, Portfolio As Investors.Portfolio, AutoAdd As Boolean) As Boolean
+    Public Shared Function CheckContract(Investor As Investors.Investor, Portfolio As Investors.Portfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False) As Boolean
 
       Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
       Dim contract = CSLib.API.GlobalAPI.Contract.GetContract(Investor.IDNo, TaxFree)
@@ -116,7 +116,11 @@ Namespace API.GlobalAPI
           'check again if the contract has been created
           Threading.Thread.Sleep(1000)
           contract = CSLib.API.GlobalAPI.Contract.GetContract(Investor.IDNo, TaxFree)
-          If contract IsNot Nothing Then Return True
+          If contract IsNot Nothing Then
+            ' Set this to true if the contract did not exist and we added it.
+            WasAdded = True
+            Return True
+          End If
         End If
       Else
         Return True
