@@ -162,7 +162,9 @@ Namespace Trades
 
       Me.SubmittedDateTime = Now
       For Each tr In Me.TradeRequestList
-        tr.SubmittedDateTime = Now
+        If Not Singular.Misc.IsNullNothingOrEmpty(tr.self_link) Then
+          tr.SubmittedDateTime = Now
+        End If
       Next
 
     End Sub
