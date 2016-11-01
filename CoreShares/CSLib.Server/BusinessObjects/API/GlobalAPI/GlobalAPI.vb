@@ -115,12 +115,6 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Public Shared Sub GetStatement()
-
-      Dim result As String = GetResponseStreamResult("https://tau-gfa-demo.lautus.net/rest/statements/data/investor/urn:tau:natural:contract:201512140001/?start_date=2015-12-01&end_date=2015-12-14", HttpWebRequestType.GET)
-
-    End Sub
-
     'Public Shared Sub GetInvestor()
 
     '  Dim investor As New investor With {.Id = "162411061562065234"}
