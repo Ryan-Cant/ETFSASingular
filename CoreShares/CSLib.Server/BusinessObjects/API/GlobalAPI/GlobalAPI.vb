@@ -57,13 +57,13 @@ Namespace API.GlobalAPI
       Dim result As String = ""
       Try
         Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "", result)
+          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, Json, result)
           Return resp
         End Using
       Catch ex As Net.WebException
         Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
           [error] = sr.ReadToEnd()
-          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "Error", result)
+          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, String.Format("Error: {0}", Json), result)
           System.Diagnostics.Debug.Print([error])
         End Using
       End Try
@@ -79,13 +79,13 @@ Namespace API.GlobalAPI
         Using resp As IO.Stream = req.GetResponse.GetResponseStream()
           Using sr As New IO.StreamReader(resp)
             result = sr.ReadToEnd()
-            GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "", result)
+            GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, Json, result)
           End Using
         End Using
       Catch ex As Net.WebException
         Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
           [error] = sr.ReadToEnd()
-          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, "Error", [error])
+          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, String.Format("Error: {0}", Json), [error])
           System.Diagnostics.Debug.Print([error])
         End Using
       End Try
