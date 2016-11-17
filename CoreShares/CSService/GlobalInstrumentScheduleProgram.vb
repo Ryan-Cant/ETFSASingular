@@ -19,16 +19,26 @@ Public Class GlobalInstrumentScheduleProgram
 
   Protected Overrides Sub TimeUp()
 
-    Dim GlogalInstrumentList = CSLib.API.GlobalAPI.Instrument.GetInstruments
-    Dim IL = CSLib.Maintenance.InstrumentList.GetInstrumentList
-    For Each GlogalInstrument In GlogalInstrumentList
-      Dim i = IL.Where(Function(f) f.InstrumentCode = GlogalInstrument.instrument).FirstOrDefault
-      If i IsNot Nothing Then
-        'i.sell_price = GlogalInstrument.sell_price
-        'i.buy_price = GlogalInstrument.buy_price
+    Dim sh As Singular.SaveHelper
+    Try
+
+      Dim GlogalInstrumentList = CSLib.API.GlobalAPI.Instrument.GetInstruments
+      Dim IL = CSLib.Maintenance.InstrumentList.GetInstrumentList
+      For Each GlogalInstrument In GlogalInstrumentList
+        Dim i = IL.Where(Function(f) f.InstrumentCode = GlogalInstrument.instrument).FirstOrDefault
+        If i IsNot Nothing Then
+          i.SellPrice = GlogalInstrument.sell_price
+          i.BuyPrice = GlogalInstrument.buy_price
+        End If
+      Next
+      sh = IL.TrySave()
+      If sh.Result = Singular.SaveHelper.ResultType.Error Then
+        WriteProgress("Error updating prices from Global. " & Singular.Debug.RecurseExceptionMessage(sh.Error))
       End If
-    Next
-    IL.TrySave()
+    Catch ex As Exception
+      WriteProgress("Error updating prices from Global. " & Singular.Debug.RecurseExceptionMessage(ex))
+
+    End Try
 
   End Sub
 

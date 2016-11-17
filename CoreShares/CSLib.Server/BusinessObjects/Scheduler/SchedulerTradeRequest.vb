@@ -215,13 +215,20 @@ Namespace Scheduler
                                    Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
                                    Select ins.InstrumentCode, s.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Abs(f.Amount))
 
+          'we will only have items in the list if the trade submitted is greater than 90% of the holding
+          Dim InstrumentQuantities = (From s In sale.TradeRequestList
+                                      Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
+                                      Where s.NoOfUnits <> 0
+                                      Select ins.InstrumentCode, s.NoOfUnits).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Abs(f.NoOfUnits))
+
+
           'Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
           'If TotalAmountSplit <> 100 Then
           '  Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
           '  InstrumentAmounts(max) += (100 - TotalAmountSplit)
           'End If
           Dim self_link As String = ""
-          API.GlobalAPI.Withdrawals.PostWithdrawal(investor.IDNo, portfoliotype.TaxFree, Now, TotalAmount, bank_oid, InstrumentAmounts, self_link)
+          API.GlobalAPI.Withdrawals.PostWithdrawal(investor.IDNo, portfoliotype.TaxFree, Now, TotalAmount, bank_oid, InstrumentAmounts, InstrumentQuantities, self_link)
           For Each tr In sale.TradeRequestList
             tr.self_link = self_link
           Next

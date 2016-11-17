@@ -20,7 +20,10 @@ Namespace API.GlobalAPI
     End Sub
 
     Public Shared Sub PostWithdrawal(IDNo As String, TaxFreeInd As Boolean, RequestedPaymentDate As Date, WithdrawalAmount As Decimal,
-                                     bank_account_oid As String, InstrumentAmounts As Dictionary(Of String, Decimal), ByRef self_link As String)
+                                     bank_account_oid As String,
+                                     InstrumentAmounts As Dictionary(Of String, Decimal),
+                                     InstrumentQuantities As Dictionary(Of String, Decimal),
+                                     ByRef self_link As String)
 
       'need to follow up with Faan regarding the default bank account
 
@@ -33,7 +36,7 @@ Namespace API.GlobalAPI
 
       Dim d As Date = Now
 
-      Dim Withdrawal As New Post_Withdrawal(contract_number, RequestedPaymentDate, bank_account_oid, WithdrawalAmount, InstrumentAmounts)
+      Dim Withdrawal As New Post_Withdrawal(contract_number, RequestedPaymentDate, bank_account_oid, WithdrawalAmount, InstrumentAmounts, InstrumentQuantities)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(Withdrawal, , False)
       result = GlobalAPI.GetResponseStreamResult(Withdrawal.GetMethod(contract_number), HttpWebRequestType.POST, InputJson)
       self_link = GlobalAPI.GetLink(System.Web.Helpers.Json.Decode(result).links, "self")
@@ -66,7 +69,7 @@ Namespace API.GlobalAPI
       Inherits Base.GlobalAPIModelBase
 
       Public Sub New(contract As String, requested_payment_date As Date, bank_account_oid As String,
-                     WithdrawalAmount As Decimal, InstrumentAmounts As Dictionary(Of String, Decimal))
+                     WithdrawalAmount As Decimal, InstrumentAmounts As Dictionary(Of String, Decimal), InstrumentQuantities As Dictionary(Of String, Decimal))
         Me.instruction_owner = New CommonModels.c_instruction_owner(contract)
         Me.type = New c_withdrawal_type(Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).WithdrawalTypeOID) '"42502721483310623"
         Me.raise_funds = New c_raise_funds(Math.Abs(WithdrawalAmount), InstrumentAmounts)
@@ -179,8 +182,8 @@ Namespace API.GlobalAPI
     Public Class c_element_fund_raising_item
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(Withdrawal As Decimal, instrument_code As String)
-        Me.amount = New c_amount(Withdrawal)
+      Public Sub New(WithdrawalAmount As Decimal, instrument_code As String)
+        Me.amount = New c_amount(WithdrawalAmount)
         Me.instrument = New CommonModels.c_investable(instrument_code)
         Me.portfolio = New c_portfolio()
       End Sub
@@ -210,6 +213,8 @@ Namespace API.GlobalAPI
 
       Public Sub New()
         MyBase.New("106116066219925711") 'portfolio will always be "Instruments".  The OID is 106116066219925711
+        'Dim InstrumentsPortfolioOID As String = "106116066219925711"
+        'InstrumentsPortfolioOID = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).InstrumentsPortfolioOID()
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"

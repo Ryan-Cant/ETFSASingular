@@ -63,6 +63,9 @@ Namespace SystemSettings
     <Category("Global API Settings"), Display(Description:="Withdrawal Type OID")>
     Public Property WithdrawalTypeOID As String
 
+    <Category("Global API Settings"), Display(Description:="Instruments Portfolio OID")>
+    Public Property InstrumentsPortfolioOID As String
+
 #End Region
 
 #Region " ThisIsMe API "
