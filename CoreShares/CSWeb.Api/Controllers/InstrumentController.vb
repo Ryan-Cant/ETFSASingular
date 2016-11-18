@@ -13,7 +13,7 @@ Public Class InstrumentController
 
     Dim InstrumentList = CSLib.Maintenance.InstrumentList.GetInstrumentList()
     'CSLib.Integration.InvestorIntegration.UpdateInstrumentListPrices(InstrumentList)
-
+    'UpdateInstrumentListPrices()
     Return GetList(InstrumentList)
 
   End Function

@@ -1149,7 +1149,7 @@ Namespace Integration
 
 #Region " Instruments "
 
-    Public Shared Sub UpdateInstrumentListPrices_OLD(ByRef InstrumentList As CSLib.Maintenance.InstrumentList)
+    Public Shared Sub UpdateInstrumentListPrices(ByRef InstrumentList As CSLib.Maintenance.InstrumentList)
 
       ' Fetch Instrument list from Global and match instruments on Code.
       ' Then update the Prices on Instrument List
@@ -1169,6 +1169,7 @@ Namespace Integration
             Next
           End With
         Next
+        InstrumentList.TrySave()
       End If
 
 
