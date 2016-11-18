@@ -33,7 +33,7 @@
 
     CSLib.API.GlobalAPI.Instrument.GetInstruments()
     Dim InstrumentList = CSLib.Maintenance.InstrumentList.GetInstrumentList()
-    CSLib.Integration.InvestorIntegration.UpdateInstrumentListPrices(InstrumentList)
+    'CSLib.Integration.InvestorIntegration.UpdateInstrumentListPrices(InstrumentList)
 
     'still to test
     'CSLib.API.GlobalAPI.Instrument.GetInstruments()

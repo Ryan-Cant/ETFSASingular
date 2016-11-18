@@ -12,7 +12,7 @@ Public Class InstrumentController
   Public Function GetInstrumentList() As List(Of Api.Models.Instrument)
 
     Dim InstrumentList = CSLib.Maintenance.InstrumentList.GetInstrumentList()
-    CSLib.Integration.InvestorIntegration.UpdateInstrumentListPrices(InstrumentList)
+    'CSLib.Integration.InvestorIntegration.UpdateInstrumentListPrices(InstrumentList)
 
     Return GetList(InstrumentList)
 
@@ -27,7 +27,7 @@ Public Class InstrumentController
   Public Function GetTradeableInstrumentList() As List(Of Api.Models.Instrument)
 
     Dim InstrumentList = CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, True, False, False)
-    CSLib.Integration.InvestorIntegration.UpdateInstrumentListPrices(InstrumentList)
+    'CSLib.Integration.InvestorIntegration.UpdateInstrumentListPrices(InstrumentList)
 
     Return GetList(InstrumentList)
 

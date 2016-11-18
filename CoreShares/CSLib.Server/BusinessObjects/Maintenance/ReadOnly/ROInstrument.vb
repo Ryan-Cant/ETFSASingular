@@ -84,6 +84,28 @@ Namespace Maintenance
       End Get
     End Property
 
+    Public Shared BuyPriceProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.BuyPrice, "Amount", CDec(0))
+    ''' <summary>
+    ''' Gets and sets the Amount value
+    ''' </summary>
+    <Display(Name:="Buy Price", Description:="", AutoGenerateField:=False)>
+    Public ReadOnly Property BuyPrice() As Decimal
+      Get
+        Return GetProperty(BuyPriceProperty)
+      End Get
+    End Property
+
+    Public Shared SellPriceProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.SellPrice, "Amount", CDec(0))
+    ''' <summary>
+    ''' Gets and sets the Amount value
+    ''' </summary>
+    <Display(Name:="Sell Price", Description:="", AutoGenerateField:=False)>
+    Public ReadOnly Property SellPrice() As Decimal
+      Get
+        Return GetProperty(SellPriceProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -137,6 +159,8 @@ Namespace Maintenance
         LoadProperty(MoneyMarketIndProperty, .GetBoolean(3))
         LoadProperty(CashIndProperty, .GetBoolean(4))
         LoadProperty(OldIndProperty, .GetBoolean(5))
+        LoadProperty(BuyPriceProperty, .GetDecimal(6))
+        LoadProperty(SellPriceProperty, .GetDecimal(7))
       End With
 
     End Sub

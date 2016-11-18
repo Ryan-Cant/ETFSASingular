@@ -265,6 +265,8 @@ Namespace Maintenance
           LoadProperty(OldIndProperty, .GetBoolean(5))
           LoadProperty(InstrumentDescriptionProperty, .GetString(6))
           LoadProperty(InstrumentRiskRatingIDProperty, .GetInt32(7))
+          LoadProperty(BuyPriceProperty, .GetDecimal(8))
+          LoadProperty(SellPriceProperty, .GetDecimal(9))
 
         End With
       End Using
@@ -286,7 +288,8 @@ Namespace Maintenance
       cm.Parameters.AddWithValue("@OldInd", GetProperty(OldIndProperty))
       cm.Parameters.AddWithValue("@InstrumentDescription", GetProperty(InstrumentDescriptionProperty))
       cm.Parameters.AddWithValue("@InstrumentRiskRatingID", GetProperty(InstrumentRiskRatingIDProperty))
-
+      cm.Parameters.AddWithValue("@BuyPrice", GetProperty(BuyPriceProperty))
+      cm.Parameters.AddWithValue("@SellPrice", GetProperty(SellPriceProperty))
 
       Return Sub()
                'Post Save
