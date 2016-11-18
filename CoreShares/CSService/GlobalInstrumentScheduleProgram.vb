@@ -4,7 +4,7 @@ Public Class GlobalInstrumentScheduleProgram
   Inherits Singular.Service.ScheduleProgramBase
 
   Public Sub New()
-    MyBase.New(6, "Global Instrument Program")
+    MyBase.New(7, "Global Instrument Program")
   End Sub
 
   Protected Overrides Function StartSchedule() As Boolean
