@@ -16,6 +16,7 @@
     Me.AddProgram(New SMSScheduledProgram)
     Me.AddProgram(New HyphenScheduleProgram)
     Me.AddProgram(New StatementScheduleProgram)
+    Me.AddProgram(New GlobalInstrumentScheduleProgram)
 
     Dim newCI As System.Globalization.CultureInfo = System.Threading.Thread.CurrentThread.CurrentCulture.Clone()
     newCI.NumberFormat.CurrencyDecimalSeparator = "."
