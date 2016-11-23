@@ -18,7 +18,11 @@ Namespace Trades
 
 #Region " Properties "
 
+    'Set to True when creating a sale, to ensure that the availabale balance is checked bofore saving. And to Apply 90% trade threshold.
     Public ProcessBalanceCheck As Boolean = False
+
+    ' Instrument Balance from Global. (Only fetched if ProcessBalanceCheck is True)
+    Public GlobalInstrumentBalance As CSLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance = Nothing
 
     Public Shared TradeRequestIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.TradeRequestID, "ID", 0)
     ''' <summary>
@@ -54,6 +58,9 @@ Namespace Trades
       End Get
       Set(ByVal Value As Integer?)
         SetProperty(InstrumentIDProperty, Value)
+        If ProcessBalanceCheck AndAlso Not IsNothing(Singular.Misc.ZeroNothing(Value)) Then
+          GlobalInstrumentBalance = CSLib.Integration.InvestorIntegration.GetGlobalInstrumentBalance(Me.GetParent.PortfolioID, Value)
+        End If
       End Set
     End Property
 
@@ -98,6 +105,11 @@ Namespace Trades
         Return GetProperty(AmountProperty)
       End Get
       Set(ByVal Value As Decimal)
+        If ProcessBalanceCheck AndAlso Not IsNothing(GlobalInstrumentBalance) AndAlso Not IsNothing(Singular.Misc.ZeroNothing(Value)) Then
+          If CSLib.Integration.InvestorIntegration.CheckAmountThreshold(GlobalInstrumentBalance, Value, Me.NoOfUnits) Then
+            PropertyHasChanged(NoOfUnitsProperty)
+          End If
+        End If
         SetProperty(AmountProperty, Value)
       End Set
     End Property
@@ -220,10 +232,10 @@ Namespace Trades
       MyBase.AddBusinessRules()
 
       With AddWebRule(AmountProperty)
-        .AddTriggerProperties({NoOfUnitsProperty, PercentageProperty})
+        .AddTriggerProperties({NoOfUnitsProperty})
         .ServerRuleFunction = Function(c)
                                 If c.ProcessBalanceCheck AndAlso c.GetParent() IsNot Nothing Then
-                                  If CSLib.Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, c.Amount, c.NoOfUnits) Then
+                                  If CSLib.Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, GlobalInstrumentBalance, c.Amount, c.NoOfUnits) Then
                                     Return ""
                                   Else
                                     Return "Your sell instruction plus the related " & vbCrLf &

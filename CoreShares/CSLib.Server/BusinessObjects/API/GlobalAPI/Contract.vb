@@ -198,6 +198,7 @@ Namespace API.GlobalAPI
 
     End Function
 
+    <Serializable>
     Public Class PortfolioBalance
 
       Public Property TaxFreeInd As Boolean
@@ -213,6 +214,7 @@ Namespace API.GlobalAPI
       Public Property NetContributions As Decimal = 0
       Public Property Dividends As Decimal = 0
 
+      <Serializable>
       Public Class InstrumentBalance
 
         Public Property Instrument As String = ""

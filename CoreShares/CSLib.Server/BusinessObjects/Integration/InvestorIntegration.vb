@@ -431,10 +431,54 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CheckAvailableBalance(PortfolioID As Integer, InstrumentID As Integer, Amount As Decimal, NoOfUnits As Decimal) As Boolean
+    Public Shared Function CheckAvailableBalance(PortfolioID As Integer, InstrumentID As Integer, GlobalInstrumentBalance As CSLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance, Amount As Decimal, NoOfUnits As Decimal) As Boolean
+
+      Dim PendingInstrumentTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, True).Where(Function(f) f.InstrumentID = InstrumentID)
+      Dim PendingAmount As Decimal = 0.0
+      'Dim PendingUnits As Decimal = 0
+
+      For Each tr In PendingInstrumentTrades
+        If tr.Amount < 0 Then
+          PendingAmount += tr.Amount
+          ' PendingUnits += tr.NoOfUnits
+        End If
+      Next
+
+      If GlobalInstrumentBalance IsNot Nothing AndAlso Abs(Amount) <= (GlobalInstrumentBalance.ValueAvailable + PendingAmount) Then
+        Return True
+      Else
+        Return False
+      End If
+
+      'Return CheckAvailableBalance(GlobalInstrumentBalance, Amount, NoOfUnits)
+
+    End Function
+
+    Public Shared Function CheckAmountThreshold(GlobalInstrumentBalance As CSLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance, ByRef Amount As Decimal, ByRef NoOfUnits As Decimal) As Boolean
+
+      If Abs(Amount) < GlobalInstrumentBalance.ValueAvailable AndAlso Abs(Amount) >= (GlobalInstrumentBalance.ValueAvailable * 0.9) Then
+        Amount = 0
+        NoOfUnits = -GlobalInstrumentBalance.UnitsAvailable
+        Return True
+      End If
+      Return False
+
+    End Function
+
+    Public Shared Function GetGlobalInstrumentBalance(PortfolioID As Integer, InstrumentID As Integer) As CSLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
 
       Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-      Return CheckAvailableBalance(Investor, PortfolioID, InstrumentID, Amount, NoOfUnits)
+      If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then Return Nothing
+
+      Dim Instrument = CSLib.Maintenance.InstrumentList.GetInstrumentList(InstrumentID).FirstOrDefault
+      Dim GlobalBalance = GetInvestorPortfolioBalance(Investor, PortfolioID)
+      Dim GlobalInstrumentBalance As CSLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance = Nothing
+
+      If GlobalBalance IsNot Nothing AndAlso GlobalBalance.Instruments.Count > 0 Then
+        GlobalInstrumentBalance = GlobalBalance.Instruments.Where(Function(f) f.InstrumentCode = Instrument.InstrumentCode).FirstOrDefault
+      End If
+
+      Return GlobalInstrumentBalance
 
     End Function
 
@@ -448,7 +492,8 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CheckAvailableBalance(Investor As Investors.Investor, PortfolioID As Integer, InstrumentID As Integer, Amount As Decimal, NoOfUnits As Decimal) As Boolean
+
+    Public Shared Function CheckAvailableBalance_OLD(Investor As Investors.Investor, PortfolioID As Integer, InstrumentID As Integer, Amount As Decimal, NoOfUnits As Decimal) As Boolean
 
       ' NB!!!! This currently only applies to a sale, if this changes,then we will need to include the Trade type in this function.
 
@@ -466,8 +511,8 @@ Namespace Integration
       Next
 
       ' Get available Balance from Global Take Global's pending trades into account as well.
-      Dim Portfolio = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID).Where(Function(f) f.PortfolioID = PortfolioID).First
-      Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
+      'Dim Portfolio = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID).Where(Function(f) f.PortfolioID = PortfolioID).First
+      'Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
       Dim Instrument = CSLib.Maintenance.InstrumentList.GetInstrumentList(InstrumentID).FirstOrDefault
 
       Dim GlobalBalance = GetInvestorPortfolioBalance(Investor, PortfolioID)
@@ -507,17 +552,19 @@ Namespace Integration
       Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, True)
       Dim Instruments = CSLib.Maintenance.ROInstrumentList.GetROInstrumentList()
 
-      Dim IRR = CSLib.API.GlobalAPI.Contract.GetIRRCalculation(Investor.IDNo, TaxFree)
-      Dim ROTranSummary As CSLib.Investors.ROTransactionSummaryList
+      Dim IRR As Decimal = 0
 
-      '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
-      Dim NetContributions As Decimal
-      Try
-        ROTranSummary = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList(Investor.IDNo, TaxFree)
-        NetContributions = ROTranSummary.GetNetAmount()
-      Catch ex As Exception
-        NetContributions = 0.0
-      End Try
+      'IRR = CSLib.API.GlobalAPI.Contract.GetIRRCalculation(Investor.IDNo, TaxFree)
+      'Dim ROTranSummary As CSLib.Investors.ROTransactionSummaryList
+
+      ' '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
+      Dim NetContributions As Decimal = 0
+      'Try
+      '  ROTranSummary = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList(Investor.IDNo, TaxFree)
+      '  NetContributions = ROTranSummary.GetNetAmount()
+      'Catch ex As Exception
+      '  NetContributions = 0.0
+      'End Try
 
 
       If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then

@@ -13,7 +13,7 @@ Public Class TradeRequestController
   Public Function Purchase(<FromBody()> ByVal Model As Api.Models.TradeRequests.Purchase) As APIResponse
     ' First Check OTP
     Dim OTPCheck = APIHelpers.VerifyOTP(Model.OTP)
-    If Not OTPCheck.Success Then Return OTPCheck
+    'If Not OTPCheck.Success Then Return OTPCheck
 
     Dim tb = CSLib.Integration.InvestorIntegration.CreatePurchaseTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.PaymentMethodID, Model.Amount) ', Model.OTP)
     Dim Response As New APIResponse()
@@ -51,7 +51,7 @@ Public Class TradeRequestController
   Public Function Sale(<FromBody()> ByVal Model As Api.Models.TradeRequests.Sale) As APIResponse
     ' First Check OTP
     Dim OTPCheck = APIHelpers.VerifyOTP(Model.OTP)
-    If Not OTPCheck.Success Then Return OTPCheck
+    'If Not OTPCheck.Success Then Return OTPCheck
     Dim tb = CSLib.Integration.InvestorIntegration.CreateSaleTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.Amount)
     Dim Response As New APIResponse()
 
@@ -88,7 +88,7 @@ Public Class TradeRequestController
   Public Function Switch(<FromBody()> ByVal Model As Api.Models.TradeRequests.Switch) As APIResponse
     ' First Check OTP
     Dim OTPCheck = APIHelpers.VerifyOTP(Model.OTP)
-    If Not OTPCheck.Success Then Return OTPCheck
+    'If Not OTPCheck.Success Then Return OTPCheck
     'Dim mPercentage As Decimal = 0D
     'If Model.WithdrawAll Then
     '  mPercentage = 100.0
