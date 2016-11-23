@@ -6,6 +6,11 @@ Imports System.Security.Cryptography
 
 Namespace API.GlobalAPI
 
+  Public Enum WithdrawalUnitType
+    Amount
+    Unit
+  End Enum
+
   Public Class Withdrawals
 
     Public Shared Sub GetWithdrawalOptions(IDNo As String)
@@ -72,7 +77,7 @@ Namespace API.GlobalAPI
                      WithdrawalAmount As Decimal, InstrumentAmounts As Dictionary(Of String, Decimal), InstrumentQuantities As Dictionary(Of String, Decimal))
         Me.instruction_owner = New CommonModels.c_instruction_owner(contract)
         Me.type = New c_withdrawal_type(Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).WithdrawalTypeOID) '"42502721483310623"
-        Me.raise_funds = New c_raise_funds(Math.Abs(WithdrawalAmount), InstrumentAmounts)
+        Me.raise_funds = New c_raise_funds(Math.Abs(WithdrawalAmount), InstrumentAmounts, InstrumentQuantities)
         Me.payments = New c_payments(requested_payment_date, bank_account_oid)
 
       End Sub
@@ -97,9 +102,10 @@ Namespace API.GlobalAPI
     Public Class c_raise_funds
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(Withdrawal As Decimal, InstrumentAmounts As Dictionary(Of String, Decimal))
+      Public Sub New(Withdrawal As Decimal, InstrumentAmounts As Dictionary(Of String, Decimal), InstrumentQuantities As Dictionary(Of String, Decimal))
         Me.cash = New c_cash(0)
-        Me.fund_raising_items = New c_fund_raising_items(InstrumentAmounts)
+        If InstrumentAmounts.Count > 0 Then Me.fund_raising_items = New c_fund_raising_items(InstrumentAmounts, WithdrawalUnitType.Amount)
+        If InstrumentQuantities.Count > 0 Then Me.fund_raising_items = New c_fund_raising_items(InstrumentQuantities, WithdrawalUnitType.Unit)
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.withdrawal.RaiseFunds+json"
@@ -166,45 +172,76 @@ Namespace API.GlobalAPI
     Public Class c_fund_raising_items
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(InstrumentAmounts As Dictionary(Of String, Decimal))
+      Public Sub New(InstrumentAmounts As Dictionary(Of String, Decimal), WithdrawalUnitType As WithdrawalUnitType)
         For Each e In InstrumentAmounts
-          Me.elements.Add(New c_element_fund_raising_item(e.Value, e.Key))
+          Select Case WithdrawalUnitType
+            Case API.GlobalAPI.WithdrawalUnitType.Amount
+              Me.elements.Add(New c_element_fund_raising_item_amount(e.Value, e.Key))
+            Case API.GlobalAPI.WithdrawalUnitType.Unit
+              Me.elements.Add(New c_element_fund_raising_item_unit(e.Value, e.Key))
+          End Select
         Next
 
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.UnpaginatedList+json"
-      Public Property elements As New List(Of c_element_fund_raising_item)
+      Public Property elements As New element_list
 
 
     End Class
 
-    Public Class c_element_fund_raising_item
+    <Singular.DataAnnotations.VariableContents>
+    Public Class element_list
+      Inherits List(Of c_element_fund_raising_item_base)
+
+    End Class
+
+    Public MustInherit Class c_element_fund_raising_item_base
       Inherits Base.GlobalAPIModelBase
 
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.FundRaisingAmount+json"
+      Public Property instrument As CommonModels.c_investable
+      Public Property portfolio As c_portfolio
+
+    End Class
+
+    Public Class c_element_fund_raising_item_amount
+      Inherits c_element_fund_raising_item_base
+
       Public Sub New(WithdrawalAmount As Decimal, instrument_code As String)
-        Me.amount = New c_amount(WithdrawalAmount)
+        Me.amount = New c_amount(WithdrawalAmount, "ZAR")
         Me.instrument = New CommonModels.c_investable(instrument_code)
         Me.portfolio = New c_portfolio()
       End Sub
 
-      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.FundRaisingAmount+json"
       Public Property amount As c_amount
-      Public Property instrument As CommonModels.c_investable
-      Public Property portfolio As c_portfolio
+
+    End Class
+
+    Public Class c_element_fund_raising_item_unit
+      Inherits c_element_fund_raising_item_base
+
+      Public Sub New(WithdrawalAmount As Decimal, instrument_code As String)
+        Me.unit = New c_amount(WithdrawalAmount, instrument_code)
+        Me.instrument = New CommonModels.c_investable(instrument_code)
+        Me.portfolio = New c_portfolio()
+      End Sub
+
+      Public Property unit As c_amount
 
     End Class
 
     Public Class c_amount
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(Withdrawal As Decimal)
+      Public Sub New(Withdrawal As Decimal, unit As String)
         Me.number = Withdrawal.ToString("0")
+        Me.unit = New CommonModels.c_unit(unit)
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
       Public Property number As String
-      Public Property unit As CommonModels.c_unit = New CommonModels.c_unit("ZAR")
+      Public Property unit As CommonModels.c_unit
 
     End Class
 

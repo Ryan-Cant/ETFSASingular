@@ -213,6 +213,7 @@ Namespace Scheduler
           Dim TotalAmount = sale.TradeRequestList.Sum(Function(f) f.Amount)
           Dim InstrumentAmounts = (From s In sale.TradeRequestList
                                    Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
+                                   Where s.NoOfUnits = 0
                                    Select ins.InstrumentCode, s.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Abs(f.Amount))
 
           'we will only have items in the list if the trade submitted is greater than 90% of the holding
