@@ -431,26 +431,28 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CheckAvailableBalance(PortfolioID As Integer, InstrumentID As Integer, GlobalInstrumentBalance As CSLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance, Amount As Decimal, NoOfUnits As Decimal) As Boolean
+    Public Shared Function CheckAvailableBalance(PortfolioID As Integer, InstrumentID As Integer, GlobalInstrumentBalance As CSLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance, Amount As Decimal, NoOfUnits As Decimal) As String
 
       Dim PendingInstrumentTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, True).Where(Function(f) f.InstrumentID = InstrumentID)
       Dim PendingAmount As Decimal = 0.0
       'Dim PendingUnits As Decimal = 0
 
       For Each tr In PendingInstrumentTrades
-        If tr.Amount < 0 Then
-          PendingAmount += tr.Amount
-          ' PendingUnits += tr.NoOfUnits
+        If tr.Amount < 0 OrElse tr.NoOfUnits < 0 Then
+          Return "You already have a pending Sale on this product. " & vbCrLf &
+                 "Only one sale/switch per product can be placed at a time.  " & vbCrLf &
+                 "Please wait for this sale to be processed before submitting another."
         End If
       Next
 
-      If GlobalInstrumentBalance IsNot Nothing AndAlso Abs(Amount) <= (GlobalInstrumentBalance.ValueAvailable + PendingAmount) Then
-        Return True
+      If GlobalInstrumentBalance IsNot Nothing AndAlso Abs(Amount) <= (GlobalInstrumentBalance.ValueAvailable) Then
+        Return ""
       Else
-        Return False
+        Return "Your sell instruction plus the related " & vbCrLf &
+               "costs exceed the amount in this " & vbCrLf &
+               "account. Please enter a lower amount."
       End If
 
-      'Return CheckAvailableBalance(GlobalInstrumentBalance, Amount, NoOfUnits)
 
     End Function
 

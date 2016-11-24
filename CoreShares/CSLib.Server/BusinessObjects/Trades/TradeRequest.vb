@@ -235,13 +235,14 @@ Namespace Trades
         .AddTriggerProperties({NoOfUnitsProperty})
         .ServerRuleFunction = Function(c)
                                 If c.ProcessBalanceCheck AndAlso c.GetParent() IsNot Nothing Then
-                                  If CSLib.Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, GlobalInstrumentBalance, c.Amount, c.NoOfUnits) Then
-                                    Return ""
-                                  Else
-                                    Return "Your sell instruction plus the related " & vbCrLf &
-                                           "costs exceed the amount in this " & vbCrLf &
-                                           "account. Please enter a lower amount."
-                                  End If
+                                  Return CSLib.Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, GlobalInstrumentBalance, c.Amount, c.NoOfUnits)
+                                  'If CSLib.Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, GlobalInstrumentBalance, c.Amount, c.NoOfUnits) Then
+                                  '  Return ""
+                                  'Else
+                                  '  Return "Your sell instruction plus the related " & vbCrLf &
+                                  '         "costs exceed the amount in this " & vbCrLf &
+                                  '         "account. Please enter a lower amount."
+                                  'End If
                                 End If
                                 Return ""
                               End Function

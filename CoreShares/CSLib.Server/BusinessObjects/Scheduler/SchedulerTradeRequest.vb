@@ -255,7 +255,8 @@ Namespace Scheduler
         Try
           Dim TotalAmount = switch.TradeRequestList.Sum(Function(f) f.Amount)
           Dim TotalAmountBuy = switch.TradeRequestList.Where(Function(f) f.Amount > 0).Sum(Function(f) f.Amount)
-          If TotalAmount <> 0 Then
+          Dim TotalUnitsSell = switch.TradeRequestList.Where(Function(f) f.NoOfUnits < 0).Sum(Function(f) f.NoOfUnits)
+          If TotalAmount <> 0 AndAlso Not TotalUnitsSell < 0 Then
             switch.CancelledDateTime = Now
             switch.CancelledReason = "Switches must sum to zero. Total instrument amount to 'sell' must equal instrument amount to 'buy'"
             Continue For
