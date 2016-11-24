@@ -459,7 +459,7 @@ Namespace Integration
     Public Shared Function CheckAmountThreshold(GlobalInstrumentBalance As CSLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance, ByRef Amount As Decimal, ByRef NoOfUnits As Decimal) As Boolean
 
       If Abs(Amount) < GlobalInstrumentBalance.ValueAvailable AndAlso Abs(Amount) >= (GlobalInstrumentBalance.ValueAvailable * 0.9) Then
-        Amount = 0
+        'Amount = 0
         NoOfUnits = -GlobalInstrumentBalance.UnitsAvailable
         Return True
       End If

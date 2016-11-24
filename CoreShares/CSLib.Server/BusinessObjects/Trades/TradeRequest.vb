@@ -252,10 +252,11 @@ Namespace Trades
       With AddWebRule(AmountProperty)
         .AddTriggerProperties({NoOfUnitsProperty, PercentageProperty})
         .ServerRuleFunction = Function(c)
-                                If (NoOfUnits <> 0 And Amount = 0 And Percentage = 0) Or (NoOfUnits = 0 And Amount <> 0 And Percentage = 0) Or (NoOfUnits = 0 And Amount = 0 And Percentage <> 0) Then
+                                'If (NoOfUnits <> 0 And Amount = 0 And Percentage = 0) Or (NoOfUnits = 0 And Amount <> 0 And Percentage = 0) Or (NoOfUnits = 0 And Amount = 0 And Percentage <> 0) Then
+                                If Amount <> 0 AndAlso Not (NoOfUnits <> 0 AndAlso Percentage <> 0) Then
                                   Return ""
                                 Else
-                                  Return "A trade value must be supplied for only one of the Value fields. (NoOfUnits or Amount or Percentage)"
+                                  Return "A trade value must always be supplied for Amount and can only be supplied for one of the following fields: (NoOfUnits or Percentage)"
                                 End If
                               End Function
       End With
