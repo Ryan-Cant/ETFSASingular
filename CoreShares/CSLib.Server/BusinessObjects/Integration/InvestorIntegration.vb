@@ -556,17 +556,17 @@ Namespace Integration
 
       Dim IRR As Decimal = 0
 
-      'IRR = CSLib.API.GlobalAPI.Contract.GetIRRCalculation(Investor.IDNo, TaxFree)
-      'Dim ROTranSummary As CSLib.Investors.ROTransactionSummaryList
+      IRR = CSLib.API.GlobalAPI.Contract.GetIRRCalculation(Investor.IDNo, TaxFree)
+      Dim ROTranSummary As CSLib.Investors.ROTransactionSummaryList
 
       ' '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
       Dim NetContributions As Decimal = 0
-      'Try
-      '  ROTranSummary = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList(Investor.IDNo, TaxFree)
-      '  NetContributions = ROTranSummary.GetNetAmount()
-      'Catch ex As Exception
-      '  NetContributions = 0.0
-      'End Try
+      Try
+        ROTranSummary = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList(Investor.IDNo, TaxFree)
+        NetContributions = ROTranSummary.GetNetAmount()
+      Catch ex As Exception
+        NetContributions = 0.0
+      End Try
 
 
       If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then
