@@ -222,12 +222,12 @@ Namespace API.GlobalAPI
       Inherits c_element_fund_raising_item_base
 
       Public Sub New(WithdrawalAmount As Decimal, instrument_code As String)
-        Me.units = New c_amount(WithdrawalAmount, instrument_code)
+        Me.amount = New c_amount(WithdrawalAmount, instrument_code)
         Me.instrument = New CommonModels.c_investable(instrument_code)
         Me.portfolio = New c_portfolio()
       End Sub
 
-      Public Property units As c_amount
+      Public Property amount As c_amount
 
     End Class
 
