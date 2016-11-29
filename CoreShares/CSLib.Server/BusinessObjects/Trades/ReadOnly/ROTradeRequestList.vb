@@ -85,6 +85,12 @@ Namespace Trades
 
     End Function
 
+    Public Shared Function GetROTradeRequestListALL(Pending As Boolean?, Optional SwitchInd As Boolean? = Nothing) As ROTradeRequestList
+
+      Return DataPortal.Fetch(Of ROTradeRequestList)(New Criteria() With {.PortfolioID = Nothing, .Pending = Pending, .SwitchInd = SwitchInd})
+
+    End Function
+
     Private Sub Fetch(sdr As SafeDataReader)
 
       Me.RaiseListChangedEvents = False

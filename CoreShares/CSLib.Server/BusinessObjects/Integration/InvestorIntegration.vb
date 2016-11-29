@@ -551,7 +551,10 @@ Namespace Integration
       Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
       Dim Portfolio = PortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).First
       Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
-      Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, True)
+
+      'Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, True)
+      Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestListALL(True)
+
       Dim Instruments = CSLib.Maintenance.ROInstrumentList.GetROInstrumentList()
 
       Dim IRR As Decimal = 0
@@ -579,32 +582,32 @@ Namespace Integration
       ContractBalances.IRR = IRR
       ContractBalances.NetContributions = NetContributions
 
-      Dim links = (From pt In PendingTrades
-                  Where Not String.IsNullOrEmpty(pt.self_link)
-                  Group By pt.self_link Into Group
-                  Select self_link).ToList
+      'Dim links = (From pt In PendingTrades
+      '            Where Not String.IsNullOrEmpty(pt.self_link)
+      '            Group By pt.self_link Into Group
+      '            Select self_link).ToList
 
-      For Each link In links
-        Dim amt As Decimal = 0
-        If API.GlobalAPI.Contributions.PendingDirectDebitTradeDone(link, amt) Then
+      'For Each link In links
+      '  Dim amt As Decimal = 0
+      '  If API.GlobalAPI.Contributions.PendingDirectDebitTradeDone(link, amt) Then
 
-          Dim cmd2 As Singular.CommandProc = Nothing
-          Dim cmd As New Singular.CommandProc("[CmdProcs].[cmdUpdTradeLinks]")
-          cmd.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
-          cmd.Parameters.AddWithValue("@self_link", link)
-          cmd.CommandType = CommandType.StoredProcedure
-          cmd.FetchType = Singular.CommandProc.FetchTypes.DataRow
-          cmd2 = cmd.Execute()
+      '    Dim cmd2 As Singular.CommandProc = Nothing
+      '    Dim cmd As New Singular.CommandProc("[CmdProcs].[cmdUpdTradeLinks]")
+      '    cmd.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
+      '    cmd.Parameters.AddWithValue("@self_link", link)
+      '    cmd.CommandType = CommandType.StoredProcedure
+      '    cmd.FetchType = Singular.CommandProc.FetchTypes.DataRow
+      '    cmd2 = cmd.Execute()
 
-          If IsNothing(cmd2) OrElse Singular.Misc.IsNullNothingOrEmpty(cmd2.DataRow(0)) Then
-            Throw New Exception("Pending Trade links not updated.")
-          End If
+      '    If IsNothing(cmd2) OrElse Singular.Misc.IsNullNothingOrEmpty(cmd2.DataRow(0)) Then
+      '      Throw New Exception("Pending Trade links not updated.")
+      '    End If
 
-          PendingTrades.ClearLinks(link)
-        Else
+      '    PendingTrades.ClearLinks(link)
+      '  Else
 
-        End If
-      Next
+      '  End If
+      'Next
 
 
       If PendingTrades IsNot Nothing Then

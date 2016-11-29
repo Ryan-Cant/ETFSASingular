@@ -15,13 +15,17 @@ Namespace API.GlobalAPI
       Dim result As String = CSLib.API.GlobalAPI.GlobalAPI.GetResponseStreamResult(self_link, CSLib.API.HttpWebRequestType.GET)
       Dim base As CSLib.API.GlobalAPI.JSON.LumpSumContribution.Trade = Newtonsoft.Json.JsonConvert.DeserializeObject(Of CSLib.API.GlobalAPI.JSON.LumpSumContribution.Trade)(result)
 
-      If base.instruction_state = "Done" Then
-        Return True
-      Else
-        ' Hacked it for now, but we will probably need the sale value to be returned.
-        If Not IsNothing(base.lump_sum_amount) Then
-          PendingAmount = base.lump_sum_amount.number
+      If Not IsNothing(base) Then
+        If base.instruction_state = "Done" Then
+          Return True
+        Else
+          ' Hacked it for now, but we will probably need the sale value to be returned.
+          If Not IsNothing(base.lump_sum_amount) Then
+            PendingAmount = base.lump_sum_amount.number
+          End If
+          Return False
         End If
+      Else
         Return False
       End If
 

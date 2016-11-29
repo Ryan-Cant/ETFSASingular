@@ -95,6 +95,7 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="TradeRequestScheduleProgram.vb" />
     <Compile Include="GlobalInstrumentScheduleProgram.vb" />
     <Compile Include="StatementScheduleProgram.vb" />
     <Compile Include="GlobalScheduleProgram.vb" />
