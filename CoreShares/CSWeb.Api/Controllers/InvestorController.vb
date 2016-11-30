@@ -216,7 +216,7 @@ Public Class InvestorController
 
     If Investor.InvestorStatusID >= 8 AndAlso _
         Not CSLib.Integration.InvestorIntegration.ValidateUserPassword(CSLib.Security.CSWebSecurity.CurrentIdentity.UserID, Model.Password) Then
-      Throw New HttpException(401, "Unauthorised")
+      Throw New HttpException(403, "Invalid Password")
     Else
       Return Put(Investor, Model)
     End If
