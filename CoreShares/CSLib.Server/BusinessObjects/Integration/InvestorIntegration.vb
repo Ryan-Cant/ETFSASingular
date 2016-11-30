@@ -552,8 +552,7 @@ Namespace Integration
       Dim Portfolio = PortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).First
       Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
 
-      'Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, True)
-      Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestListALL(True)
+      Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, True)
 
       Dim Instruments = CSLib.Maintenance.ROInstrumentList.GetROInstrumentList()
 
