@@ -266,11 +266,16 @@ Namespace Scheduler
           Dim investor = Investors.Investor.GetInvestor(portfolio.InvestorID)
           Dim portfoliotype = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
           Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
-
+          
           Dim InstrumentAmountSell = (From s In switch.TradeRequestList
                                       Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
-                                      Where s.Amount < 0
+                                      Where s.Amount < 0 And s.NoOfUnits = 0
                                       Select ins.InstrumentCode, s.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) f.Amount)
+
+          Dim InstrumentUnitsSell = (From s In switch.TradeRequestList
+                                     Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
+                                     Where s.NoOfUnits < 0 And s.Amount = 0
+                                     Select ins.InstrumentCode, s.NoOfUnits).ToDictionary(Function(f) f.InstrumentCode, Function(f) f.NoOfUnits)
 
           Dim InstrumentAmountBuy = (From s In switch.TradeRequestList
                                      Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
@@ -283,7 +288,7 @@ Namespace Scheduler
           End If
 
           Dim self_link As String = ""
-          API.GlobalAPI.Switch.PostSwitch(investor.IDNo, portfoliotype.TaxFree, InstrumentAmountBuy, InstrumentAmountSell, self_link)
+          API.GlobalAPI.Switch.PostSwitch(investor.IDNo, portfoliotype.TaxFree, InstrumentAmountBuy, InstrumentAmountSell, InstrumentUnitsSell, self_link)
           For Each tr In switch.TradeRequestList
             tr.self_link = self_link
           Next
