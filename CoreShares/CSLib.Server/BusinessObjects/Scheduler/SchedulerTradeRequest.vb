@@ -274,7 +274,7 @@ Namespace Scheduler
 
           Dim InstrumentUnitsSell = (From s In switch.TradeRequestList
                                      Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
-                                     Where s.NoOfUnits < 0 And s.Amount = 0
+                                     Where s.NoOfUnits < 0
                                      Select ins.InstrumentCode, s.NoOfUnits).ToDictionary(Function(f) f.InstrumentCode, Function(f) f.NoOfUnits)
 
           Dim InstrumentAmountBuy = (From s In switch.TradeRequestList
