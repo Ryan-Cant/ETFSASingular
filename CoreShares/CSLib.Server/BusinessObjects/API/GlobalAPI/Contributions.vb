@@ -20,9 +20,9 @@ Namespace API.GlobalAPI
           Return True
         Else
           ' Hacked it for now, but we will probably need the sale value to be returned.
-          If Not IsNothing(base.lump_sum_amount) Then
-            PendingAmount = base.lump_sum_amount.number
-          End If
+          ' If Not IsNothing(base.lump_sum_amount) Then
+          PendingAmount = -1
+          'End If
           Return False
         End If
       Else
