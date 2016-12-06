@@ -306,46 +306,46 @@ Public Class SecurityController
 
 
 
-  ''' <summary>
-  ''' !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! FOR TESTING ONLY !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-  ''' MUST BE REMOVED FROM LIVE BUILD
-  ''' </summary>
-  ''' <param name="EmailAddress"></param>
-  ''' <returns></returns>
-  ''' <remarks></remarks>
-  <AllowAnonymous>
-  Public Function ClearInvestorData(ByVal EmailAddress As String) As APIResponse
+  ' ''' <summary>
+  ' ''' !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! FOR TESTING ONLY !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  ' ''' MUST BE REMOVED FROM LIVE BUILD
+  ' ''' </summary>
+  ' ''' <param name="EmailAddress"></param>
+  ' ''' <returns></returns>
+  ' ''' <remarks></remarks>
+  '<AllowAnonymous>
+  'Public Function ClearInvestorData(ByVal EmailAddress As String) As APIResponse
 
 
-    Dim cProc As New Singular.CommandProc("[cmdProcs].[cmdDeleteAllInvestorData]")
-    cProc.Parameters.AddWithValue("@EmailAddress", EmailAddress)
-    cProc.CommandType = CommandType.StoredProcedure
-    cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
-    cProc = cProc.Execute()
+  '  Dim cProc As New Singular.CommandProc("[cmdProcs].[cmdDeleteAllInvestorData]")
+  '  cProc.Parameters.AddWithValue("@EmailAddress", EmailAddress)
+  '  cProc.CommandType = CommandType.StoredProcedure
+  '  cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+  '  cProc = cProc.Execute()
 
-    Dim Response As New APIResponse()
-    'Response.GUID = guid
-    Response.ObjectType = "CleanAllInvestorData"
+  '  Dim Response As New APIResponse()
+  '  'Response.GUID = guid
+  '  Response.ObjectType = "CleanAllInvestorData"
 
-    If Singular.Misc.IsNullNothingOrEmpty(cProc.DataRow(0)) OrElse cProc.DataRow(0) = 0 Then
+  '  If Singular.Misc.IsNullNothingOrEmpty(cProc.DataRow(0)) OrElse cProc.DataRow(0) = 0 Then
 
-      Response.Success = False
+  '    Response.Success = False
 
-      Dim ae = New APIValidationMessage()
-      ae.Detail = "No Investor linked to Email Address: " + EmailAddress
-      ae.PrimaryProperty = "CleanAllInvestorData"
-      Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
-      ApiErrorList.Add(ae)
-      Response.APIValidationMessageList = ApiErrorList
+  '    Dim ae = New APIValidationMessage()
+  '    ae.Detail = "No Investor linked to Email Address: " + EmailAddress
+  '    ae.PrimaryProperty = "CleanAllInvestorData"
+  '    Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+  '    ApiErrorList.Add(ae)
+  '    Response.APIValidationMessageList = ApiErrorList
 
-    Else
-      Response.Success = True
-    End If
+  '  Else
+  '    Response.Success = True
+  '  End If
 
-    'cProc.Dispose()
-    Return Response
+  '  'cProc.Dispose()
+  '  Return Response
 
-  End Function
+  'End Function
 
 
 End Class
