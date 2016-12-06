@@ -12,7 +12,7 @@
         <div class="content-wrapper">
             <div class="float-left">
                 <p class="site-title">
-                    <a href="~/">ASP.NET Web API</a></p>
+                    <a href="~/">ASP.NET Web API v1.0.1.2</a></p>
             </div>
             <div class="float-right">
                 <nav>

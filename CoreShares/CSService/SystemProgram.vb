@@ -17,7 +17,7 @@
   End Function
 
   Protected Overrides Sub TimeUp()
-    WriteProgress("CoreShares System Service running")
+    WriteProgress("CoreShares System Service running (v" & Main.SchedulerVersionNo & ")")
 
     Dim cProc As New Singular.CommandProc("[cmdProcs].[cmdClearOldProgramLogs]")
     cProc.CommandType = CommandType.StoredProcedure
