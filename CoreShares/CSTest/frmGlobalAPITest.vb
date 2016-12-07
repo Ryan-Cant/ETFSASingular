@@ -14,7 +14,7 @@
 
     CSLib.API.GlobalAPI.Person.PostPerson(CSLib.Investors.Investor.GetInvestor(530), CSLib.Investors.Portfolio.GetPortfolio(530, 585))
 
-    Dim rsult = CSLib.API.GlobalAPI.GlobalAPI.GetResponseStreamResult("https://tau-gfa-clone.lautus.net/rest/instructions/lump_sum_contributions/urn:tau:persistent:209417382772505833:0", CSLib.API.HttpWebRequestType.GET)
+    Dim rsult = CSLib.API.GlobalAPI.GlobalAPI.GetResponseStreamResult("https://tau-dev1.lautus.net/role/investors/options", CSLib.API.HttpWebRequestType.GET)
     CSLib.API.GlobalAPI.Withdrawals.GetWithdrawalOptions("7803215211087")
     Dim asd = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList("7704255088080", True)
     asd = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList("7704255088080", False)
