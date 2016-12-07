@@ -14,7 +14,8 @@ Namespace API.GlobalAPI
 
       Try
 
-        Dim person As New c_person_post(I.FirstName, I.Surname, I.IDNo, I.FirstName(0), I.BirthDate, I.Gender, "English", "Single", I.Title)
+        Dim person As New c_person_post(I.FirstName, I.Surname, I.IDNo, I.FirstName(0), I.BirthDate, I.Gender, "English", "Single", I.Title,
+                                        I.CellNo, I.EmailAddress, "", "", I.AddressLine1, I.AddressLine2, "", I.Suburb, I.City, "", I.PostalCode)
         Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(person, , False)
 
         Dim person_oid As String = ""
@@ -123,14 +124,20 @@ Namespace API.GlobalAPI
     Inherits Base.GlobalAPIModelBase
 
     Public Sub New(first_names As String, surname As String, id_number As String, initials As String, date_of_birth As Date,
-                   gender As String, language As String, marital_status As String, title As String)
+                   gender As String, language As String, marital_status As String, title As String,
+                   cell As String, email_address As String, home_phone As String, work_phone As String,
+                   line1 As String, line2 As String, line3 As String, suburb As String, city As String, region As String, code As String)
 
       Me.personal_detail = New c_personal_detail(first_names, surname, id_number, initials, date_of_birth, gender, language, marital_status, title)
+      Me.contact_details = New c_contact_details(id_number, String.Format("{0} {1}", first_names, surname), cell, email_address, "", "", home_phone, work_phone)
+      Me.physical_address = New c_address(id_number, String.Format("{0} {1}", first_names, surname), line1, line2, line3, suburb, city, region, code)
 
     End Sub
 
     Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.party.person.Person+json"
     Public Property personal_detail As c_personal_detail
+    Property contact_details As c_contact_details
+    Property physical_address As c_address
 
     Public Overrides Function GetMethod() As String
       Return "/rest/party/people"
@@ -211,6 +218,86 @@ Namespace API.GlobalAPI
     End Sub
 
     Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+  End Class
+
+  Public Class c_country
+    Inherits Base.GlobalAPIModelBase_WithID_Text
+
+    Public Sub New(id As String, text As String)
+      MyBase.New(id, text)
+    End Sub
+
+    Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+  End Class
+
+  Public Class c_contact_details
+    Inherits Base.GlobalAPIModelBase
+
+    Public Sub New(id As String, name As String, cell As String, email_address As String, fax As String, fax_recipient As String, home_phone As String, work_phone As String)
+
+      Me.cell = cell
+      Me.description = String.Format("Contact details for {0}", name)
+      Me.email_address = email_address
+      Me.fax = fax
+      Me.fax_recipient = fax_recipient
+      Me.home_phone = home_phone
+      Me.work_phone = work_phone
+      Me.party = New c_party(id, name)
+
+    End Sub
+
+    Overrides Property media_type As String = "application/vnd.net.lautus.gls.party.ContactDetails+json"
+    Property cell As String
+    Property description As String
+    Property email_address As String
+    Property fax As String
+    Property fax_recipient As String
+    Property home_phone As String
+    Property work_phone As String
+    Property party As c_party
+
+  End Class
+
+  Public Class c_party
+    Inherits Base.GlobalAPIModelBase_WithID_Text
+
+    Public Sub New(id As String, text As String)
+      MyBase.New("person", id, text)
+    End Sub
+
+    Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+  End Class
+
+  Public Class c_address
+    Inherits Base.GlobalAPIModelBase
+
+    Public Sub New(id As String, name As String, line1 As String, line2 As String, line3 As String, suburb As String, city As String, region As String, code As String)
+
+      Me.address_owner = New c_party(id, name)
+      Me.line1 = line1
+      Me.line2 = line2
+      Me.line3 = line3
+      Me.suburb = suburb
+      Me.city = city
+      Me.region = region
+      Me.code = code
+      Me.country = New c_country("12384898975269123", "South Africa")
+
+    End Sub
+
+    Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.party.Address+json"
+    Property address_owner As c_party
+    Property line1 As String
+    Property line2 As String
+    Property line3 As String
+    Property suburb As String
+    Property city As String
+    Property region As String
+    Property code As String
+    Property country As c_country
 
   End Class
 

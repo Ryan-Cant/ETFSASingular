@@ -12,6 +12,8 @@
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
 
+    CSLib.API.GlobalAPI.Person.PostPerson(CSLib.Investors.Investor.GetInvestor(530), CSLib.Investors.Portfolio.GetPortfolio(530, 585))
+
     Dim rsult = CSLib.API.GlobalAPI.GlobalAPI.GetResponseStreamResult("https://tau-gfa-clone.lautus.net/rest/instructions/lump_sum_contributions/urn:tau:persistent:209417382772505833:0", CSLib.API.HttpWebRequestType.GET)
     CSLib.API.GlobalAPI.Withdrawals.GetWithdrawalOptions("7803215211087")
     Dim asd = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList("7704255088080", True)
@@ -37,7 +39,6 @@
 
     'still to test
     'CSLib.API.GlobalAPI.Instrument.GetInstruments()
-    'CSLib.API.GlobalAPI.Person.PostPerson(CSLib.Investors.Investor.GetInvestor(113), CSLib.Investors.PortfolioList.GetPortfolioList(113))
     Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(i.InvestorID)
     For Each p In PortfolioList
       CSLib.API.GlobalAPI.Person.PostPerson(i, p)
