@@ -28,6 +28,10 @@
           <singular:LoginStatus ID="loginStatus1" runat="server" ChangePasswordUrl="~/Account/ChangePassword.aspx" />
         </div>
 
+        <div style="float: right; margin-top: 20px; margin-right: 20px">
+          Version: <%=CSLib.CommonData.VersionNo%>
+        </div>
+
            <%-- Main Menu --%>
         <div class="MenuContainer">
           <singular:SiteMapDataSource ID="SiteMapMain" runat="server" SiteMapProvider="SiteMapMain" />
