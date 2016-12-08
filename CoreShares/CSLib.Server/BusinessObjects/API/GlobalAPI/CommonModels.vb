@@ -106,7 +106,7 @@
     Public Class c_percentage_allocation
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(number As Integer, unit_code As String)
+      Public Sub New(number As String, unit_code As String)
         Me.number = number
         Me.unit = New CommonModels.c_unit(unit_code)
       End Sub
