@@ -14,8 +14,11 @@ Namespace API.GlobalAPI
 
       Try
 
+        Dim country As String = "South Africa"
+        Dim countryOID As String = GlobalAPI.GetCountryOID("South Africa")
+
         Dim person As New c_person_post(I.FirstName, I.Surname, I.IDNo, I.FirstName(0), I.BirthDate, I.Gender, "English", "Single", I.Title,
-                                        I.CellNo, I.EmailAddress, "", "", I.AddressLine1, I.AddressLine2, "", I.Suburb, I.City, "", I.PostalCode)
+                                        I.CellNo, I.EmailAddress, "", "", I.AddressLine1, I.AddressLine2, "", I.Suburb, I.City, "", I.PostalCode, country, countryOID)
         Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(person, , False)
 
         Dim person_oid As String = ""
@@ -32,7 +35,7 @@ Namespace API.GlobalAPI
           ids = o.all_ids
           person_oid = ids(0).split(":")(3)
           'create the investor using the oid from the party
-          Dim investor As New Investor(person_oid, GlobalAPI.GetCountries, I.TaxNumber, person.personal_detail.id_number, "Email")
+          Dim investor As New Investor(person_oid, countryOID, I.TaxNumber, person.personal_detail.id_number, "Email")
           InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(investor, , False)
           result = GlobalAPI.GetResponseStreamResult(investor.GetMethod, HttpWebRequestType.POST, InputJson)
 
@@ -126,11 +129,12 @@ Namespace API.GlobalAPI
     Public Sub New(first_names As String, surname As String, id_number As String, initials As String, date_of_birth As Date,
                    gender As String, language As String, marital_status As String, title As String,
                    cell As String, email_address As String, home_phone As String, work_phone As String,
-                   line1 As String, line2 As String, line3 As String, suburb As String, city As String, region As String, code As String)
+                   line1 As String, line2 As String, line3 As String, suburb As String, city As String, region As String, code As String,
+                   country As String, countryOID As String)
 
       Me.personal_detail = New c_personal_detail(first_names, surname, id_number, initials, date_of_birth, gender, language, marital_status, title)
       Me.contact_details = New c_contact_details(id_number, String.Format("{0} {1}", first_names, surname), cell, email_address, "", "", home_phone, work_phone)
-      Me.physical_address = New c_address(id_number, String.Format("{0} {1}", first_names, surname), line1, line2, line3, suburb, city, region, code)
+      Me.physical_address = New c_address(id_number, String.Format("{0} {1}", first_names, surname), line1, line2, line3, suburb, city, region, code, country, countryOID)
 
     End Sub
 
@@ -274,7 +278,8 @@ Namespace API.GlobalAPI
   Public Class c_address
     Inherits Base.GlobalAPIModelBase
 
-    Public Sub New(id As String, name As String, line1 As String, line2 As String, line3 As String, suburb As String, city As String, region As String, code As String)
+    Public Sub New(id As String, name As String, line1 As String, line2 As String, line3 As String, suburb As String, city As String, region As String, code As String,
+                   country As String, countryOID As String)
 
       Me.address_owner = New c_party(id, name)
       Me.line1 = line1
@@ -284,7 +289,7 @@ Namespace API.GlobalAPI
       Me.city = city
       Me.region = region
       Me.code = code
-      Me.country = New c_country("12384898975269123", "South Africa")
+      Me.country = New c_country(countryOID, country)
 
     End Sub
 

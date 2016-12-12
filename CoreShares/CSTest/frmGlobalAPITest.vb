@@ -6,7 +6,7 @@
     InitializeComponent()
 
     ' Add any initialization after the InitializeComponent() call.
-    Singular.Settings.SetConnectionString("server=192.168.12.8\sql2012prod;Integrated Security=true;database=CoreShares_Test;uid=acronwright;password=cronwright")
+    Singular.Settings.SetConnectionString("server=192.168.12.8\sql2012prod;Integrated Security=false;database=CoreShares_Test;uid=acronwright;password=cronwright")
 
   End Sub
 
@@ -14,7 +14,7 @@
 
     CSLib.API.GlobalAPI.Person.PostPerson(CSLib.Investors.Investor.GetInvestor(530), CSLib.Investors.Portfolio.GetPortfolio(530, 585))
 
-    Dim rsult = CSLib.API.GlobalAPI.GlobalAPI.GetResponseStreamResult("https://tau-dev1.lautus.net/role/investors/options", CSLib.API.HttpWebRequestType.GET)
+    Dim rsult = CSLib.API.GlobalAPI.GlobalAPI.GetResponseStreamResult("https://tau-gfa-clone.lautus.net/rest/role/investors/options", CSLib.API.HttpWebRequestType.GET)
     CSLib.API.GlobalAPI.Withdrawals.GetWithdrawalOptions("7803215211087")
     Dim asd = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList("7704255088080", True)
     asd = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList("7704255088080", False)
@@ -45,7 +45,7 @@
       Dim y = CSLib.API.GlobalAPI.Contract.GetContractBalances(i.IDNo, CSLib.CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree)
 
     Next
-    Debug.Print(CSLib.API.GlobalAPI.GlobalAPI.GetCountries)
+    Debug.Print(CSLib.API.GlobalAPI.GlobalAPI.GetCountryOID)
     Dim b = i.InvestorBankDetailList(0)
     CSLib.API.GlobalAPI.Banks.PostBankAccount(b.AccountName, b.AccountNo, CSLib.CommonData.Lists.BankAccountTypeList.GetItem(b.BankAccountTypeID).BankAccountType,
                                               CSLib.CommonData.Lists.BankList.GetItem(b.BankID).BankID, b.BranchCode, "Default bank account", i.IDNo)
