@@ -3,7 +3,7 @@ Imports Csla.Serialization
 Public Class CommonData
   Inherits Singular.CommonData.CommonDataBase(Of CSCachedLists)
 
-  Public Const VersionNo As String = "1.0.1.3"
+  Public Const VersionNo As String = "1.0.1.4"
 
   <Serializable()>
   Public Class CSCachedLists
