@@ -876,7 +876,7 @@ Namespace Integration
       If Not IsNothing(Investor) Then
 
 
-        If Singular.Misc.IsNullNothingOrEmpty(CellNo) OrElse Investor.CellNo = CellNo Then Return "Cell Number Has Not Changed, or was not supplied."
+        If Singular.Misc.IsNullNothingOrEmpty(CellNo) OrElse Investor.CellNo = CellNo Then Return "Cell number has not changed or was not supplied."
 
         'Always verify Cell No with an SMS.
         OTPSMS = CSLib.Security.Crypto.GenerateOTP()
