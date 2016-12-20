@@ -445,14 +445,15 @@ Namespace Integration
         End If
       Next
 
-      If GlobalInstrumentBalance IsNot Nothing AndAlso Abs(Amount) <= (GlobalInstrumentBalance.ValueAvailable) Then
-        Return ""
-      Else
-        Return "Your sell instruction plus the related " & vbCrLf &
+      If GlobalInstrumentBalance Is Nothing Then
+        Return "Error fetching portfolio balance, please contact Coreshares for assistance."
+      ElseIf Abs(Amount) > (GlobalInstrumentBalance.ValueAvailable) Then
+        Return "Your sell instruction including the related " & vbCrLf &
                "costs exceed the amount in this " & vbCrLf &
                "account. Please enter a lower amount."
       End If
 
+      Return ""
 
     End Function
 
