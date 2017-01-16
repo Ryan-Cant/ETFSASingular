@@ -185,6 +185,7 @@ Namespace Scheduler
           rtr.MarkAsSent()
 
         Catch ex As Exception
+          WriteProgress(String.Format("Error Submitting recurring purchases. ({0})", Singular.Debug.RecurseExceptionMessage(ex)))
           'TODO fill in cancel reason and datetime
         Finally
           RecurringTradeRequestList.Save()

@@ -1,8 +1,8 @@
 <?xml version="1.0" standalone="yes"?>
 <Settings>
   <Connection>
-    <ServerName>SINGULARJHBDEV2\SQL2012</ServerName>
-    <DatabaseName>CoreShares_Dev</DatabaseName>
+    <ServerName>SINGULARJHBDEV2\SQL2012PROD</ServerName>
+    <DatabaseName>CoreShares_Test</DatabaseName>
     <IntegratedSecurityInd>True</IntegratedSecurityInd>
   </Connection>
 </Settings>

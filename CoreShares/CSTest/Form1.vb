@@ -21,8 +21,8 @@ Public Class Form1
       'Return "http://196.28.41.17/CoreSharesAPI_Dev/api/"
       'Return "http://192.168.16.4/CoreSharesAPI_Dev/api/"
       'Return "http://196.28.41.18/api/"
-      'Return "http://localhost/CSWeb.Api/api/" 'Plus Controller/ plus parameters
-      Return "http://13.93.154.193/api/api/"
+      Return "http://localhost/CSWeb.Api/api/" 'Plus Controller/ plus parameters
+      'Return "http://13.93.154.193/api/api/"
     End Get
   End Property
 

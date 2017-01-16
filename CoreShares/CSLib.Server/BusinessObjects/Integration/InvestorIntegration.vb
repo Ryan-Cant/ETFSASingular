@@ -184,31 +184,37 @@ Namespace Integration
         Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
         If Portfolio IsNot Nothing Then
-          ' First Create/find Existing Recurring Trade Requests
+
+          ' First Find Unsent Recurring Trade Requests
           Dim rtrl = CSLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(Portfolio.PortfolioID)
           Dim rtr As CSLib.Trades.RecurringTradeRequest
 
           If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
+
+            'Since we dont have any unsent, check for active.. 
             rtrl = CSLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Portfolio.PortfolioID, True)
+
             ' Check that there is only one record returned. Otherwise we have a problem.
             If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
-              ' New Trade Recurring Request
+              ' No active, so create a new one..
               rtr = CSLib.Trades.RecurringTradeRequest.NewRecurringTradeRequest
             Else
-              ' Submitted Active Recurring Trade Request
-              ' Dont overwrite, create a new Recurring Trade Request
-              rtrl.MarkAllNew()
-              rtr = rtrl(0)
+              ' Active Submitted Request found: Terminate existing and create new.
+              rtrl(0).EndDate = Now
+              rtrl.TrySave()
 
+              rtr = rtrl(0)
+              rtr.MarkAsNew()
+              rtr.RecurringTradeRequestDetailList.MarkAllNew()
+              rtr.SubmittedDateTime = Nothing
             End If
           Else
-            ' Unsubmitted Recurring Trade Request
+            ' Unsubmitted Recurring Trade Request Found.
             rtr = rtrl(0)
           End If
 
           With rtr
 
-            .SubmittedDateTime = Nothing
             .EndDate = Nothing
             .StartDate = Nothing
             .PortfolioID = Portfolio.PortfolioID
@@ -261,37 +267,44 @@ Namespace Integration
             rtrl = CSLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Portfolio.PortfolioID, True)
             ' Check that there is only one record returned. Otherwise we have a problem.
             If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
-              rtr = Nothing
+              Return Nothing
             Else
               ' Submitted Active Recurring Trade Request
               ' Dont overwrite, create a new Recurring Trade Request
-              rtrl.MarkAllNew()
+
+              rtrl(0).EndDate = Now
+              rtrl.TrySave()
+
               rtr = rtrl(0)
+              rtr.MarkAsNew()
+              rtr.RecurringTradeRequestDetailList.MarkAllNew()
+              rtr.SubmittedDateTime = Nothing
+              rtr.EndDate = Nothing
 
             End If
           Else
             ' Unsubmitted Recurring Trade Request
+
             rtr = rtrl(0)
+            ' rtr.EndDate = Now
+
+
           End If
+          If Not Singular.Misc.IsNullNothingOrEmpty(rtr) Then
+            With rtr
 
-          With rtr
-
-            .SubmittedDateTime = Nothing
-            .EndDate = Nothing
-
-            ' Create Purchase Trade Request
-            With rtr.RecurringTradeRequestDetailList
-              If .Count > 0 AndAlso Not .Where(Function(f) f.InstrumentID = InstrumentID).FirstOrDefault Is Nothing Then
-                ' Update
-                Dim Detail = .Where(Function(f) f.InstrumentID = InstrumentID).First
-                rtr.RecurringTradeRequestDetailList.Remove(Detail)
-              Else
-                Return Nothing
-              End If
+              ' Create Purchase Trade Request
+              With rtr.RecurringTradeRequestDetailList
+                If .Count > 0 AndAlso Not .Where(Function(f) f.InstrumentID = InstrumentID).FirstOrDefault Is Nothing Then
+                  ' Update
+                  Dim Detail = .Where(Function(f) f.InstrumentID = InstrumentID).First
+                  rtr.RecurringTradeRequestDetailList.Remove(Detail)
+                Else
+                  Return Nothing
+                End If
+              End With
             End With
-
-          End With
-
+          End If
           Return rtr
         Else
           Return Nothing
@@ -459,7 +472,7 @@ Namespace Integration
 
     Public Shared Function CheckAmountThreshold(GlobalInstrumentBalance As CSLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance, ByRef Amount As Decimal, ByRef NoOfUnits As Decimal) As Boolean
 
-      If Abs(Amount) < GlobalInstrumentBalance.ValueAvailable AndAlso Abs(Amount) >= (GlobalInstrumentBalance.ValueAvailable * 0.9) Then
+      If Abs(Amount) <= GlobalInstrumentBalance.ValueAvailable AndAlso Abs(Amount) >= (GlobalInstrumentBalance.ValueAvailable * 0.9) Then
         'Amount = 0
         NoOfUnits = -GlobalInstrumentBalance.UnitsAvailable
         Return True
