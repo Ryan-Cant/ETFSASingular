@@ -2,9 +2,9 @@
 Imports System.Web.Http
 Imports System.Net.Http
 
+
 Public Class DocumentController
   Inherits ApiController
-
   ''' <summary>
   ''' Inserts the supplied document and creates an Investor Document of Type ID Document
   ''' </summary>
@@ -17,11 +17,11 @@ Public Class DocumentController
     Dim Response As New APIResponse()
     Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
 
-
     Try
       ' First Save Document
       Dim Doc = Document.Save
       If Not IsNothing(Doc) Then
+
 
         Dim InvestorDocument = CSLib.Investors.InvestorDocument.NewInvestorDocument
         InvestorDocument.DocumentID = Doc.DocumentID

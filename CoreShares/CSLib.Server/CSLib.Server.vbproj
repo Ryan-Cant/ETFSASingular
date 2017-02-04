@@ -217,6 +217,7 @@
     <Compile Include="BusinessObjects\Trades\TradeRequest.vb" />
     <Compile Include="BusinessObjects\Trades\TradeRequestList.vb" />
     <Compile Include="CommonData.vb" />
+    <Compile Include="Helpers\MimeTypeHandler.vb" />
     <Compile Include="Helpers\MySqlEmbeddedResource.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">

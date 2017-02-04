@@ -58,6 +58,9 @@ Public Class WebApiApplication
     Singular.SmsSending.SmsSender.Settings.UserName = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).UserName
     Singular.SmsSending.SmsSender.Settings.Password = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).Password
 
+
+
+
   End Sub
 
   'Sub Application_Error(ByVal sender As Object, ByVal e As EventArgs)

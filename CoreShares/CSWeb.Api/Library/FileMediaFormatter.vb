@@ -46,6 +46,23 @@ Public Class FileMediaFormatter
 
     FileName = IO.Path.GetFileName(FileName)
 
+    'Check max file size is less than maximum allowed size (5BM)
+    If FileBytes.Length > 5242880 Then
+      Throw New HttpException(HttpStatusCode.RequestEntityTooLarge, "File Too Large, file must be less than 5MB")
+    End If
+
+    'Verify file type against supported list, using binary file check for Mime type.
+    Dim MimeType = CSLib.MimeTypeHandler.getMimeFromFileBytes(FileBytes)
+    If Not CSLib.MimeTypeHandler.CheckAllowedFileType(MimeType) Then
+      Throw New HttpException(HttpStatusCode.UnsupportedMediaType, "File type not supported, please upload a file from the supported file list.")
+    End If
+
+    '' Check that extension matches mime type
+    'Dim FileExtensionMimeType = Singular.Web.WebServices.FileDownloadHandler.GetMimeType(FileName)
+    'If FileExtensionMimeType <> MimeType Then
+    '  Throw New HttpException(HttpStatusCode.UnsupportedMediaType, "File type does not match file, please ensure that this file is in the correct format.")
+    'End If
+
     Return New Singular.Documents.Document(FileName, FileBytes)
 
   End Function
