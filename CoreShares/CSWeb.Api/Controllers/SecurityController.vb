@@ -34,7 +34,6 @@ Public Class SecurityController
 
     'Login 
     ''Singular.Encryption.GetStringHash(Password, True)},
-
     If Singular.Web.Security.WebPrinciple(Of CSLib.Security.CSIdentity).Login(
         New Singular.Security.IdentityCriterea With {.Username = LoginDetails.UserName, .Password = LoginDetails.Password},
         Singular.Web.Security.AuthType.HTTPHeader) Then
@@ -49,8 +48,6 @@ Public Class SecurityController
       Throw New HttpResponseException(HttpStatusCode.Unauthorized)
 
     End If
-
-
 
   End Function
 
