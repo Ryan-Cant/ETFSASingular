@@ -235,6 +235,10 @@ Public Class InvestorController
     Dim Response As New APIResponse()
     Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
 
+    If Model.NewPassword.Length < 8 Then
+      Throw New HttpException(412, "Invalid New Password.")
+    End If
+
     ' Verify Password
     Dim ChangePasswordRequest = New CSLib.Security.ChangePassword
     With ChangePasswordRequest

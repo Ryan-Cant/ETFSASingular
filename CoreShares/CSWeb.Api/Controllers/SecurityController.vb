@@ -66,6 +66,10 @@ Public Class SecurityController
     'APIHelpers.AddCustomResponseHeaders(HttpResponse)
     Try
 
+      If RegisterModel.Password.Length < 8 Then
+        Throw New HttpException(412, "Invalid password")
+      End If
+
       Dim Reg As New CSLib.Security.Registration()
 
       APIHelpers.BuildObjectFromModel(Reg, RegisterModel)
@@ -257,6 +261,11 @@ Public Class SecurityController
   ''' <remarks></remarks>
   <AllowAnonymous>
   Public Function UpdatePassword(<FromBody> ByVal UpdatePasswordModel As Api.Models.UpdatePassword) As APIResponse
+
+
+    If UpdatePasswordModel.NewPassword.Length < 8 Then
+      Throw New HttpException(412, "Invalid New Password")
+    End If
 
     ' Verify Email Address
 
