@@ -18,6 +18,19 @@ Public Class DocumentController
     Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
 
     Try
+
+      ''Check max file size is less than maximum allowed size (5BM)
+      'If Document.Document.Length > 5242880 Then
+      '  Throw New HttpException(HttpStatusCode.RequestEntityTooLarge, "File Too Large, file must be less than 5MB")
+      'End If
+
+      ''Verify file type against supported list, using binary file check for Mime type.
+      'Dim MimeType = CSLib.MimeTypeHandler.getMimeFromFileBytes(Document.Document)
+      'If Not CSLib.MimeTypeHandler.CheckAllowedFileType(MimeType) Then
+      '  Throw New HttpException(HttpStatusCode.UnsupportedMediaType, "File type not supported, please upload a file from the supported file list.")
+      'End If
+
+
       ' First Save Document
       Dim Doc = Document.Save
       If Not IsNothing(Doc) Then
@@ -58,7 +71,11 @@ Public Class DocumentController
 
 
     Catch ex As Exception
-      Throw New HttpException(HttpStatusCode.InternalServerError, "Document Failed to save")
+      If TypeOf ex Is HttpException Then
+        Throw ex
+      Else
+        Throw New HttpException(HttpStatusCode.InternalServerError, "Document Failed to save")
+      End If
     End Try
 
     Return Response
@@ -79,6 +96,18 @@ Public Class DocumentController
     Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
 
     Try
+
+      ''Check max file size is less than maximum allowed size (5BM)
+      'If Document.Document.Length > 5242880 Then
+      '  Throw New HttpException(HttpStatusCode.RequestEntityTooLarge, "File Too Large, file must be less than 5MB")
+      'End If
+
+      ''Verify file type against supported list, using binary file check for Mime type.
+      'Dim MimeType = CSLib.MimeTypeHandler.getMimeFromFileBytes(Document.Document)
+      'If Not CSLib.MimeTypeHandler.CheckAllowedFileType(MimeType) Then
+      '  Throw New HttpException(HttpStatusCode.UnsupportedMediaType, "File type not supported, please upload a file from the supported file list.")
+      'End If
+
       ' First Save Document
       Dim Doc = Document.Save
       If Not IsNothing(Doc) Then
@@ -121,7 +150,6 @@ Public Class DocumentController
       Else
         Throw New HttpException(HttpStatusCode.InternalServerError, "Document Failed to save")
       End If
-
     End Try
 
     Return Response

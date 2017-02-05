@@ -46,6 +46,7 @@ Public Class SecurityController
 
     Else
       Throw New HttpResponseException(HttpStatusCode.Unauthorized)
+
     End If
 
   End Function

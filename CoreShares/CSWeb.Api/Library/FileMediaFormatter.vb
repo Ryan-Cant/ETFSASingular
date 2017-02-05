@@ -57,12 +57,6 @@ Public Class FileMediaFormatter
       Throw New HttpException(HttpStatusCode.UnsupportedMediaType, "File type not supported, please upload a file from the supported file list.")
     End If
 
-    '' Check that extension matches mime type
-    'Dim FileExtensionMimeType = Singular.Web.WebServices.FileDownloadHandler.GetMimeType(FileName)
-    'If FileExtensionMimeType <> MimeType Then
-    '  Throw New HttpException(HttpStatusCode.UnsupportedMediaType, "File type does not match file, please ensure that this file is in the correct format.")
-    'End If
-
     Return New Singular.Documents.Document(FileName, FileBytes)
 
   End Function
