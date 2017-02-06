@@ -156,6 +156,23 @@ Namespace Security
       MyBase.AddBusinessRules()
 
       Me.BusinessRules.AddRule(New CheckEmailAddressRule(EmailAddressProperty))
+     
+      With AddWebRule(PasswordProperty)
+        .ServerRuleFunction =
+          Function(r)
+            Dim Message As String = ""
+            Dim NewPassword = r.GetProperty(PasswordProperty)
+            If Not Singular.Misc.IsNullNothingOrEmpty(NewPassword) AndAlso NewPassword <> Password_Mask Then
+              If Singular.Security.PasswordPolicy.EnforcePasswordPolicy AndAlso Not Singular.Security.PasswordPolicy.ValidatePassword(NewPassword, Message) Then
+                Return Message
+              End If
+            End If
+
+            Return ""
+          End Function
+
+      End With
+
 
 
     End Sub

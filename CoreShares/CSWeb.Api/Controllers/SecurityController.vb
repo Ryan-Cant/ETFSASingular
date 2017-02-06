@@ -66,10 +66,6 @@ Public Class SecurityController
     'APIHelpers.AddCustomResponseHeaders(HttpResponse)
     Try
 
-      If RegisterModel.Password.Length < 8 Then
-        Throw New HttpException(412, "Invalid password")
-      End If
-
       Dim Reg As New CSLib.Security.Registration()
 
       APIHelpers.BuildObjectFromModel(Reg, RegisterModel)
@@ -262,9 +258,19 @@ Public Class SecurityController
   <AllowAnonymous>
   Public Function UpdatePassword(<FromBody> ByVal UpdatePasswordModel As Api.Models.UpdatePassword) As APIResponse
 
-
-    If UpdatePasswordModel.NewPassword.Length < 8 Then
-      Throw New HttpException(412, "Invalid New Password")
+    Dim Response As New APIResponse()
+    Response.ObjectType = "UpdatePassword"
+    Dim Message As String = ""
+    Singular.Security.PasswordPolicy.ValidatePassword(UpdatePasswordModel.NewPassword, Message)
+    If Message <> "" Then
+      Dim ae = New APIValidationMessage()
+      ae.Detail = Message
+      ae.PrimaryProperty = "UpdatePassword"
+      Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+      ApiErrorList.Add(ae)
+      Response.APIValidationMessageList = ApiErrorList
+      Response.Success = False
+      Return Response
     End If
 
     ' Verify Email Address
@@ -275,10 +281,6 @@ Public Class SecurityController
     cProc.CommandType = CommandType.StoredProcedure
     cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
     cProc = cProc.Execute()
-
-    Dim Response As New APIResponse()
-    'Response.GUID = guid
-    Response.ObjectType = "UpdatePassword"
 
     If cProc.DataRow(0) = 0 Then
       Response.Success = False

@@ -16,9 +16,10 @@
       End Get
     End Property
 
-    Protected Overrides Sub AddCustomPasswordRule()
-      'Add custom password rule.
-    End Sub
+    'Protected Overrides Sub AddCustomPasswordRule()
+    '  'Add custom password rule.
+    '  BusinessRules.AddRule(New PasswordRule(PasswordProperty, UserIDProperty))
+    'End Sub
 
     Public Shared Function NewUser() As User
 

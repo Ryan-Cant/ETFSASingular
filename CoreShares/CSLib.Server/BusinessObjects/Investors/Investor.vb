@@ -4,6 +4,7 @@ Imports Csla.Serialization
 Imports Csla.Data
 Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
+
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
 #End If

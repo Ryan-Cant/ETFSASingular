@@ -235,8 +235,17 @@ Public Class InvestorController
     Dim Response As New APIResponse()
     Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
 
-    If Model.NewPassword.Length < 8 Then
-      Throw New HttpException(412, "Invalid New Password.")
+    Response.ObjectType = "UpdatePassword"
+    Dim Message As String = ""
+    Singular.Security.PasswordPolicy.ValidatePassword(Model.NewPassword, Message)
+    If Message <> "" Then
+      Dim ae = New APIValidationMessage()
+      ae.Detail = Message
+      ae.PrimaryProperty = "New Password"
+      ApiErrorList.Add(ae)
+      Response.APIValidationMessageList = ApiErrorList
+      Response.Success = False
+      Return Response
     End If
 
     ' Verify Password

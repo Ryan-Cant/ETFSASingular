@@ -59,7 +59,13 @@ Public Class WebApiApplication
     Singular.SmsSending.SmsSender.Settings.Password = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).Password
 
 
-
+    Singular.Security.PasswordPolicy = New Singular.Security.PasswordPolicyDefinition With {.MinPasswordLength = 8,
+                                                                                        .MaxPasswordLength = 100,
+                                                                                        .PasswordExpiryDays = 0,
+                                                                                        .MonthsPasswordNeedsToBeUnique = 0,
+                                                                                        .WarningPasswordExpiresDays = 0,
+                                                                                        .AllowConsecutiveCharacters = True
+                                                                                        }
 
   End Sub
 
