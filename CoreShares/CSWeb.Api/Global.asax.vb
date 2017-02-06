@@ -69,6 +69,12 @@ Public Class WebApiApplication
 
   End Sub
 
+  Protected Sub Application_PreSendRequestHeaders()
+    Response.Headers.Remove("Server")
+    Response.Headers.Remove("X-AspNet-Version")
+    Response.Headers.Remove("X-AspNetMvc-Version")
+  End Sub
+
   'Sub Application_Error(ByVal sender As Object, ByVal e As EventArgs)
   '  Singular.Web.WebError.HandleApplicationError()
   'End Sub
