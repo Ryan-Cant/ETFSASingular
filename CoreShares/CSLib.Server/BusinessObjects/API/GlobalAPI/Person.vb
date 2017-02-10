@@ -35,7 +35,7 @@ Namespace API.GlobalAPI
           ids = o.all_ids
           person_oid = ids(0).split(":")(3)
           'create the investor using the oid from the party
-          Dim investor As New Investor(person_oid, countryOID, I.TaxNumber, person.personal_detail.id_number, "Email")
+          Dim investor As New Investor(person_oid, countryOID, I.TaxNumber, person.personal_detail.id_number, "Email to Investor")
           InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(investor, , False)
           result = GlobalAPI.GetResponseStreamResult(investor.GetMethod, HttpWebRequestType.POST, InputJson)
 
