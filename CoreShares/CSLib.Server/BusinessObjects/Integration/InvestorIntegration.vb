@@ -594,7 +594,7 @@ Namespace Integration
 
       ContractBalances.IRR = IRR
       ContractBalances.NetContributions = NetContributions
-
+      ContractBalances.Dividends = CSLib.Investors.ROPortfolioDistributionList.GetROPortfolioDistributionList(Investor.IDNo, TaxFree).GetNetAmount
       'Dim links = (From pt In PendingTrades
       '            Where Not String.IsNullOrEmpty(pt.self_link)
       '            Group By pt.self_link Into Group

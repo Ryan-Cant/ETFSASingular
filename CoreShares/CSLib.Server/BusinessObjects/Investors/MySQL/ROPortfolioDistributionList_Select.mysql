@@ -1,0 +1,9 @@
+Select pd.policy_number, pd.product_name, pd.instrument_name, pd.instrument_code, pd.reinvestment_date,
+pd.reinvestment_amount, pd.reinvestment_price, round(pd.reinvestment_amount*pd.reinvestment_price,2) as reinvested_value, pd.investor
+From {database_name}.portfolio_distribution as pd
+inner join {database_name}.contract c ON pd.policy_number = c.policy_no
+inner join {database_name}.investor i ON c.investor_id = i.id
+inner join {database_name}.party p ON p.id = i.party_id
+where pd.reinvestment_date >= date_add(now(), interval -1 year)
+	and p.id_no = @IDNo
+	and pd.product_name = @product;
