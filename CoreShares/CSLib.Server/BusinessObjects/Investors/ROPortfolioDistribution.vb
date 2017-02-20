@@ -73,7 +73,7 @@ Namespace Investors
       End Get
     End Property
 
-    Public Shared reinvestment_amountProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.reinvestment_amount, "reinvestment_amount", 0)
+    Public Shared reinvestment_amountProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.reinvestment_amount, "reinvestment_amount", 0)
     ''' <summary>
     ''' Gets the amount value
     ''' </summary>
@@ -84,7 +84,7 @@ Namespace Investors
       End Get
     End Property
 
-    Public Shared reinvestment_priceProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.reinvestment_price, "reinvestment_price", 0)
+    Public Shared reinvestment_priceProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.reinvestment_price, "reinvestment_price", 0)
     ''' <summary>
     ''' Gets the amount value
     ''' </summary>
@@ -95,7 +95,7 @@ Namespace Investors
       End Get
     End Property
 
-    Public Shared reinvested_valueProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.reinvested_value, "reinvested_value", 0)
+    Public Shared reinvested_valueProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.reinvested_value, "reinvested_value", 0)
     ''' <summary>
     ''' Gets the amount value
     ''' </summary>
@@ -155,9 +155,22 @@ Namespace Investors
         LoadProperty(instrument_nameProperty, .GetString(2))
         LoadProperty(instrument_codeProperty, .GetString(3))
         LoadProperty(reinvestment_dateProperty, .GetDateTime(4))
-        LoadProperty(reinvestment_amountProperty, .GetDecimal(5))
-        LoadProperty(reinvestment_priceProperty, .GetDecimal(6))
-        LoadProperty(reinvested_valueProperty, .GetDecimal(7))
+
+        Dim tmp As Decimal = 0
+        Decimal.TryParse(.GetString(5), tmp)
+        LoadProperty(reinvestment_amountProperty, tmp)
+        'LoadProperty(reinvestment_amountProperty, .GetDecimal(5))
+
+        tmp = 0
+        Decimal.TryParse(.GetString(6), tmp)
+        LoadProperty(reinvestment_priceProperty, tmp)
+        'LoadProperty(reinvestment_priceProperty, .GetDecimal(6))
+
+        tmp = 0
+        Decimal.TryParse(.GetString(7), tmp)
+        LoadProperty(reinvested_valueProperty, tmp)
+        'LoadProperty(reinvested_valueProperty, .GetDecimal(7))
+
         LoadProperty(investorProperty, .GetString(8))
         LoadProperty(TaxFreeProperty, TaxFree)
       End With
