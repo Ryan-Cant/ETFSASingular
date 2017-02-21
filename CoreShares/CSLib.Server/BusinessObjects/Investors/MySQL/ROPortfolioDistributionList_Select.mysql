@@ -1,6 +1,12 @@
-Select pd.policy_number, pd.product_name, pd.instrument_name, pd.instrument_code, pd.reinvestment_date,
-pd.reinvestment_amount, pd.reinvestment_price, round(pd.reinvestment_amount*pd.reinvestment_price,2) as reinvested_value, pd.investor
-From {database_name}.portfolio_distribution as pd
+Select pd.policy_number as 'Contract Number',
+pd.product_name as 'Product',
+pd.instrument_name as 'Instrument Name',
+pd.instrument_code as 'Instrument Code',
+pd.reinvestment_date as 'Reinvestment Date',
+if(pd.instrument_code = 'HPMMF', pd.reinvestment_amount, '') as 'Reinvested Units',
+if(pd.instrument_code = 'HPMMF', pd.reinvestment_price, '') as 'Reinvestment Price',
+if(pd.instrument_code = 'HPMMF', round(pd.reinvestment_amount*pd.reinvestment_price,2), round(pd.reinvestment_amount,2)) as 'reinvested_value'
+From portfolio_distribution as pd
 inner join {database_name}.contract c ON pd.policy_number = c.policy_no
 inner join {database_name}.investor i ON c.investor_id = i.id
 inner join {database_name}.party p ON p.id = i.party_id
