@@ -99,7 +99,7 @@ Namespace API.GlobalAPI
     End Function
 
     Public Shared Function CheckContract(Investor As Investors.Investor, Portfolio As Investors.Portfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False,
-                                         Optional contract As CSLib.API.GlobalAPI.Contract.Get_Contract = Nothing) As Boolean
+                                               Optional ByRef contract As CSLib.API.GlobalAPI.Contract.Get_Contract = Nothing) As Boolean
 
       Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
       contract = CSLib.API.GlobalAPI.Contract.GetContract(Investor.IDNo, TaxFree)

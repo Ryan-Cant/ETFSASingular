@@ -12,6 +12,10 @@
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
 
+    Dim sasda As New CoreShares.Service.GlobalScheduleProgram
+    sasda.TestTimeUp()
+
+
     Dim BankAccNo As String = "62638068595"
     Dim c = CSLib.API.GlobalAPI.Contract.GetContract("8604255864086", False)
     Dim x = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(c, BankAccNo)
