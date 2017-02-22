@@ -17,7 +17,7 @@ Namespace API.GlobalAPI
 
     Public Shared Function GetBankAccount(bank As CSLib.Investors.InvestorBankDetail, investor As CSLib.Investors.Investor, AutoAdd As Boolean) As Get_BankAccounts
 
-      Dim result As String = GlobalAPI.GetResponseStreamResult(String.Format("/rest/bank_accounts/account_number/{0}", bank.AccountNo), HttpWebRequestType.GET)
+      Dim result As String = GlobalAPI.GetResponseStreamResult(String.Format("/rest/bank_accounts/bank_account_urn/{0}", bank.AccountNo), HttpWebRequestType.GET)
       If String.IsNullOrEmpty(result) Then
         If AutoAdd Then
           Dim bat = CommonData.Lists.BankAccountTypeList.GetItem(bank.BankAccountTypeID)
@@ -25,11 +25,13 @@ Namespace API.GlobalAPI
           result = Banks.PostBankAccount(bank.AccountName, bank.AccountNo, bat.BankAccountType, b.BankName, bank.BranchCode, bank.AccountName, investor.IDNo)
           Dim obj = System.Web.Helpers.Json.Decode(result)
           Dim ba As New Get_BankAccounts(obj.account_holder_name, obj.account_number, obj.description, obj.id.split(":")(3))
+          result = GlobalAPI.GetResponseStreamResult(String.Format("/rest/bank_accounts/account_number/{0}", bank.AccountNo), HttpWebRequestType.GET)
           Return ba
         Else
           Return Nothing
         End If
-      Else
+      End If
+      If String.IsNullOrEmpty(result) Then
         Dim obj = System.Web.Helpers.Json.Decode(result)
         Dim ba As New Get_BankAccounts(obj.account_holder_name, obj.account_number, obj.description, obj.id.split(":")(3))
         Return ba

@@ -6,97 +6,16 @@
     InitializeComponent()
 
     ' Add any initialization after the InitializeComponent() call.
-    Singular.Settings.SetConnectionString("server=192.168.12.8\sql2012prod;Integrated Security=false;database=CoreShares_Test;uid=acronwright;password=cronwright")
+    Singular.Settings.SetConnectionString("server=192.168.12.8\sql2012prod;Integrated Security=true;database=CoreShares_Test;uid=acronwright;password=cronwright")
 
   End Sub
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
 
-    CSLib.API.GlobalAPI.Person.PostPerson(CSLib.Investors.Investor.GetInvestor(530), CSLib.Investors.Portfolio.GetPortfolio(530, 585))
+    Dim i = CSLib.Investors.Investor.GetInvestor(528)
+    Dim bd = i.InvestorBankDetailList
+    Dim x = CSLib.API.GlobalAPI.Banks.GetBankAccount(bd(0), i, True)
 
-    Dim rsult = CSLib.API.GlobalAPI.GlobalAPI.GetResponseStreamResult("https://tau-gfa-clone.lautus.net/rest/role/investors/options", CSLib.API.HttpWebRequestType.GET)
-    CSLib.API.GlobalAPI.Withdrawals.GetWithdrawalOptions("7803215211087")
-    Dim asd = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList("7704255088080", True)
-    asd = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList("7704255088080", False)
-
-
-    Dim amt As Decimal = 0
-    If CSLib.API.GlobalAPI.Contributions.PendingDirectDebitTradeDone("https://tau-gfa-clone.lautus.net/rest/instructions/lump_sum_contributions/urn:tau:persistent:209417382764309364:0", amt) Then
-
-    End If
-    Dim s = CSLib.Scheduler.SchedulerTradeRequest.NewSchedulerTradeRequest
-    s.SubmitTradesToGlobal(Nothing)
-    'Dim s As New CoreShares.Service.GlobalScheduleProgram
-    's.TestTimeUp()
-
-    Dim i = CSLib.Investors.Investor.GetInvestor(354)
-    Dim rate = CSLib.API.GlobalAPI.Contract.GetIRRCalculation(i.IDNo, True)
-    rate = CSLib.API.GlobalAPI.Contract.GetIRRCalculation(i.IDNo, False)
-
-    CSLib.API.GlobalAPI.Instrument.GetInstruments()
-    Dim InstrumentList = CSLib.Maintenance.InstrumentList.GetInstrumentList()
-    'CSLib.Integration.InvestorIntegration.UpdateInstrumentListPrices(InstrumentList)
-
-    'still to test
-    'CSLib.API.GlobalAPI.Instrument.GetInstruments()
-    Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(i.InvestorID)
-    For Each p In PortfolioList
-      CSLib.API.GlobalAPI.Person.PostPerson(i, p)
-      Dim y = CSLib.API.GlobalAPI.Contract.GetContractBalances(i.IDNo, CSLib.CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree)
-
-    Next
-    Debug.Print(CSLib.API.GlobalAPI.GlobalAPI.GetCountryOID)
-    Dim b = i.InvestorBankDetailList(0)
-    CSLib.API.GlobalAPI.Banks.PostBankAccount(b.AccountName, b.AccountNo, CSLib.CommonData.Lists.BankAccountTypeList.GetItem(b.BankAccountTypeID).BankAccountType,
-                                              CSLib.CommonData.Lists.BankList.GetItem(b.BankID).BankID, b.BranchCode, "Default bank account", i.IDNo)
-    CSLib.API.GlobalAPI.Contract.CheckContract(CSLib.Investors.Investor.GetInvestor(CInt(InputBox("InvestorID"))), CInt(InputBox("PortfolioID")), False)
-    ' CSLib.Scheduler.SchedulerTradeRequestList.SubmitTradesToGlobal()
-    'Exit Sub
-
-    'CSLib.API.GlobalAPI.Banks.GetBankAccount("62155477123")
-
-    'Dim str As String = "[{""info"": {""update_from"": ""VS0"", ""update_to"": ""VS1"", ""update_type"": ""PROFILE VERIFICATION STATUS CHANGE""}, ""timestamp"": ""2016-02-15T14:32:36.368429+00:00"", ""triggered_alert"": ""WHEN A USERS VERIFICATION STATUS CHANGES"", ""tim_id"": ""TIM_9DFF707B-84589E67-1D575E2A"", ""module"": null}]"
-    'Dim obj As CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange() = Newtonsoft.Json.JsonConvert.DeserializeObject(Of CSLib.API.ThisIsMe.CallBacks.VerificationStatusChange())(str)
-
-    Dim Investor = CSLib.Investors.Investor.GetInvestor(139)
-    Dim x = CSLib.API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, False)
-    x = CSLib.API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, False)
-    For Each p In PortfolioList
-      Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree
-      Dim b1 = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, Singular.Misc.Dates.DateMonthStart(Now), Singular.Misc.Dates.DateMonthEnd(Now))
-      Dim b2 = CSLib.API.GlobalAPI.Statement.GetSummaryStatement(Investor.IDNo, TaxFree, Singular.Misc.Dates.DateMonthStart(Now), Singular.Misc.Dates.DateMonthEnd(Now))
-      'CSLib.Integration.InvestorIntegration.CheckAvailableBalance(Investor, p.PortfolioID, 0)
-      Dim ms As New IO.MemoryStream(b1)
-      Dim file As New IO.FileStream("contract_detailed_statement_pdf.pdf", IO.FileMode.Create)
-      ms.CopyTo(file)
-      file.Close()
-      ms = New IO.MemoryStream(b2)
-      file = New IO.FileStream("contract_summary_statement_pdf.pdf", IO.FileMode.Create)
-      ms.CopyTo(file)
-      file.Close()
-    Next
-
-    'CSLib.API.GlobalAPI.Withdrawals.PostRecurringWithdrawal("8303195068085", True, Now, 6, 1000, "Monthly", "March", "162411061562066939", 100, {""}, {100})
-
-    CSLib.API.GlobalAPI.Person.GetRoles("8303195068085")
-
-    CSLib.API.GlobalAPI.Contract.PostContract("8303195068085", True, "162411061562066939")
-    CSLib.API.GlobalAPI.Contract.GetContract("8303195068085", False)
-    'CSLib.API.GlobalAPI.Contributions.PostLumpSumContribution("8303195068085", False, 30000)
-    'CSLib.API.GlobalAPI.Contributions.PostRecurringContribution("8303195068085", False, 2000)
-    CSLib.API.GlobalAPI.Contributions.GetRecurringContribution("8303195068085", False)
-    CSLib.API.GlobalAPI.Contributions.CancelRecurringContribution("8303195068085", False)
-
-    'CSLib.API.GlobalAPI.PostPerson()
-    ' CSLib.API.GlobalAPI.GetContractOptions()
-    'CSLib.API.GlobalAPI.GetPeopleOptions()
-    'CSLib.API.GlobalAPI.GetStatement()
-    'CSLib.API.Banks.PostBankAccount("8303195068085")
-    'CSLib.API.Banks.GetBankAccountOptions()
-
-    'CSLib.API.Instructions.SubmitTrade.
-
-    MsgBox("Done")
   End Sub
 
   Private Sub TestCallBack()
