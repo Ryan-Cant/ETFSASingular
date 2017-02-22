@@ -98,10 +98,11 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Public Shared Function CheckContract(Investor As Investors.Investor, Portfolio As Investors.Portfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False) As Boolean
+    Public Shared Function CheckContract(Investor As Investors.Investor, Portfolio As Investors.Portfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False,
+                                         Optional contract As CSLib.API.GlobalAPI.Contract.Get_Contract = Nothing) As Boolean
 
       Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
-      Dim contract = CSLib.API.GlobalAPI.Contract.GetContract(Investor.IDNo, TaxFree)
+      contract = CSLib.API.GlobalAPI.Contract.GetContract(Investor.IDNo, TaxFree)
       If contract Is Nothing Then
         If AutoAdd Then
           'create it
@@ -195,6 +196,14 @@ Namespace API.GlobalAPI
       'For Each obj
 
       Return pb
+
+    End Function
+
+    Shared Function GetContractOptions(contract_oid As String)
+
+      Dim link = String.Format("/rest/instructions/lump_sum_contributions/options?contract_id=urn:tau:persistent:{0}:0", contract_oid)
+      Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET)
+      Return result
 
     End Function
 

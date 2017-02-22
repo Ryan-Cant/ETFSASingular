@@ -60,7 +60,8 @@ Namespace Scheduler
           Dim portfolio = Investors.Portfolio.GetPortfolio(purchase.InvestorID, purchase.PortfolioID)
           Dim investor = Investors.Investor.GetInvestor(portfolio.InvestorID)
           Dim WasAdded = False
-          If Not CSLib.API.GlobalAPI.Contract.CheckContract(investor, portfolio, True, WasAdded) Then
+          Dim contract As CSLib.API.GlobalAPI.Contract.Get_Contract = Nothing
+          If Not CSLib.API.GlobalAPI.Contract.CheckContract(investor, portfolio, True, WasAdded, contract) Then
 
             'this will check if the person exists and then if the contract exists. If either do not exist they will be added
             purchase.CancelledDateTime = Now
@@ -89,7 +90,8 @@ Namespace Scheduler
                     InstrumentAmounts(max) += (100 - TotalAmountSplit)
                   End If
 
-                  Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, investor, True).id
+                  'Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, investor, True).id
+                  Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank.AccountNo)
 
                   Dim self_link As String = ""
                   Dim FailedReason As String = ""
@@ -174,7 +176,9 @@ Namespace Scheduler
                                      Join ins In CommonData.Lists.InstrumentList On rtrd.InstrumentID Equals ins.InstrumentID
                                      Select ins.InstrumentCode, rtrd.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / TotalAmount * 100, 2))
 
-            Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, i, True).id
+            'Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, i, True).id
+            Dim contract As CSLib.API.GlobalAPI.Contract.Get_Contract = CSLib.API.GlobalAPI.Contract.GetContract(i.IDNo, CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree)
+            Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank.AccountNo)
 
             Dim StartDate As Date = New Date(rtr.StartDate.Value.Year, rtr.StartDate.Value.Month, rtr.DebitOrderDay)
             While StartDate < Now
@@ -209,7 +213,9 @@ Namespace Scheduler
           Dim portfoliotype = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
           Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
 
-          Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, investor, True).id
+          'Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, investor, True).id
+          Dim contract As CSLib.API.GlobalAPI.Contract.Get_Contract = CSLib.API.GlobalAPI.Contract.GetContract(investor.IDNo, CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID).TaxFree)
+          Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank.AccountNo)
 
           Dim TotalAmount = sale.TradeRequestList.Sum(Function(f) f.Amount)
           Dim InstrumentAmounts = (From s In sale.TradeRequestList
