@@ -92,13 +92,6 @@ Namespace Scheduler
 
                   'Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, investor, True).id
                   Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank, investor, True)
-                  If String.IsNullOrEmpty(bank_oid) Then
-                    CSLib.API.GlobalAPI.Banks.PostBankAccount(bank.AccountName, bank.AccountNo,
-                                                              CommonData.Lists.BankAccountTypeList.GetItem(bank.BankAccountTypeID).BankAccountType,
-                                                              CommonData.Lists.BankList.GetItem(bank.BankID).BankName, bank.BranchCode, "", investor.IDNo)
-
-                  End If
-
 
                   Dim self_link As String = ""
                   Dim FailedReason As String = ""

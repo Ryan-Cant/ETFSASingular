@@ -31,9 +31,11 @@ Namespace API.GlobalAPI
           Dim b = CommonData.Lists.BankList.GetItem(Bank.BankID)
           result = Banks.PostBankAccount(Bank.AccountName, Bank.AccountNo, bat.BankAccountType, b.BankName, Bank.BranchCode, Bank.AccountName, Investor.IDNo)
           Dim obj1 = System.Web.Helpers.Json.Decode(result)
-          Dim ba As New Get_BankAccounts(obj1.account_holder_name, obj1.account_number, obj1.description, obj1.id.split(":")(3))
-          result = GlobalAPI.GetResponseStreamResult(String.Format("/rest/bank_accounts/account_number/{0}", Bank.AccountNo), HttpWebRequestType.GET)
-          query = ba.id
+
+          Return obj1.subject.id.ToString.Split(":")(3)
+
+          'Dim ba As New Get_BankAccounts(obj1.account_holder_name, obj1.account_number, obj1.description, obj1.id.split(":")(3))
+          'query = ba.id
         Else
           Return ""
         End If
