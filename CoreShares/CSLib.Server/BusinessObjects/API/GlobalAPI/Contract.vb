@@ -17,7 +17,7 @@ Namespace API.GlobalAPI
         If obj Is Nothing Then Return 0.0
 
         Dim rate = list.CalculateIRR(c.number, obj.ValuationDate, obj.TotalBalance)
-        Return rate
+        Return rate * 100
       Catch ex As Exception
         GlobalAPI.LogJsonResponse("API.GlobalAPI.Contract.GetIRRCalculation", "Error", ex.Message)
         Return 0

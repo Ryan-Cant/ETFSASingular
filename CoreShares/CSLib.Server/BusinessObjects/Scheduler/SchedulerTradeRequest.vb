@@ -91,7 +91,14 @@ Namespace Scheduler
                   End If
 
                   'Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, investor, True).id
-                  Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank.AccountNo)
+                  Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank, investor, True)
+                  If String.IsNullOrEmpty(bank_oid) Then
+                    CSLib.API.GlobalAPI.Banks.PostBankAccount(bank.AccountName, bank.AccountNo,
+                                                              CommonData.Lists.BankAccountTypeList.GetItem(bank.BankAccountTypeID).BankAccountType,
+                                                              CommonData.Lists.BankList.GetItem(bank.BankID).BankName, bank.BranchCode, "", investor.IDNo)
+
+                  End If
+
 
                   Dim self_link As String = ""
                   Dim FailedReason As String = ""
@@ -178,7 +185,7 @@ Namespace Scheduler
 
             'Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, i, True).id
             Dim contract As CSLib.API.GlobalAPI.Contract.Get_Contract = CSLib.API.GlobalAPI.Contract.GetContract(i.IDNo, CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree)
-            Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank.AccountNo)
+            Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank, i, True)
 
             Dim StartDate As Date = New Date(rtr.StartDate.Value.Year, rtr.StartDate.Value.Month, rtr.DebitOrderDay)
             While StartDate < Now
@@ -215,7 +222,7 @@ Namespace Scheduler
 
           'Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, investor, True).id
           Dim contract As CSLib.API.GlobalAPI.Contract.Get_Contract = CSLib.API.GlobalAPI.Contract.GetContract(investor.IDNo, CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID).TaxFree)
-          Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank.AccountNo)
+          Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank, investor, True)
 
           Dim TotalAmount = sale.TradeRequestList.Sum(Function(f) f.Amount)
           Dim InstrumentAmounts = (From s In sale.TradeRequestList

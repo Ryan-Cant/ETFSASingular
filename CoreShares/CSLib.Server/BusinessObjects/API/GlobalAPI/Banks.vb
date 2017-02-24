@@ -15,15 +15,30 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Public Shared Function GetBankAccountOID(c As Contract.Get_Contract, BankAccNo As String) As String
+    Public Shared Function GetBankAccountOID(c As Contract.Get_Contract, Bank As Investors.InvestorBankDetail, Investor As Investors.Investor, AutoAdd As Boolean) As String
 
       Dim result = CSLib.API.GlobalAPI.Contract.GetContractOptions(c.id)
       Dim obj = System.Web.Helpers.Json.Decode(result)
       'Dim BankAccNo As String = "62638068595"
       Dim query = (From a In DirectCast(obj.payment_method_bank_accounts.elements, System.Web.Helpers.DynamicJsonArray)
                  From b In DirectCast(a.bank_accounts.elements, System.Web.Helpers.DynamicJsonArray)
-                 Where DirectCast(b.text, String).Contains(BankAccNo)
+                 Where DirectCast(b.text, String).Contains(Bank.AccountNo)
                  Select id = b.all_ids(0).ToString.Split(":")(3)).FirstOrDefault
+
+      If String.IsNullOrEmpty(query) Then
+        If AutoAdd Then
+          Dim bat = CommonData.Lists.BankAccountTypeList.GetItem(Bank.BankAccountTypeID)
+          Dim b = CommonData.Lists.BankList.GetItem(Bank.BankID)
+          result = Banks.PostBankAccount(Bank.AccountName, Bank.AccountNo, bat.BankAccountType, b.BankName, Bank.BranchCode, Bank.AccountName, Investor.IDNo)
+          Dim obj1 = System.Web.Helpers.Json.Decode(result)
+          Dim ba As New Get_BankAccounts(obj1.account_holder_name, obj1.account_number, obj1.description, obj1.id.split(":")(3))
+          result = GlobalAPI.GetResponseStreamResult(String.Format("/rest/bank_accounts/account_number/{0}", Bank.AccountNo), HttpWebRequestType.GET)
+          query = ba.id
+        Else
+          Return ""
+        End If
+      End If
+
       Return query
 
     End Function

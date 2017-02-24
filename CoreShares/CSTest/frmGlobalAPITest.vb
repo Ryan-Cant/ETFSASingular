@@ -18,7 +18,8 @@
 
     Dim BankAccNo As String = "62638068595"
     Dim c = CSLib.API.GlobalAPI.Contract.GetContract("8604255864086", False)
-    Dim x = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(c, BankAccNo)
+    Dim i = CSLib.Investors.Investor.GetInvestor(523)
+    Dim x = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(c, i.InvestorBankDetailList(0), i, True)
 
     Dim result = CSLib.API.GlobalAPI.Contract.GetContractOptions(c.id)
     Dim obj = System.Web.Helpers.Json.Decode(result)
