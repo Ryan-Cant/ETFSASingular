@@ -58,7 +58,7 @@
     End Get
   End Property
 
-  Protected Overrides Function HideConnectionPassword() As String
+  Protected Overrides Function HideConnectionPassword() As Boolean
     Return True
   End Function
 
