@@ -58,12 +58,12 @@ Namespace API.GlobalAPI
         Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).TaxFreeSavingsPlanName
         l = String.Format("/rest/products/urn:tau:natural:product:{0}/tax_free_limit_annual", product_name)
         l = GlobalAPI.GetResponseStreamResult(l, HttpWebRequestType.GET)
-        elements = System.Web.Helpers.Json.Decode(l).elements
-        Dim AnnualLimit As Decimal = elements(0).amount.number
+        Dim elements1 = DirectCast(System.Web.Helpers.Json.Decode(l).elements, System.Web.Helpers.DynamicJsonArray).Where(Function(f) f.effective_date < Now.Date).OrderByDescending(Function(f) f.effective_date)
+        Dim AnnualLimit As Decimal = elements1(0).amount.number
         l = String.Format("/rest/products/urn:tau:natural:product:{0}/tax_free_limit_lifetime", product_name)
         l = GlobalAPI.GetResponseStreamResult(l, HttpWebRequestType.GET)
-        elements = System.Web.Helpers.Json.Decode(l).elements
-        Dim LifetimeLimit As Decimal = elements(0).amount.number
+        Dim elements2 = DirectCast(System.Web.Helpers.Json.Decode(l).elements, System.Web.Helpers.DynamicJsonArray).Where(Function(f) f.effective_date < Now.Date).OrderByDescending(Function(f) f.effective_date)
+        Dim LifetimeLimit As Decimal = elements2(0).amount.number
 
         If AnnualTotal + TotalAmount > AnnualLimit Then
           FailedReason = String.Format("Cannot load lump sum payment as this will exceed the annual limit of {0}. The maximum contribution allowed is {1}", AnnualLimit.ToString("R #,##0.00"), (AnnualLimit - AnnualTotal).ToString("R #,##0.00"))
