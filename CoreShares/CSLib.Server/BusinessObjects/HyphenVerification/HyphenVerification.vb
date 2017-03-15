@@ -414,7 +414,7 @@ Namespace HyphenVerification
       Response = HyphenService.verifyAccount(HyphenUserProfile, ProfileCheckSum, Me.GetHyphenVerifyRequest(HyphenKey))
 
 
-      If Response.resultCode.Trim = "20001" Then
+      If Response.resultCode.Trim = "" Then
         'Success
         Me.ProcessHyphenSuccess(Response)
         Return True
