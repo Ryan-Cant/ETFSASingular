@@ -162,31 +162,36 @@ Namespace Scheduler
           Dim pt = CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID)
           Dim bank = i.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
 
-          'Dim rtr_Active = RecurringTradeRequestList_Active.Where(Function(f) f.PortfolioID = rtr.PortfolioID).FirstOrDefault
-          'If rtr_Active IsNot Nothing Then
-          'cancel existing recurring contribution
-          'CSLib.API.GlobalAPI.Contributions.CancelRecurringContribution(i.IDNo, pt.TaxFree)
-          'End If
-
-          If rtr.RecurringTradeRequestDetailList.Count = 0 Then
-            'do nothing, just cancel the old one
+          Dim WasAdded = False
+          Dim contract As CSLib.API.GlobalAPI.Contract.Get_Contract = Nothing
+          If Not CSLib.API.GlobalAPI.Contract.CheckContract(i, p, True, WasAdded, contract) Then
+            'this will check if the person exists and then if the contract exists. If either do not exist they will be added
+            rtr.CancelSubmittedDateTime = Now
           Else
-            Dim TotalAmount = rtr.RecurringTradeRequestDetailList.Sum(Function(f) f.Amount)
-            Dim InstrumentAmounts = (From rtrd In rtr.RecurringTradeRequestDetailList
-                                     Join ins In CommonData.Lists.InstrumentList On rtrd.InstrumentID Equals ins.InstrumentID
-                                     Select ins.InstrumentCode, rtrd.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / TotalAmount * 100, 2))
+            ' This is to ensure that we give some time between submitting trades after creating the contract. (It will not run immediatly after creating the contract.)
+            If Not WasAdded Then
 
-            'Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, i, True).id
-            Dim contract As CSLib.API.GlobalAPI.Contract.Get_Contract = CSLib.API.GlobalAPI.Contract.GetContract(i.IDNo, CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree)
-            Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank, i, True)
+              If rtr.RecurringTradeRequestDetailList.Count = 0 Then
+                'do nothing, just cancel the old one
+              Else
+                Dim TotalAmount = rtr.RecurringTradeRequestDetailList.Sum(Function(f) f.Amount)
+                Dim InstrumentAmounts = (From rtrd In rtr.RecurringTradeRequestDetailList
+                                         Join ins In CommonData.Lists.InstrumentList On rtrd.InstrumentID Equals ins.InstrumentID
+                                         Select ins.InstrumentCode, rtrd.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / TotalAmount * 100, 2))
 
-            Dim StartDate As Date = New Date(rtr.StartDate.Value.Year, rtr.StartDate.Value.Month, rtr.DebitOrderDay)
-            While StartDate < Now
-              StartDate = StartDate.AddMonths(1)
-            End While
-            CSLib.API.GlobalAPI.Contributions.PostRecurringContribution(i.IDNo, pt.TaxFree, TotalAmount, StartDate, InstrumentAmounts, bank_oid)
+                'Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, i, True).id
+                'Dim contract As CSLib.API.GlobalAPI.Contract.Get_Contract = CSLib.API.GlobalAPI.Contract.GetContract(i.IDNo, CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree)
+                Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank, i, True)
+
+                Dim StartDate As Date = New Date(rtr.StartDate.Value.Year, rtr.StartDate.Value.Month, rtr.DebitOrderDay)
+                While StartDate < Now
+                  StartDate = StartDate.AddMonths(1)
+                End While
+                CSLib.API.GlobalAPI.Contributions.PostRecurringContribution(i.IDNo, pt.TaxFree, TotalAmount, StartDate, InstrumentAmounts, bank_oid)
+              End If
+              rtr.MarkAsSent()
+            End If
           End If
-          rtr.MarkAsSent()
 
         Catch ex As Exception
           WriteProgress(String.Format("Error Submitting recurring purchases. ({0})", Singular.Debug.RecurseExceptionMessage(ex)))
