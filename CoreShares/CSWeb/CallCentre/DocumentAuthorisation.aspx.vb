@@ -18,6 +18,7 @@ Public Class DocumentAuthorisationVM
   Protected Overrides Sub Setup()
     MyBase.Setup()
 
+
     ROInvestorList = Documents.ROInvestorList.GetROInvestorList(Nothing)
 
     ClientDataProvider.AddDataSource("BankList", CSLib.CommonData.Lists.BankList, False)
