@@ -162,7 +162,7 @@ Namespace API.GlobalAPI
       Dim RecurringContribution As Get_RecurringContribution = GetRecurringContribution(IDNo, TaxFreeInd)
       If RecurringContribution IsNot Nothing Then
         Dim link As String = ""
-        If RecurringContribution.links.TryGetValue("cancel", link) Then
+        If RecurringContribution.links.TryGetValue("terminate", link) Then
           link = String.Format("{0}&termination_date={1}", link, Now.Date.ToString("yyyy-MM-dd"))
           Dim [error] As String = ""
           Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.DELETE, [error])
