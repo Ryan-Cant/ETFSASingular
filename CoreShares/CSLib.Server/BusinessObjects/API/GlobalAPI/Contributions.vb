@@ -108,18 +108,28 @@ Namespace API.GlobalAPI
         Dim l = String.Format("/rest/role/investors/urn:tau:persistent:{0}:0/tax_free_contributions", invetor_oid)
         l = GlobalAPI.GetResponseStreamResult(l, HttpWebRequestType.GET)
         Dim elements As System.Web.Helpers.DynamicJsonArray = System.Web.Helpers.Json.Decode(l).elements
-        Dim AnnualTotal As Decimal = elements(0).year_total.number
-        Dim LifetimeTotal As Decimal = elements(0).lifetime_total.number
+        Dim AnnualTotal As Decimal = 0
+        Dim LifetimeTotal As Decimal = 0
+        If elements.Count > 0 Then
+          AnnualTotal = elements(0).year_total.number
+          LifetimeTotal = elements(0).lifetime_total.number
+        End If
 
         Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).TaxFreeSavingsPlanName
         l = String.Format("/rest/products/urn:tau:natural:product:{0}/tax_free_limit_annual", product_name)
         l = GlobalAPI.GetResponseStreamResult(l, HttpWebRequestType.GET)
-        elements = System.Web.Helpers.Json.Decode(l).elements
-        Dim AnnualLimit As Decimal = elements(0).amount.number
+        Dim elements1 = DirectCast(System.Web.Helpers.Json.Decode(l).elements, System.Web.Helpers.DynamicJsonArray).Where(Function(f) f.effective_date < Now.Date).OrderByDescending(Function(f) f.effective_date)
+        Dim AnnualLimit As Decimal = elements1(0).amount.number
+        'elements = System.Web.Helpers.Json.Decode(l).elements
+        'Dim AnnualLimit As Decimal = elements(0).amount.number
         l = String.Format("/rest/products/urn:tau:natural:product:{0}/tax_free_limit_lifetime", product_name)
         l = GlobalAPI.GetResponseStreamResult(l, HttpWebRequestType.GET)
-        elements = System.Web.Helpers.Json.Decode(l).elements
-        Dim LifetimeLimit As Decimal = elements(0).amount.number
+
+        Dim elements2 = DirectCast(System.Web.Helpers.Json.Decode(l).elements, System.Web.Helpers.DynamicJsonArray).Where(Function(f) f.effective_date < Now.Date).OrderByDescending(Function(f) f.effective_date)
+        Dim LifetimeLimit As Decimal = elements2(0).amount.number
+
+        ' elements = System.Web.Helpers.Json.Decode(l).elements
+        'Dim LifetimeLimit As Decimal = elements(0).amount.number
 
         If AnnualTotal + Amount > AnnualLimit Then
           Throw New Exception(String.Format("Cannot load lump sum payment as this will exceed the annual limit of {0}. The maximum contribution allowed is {1}", AnnualLimit.ToString("R #,##0.00"), (AnnualLimit - AnnualTotal).ToString("R #,##0.00")))
@@ -165,7 +175,7 @@ Namespace API.GlobalAPI
         If RecurringContribution.links.TryGetValue("terminate", link) Then
           link = String.Format("{0}&termination_date={1}", link, Now.Date.ToString("yyyy-MM-dd"))
           Dim [error] As String = ""
-          Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.DELETE, [error])
+          Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.POST, [error])
           If Not String.IsNullOrEmpty(result) Then result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
           Return ""
         Else

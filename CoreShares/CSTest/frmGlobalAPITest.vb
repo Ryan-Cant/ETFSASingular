@@ -16,17 +16,17 @@
     sasda.TestTimeUp()
 
 
-    Dim BankAccNo As String = "62638068595"
-    Dim c = CSLib.API.GlobalAPI.Contract.GetContract("8604255864086", False)
-    Dim i = CSLib.Investors.Investor.GetInvestor(523)
-    Dim x = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(c, i.InvestorBankDetailList(0), i, True)
+    'Dim BankAccNo As String = "62638068595"
+    'Dim c = CSLib.API.GlobalAPI.Contract.GetContract("8604255864086", False)
+    'Dim i = CSLib.Investors.Investor.GetInvestor(523)
+    'Dim x = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(c, i.InvestorBankDetailList(0), i, True)
 
-    Dim result = CSLib.API.GlobalAPI.Contract.GetContractOptions(c.id)
-    Dim obj = System.Web.Helpers.Json.Decode(result)
-    Dim query = (From a In DirectCast(obj.payment_method_bank_accounts.elements, System.Web.Helpers.DynamicJsonArray)
-               From b In DirectCast(a.bank_accounts.elements, System.Web.Helpers.DynamicJsonArray)
-               Where DirectCast(b.text, String).Contains(BankAccNo)
-               Select id = b.all_ids(0).ToString.Split(":")(3)).FirstOrDefault
+    'Dim result = CSLib.API.GlobalAPI.Contract.GetContractOptions(c.id)
+    'Dim obj = System.Web.Helpers.Json.Decode(result)
+    'Dim query = (From a In DirectCast(obj.payment_method_bank_accounts.elements, System.Web.Helpers.DynamicJsonArray)
+    '           From b In DirectCast(a.bank_accounts.elements, System.Web.Helpers.DynamicJsonArray)
+    '           Where DirectCast(b.text, String).Contains(BankAccNo)
+    '           Select id = b.all_ids(0).ToString.Split(":")(3)).FirstOrDefault
 
 
     '62638068595
