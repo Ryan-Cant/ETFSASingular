@@ -156,24 +156,24 @@ Namespace Scheduler
 
       For Each rtr In RecurringTradeRequestList
         Try
-
-          Dim p = Me.Portfolio(rtr.InvestorID, rtr.PortfolioID)
-          Dim i = Me.Investor(p.InvestorID)
-          Dim pt = CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID)
-          Dim bank = i.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
-
-          Dim WasAdded = False
-          Dim contract As CSLib.API.GlobalAPI.Contract.Get_Contract = Nothing
-          If Not CSLib.API.GlobalAPI.Contract.CheckContract(i, p, True, WasAdded, contract) Then
-            'this will check if the person exists and then if the contract exists. If either do not exist they will be added
-            rtr.CancelSubmittedDateTime = Now
+          If rtr.RecurringTradeRequestDetailList.Count = 0 Then
+            'do nothing, just cancel the old one
           Else
-            ' This is to ensure that we give some time between submitting trades after creating the contract. (It will not run immediatly after creating the contract.)
-            If Not WasAdded Then
+            Dim p = Me.Portfolio(rtr.InvestorID, rtr.PortfolioID)
+            Dim i = Me.Investor(p.InvestorID)
+            Dim pt = CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID)
+            Dim bank = i.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
 
-              If rtr.RecurringTradeRequestDetailList.Count = 0 Then
-                'do nothing, just cancel the old one
-              Else
+            Dim WasAdded = False
+            Dim contract As CSLib.API.GlobalAPI.Contract.Get_Contract = Nothing
+            If Not CSLib.API.GlobalAPI.Contract.CheckContract(i, p, True, WasAdded, contract) Then
+              'this will check if the person exists and then if the contract exists. If either do not exist they will be added
+              rtr.CancelSubmittedDateTime = Now
+            Else
+              ' This is to ensure that we give some time between submitting trades after creating the contract. (It will not run immediatly after creating the contract.)
+              If Not WasAdded Then
+
+
                 Dim TotalAmount = rtr.RecurringTradeRequestDetailList.Sum(Function(f) f.Amount)
                 Dim InstrumentAmounts = (From rtrd In rtr.RecurringTradeRequestDetailList
                                          Join ins In CommonData.Lists.InstrumentList On rtrd.InstrumentID Equals ins.InstrumentID
@@ -188,8 +188,8 @@ Namespace Scheduler
                   StartDate = StartDate.AddMonths(1)
                 End While
                 CSLib.API.GlobalAPI.Contributions.PostRecurringContribution(i.IDNo, pt.TaxFree, TotalAmount, StartDate, InstrumentAmounts, bank_oid)
+                rtr.MarkAsSent()
               End If
-              rtr.MarkAsSent()
             End If
           End If
 
