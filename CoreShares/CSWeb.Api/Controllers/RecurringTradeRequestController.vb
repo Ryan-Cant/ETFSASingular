@@ -18,8 +18,8 @@ Public Class RecurringTradeRequestController
     Dim rtrl As CSLib.Trades.RecurringTradeRequestList
     Dim rtr As CSLib.Trades.RecurringTradeRequest
 
-    Dim pt = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(PortfolioTypeID)
-    Dim a = CSLib.API.GlobalAPI.Contributions.GetRecurringContribution(Investor.IDNo, pt.TaxFree)
+    'Dim pt = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(PortfolioTypeID)
+    'Dim a = CSLib.API.GlobalAPI.Contributions.GetRecurringContribution(Investor.IDNo, pt.TaxFree)
 
     If Not IsNothing(Portfolio) Then
       PortfolioID = Portfolio.PortfolioID
