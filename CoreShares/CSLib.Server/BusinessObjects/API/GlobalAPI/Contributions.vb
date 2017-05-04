@@ -152,7 +152,7 @@ Namespace API.GlobalAPI
       Dim RecurringContribution As Get_RecurringContribution = Nothing
       Dim c = Contract.GetContract(IDNo, TaxFreeInd)
       Dim link As String = ""
-      If c.links.TryGetValue("all_recurring_contributions", link) Then
+      If Not IsNothing(c.links) AndAlso c.links.TryGetValue("all_recurring_contributions", link) Then
         Dim [error] As String = ""
         Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET, [error])
         If String.IsNullOrEmpty([error]) Then
