@@ -45,6 +45,22 @@ Namespace Maintenance
       End Set
     End Property
 
+    Public Shared GlobalBankAccountTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.GlobalBankAccountType, "Global Bank Account Type", "")
+    ''' <summary>
+    ''' Gets and sets the Global Bank Account Type value
+    ''' </summary>
+    <Display(Name:="Global Bank Account Type", Description:=""),
+    Required(ErrorMessage:="Global Bank Account Type required"),
+    StringLength(30, ErrorMessage:="Global Bank Account Type cannot be more than 30 characters")>
+    Public Property GlobalBankAccountType() As String
+      Get
+        Return GetProperty(GlobalBankAccountTypeProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(GlobalBankAccountTypeProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -147,6 +163,7 @@ Namespace Maintenance
         With sdr
           LoadProperty(BankAccountTypeIDProperty, .GetInt32(0))
           LoadProperty(BankAccountTypeProperty, .GetString(1))
+          LoadProperty(GlobalBankAccountTypeProperty, .GetString(2))
         End With
       End Using
 
@@ -191,6 +208,7 @@ Namespace Maintenance
             paramBankAccountTypeID.Direction = ParameterDirection.Output
           End If
           .Parameters.AddWithValue("@BankAccountType", GetProperty(BankAccountTypeProperty))
+          .Parameters.AddWithValue("@GlobalBankAccountType", GetProperty(GlobalBankAccountTypeProperty))
 
           .ExecuteNonQuery()
 

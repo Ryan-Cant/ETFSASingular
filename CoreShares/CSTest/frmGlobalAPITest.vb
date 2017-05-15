@@ -12,7 +12,7 @@
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
 
-    Dim irr = CSLib.API.GlobalAPI.Contract.GetIRRCalculation("8008255227089", False)
+    Dim irr = CSLib.API.GlobalAPI.Banks.GetBankAccountOptions 'CSLib.API.GlobalAPI.Contract.GetIRRCalculation("8008255227089", False)
 
 
     'Dim BankAccNo As String = "62638068595"

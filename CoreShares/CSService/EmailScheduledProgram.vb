@@ -15,7 +15,7 @@ Public Class EmailScheduledProgram
   End Function
 
   Protected Overrides Function ProgressReportFrequency() As Singular.Service.EmailScheduleBase.ProgressReportFrequencyType
-    Return ProgressReportFrequencyType.Only_When_Emails_Are_Sent
+    Return ProgressReportFrequencyType.Always
   End Function
 
 End Class
