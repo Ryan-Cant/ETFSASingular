@@ -6,13 +6,18 @@
     InitializeComponent()
 
     ' Add any initialization after the InitializeComponent() call.
-    Singular.Settings.SetConnectionString("server=singularjhbdev3\sql16;Integrated Security=true;database=CoreShares;uid=acronwright;password=cronwright")
+    'Singular.Settings.SetConnectionString("server=singularjhbdev3\sql16;Integrated Security=true;database=CoreShares;uid=acronwright;password=cronwright")
+    Singular.Settings.SetConnectionString("server=singularjhbdev2\sql2012PROD;Integrated Security=true;database=CoreShares_Test")
 
   End Sub
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
 
-    Dim irr = CSLib.API.GlobalAPI.Banks.GetBankAccountOptions 'CSLib.API.GlobalAPI.Contract.GetIRRCalculation("8008255227089", False)
+    ' Dim irr = CSLib.API.GlobalAPI.Banks.GetBankAccountOptions 'CSLib.API.GlobalAPI.Contract.GetIRRCalculation("8008255227089", False)
+
+    Dim sasda As New CoreShares.Service.GlobalScheduleProgram
+    sasda.TestTimeUp()
+
 
 
     'Dim BankAccNo As String = "62638068595"

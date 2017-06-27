@@ -157,13 +157,13 @@ Namespace API.GlobalAPI
         Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET, [error])
         If String.IsNullOrEmpty([error]) Then
           RecurringContribution = (From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
+                                   Where IsNothing(e.end_date)
                                    Select New Get_RecurringContribution(e.id, e.start_date, e.end_date, e.next_anniversary_date, e.contribution_day,
-                                                                        e.escalation_day, e.escalation_month, e.links)).FirstOrDefault
+                                                                        e.escalation_day, e.escalation_month, e.last_processed_date, e.links)).FirstOrDefault
 
         End If
       End If
       Return RecurringContribution
-
     End Function
 
     Public Shared Function CancelRecurringContribution(IDNo As String, TaxFreeInd As Boolean) As String
@@ -175,6 +175,11 @@ Namespace API.GlobalAPI
         If RecurringContribution.links.TryGetValue("terminate", link) Then
           ' Some shit has changed so we dont need this anymore
           'link = String.Format("{0}&termination_date={1}", link, Now.Date.ToString("yyyy-MM-dd"))
+          Dim TerminationDate As Date
+          If Date.TryParse(RecurringContribution.last_processed_date, TerminationDate) Then
+            TerminationDate = TerminationDate.AddDays(1)
+            link = String.Format("{0}&termination_date={1}", link, TerminationDate.ToString("yyyy-MM-dd"))
+          End If
           Dim [error] As String = ""
           Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.POST, [error])
           If Not String.IsNullOrEmpty(result) Then result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
@@ -320,9 +325,10 @@ Namespace API.GlobalAPI
       Public Property contribution_day As String
       Public Property escalation_day As String
       Public Property escalation_month As String
+      Public Property last_processed_date As String
 
       Public Sub New(id As String, start_date As String, end_date As String, next_anniversary_date As String, contribution_day As String,
-                     escalation_day As String, escalation_month As String, links As System.Web.Helpers.DynamicJsonArray)
+                     escalation_day As String, escalation_month As String, last_processed_date As String, links As System.Web.Helpers.DynamicJsonArray)
         Me.id = id
         Me.start_date = start_date
         'Me.end_date = end_date
@@ -330,6 +336,7 @@ Namespace API.GlobalAPI
         Me.contribution_day = contribution_day
         Me.escalation_day = escalation_day
         Me.escalation_month = escalation_month
+        Me.last_processed_date = last_processed_date
         For Each o As Object In links
           Me.links.Add(o.rel, o.href)
         Next
