@@ -173,15 +173,20 @@ Namespace Scheduler
               ' This is to ensure that we give some time between submitting trades after creating the contract. (It will not run immediatly after creating the contract.)
               If Not WasAdded Then
 
-
-                Dim TotalAmount = rtr.RecurringTradeRequestDetailList.Sum(Function(f) f.Amount)
+								Dim TotalAmount = rtr.RecurringTradeRequestDetailList.Sum(Function(f) f.Amount)
                 Dim InstrumentAmounts = (From rtrd In rtr.RecurringTradeRequestDetailList
                                          Join ins In CommonData.Lists.InstrumentList On rtrd.InstrumentID Equals ins.InstrumentID
                                          Select ins.InstrumentCode, rtrd.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / TotalAmount * 100, 2))
 
-                'Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, i, True).id
-                'Dim contract As CSLib.API.GlobalAPI.Contract.Get_Contract = CSLib.API.GlobalAPI.Contract.GetContract(i.IDNo, CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree)
-                Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank, i, True)
+								Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
+								If TotalAmountSplit <> 100 Then
+									Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
+									InstrumentAmounts(max) += (100 - TotalAmountSplit)
+								End If
+
+								'Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, i, True).id
+								'Dim contract As CSLib.API.GlobalAPI.Contract.Get_Contract = CSLib.API.GlobalAPI.Contract.GetContract(i.IDNo, CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree)
+								Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank, i, True)
 
                 Dim StartDate As Date = New Date(rtr.StartDate.Value.Year, rtr.StartDate.Value.Month, rtr.DebitOrderDay)
                 While StartDate < Now
