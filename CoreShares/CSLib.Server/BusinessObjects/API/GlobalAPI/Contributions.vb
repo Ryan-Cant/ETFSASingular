@@ -31,68 +31,68 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Public Shared Function PostLumpSumContribution(IDNo As String, TaxFreeInd As Boolean, TotalAmount As Integer, PaymentMethod As String,
-                                              InstrumentAmounts As Dictionary(Of String, Decimal), Optional bank_oid As String = "",
-                                                    Optional ByRef FailedReason As String = "",
-                                                    Optional ByRef self_link As String = "") As Boolean
+		Public Shared Function PostLumpSumContribution(IDNo As String, TaxFreeInd As Boolean, TotalAmount As Decimal, PaymentMethod As String,
+																							InstrumentAmounts As Dictionary(Of String, Decimal), Optional bank_oid As String = "",
+																										Optional ByRef FailedReason As String = "",
+																										Optional ByRef self_link As String = "") As Boolean
 
-      Dim result As String = ""
+			Dim result As String = ""
 
-      Dim contract_number As String = Contract.GetContract(IDNo, TaxFreeInd).number
+			Dim contract_number As String = Contract.GetContract(IDNo, TaxFreeInd).number
 
-      Dim d As Date = Now
+			Dim d As Date = Now
 
-      If TaxFreeInd Then
-        Dim invetor_oid As String = Person.GetInvestorOID(IDNo)
-        Dim l = String.Format("/rest/role/investors/urn:tau:persistent:{0}:0/tax_free_contributions", invetor_oid)
-        l = GlobalAPI.GetResponseStreamResult(l, HttpWebRequestType.GET)
-        Dim elements As System.Web.Helpers.DynamicJsonArray = System.Web.Helpers.Json.Decode(l).elements
-        Dim AnnualTotal As Decimal = 0
-        Dim LifetimeTotal As Decimal = 0
+			If TaxFreeInd Then
+				Dim invetor_oid As String = Person.GetInvestorOID(IDNo)
+				Dim l = String.Format("/rest/role/investors/urn:tau:persistent:{0}:0/tax_free_contributions", invetor_oid)
+				l = GlobalAPI.GetResponseStreamResult(l, HttpWebRequestType.GET)
+				Dim elements As System.Web.Helpers.DynamicJsonArray = System.Web.Helpers.Json.Decode(l).elements
+				Dim AnnualTotal As Decimal = 0
+				Dim LifetimeTotal As Decimal = 0
 
-        If elements.Length > 0 Then
-          AnnualTotal = elements(0).year_total.number
-          LifetimeTotal = elements(0).lifetime_total.number
-        End If
+				If elements.Length > 0 Then
+					AnnualTotal = elements(0).year_total.number
+					LifetimeTotal = elements(0).lifetime_total.number
+				End If
 
-        Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).TaxFreeSavingsPlanName
-        l = String.Format("/rest/products/urn:tau:natural:product:{0}/tax_free_limit_annual", product_name)
-        l = GlobalAPI.GetResponseStreamResult(l, HttpWebRequestType.GET)
-        Dim elements1 = DirectCast(System.Web.Helpers.Json.Decode(l).elements, System.Web.Helpers.DynamicJsonArray).Where(Function(f) f.effective_date < Now.Date).OrderByDescending(Function(f) f.effective_date)
-        Dim AnnualLimit As Decimal = elements1(0).amount.number
-        l = String.Format("/rest/products/urn:tau:natural:product:{0}/tax_free_limit_lifetime", product_name)
-        l = GlobalAPI.GetResponseStreamResult(l, HttpWebRequestType.GET)
-        Dim elements2 = DirectCast(System.Web.Helpers.Json.Decode(l).elements, System.Web.Helpers.DynamicJsonArray).Where(Function(f) f.effective_date < Now.Date).OrderByDescending(Function(f) f.effective_date)
-        Dim LifetimeLimit As Decimal = elements2(0).amount.number
+				Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).TaxFreeSavingsPlanName
+				l = String.Format("/rest/products/urn:tau:natural:product:{0}/tax_free_limit_annual", product_name)
+				l = GlobalAPI.GetResponseStreamResult(l, HttpWebRequestType.GET)
+				Dim elements1 = DirectCast(System.Web.Helpers.Json.Decode(l).elements, System.Web.Helpers.DynamicJsonArray).Where(Function(f) f.effective_date < Now.Date).OrderByDescending(Function(f) f.effective_date)
+				Dim AnnualLimit As Decimal = elements1(0).amount.number
+				l = String.Format("/rest/products/urn:tau:natural:product:{0}/tax_free_limit_lifetime", product_name)
+				l = GlobalAPI.GetResponseStreamResult(l, HttpWebRequestType.GET)
+				Dim elements2 = DirectCast(System.Web.Helpers.Json.Decode(l).elements, System.Web.Helpers.DynamicJsonArray).Where(Function(f) f.effective_date < Now.Date).OrderByDescending(Function(f) f.effective_date)
+				Dim LifetimeLimit As Decimal = elements2(0).amount.number
 
-        If AnnualTotal + TotalAmount > AnnualLimit Then
-          FailedReason = String.Format("Cannot load lump sum payment as this will exceed the annual limit of {0}. The maximum contribution allowed is {1}", AnnualLimit.ToString("R #,##0.00"), (AnnualLimit - AnnualTotal).ToString("R #,##0.00"))
-          Return False
-        ElseIf LifetimeTotal + TotalAmount > LifetimeLimit Then
-          FailedReason = String.Format("Cannot load lump sum payment as this will exceed the lifetime limit of {0}. The maximum contribution allowed is {1}", LifetimeLimit.ToString("R #,##0.00"), (LifetimeLimit - LifetimeTotal).ToString("R #,##0.00"))
-          Return False
-        End If
+				If AnnualTotal + TotalAmount > AnnualLimit Then
+					FailedReason = String.Format("Cannot load lump sum payment as this will exceed the annual limit of {0}. The maximum contribution allowed is {1}", AnnualLimit.ToString("R #,##0.00"), (AnnualLimit - AnnualTotal).ToString("R #,##0.00"))
+					Return False
+				ElseIf LifetimeTotal + TotalAmount > LifetimeLimit Then
+					FailedReason = String.Format("Cannot load lump sum payment as this will exceed the lifetime limit of {0}. The maximum contribution allowed is {1}", LifetimeLimit.ToString("R #,##0.00"), (LifetimeLimit - LifetimeTotal).ToString("R #,##0.00"))
+					Return False
+				End If
 
-      End If
+			End If
 
-      Dim LumpSumContribution As New Post_LumpSumContribution(Now.Date, "Premium Instruction", Now.Date, contract_number, InstrumentAmounts, TotalAmount, , PaymentMethod, bank_oid)
-      Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(LumpSumContribution, , False)
-      result = GlobalAPI.GetResponseStreamResult(LumpSumContribution.GetMethod, HttpWebRequestType.POST, InputJson)
-      If String.IsNullOrEmpty(result) Then
-        Return False
-      Else
-        self_link = GlobalAPI.GetLink(System.Web.Helpers.Json.Decode(result).links, "self")
-        result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
-        If String.IsNullOrEmpty(result) Then
-          Return False
-        Else
-          Return True
-        End If
-      End If
+			Dim LumpSumContribution As New Post_LumpSumContribution(Now.Date, "Premium Instruction", Now.Date, contract_number, InstrumentAmounts, TotalAmount, , PaymentMethod, bank_oid)
+			Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(LumpSumContribution, , False)
+			result = GlobalAPI.GetResponseStreamResult(LumpSumContribution.GetMethod, HttpWebRequestType.POST, InputJson)
+			If String.IsNullOrEmpty(result) Then
+				Return False
+			Else
+				self_link = GlobalAPI.GetLink(System.Web.Helpers.Json.Decode(result).links, "self")
+				result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+				If String.IsNullOrEmpty(result) Then
+					Return False
+				Else
+					Return True
+				End If
+			End If
 
-    End Function
+		End Function
 
-    Public Shared Sub PostRecurringContribution(IDNo As String, TaxFreeInd As Boolean, Amount As Integer, StartDate As Date,
+		Public Shared Sub PostRecurringContribution(IDNo As String, TaxFreeInd As Boolean, Amount As Integer, StartDate As Date,
                                                 InstrumentAmounts As Dictionary(Of String, Decimal), bank_oid As String)
 
       'need to follow up with Faan regarding the default bank account
@@ -232,24 +232,24 @@ Namespace API.GlobalAPI
     Public Class Post_LumpSumContribution
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(contribution_date As Date, instruction_type As String, deposit_date As Date,
-                     contract As String, InstrumentAmounts As Dictionary(Of String, Decimal), lump_sum_amount As Integer,
-                     Optional premium_type As String = "Single Investment", Optional payment_method As String = "EFT",
-                     Optional bank_account As String = "")
-        Me.contribution_date = contribution_date.ToString("yyyy-MM-dd")
-        Me.instruction_type = instruction_type
-        Me.deposit_date = deposit_date.ToString("yyyy-MM-dd")
+			Public Sub New(contribution_date As Date, instruction_type As String, deposit_date As Date,
+										 contract As String, InstrumentAmounts As Dictionary(Of String, Decimal), lump_sum_amount As Decimal,
+										 Optional premium_type As String = "Single Investment", Optional payment_method As String = "EFT",
+										 Optional bank_account As String = "")
+				Me.contribution_date = contribution_date.ToString("yyyy-MM-dd")
+				Me.instruction_type = instruction_type
+				Me.deposit_date = deposit_date.ToString("yyyy-MM-dd")
 
-        Me.instruction_owner = New CommonModels.c_instruction_owner(contract)
-        Me.investable_choice = New CommonModels.c_investable_choice(InstrumentAmounts, "Percent")
-        Me.contribution_type = New c_contribution_type(premium_type)
-        Me.lump_sum_amount = New c_lump_sum_amount(lump_sum_amount)
-        Me.method_of_payment = New c_method_of_payment(payment_method)
-        If Not String.IsNullOrEmpty(bank_account) Then Me.bank_account = New CommonModels.c_bank_account(bank_account)
+				Me.instruction_owner = New CommonModels.c_instruction_owner(contract)
+				Me.investable_choice = New CommonModels.c_investable_choice(InstrumentAmounts, "Percent")
+				Me.contribution_type = New c_contribution_type(premium_type)
+				Me.lump_sum_amount = New c_lump_sum_amount(lump_sum_amount)
+				Me.method_of_payment = New c_method_of_payment(payment_method)
+				If Not String.IsNullOrEmpty(bank_account) Then Me.bank_account = New CommonModels.c_bank_account(bank_account)
 
-      End Sub
+			End Sub
 
-      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.lumpsum.LumpSumContribution+json"
+			Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.lumpsum.LumpSumContribution+json"
       Public Property instruction_owner As CommonModels.c_instruction_owner
       Public Property investable_choice As CommonModels.c_investable_choice
       Public Property contribution_date As String
@@ -292,10 +292,10 @@ Namespace API.GlobalAPI
     Public Class c_lump_sum_amount
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(lump_sum_amount As Integer)
-        Me.number = lump_sum_amount
-      End Sub
-      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
+			Public Sub New(lump_sum_amount As Decimal)
+				Me.number = lump_sum_amount.ToString("0.00")
+			End Sub
+			Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
       Public Property number As String
       Public Property unit As CommonModels.c_unit = New CommonModels.c_unit("ZAR")
 
