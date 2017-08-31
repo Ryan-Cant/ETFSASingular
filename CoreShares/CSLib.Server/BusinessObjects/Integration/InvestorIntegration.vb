@@ -581,6 +581,7 @@ Namespace Integration
         ROTranSummary = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList(Investor.IDNo, TaxFree)
         NetContributions = ROTranSummary.GetNetAmount()
       Catch ex As Exception
+        Singular.Web.WebError.LogError(ex, "GetROTransactionSummaryList", "Failed to get Net Contributions Value for Investor ID: " & Investor.IDNo)
         NetContributions = 0.0
       End Try
 

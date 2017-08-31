@@ -18,7 +18,11 @@ Namespace Investors
 
     Public Function GetNetAmount() As Decimal
 
-      Return Me.Sum(Function(f) f.total_amount)
+      If Me.Count = 0 Then
+        Return 0
+      Else
+        Return Me.Sum(Function(f) f.total_amount)
+      End If
 
     End Function
 
