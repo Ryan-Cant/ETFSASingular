@@ -1121,7 +1121,7 @@ Public Class Form1
   Private Sub btGetInstrumentList_Click(sender As Object, e As EventArgs) Handles btGetInstrumentList.Click
     If LoggedIn() Then
 
-      GetList("Instrument", "GetInstrumentList")
+      GetList("Instrument", "GetTradeableInstrumentList")
 
     End If
   End Sub
