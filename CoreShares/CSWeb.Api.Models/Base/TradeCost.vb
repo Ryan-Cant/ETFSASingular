@@ -54,6 +54,13 @@
   ''' <remarks></remarks>
   Public Property MoneyMarkedRate As Decimal
 
+  ''' <summary>
+  '''Minimum Lump Sum Amount
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property MinLumpSumAmount As Decimal
+
 
 
 

@@ -26,6 +26,7 @@ Public Class TradeCostsController
 			Model.CSDPCost = obj.CSDPCost
       Model.Brokerage = obj.Brokerage
       Model.MoneyMarkedRate = obj.MoneyMarkedRate
+      Model.MinLumpSumAmount = obj.MinLumpSumAmount
 
 			Return Model
 

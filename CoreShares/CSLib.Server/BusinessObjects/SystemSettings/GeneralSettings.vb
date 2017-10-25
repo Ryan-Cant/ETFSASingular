@@ -61,6 +61,9 @@ Namespace SystemSettings
     <Category("Trade Cost"), Display(description:="Money Marked Rate")>
     Public Property MoneyMarkedRate As Decimal
 
+    <Category("Trade Cost"), Display(description:="Min Lump Sum Trade Amount")>
+    Public Property MinLumpSumAmount As Decimal
+
 #End Region
 
 #Region " MySQL Replication database settings "
