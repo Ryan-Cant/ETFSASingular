@@ -131,11 +131,13 @@ Namespace Investors
         cn.Open()
         Try
           Using cm As MySqlCommand = cn.CreateCommand
-            cm.CommandType = CommandType.Text
-            cm.CommandText = MySqlEmbeddedResource.DefaultMySqlEmbeddedResource.GetString("ROTransactionReportList_Select.mysql")
-            cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
-            cm.Parameters.AddWithValue("@policy_no", crit.policy_no)
-            Using sdr As New SafeDataReader(cm.ExecuteReader)
+						'cm.CommandType = CommandType.Text
+						'cm.CommandText = MySqlEmbeddedResource.DefaultMySqlEmbeddedResource.GetString("ROTransactionReportList_Select.mysql")
+						cm.CommandType = CommandType.StoredProcedure
+						cm.CommandText = "GetROTransactionReportList"
+						cm.Parameters.AddWithValue("pid_no", crit.IDNo)
+						cm.Parameters.AddWithValue("ppolicy_no", crit.policy_no)
+						Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using
           End Using
