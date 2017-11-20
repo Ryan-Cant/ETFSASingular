@@ -22,6 +22,7 @@
     <!--<siteMapNode title="Maintenance" roles="Maintenance.General">-->
     <siteMapNode title="Maintenance">
       <siteMapNode title="Maintenance" roles="Maintenance.General" url="~/Maintenance/Maintenance.aspx" ></siteMapNode>
+      
       <siteMapNode title="Users" roles="Security.Users" url="~/Maintenance/Users.aspx"></siteMapNode>
       <siteMapNode title="Security" roles="Security.Edit Roles" url="~/Maintenance/Security.aspx"></siteMapNode>
       <siteMapNode title="System Settings" roles="Maintenance.System Settings" url="~/System/SystemSettings.aspx"></siteMapNode>
@@ -29,7 +30,7 @@
       <siteMapNode title="Communication Types" roles="Maintenance.Communication Types" url="~/Maintenance/CommunicationTypes.aspx"></siteMapNode>
       <siteMapNode title="Maintenance Documents" roles="Maintenance.Maintenance Documents" url="~/Maintenance/MaintenanceDocuments.aspx"></siteMapNode>
       <siteMapNode title="Frequently Asked Questions" roles="Maintenance.FAQ" url="~/Maintenance/FAQ.aspx"></siteMapNode>
-      
+      <siteMapNode title="CheckQueries" roles="Maintenance.General" url="~/Reports/CheckQueries.aspx" ></siteMapNode>
     </siteMapNode>
     
     <!--<siteMapNode title="System">
