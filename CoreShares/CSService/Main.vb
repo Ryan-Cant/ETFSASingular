@@ -18,6 +18,7 @@
     Me.AddProgram(New StatementScheduleProgram)
     Me.AddProgram(New GlobalInstrumentScheduleProgram)
     Me.AddProgram(New TradeRequestScheduleProgram)
+    Me.AddProgram(New CheckQueryScheduleProgram)
 
     Dim newCI As System.Globalization.CultureInfo = System.Threading.Thread.CurrentThread.CurrentCulture.Clone()
     newCI.NumberFormat.CurrencyDecimalSeparator = "."

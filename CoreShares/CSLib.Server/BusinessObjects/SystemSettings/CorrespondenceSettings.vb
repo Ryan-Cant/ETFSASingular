@@ -62,6 +62,14 @@ Namespace SystemSettings
 
 #End Region
 
+
+#Region "System Checks"
+
+    <Category("System Checks"), Display(Description:="Check Query Email Address")>
+    Public Property EmailAddress As String = ""
+
+#End Region
+
     Public Overrides ReadOnly Property Description As String
       Get
         Return "Correspondence Settings"
