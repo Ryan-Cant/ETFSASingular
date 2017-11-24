@@ -93,8 +93,7 @@ Public Class CheckQueriesVM
 
     Return CheckQueryList
 
-
-
+   
   End Function
 
 #End Region

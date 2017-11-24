@@ -37,13 +37,14 @@
       Next
 
       Dim EmailAddress As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CorrespondenceSettings).EmailAddress
+
       If FailedQueries <> "" AndAlso EmailAddress <> "" Then
         Dim Email = Singular.Emails.Email.NewEmail
         With Email
           .ToEmailAddress = EmailAddress
           .Subject = "Failed Queries"
           .Body = "Good day," & vbCrLf & "Below please find failed Check Queries : " & vbCrLf & FailedQueries
-          .SendAndSave()
+          .TrySave(GetType(Singular.Emails.EmailList))
 
         End With
 
