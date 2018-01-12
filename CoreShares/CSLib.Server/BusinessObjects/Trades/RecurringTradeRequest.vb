@@ -280,20 +280,42 @@ Namespace Trades
 
 #Region " Data Access & Factory Methods "
 
-    Protected Overrides Sub OnCreate()
+		Protected Overrides Sub OnCreate()
 
-      'This is called when a new object is created
-      'Set any variables here, not in the constructor or NewRecurringTradeRequest() method.
+			'This is called when a new object is created
+			'Set any variables here, not in the constructor or NewRecurringTradeRequest() method.
 
-    End Sub
+		End Sub
 
-    Public Shared Function NewRecurringTradeRequest() As RecurringTradeRequest
+		Public Shared Function NewRecurringTradeRequest() As RecurringTradeRequest
 
-      Return DataPortal.CreateChild(Of RecurringTradeRequest)()
+			Return DataPortal.CreateChild(Of RecurringTradeRequest)()
 
-    End Function
+		End Function
 
-    Public Sub New()
+		Public Shared Function NewRecurringTradeRequest(RecurringTradeRequest As RecurringTradeRequest) As RecurringTradeRequest
+
+			Dim obj = DataPortal.CreateChild(Of RecurringTradeRequest)()
+
+			With obj
+				.PortfolioID = RecurringTradeRequest.PortfolioID
+				.DebitOrderFrequencyID = RecurringTradeRequest.DebitOrderFrequencyID
+				.EscalationPercentage = RecurringTradeRequest.EscalationPercentage
+				.DebitOrderDay = RecurringTradeRequest.DebitOrderDay
+				.StartDate = Now
+			End With
+			For Each RecurringTradeRequestDetail In RecurringTradeRequest.RecurringTradeRequestDetailList
+				With obj.RecurringTradeRequestDetailList.AddNew()
+					.InstrumentID = RecurringTradeRequestDetail.InstrumentID
+					.Amount = RecurringTradeRequestDetail.Amount
+				End With
+			Next
+
+			Return obj
+
+		End Function
+
+		Public Sub New()
 
       MarkAsChild()
 

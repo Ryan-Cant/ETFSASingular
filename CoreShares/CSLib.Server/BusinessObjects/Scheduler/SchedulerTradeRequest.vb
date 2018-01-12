@@ -39,16 +39,47 @@ Namespace Scheduler
       End Get
     End Property
 
-    Public Sub SubmitTradesToGlobal(Optional WriteProgress As Action(Of String) = Nothing)
+		Public Sub SubmitTradesToGlobal(Optional WriteProgress As Action(Of String) = Nothing)
 
-      SubmitPurchases(WriteProgress)
-      SubmitRecurringContributions(WriteProgress)
-      SubmitSales(WriteProgress)
-      SubmitSwitches(WriteProgress)
+			'If there have been any bank detail changes today then update any affected recurring contributions
+			ProcessBankAccountChanges(WriteProgress)
 
-    End Sub
+			SubmitPurchases(WriteProgress)
+			SubmitRecurringContributions(WriteProgress)
+			SubmitSales(WriteProgress)
+			SubmitSwitches(WriteProgress)
 
-    Private Sub SubmitPurchases(Optional WriteProgress As Action(Of String) = Nothing)
+		End Sub
+
+		Private Sub ProcessBankAccountChanges(Optional WriteProgress As Action(Of String) = Nothing)
+
+			Dim list = Trades.ROBankDetailsChangedOnDateList.GetROBankDetailsChangedOnDateList(Now.Date)
+			For Each item In list
+				Dim i = Investor(item.InvestorID)
+				Dim PL = Investors.PortfolioList.GetPortfolioList(i.InvestorID)
+				For Each p In PL
+					'Dim TaxFreeInd = CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree
+					'Dim c = API.GlobalAPI.Contract.GetContract(i.IDNo, TaxFreeInd)
+					'Dim recs = c.links("")
+
+					Dim RTRL = RecurringTradeRequestList.GetRecurringTradeRequestList(p.PortfolioID, True, i.InvestorID)
+					Dim RTRL_New = RecurringTradeRequestList.NewRecurringTradeRequestList()
+					For Each rtr In RTRL
+						rtr.EndDate = Now
+
+						Dim rtr_new = RecurringTradeRequest.NewRecurringTradeRequest(rtr)
+						RTRL_New.Add(rtr_new)
+
+					Next
+					RTRL.Save()
+					RTRL_New.Save()
+
+				Next
+			Next
+
+		End Sub
+
+		Private Sub SubmitPurchases(Optional WriteProgress As Action(Of String) = Nothing)
 
       Dim PurchaseList = CSLib.Trades.TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Purchase)
 
@@ -71,8 +102,8 @@ Namespace Scheduler
             If Not WasAdded Then
               Dim pm = CommonData.Lists.ROPaymentMethodList.GetItem(purchase.PaymentMethodID)
               Dim portfoliotype = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
-              Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
-              Select Case purchase.PaymentMethodID
+							Dim InvestorBankDetail = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
+							Select Case purchase.PaymentMethodID
                 Case CommonData.Enums.PaymentMethod.DirectDebit
                   Dim PurchaseQuery = From trade In purchase.TradeRequestList
                                       Join instrument In CommonData.Lists.InstrumentList On instrument.InstrumentID Equals trade.InstrumentID
@@ -90,10 +121,10 @@ Namespace Scheduler
                     InstrumentAmounts(max) += (100 - TotalAmountSplit)
                   End If
 
-                  'Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, investor, True).id
-                  Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank, investor, True)
+									'Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, investor, True).id
+									Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, InvestorBankDetail, investor, True)
 
-                  Dim self_link As String = ""
+									Dim self_link As String = ""
                   Dim FailedReason As String = ""
                   API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, TotalAmount, pm.PaymentMethod, InstrumentAmounts, bank_oid, FailedReason, self_link)
                   For Each tr In purchase.TradeRequestList
@@ -139,44 +170,44 @@ Namespace Scheduler
 
     End Sub
 
-    Private Sub SubmitRecurringContributions(Optional WriteProgress As Action(Of String) = Nothing)
+		Private Sub SubmitRecurringContributions(Optional WriteProgress As Action(Of String) = Nothing)
 
-      Dim RecurringTradeRequestList = CSLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList()
-      Dim RecurringTradeRequestList_Active = CSLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Nothing, False)
-      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} recurring purchases", RecurringTradeRequestList.Count))
+			Dim RecurringTradeRequestList = CSLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList()
+			Dim RecurringTradeRequestList_Active = CSLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Nothing, False)
+			If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} recurring purchases", RecurringTradeRequestList.Count))
 
-      For Each rtr In RecurringTradeRequestList_Active
-        Dim p = Me.Portfolio(rtr.InvestorID, rtr.PortfolioID)
-        Dim i = Me.Investor(p.InvestorID)
-        Dim pt = CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID)
-        CSLib.API.GlobalAPI.Contributions.CancelRecurringContribution(i.IDNo, pt.TaxFree)
-        rtr.CancelSubmittedDateTime = Now
-      Next
-      RecurringTradeRequestList_Active.TrySave()
+			For Each rtr In RecurringTradeRequestList_Active
+				Dim p = Me.Portfolio(rtr.InvestorID, rtr.PortfolioID)
+				Dim i = Me.Investor(p.InvestorID)
+				Dim pt = CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID)
+				CSLib.API.GlobalAPI.Contributions.CancelRecurringContribution(i.IDNo, pt.TaxFree)
+				rtr.CancelSubmittedDateTime = Now
+			Next
+			RecurringTradeRequestList_Active.TrySave()
 
-      For Each rtr In RecurringTradeRequestList
-        Try
-          If rtr.RecurringTradeRequestDetailList.Count = 0 Then
-            'do nothing, just cancel the old one
-          Else
-            Dim p = Me.Portfolio(rtr.InvestorID, rtr.PortfolioID)
-            Dim i = Me.Investor(p.InvestorID)
-            Dim pt = CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID)
-            Dim bank = i.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
+			For Each rtr In RecurringTradeRequestList
+				Try
+					If rtr.RecurringTradeRequestDetailList.Count = 0 Then
+						'do nothing, just cancel the old one
+					Else
+						Dim p = Me.Portfolio(rtr.InvestorID, rtr.PortfolioID)
+						Dim i = Me.Investor(p.InvestorID)
+						Dim pt = CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID)
+						Dim bank = i.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
 
-            Dim WasAdded = False
-            Dim contract As CSLib.API.GlobalAPI.Contract.Get_Contract = Nothing
-            If Not CSLib.API.GlobalAPI.Contract.CheckContract(i, p, True, WasAdded, contract) Then
-              'this will check if the person exists and then if the contract exists. If either do not exist they will be added
-              rtr.CancelSubmittedDateTime = Now
-            Else
-              ' This is to ensure that we give some time between submitting trades after creating the contract. (It will not run immediatly after creating the contract.)
-              If Not WasAdded Then
+						Dim WasAdded = False
+						Dim contract As CSLib.API.GlobalAPI.Contract.Get_Contract = Nothing
+						If Not CSLib.API.GlobalAPI.Contract.CheckContract(i, p, True, WasAdded, contract) Then
+							'this will check if the person exists and then if the contract exists. If either do not exist they will be added
+							rtr.CancelSubmittedDateTime = Now
+						Else
+							' This is to ensure that we give some time between submitting trades after creating the contract. (It will not run immediatly after creating the contract.)
+							If Not WasAdded Then
 
 								Dim TotalAmount = rtr.RecurringTradeRequestDetailList.Sum(Function(f) f.Amount)
-                Dim InstrumentAmounts = (From rtrd In rtr.RecurringTradeRequestDetailList
-                                         Join ins In CommonData.Lists.InstrumentList On rtrd.InstrumentID Equals ins.InstrumentID
-                                         Select ins.InstrumentCode, rtrd.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / TotalAmount * 100, 2))
+								Dim InstrumentAmounts = (From rtrd In rtr.RecurringTradeRequestDetailList
+																				 Join ins In CommonData.Lists.InstrumentList On rtrd.InstrumentID Equals ins.InstrumentID
+																				 Select ins.InstrumentCode, rtrd.Amount).ToDictionary(Function(f) f.InstrumentCode, Function(f) Math.Round(CDec(f.Amount) / TotalAmount * 100, 2))
 
 								Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
 								If TotalAmountSplit <> 100 Then
@@ -188,30 +219,30 @@ Namespace Scheduler
 								'Dim contract As CSLib.API.GlobalAPI.Contract.Get_Contract = CSLib.API.GlobalAPI.Contract.GetContract(i.IDNo, CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree)
 								Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank, i, True)
 
-                Dim StartDate As Date = New Date(rtr.StartDate.Value.Year, rtr.StartDate.Value.Month, rtr.DebitOrderDay)
-                While StartDate < Now
-                  StartDate = StartDate.AddMonths(1)
-                End While
-                CSLib.API.GlobalAPI.Contributions.PostRecurringContribution(i.IDNo, pt.TaxFree, TotalAmount, StartDate, InstrumentAmounts, bank_oid)
-                rtr.MarkAsSent()
-              End If
-            End If
-          End If
+								Dim StartDate As Date = New Date(rtr.StartDate.Value.Year, rtr.StartDate.Value.Month, rtr.DebitOrderDay)
+								While StartDate < Now
+									StartDate = StartDate.AddMonths(1)
+								End While
+								CSLib.API.GlobalAPI.Contributions.PostRecurringContribution(i.IDNo, pt.TaxFree, TotalAmount, StartDate, InstrumentAmounts, bank_oid)
+								rtr.MarkAsSent()
+							End If
+						End If
+					End If
 
-        Catch ex As Exception
-          WriteProgress(String.Format("Error Submitting recurring purchases. ({0})", Singular.Debug.RecurseExceptionMessage(ex)))
-          'TODO fill in cancel reason and datetime
-        Finally
-          RecurringTradeRequestList.Save()
-        End Try
-      Next
+				Catch ex As Exception
+					WriteProgress(String.Format("Error Submitting recurring purchases. ({0})", Singular.Debug.RecurseExceptionMessage(ex)))
+					'TODO fill in cancel reason and datetime
+				Finally
+					RecurringTradeRequestList.Save()
+				End Try
+			Next
 
-      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Done submitting {0} recurring purchases", RecurringTradeRequestList.Count))
+			If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Done submitting {0} recurring purchases", RecurringTradeRequestList.Count))
 
 
-    End Sub
+		End Sub
 
-    Private Sub SubmitSales(Optional WriteProgress As Action(Of String) = Nothing)
+		Private Sub SubmitSales(Optional WriteProgress As Action(Of String) = Nothing)
 
       Dim SaleList = CSLib.Trades.TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Withdrawal)
       If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} sales", SaleList.Count))

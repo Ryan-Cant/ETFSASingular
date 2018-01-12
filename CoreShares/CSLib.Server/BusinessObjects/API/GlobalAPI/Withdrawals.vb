@@ -21,8 +21,7 @@ Namespace API.GlobalAPI
       Dim a = String.Format("/rest/instructions/withdrawals/options?contract_id=urn:tau:natural:contract:{0}", contract_number)
       Dim result = GlobalAPI.GetResponseStreamResult(a, HttpWebRequestType.GET)
 
-
-    End Sub
+		End Sub
 
     Public Shared Sub PostWithdrawal(IDNo As String, TaxFreeInd As Boolean, RequestedPaymentDate As Date, WithdrawalAmount As Decimal,
                                      bank_account_oid As String,
@@ -36,10 +35,7 @@ Namespace API.GlobalAPI
       Dim c = Contract.GetContract(IDNo, TaxFreeInd)
       Dim contract_number As String = c.number
 
-
-      'Dim i = CSLib.API.GlobalAPI.Instrument.GetInstruments(0).instrument
-
-      Dim d As Date = Now
+			Dim d As Date = Now
 
       Dim Withdrawal As New Post_Withdrawal(contract_number, RequestedPaymentDate, bank_account_oid, WithdrawalAmount, InstrumentAmounts, InstrumentQuantities)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(Withdrawal, , False)
@@ -59,9 +55,8 @@ Namespace API.GlobalAPI
 
       Dim contract_number As String = Contract.GetContract(IDNo, TaxFreeInd).number
       Dim party_oid As String = Person.GetPersonOID(IDNo)
-      'Dim i = CSLib.API.GlobalAPI.Instrument.GetInstruments(0).instrument
 
-      Dim d As Date = Now
+			Dim d As Date = Now
 
       Dim RecurringWithdrawal As New Post_RecurringWithdrawal(StartDate, EscalationPercentage, InitialWithdrawal, Frequency, EscalationMonth, party_oid, bank_account_oid, payee_breakdown_percentage_allocation, InstrumentAmounts)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(RecurringWithdrawal, , False)
@@ -260,10 +255,9 @@ Namespace API.GlobalAPI
 
 #End Region
 
-
 #Region " Recurring Withdrawal "
 
-    Public Class Post_RecurringWithdrawal
+		Public Class Post_RecurringWithdrawal
       Inherits Base.GlobalAPIModelBase
 
       Public Sub New(StartDate As Date, EscalationPercentage As Decimal, InitialWithdrawal As Decimal, Frequency As String, EscalationMonth As String,
@@ -381,20 +375,6 @@ Namespace API.GlobalAPI
 
     End Class
 
-    'Public Class c_percentage_allocation2
-    '  Inherits Base.GlobalAPIModelBase
-
-    '  Public Sub New(percentage_allocation As Integer)
-    '    Me.number = percentage_allocation.ToString("0")
-    '    Me.unit = New CommonModels.c_unit("Percent")
-    '  End Sub
-
-    '  Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Amount+json"
-    '  Public Property number As String
-    '  Public Property unit As CommonModels.c_unit
-
-    'End Class
-
-  End Class
+	End Class
 
 End Namespace

@@ -7,15 +7,26 @@
 
 		' Add any initialization after the InitializeComponent() call.
 		'Singular.Settings.SetConnectionString("server=singularjhbdev3\sql16;Integrated Security=true;database=CoreShares;uid=acronwright;password=cronwright")
-		Singular.Settings.SetConnectionString("server=singularjhbdev3\sql16;Integrated Security=true;database=CoreShares")
+		Singular.Settings.SetConnectionString("server=.\sql2016;Integrated Security=true;database=CoreShares")
 
 	End Sub
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
 
-    ' Dim irr = CSLib.API.GlobalAPI.Banks.GetBankAccountOptions 'CSLib.API.GlobalAPI.Contract.GetIRRCalculation("8008255227089", False)
+		Dim str = New CSLib.Scheduler.SchedulerTradeRequest()
+		'str.ProcessBankAccountChanges()
+		'str.SubmitRecurringContributions()
 
-    Dim sasda As New CoreShares.Service.GlobalScheduleProgram
+		Dim i = CSLib.Investors.Investor.GetInvestor(554)
+		Dim c = CSLib.API.GlobalAPI.Contract.GetContract(i.IDNo, False)
+
+		Dim rec = c.links("recurring_contributions")
+
+		Dim Bank_OID = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(c, i.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault, i, True)
+
+		Dim irr = CSLib.API.GlobalAPI.Contract.GetContractXIRR(i.IDNo, False, New DateTime(2017, 12, 21))
+
+		Dim sasda As New CoreShares.Service.GlobalScheduleProgram
     sasda.TestTimeUp()
 
 
