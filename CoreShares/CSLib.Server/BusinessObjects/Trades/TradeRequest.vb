@@ -235,7 +235,7 @@ Namespace Trades
         .AddTriggerProperties({NoOfUnitsProperty})
         .ServerRuleFunction = Function(c)
                                 If c.ProcessBalanceCheck AndAlso c.GetParent() IsNot Nothing Then
-                                  Return CSLib.Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, GlobalInstrumentBalance, c.Amount, c.NoOfUnits)
+                                  Return CSLib.Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, c.GlobalInstrumentBalance, c.Amount, c.NoOfUnits)
                                   'If CSLib.Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, GlobalInstrumentBalance, c.Amount, c.NoOfUnits) Then
                                   '  Return ""
                                   'Else

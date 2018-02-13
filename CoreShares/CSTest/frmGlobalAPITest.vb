@@ -5,11 +5,11 @@
     ' This call is required by the designer.
     InitializeComponent()
 
-		' Add any initialization after the InitializeComponent() call.
-		'Singular.Settings.SetConnectionString("server=singularjhbdev3\sql16;Integrated Security=true;database=CoreShares;uid=acronwright;password=cronwright")
-		Singular.Settings.SetConnectionString("server=.\sql2016;Integrated Security=true;database=CoreShares")
+    ' Add any initialization after the InitializeComponent() call.
+    'Singular.Settings.SetConnectionString("server=singularjhbdev3\sql16;Integrated Security=true;database=CoreShares;uid=acronwright;password=cronwright")
+    Singular.Settings.SetConnectionString("server=singularjhbdev3\sql16;Integrated Security=true;database=CoreShares")
 
-	End Sub
+  End Sub
 
   Private Sub Button1_Click(sender As Object, e As EventArgs) Handles ubtGlobal.Click
 

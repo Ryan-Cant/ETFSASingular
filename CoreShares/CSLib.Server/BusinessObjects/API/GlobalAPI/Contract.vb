@@ -1,36 +1,17 @@
-﻿Imports System
-Imports System.Net.Http
-Imports System.Net.Http.Headers
-Imports System.Threading.Tasks
-Imports System.Security.Cryptography
-
-Namespace API.GlobalAPI
+﻿Namespace API.GlobalAPI
 
   Public Class Contract
 
     Public Shared Function GetIRRCalculation(IDNo As String, TaxFreeInd As Boolean) As Decimal
 
-			Dim obj = GetContractXIRR(IDNo, TaxFreeInd, Now.Date)
-			If obj Is Nothing OrElse obj.result_is_error Then
-				Return 0
-			Else
-				Return obj.annualised_xirr.number / 100
-			End If
+      Dim obj = GetContractXIRR(IDNo, TaxFreeInd, Now.Date)
+      If obj Is Nothing OrElse obj.result_is_error Then
+        Return 0
+      Else
+        Return obj.annualised_xirr.number / 100
+      End If
 
-			'Try
-			'  Dim c As CSLib.API.GlobalAPI.Contract.Get_Contract = Nothing
-			'  Dim obj = CSLib.API.GlobalAPI.Contract.GetContractBalances(IDNo, TaxFreeInd, c)
-			'  Dim list = CSLib.Investors.ROTransactionReportList.GetROTransactionReportList(IDNo, c.number)
-			'  If obj Is Nothing Then Return 0.0
-
-			'  Dim rate = list.CalculateIRR(c.number, obj.ValuationDate, obj.TotalBalance)
-			'  Return rate * 100
-			'Catch ex As Exception
-			'  GlobalAPI.LogJsonResponse("API.GlobalAPI.Contract.GetIRRCalculation", "Error", ex.Message)
-			'  Return 0
-			'End Try
-
-		End Function
+    End Function
 
     ''' <summary>
     ''' This will create a contract for the investor. If 'investor_oid' is left blank the IDNo will be used to fetch it
@@ -47,7 +28,7 @@ Namespace API.GlobalAPI
       Try
         c = GetContracts(IDNo)
       Catch ex As Exception
-
+        Singular.Web.WebError.LogError(ex, "API.GlobalAPI.Contract.PostContract", "GetContracts(" & IDNo & ")")
       End Try
       If GetContracts(IDNo).Where(Function(f) f.product = product_name).FirstOrDefault IsNot Nothing Then
         Throw New Exception(String.Format("'{0}' already exists for person: {1}", product_name, IDNo))
@@ -76,9 +57,9 @@ Namespace API.GlobalAPI
       If Not String.IsNullOrEmpty(contractsLink) Then
         Dim result As String = GlobalAPI.GetResponseStreamResult(contractsLink, HttpWebRequestType.GET, [error])
         If String.IsNullOrEmpty([error]) AndAlso Not String.IsNullOrEmpty(result) Then
-					list = (From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
-									Select New Get_Contract(e.number, e.id.split(":")(3), e.product, Singular.Dates.Parse(e.commencement_date, "yyyy-MM-dd"), e.links)).ToList
-				End If
+          list = (From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
+                  Select New Get_Contract(e.number, e.id.split(":")(3), e.product, Singular.Dates.Parse(e.commencement_date, "yyyy-MM-dd"), e.links)).ToList
+        End If
       End If
       Return list
 
@@ -98,6 +79,8 @@ Namespace API.GlobalAPI
         Dim Portfolio As Investors.Portfolio = PortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).First
         Return CheckContract(Investor, Portfolio, AutoAdd, WasAdded)
       Catch ex As Exception
+        Singular.Web.WebError.LogError(ex, "API.GlobalAPI.Contract.CheckContract",
+                                       String.Format("Investor: '{0}', PortfolioID: {1}, AutoAdd: {2}, WasAdded {3}", Investor.ToString(), PortfolioID, AutoAdd, WasAdded))
         'log error and return message
         Return False
       End Try
@@ -206,15 +189,15 @@ Namespace API.GlobalAPI
 
     End Function
 
-		Shared Function GetContractOptions(contract_oid As String) As String
+    Shared Function GetContractOptions(contract_oid As String) As String
 
-			Dim link = String.Format("/rest/instructions/lump_sum_contributions/options?contract_id=urn:tau:persistent:{0}:0", contract_oid)
-			Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET)
-			Return result
+      Dim link = String.Format("/rest/instructions/lump_sum_contributions/options?contract_id=urn:tau:persistent:{0}:0", contract_oid)
+      Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET)
+      Return result
 
-		End Function
+    End Function
 
-		<Serializable>
+    <Serializable>
     Public Class PortfolioBalance
 
       Public Property TaxFreeInd As Boolean
@@ -250,22 +233,22 @@ Namespace API.GlobalAPI
 
     End Class
 
-		Public Shared Function GetContractXIRR(IDNo As String, TaxFreeInd As Boolean, EndDate As DateTime) As Get_Contract_XIRR
+    Public Shared Function GetContractXIRR(IDNo As String, TaxFreeInd As Boolean, EndDate As DateTime) As Get_Contract_XIRR
 
-			Dim c = GetContract(IDNo, TaxFreeInd)
-			Dim link1 = "/rest/contracts/urn:tau:natural:contract:{0}/xirr/?start_date={1}&end_date={2}"
-			Dim link = String.Format(link1, c.number, c.commencement_date.ToString("yyyy-MM-dd"), EndDate.ToString("yyyy-MM-dd"))
-			Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET)
-			If String.IsNullOrEmpty(result) Then Return Nothing
+      Dim c = GetContract(IDNo, TaxFreeInd)
+      Dim link1 = "/rest/contracts/urn:tau:natural:contract:{0}/xirr/?start_date={1}&end_date={2}"
+      Dim link = String.Format(link1, c.number, c.commencement_date.ToString("yyyy-MM-dd"), EndDate.ToString("yyyy-MM-dd"))
+      Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET)
+      If String.IsNullOrEmpty(result) Then Return Nothing
 
-			Dim obj = System.Web.Helpers.Json.Decode(Of Get_Contract_XIRR)(result)
-			Return obj
+      Dim obj = System.Web.Helpers.Json.Decode(Of Get_Contract_XIRR)(result)
+      Return obj
 
-		End Function
+    End Function
 
 #Region " Post Data Model "
 
-		Public Class Post_Contract
+    Public Class Post_Contract
       Inherits Base.GlobalAPIModelBase
 
       Public Sub New(commencement_date As Date, agency_name As String, ifa_name As String, investor_oid As String, fee_split_name As String, fee_structure_name As String, product_name As String)
@@ -369,49 +352,49 @@ Namespace API.GlobalAPI
 
 #Region " Get Data Model "
 
-		Public Class Get_Contract
+    Public Class Get_Contract
 
-			Public Property number As String
-			Public Property id As String
-			Public Property product As String
-			Public Property commencement_date As DateTime
-			Public Property links As New Dictionary(Of String, String)
+      Public Property number As String
+      Public Property id As String
+      Public Property product As String
+      Public Property commencement_date As DateTime
+      Public Property links As New Dictionary(Of String, String)
 
-			Public Sub New(number As String, id As String, product As String, commencement_date As DateTime, links As System.Web.Helpers.DynamicJsonArray)
-				Me.number = number
-				Me.id = id
-				Me.product = product
-				Me.commencement_date = commencement_date
-				For Each o As Object In links
-					Me.links.Add(o.rel, o.href)
-				Next
-			End Sub
+      Public Sub New(number As String, id As String, product As String, commencement_date As DateTime, links As System.Web.Helpers.DynamicJsonArray)
+        Me.number = number
+        Me.id = id
+        Me.product = product
+        Me.commencement_date = commencement_date
+        For Each o As Object In links
+          Me.links.Add(o.rel, o.href)
+        Next
+      End Sub
 
-		End Class
+    End Class
 
-		Public Class Get_Contract_XIRR
-			Public Property media_type As String
-			Public Property result_is_error As Boolean
-			Public Property error_message As String
-			Public Property annualised_xirr As AnnualisedXirr
-			Public Property deannualised_xirr As AnnualisedXirr
-		End Class
+    Public Class Get_Contract_XIRR
+      Public Property media_type As String
+      Public Property result_is_error As Boolean
+      Public Property error_message As String
+      Public Property annualised_xirr As AnnualisedXirr
+      Public Property deannualised_xirr As AnnualisedXirr
+    End Class
 
-		Public Class AnnualisedXirr
-			Public Property media_type As String
-			Public Property number As String
-			Public Property unit As Unit
-		End Class
+    Public Class AnnualisedXirr
+      Public Property media_type As String
+      Public Property number As String
+      Public Property unit As Unit
+    End Class
 
-		Public Class Unit
-			Public Property media_type As String
-			Public Property code As String
-			Public Property display_format As String
-			Public Property decimal_places As Integer
-		End Class
+    Public Class Unit
+      Public Property media_type As String
+      Public Property code As String
+      Public Property display_format As String
+      Public Property decimal_places As Integer
+    End Class
 
 #End Region
 
-	End Class
+  End Class
 
 End Namespace
