@@ -1,16 +1,9 @@
-﻿Imports System
-Imports System.Linq
-Imports System.Text
-Imports System.Windows.Forms
-Imports System.IO
+﻿Imports System.IO
 Imports System.Net
-Imports Newtonsoft.Json.Linq
 Imports System.Net.Security
 Imports System.Security.Cryptography.X509Certificates
-Imports System.ServiceModel
-Imports System.Web.Http
-Imports System.Object
 Imports Newtonsoft.Json
+Imports Newtonsoft.Json.Linq
 
 Public Class Form1
 
@@ -21,8 +14,8 @@ Public Class Form1
       'Return "https://196.28.41.17/CoreSharesAPI_Dev/api/"
       'Return "https://192.168.16.4/CoreSharesAPI_Dev/api/"
       'Return "http://196.28.41.18/api/"
-      Return "http://localhost/CSWeb.Api/api/" 'Plus Controller/ plus parameters
-      'Return "http://13.93.154.193/api/api/"
+      'Return "http://localhost/CSWeb.Api/api/" 'Plus Controller/ plus parameters
+      Return "https://singularwebsites.co.za/CoreSharesAPI_Dev/api/"
       '!!!!!!!!!!!!!!!!! LIVE 'Return "https://invest.coreshares.co.za/api/api/" ' LIVE !!!!!!!!!!!!!!!!!!!!!
 
     End Get
