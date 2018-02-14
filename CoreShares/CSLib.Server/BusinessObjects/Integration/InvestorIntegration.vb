@@ -1,7 +1,5 @@
-﻿Imports System
-Imports System.Math
+﻿Imports System.Math
 Imports CSLib.API
-Imports System.Data.SqlClient
 
 Namespace Integration
 
@@ -492,6 +490,7 @@ Namespace Integration
 
       If GlobalBalance IsNot Nothing AndAlso GlobalBalance.Instruments.Count > 0 Then
         GlobalInstrumentBalance = GlobalBalance.Instruments.Where(Function(f) f.InstrumentCode = Instrument.InstrumentCode).FirstOrDefault
+        If GlobalInstrumentBalance Is Nothing Then Singular.Web.WebError.LogError(New Exception("Unable to find GlobalInstrumentBalance for InstrumentID: " & InstrumentID & " for PortfolioID: " & PortfolioID))
       End If
 
       Return GlobalInstrumentBalance
@@ -707,8 +706,8 @@ Namespace Integration
     Public Shared Function ValidateUserPassword(UserID As Integer, Password As String) As Boolean
 
       Dim cProc2 As Singular.CommandProc = Nothing
-      Dim cProc As New Singular.CommandProc("CmdProcs.cmdVerifyPassword", _
-                                         New String() {"@UserID", "@OldPassword"}, _
+      Dim cProc As New Singular.CommandProc("CmdProcs.cmdVerifyPassword",
+                                         New String() {"@UserID", "@OldPassword"},
                                          New Object() {UserID,
                                                        Password})
       cProc.CommandType = CommandType.StoredProcedure
@@ -805,7 +804,7 @@ Namespace Integration
         With Email
           .ToEmailAddress = EmailAddress
           .Subject = "Coreshares - Forgot Password"
-          .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ForgotPassword, _
+          .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ForgotPassword,
                                                                                  CommonData.Enums.CommunicationPreferenceType.Email, {"ResetPasswordLink"}, {ForgotPasswordLink})
           .SendAndSave()
         End With
@@ -860,7 +859,7 @@ Namespace Integration
             With Email
               .ToEmailAddress = Investor.EmailAddress
               .Subject = "OTP"
-              .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP, _
+              .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
                                                                                              CommonData.Enums.CommunicationPreferenceType.Email, {"OTP"}, {OTP})
               .SendAndSave()
             End With
@@ -871,7 +870,7 @@ Namespace Integration
             'Generate SMS OTP
 
             Dim Sms = Singular.SmsSending.Sms.NewSms()
-            Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP, _
+            Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
                                                                                              CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP", "DateTime"}, {OTP, Now.ToString("dd-MM-yyy hh:mm:ss tt")})
             Sms.AddRecipient(Investor.CellNo, Investor.FirstName & " " & Investor.Surname)
             Sms.SendAndSave()
@@ -926,21 +925,21 @@ Namespace Integration
           With Email
             .ToEmailAddress = Investor.EmailAddress
             .Subject = "OTP"
-            .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ChangePhoneNumber, _
+            .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ChangePhoneNumber,
                                                                                              CommonData.Enums.CommunicationPreferenceType.Email, {"OTP", "FirstName"}, {OTPEmail, Investor.FirstName})
             .SendAndSave()
           End With
 
           ' Generate SMS OTP Part 1
           Dim Sms = Singular.SmsSending.Sms.NewSms()
-          Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ChangePhoneNumber, _
+          Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ChangePhoneNumber,
                                                                                              CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP"}, {OTPSMS})
           Sms.AddRecipient(CellNo, Investor.FirstName & " " & Investor.Surname)
           Sms.SendAndSave()
         Else
           ' Generate SMS OTP
           Dim Sms = Singular.SmsSending.Sms.NewSms()
-          Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.FirstPhoneNumber, _
+          Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.FirstPhoneNumber,
                                                                                              CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP"}, {OTPSMS})
           Sms.AddRecipient(CellNo, Investor.FirstName & " " & Investor.Surname)
           Sms.SendAndSave()
@@ -991,7 +990,7 @@ Namespace Integration
 
           ' We are sending OTPs for OTP Preference Changes only via SMS as email is not secure
           Dim Sms = Singular.SmsSending.Sms.NewSms()
-          Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTPPreferenceConfirmation, _
+          Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTPPreferenceConfirmation,
                                                                                                CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP", "DateTime"}, {OTP, Now.ToString("dd-MM-yyy hh:mm:ss tt")})
           Sms.AddRecipient(Investor.CellNo, Investor.FirstName & " " & Investor.Surname)
           Sms.SendAndSave()
@@ -1210,7 +1209,7 @@ Namespace Integration
         With Email
           .ToEmailAddress = EmailAddress
           .Subject = "Account Already Exists"
-          .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.UserAlreadyExists, _
+          .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.UserAlreadyExists,
                                                                                  CommonData.Enums.CommunicationPreferenceType.Email, {"FirstName"}, {reg.FirstName})
           .SendAndSave()
         End With
