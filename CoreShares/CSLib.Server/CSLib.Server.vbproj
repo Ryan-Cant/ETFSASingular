@@ -109,6 +109,7 @@
     <Compile Include="BusinessObjects\API\GlobalAPI\Person.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Statement.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Switch.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\tax_free_contributions.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Withdrawals.vb" />
     <Compile Include="BusinessObjects\API\ThisIsMe\CallBacks.vb" />
     <Compile Include="BusinessObjects\API\ThisIsMe\ThisIsMeAPI.vb" />
