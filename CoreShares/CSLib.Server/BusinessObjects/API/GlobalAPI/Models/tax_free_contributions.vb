@@ -108,10 +108,8 @@
 
       If query IsNot Nothing Then
         AnnualTotal = query.year_total
-        'LifetimeTotal = query.lifetime_total
+        LifetimeTotal = query.lifetime_total
       End If
-      LifetimeTotal = (From item In Me.elements
-                       Select item.lifetime_total.number).Sum()
 
     End Sub
 

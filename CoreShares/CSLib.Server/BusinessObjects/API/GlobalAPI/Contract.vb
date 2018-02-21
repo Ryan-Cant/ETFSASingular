@@ -76,7 +76,7 @@
 
       Try
         Dim PortfolioList As Investors.PortfolioList = Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
-        Dim Portfolio As Investors.Portfolio = PortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).First
+        Dim Portfolio As Investors.Portfolio = PortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).FirstOrDefault
         Return CheckContract(Investor, Portfolio, AutoAdd, WasAdded)
       Catch ex As Exception
         Singular.Web.WebError.LogError(ex, "API.GlobalAPI.Contract.CheckContract",

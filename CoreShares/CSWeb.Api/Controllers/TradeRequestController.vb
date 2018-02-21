@@ -50,7 +50,10 @@ Public Class TradeRequestController
 	''' </summary>
   Public Function Sale(<FromBody()> ByVal Model As Api.Models.TradeRequests.Sale) As APIResponse
     ' First Check OTP
+    Singular.Web.WebError.LogError("Before VerifyOTP", "", "Entering function", "", "")
     Dim OTPCheck = APIHelpers.VerifyOTP(Model.OTP)
+    Singular.Web.WebError.LogError("After VerifyOTP", "", "Entering function", "", "")
+
     If Not OTPCheck.Success Then Return OTPCheck
     Dim tb = CSLib.Integration.InvestorIntegration.CreateSaleTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.Amount)
     Dim Response As New APIResponse()

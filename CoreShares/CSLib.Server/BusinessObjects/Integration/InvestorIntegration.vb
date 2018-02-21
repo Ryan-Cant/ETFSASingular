@@ -354,6 +354,7 @@ Namespace Integration
 
     Public Shared Function CreateSaleTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, Amount As Decimal, Optional Percentage As Decimal = 0.0) As CSLib.Trades.TradeBatch
 
+      Singular.Web.WebError.LogError("CreateSaleTradeRequest", "", "Entering function", "", "")
       Try
 
         Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
@@ -373,7 +374,11 @@ Namespace Integration
               With tr
                 Singular.SystemSettings.ResetSettings(Of CSLib.SystemSettings.CodeFuncAPISettings)()
                 .ProcessBalanceCheck = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.CodeFuncAPISettings).ProcessBalanceCheck
-                .InstrumentID = InstrumentID
+                Try
+                  .InstrumentID = InstrumentID
+                Catch ex As Exception
+                  Singular.Web.WebError.LogError("CreateSaleTradeRequest", "", "Exception setting InstrumentID", "", "")
+                End Try
                 '.NoOfUnits = -Abs(NoOfUnits)
                 .Amount = -Abs(Amount)
                 .Percentage = Percentage
@@ -387,6 +392,7 @@ Namespace Integration
           Return Nothing
         End If
       Catch ex As Exception
+        Singular.Web.WebError.LogError(ex, "CreateSaleTradeRequest", Singular.Debug.RecurseExceptionMessage(ex))
         Throw ex
       End Try
 
