@@ -14,9 +14,10 @@ Public Class Form1
       'Return "https://196.28.41.17/CoreSharesAPI_Dev/api/"
       'Return "https://192.168.16.4/CoreSharesAPI_Dev/api/"
       'Return "http://196.28.41.18/api/"
-      'Return "http://localhost/CSWeb.Api/api/" 'Plus Controller/ plus parameters
-      Return "https://singularwebsites.co.za/CoreSharesAPI_Dev/api/"
+      Return "http://localhost/CSWeb.Api/api/" 'Plus Controller/ plus parameters
+      'Return "https://singularwebsites.co.za/CoreSharesAPI_Dev/api/"
       '!!!!!!!!!!!!!!!!! LIVE 'Return "https://invest.coreshares.co.za/api/api/" ' LIVE !!!!!!!!!!!!!!!!!!!!!
+      'Return "http://13.93.154.193/api/api/"
 
     End Get
   End Property

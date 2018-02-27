@@ -67,6 +67,8 @@ Public Class WebApiApplication
                                                                                         .AllowConsecutiveCharacters = True
                                                                                         }
 
+    Response.Cache.SetNoStore()
+
   End Sub
 
   Protected Sub Application_PreSendRequestHeaders()

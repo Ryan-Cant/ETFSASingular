@@ -59,7 +59,7 @@ Public Class SecurityController
   ''' <param name="RegisterModel"></param>
   ''' <returns></returns>
   ''' <remarks></remarks>
-  <AllowAnonymous>
+  <AllowAnonymous, HttpPost()>
   Public Function Register(<FromBody> ByVal RegisterModel As Api.Models.Registration) As APIResponse
 
     'Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
