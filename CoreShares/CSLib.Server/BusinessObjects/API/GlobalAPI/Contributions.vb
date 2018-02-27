@@ -2,7 +2,14 @@
 
   Public Class Contributions
 
-    Public Shared Function PendingDirectDebitTradeDone(self_link As String, ByRef PendingAmount As Decimal) As Boolean
+    Public Enum instruction_state
+      Done
+      Failed
+      Pending
+      LinkNotFound
+    End Enum
+
+    Public Shared Function PendingDirectDebitTradeDone(self_link As String, ByRef PendingAmount As Decimal) As instruction_state
 
       If String.IsNullOrEmpty(self_link) Then Return False
 
@@ -11,16 +18,18 @@
 
       If Not IsNothing(base) Then
         If base.instruction_state = "Done" Then
-          Return True
+          Return instruction_state.Done
+        ElseIf base.instruction_state = "Failed" Then
+          Return instruction_state.Failed
         Else
           ' Hacked it for now, but we will probably need the sale value to be returned.
           ' If Not IsNothing(base.lump_sum_amount) Then
           PendingAmount = -1
           'End If
-          Return False
+          Return instruction_state.LinkNotFound
         End If
       Else
-        Return False
+        Return instruction_state.LinkNotFound
       End If
 
     End Function

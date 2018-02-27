@@ -236,13 +236,20 @@
     Public Shared Function GetContractXIRR(IDNo As String, TaxFreeInd As Boolean, EndDate As DateTime) As Get_Contract_XIRR
 
       Dim c = GetContract(IDNo, TaxFreeInd)
+
+      If c Is Nothing Then Return Nothing
+
       Dim link1 = "/rest/contracts/urn:tau:natural:contract:{0}/xirr/?start_date={1}&end_date={2}"
       Dim link = String.Format(link1, c.number, c.commencement_date.ToString("yyyy-MM-dd"), EndDate.ToString("yyyy-MM-dd"))
       Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET)
       If String.IsNullOrEmpty(result) Then Return Nothing
-
-      Dim obj = System.Web.Helpers.Json.Decode(Of Get_Contract_XIRR)(result)
-      Return obj
+      Try
+        Dim obj = System.Web.Helpers.Json.Decode(Of Get_Contract_XIRR)(result)
+        Return obj
+      Catch ex As Exception
+        'try decode the result, if unable to decode then just return nothing
+        Return Nothing
+      End Try
 
     End Function
 
