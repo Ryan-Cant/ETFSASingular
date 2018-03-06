@@ -1,10 +1,4 @@
-﻿Imports System
-Imports System.Net.Http
-Imports System.Net.Http.Headers
-Imports System.Threading.Tasks
-Imports System.Security.Cryptography
-
-Namespace API.GlobalAPI
+﻿Namespace API.GlobalAPI
 
   Public Class GlobalAPI
     Inherits APIBase
@@ -154,7 +148,9 @@ Namespace API.GlobalAPI
 
       If Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).EnableGlobalAPILogging Then
 
-        Dim cmd As New Singular.CommandProc("CmdProcs.cmdLogJsonResponse", {"@Address", "@InputJson", "@OutputJson"}, {Address, InputJson, OutputJson})
+        Dim cmd As New Singular.CommandProc("CmdProcs.cmdLogJsonResponse",
+                                            {"@Address", "@InputJson", "@OutputJson", "@CreatedBy"},
+                                            {Address, InputJson, OutputJson, Singular.Misc.ZeroDBNull(Settings.CurrentUserID)})
         Try
           cmd.Execute()
         Catch ex As Exception
