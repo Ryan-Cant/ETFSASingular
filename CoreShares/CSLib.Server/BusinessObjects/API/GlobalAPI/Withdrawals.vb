@@ -99,8 +99,13 @@ Namespace API.GlobalAPI
 
       Public Sub New(Withdrawal As Decimal, InstrumentAmounts As Dictionary(Of String, Decimal), InstrumentQuantities As Dictionary(Of String, Decimal))
         Me.cash = New c_cash(0)
-        If InstrumentAmounts.Count > 0 Then Me.fund_raising_items = New c_fund_raising_items(InstrumentAmounts, WithdrawalUnitType.Amount)
-        If InstrumentQuantities.Count > 0 Then Me.fund_raising_items = New c_fund_raising_items(InstrumentQuantities, WithdrawalUnitType.Unit)
+
+        '' This approach did not handle the scenario where there was a single sale that included both a unit and amount sale. 
+        'If InstrumentAmounts.Count > 0 Then Me.fund_raising_items = New c_fund_raising_items(InstrumentAmounts, WithdrawalUnitType.Amount)
+        'If InstrumentQuantities.Count > 0 Then Me.fund_raising_items = New c_fund_raising_items(InstrumentQuantities, WithdrawalUnitType.Unit)
+
+        Me.fund_raising_items = New c_fund_raising_items(InstrumentAmounts, InstrumentQuantities)
+
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.withdrawal.RaiseFunds+json"
@@ -167,17 +172,36 @@ Namespace API.GlobalAPI
     Public Class c_fund_raising_items
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(InstrumentAmounts As Dictionary(Of String, Decimal), WithdrawalUnitType As WithdrawalUnitType)
-        For Each e In InstrumentAmounts
-          Select Case WithdrawalUnitType
-            Case API.GlobalAPI.WithdrawalUnitType.Amount
-              Me.elements.Add(New c_element_fund_raising_item_amount(e.Value, e.Key))
-            Case API.GlobalAPI.WithdrawalUnitType.Unit
-              Me.elements.Add(New c_element_fund_raising_item_unit(e.Value, e.Key))
-          End Select
-        Next
+      '' This approach did not handle the scenario where there was a single sale that included both a unit and amount sale. 
+      'Public Sub New(InstrumentAmounts As Dictionary(Of String, Decimal), WithdrawalUnitType As WithdrawalUnitType)
+      '  For Each e In InstrumentAmounts
+      '    Select Case WithdrawalUnitType
+      '      Case API.GlobalAPI.WithdrawalUnitType.Amount
+      '        Me.elements.Add(New c_element_fund_raising_item_amount(e.Value, e.Key))
+      '      Case API.GlobalAPI.WithdrawalUnitType.Unit
+      '        Me.elements.Add(New c_element_fund_raising_item_unit(e.Value, e.Key))
+      '    End Select
+      '  Next
 
+      'End Sub
+
+      Public Sub New(InstrumentAmounts As Dictionary(Of String, Decimal), InstrumentQuantities As Dictionary(Of String, Decimal))
+        ' Add Amount Sale lines.
+        If InstrumentAmounts.Count > 0 Then
+          For Each e In InstrumentAmounts
+            Me.elements.Add(New c_element_fund_raising_item_amount(e.Value, e.Key))
+          Next
+        End If
+        ' Add Quantity Sale lines
+        If InstrumentQuantities.Count > 0 Then
+          For Each e In InstrumentQuantities
+            Me.elements.Add(New c_element_fund_raising_item_unit(e.Value, e.Key))
+          Next
+        End If
       End Sub
+
+
+
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.UnpaginatedList+json"
       Public Property elements As New element_list
