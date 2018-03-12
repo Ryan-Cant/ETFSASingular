@@ -105,7 +105,7 @@
             CSLib.API.GlobalAPI.Contract.PostContract(Investor.IDNo, TaxFree)
           End If
           'check again if the contract has been created
-          Threading.Thread.Sleep(1000)
+          System.Threading.Thread.Sleep(1000)
           contract = CSLib.API.GlobalAPI.Contract.GetContract(Investor.IDNo, TaxFree)
           If contract IsNot Nothing Then
             ' Set this to true if the contract did not exist and we added it.
