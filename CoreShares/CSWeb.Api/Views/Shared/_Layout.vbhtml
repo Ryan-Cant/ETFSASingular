@@ -19,7 +19,7 @@
                 <nav>
                     <ul id="menu">
                         <li>@Html.ActionLink("Home", "Index", "Home", New with { .area = "" }, Nothing)</li>
-                        @*<li>@Html.ActionLink("API", "Index", "Help", New with { .area = "" }, Nothing)</li>*@
+                        <li>@Html.ActionLink("API", "Index", "Help", New with { .area = "" }, Nothing)</li>
                     </ul>
                 </nav>
             </div>
