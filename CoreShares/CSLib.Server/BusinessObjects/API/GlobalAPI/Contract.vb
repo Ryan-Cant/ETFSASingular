@@ -67,8 +67,14 @@
 
     Public Shared Function GetContract(IDNo As String, TaxFreeInd As Boolean) As Get_Contract
 
-      Dim product_name As String = GlobalAPI.GetProductName(TaxFreeInd)
-      Return GetContracts(IDNo).Where(Function(f) f.product = product_name).FirstOrDefault
+      Try
+        Dim product_name As String = GlobalAPI.GetProductName(TaxFreeInd)
+        Return GetContracts(IDNo).Where(Function(f) f.product = product_name).FirstOrDefault
+      Catch ex As Exception
+        Singular.Web.WebError.LogError(ex, "API.GlobalAPI.Contract.GetContract",
+                                       String.Format("IDNo: '{0}', TaxFreeInd: {1}", IDNo, TaxFreeInd.ToString()))
+        Return Nothing
+      End Try
 
     End Function
 
