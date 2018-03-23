@@ -1,16 +1,12 @@
 ' Generated 17 May 2016 12:26 - Singular Systems Object Generator Version 2.2.677
-Imports Csla
-Imports Csla.Serialization
 Imports Csla.Data
-Imports System.ComponentModel
-Imports System.ComponentModel.DataAnnotations
 #If SILVERLIGHT = False Then
 Imports MySql.Data.MySqlClient
 #End If
 
 Namespace Investors
 
-  <Serializable()> _
+  <Serializable()>
   Public Class ROTransactionSummaryList
     Inherits SingularReadOnlyListBase(Of ROTransactionSummaryList, ROTransactionSummary)
 
@@ -30,7 +26,7 @@ Namespace Investors
 
 #Region " Data Access "
 
-    <Serializable()> _
+    <Serializable()>
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
@@ -83,7 +79,7 @@ Namespace Investors
             'cm.CommandType = CommandType.Text
             'cm.CommandText = MySqlEmbeddedResource.DefaultMySqlEmbeddedResource.GetString("ROTransactionSummaryList_Select.mysql")
             cm.CommandType = CommandType.StoredProcedure
-            cm.CommandText = "GetROTransactionReportList"
+            cm.CommandText = "GetROTransactionSummaryList"
             cm.Parameters.AddWithValue("IDNo", crit.IDNo)
             If crit.TaxFree Then
               cm.Parameters.AddWithValue("product", Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).TaxFreeSavingsPlanName)
