@@ -76,13 +76,15 @@ Namespace Investors
         cn.Open()
         Try
           Using cm As MySqlCommand = cn.CreateCommand
-            cm.CommandType = CommandType.Text
-            cm.CommandText = MySqlEmbeddedResource.DefaultMySqlEmbeddedResource.GetString("ROPortfolioDistributionList_Select.mysql")
-            cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
+            'cm.CommandType = CommandType.Text
+            'cm.CommandText = MySqlEmbeddedResource.DefaultMySqlEmbeddedResource.GetString("ROPortfolioDistributionList_Select.mysql")
+            cm.CommandType = CommandType.StoredProcedure
+            cm.CommandText = "GetROPortfolioDistributionList"
+            cm.Parameters.AddWithValue("IDNo", crit.IDNo)
             If crit.TaxFree Then
-              cm.Parameters.AddWithValue("@product", Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).TaxFreeSavingsPlanName)
+              cm.Parameters.AddWithValue("product", Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).TaxFreeSavingsPlanName)
             Else
-              cm.Parameters.AddWithValue("@product", Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).NormalInvestmentPlanName)
+              cm.Parameters.AddWithValue("product", Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).NormalInvestmentPlanName)
             End If
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr, crit.TaxFree)

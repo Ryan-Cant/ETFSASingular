@@ -259,7 +259,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
-    <EmbeddedResource Include="BusinessObjects\Investors\MySQL\ROPortfolioDistributionList_Select.mysql" />
     <None Include="My Project\Application.myapp">
       <Generator>MyApplicationCodeGenerator</Generator>
       <LastGenOutput>Application.Designer.vb</LastGenOutput>
@@ -300,9 +299,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="BusinessObjects\Investors\MySQL\ROTransactionReportList_Select.mysql" />
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="..\..\Singular.Server\Singular.Server.461.vbproj">
       <Project>{2cb7ebc8-a8a2-441c-a6b8-a76f64b2158d}</Project>
       <Name>Singular.Server.461</Name>
@@ -311,6 +307,9 @@
       <Project>{5f74ab00-b5e2-47a3-8dbe-f726cb3d03cd}</Project>
       <Name>Singular.Web.461</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="BusinessObjects\Investors\MySQL\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
