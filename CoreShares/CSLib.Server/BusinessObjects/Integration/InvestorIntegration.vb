@@ -752,7 +752,7 @@ Namespace Integration
         Dim Save As Singular.SaveHelper = EmailVerification.TrySave(GetType(CSLib.Security.EmailVerificationList))
         With Save
           If Not .Success Then
-            Throw .Error
+                        Throw .Error
           Else
             ' Verification Email Created
             Return EmailVerification.Salt
@@ -1139,7 +1139,7 @@ Namespace Integration
                                 .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.MonthlyStatement, CommonData.Enums.CommunicationPreferenceType.Email, {""}, {""})
                                 .EmailAttachmentList.Add(EmailAttactment)
                              
-                                .Save()
+                                .TrySave(GetType(Singular.Emails.EmailList))
                             End With
 
 
