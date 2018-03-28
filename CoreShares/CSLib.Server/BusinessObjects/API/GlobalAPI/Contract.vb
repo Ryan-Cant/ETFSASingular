@@ -8,7 +8,7 @@
       If obj Is Nothing OrElse obj.result_is_error Then
         Return 0
       Else
-        Return obj.annualised_xirr.number / 100
+        Return obj.annualised_xirr.number
       End If
 
     End Function
