@@ -1128,16 +1128,28 @@ Namespace Integration
         For Each Investor In InvestorList
           Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
           For Each Portfolio In PortfolioList
-            Dim DetailedStatement As Singular.Documents.Document
+                        Dim DetailedStatement As Singular.Documents.Document
+
             DetailedStatement = CSLib.Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, Portfolio.PortfolioTypeID, StartDate, EndDate)
-            If Not IsNothing(DetailedStatement) Then
-              Singular.Emails.EMailBuilder.Create(Investor.EmailAddress, "Monthly Statement") _
-                .AddParagraph("Please find your attached statement.") _
-                .AddParagraph("Regards,") _
-                .AddParagraph("The CoreShares team") _
-                .AddAttachment(DetailedStatement.DocumentName, DetailedStatement.Document) _
-              .Save()
-            End If
+                        If Not IsNothing(DetailedStatement) Then
+                            Dim Email = Singular.Emails.Email.NewEmail
+                            Dim EmailAttactment = Singular.Emails.EmailAttachment.NewEmailAttachment(DetailedStatement.DocumentName, DetailedStatement.Document)
+                            With Email
+                                .ToEmailAddress = Investor.EmailAddress
+                                .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.MonthlyStatement, CommonData.Enums.CommunicationPreferenceType.Email, {""}, {""})
+                                .EmailAttachmentList.Add(EmailAttactment)
+                             
+                                .Save()
+                            End With
+
+
+                            '  Singular.Emails.EMailBuilder.Create(Investor.EmailAddress, "Dear CoreShares Investor") _
+                            '  .AddParagraph("Please find your attached statement.") _
+                            '  .AddParagraph("Regards,") _
+                            '  .AddParagraph("The CoreShares team") _
+                            '  .AddAttachment(DetailedStatement.DocumentName, DetailedStatement.Document) _
+                            '.Save()
+                        End If
           Next
         Next
 

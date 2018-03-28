@@ -207,7 +207,8 @@ Public Class CommonData
       FirstPhoneNumber = 18
       BankDetailSuccess = 19
       BankDetailFailed = 20
-      TradeOrderFailed = 21
+            TradeOrderFailed = 21
+            MonthlyStatement = 24
     End Enum
 
     Public Enum InvestorStatus
