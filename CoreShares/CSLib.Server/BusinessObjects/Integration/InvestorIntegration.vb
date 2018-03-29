@@ -1135,10 +1135,11 @@ Namespace Integration
                             Dim Email = Singular.Emails.Email.NewEmail
                             Dim EmailAttactment = Singular.Emails.EmailAttachment.NewEmailAttachment(DetailedStatement.DocumentName, DetailedStatement.Document)
                             With Email
+                                .Subject = "CoreShares Monthly Statement"
                                 .ToEmailAddress = Investor.EmailAddress
                                 .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.MonthlyStatement, CommonData.Enums.CommunicationPreferenceType.Email, {""}, {""})
                                 .EmailAttachmentList.Add(EmailAttactment)
-                             
+
                                 .TrySave(GetType(Singular.Emails.EmailList))
                             End With
 
