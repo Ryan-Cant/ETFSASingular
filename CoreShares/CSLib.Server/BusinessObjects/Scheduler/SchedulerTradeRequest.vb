@@ -97,6 +97,8 @@ Namespace Scheduler
               Dim pm = CommonData.Lists.ROPaymentMethodList.GetItem(purchase.PaymentMethodID)
               Dim portfoliotype = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
               Dim InvestorBankDetail = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
+              'get's the unique ID from Global. If the bank detail hasn't ever been submitted this will submit it as well
+              Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, InvestorBankDetail, investor, True)
               Select Case purchase.PaymentMethodID
                 Case CommonData.Enums.PaymentMethod.DirectDebit
                   Dim PurchaseQuery = From trade In purchase.TradeRequestList
@@ -115,8 +117,6 @@ Namespace Scheduler
                     InstrumentAmounts(max) += (100 - TotalAmountSplit)
                   End If
 
-                  'Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, investor, True).id
-                  Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, InvestorBankDetail, investor, True)
 
                   Dim self_link As String = ""
                   Dim FailedReason As String = ""
