@@ -126,6 +126,7 @@
     <Content Include="Account\Login.aspx" />
     <Content Include="Account\Register.aspx" />
     <Content Include="CallCentre\DocumentAuthorisation.aspx" />
+    <Content Include="CallCentre\InvestorDetails.aspx" />
     <Content Include="CallCentre\OperatorComments.aspx" />
     <Content Include="Images\CoreSharesLogo.png" />
     <Content Include="Images\JQuery\ui-bg_flat_0_aaaaaa_40x100.png" />
@@ -209,6 +210,13 @@
     <Compile Include="CallCentre\DocumentAuthorisation.aspx.vb">
       <DependentUpon>DocumentAuthorisation.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CallCentre\InvestorDetails.aspx.designer.vb">
+      <DependentUpon>InvestorDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CallCentre\InvestorDetails.aspx.vb">
+      <DependentUpon>InvestorDetails.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="CallCentre\OperatorComments.aspx.designer.vb">
       <DependentUpon>OperatorComments.aspx</DependentUpon>
