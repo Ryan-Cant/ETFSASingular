@@ -128,6 +128,10 @@
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerification.vb" />
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerificationList.vb" />
     <Compile Include="BusinessObjects\Integration\InvestorIntegration.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorHistory.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorHistoryList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInvestorHistoryStatu.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInvestorHistoryStatuList.vb" />
     <Compile Include="BusinessObjects\Investors\ROPortfolioDistribution.vb" />
     <Compile Include="BusinessObjects\Investors\ROPortfolioDistributionList.vb" />
     <Compile Include="BusinessObjects\Investors\ROTransactionSummary.vb" />
@@ -190,6 +194,8 @@
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROProvinceList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROFAQ.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROFAQList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROUser.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROUserList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ROAllowedCommunicationPreferenceType.vb" />
     <Compile Include="BusinessObjects\Maintenance\ROAllowedCommunicationPreferenceTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\RODocumentRejectionReason.vb" />
