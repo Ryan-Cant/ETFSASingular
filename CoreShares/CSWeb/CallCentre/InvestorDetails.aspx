@@ -28,7 +28,6 @@
             .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo, 250)
 
             .FirstRow.AddReadOnlyColumn(Function(c) c.Done, 60)
-            .FirstRow.AddReadOnlyColumn(Function(c) c.PendingChange, 60)
             With .FirstRow.AddColumn("")
                 With .Helpers.Button("View")
                     .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedInvestor($data)")
