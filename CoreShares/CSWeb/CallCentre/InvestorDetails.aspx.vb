@@ -14,6 +14,7 @@ Public Class InvestorDetailsVM
     Public Property ROInvestorList As ROInvestorList
     Public Property InvestorHistoryList As InvestorHistoryList
     Public Property SelectedInvestor As Documents.ROInvestor
+    Public Property SelectedHistory As InvestorHistory
 
     <System.ComponentModel.DisplayName("ID No")>
     Public Property FindIDNo As String

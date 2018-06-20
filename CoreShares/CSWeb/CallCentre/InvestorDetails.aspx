@@ -30,19 +30,19 @@
             .FirstRow.AddReadOnlyColumn(Function(c) c.ChangeStatus, 60)
             With .FirstRow.AddColumn("")
                 With .Helpers.Button("View")
-                    .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedInvestor($data)")
+                    .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedHistory($data)")
                     .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
                 End With
             End With
             With .FirstRow.AddColumn("")
                 With .Helpers.Button("Authorise")
-                    .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedInvestor($data)")
+                    .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedHistory($data)")
                     .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
                 End With
             End With
             With .FirstRow.AddColumn("")
                 With .Helpers.Button("Reject")
-                    .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedInvestor($data)")
+                    .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedHistory($data)")
                     .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
                 End With
             End With
@@ -142,21 +142,21 @@
 
         'Investor dialog
         With h.Div
-            .Bindings.AddDialogBinding(Function(c) c.SelectedInvestor IsNot Nothing, Function(c) "Investor Details")
+            .Bindings.AddDialogBinding(Function(c) c.SelectedHistory IsNot Nothing, Function(c) "Investor Details")
             .Style.Width = 500
 
-            With .Helpers.With(Of CSLib.CallCentre.Documents.ROInvestor)(Function(c) c.SelectedInvestor)
+            With .Helpers.With(Of CSLib.Investors.Investor)(Function(c) c.SelectedHistory)
 
-                .Helpers.ReadOnlyRowFor(Function(c) c.InvestorName)
+                '.Helpers.ReadOnlyRowFor(Function(c) c.InvestorName)
                 .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
-                .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
-                .Helpers.ReadOnlyRowFor(Function(c) c.CellPhone)
-                .Helpers.ReadOnlyRowFor(Function(c) c.ResidentialAddress)
-                .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
-                .Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber)
-                .Helpers.ReadOnlyRowFor(Function(c) c.BankName)
-                .Helpers.ReadOnlyRowFor(Function(c) c.BranchCode)
-                .Helpers.ReadOnlyRowFor(Function(c) c.AccountNo)
+                '.Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
+                '.Helpers.ReadOnlyRowFor(Function(c) c.CellPhone)
+                '.Helpers.ReadOnlyRowFor(Function(c) c.ResidentialAddress)
+                '.Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
+                '.Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber)
+                '.Helpers.ReadOnlyRowFor(Function(c) c.BankName)
+                '.Helpers.ReadOnlyRowFor(Function(c) c.BranchCode)
+                '.Helpers.ReadOnlyRowFor(Function(c) c.AccountNo)
 
             End With
 

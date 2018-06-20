@@ -21,7 +21,7 @@ Namespace Investors
 
 #Region " Properties "
 
-        Public Shared HistoryIDProperty As PropertyInfo(Of Guid) = RegisterProperty(Of Guid)(Function(c) c.HistoryID, "ID", Guid.NewGuid)
+        Public Shared HistoryIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Guid)(Function(c) c.HistoryID, "ID", Guid.NewGuid)
         ''' <summary>
         ''' Gets the ID value
         ''' </summary>
