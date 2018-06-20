@@ -8,7 +8,9 @@ Imports System.ComponentModel.DataAnnotations
 Imports Singular
 Imports Singular.Misc
 Imports Singular.DataAnnotations
+#If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
+#End If
 
 
 Namespace Investors
