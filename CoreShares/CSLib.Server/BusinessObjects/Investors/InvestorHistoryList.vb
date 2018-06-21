@@ -47,6 +47,8 @@ Namespace Investors
             Inherits CriteriaBase(Of Criteria)
 
             Public Property InvestorID As Integer
+            Public Property ChangeStatus As Integer
+
             Public FetchAll As Boolean = False
             Public Property IDNo As String
             Public Sub New()
@@ -86,6 +88,12 @@ Namespace Investors
 
         End Function
 
+        Public Shared Function GetInvestorHistoryList(InvestorID As Integer, ChangeStatus As Integer) As InvestorHistoryList
+
+            Return DataPortal.Fetch(Of InvestorHistoryList)(New Criteria() With {.ChangeStatus = ChangeStatus, .InvestorID = InvestorID})
+
+        End Function
+
         Protected Sub Fetch(sdr As SafeDataReader)
 
             Me.RaiseListChangedEvents = False
@@ -105,15 +113,14 @@ Namespace Investors
                     Using cm As SqlCommand = cn.CreateCommand
                         cm.CommandType = CommandType.StoredProcedure
                         cm.CommandText = "GetProcs.getInvestorHistoryList"
-                        If Singular.Misc.IsNullNothing(crit.IDNo, True) AndAlso crit.FetchAll = False Then
-                            'cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-                        Else
+                        If Singular.Misc.IsNullNothing(crit.IDNo, True) = False AndAlso crit.FetchAll = False Then
                             cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
                         End If
-                        If Singular.Misc.IsNullNothing(crit.InvestorID, True) AndAlso crit.FetchAll = False Then
-                            'cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-                        Else
+                        If Singular.Misc.IsNullNothing(crit.InvestorID, True) = False AndAlso crit.FetchAll = False Then
                             cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
+                        End If
+                        If Singular.Misc.IsNullNothing(crit.ChangeStatus, False) = False AndAlso crit.FetchAll = False Then
+                            cm.Parameters.AddWithValue("@ChangeStatus", crit.ChangeStatus)
                         End If
                         cm.Parameters.AddWithValue("@FetchAll", crit.FetchAll)
                         Using sdr As New SafeDataReader(cm.ExecuteReader)
