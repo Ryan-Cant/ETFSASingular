@@ -70,7 +70,7 @@ Namespace Investors
 
         Public Shared Function GetInvestorHistoryList() As InvestorHistoryList
 
-            Return DataPortal.Fetch(Of InvestorHistoryList)(New Criteria())
+            Return DataPortal.Fetch(Of InvestorHistoryList)(New Criteria() With {.FetchAll = True})
 
         End Function
 
@@ -115,6 +115,7 @@ Namespace Investors
                         Else
                             cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
                         End If
+                        cm.Parameters.AddWithValue("@FetchAll", crit.FetchAll)
                         Using sdr As New SafeDataReader(cm.ExecuteReader)
                             Fetch(sdr)
                         End Using
