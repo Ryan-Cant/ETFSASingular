@@ -60,39 +60,40 @@ Public Class DocumentAuthorisationVM
     <Singular.Web.WebCallable>
     Public Shared Function GetInvestor(InvestorID As Integer) As Investor
         Dim investor As Investor = InvestorList.GetInvestorList(InvestorID).FirstOrDefault
+        Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID).FirstOrDefault
         Try
-            Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID).FirstOrDefault
+            If (Singular.Misc.IsNullNothing(ih, True)) Then
+
+
+                Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
+                Dim newInvHistory As InvestorHistory = InvHistoryList.AddNew
+
+
+                With newInvHistory
+                    .InvestorID = investor.InvestorID
+                    .FirstName = investor.FirstName
+                    .Surname = investor.Surname
+                    .IDNo = investor.IDNo
+                    .Title = investor.Title
+                    .TaxNumber = investor.TaxNumber
+                    .ProvinceID = investor.ProvinceID
+                    .AddressLine1 = investor.AddressLine1
+                    .AddressLine2 = investor.AddressLine2
+                    .City = investor.City
+                    .Suburb = investor.Suburb
+                    .PostalCode = investor.PostalCode
+                    .UserIDChanged = Singular.Security.CurrentIdentity.UserID
+                    .CreateDateTime = DateTime.Now
+                    .ChangeStatus = 3
+                End With
+
+
+
+                InvHistoryList.Save()
+            End If
         Catch ex As Exception
-            Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
-            Dim newInvHistory As InvestorHistory = InvHistoryList.AddNew
-
-
-
-
-
-
-            With newInvHistory
-                .InvestorID = investor.InvestorID
-                .FirstName = investor.FirstName
-                .Surname = investor.Surname
-                .IDNo = investor.IDNo
-                .Title = investor.Title
-                .TaxNumber = investor.TaxNumber
-                .ProvinceID = investor.ProvinceID
-                .AddressLine1 = investor.AddressLine1
-                .AddressLine2 = investor.AddressLine2
-                .City = investor.City
-                .Suburb = investor.Suburb
-                .PostalCode = investor.PostalCode
-                .UserIDChanged = Singular.Security.CurrentIdentity.UserID
-                .CreateDateTime = DateTime.Now
-                .ChangeStatus = 0
-            End With
-
-
-
-            InvHistoryList.Save()
         End Try
+
         Return investor
     End Function
 
