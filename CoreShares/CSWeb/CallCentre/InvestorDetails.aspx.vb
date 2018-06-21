@@ -42,7 +42,7 @@ Public Class InvestorDetailsVM
                 InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList()
 
             Case "Find"
-                InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList()
+                InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList(IDNo:=CommandArgs.ClientArgs)
         End Select
     End Sub
 

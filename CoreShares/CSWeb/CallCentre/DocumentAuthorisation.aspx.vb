@@ -61,7 +61,7 @@ Public Class DocumentAuthorisationVM
     Public Shared Function GetInvestor(InvestorID As Integer) As Investor
         Dim investor As Investor = InvestorList.GetInvestorList(InvestorID).FirstOrDefault
         Try
-            Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID)
+            Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID).FirstOrDefault
         Catch ex As Exception
             Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
             Dim newInvHistory As InvestorHistory = InvHistoryList.AddNew

@@ -146,16 +146,17 @@
 
             With .Helpers.With(Of CSLib.Investors.Investor)(Function(c) c.SelectedHistory)
 
-                '.Helpers.ReadOnlyRowFor(Function(c) c.InvestorName)
+                .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
+                .Helpers.ReadOnlyRowFor(Function(c) c.Surname)
                 .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
-                '.Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
-                '.Helpers.ReadOnlyRowFor(Function(c) c.CellPhone)
-                '.Helpers.ReadOnlyRowFor(Function(c) c.ResidentialAddress)
-                '.Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
-                '.Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber)
-                '.Helpers.ReadOnlyRowFor(Function(c) c.BankName)
-                '.Helpers.ReadOnlyRowFor(Function(c) c.BranchCode)
-                '.Helpers.ReadOnlyRowFor(Function(c) c.AccountNo)
+                .Helpers.ReadOnlyRowFor(Function(c) c.Title)
+                .Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber)
+                .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
+                .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine1)
+                .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine2)
+                .Helpers.ReadOnlyRowFor(Function(c) c.City)
+                .Helpers.ReadOnlyRowFor(Function(c) c.Suburb)
+                .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
 
             End With
 
