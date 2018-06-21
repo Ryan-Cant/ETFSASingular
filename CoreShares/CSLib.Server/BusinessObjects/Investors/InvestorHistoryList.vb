@@ -66,9 +66,9 @@ Namespace Investors
 
         End Sub
 
-        Public Shared Function GetInvestorHistoryList(IDNo As String) As InvestorHistoryList
+        Public Shared Function GetInvestorHistoryList() As InvestorHistoryList
 
-            Return DataPortal.Fetch(Of InvestorHistoryList)(New Criteria() With {.IDNo = IDNo})
+            Return DataPortal.Fetch(Of InvestorHistoryList)(New Criteria())
 
         End Function
 
