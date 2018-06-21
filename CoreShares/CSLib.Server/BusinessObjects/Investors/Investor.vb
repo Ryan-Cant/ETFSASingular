@@ -30,13 +30,13 @@ Namespace Investors
       End Get
     End Property
 
-    Public Shared UserIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.UserID, "User", Nothing)
-    ''' <summary>
-    ''' Gets and sets the User value
-    ''' </summary>
-    <Display(Name:="User", Description:=""),
-    Required(ErrorMessage:="User required")>
-    Public ReadOnly Property UserID() As Integer?
+        Public Shared UserIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.UserID, "User", Singular.Security.CurrentIdentity.UserID)
+        ''' <summary>
+        ''' Gets and sets the User value
+        ''' </summary>
+        <Display(Name:="User", Description:=""),
+    Required(ErrorMessage:="Userd required")>
+        Public ReadOnly Property UserID() As Integer?
       Get
         Return GetProperty(UserIDProperty)
       End Get

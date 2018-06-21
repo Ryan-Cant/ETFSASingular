@@ -35,7 +35,7 @@
             End With
             With .FirstRow.AddColumn("")
                 With .Helpers.Button("Authorise")
-                    .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedHistory($data)")
+                    .AddBinding(Singular.Web.KnockoutBindingString.click, "Authorise($data)")
                     .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
                 End With
             End With
@@ -198,6 +198,11 @@
       }
 
     }
+
+
+    var Authorise = function(InvestorHistory){
+        ViewModel.
+}
 
     //RejectReason: doc.RejectReason(),
     var Refetch = function () {
