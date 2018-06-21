@@ -21,15 +21,18 @@ Namespace Investors
 
 #Region " Properties "
 
-        Public Shared HistoryIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Guid)(Function(c) c.HistoryID, "ID", Guid.NewGuid)
+        Public Shared HistoryIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.HistoryID, "ID", Nothing)
         ''' <summary>
         ''' Gets the ID value
         ''' </summary>
-        <Display(AutoGenerateField:=False), Key>
-        Public ReadOnly Property HistoryID() As Guid
+        <Display(AutoGenerateField:=True), Key>
+        Public Property HistoryID() As Integer
             Get
                 Return GetProperty(HistoryIDProperty)
             End Get
+            Set(ByVal Value As Integer)
+                SetProperty(HistoryIDProperty, Value)
+            End Set
         End Property
 
         Public Shared InvestorIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorID, "Investor", Nothing)
@@ -37,10 +40,13 @@ Namespace Investors
         ''' Gets the Investor value
         ''' </summary>
         <Display(Name:="Investor", Description:="")>
-        Public ReadOnly Property InvestorID() As Integer?
+        Public Property InvestorID() As Integer?
             Get
                 Return GetProperty(InvestorIDProperty)
             End Get
+            Set(ByVal Value As Integer?)
+                SetProperty(InvestorIDProperty, Value)
+            End Set
         End Property
 
         Public Shared FirstNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.FirstName, "First Name", "")
@@ -352,24 +358,24 @@ Namespace Investors
 
             Using BypassPropertyChecks
                 With sdr
-                    LoadProperty(HistoryIDProperty, .GetGuid(0))
-                    LoadProperty(InvestorIDProperty, Singular.Misc.ZeroNothing(.GetInt32(1)))
-                    LoadProperty(FirstNameProperty, .GetString(2))
-                    LoadProperty(SurnameProperty, .GetString(3))
-                    LoadProperty(IDNoProperty, .GetString(4))
-                    LoadProperty(TitleProperty, .GetString(5))
-                    LoadProperty(TaxNumberProperty, .GetString(6))
-                    LoadProperty(ProvinceIDProperty, Singular.Misc.ZeroNothing(.GetInt32(7)))
-                    LoadProperty(AddressLine1Property, .GetString(8))
-                    LoadProperty(AddressLine2Property, .GetString(9))
-                    LoadProperty(CityProperty, .GetString(10))
-                    LoadProperty(SuburbProperty, .GetString(11))
-                    LoadProperty(PostalCodeProperty, .GetString(12))
-                    LoadProperty(UserIDChangedProperty, Singular.Misc.ZeroNothing(.GetInt32(13)))
-                    LoadProperty(UserIDAuthorisedProperty, Singular.Misc.ZeroNothing(.GetInt32(14)))
-                    LoadProperty(CreateDateTimeProperty, .GetValue(15))
-                    LoadProperty(AuthDateTimeProperty, .GetValue(16))
-                    LoadProperty(ChangeStatusProperty, .GetInt32(17))
+                    LoadProperty(HistoryIDProperty, Singular.Misc.ZeroNothing(.GetInt32(17)))
+                    LoadProperty(InvestorIDProperty, Singular.Misc.ZeroNothing(.GetInt32(0)))
+                    LoadProperty(FirstNameProperty, .GetString(1))
+                    LoadProperty(SurnameProperty, .GetString(2))
+                    LoadProperty(IDNoProperty, .GetString(3))
+                    LoadProperty(TitleProperty, .GetString(4))
+                    LoadProperty(TaxNumberProperty, .GetString(5))
+                    LoadProperty(ProvinceIDProperty, Singular.Misc.ZeroNothing(.GetInt32(6)))
+                    LoadProperty(AddressLine1Property, .GetString(7))
+                    LoadProperty(AddressLine2Property, .GetString(8))
+                    LoadProperty(CityProperty, .GetString(9))
+                    LoadProperty(SuburbProperty, .GetString(10))
+                    LoadProperty(PostalCodeProperty, .GetString(11))
+                    LoadProperty(UserIDChangedProperty, Singular.Misc.ZeroNothing(.GetInt32(12)))
+                    LoadProperty(UserIDAuthorisedProperty, Singular.Misc.ZeroNothing(.GetInt32(13)))
+                    LoadProperty(CreateDateTimeProperty, .GetValue(14))
+                    LoadProperty(AuthDateTimeProperty, .GetValue(15))
+                    LoadProperty(ChangeStatusProperty, .GetInt32(16))
                 End With
             End Using
 

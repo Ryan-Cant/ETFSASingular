@@ -19,11 +19,11 @@ Namespace CallCentre.Documents
 #Region "  Properties  "
 
     Public Shared InvestorIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorID, "ID")
-    ''' <summary>
-    ''' Gets the ID value
-    ''' </summary>
-    <Display(AutoGenerateField:=False)>
-    Public ReadOnly Property InvestorID() As Integer?
+        ''' <summary>
+        ''' Gets the ID value
+        ''' </summary>
+        <Display(AutoGenerateField:=False), Browsable(True)>
+        Public ReadOnly Property InvestorID() As Integer?
       Get
         Return GetProperty(InvestorIDProperty)
       End Get

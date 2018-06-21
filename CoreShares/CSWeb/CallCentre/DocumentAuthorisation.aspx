@@ -33,10 +33,11 @@
                       .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
                   End With
                   With .Helpers.Button("Edit")
-                      .AddBinding(Singular.Web.KnockoutBindingString.click, "InputDialog()")
+                      .AddBinding(Singular.Web.KnockoutBindingString.click, "GetInvestor($data)")
                       .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
                   End With
               End With
+
 
 
               With .AddChildTable(Of CSLib.CallCentre.Documents.RODocument)(Function(c) c.RODocumentList, False, False)
@@ -122,6 +123,7 @@
 
                   End With
 
+
               End With
 
           End With
@@ -133,12 +135,36 @@
 
           'Investor dialog
           With h.Div
+              .Bindings.AddDialogBinding(Function(c) c.SelectedHistory IsNot Nothing, Function(c) "Investor Details")
+              .Style.Width = 500
+
+              With .Helpers.With(Of CSLib.Investors.Investor)(Function(c) c.SelectedHistory)
+
+                  .Helpers.EditorRowFor(Function(c) c.FirstName)
+                  .Helpers.EditorRowFor(Function(c) c.Surname)
+                  .Helpers.EditorRowFor(Function(c) c.IDNo)
+                  .Helpers.EditorRowFor(Function(c) c.Title)
+                  .Helpers.EditorRowFor(Function(c) c.TaxNumber)
+                  .Helpers.EditorRowFor(Function(c) c.PostalCode)
+                  .Helpers.EditorRowFor(Function(c) c.AddressLine1)
+                  .Helpers.EditorRowFor(Function(c) c.AddressLine2)
+                  .Helpers.EditorRowFor(Function(c) c.City)
+                  .Helpers.EditorRowFor(Function(c) c.Suburb)
+                  .Helpers.EditorRowFor(Function(c) c.PostalCode)
+                  With .Helpers.Button("Save")
+                      .AddBinding(Singular.Web.KnockoutBindingString.click, "Save($data)")
+                  End With
+
+              End With
+          End With
+
+          With h.Div
               .Bindings.AddDialogBinding(Function(c) c.SelectedInvestor IsNot Nothing, Function(c) "Investor Details")
               .Style.Width = 500
 
               With .Helpers.With(Of CSLib.CallCentre.Documents.ROInvestor)(Function(c) c.SelectedInvestor)
 
-                  .Helpers.ReadOnlyRowFor(Function(c) c.InvestorName)
+                  .Helpers.EditorRowFor(Function(c) c.InvestorName)
                   .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
                   .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
                   .Helpers.ReadOnlyRowFor(Function(c) c.CellPhone)
@@ -158,6 +184,7 @@
     %>
 
   <script type="text/javascript">
+
 
     var Update = function (doc) {
       if (!doc.Done()) {
@@ -188,14 +215,30 @@
         }
       }
 
-    }
+      }
+
+      var Save = function (ROInvestor) {
+          ViewModel.CallServerMethod('StoredHistory', { SelectedHistory: Investor }, function (result) {
+              ViewModel.SelectedHistory.Set(result.Data);
+          });
+      }
+              
 
     //RejectReason: doc.RejectReason(),
     var Refetch = function () {
       Singular.SendROCommand('Find', ViewModel.FindIDNo(), function (data) {
         var x = 1;
       });
-    };
+      };
+
+      var GetInvestor = function (ROInvestor) {
+          ViewModel.CallServerMethod('GetInvestor', { InvestorID: ROInvestor.InvestorID() }, function (result) {
+              ViewModel.SelectedHistory.Set(result.Data);
+          });
+      }
+    
+
+      
 
     var AllDone = function (emp){
       for (var i = 0; i < emp.RODocumentList().length; i++) {

@@ -21,7 +21,7 @@ Namespace Investors
 
 #Region " Business Methods "
 
-        Public Function GetItem(HistoryID As Guid) As InvestorHistory
+        Public Function GetItem(HistoryID As Integer) As InvestorHistory
 
             For Each child As InvestorHistory In Me
                 If child.HistoryID = HistoryID Then

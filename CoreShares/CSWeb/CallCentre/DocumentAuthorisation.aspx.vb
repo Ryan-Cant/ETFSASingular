@@ -1,6 +1,8 @@
 ﻿Imports CSLib.CallCentre
 Imports CSLib.CallCentre.Documents
-
+Imports CSLib.Investors
+Imports System.Linq
+Imports Singular.Web
 Public Class DocumentAuthorisation
   Inherits CSPageBase(Of DocumentAuthorisationVM)
 
@@ -9,13 +11,22 @@ End Class
 Public Class DocumentAuthorisationVM
   Inherits CSViewModel(Of DocumentAuthorisationVM)
 
-  Public Property ROInvestorList As ROInvestorList
-  Public Property SelectedInvestor As Documents.ROInvestor
+    Public Property InvestorHistoryList As InvestorHistoryList
+    Public Property ROInvestorList As ROInvestorList
+    Public Property SelectedInvestor As Documents.ROInvestor
 
-  <System.ComponentModel.DisplayName("ID No")>
-  Public Property FindIDNo As String
+    Public Property InvestorList As InvestorList
 
-  Protected Overrides Sub Setup()
+    Public Property SelectedHistory As Investor
+
+    <System.ComponentModel.DisplayName("ID No")>
+    Public Property FindIDNo As String
+
+    Public Property FindInvestor As Integer
+
+    Public Property FetchInvestor As Integer
+
+    Protected Overrides Sub Setup()
     MyBase.Setup()
 
 
@@ -37,11 +48,99 @@ Public Class DocumentAuthorisationVM
         ROInvestorList = Documents.ROInvestorList.GetROInvestorList(Nothing)
 
       Case "Find"
-        ROInvestorList = Documents.ROInvestorList.GetROInvestorList(CommandArgs.ClientArgs)
-    End Select
+                ROInvestorList = Documents.ROInvestorList.GetROInvestorList(CommandArgs.ClientArgs)
+
+            Case "Exchange"
+                ROInvestorList = ROInvestorList.GetROInvestorList(IDNo:=CommandArgs.ClientArgs)
+            Case "Fetch"
+                InvestorList = InvestorList.GetInvestorList(InvestorID:=CommandArgs.ClientArgs)
+        End Select
   End Sub
 
-  Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer) As Singular.Web.Result
+    <Singular.Web.WebCallable>
+    Public Shared Function GetInvestor(InvestorID As Integer) As Investor
+        Dim investor As Investor = InvestorList.GetInvestorList(InvestorID).FirstOrDefault
+        Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
+        Dim newInvHistory As InvestorHistory = InvHistoryList.AddNew
+
+
+
+        With newInvHistory
+            .InvestorID = investor.InvestorID
+            .FirstName = investor.FirstName
+            .Surname = investor.Surname
+            .IDNo = investor.IDNo
+            .Title = investor.Title
+            .TaxNumber = investor.TaxNumber
+            .ProvinceID = investor.ProvinceID
+            .AddressLine1 = investor.AddressLine1
+            .AddressLine2 = investor.AddressLine2
+            .City = investor.City
+            .Suburb = investor.Suburb
+            .PostalCode = investor.PostalCode
+            .UserIDChanged = investor.UserID
+            .CreateDateTime = DateTime.Now
+            .ChangeStatus = 0
+        End With
+
+
+
+        InvHistoryList.Save()
+        Return investor
+    End Function
+
+    Public Shared Function StoreHistory(NewInvestorHistory As Investor) As Investor
+        'Dim investor As InvestorHistory = NewInvestorHistory
+        'Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
+        'InvHistoryList.Add(NewInvestorHistory)
+
+        'With newInvHistory
+        '    .InvestorID = Investor.InvestorID
+        '    .FirstName = Investor.FirstName
+        '    .Surname = Investor.Surname
+        '    .IDNo = Investor.IDNo
+        '    .Title = Investor.Title
+        '    .TaxNumber = Investor.TaxNumber
+        '    .ProvinceID = Investor.ProvinceID
+        '    .AddressLine1 = Investor.AddressLine1
+        '    .AddressLine2 = Investor.AddressLine2
+        '    .City = Investor.City
+        '    .Suburb = Investor.Suburb
+        '    .PostalCode = Investor.PostalCode
+        '    .UserIDChanged = Investor.UserID
+        '    .CreateDateTime = DateTime.Now
+        '    .ChangeStatus = 0
+        'End With
+
+        Dim investor As Investor = NewInvestorHistory
+        Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
+        Dim newInvHistory As InvestorHistory = InvHistoryList.AddNew
+
+        With newInvHistory
+            .InvestorID = investor.InvestorID
+            .FirstName = investor.FirstName
+            .Surname = investor.Surname
+            .IDNo = investor.IDNo
+            .Title = investor.Title
+            .TaxNumber = investor.TaxNumber
+            .ProvinceID = investor.ProvinceID
+            .AddressLine1 = investor.AddressLine1
+            .AddressLine2 = investor.AddressLine2
+            .City = investor.City
+            .Suburb = investor.Suburb
+            .PostalCode = investor.PostalCode
+            .UserIDChanged = investor.UserID
+            .CreateDateTime = DateTime.Now
+            .ChangeStatus = 0
+        End With
+
+        InvHistoryList.Save()
+    End Function
+
+    'Public Shared Function StoreHistory() As InvestorHistory
+    '    Return InvestorHistory.InsInvestorHistoryList().FirstOrDefault
+    'End Function
+    Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer) As Singular.Web.Result
 
     Return New Singular.Web.Result(
       Function()
