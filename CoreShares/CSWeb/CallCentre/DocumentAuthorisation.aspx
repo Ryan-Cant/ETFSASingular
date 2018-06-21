@@ -217,8 +217,8 @@
 
       }
 
-      var Save = function (ROInvestor) {
-          ViewModel.CallServerMethod('StoredHistory', { SelectedHistory: Investor }, function (result) {
+      var Save = function (Investor) {
+          ViewModel.CallServerMethod('StoreHistory', { NewInvestorHistory: Investor.Serialise() }, function (result) {
               ViewModel.SelectedHistory.Set(result.Data);
           });
       }

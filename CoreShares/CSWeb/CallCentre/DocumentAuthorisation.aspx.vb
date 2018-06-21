@@ -60,58 +60,44 @@ Public Class DocumentAuthorisationVM
     <Singular.Web.WebCallable>
     Public Shared Function GetInvestor(InvestorID As Integer) As Investor
         Dim investor As Investor = InvestorList.GetInvestorList(InvestorID).FirstOrDefault
-        Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
-        Dim newInvHistory As InvestorHistory = InvHistoryList.AddNew
+        Try
+            Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID)
+        Catch ex As Exception
+            Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
+            Dim newInvHistory As InvestorHistory = InvHistoryList.AddNew
 
 
 
-        With newInvHistory
-            .InvestorID = investor.InvestorID
-            .FirstName = investor.FirstName
-            .Surname = investor.Surname
-            .IDNo = investor.IDNo
-            .Title = investor.Title
-            .TaxNumber = investor.TaxNumber
-            .ProvinceID = investor.ProvinceID
-            .AddressLine1 = investor.AddressLine1
-            .AddressLine2 = investor.AddressLine2
-            .City = investor.City
-            .Suburb = investor.Suburb
-            .PostalCode = investor.PostalCode
-            .UserIDChanged = investor.UserID
-            .CreateDateTime = DateTime.Now
-            .ChangeStatus = 0
-        End With
 
 
 
-        InvHistoryList.Save()
+            With newInvHistory
+                .InvestorID = investor.InvestorID
+                .FirstName = investor.FirstName
+                .Surname = investor.Surname
+                .IDNo = investor.IDNo
+                .Title = investor.Title
+                .TaxNumber = investor.TaxNumber
+                .ProvinceID = investor.ProvinceID
+                .AddressLine1 = investor.AddressLine1
+                .AddressLine2 = investor.AddressLine2
+                .City = investor.City
+                .Suburb = investor.Suburb
+                .PostalCode = investor.PostalCode
+                .UserIDChanged = investor.UserID
+                .CreateDateTime = DateTime.Now
+                .ChangeStatus = 0
+            End With
+
+
+
+            InvHistoryList.Save()
+        End Try
         Return investor
     End Function
 
+    <Singular.Web.WebCallable>
     Public Shared Function StoreHistory(NewInvestorHistory As Investor) As Investor
-        'Dim investor As InvestorHistory = NewInvestorHistory
-        'Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
-        'InvHistoryList.Add(NewInvestorHistory)
-
-        'With newInvHistory
-        '    .InvestorID = Investor.InvestorID
-        '    .FirstName = Investor.FirstName
-        '    .Surname = Investor.Surname
-        '    .IDNo = Investor.IDNo
-        '    .Title = Investor.Title
-        '    .TaxNumber = Investor.TaxNumber
-        '    .ProvinceID = Investor.ProvinceID
-        '    .AddressLine1 = Investor.AddressLine1
-        '    .AddressLine2 = Investor.AddressLine2
-        '    .City = Investor.City
-        '    .Suburb = Investor.Suburb
-        '    .PostalCode = Investor.PostalCode
-        '    .UserIDChanged = Investor.UserID
-        '    .CreateDateTime = DateTime.Now
-        '    .ChangeStatus = 0
-        'End With
-
         Dim investor As Investor = NewInvestorHistory
         Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
         Dim newInvHistory As InvestorHistory = InvHistoryList.AddNew
@@ -129,17 +115,15 @@ Public Class DocumentAuthorisationVM
             .City = investor.City
             .Suburb = investor.Suburb
             .PostalCode = investor.PostalCode
-            .UserIDChanged = investor.UserID
+            .UserIDChanged = 1 'investor.UserID
             .CreateDateTime = DateTime.Now
             .ChangeStatus = 0
         End With
 
         InvHistoryList.Save()
+        Return (investor)
     End Function
 
-    'Public Shared Function StoreHistory() As InvestorHistory
-    '    Return InvestorHistory.InsInvestorHistoryList().FirstOrDefault
-    'End Function
     Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer) As Singular.Web.Result
 
     Return New Singular.Web.Result(
