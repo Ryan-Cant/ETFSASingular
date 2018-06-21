@@ -22,6 +22,7 @@ Public Class InvestorDetailsVM
     Protected Overrides Sub Setup()
         MyBase.Setup()
 
+        InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList(Nothing)
 
         ROInvestorList = Documents.ROInvestorList.GetROInvestorList(Nothing)
 
@@ -33,15 +34,15 @@ Public Class InvestorDetailsVM
         MyBase.HandleCommand(Command, CommandArgs)
 
         Select Case Command
-            Case "GetDocument"
-                Dim DocInfo = Documents.RODocument.GetDocument(CommandArgs.ClientArgs)
-                SendFile(DocInfo(0), DocInfo(1), True)
+            'Case "GetDocument"
+            '    Dim DocInfo = Documents.RODocument.GetDocument(CommandArgs.ClientArgs)
+            '    SendFile(DocInfo(0), DocInfo(1), True)
 
             Case "Refetch"
-                ROInvestorList = Documents.ROInvestorList.GetROInvestorList(Nothing)
+                InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList(Nothing)
 
             Case "Find"
-                ROInvestorList = Documents.ROInvestorList.GetROInvestorList(CommandArgs.ClientArgs)
+                InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList(CommandArgs.ClientArgs)
         End Select
     End Sub
 

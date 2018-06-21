@@ -7,7 +7,6 @@
 <%
     Using h = Helpers
 
-
         With h.Toolbar()
             .Helpers.HTML.Heading2("Investor Details")
 
@@ -135,10 +134,10 @@
 
         End With
 
-        With h.Button(Singular.Web.DefinedButtonType.Find, "Refetch", "Get more documents")
-            .Style.Margin("10px")
-            '.AddBinding(Singular.Web.KnockoutBindingString.visible, "AllInvestorsDone()")
-        End With
+        'With h.Button(Singular.Web.DefinedButtonType.Find, "Refetch", "Get more documents")
+        '    .Style.Margin("10px")
+        '    '.AddBinding(Singular.Web.KnockoutBindingString.visible, "AllInvestorsDone()")
+        'End With
 
         'Investor dialog
         With h.Div

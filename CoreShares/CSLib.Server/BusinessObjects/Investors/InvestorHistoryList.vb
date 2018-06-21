@@ -46,6 +46,7 @@ Namespace Investors
         Public Class Criteria
             Inherits CriteriaBase(Of Criteria)
 
+            Public Property IDNo As String
             Public Sub New()
 
 
@@ -65,9 +66,9 @@ Namespace Investors
 
         End Sub
 
-        Public Shared Function GetInvestorHistoryList() As InvestorHistoryList
+        Public Shared Function GetInvestorHistoryList(IDNo As String) As InvestorHistoryList
 
-            Return DataPortal.Fetch(Of InvestorHistoryList)(New Criteria())
+            Return DataPortal.Fetch(Of InvestorHistoryList)(New Criteria() With {.IDNo = IDNo})
 
         End Function
 
@@ -90,6 +91,7 @@ Namespace Investors
                     Using cm As SqlCommand = cn.CreateCommand
                         cm.CommandType = CommandType.StoredProcedure
                         cm.CommandText = "GetProcs.getInvestorHistoryList"
+                        cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
                         Using sdr As New SafeDataReader(cm.ExecuteReader)
                             Fetch(sdr)
                         End Using
