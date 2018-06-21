@@ -126,43 +126,43 @@ Public Class DocumentAuthorisationVM
 
     Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer) As Singular.Web.Result
 
-    Return New Singular.Web.Result(
+        Return New Singular.Web.Result(
       Function()
 
-        Try
-          'Dim RejectReason As String = ""
-          'If AuthType = Documents.AuthTypes.Rejected Then
-          '  For Each rejReason In CSLib.CommonData.Lists.RODocumentRejectionReasonList
-          '    If rejReason.DocumentRejectionReasonID = DocumentRejectionReasonID Then
-          '      RejectReason = rejReason.DocumentRejectionReason
-          '      Exit For
-          '    End If
-          '  Next
-          'End If
-          If AuthType = Documents.AuthTypes.Rejected AndAlso Singular.Misc.IsNullNothingOrEmpty(RejectReason) Then
-            Return New Singular.Web.Result(False, "Missing reject reason")
-          Else
+          Try
+              'Dim RejectReason As String = ""
+              'If AuthType = Documents.AuthTypes.Rejected Then
+              '  For Each rejReason In CSLib.CommonData.Lists.RODocumentRejectionReasonList
+              '    If rejReason.DocumentRejectionReasonID = DocumentRejectionReasonID Then
+              '      RejectReason = rejReason.DocumentRejectionReason
+              '      Exit For
+              '    End If
+              '  Next
+              'End If
+              If AuthType = Documents.AuthTypes.Rejected AndAlso Singular.Misc.IsNullNothingOrEmpty(RejectReason) Then
+                  Return New Singular.Web.Result(False, "Missing reject reason")
+              Else
 
-            'Update the document.
-            Dim cProc As New Singular.CommandProc(
+                  'Update the document.
+                  Dim cProc As New Singular.CommandProc(
               "UpdProcs.UpdROCallCentreInvestorDocumentList",
               {"@InvestorDocumentID", "@AuthType", "@RejectReason", "@UserID", "@BranchCode", "@AccountNo", "@BankID"},
               {InvestorDocumentID, AuthType, RejectReason, Singular.Security.CurrentIdentity.UserID, BranchCode, AccNo, BankID})
-            cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+                  cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
 
-            cProc = cProc.Execute
+                  cProc = cProc.Execute
 
-            Return New Singular.Web.Result(True)
-          End If
-        Catch ex As Exception
-          Return New Singular.Web.Result(False, "ErrorID: " & Singular.Web.WebError.LogError(ex))
-        End Try
+                  Return New Singular.Web.Result(True)
+              End If
+          Catch ex As Exception
+              Return New Singular.Web.Result(False, "ErrorID: " & Singular.Web.WebError.LogError(ex))
+          End Try
 
       End Function)
 
-  End Function
+    End Function
 
-  Public Function RefreshLock() As Singular.Web.Result
+    Public Function RefreshLock() As Singular.Web.Result
     Return New Singular.Web.Result(
      Sub()
 
