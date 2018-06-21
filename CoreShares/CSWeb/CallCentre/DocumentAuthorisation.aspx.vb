@@ -103,6 +103,8 @@ Public Class DocumentAuthorisationVM
         Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
         Dim newInvHistory As InvestorHistory = InvHistoryList.AddNew
 
+        Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(0).FirstOrDefault
+
         With newInvHistory
             .InvestorID = investor.InvestorID
             .FirstName = investor.FirstName

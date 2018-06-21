@@ -220,6 +220,8 @@
       var Save = function (Investor) {
           ViewModel.CallServerMethod('StoreHistory', { NewInvestorHistory: Investor.Serialise() }, function (result) {
               ViewModel.SelectedHistory.Set(result.Data);
+              ViewModel.SelectedHistory(null);
+
           });
       }
               
@@ -234,6 +236,7 @@
       var GetInvestor = function (ROInvestor) {
           ViewModel.CallServerMethod('GetInvestor', { InvestorID: ROInvestor.InvestorID() }, function (result) {
               ViewModel.SelectedHistory.Set(result.Data);
+
           });
       }
     
