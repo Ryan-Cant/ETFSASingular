@@ -84,7 +84,7 @@ Public Class DocumentAuthorisationVM
                 .City = investor.City
                 .Suburb = investor.Suburb
                 .PostalCode = investor.PostalCode
-                .UserIDChanged = investor.UserID
+                .UserIDChanged = Singular.Security.CurrentIdentity.UserID
                 .CreateDateTime = DateTime.Now
                 .ChangeStatus = 0
             End With
@@ -115,7 +115,7 @@ Public Class DocumentAuthorisationVM
             .City = investor.City
             .Suburb = investor.Suburb
             .PostalCode = investor.PostalCode
-            .UserIDChanged = 1 'investor.UserID
+            .UserIDChanged = Singular.Security.CurrentIdentity.UserID
             .CreateDateTime = DateTime.Now
             .ChangeStatus = 0
         End With
