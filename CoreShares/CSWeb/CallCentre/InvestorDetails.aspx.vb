@@ -46,7 +46,59 @@ Public Class InvestorDetailsVM
         End Select
     End Sub
 
-    Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer) As Singular.Web.Result
+    <Singular.Web.WebCallable>
+    Public Shared Function CheckUserID(InvestorID As Integer, UserIDChanged As Integer) As Singular.Web.Result
+        Try
+            If UserIDChanged = Singular.Security.CurrentIdentity.UserID = False Then
+                Return New Singular.Web.Result(True)
+            End If
+            Return New Singular.Web.Result(False, "Changes cannot be authorised by the same user that created the change")
+        Catch ex As Exception
+            Return New Singular.Web.Result(False, "ErrorID: " & Singular.Web.WebError.LogError(ex))
+        End Try
+    End Function
+
+    Public Shared Function UpdateInvestorHistory(InvestorHistory As InvestorHistory, AuthoriseOrReject As Integer)
+        Dim InvestorH As InvestorHistory = InvestorHistory
+
+        Try
+            With InvestorHistory
+                .UserIDAuthorised = Singular.Security.CurrentIdentity.UserID
+                .AuthDateTime = DateTime.Now
+                .ChangeStatus = AuthoriseOrReject
+            End With
+            InvestorHistory.Save()
+        Catch ex As Exception
+
+        End Try
+    End Function
+
+    Public Shared Function UpdateInvestor(InvestorHistory As InvestorHistory)
+        Dim InvestorH As InvestorHistory = InvestorHistory
+        Dim OldInvestor As Investor = InvestorList.GetInvestorList(InvestorHistory.InvestorID).FirstOrDefault
+
+        Try
+            With OldInvestor
+                .FirstName = InvestorH.FirstName
+                .Surname = InvestorH.Surname
+                .IDNo = InvestorH.IDNo
+                .Title = InvestorH.Title
+                .TaxNumber = InvestorH.TaxNumber
+                .ProvinceID = InvestorH.ProvinceID
+                .AddressLine1 = InvestorH.AddressLine1
+                .AddressLine2 = InvestorH.AddressLine2
+                .City = InvestorH.City
+                .Suburb = InvestorH.Suburb
+                .PostalCode = InvestorH.PostalCode
+            End With
+
+            OldInvestor.Save()
+        Catch ex As Exception
+
+        End Try
+    End Function
+
+    Public Shared Function UpdateInvestor(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer) As Singular.Web.Result
 
         Return New Singular.Web.Result(
     Function()
