@@ -3,6 +3,7 @@ Imports CSLib.CallCentre.Documents
 Imports CSLib.Investors
 Imports System.Linq
 Imports Singular.Web
+Imports System.Windows.Forms
 Public Class DocumentAuthorisation
   Inherits CSPageBase(Of DocumentAuthorisationVM)
 
@@ -60,7 +61,7 @@ Public Class DocumentAuthorisationVM
     <Singular.Web.WebCallable>
     Public Shared Function GetInvestor(InvestorID As Integer) As Investor
         Dim investor As Investor = InvestorList.GetInvestorList(InvestorID).FirstOrDefault
-        Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID).FirstOrDefault
+        Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID, 3).FirstOrDefault
         Try
             If (Singular.Misc.IsNullNothing(ih, True)) Then
 
@@ -103,28 +104,46 @@ Public Class DocumentAuthorisationVM
         Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
         Dim newInvHistory As InvestorHistory = InvHistoryList.AddNew
 
-        Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(0).FirstOrDefault
+        Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(investor.InvestorID, 0).FirstOrDefault
+        Try
+            If (Singular.Misc.IsNullNothing(ih, True)) Then
 
-        With newInvHistory
-            .InvestorID = investor.InvestorID
-            .FirstName = investor.FirstName
-            .Surname = investor.Surname
-            .IDNo = investor.IDNo
-            .Title = investor.Title
-            .TaxNumber = investor.TaxNumber
-            .ProvinceID = investor.ProvinceID
-            .AddressLine1 = investor.AddressLine1
-            .AddressLine2 = investor.AddressLine2
-            .City = investor.City
-            .Suburb = investor.Suburb
-            .PostalCode = investor.PostalCode
-            .UserIDChanged = Singular.Security.CurrentIdentity.UserID
-            .CreateDateTime = DateTime.Now
-            .ChangeStatus = 0
-        End With
+                With newInvHistory
+                    .InvestorID = investor.InvestorID
+                    .FirstName = investor.FirstName
+                    .Surname = investor.Surname
+                    .IDNo = investor.IDNo
+                    .Title = investor.Title
+                    .TaxNumber = investor.TaxNumber
+                    .ProvinceID = investor.ProvinceID
+                    .AddressLine1 = investor.AddressLine1
+                    .AddressLine2 = investor.AddressLine2
+                    .City = investor.City
+                    .Suburb = investor.Suburb
+                    .PostalCode = investor.PostalCode
+                    .UserIDChanged = Singular.Security.CurrentIdentity.UserID
+                    .CreateDateTime = DateTime.Now
+                    .ChangeStatus = 0
+                End With
 
-        InvHistoryList.Save()
+                InvHistoryList.Save()
+            End If
+        Catch ex As Exception
+        End Try
         Return (investor)
+    End Function
+
+    <Singular.Web.WebCallable>
+    Public Shared Function CheckPending(InvestorID As Integer) As Singular.Web.Result
+        Try
+            Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID, 0).FirstOrDefault
+            If Singular.Misc.IsNullNothing(ih) Then
+                Return New Singular.Web.Result(True)
+            End If
+            Return New Singular.Web.Result(False, "There is already a change pending approval for this record")
+        Catch ex As Exception
+            Return New Singular.Web.Result(False, "ErrorID: " & Singular.Web.WebError.LogError(ex))
+        End Try
     End Function
 
     Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer) As Singular.Web.Result

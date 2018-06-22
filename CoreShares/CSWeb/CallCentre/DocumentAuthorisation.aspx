@@ -33,7 +33,7 @@
                       .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
                   End With
                   With .Helpers.Button("Edit")
-                      .AddBinding(Singular.Web.KnockoutBindingString.click, "GetInvestor($data)")
+                      .AddBinding(Singular.Web.KnockoutBindingString.click, "CheckInvestor($data)")
                       .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
                   End With
               End With
@@ -233,14 +233,22 @@
       });
       };
 
+      var CheckInvestor = function (ROInvestor) {
+          ViewModel.CallServerMethod('CheckPending', { InvestorID: ROInvestor.InvestorID() }, function (result) {
+              if (result.Success) {
+                  GetInvestor(ROInvestor);
+              } else {
+                  Singular.ShowMessage('Edit Investor', result.ErrorText);
+              }
+          })
+      }
+    
       var GetInvestor = function (ROInvestor) {
           ViewModel.CallServerMethod('GetInvestor', { InvestorID: ROInvestor.InvestorID() }, function (result) {
               ViewModel.SelectedHistory.Set(result.Data);
 
           });
       }
-    
-
       
 
     var AllDone = function (emp){

@@ -82,12 +82,7 @@ Namespace Investors
 
         End Function
 
-        Public Shared Function GetInvestorHistoryList(InvestorID As Integer) As InvestorHistoryList
-
-            Return DataPortal.Fetch(Of InvestorHistoryList)(New Criteria() With {.InvestorID = InvestorID})
-
-        End Function
-
+        'Overloaded method to return InvestorHistoryList object provided that the changeStatus and InvestorID match the record
         Public Shared Function GetInvestorHistoryList(InvestorID As Integer, ChangeStatus As Integer) As InvestorHistoryList
 
             Return DataPortal.Fetch(Of InvestorHistoryList)(New Criteria() With {.ChangeStatus = ChangeStatus, .InvestorID = InvestorID})
