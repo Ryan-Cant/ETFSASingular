@@ -35,14 +35,15 @@
             End With
             With .FirstRow.AddColumn("")
                 With .Helpers.Button("Authorise")
-                    .AddBinding(Singular.Web.KnockoutBindingString.click, "CheckUser($data)")
+                    .AddBinding(Singular.Web.KnockoutBindingString.click, "CheckUserID($data)")
                     .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
                 End With
             End With
             With .FirstRow.AddColumn("")
                 With .Helpers.Button("Reject")
-                    .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedHistory($data)")
+                    .AddBinding(Singular.Web.KnockoutBindingString.click, "Reject($data)")
                     .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
+
                 End With
             End With
 
@@ -113,8 +114,8 @@
 
     }
 
-    var CheckUser = function (InvestorHistory) {
-        ViewModel.CallServerMethod('CheckUserID', { InvestorID: InvestorHistory.InvestorID(), UserIDChanged: InvestorHistory.UserIDChanged }, function (result) {
+    var CheckUserID = function (InvestorHistory) {
+        ViewModel.CallServerMethod('CheckUserID', { UserIDChanged: InvestorHistory.UserIDChanged() }, function (result) {
             if (result.Success) {
                 Authorise(InvestorHistory);
             } else {
@@ -124,14 +125,20 @@
     }
 
     var Authorise = function(InvestorHistory){
-        ViewModel.CallServerMethod('AuthoriseChange', { InvestorID: InvestorHistory.InvestorID(), ChangeStatus: 1 }, function (result) {
-            ViewModel.SelectedHistory.Set(result.Data);
+        ViewModel.CallServerMethod('AuthoriseChange', { InvestorHistory: InvestorHistory.Serialise(), AuthoriseOrReject: 1 }, function (investorHistoryList) {
+            ViewModel.InvestorHistoryList(investorHistoryList);
         });
         UpdateInvestor(InvestorHistory)
     }
 
+    var Reject = function(InvestorHistory){
+        ViewModel.CallServerMethod('AuthoriseChange', { InvestorHistory: InvestorHistory.Serialise(), AuthoriseOrReject: 2 }, function (investorHistoryList) {
+            ViewModel.InvestorHistoryList(investorHistoryList);
+        },true);
+}
+
     var UpdateInvestor = function(InvestorHistory){
-        ViewModel.CallServerMethod('UpdateInvestor', { InvestorHistory: InvestorHistory }, function (result) {
+        ViewModel.CallServerMethod('UpdateInvestor', { InvestorHistory: InvestorHistory.Serialise() }, function (result) {
             ViewModel.SelectedHistory.Set(result.Data);
         });
     }

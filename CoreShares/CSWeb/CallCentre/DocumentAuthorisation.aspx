@@ -164,7 +164,7 @@
 
               With .Helpers.With(Of CSLib.CallCentre.Documents.ROInvestor)(Function(c) c.SelectedInvestor)
 
-                  .Helpers.EditorRowFor(Function(c) c.InvestorName)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.InvestorName)
                   .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
                   .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
                   .Helpers.ReadOnlyRowFor(Function(c) c.CellPhone)
