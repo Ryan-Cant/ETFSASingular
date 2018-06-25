@@ -182,11 +182,11 @@ Namespace Investors
 
 
     Public Shared InvestorTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InvestorTypeID, "Investor Type", Nothing)
-    ''' <summary>
-    ''' Gets and sets the Investor Type value
-    ''' </summary>
-    <Display(Name:="Investor Type", Description:="")>
-    Public Property InvestorTypeID() As Integer?
+        ''' <summary>
+        ''' Gets and sets the Investor Type value
+        ''' </summary>
+        <Display(Name:="Investor Type", Description:="")>
+        Public Property InvestorTypeID() As Integer?
       Get
         Return GetProperty(InvestorTypeIDProperty)
       End Get
@@ -226,11 +226,11 @@ Namespace Investors
     End Property
 
     Public Shared ProvinceIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.ProvinceID, "Province", 0)
-    ''' <summary>
-    ''' Gets and sets the Province value
-    ''' </summary>
-    <Display(Name:="Province", Description:="South african Province from the Provinces table.")>
-    Public Property ProvinceID() As Integer
+        ''' <summary>
+        ''' Gets and sets the Province value
+        ''' </summary>
+        <Display(Name:="Province", Description:="South african Province from the Provinces table."), Singular.DataAnnotations.DropDownWeb(GetType(CSLib.Maintenance.ROProvinceList))>
+        Public Property ProvinceID() As Integer
       Get
         Return GetProperty(ProvinceIDProperty)
       End Get

@@ -145,7 +145,7 @@
                   .Helpers.EditorRowFor(Function(c) c.IDNo)
                   .Helpers.EditorRowFor(Function(c) c.Title)
                   .Helpers.EditorRowFor(Function(c) c.TaxNumber)
-                  .Helpers.EditorRowFor(Function(c) c.PostalCode)
+                  .Helpers.EditorRowFor(Function(c) c.ProvinceID)
                   .Helpers.EditorRowFor(Function(c) c.AddressLine1)
                   .Helpers.EditorRowFor(Function(c) c.AddressLine2)
                   .Helpers.EditorRowFor(Function(c) c.City)
