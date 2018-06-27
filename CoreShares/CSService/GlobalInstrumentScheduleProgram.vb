@@ -1,6 +1,4 @@
-﻿Imports CSLib.HyphenVerification
-
-Public Class GlobalInstrumentScheduleProgram
+﻿Public Class GlobalInstrumentScheduleProgram
   Inherits Singular.Service.ScheduleProgramBase
 
   Public Sub New()
@@ -25,7 +23,7 @@ Public Class GlobalInstrumentScheduleProgram
       Dim GlogalInstrumentList = CSLib.API.GlobalAPI.Instrument.GetInstruments
       Dim IL = CSLib.Maintenance.InstrumentList.GetInstrumentList
       For Each GlogalInstrument In GlogalInstrumentList
-        Dim i = IL.Where(Function(f) f.InstrumentCode = GlogalInstrument.instrument).FirstOrDefault
+        Dim i = IL.Where(Function(f) f.InstrumentCode.Trim.ToLower = GlogalInstrument.instrument.Trim.ToLower).FirstOrDefault
         If i IsNot Nothing Then
           i.SellPrice = GlogalInstrument.sell_price
           i.BuyPrice = GlogalInstrument.buy_price
