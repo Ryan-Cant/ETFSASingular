@@ -126,6 +126,7 @@
     <Content Include="Account\ChangePassword.aspx" />
     <Content Include="Account\Login.aspx" />
     <Content Include="Account\Register.aspx" />
+    <Content Include="CallCentre\BankingDetailsAuthorisation.aspx" />
     <Content Include="CallCentre\DocumentAuthorisation.aspx" />
     <Content Include="CallCentre\InvestorDetails.aspx" />
     <Content Include="CallCentre\OperatorComments.aspx" />
@@ -205,6 +206,13 @@
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Account\RegisterVM.vb" />
+    <Compile Include="CallCentre\BankingDetailsAuthorisation.aspx.designer.vb">
+      <DependentUpon>BankingDetailsAuthorisation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CallCentre\BankingDetailsAuthorisation.aspx.vb">
+      <DependentUpon>BankingDetailsAuthorisation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="CallCentre\DocumentAuthorisation.aspx.designer.vb">
       <DependentUpon>DocumentAuthorisation.aspx</DependentUpon>
     </Compile>
