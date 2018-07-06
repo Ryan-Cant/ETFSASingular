@@ -32,31 +32,31 @@ Namespace Investors
             End Get
         End Property
 
-        Public Shared RecordUIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.RecordUID, "Record U", CType(Nothing, Integer?))
-        ''' <summary>
-        ''' Gets and sets the Record U value
-        ''' </summary>
-        <Display(Name:="Record U", Description:="")>
-        Public Property RecordUID() As Integer
-            Get
-                Return GetProperty(RecordUIDProperty)
-            End Get
-            Set(ByVal Value As Integer)
-                SetProperty(RecordUIDProperty, Value)
-            End Set
-        End Property
-
         Public Shared InvestorBankDetailIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InvestorBankDetailID, "Investor Bank Detail", CType(Nothing, Integer?))
         ''' <summary>
         ''' Gets and sets the Investor Bank Detail value
         ''' </summary>
-        <Display(Name:="Investor Bank Detail", Description:="")>
+        <Display(AutoGenerateField:=False)>
         Public Property InvestorBankDetailID() As Integer
             Get
                 Return GetProperty(InvestorBankDetailIDProperty)
             End Get
             Set(ByVal Value As Integer)
                 SetProperty(InvestorBankDetailIDProperty, Value)
+            End Set
+        End Property
+
+        Public Shared RecordUIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.RecordUID, "Record U", CType(Nothing, Integer?))
+        ''' <summary>
+        ''' Gets and sets the Record U value
+        ''' </summary>
+        <Display(Name:="Record U", Description:="")>
+        Public Property RecordUID() As Integer?
+            Get
+                Return GetProperty(RecordUIDProperty)
+            End Get
+            Set(ByVal Value As Integer?)
+                SetProperty(RecordUIDProperty, Value)
             End Set
         End Property
 
@@ -88,7 +88,7 @@ Namespace Investors
             End Set
         End Property
 
-        Public Shared CreatedDateProperty As PropertyInfo(Of SmartDate?) = RegisterProperty(Of SmartDate?)(Function(c) c.CreatedDate, "Created Date")
+        Public Shared CreatedDateProperty As PropertyInfo(Of SmartDate) = RegisterProperty(Of SmartDate)(Function(c) c.CreatedDate, "Created Date", New SmartDate(DateTime.Now()))
         ''' <summary>
         ''' Gets the Created Date value
         ''' </summary>
@@ -170,9 +170,40 @@ Namespace Investors
             End Set
         End Property
 
+        Public Shared DocumentNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DocumentName, "Document Name")
+        ''' <summary>
+        ''' Gets the Document Name value
+        ''' </summary>
+        <Display(Name:="Document Name", Description:="")>
+        Public ReadOnly Property DocumentName() As String
+            Get
+                Return GetProperty(DocumentNameProperty)
+            End Get
+        End Property
+
+        Public Shared DocumentProperty As PropertyInfo(Of Singular.Documents.TemporaryDocument) = RegisterProperty(Of Singular.Documents.TemporaryDocument)(Function(c) c.Document, "Document Name")
+        ''' <summary>
+        ''' Gets the Document Name value
+        ''' </summary>
+        <Display(Name:="Document Name", Description:=""), Singular.DataAnnotations.ObjectProperty(True), Required(ErrorMessage:="Document Required")>
+        Public Property Document() As Singular.Documents.TemporaryDocument
+            Get
+                Return GetProperty(DocumentProperty)
+            End Get
+            Set(Value As Singular.Documents.TemporaryDocument)
+                SetProperty(DocumentProperty, Value)
+            End Set
+        End Property
+
 #End Region
 
 #Region " Methods "
+
+        Public Function GetParent() As InvestorBankDetail
+
+            Return CType(CType(Me.Parent, InvestorBankDetailDocumentList).Parent, InvestorBankDetail)
+
+        End Function
 
         Protected Overrides Function GetIdValue() As Object
 
@@ -245,6 +276,8 @@ Namespace Investors
                     LoadProperty(RecordUIDProperty, .GetValue(1))
                     LoadProperty(InvestorBankDetailIDProperty, .GetValue(2))
                     LoadProperty(DocumentIDProperty, .GetValue(3))
+                    Document = New Singular.Documents.TemporaryDocument()
+                    ' Document.SetDocument(sdr.GetInt32(3))
                     LoadProperty(DocumentTypeIDProperty, .GetValue(4))
                     LoadProperty(CreatedDateProperty, .GetValue(5))
                     LoadProperty(ApprovedByProperty, .GetValue(6))
@@ -266,8 +299,8 @@ Namespace Investors
             AddPrimaryKeyParam(cm, InvestorBankDetailDocumentIDProperty)
 
             cm.Parameters.AddWithValue("@RecordUID", GetProperty(RecordUIDProperty))
-            cm.Parameters.AddWithValue("@InvestorBankDetailID", GetProperty(InvestorBankDetailIDProperty))
-            cm.Parameters.AddWithValue("@DocumentID", GetProperty(DocumentIDProperty))
+            cm.Parameters.AddWithValue("@InvestorBankDetailID", Me.GetParent().InvestorBankDetailID)
+            cm.Parameters.AddWithValue("@DocumentID", Document.DocumentID) 'GetProperty(DocumentIDProperty))
             cm.Parameters.AddWithValue("@DocumentTypeID", GetProperty(DocumentTypeIDProperty))
             cm.Parameters.AddWithValue("@ApprovedBy", Singular.Misc.NothingDBNull(GetProperty(ApprovedByProperty)))
             cm.Parameters.AddWithValue("@ApprovedDateTime", Singular.Misc.NothingDBNull(ApprovedDateTime))

@@ -4,6 +4,8 @@ Imports CSLib.Investors
 Imports System.Linq
 Imports Singular.Web
 Imports System.Windows.Forms
+Imports CSLib
+
 Public Class BankingDetailsAuthorisation
     Inherits CSPageBase(Of BankingDetailsAuthorisationVM)
 
@@ -18,7 +20,13 @@ Public Class BankingDetailsAuthorisationVM
 
     Public Property InvestorList As InvestorList
 
+    Public Property FilteredInvestorList As InvestorList
+    Public Property Document As Document
+
     Public Property SelectedHistory As Investor
+
+    Public Property CurrentInvestor As Investor
+    Public Property CurrentBankDetail As InvestorBankDetail
 
     <System.ComponentModel.DisplayName("ID No")>
     Public Property FindIDNo As String
@@ -29,9 +37,17 @@ Public Class BankingDetailsAuthorisationVM
 
     Protected Overrides Sub Setup()
         MyBase.Setup()
+        FilteredInvestorList = New InvestorList
 
-
-        ROInvestorList = Documents.ROInvestorList.GetROInvestorList(Nothing)
+        InvestorList = InvestorList.GetInvestorListAll()
+        For Each item As Investor In InvestorList
+            Dim length As Integer = item.InvestorBankDetailList.Count
+            If (length <> 0) Then
+                If (IsNothing(item.InvestorBankDetailList.Last().BankDetailAuthorisedDate)) Then
+                    FilteredInvestorList.Add(item)
+                End If
+            End If
+        Next
 
         ClientDataProvider.AddDataSource("BankList", CSLib.CommonData.Lists.BankList, False)
 
@@ -46,12 +62,24 @@ Public Class BankingDetailsAuthorisationVM
                 SendFile(DocInfo(0), DocInfo(1), True)
 
             Case "Refetch"
-                ROInvestorList = Documents.ROInvestorList.GetROInvestorList(Nothing)
+                InvestorList = Investors.InvestorList.GetInvestorListAll()
 
             Case "Find"
-                ROInvestorList = Documents.ROInvestorList.GetROInvestorList(CommandArgs.ClientArgs)
+                If (IsNothing(CommandArgs.ClientArgs)) Then
+                    Setup()
+                Else
+                    FilteredInvestorList = InvestorList.GetInvestorList(IDNo:=CommandArgs.ClientArgs)
+                    CurrentInvestor = Investor.GetInvestor(FilteredInvestorList(0).InvestorID)
+                    CurrentBankDetail = CurrentInvestor.InvestorBankDetailList().Last()
+                    If (IsNothing(FilteredInvestorList(0).InvestorBankDetailList.Last().BankDetailAuthorisedDate)) Then
 
-            Case "Exchange"
+                    Else
+                        FilteredInvestorList = New InvestorList
+                        CurrentInvestor = New Investor
+                    End If
+                End If
+
+                    Case "Exchange"
                 ROInvestorList = ROInvestorList.GetROInvestorList(IDNo:=CommandArgs.ClientArgs)
             Case "Fetch"
                 InvestorList = InvestorList.GetInvestorList(InvestorID:=CommandArgs.ClientArgs)
@@ -61,75 +89,12 @@ Public Class BankingDetailsAuthorisationVM
     <Singular.Web.WebCallable>
     Public Shared Function GetInvestor(InvestorID As Integer) As Investor
         Dim investor As Investor = InvestorList.GetInvestorList(InvestorID).FirstOrDefault
-        Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID, 3).FirstOrDefault
-        Try
-            If (Singular.Misc.IsNullNothing(ih, True)) Then
-
-
-                Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
-                Dim newInvHistory As InvestorHistory = InvHistoryList.AddNew
-
-
-                With newInvHistory
-                    .InvestorID = investor.InvestorID
-                    .FirstName = investor.FirstName
-                    .Surname = investor.Surname
-                    .IDNo = investor.IDNo
-                    .Title = investor.Title
-                    .TaxNumber = investor.TaxNumber
-                    .ProvinceID = investor.ProvinceID
-                    .AddressLine1 = investor.AddressLine1
-                    .AddressLine2 = investor.AddressLine2
-                    .City = investor.City
-                    .Suburb = investor.Suburb
-                    .PostalCode = investor.PostalCode
-                    .UserIDChanged = Singular.Security.CurrentIdentity.UserID
-                    .CreateDateTime = DateTime.Now
-                    .ChangeStatus = 3
-                End With
-
-
-
-                InvHistoryList.Save()
-            End If
-        Catch ex As Exception
-        End Try
-
         Return investor
     End Function
 
     <Singular.Web.WebCallable>
     Public Shared Function StoreHistory(NewInvestorHistory As Investor) As Investor
         Dim investor As Investor = NewInvestorHistory
-        Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
-        Dim newInvHistory As InvestorHistory = InvHistoryList.AddNew
-
-        Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(investor.InvestorID, 0).FirstOrDefault
-        Try
-            If (Singular.Misc.IsNullNothing(ih, True)) Then
-
-                With newInvHistory
-                    .InvestorID = investor.InvestorID
-                    .FirstName = investor.FirstName
-                    .Surname = investor.Surname
-                    .IDNo = investor.IDNo
-                    .Title = investor.Title
-                    .TaxNumber = investor.TaxNumber
-                    .ProvinceID = investor.ProvinceID
-                    .AddressLine1 = investor.AddressLine1
-                    .AddressLine2 = investor.AddressLine2
-                    .City = investor.City
-                    .Suburb = investor.Suburb
-                    .PostalCode = investor.PostalCode
-                    .UserIDChanged = Singular.Security.CurrentIdentity.UserID
-                    .CreateDateTime = DateTime.Now
-                    .ChangeStatus = 0
-                End With
-
-                InvHistoryList.Save()
-            End If
-        Catch ex As Exception
-        End Try
         Return (investor)
     End Function
 
@@ -145,6 +110,20 @@ Public Class BankingDetailsAuthorisationVM
             Return New Singular.Web.Result(False, "ErrorID: " & Singular.Web.WebError.LogError(ex))
         End Try
     End Function
+
+    <Singular.Web.WebCallable>
+    Public Shared Function SaveInvestor(Currentinvestor As Investor) As Singular.Web.Result
+        Try
+            Dim saveResult = Currentinvestor.TrySave(GetType(InvestorList))
+            If saveResult.Success Then
+                Return New Singular.Web.Result(True)
+            End If
+            Return New Singular.Web.Result(False, saveResult.ErrorText)
+        Catch ex As Exception
+            Return New Singular.Web.Result(False, "ErrorID: " & Singular.Web.WebError.LogError(ex))
+        End Try
+    End Function
+
 
     Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer) As Singular.Web.Result
 

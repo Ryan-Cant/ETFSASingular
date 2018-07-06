@@ -128,6 +128,8 @@
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerification.vb" />
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerificationList.vb" />
     <Compile Include="BusinessObjects\Integration\InvestorIntegration.vb" />
+    <Compile Include="BusinessObjects\Investors\Document.vb" />
+    <Compile Include="BusinessObjects\Investors\DocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailDocument.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorHistory.vb" />

@@ -1,5 +1,5 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" 
-  CodeBehind="BankingDetailsAuthorisation.aspx.vb" Inherits="CSWeb.DocumentAuthorisation" %>
+  CodeBehind="BankingDetailsAuthorisation.aspx.vb" Inherits="CSWeb.BankingDetailsAuthorisation" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
@@ -21,159 +21,118 @@
               End With
           End With
 
-          With h.TableFor(Of CSLib.CallCentre.Documents.ROInvestor)(Function(c) c.ROInvestorList, False, False)
+          With h.FieldSet("Save")
+              With Helpers.Button("Save")
+                  .AddBinding(Singular.Web.KnockoutBindingString.click, "SaveDocuments()")
+                  .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
+              End With
+          End With
 
-              .FirstRow.AddReadOnlyColumn(Function(c) c.InvestorName, 250)
+
+          With h.TableFor(Of CSLib.Investors.Investor)(Function(c) c.CurrentInvestor, False, False)
+
+              .FirstRow.AddColumn(Function(c) c.FirstName, 250)
               .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo, 250)
 
-              .FirstRow.AddReadOnlyColumn(Function(c) c.Done, 60)
               With .FirstRow.AddColumn("")
                   With .Helpers.Button("View")
-                      .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedInvestor($data)")
-                      .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
-                  End With
-                  With .Helpers.Button("Edit")
-                      .AddBinding(Singular.Web.KnockoutBindingString.click, "CheckInvestor($data)")
+                      .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.CurrentInvestor($data)")
                       .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
                   End With
               End With
 
 
+                    With .AddChildTable(Of CSLib.Investors.InvestorBankDetail)(Function(c) c.InvestorBankDetailList, True, False)
+                        .FirstRow.AddColumn(Function(c) c.AccountName, 200)
+                        With .AddChildTable(Of CSLib.Investors.InvestorBankDetailDocument)(Function(c) c.InvestorBankDetailDocumentList, True, False)
 
-              With .AddChildTable(Of CSLib.CallCentre.Documents.RODocument)(Function(c) c.RODocumentList, False, False)
+                            .AddNewButton.AddBinding(Singular.Web.KnockoutBindingString.text, Function(c) "Upload")
 
-                  'Document Type
-                  .FirstRow.AddReadOnlyColumn(Function(c) c.DocumentType, 200)
-                  'Document link
-                  With .FirstRow.AddColumn("Document")
-                      .Style.Width = 250
-                      .Helpers.LinkFor(, Function(c) c.DocumentName, "#").AddBinding(Singular.Web.KnockoutBindingString.click, "Singular.DoPostBack('GetDocument', DocumentID())")
-                  End With
-                  'Auth / Reject
-                  .FirstRow.AddColumn(Function(c) c.AuthType, 100).Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
+                            'Document Type
+                            '.FirstRow.AddColumn(Function(c) c.DocumentType, 200)
+                            'Document link                
+                            With .FirstRow.AddColumn("")
+                                .Style.Width = 250
+                                With .Helpers.DocumentManager(Function(c) c.Document)
+                                    .AllowOverwrite = True
+                                End With
+                                ' .Helpers.LinkFor(, Function(c) c.DocumentName, "#").AddBinding(Singular.Web.KnockoutBindingString.click, "Singular.DoPostBack('GetDocument', DocumentID())")
+                            End With
+                            'Auth / Reject
 
-                  'With .FirstRow.AddColumn(Function(c) c.RejectReason)
-                  '  .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
-                  '  '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected)
-                  '  '.Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
-                  'End With
-
-
-                  'Update
-                  With .FirstRow.AddColumn("")
-                      With .Helpers.Button("Update")
-                          .Image.SrcDefined = Singular.Web.DefinedImageType.Disk
-                          .AddBinding(Singular.Web.KnockoutBindingString.click, "Update($data)")
-                          .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 0)
-                      End With
-                      With .Helpers.HTMLTag("span", "Updating...")
-                          .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 1)
-                      End With
-                      With .Helpers.Image
-                          .AddBinding(Singular.Web.KnockoutBindingString.src, "'../Singular/Images/' + (AuthType() == 1 ? 'IconAuth.png' : 'IconError.png')")
-                          .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 2)
-                      End With
-                  End With
-                  '"$data.IsSelfDirty()"
-                  With .AddRow
-                      'Rejected Reason
-                      .IncludeInHeader = False
-                      .AddBinding(Singular.Web.KnockoutBindingString.if, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected AndAlso Not c.Done)
-
-                      With .AddColumn(Function(c) c.DocumentRejectionReasonID)
-                          '.Editor.AddBinding(Singular.Web.KnockoutBindingString.InlineLabel, "'Rejected Reason'")
-                          '.Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
-                          '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected AndAlso "$data.IsDirty()")
-                          .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
-                          '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected AndAlso Not c.Done)
-                          .ColSpan = 4
-                      End With
-                  End With
-
-                  With .AddRow
-                      'Rejected Reason
-                      .IncludeInHeader = False
-                      .AddBinding(Singular.Web.KnockoutBindingString.if, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected AndAlso c.Done)
-
-                      With .AddColumn(Function(c) c.RejectReason)
-                          '.Editor.AddBinding(Singular.Web.KnockoutBindingString.InlineLabel, "'Rejected Reason'")
-                          '.Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
-                          ' .Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected AndAlso "!$data.IsDirty()")
-                          .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
-                          '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected AndAlso c.Done)
-                          .ColSpan = 4
-                      End With
-                  End With
-
-                  With .AddRow
-                      'Bank details
-                      .IncludeInHeader = False
-                      .AddBinding(Singular.Web.KnockoutBindingString.if, Function(c) c.IsBankStatement)
+                            'With .FirstRow.AddColumn(Function(c) c.RejectReason)
+                            '    .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
+                            '    .Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected)
+                            '    .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
+                            'End With
 
 
-                      With .AddColumn("")
-                          .ColSpan = 4
-                          .AddBinding(Singular.Web.KnockoutBindingString.enableChildren, Function(c) c.Done = 0)
+                            '    'Update
+                            'With .FirstRow.AddColumn("")
+                            '    With .Helpers.Button("Update")
+                            '        .Image.SrcDefined = Singular.Web.DefinedImageType.Disk
+                            '        .AddBinding(Singular.Web.KnockoutBindingString.click, "Update($data)")
+                            '    End With
+                            '    With .Helpers.HTMLTag("span", "Updating...")
+                            '    End With
+                            '    With .Helpers.Image
+                            '        .AddBinding(Singular.Web.KnockoutBindingString.src, "'../Singular/Images/' + (AuthType() == 1 ? 'IconAuth.png' : 'IconError.png')")
+                            '    End With
+                            'End With
+                            '"$data.IsSelfDirty()"
+                        End With
+                    End With
+                End With
 
-                          .Helpers.EditorRowFor(Function(c) c.GetParent.BankID).Editor.Style.Width = 150
-                          .Helpers.EditorRowFor(Function(c) c.GetParent.BranchCode).Editor.Style.Width = 150
-                          .Helpers.EditorRowFor(Function(c) c.GetParent.AccountNo).Editor.Style.Width = 150
-
-                      End With
-
-                  End With
-
-
-              End With
-
-          End With
 
           With h.Button(Singular.Web.DefinedButtonType.Find, "Refetch", "Get more documents")
               .Style.Margin("10px")
               '.AddBinding(Singular.Web.KnockoutBindingString.visible, "AllInvestorsDone()")
           End With
-
           'Investor dialog
           With h.Div
-              .Bindings.AddDialogBinding(Function(c) c.SelectedHistory IsNot Nothing, Function(c) "Investor Details")
+              .Bindings.AddDialogBinding(Function(c) c.Document IsNot Nothing, Function(c) "Document Upload")
               .Style.Width = 500
 
-              With .Helpers.With(Of CSLib.Investors.Investor)(Function(c) c.SelectedHistory)
+              With .Helpers.With(Of CSLib.Investors.Document)(Function(c) c.Document)
 
-                  .Helpers.EditorRowFor(Function(c) c.FirstName)
-                  .Helpers.EditorRowFor(Function(c) c.Surname)
-                  .Helpers.EditorRowFor(Function(c) c.IDNo)
-                  .Helpers.EditorRowFor(Function(c) c.Title)
-                  .Helpers.EditorRowFor(Function(c) c.TaxNumber)
-                  .Helpers.EditorRowFor(Function(c) c.ProvinceID)
-                  .Helpers.EditorRowFor(Function(c) c.AddressLine1)
-                  .Helpers.EditorRowFor(Function(c) c.AddressLine2)
-                  .Helpers.EditorRowFor(Function(c) c.City)
-                  .Helpers.EditorRowFor(Function(c) c.Suburb)
-                  .Helpers.EditorRowFor(Function(c) c.PostalCode)
-                  With .Helpers.Button("Save")
+                  .Helpers.EditorRowFor(Function(c) c.Document)
+                  .Helpers.EditorRowFor(Function(c) c.DocumentName)
+                  With .Helpers.Button("Upload")
                       .AddBinding(Singular.Web.KnockoutBindingString.click, "Save($data)")
                   End With
 
               End With
           End With
 
+          'With h.Div
+          '    .Bindings.AddDialogBinding(Function(c) c.InvestorBankDetailDocument IsNot Nothing, Function(c) "Document Record")
+          '    .Style.Width = 500
+
+          '    With .Helpers.With(Of CSLib.Investors.InvestorBankDetailDocument)(Function(c) c.InvestorBankDetailDocument)
+
+          '        .Helpers.EditorRowFor(Function(c) c.InvestorBankDetailID)
+          '        .Helpers.EditorRowFor(Function(c) c.DocumentID)
+          '        .Helpers.EditorRowFor(Function(c) c.DocumentTypeID)
+          '        With .Helpers.Button("Upload")
+          '            .AddBinding(Singular.Web.KnockoutBindingString.click, "Save($data)")
+          '        End With
+
+          '    End With
+          'End With
+
           With h.Div
-              .Bindings.AddDialogBinding(Function(c) c.SelectedInvestor IsNot Nothing, Function(c) "Investor Details")
+              .Bindings.AddDialogBinding(Function(c) c.CurrentInvestor IsNot Nothing, Function(c) "Investor Details")
               .Style.Width = 500
 
-              With .Helpers.With(Of CSLib.CallCentre.Documents.ROInvestor)(Function(c) c.SelectedInvestor)
+              With .Helpers.With(Of CSLib.Investors.Investor)(Function(c) c.CurrentInvestor)
 
-                  .Helpers.ReadOnlyRowFor(Function(c) c.InvestorName)
-                  .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
-                  .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
-                  .Helpers.ReadOnlyRowFor(Function(c) c.CellPhone)
-                  .Helpers.ReadOnlyRowFor(Function(c) c.ResidentialAddress)
-                  .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
-                  .Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber)
-                  .Helpers.ReadOnlyRowFor(Function(c) c.BankName)
-                  .Helpers.ReadOnlyRowFor(Function(c) c.BranchCode)
-                  .Helpers.ReadOnlyRowFor(Function(c) c.AccountNo)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.Surname)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.InvestorBankDetailList().Last().BankID)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.InvestorBankDetailList().Last().AccountNo)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.InvestorBankDetailList().Last().BranchCode)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.InvestorBankDetailList().Last().FailedMessage)
 
               End With
 
@@ -220,11 +179,20 @@
       var Save = function (Investor) {
           ViewModel.CallServerMethod('StoreHistory', { NewInvestorHistory: Investor.Serialise() }, function (result) {
               ViewModel.SelectedHistory.Set(result.Data);
+              if (result = true)
+                  alert("It has successfully saved");
               ViewModel.SelectedHistory(null);
 
           });
       }
-              
+
+      var SaveDocuments = function () {
+          ViewModel.CallServerMethod('SaveInvestor', { CurrentInvestor: ViewModel.CurrentInvestor.Serialise() }, function (result) {
+              ViewModel.FilteredInvestorList(result.Data);
+              ViewModel.SelectedHistory(null);
+
+          });
+      }         
 
     //RejectReason: doc.RejectReason(),
     var Refetch = function () {

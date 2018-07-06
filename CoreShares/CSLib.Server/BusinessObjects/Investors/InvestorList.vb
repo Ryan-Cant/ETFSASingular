@@ -65,8 +65,10 @@ Namespace Investors
         Public Class Criteria
             Inherits CriteriaBase(Of Criteria)
 
-            Public InvestorID As Object = Nothing
+            Public Property InvestorID As Integer
             Public FetchAll As Boolean = False
+            Public LatestAuthInd As Boolean = False
+            Public Property IDNo As String
 
             Public Sub New()
 
@@ -105,10 +107,20 @@ Namespace Investors
 
         End Function
 
-        Public Shared Function GetInvestorList(InvestorID As Integer) As InvestorList
+        Public Shared Function GetInvestorList(InvestorID As Integer?) As InvestorList
 
             Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.InvestorID = InvestorID})
 
+        End Function
+
+        Public Shared Function GetInvestorList(LatestAuthInd As Boolean) As InvestorList
+
+            Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.LatestAuthInd = LatestAuthInd})
+
+        End Function
+
+        Public Shared Function GetInvestorList(IDNo As String) As InvestorList
+            Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.IDNo = IDNo})
         End Function
         ''' <summary>
         ''' Ensure that this method in not called directly by an investor, as it bypasses the logged in check.
@@ -118,6 +130,12 @@ Namespace Investors
         Public Shared Function GetInvestorListAll() As InvestorList
 
             Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.FetchAll = True})
+
+        End Function
+
+        Public Shared Function GetBankDetailsInvestorList() As InvestorList
+
+            Return DataPortal.Fetch(Of InvestorList)(New Criteria())
 
         End Function
 
@@ -202,9 +220,13 @@ Namespace Investors
                         Else
                             cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
                         End If
+                        'If Singular.Misc.IsNullNothing(crit.IDNo, False) Then
+                        '    cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
+                        'End If
 
                         cm.Parameters.AddWithValue("@FetchAll", crit.FetchAll)
-
+                        cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
+                        cm.Parameters.AddWithValue("@LatestAuthInd", crit.LatestAuthInd)
                         Using sdr As New SafeDataReader(cm.ExecuteReader)
                             Fetch(sdr)
                         End Using

@@ -175,12 +175,20 @@ Namespace Investors
     End Property
 
 
-
+        Public Shared InvestorBankDetailDocumentListProperty As PropertyInfo(Of InvestorBankDetailDocumentList) = RegisterProperty(Of InvestorBankDetailDocumentList)(Function(c) c.InvestorBankDetailDocumentList, "Investor Bank Detail List")
+        Public ReadOnly Property InvestorBankDetailDocumentList() As InvestorBankDetailDocumentList
+            Get
+                If GetProperty(InvestorBankDetailDocumentListProperty) Is Nothing Then
+                    LoadProperty(InvestorBankDetailDocumentListProperty, Investors.InvestorBankDetailDocumentList.NewInvestorBankDetailDocumentList())
+                End If
+                Return GetProperty(InvestorBankDetailDocumentListProperty)
+            End Get
+        End Property
 #End Region
 
 #Region " Methods "
 
-    Public Function GetParent() As Investor
+        Public Function GetParent() As Investor
 
       Return CType(CType(Me.Parent, InvestorBankDetailList).Parent, Investor)
 
@@ -206,13 +214,14 @@ Namespace Investors
 
     End Function
 
+
 #End Region
 
 #End Region
 
 #Region " Validation Rules "
 
-    Protected Overrides Sub AddBusinessRules()
+        Protected Overrides Sub AddBusinessRules()
 
       MyBase.AddBusinessRules()
 
@@ -276,8 +285,8 @@ Namespace Investors
 
       Using BypassPropertyChecks
         With sdr
-          LoadProperty(InvestorBankDetailIDProperty, .GetInt32(0))
-          LoadProperty(InvestorIDProperty, Singular.Misc.ZeroNothing(.GetInt32(1)))
+                    LoadProperty(InvestorBankDetailIDProperty, .GetInt32(0))
+                    LoadProperty(InvestorIDProperty, Singular.Misc.ZeroNothing(.GetInt32(1)))
           LoadProperty(BankIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
           LoadProperty(AccountNoProperty, .GetString(3))
           LoadProperty(BankAccountTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))

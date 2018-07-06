@@ -25,8 +25,8 @@
 
             .FirstRow.AddReadOnlyColumn(Function(c) c.FirstName, 250)
             .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo, 250)
-
             .FirstRow.AddReadOnlyColumn(Function(c) c.ChangeStatus, 60)
+
             With .FirstRow.AddColumn("")
                 With .Helpers.Button("View")
                     .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedHistory($data)")

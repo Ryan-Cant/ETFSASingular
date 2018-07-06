@@ -449,54 +449,63 @@ Namespace Investors
     End Property
 
     Public Shared HideTourProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.HideTour, "Hide Tour")
-    ''' <summary>
-    ''' Gets and sets the Hide Tour value
-    ''' </summary>
-    <Display(Name:="Hides the ""Take a Tour"" info if this is selected.", Description:="")>
-    Public Property HideTour() As Boolean
-      Get
-        Return GetProperty(HideTourProperty)
-      End Get
-      Set(value As Boolean)
-        SetProperty(HideTourProperty, value)
-      End Set
-    End Property
+        ''' <summary>
+        ''' Gets and sets the Hide Tour value
+        ''' </summary>
+        <Display(Name:="Hides the ""Take a Tour"" info if this is selected.", Description:="")>
+        Public Property HideTour() As Boolean
+            Get
+                Return GetProperty(HideTourProperty)
+            End Get
+            Set(value As Boolean)
+                SetProperty(HideTourProperty, value)
+            End Set
+        End Property
 
 
 #End Region
 
 #Region " Child Lists "
 
-    Public Shared InvestorBankDetailListProperty As PropertyInfo(Of InvestorBankDetailList) = RegisterProperty(Of InvestorBankDetailList)(Function(c) c.InvestorBankDetailList, "Investor Bank Detail List")
+        Public Shared InvestorBankDetailListProperty As PropertyInfo(Of InvestorBankDetailList) = RegisterProperty(Of InvestorBankDetailList)(Function(c) c.InvestorBankDetailList, "Investor Bank Detail List")
 
-    <Display(AutoGenerateField:=False)> _
-    Public ReadOnly Property InvestorBankDetailList() As InvestorBankDetailList
-      Get
-        If GetProperty(InvestorBankDetailListProperty) Is Nothing Then
-          LoadProperty(InvestorBankDetailListProperty, Investors.InvestorBankDetailList.NewInvestorBankDetailList())
-        End If
-        Return GetProperty(InvestorBankDetailListProperty)
-      End Get
-    End Property
+        Public ReadOnly Property InvestorBankDetailList() As InvestorBankDetailList
+            Get
+                If GetProperty(InvestorBankDetailListProperty) Is Nothing Then
+                    LoadProperty(InvestorBankDetailListProperty, Investors.InvestorBankDetailList.NewInvestorBankDetailList())
+                End If
+                Return GetProperty(InvestorBankDetailListProperty)
+            End Get
+        End Property
 
-    Public Shared InvestorCommunicationPreferenceListProperty As PropertyInfo(Of InvestorCommunicationPreferenceList) = RegisterProperty(Of InvestorCommunicationPreferenceList)(Function(c) c.InvestorCommunicationPreferenceList, "Investor Communication Preference List")
+        Public Shared InvestorCommunicationPreferenceListProperty As PropertyInfo(Of InvestorCommunicationPreferenceList) = RegisterProperty(Of InvestorCommunicationPreferenceList)(Function(c) c.InvestorCommunicationPreferenceList, "Investor Communication Preference List")
 
-    <Display(AutoGenerateField:=False)> _
-    Public ReadOnly Property InvestorCommunicationPreferenceList() As InvestorCommunicationPreferenceList
-      Get
-        If GetProperty(InvestorCommunicationPreferenceListProperty) Is Nothing Then
-          LoadProperty(InvestorCommunicationPreferenceListProperty, Investors.InvestorCommunicationPreferenceList.NewInvestorCommunicationPreferenceList())
-        End If
-        Return GetProperty(InvestorCommunicationPreferenceListProperty)
-      End Get
-    End Property
+        Public ReadOnly Property InvestorCommunicationPreferenceList() As InvestorCommunicationPreferenceList
+            Get
+                If GetProperty(InvestorCommunicationPreferenceListProperty) Is Nothing Then
+                    LoadProperty(InvestorCommunicationPreferenceListProperty, Investors.InvestorCommunicationPreferenceList.NewInvestorCommunicationPreferenceList())
+                End If
+                Return GetProperty(InvestorCommunicationPreferenceListProperty)
+            End Get
+        End Property
 
+
+        Public Shared InvestorDocumentListProperty As PropertyInfo(Of InvestorDocumentList) = RegisterProperty(Of InvestorDocumentList)(Function(c) c.InvestorDocumentList, "RO Document List")
+
+        Public ReadOnly Property InvestorDocumentList() As InvestorDocumentList
+            Get
+                If GetProperty(InvestorDocumentListProperty) Is Nothing Then
+                    LoadProperty(InvestorDocumentListProperty, InvestorDocumentList.NewInvestorDocumentList())
+                End If
+                Return GetProperty(InvestorDocumentListProperty)
+            End Get
+        End Property
 #End Region
 
 #Region " Methods "
 
 
-    Private Sub SetGenderTitle()
+        Private Sub SetGenderTitle()
       Gender = Singular.Misc.IDNumber.GetGenderFromIDNumber(IDNo, "Male", "Female")
       If Gender = "Male" Then
         Title = "Mr"
