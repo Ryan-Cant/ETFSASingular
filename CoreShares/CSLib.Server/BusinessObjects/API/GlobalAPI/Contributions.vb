@@ -41,7 +41,7 @@
 
       Dim result As String = ""
 
-      Dim contract_number As String = Contract.GetContract(IDNo, TaxFreeInd).number
+      Dim contract_number As String = Contract.GetContractSummary(IDNo, TaxFreeInd).number
 
       Dim d As Date = Now
 
@@ -100,7 +100,7 @@
 
       Dim result As String = ""
 
-      Dim contract_number As String = Contract.GetContract(IDNo, TaxFreeInd).number
+      Dim contract_number As String = Contract.GetContractSummary(IDNo, TaxFreeInd).number
 
       Dim d As Date = Now
 
@@ -151,7 +151,7 @@
     Public Shared Function GetRecurringContribution(IDNo As String, TaxFreeInd As Boolean) As Get_RecurringContribution
 
       Dim RecurringContribution As Get_RecurringContribution = Nothing
-      Dim c = Contract.GetContract(IDNo, TaxFreeInd)
+      Dim c = Contract.GetContractSummary(IDNo, TaxFreeInd)
       Dim link As String = ""
       If Not IsNothing(c) AndAlso Not IsNothing(c.links) AndAlso c.links.TryGetValue("all_recurring_contributions", link) Then
         Dim [error] As String = ""

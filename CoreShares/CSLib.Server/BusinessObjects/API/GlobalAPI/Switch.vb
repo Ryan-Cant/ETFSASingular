@@ -14,7 +14,7 @@ Namespace API.GlobalAPI
 
       Dim result As String = ""
 
-      Dim c = Contract.GetContract(IDNo, TaxFreeInd)
+      Dim c = Contract.GetContractSummary(IDNo, TaxFreeInd)
       Dim contract_number As String = c.number
       Dim contract_oid As String = c.id
       result = GlobalAPI.GetResponseStreamResult(String.Format("/rest/contracts/urn:tau:persistent:{0}:0/portfolio/total/?cash=Yes&date={1}", contract_oid, Now.ToString("yyyy-MM-dd")), HttpWebRequestType.GET)

@@ -198,6 +198,10 @@
       <Project>{ef6feada-aa15-462c-b346-13a840b0cb21}</Project>
       <Name>Singular.Service.461</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\Singular.Web\Singular.Web.461.vbproj">
+      <Project>{5f74ab00-b5e2-47a3-8dbe-f726cb3d03cd}</Project>
+      <Name>Singular.Web.461</Name>
+    </ProjectReference>
     <ProjectReference Include="..\CSLib.Server\CSLib.Server.vbproj">
       <Project>{16f5d071-3939-42ac-bcd3-3008ca3185c6}</Project>
       <Name>CSLib.Server</Name>

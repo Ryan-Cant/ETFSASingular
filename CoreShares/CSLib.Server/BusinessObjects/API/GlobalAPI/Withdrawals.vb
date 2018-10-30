@@ -16,7 +16,7 @@ Namespace API.GlobalAPI
     Public Shared Sub GetWithdrawalOptions(IDNo As String)
 
       Dim b As Boolean = False
-      Dim contract_number As String = Contract.GetContract(IDNo, b).number
+      Dim contract_number As String = Contract.GetContractSummary(IDNo, b).number
       Dim party_oid As String = Person.GetPersonOID(IDNo)
       Dim a = String.Format("/rest/instructions/withdrawals/options?contract_id=urn:tau:natural:contract:{0}", contract_number)
       Dim result = GlobalAPI.GetResponseStreamResult(a, HttpWebRequestType.GET)
@@ -32,7 +32,7 @@ Namespace API.GlobalAPI
       'need to follow up with Faan regarding the default bank account
 
       Dim result As String = ""
-      Dim c = Contract.GetContract(IDNo, TaxFreeInd)
+      Dim c = Contract.GetContractSummary(IDNo, TaxFreeInd)
       Dim contract_number As String = c.number
 
 			Dim d As Date = Now
@@ -53,7 +53,7 @@ Namespace API.GlobalAPI
 
       Dim result As String = ""
 
-      Dim contract_number As String = Contract.GetContract(IDNo, TaxFreeInd).number
+      Dim contract_number As String = Contract.GetContractSummary(IDNo, TaxFreeInd).number
       Dim party_oid As String = Person.GetPersonOID(IDNo)
 
 			Dim d As Date = Now

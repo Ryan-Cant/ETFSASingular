@@ -85,7 +85,7 @@ Namespace Scheduler
           Dim portfolio = Investors.Portfolio.GetPortfolio(purchase.InvestorID, purchase.PortfolioID)
           Dim investor = Investors.Investor.GetInvestor(portfolio.InvestorID)
           Dim WasAdded = False
-          Dim contract As CSLib.API.GlobalAPI.Contract.Get_Contract = Nothing
+          Dim contract As CSLib.API.GlobalAPI.Contract.Get_ContractSummary = Nothing
           If Not CSLib.API.GlobalAPI.Contract.CheckContract(investor, portfolio, True, WasAdded, contract) Then
 
             'this will check if the person exists and then if the contract exists. If either do not exist they will be added
@@ -190,7 +190,7 @@ Namespace Scheduler
             Dim bank = i.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
 
             Dim WasAdded = False
-            Dim contract As CSLib.API.GlobalAPI.Contract.Get_Contract = Nothing
+            Dim contract As CSLib.API.GlobalAPI.Contract.Get_ContractSummary = Nothing
             If Not CSLib.API.GlobalAPI.Contract.CheckContract(i, p, True, WasAdded, contract) Then
               'this will check if the person exists and then if the contract exists. If either do not exist they will be added
               rtr.CancelSubmittedDateTime = Now
@@ -250,7 +250,7 @@ Namespace Scheduler
           Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
 
           'Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, investor, True).id
-          Dim contract As CSLib.API.GlobalAPI.Contract.Get_Contract = CSLib.API.GlobalAPI.Contract.GetContract(investor.IDNo, CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID).TaxFree)
+          Dim contract As CSLib.API.GlobalAPI.Contract.Get_ContractSummary = CSLib.API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID).TaxFree)
           Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank, investor, True)
 
           Dim TotalAmount = sale.TradeRequestList.Sum(Function(f) f.Amount)

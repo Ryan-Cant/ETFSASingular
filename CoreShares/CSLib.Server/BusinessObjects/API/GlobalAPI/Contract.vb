@@ -14,7 +14,7 @@
     End Function
 
     ''' <summary>
-    ''' This will create a contract for the investor. If 'investor_oid' is left blank the IDNo will be used to fetch it
+    ''' This will create a contractSummary for the investor. If 'investor_oid' is left blank the IDNo will be used to fetch it
     ''' </summary>
     ''' <param name="IDNo">SA ID number of the person</param>
     ''' <param name="investor_oid">Leave blank if unknown</param>
@@ -24,15 +24,7 @@
     Public Shared Function PostContract(IDNo As String, TaxFreeInd As Boolean, Optional investor_oid As String = "")
 
       Dim product_name As String = GlobalAPI.GetProductName(TaxFreeInd)
-      Dim c As List(Of Get_Contract) = Nothing
-      Try
-        c = GetContracts(IDNo)
-      Catch ex As Exception
-        Singular.Web.WebError.LogError(ex, "API.GlobalAPI.Contract.PostContract", "GetContracts(" & IDNo & ")")
-      End Try
-      If GetContracts(IDNo).Where(Function(f) f.product = product_name).FirstOrDefault IsNot Nothing Then
-        Throw New Exception(String.Format("'{0}' already exists for person: {1}", product_name, IDNo))
-      End If
+
       If String.IsNullOrEmpty(investor_oid) Then investor_oid = Person.GetInvestorOID(IDNo)
 
       Dim agency_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).AgencyName
@@ -49,32 +41,28 @@
 
     End Function
 
-    Private Shared Function GetContracts(IDNo As String) As List(Of Get_Contract)
+    Private Shared Function GetContractSummaries(IDNo As String) As List(Of Get_ContractSummary)
 
-      Dim list As New List(Of Get_Contract)
-      Dim contractsLink As String = Person.GetRoles_Link(IDNo, "contracts")
-      Dim [error] As String = ""
-      If Not String.IsNullOrEmpty(contractsLink) Then
-        Dim result As String = GlobalAPI.GetResponseStreamResult(contractsLink, HttpWebRequestType.GET, [error])
-        If String.IsNullOrEmpty([error]) AndAlso Not String.IsNullOrEmpty(result) Then
-          list = (From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
-                  Select New Get_Contract(e.number, e.id.split(":")(3), e.product, Singular.Dates.Parse(e.commencement_date, "yyyy-MM-dd"), e.links)).ToList
-        End If
-      End If
-      Return list
+      Return Get_ContractSummaryList.GetContractSummaries(IDNo)
 
     End Function
 
-    Public Shared Function GetContract(IDNo As String, TaxFreeInd As Boolean) As Get_Contract
+    Public Shared Function GetContractSummary(IDNo As String, TaxFreeInd As Boolean) As Get_ContractSummary
 
       Try
         Dim product_name As String = GlobalAPI.GetProductName(TaxFreeInd)
-        Return GetContracts(IDNo).Where(Function(f) f.product = product_name).FirstOrDefault
+        Return GetContractSummaries(IDNo).Where(Function(f) f.product = product_name AndAlso f.status <> ContractStatus.Done).FirstOrDefault
       Catch ex As Exception
         Singular.Web.WebError.LogError(ex, "API.GlobalAPI.Contract.GetContract",
                                        String.Format("IDNo: '{0}', TaxFreeInd: {1}", IDNo, TaxFreeInd.ToString()))
         Return Nothing
       End Try
+
+    End Function
+
+    Public Shared Function GetContract(contractSummary As Get_ContractSummary) As Object
+
+      Return Get_Contract.GetContract(contractSummary)
 
     End Function
 
@@ -95,11 +83,11 @@
     End Function
 
     Public Shared Function CheckContract(Investor As Investors.Investor, Portfolio As Investors.Portfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False,
-                                               Optional ByRef contract As CSLib.API.GlobalAPI.Contract.Get_Contract = Nothing) As Boolean
+                                               Optional ByRef contractSummary As CSLib.API.GlobalAPI.Contract.Get_ContractSummary = Nothing) As Boolean
 
       Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
-      contract = CSLib.API.GlobalAPI.Contract.GetContract(Investor.IDNo, TaxFree)
-      If contract Is Nothing Then
+      If contractSummary Is Nothing Then contractSummary = CSLib.API.GlobalAPI.Contract.GetContractSummary(Investor.IDNo, TaxFree)
+      If contractSummary Is Nothing Then
         If AutoAdd Then
           'create it
           Dim PersonOID = CSLib.API.GlobalAPI.Person.GetPersonOID(Investor.IDNo)
@@ -110,11 +98,11 @@
             'create the contract
             CSLib.API.GlobalAPI.Contract.PostContract(Investor.IDNo, TaxFree)
           End If
-          'check again if the contract has been created
+          'check again if the contractSummary has been created
           System.Threading.Thread.Sleep(1000)
-          contract = CSLib.API.GlobalAPI.Contract.GetContract(Investor.IDNo, TaxFree)
-          If contract IsNot Nothing Then
-            ' Set this to true if the contract did not exist and we added it.
+          contractSummary = CSLib.API.GlobalAPI.Contract.GetContractSummary(Investor.IDNo, TaxFree)
+          If contractSummary IsNot Nothing Then
+            ' Set this to true if the contractSummary did not exist and we added it.
             WasAdded = True
             Return True
           End If
@@ -129,9 +117,9 @@
 
     End Function
 
-    Shared Function GetContractBalances(IDNo As String, TaxFreeInd As Boolean, Optional ByRef c As Get_Contract = Nothing) As PortfolioBalance
+    Shared Function GetContractBalances(IDNo As String, TaxFreeInd As Boolean, Optional ByRef c As Get_ContractSummary = Nothing) As PortfolioBalance
 
-      If c Is Nothing Then c = GetContract(IDNo, TaxFreeInd)
+      If c Is Nothing Then c = GetContractSummary(IDNo, TaxFreeInd)
       If c Is Nothing Then Return Nothing
 
       Dim contract_oid As String = c.id
@@ -241,7 +229,7 @@
 
     Public Shared Function GetContractXIRR(IDNo As String, TaxFreeInd As Boolean, EndDate As DateTime) As Get_Contract_XIRR
 
-      Dim c = GetContract(IDNo, TaxFreeInd)
+      Dim c = GetContractSummary(IDNo, TaxFreeInd)
 
       If c Is Nothing Then Return Nothing
 
@@ -365,13 +353,64 @@
 
 #Region " Get Data Model "
 
+    Public Class ContractStatus
+      Public Const Done = "Done"
+    End Class
+
     Public Class Get_Contract
+
+      Public Property number As String
+      Public Property id As String
+      Public Property product_name As String
+      Public Property status As String
+      Public Property commencement_date As DateTime
+      Public Property links As New Dictionary(Of String, String)
+
+      Private Sub New(number As String, id As String, product_name As String, commencement_date As DateTime, status As String, links As System.Web.Helpers.DynamicJsonArray)
+        Me.number = number
+        Me.id = id
+        Me.product_name = product_name
+        Me.status = status
+        Me.commencement_date = commencement_date
+        For Each o As Object In links
+          Me.links.Add(o.rel, o.href)
+        Next
+      End Sub
+
+      Public Shared Function GetContract(contractSummary As Get_ContractSummary) As Get_Contract
+
+        Dim link = contractSummary.links.Where(Function(f) f.Key = "self").FirstOrDefault.Value
+        Dim [error] As String = ""
+        If Not String.IsNullOrEmpty(link) Then
+          Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET, [error])
+          If String.IsNullOrEmpty([error]) AndAlso Not String.IsNullOrEmpty(result) Then
+            Dim e = System.Web.Helpers.Json.Decode(result)
+            Return New Get_Contract(e.number, e.id.split(":")(3), e.product_name, Singular.Dates.Parse(e.commencement_date, "yyyy-MM-dd"), e.status, e.links)
+          End If
+        End If
+        Return Nothing
+
+      End Function
+
+    End Class
+
+    Public Class Get_ContractSummary
 
       Public Property number As String
       Public Property id As String
       Public Property product As String
       Public Property commencement_date As DateTime
       Public Property links As New Dictionary(Of String, String)
+
+      Private _status As String = ""
+      Public Function status() As String
+
+        If String.IsNullOrEmpty(_status) Then
+          _status = Get_Contract.GetContract(Me).status
+        End If
+        Return _status
+
+      End Function
 
       Public Sub New(number As String, id As String, product As String, commencement_date As DateTime, links As System.Web.Helpers.DynamicJsonArray)
         Me.number = number
@@ -382,6 +421,27 @@
           Me.links.Add(o.rel, o.href)
         Next
       End Sub
+
+    End Class
+
+    Public Class Get_ContractSummaryList
+      Inherits List(Of Get_ContractSummary)
+
+      Public Shared Function GetContractSummaries(IDNo As String) As Get_ContractSummaryList
+
+        Dim list = New Get_ContractSummaryList
+        Dim contractsLink As String = Person.GetRoles_Link(IDNo, "contracts")
+        Dim [error] As String = ""
+        If Not String.IsNullOrEmpty(contractsLink) Then
+          Dim result As String = GlobalAPI.GetResponseStreamResult(contractsLink, HttpWebRequestType.GET, [error])
+          If String.IsNullOrEmpty([error]) AndAlso Not String.IsNullOrEmpty(result) Then
+            list.AddRange((From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
+                           Select New Get_ContractSummary(e.number, e.id.split(":")(3), e.product, Singular.Dates.Parse(e.commencement_date, "yyyy-MM-dd"), e.links)))
+          End If
+        End If
+        Return list
+
+      End Function
 
     End Class
 

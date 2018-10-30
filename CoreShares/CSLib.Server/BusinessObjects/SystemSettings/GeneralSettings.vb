@@ -1,5 +1,5 @@
-﻿Imports System.ComponentModel.DataAnnotations
-Imports System.ComponentModel
+﻿Imports System.ComponentModel
+Imports System.ComponentModel.DataAnnotations
 
 Namespace SystemSettings
 
@@ -19,9 +19,6 @@ Namespace SystemSettings
       End Get
     End Property
 
-    <Display(Description:="Enable Global API Logging of JSON requests/responses")>
-    Public Property Test As Boolean = False
-
 #Region " Hyphen Settings "
 
     <Category("Hyphen Settings"), Display(Description:="User Profile")>
@@ -34,56 +31,56 @@ Namespace SystemSettings
 
 #Region " Trade Cost "
 
-    <Category("Trade Cost"), Display(description:="Strate Cost Percentage")>
+    <Category("Trade Cost"), Display(Description:="Strate Cost Percentage")>
     Public Property StrateCostPercentage As Decimal
 
-    <Category("Trade Cost"), Display(description:="Minimum Strate Cost")>
+    <Category("Trade Cost"), Display(Description:="Minimum Strate Cost")>
     Public Property StrateCostMin As Decimal
 
-    <Category("Trade Cost"), Display(description:="Maximum Strate Cost")>
+    <Category("Trade Cost"), Display(Description:="Maximum Strate Cost")>
     Public Property StrateCostMax As Decimal
 
-    <Category("Trade Cost"), Display(description:="Investor Protection Levy")>
+    <Category("Trade Cost"), Display(Description:="Investor Protection Levy")>
     Public Property InvestorProtectionLevy As Decimal
 
-    <Category("Trade Cost"), Display(description:="VAT")>
+    <Category("Trade Cost"), Display(Description:="VAT")>
     Public Property Vat As Decimal
 
-    <Category("Trade Cost"), Display(description:="STT")>
+    <Category("Trade Cost"), Display(Description:="STT")>
     Public Property STT As Decimal
 
-    <Category("Trade Cost"), Display(description:="CSDP Cost")>
+    <Category("Trade Cost"), Display(Description:="CSDP Cost")>
     Public Property CSDPCost As Decimal
 
-    <Category("Trade Cost"), Display(description:="Brokerage")>
+    <Category("Trade Cost"), Display(Description:="Brokerage")>
     Public Property Brokerage As Decimal
 
-    <Category("Trade Cost"), Display(description:="Money Marked Rate")>
+    <Category("Trade Cost"), Display(Description:="Money Marked Rate")>
     Public Property MoneyMarkedRate As Decimal
 
-    <Category("Trade Cost"), Display(description:="Min Lump Sum Trade Amount")>
+    <Category("Trade Cost"), Display(Description:="Min Lump Sum Trade Amount")>
     Public Property MinLumpSumAmount As Decimal
 
 #End Region
 
 #Region " MySQL Replication database settings "
 
-    <Category("MySQL Replication"), Display(name:="Server")>
+    <Category("MySQL Replication"), Display(Name:="Server")>
     Public Property MySQLReplicationServer As String
 
-    <Category("MySQL Replication"), Display(name:="Port")>
+    <Category("MySQL Replication"), Display(Name:="Port")>
     Public Property MySQLReplicationPort As String
 
-    <Category("MySQL Replication"), Display(name:="Username")>
+    <Category("MySQL Replication"), Display(Name:="Username")>
     Public Property MySQLReplicationUsername As String
 
-    <Category("MySQL Replication"), Display(name:="Password"), PasswordPropertyText(True)>
+    <Category("MySQL Replication"), Display(Name:="Password"), PasswordPropertyText(True)>
     Public Property MySQLReplicationPassword As String
 
-    <Category("MySQL Replication"), Display(name:="Database")>
+    <Category("MySQL Replication"), Display(Name:="Database")>
     Public Property MySQLReplicationDatabase As String
 
-    <Category("MySQL Replication"), Display(name:="Connection String")>
+    <Category("MySQL Replication"), Display(Name:="Connection String")>
     Public ReadOnly Property MySQLReplicationDatabaseConnectionString As String
       Get
         Return Singular.Data.MySQL.ConnectionString(MySQLReplicationServer, MySQLReplicationDatabase, MySQLReplicationUsername, MySQLReplicationPassword, MySQLReplicationPort)
