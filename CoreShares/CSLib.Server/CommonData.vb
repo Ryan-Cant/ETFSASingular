@@ -177,6 +177,15 @@ Public Class CommonData
       End Get
     End Property
 
+    Public ReadOnly Property RODocumentTypeList As CSLib.Maintenance.RODocumentTypeList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.RODocumentTypeList,
+                            Function()
+                              Return CSLib.Maintenance.RODocumentTypeList.GetRODocumentTypeList
+                            End Function)
+      End Get
+    End Property
+
   End Class
 
   Public Shadows Class Enums

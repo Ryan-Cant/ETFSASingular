@@ -84,7 +84,7 @@
                           '.Editor.AddBinding(Singular.Web.KnockoutBindingString.InlineLabel, "'Rejected Reason'")
                           '.Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
                           '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected AndAlso "$data.IsDirty()")
-                          .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
+              .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
                           '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = CSLib.CallCentre.Documents.AuthTypes.Rejected AndAlso Not c.Done)
                           .ColSpan = 4
                       End With

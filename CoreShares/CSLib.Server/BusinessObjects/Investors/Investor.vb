@@ -50,7 +50,7 @@ Namespace Investors
     ''' Gets and sets the First Name value
     ''' </summary>
     <Display(Name:="First Name", Description:=""),
-    StringLength(200, ErrorMessage:="First Name cannot be more than 200 characters"),
+    StringLength(50, ErrorMessage:="First Name cannot be more than 50 characters"),
     Required(ErrorMessage:="First Name required")>
     Public Property FirstName() As String
       Get
@@ -66,7 +66,7 @@ Namespace Investors
     ''' Gets and sets the Surname value
     ''' </summary>
     <Display(Name:="Surname", Description:=""),
-    StringLength(200, ErrorMessage:="Surname cannot be more than 200 characters"),
+    StringLength(50, ErrorMessage:="Surname cannot be more than 50 characters"),
     Required(ErrorMessage:="Surname required")>
     Public Property Surname() As String
       Get
@@ -201,7 +201,7 @@ Namespace Investors
     ''' Gets and sets the Tax Number value
     ''' </summary>
     <Display(Name:="Tax Number", Description:=""),
-    StringLength(50, ErrorMessage:="Tax Number cannot be more than 10 characters")>
+    StringLength(10, ErrorMessage:="Tax Number cannot be more than 10 characters")>
     Public Property TaxNumber() As String
       Get
         Return GetProperty(TaxNumberProperty)

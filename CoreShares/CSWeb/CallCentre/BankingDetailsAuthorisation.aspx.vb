@@ -18,36 +18,50 @@ Public Class BankingDetailsAuthorisationVM
     Public Property ROInvestorList As ROInvestorList
     Public Property SelectedInvestor As Documents.ROInvestor
 
-    Public Property InvestorList As InvestorList
+  Public Property InvestorList As InvestorList
+  Public Property ViewInd As Boolean
+  Public Property EditInd As Boolean
+  Public Property ViewColumnInd As Boolean
+  Public Property ViewUnauthMsgInd As Boolean
+  Public Property EnableAddBtnInd As Boolean
 
     Public Property FilteredInvestorList As InvestorList
     Public Property Document As Document
 
     Public Property SelectedHistory As Investor
-
-    Public Property CurrentInvestor As Investor
+    
+  Public Property CurrentInvestor As Investor
     Public Property CurrentBankDetail As InvestorBankDetail
 
-    <System.ComponentModel.DisplayName("ID No")>
-    Public Property FindIDNo As String
+  <System.ComponentModel.DisplayName("ID No")>
+  Public Property FindIDNo As String
 
-    Public Property FindInvestor As Integer
+  Public Property IDNo As String
 
-    Public Property FetchInvestor As Integer
+  Public Property FindInvestor As Integer
+  Public ReadOnly Property currentUserID As Integer
+    Get
+      Return Singular.Security.CurrentIdentity.UserID
+    End Get
+  End Property
+
+
+  Public Property FetchInvestor As Integer
+  Public Property TempDocument As Singular.Documents.TemporaryDocumentNotRequired = New Singular.Documents.TemporaryDocumentNotRequired
 
     Protected Overrides Sub Setup()
         MyBase.Setup()
         FilteredInvestorList = New InvestorList
 
-        InvestorList = InvestorList.GetInvestorListAll()
-        For Each item As Investor In InvestorList
-            Dim length As Integer = item.InvestorBankDetailList.Count
-            If (length <> 0) Then
-                If (IsNothing(item.InvestorBankDetailList.Last().BankDetailAuthorisedDate)) Then
-                    FilteredInvestorList.Add(item)
-                End If
-            End If
-        Next
+    'InvestorList = InvestorList.GetInvestorListAll()
+    'For Each item As Investor In InvestorList
+    '    Dim length As Integer = item.InvestorBankDetailList.Count
+    '    If (length <> 0) Then
+    '        If (IsNothing(item.InvestorBankDetailList.Last().BankDetailAuthorisedDate)) Then
+    '            FilteredInvestorList.Add(item)
+    '        End If
+    '    End If
+    'Next
 
         ClientDataProvider.AddDataSource("BankList", CSLib.CommonData.Lists.BankList, False)
 
@@ -56,34 +70,57 @@ Public Class BankingDetailsAuthorisationVM
     Protected Overrides Sub HandleCommand(Command As String, CommandArgs As Singular.Web.CommandArgs)
         MyBase.HandleCommand(Command, CommandArgs)
 
-        Select Case Command
-            Case "GetDocument"
-                Dim DocInfo = Documents.RODocument.GetDocument(CommandArgs.ClientArgs)
-                SendFile(DocInfo(0), DocInfo(1), True)
+    Select Case Command
+      Case "Save"
+        With SelectedHistory.TrySave(GetType(CSLib.Investors.InvestorList))
+          If .Success Then
+            SelectedHistory = .SavedObject
+            ROInvestorList = Documents.ROInvestorList.GetROInvestorList(SelectedHistory.IDNo, -1)
+            EditInd = False
+            AddMessage(Singular.Web.MessageType.Success, "Investor", "Investor saved Successfully")
+          Else
+            EditInd = False
 
-            Case "Refetch"
-                InvestorList = Investors.InvestorList.GetInvestorListAll()
+            ROInvestorList = Documents.ROInvestorList.GetROInvestorList(SelectedHistory.IDNo, -1)
+            SelectedHistory = Nothing
+            AddMessage(Singular.Web.MessageType.Error, "Investor", "Record not saved : " + .ErrorText)
+          End If
+        End With
 
-            Case "Find"
-                If (IsNothing(CommandArgs.ClientArgs)) Then
-                    Setup()
-                Else
-                    FilteredInvestorList = InvestorList.GetInvestorList(IDNo:=CommandArgs.ClientArgs)
-                    CurrentInvestor = Investor.GetInvestor(FilteredInvestorList(0).InvestorID)
-                    CurrentBankDetail = CurrentInvestor.InvestorBankDetailList().Last()
-                    If (IsNothing(FilteredInvestorList(0).InvestorBankDetailList.Last().BankDetailAuthorisedDate)) Then
 
-                    Else
-                        FilteredInvestorList = New InvestorList
-                        CurrentInvestor = New Investor
-                    End If
-                End If
+      Case "GetDocument"
+        Dim DocInfo = Documents.RODocument.GetDocument(CommandArgs.ClientArgs)
+        SendFile(DocInfo(0), DocInfo(1), True)
 
-                    Case "Exchange"
-                ROInvestorList = ROInvestorList.GetROInvestorList(IDNo:=CommandArgs.ClientArgs)
-            Case "Fetch"
-                InvestorList = InvestorList.GetInvestorList(InvestorID:=CommandArgs.ClientArgs)
-        End Select
+      Case "Refetch"
+        InvestorList = Investors.InvestorList.GetInvestorListAll()
+
+      Case "Find"
+
+        ROInvestorList = Documents.ROInvestorList.GetROInvestorList(CommandArgs.ClientArgs, -1)
+        If Not IsNothing(ROInvestorList.FirstOrDefault) Then
+
+          IDNo = ROInvestorList.FirstOrDefault.IDNo
+        End If
+        '      If (IsNothing(CommandArgs.ClientArgs)) Then
+        '          Setup()
+        '      Else
+        'FilteredInvestorList = InvestorList.GetInvestorList(IDNo:=CommandArgs.ClientArgs)
+        '          CurrentInvestor = Investor.GetInvestor(FilteredInvestorList(0).InvestorID)
+        '          CurrentBankDetail = CurrentInvestor.InvestorBankDetailList().Last()
+        '          If (IsNothing(FilteredInvestorList(0).InvestorBankDetailList.Last().BankDetailAuthorisedDate)) Then
+
+        '          Else
+        '              FilteredInvestorList = New InvestorList
+        '              CurrentInvestor = New Investor
+        '          End If
+        'End If
+
+      Case "Exchange"
+        ROInvestorList = ROInvestorList.GetROInvestorList(IDNo:=CommandArgs.ClientArgs)
+      Case "Fetch"
+        InvestorList = InvestorList.GetInvestorList(InvestorID:=CommandArgs.ClientArgs)
+    End Select
     End Sub
 
     <Singular.Web.WebCallable>
@@ -92,11 +129,15 @@ Public Class BankingDetailsAuthorisationVM
         Return investor
     End Function
 
-    <Singular.Web.WebCallable>
-    Public Shared Function StoreHistory(NewInvestorHistory As Investor) As Investor
-        Dim investor As Investor = NewInvestorHistory
-        Return (investor)
-    End Function
+  <Singular.Web.WebCallable>
+  Public Shared Function DeleteInvestorBankDetailDocument(ByVal InvestorBankDetailDocumentID As Integer, ByVal IDNo As String) As ROInvestorList
+
+    Dim cmd = New Singular.CommandProc("CmdProcs.cmdDelDeleteInvestorBankDetailDocument", {"@InvestorBankDetailDocumentID"}, {InvestorBankDetailDocumentID})
+    cmd.Execute()
+
+    Dim mROInvestorList As ROInvestorList = Documents.ROInvestorList.GetROInvestorList(IDNo, -1)
+    Return mROInvestorList
+  End Function
 
     <Singular.Web.WebCallable>
     Public Shared Function CheckPending(InvestorID As Integer) As Singular.Web.Result
@@ -111,57 +152,83 @@ Public Class BankingDetailsAuthorisationVM
         End Try
     End Function
 
-    <Singular.Web.WebCallable>
-    Public Shared Function SaveInvestor(Currentinvestor As Investor) As Singular.Web.Result
-        Try
-            Dim saveResult = Currentinvestor.TrySave(GetType(InvestorList))
-            If saveResult.Success Then
-                Return New Singular.Web.Result(True)
-            End If
-            Return New Singular.Web.Result(False, saveResult.ErrorText)
-        Catch ex As Exception
-            Return New Singular.Web.Result(False, "ErrorID: " & Singular.Web.WebError.LogError(ex))
-        End Try
-    End Function
+  <Singular.Web.WebCallable>
+  Public Shared Function SaveInvestor(ByVal mROInvestor As ROInvestor) As Singular.Web.Result
+    Return New Singular.Web.Result(Function()
+
+                                     Try
 
 
-    Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer) As Singular.Web.Result
+                                       Dim InvestorBankDetailDocument As InvestorBankDetailDocument = mROInvestor.InvestorBankDetailDocumentList.FirstOrDefault
 
-        Return New Singular.Web.Result(
-      Function()
+                                         Dim cmd = New Singular.CommandProc("CmdProcs.cmdinsInvestorBankDetailDocument", {"@investorID", "@DocumentID", "@DocumentTypeID", "@CreatedBy"}, {mROInvestor.InvestorID, InvestorBankDetailDocument.DocumentID, InvestorBankDetailDocument.DocumentTypeID, Singular.Security.CurrentIdentity.UserID})
+                                         cmd.FetchType = Singular.CommandProc.FetchTypes.None
+                                         cmd.Execute()
 
-          Try
-              'Dim RejectReason As String = ""
-              'If AuthType = Documents.AuthTypes.Rejected Then
-              '  For Each rejReason In CSLib.CommonData.Lists.RODocumentRejectionReasonList
-              '    If rejReason.DocumentRejectionReasonID = DocumentRejectionReasonID Then
-              '      RejectReason = rejReason.DocumentRejectionReason
-              '      Exit For
-              '    End If
-              '  Next
-              'End If
-              If AuthType = Documents.AuthTypes.Rejected AndAlso Singular.Misc.IsNullNothingOrEmpty(RejectReason) Then
-                  Return New Singular.Web.Result(False, "Missing reject reason")
-              Else
+                                         Dim mROInvestorList = CSLib.CallCentre.Documents.ROInvestorList.GetROInvestorList(mROInvestor.IDNo, -1)
 
-                  'Update the document.
-                  Dim cProc As New Singular.CommandProc(
-              "UpdProcs.UpdROCallCentreInvestorDocumentList",
-              {"@InvestorDocumentID", "@AuthType", "@RejectReason", "@UserID", "@BranchCode", "@AccountNo", "@BankID"},
-              {InvestorDocumentID, AuthType, RejectReason, Singular.Security.CurrentIdentity.UserID, BranchCode, AccNo, BankID})
-                  cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+                                         Return mROInvestorList
+                                     
 
-                  cProc = cProc.Execute
 
-                  Return New Singular.Web.Result(True)
-              End If
-          Catch ex As Exception
-              Return New Singular.Web.Result(False, "ErrorID: " & Singular.Web.WebError.LogError(ex))
-          End Try
+                                       '    Dim CProc As New Singular.CommandProc(
+                                       '"InsProcs.insInvestorBankDetailDocument",
+                                       '{"@investorID", "@DocumentID", "@DocumentTypeID", "@CreatedBy"},
+                                       '{Investor.InvestorID, InvestorBankDetailDocument.DocumentID, InvestorBankDetailDocument.DocumentTypeID, Singular.Security.CurrentIdentity.UserID})
+                                       '    CProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
 
-      End Function)
+                                       '    CProc = CProc.Execute
 
-    End Function
+                                       '  Return New Singular.Web.Result(True)
+
+                                     Catch ex As Exception
+                                       Return New Singular.Web.Result(False, "errorid: " & Singular.Web.WebError.LogError(ex))
+                                     End Try
+
+                                   End Function)
+
+
+
+  End Function
+
+  <Singular.Web.WebCallable>
+  Public Shared Function Update(ByVal InvestorBankDetailDocumentID As Integer, AuthType As Integer, RejectReason As String, ByVal IDNo As String) As Singular.Web.Result
+
+    Return New Singular.Web.Result(
+  Function()
+
+    Try
+      'Dim RejectReason As String = ""
+      'If AuthType = Documents.AuthTypes.Rejected Then
+      '  For Each rejReason In CSLib.CommonData.Lists.RODocumentRejectionReasonList
+      '    If rejReason.DocumentRejectionReasonID = DocumentRejectionReasonID Then
+      '      RejectReason = rejReason.DocumentRejectionReason
+      '      Exit For
+      '    End If
+      '  Next
+      'End If
+      If AuthType = Documents.AuthTypes.Rejected AndAlso Singular.Misc.IsNullNothingOrEmpty(RejectReason) Then
+        Return New Singular.Web.Result(False, "Missing reject reason")
+      Else
+
+        'Update the document.
+        Dim cProc As New Singular.CommandProc(
+    "CmdProcs.cmdUpdBankingDetailDocument",
+    {"@InvestorBankDetailDocumentID", "@AuthType", "@RejectReason", "@UserID"},
+    {InvestorBankDetailDocumentID, AuthType, RejectReason, Singular.Security.CurrentIdentity.UserID})
+        cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+
+        cProc = cProc.Execute
+        Dim mROInvestorList = CSLib.CallCentre.Documents.ROInvestorList.GetROInvestorList(IDNo, -1)
+        Return mROInvestorList
+      End If
+    Catch ex As Exception
+      Return New Singular.Web.Result(False, "ErrorID: " & Singular.Web.WebError.LogError(ex))
+    End Try
+
+  End Function)
+
+  End Function
 
     Public Function RefreshLock() As Singular.Web.Result
         Return New Singular.Web.Result(

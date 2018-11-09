@@ -55,6 +55,7 @@ Namespace CallCentre.Documents
       Inherits CriteriaBase(Of Criteria)
 
       Public Property IDNo As String
+      Public Property userID As Integer
 
       Public Sub New()
 
@@ -93,9 +94,11 @@ Namespace CallCentre.Documents
 
 #Region "  .Net Data Access  "
 
-    Public Shared Function GetROInvestorList(IDNo As String) As ROInvestorList
-
-      Return DataPortal.Fetch(Of ROInvestorList)(New Criteria() With {.IDNo = IDNo})
+    Public Shared Function GetROInvestorList(IDNo As String, Optional userID As Integer? = Nothing) As ROInvestorList
+      If IsNothing(userID) Then
+        userID = Singular.Security.CurrentIdentity.UserID
+      End If
+      Return DataPortal.Fetch(Of ROInvestorList)(New Criteria() With {.IDNo = IDNo, .userID = userID})
 
     End Function
 
@@ -115,9 +118,21 @@ Namespace CallCentre.Documents
           If parent Is Nothing OrElse parent.InvestorID <> sdr.GetInt32(1) Then
             parent = Me.GetItem(sdr.GetInt32(1))
           End If
-          parent.RODocumentList.RaiseListChangedEvents = False
-          parent.RODocumentList.Add(RODocument.GetRODocument(sdr))
-          parent.RODocumentList.RaiseListChangedEvents = True
+
+
+
+          If parent.ChildListIndentifierInd = False Then
+            parent.RODocumentList.RaiseListChangedEvents = False
+            parent.RODocumentList.Add(RODocument.GetRODocument(sdr))
+            parent.RODocumentList.RaiseListChangedEvents = True
+          Else
+            parent.InvestorBankDetailDocumentList.RaiseListChangedEvents = False
+            parent.InvestorBankDetailDocumentList.Add(Investors.InvestorBankDetailDocument.GetInvestorBankDetailDocument(sdr))
+            parent.InvestorBankDetailDocumentList.RaiseListChangedEvents = True
+
+          End If
+
+
         End While
       End If
 
@@ -132,7 +147,7 @@ Namespace CallCentre.Documents
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.GetROCallCentreInvestorDocumentList"
-            cm.Parameters.AddWithValue("@UserID", Singular.Security.CurrentIdentity.UserID)
+            cm.Parameters.AddWithValue("@UserID", Singular.Misc.ZeroNothingDBNull(crit.userID))
             cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)

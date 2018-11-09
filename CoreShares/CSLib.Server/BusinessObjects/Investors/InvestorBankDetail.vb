@@ -121,7 +121,8 @@ Namespace Investors
     ''' <summary>
     ''' Gets the Account Name value
     ''' </summary>
-    <Display(Name:="Account Name", Description:="")>
+    <Display(Name:="Account Name", Description:=""),
+    Required(ErrorMessage:="Account Name required")>
     Public ReadOnly Property AccountName() As String
       Get
         Return GetProperty(AccountNameProperty)

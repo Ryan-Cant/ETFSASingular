@@ -134,6 +134,8 @@
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorHistory.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorHistoryList.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocument.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInvestorHistoryStatu.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInvestorHistoryStatuList.vb" />
     <Compile Include="BusinessObjects\Investors\ROPortfolioDistribution.vb" />
@@ -204,6 +206,8 @@
     <Compile Include="BusinessObjects\Maintenance\ROAllowedCommunicationPreferenceTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\RODocumentRejectionReason.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\RODocumentRejectionReasonList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\RODocumentType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\RODocumentTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\TradeType.vb" />
     <Compile Include="BusinessObjects\Maintenance\TradeTypeList.vb" />
     <Compile Include="BusinessObjects\Scheduler\SchedulerTradeRequest.vb" />

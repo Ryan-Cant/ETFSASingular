@@ -9,13 +9,16 @@ Imports Singular
 Imports Singular.Misc
 Imports Singular.DataAnnotations
 Imports System.Data.SqlClient
+Imports CSLib.CallCentre.Documents
+
 
 
 Namespace Investors
 
     <Serializable()>
     Public Class InvestorBankDetailDocument
-        Inherits CSBusinessBase(Of InvestorBankDetailDocument)
+    Inherits Singular.Documents.DocumentProviderBase(Of InvestorBankDetailDocument)
+
 
 #Region " Properties and Methods "
 
@@ -36,82 +39,86 @@ Namespace Investors
         ''' <summary>
         ''' Gets and sets the Investor Bank Detail value
         ''' </summary>
-        <Display(AutoGenerateField:=False)>
-        Public Property InvestorBankDetailID() As Integer
-            Get
-                Return GetProperty(InvestorBankDetailIDProperty)
-            End Get
-            Set(ByVal Value As Integer)
-                SetProperty(InvestorBankDetailIDProperty, Value)
-            End Set
-        End Property
+    <Display(AutoGenerateField:=False)>
+    Public Property InvestorBankDetailID() As Integer?
+      Get
+        Return GetProperty(InvestorBankDetailIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(InvestorBankDetailIDProperty, Value)
+      End Set
+    End Property
 
-        Public Shared RecordUIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.RecordUID, "Record U", CType(Nothing, Integer?))
+    Public Shared InvestorIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InvestorID, "Investor ID", CType(Nothing, Integer?))
         ''' <summary>
         ''' Gets and sets the Record U value
         ''' </summary>
-        <Display(Name:="Record U", Description:="")>
-        Public Property RecordUID() As Integer?
-            Get
-                Return GetProperty(RecordUIDProperty)
-            End Get
-            Set(ByVal Value As Integer?)
-                SetProperty(RecordUIDProperty, Value)
-            End Set
-        End Property
+    <Display(Name:="InvestorID", Description:="")>
+    Public Property InvestorID() As Integer?
+      Get
+        Return GetProperty(InvestorIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(InvestorIDProperty, Value)
+      End Set
+    End Property
 
-        Public Shared DocumentIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.DocumentID, "Document", CType(Nothing, Integer?))
-        ''' <summary>
-        ''' Gets and sets the Document value
-        ''' </summary>
-        <Display(Name:="Document", Description:="")>
-        Public Property DocumentID() As Integer
-            Get
-                Return GetProperty(DocumentIDProperty)
-            End Get
-            Set(ByVal Value As Integer)
-                SetProperty(DocumentIDProperty, Value)
-            End Set
-        End Property
 
-        Public Shared DocumentTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.DocumentTypeID, "Document Type", CType(Nothing, Integer?))
+    'Public Shared IDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.DocumentID, "Document", CType(Nothing, Integer?))
+    ' ''' <summary>
+    ' ''' Gets and sets the Document value
+    ' ''' </summary>
+    '<Display(Name:="Document", Description:="")>
+    'Public Property DocumentID() As Integer
+    '  Get
+    '    Return GetProperty(DocumentIDProperty)
+    '  End Get
+    '  Set(ByVal Value As Integer)
+    '    SetProperty(DocumentIDProperty, Value)
+    '  End Set
+    'End Property
+
+    Public Shared DocumentTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.DocumentTypeID, "Document Type", 4)
         ''' <summary>
         ''' Gets and sets the Document Type value
         ''' </summary>
-        <Display(Name:="Document Type", Description:="")>
-        Public Property DocumentTypeID() As Integer
-            Get
-                Return GetProperty(DocumentTypeIDProperty)
-            End Get
-            Set(ByVal Value As Integer)
-                SetProperty(DocumentTypeIDProperty, Value)
-            End Set
-        End Property
+    <Display(Name:="Document Type", Description:=""), Required(ErrorMessage:="Document Type required"), Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.RODocumentTypeList))>
+    Public Property DocumentTypeID() As Integer?
+      Get
+        Return GetProperty(DocumentTypeIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(DocumentTypeIDProperty, Value)
+      End Set
+    End Property
 
-        Public Shared CreatedDateProperty As PropertyInfo(Of SmartDate) = RegisterProperty(Of SmartDate)(Function(c) c.CreatedDate, "Created Date", New SmartDate(DateTime.Now()))
+    Public Shared CreatedDateProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.CreatedDate, "Created Date Time", CType(Nothing, DateTime?))
         ''' <summary>
         ''' Gets the Created Date value
         ''' </summary>
-        <Display(AutoGenerateField:=False)>
-        Public ReadOnly Property CreatedDate() As SmartDate
-            Get
-                Return GetProperty(CreatedDateProperty)
-            End Get
-        End Property
+
+    Public Property CreatedDate() As DateTime?
+      Get
+        Return GetProperty(CreatedDateProperty)
+      End Get
+      Set(ByVal Value As DateTime?)
+        SetProperty(CreatedDateProperty, Value)
+      End Set
+    End Property
 
         Public Shared ApprovedByProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.ApprovedBy, "Approved By", CType(Nothing, Integer?))
         ''' <summary>
         ''' Gets and sets the Approved By value
         ''' </summary>
-        <Display(Name:="Approved By", Description:="")>
-        Public Property ApprovedBy() As Integer
-            Get
-                Return GetProperty(ApprovedByProperty)
-            End Get
-            Set(ByVal Value As Integer)
-                SetProperty(ApprovedByProperty, Value)
-            End Set
-        End Property
+    <Display(Name:="Approved By", Description:="")>
+    Public Property ApprovedBy() As Integer?
+      Get
+        Return GetProperty(ApprovedByProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(ApprovedByProperty, Value)
+      End Set
+    End Property
 
         Public Shared ApprovedDateTimeProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.ApprovedDateTime, "Approved Date Time", CType(Nothing, DateTime?))
         ''' <summary>
@@ -131,15 +138,15 @@ Namespace Investors
         ''' <summary>
         ''' Gets and sets the Rejected By value
         ''' </summary>
-        <Display(Name:="Rejected By", Description:="")>
-        Public Property RejectedBy() As Integer
-            Get
-                Return GetProperty(RejectedByProperty)
-            End Get
-            Set(ByVal Value As Integer)
-                SetProperty(RejectedByProperty, Value)
-            End Set
-        End Property
+    <Display(Name:="Rejected By", Description:="")>
+    Public Property RejectedBy() As Integer?
+      Get
+        Return GetProperty(RejectedByProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(RejectedByProperty, Value)
+      End Set
+    End Property
 
         Public Shared RejectedDateTimeProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.RejectedDateTime, "Rejected Date Time", CType(Nothing, DateTime?))
         ''' <summary>
@@ -170,30 +177,55 @@ Namespace Investors
             End Set
         End Property
 
-        Public Shared DocumentNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DocumentName, "Document Name")
-        ''' <summary>
-        ''' Gets the Document Name value
-        ''' </summary>
-        <Display(Name:="Document Name", Description:="")>
-        Public ReadOnly Property DocumentName() As String
-            Get
-                Return GetProperty(DocumentNameProperty)
-            End Get
-        End Property
+    'Public Shared DocumentNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DocumentName, "Document Name")
+    ' ''' <summary>
+    ' ''' Gets the Document Name value
+    ' ''' </summary>
+    '<Display(Name:="Document Name", Description:="")>
+    'Public ReadOnly Property DocumentName() As String
+    '    Get
+    '        Return GetProperty(DocumentNameProperty)
+    '    End Get
+    'End Property
 
-        Public Shared DocumentProperty As PropertyInfo(Of Singular.Documents.TemporaryDocument) = RegisterProperty(Of Singular.Documents.TemporaryDocument)(Function(c) c.Document, "Document Name")
-        ''' <summary>
-        ''' Gets the Document Name value
-        ''' </summary>
-        <Display(Name:="Document Name", Description:=""), Singular.DataAnnotations.ObjectProperty(True), Required(ErrorMessage:="Document Required")>
-        Public Property Document() As Singular.Documents.TemporaryDocument
-            Get
-                Return GetProperty(DocumentProperty)
-            End Get
-            Set(Value As Singular.Documents.TemporaryDocument)
-                SetProperty(DocumentProperty, Value)
-            End Set
-        End Property
+    'Public Shared DocumentProperty As PropertyInfo(Of Singular.Documents.TemporaryDocument) = RegisterProperty(Of Singular.Documents.TemporaryDocument)(Function(c) c.Document, "Document Name")
+    ' ''' <summary>
+    ' ''' Gets the Document Name value
+    ' ''' </summary>
+    '<Display(Name:="Document Name", Description:=""), Singular.DataAnnotations.ObjectProperty(True), Required(ErrorMessage:="Document Required")>
+    'Public Property Document() As Singular.Documents.TemporaryDocument
+    '    Get
+    '        Return GetProperty(DocumentProperty)
+    '    End Get
+    '    Set(Value As Singular.Documents.TemporaryDocument)
+    '        SetProperty(DocumentProperty, Value)
+    '    End Set
+    'End Property
+
+
+    <Singular.DataAnnotations.DropDownWeb(GetType(AuthTypes))>
+    Public Property AuthType As Integer
+
+    Public Property Done As Integer = 0 '0=No, 1=Busy, 2=Yes
+
+    <Display(name:="Document Rejection Reason"), Singular.DataAnnotations.DropDownWeb(GetType(CSLib.Maintenance.RODocumentRejectionReasonList), AutosetProperties:={"RejectReason"}, AutoSetFromProperties:={"DocumentRejectionReason"})>
+    Public Property DocumentRejectionReasonID As Integer
+
+    Public Property RejectReason As String
+
+    Public Shared CreatedByProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.CreatedBy, "Created By", CType(Nothing, Integer?))
+    ''' <summary>
+    ''' Gets and sets the CreatedBy value
+    ''' </summary>
+    <Display(Name:="CreatedBy", Description:="")>
+    Public Property CreatedBy() As Integer?
+      Get
+        Return GetProperty(CreatedByProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(CreatedByProperty, Value)
+      End Set
+    End Property
 
 #End Region
 
@@ -241,92 +273,175 @@ Namespace Investors
 
 #Region " Data Access & Factory Methods "
 
-        Protected Overrides Sub OnCreate()
+    Protected Overrides Sub CallSaveDocument()
+      Me.SaveDocument()
+    End Sub
 
-            ' This is called when a new object is created
-            ' Set any variables here, not in the constructor or NewInvestorBankDetailDocument() method.
+    Protected Overrides Sub OnCreate()
 
-        End Sub
+      ' This is called when a new object is created
+      ' Set any variables here, not in the constructor or NewInvestorBankDetailDocument() method.
 
-        Public Shared Function NewInvestorBankDetailDocument() As InvestorBankDetailDocument
+    End Sub
 
-            Return DataPortal.CreateChild(Of InvestorBankDetailDocument)()
+    Public Shared Function NewInvestorBankDetailDocument() As InvestorBankDetailDocument
 
-        End Function
+      Return DataPortal.CreateChild(Of InvestorBankDetailDocument)()
 
-        Public Sub New()
+    End Function
 
-            MarkAsChild()
+    Public Sub New()
 
-        End Sub
+      MarkAsChild()
 
-        Friend Shared Function GetInvestorBankDetailDocument(dr As SafeDataReader) As InvestorBankDetailDocument
 
-            Dim i As New InvestorBankDetailDocument()
-            i.Fetch(dr)
-            Return i
+    End Sub
 
-        End Function
+    Friend Shared Function GetInvestorBankDetailDocument(dr As SafeDataReader) As InvestorBankDetailDocument
 
-        Protected Sub Fetch(sdr As SafeDataReader)
+      Dim i As New InvestorBankDetailDocument()
+      i.Fetch(dr)
+      Return i
 
-            Using BypassPropertyChecks
-                With sdr
-                    LoadProperty(InvestorBankDetailDocumentIDProperty, .GetInt32(0))
-                    LoadProperty(RecordUIDProperty, .GetValue(1))
-                    LoadProperty(InvestorBankDetailIDProperty, .GetValue(2))
-                    LoadProperty(DocumentIDProperty, .GetValue(3))
-                    Document = New Singular.Documents.TemporaryDocument()
-                    ' Document.SetDocument(sdr.GetInt32(3))
-                    LoadProperty(DocumentTypeIDProperty, .GetValue(4))
-                    LoadProperty(CreatedDateProperty, .GetValue(5))
-                    LoadProperty(ApprovedByProperty, .GetValue(6))
-                    LoadProperty(ApprovedDateTimeProperty, .GetValue(7))
-                    LoadProperty(RejectedByProperty, .GetValue(8))
-                    LoadProperty(RejectedDateTimeProperty, .GetValue(9))
-                    LoadProperty(RejectedReasonProperty, .GetValue(10))
-                End With
-            End Using
+    End Function
 
-            MarkAsChild()
-            MarkOld()
-            BusinessRules.CheckRules()
+    Protected Sub Fetch(sdr As SafeDataReader)
 
-        End Sub
+      Using BypassPropertyChecks
+        With sdr
+          LoadProperty(InvestorBankDetailDocumentIDProperty, .GetInt32(0))
+          LoadProperty(InvestorIDProperty, .GetValue(1))
+          LoadProperty(InvestorBankDetailIDProperty, .GetValue(2))
+          LoadProperty(DocumentIDProperty, .GetValue(3))
+          'Document = New Singular.Documents.TemporaryDocument()
+          ' Document.SetDocument(sdr.GetInt32(3))
+          LoadProperty(DocumentTypeIDProperty, .GetValue(4))
+          LoadProperty(CreatedDateProperty, .GetValue(5))
+          LoadProperty(ApprovedByProperty, .GetValue(6))
+          LoadProperty(ApprovedDateTimeProperty, .GetValue(7))
+          LoadProperty(RejectedByProperty, .GetValue(8))
+          LoadProperty(RejectedDateTimeProperty, .GetValue(9))
+          LoadProperty(RejectedReasonProperty, .GetValue(10))
+          LoadProperty(DocumentNameProperty, .GetValue(11))
+          AuthType = .GetInt32(12)
+          Done = If(AuthType = 0, 0, 2)
+          LoadProperty(CreatedByProperty, .GetValue(13))
+          DocumentRejectionReasonID = .GetValue(14)
 
-        Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
+        End With
+      End Using
 
-            AddPrimaryKeyParam(cm, InvestorBankDetailDocumentIDProperty)
+      MarkAsChild()
+      MarkOld()
+      BusinessRules.CheckRules()
 
-            cm.Parameters.AddWithValue("@RecordUID", GetProperty(RecordUIDProperty))
-            cm.Parameters.AddWithValue("@InvestorBankDetailID", Me.GetParent().InvestorBankDetailID)
-            cm.Parameters.AddWithValue("@DocumentID", Document.DocumentID) 'GetProperty(DocumentIDProperty))
-            cm.Parameters.AddWithValue("@DocumentTypeID", GetProperty(DocumentTypeIDProperty))
-            cm.Parameters.AddWithValue("@ApprovedBy", Singular.Misc.NothingDBNull(GetProperty(ApprovedByProperty)))
-            cm.Parameters.AddWithValue("@ApprovedDateTime", Singular.Misc.NothingDBNull(ApprovedDateTime))
-            cm.Parameters.AddWithValue("@RejectedBy", Singular.Misc.NothingDBNull(GetProperty(RejectedByProperty)))
-            cm.Parameters.AddWithValue("@RejectedDateTime", Singular.Misc.NothingDBNull(RejectedDateTime))
-            cm.Parameters.AddWithValue("@RejectedReason", Singular.Misc.NothingDBNull(GetProperty(RejectedReasonProperty)))
+    End Sub
 
-            Return Sub(scm)
-                       ' Post Save
-                       If Me.IsNew Then
-                           LoadProperty(InvestorBankDetailDocumentIDProperty, scm.Parameters("@InvestorBankDetailDocumentID").Value)
-                       End If
-                   End Sub
+    'Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
 
-        End Function
+    '  AddPrimaryKeyParam(cm, InvestorBankDetailDocumentIDProperty)
 
-        Protected Overrides Sub SaveChildren()
-            ' No Children
-        End Sub
+    '  cm.Parameters.AddWithValue("@RecordUID", GetProperty(RecordUIDProperty))
+    '  cm.Parameters.AddWithValue("@InvestorBankDetailID", Me.GetParent().InvestorBankDetailID)
+    '  cm.Parameters.AddWithValue("@DocumentID", Document.DocumentID) 'GetProperty(DocumentIDProperty))
+    '  cm.Parameters.AddWithValue("@DocumentTypeID", GetProperty(DocumentTypeIDProperty))
+    '  cm.Parameters.AddWithValue("@ApprovedBy", Singular.Misc.NothingDBNull(GetProperty(ApprovedByProperty)))
+    '  cm.Parameters.AddWithValue("@ApprovedDateTime", Singular.Misc.NothingDBNull(ApprovedDateTime))
+    '  cm.Parameters.AddWithValue("@RejectedBy", Singular.Misc.NothingDBNull(GetProperty(RejectedByProperty)))
+    '  cm.Parameters.AddWithValue("@RejectedDateTime", Singular.Misc.NothingDBNull(RejectedDateTime))
+    '  cm.Parameters.AddWithValue("@RejectedReason", Singular.Misc.NothingDBNull(GetProperty(RejectedReasonProperty)))
 
-        Protected Overrides Sub SetupDeleteCommand(cm As SqlCommand)
-            cm.Parameters.AddWithValue("@InvestorBankDetailDocumentID", GetProperty(InvestorBankDetailDocumentIDProperty))
-        End Sub
+    '  Return Sub(scm)
+    '           ' Post Save
+    '           If Me.IsNew Then
+    '             LoadProperty(InvestorBankDetailDocumentIDProperty, scm.Parameters("@InvestorBankDetailDocumentID").Value)
+    '           End If
+    '         End Sub
 
+    'End Function
+
+    Protected Overrides Sub InsertUpdate(cm As SqlCommand)
+      If Me.IsSelfDirty Then
+        With cm
+          .CommandType = CommandType.StoredProcedure
+
+          Dim paramInvestorBankDetailDocumentID As SqlParameter = .Parameters.Add("@InvestorBankDetailDocumentID", SqlDbType.Int)
+          paramInvestorBankDetailDocumentID.Value = GetProperty(InvestorBankDetailDocumentIDProperty)
+          If Me.IsNew Then
+            paramInvestorBankDetailDocumentID.Direction = ParameterDirection.Output
+          End If
+
+          .Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
+          .Parameters.AddWithValue("@InvestorBankDetailID", Me.GetParent().InvestorBankDetailID)
+          .Parameters.AddWithValue("@DocumentID", Document.DocumentID) 'GetProperty(DocumentIDProperty))
+          .Parameters.AddWithValue("@DocumentTypeID", GetProperty(DocumentTypeIDProperty))
+          .Parameters.AddWithValue("@ApprovedBy", Singular.Misc.NothingDBNull(GetProperty(ApprovedByProperty)))
+          .Parameters.AddWithValue("@ApprovedDateTime", Singular.Misc.NothingDBNull(ApprovedDateTime))
+          .Parameters.AddWithValue("@RejectedBy", Singular.Misc.NothingDBNull(GetProperty(RejectedByProperty)))
+          .Parameters.AddWithValue("@RejectedDateTime", Singular.Misc.NothingDBNull(RejectedDateTime))
+          .Parameters.AddWithValue("@RejectedReason", Singular.Misc.NothingDBNull(GetProperty(RejectedReasonProperty)))
+          .ExecuteNonQuery()
+
+          If Me.IsNew Then
+            LoadProperty(InvestorBankDetailDocumentIDProperty, paramInvestorBankDetailDocumentID.Value)
+          End If
+          ' update child objects
+          ' mChildList.Update()
+          MarkOld()
+        End With
+      End If
+
+    End Sub
+
+    Public Overrides Sub Insert()
+
+
+      If Me.InvestorBankDetailDocumentID = 0 Then
+        Me.MarkNew()
+      End If
+
+      ' if we're not dirty then don't update the database
+      Using cm As SqlCommand = New SqlCommand
+        cm.CommandText = "InsProcs.insInvestorBankDetailDocument"
+
+        DoInsertUpdateChild(cm)
+      End Using
+
+    End Sub
+
+    Public Overrides Sub Update()
+
+      ' if we're not dirty then don't update the database
+      Using cm As SqlCommand = New SqlCommand
+        cm.CommandText = "UpdProcs.updInvestorBankDetailDocument"
+
+        DoInsertUpdateChild(cm)
+      End Using
+
+    End Sub
+
+    Protected Overrides Sub SaveChildren()
+      ' No Children
+    End Sub
+
+    'Protected Overrides Sub SetupDeleteCommand(cm As SqlCommand)
+    '  cm.Parameters.AddWithValue("@InvestorBankDetailDocumentID", GetProperty(InvestorBankDetailDocumentIDProperty))
+    'End Sub
+    Public Overrides Sub DeleteSelf()
+
+      ' if we're not dirty then don't update the database
+      If Me.IsNew Then Exit Sub
+
+      Using cm As SqlCommand = New SqlCommand
+        cm.CommandText = "DelProcs.delInvestorBankDetailDocument"
+        cm.CommandType = CommandType.StoredProcedure
+        cm.Parameters.AddWithValue("@InvestorBankDetailDocumentID", GetProperty(InvestorBankDetailDocumentIDProperty))
+        DoDeleteChild(cm)
+      End Using
+
+    End Sub
 #End Region
 
-    End Class
+  End Class
 
 End Namespace

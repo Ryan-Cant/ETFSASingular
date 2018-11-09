@@ -22,11 +22,14 @@ Namespace CallCentre.Documents
         ''' <summary>
         ''' Gets the ID value
         ''' </summary>
-        <Display(AutoGenerateField:=False), Browsable(True)>
-        Public ReadOnly Property InvestorID() As Integer?
+    <Display(AutoGenerateField:=False), Browsable(True)>
+    Public Property InvestorID() As Integer?
       Get
         Return GetProperty(InvestorIDProperty)
       End Get
+      Set(value As Integer?)
+
+      End Set
     End Property
 
     Public Shared InvestorNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.InvestorName, "Investor Name")
@@ -151,7 +154,30 @@ Namespace CallCentre.Documents
       End Set
     End Property
 
-    Public Property IsExpanded As Boolean = False
+
+    Public Shared ChildListIndentifierIndProperty As Csla.PropertyInfo(Of Boolean) = RegisterReadOnlyProperty(Of Boolean)(Function(c) c.ChildListIndentifierInd, "")
+    Public ReadOnly Property ChildListIndentifierInd As Boolean
+      Get
+        Return GetProperty(ChildListIndentifierIndProperty)
+      End Get
+    End Property
+
+
+    Public Shared FailedMessageProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.FailedMessage, "Failed Message")
+    ''' <summary>
+    ''' Gets the Acc No value
+    ''' </summary>
+    <Display(Name:="Failed Message", Description:="")>
+    Public Property FailedMessage() As String
+      Get
+        Return GetProperty(FailedMessageProperty)
+      End Get
+      Set(value As String)
+        'only editable on client
+      End Set
+    End Property
+
+    Public Property IsExpanded As Boolean = True
 
     Public Shared DoneProperty As Csla.PropertyInfo(Of Boolean) = RegisterReadOnlyProperty(Of Boolean)(Function(c) c.Done, "return AllDone(self)")
     Public Property Done As Boolean = False
@@ -169,6 +195,20 @@ Namespace CallCentre.Documents
         End If
         Return GetProperty(RODocumentListProperty)
       End Get
+    End Property
+
+    Public Shared InvestorBankDetailDocumentListProperty As PropertyInfo(Of Investors.InvestorBankDetailDocumentList) = RegisterProperty(Of Investors.InvestorBankDetailDocumentList)(Function(c) c.InvestorBankDetailDocumentList, "ROInvestorBankDetailDocumentList")
+
+    Public ReadOnly Property InvestorBankDetailDocumentList() As Investors.InvestorBankDetailDocumentList
+      Get
+        If GetProperty(InvestorBankDetailDocumentListProperty) Is Nothing Then
+          LoadProperty(InvestorBankDetailDocumentListProperty, Investors.InvestorBankDetailDocumentList.NewInvestorBankDetailDocumentList())
+        End If
+        Return GetProperty(InvestorBankDetailDocumentListProperty)
+      End Get
+      'Set(value As Investors.InvestorBankDetailDocumentList)
+      '  LoadProperty(InvestorBankDetailDocumentListProperty, value)
+      'End Set
     End Property
 
 #End Region
@@ -231,6 +271,8 @@ Namespace CallCentre.Documents
         LoadProperty(BranchCodeProperty, .GetString(9))
         LoadProperty(AccountNoProperty, .GetString(10))
         BankID = .GetInt32(11)
+        LoadProperty(ChildListIndentifierIndProperty, .GetBoolean(12))
+        LoadProperty(FailedMessageProperty, .GetString(13))
       End With
 
     End Sub
