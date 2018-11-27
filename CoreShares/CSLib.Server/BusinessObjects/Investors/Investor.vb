@@ -1,8 +1,5 @@
 ﻿' Generated 07 Sep 2015 11:15 - Singular Systems Object Generator Version 2.2.677
-Imports Csla
-Imports Csla.Serialization
 Imports Csla.Data
-Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
 
 #If SILVERLIGHT = False Then
@@ -11,7 +8,7 @@ Imports System.Data.SqlClient
 
 Namespace Investors
 
-  <Serializable()> _
+  <Serializable()>
   Public Class Investor
     Inherits CSBusinessBase(Of Investor)
 
@@ -30,13 +27,13 @@ Namespace Investors
       End Get
     End Property
 
-        Public Shared UserIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.UserID, "User", Singular.Security.CurrentIdentity.UserID)
-        ''' <summary>
-        ''' Gets and sets the User value
-        ''' </summary>
-        <Display(Name:="User", Description:=""),
+    Public Shared UserIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.UserID, "User", Nothing)
+    ''' <summary>
+    ''' Gets and sets the User value
+    ''' </summary>
+    <Display(Name:="User", Description:=""),
     Required(ErrorMessage:="Userd required")>
-        Public ReadOnly Property UserID() As Integer?
+    Public ReadOnly Property UserID() As Integer?
       Get
         Return GetProperty(UserIDProperty)
       End Get
@@ -182,11 +179,11 @@ Namespace Investors
 
 
     Public Shared InvestorTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InvestorTypeID, "Investor Type", Nothing)
-        ''' <summary>
-        ''' Gets and sets the Investor Type value
-        ''' </summary>
-        <Display(Name:="Investor Type", Description:="")>
-        Public Property InvestorTypeID() As Integer?
+    ''' <summary>
+    ''' Gets and sets the Investor Type value
+    ''' </summary>
+    <Display(Name:="Investor Type", Description:="")>
+    Public Property InvestorTypeID() As Integer?
       Get
         Return GetProperty(InvestorTypeIDProperty)
       End Get
@@ -226,16 +223,16 @@ Namespace Investors
     End Property
 
     Public Shared ProvinceIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.ProvinceID, "Province", 0)
-        ''' <summary>
-        ''' Gets and sets the Province value
-        ''' </summary>
-        <Display(Name:="Province", Description:="South african Province from the Provinces table."), Singular.DataAnnotations.DropDownWeb(GetType(CSLib.Maintenance.ROProvinceList))>
-        Public Property ProvinceID() As Integer
+    ''' <summary>
+    ''' Gets and sets the Province value
+    ''' </summary>
+    <Display(Name:="Province", Description:="South african Province from the Provinces table."), Singular.DataAnnotations.DropDownWeb(GetType(CSLib.Maintenance.ROProvinceList))>
+    Public Property ProvinceID() As Integer
       Get
         Return GetProperty(ProvinceIDProperty)
       End Get
       Set(ByVal Value As Integer)
-        SetProperty(ProvinceIDProperty, value)
+        SetProperty(ProvinceIDProperty, Value)
       End Set
     End Property
 
@@ -280,7 +277,7 @@ Namespace Investors
         Return GetProperty(CityProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(CityProperty, value)
+        SetProperty(CityProperty, Value)
       End Set
     End Property
 
@@ -295,7 +292,7 @@ Namespace Investors
         Return GetProperty(SuburbProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(SuburbProperty, value)
+        SetProperty(SuburbProperty, Value)
       End Set
     End Property
 
@@ -389,7 +386,7 @@ Namespace Investors
         Return GetProperty(FicaVerifiedProperty)
       End Get
       Set(ByVal Value As Boolean?)
-        SetProperty(FicaVerifiedProperty, value)
+        SetProperty(FicaVerifiedProperty, Value)
       End Set
     End Property
 
@@ -449,63 +446,63 @@ Namespace Investors
     End Property
 
     Public Shared HideTourProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.HideTour, "Hide Tour")
-        ''' <summary>
-        ''' Gets and sets the Hide Tour value
-        ''' </summary>
-        <Display(Name:="Hides the ""Take a Tour"" info if this is selected.", Description:="")>
-        Public Property HideTour() As Boolean
-            Get
-                Return GetProperty(HideTourProperty)
-            End Get
-            Set(value As Boolean)
-                SetProperty(HideTourProperty, value)
-            End Set
-        End Property
+    ''' <summary>
+    ''' Gets and sets the Hide Tour value
+    ''' </summary>
+    <Display(Name:="Hides the ""Take a Tour"" info if this is selected.", Description:="")>
+    Public Property HideTour() As Boolean
+      Get
+        Return GetProperty(HideTourProperty)
+      End Get
+      Set(value As Boolean)
+        SetProperty(HideTourProperty, value)
+      End Set
+    End Property
 
 
 #End Region
 
 #Region " Child Lists "
 
-        Public Shared InvestorBankDetailListProperty As PropertyInfo(Of InvestorBankDetailList) = RegisterProperty(Of InvestorBankDetailList)(Function(c) c.InvestorBankDetailList, "Investor Bank Detail List")
+    Public Shared InvestorBankDetailListProperty As PropertyInfo(Of InvestorBankDetailList) = RegisterProperty(Of InvestorBankDetailList)(Function(c) c.InvestorBankDetailList, "Investor Bank Detail List")
 
-        Public ReadOnly Property InvestorBankDetailList() As InvestorBankDetailList
-            Get
-                If GetProperty(InvestorBankDetailListProperty) Is Nothing Then
-                    LoadProperty(InvestorBankDetailListProperty, Investors.InvestorBankDetailList.NewInvestorBankDetailList())
-                End If
-                Return GetProperty(InvestorBankDetailListProperty)
-            End Get
-        End Property
+    Public ReadOnly Property InvestorBankDetailList() As InvestorBankDetailList
+      Get
+        If GetProperty(InvestorBankDetailListProperty) Is Nothing Then
+          LoadProperty(InvestorBankDetailListProperty, Investors.InvestorBankDetailList.NewInvestorBankDetailList())
+        End If
+        Return GetProperty(InvestorBankDetailListProperty)
+      End Get
+    End Property
 
-        Public Shared InvestorCommunicationPreferenceListProperty As PropertyInfo(Of InvestorCommunicationPreferenceList) = RegisterProperty(Of InvestorCommunicationPreferenceList)(Function(c) c.InvestorCommunicationPreferenceList, "Investor Communication Preference List")
+    Public Shared InvestorCommunicationPreferenceListProperty As PropertyInfo(Of InvestorCommunicationPreferenceList) = RegisterProperty(Of InvestorCommunicationPreferenceList)(Function(c) c.InvestorCommunicationPreferenceList, "Investor Communication Preference List")
 
-        Public ReadOnly Property InvestorCommunicationPreferenceList() As InvestorCommunicationPreferenceList
-            Get
-                If GetProperty(InvestorCommunicationPreferenceListProperty) Is Nothing Then
-                    LoadProperty(InvestorCommunicationPreferenceListProperty, Investors.InvestorCommunicationPreferenceList.NewInvestorCommunicationPreferenceList())
-                End If
-                Return GetProperty(InvestorCommunicationPreferenceListProperty)
-            End Get
-        End Property
+    Public ReadOnly Property InvestorCommunicationPreferenceList() As InvestorCommunicationPreferenceList
+      Get
+        If GetProperty(InvestorCommunicationPreferenceListProperty) Is Nothing Then
+          LoadProperty(InvestorCommunicationPreferenceListProperty, Investors.InvestorCommunicationPreferenceList.NewInvestorCommunicationPreferenceList())
+        End If
+        Return GetProperty(InvestorCommunicationPreferenceListProperty)
+      End Get
+    End Property
 
 
-        Public Shared InvestorDocumentListProperty As PropertyInfo(Of InvestorDocumentList) = RegisterProperty(Of InvestorDocumentList)(Function(c) c.InvestorDocumentList, "RO Document List")
+    Public Shared InvestorDocumentListProperty As PropertyInfo(Of InvestorDocumentList) = RegisterProperty(Of InvestorDocumentList)(Function(c) c.InvestorDocumentList, "RO Document List")
 
-        Public ReadOnly Property InvestorDocumentList() As InvestorDocumentList
-            Get
-                If GetProperty(InvestorDocumentListProperty) Is Nothing Then
-                    LoadProperty(InvestorDocumentListProperty, InvestorDocumentList.NewInvestorDocumentList())
-                End If
-                Return GetProperty(InvestorDocumentListProperty)
-            End Get
-        End Property
+    Public ReadOnly Property InvestorDocumentList() As InvestorDocumentList
+      Get
+        If GetProperty(InvestorDocumentListProperty) Is Nothing Then
+          LoadProperty(InvestorDocumentListProperty, InvestorDocumentList.NewInvestorDocumentList())
+        End If
+        Return GetProperty(InvestorDocumentListProperty)
+      End Get
+    End Property
 #End Region
 
 #Region " Methods "
 
 
-        Private Sub SetGenderTitle()
+    Private Sub SetGenderTitle()
       Gender = Singular.Misc.IDNumber.GetGenderFromIDNumber(IDNo, "Male", "Female")
       If Gender = "Male" Then
         Title = "Mr"

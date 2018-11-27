@@ -28,7 +28,7 @@
 
     Dim tax_free_contributions As Object
 
-    Exit Sub
+    'Exit Sub
 
     Dim AnnualTotal As Decimal = 0
     Dim LifetimeTotal As Decimal = 0
@@ -36,11 +36,16 @@
       tax_free_contributions.GetTotals(AnnualTotal, LifetimeTotal, DateTime.Now.Date)
     End If
 
+hell:
+    Try
+      Dim str = New CSLib.Scheduler.SchedulerTradeRequest()
+      'str.ProcessBankAccountChanges()
+      'str.SubmitRecurringContributions()
+      str.SubmitTradesToGlobal()
+    Catch ex As Exception
+      GoTo hell
+    End Try
 
-
-    Dim str = New CSLib.Scheduler.SchedulerTradeRequest()
-    'str.ProcessBankAccountChanges()
-    'str.SubmitRecurringContributions()
 
     Dim i = CSLib.Investors.Investor.GetInvestor(554)
     Dim c = CSLib.API.GlobalAPI.Contract.GetContractSummary(i.IDNo, False)
