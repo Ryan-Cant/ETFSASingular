@@ -1,0 +1,15 @@
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.suo
+*.user
+/TestResults
+packages/
+.vs
+*.vssscc
+*.vspscc
+UpgradeLog*.htm
+*.jfm
+*.dbmdl
+/Deploy

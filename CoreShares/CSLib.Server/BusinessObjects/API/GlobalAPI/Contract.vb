@@ -51,7 +51,12 @@
 
       Try
         Dim product_name As String = GlobalAPI.GetProductName(TaxFreeInd)
-        Return GetContractSummaries(IDNo).Where(Function(f) f.product = product_name AndAlso f.status <> ContractStatus.Done).FirstOrDefault
+        Dim ContractSummaries As List(Of Get_ContractSummary) = (From s As Get_ContractSummary In GetContractSummaries(IDNo)
+                                                                 Where s.product = product_name AndAlso s.status <> ContractStatus.Done
+                                                                 Order By s.commencement_date Descending
+                                                                 Select s).ToList
+        Dim cs As Get_ContractSummary = ContractSummaries.FirstOrDefault
+        Return cs
       Catch ex As Exception
         Singular.Web.WebError.LogError(ex, "API.GlobalAPI.Contract.GetContract",
                                        String.Format("IDNo: '{0}', TaxFreeInd: {1}", IDNo, TaxFreeInd.ToString()))
@@ -406,6 +411,7 @@
       Public Function status() As String
 
         If String.IsNullOrEmpty(_status) Then
+          '_status = "Active" ---- FOR TESTING ----
           _status = Get_Contract.GetContract(Me).status
         End If
         Return _status

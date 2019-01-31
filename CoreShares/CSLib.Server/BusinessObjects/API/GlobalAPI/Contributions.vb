@@ -133,9 +133,9 @@
         'Dim LifetimeLimit As Decimal = elements(0).amount.number
 
         If AnnualTotal + Amount > AnnualLimit Then
-          Throw New Exception(String.Format("Cannot load lump sum payment as this will exceed the annual limit of {0}. The maximum contribution allowed is {1}", AnnualLimit.ToString("R #,##0.00"), (AnnualLimit - AnnualTotal).ToString("R #,##0.00")))
+          Throw New Exception(String.Format("Cannot load lump sum payment ({0}) as this will exceed the annual limit of {1}. The maximum contribution allowed is {1}", IDNo, AnnualLimit.ToString("R #,##0.00"), (AnnualLimit - AnnualTotal).ToString("R #,##0.00")))
         ElseIf LifetimeTotal + Amount > LifetimeLimit Then
-          Throw New Exception(String.Format("Cannot load lump sum payment as this will exceed the lifetime limit of {0}. The maximum contribution allowed is {1}", LifetimeLimit.ToString("R #,##0.00"), (LifetimeLimit - LifetimeTotal).ToString("R #,##0.00")))
+          Throw New Exception(String.Format("Cannot load lump sum payment ({0}) as this will exceed the lifetime limit of {1}. The maximum contribution allowed is {1}", IDNo, LifetimeLimit.ToString("R #,##0.00"), (LifetimeLimit - LifetimeTotal).ToString("R #,##0.00")))
         End If
 
       End If
