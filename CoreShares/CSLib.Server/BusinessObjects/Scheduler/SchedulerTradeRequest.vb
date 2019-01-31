@@ -224,8 +224,8 @@ Namespace Scheduler
           End If
 
         Catch ex As Exception
-          WriteProgress(String.Format("Error Submitting recurring purchases. ({0})", Singular.Debug.RecurseExceptionMessage(ex)))
-          WriteProgress(ex.StackTrace)
+          If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Error Submitting recurring purchases. ({0})", Singular.Debug.RecurseExceptionMessage(ex)))
+          If WriteProgress IsNot Nothing Then WriteProgress(ex.StackTrace)
           'TODO fill in cancel reason and datetime
         Finally
           RecurringTradeRequestList.Save()

@@ -7,7 +7,7 @@
 
     ' Add any initialization after the InitializeComponent() call.
     'Singular.Settings.SetConnectionString("server=singularjhbdev3\sql16;Integrated Security=true;database=CoreShares;uid=acronwright;password=cronwright")
-    Singular.Settings.SetConnectionString("server=singularjhbdev3\sql14;Integrated Security=true;database=CoreShares_Dev")
+    Singular.Settings.SetConnectionString("server=.\sql2016;Integrated Security=true;database=CoreShares")
 
   End Sub
 
