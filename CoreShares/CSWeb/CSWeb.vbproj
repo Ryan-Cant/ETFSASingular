@@ -163,6 +163,7 @@
     <Content Include="Global.asax" />
     <Content Include="System\ServiceSchedule.aspx" />
     <Content Include="System\SystemSettings.aspx" />
+    <Content Include="Test.aspx" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -376,6 +377,13 @@
     </Compile>
     <Compile Include="System\SystemSettings.aspx.vb">
       <DependentUpon>SystemSettings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Test.aspx.designer.vb">
+      <DependentUpon>Test.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Test.aspx.vb">
+      <DependentUpon>Test.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
   </ItemGroup>

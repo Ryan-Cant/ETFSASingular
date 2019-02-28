@@ -13,8 +13,9 @@ Namespace API.GlobalAPI
       If Not PriceDate.HasValue Then PriceDate = Now.Date
       Dim StartDate As Date = PriceDate.Value.AddDays(-1)
 
-      Dim list As Get_InstrumentList
-      Dim result As String = GlobalAPI.GetResponseStreamResult("/rest/instruments", HttpWebRequestType.GET)
+      Dim list As Get_InstrumentList,
+          limit As Integer = CSLib.CommonData.Lists.InstrumentList.Count,
+          result As String = GlobalAPI.GetResponseStreamResult(String.Format("/rest/instruments/?limit={0}", limit), HttpWebRequestType.GET)
 
       list = New Get_InstrumentList((From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
                                      Select New Get_Instrument With {.name = e.name,
