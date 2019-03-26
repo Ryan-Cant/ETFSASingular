@@ -14,6 +14,14 @@
         .AddBinding(Singular.Web.KnockoutBindingString.click, "TestPriceImport()")
       End With
 
+      With h.Button("Test Global Schedule Program", Singular.Web.ButtonMainStyle.Primary, Singular.Web.ButtonSize.Normal, Singular.Web.FontAwesomeIcon.blank)
+        .AddBinding(Singular.Web.KnockoutBindingString.click, "testGlobalSchedule()")
+      End With
+
+      With h.Button("Test Trade Request Schedule Program", Singular.Web.ButtonMainStyle.Primary, Singular.Web.ButtonSize.Normal, Singular.Web.FontAwesomeIcon.blank)
+        .AddBinding(Singular.Web.KnockoutBindingString.click, "testTradeRequestSchedule()")
+      End With
+
     End Using
     %>
   
@@ -21,6 +29,18 @@
 
     function TestPriceImport() {
       ViewModel.CallServerMethod('TestPriceImport', {}, function (result) {
+        Singular.ShowMessage('Execute', 'Complete');
+      });
+    }
+
+    function testGlobalSchedule() {
+      ViewModel.CallServerMethod('TestGlobalSchedule', {}, function (result) {
+        Singular.ShowMessage('Execute', 'Complete');
+      });
+    }
+
+    function testTradeRequestSchedule() {
+      ViewModel.CallServerMethod('TestTradeRequestSchedule', {}, function (result) {
         Singular.ShowMessage('Execute', 'Complete');
       });
     }

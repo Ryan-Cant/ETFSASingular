@@ -138,6 +138,8 @@
     <Compile Include="BusinessObjects\Investors\InvestorHistoryList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocument.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InstrumentPortfolioType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InstrumentPortfolioTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInvestorHistoryStatu.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInvestorHistoryStatuList.vb" />
     <Compile Include="BusinessObjects\Investors\ROPortfolioDistribution.vb" />
