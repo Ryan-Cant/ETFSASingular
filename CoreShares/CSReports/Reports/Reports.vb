@@ -90,3 +90,17 @@ Public Class TradesReport
   End Sub
 End Class
 
+Public Class PortfolioReinvestDivHistoryReport
+  Inherits ReportBase(Of ReportCriteria)
+  Public Overrides ReadOnly Property ReportName As String
+    Get
+      Return "Reinvest dividends history Report"
+    End Get
+  End Property
+
+  Protected Overrides Sub SetupCommandProc(cmd As Singular.CommandProc)
+    cmd.CommandText = "RptProcs.rptPortfolioReinvestDivHistoryReport"
+  End Sub
+
+End Class
+
