@@ -44,8 +44,6 @@ Namespace Maintenance
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
-      Public PortfolioTypeID As Integer
-
       Public Sub New()
 
 

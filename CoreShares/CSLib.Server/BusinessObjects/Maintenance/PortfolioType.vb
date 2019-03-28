@@ -209,8 +209,7 @@ Namespace Maintenance
 
     Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
 
-      'AddPrimaryKeyParam(cm, InvestorBankDetailIDProperty)
-      cm.Parameters.Add("@PortfolioTypeID", SqlDbType.Int).Direction = ParameterDirection.Output
+      AddPrimaryKeyParam(cm, PortfolioTypeIDProperty)
       cm.Parameters.AddWithValue("@PortfolioType", GetProperty(PortfolioTypeProperty))
       cm.Parameters.AddWithValue("@TaxFree", GetProperty(TaxFreeProperty))
 
@@ -225,7 +224,7 @@ Namespace Maintenance
 
     Protected Overrides Sub SaveChildren()
 
-      If Me.InstrumentPortfolioTypeList IsNot Nothing AndAlso Me.InstrumentPortfolioTypeList.IsDirty Then
+      If Me.InstrumentPortfolioTypeList.IsDirty Then
         UpdateChild(GetProperty(InstrumentPortfolioTypeListProperty))
       End If
 
