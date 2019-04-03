@@ -26,7 +26,7 @@ Public Class BankingDetailsAuthorisationVM
   Public Property EnableAddBtnInd As Boolean
 
   Public Property FilteredInvestorList As InvestorList
-  'Public Property Document As Document
+  Public Property Document As Document
 
   Public Property SelectedHistory As Investor
 
