@@ -49,10 +49,6 @@ Namespace Maintenance
 
       End Sub
 
-      Public Sub New(PortfolioTypeID)
-        Me.PortfolioTypeID = PortfolioTypeID
-      End Sub
-
     End Class
 
     Public Shared Function NewInstrumentPortfolioTypeList() As InstrumentPortfolioTypeList
@@ -70,12 +66,6 @@ Namespace Maintenance
     Public Shared Function GetInstrumentPortfolioTypeList() As InstrumentPortfolioTypeList
 
       Return DataPortal.Fetch(Of InstrumentPortfolioTypeList)(New Criteria())
-
-    End Function
-
-    Public Shared Function GetInstrumentPortfolioTypeList(PortfolioTypeID) As InstrumentPortfolioTypeList
-
-      Return DataPortal.Fetch(Of InstrumentPortfolioTypeList)(New Criteria(PortfolioTypeID))
 
     End Function
 

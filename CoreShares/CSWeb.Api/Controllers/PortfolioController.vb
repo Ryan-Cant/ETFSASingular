@@ -101,8 +101,7 @@ Public Class PortfolioController
     Dim Response As New APIResponse()
     Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
 
-    Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-    Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID, Investor.InvestorID)
+    Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID)
     If Portfolio IsNot Nothing Then
 
       Portfolio.ReinvestDividends = Model.ReinvestDividends
