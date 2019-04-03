@@ -10,237 +10,232 @@ Imports System.Data.SqlClient
 
 Namespace Investors
 
-    <Serializable()>
-    Public Class InvestorList
-        Inherits CSBusinessListBase(Of InvestorList, Investor)
+  <Serializable()>
+  Public Class InvestorList
+    Inherits CSBusinessListBase(Of InvestorList, Investor)
 
 #Region " Business Methods "
 
-        Public Function GetItem(InvestorID As Integer) As Investor
+    Public Function GetItem(InvestorID As Integer) As Investor
 
-            For Each child As Investor In Me
-                If child.InvestorID = InvestorID Then
-                    Return child
-                End If
-            Next
-            Return Nothing
+      For Each child As Investor In Me
+        If child.InvestorID = InvestorID Then
+          Return child
+        End If
+      Next
+      Return Nothing
 
-        End Function
+    End Function
 
-        'Public Function GetItemByGuid(guid As Guid) As Investor
+    'Public Function GetItemByGuid(guid As Guid) As Investor
 
-        '  For Each child As Investor In Me
-        '    If child.Guid = guid Then
-        '      Return child
-        '    End If
-        '  Next
-        '  Return Nothing
+    '  For Each child As Investor In Me
+    '    If child.Guid = guid Then
+    '      Return child
+    '    End If
+    '  Next
+    '  Return Nothing
 
-        'End Function
+    'End Function
 
-        Public Overrides Function ToString() As String
+    Public Overrides Function ToString() As String
 
-            Return "Investors"
+      Return "Investors"
 
-        End Function
+    End Function
 
-        Public Function GetInvestorBankDetail(InvestorBankDetailID As Integer) As InvestorBankDetail
+    Public Function GetInvestorBankDetail(InvestorBankDetailID As Integer) As InvestorBankDetail
 
-            Dim obj As InvestorBankDetail = Nothing
-            For Each parent As Investor In Me
-                obj = parent.InvestorBankDetailList.GetItem(InvestorBankDetailID)
-                If obj IsNot Nothing Then
-                    Return obj
-                End If
-            Next
-            Return Nothing
+      Dim obj As InvestorBankDetail = Nothing
+      For Each parent As Investor In Me
+        obj = parent.InvestorBankDetailList.GetItem(InvestorBankDetailID)
+        If obj IsNot Nothing Then
+          Return obj
+        End If
+      Next
+      Return Nothing
 
-        End Function
+    End Function
 
 #End Region
 
 #Region " Data Access "
 
-        <Serializable()>
-        Public Class Criteria
-            Inherits CriteriaBase(Of Criteria)
+    <Serializable()>
+    Public Class Criteria
+      Inherits CriteriaBase(Of Criteria)
 
-            Public Property InvestorID As Integer
-            Public FetchAll As Boolean = False
-            Public LatestAuthInd As Boolean = False
-            Public Property IDNo As String
+      Public Property InvestorID As Integer
+      Public FetchAll As Boolean = False
+      Public LatestAuthInd As Boolean = False
+      Public Property IDNo As String
 
-            Public Sub New()
+      Public Sub New()
 
 
-            End Sub
+      End Sub
 
-            'Public Sub New(ByVal GUID As Guid)
+      'Public Sub New(ByVal GUID As Guid)
 
-            '  Me.GUID = GUID
+      '  Me.GUID = GUID
 
-            'End Sub
+      'End Sub
 
-            Public Sub New(ByVal InvestorID As Integer)
+      Public Sub New(ByVal InvestorID As Integer)
 
-                Me.InvestorID = InvestorID
+        Me.InvestorID = InvestorID
 
-            End Sub
+      End Sub
 
-        End Class
+    End Class
 
-        Public Shared Function NewInvestorList() As InvestorList
+    Public Shared Function NewInvestorList() As InvestorList
 
-            Return New InvestorList()
+      Return New InvestorList()
 
-        End Function
+    End Function
 
-        Public Sub New()
+    Public Sub New()
 
-            ' must have parameter-less constructor
+      ' must have parameter-less constructor
 
-        End Sub
+    End Sub
 
-        Public Shared Function GetInvestorList() As InvestorList
+    Public Shared Function GetInvestorList() As InvestorList
 
-            Return DataPortal.Fetch(Of InvestorList)(New Criteria())
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria())
 
-        End Function
+    End Function
 
-        Public Shared Function GetInvestorList(InvestorID As Integer?) As InvestorList
+    Public Shared Function GetInvestorList(InvestorID As Integer?) As InvestorList
 
-            Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.InvestorID = InvestorID})
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.InvestorID = InvestorID})
 
-        End Function
+    End Function
 
-        Public Shared Function GetInvestorList(LatestAuthInd As Boolean) As InvestorList
+    Public Shared Function GetInvestorList(LatestAuthInd As Boolean) As InvestorList
 
-            Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.LatestAuthInd = LatestAuthInd})
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.LatestAuthInd = LatestAuthInd})
 
-        End Function
+    End Function
 
-        Public Shared Function GetInvestorList(IDNo As String) As InvestorList
-            Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.IDNo = IDNo})
-        End Function
-        ''' <summary>
-        ''' Ensure that this method in not called directly by an investor, as it bypasses the logged in check.
-        ''' </summary>
-        ''' <returns></returns>
-        ''' <remarks></remarks>
-        Public Shared Function GetInvestorListAll() As InvestorList
+    Public Shared Function GetInvestorList(IDNo As String) As InvestorList
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.IDNo = IDNo})
+    End Function
 
-            Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.FetchAll = True})
+    ''' <summary>
+    ''' Ensure that this method in not called directly by an investor, as it bypasses the logged in check.
+    ''' </summary>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function GetInvestorListAll() As InvestorList
 
-        End Function
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.FetchAll = True})
 
-        Public Shared Function GetBankDetailsInvestorList() As InvestorList
+    End Function
 
-            Return DataPortal.Fetch(Of InvestorList)(New Criteria())
+    'Public Shared Function GetInvestorList(InvestorID) As InvestorList
 
-        End Function
+    '  Return DataPortal.Fetch(Of InvestorList)(New Criteria(InvestorID))
 
-        'Public Shared Function GetInvestorList(InvestorID) As InvestorList
+    'End Function
 
-        '  Return DataPortal.Fetch(Of InvestorList)(New Criteria(InvestorID))
+    'Public Shared Function GetInvestorList(ByVal guid As Guid) As InvestorList
 
-        'End Function
+    '  Return DataPortal.Fetch(Of InvestorList)(New Criteria(guid))
 
-        'Public Shared Function GetInvestorList(ByVal guid As Guid) As InvestorList
+    'End Function
 
-        '  Return DataPortal.Fetch(Of InvestorList)(New Criteria(guid))
+    'Public Shared Function GetInvestorList(ByVal InvestorID As Integer) As InvestorList
 
-        'End Function
+    '  Return DataPortal.Fetch(Of InvestorList)(New Criteria(InvestorID))
 
-        'Public Shared Function GetInvestorList(ByVal InvestorID As Integer) As InvestorList
+    'End Function
 
-        '  Return DataPortal.Fetch(Of InvestorList)(New Criteria(InvestorID))
+    Private Sub Fetch(sdr As SafeDataReader)
 
-        'End Function
+      Me.RaiseListChangedEvents = False
+      While sdr.Read
+        Me.Add(Investor.GetInvestor(sdr))
+      End While
+      Me.RaiseListChangedEvents = True
 
-        Private Sub Fetch(sdr As SafeDataReader)
+      Dim parent As Investor = Nothing
+      If sdr.NextResult() Then
+        While sdr.Read
+          If parent Is Nothing OrElse parent.InvestorID <> sdr.GetInt32(1) Then
+            parent = Me.GetItem(sdr.GetInt32(1))
+          End If
+          parent.InvestorBankDetailList.RaiseListChangedEvents = False
+          parent.InvestorBankDetailList.Add(InvestorBankDetail.GetInvestorBankDetail(sdr))
+          parent.InvestorBankDetailList.RaiseListChangedEvents = True
+        End While
+      End If
 
-            Me.RaiseListChangedEvents = False
-            While sdr.Read
-                Me.Add(Investor.GetInvestor(sdr))
-            End While
-            Me.RaiseListChangedEvents = True
+      For Each child As Investor In Me
+        child.CheckRules()
+        For Each InvestorBankDetail As InvestorBankDetail In child.InvestorBankDetailList
+          InvestorBankDetail.CheckRules()
+        Next
+      Next
 
-            Dim parent As Investor = Nothing
-            If sdr.NextResult() Then
-                While sdr.Read
-                    If parent Is Nothing OrElse parent.InvestorID <> sdr.GetInt32(1) Then
-                        parent = Me.GetItem(sdr.GetInt32(1))
-                    End If
-                    parent.InvestorBankDetailList.RaiseListChangedEvents = False
-                    parent.InvestorBankDetailList.Add(InvestorBankDetail.GetInvestorBankDetail(sdr))
-                    parent.InvestorBankDetailList.RaiseListChangedEvents = True
-                End While
+      parent = Nothing
+      If sdr.NextResult() Then
+        While sdr.Read
+          If parent Is Nothing OrElse parent.InvestorID <> sdr.GetInt32(1) Then
+            parent = Me.GetItem(sdr.GetInt32(1))
+          End If
+          parent.InvestorCommunicationPreferenceList.RaiseListChangedEvents = False
+          parent.InvestorCommunicationPreferenceList.Add(InvestorCommunicationPreference.GetInvestorCommunicationPreference(sdr))
+          parent.InvestorCommunicationPreferenceList.RaiseListChangedEvents = True
+        End While
+      End If
+
+      For Each child As Investor In Me
+        child.CheckRules()
+        For Each InvestorCommunicationPreference As InvestorCommunicationPreference In child.InvestorCommunicationPreferenceList
+          InvestorCommunicationPreference.CheckRules()
+        Next
+      Next
+
+    End Sub
+
+    Protected Overrides Sub DataPortal_Fetch(criteria As Object)
+
+      Dim crit As Criteria = criteria
+      Using cn As New SqlConnection(Singular.Settings.ConnectionString)
+        cn.Open()
+        Try
+          Using cm As SqlCommand = cn.CreateCommand
+            cm.CommandType = CommandType.StoredProcedure
+            cm.CommandText = "GetProcs.getInvestorList"
+
+            If Singular.Misc.IsNullNothing(crit.InvestorID, True) AndAlso crit.FetchAll = False Then
+              cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
+            Else
+              cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
             End If
+            'If Singular.Misc.IsNullNothing(crit.IDNo, False) Then
+            '    cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
+            'End If
 
-            For Each child As Investor In Me
-                child.CheckRules()
-                For Each InvestorBankDetail As InvestorBankDetail In child.InvestorBankDetailList
-                    InvestorBankDetail.CheckRules()
-                Next
-            Next
-
-            parent = Nothing
-            If sdr.NextResult() Then
-                While sdr.Read
-                    If parent Is Nothing OrElse parent.InvestorID <> sdr.GetInt32(1) Then
-                        parent = Me.GetItem(sdr.GetInt32(1))
-                    End If
-                    parent.InvestorCommunicationPreferenceList.RaiseListChangedEvents = False
-                    parent.InvestorCommunicationPreferenceList.Add(InvestorCommunicationPreference.GetInvestorCommunicationPreference(sdr))
-                    parent.InvestorCommunicationPreferenceList.RaiseListChangedEvents = True
-                End While
-            End If
-
-            For Each child As Investor In Me
-                child.CheckRules()
-                For Each InvestorCommunicationPreference As InvestorCommunicationPreference In child.InvestorCommunicationPreferenceList
-                    InvestorCommunicationPreference.CheckRules()
-                Next
-            Next
-
-        End Sub
-
-        Protected Overrides Sub DataPortal_Fetch(criteria As Object)
-
-            Dim crit As Criteria = criteria
-            Using cn As New SqlConnection(Singular.Settings.ConnectionString)
-                cn.Open()
-                Try
-                    Using cm As SqlCommand = cn.CreateCommand
-                        cm.CommandType = CommandType.StoredProcedure
-                        cm.CommandText = "GetProcs.getInvestorList"
-
-                        If Singular.Misc.IsNullNothing(crit.InvestorID, True) AndAlso crit.FetchAll = False Then
-                            cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
-                        Else
-                            cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
-                        End If
-                        'If Singular.Misc.IsNullNothing(crit.IDNo, False) Then
-                        '    cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
-                        'End If
-
-                        cm.Parameters.AddWithValue("@FetchAll", crit.FetchAll)
-                        cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
-                        cm.Parameters.AddWithValue("@LatestAuthInd", crit.LatestAuthInd)
-                        Using sdr As New SafeDataReader(cm.ExecuteReader)
-                            Fetch(sdr)
-                        End Using
-
-                    End Using
-                Finally
-                    cn.Close()
-                End Try
+            cm.Parameters.AddWithValue("@FetchAll", crit.FetchAll)
+            cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
+            cm.Parameters.AddWithValue("@LatestAuthInd", crit.LatestAuthInd)
+            Using sdr As New SafeDataReader(cm.ExecuteReader)
+              Fetch(sdr)
             End Using
 
-        End Sub
+          End Using
+        Finally
+          cn.Close()
+        End Try
+      End Using
+
+    End Sub
 
 #End Region
 
-    End Class
+  End Class
 
 End Namespace
