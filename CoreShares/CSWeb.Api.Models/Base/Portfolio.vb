@@ -34,14 +34,6 @@ Public Class Portfolio
   ''' <remarks></remarks>
   Public Property TermsAcceptedDate As Date?
 
-  ''' <summary>
-  ''' This shows whether or not the investor has chosen to reinvest their dividends.
-  ''' </summary>
-  ''' <value></value>
-  ''' <returns></returns>
-  ''' <remarks></remarks>
-  Public Property ReinvestDividends As Boolean
-
 End Class
 
 
@@ -111,14 +103,6 @@ Public Class PortfolioReinvestDividends
   ''' <returns></returns>
   ''' <remarks></remarks>
   Public Property PortfolioTypeID As Integer
-
-  ''' <summary>
-  ''' User's password, required to verify the user when accepting terms.
-  ''' </summary>
-  ''' <value></value>
-  ''' <returns></returns>
-  ''' <remarks></remarks>
-  Public Property Password As String
 
   ''' <summary>
   ''' Users decision on whether or not to reinvest their dividends

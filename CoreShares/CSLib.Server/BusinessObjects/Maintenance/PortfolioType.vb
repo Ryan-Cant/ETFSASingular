@@ -224,9 +224,7 @@ Namespace Maintenance
 
     Protected Overrides Sub SaveChildren()
 
-      If Me.InstrumentPortfolioTypeList.IsDirty Then
-        UpdateChild(GetProperty(InstrumentPortfolioTypeListProperty))
-      End If
+      UpdateChild(GetProperty(InstrumentPortfolioTypeListProperty))
 
     End Sub
 

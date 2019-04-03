@@ -235,10 +235,11 @@ Namespace Investors
     Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
 
       AddPrimaryKeyParam(cm, PortfolioIDProperty)
+      cm.Parameters.AddWithValue("@ReinvestDividends", GetProperty(ReinvestDividendsProperty))
 
       If Me.IsNew Then
         cm.Parameters.AddWithValue("@RecordUID", Guid)
-        cm.Parameters.AddWithValue("@ReinvestDividends", GetProperty(ReinvestDividendsProperty))
+
 
         If Singular.Misc.IsNullNothing(InvestorID, True) Then
           cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
@@ -251,7 +252,6 @@ Namespace Investors
       Else
         cm.Parameters.AddWithValue("@TermsAcceptedDate", Singular.Misc.NothingDBNull(TermsAcceptedDate))
         cm.Parameters.AddWithValue("@ClosedDate", Singular.Misc.NothingDBNull(ClosedDate))
-        cm.Parameters.AddWithValue("@ReinvestDividends", GetProperty(ReinvestDividendsProperty))
       End If
 
 
