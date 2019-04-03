@@ -428,6 +428,10 @@
       <Project>{2cb7ebc8-a8a2-441c-a6b8-a76f64b2158d}</Project>
       <Name>Singular.Server.461</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\Singular.Service\Singular.Service.461.vbproj">
+      <Project>{ef6feada-aa15-462c-b346-13a840b0cb21}</Project>
+      <Name>Singular.Service.461</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\Singular.Web\Singular.Web.461.vbproj">
       <Project>{5f74ab00-b5e2-47a3-8dbe-f726cb3d03cd}</Project>
       <Name>Singular.Web.461</Name>
@@ -439,6 +443,10 @@
     <ProjectReference Include="..\CSReports\CSReports.vbproj">
       <Project>{49aafd07-d660-436d-9176-40b795b817b5}</Project>
       <Name>CSReports</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CSService\CoreShares.Service.vbproj">
+      <Project>{3d100e0e-8219-4abb-8424-fcddf82a81e2}</Project>
+      <Name>CoreShares.Service</Name>
     </ProjectReference>
   </ItemGroup>
   <PropertyGroup>

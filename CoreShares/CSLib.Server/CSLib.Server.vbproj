@@ -130,14 +130,14 @@
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerification.vb" />
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerificationList.vb" />
     <Compile Include="BusinessObjects\Integration\InvestorIntegration.vb" />
-    <Compile Include="BusinessObjects\Investors\Document.vb" />
-    <Compile Include="BusinessObjects\Investors\DocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailDocument.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorHistory.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorHistoryList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocument.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InstrumentPortfolioType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InstrumentPortfolioTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInvestorHistoryStatu.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInvestorHistoryStatuList.vb" />
     <Compile Include="BusinessObjects\Investors\ROPortfolioDistribution.vb" />

@@ -4,12 +4,13 @@
 
   Protected Overrides Sub SetupHeirarchy()
     With MainSection("Operator Reports")
-      .Report(New CSReports.UserCommentList)
+      .Report(New UserCommentList)
     End With
 
     With MainSection("Investor Reports")
-      .Report(New CSReports.InvestorsReport)
-      .Report(New CSReports.TradesReport)
+      .Report(New InvestorsReport)
+      .Report(New TradesReport)
+      .Report(New PortfolioReinvestDivHistoryReport)
     End With
 
   End Sub
