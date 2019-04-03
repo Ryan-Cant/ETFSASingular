@@ -100,6 +100,25 @@ Namespace Maintenance
       End While
       Me.RaiseListChangedEvents = True
 
+      Dim parent As PortfolioType = Nothing
+      If sdr.NextResult() Then
+        While sdr.Read
+          If parent Is Nothing OrElse parent.PortfolioTypeID <> sdr.GetInt32(1) Then
+            parent = Me.GetItem(sdr.GetInt32(1))
+          End If
+          parent.InstrumentPortfolioTypeList.RaiseListChangedEvents = False
+          parent.InstrumentPortfolioTypeList.Add(InstrumentPortfolioType.GetInstrumentPortfolioType(sdr))
+          parent.InstrumentPortfolioTypeList.RaiseListChangedEvents = True
+        End While
+      End If
+
+      For Each child As PortfolioType In Me
+        child.CheckRules()
+        For Each InstrumentPortfolioType As InstrumentPortfolioType In child.InstrumentPortfolioTypeList
+          InstrumentPortfolioType.CheckRules()
+        Next
+      Next
+
     End Sub
 
     Protected Overrides Sub DataPortal_Fetch(criteria As Object)
@@ -119,38 +138,6 @@ Namespace Maintenance
           cn.Close()
         End Try
       End Using
-
-    End Sub
-
-    Friend Sub Update()
-
-      Me.RaiseListChangedEvents = False
-      Try
-        ' Loop through each deleted child object and call its Update() method
-        For Each Child As PortfolioType In DeletedList
-          Child.DeleteSelf()
-        Next
-
-        ' Then clear the list of deleted objects because they are truly gone now.
-        DeletedList.Clear()
-
-        ' Loop through each non-deleted child object and call its Update() method
-        For Each Child As PortfolioType In Me
-          If Child.IsNew Then
-            Child.Insert()
-          Else
-            Child.Update()
-          End If
-        Next
-      Finally
-        Me.RaiseListChangedEvents = True
-      End Try
-
-    End Sub
-
-    Protected Overrides Sub DataPortal_Update()
-
-      UpdateTransactional(AddressOf Update)
 
     End Sub
 

@@ -19,14 +19,14 @@ Public Class InstrumentController
   End Function
 
 
-	''' <summary>
+  ''' <summary>
   '''Returns all Tradabele Instruments.
-	''' </summary>
-	''' <returns></returns>
-	''' <remarks></remarks>
-  Public Function GetTradeableInstrumentList() As List(Of Api.Models.Instrument)
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Function GetTradeableInstrumentList(ByVal PortfolioTypeID As Integer) As List(Of Api.Models.Instrument)
 
-    Dim InstrumentList = CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, Nothing, False, False)
+    Dim InstrumentList = CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, Nothing, False, False, PortfolioTypeID)
     'CSLib.Integration.InvestorIntegration.UpdateInstrumentListPrices(InstrumentList)
 
     Return GetList(InstrumentList)

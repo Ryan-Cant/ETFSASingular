@@ -62,6 +62,21 @@ Namespace Maintenance
 
 #End Region
 
+#Region " Child Lists "
+
+    Public Shared InstrumentPortfolioTypeListProperty As PropertyInfo(Of InstrumentPortfolioTypeList) = RegisterProperty(Of InstrumentPortfolioTypeList)(Function(c) c.InstrumentPortfolioTypeList, "Instrument List")
+
+    Public ReadOnly Property InstrumentPortfolioTypeList() As InstrumentPortfolioTypeList
+      Get
+        If GetProperty(InstrumentPortfolioTypeListProperty) Is Nothing Then
+          LoadProperty(InstrumentPortfolioTypeListProperty, InstrumentPortfolioTypeList.NewInstrumentPortfolioTypeList())
+        End If
+        Return GetProperty(InstrumentPortfolioTypeListProperty)
+      End Get
+    End Property
+
+#End Region
+
 #Region " Methods "
 
     Protected Overrides Function GetIdValue() As Object
@@ -192,56 +207,29 @@ Namespace Maintenance
 
     End Sub
 
-    Protected Overrides Sub InsertUpdate(cm As SqlCommand)
+    Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
 
-      If Me.IsSelfDirty Then
+      AddPrimaryKeyParam(cm, PortfolioTypeIDProperty)
+      cm.Parameters.AddWithValue("@PortfolioType", GetProperty(PortfolioTypeProperty))
+      cm.Parameters.AddWithValue("@TaxFree", GetProperty(TaxFreeProperty))
 
-        With cm
-          .CommandType = CommandType.StoredProcedure
+      Return Sub()
+               'Post Save
+               If Me.IsNew Then
+                 LoadProperty(PortfolioTypeIDProperty, cm.Parameters("@PortfolioTypeID").Value)
+               End If
+             End Sub
 
-          Dim paramPortfolioTypeID As SqlParameter = .Parameters.Add("@PortfolioTypeID", SqlDbType.Int)
-          paramPortfolioTypeID.Value = GetProperty(PortfolioTypeIDProperty)
-          If Me.IsNew Then
-            paramPortfolioTypeID.Direction = ParameterDirection.Output
-          End If
-          .Parameters.AddWithValue("@PortfolioType", GetProperty(PortfolioTypeProperty))
-          .Parameters.AddWithValue("@TaxFree", GetProperty(TaxFreeProperty))
+    End Function
 
-          .ExecuteNonQuery()
+    Protected Overrides Sub SaveChildren()
 
-          If Me.IsNew Then
-            LoadProperty(PortfolioTypeIDProperty, paramPortfolioTypeID.Value)
-          End If
-          ' update child objects
-          ' mChildList.Update()
-          MarkOld()
-        End With
-      Else
-      End If
+      UpdateChild(GetProperty(InstrumentPortfolioTypeListProperty))
 
     End Sub
 
-    Friend Sub DeleteSelf()
-
-      ' if we're not dirty then don't update the database
-      If Me.IsNew Then Exit Sub
-
-      Using cm As SqlCommand = New SqlCommand
-        cm.CommandText = "DelProcs.delPortfolioType"
-        cm.CommandType = CommandType.StoredProcedure
-        cm.Parameters.AddWithValue("@PortfolioTypeID", GetProperty(PortfolioTypeIDProperty))
-        DoDeleteChild(cm)
-      End Using
-
-    End Sub
-
-    Protected Overrides Sub DeleteFromDB(cm As SqlCommand)
-
-      If Me.IsNew Then Exit Sub
-
-      cm.ExecuteNonQuery()
-      MarkNew()
-
+    Protected Overrides Sub SetupDeleteCommand(cm As SqlCommand)
+      cm.Parameters.AddWithValue("@PortfolioTypeID", GetProperty(PortfolioTypeIDProperty))
     End Sub
 
 #End If

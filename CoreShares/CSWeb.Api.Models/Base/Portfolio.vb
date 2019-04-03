@@ -93,6 +93,27 @@ Public Class PortfolioSign
 
 End Class
 
+Public Class PortfolioReinvestDividends
+  Inherits APIModelBase
+
+  ''' <summary>
+  ''' Unique PortfolioID to identify the portfolio
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property PortfolioTypeID As Integer
+
+  ''' <summary>
+  ''' Users decision on whether or not to reinvest their dividends
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property ReinvestDividends As Boolean
+
+End Class
+
 'Public Class PortfolioClose
 '  Inherits APIModelBase
 

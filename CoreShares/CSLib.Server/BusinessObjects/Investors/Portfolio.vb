@@ -118,6 +118,21 @@ Namespace Investors
 
     End Property
 
+    Public Shared ReinvestDividendsProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ReinvestDividends, "Closed Date")
+    ''' <summary>
+    ''' Gets and sets the reinvest dividends indicator
+    ''' </summary>
+    <Display(Name:="Closed Date", Description:="Date the portfolio was closed, when closing a portfolio, all instruments will be sold.")>
+    Public Property ReinvestDividends As Boolean
+      Get
+        Return GetProperty(ReinvestDividendsProperty)
+      End Get
+      Set(value As Boolean)
+        SetProperty(ReinvestDividendsProperty, value)
+      End Set
+
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -207,6 +222,7 @@ Namespace Investors
           LoadProperty(PrimaryIndProperty, .GetBoolean(4))
           LoadProperty(TermsAcceptedDateProperty, .GetValue(5))
           LoadProperty(ClosedDateProperty, .GetValue(6))
+          LoadProperty(ReinvestDividendsProperty, .GetValue(7))
         End With
       End Using
 
@@ -219,9 +235,11 @@ Namespace Investors
     Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
 
       AddPrimaryKeyParam(cm, PortfolioIDProperty)
+      cm.Parameters.AddWithValue("@ReinvestDividends", GetProperty(ReinvestDividendsProperty))
 
       If Me.IsNew Then
         cm.Parameters.AddWithValue("@RecordUID", Guid)
+
 
         If Singular.Misc.IsNullNothing(InvestorID, True) Then
           cm.Parameters.AddWithValue("@InvestorID", CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)

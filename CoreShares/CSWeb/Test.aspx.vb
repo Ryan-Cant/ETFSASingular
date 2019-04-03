@@ -1,4 +1,6 @@
-﻿Public Class Test
+﻿
+
+Public Class Test
   Inherits CSPageBase(Of TestVM)
 
 End Class
@@ -38,6 +40,30 @@ Public Class TestVM
 
     End If
 
+  End Sub
+
+  <Singular.Web.WebCallable>
+  Public Sub TestGlobalSchedule()
+
+    If Debugger.IsAttached Then
+
+      Dim x As New CoreShares.Service.GlobalScheduleProgram()
+      'x.TestStartSchedule()
+      x.TestTimeUp()
+
+    End If
+  End Sub
+
+  <Singular.Web.WebCallable>
+  Public Sub TestTradeRequestSchedule()
+
+    If Debugger.IsAttached Then
+
+      Dim x As New CoreShares.Service.TradeRequestScheduleProgram()
+      'x.TestStartSchedule()
+      x.TestTimeUp()
+
+    End If
   End Sub
 
 End Class

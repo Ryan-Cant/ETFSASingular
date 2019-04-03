@@ -12,6 +12,7 @@ Public Class PortfolioController
   ''' <remarks></remarks>
   Public Function GetPortfolio(ByVal PortfolioTypeID As Integer) As Api.Models.Portfolio
 
+
     Return GetItem(CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID))
 
   End Function
@@ -60,7 +61,6 @@ Public Class PortfolioController
 
     If Validated Then
 
-
       Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID)
 
       If Portfolio IsNot Nothing Then
@@ -87,6 +87,44 @@ Public Class PortfolioController
     Else
       Throw New HttpException(403, "Invalid Password")
     End If
+
+  End Function
+
+  ''' <summary>
+  ''' This method will set the Reinvest dividends indicator
+  ''' </summary>
+  ''' <param name="Model"></param>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Function PutReinvestDividends(<FromBody()> ByVal Model As Api.Models.PortfolioReinvestDividends) As APIResponse
+
+    Dim Response As New APIResponse()
+    Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+
+    Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID)
+    If Portfolio IsNot Nothing Then
+
+      Portfolio.ReinvestDividends = Model.ReinvestDividends
+
+        With Portfolio.TrySave(GetType(CSLib.Investors.PortfolioList))
+          Response.Success = .Success
+          Response.GUID = Portfolio.Guid
+          If Not .Success Then
+            If .Error IsNot Nothing Then
+              Throw .Error
+            End If
+
+            APIHelpers.BuildErrorLists(ApiErrorList, Portfolio)
+            Response.APIValidationMessageList = ApiErrorList
+
+          End If
+        End With
+
+      Else
+        Throw New HttpException(404, "Not Found")
+      End If
+    Return Response
+
 
   End Function
 
