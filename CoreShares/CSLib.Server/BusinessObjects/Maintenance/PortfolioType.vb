@@ -117,7 +117,7 @@ Namespace Maintenance
                               "  }" & vbCrLf &
                               "}"
       End With
-      AddDuplicateRule(Of InstrumentPortfolioType)(PortfolioTypeProperty, "Cannot have more than one of the same instrument", Function(c) c.InstrumentPortfolioTypeList, Function(c) c.InstrumentID)
+      AddDuplicateRule(Of InstrumentPortfolioType)(PortfolioTypeProperty, "Cannot have more than one of the same instrument in the same portfolio type", Function(c) c.InstrumentPortfolioTypeList, Function(c) c.InstrumentID)
 
     End Sub
 
