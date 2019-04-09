@@ -108,8 +108,7 @@ Namespace Maintenance
     Protected Overrides Sub AddBusinessRules()
 
       MyBase.AddBusinessRules()
-      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of PortfolioTypeList, PortfolioType)({PortfolioTypeProperty}))' server side rule
-
+      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of PortfolioTypeList, PortfolioType)({PortfolioTypeProperty})) 'server side rule
       With AddWebRule(PortfolioTypeProperty) 'checks PortfolioType Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
@@ -118,6 +117,8 @@ Namespace Maintenance
                               "  }" & vbCrLf &
                               "}"
       End With
+      AddDuplicateRule(Of InstrumentPortfolioType)(PortfolioTypeProperty, "Cannot have more than one of the same instrument in the same portfolio type", Function(c) c.InstrumentPortfolioTypeList, Function(c) c.InstrumentID)
+
     End Sub
 
 #End Region
