@@ -410,7 +410,7 @@ Namespace Investors
       Return Sub(scm)
                ' Post Save
                If Me.IsNew Then
-                 LoadProperty(InvestorHistoryIDProperty, scm.Parameters("@HistoryID").Value)
+                 LoadProperty(InvestorHistoryIDProperty, scm.Parameters("@InvestorHistoryID").Value)
                End If
              End Sub
 
@@ -421,7 +421,7 @@ Namespace Investors
     End Sub
 
     Protected Overrides Sub SetupDeleteCommand(cm As SqlCommand)
-      cm.Parameters.AddWithValue("@HistoryID", GetProperty(InvestorHistoryIDProperty))
+      cm.Parameters.AddWithValue("@InvestorHistoryID", GetProperty(InvestorHistoryIDProperty))
     End Sub
 
 #End Region
