@@ -34,7 +34,7 @@ Namespace Investors
 
     Public Overrides Function ToString() As String
 
-      Return "Investor Historys"
+      Return "Investor Histories"
 
     End Function
 
