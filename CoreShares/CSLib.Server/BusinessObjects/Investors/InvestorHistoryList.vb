@@ -15,123 +15,123 @@ Imports System.Data.SqlClient
 
 Namespace Investors
 
-    <Serializable()>
-    Public Class InvestorHistoryList
-        Inherits CSBusinessListBase(Of InvestorHistoryList, InvestorHistory)
+  <Serializable()>
+  Public Class InvestorHistoryList
+    Inherits CSBusinessListBase(Of InvestorHistoryList, InvestorHistory)
 
 #Region " Business Methods "
 
-        Public Function GetItem(HistoryID As Integer) As InvestorHistory
+    Public Function GetItem(InvestorHistoryID As Integer) As InvestorHistory
 
-            For Each child As InvestorHistory In Me
-                If child.HistoryID = HistoryID Then
-                    Return child
-                End If
-            Next
-            Return Nothing
+      For Each child As InvestorHistory In Me
+        If child.InvestorHistoryID = InvestorHistoryID Then
+          Return child
+        End If
+      Next
+      Return Nothing
 
-        End Function
+    End Function
 
-        Public Overrides Function ToString() As String
+    Public Overrides Function ToString() As String
 
-            Return "Investor Historys"
+      Return "Investor Historys"
 
-        End Function
+    End Function
 
 #End Region
 
 #Region " Data Access "
 
-        <Serializable()>
-        Public Class Criteria
-            Inherits CriteriaBase(Of Criteria)
+    <Serializable()>
+    Public Class Criteria
+      Inherits CriteriaBase(Of Criteria)
 
-            Public Property InvestorID As Integer
-            Public Property ChangeStatus As Integer
+      Public Property InvestorID As Integer
+      Public Property ChangeStatus As Integer
 
-            Public FetchAll As Boolean = False
-            Public Property IDNo As String
-            Public Sub New()
-
-
-            End Sub
-
-        End Class
-
-        Public Shared Function NewInvestorHistoryList() As InvestorHistoryList
-
-            Return New InvestorHistoryList()
-
-        End Function
-
-        Public Sub New()
-
-            ' must have parameter-less constructor
-
-        End Sub
-
-        Public Shared Function GetInvestorHistoryList() As InvestorHistoryList
-
-            Return DataPortal.Fetch(Of InvestorHistoryList)(New Criteria() With {.FetchAll = True})
-
-        End Function
-
-        Public Shared Function GetInvestorHistoryList(IDNo As String) As InvestorHistoryList
-
-            Return DataPortal.Fetch(Of InvestorHistoryList)(New Criteria() With {.IDNo = IDNo})
-
-        End Function
+      Public FetchAll As Boolean = False
+      Public Property IDNo As String
+      Public Sub New()
 
 
-        'Overloaded method to return InvestorHistoryList object provided that the changeStatus and InvestorID match the record
-        Public Shared Function GetInvestorHistoryList(InvestorID As Integer, ChangeStatus As Integer) As InvestorHistoryList
+      End Sub
 
-            Return DataPortal.Fetch(Of InvestorHistoryList)(New Criteria() With {.ChangeStatus = ChangeStatus, .InvestorID = InvestorID})
+    End Class
 
-        End Function
+    Public Shared Function NewInvestorHistoryList() As InvestorHistoryList
 
-        Protected Sub Fetch(sdr As SafeDataReader)
+      Return New InvestorHistoryList()
 
-            Me.RaiseListChangedEvents = False
-            While sdr.Read
-                Me.Add(InvestorHistory.GetInvestorHistory(sdr))
-            End While
-            Me.RaiseListChangedEvents = True
+    End Function
 
-        End Sub
+    Public Sub New()
 
-        Protected Overrides Sub DataPortal_Fetch(criteria As Object)
+      ' must have parameter-less constructor
 
-            Dim crit As Criteria = criteria
-            Using cn As New SqlConnection(Singular.Settings.ConnectionString)
-                cn.Open()
-                Try
-                    Using cm As SqlCommand = cn.CreateCommand
-                        cm.CommandType = CommandType.StoredProcedure
-                        cm.CommandText = "GetProcs.getInvestorHistoryList"
-                        If Singular.Misc.IsNullNothing(crit.IDNo, True) = False AndAlso crit.FetchAll = False Then
-                            cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
-                        End If
-                        If Singular.Misc.IsNullNothing(crit.InvestorID, True) = False AndAlso crit.FetchAll = False Then
-                            cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
-                        End If
-                        If Singular.Misc.IsNullNothing(crit.ChangeStatus, False) = False AndAlso crit.FetchAll = False Then
-                            cm.Parameters.AddWithValue("@ChangeStatus", crit.ChangeStatus)
-                        End If
-                        cm.Parameters.AddWithValue("@FetchAll", crit.FetchAll)
-                        Using sdr As New SafeDataReader(cm.ExecuteReader)
-                            Fetch(sdr)
-                        End Using
-                    End Using
-                Finally
-                    cn.Close()
-                End Try
+    End Sub
+
+    Public Shared Function GetInvestorHistoryList() As InvestorHistoryList
+
+      Return DataPortal.Fetch(Of InvestorHistoryList)(New Criteria() With {.FetchAll = True})
+
+    End Function
+
+    Public Shared Function GetInvestorHistoryList(IDNo As String) As InvestorHistoryList
+
+      Return DataPortal.Fetch(Of InvestorHistoryList)(New Criteria() With {.IDNo = IDNo})
+
+    End Function
+
+
+    'Overloaded method to return InvestorHistoryList object provided that the changeStatus and InvestorID match the record
+    Public Shared Function GetInvestorHistoryList(InvestorID As Integer, ChangeStatus As Integer) As InvestorHistoryList
+
+      Return DataPortal.Fetch(Of InvestorHistoryList)(New Criteria() With {.ChangeStatus = ChangeStatus, .InvestorID = InvestorID})
+
+    End Function
+
+    Protected Sub Fetch(sdr As SafeDataReader)
+
+      Me.RaiseListChangedEvents = False
+      While sdr.Read
+        Me.Add(InvestorHistory.GetInvestorHistory(sdr))
+      End While
+      Me.RaiseListChangedEvents = True
+
+    End Sub
+
+    Protected Overrides Sub DataPortal_Fetch(criteria As Object)
+
+      Dim crit As Criteria = criteria
+      Using cn As New SqlConnection(Singular.Settings.ConnectionString)
+        cn.Open()
+        Try
+          Using cm As SqlCommand = cn.CreateCommand
+            cm.CommandType = CommandType.StoredProcedure
+            cm.CommandText = "GetProcs.getInvestorHistoryList"
+            If Singular.Misc.IsNullNothing(crit.IDNo, True) = False AndAlso crit.FetchAll = False Then
+              cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
+            End If
+            If Singular.Misc.IsNullNothing(crit.InvestorID, True) = False AndAlso crit.FetchAll = False Then
+              cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
+            End If
+            If Singular.Misc.IsNullNothing(crit.ChangeStatus, False) = False AndAlso crit.FetchAll = False Then
+              cm.Parameters.AddWithValue("@ChangeStatus", crit.ChangeStatus)
+            End If
+            cm.Parameters.AddWithValue("@FetchAll", crit.FetchAll)
+            Using sdr As New SafeDataReader(cm.ExecuteReader)
+              Fetch(sdr)
             End Using
+          End Using
+        Finally
+          cn.Close()
+        End Try
+      End Using
 
-        End Sub
+    End Sub
 
 #End Region
 
-    End Class
+  End Class
 
 End Namespace
