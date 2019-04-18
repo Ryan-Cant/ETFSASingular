@@ -51,10 +51,13 @@ Namespace SystemSettings
 		<Category("Global API Settings"), Display(Description:="Constant Normal Investment Plan Name")>
 		Public Property NormalInvestmentPlanName As String
 
-		<Category("Global API Settings"), Display(Description:="Constant Tax Free Savings Plan Name")>
-		Public Property TaxFreeSavingsPlanName As String
+    <Category("Global API Settings"), Display(Description:="Constant Tax Free Savings Plan Name")>
+    Public Property TaxFreeSavingsPlanName As String
 
-		<Category("Global API Settings"), Display(Description:="Auto Approve Contract")>
+    <Category("Global API Settings"), Display(Description:="Constant Retirement Annuity Plan Name")>
+    Public Property RetirementAnnuityPlanName As String
+
+    <Category("Global API Settings"), Display(Description:="Auto Approve Contract")>
 		Public Property AutoApproveContract As Boolean
 
 		<Category("Global API Settings"), Display(Description:="Auto Approve Person")>

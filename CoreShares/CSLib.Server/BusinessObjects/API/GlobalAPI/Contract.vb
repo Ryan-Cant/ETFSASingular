@@ -2,9 +2,9 @@
 
   Public Class Contract
 
-    Public Shared Function GetIRRCalculation(IDNo As String, TaxFreeInd As Boolean) As Decimal
+    Public Shared Function GetIRRCalculation(IDNo As String, PortfolioTypeID As Integer) As Decimal
 
-      Dim obj = GetContractXIRR(IDNo, TaxFreeInd, Now.Date)
+      Dim obj = GetContractXIRR(IDNo, PortfolioTypeID, Now.Date)
       If obj Is Nothing OrElse obj.result_is_error Then
         Return 0
       Else
@@ -21,9 +21,9 @@
     ''' <param name="TaxFreeInd"></param>
     ''' <returns></returns>
     ''' <remarks></remarks>
-    Public Shared Function PostContract(IDNo As String, TaxFreeInd As Boolean, Optional investor_oid As String = "")
+    Public Shared Function PostContract(IDNo As String, PortfolioTypeID As Integer, Optional investor_oid As String = "")
 
-      Dim product_name As String = GlobalAPI.GetProductName(TaxFreeInd)
+      Dim product_name As String = GlobalAPI.GetProductName(PortfolioTypeID)
 
       If String.IsNullOrEmpty(investor_oid) Then investor_oid = Person.GetInvestorOID(IDNo)
 
@@ -47,10 +47,10 @@
 
     End Function
 
-    Public Shared Function GetContractSummary(IDNo As String, TaxFreeInd As Boolean) As Get_ContractSummary
+    Public Shared Function GetContractSummary(IDNo As String, PortfolioTypeID As Integer) As Get_ContractSummary
 
       Try
-        Dim product_name As String = GlobalAPI.GetProductName(TaxFreeInd)
+        Dim product_name As String = GlobalAPI.GetProductName(PortfolioTypeID)
         Dim ContractSummaries As List(Of Get_ContractSummary) = (From s As Get_ContractSummary In GetContractSummaries(IDNo)
                                                                  Where s.product = product_name AndAlso s.status <> ContractStatus.Done
                                                                  Order By s.commencement_date Descending
@@ -59,7 +59,7 @@
         Return cs
       Catch ex As Exception
         Singular.Web.WebError.LogError(ex, "API.GlobalAPI.Contract.GetContract",
-                                       String.Format("IDNo: '{0}', TaxFreeInd: {1}", IDNo, TaxFreeInd.ToString()))
+                                       String.Format("IDNo: '{0}', AccountID: {1}", IDNo, PortfolioTypeID.ToString()))
         Return Nothing
       End Try
 
@@ -91,7 +91,7 @@
                                                Optional ByRef contractSummary As CSLib.API.GlobalAPI.Contract.Get_ContractSummary = Nothing) As Boolean
 
       Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
-      If contractSummary Is Nothing Then contractSummary = CSLib.API.GlobalAPI.Contract.GetContractSummary(Investor.IDNo, TaxFree)
+      If contractSummary Is Nothing Then contractSummary = CSLib.API.GlobalAPI.Contract.GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
       If contractSummary Is Nothing Then
         If AutoAdd Then
           'create it
@@ -101,11 +101,11 @@
             CSLib.API.GlobalAPI.Person.PostPerson(Investor, Portfolio)
           Else
             'create the contract
-            CSLib.API.GlobalAPI.Contract.PostContract(Investor.IDNo, TaxFree)
+            CSLib.API.GlobalAPI.Contract.PostContract(Investor.IDNo, Portfolio.PortfolioTypeID)
           End If
           'check again if the contractSummary has been created
           System.Threading.Thread.Sleep(1000)
-          contractSummary = CSLib.API.GlobalAPI.Contract.GetContractSummary(Investor.IDNo, TaxFree)
+          contractSummary = CSLib.API.GlobalAPI.Contract.GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
           If contractSummary IsNot Nothing Then
             ' Set this to true if the contractSummary did not exist and we added it.
             WasAdded = True
@@ -122,9 +122,9 @@
 
     End Function
 
-    Shared Function GetContractBalances(IDNo As String, TaxFreeInd As Boolean, Optional ByRef c As Get_ContractSummary = Nothing) As PortfolioBalance
+    Shared Function GetContractBalances(IDNo As String, TaxFreeInd As Boolean, PortfolioTypeID As Integer, Optional ByRef c As Get_ContractSummary = Nothing) As PortfolioBalance
 
-      If c Is Nothing Then c = GetContractSummary(IDNo, TaxFreeInd)
+      If c Is Nothing Then c = GetContractSummary(IDNo, PortfolioTypeID)
       If c Is Nothing Then Return Nothing
 
       Dim contract_oid As String = c.id
@@ -232,9 +232,9 @@
 
     End Class
 
-    Public Shared Function GetContractXIRR(IDNo As String, TaxFreeInd As Boolean, EndDate As DateTime) As Get_Contract_XIRR
+    Public Shared Function GetContractXIRR(IDNo As String, PortfolioTypeID As Integer, EndDate As DateTime) As Get_Contract_XIRR
 
-      Dim c = GetContractSummary(IDNo, TaxFreeInd)
+      Dim c = GetContractSummary(IDNo, PortfolioTypeID)
 
       If c Is Nothing Then Return Nothing
 

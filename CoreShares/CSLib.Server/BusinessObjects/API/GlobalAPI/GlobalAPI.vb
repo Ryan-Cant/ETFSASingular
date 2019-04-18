@@ -182,14 +182,31 @@
 
     End Function
 
-    Friend Shared Function GetProductName(TaxFreeInd As Boolean) As String
+    'Issue here with the new product name
+    'Friend Shared Function GetProductName(TaxFreeInd As Boolean) As String
+
+    '  Dim product_name As String = ""
+    '  If TaxFreeInd Then
+    '    product_name = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).TaxFreeSavingsPlanName
+    '  Else
+    '    product_name = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).NormalInvestmentPlanName
+    '  End If
+    '  Return product_name
+
+    'End Function
+
+    Friend Shared Function GetProductName(PortfolioTypeID As Integer) As String
 
       Dim product_name As String = ""
-      If TaxFreeInd Then
-        product_name = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).TaxFreeSavingsPlanName
-      Else
-        product_name = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).NormalInvestmentPlanName
-      End If
+
+      Select Case (PortfolioTypeID)
+        Case CommonData.Enums.PortfolioTypeID.Normal
+          product_name = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).NormalInvestmentPlanName
+        Case CommonData.Enums.PortfolioTypeID.TaxFree
+          product_name = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).TaxFreeSavingsPlanName
+        Case CommonData.Enums.PortfolioTypeID.RetirementAnnuity
+          product_name = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).RetirementAnnuityPlanName
+      End Select
       Return product_name
 
     End Function

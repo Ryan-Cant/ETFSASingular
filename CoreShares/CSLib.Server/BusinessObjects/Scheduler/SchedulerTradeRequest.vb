@@ -138,7 +138,7 @@ Namespace Scheduler
                     Dim self_link As String = ""
                     Dim FailedReason As String = ""
                     If API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, tr.Amount, pm.PaymentMethod,
-                                                                           New Dictionary(Of String, Decimal) From {{instrument.InstrumentCode, 100.0}}, "", FailedReason, self_link) Then
+                                                                           New Dictionary(Of String, Decimal) From {{instrument.InstrumentCode, 100.0}}, portfolio.PortfolioTypeID, "", FailedReason, self_link) Then
 
                       tr.self_link = self_link
                       purchase.MarkAsSent()
@@ -217,7 +217,7 @@ Namespace Scheduler
                 While StartDate < Now
                   StartDate = StartDate.AddMonths(1)
                 End While
-                CSLib.API.GlobalAPI.Contributions.PostRecurringContribution(i.IDNo, pt.TaxFree, TotalAmount, StartDate, InstrumentAmounts, bank_oid)
+                CSLib.API.GlobalAPI.Contributions.PostRecurringContribution(i.IDNo, pt.TaxFree, TotalAmount, StartDate, InstrumentAmounts, bank_oid, p.PortfolioTypeID)
                 rtr.MarkAsSent()
               End If
             End If
