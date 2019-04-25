@@ -18,7 +18,7 @@
     ''' </summary>
     ''' <param name="IDNo">SA ID number of the person</param>
     ''' <param name="investor_oid">Leave blank if unknown</param>
-    ''' <param name="TaxFreeInd"></param>
+    ''' <param name="PortfolioTypeID"></param>
     ''' <returns></returns>
     ''' <remarks></remarks>
     Public Shared Function PostContract(IDNo As String, PortfolioTypeID As Integer, Optional investor_oid As String = "")
@@ -90,7 +90,6 @@
     Public Shared Function CheckContract(Investor As Investors.Investor, Portfolio As Investors.Portfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False,
                                                Optional ByRef contractSummary As CSLib.API.GlobalAPI.Contract.Get_ContractSummary = Nothing) As Boolean
 
-      Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
       If contractSummary Is Nothing Then contractSummary = CSLib.API.GlobalAPI.Contract.GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
       If contractSummary Is Nothing Then
         If AutoAdd Then

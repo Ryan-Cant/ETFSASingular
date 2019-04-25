@@ -120,7 +120,7 @@ Namespace Scheduler
 
                   Dim self_link As String = ""
                   Dim FailedReason As String = ""
-                  API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, TotalAmount, pm.PaymentMethod, InstrumentAmounts, bank_oid, FailedReason, self_link)
+                  API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, TotalAmount, pm.PaymentMethod, InstrumentAmounts, portfolio.PortfolioTypeID, bank_oid, FailedReason, self_link)
                   For Each tr In purchase.TradeRequestList
                     tr.self_link = self_link
                     If Not String.IsNullOrEmpty(FailedReason) Then

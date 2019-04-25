@@ -113,12 +113,13 @@
         Dim AnnualTotal As Decimal = 0
         Dim LifetimeTotal As Decimal = 0
         If elements.Count > 0 Then
-          If Now.Date > elements(elements.Count - 1).tax_year.end_date Then
+          Dim LastTaxYearIndex = elements.Count - 1
+          If Now.Date > elements(LastTaxYearIndex).tax_year.end_date Then
             AnnualTotal = 0
           Else
-            AnnualTotal = elements(elements.Count - 1).year_total.number
+            AnnualTotal = elements(LastTaxYearIndex).year_total.number
           End If
-          LifetimeTotal = elements(elements.Count - 1).lifetime_total.number
+          LifetimeTotal = elements(LastTaxYearIndex).lifetime_total.number
         End If
 
         Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).TaxFreeSavingsPlanName
