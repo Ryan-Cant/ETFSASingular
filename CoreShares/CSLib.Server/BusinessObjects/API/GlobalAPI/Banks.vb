@@ -83,12 +83,6 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Public Shared Function DeleteBankAccount(IDNo As String)
-
-
-
-    End Function
-
   End Class
 
   Public Class BankAccounts

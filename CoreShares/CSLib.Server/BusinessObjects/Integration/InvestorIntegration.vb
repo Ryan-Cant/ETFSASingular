@@ -507,6 +507,7 @@ Namespace Integration
 
       'this will only happen when running from the scheduler
       If System.Web.HttpContext.Current Is Nothing AndAlso Singular.Settings.CurrentUserID = 0 Then Return True
+      'If Debugger.IsAttached Then Return True
 
       Dim Investor = CSLib.Investors.Investor.GetInvestor(CSLib.Security.CSWebSecurity.CurrentIdentity.InvestorID)
       Return (Investor.InvestorStatusID >= CSLib.CommonData.Enums.InvestorStatus.FICAVerified)
@@ -577,7 +578,7 @@ Namespace Integration
 
       Dim IRR As Decimal = 0
 
-      IRR = CSLib.API.GlobalAPI.Contract.GetIRRCalculation(Investor.IDNo, TaxFree)
+      IRR = CSLib.API.GlobalAPI.Contract.GetIRRCalculation(Investor.IDNo, Portfolio.PortfolioTypeID)
       Dim ROTranSummary As CSLib.Investors.ROTransactionSummaryList
 
       ' '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
@@ -603,7 +604,7 @@ Namespace Integration
         ContractBalances = New GlobalAPI.Contract.PortfolioBalance
       Else
         ' Get available Balance from Global Take Global's pending trades into account as well.
-        ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, TaxFree)
+        ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, TaxFree, Portfolio.PortfolioTypeID)
       End If
 
       ContractBalances.IRR = IRR

@@ -276,6 +276,12 @@ Public Class CommonData
       Approved = 4
     End Enum
 
+    Public Enum PortfolioTypeID As Integer
+      Normal = 1
+      TaxFree = 3
+      RetirementAnnuity = 4
+    End Enum
+
   End Class
 
   Shared Sub New()
