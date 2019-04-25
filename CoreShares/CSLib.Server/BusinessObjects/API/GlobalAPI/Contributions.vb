@@ -35,13 +35,14 @@
     End Function
 
     Public Shared Function PostLumpSumContribution(IDNo As String, TaxFreeInd As Boolean, TotalAmount As Decimal, PaymentMethod As String,
-                                              InstrumentAmounts As Dictionary(Of String, Decimal), Optional bank_oid As String = "",
+                                              InstrumentAmounts As Dictionary(Of String, Decimal), PortfolioTypeID As Integer,
+                                                    Optional bank_oid As String = "",
                                                     Optional ByRef FailedReason As String = "",
                                                     Optional ByRef self_link As String = "") As Boolean
 
       Dim result As String = ""
 
-      Dim contract_number As String = Contract.GetContractSummary(IDNo, TaxFreeInd).number
+      Dim contract_number As String = Contract.GetContractSummary(IDNo, PortfolioTypeID).number
 
       Dim d As Date = Now
 
@@ -94,13 +95,13 @@
     End Function
 
     Public Shared Sub PostRecurringContribution(IDNo As String, TaxFreeInd As Boolean, Amount As Integer, StartDate As Date,
-                                                InstrumentAmounts As Dictionary(Of String, Decimal), bank_oid As String)
+                                                InstrumentAmounts As Dictionary(Of String, Decimal), bank_oid As String, PortfolioTypeID As Integer)
 
       'need to follow up with Faan regarding the default bank account
 
       Dim result As String = ""
 
-      Dim contract_number As String = Contract.GetContractSummary(IDNo, TaxFreeInd).number
+      Dim contract_number As String = Contract.GetContractSummary(IDNo, PortfolioTypeID).number
 
       Dim d As Date = Now
 
@@ -112,8 +113,13 @@
         Dim AnnualTotal As Decimal = 0
         Dim LifetimeTotal As Decimal = 0
         If elements.Count > 0 Then
-          AnnualTotal = elements(0).year_total.number
-          LifetimeTotal = elements(0).lifetime_total.number
+          Dim LastTaxYearIndex = elements.Count - 1
+          If Now.Date > elements(LastTaxYearIndex).tax_year.end_date Then
+            AnnualTotal = 0
+          Else
+            AnnualTotal = elements(LastTaxYearIndex).year_total.number
+          End If
+          LifetimeTotal = elements(LastTaxYearIndex).lifetime_total.number
         End If
 
         Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).TaxFreeSavingsPlanName
@@ -148,10 +154,10 @@
 
     End Sub
 
-    Public Shared Function GetRecurringContribution(IDNo As String, TaxFreeInd As Boolean) As Get_RecurringContribution
+    Public Shared Function GetRecurringContribution(IDNo As String, PortfolioTypeID As Integer) As Get_RecurringContribution
 
       Dim RecurringContribution As Get_RecurringContribution = Nothing
-      Dim c = Contract.GetContractSummary(IDNo, TaxFreeInd)
+      Dim c = Contract.GetContractSummary(IDNo, PortfolioTypeID)
       Dim link As String = ""
       If Not IsNothing(c) AndAlso Not IsNothing(c.links) AndAlso c.links.TryGetValue("all_recurring_contributions", link) Then
         Dim [error] As String = ""
@@ -167,10 +173,10 @@
       Return RecurringContribution
     End Function
 
-    Public Shared Function CancelRecurringContribution(IDNo As String, TaxFreeInd As Boolean) As String
+    Public Shared Function CancelRecurringContribution(IDNo As String, PortfolioTypeID As Integer) As String
 
-      Dim product_name As String = GlobalAPI.GetProductName(TaxFreeInd)
-      Dim RecurringContribution As Get_RecurringContribution = GetRecurringContribution(IDNo, TaxFreeInd)
+      Dim product_name As String = GlobalAPI.GetProductName(PortfolioTypeID)
+      Dim RecurringContribution As Get_RecurringContribution = GetRecurringContribution(IDNo, PortfolioTypeID)
       If RecurringContribution IsNot Nothing Then
         Dim link As String = ""
         If RecurringContribution.links.TryGetValue("terminate", link) Then

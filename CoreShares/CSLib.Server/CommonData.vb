@@ -3,9 +3,9 @@ Imports Csla.Serialization
 Public Class CommonData
   Inherits Singular.CommonData.CommonDataBase(Of CSCachedLists)
 
-  Public Const VersionNo As String = "1.0.2.8"
+  Public Const VersionNo As String = "1.0.3.2"
 
-	<Serializable()>
+  <Serializable()>
   Public Class CSCachedLists
     Inherits Singular.CommonData.CommonDataBase(Of CSCachedLists).CachedLists
 
@@ -274,6 +274,12 @@ Public Class CommonData
       PendingApproval = 2
       Rejected = 3
       Approved = 4
+    End Enum
+
+    Public Enum PortfolioTypeID As Integer
+      Normal = 1
+      TaxFree = 3
+      RetirementAnnuity = 4
     End Enum
 
   End Class

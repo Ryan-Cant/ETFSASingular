@@ -21,7 +21,7 @@
 
     Singular.Web.Security.WebPrinciple(Of CSLib.Security.CSIdentity).Login("superu", "p", Singular.Web.Security.AuthType.WindowsAuth)
 
-    Dim contSummary = CSLib.API.GlobalAPI.Contract.GetContractSummary("8301110291089", False)
+    Dim contSummary = CSLib.API.GlobalAPI.Contract.GetContractSummary("8301110291089", 1)
     Dim inv = CSLib.Investors.Investor.GetInvestor(1144)
     CSLib.API.GlobalAPI.Contract.CheckContract(inv, 1311, True)
 
@@ -48,7 +48,7 @@ hell:
 
 
     Dim i = CSLib.Investors.Investor.GetInvestor(554)
-    Dim c = CSLib.API.GlobalAPI.Contract.GetContractSummary(i.IDNo, False)
+    Dim c = CSLib.API.GlobalAPI.Contract.GetContractSummary(i.IDNo, 1)
 
     Dim rec = c.links("recurring_contributions")
 
