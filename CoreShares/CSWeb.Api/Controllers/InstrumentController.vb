@@ -18,9 +18,8 @@ Public Class InstrumentController
 
   End Function
 
-
   ''' <summary>
-  '''Returns all Tradabele Instruments.
+  '''Returns all Tradeable Instruments for a particular portfolio type.
   ''' </summary>
   ''' <returns></returns>
   ''' <remarks></remarks>
@@ -33,6 +32,20 @@ Public Class InstrumentController
 
   End Function
 
+  ' Remove below method after restrictions on tradeable instruments per portfolio type is ready
 
+  ''' <summary>
+  '''Returns all Tradeable Instruments.
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Function GetTradeableInstrumentList() As List(Of Api.Models.Instrument)
+
+    Dim InstrumentList = CSLib.Maintenance.InstrumentList.GetInstrumentList(Nothing, Nothing, False, False)
+    'CSLib.Integration.InvestorIntegration.UpdateInstrumentListPrices(InstrumentList)
+
+    Return GetList(InstrumentList)
+
+  End Function
 
 End Class
