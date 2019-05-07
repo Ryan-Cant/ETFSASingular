@@ -23,7 +23,7 @@ Namespace API.GlobalAPI
 
 		End Sub
 
-    Public Shared Sub PostWithdrawal(IDNo As String, TaxFreeInd As Boolean, RequestedPaymentDate As Date, WithdrawalAmount As Decimal,
+    Public Shared Sub PostWithdrawal(IDNo As String, PortfolioTypeID As Integer, RequestedPaymentDate As Date, WithdrawalAmount As Decimal,
                                      bank_account_oid As String,
                                      InstrumentAmounts As Dictionary(Of String, Decimal),
                                      InstrumentQuantities As Dictionary(Of String, Decimal),
@@ -32,10 +32,10 @@ Namespace API.GlobalAPI
       'need to follow up with Faan regarding the default bank account
 
       Dim result As String = ""
-      Dim c = Contract.GetContractSummary(IDNo, TaxFreeInd)
+      Dim c = Contract.GetContractSummary(IDNo, PortfolioTypeID)
       Dim contract_number As String = c.number
 
-			Dim d As Date = Now
+      Dim d As Date = Now
 
       Dim Withdrawal As New Post_Withdrawal(contract_number, RequestedPaymentDate, bank_account_oid, WithdrawalAmount, InstrumentAmounts, InstrumentQuantities)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(Withdrawal, , False)
