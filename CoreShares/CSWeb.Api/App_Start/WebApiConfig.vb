@@ -9,7 +9,7 @@ Public Class WebApiConfig
     '    name:="DefaultApi", _
     '    routeTemplate:="api/{controller}/{id}", _
     '    defaults:=New With {.id = RouteParameter.Optional} _
-    ') 
+    ')
 
     config.Routes.MapHttpRoute( _
         name:="ControllerAndAction", _
