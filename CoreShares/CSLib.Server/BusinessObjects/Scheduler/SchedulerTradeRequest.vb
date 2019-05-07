@@ -250,7 +250,7 @@ Namespace Scheduler
           Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
 
           'Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccount(bank, investor, True).id
-          Dim contract As CSLib.API.GlobalAPI.Contract.Get_ContractSummary = CSLib.API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID).TaxFree)
+          Dim contract As CSLib.API.GlobalAPI.Contract.Get_ContractSummary = CSLib.API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, portfolio.PortfolioTypeID)
           Dim bank_oid As String = CSLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank, investor, True)
 
           Dim TotalAmount = sale.TradeRequestList.Sum(Function(f) f.Amount)
@@ -272,7 +272,7 @@ Namespace Scheduler
           '  InstrumentAmounts(max) += (100 - TotalAmountSplit)
           'End If
           Dim self_link As String = ""
-          API.GlobalAPI.Withdrawals.PostWithdrawal(investor.IDNo, portfoliotype.TaxFree, Now, TotalAmount, bank_oid, InstrumentAmounts, InstrumentQuantities, self_link)
+          API.GlobalAPI.Withdrawals.PostWithdrawal(investor.IDNo, portfolio.PortfolioTypeID, Now, TotalAmount, bank_oid, InstrumentAmounts, InstrumentQuantities, self_link)
           For Each tr In sale.TradeRequestList
             tr.self_link = self_link
           Next
