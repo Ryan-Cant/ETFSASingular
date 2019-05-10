@@ -532,9 +532,6 @@ Namespace Integration
         End If
       Next
 
-      ' Get available Balance from Global Take Global's pending trades into account as well.
-      'Dim Portfolio = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID).Where(Function(f) f.PortfolioID = PortfolioID).First
-      'Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
       Dim Instrument = CSLib.Maintenance.InstrumentList.GetInstrumentList(InstrumentID).FirstOrDefault
 
       Dim GlobalBalance = GetInvestorPortfolioBalance(Investor, PortfolioID)
@@ -570,7 +567,6 @@ Namespace Integration
 
       Dim PortfolioList = CSLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
       Dim Portfolio = PortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).First
-      Dim TaxFree = CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
 
       Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, True)
 
@@ -584,7 +580,7 @@ Namespace Integration
       ' '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
       Dim NetContributions As Decimal = 0
       Try
-        ROTranSummary = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList(Investor.IDNo, TaxFree)
+        ROTranSummary = CSLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList(Investor.IDNo, Portfolio.PortfolioTypeID)
         NetContributions = ROTranSummary.GetNetAmount()
       Catch ex As Exception
         Singular.Web.WebError.LogError(ex, "GetROTransactionSummaryList", "Failed to get Net Contributions Value for Investor ID: " & Investor.IDNo)
@@ -594,7 +590,7 @@ Namespace Integration
       ' '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
       Dim Dividends As Decimal = 0
       Try
-        Dividends = CSLib.Investors.ROPortfolioDistributionList.GetROPortfolioDistributionList(Investor.IDNo, TaxFree).GetNetAmount()
+        Dividends = CSLib.Investors.ROPortfolioDistributionList.GetROPortfolioDistributionList(Investor.IDNo, Portfolio.PortfolioTypeID).GetNetAmount()
       Catch ex As Exception
         Singular.Web.WebError.LogError(ex, "GetROPortfolioDistributionList", "Failed to get Dividend value for Investor ID: " & Investor.IDNo)
         Dividends = 0.0
@@ -604,12 +600,12 @@ Namespace Integration
         ContractBalances = New GlobalAPI.Contract.PortfolioBalance
       Else
         ' Get available Balance from Global Take Global's pending trades into account as well.
-        ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, TaxFree, Portfolio.PortfolioTypeID)
+        ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, Portfolio.PortfolioTypeID)
       End If
 
       ContractBalances.IRR = IRR
       ContractBalances.NetContributions = NetContributions
-      ContractBalances.Dividends = Dividends ' CSLib.Investors.ROPortfolioDistributionList.GetROPortfolioDistributionList(Investor.IDNo, TaxFree).GetNetAmount
+      ContractBalances.Dividends = Dividends
       'Dim links = (From pt In PendingTrades
       '            Where Not String.IsNullOrEmpty(pt.self_link)
       '            Group By pt.self_link Into Group
@@ -1098,12 +1094,17 @@ Namespace Integration
         Dim Portfolio = CSLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID, Investor.InvestorID)
 
         With Portfolio
-          Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
-          Dim GlobalDoc As Object = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, Portfolio.PortfolioTypeID, StartDate, EndDate)
-          DetailedStatement.DocumentName = IIf(TaxFree, "TaxFree_", "Normal_") + "Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
+          Dim GlobalDoc As Object = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, PortfolioTypeID, StartDate, EndDate)
+          Select Case Portfolio.PortfolioTypeID
+            Case CommonData.Enums.PortfolioTypeID.Normal
+              DetailedStatement.DocumentName = "Normal_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
+            Case CommonData.Enums.PortfolioTypeID.TaxFree
+              DetailedStatement.DocumentName = "TaxFree_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
+            Case CommonData.Enums.PortfolioTypeID.RetirementAnnuity
+              DetailedStatement.DocumentName = "RetirementAnnuity_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
+          End Select
           If IsNothing(GlobalDoc) Then Return Nothing
           DetailedStatement.Document = GlobalDoc
-
 
         End With
 
