@@ -594,7 +594,7 @@ Namespace Integration
       ' '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
       Dim Dividends As Decimal = 0
       Try
-        Dividends = CSLib.Investors.ROPortfolioDistributionList.GetROPortfolioDistributionList(Investor.IDNo, TaxFree).GetNetAmount()
+        Dividends = CSLib.Investors.ROPortfolioDistributionList.GetROPortfolioDistributionList(Investor.IDNo, Portfolio.PortfolioTypeID).GetNetAmount()
       Catch ex As Exception
         Singular.Web.WebError.LogError(ex, "GetROPortfolioDistributionList", "Failed to get Dividend value for Investor ID: " & Investor.IDNo)
         Dividends = 0.0
@@ -1099,11 +1099,17 @@ Namespace Integration
 
         With Portfolio
           Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
-          Dim GlobalDoc As Object = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, StartDate, EndDate)
-          DetailedStatement.DocumentName = IIf(TaxFree, "TaxFree_", "Normal_") + "Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
+          Dim GlobalDoc As Object = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, PortfolioTypeID, StartDate, EndDate)
+          Select Case Portfolio.PortfolioTypeID
+            Case CommonData.Enums.PortfolioTypeID.Normal
+              DetailedStatement.DocumentName = "Normal_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
+            Case CommonData.Enums.PortfolioTypeID.TaxFree
+              DetailedStatement.DocumentName = "TaxFree_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
+            Case CommonData.Enums.PortfolioTypeID.RetirementAnnuity
+              DetailedStatement.DocumentName = "RetirementAnnuity_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
+          End Select
           If IsNothing(GlobalDoc) Then Return Nothing
           DetailedStatement.Document = GlobalDoc
-
 
         End With
 

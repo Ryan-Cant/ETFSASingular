@@ -8,13 +8,13 @@ Namespace API.GlobalAPI
 
   Public Class Switch
 
-    Public Shared Sub PostSwitch(IDNo As String, TaxFreeInd As Boolean, Buy_InstrumentAmounts As Dictionary(Of String, Decimal),
+    Public Shared Sub PostSwitch(IDNo As String, PortfolioTypeID As Integer, Buy_InstrumentAmounts As Dictionary(Of String, Decimal),
                                  Sell_InstrumentAmounts As Dictionary(Of String, Decimal), Sell_InstrumentUnits As Dictionary(Of String, Decimal),
                                  ByRef self_link As String)
 
       Dim result As String = ""
 
-      Dim c = Contract.GetContractSummary(IDNo, TaxFreeInd)
+      Dim c = Contract.GetContractSummary(IDNo, PortfolioTypeID)
       Dim contract_number As String = c.number
       Dim contract_oid As String = c.id
       result = GlobalAPI.GetResponseStreamResult(String.Format("/rest/contracts/urn:tau:persistent:{0}:0/portfolio/total/?cash=Yes&date={1}", contract_oid, Now.ToString("yyyy-MM-dd")), HttpWebRequestType.GET)
