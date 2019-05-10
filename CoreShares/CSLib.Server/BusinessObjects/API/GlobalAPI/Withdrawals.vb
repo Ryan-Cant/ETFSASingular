@@ -16,7 +16,7 @@ Namespace API.GlobalAPI
     Public Shared Sub GetWithdrawalOptions(IDNo As String)
 
       Dim b As Boolean = False
-      Dim contract_number As String = Contract.GetContractSummary(IDNo, b).number
+      Dim contract_number As String = Contract.GetContractSummary(IDNo, CommonData.Enums.PortfolioTypeID.Normal).number
       Dim party_oid As String = Person.GetPersonOID(IDNo)
       Dim a = String.Format("/rest/instructions/withdrawals/options?contract_id=urn:tau:natural:contract:{0}", contract_number)
       Dim result = GlobalAPI.GetResponseStreamResult(a, HttpWebRequestType.GET)
@@ -45,7 +45,7 @@ Namespace API.GlobalAPI
 
     End Sub
 
-    Public Shared Sub PostRecurringWithdrawal(IDNo As String, TaxFreeInd As Boolean, StartDate As Date, EscalationPercentage As Decimal, InitialWithdrawal As Decimal,
+    Public Shared Sub PostRecurringWithdrawal(IDNo As String, PortfolioTypeID As Integer, StartDate As Date, EscalationPercentage As Decimal, InitialWithdrawal As Decimal,
                                               Frequency As String, EscalationMonth As String, bank_account_oid As String,
                                               payee_breakdown_percentage_allocation As Integer, InstrumentAmounts As Dictionary(Of String, Decimal))
 
@@ -53,10 +53,10 @@ Namespace API.GlobalAPI
 
       Dim result As String = ""
 
-      Dim contract_number As String = Contract.GetContractSummary(IDNo, TaxFreeInd).number
+      Dim contract_number As String = Contract.GetContractSummary(IDNo, PortfolioTypeID).number
       Dim party_oid As String = Person.GetPersonOID(IDNo)
 
-			Dim d As Date = Now
+      Dim d As Date = Now
 
       Dim RecurringWithdrawal As New Post_RecurringWithdrawal(StartDate, EscalationPercentage, InitialWithdrawal, Frequency, EscalationMonth, party_oid, bank_account_oid, payee_breakdown_percentage_allocation, InstrumentAmounts)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(RecurringWithdrawal, , False)

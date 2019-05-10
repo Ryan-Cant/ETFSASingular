@@ -47,7 +47,7 @@ Namespace API.GlobalAPI
         End If
         'now create the contract
         Threading.Thread.Sleep(1000)
-        Contract.PostContract(person.personal_detail.id_number, CommonData.Lists.PortFolioTypeList.GetItem(P.PortfolioTypeID).TaxFree, investor_oid)
+        Contract.PostContract(person.personal_detail.id_number, P.PortfolioTypeID, investor_oid)
       Catch ex As Net.WebException
         Dim err As String = ""
         Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
