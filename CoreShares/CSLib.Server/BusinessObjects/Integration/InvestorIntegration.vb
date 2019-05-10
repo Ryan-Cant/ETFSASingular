@@ -1099,7 +1099,7 @@ Namespace Integration
 
         With Portfolio
           Dim TaxFree = CSLib.CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
-          Dim GlobalDoc As Object = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, TaxFree, StartDate, EndDate)
+          Dim GlobalDoc As Object = CSLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, Portfolio.PortfolioTypeID, StartDate, EndDate)
           DetailedStatement.DocumentName = IIf(TaxFree, "TaxFree_", "Normal_") + "Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
           If IsNothing(GlobalDoc) Then Return Nothing
           DetailedStatement.Document = GlobalDoc
