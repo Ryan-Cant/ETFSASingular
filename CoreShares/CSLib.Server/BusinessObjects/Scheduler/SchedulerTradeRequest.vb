@@ -331,7 +331,7 @@ Namespace Scheduler
           End If
 
           Dim self_link As String = ""
-          API.GlobalAPI.Switch.PostSwitch(investor.IDNo, portfoliotype.TaxFree, InstrumentAmountBuy, InstrumentAmountSell, InstrumentUnitsSell, self_link)
+          API.GlobalAPI.Switch.PostSwitch(investor.IDNo, portfolio.PortfolioTypeID, InstrumentAmountBuy, InstrumentAmountSell, InstrumentUnitsSell, self_link)
           For Each tr In switch.TradeRequestList
             tr.self_link = self_link
           Next
