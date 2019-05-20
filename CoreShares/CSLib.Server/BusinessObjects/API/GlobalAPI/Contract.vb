@@ -121,7 +121,7 @@
 
     End Function
 
-    Shared Function GetContractBalances(IDNo As String, TaxFreeInd As Boolean, PortfolioTypeID As Integer, Optional ByRef c As Get_ContractSummary = Nothing) As PortfolioBalance
+    Shared Function GetContractBalances(IDNo As String, PortfolioTypeID As Integer, Optional ByRef c As Get_ContractSummary = Nothing) As PortfolioBalance
 
       If c Is Nothing Then c = GetContractSummary(IDNo, PortfolioTypeID)
       If c Is Nothing Then Return Nothing
@@ -132,7 +132,7 @@
 
       Dim obj = System.Web.Helpers.Json.Decode(result)
 
-      Dim pb As New PortfolioBalance With {.TaxFreeInd = TaxFreeInd, .CashAvailable = obj.cash_value.total.number,
+      Dim pb As New PortfolioBalance With {.CashAvailable = obj.cash_value.total.number,
                                            .AvailableBalance = obj.total.number, .ValuationDate = Convert.ToDateTime(obj.valuation_date)}
       For Each portfolio_values In obj.portfolio_values.elements
         For Each unit_values In portfolio_values.unit_values.elements
@@ -198,7 +198,6 @@
     <Serializable>
     Public Class PortfolioBalance
 
-      Public Property TaxFreeInd As Boolean
       Public Property CashAvailable As Decimal = 0 'Share cash balance from dividends and left over bits from trades
       Public Property CashReserved As Decimal = 0 'Share cash balance from dividends and left over bits from trades
       'Public Property TotalBalance As Decimal = 0
