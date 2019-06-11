@@ -590,7 +590,7 @@ Namespace Integration
       ' '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
       Dim Dividends As Decimal = 0
       Try
-        Dividends = CSLib.Investors.ROPortfolioDistributionList.GetROPortfolioDistributionList(Investor.IDNo, TaxFree).GetNetAmount()
+        Dividends = CSLib.Investors.ROPortfolioDistributionList.GetROPortfolioDistributionList(Investor.IDNo, Portfolio.PortfolioTypeID).GetNetAmount()
       Catch ex As Exception
         Singular.Web.WebError.LogError(ex, "GetROPortfolioDistributionList", "Failed to get Dividend value for Investor ID: " & Investor.IDNo)
         Dividends = 0.0
@@ -1105,7 +1105,6 @@ Namespace Integration
           End Select
           If IsNothing(GlobalDoc) Then Return Nothing
           DetailedStatement.Document = GlobalDoc
-
 
         End With
 
