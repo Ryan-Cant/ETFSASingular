@@ -162,9 +162,9 @@ Namespace Maintenance
       End Set
     End Property
 
-    Public Shared HasTradeCostsProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.HasTradeCosts, "Has Trade Costs", False)
+    Public Shared HasTradeCostsProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.HasTradeCosts, "Has Trade Costs", True)
     ''' <summary>
-    ''' Gets and sets the Old value
+    ''' Gets and sets the Has Trade Costs indicator
     ''' </summary>
     <Display(Name:="HasTradeCosts", Description:="Used to mark instruments that do not attract trade costs."),
     Required(ErrorMessage:="Has Trade Costs is required")>
