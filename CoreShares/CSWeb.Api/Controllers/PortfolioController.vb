@@ -204,6 +204,10 @@ Public Class PortfolioController
         For Each Instrument In InvestorPortfolioBalance.Instruments
           Dim InstrumentBalance = New Api.Models.PortfolioBalance.PortfolioInstrumentBalance
           APIHelpers.BuildModelFromObject(InstrumentBalance, Instrument)
+          Dim currInstrument = CSLib.CommonData.Lists.InstrumentList.GetItemByInstrumentCode(Instrument.InstrumentCode)
+          If currInstrument IsNot Nothing Then
+            InstrumentBalance.HasTradeCosts = currInstrument.HasTradeCosts
+          End If
           .Instruments.Add(InstrumentBalance)
         Next
       End With
