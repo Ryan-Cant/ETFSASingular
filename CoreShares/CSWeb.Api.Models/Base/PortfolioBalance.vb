@@ -30,6 +30,7 @@
     Public Property PriceDate As Date
     Public Property UnitsPending As Decimal = 0
     Public Property ValuePending As Decimal = 0
+    Public Property HasTradeCosts As Boolean
 
   End Class
 
