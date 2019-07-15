@@ -162,6 +162,21 @@ Namespace Maintenance
       End Set
     End Property
 
+    Public Shared HasTradeCostsProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.HasTradeCosts, "Has Trade Costs", True)
+    ''' <summary>
+    ''' Gets and sets the Has Trade Costs indicator
+    ''' </summary>
+    <Display(Name:="HasTradeCosts", Description:="Used to mark instruments that do not attract trade costs."),
+    Required(ErrorMessage:="Has Trade Costs is required")>
+    Public Property HasTradeCosts() As Boolean
+      Get
+        Return GetProperty(HasTradeCostsProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(HasTradeCostsProperty, Value)
+      End Set
+    End Property
+
 
 #End Region
 
@@ -267,6 +282,7 @@ Namespace Maintenance
           LoadProperty(InstrumentRiskRatingIDProperty, .GetInt32(7))
           LoadProperty(BuyPriceProperty, .GetDecimal(8))
           LoadProperty(SellPriceProperty, .GetDecimal(9))
+          LoadProperty(HasTradeCostsProperty, .GetBoolean(10))
 
         End With
       End Using
@@ -290,6 +306,7 @@ Namespace Maintenance
       cm.Parameters.AddWithValue("@InstrumentRiskRatingID", GetProperty(InstrumentRiskRatingIDProperty))
       cm.Parameters.AddWithValue("@BuyPrice", GetProperty(BuyPriceProperty))
       cm.Parameters.AddWithValue("@SellPrice", GetProperty(SellPriceProperty))
+      cm.Parameters.AddWithValue("@HasTradeCosts", GetProperty(HasTradeCostsProperty))
 
       Return Sub()
                'Post Save
