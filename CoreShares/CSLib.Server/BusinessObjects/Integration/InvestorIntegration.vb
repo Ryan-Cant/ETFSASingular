@@ -1106,7 +1106,6 @@ Namespace Integration
           If IsNothing(GlobalDoc) Then Return Nothing
           DetailedStatement.Document = GlobalDoc
 
-
         End With
 
       Catch ex As Exception
