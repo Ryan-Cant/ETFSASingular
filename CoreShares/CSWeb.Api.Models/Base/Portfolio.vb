@@ -34,6 +34,14 @@ Public Class Portfolio
   ''' <remarks></remarks>
   Public Property TermsAcceptedDate As Date?
 
+  ''' <summary>
+  ''' This date will be populated once the user has accepted the Terms for the specific portfolio type.
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property ReinvestDividends As Boolean
+
 End Class
 
 
