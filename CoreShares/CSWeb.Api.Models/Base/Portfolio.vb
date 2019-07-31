@@ -35,7 +35,7 @@ Public Class Portfolio
   Public Property TermsAcceptedDate As Date?
 
   ''' <summary>
-  ''' This date will be populated once the user has accepted the Terms for the specific portfolio type.
+  ''' Users decision on whether or not to reinvest their dividends.
   ''' </summary>
   ''' <value></value>
   ''' <returns></returns>
