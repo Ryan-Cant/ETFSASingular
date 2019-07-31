@@ -34,6 +34,14 @@ Public Class Portfolio
   ''' <remarks></remarks>
   Public Property TermsAcceptedDate As Date?
 
+  ''' <summary>
+  ''' Users decision on whether or not to reinvest their dividends.
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property ReinvestDividends As Boolean
+
 End Class
 
 
