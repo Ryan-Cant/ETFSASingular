@@ -49,30 +49,19 @@ Public Class InvestorDetailsVM
         InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList(-1, 0)
     End Sub
 
-    <Singular.Web.WebCallable>
-    Public Shared Function CheckUserID(UserIDChanged As Integer) As Singular.Web.Result
-        Try
-            If (UserIDChanged = Singular.Security.CurrentIdentity.UserID) = False Then
-                Return New Singular.Web.Result(True)
-            End If
-            Return New Singular.Web.Result(False, "Changes cannot be authorised by the same user that created the change")
-        Catch ex As Exception
-            Return New Singular.Web.Result(False, "ErrorID: " & Singular.Web.WebError.LogError(ex))
-        End Try
-    End Function
+  <Singular.Web.WebCallable>
+  Public Shared Function CheckUserID(UserIDChanged As Integer) As Singular.Web.Result
+    Try
+      If (UserIDChanged = Singular.Security.CurrentIdentity.UserID) = False Then
+        Return New Singular.Web.Result(True)
+      End If
+      Return New Singular.Web.Result(False, "Changes cannot be authorised by the same user that created the change")
+    Catch ex As Exception
+      Return New Singular.Web.Result(False, "ErrorID: " & Singular.Web.WebError.LogError(ex))
+    End Try
+  End Function
 
-    '<Singular.Web.WebCallable>
-    'Public Shared Function AuthoriseChange(InvestorHistory As InvestorHistory, AuthoriseOrReject As Integer) As InvestorHistory
-    '    With InvestorHistory
-    '        .UserIDAuthorised = Singular.Security.CurrentIdentity.UserID
-    '        .AuthDateTime = DateTime.Now
-    '        .ChangeStatus = AuthoriseOrReject
-    '    End With
-    '    Dim save = InvestorHistory.TrySave(GetType(InvestorHistoryList))
-    '    Return save.SavedObject
-    'End Function
-
-    <Singular.Web.WebCallable>
+  <Singular.Web.WebCallable>
     Public Shared Function AuthoriseChange(InvestorHistory As InvestorHistory, AuthoriseOrReject As Integer) As InvestorHistoryList
         With InvestorHistory
             .UserIDAuthorised = Singular.Security.CurrentIdentity.UserID
