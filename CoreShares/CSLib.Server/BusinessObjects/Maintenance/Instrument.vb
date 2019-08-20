@@ -177,6 +177,33 @@ Namespace Maintenance
       End Set
     End Property
 
+    Public Shared SmallImageProperty As PropertyInfo(Of Singular.Documents.TemporaryDocumentNotRequired) = RegisterProperty(Of Singular.Documents.TemporaryDocumentNotRequired)(Function(c) c.SmallImage)
+    <Singular.DataAnnotations.ObjectProperty(True), Singular.DataAnnotations.FileInput(AllowOverwrite:=True)>
+    Public Property SmallImage As Singular.Documents.TemporaryDocumentNotRequired
+      Get
+        If GetProperty(SmallImageProperty) Is Nothing Then
+          SmallImage = New Singular.Documents.TemporaryDocumentNotRequired
+        End If
+        Return GetProperty(SmallImageProperty)
+      End Get
+      Set(value As Singular.Documents.TemporaryDocumentNotRequired)
+        SetProperty(SmallImageProperty, value)
+      End Set
+    End Property
+
+    Public Shared LargeImageProperty As PropertyInfo(Of Singular.Documents.TemporaryDocumentNotRequired) = RegisterProperty(Of Singular.Documents.TemporaryDocumentNotRequired)(Function(c) c.LargeImage)
+    <Singular.DataAnnotations.ObjectProperty(True), Singular.DataAnnotations.FileInput(AllowOverwrite:=True)>
+    Public Property LargeImage As Singular.Documents.TemporaryDocumentNotRequired
+      Get
+        If GetProperty(SmallImageProperty) Is Nothing Then
+          SmallImage = New Singular.Documents.TemporaryDocumentNotRequired
+        End If
+        Return GetProperty(LargeImageProperty)
+      End Get
+      Set(value As Singular.Documents.TemporaryDocumentNotRequired)
+        SetProperty(LargeImageProperty, value)
+      End Set
+    End Property
 
 #End Region
 
@@ -284,6 +311,17 @@ Namespace Maintenance
           LoadProperty(SellPriceProperty, .GetDecimal(9))
           LoadProperty(HasTradeCostsProperty, .GetBoolean(10))
 
+          LoadProperty(SmallImageProperty, New Singular.Documents.TemporaryDocumentNotRequired)
+          If .GetValue(11) IsNot Nothing Then
+            SmallImage.SetDocument(.GetInt32(11), .GetString(12))
+          End If
+
+          LoadProperty(LargeImageProperty, New Singular.Documents.TemporaryDocumentNotRequired)
+          If .GetValue(13) IsNot Nothing Then
+            LargeImage.SetDocument(.GetInt32(13), .GetString(14))
+          End If
+
+
         End With
       End Using
 
@@ -307,6 +345,9 @@ Namespace Maintenance
       cm.Parameters.AddWithValue("@BuyPrice", GetProperty(BuyPriceProperty))
       cm.Parameters.AddWithValue("@SellPrice", GetProperty(SellPriceProperty))
       cm.Parameters.AddWithValue("@HasTradeCosts", GetProperty(HasTradeCostsProperty))
+
+      cm.Parameters.AddWithValue("@SmallImageID", SmallImage.DocumentID)
+      cm.Parameters.AddWithValue("@LargeImageID", LargeImage.DocumentID)
 
       Return Sub()
                'Post Save
