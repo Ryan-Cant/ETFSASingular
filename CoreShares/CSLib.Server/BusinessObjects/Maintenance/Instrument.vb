@@ -205,6 +205,30 @@ Namespace Maintenance
       End Set
     End Property
 
+    Public Shared SmallImageIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.SmallImageID)
+    ''' <summary>
+    ''' Gets the SmallImage Document ID
+    ''' </summary>
+    Public ReadOnly Property SmallImageID() As Integer?
+      Get
+        If Not SmallImage Is Nothing Then
+          Return SmallImage.DocumentID
+        End If
+      End Get
+    End Property
+
+    Public Shared LargeImageIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.LargeImageID)
+    ''' <summary>
+    ''' Gets the LargeImage Document ID
+    ''' </summary>
+    Public ReadOnly Property LargeImageID() As Integer?
+      Get
+        If Not LargeImage Is Nothing Then
+          Return LargeImage.DocumentID
+        End If
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "

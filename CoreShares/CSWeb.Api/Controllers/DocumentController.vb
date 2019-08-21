@@ -1,7 +1,8 @@
-﻿Imports System.Net
+﻿Imports System.IO
+Imports System.Net
 Imports System.Web.Http
 Imports System.Net.Http
-
+Imports System.Net.Http.Headers
 
 Public Class DocumentController
   Inherits ApiController
@@ -82,6 +83,23 @@ Public Class DocumentController
 
   End Function
 
+  <HttpGet>
+  <AllowAnonymous>
+  Public Function GetImage(DocumentID As Integer) As HttpResponseMessage
+
+    Dim Image = Singular.Documents.Document.GetDocument(DocumentID)
+    Dim ImageStream = New MemoryStream(Image.Document)
+
+    Dim result As New HttpResponseMessage(HttpStatusCode.OK)
+    result.Content = New StreamContent(ImageStream)
+    result.Content.Headers.ContentType = New Headers.MediaTypeHeaderValue(Singular.Web.WebServices.FileDownloadHandler.GetMimeType(Image.DocumentName))
+    result.Headers.CacheControl = New CacheControlHeaderValue()
+    result.Headers.CacheControl.Public = True
+    result.Headers.CacheControl.MaxAge = TimeSpan.FromDays(180)
+
+    Return result
+
+  End Function
 
   ''' <summary>
   ''' Inserts the supplied document and creates an Investor Document of Type Proof of Residence Document
