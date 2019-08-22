@@ -209,6 +209,7 @@ Namespace Maintenance
     ''' <summary>
     ''' Gets the SmallImage Document ID
     ''' </summary>
+    <Browsable(False)>
     Public ReadOnly Property SmallImageID() As Integer?
       Get
         If Not SmallImage Is Nothing Then
@@ -220,7 +221,8 @@ Namespace Maintenance
     Public Shared LargeImageIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.LargeImageID)
     ''' <summary>
     ''' Gets the LargeImage Document ID
-    ''' </summary>
+    ''' </summary> 
+    <Browsable(False)>
     Public ReadOnly Property LargeImageID() As Integer?
       Get
         If Not LargeImage Is Nothing Then
