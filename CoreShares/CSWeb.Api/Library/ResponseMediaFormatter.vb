@@ -8,6 +8,7 @@ Public Class ResponseMediaFormatter
   Public Sub New()
     SupportedMediaTypes.Add(New System.Net.Http.Headers.MediaTypeHeaderValue("text/json"))
     SupportedMediaTypes.Add(New System.Net.Http.Headers.MediaTypeHeaderValue("application/json"))
+    SupportedMediaTypes.Add(New Headers.MediaTypeHeaderValue("image/jpeg"))
   End Sub
 
   Public Overrides Function CanReadType(type As Type) As Boolean

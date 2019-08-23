@@ -79,5 +79,19 @@
   ''' <remarks></remarks>
   Public Property HasTradeCosts As Boolean
 
+  ''' <summary>
+  ''' ID of the associated small image
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property SmallImageID As Integer
+
+  ''' <summary>
+  ''' ID of the associated large image
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property LargeImageID As Integer
+
 
 End Class
