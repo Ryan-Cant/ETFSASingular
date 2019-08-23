@@ -195,8 +195,8 @@ Namespace Maintenance
     <Singular.DataAnnotations.ObjectProperty(True), Singular.DataAnnotations.FileInput(AllowOverwrite:=True)>
     Public Property LargeImage As Singular.Documents.TemporaryDocumentNotRequired
       Get
-        If GetProperty(SmallImageProperty) Is Nothing Then
-          SmallImage = New Singular.Documents.TemporaryDocumentNotRequired
+        If GetProperty(LargeImageProperty) Is Nothing Then
+          LargeImage = New Singular.Documents.TemporaryDocumentNotRequired
         End If
         Return GetProperty(LargeImageProperty)
       End Get
