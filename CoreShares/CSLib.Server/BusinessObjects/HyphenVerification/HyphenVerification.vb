@@ -370,8 +370,8 @@ Namespace HyphenVerification
     ''' Gets and sets the Result Message value
     ''' </summary>
     <Display(Name:="Result Message", Description:=""),
-    StringLength(30, ErrorMessage:="Result Message cannot be more than 30 characters")>
-  Public Property ResultMessage() As String
+    StringLength(200, ErrorMessage:="Result Message cannot be more than 200 characters")>
+    Public Property ResultMessage() As String
       Get
         Return GetProperty(ResultMessageProperty)
       End Get
