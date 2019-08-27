@@ -83,7 +83,20 @@ Namespace SystemSettings
 		Public Property ThiIsMeAPI_CertificatePath As String
 
 #End Region
+#Region " Hyphen Settings "
+    <Category("Hyphen Settings"), Display(Description:="Hyphen Access Key")>
+    Public Property HyphenAccessKey As String
 
-	End Class
+    <Display(Description:="Hyphen RESTful Secret Key"), CategoryAttribute("Hyphen Settings")>
+    Public Property HyphenSecretKey As String
+
+    <Category("Hyphen Settings"), Display(Description:="Hyphen Key")>
+    Public Property HyphenKey As String
+
+    <Category("Hyphen Settings"), Display(Description:="Hyphen User Profile")>
+    Public Property HyphenUserProfile As String
+#End Region
+
+  End Class
 
 End Namespace

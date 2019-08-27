@@ -40,39 +40,42 @@ Namespace HyphenVerification
 
     Public Sub Verify()
 
-      Dim ProfileCheckSum As String = HyphenUserProfile.Trim & HyphenKey.Trim
-      'ProfileCheckSum = Singular.Encryption.GetStringHash(ProfileCheckSum, Singular.Encryption.HashType.Sha256, False, True)
-      ProfileCheckSum = Singular.Encryption.GetStringHash(ProfileCheckSum, Singular.Encryption.HashType.Sha256, False, Singular.Encryption.ASCIIEncoding.ASCII, True)
-
-      Dim hws As New Hyphen.WebService_AccountvalidationPortTypeClient
-
       For Each HV As HyphenVerification In Me
-
-        HV.RequestVerification(hws, ProfileCheckSum, HyphenUserProfile, HyphenKey)
-
+        HV.RequestSentDateTime = Now
+        HV.SendNewRequestREST()
       Next
-
-      'Me.Save()
 
     End Sub
 
     Public Sub Query()
 
-      Dim ProfileCheckSum As String = HyphenUserProfile.Trim & HyphenKey.Trim
-      'ProfileCheckSum = Singular.Encryption.GetStringHash(ProfileCheckSum, Singular.Encryption.HashType.Sha256, False, True)
-      ProfileCheckSum = Singular.Encryption.GetStringHash(ProfileCheckSum, Singular.Encryption.HashType.Sha256, False, Singular.Encryption.ASCIIEncoding.ASCII, True)
-
-      Dim hws As New Hyphen.WebService_AccountvalidationPortTypeClient
-
       For Each HV As HyphenVerification In Me
-
-        HV.QueryVerification(hws, ProfileCheckSum, HyphenUserProfile, HyphenKey)
-
+        HV.QueryRequestRest()
       Next
 
-      'Me.Save()
-
     End Sub
+
+    Public Function GetFailedVerifiationText() As String
+      Dim Body As String = ""
+      For Each child As HyphenVerification In Me
+        If child.ResponseDateTime.HasValue Then
+
+          If Not child.AccountIDMatch Then
+            Body &= child.IDNo & ": ID Number does not match Bank Account No." & vbCrLf
+          End If
+          If Not child.AccountExists Then
+            Body &= child.IDNo & ": Bank Account does not exist." & vbCrLf
+          End If
+          If Not child.AccountAcceptsCredits Then
+            Body &= child.IDNo & ": Bank Account does not accept credits." & vbCrLf
+          End If
+          If Not child.AccountOpen Then
+            Body &= child.IDNo & ": Bank Account is closed." & vbCrLf
+          End If
+        End If
+      Next
+      Return Body
+    End Function
 
 #End Region
 

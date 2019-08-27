@@ -22,6 +22,10 @@
         .AddBinding(Singular.Web.KnockoutBindingString.click, "testTradeRequestSchedule()")
       End With
 
+      With h.Button("Test Hyphen Schedule Program", Singular.Web.ButtonMainStyle.Primary, Singular.Web.ButtonSize.Normal, Singular.Web.FontAwesomeIcon.blank)
+        .AddBinding(Singular.Web.KnockoutBindingString.click, "testHyphenSchedule()")
+      End With
+
     End Using
     %>
   
@@ -41,6 +45,12 @@
 
     function testTradeRequestSchedule() {
       ViewModel.CallServerMethod('TestTradeRequestSchedule', {}, function (result) {
+        Singular.ShowMessage('Execute', 'Complete');
+      });
+    }
+
+    function testHyphenSchedule() {
+      ViewModel.CallServerMethod('TestHyphenSchedule', {}, function (result) {
         Singular.ShowMessage('Execute', 'Complete');
       });
     }
