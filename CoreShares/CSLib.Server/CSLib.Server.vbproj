@@ -127,6 +127,7 @@
     <Compile Include="BusinessObjects\CallCentre\ROInvestorList.vb" />
     <Compile Include="BusinessObjects\CallCentre\UserComment.vb" />
     <Compile Include="BusinessObjects\CallCentre\UserCommentList.vb" />
+    <Compile Include="BusinessObjects\HyphenVerification\HyphenRESTClient.vb" />
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerification.vb" />
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerificationList.vb" />
     <Compile Include="BusinessObjects\Integration\InvestorIntegration.vb" />
