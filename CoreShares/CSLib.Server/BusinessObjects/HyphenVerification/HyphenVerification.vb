@@ -568,7 +568,8 @@ Namespace HyphenVerification
       Me.AccountOpenGreaterThreeMonths = HyphenResponse(ResponseData.accountOpenGtThreeMonths)
       Me.HyphenReference = ResponseData.transactionReference
       Me.InitialsMatch = HyphenResponse(ResponseData.initialMatch)
-      Me.Surname = HyphenResponse(ResponseData.lastNameMatch)
+      Me.SurnameNameMatch = HyphenResponse(ResponseData.lastNameMatch)
+      Me.ResultCode = ResponseData.messageCode
 
     End Sub
 
@@ -621,7 +622,7 @@ Namespace HyphenVerification
         Me.HyphenReference = Response.transactionReference
         Me.InitialsMatch = HyphenResponse(Response.initialMatch)
         Me.SurnameNameMatch = HyphenResponse(Response.lastNameMatch)
-        Me.ResultCode = Response.MessageCode
+        'Me.ResultCode = Response.MessageCode
         Me.ResultMessage = Response.messageDescription
         Me.ResponseDateTime = Now
       End If

@@ -14,9 +14,6 @@ Namespace HyphenVerification
   Public Class HyphenVerificationList
     Inherits SingularBusinessListBase(Of HyphenVerificationList, HyphenVerification)
 
-    Dim HyphenUserProfile As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GeneralSettings).HyphenUserProfile
-    Dim HyphenKey As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GeneralSettings).HyphenKey
-
 #Region " Business Methods "
 
     Public Function GetItem(HyphenVerificationID As Integer) As HyphenVerification
@@ -54,28 +51,6 @@ Namespace HyphenVerification
       Next
 
     End Sub
-
-    Public Function GetFailedVerifiationText() As String
-      Dim Body As String = ""
-      For Each child As HyphenVerification In Me
-        If child.ResponseDateTime.HasValue Then
-
-          If Not child.AccountIDMatch Then
-            Body &= child.IDNo & ": ID Number does not match Bank Account No." & vbCrLf
-          End If
-          If Not child.AccountExists Then
-            Body &= child.IDNo & ": Bank Account does not exist." & vbCrLf
-          End If
-          If Not child.AccountAcceptsCredits Then
-            Body &= child.IDNo & ": Bank Account does not accept credits." & vbCrLf
-          End If
-          If Not child.AccountOpen Then
-            Body &= child.IDNo & ": Bank Account is closed." & vbCrLf
-          End If
-        End If
-      Next
-      Return Body
-    End Function
 
 #End Region
 
