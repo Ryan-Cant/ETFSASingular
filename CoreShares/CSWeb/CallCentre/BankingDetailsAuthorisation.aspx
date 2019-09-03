@@ -5,21 +5,21 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 
   <%
-      Using h = Helpers
+    Using h = Helpers
 
-          With h.Toolbar()
+      With h.Toolbar()
         .Helpers.HTML.Heading2("Banking Details Authorisation")
 
-          End With
+      End With
 
-          h.MessageHolder()
+      h.MessageHolder()
 
-          With h.FieldSet("Find")
-              .Helpers.EditorRowFor(Function(c) c.FindIDNo)
-              With .Helpers.Button(Singular.Web.DefinedButtonType.Find)
-                  .AddBinding(Singular.Web.KnockoutBindingString.click, "Refetch()")
-              End With
-          End With
+      With h.FieldSet("Find")
+        .Helpers.EditorRowFor(Function(c) c.FindIDNo)
+        With .Helpers.Button(Singular.Web.DefinedButtonType.Find)
+          .AddBinding(Singular.Web.KnockoutBindingString.click, "Refetch()")
+        End With
+      End With
 
       'With h.FieldSet("Save")
       '    With Helpers.Button("Save")
@@ -33,7 +33,7 @@
 
         .FirstRow.AddColumn(Function(c) c.InvestorName, 250)
         .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo, 250)
-        
+
 
         With .FirstRow.AddColumn("")
           With .Helpers.Button("View")
@@ -41,7 +41,7 @@
             .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
           End With
         End With
-        
+
         'With .FirstRow.AddColumn("")
         '  With .Helpers.Button("Edit")
         '    .AddBinding(Singular.Web.KnockoutBindingString.click, "GetInvestor($data);ViewModel.EditInd(true)")
@@ -56,16 +56,16 @@
           With .FirstRow.AddColumn(Function(c) c.DocumentTypeID, 200)
             .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.CreatedBy Is Nothing)
           End With
-                
+
           'With .FirstRow.AddColumn("Document")
           '  .Style.Width = 250
           '  .Helpers.LinkFor(, Function(c) c.DocumentName, "#").AddBinding(Singular.Web.KnockoutBindingString.click, "Singular.DoPostBack('GetDocument', DocumentID())")
           'End With
-          
+
           With .FirstRow.AddColumn("Document")
             With .Helpers.DocumentManager()
-              .AllowOverwrite = True
-            
+              .AllowOverwrite = False
+
             End With
             .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 0)
             .AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.CreatedBy Is Nothing)
@@ -82,7 +82,7 @@
           '  '.Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
           'End With
           'Function(c) c.Done = 0 AndAlso 
-       
+
 
           'Update
           With .FirstRow.AddColumn("")
@@ -94,19 +94,19 @@
             With .Helpers.HTMLTag("span", "Updating...")
               .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 1)
             End With
-              
-          
+
+
             With .Helpers.HTMLTag("span", "You not Authorired to reject/authorise this Document")
               .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.CreatedBy Is Nothing AndAlso c.CreatedBy = ViewModel.currentUserID)
             End With
-      
-             
+
+
             With .Helpers.Image
               .AddBinding(Singular.Web.KnockoutBindingString.src, "'../Singular/Images/' + (AuthType() == 1 ? 'IconAuth.png' : 'IconError.png')")
               .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 2)
             End With
           End With
-          
+
           'Save
           With .FirstRow.AddColumn("")
             With .Helpers.Button("Save")
@@ -145,7 +145,7 @@
               .ColSpan = 4
             End With
           End With
-     
+
         End With
       End With
 
@@ -185,8 +185,8 @@
 
       '    End With
       'End With
-      
-      
+
+
       'Investor dialog
       'With h.Div
       '  .Bindings.AddDialogBinding(Function(c) c.EditInd, Function(c) "Investor Details", "OnDialogClose")
@@ -205,10 +205,10 @@
       '    .Helpers.EditorRowFor(Function(c) c.City)
       '    .Helpers.EditorRowFor(Function(c) c.Suburb)
       '    .Helpers.EditorRowFor(Function(c) c.PostalCode)
-     
+
       '    '.Helpers.DocumentManager().AllowOverwrite = True
-       
-       
+
+
       '    With .Helpers.Button("Save")
       '      ' .AddBinding(Singular.Web.KnockoutBindingString.click, "Save($data)")
       '      .AddBinding(Singular.Web.KnockoutBindingString.click, "Singular.SendCommand('Save')")
@@ -230,7 +230,7 @@
           .Helpers.ReadOnlyRowFor(Function(c) c.AccountNo)
           .Helpers.ReadOnlyRowFor(Function(c) c.BranchCode)
           .Helpers.ReadOnlyRowFor(Function(c) c.FailedMessage)
-         
+
 
         End With
 
