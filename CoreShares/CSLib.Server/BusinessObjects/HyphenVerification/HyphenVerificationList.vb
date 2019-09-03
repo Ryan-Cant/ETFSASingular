@@ -14,9 +14,6 @@ Namespace HyphenVerification
   Public Class HyphenVerificationList
     Inherits SingularBusinessListBase(Of HyphenVerificationList, HyphenVerification)
 
-    Dim HyphenUserProfile As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GeneralSettings).HyphenUserProfile
-    Dim HyphenKey As String = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.GeneralSettings).HyphenKey
-
 #Region " Business Methods "
 
     Public Function GetItem(HyphenVerificationID As Integer) As HyphenVerification
@@ -40,37 +37,18 @@ Namespace HyphenVerification
 
     Public Sub Verify()
 
-      Dim ProfileCheckSum As String = HyphenUserProfile.Trim & HyphenKey.Trim
-      'ProfileCheckSum = Singular.Encryption.GetStringHash(ProfileCheckSum, Singular.Encryption.HashType.Sha256, False, True)
-      ProfileCheckSum = Singular.Encryption.GetStringHash(ProfileCheckSum, Singular.Encryption.HashType.Sha256, False, Singular.Encryption.ASCIIEncoding.ASCII, True)
-
-      Dim hws As New Hyphen.WebService_AccountvalidationPortTypeClient
-
       For Each HV As HyphenVerification In Me
-
-        HV.RequestVerification(hws, ProfileCheckSum, HyphenUserProfile, HyphenKey)
-
+        HV.RequestSentDateTime = Now
+        HV.SendNewRequestREST()
       Next
-
-      'Me.Save()
 
     End Sub
 
     Public Sub Query()
 
-      Dim ProfileCheckSum As String = HyphenUserProfile.Trim & HyphenKey.Trim
-      'ProfileCheckSum = Singular.Encryption.GetStringHash(ProfileCheckSum, Singular.Encryption.HashType.Sha256, False, True)
-      ProfileCheckSum = Singular.Encryption.GetStringHash(ProfileCheckSum, Singular.Encryption.HashType.Sha256, False, Singular.Encryption.ASCIIEncoding.ASCII, True)
-
-      Dim hws As New Hyphen.WebService_AccountvalidationPortTypeClient
-
       For Each HV As HyphenVerification In Me
-
-        HV.QueryVerification(hws, ProfileCheckSum, HyphenUserProfile, HyphenKey)
-
+        HV.QueryRequestRest()
       Next
-
-      'Me.Save()
 
     End Sub
 

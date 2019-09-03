@@ -3,14 +3,16 @@ Imports Csla
 Imports Csla.Serialization
 Imports Csla.Data
 Imports System.ComponentModel
+Imports System.Net
 Imports System.ComponentModel.DataAnnotations
+Imports System.IO
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
 #End If
 
 Namespace HyphenVerification
 
-  <Serializable()> _
+  <Serializable()>
   Public Class HyphenVerification
     Inherits SingularBusinessBase(Of HyphenVerification)
 
@@ -23,7 +25,7 @@ Namespace HyphenVerification
     ''' Gets the ID value
     ''' </summary>
     <Display(AutoGenerateField:=False), Key>
-  Public ReadOnly Property HyphenVerificationID() As Integer
+    Public ReadOnly Property HyphenVerificationID() As Integer
       Get
         Return GetProperty(HyphenVerificationIDProperty)
       End Get
@@ -35,7 +37,7 @@ Namespace HyphenVerification
     ''' </summary>
     <Display(Name:="Investor Bank Detail", Description:=""),
     Required(ErrorMessage:="Investor Bank Detail required")>
-  Public Property InvestorBankDetailID() As Integer?
+    Public Property InvestorBankDetailID() As Integer?
       Get
         Return GetProperty(InvestorBankDetailIDProperty)
       End Get
@@ -50,7 +52,7 @@ Namespace HyphenVerification
     ''' </summary>
     <Display(Name:="Account Holder Relationship", Description:=""),
     StringLength(20, ErrorMessage:="Account Holder Relationship cannot be more than 20 characters")>
-  Public Property AccountHolderRelationship() As String
+    Public Property AccountHolderRelationship() As String
       Get
         Return GetProperty(AccountHolderRelationshipProperty)
       End Get
@@ -65,7 +67,7 @@ Namespace HyphenVerification
     ''' </summary>
     <Display(Name:="Bank", Description:=""),
     StringLength(50, ErrorMessage:="Bank cannot be more than 50 characters")>
-  Public Property Bank() As String
+    Public Property Bank() As String
       Get
         Return GetProperty(BankProperty)
       End Get
@@ -80,7 +82,7 @@ Namespace HyphenVerification
     ''' </summary>
     <Display(Name:="Branch Code", Description:=""),
     StringLength(50, ErrorMessage:="Branch Code cannot be more than 50 characters")>
-  Public Property BranchCode() As String
+    Public Property BranchCode() As String
       Get
         Return GetProperty(BranchCodeProperty)
       End Get
@@ -95,7 +97,7 @@ Namespace HyphenVerification
     ''' </summary>
     <Display(Name:="Account Type", Description:=""),
     StringLength(50, ErrorMessage:="Account Type cannot be more than 50 characters")>
-  Public Property AccountType() As String
+    Public Property AccountType() As String
       Get
         Return GetProperty(AccountTypeProperty)
       End Get
@@ -110,7 +112,7 @@ Namespace HyphenVerification
     ''' </summary>
     <Display(Name:="Account Number", Description:=""),
     StringLength(30, ErrorMessage:="Account Number cannot be more than 30 characters")>
-  Public Property AccountNumber() As String
+    Public Property AccountNumber() As String
       Get
         Return GetProperty(AccountNumberProperty)
       End Get
@@ -125,7 +127,7 @@ Namespace HyphenVerification
     ''' </summary>
     <Display(Name:="Bank Account Name", Description:=""),
     StringLength(100, ErrorMessage:="Bank Account Name cannot be more than 100 characters")>
-  Public Property BankAccountName() As String
+    Public Property BankAccountName() As String
       Get
         Return GetProperty(BankAccountNameProperty)
       End Get
@@ -140,7 +142,7 @@ Namespace HyphenVerification
     ''' </summary>
     <Display(Name:="First Name", Description:=""),
     StringLength(15, ErrorMessage:="First Name cannot be more than 15 characters")>
-  Public Property FirstName() As String
+    Public Property FirstName() As String
       Get
         Return GetProperty(FirstNameProperty)
       End Get
@@ -155,7 +157,7 @@ Namespace HyphenVerification
     ''' </summary>
     <Display(Name:="Surname", Description:=""),
     StringLength(30, ErrorMessage:="Surname cannot be more than 30 characters")>
-  Public Property Surname() As String
+    Public Property Surname() As String
       Get
         Return GetProperty(SurnameProperty)
       End Get
@@ -170,7 +172,7 @@ Namespace HyphenVerification
     ''' </summary>
     <Display(Name:="Maiden Surname", Description:=""),
     StringLength(30, ErrorMessage:="Maiden Surname cannot be more than 30 characters")>
-  Public Property MaidenSurname() As String
+    Public Property MaidenSurname() As String
       Get
         Return GetProperty(MaidenSurnameProperty)
       End Get
@@ -185,7 +187,7 @@ Namespace HyphenVerification
     ''' </summary>
     <Display(Name:="ID No", Description:=""),
     StringLength(15, ErrorMessage:="ID No cannot be more than 15 characters")>
-  Public Property IDNo() As String
+    Public Property IDNo() As String
       Get
         Return GetProperty(IDNoProperty)
       End Get
@@ -215,7 +217,7 @@ Namespace HyphenVerification
     ''' </summary>
     <Display(Name:="Hyphen Reference", Description:=""),
     StringLength(20, ErrorMessage:="Hyphen Reference cannot be more than 20 characters")>
-  Public Property HyphenReference() As String
+    Public Property HyphenReference() As String
       Get
         Return GetProperty(HyphenReferenceProperty)
       End Get
@@ -229,7 +231,7 @@ Namespace HyphenVerification
     ''' Gets and sets the Response Date Time value
     ''' </summary>
     <Display(Name:="Response Date Time", Description:="")>
-  Public Property ResponseDateTime As DateTime?
+    Public Property ResponseDateTime As DateTime?
       Get
         Return GetProperty(ResponseDateTimeProperty)
       End Get
@@ -243,7 +245,7 @@ Namespace HyphenVerification
     ''' Gets and sets the Account Exists value
     ''' </summary>
     <Display(Name:="Account Exists", Description:="")>
-  Public Property AccountExists() As Boolean?
+    Public Property AccountExists() As Boolean?
       Get
         Return GetProperty(AccountExistsProperty)
       End Get
@@ -257,7 +259,7 @@ Namespace HyphenVerification
     ''' Gets and sets the Account ID Match value
     ''' </summary>
     <Display(Name:="Account ID Match", Description:="")>
-  Public Property AccountIDMatch() As Boolean?
+    Public Property AccountIDMatch() As Boolean?
       Get
         Return GetProperty(AccountIDMatchProperty)
       End Get
@@ -271,7 +273,7 @@ Namespace HyphenVerification
     ''' Gets and sets the Initials Match value
     ''' </summary>
     <Display(Name:="Initials Match", Description:="")>
-  Public Property InitialsMatch() As Boolean?
+    Public Property InitialsMatch() As Boolean?
       Get
         Return GetProperty(InitialsMatchProperty)
       End Get
@@ -285,7 +287,7 @@ Namespace HyphenVerification
     ''' Gets and sets the Surname Name Match value
     ''' </summary>
     <Display(Name:="Surname Name Match", Description:="")>
-  Public Property SurnameNameMatch() As Boolean?
+    Public Property SurnameNameMatch() As Boolean?
       Get
         Return GetProperty(SurnameNameMatchProperty)
       End Get
@@ -299,7 +301,7 @@ Namespace HyphenVerification
     ''' Gets and sets the Account Open value
     ''' </summary>
     <Display(Name:="Account Open", Description:="")>
-  Public Property AccountOpen() As Boolean?
+    Public Property AccountOpen() As Boolean?
       Get
         Return GetProperty(AccountOpenProperty)
       End Get
@@ -313,7 +315,7 @@ Namespace HyphenVerification
     ''' Gets and sets the Account Accepts Credits value
     ''' </summary>
     <Display(Name:="Account Accepts Credits", Description:="")>
-  Public Property AccountAcceptsCredits() As Boolean?
+    Public Property AccountAcceptsCredits() As Boolean?
       Get
         Return GetProperty(AccountAcceptsCreditsProperty)
       End Get
@@ -327,7 +329,7 @@ Namespace HyphenVerification
     ''' Gets and sets the Account Accepts Debits value
     ''' </summary>
     <Display(Name:="Account Accepts Debits", Description:="")>
-  Public Property AccountAcceptsDebits() As Boolean?
+    Public Property AccountAcceptsDebits() As Boolean?
       Get
         Return GetProperty(AccountAcceptsDebitsProperty)
       End Get
@@ -341,7 +343,7 @@ Namespace HyphenVerification
     ''' Gets and sets the Account Open Greater Three Months value
     ''' </summary>
     <Display(Name:="Account Open Greater Three Months", Description:="")>
-  Public Property AccountOpenGreaterThreeMonths() As Boolean?
+    Public Property AccountOpenGreaterThreeMonths() As Boolean?
       Get
         Return GetProperty(AccountOpenGreaterThreeMonthsProperty)
       End Get
@@ -370,8 +372,8 @@ Namespace HyphenVerification
     ''' Gets and sets the Result Message value
     ''' </summary>
     <Display(Name:="Result Message", Description:=""),
-    StringLength(30, ErrorMessage:="Result Message cannot be more than 30 characters")>
-  Public Property ResultMessage() As String
+    StringLength(200, ErrorMessage:="Result Message cannot be more than 200 characters")>
+    Public Property ResultMessage() As String
       Get
         Return GetProperty(ResultMessageProperty)
       End Get
@@ -404,142 +406,276 @@ Namespace HyphenVerification
 
     End Function
 
-#Region " Hyphen "
+#Region " Rest "
 
-    Public Function RequestVerification(HyphenService As Hyphen.WebService_AccountvalidationPortTypeClient, ProfileCheckSum As String,
-                                        HyphenUserProfile As String, HyphenKey As String) As Boolean
+    Public Sub SendNewRequestREST()
 
-      Dim Response As Hyphen.WebService_AccountValidation_VerifyResponse
-      Me.RequestSentDateTime = Now
-      Response = HyphenService.verifyAccount(HyphenUserProfile, ProfileCheckSum, Me.GetHyphenVerifyRequest(HyphenKey))
+      Dim httpWebRequest = DirectCast(WebRequest.Create("https://ws.hyphen.co.za/webservice/avs/avsRequest"), HttpWebRequest)
+      httpWebRequest.ContentType = "application/json"
+      httpWebRequest.Method = "POST"
 
+      Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
 
-      If Response.resultCode.Trim = "" Then
+        Dim rqst As REST.AvsRequest = GetRESTAvsRequestBody()
+        Dim Serialiser As New Singular.Web.Data.JS.StatelessJSSerialiser(rqst)
+        Serialiser.SortProperties = True
+        Serialiser.RenderGuid = False
+        Dim rqstJSON = Serialiser.GetJSon(Singular.Web.Data.OutputType.JSon)
+
+        streamWriter.Write(rqstJSON)
+        streamWriter.Flush()
+        streamWriter.Close()
+
+      End Using
+
+      Dim Response As New REST.AvsRequstResponse
+
+      Try
+        ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 Or SecurityProtocolType.Tls11 Or SecurityProtocolType.Tls
+
+        Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+        Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+          Dim result = streamReader.ReadToEnd()
+          Response = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(Of REST.AvsRequstResponse)(result)
+        End Using
+      Catch ex As System.Net.WebException
+        Using streamReader = New StreamReader(ex.Response.GetResponseStream())
+          Dim result = streamReader.ReadToEnd()
+          'Throw New Exception("Bank verification error, BankVerificationDetailID " & BankVerificationDetailID & " Hyphen Response: " & result)
+          Response = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(Of REST.AvsRequstResponse)(result)
+        End Using
+      End Try
+
+      If Response.Response.messageCode.Trim = "00000" Then
         'Success
-        Me.ProcessHyphenSuccess(Response)
-        Return True
-      ElseIf Response.resultCode.Trim = "00001" Then
+        ReadAvsResponse(Response)
+      ElseIf Response.Response.messageCode.Trim = "00001" Then
         'TimeOut
-        Me.ProcessHyphenTimeout(Response)
-        Return False
+        ProcessHyphenTimeout(Response)
       Else
         'Error
-        Me.ProcessHyphenFailure(Response)
-        Return False
+        ProcessHyphenFailure(Response)
       End If
 
-    End Function
+    End Sub
 
-    Public Function QueryVerification(HyphenService As Hyphen.WebService_AccountvalidationPortTypeClient, ProfileCheckSum As String,
-                                      HyphenUserProfile As String, HyphenKey As String) As Boolean
+    'NEW REST Query
+    Public Sub QueryRequestRest()
 
-      Dim QResponse As Hyphen.WebService_AccountValidation_QueryResponse
-      QResponse = HyphenService.verifyQuery(HyphenUserProfile, ProfileCheckSum, Me.GetHyphenQueryRequest(HyphenKey))
-      Dim Result As String = QResponse.resultCode.Trim
+      Dim httpWebRequest = DirectCast(WebRequest.Create("https://ws.hyphen.co.za/webservice/avs/avsSearch"), HttpWebRequest)
+      httpWebRequest.ContentType = "application/json"
+      httpWebRequest.Method = "POST"
 
-      If Result.StartsWith("200") Then
-        'Success
-        If QResponse.responses.Length = 0 Then
-          Me.ResponseDateTime = Now
-          Me.ResultCode = Result
-          Me.ResultMessage = "NoDetail"
+      Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
+
+        Dim rqst As REST.AvsSearch = GetRESTAvsSearchBody()
+        Dim Serialiser As New Singular.Web.Data.JS.StatelessJSSerialiser(rqst)
+        Serialiser.SortProperties = True
+        Serialiser.RenderGuid = False
+        Dim rqstJSON = Serialiser.GetJSon(Singular.Web.Data.OutputType.JSon)
+
+        streamWriter.Write(rqstJSON)
+        streamWriter.Flush()
+        streamWriter.Close()
+
+      End Using
+
+      Dim QResponse As New REST.AvsSearchResponse
+
+      Try
+        ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 Or SecurityProtocolType.Tls11 Or SecurityProtocolType.Tls
+
+        Dim httpResponse = DirectCast(httpWebRequest.GetResponse(), HttpWebResponse)
+        Using streamReader = New StreamReader(httpResponse.GetResponseStream())
+          Dim result = streamReader.ReadToEnd()
+          QResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(Of REST.AvsSearchResponse)(result)
+        End Using
+      Catch ex As System.Net.WebException
+        Using streamReader = New StreamReader(ex.Response.GetResponseStream())
+          Dim result = streamReader.ReadToEnd()
+          'Throw New Exception("Bank verification error, BankVerificationDetailID " & BankVerificationDetailID & " Hyphen Response: " & result)
+          QResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(Of REST.AvsSearchResponse)(result)
+        End Using
+      End Try
+
+      If QResponse.success AndAlso QResponse.item.Count > 0 Then
+
+        If QResponse.item(0).accountExists.Trim = "" Then
+          'TimeOut
+          ProcessHyphenTimeout(QResponse)
         Else
-          Me.ProcessHyphenSuccess(QResponse.responses(0))
+          'Success
+          ReadSearchResponse(QResponse)
         End If
-        Return True
-      ElseIf Result = "00001" Then
-        'TimeOut
-        Me.ProcessHyphenTimeout(QResponse.responses(0))
-        Return False
+
       Else
         'Error
-        Me.ProcessHyphenFailure(QResponse.responses(0))
-        Return True
-      End If
-    End Function
-
-    Public Function GetHyphenVerifyRequest(HyphenKey As String) As Hyphen.WebService_AccountValidation_VerifyRequest
-
-      Dim CheckSumString As String = ""
-
-
-      Dim Request As Hyphen.WebService_AccountValidation_VerifyRequest = New Hyphen.WebService_AccountValidation_VerifyRequest
-
-      Request.accountNumber = Me.AccountNumber.Trim
-      Request.branchCode = Me.BranchCode.Trim
-      Request.idNumber = Me.IDNo.Replace("/", "")
-      Request.initials = ""
-      Request.lastName = Me.Surname
-      Request.requestTimeout = 0
-      CheckSumString = Request.requestTimeout & Request.accountNumber & Request.branchCode & Request.idNumber & Request.initials & Request.lastName & HyphenKey
-      'Request.checkSum = Singular.Encryption.GetStringHash(CheckSumString, Singular.Encryption.HashType.Sha256, False, True)
-      Request.checkSum = Singular.Encryption.GetStringHash(CheckSumString, Singular.Encryption.HashType.Sha256, False, Singular.Encryption.ASCIIEncoding.ASCII, True)
-
-      Return Request
-
-    End Function
-
-    Public Sub ProcessHyphenSuccess(ByVal Response As Hyphen.WebService_AccountValidation_VerifyResponse)
-      If Response.resultCode.Trim = "" Then
-        Me.AccountAcceptsCredits = HyphenResponse(Response.accountAcceptCredits)
-        Me.AccountAcceptsDebits = HyphenResponse(Response.accountAcceptDebits)
-        Me.AccountIDMatch = HyphenResponse(Response.accountIdMatch)
-        Me.AccountExists = HyphenResponse(Response.accountExists)
-        Me.AccountOpen = HyphenResponse(Response.accountOpen)
-        Me.AccountOpenGreaterThreeMonths = HyphenResponse(Response.accountOpenGreater3Months)
-        Me.HyphenReference = Response.uniqueReference
-        Me.InitialsMatch = HyphenResponse(Response.initialsMatch)
-        Me.SurnameNameMatch = HyphenResponse(Response.surnameNameMatch)
-        Me.ResultCode = Response.resultCode
-        Me.ResultMessage = Response.resultMessage
-        Me.ResponseDateTime = Now
+        ProcessHyphenFailure(QResponse)
       End If
 
     End Sub
 
-    Public Sub ProcessHyphenTimeout(ByVal Response As Hyphen.WebService_AccountValidation_VerifyResponse)
-      Me.ResultCode = Response.resultCode
-      Me.ResultMessage = Response.resultMessage
-      Me.HyphenReference = Response.uniqueReference
-    End Sub
+    Public Function GetRESTAvsSearchBody() As REST.AvsSearch
 
-    Public Sub ProcessHyphenFailure(ByVal Response As Hyphen.WebService_AccountValidation_VerifyResponse)
-      Me.ResultCode = Response.resultCode
-      Me.ResultMessage = Response.resultMessage
-      Me.HyphenReference = Response.uniqueReference
-      Me.ResponseDateTime = Now
-    End Sub
+      Dim QRequest As New REST.AvsSearch
 
-    Public Function GetHyphenQueryRequest(HyphenKey As String) As Hyphen.WebService_AccountValidation_QueryRequest
+      QRequest.RequestData.transactionReference = Me.HyphenReference
 
-      Dim CheckSumString As String = ""
-
-      Dim QRequest As Hyphen.WebService_AccountValidation_QueryRequest = New Hyphen.WebService_AccountValidation_QueryRequest
-
-      'QRequest.accountNumber = Me.AccountNumber
-      'QRequest.idNumber = Me.IDNumber
-      'QRequest.lastName = Me.LastName
-      QRequest.uniqueReference = Me.HyphenReference
-      CheckSumString = QRequest.accountNumber & QRequest.idNumber & QRequest.lastName & QRequest.uniqueReference & HyphenKey
-      'QRequest.checkSum = Singular.Encryption.GetStringHash(CheckSumString, Singular.Encryption.HashType.Sha256, False, True)
-      QRequest.checkSum = Singular.Encryption.GetStringHash(CheckSumString, Singular.Encryption.HashType.Sha256, False, Singular.Encryption.ASCIIEncoding.ASCII, True)
+      SetRequestAuthorisation(QRequest)
 
       Return QRequest
 
     End Function
 
+    Public Sub ReadSearchResponse(ByVal Response As REST.AvsSearchResponse)
+
+      With Response
+
+        If .success AndAlso .item.Count > 0 Then
+          ProcessHyphenSuccess(.item(0))
+          Me.ResultMessage = IIf(.errmsg.Trim = "", "Successful", .errmsg.Trim)
+          Me.ResponseDateTime = Now
+        End If
+
+      End With
+
+      MarkDirty()
+    End Sub
+
+    Public Sub ReadAvsResponse(ByVal Response As REST.AvsRequstResponse)
+
+      With Response
+
+        If .Response.messageCode.Trim = "00000" Then
+          ReadResponseData(.Response)
+          Me.ResultCode = .Response.messageCode
+          Me.ResultMessage = .Response.messageDescription
+          Me.ResponseDateTime = Now
+        End If
+
+      End With
+
+      MarkDirty()
+    End Sub
+
+    Private Sub ReadResponseData(ByVal ResponseData As REST.AvsResponseData)
+
+      Me.AccountAcceptsCredits = HyphenResponse(ResponseData.accountAcceptsCredits)
+      Me.AccountAcceptsDebits = HyphenResponse(ResponseData.accountAcceptsDebits)
+      Me.AccountIDMatch = HyphenResponse(ResponseData.accountIdMatch)
+      Me.AccountExists = HyphenResponse(ResponseData.accountExists)
+      Me.AccountOpen = HyphenResponse(ResponseData.accountOpen)
+      Me.AccountOpenGreaterThreeMonths = HyphenResponse(ResponseData.accountOpenGtThreeMonths)
+      Me.HyphenReference = ResponseData.transactionReference
+      Me.InitialsMatch = HyphenResponse(ResponseData.initialMatch)
+      Me.SurnameNameMatch = HyphenResponse(ResponseData.lastNameMatch)
+      Me.ResultCode = ResponseData.messageCode
+
+    End Sub
+
+    Public Function GetRESTAvsRequestBody() As REST.AvsRequest
+
+      Dim Request As New REST.AvsRequest
+
+      Request.RequestData.accountNumber = Me.AccountNumber
+      Request.RequestData.branchCode = Me.BranchCode
+      Request.RequestData.idNumber = Me.IDNo.Replace("/", "")
+      Request.RequestData.initials = ""
+      Request.RequestData.lastName = Me.Surname.ToUpper()
+
+      SetRequestAuthorisation(Request)
+
+      Return Request
+
+    End Function
+
+    Private Sub SetRequestAuthorisation(ByRef Request As REST.AvsRequestBase)
+
+      Request.Authorisation.AccessKey = Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).HyphenAccessKey
+      Request.Authorisation.RequestDateTime = Now.ToString("yyyy-MM-dd HH:mm:ss.FFF")
+
+      Dim RequestDataStr = ""
+
+      If TypeOf Request Is REST.AvsRequest Then
+        RequestDataStr = Singular.Web.Data.JSonWriter.SerialiseObject(CType(Request, REST.AvsRequest).RequestData, , False, Singular.Web.Data.OutputType.JSon, False)
+      ElseIf TypeOf Request Is REST.AvsSearch Then
+        RequestDataStr = Singular.Web.Data.JSonWriter.SerialiseObject(CType(Request, REST.AvsSearch).RequestData, , False, Singular.Web.Data.OutputType.JSon, False)
+      End If
+
+      Dim RequestTokenString As String = Request.Authorisation.AccessKey & " " & Request.Authorisation.RequestDateTime & " ""RequestData"":" & RequestDataStr
+      Request.Authorisation.RequestToken = Singular.Encryption.GetStringHash(RequestTokenString, Singular.Encryption.HashType.HmacSha256, False, Singular.Encryption.ASCIIEncoding.UTF8,, Singular.SystemSettings.GetSystemSetting(Of CSLib.SystemSettings.APISettings).HyphenSecretKey.Trim)
+
+    End Sub
+
+#End Region
+
+#Region " Hyphen "
+
+    Public Sub ProcessHyphenSuccess(ByVal Response)
+      If Response.MessageCode.Trim = "" Then
+        Me.AccountAcceptsCredits = HyphenResponse(Response.accountAcceptsCredits)
+        Me.AccountAcceptsDebits = HyphenResponse(Response.accountAcceptsDebits)
+        Me.AccountIDMatch = HyphenResponse(Response.accountIdMatch)
+        Me.AccountExists = HyphenResponse(Response.accountExists)
+        Me.AccountOpen = HyphenResponse(Response.accountOpen)
+        Me.AccountOpenGreaterThreeMonths = HyphenResponse(Response.accountOpenGtThreeMonths)
+        Me.HyphenReference = Response.transactionReference
+        Me.InitialsMatch = HyphenResponse(Response.initialMatch)
+        Me.SurnameNameMatch = HyphenResponse(Response.lastNameMatch)
+        'Me.ResultCode = Response.MessageCode
+        Me.ResultMessage = Response.messageDescription
+        Me.ResponseDateTime = Now
+      End If
+
+    End Sub
+
+    Public Sub ProcessHyphenTimeout(ByVal Response As REST.AvsResponseBase)
+
+      If TypeOf Response Is REST.AvsRequstResponse Then
+        With CType(Response, REST.AvsRequstResponse)
+          Me.RequestSentDateTime = Now
+          Me.ResultCode = .Response.messageCode
+          Me.ResultMessage = .Response.messageDescription
+          Me.HyphenReference = .Response.transactionReference
+        End With
+      ElseIf TypeOf Response Is REST.AvsSearchResponse Then
+        With CType(Response, REST.AvsSearchResponse)
+          If .item.Count > 0 Then
+            Me.ResultMessage = .errmsg
+            Me.RequestSentDateTime = Now
+            Me.HyphenReference = .item(0).transactionReference
+          End If
+        End With
+      End If
+
+      MarkDirty()
+    End Sub
+
+    Public Sub ProcessHyphenFailure(ByVal Response As REST.AvsResponseBase)
+
+      If TypeOf Response Is REST.AvsRequstResponse Then
+        With CType(Response, REST.AvsRequstResponse)
+          Me.ResultCode = .Response.messageCode
+          Me.ResultMessage = .Response.messageDescription
+          Me.HyphenReference = .Response.transactionReference
+        End With
+      ElseIf TypeOf Response Is REST.AvsSearchResponse Then
+        With CType(Response, REST.AvsSearchResponse)
+          If .item.Count > 0 Then
+            Me.ResultMessage = .errmsg
+            Me.HyphenReference = .item(0).transactionReference
+          End If
+        End With
+      End If
+      Me.ResponseDateTime = Now
+
+      MarkDirty()
+    End Sub
+
     Public Function HyphenResponse(response As String) As Boolean?
       '00 = yes
       '01 = no
       '99 = n/a
-      'Select Case response
-      '  Case "00"
-      '    Return True
-      '  Case "01"
-      '    Return False
-      '  Case "99"
-      '    Return System.Windows.Forms.CheckState.Indeterminate
-      'End Select
       If response = "00" Then
         Return True
       End If

@@ -174,7 +174,7 @@ Namespace Scheduler
         Dim p = Me.Portfolio(rtr.InvestorID, rtr.PortfolioID)
         Dim i = Me.Investor(p.InvestorID)
         Dim pt = CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID)
-        CSLib.API.GlobalAPI.Contributions.CancelRecurringContribution(i.IDNo, pt.TaxFree)
+        CSLib.API.GlobalAPI.Contributions.CancelRecurringContribution(i.IDNo, pt.PortfolioTypeID)
         rtr.CancelSubmittedDateTime = Now
       Next
       RecurringTradeRequestList_Active.TrySave()

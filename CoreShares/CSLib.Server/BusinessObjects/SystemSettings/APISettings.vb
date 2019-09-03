@@ -84,6 +84,15 @@ Namespace SystemSettings
 
 #End Region
 
-	End Class
+#Region " Hyphen Settings "
+    <Category("Hyphen Settings"), Display(Description:="Hyphen Access Key")>
+    Public Property HyphenAccessKey As String
+
+    <Display(Description:="Hyphen RESTful Secret Key"), CategoryAttribute("Hyphen Settings")>
+    Public Property HyphenSecretKey As String
+
+#End Region
+
+  End Class
 
 End Namespace
