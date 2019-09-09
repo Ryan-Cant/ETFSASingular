@@ -22,9 +22,9 @@ Public Class InvestorDetailsVM
     Protected Overrides Sub Setup()
         MyBase.Setup()
 
-        InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList(-1, 0)
+    InvestorHistoryList = InvestorHistoryList.NewInvestorHistoryList()
 
-        ClientDataProvider.AddDataSource("BankList", CSLib.CommonData.Lists.BankList, False)
+    ClientDataProvider.AddDataSource("BankList", CSLib.CommonData.Lists.BankList, False)
 
     End Sub
 
@@ -40,8 +40,8 @@ Public Class InvestorDetailsVM
                 InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList(-1, 0)
 
             Case "Find"
-                InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList(IDNo:=CommandArgs.ClientArgs)
-        End Select
+        InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList(IDNo:=CommandArgs.ClientArgs, Authorised:=False)
+    End Select
     End Sub
 
     <Singular.Web.WebCallable>
@@ -63,13 +63,28 @@ Public Class InvestorDetailsVM
 
   <Singular.Web.WebCallable>
     Public Shared Function AuthoriseChange(InvestorHistory As InvestorHistory, AuthoriseOrReject As Integer) As InvestorHistoryList
-        With InvestorHistory
-            .UserIDAuthorised = Singular.Security.CurrentIdentity.UserID
-            .AuthDateTime = DateTime.Now
-            .ChangeStatus = AuthoriseOrReject
-        End With
-        InvestorHistory.TrySave(GetType(InvestorHistoryList))
-        Return InvestorHistoryList.GetInvestorHistoryList(-1, 0)
+    With InvestorHistory
+      .UserIDAuthorised = Singular.Security.CurrentIdentity.UserID
+      .AuthDateTime = DateTime.Now
+      .ChangeStatus = AuthoriseOrReject
+    End With
+    Dim Investor = CSLib.Investors.Investor.GetInvestor(InvestorHistory.InvestorID)
+    With Investor
+      .FirstName = InvestorHistory.FirstName
+      .Surname = InvestorHistory.Surname
+      .IDNo = InvestorHistory.IDNo
+      .Title = InvestorHistory.Title
+      .TaxNumber = InvestorHistory.TaxNumber
+      .ProvinceID = InvestorHistory.ProvinceID
+      .AddressLine1 = InvestorHistory.AddressLine1
+      .AddressLine2 = InvestorHistory.AddressLine2
+      .City = InvestorHistory.City
+      .Suburb = InvestorHistory.Suburb
+      .PostalCode = InvestorHistory.PostalCode
+    End With
+    InvestorHistory.TrySave(GetType(InvestorHistoryList))
+    Investor.TrySave(GetType(InvestorList))
+    Return InvestorHistoryList.GetInvestorHistoryList(-1, 0)
     End Function
 
     <Singular.Web.WebCallable>
