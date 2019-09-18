@@ -52,6 +52,7 @@ Namespace Investors
       Public FetchAll As Boolean = False
       Public Property IDNo As String
       Public Property Authorised As Boolean
+
       Public Sub New()
 
 
@@ -88,7 +89,6 @@ Namespace Investors
       Return DataPortal.Fetch(Of InvestorHistoryList)(New Criteria() With {.IDNo = IDNo, .Authorised = Authorised})
 
     End Function
-
 
     'Overloaded method to return InvestorHistoryList object provided that the changeStatus and InvestorID match the record
     Public Shared Function GetInvestorHistoryList(InvestorID As Integer, ChangeStatus As Integer) As InvestorHistoryList
