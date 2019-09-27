@@ -82,8 +82,14 @@ Public Class InvestorDetailsVM
       .Suburb = InvestorHistory.Suburb
       .PostalCode = InvestorHistory.PostalCode
     End With
-    InvestorHistory.TrySave(GetType(InvestorHistoryList))
-    Investor.TrySave(GetType(InvestorList))
+    Try
+      Investor.TrySave(GetType(InvestorList))
+      InvestorHistory.TrySave(GetType(InvestorHistoryList))
+    Catch ex As Exception
+      Singular.Web.WebError.LogError(ex, "AuthoriseChange")
+    End Try
+
+
     Return InvestorHistoryList.GetInvestorHistoryList(-1, 0)
     End Function
 
