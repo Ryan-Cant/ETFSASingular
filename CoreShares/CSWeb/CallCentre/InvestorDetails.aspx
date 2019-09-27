@@ -125,21 +125,22 @@
     }
 
     var Authorise = function(InvestorHistory){
-        ViewModel.CallServerMethod('AuthoriseChange', { InvestorHistory: InvestorHistory.Serialise(), AuthoriseOrReject: 1 }, function (investorHistoryList) {
-            ViewModel.InvestorHistoryList(investorHistoryList);
+        ViewModel.CallServerMethod('AuthoriseChange', { InvestorHistory: InvestorHistory.Serialise(), AuthoriseOrReject: 1 }, function (result) {
+          ViewModel.InvestorHistoryList(investorHistoryList);
+          ViewModel.SelectedHistory.Set(result.Data);
+          location.reload();
         });
-        UpdateInvestor(InvestorHistory)
     }
 
     var Reject = function(InvestorHistory){
         ViewModel.CallServerMethod('AuthoriseChange', { InvestorHistory: InvestorHistory.Serialise(), AuthoriseOrReject: 2 }, function (investorHistoryList) {
-            ViewModel.InvestorHistoryList(investorHistoryList);
+          ViewModel.InvestorHistoryList(investorHistoryList);
         },true);
 }
 
     var UpdateInvestor = function(InvestorHistory){
         ViewModel.CallServerMethod('UpdateInvestor', { InvestorHistory: InvestorHistory.Serialise() }, function (result) {
-            ViewModel.SelectedHistory.Set(result.Data);
+           
         });
     }
 
