@@ -1,10 +1,11 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" 
+﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master"
   CodeBehind="InvestorDetails.aspx.vb" Inherits="CSWeb.InvestorDetails" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
-    
-<%
+
+  <%
     Using h = Helpers
 
         With h.Toolbar()
@@ -79,7 +80,7 @@
 
     End Using
 
-    %>
+  %>
 
   <script type="text/javascript">
 
@@ -126,22 +127,17 @@
 
     var Authorise = function(InvestorHistory){
         ViewModel.CallServerMethod('AuthoriseChange', { InvestorHistory: InvestorHistory.Serialise(), AuthoriseOrReject: 1 }, function (investorHistoryList) {
-            ViewModel.InvestorHistoryList(investorHistoryList);
+          ViewModel.InvestorHistoryList(investorHistoryList);
+          ViewModel.SelectedHistory.Set(InvestorHistory);
+          location.reload();
         });
-        UpdateInvestor(InvestorHistory)
     }
 
     var Reject = function(InvestorHistory){
         ViewModel.CallServerMethod('AuthoriseChange', { InvestorHistory: InvestorHistory.Serialise(), AuthoriseOrReject: 2 }, function (investorHistoryList) {
-            ViewModel.InvestorHistoryList(investorHistoryList);
+          ViewModel.InvestorHistoryList(investorHistoryList);
         },true);
 }
-
-    var UpdateInvestor = function(InvestorHistory){
-        ViewModel.CallServerMethod('UpdateInvestor', { InvestorHistory: InvestorHistory.Serialise() }, function (result) {
-            ViewModel.SelectedHistory.Set(result.Data);
-        });
-    }
 
     //RejectReason: doc.RejectReason(),
     var Refetch = function () {
