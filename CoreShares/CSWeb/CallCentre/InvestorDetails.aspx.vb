@@ -4,50 +4,50 @@ Imports CSLib.Investors
 
 
 Public Class InvestorDetails
-    Inherits CSPageBase(Of InvestorDetailsVM)
+  Inherits CSPageBase(Of InvestorDetailsVM)
 
 End Class
 
 Public Class InvestorDetailsVM
-    Inherits CSViewModel(Of InvestorDetailsVM)
+  Inherits CSViewModel(Of InvestorDetailsVM)
 
-    Public Property ROInvestorList As ROInvestorList
-    Public Property InvestorHistoryList As InvestorHistoryList
-    Public Property SelectedInvestor As Documents.ROInvestor
-    Public Property SelectedHistory As InvestorHistory
+  Public Property ROInvestorList As ROInvestorList
+  Public Property InvestorHistoryList As InvestorHistoryList
+  Public Property SelectedInvestor As Documents.ROInvestor
+  Public Property SelectedHistory As InvestorHistory
 
-    <System.ComponentModel.DisplayName("ID No")>
-    Public Property FindIDNo As String
+  <System.ComponentModel.DisplayName("ID No")>
+  Public Property FindIDNo As String
 
-    Protected Overrides Sub Setup()
-        MyBase.Setup()
+  Protected Overrides Sub Setup()
+    MyBase.Setup()
 
     InvestorHistoryList = InvestorHistoryList.NewInvestorHistoryList()
 
     ClientDataProvider.AddDataSource("BankList", CSLib.CommonData.Lists.BankList, False)
 
-    End Sub
+  End Sub
 
-    Protected Overrides Sub HandleCommand(Command As String, CommandArgs As Singular.Web.CommandArgs)
-        MyBase.HandleCommand(Command, CommandArgs)
+  Protected Overrides Sub HandleCommand(Command As String, CommandArgs As Singular.Web.CommandArgs)
+    MyBase.HandleCommand(Command, CommandArgs)
 
-        Select Case Command
+    Select Case Command
             'Case "GetDocument"
             '    Dim DocInfo = Documents.RODocument.GetDocument(CommandArgs.ClientArgs)
             '    SendFile(DocInfo(0), DocInfo(1), True)
 
-            Case "Refetch"
-                InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList(-1, 0)
+      Case "Refetch"
+        InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList(-1, 0)
 
-            Case "Find"
+      Case "Find"
         InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList(IDNo:=CommandArgs.ClientArgs, Authorised:=False)
     End Select
-    End Sub
+  End Sub
 
-    <Singular.Web.WebCallable>
-    Public Sub Reload()
-        InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList(-1, 0)
-    End Sub
+  <Singular.Web.WebCallable>
+  Public Sub Reload()
+    InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList(-1, 0)
+  End Sub
 
   <Singular.Web.WebCallable>
   Public Shared Function CheckUserID(UserIDChanged As Integer) As Singular.Web.Result
@@ -62,7 +62,7 @@ Public Class InvestorDetailsVM
   End Function
 
   <Singular.Web.WebCallable>
-    Public Shared Function AuthoriseChange(InvestorHistory As InvestorHistory, AuthoriseOrReject As Integer) As InvestorHistoryList
+  Public Shared Function AuthoriseChange(InvestorHistory As InvestorHistory, AuthoriseOrReject As Integer) As InvestorHistoryList
     With InvestorHistory
       .UserIDAuthorised = Singular.Security.CurrentIdentity.UserID
       .AuthDateTime = DateTime.Now
@@ -82,53 +82,58 @@ Public Class InvestorDetailsVM
       .Suburb = InvestorHistory.Suburb
       .PostalCode = InvestorHistory.PostalCode
     End With
-    Try
-      Investor.TrySave(GetType(InvestorList))
-      InvestorHistory.TrySave(GetType(InvestorHistoryList))
-    Catch ex As Exception
-      Singular.Web.WebError.LogError(ex, "AuthoriseChange")
-    End Try
-
+    Dim SaveHelper = Investor.TrySave(GetType(InvestorList))
+    If SaveHelper.Success Then
+      Dim ListSaveHelper = InvestorHistory.TrySave(GetType(InvestorHistoryList))
+      If Not ListSaveHelper.Success Then
+        Singular.Web.WebError.LogError(IIf(ListSaveHelper.Error Is Nothing, New Exception("Investor HistoryList Error"), ListSaveHelper.Error), "InvestorDetails.aspx", ListSaveHelper.ErrorText)
+        Throw New Exception(ListSaveHelper.ErrorText)
+      End If
+      Else
+      Singular.Web.WebError.LogError(IIf(SaveHelper.Error Is Nothing, New Exception("Invalid Investor"), SaveHelper.Error), "InvestorDetails.aspx", SaveHelper.ErrorText)
+      Throw New Exception(SaveHelper.ErrorText)
+    End If
 
     Return InvestorHistoryList.GetInvestorHistoryList(-1, 0)
-    End Function
 
-    <Singular.Web.WebCallable>
-    Public Shared Sub UpdateInvestor(InvestorHistory As InvestorHistory)
-        Dim InvestorH As InvestorHistory = InvestorHistory
-        Dim OldInvestor As Investor = InvestorList.GetInvestorList(InvestorHistory.InvestorID).FirstOrDefault
+  End Function
 
-        Try
-            With OldInvestor
-                .FirstName = InvestorH.FirstName
-                .Surname = InvestorH.Surname
-                .IDNo = InvestorH.IDNo
-                .Title = InvestorH.Title
-                .TaxNumber = InvestorH.TaxNumber
-                .ProvinceID = InvestorH.ProvinceID
-                .AddressLine1 = InvestorH.AddressLine1
-                .AddressLine2 = InvestorH.AddressLine2
-                .City = InvestorH.City
-                .Suburb = InvestorH.Suburb
-                .PostalCode = InvestorH.PostalCode
-            End With
+  <Singular.Web.WebCallable>
+  Public Shared Sub UpdateInvestor(InvestorHistory As InvestorHistory)
+    Dim InvestorH As InvestorHistory = InvestorHistory
+    Dim OldInvestor As Investor = InvestorList.GetInvestorList(InvestorHistory.InvestorID).FirstOrDefault
 
-            OldInvestor.TrySave(GetType(InvestorList))
-        Catch ex As Exception
+    Try
+      With OldInvestor
+        .FirstName = InvestorH.FirstName
+        .Surname = InvestorH.Surname
+        .IDNo = InvestorH.IDNo
+        .Title = InvestorH.Title
+        .TaxNumber = InvestorH.TaxNumber
+        .ProvinceID = InvestorH.ProvinceID
+        .AddressLine1 = InvestorH.AddressLine1
+        .AddressLine2 = InvestorH.AddressLine2
+        .City = InvestorH.City
+        .Suburb = InvestorH.Suburb
+        .PostalCode = InvestorH.PostalCode
+      End With
 
-        End Try
-    End Sub
+      OldInvestor.TrySave(GetType(InvestorList))
+    Catch ex As Exception
+
+    End Try
+  End Sub
 
 
-    Public Function RefreshLock() As Singular.Web.Result
-        Return New Singular.Web.Result(
-    Sub()
+  Public Function RefreshLock() As Singular.Web.Result
+    Return New Singular.Web.Result(
+Sub()
 
-        Dim cProc As New Singular.CommandProc("CmdProcs.cmdRefreshDocumentLocks", "@UserID", Singular.Security.CurrentIdentity.UserID)
-        cProc.Execute()
+  Dim cProc As New Singular.CommandProc("CmdProcs.cmdRefreshDocumentLocks", "@UserID", Singular.Security.CurrentIdentity.UserID)
+  cProc.Execute()
 
-    End Sub)
-    End Function
+End Sub)
+  End Function
 
 
 End Class
