@@ -66,4 +66,12 @@ Public Class TestVM
     End If
   End Sub
 
+  <Singular.Web.WebCallable>
+  Public Sub TestHyphenSchedule()
+    If Debugger.IsAttached Then
+      Dim x As New CoreShares.Service.HyphenScheduleProgram()
+      x.TestTimeUp()
+    End If
+  End Sub
+
 End Class

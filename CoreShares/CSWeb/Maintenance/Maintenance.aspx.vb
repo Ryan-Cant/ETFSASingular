@@ -4,7 +4,7 @@ Public Class Maintenance
 End Class
 
 Public Class MaintenanceVM
-  Inherits Singular.Web.MaintenanceHelpers.MaintenanceVM
+  Inherits Singular.Web.MaintenanceHelpers.StatelessMaintenanceVM
 
   Protected Overrides Sub Setup()
     MyBase.Setup()
