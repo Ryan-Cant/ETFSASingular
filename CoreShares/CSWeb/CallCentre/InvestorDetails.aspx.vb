@@ -84,12 +84,12 @@ Public Class InvestorDetailsVM
     End With
     Dim SaveHelper = Investor.TrySave(GetType(InvestorList))
     If SaveHelper.Success Then
-      Dim ListSaveHelper = InvestorHistory.TrySave(GetType(InvestorHistoryList))
-      If Not ListSaveHelper.Success Then
-        Singular.Web.WebError.LogError(IIf(ListSaveHelper.Error Is Nothing, New Exception("Investor HistoryList Error"), ListSaveHelper.Error), "InvestorDetails.aspx", ListSaveHelper.ErrorText)
-        Throw New Exception(ListSaveHelper.ErrorText)
+      Dim HistorySaveHelper = InvestorHistory.TrySave(GetType(InvestorHistoryList))
+      If Not HistorySaveHelper.Success Then
+        Singular.Web.WebError.LogError(IIf(HistorySaveHelper.Error Is Nothing, New Exception("Investor HistoryList Error"), HistorySaveHelper.Error), "InvestorDetails.aspx", HistorySaveHelper.ErrorText)
+        Throw New Exception(HistorySaveHelper.ErrorText)
       End If
-      Else
+    Else
       Singular.Web.WebError.LogError(IIf(SaveHelper.Error Is Nothing, New Exception("Invalid Investor"), SaveHelper.Error), "InvestorDetails.aspx", SaveHelper.ErrorText)
       Throw New Exception(SaveHelper.ErrorText)
     End If
