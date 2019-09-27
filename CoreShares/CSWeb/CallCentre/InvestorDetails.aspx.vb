@@ -98,33 +98,6 @@ Public Class InvestorDetailsVM
 
   End Function
 
-  <Singular.Web.WebCallable>
-  Public Shared Sub UpdateInvestor(InvestorHistory As InvestorHistory)
-    Dim InvestorH As InvestorHistory = InvestorHistory
-    Dim OldInvestor As Investor = InvestorList.GetInvestorList(InvestorHistory.InvestorID).FirstOrDefault
-
-    Try
-      With OldInvestor
-        .FirstName = InvestorH.FirstName
-        .Surname = InvestorH.Surname
-        .IDNo = InvestorH.IDNo
-        .Title = InvestorH.Title
-        .TaxNumber = InvestorH.TaxNumber
-        .ProvinceID = InvestorH.ProvinceID
-        .AddressLine1 = InvestorH.AddressLine1
-        .AddressLine2 = InvestorH.AddressLine2
-        .City = InvestorH.City
-        .Suburb = InvestorH.Suburb
-        .PostalCode = InvestorH.PostalCode
-      End With
-
-      OldInvestor.TrySave(GetType(InvestorList))
-    Catch ex As Exception
-
-    End Try
-  End Sub
-
-
   Public Function RefreshLock() As Singular.Web.Result
     Return New Singular.Web.Result(
 Sub()
