@@ -1,0 +1,320 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>ETDatabase</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{a20965ac-cdfc-453c-b9c5-527abca005dd}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql110DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>CSDatabase</RootNamespace>
+    <AssemblyName>CSDatabase</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+    <SccProjectName>SAK</SccProjectName>
+    <SccProvider>SAK</SccProvider>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccLocalPath>SAK</SccLocalPath>
+    <ValidateCasingOnIdentifiers>False</ValidateCasingOnIdentifiers>
+    <TargetDatabase>ETDatabase</TargetDatabase>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="dbo\" />
+    <Folder Include="dbo\Tables\" />
+    <Folder Include="dbo\Functions\" />
+    <Folder Include="Fn\" />
+    <Folder Include="Fn\Functions\" />
+    <Folder Include="tau_live\" />
+    <Folder Include="tau_live\Functions\" />
+    <Folder Include="UpdProcs\" />
+    <Folder Include="UpdProcs\Stored Procedures\" />
+    <Folder Include="RptProcs\" />
+    <Folder Include="RptProcs\Stored Procedures\" />
+    <Folder Include="InsProcs\" />
+    <Folder Include="InsProcs\Stored Procedures\" />
+    <Folder Include="GetProcs\" />
+    <Folder Include="GetProcs\Stored Procedures\" />
+    <Folder Include="DelProcs\" />
+    <Folder Include="DelProcs\Stored Procedures\" />
+    <Folder Include="CmdProcs\" />
+    <Folder Include="CmdProcs\Stored Procedures\" />
+    <Folder Include="Database Triggers\" />
+    <Folder Include="Security\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="dbo\Tables\WebErrors.sql" />
+    <Build Include="dbo\Tables\Users.sql" />
+    <Build Include="dbo\Tables\UserComments.sql" />
+    <Build Include="dbo\Tables\TradeTypes.sql" />
+    <Build Include="dbo\Tables\TradeRequests.sql" />
+    <Build Include="dbo\Tables\ThisIsMeAPILogs.sql" />
+    <Build Include="dbo\Tables\SystemSettingValues.sql" />
+    <Build Include="dbo\Tables\SystemSettings.sql" />
+    <Build Include="dbo\Tables\SmsRecipients.sql" />
+    <Build Include="dbo\Tables\Smses.sql" />
+    <Build Include="dbo\Tables\ServerPrograms.sql" />
+    <Build Include="dbo\Tables\ServerProgramLog.sql" />
+    <Build Include="dbo\Tables\SecurityRoles.sql" />
+    <Build Include="dbo\Tables\SecurityGroupUsers.sql" />
+    <Build Include="dbo\Tables\SecurityGroups.sql" />
+    <Build Include="dbo\Tables\SecurityGroupRoles.sql" />
+    <Build Include="dbo\Tables\Registrations.sql" />
+    <Build Include="dbo\Tables\RecurringTradeRequests.sql" />
+    <Build Include="dbo\Tables\RecurringTradeRequestDetails.sql" />
+    <Build Include="dbo\Tables\Provinces.sql" />
+    <Build Include="dbo\Tables\PortfolioTypes.sql" />
+    <Build Include="dbo\Tables\Portfolios.sql" />
+    <Build Include="dbo\Tables\PaymentMethods.sql" />
+    <Build Include="dbo\Tables\MarketPrices.sql" />
+    <Build Include="dbo\Tables\LoginAudits.sql" />
+    <Build Include="dbo\Tables\LocalisationValues.sql" />
+    <Build Include="dbo\Tables\LocalisationKeys.sql" />
+    <Build Include="dbo\Tables\Languages.sql" />
+    <Build Include="dbo\Tables\InvestorTypes.sql" />
+    <Build Include="dbo\Tables\InvestorTrades.sql" />
+    <Build Include="dbo\Tables\InvestorStatusHistory.sql" />
+    <Build Include="dbo\Tables\InvestorStatus.sql" />
+    <Build Include="dbo\Tables\InvestorStatements.sql" />
+    <Build Include="dbo\Tables\InvestorSimulatedPortfolios.sql" />
+    <Build Include="dbo\Tables\Investors.sql" />
+    <Build Include="dbo\Tables\InvestorRequiredDocumentTypes.sql" />
+    <Build Include="dbo\Tables\InvestorEODBalances.sql" />
+    <Build Include="dbo\Tables\InvestorDocuments.sql" />
+    <Build Include="dbo\Tables\InvestorBankDetails.sql" />
+    <Build Include="dbo\Tables\Instruments.sql" />
+    <Build Include="dbo\Tables\GlobalAPILogs.sql" />
+    <Build Include="dbo\Tables\EmailVerificationTypes.sql" />
+    <Build Include="dbo\Tables\EmailVerifications.sql" />
+    <Build Include="dbo\Tables\Emails.sql" />
+    <Build Include="dbo\Tables\EmailAttachments.sql" />
+    <Build Include="dbo\Tables\DocumentTypes.sql" />
+    <Build Include="dbo\Tables\Documents.sql" />
+    <Build Include="dbo\Tables\DebitOrderFrequencies.sql" />
+    <Build Include="dbo\Tables\Countries.sql" />
+    <Build Include="dbo\Tables\CallTypes.sql" />
+    <Build Include="dbo\Tables\Banks.sql" />
+    <Build Include="dbo\Tables\BankBranches.sql" />
+    <Build Include="dbo\Tables\BankAccountTypes.sql" />
+    <Build Include="dbo\Tables\AuditTrailUsers.sql" />
+    <Build Include="dbo\Tables\AuditTrailTables.sql" />
+    <Build Include="dbo\Tables\AuditTrails.sql" />
+    <Build Include="dbo\Tables\AuditTrailLookups.sql" />
+    <Build Include="dbo\Tables\AuditTrailDetails.sql" />
+    <Build Include="dbo\Tables\APIEvents.sql" />
+    <Build Include="dbo\Functions\HashFunction.sql" />
+    <Build Include="Fn\Functions\GetInvestorID.sql" />
+    <Build Include="Fn\Functions\FormatDate.sql" />
+    <Build Include="Fn\Functions\DateNoTime.sql" />
+    <Build Include="Fn\Functions\DateMonthEnd.sql" />
+    <Build Include="Fn\Functions\DateMonthStart.sql" />
+    <Build Include="Fn\Functions\GetInvestorStatus.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updRegistration.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updUser.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updSystemSettingValue.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updSystemSetting.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updSecurityGroupRole.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updSecurityGroup.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updLocalisationValue.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updLocalisationKey.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updEmailAttachment.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updEmail.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updDocumentType.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updRecurringTradeRequestDetail.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updPortfolio.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updRecurringTradeRequest.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updTradeRequest.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updUserComment.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updTradeType.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updCallType.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updPortfolioType.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updBank.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updLanguage.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updBankAccountType.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updInstrument.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updSchedulerTradeRequest.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updInvestorType.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updEmailVerification.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updInvestorBankDetail.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updInvestorDocument.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updInvestor.sql" />
+    <Build Include="UpdProcs\Stored Procedures\updServerProgramType.sql" />
+    <Build Include="RptProcs\Stored Procedures\rptTradeReport.sql" />
+    <Build Include="RptProcs\Stored Procedures\rptInvestorReport.sql" />
+    <Build Include="RptProcs\Stored Procedures\rptUserCommentList.sql" />
+    <Build Include="InsProcs\Stored Procedures\insDocument.sql" />
+    <Build Include="InsProcs\Stored Procedures\insUser.sql" />
+    <Build Include="InsProcs\Stored Procedures\insDocumentType.sql" />
+    <Build Include="InsProcs\Stored Procedures\insSystemSettingValue.sql" />
+    <Build Include="InsProcs\Stored Procedures\insSystemSetting.sql" />
+    <Build Include="InsProcs\Stored Procedures\insSecurityGroupUser.sql" />
+    <Build Include="InsProcs\Stored Procedures\insSecurityGroupRole.sql" />
+    <Build Include="InsProcs\Stored Procedures\insSecurityGroup.sql" />
+    <Build Include="InsProcs\Stored Procedures\insLocalisationValue.sql" />
+    <Build Include="InsProcs\Stored Procedures\insLocalisationKey.sql" />
+    <Build Include="InsProcs\Stored Procedures\insEmailAttachment.sql" />
+    <Build Include="InsProcs\Stored Procedures\insEmail.sql" />
+    <Build Include="InsProcs\Stored Procedures\insRecurringTradeRequestDetail.sql" />
+    <Build Include="InsProcs\Stored Procedures\insPortfolio.sql" />
+    <Build Include="InsProcs\Stored Procedures\insRecurringTradeRequest.sql" />
+    <Build Include="InsProcs\Stored Procedures\insTradeRequest.sql" />
+    <Build Include="InsProcs\Stored Procedures\insWebGridLayout.sql" />
+    <Build Include="InsProcs\Stored Procedures\insRegistration.sql" />
+    <Build Include="InsProcs\Stored Procedures\insUserComment.sql" />
+    <Build Include="InsProcs\Stored Procedures\insTradeType.sql" />
+    <Build Include="InsProcs\Stored Procedures\insCallType.sql" />
+    <Build Include="InsProcs\Stored Procedures\insPortfolioType.sql" />
+    <Build Include="InsProcs\Stored Procedures\insBank.sql" />
+    <Build Include="InsProcs\Stored Procedures\insLanguage.sql" />
+    <Build Include="InsProcs\Stored Procedures\insBankAccountType.sql" />
+    <Build Include="InsProcs\Stored Procedures\insInstrument.sql" />
+    <Build Include="InsProcs\Stored Procedures\insInvestorType.sql" />
+    <Build Include="InsProcs\Stored Procedures\insEmailVerification.sql" />
+    <Build Include="InsProcs\Stored Procedures\insInvestorBankDetail.sql" />
+    <Build Include="InsProcs\Stored Procedures\insInvestorDocument.sql" />
+    <Build Include="InsProcs\Stored Procedures\insInvestor.sql" />
+    <Build Include="InsProcs\Stored Procedures\insServerProgramProgress.sql" />
+    <Build Include="InsProcs\Stored Procedures\insServerProgramType.sql" />
+    <Build Include="GetProcs\Stored Procedures\getROTradeTypeList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getDocumentList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getDocument.sql" />
+    <Build Include="GetProcs\Stored Procedures\getDocumentTypeList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getROTradeRequestList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getUserList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getSystemSettingValueList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getSystemSettingList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getSecurityGroupRoleList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getSecurityGroupList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getROSecurityRoleList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getROLocalisationValueList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getROLocalisationKeyList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getEmailList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getRecurringTradeRequestDetailList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getPortfolioList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getRecurringTradeRequestList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getTradeRequestList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getRegistrationList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getROCallTypeList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getUserCommentList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getTradeTypeList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getCallTypeList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getTableReferenceList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getPortfolioTypeList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getBankList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getLanguageList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getROProvinceList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getBankAccountTypeList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getInstrumentList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getSchedulerTradeRequestList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getInvestorTypeList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getEmailVerificationList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getInvestorBankDetailList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getInvestorDocumentList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getROPaymentMethodList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getInvestorList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getROScheduleProgressList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getServerProgramTypeList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getROInstrumentList.sql" />
+    <Build Include="GetProcs\Stored Procedures\getROInvestorStatusList.sql" />
+    <Build Include="DelProcs\Stored Procedures\delDocumentType.sql" />
+    <Build Include="DelProcs\Stored Procedures\delUser.sql" />
+    <Build Include="DelProcs\Stored Procedures\delLocalisationValue.sql" />
+    <Build Include="DelProcs\Stored Procedures\delLocalisationKey.sql" />
+    <Build Include="DelProcs\Stored Procedures\delEmailAttachment.sql" />
+    <Build Include="DelProcs\Stored Procedures\delEmail.sql" />
+    <Build Include="DelProcs\Stored Procedures\delRecurringTradeRequestDetail.sql" />
+    <Build Include="DelProcs\Stored Procedures\delPortfolio.sql" />
+    <Build Include="DelProcs\Stored Procedures\delRecurringTradeRequest.sql" />
+    <Build Include="DelProcs\Stored Procedures\delTradeRequest.sql" />
+    <Build Include="DelProcs\Stored Procedures\delRegistration.sql" />
+    <Build Include="DelProcs\Stored Procedures\delUserComment.sql" />
+    <Build Include="DelProcs\Stored Procedures\delTradeType.sql" />
+    <Build Include="DelProcs\Stored Procedures\delCallType.sql" />
+    <Build Include="DelProcs\Stored Procedures\delPortfolioType.sql" />
+    <Build Include="DelProcs\Stored Procedures\delBank.sql" />
+    <Build Include="DelProcs\Stored Procedures\delLanguage.sql" />
+    <Build Include="DelProcs\Stored Procedures\delBankAccountType.sql" />
+    <Build Include="DelProcs\Stored Procedures\delInstrument.sql" />
+    <Build Include="DelProcs\Stored Procedures\delInvestorType.sql" />
+    <Build Include="DelProcs\Stored Procedures\delEmailVerification.sql" />
+    <Build Include="DelProcs\Stored Procedures\delInvestorBankDetail.sql" />
+    <Build Include="DelProcs\Stored Procedures\delInvestorDocument.sql" />
+    <Build Include="DelProcs\Stored Procedures\delSecurityGroupUser.sql" />
+    <Build Include="DelProcs\Stored Procedures\delInvestor.sql" />
+    <Build Include="CmdProcs\Stored Procedures\cmdInsAPIEvent.sql" />
+    <Build Include="CmdProcs\Stored Procedures\cmdVerifyOTP.sql" />
+    <Build Include="CmdProcs\Stored Procedures\cmdCreateOTP.sql" />
+    <Build Include="CmdProcs\Stored Procedures\cmdInsWebError.sql" />
+    <Build Include="CmdProcs\Stored Procedures\WebLogin.sql" />
+    <Build Include="CmdProcs\Stored Procedures\cmdLogJsonResponse.sql" />
+    <Build Include="CmdProcs\Stored Procedures\cmdVerifyPassword.sql" />
+    <Build Include="CmdProcs\Stored Procedures\cmdChangePassword.sql" />
+    <Build Include="CmdProcs\Stored Procedures\cmdUpdateFicaStatus.sql" />
+    <Build Include="CmdProcs\Stored Procedures\cmdUpdatePassword.sql" />
+    <Build Include="CmdProcs\Stored Procedures\cmdClearOldProgramLogs.sql" />
+    <Build Include="CmdProcs\Stored Procedures\cmdStoreHTTPResponse.sql" />
+    <Build Include="CmdProcs\Stored Procedures\cmdInsInvestorStatusHistory.sql" />
+    <Build Include="Database Triggers\tr_AuditTrail_Master.sql" />
+    <Build Include="Security\UpdProcs.sql" />
+    <Build Include="Security\tau_live.sql" />
+    <Build Include="Security\RptProcs.sql" />
+    <Build Include="Security\InsProcs.sql" />
+    <Build Include="Security\GetProcs.sql" />
+    <Build Include="Security\Fn.sql" />
+    <Build Include="Security\DelProcs.sql" />
+    <Build Include="Security\CmdProcs.sql" />
+    <Build Include="Security\Checks.sql" />
+    <Build Include="dbo\Tables\WebGridUserInfo.sql" />
+    <Build Include="dbo\Tables\WebGridInfo.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <ArtifactReference Include="$(DacPacRootPath)\Extensions\Microsoft\SQLDB\Extensions\SqlServer\120\SqlSchemas\master.dacpac">
+      <HintPath>$(DacPacRootPath)\Extensions\Microsoft\SQLDB\Extensions\SqlServer\120\SqlSchemas\master.dacpac</HintPath>
+      <SuppressMissingDependenciesErrors>False</SuppressMissingDependenciesErrors>
+      <DatabaseVariableLiteralValue>master</DatabaseVariableLiteralValue>
+    </ArtifactReference>
+  </ItemGroup>
+</Project>
