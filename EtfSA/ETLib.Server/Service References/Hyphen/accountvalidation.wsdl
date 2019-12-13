@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="https://ws.hyphen.co.za/accountvalidation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns="http://schemas.xmlsoap.org/wsdl/" targetNamespace="https://ws.hyphen.co.za/accountvalidation" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="https://ws.hyphen.co.za/accountvalidation">
+      <xsd:import namespace="http://schemas.xmlsoap.org/soap/encoding/" />
+      <xsd:import namespace="http://schemas.xmlsoap.org/wsdl/" />
+      <xsd:complexType name="WebService_Accountvalidation" />
+      <xsd:complexType name="WebService_AccountValidation_Response">
+        <xsd:all>
+          <xsd:element name="reference" type="xsd:string" />
+          <xsd:element name="branchCode" type="xsd:string" />
+          <xsd:element name="bankName" type="xsd:string" />
+          <xsd:element name="branchName" type="xsd:string" />
+          <xsd:element name="accountNumber" type="xsd:string" />
+          <xsd:element name="accountType" type="xsd:string" />
+          <xsd:element name="errorCode" type="xsd:string" />
+          <xsd:element name="resultCode" type="xsd:string" />
+          <xsd:element name="resultMessage" type="xsd:string" />
+          <xsd:element name="checkSum" type="xsd:string" />
+        </xsd:all>
+      </xsd:complexType>
+      <xsd:complexType name="WebService_AccountValidation_Request">
+        <xsd:all>
+          <xsd:element name="reference" type="xsd:string" />
+          <xsd:element name="branchCode" type="xsd:string" />
+          <xsd:element name="accountNumber" type="xsd:string" />
+          <xsd:element name="accountType" type="xsd:string" />
+          <xsd:element name="checkSum" type="xsd:string" />
+        </xsd:all>
+      </xsd:complexType>
+      <xsd:complexType name="WebService_AccountValidation_VerifyResponse">
+        <xsd:all>
+          <xsd:element name="accountNumber" type="xsd:string" />
+          <xsd:element name="branchCode" type="xsd:string" />
+          <xsd:element name="idNumber" type="xsd:string" />
+          <xsd:element name="initials" type="xsd:string" />
+          <xsd:element name="lastName" type="xsd:string" />
+          <xsd:element name="reference" type="xsd:string" />
+          <xsd:element name="accountExists" type="xsd:string" />
+          <xsd:element name="accountIdMatch" type="xsd:string" />
+          <xsd:element name="initialsMatch" type="xsd:string" />
+          <xsd:element name="surnameNameMatch" type="xsd:string" />
+          <xsd:element name="accountOpen" type="xsd:string" />
+          <xsd:element name="accountAcceptCredits" type="xsd:string" />
+          <xsd:element name="accountAcceptDebits" type="xsd:string" />
+          <xsd:element name="accountOpenGreater3Months" type="xsd:string" />
+          <xsd:element name="uniqueReference" type="xsd:string" />
+          <xsd:element name="resultCode" type="xsd:string" />
+          <xsd:element name="resultMessage" type="xsd:string" />
+          <xsd:element name="checkSum" type="xsd:string" />
+        </xsd:all>
+      </xsd:complexType>
+      <xsd:complexType name="WebService_AccountValidation_VerifyRequest">
+        <xsd:all>
+          <xsd:element name="requestTimeout" type="xsd:string" />
+          <xsd:element name="accountNumber" type="xsd:string" />
+          <xsd:element name="branchCode" type="xsd:string" />
+          <xsd:element name="idNumber" type="xsd:string" />
+          <xsd:element name="initials" type="xsd:string" />
+          <xsd:element name="lastName" type="xsd:string" />
+          <xsd:element name="reference" type="xsd:string" />
+          <xsd:element name="checkSum" type="xsd:string" />
+        </xsd:all>
+      </xsd:complexType>
+      <xsd:complexType name="WebService_AccountValidation_VerifyResponseArray">
+        <xsd:complexContent mixed="false">
+          <xsd:restriction base="SOAP-ENC:Array">
+            <xsd:attribute wsdl:arrayType="tns:WebService_AccountValidation_VerifyResponse[]" ref="SOAP-ENC:arrayType" />
+          </xsd:restriction>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="WebService_AccountValidation_QueryResponse">
+        <xsd:all>
+          <xsd:element name="responses" type="tns:WebService_AccountValidation_VerifyResponseArray" />
+          <xsd:element name="resultCode" type="xsd:string" />
+          <xsd:element name="resultMessage" type="xsd:string" />
+          <xsd:element name="checkSum" type="xsd:string" />
+        </xsd:all>
+      </xsd:complexType>
+      <xsd:complexType name="WebService_AccountValidation_QueryRequest">
+        <xsd:all>
+          <xsd:element name="accountNumber" type="xsd:string" />
+          <xsd:element name="idNumber" type="xsd:string" />
+          <xsd:element name="lastName" type="xsd:string" />
+          <xsd:element name="reference" type="xsd:string" />
+          <xsd:element name="uniqueReference" type="xsd:string" />
+          <xsd:element name="startDateTime" type="xsd:string" />
+          <xsd:element name="endDateTime" type="xsd:string" />
+          <xsd:element name="checkSum" type="xsd:string" />
+        </xsd:all>
+      </xsd:complexType>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="validateAccountRequest">
+    <wsdl:part name="userProfile" type="xsd:string" />
+    <wsdl:part name="requestToken" type="xsd:string" />
+    <wsdl:part name="request" type="tns:WebService_AccountValidation_Request" />
+  </wsdl:message>
+  <wsdl:message name="validateAccountResponse">
+    <wsdl:part name="return" type="tns:WebService_AccountValidation_Response" />
+  </wsdl:message>
+  <wsdl:message name="verifyAccountRequest">
+    <wsdl:part name="userProfile" type="xsd:string" />
+    <wsdl:part name="requestToken" type="xsd:string" />
+    <wsdl:part name="request" type="tns:WebService_AccountValidation_VerifyRequest" />
+  </wsdl:message>
+  <wsdl:message name="verifyAccountResponse">
+    <wsdl:part name="return" type="tns:WebService_AccountValidation_VerifyResponse" />
+  </wsdl:message>
+  <wsdl:message name="verifyQueryRequest">
+    <wsdl:part name="userProfile" type="xsd:string" />
+    <wsdl:part name="requestToken" type="xsd:string" />
+    <wsdl:part name="request" type="tns:WebService_AccountValidation_QueryRequest" />
+  </wsdl:message>
+  <wsdl:message name="verifyQueryResponse">
+    <wsdl:part name="return" type="tns:WebService_AccountValidation_QueryResponse" />
+  </wsdl:message>
+  <wsdl:portType name="WebService_AccountvalidationPortType">
+    <wsdl:operation name="validateAccount">
+      <documentation>Account number validation check</documentation>
+      <wsdl:input message="tns:validateAccountRequest" />
+      <wsdl:output message="tns:validateAccountResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="verifyAccount">
+      <documentation>Account holder verification check</documentation>
+      <wsdl:input message="tns:verifyAccountRequest" />
+      <wsdl:output message="tns:verifyAccountResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="verifyQuery">
+      <documentation>Account holder verification check results query</documentation>
+      <wsdl:input message="tns:verifyQueryRequest" />
+      <wsdl:output message="tns:verifyQueryResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WebService_AccountvalidationBinding" type="tns:WebService_AccountvalidationPortType">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="rpc" />
+    <wsdl:operation name="validateAccount">
+      <soap:operation soapAction="https://ws.hyphen.co.za/accountvalidation/validateAccount" style="rpc" />
+      <wsdl:input>
+        <soap:body use="encoded" namespace="https://ws.hyphen.co.za/accountvalidation" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="encoded" namespace="https://ws.hyphen.co.za/accountvalidation" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="verifyAccount">
+      <soap:operation soapAction="https://ws.hyphen.co.za/accountvalidation/verifyAccount" style="rpc" />
+      <wsdl:input>
+        <soap:body use="encoded" namespace="https://ws.hyphen.co.za/accountvalidation" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="encoded" namespace="https://ws.hyphen.co.za/accountvalidation" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="verifyQuery">
+      <soap:operation soapAction="https://ws.hyphen.co.za/accountvalidation/verifyQuery" style="rpc" />
+      <wsdl:input>
+        <soap:body use="encoded" namespace="https://ws.hyphen.co.za/accountvalidation" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="encoded" namespace="https://ws.hyphen.co.za/accountvalidation" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WebService_Accountvalidation">
+    <wsdl:port name="WebService_AccountvalidationPort" binding="tns:WebService_AccountvalidationBinding">
+      <soap:address location="https://ws.hyphen.co.za/accountvalidation" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

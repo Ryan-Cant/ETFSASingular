@@ -1,0 +1,88 @@
+﻿Imports System.ComponentModel.DataAnnotations
+Imports System.ComponentModel
+
+Namespace SystemSettings
+
+  <Serializable>
+  Public Class CorrespondenceSettings
+    Inherits Singular.SystemSettings.SettingsSection(Of CorrespondenceSettings)
+
+#Region " E-Mail settings "
+
+    Protected Const Password_Mask As String = "********"
+
+    <Category("Email Settings"), Display(Description:="Outgoing MailServer")>
+    Public Property OutgoingMailServer As String = ""
+
+    <Category("Email Settings"), Display(Description:="Outgoing Mail Address")>
+    Public Property OutgoingMailAddress As String = ""
+
+    <Category("Email Settings"), Display(Description:="Outgoing Mail Username")>
+    Public Property OutgoingMailUsername As String = ""
+
+    Private mOutgoingMailPassword As String
+
+    <Category("Email Settings"), Display(Description:="Outgoing Mail Password"), PasswordPropertyText(True)>
+    Public Property OutgoingMailPassword As String
+      Get
+        If Me.ReturnUnMaskedPassword Then
+          Return mOutgoingMailPassword
+        Else
+          Return Password_Mask
+        End If
+      End Get
+      Set(ByVal Value As String)
+        If Value <> Password_Mask Then
+          mOutgoingMailPassword = Value ' = Singular.Encryption.EncryptString(Value)
+        End If
+      End Set
+    End Property
+
+    Public Function GetDecryptedOutgoingMailPassword() As String
+      Return mOutgoingMailPassword
+      'Return Singular.Encryption.DecryptString(mOutgoingMailPassword)
+
+    End Function
+
+#End Region
+
+#Region " SMS settings "
+
+    <Category("SMS Settings"), Display(Description:="Sender ID")>
+    Public Property SenderID As String = ""
+
+    <Category("SMS Settings"), Display(Description:="User Name")>
+    Public Property UserName As String = ""
+
+    <Category("SMS Settings"), Display(Description:="Password"), PasswordPropertyText(True)>
+    Public Property Password As String = ""
+
+    <Category("SMS Settings"), Display(Description:="Gateway"), Singular.DataAnnotations.DropDownWeb(GetType(Singular.SmsSending.SMSProviderType))>
+    Public Property SMSGateway As Singular.SmsSending.SMSProviderType = Singular.SmsSending.SMSProviderType.Clickatell
+
+#End Region
+
+
+#Region "System Checks"
+
+    <Category("System Checks"), Display(Description:="Check Query Email Address")>
+    Public Property EmailAddress As String = ""
+
+#End Region
+
+    Public Overrides ReadOnly Property Description As String
+      Get
+        Return "Correspondence Settings"
+      End Get
+    End Property
+
+    Public Overrides ReadOnly Property Name As String
+      Get
+        Return "Correspondence Settings"
+      End Get
+    End Property
+
+
+  End Class
+
+End Namespace

@@ -1,0 +1,13 @@
+select s.policy_no, s.product, s.transaction_type, s.transaction_sub_type, s.order_type, SUM(s.amount) AS amount, s.settlement_date 
+from {database_name}.party p
+inner join {database_name}.investor i ON p.id = i.party_id
+inner join {database_name}.contract c ON i.id = c.investor_id
+inner join {database_name}.transaction_summary_report s ON s.policy_no = c.policy_no
+where p.id_no = @IDNo
+	and c.policy_no = @policy_no
+	and s.state <> 'failed'
+    and not s.settlement_date is null
+    and ((s.transaction_type = 'Premium Instruction' and (s.order_type = 'Deposit Order' or s.order_type = 'Collection Order')
+		or s.transaction_type = 'Withdrawal Instruction' and s.order_type = 'Payment Order'))
+group by s.policy_no, s.product, s.transaction_type, s.transaction_sub_type, s.order_type, s.settlement_date 
+order by s.settlement_date;
