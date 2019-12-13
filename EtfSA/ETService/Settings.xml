@@ -1,0 +1,8 @@
+<?xml version="1.0" standalone="yes"?>
+<Settings>
+  <Connection>
+    <ServerName>SINGULARJHBDEV3\SQL14</ServerName>
+    <DatabaseName>CoreShares_Dev</DatabaseName>
+    <IntegratedSecurityInd>True</IntegratedSecurityInd>
+  </Connection>
+</Settings>

@@ -1,0 +1,61 @@
+<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="Site.master.vb" Inherits="ETWeb.Site" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head runat="server">
+  <title></title>
+  <%= Singular.Web.CSSFile.RenderLibraryStyles%>
+  <%= Singular.Web.CSSFile.RenderStyleTag("~/Styles/Site.css")%>
+  <%= Singular.Web.CSSFile.IncludeFontAwesome%>
+  <link href="~/Styles/jquery-ui-1.8.19.custom.css" rel="stylesheet" type="text/css" />
+
+  <%= Singular.Web.Scripts.RenderLibraryScripts%>
+
+  <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+  </asp:ContentPlaceHolder>
+</head>
+<body>
+  <form runat="server">
+    <div class="page">
+      <div class="header">
+        <div class="title">
+          <%--<h1>CoreShares</h1>--%>
+          <img src="<%=VirtualPathUtility.ToAbsolute("~/Images/et-fsa-logo.png")%>" alt ="etfSALogo" style ="margin : 20px" class="app-logo" />
+        </div>
+
+        <%-- Logged In Status --%>
+        <div class="loginDisplay">
+          <singular:LoginStatus ID="loginStatus1" runat="server" ChangePasswordUrl="~/Account/ChangePassword.aspx" />
+        </div>
+
+        <div style="float: right; margin-top: 20px; margin-right: 20px">
+          Version: <%=ETLib.CommonData.VersionNo%>
+        </div>
+
+           <%-- Main Menu --%>
+        <div class="MenuContainer">
+          <singular:SiteMapDataSource ID="SiteMapMain" runat="server" SiteMapProvider="SiteMapMain" />
+          <asp:Menu ID="NavigationMenu" runat="server" DataSourceID="SiteMapMain" CssClass="menu" EnableViewState="false" IncludeStyleBlock="false" Orientation="Horizontal" SkipLinkText=""></asp:Menu>
+        </div>
+     
+      </div>
+      
+
+      <%-- Page Content Placeholder --%>
+      <div class="main UIContainer">
+
+        <asp:ScriptManager ID="SCMMain" runat="server" AjaxFrameworkMode="Disabled" />
+        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+
+        <singular:PageModelRenderer ID="pmrMain" runat="server" />
+
+      </div>
+
+      <div class="clear">
+      </div>
+    </div>
+    <div class="footer">
+    </div>
+  </form>
+</body>
+</html>

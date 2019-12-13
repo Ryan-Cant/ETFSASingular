@@ -1,0 +1,21 @@
+﻿Imports ETLib
+
+Public Class EmailScheduledProgram
+  Inherits Singular.Service.EmailScheduleBase
+
+  Public Sub New()
+    MyBase.New("Email Sender", 2)
+  End Sub
+
+  Protected Overrides Function DefaultMailCredential() As Singular.Emails.SingularMailSettings.MailCredential
+    Return New Singular.Emails.SingularMailSettings.MailCredential() With {.FromServer = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailServer,
+                                                                           .FromAddress = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailAddress,
+                                                                           .FromPassword = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).GetDecryptedOutgoingMailPassword,
+                                                                           .FromAccount = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername}
+  End Function
+
+  Protected Overrides Function ProgressReportFrequency() As Singular.Service.EmailScheduleBase.ProgressReportFrequencyType
+    Return ProgressReportFrequencyType.Always
+  End Function
+
+End Class
