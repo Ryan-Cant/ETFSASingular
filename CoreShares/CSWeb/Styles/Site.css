@@ -10,6 +10,11 @@ body
   color: #222;
 }
 
+.app-logo 
+{
+  width: 15vw;
+}
+
 a:link, a:visited
 {
   color: #034af3;
