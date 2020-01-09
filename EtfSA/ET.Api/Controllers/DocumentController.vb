@@ -174,6 +174,67 @@ Public Class DocumentController
 
   End Function
 
+  ''' <summary>
+  ''' Inserts the supplied document and creates an Investor Document of Type Tax Document
+  ''' </summary>
+  ''' <param name="Document"></param>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  <HttpPost>
+  Public Function InsertTaxDocument(Document As Singular.Documents.Document) As APIResponse
+
+    Dim Response As New APIResponse()
+    Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
+
+    Try
+
+      ' First Save Document
+      Dim Doc = Document.Save
+      If Not IsNothing(Doc) Then
+
+        Dim InvestorDocument = ETLib.Investors.InvestorDocument.NewInvestorDocument
+        InvestorDocument.DocumentID = Doc.DocumentID
+        InvestorDocument.DocumentTypeID = 5 ' ID
+
+        With InvestorDocument.TrySave(GetType(ETLib.Investors.InvestorDocumentList))
+          Response.Success = .Success
+          Response.GUID = InvestorDocument.Guid
+          If Not .Success Then
+            If .Error IsNot Nothing Then
+              Throw .Error
+            End If
+
+            APIHelpers.BuildErrorLists(ApiErrorList, InvestorDocument)
+            Response.APIValidationMessageList = ApiErrorList
+          Else
+            ' Verify Document using This Is Me Method
+            Singular.SystemSettings.ResetSettings(Of ETLib.SystemSettings.CodeFuncAPISettings)()
+            If Not Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CodeFuncAPISettings).BypassFicaSubmit Then
+              Try
+                ETLib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 2)
+              Catch ex As Exception
+                Throw New HttpException(HttpStatusCode.InternalServerError, "Tax document upload failed.")
+              End Try
+            End If
+          End If
+        End With
+
+      Else
+
+      End If
+
+
+    Catch ex As Exception
+      If TypeOf ex Is HttpException Then
+        Throw ex
+      Else
+        Throw New HttpException(HttpStatusCode.InternalServerError, "Document Failed to save")
+      End If
+    End Try
+
+    Return Response
+
+  End Function
 
   ' ''' <summary>
   ' ''' Returns the Document of a Specified DocumentID
