@@ -19,6 +19,8 @@ Public Class OperatorCommentsVM
     End Set
   End Property
 
+  Public Property InvestorID As Integer
+
 
 #End Region
 
@@ -46,6 +48,11 @@ Public Class OperatorCommentsVM
 
       Case "Undo"
         LoadProperty(UserCommentListProperty, ETLib.CallCentre.UserCommentList.GetUserCommentList(Singular.Security.CurrentIdentity.UserID, Date.Today))
+
+      Case "CallAPI"
+        Dim Investor As ETLib.Investors.Investor = ETLib.Investors.Investor.GetInvestor(InvestorID)
+        Dim Success As Boolean = False
+        Dim result = ETLib.Integration.InvestorAPICall.CreateInvestor(Investor, Success)
 
     End Select
   End Sub
