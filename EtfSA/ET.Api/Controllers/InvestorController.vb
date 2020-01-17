@@ -500,16 +500,16 @@ Public Class InvestorController
 
     Response.ObjectType = "SetCreateInvestor"
 
-    If result = 0 Then
+    If result.Contains("has not been added for") Then
       Response.Success = False
 
       Dim ae = New APIValidationMessage()
-      ae.Detail = "Failed to create investor."
+      ae.Detail = "Failed to create investor." & vbCrLf & result
       ae.PrimaryProperty = "InvestorStatus"
       Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
       ApiErrorList.Add(ae)
       Response.APIValidationMessageList = ApiErrorList
-       
+
     Else
       Response.Success = True
     End If
