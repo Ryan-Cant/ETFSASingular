@@ -357,7 +357,6 @@ Namespace API.GlobalAPI.Base
 
     End Sub
 
-
     Overridable Property id As String
 
   End Class

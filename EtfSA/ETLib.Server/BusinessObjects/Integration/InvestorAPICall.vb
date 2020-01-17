@@ -14,7 +14,8 @@
         Dim InvestorPortfolioList As ETLib.Investors.PortfolioList = ETLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
 
         For Each portfolio As ETLib.Investors.Portfolio In InvestorPortfolioList
-          ETLib.API.GlobalAPI.Contract.CheckContract(Investor, portfolio, True, WasAdded, contract)
+          WasAdded = False
+          ETLib.API.GlobalAPI.Contract.CheckContract(Investor, portfolio, True, WasAdded, Nothing)
           Dim PortfolioType As Maintenance.PortfolioType = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
           If WasAdded Then
             result += $"Portfolio: {PortfolioType.PortfolioType} has been added for {Investor.FirstName} {Investor.Surname}." & vbCrLf
