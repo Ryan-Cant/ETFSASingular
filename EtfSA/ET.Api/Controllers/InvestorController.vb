@@ -494,7 +494,7 @@ Public Class InvestorController
   Public Function PutCreateInvestor(InvestorID As Integer) As APIResponse
     Dim Investor = ETLib.Investors.Investor.GetInvestor(InvestorID)
     Dim Success As Boolean = False
-    Dim result = ETLib.Integration.InvestorAPICall.CreateInvestor(Investor, Success)
+    Dim result = ETLib.Integration.InvestorAPICall.CreateInvestor(Investor)
 
     Dim Response As New APIResponse()
 

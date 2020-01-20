@@ -4,7 +4,7 @@
   Public Class InvestorAPICall
     Inherits SingularBusinessBase(Of InvestorAPICall)
 
-    Public Shared Function CreateInvestor(Investor As ETLib.Investors.Investor, Success As Boolean) As String
+    Public Shared Function CreateInvestor(Investor As ETLib.Investors.Investor) As String
       Dim result As String = ""
 
       Try

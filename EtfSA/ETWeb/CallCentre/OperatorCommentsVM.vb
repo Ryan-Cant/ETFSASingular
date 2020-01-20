@@ -51,8 +51,7 @@ Public Class OperatorCommentsVM
 
       Case "CallAPI"
         Dim Investor As ETLib.Investors.Investor = ETLib.Investors.Investor.GetInvestor(InvestorID)
-        Dim Success As Boolean = False
-        Dim result = ETLib.Integration.InvestorAPICall.CreateInvestor(Investor, Success)
+        Dim result = ETLib.Integration.InvestorAPICall.CreateInvestor(Investor)
 
     End Select
   End Sub
