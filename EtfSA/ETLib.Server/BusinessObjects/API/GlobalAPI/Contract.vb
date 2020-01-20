@@ -319,8 +319,8 @@
       Inherits Base.GlobalAPIModelBase_WithID
 
       Public Sub New(fee_split_name As String)
-        'MyBase.New("fee_split", fee_split_name)
-        MyBase.New(fee_split_name)
+        MyBase.New("fee_split", fee_split_name)
+        'MyBase.New(fee_split_name)
         'Me.id = "urn:tau:natural:fee_split:" + fee_split_name
         'MyBase.New(fee_split_name)
         'Me.id = String.Format("urn:tau:persistent:{0}:0", fee_split_name)
