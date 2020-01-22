@@ -180,10 +180,6 @@ Public Class InvestorController
 
 #End Region
 
-
-
-
-
   ''' <summary>
   ''' This methods returns the current logged in Investor.
   ''' </summary>
@@ -491,28 +487,16 @@ Public Class InvestorController
   ''' </summary>
   ''' <returns></returns>
   ''' <remarks></remarks>
-  Public Function PutCreateInvestor(InvestorID As Integer) As APIResponse
+  Public Function PostMigrateInvestorFromCoreShares(ByVal CoreSharesInvestorID As Integer) As APIResponse
+
+    Dim InvestorID = ETLib.Investors.Investor.MigrateInvestorFromCoreShares(CoreSharesInvestorID)
+
     Dim Investor = ETLib.Investors.Investor.GetInvestor(InvestorID)
-    Dim Success As Boolean = False
-    Dim result = ETLib.Integration.InvestorAPICall.CreateInvestor(Investor)
+    ETLib.Integration.InvestorIntegration.CreateInvestorPortfolios(Investor)
 
     Dim Response As New APIResponse()
-
-    Response.ObjectType = "SetCreateInvestor"
-
-    If result.Contains("has not been added for") Then
-      Response.Success = False
-
-      Dim ae = New APIValidationMessage()
-      ae.Detail = "Failed to create investor." & vbCrLf & result
-      ae.PrimaryProperty = "InvestorStatus"
-      Dim ApiErrorList As List(Of APIValidationMessage) = New List(Of APIValidationMessage)
-      ApiErrorList.Add(ae)
-      Response.APIValidationMessageList = ApiErrorList
-
-    Else
-      Response.Success = True
-    End If
+    Response.ObjectType = "InvestorMigration"
+    Response.Success = True
 
     Return Response
 
