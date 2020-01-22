@@ -459,20 +459,34 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared InvestorFICAStatusTaxNumberProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorFICAStatusTaxNumber, "Investor FICA Status Tax Number", 1)
+    Public Shared InvestorFICAStatusIDTaxNumberProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorFICAStatusIDTaxNumber, "Investor FICA Status ID Tax Number", 1)
     ''' <summary>
-    ''' Gets and sets the InvestorFICAStatusTaxNumber value
+    ''' Gets and sets the InvestorFICAStatusIDTaxNumber value
     ''' </summary>
     <Display(Name:="Hides the ""Investor FICA Status Tax Number"" info if this is selected.", Description:="")>
-    Public Property InvestorFICAStatusTaxNumber() As Integer
+    Public Property InvestorFICAStatusIDTaxNumber() As Integer
       Get
-        Return GetProperty(InvestorFICAStatusTaxNumberProperty)
+        Return GetProperty(InvestorFICAStatusIDTaxNumberProperty)
       End Get
       Set(value As Integer)
-        SetProperty(InvestorFICAStatusTaxNumberProperty, value)
+        SetProperty(InvestorFICAStatusIDTaxNumberProperty, value)
       End Set
     End Property
 
+    Public Shared TaxFailedReasonProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.TaxFailedReason, "Tax Failed Reason", "")
+    ''' <summary>
+    ''' Gets and sets the Tax Document Failed Reason value
+    ''' </summary>
+    <Display(Name:="Tax Failed Reason", Description:="Reason for the tax information being rejected by external party."),
+    StringLength(255, ErrorMessage:="Tax Failed Reason cannot be more than 255 characters")>
+    Public Property TaxFailedReason() As String
+      Get
+        Return GetProperty(TaxFailedReasonProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(TaxFailedReasonProperty, Value)
+      End Set
+    End Property
 #End Region
 
 #Region " Child Lists "
@@ -712,8 +726,8 @@ Namespace Investors
           LoadProperty(InvestorStatusIDProperty, Singular.Misc.ZeroNothing(.GetInt32(27)))
           LoadProperty(tim_idProperty, .GetString(28))
           LoadProperty(OriginalIDNoProperty, .GetString(29))
-          LoadProperty(HideTourProperty, .GetBoolean(30))
-          LoadProperty(InvestorFICAStatusTaxNumberProperty, .GetInt32(32))
+          LoadProperty(InvestorFICAStatusIDTaxNumberProperty, .GetInt32(31))
+          'LoadProperty(TaxFailedReasonProperty, .GetString(32))
 
         End With
       End Using
@@ -764,7 +778,7 @@ Namespace Investors
       'cm.Parameters.AddWithValue("@ReadyToInvest", GetProperty(ReadyToInvestProperty))
       'cm.Parameters.AddWithValue("@InvestorStatusID", GetProperty(InvestorStatusIDProperty))
       cm.Parameters.AddWithValue("@HideTour", GetProperty(HideTourProperty))
-      cm.Parameters.AddWithValue("@InvestorFICAStatusTaxNumber", GetProperty(InvestorFICAStatusTaxNumberProperty))
+      'cm.Parameters.AddWithValue("@TaxFailedReason", GetProperty(TaxFailedReasonProperty))
 
       Return Sub()
                'Post Save

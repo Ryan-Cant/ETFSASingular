@@ -211,7 +211,7 @@ Public Class DocumentController
             Singular.SystemSettings.ResetSettings(Of ETLib.SystemSettings.CodeFuncAPISettings)()
             If Not Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CodeFuncAPISettings).BypassFicaSubmit Then
               Try
-                ETLib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 2)
+                ETLib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 5)
               Catch ex As Exception
                 Throw New HttpException(HttpStatusCode.InternalServerError, "Tax document upload failed.")
               End Try

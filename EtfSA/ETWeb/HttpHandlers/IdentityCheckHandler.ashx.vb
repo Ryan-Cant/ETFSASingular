@@ -31,20 +31,26 @@ Public Class IdentityCheckHandler
 
             Dim InvestorFICAStatusIDIdentity As Integer? = Nothing
             Dim InvestorFICAStatusIDAddress As Integer? = Nothing
+            Dim InvestorFICAStatusTaxNumber As Integer? = Nothing
 
             If obj IsNot Nothing AndAlso obj.Count > 0 AndAlso obj(0).triggered_alert = ETLib.API.ThisIsMeAPI.AlertType.WHEN_USER_UPDATES_SPECIFIED_MODULE_IN_PROFILE AndAlso
               obj(0).info IsNot Nothing AndAlso obj(0).info.update_type.StartsWith(ETLib.API.ThisIsMeAPI.AlertType.USER_MODULE_STATUS_CHANGE) Then
               If obj(0).info.update_to = ETLib.API.ThisIsMeAPI.VERIFIVATION_STATUS.VS1 Then
                 If obj(0).info.module = ETLib.API.ThisIsMeAPI.ModuleTypeNames.identity Then InvestorFICAStatusIDIdentity = ETLib.CommonData.Enums.InvestorFICAStatus.Approved
                 If obj(0).info.module = ETLib.API.ThisIsMeAPI.ModuleTypeNames.address Then InvestorFICAStatusIDAddress = ETLib.CommonData.Enums.InvestorFICAStatus.Approved
+                If obj(0).info.module = ETLib.API.ThisIsMeAPI.ModuleTypeNames.taxNumber Then InvestorFICAStatusIDAddress = ETLib.CommonData.Enums.InvestorFICAStatus.Approved
+
               Else
                 If obj(0).info.module = ETLib.API.ThisIsMeAPI.ModuleTypeNames.identity Then InvestorFICAStatusIDIdentity = ETLib.CommonData.Enums.InvestorFICAStatus.Rejected
                 If obj(0).info.module = ETLib.API.ThisIsMeAPI.ModuleTypeNames.address Then InvestorFICAStatusIDAddress = ETLib.CommonData.Enums.InvestorFICAStatus.Rejected
+                If obj(0).info.module = ETLib.API.ThisIsMeAPI.ModuleTypeNames.taxNumber Then InvestorFICAStatusIDAddress = ETLib.CommonData.Enums.InvestorFICAStatus.Rejected
+
               End If
               Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")
               cProc.Parameters.AddWithValue("@InvestorID", DBNull.Value)
               cProc.Parameters.AddWithValue("@InvestorFICAStatusIDIdentity", Singular.Misc.NothingDBNull(InvestorFICAStatusIDIdentity))
               cProc.Parameters.AddWithValue("@InvestorFICAStatusIDAddress", Singular.Misc.NothingDBNull(InvestorFICAStatusIDAddress))
+              cProc.Parameters.AddWithValue("@InvestorFICAStatusIDTaxNumber", Singular.Misc.NothingDBNull(InvestorFICAStatusTaxNumber))
               cProc.Parameters.AddWithValue("@ErrorMessage", "")
               cProc.Parameters.AddWithValue("@tim_id", obj(0).tim_id)
               cProc = cProc.Execute()

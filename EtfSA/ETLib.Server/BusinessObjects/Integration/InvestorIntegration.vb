@@ -48,13 +48,19 @@ Namespace Integration
             End If
             ' ID
             TimResponse = ETLib.API.ThisIsMeAPI.AppendIdentityModule(Investor.tim_id, Investor.EmailAddress, Investor.IDNo, tim_file)
-          Else
+          ElseIf DocumentTypeID = 2 Then
             If Document IsNot Nothing Then
               tim_file = New ETLib.API.ThisIsMeAPI.ThisIsMeFile(ETLib.API.ThisIsMeAPI.module.address, Document.Document, Document.DocumentName)
             End If
             ' POR
             Dim Province = ETLib.Maintenance.ROProvinceList.GetROProvinceList().GetItem(Investor.ProvinceID).Province
             TimResponse = ETLib.API.ThisIsMeAPI.AppendAddressModule(Investor.tim_id, Investor.EmailAddress, Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City, Province, "South Africa", tim_file)
+          ElseIf DocumentTypeID = 5 Then
+            If Document IsNot Nothing Then
+              tim_file = New ETLib.API.ThisIsMeAPI.ThisIsMeFile(ETLib.API.ThisIsMeAPI.module.tax, Document.Document, Document.DocumentName)
+            End If
+
+            TimResponse = ETLib.API.ThisIsMeAPI.AppendTaxModule(Investor.tim_id, Investor.EmailAddress, Investor.TaxNumber, tim_file)
           End If
 
         End If

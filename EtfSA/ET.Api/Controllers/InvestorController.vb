@@ -132,6 +132,9 @@ Public Class InvestorController
       .InvestorFICAStatusAddress = BusinessObject.InvestorFICAStatusIDAddress
       .AddressStatusReason = BusinessObject.AddressFailedReason
 
+      .InvestorFICAStatusTaxNumber = BusinessObject.InvestorFICAStatusIDTaxNumber
+      .TaxStatusReason = BusinessObject.TaxFailedReason
+
       If BusinessObject.InvestorBankDetailList IsNot Nothing AndAlso BusinessObject.InvestorBankDetailList.Count > 0 Then
 
 

@@ -255,6 +255,13 @@ Public Class Investor
   ''' <remarks></remarks>
   Public Property InvestorFICAStatusTaxNumber As Integer
 
+  ''' <summary>
+  ''' Reason document was rejected if applicable.
+  ''' </summary>
+  ''' <value></value>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property TaxStatusReason As String
   'Comment: AccountName not required in the front end API, only needed by Global so will just use the Investor's name
   'Public Property AccountName As String
 
