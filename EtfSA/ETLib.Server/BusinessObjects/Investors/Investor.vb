@@ -726,8 +726,9 @@ Namespace Investors
           LoadProperty(InvestorStatusIDProperty, Singular.Misc.ZeroNothing(.GetInt32(27)))
           LoadProperty(tim_idProperty, .GetString(28))
           LoadProperty(OriginalIDNoProperty, .GetString(29))
+          LoadProperty(HideTourProperty, .GetBoolean(30))
           LoadProperty(InvestorFICAStatusIDTaxNumberProperty, .GetInt32(31))
-          'LoadProperty(TaxFailedReasonProperty, .GetString(32))
+          LoadProperty(TaxFailedReasonProperty, .GetString(32))
 
         End With
       End Using
@@ -778,7 +779,7 @@ Namespace Investors
       'cm.Parameters.AddWithValue("@ReadyToInvest", GetProperty(ReadyToInvestProperty))
       'cm.Parameters.AddWithValue("@InvestorStatusID", GetProperty(InvestorStatusIDProperty))
       cm.Parameters.AddWithValue("@HideTour", GetProperty(HideTourProperty))
-      'cm.Parameters.AddWithValue("@TaxFailedReason", GetProperty(TaxFailedReasonProperty))
+      cm.Parameters.AddWithValue("@TaxFailedReason", GetProperty(TaxFailedReasonProperty))
 
       Return Sub()
                'Post Save
