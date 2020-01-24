@@ -194,7 +194,7 @@ Public Class DocumentController
 
         Dim InvestorDocument = ETLib.Investors.InvestorDocument.NewInvestorDocument
         InvestorDocument.DocumentID = Doc.DocumentID
-        InvestorDocument.DocumentTypeID = 5 ' ID
+        InvestorDocument.DocumentTypeID = 5
 
         With InvestorDocument.TrySave(GetType(ETLib.Investors.InvestorDocumentList))
           Response.Success = .Success
@@ -222,7 +222,6 @@ Public Class DocumentController
       Else
 
       End If
-
 
     Catch ex As Exception
       If TypeOf ex Is HttpException Then

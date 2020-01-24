@@ -465,7 +465,6 @@ Namespace API
 
     End Function
 
-
     Public Shared Function AppendTaxModule(tim_id As String, email_address As String, tax_number As String, tax_doc_copy As ThisIsMeFile)
 
       Dim app As New AppendRequest With {.tim_id = tim_id}

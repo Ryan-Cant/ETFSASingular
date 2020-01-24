@@ -246,7 +246,6 @@ Public Class Investor
   ''' <remarks></remarks>
   Public Property HideTour As Boolean
 
-
   ''' <summary>
   ''' Investor Tax Number Verification stage
   ''' </summary>
@@ -262,6 +261,7 @@ Public Class Investor
   ''' <returns></returns>
   ''' <remarks></remarks>
   Public Property TaxStatusReason As String
+
   'Comment: AccountName not required in the front end API, only needed by Global so will just use the Investor's name
   'Public Property AccountName As String
 
