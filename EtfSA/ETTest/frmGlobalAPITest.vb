@@ -94,6 +94,7 @@ hell:
     End Try
     Dim InvestorFICAStatusIDIdentity As Integer? = Nothing
     Dim InvestorFICAStatusIDAddress As Integer? = Nothing
+    Dim InvestorFICAStatusIDTaxNumber As Integer? = Nothing
 
     If obj IsNot Nothing AndAlso obj.Count > 0 AndAlso obj(0).triggered_alert = ETLib.API.ThisIsMeAPI.AlertType.WHEN_USER_UPDATES_SPECIFIED_MODULE_IN_PROFILE AndAlso
       obj(0).info IsNot Nothing AndAlso obj(0).info.update_type.StartsWith(ETLib.API.ThisIsMeAPI.AlertType.USER_MODULE_STATUS_CHANGE) Then
@@ -108,6 +109,8 @@ hell:
       cProc.Parameters.AddWithValue("@InvestorID", DBNull.Value)
       cProc.Parameters.AddWithValue("@InvestorFICAStatusIDIdentity", Singular.Misc.NothingDBNull(InvestorFICAStatusIDIdentity))
       cProc.Parameters.AddWithValue("@InvestorFICAStatusIDAddress", Singular.Misc.NothingDBNull(InvestorFICAStatusIDAddress))
+      cProc.Parameters.AddWithValue("@InvestorFICAStatusIDTaxNumber", Singular.Misc.NothingDBNull(InvestorFICAStatusIDTaxNumber))
+
       cProc.Parameters.AddWithValue("@ErrorMessage", "")
       cProc.Parameters.AddWithValue("@tim_id", obj(0).tim_id)
       cProc = cProc.Execute()
@@ -141,6 +144,13 @@ hell:
     Dim Province = ""
     If i.ProvinceID <> 0 Then Province = ETLib.Maintenance.ROProvinceList.GetROProvinceList.GetItem(i.ProvinceID).Province
 
+    Dim tax_doc = InvDocs.Where(Function(f) f.DocumentTypeID = ETLib.CommonData.Enums.DocumentType.TaxDocument).FirstOrDefault
+    Dim tax_file As ETLib.API.ThisIsMeAPI.ThisIsMeFile = Nothing
+    If tax_doc IsNot Nothing Then
+      Dim Document = Singular.Documents.Document.GetDocument(tax_doc.DocumentID)
+      IO.File.WriteAllBytes(Document.DocumentName, Document.Document)
+      tax_file = New ETLib.API.ThisIsMeAPI.ThisIsMeFile(ETLib.API.ThisIsMeAPI.module.address, Document.Document, Document.DocumentName)
+    End If
     'MsgBox(i.ToString)
 
     Dim check = ETLib.API.ThisIsMeAPI.IDCheck(i.IDNo)
@@ -157,9 +167,9 @@ hell:
 
     Dim r = ETLib.API.ThisIsMeAPI.AppendAddressModule(ir.response.tim_id, i.EmailAddress, i.PostalCode, i.AddressLine1, i.AddressLine2, i.Suburb, i.City, Province, "South Africa", address_file)
     r = ETLib.API.ThisIsMeAPI.AppendIdentityModule(ir.response.tim_id, i.EmailAddress, i.IDNo, id_file)
+    r = ETLib.API.ThisIsMeAPI.AppendTaxModule(ir.response.tim_id, i.EmailAddress, i.TaxNumber, tax_file)
 
     TestCallBack()
-
 
     'ETLib.API.ThisIsMeAPI.TokenConfirmation("TIM_75147024-53E709EE-347CBA8F", "87E4D994-28822EB8-9710DF53")
     ETLib.API.ThisIsMeAPI.AddAlert("acronwright@singular.co.za", ETLib.API.ThisIsMeAPI.AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, "TIM_1EB2863F-D6B107B1-98F5C1A0")

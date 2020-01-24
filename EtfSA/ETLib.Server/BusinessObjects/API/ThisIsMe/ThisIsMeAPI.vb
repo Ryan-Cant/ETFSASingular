@@ -465,6 +465,20 @@ Namespace API
 
     End Function
 
+    Public Shared Function AppendTaxModule(tim_id As String, email_address As String, tax_number As String, tax_doc_copy As ThisIsMeFile)
+
+      Dim app As New AppendRequest With {.tim_id = tim_id}
+
+      app.SetTaxNumberModule(tax_number)
+      If tax_doc_copy IsNot Nothing Then app.files = New List(Of ThisIsMeFile) From {tax_doc_copy}
+      Dim response As String = GetHttpResponseString(AppendMethod, app.GetParamNames, app.GetParamValues, app.GetModules, app.files, "")
+
+      ETLib.API.ThisIsMeAPI.AddAlert(email_address, ETLib.API.ThisIsMeAPI.AlertType.USER_MODULE_STATUS_CHANGE, tim_id, {ModuleTypeNames.taxNumber})
+      ETLib.API.ThisIsMeAPI.AddAlert(email_address, ETLib.API.ThisIsMeAPI.AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, tim_id, {ModuleTypeNames.taxNumber})
+      Return response
+
+    End Function
+
     'Public Async Sub TestInvite()
 
     '  If Not Authenticate() Then Exit Sub
@@ -603,6 +617,7 @@ Namespace API
       email_address
       bank_account
       address
+      tax
     End Enum
 
     Public Class ModuleTypeNames
@@ -611,6 +626,7 @@ Namespace API
       Public Const email_address As String = "email_address"
       Public Const bank_account As String = "bank_account"
       Public Const address As String = "address"
+      Public Const taxNumber As String = "tax"
     End Class
 
 #Region " Response Base Objects "
@@ -659,6 +675,7 @@ Namespace API
         email_address
         bank_account
         address
+        tax
       End Enum
 
       Protected Sub New()
@@ -707,6 +724,8 @@ Namespace API
               obj = New c_module(mt, New c_identity)
             Case ModuleTypes.mobile_number
               obj = New c_module(mt, New c_mobile_number)
+            Case ModuleTypes.tax
+              obj = New c_module(mt, New c_tax_number)
           End Select
           modules(modules.Length - 1) = obj
         End If
@@ -759,6 +778,9 @@ Namespace API
         DirectCast(GetModule(ModuleTypes.address), c_address).country = country
       End Sub
 
+      Sub SetTaxNumberModule(taxNumber As String)
+        DirectCast(GetModule(ModuleTypes.tax), c_tax_number).tax_number = taxNumber
+      End Sub
 
 #End Region
 
@@ -791,6 +813,14 @@ Namespace API
           MyBase.New(ModuleTypes.email_address)
         End Sub
         Public Property email_address As String = ""
+      End Class
+
+      Public Class c_tax_number
+        Inherits c_modulebase
+        Public Sub New()
+          MyBase.New(ModuleTypes.tax)
+        End Sub
+        Public Property tax_number As String = ""
       End Class
 
       Public Class c_mobile_number

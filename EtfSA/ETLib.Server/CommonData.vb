@@ -245,6 +245,7 @@ Public Class CommonData
       Identity = 1
       ProofOfAddress = 2
       BankStatement = 3
+      TaxDocument = 5
 
     End Enum
 
