@@ -520,7 +520,6 @@ Namespace Integration
 
     End Function
 
-
     Public Shared Function CheckAvailableBalance_OLD(Investor As Investors.Investor, PortfolioID As Integer, InstrumentID As Integer, Amount As Decimal, NoOfUnits As Decimal) As Boolean
 
       ' NB!!!! This currently only applies to a sale, if this changes,then we will need to include the Trade type in this function.
@@ -561,9 +560,7 @@ Namespace Integration
 
     End Function
 
-
 #End Region
-
 
 #Region " Portfolio "
 
@@ -675,7 +672,19 @@ Namespace Integration
 
     End Function
 
+    Public Shared Sub CreateInvestorPortfolios(Investor As ETLib.Investors.Investor)
 
+      Dim InvestorPortfolioList As ETLib.Investors.PortfolioList = ETLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
+
+      For Each portfolio As ETLib.Investors.Portfolio In InvestorPortfolioList
+        Try
+          ETLib.API.GlobalAPI.Contract.CheckContract(Investor, portfolio, True)
+        Catch ex As Exception
+          Throw New Exception(String.Format("Error creating portfolios for Investor: '{0}', PortfolioID: {1}", Investor.ToString(), portfolio.PortfolioID), ex)
+        End Try
+      Next
+
+    End Sub
 
     Public Shared Function CreateAndSignPortfolio(Investor As ETLib.Investors.Investor, PortfolioTypeID As Integer) As Guid
 

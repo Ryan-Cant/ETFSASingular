@@ -559,6 +559,17 @@ Namespace Investors
 
     End Sub
 
+    Public Shared Function MigrateInvestorFromCoreShares(CoreSharesInvestorID As Integer) As Integer
+
+      Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdMigrateInvestorFromCoreShares]")
+      cProc.Parameters.AddWithValue("@CoreSharesInvestorID", CoreSharesInvestorID)
+      cProc.FetchType = CommandProc.FetchTypes.DataRow
+      cProc.UseTransaction = True
+      cProc = cProc.Execute()
+      Return cProc.DataRow(0)
+
+    End Function
+
     Protected Overrides Function GetIdValue() As Object
 
       Return GetProperty(InvestorIDProperty)
