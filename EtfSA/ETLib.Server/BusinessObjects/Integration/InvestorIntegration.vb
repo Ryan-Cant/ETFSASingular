@@ -674,7 +674,7 @@ Namespace Integration
         Try
           ETLib.API.GlobalAPI.Contract.CheckContract(Investor, portfolio, True)
         Catch ex As Exception
-          Throw New Exception(String.Format("Error creating prortfolios for Investor: '{0}', PortfolioID: {1}", Investor.ToString(), portfolio.PortfolioID), ex)
+          Throw New Exception(String.Format("Error creating portfolios for Investor: '{0}', PortfolioID: {1}", Investor.ToString(), portfolio.PortfolioID), ex)
         End Try
       Next
 
