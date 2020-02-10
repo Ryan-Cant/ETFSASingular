@@ -3,7 +3,7 @@ Imports Csla.Serialization
 Public Class CommonData
   Inherits Singular.CommonData.CommonDataBase(Of ETCachedLists)
 
-  Public Const VersionNo As String = "1.0.5.2"
+  Public Const VersionNo As String = "1.0.5.4"
 
   <Serializable()>
   Public Class ETCachedLists
