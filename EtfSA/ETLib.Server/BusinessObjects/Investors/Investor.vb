@@ -786,7 +786,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@AddressFailedReason", GetProperty(AddressFailedReasonProperty))
       'cm.Parameters.AddWithValue("@IDApproved", GetProperty(IDApprovedProperty))
       'cm.Parameters.AddWithValue("@AddressApproved", GetProperty(AddressApprovedProperty))
-      cm.Parameters.AddWithValue("@FicaVerified", Singular.Misc.NothingDBNull(GetProperty(FicaVerifiedProperty)))
+      'cm.Parameters.AddWithValue("@FicaVerified", Singular.Misc.NothingDBNull(GetProperty(FicaVerifiedProperty)))
       'cm.Parameters.AddWithValue("@ReadyToInvest", GetProperty(ReadyToInvestProperty))
       'cm.Parameters.AddWithValue("@InvestorStatusID", GetProperty(InvestorStatusIDProperty))
       cm.Parameters.AddWithValue("@HideTour", GetProperty(HideTourProperty))
