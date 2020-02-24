@@ -469,7 +469,7 @@ Namespace Integration
       Next
 
       If GlobalInstrumentBalance Is Nothing Then
-        Return "Error fetching portfolio balance, please contact Coreshares for assistance."
+        Return "Error fetching portfolio balance, please contact etfSA for assistance."
       ElseIf Abs(Amount) > (GlobalInstrumentBalance.ValueAvailable) Then
         Return "Your sell instruction including the related " & vbCrLf &
                "costs exceed the amount in this " & vbCrLf &
@@ -792,7 +792,7 @@ Namespace Integration
         Dim Email = Singular.Emails.Email.NewEmail
         With Email
           .ToEmailAddress = Registration.EmailAddress
-          .Subject = "CoreShares Registration Confirmation"
+          .Subject = "etfSA Registration Confirmation"
           .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.NewUserActivation, CommonData.Enums.CommunicationPreferenceType.Email, {"ActivationLink", "FirstName"}, {RegLink, Registration.FirstName})
 
           .SendAndSave()
@@ -821,7 +821,7 @@ Namespace Integration
         Dim Email = Singular.Emails.Email.NewEmail
         With Email
           .ToEmailAddress = EmailAddress
-          .Subject = "Coreshares - Forgot Password"
+          .Subject = "etfSA - Forgot Password"
           .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ForgotPassword,
                                                                                  CommonData.Enums.CommunicationPreferenceType.Email, {"ResetPasswordLink"}, {ForgotPasswordLink})
           .SendAndSave()
@@ -1152,21 +1152,13 @@ Namespace Integration
               Dim Email = Singular.Emails.Email.NewEmail
               Dim EmailAttactment = Singular.Emails.EmailAttachment.NewEmailAttachment(DetailedStatement.DocumentName, DetailedStatement.Document)
               With Email
-                .Subject = "CoreShares Monthly Statement"
+                .Subject = "etfSA Monthly Statement"
                 .ToEmailAddress = Investor.EmailAddress
                 .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.MonthlyStatement, CommonData.Enums.CommunicationPreferenceType.Email, {""}, {""})
                 .EmailAttachmentList.Add(EmailAttactment)
 
                 .TrySave(GetType(Singular.Emails.EmailList))
               End With
-
-
-              '  Singular.Emails.EMailBuilder.Create(Investor.EmailAddress, "Dear CoreShares Investor") _
-              '  .AddParagraph("Please find your attached statement.") _
-              '  .AddParagraph("Regards,") _
-              '  .AddParagraph("The CoreShares team") _
-              '  .AddAttachment(DetailedStatement.DocumentName, DetailedStatement.Document) _
-              '.Save()
             End If
           Next
         Next

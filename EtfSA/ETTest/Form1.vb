@@ -11,13 +11,8 @@ Public Class Form1
 
   Private ReadOnly Property BaseURI As String
     Get
-      'Return "https://196.28.41.17/CoreSharesAPI_Dev/api/"
-      'Return "https://192.168.16.4/CoreSharesAPI_Dev/api/"
-      'Return "http://196.28.41.18/api/"
-      Return "http://localhost/ETWeb.Api/api/" 'Plus Controller/ plus parameters
-      'Return "https://singularwebsites.co.za/CoreSharesAPI_Dev/api/"
-      '!!!!!!!!!!!!!!!!! LIVE 'Return "https://invest.coreshares.co.za/api/api/" ' LIVE !!!!!!!!!!!!!!!!!!!!!
-      'Return "http://13.93.154.193/api/api/"
+      Return "http://localhost/ET.Api/api/" 'Plus Controller/ plus parameters
+      'Return "https://uat.singulardev.co.za/EtfSA_API_UAT/api/"
 
     End Get
   End Property

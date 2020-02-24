@@ -11,7 +11,7 @@ Public Class Document_OLD
   Public Property Guid As Guid
 
   ''' <summary>
-  ''' Unique ID used to identify the Document in the Coreshares DB.
+  ''' Unique ID used to identify the Document in the etfSA DB.
   ''' </summary>
   ''' <value></value>
   ''' <returns></returns>
