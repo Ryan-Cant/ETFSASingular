@@ -6,7 +6,7 @@
   End Sub
 
   Protected Overrides Function StartSchedule() As Boolean
-    WriteProgress("CoreShares System Service Started")
+    WriteProgress("EtfSA System Service Started")
     WriteProgress("Scheduler Version: " & Main.SchedulerVersionNo)
     WriteProgress("Business Layer Version: " & ETLib.CommonData.VersionNo)
     Return True
@@ -17,7 +17,7 @@
   End Function
 
   Protected Overrides Sub TimeUp()
-    WriteProgress("CoreShares System Service running (v" & Main.SchedulerVersionNo & ")")
+    WriteProgress("EtfSA System Service running (v" & Main.SchedulerVersionNo & ")")
 
     Dim cProc As New Singular.CommandProc("[cmdProcs].[cmdClearOldProgramLogs]")
     cProc.CommandType = CommandType.StoredProcedure

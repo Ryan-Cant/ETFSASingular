@@ -43,13 +43,12 @@
     MyBase.PreSetup()
 
     Singular.Settings.OverridingPath = IO.Path.GetDirectoryName(System.Reflection.Assembly.GetEntryAssembly().Location)
-    'Singular.Settings.OverridingPath = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData) & "\CoreSharesService"
 
   End Sub
 
   Protected Overrides ReadOnly Property ServiceDescription As String
     Get
-      Return "CoreShares"
+      Return "EtfSA"
     End Get
   End Property
 
