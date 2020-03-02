@@ -268,9 +268,7 @@ Namespace API.GlobalAPI
       Inherits Base.GlobalAPIModelBase_WithID
 
       Public Sub New()
-        MyBase.New("106116066219925711") 'portfolio will always be "Instruments".  The OID is 106116066219925711
-        'Dim InstrumentsPortfolioOID As String = "106116066219925711"
-        'InstrumentsPortfolioOID = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).InstrumentsPortfolioOID()
+        MyBase.New(Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).InstrumentsPortfolioOID())
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
