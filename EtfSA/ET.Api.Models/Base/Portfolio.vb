@@ -3,7 +3,7 @@ Public Class Portfolio
   Inherits APIModelBase
 
   ''' <summary>
-  ''' GUID created in the Coreshares database when creating a new portfolio
+  ''' GUID created in the etfSA database when creating a new portfolio
   ''' </summary>
   ''' <value></value>
   ''' <returns></returns>
@@ -11,7 +11,7 @@ Public Class Portfolio
   Public Property Guid As Guid
 
   ''' <summary>
-  ''' Unique Portfolio identifier defined in the Coreshares database.
+  ''' Unique Portfolio identifier defined in the etfSA database.
   ''' </summary>
   ''' <value></value>
   ''' <returns></returns>

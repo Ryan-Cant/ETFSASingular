@@ -14,7 +14,7 @@
 
   Private Sub btnSchedulerTest_Click(sender As Object, e As EventArgs) Handles btnSchedulerTest.Click
 
-    Singular.Settings.SetConnectionString("server=SINGULARJHBDEV3\SQL14;Integrated Security=true;database=CoreShares_Dev")
+    Singular.Settings.SetConnectionString("server=singsqljhbdev\SQL17;Integrated Security=true;database=EtfSA_Dev")
     Dim x As New EtfSA.Service.SMSScheduledProgram()
     'x.TestStartSchedule()
     x.TestTimeUp()
