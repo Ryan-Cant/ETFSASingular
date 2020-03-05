@@ -3,16 +3,9 @@
 Public Class EmailScheduledProgram
   Inherits Singular.Service.EmailScheduleBase
 
-  Public Sub New()
-    MyBase.New("Email Sender", 2)
+  Public Sub New(ByVal mc As Singular.Emails.SingularMailSettings.MailCredential)
+    MyBase.New(2, mc, True)
   End Sub
-
-  Protected Overrides Function DefaultMailCredential() As Singular.Emails.SingularMailSettings.MailCredential
-    Return New Singular.Emails.SingularMailSettings.MailCredential() With {.FromServer = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailServer,
-                                                                           .FromAddress = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailAddress,
-                                                                           .FromPassword = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).GetDecryptedOutgoingMailPassword,
-                                                                           .FromAccount = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername}
-  End Function
 
   Protected Overrides Function ProgressReportFrequency() As Singular.Service.EmailScheduleBase.ProgressReportFrequencyType
     Return ProgressReportFrequencyType.Always
