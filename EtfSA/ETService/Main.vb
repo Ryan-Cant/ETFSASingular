@@ -1,7 +1,7 @@
 ﻿Public Class Main
   Inherits Singular.Service.ServiceBase
 
-  Public Const SchedulerVersionNo = "1.1.8"
+  Public Const SchedulerVersionNo = "1.2.0"
 
   Protected Overrides Sub AddServerPrograms()
 
@@ -9,9 +9,15 @@
     'WriteProgress("LoggingEnabled = False")
     Singular.Service.LogFile.LoggingEnabled = False
 
+    Dim mc = New Singular.Emails.SingularMailSettings.MailCredential()
+    mc.FriendlyFrom = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername
+    mc.FromAccount = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailServer
+    mc.FromPassword = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).GetDecryptedOutgoingMailPassword
+    mc.FromAddress = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername
+    mc.FromServer = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailServer
 
     Me.AddProgram(New SystemProgram)
-    Me.AddProgram(New EmailScheduledProgram)
+    Me.AddProgram(New EmailScheduledProgram(mc))
     Me.AddProgram(New GlobalScheduleProgram)
     Me.AddProgram(New SMSScheduledProgram)
     Me.AddProgram(New HyphenScheduleProgram)
