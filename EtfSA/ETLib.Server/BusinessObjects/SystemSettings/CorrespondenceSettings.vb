@@ -38,6 +38,9 @@ Namespace SystemSettings
       End Set
     End Property
 
+    <Category("Email Settings"), Display(Description:="Enable SSL")>
+    Public Property EnableSSL As Boolean = False
+
     Public Function GetDecryptedOutgoingMailPassword() As String
       Return mOutgoingMailPassword
       'Return Singular.Encryption.DecryptString(mOutgoingMailPassword)
