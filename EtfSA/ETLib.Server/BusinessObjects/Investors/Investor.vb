@@ -565,6 +565,7 @@ Namespace Investors
       cProc.Parameters.AddWithValue("@CoreSharesInvestorID", CoreSharesInvestorID)
       cProc.FetchType = CommandProc.FetchTypes.DataRow
       cProc.UseTransaction = True
+      cProc.CommandTimeout = 300
       cProc = cProc.Execute()
       Return cProc.DataRow(0)
 
