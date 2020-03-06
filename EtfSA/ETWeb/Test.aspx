@@ -1,7 +1,6 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="Test.aspx.vb" Inherits="ETWeb.Test" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
-
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
@@ -26,9 +25,13 @@
         .AddBinding(Singular.Web.KnockoutBindingString.click, "testHyphenSchedule()")
       End With
 
+      With h.Button("Test Email Schedule Program", Singular.Web.ButtonMainStyle.Primary, Singular.Web.ButtonSize.Normal, Singular.Web.FontAwesomeIcon.blank)
+        .AddBinding(Singular.Web.KnockoutBindingString.click, "testEmailSchedule()")
+      End With
+
     End Using
-    %>
-  
+  %>
+
   <script type="text/javascript">
 
     function TestPriceImport() {
@@ -54,7 +57,13 @@
         Singular.ShowMessage('Execute', 'Complete');
       });
     }
-        
+
+        function testEmailSchedule() {
+      ViewModel.CallServerMethod('TestEmailSchedule', {}, function (result) {
+        Singular.ShowMessage('Execute', 'Complete');
+      });
+    }
+
   </script>
 
 

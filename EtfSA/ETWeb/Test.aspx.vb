@@ -74,4 +74,20 @@ Public Class TestVM
     End If
   End Sub
 
+  <Singular.Web.WebCallable>
+  Public Sub TestEmailSchedule()
+    If Debugger.IsAttached Then
+
+      Dim mc = New Singular.Emails.SingularMailSettings.MailCredential()
+      mc.FriendlyFrom = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername
+      mc.FromAccount = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername
+      mc.FromPassword = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).GetDecryptedOutgoingMailPassword
+      mc.FromAddress = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername
+      mc.FromServer = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailServer
+
+      Dim x As New EtfSA.Service.EmailScheduledProgram(mc)
+      x.TestTimeUp()
+    End If
+  End Sub
+
 End Class
