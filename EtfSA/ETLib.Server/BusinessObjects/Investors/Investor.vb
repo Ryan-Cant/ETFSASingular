@@ -564,8 +564,8 @@ Namespace Investors
       Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdMigrateInvestorFromCoreShares]")
       cProc.Parameters.AddWithValue("@CoreSharesInvestorID", CoreSharesInvestorID)
       cProc.FetchType = CommandProc.FetchTypes.DataRow
-      cProc.UseTransaction = True
-      cProc.CommandTimeout = 300
+      'cProc.UseTransaction = True
+      cProc.CommandTimeout = 480
       cProc = cProc.Execute()
       Return cProc.DataRow(0)
 
