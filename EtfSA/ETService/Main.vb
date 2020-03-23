@@ -1,7 +1,7 @@
 ﻿Public Class Main
   Inherits Singular.Service.ServiceBase
 
-  Public Const SchedulerVersionNo = "1.2.0"
+  Public Const SchedulerVersionNo = "1.2.1"
 
   Protected Overrides Sub AddServerPrograms()
 
