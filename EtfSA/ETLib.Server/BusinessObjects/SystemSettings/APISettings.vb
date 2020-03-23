@@ -70,7 +70,7 @@ Namespace SystemSettings
     Public Property InstrumentsPortfolioOID As String
 
     <Category("Global API Settings"), Display(Description:="Instrument Limit (max number of instruments to fetch)")>
-    Public Property InstrumentLimit As String
+    Public Property InstrumentLimit As Integer
 
 #End Region
 
