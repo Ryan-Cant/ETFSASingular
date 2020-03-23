@@ -20,8 +20,8 @@
     Dim sh As Singular.SaveHelper
     Try
 
-      Dim GlogalInstrumentList = ETLib.API.GlobalAPI.Instrument.GetInstruments
       Dim IL = ETLib.Maintenance.InstrumentList.GetInstrumentList
+      Dim GlogalInstrumentList = ETLib.API.GlobalAPI.Instrument.GetInstruments(Nothing, IL)
       For Each GlogalInstrument In GlogalInstrumentList
         Dim i = IL.Where(Function(f) f.InstrumentCode.Trim.ToLower = GlogalInstrument.instrument.Trim.ToLower).FirstOrDefault
         If i IsNot Nothing Then
@@ -33,9 +33,9 @@
       If sh.Result = Singular.SaveHelper.ResultType.Error Then
         WriteProgress("Error updating prices from Global. " & Singular.Debug.RecurseExceptionMessage(sh.Error))
       End If
+
     Catch ex As Exception
       WriteProgress("Error updating prices from Global. " & Singular.Debug.RecurseExceptionMessage(ex))
-
     End Try
 
   End Sub
