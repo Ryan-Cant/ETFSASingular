@@ -231,6 +231,51 @@ Namespace Maintenance
       End Get
     End Property
 
+    Public Shared InstrumentProviderIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InstrumentProviderID, "Instrument Provider", defaultValue:=Nothing)
+    ''' <summary>
+    ''' Gets and sets the Call Type value
+    ''' </summary>
+    <Display(Name:="Instrument Provider"),
+     Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROInstrumentProviderList), ValueMember:="InstrumentProviderID")>
+    Public Property InstrumentProviderID() As Integer?
+      Get
+        Return GetProperty(InstrumentProviderIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(InstrumentProviderIDProperty, Value)
+      End Set
+    End Property
+
+    Public Shared RegionIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.RegionID, "Region", defaultValue:=Nothing)
+    ''' <summary>
+    ''' Gets and sets the Call Type value
+    ''' </summary>
+    <Display(Name:="Region"),
+     Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.RORegionList), ValueMember:="RegionID")>
+    Public Property RegionID() As Integer?
+      Get
+        Return GetProperty(RegionIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(RegionIDProperty, Value)
+      End Set
+    End Property
+
+    Public Shared AssetClassIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.AssetClassID, "Asset Class", defaultValue:=Nothing)
+    ''' <summary>
+    ''' Gets and sets the Call Type value
+    ''' </summary>
+    <Display(Name:="Asset Class"),
+     Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROAssetClassList), ValueMember:="AssetClassID")>
+    Public Property AssetClassID() As Integer?
+      Get
+        Return GetProperty(AssetClassIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(AssetClassIDProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -336,17 +381,17 @@ Namespace Maintenance
           LoadProperty(BuyPriceProperty, .GetDecimal(8))
           LoadProperty(SellPriceProperty, .GetDecimal(9))
           LoadProperty(HasTradeCostsProperty, .GetBoolean(10))
-
           LoadProperty(SmallImageProperty, New Singular.Documents.TemporaryDocumentNotRequired)
           If .GetValue(11) IsNot Nothing Then
             SmallImage.SetDocument(.GetInt32(11), .GetString(12))
           End If
-
           LoadProperty(LargeImageProperty, New Singular.Documents.TemporaryDocumentNotRequired)
           If .GetValue(13) IsNot Nothing Then
             LargeImage.SetDocument(.GetInt32(13), .GetString(14))
           End If
-
+          LoadProperty(InstrumentProviderIDProperty, .GetInt32(15))
+          LoadProperty(RegionIDProperty, .GetInt32(16))
+          LoadProperty(AssetClassIDProperty, .GetInt32(17))
 
         End With
       End Using
@@ -371,9 +416,11 @@ Namespace Maintenance
       cm.Parameters.AddWithValue("@BuyPrice", GetProperty(BuyPriceProperty))
       cm.Parameters.AddWithValue("@SellPrice", GetProperty(SellPriceProperty))
       cm.Parameters.AddWithValue("@HasTradeCosts", GetProperty(HasTradeCostsProperty))
-
       cm.Parameters.AddWithValue("@SmallImageID", SmallImage.DocumentID)
       cm.Parameters.AddWithValue("@LargeImageID", LargeImage.DocumentID)
+      cm.Parameters.AddWithValue("@InstrumentProviderID", Singular.Misc.ZeroNothing(GetProperty(InstrumentProviderIDProperty)))
+      cm.Parameters.AddWithValue("@RegionID", Singular.Misc.ZeroNothing(GetProperty(RegionIDProperty)))
+      cm.Parameters.AddWithValue("@AssetClassID", Singular.Misc.ZeroNothing(GetProperty(AssetClassIDProperty)))
 
       Return Sub()
                'Post Save

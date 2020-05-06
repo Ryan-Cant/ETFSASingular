@@ -186,6 +186,33 @@ Public Class CommonData
       End Get
     End Property
 
+    Public ReadOnly Property ROInstrumentProviderList As ETLib.Maintenance.ROInstrumentProviderList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentProviderList,
+                            Function()
+                              Return ETLib.Maintenance.ROInstrumentProviderList.GetROInstrumentProviderList
+                            End Function)
+      End Get
+    End Property
+
+    Public ReadOnly Property RORegionList As ETLib.Maintenance.RORegionList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.RORegionList,
+                            Function()
+                              Return ETLib.Maintenance.RORegionList.GetRORegionList
+                            End Function)
+      End Get
+    End Property
+
+    Public ReadOnly Property ROAssetClassList As ETLib.Maintenance.ROAssetClassList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROAssetClassList,
+                            Function()
+                              Return ETLib.Maintenance.ROAssetClassList.GetROAssetClassList
+                            End Function)
+      End Get
+    End Property
+
   End Class
 
   Public Shadows Class Enums
