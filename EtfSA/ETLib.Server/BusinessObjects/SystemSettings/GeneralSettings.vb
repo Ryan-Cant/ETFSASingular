@@ -61,6 +61,9 @@ Namespace SystemSettings
     <Category("Trade Cost"), Display(Description:="Min Lump Sum Trade Amount")>
     Public Property MinLumpSumAmount As Decimal
 
+    <Category("Trade Cost"), Display(Description:="Limit of annual contributions to tax free account")>
+    Public Property AnnualContributionLimit As Decimal
+
 #End Region
 
 #Region " MySQL Replication database settings "
