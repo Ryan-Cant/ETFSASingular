@@ -215,6 +215,8 @@
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROFAQList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\RORegion.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\RORegionList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROStrategy.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROStrategyList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROUser.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROUserList.vb" />
     <Compile Include="BusinessObjects\Maintenance\Region.vb" />
@@ -225,6 +227,8 @@
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\RODocumentRejectionReasonList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\RODocumentType.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\RODocumentTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\Strategy.vb" />
+    <Compile Include="BusinessObjects\Maintenance\StrategyList.vb" />
     <Compile Include="BusinessObjects\Maintenance\TradeType.vb" />
     <Compile Include="BusinessObjects\Maintenance\TradeTypeList.vb" />
     <Compile Include="BusinessObjects\Scheduler\SchedulerTradeRequest.vb" />

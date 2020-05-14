@@ -61,6 +61,9 @@ Public Class MaintenanceVM
       With .AddMaintenancePage(Of ETLib.Maintenance.AssetClassList)("Asset Class")
         .AddRefreshType(Of ETLib.Maintenance.AssetClassList)()
       End With
+      With .AddMaintenancePage(Of ETLib.Maintenance.StrategyList)("Strategies")
+        .AddRefreshType(Of ETLib.Maintenance.StrategyList)()
+      End With
       '.AddMaintenancePage(Of ETLib.Maintenance.ROPaymentMethodList)("Payment Methods")
       'With .AddMaintenancePage(Of ETLib.Maintenance.ROProvinceList)("Provinces")
 

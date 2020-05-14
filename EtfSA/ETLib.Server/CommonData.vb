@@ -213,6 +213,15 @@ Public Class CommonData
       End Get
     End Property
 
+    Public ReadOnly Property ROStrategyList As ETLib.Maintenance.ROStrategyList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROStrategyList,
+                            Function()
+                              Return ETLib.Maintenance.ROStrategyList.GetROStrategyList
+                            End Function)
+      End Get
+    End Property
+
   End Class
 
   Public Shadows Class Enums
