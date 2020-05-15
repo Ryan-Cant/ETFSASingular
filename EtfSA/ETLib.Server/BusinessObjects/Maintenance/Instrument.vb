@@ -278,7 +278,7 @@ Namespace Maintenance
 
     Public Shared StrategyIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.StrategyID, "Strategy", defaultValue:=Nothing)
     ''' <summary>
-    ''' Gets and sets the Call Type value
+    ''' Gets and sets the Strategy ID
     ''' </summary>
     <Display(Name:="Strategy Name"),
      Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROStrategyList), ValueMember:="StrategyID")>
@@ -288,6 +288,66 @@ Namespace Maintenance
       End Get
       Set(ByVal Value As Integer?)
         SetProperty(StrategyIDProperty, Value)
+      End Set
+    End Property
+
+    Public Shared TotalExpenseRatioProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.TotalExpenseRatio, "Total Expense Ratio", CDec(0))
+    ''' <summary>
+    ''' Gets and sets the total expense ratio
+    ''' </summary>
+    <Display(Name:="Total Expense Ratio", Description:="")>
+    Public Property TotalExpenseRatio() As Decimal
+      Get
+        Return GetProperty(TotalExpenseRatioProperty)
+      End Get
+      Set(ByVal Value As Decimal)
+        SetProperty(TotalExpenseRatioProperty, Value)
+      End Set
+    End Property
+
+    Public Shared ISINProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ISIN, "ISIN", "")
+    ''' <summary>
+    ''' Gets and sets the ISIN code
+    ''' </summary>
+    <Display(Name:="ISIN", Description:="ISIN code."),
+    Required(ErrorMessage:="ISIN required"),
+    StringLength(12, MinimumLength:=12, ErrorMessage:="ISIN must be 12 characters long")>
+    Public Property ISIN() As String
+      Get
+        Return GetProperty(ISINProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(ISINProperty, Value)
+      End Set
+    End Property
+
+    Public Shared InstrumentTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InstrumentTypeID, "Instrument Type", Nothing)
+    ''' <summary>
+    ''' Gets and sets instrument type ID
+    ''' </summary>
+    <Display(Name:="Instrument Type", Description:="The Type of Instrument."),
+     Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROInstrumentTypeList), ValueMember:="InstrumentTypeID")>
+    Public Property InstrumentTypeID() As Integer?
+      Get
+        Return GetProperty(InstrumentTypeIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(InstrumentTypeIDProperty, Value)
+      End Set
+    End Property
+
+    Public Shared IncomeTreatmentIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.IncomeTreatmentID, "Income Treatment ID", Nothing)
+    ''' <summary>
+    ''' Gets and sets Instrument Income Treatment ID
+    ''' </summary>
+    <Display(Name:="Income Treatment", Description:="The Instrument Income Treatment."),
+     Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROInstrumentIncomeTreatmentList), ValueMember:="IncomeTreatmentID")>
+    Public Property IncomeTreatmentID() As Integer?
+      Get
+        Return GetProperty(IncomeTreatmentIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(IncomeTreatmentIDProperty, Value)
       End Set
     End Property
 
@@ -408,6 +468,10 @@ Namespace Maintenance
           LoadProperty(RegionIDProperty, .GetInt32(16))
           LoadProperty(AssetClassIDProperty, .GetInt32(17))
           LoadProperty(StrategyIDProperty, .GetInt32(18))
+          LoadProperty(TotalExpenseRatioProperty, .GetDecimal(19))
+          LoadProperty(ISINProperty, .GetString(20))
+          LoadProperty(InstrumentTypeIDProperty, .GetInt32(21))
+          LoadProperty(IncomeTreatmentIDProperty, .GetInt32(22))
 
         End With
       End Using
@@ -438,6 +502,10 @@ Namespace Maintenance
       cm.Parameters.AddWithValue("@RegionID", Singular.Misc.ZeroNothing(GetProperty(RegionIDProperty)))
       cm.Parameters.AddWithValue("@AssetClassID", Singular.Misc.ZeroNothing(GetProperty(AssetClassIDProperty)))
       cm.Parameters.AddWithValue("@StrategyID", Singular.Misc.ZeroNothing(GetProperty(StrategyIDProperty)))
+      cm.Parameters.AddWithValue("@TotalExpenseRatio", GetProperty(TotalExpenseRatioProperty))
+      cm.Parameters.AddWithValue("@ISIN", GetProperty(ISINProperty))
+      cm.Parameters.AddWithValue("@InstrumentTypeID", Singular.Misc.ZeroNothing(GetProperty(InstrumentTypeIDProperty)))
+      cm.Parameters.AddWithValue("@IncomeTreatmentID", Singular.Misc.ZeroNothing(GetProperty(IncomeTreatmentIDProperty)))
 
       Return Sub()
                'Post Save

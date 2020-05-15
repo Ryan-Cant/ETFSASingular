@@ -47,6 +47,33 @@ Namespace Maintenance
       End Set
     End Property
 
+    Public Shared ImageProperty As PropertyInfo(Of Singular.Documents.TemporaryDocumentNotRequired) = RegisterProperty(Of Singular.Documents.TemporaryDocumentNotRequired)(Function(c) c.Image)
+    <Singular.DataAnnotations.ObjectProperty(True), Singular.DataAnnotations.FileInput(AllowOverwrite:=True)>
+    Public Property Image As Singular.Documents.TemporaryDocumentNotRequired
+      Get
+        If GetProperty(ImageProperty) Is Nothing Then
+          Image = New Singular.Documents.TemporaryDocumentNotRequired
+        End If
+        Return GetProperty(ImageProperty)
+      End Get
+      Set(value As Singular.Documents.TemporaryDocumentNotRequired)
+        SetProperty(ImageProperty, value)
+      End Set
+    End Property
+
+    Public Shared ImageIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.ImageID)
+    ''' <summary>
+    ''' Gets the Image Document ID
+    ''' </summary>
+    <Browsable(False)>
+    Public ReadOnly Property ImageID() As Integer?
+      Get
+        If Not Image Is Nothing Then
+          Return Image.DocumentID
+        End If
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -120,6 +147,10 @@ Namespace Maintenance
         With sdr
           LoadProperty(InstrumentProviderIDProperty, .GetInt32(0))
           LoadProperty(InstrumentProviderNameProperty, .GetString(1))
+          LoadProperty(ImageProperty, New Singular.Documents.TemporaryDocumentNotRequired)
+          If .GetValue(2) IsNot Nothing Then
+            Image.SetDocument(.GetInt32(2), .GetString(3))
+          End If
         End With
       End Using
 
@@ -134,6 +165,7 @@ Namespace Maintenance
       AddPrimaryKeyParam(cm, InstrumentProviderIDProperty)
 
       cm.Parameters.AddWithValue("@InstrumentProviderName", GetProperty(InstrumentProviderNameProperty))
+      cm.Parameters.AddWithValue("@ImageID", Image.DocumentID)
 
       Return Sub(scm)
                ' Post Save
