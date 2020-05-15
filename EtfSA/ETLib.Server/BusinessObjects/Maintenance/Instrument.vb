@@ -278,9 +278,9 @@ Namespace Maintenance
 
     Public Shared StrategyIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.StrategyID, "Strategy", defaultValue:=Nothing)
     ''' <summary>
-    ''' Gets and sets the Call Type value
+    ''' Gets and sets the Strategy name
     ''' </summary>
-    <Display(Name:="Strategy Name"),
+    <Display(Name:="Strategy"),
      Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROStrategyList), ValueMember:="StrategyID")>
     Public Property StrategyID() As Integer?
       Get
