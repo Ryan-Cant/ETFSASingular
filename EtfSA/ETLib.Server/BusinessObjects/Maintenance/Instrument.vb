@@ -10,7 +10,7 @@ Imports System.Data.SqlClient
 
 Namespace Maintenance
 
-  <Serializable()> _
+  <Serializable()>
   Public Class Instrument
     Inherits ETBusinessBase(Of Instrument)
 
@@ -23,7 +23,7 @@ Namespace Maintenance
     ''' Gets the ID value
     ''' </summary>
     <Display(AutoGenerateField:=False), Key>
-  Public ReadOnly Property InstrumentID() As Integer
+    Public ReadOnly Property InstrumentID() As Integer
       Get
         Return GetProperty(InstrumentIDProperty)
       End Get
@@ -52,7 +52,7 @@ Namespace Maintenance
     <Display(Name:="Instrument", Description:="Instrument name. "),
     Required(ErrorMessage:="Instrument required"),
     StringLength(50, ErrorMessage:="Instrument cannot be more than 50 characters")>
-  Public Property Instrument() As String
+    Public Property Instrument() As String
       Get
         Return GetProperty(InstrumentProperty)
       End Get
@@ -124,7 +124,7 @@ Namespace Maintenance
     ''' </summary>
     <Display(Name:="Old", Description:="Used to mark instruments that are no longer available."),
     Required(ErrorMessage:="Old required")>
-  Public Property OldInd() As Boolean
+    Public Property OldInd() As Boolean
       Get
         Return GetProperty(OldIndProperty)
       End Get
@@ -278,9 +278,9 @@ Namespace Maintenance
 
     Public Shared StrategyIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.StrategyID, "Strategy", defaultValue:=Nothing)
     ''' <summary>
-    ''' Gets and sets the Strategy ID
+    ''' Gets and sets the Strategy name
     ''' </summary>
-    <Display(Name:="Strategy Name"),
+    <Display(Name:="Strategy"),
      Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROStrategyList), ValueMember:="StrategyID")>
     Public Property StrategyID() As Integer?
       Get
