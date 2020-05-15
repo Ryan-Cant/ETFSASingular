@@ -276,6 +276,21 @@ Namespace Maintenance
       End Set
     End Property
 
+    Public Shared StrategyIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.StrategyID, "Strategy", defaultValue:=Nothing)
+    ''' <summary>
+    ''' Gets and sets the Strategy name
+    ''' </summary>
+    <Display(Name:="Strategy"),
+     Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROStrategyList), ValueMember:="StrategyID")>
+    Public Property StrategyID() As Integer?
+      Get
+        Return GetProperty(StrategyIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(StrategyIDProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -392,6 +407,7 @@ Namespace Maintenance
           LoadProperty(InstrumentProviderIDProperty, .GetInt32(15))
           LoadProperty(RegionIDProperty, .GetInt32(16))
           LoadProperty(AssetClassIDProperty, .GetInt32(17))
+          LoadProperty(StrategyIDProperty, .GetInt32(18))
 
         End With
       End Using
@@ -421,6 +437,7 @@ Namespace Maintenance
       cm.Parameters.AddWithValue("@InstrumentProviderID", Singular.Misc.ZeroNothing(GetProperty(InstrumentProviderIDProperty)))
       cm.Parameters.AddWithValue("@RegionID", Singular.Misc.ZeroNothing(GetProperty(RegionIDProperty)))
       cm.Parameters.AddWithValue("@AssetClassID", Singular.Misc.ZeroNothing(GetProperty(AssetClassIDProperty)))
+      cm.Parameters.AddWithValue("@StrategyID", Singular.Misc.ZeroNothing(GetProperty(StrategyIDProperty)))
 
       Return Sub()
                'Post Save
