@@ -48,7 +48,7 @@ Public Class FileMediaFormatter
     FileName = IO.Path.GetFileName(FileName)
 
     'Check max file size is less than maximum allowed size (5BM)
-    If FileBytes.Length > 5242880 Then
+    If FileBytes.Length > 2147483647 Then
       Throw New HttpException(HttpStatusCode.RequestEntityTooLarge, "File Too Large, file must be less than 5MB")
     End If
 
