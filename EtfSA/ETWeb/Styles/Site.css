@@ -90,7 +90,7 @@ first child of the left and right table columns */
 
 .page
 {
-  width: 960px;
+  width: 100%;
   background-color: #fff;
   margin: 20px auto 0px auto;
   z-index: 1;
