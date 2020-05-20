@@ -341,7 +341,7 @@ Namespace Maintenance
     ''' Gets and sets Instrument Income Treatment ID
     ''' </summary>
     <Display(Name:="Income Treatment", Description:="The Instrument Income Treatment."),
-     Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROInstrumentIncomeTreatmentList), ValueMember:="IncomeTreatmentID")>
+     Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROIncomeTreatmentList), ValueMember:="IncomeTreatmentID")>
     Public Property IncomeTreatmentID() As Integer?
       Get
         Return GetProperty(IncomeTreatmentIDProperty)

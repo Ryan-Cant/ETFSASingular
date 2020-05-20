@@ -141,8 +141,8 @@
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Maintenance\AssetClass.vb" />
     <Compile Include="BusinessObjects\Maintenance\AssetClassList.vb" />
-    <Compile Include="BusinessObjects\Maintenance\InstrumentIncomeTreatment.vb" />
-    <Compile Include="BusinessObjects\Maintenance\InstrumentIncomeTreatmentList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\IncomeTreatment.vb" />
+    <Compile Include="BusinessObjects\Maintenance\IncomeTreatmentList.vb" />
     <Compile Include="BusinessObjects\Maintenance\InstrumentPortfolioType.vb" />
     <Compile Include="BusinessObjects\Maintenance\InstrumentPortfolioTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\InstrumentProvider.vb" />
@@ -151,8 +151,8 @@
     <Compile Include="BusinessObjects\Maintenance\InstrumentTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROAssetClass.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROAssetClassList.vb" />
-    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrumentIncomeTreatment.vb" />
-    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrumentIncomeTreatmentList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROIncomeTreatment.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROIncomeTreatmentList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrumentProvider.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrumentProviderList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrumentType.vb" />

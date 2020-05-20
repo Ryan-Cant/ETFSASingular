@@ -231,11 +231,11 @@ Public Class CommonData
       End Get
     End Property
 
-    Public ReadOnly Property ROInstrumentIncomeTreatmentList As ETLib.Maintenance.ROInstrumentIncomeTreatmentList
+    Public ReadOnly Property ROIncomeTreatmentList As ETLib.Maintenance.ROIncomeTreatmentList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentIncomeTreatmentList,
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROIncomeTreatmentList,
                             Function()
-                              Return ETLib.Maintenance.ROInstrumentIncomeTreatmentList.GetROInstrumentIncomeTreatmentList
+                              Return ETLib.Maintenance.ROIncomeTreatmentList.GetROIncomeTreatmentList
                             End Function)
       End Get
     End Property
