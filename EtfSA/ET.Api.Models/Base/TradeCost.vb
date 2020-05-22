@@ -61,6 +61,13 @@
   ''' <remarks></remarks>
   Public Property MinLumpSumAmount As Decimal
 
+  ''' <summary>
+  '''Limit of annual contributions to tax free account
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property AnnualContributionLimit As Decimal
+
 
 
 

@@ -27,8 +27,9 @@ Public Class TradeCostsController
       Model.Brokerage = obj.Brokerage
       Model.MoneyMarkedRate = obj.MoneyMarkedRate
       Model.MinLumpSumAmount = obj.MinLumpSumAmount
+      Model.AnnualContributionLimit = obj.AnnualContributionLimit
 
-			Return Model
+      Return Model
 
 		Catch ex As Exception
 			Throw ex
