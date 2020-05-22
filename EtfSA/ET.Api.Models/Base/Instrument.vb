@@ -93,5 +93,12 @@
   ''' <remarks></remarks>
   Public Property LargeImageID As Integer
 
+  ''' <summary>
+  ''' An identifier for InvestableTypes
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property InvestableTypeID As Integer
+
 
 End Class

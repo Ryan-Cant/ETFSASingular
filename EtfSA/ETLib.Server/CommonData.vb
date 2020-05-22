@@ -149,7 +149,6 @@ Public Class CommonData
       End Get
     End Property
 
-
     Public ReadOnly Property ROMaintenanceDocTypeList As ETLib.Maintenance.ROMaintenanceDocTypeList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROMaintenanceDocTypeList,
@@ -218,6 +217,15 @@ Public Class CommonData
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROStrategyList,
                             Function()
                               Return ETLib.Maintenance.ROStrategyList.GetROStrategyList
+                            End Function)
+      End Get
+    End Property
+
+    Public ReadOnly Property InvestableTypeList As ETLib.Maintenance.InvestableTypeList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.InvestableTypeList,
+                            Function()
+                              Return ETLib.Maintenance.InvestableTypeList.GetInvestableTypeList
                             End Function)
       End Get
     End Property

@@ -291,6 +291,21 @@ Namespace Maintenance
       End Set
     End Property
 
+    Public Shared InvestableTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestableTypeID, "Investable Type", 1)
+    ''' <summary>
+    ''' Gets and Sets the investable Type
+    ''' </summary>
+    <Display(Name:="Investable Type"),
+     Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.InvestableType), ValueMember:="InvestableTypeID")>
+    Public Property InvestableTypeID() As Integer
+      Get
+        Return GetProperty(InvestableTypeIDProperty)
+      End Get
+      Set(ByVal Value As Integer)
+        SetProperty(InvestableTypeIDProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Methods "
