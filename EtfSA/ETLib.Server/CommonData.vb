@@ -222,6 +222,24 @@ Public Class CommonData
       End Get
     End Property
 
+    Public ReadOnly Property ROInstrumentTypeList As ETLib.Maintenance.ROInstrumentTypeList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentTypeList,
+                            Function()
+                              Return ETLib.Maintenance.ROInstrumentTypeList.GetROInstrumentTypeList
+                            End Function)
+      End Get
+    End Property
+
+    Public ReadOnly Property ROIncomeTreatmentList As ETLib.Maintenance.ROIncomeTreatmentList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROIncomeTreatmentList,
+                            Function()
+                              Return ETLib.Maintenance.ROIncomeTreatmentList.GetROIncomeTreatmentList
+                            End Function)
+      End Get
+    End Property
+
   End Class
 
   Public Shadows Class Enums
