@@ -3,7 +3,7 @@ Imports Csla.Serialization
 Public Class CommonData
   Inherits Singular.CommonData.CommonDataBase(Of ETCachedLists)
 
-  Public Const VersionNo As String = "1.0.5.6"
+  Public Const VersionNo As String = "1.0.5.7"
 
   <Serializable()>
   Public Class ETCachedLists
@@ -217,6 +217,24 @@ Public Class CommonData
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROStrategyList,
                             Function()
                               Return ETLib.Maintenance.ROStrategyList.GetROStrategyList
+                            End Function)
+      End Get
+    End Property
+
+    Public ReadOnly Property ROInstrumentTypeList As ETLib.Maintenance.ROInstrumentTypeList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentTypeList,
+                            Function()
+                              Return ETLib.Maintenance.ROInstrumentTypeList.GetROInstrumentTypeList
+                            End Function)
+      End Get
+    End Property
+
+    Public ReadOnly Property ROIncomeTreatmentList As ETLib.Maintenance.ROIncomeTreatmentList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROIncomeTreatmentList,
+                            Function()
+                              Return ETLib.Maintenance.ROIncomeTreatmentList.GetROIncomeTreatmentList
                             End Function)
       End Get
     End Property
