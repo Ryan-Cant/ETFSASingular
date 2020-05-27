@@ -13,5 +13,7 @@
       .Report(New PortfolioReinvestDivHistoryReport)
     End With
 
+    AddDymanicReports = True
+
   End Sub
 End Class
