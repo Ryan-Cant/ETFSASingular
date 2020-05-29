@@ -487,7 +487,7 @@ Namespace Maintenance
           LoadProperty(ISINProperty, .GetString(20))
           LoadProperty(InstrumentTypeIDProperty, .GetInt32(21))
           LoadProperty(IncomeTreatmentIDProperty, .GetInt32(22))
-
+          LoadProperty(InvestableTypeIDProperty, .GetInt32(23))
         End With
       End Using
 
@@ -521,6 +521,7 @@ Namespace Maintenance
       cm.Parameters.AddWithValue("@ISIN", GetProperty(ISINProperty))
       cm.Parameters.AddWithValue("@InstrumentTypeID", Singular.Misc.ZeroNothing(GetProperty(InstrumentTypeIDProperty)))
       cm.Parameters.AddWithValue("@IncomeTreatmentID", Singular.Misc.ZeroNothing(GetProperty(IncomeTreatmentIDProperty)))
+      cm.Parameters.AddWithValue("@InvestableTypeID", GetProperty(InvestableTypeIDProperty))
 
       Return Sub()
                'Post Save

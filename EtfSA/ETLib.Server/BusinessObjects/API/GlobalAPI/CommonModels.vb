@@ -2,6 +2,10 @@
 
   Public Class CommonModels
 
+    Public Enum InvestableTypes
+      Instrument = 1
+      ModelPortfolio = 2
+    End Enum
     Public Class c_unit
       Inherits Base.GlobalAPIModelBase
 
@@ -17,7 +21,7 @@
     Public Class c_investable_choice
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(InstrumentAmounts As Dictionary(Of String, Tuple(Of Decimal, Integer)), unit_code As String)
+      Public Sub New(InstrumentAmounts As Dictionary(Of String, Tuple(Of Decimal, Integer, String)), unit_code As String)
         Me.investable_selections = New c_investable_selections(InstrumentAmounts, unit_code)
       End Sub
 
@@ -65,10 +69,10 @@
     Public Class c_investable_selections
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(InstrumentAmounts As Dictionary(Of String, Tuple(Of Decimal, Integer)), unit_code As String)
+      Public Sub New(InstrumentAmounts As Dictionary(Of String, Tuple(Of Decimal, Integer, String)), unit_code As String)
 
         For Each obj In InstrumentAmounts
-          elements.Add(New c_element(obj.Key, Math.Abs(obj.Value.Item1), unit_code, obj.Value.Item2))
+          elements.Add(New c_element(obj.Key, Math.Abs(obj.Value.Item1), unit_code, obj.Value.Item2, obj.Value.Item3))
         Next
 
       End Sub
@@ -81,8 +85,9 @@
     Public Class c_element
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(instrument As String, percentage_allocation As Decimal, unit_code As String, InvestableTypeID As Integer)
-        Me.investable = New c_investable(instrument, CommonData.Lists.InvestableTypeList.GetItem(InvestableTypeID).InvestableType.ToLower)
+      Public Sub New(instrument As String, percentage_allocation As Decimal, unit_code As String, InvestableTypeID As Integer, InstrumentName As String)
+        Dim SelectedInstrumentColumn As String = IIf(InvestableTypeID = InvestableTypes.Instrument, instrument, InstrumentName)
+        Me.investable = New c_investable(SelectedInstrumentColumn, CommonData.Lists.InvestableTypeList.GetItem(InvestableTypeID).InvestableType.ToLower)
         Me.percentage_allocation = New c_percentage_allocation(percentage_allocation.ToString("0.00"), unit_code)
       End Sub
 
