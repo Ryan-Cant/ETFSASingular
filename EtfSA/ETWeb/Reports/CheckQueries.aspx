@@ -4,32 +4,32 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 
   <%
-
+    
     Using h = Helpers
       With Helpers.Div
-
+   
         .AddClass("whiteborder")
         With .Helpers.Div
-
+   
           .Helpers.HTML("<h3>Check Queries</h3>")
           .AddClass("whiteborderbottom")
           .Style.PaddingAll("15px")
           With .Helpers.Button("RunAll", "Run All")
             .AddBinding(Singular.Web.KnockoutBindingString.click, "RunAll()")
             .PostBackType = Singular.Web.PostBackType.Ajax
-
+            
           End With
-
+          
           .Helpers.MessageHolder()
-
+   
         End With
         With .Helpers.Div
           .Style.PaddingAll("20px")
           With .Helpers.Div
             With .Helpers.TableFor(Of Singular.CheckQueries.CheckQuery)(Function(c) c.CheckQueryList, False, False)
-
+   
               .FirstRow.AddReadOnlyColumn(Function(c) c.Description)
-
+          
               'Status Image.
               With .FirstRow.AddColumn("")
                 With .Helpers.Image(SrcDefined:=Singular.Web.DefinedImageType.BlankPage)
@@ -42,7 +42,7 @@
                   .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Status = 3)
                 End With
               End With
-
+          
               'Buttons
               With .FirstRow.AddColumn()
                 With .Helpers.Button("Run", "Run")
@@ -62,9 +62,15 @@
           End With
         End With
       End With
+      
 
+      
+      
+          
+  
+            
     End Using
-
+    
   %>
   <script type="text/javascript">
 
