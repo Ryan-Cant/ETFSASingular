@@ -21,13 +21,13 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 
   <%
-    
-    Using h = helpers
-      
+
+    Using h = Helpers
+
       h.Control(New Singular.Web.Reporting.DynamicReportSetupControl)
-      
+
     End Using
-    
+
     %>
 
 </asp:Content>
