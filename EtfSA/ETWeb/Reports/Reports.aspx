@@ -3,17 +3,17 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 
-  &nbsp;<% Using h = Helpers
+  <% Using h = Helpers
 
-            If Model.Report Is Nothing Then
-              h.HTML.Heading2("Reports")
-              h.HTML("Please select a report below.")
-              h.HTML.NewLine()
-              h.HTML.NewLine()
-            End If
+      If Model.Report Is Nothing Then
+        h.HTML.Heading2("Reports")
+        h.HTML("Please select a report below.")
+        h.HTML.NewLine()
+        h.HTML.NewLine()
+      End If
 
-            h.Control(New Singular.Web.Reporting.ReportStateControl)
+      h.Control(New Singular.Web.Reporting.ReportStateControl)
 
-          End Using%>
+    End Using%>
 
 </asp:Content>
