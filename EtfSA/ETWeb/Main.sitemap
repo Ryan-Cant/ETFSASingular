@@ -15,8 +15,10 @@
     </siteMapNode>
 
 
-  <!--<siteMapNode title="Reports">-->
-    <siteMapNode title="Reports" roles="Reports.Access" url="~/Reports/Reports.aspx" loggedin ="true"></siteMapNode>
+    <siteMapNode title="Reports">
+      <siteMapNode title="View Reports" roles="Reports.Access" url="~/Reports/Reports.aspx" loggedin ="true"></siteMapNode>
+      <siteMapNode title="Add Quick Reports" roles="Reports.Access" url="~/Reports/DynamicReportSetup.aspx" loggedin ="true"></siteMapNode>
+    </siteMapNode>
     <!--roles="OperatorComments.Access"-->
 
   <!--</siteMapNode>-->
