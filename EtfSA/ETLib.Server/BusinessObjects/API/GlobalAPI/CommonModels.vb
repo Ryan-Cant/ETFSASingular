@@ -6,6 +6,7 @@
       Instrument = 1
       ModelPortfolio = 2
     End Enum
+
     Public Class c_unit
       Inherits Base.GlobalAPIModelBase
 

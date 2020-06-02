@@ -73,33 +73,33 @@ Namespace Investors
 
       Dim crit As Criteria = criteria
       Dim taxFree As Boolean = False
-      'Using cn As New MySqlConnection(Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.GeneralSettings).MySQLReplicationDatabaseConnectionString)
-      '  cn.Open()
-      '  Try
-      '    Using cm As MySqlCommand = cn.CreateCommand
-      '      'cm.CommandType = CommandType.Text
-      '      'cm.CommandText = MySqlEmbeddedResource.DefaultMySqlEmbeddedResource.GetString("ROPortfolioDistributionList_Select.mysql")
-      '      cm.CommandType = CommandType.StoredProcedure
-      '      cm.CommandText = "GetROPortfolioDistributionList"
-      '      cm.Parameters.AddWithValue("IDNo", crit.IDNo)
-      '      Select Case crit.PortfolioTypeID
-      '        Case CommonData.Enums.PortfolioTypeID.Normal
-      '          cm.Parameters.AddWithValue("product", Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).NormalInvestmentPlanName)
-      '        Case CommonData.Enums.PortfolioTypeID.TaxFree
-      '          taxFree = True
-      '          cm.Parameters.AddWithValue("product", Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).TaxFreeSavingsPlanName)
-      '        Case CommonData.Enums.PortfolioTypeID.RetirementAnnuity
-      '          cm.Parameters.AddWithValue("product", Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).RetirementAnnuityPlanName)
-      '      End Select
+      Using cn As New MySqlConnection(Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.GeneralSettings).MySQLReplicationDatabaseConnectionString)
+        cn.Open()
+        Try
+          Using cm As MySqlCommand = cn.CreateCommand
+            'cm.CommandType = CommandType.Text
+            'cm.CommandText = MySqlEmbeddedResource.DefaultMySqlEmbeddedResource.GetString("ROPortfolioDistributionList_Select.mysql")
+            cm.CommandType = CommandType.StoredProcedure
+            cm.CommandText = "GetROPortfolioDistributionList"
+            cm.Parameters.AddWithValue("IDNo", crit.IDNo)
+            Select Case crit.PortfolioTypeID
+              Case CommonData.Enums.PortfolioTypeID.Normal
+                cm.Parameters.AddWithValue("product", Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).NormalInvestmentPlanName)
+              Case CommonData.Enums.PortfolioTypeID.TaxFree
+                taxFree = True
+                cm.Parameters.AddWithValue("product", Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).TaxFreeSavingsPlanName)
+              Case CommonData.Enums.PortfolioTypeID.RetirementAnnuity
+                cm.Parameters.AddWithValue("product", Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).RetirementAnnuityPlanName)
+            End Select
 
-      '      Using sdr As New SafeDataReader(cm.ExecuteReader)
-      '        Fetch(sdr, taxFree)
-      '      End Using
-      '    End Using
-      '  Finally
-      '    cn.Close()
-      '  End Try
-      'End Using
+            Using sdr As New SafeDataReader(cm.ExecuteReader)
+              Fetch(sdr, taxFree)
+            End Using
+          End Using
+        Finally
+          cn.Close()
+        End Try
+      End Using
 
     End Sub
 
