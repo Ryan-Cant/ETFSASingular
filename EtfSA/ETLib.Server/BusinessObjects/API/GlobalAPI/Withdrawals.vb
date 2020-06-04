@@ -228,7 +228,7 @@ Namespace API.GlobalAPI
       Inherits c_element_fund_raising_item_base
 
       Public Sub New(WithdrawalAmount As Decimal, instrument_code As String, InvestableTypeID As Integer, InstrumentName As String)
-        Dim SelectedInstrumentColumn As String = IIf(InvestableTypeID = CommonModels.InvestableTypes.Instrument, instrument, InstrumentName)
+        Dim SelectedInstrumentColumn As String = IIf(InvestableTypeID = CommonModels.InvestableTypes.Instrument, instrument_code, InstrumentName)
 
         Me.amount = New c_amount(WithdrawalAmount, "ZAR")
         Me.instrument = New CommonModels.c_investable(SelectedInstrumentColumn, CommonData.Lists.InvestableTypeList.GetItem(InvestableTypeID).InvestableType.ToLower)
