@@ -9,6 +9,10 @@ Imports System.Data.SqlClient
 #End If
 
 Namespace Maintenance
+  Public Enum InvestableTypes
+    Instrument = 1
+    ModelPortfolio = 2
+  End Enum
 
   <Serializable()>
   Public Class Instrument
@@ -356,7 +360,7 @@ Namespace Maintenance
     ''' Gets and Sets the investable Type
     ''' </summary>
     <Display(Name:="Investable Type"),
-     Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.InvestableType), ValueMember:="InvestableTypeID")>
+    Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.InvestableType), ValueMember:="InvestableTypeID")>
     Public Property InvestableTypeID() As Integer
       Get
         Return GetProperty(InvestableTypeIDProperty)
@@ -365,6 +369,19 @@ Namespace Maintenance
         SetProperty(InvestableTypeIDProperty, Value)
       End Set
     End Property
+
+    Public Function GetAPINode() As String
+
+      Return CommonData.Lists.InvestableTypeList.GetItem(InvestableTypeID).InvestableType.ToLower()
+
+    End Function
+
+    Public Function GetAPINodeValue() As String
+
+      Return IIf(InvestableTypeID = InvestableTypes.Instrument, InstrumentCode, Instrument)
+
+    End Function
+
 
 #End Region
 

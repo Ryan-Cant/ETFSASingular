@@ -104,17 +104,16 @@ Namespace Scheduler
                   Dim PurchaseQuery = From trade In purchase.TradeRequestList
                                       Join instrument In CommonData.Lists.InstrumentList On instrument.InstrumentID Equals trade.InstrumentID
                                       Select New With {.Instrument = instrument,
-                                                       .InstrumentCode = instrument.InstrumentCode,
+                                                       .InstrumentID = instrument.InstrumentID,
                                                        .Amount = trade.Amount}
                   'process the direct debit purchases
                   Dim TotalAmount = PurchaseQuery.Sum(Function(f) f.Amount)
                   Dim InstrumentAmounts = (From p In PurchaseQuery
-                                           Select p.InstrumentCode, Value = New With {p.Amount, p.Instrument.InvestableTypeID, p.Instrument.Instrument}).ToDictionary(Function(f) f.InstrumentCode, Function(f) Tuple.Create(Math.Round(CDec(f.Value.Amount) / TotalAmount * 100, 2), f.Value.InvestableTypeID, f.Value.Instrument))
-                  Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value.Item1)
+                                           Select p.InstrumentID, p.Amount).ToDictionary(Function(f) f.InstrumentID, Function(f) Math.Round(CDec(f.Amount) / TotalAmount * 100, 2))
+                  Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
                   If TotalAmountSplit <> 100 Then
-                    Dim v = (100 - TotalAmountSplit)
-                    Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value.Item1 > r.Value.Item1, l, r)).Key
-                    'InstrumentAmounts Keys(max) += 100 - TotalAmountSplit
+                    Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
+                    InstrumentAmounts(max) += (100 - TotalAmountSplit)
                   End If
 
                   Dim self_link As String = ""
@@ -137,7 +136,7 @@ Namespace Scheduler
                     Dim self_link As String = ""
                     Dim FailedReason As String = ""
                     If API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, tr.Amount, pm.PaymentMethod,
-                                                                           New Dictionary(Of String, Tuple(Of Decimal, Integer, String)) From {{instrument.InstrumentCode, Tuple.Create(Of Decimal, Integer, String)(100.0, instrument.InvestableTypeID, instrument.Instrument)}}, portfolio.PortfolioTypeID, "", FailedReason, self_link) Then
+                                                                           New Dictionary(Of Integer, Decimal) From {{instrument.InstrumentCode, 100.0}}, portfolio.PortfolioTypeID, "", FailedReason, self_link) Then
 
                       tr.self_link = self_link
                       purchase.MarkAsSent()
@@ -200,14 +199,12 @@ Namespace Scheduler
                 Dim TotalAmount = rtr.RecurringTradeRequestDetailList.Sum(Function(f) f.Amount)
                 Dim InstrumentAmounts = (From rtrd In rtr.RecurringTradeRequestDetailList
                                          Join ins In CommonData.Lists.InstrumentList On rtrd.InstrumentID Equals ins.InstrumentID
-                                         Select ins.InstrumentCode, Value = New With {rtrd.Amount, ins.InvestableTypeID, ins.Instrument}).ToDictionary(Function(f) f.InstrumentCode, Function(f) Tuple.Create(Math.Round(CDec(f.Value.Amount) / TotalAmount * 100, 2), f.Value.InvestableTypeID, f.Value.Instrument))
+                                         Select ins.InstrumentID, rtrd.Amount).ToDictionary(Function(f) f.InstrumentID, Function(f) Math.Round(CDec(f.Amount) / TotalAmount * 100, 2))
 
-                Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value.Item1)
+                Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
                 If TotalAmountSplit <> 100 Then
-                  Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value.Item1 > r.Value.Item1, l, r)).Key
-                  Dim newValues As New Tuple(Of Decimal, Integer, String)(InstrumentAmounts(max).Item1 + (100 - TotalAmountSplit), InstrumentAmounts(max).Item2, InstrumentAmounts(max).Item3)
-                  InstrumentAmounts.Remove(max)
-                  InstrumentAmounts.Add(max, newValues)
+                  Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
+                  InstrumentAmounts(max) += (100 - TotalAmountSplit)
                 End If
 
                 'Dim bank_oid As String = ETLib.API.GlobalAPI.Banks.GetBankAccount(bank, i, True).id
@@ -258,13 +255,13 @@ Namespace Scheduler
           Dim InstrumentAmounts = (From s In sale.TradeRequestList
                                    Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
                                    Where s.NoOfUnits = 0
-                                   Select ins.InstrumentCode, Value = New With {s.Amount, ins.InvestableTypeID, ins.Instrument}).ToDictionary(Function(f) f.InstrumentCode, Function(f) Tuple.Create(Math.Abs(f.Value.Amount), f.Value.InvestableTypeID, f.Value.Instrument))
+                                   Select ins.InstrumentID, s.Amount).ToDictionary(Function(f) f.InstrumentID, Function(f) Math.Abs(f.Amount))
 
           'we will only have items in the list if the trade submitted is greater than 90% of the holding
           Dim InstrumentQuantities = (From s In sale.TradeRequestList
                                       Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
                                       Where s.NoOfUnits <> 0
-                                      Select ins.InstrumentCode, Value = New With {s.NoOfUnits, ins.InvestableTypeID, ins.Instrument}).ToDictionary(Function(f) f.InstrumentCode, Function(f) Tuple.Create(Math.Abs(f.Value.NoOfUnits), f.Value.InvestableTypeID, f.Value.Instrument))
+                                      Select ins.InstrumentID, s.NoOfUnits).ToDictionary(Function(f) f.InstrumentID, Function(f) Math.Abs(f.NoOfUnits))
 
 
           'Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
@@ -314,23 +311,22 @@ Namespace Scheduler
           Dim InstrumentAmountSell = (From s In switch.TradeRequestList
                                       Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
                                       Where s.Amount < 0 And s.NoOfUnits = 0
-                                      Select ins.InstrumentCode, Value = New With {s.Amount, ins.InvestableTypeID, ins.Instrument}).ToDictionary(Function(f) f.InstrumentCode, Function(f) Tuple.Create(f.Value.Amount, f.Value.InvestableTypeID, f.Value.Instrument))
+                                      Select ins.InstrumentID, s.Amount).ToDictionary(Function(f) f.InstrumentID, Function(f) f.Amount)
 
           Dim InstrumentUnitsSell = (From s In switch.TradeRequestList
                                      Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
                                      Where s.NoOfUnits < 0
-                                     Select ins.InstrumentCode, Value = New With {s.NoOfUnits, ins.InvestableTypeID, ins.Instrument}).ToDictionary(Function(f) f.InstrumentCode, Function(f) Tuple.Create(f.Value.NoOfUnits, f.Value.InvestableTypeID, f.Value.Instrument))
+                                     Select ins.InstrumentID, s.NoOfUnits).ToDictionary(Function(f) f.InstrumentID, Function(f) f.NoOfUnits)
 
           Dim InstrumentAmountBuy = (From s In switch.TradeRequestList
                                      Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
                                      Where s.Amount > 0
-                                     Select ins.InstrumentCode, Value = New With {s.Amount, ins.InvestableTypeID, ins.Instrument}).ToDictionary(Function(f) f.InstrumentCode, Function(f) Tuple.Create(Math.Round(CDec(f.Value.Amount) / TotalAmountBuy * 100, 2), f.Value.InvestableTypeID, f.Value.Instrument))
-          Dim TotalAmountSplit As Decimal = InstrumentAmountBuy.Sum(Function(f) f.Value.item1)
+                                     Select ins.InstrumentID, s.Amount).ToDictionary(Function(f) f.InstrumentID, Function(f) Math.Round(CDec(f.Amount) / TotalAmountBuy * 100, 2))
+
+          Dim TotalAmountSplit As Decimal = InstrumentAmountBuy.Sum(Function(f) f.Value)
           If TotalAmountSplit <> 100 Then
-            Dim max = InstrumentAmountBuy.Aggregate(Function(l, r) If(l.Value.Item1 > r.Value.Item1, l, r)).Key
-            Dim newValues As New Tuple(Of Decimal, Integer, String)(InstrumentAmountBuy(max).Item1 + (100 - TotalAmountSplit), InstrumentAmountBuy(max).Item2, InstrumentAmountBuy(max).Item3)
-            InstrumentAmountBuy.Remove(max)
-            InstrumentAmountBuy.Add(max, newValues)
+            Dim max = InstrumentAmountBuy.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
+            InstrumentAmountBuy(max) += (100 - TotalAmountSplit)
           End If
 
           Dim self_link As String = ""

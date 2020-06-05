@@ -35,7 +35,7 @@
     End Function
 
     Public Shared Function PostLumpSumContribution(IDNo As String, TaxFreeInd As Boolean, TotalAmount As Decimal, PaymentMethod As String,
-                                              InstrumentAmounts As Dictionary(Of String, Tuple(Of Decimal, Integer, String)), PortfolioTypeID As Integer,
+                                              InstrumentAmounts As Dictionary(Of Integer, Decimal), PortfolioTypeID As Integer,
                                                     Optional bank_oid As String = "",
                                                     Optional ByRef FailedReason As String = "",
                                                     Optional ByRef self_link As String = "") As Boolean
@@ -95,7 +95,7 @@
     End Function
 
     Public Shared Sub PostRecurringContribution(IDNo As String, TaxFreeInd As Boolean, Amount As Integer, StartDate As Date,
-                                                InstrumentAmounts As Dictionary(Of String, Tuple(Of Decimal, Integer, String)), bank_oid As String, PortfolioTypeID As Integer)
+                                                InstrumentAmounts As Dictionary(Of Integer, Decimal), bank_oid As String, PortfolioTypeID As Integer)
 
       'need to follow up with Faan regarding the default bank account
 
@@ -206,7 +206,7 @@
       Inherits Base.GlobalAPIModelBase
 
       Public Sub New(StartDate As Date, EndDate As Date, InitialContribution As Decimal, Frequency As String,
-                     ForceTerminationofOpen As Boolean, EscalationPercentage As Decimal, InstrumentAmounts As Dictionary(Of String, Tuple(Of Decimal, Integer, String)),
+                     ForceTerminationofOpen As Boolean, EscalationPercentage As Decimal, InstrumentAmounts As Dictionary(Of Integer, Decimal),
                       bank_oid As String)
 
         Me.start_date = StartDate.ToString("yyyy-MM-dd")
@@ -240,7 +240,7 @@
       Inherits Base.GlobalAPIModelBase
 
       Public Sub New(contribution_date As Date, instruction_type As String, deposit_date As Date,
-                     contract As String, InstrumentAmounts As Dictionary(Of String, Tuple(Of Decimal, Integer, String)), lump_sum_amount As Decimal,
+                     contract As String, InstrumentAmounts As Dictionary(Of Integer, Decimal), lump_sum_amount As Decimal,
                      Optional premium_type As String = "Single Investment", Optional payment_method As String = "EFT",
                      Optional bank_account As String = "")
         Me.contribution_date = contribution_date.ToString("yyyy-MM-dd")
