@@ -218,6 +218,7 @@
     <Compile Include="Controllers\AssetClassController.vb" />
     <Compile Include="Controllers\BankAccountTypeController.vb" />
     <Compile Include="Controllers\BankController.vb" />
+    <Compile Include="Controllers\InstrumentProviderController.vb" />
     <Compile Include="Controllers\InvestorFICAStatusController.vb" />
     <Compile Include="Controllers\InstrumentRistRatingController.vb" />
     <Compile Include="Controllers\FAQController.vb" />

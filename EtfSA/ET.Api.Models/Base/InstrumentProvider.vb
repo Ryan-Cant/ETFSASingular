@@ -13,7 +13,7 @@
   ''' </summary>
   ''' <returns></returns>
   ''' <remarks></remarks>
-  Public Property InstrumentProvider As String
+  Public Property InstrumentProviderName As String
 
   ''' <summary>
   ''' Unique Identifier used to identity an Image
