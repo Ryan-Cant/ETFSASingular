@@ -242,7 +242,7 @@ Namespace API.GlobalAPI
       Public Sub New(WithdrawalAmount As Decimal, InstrumentID As String)
         Dim Instrument = CommonData.Lists.InstrumentList.GetItem(InstrumentID)
 
-        Me.amount = New c_amount(WithdrawalAmount, Instrument.InstrumentCode)
+        Me.amount = New c_amount(WithdrawalAmount, Instrument.GetAPINodeValue())
         Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
         Me.portfolio = New c_portfolio()
       End Sub

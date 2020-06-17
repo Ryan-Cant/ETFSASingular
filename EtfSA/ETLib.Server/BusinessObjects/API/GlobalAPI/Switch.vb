@@ -64,7 +64,7 @@ Namespace API.GlobalAPI
         Me.elements.Add(New c_sells_element(Math.Abs(ia.Value), ia.Key, portfolio_id, "ZAR"))
       Next
       For Each ia In InstrumentUnits
-        Me.elements.Add(New c_sells_element(Math.Abs(ia.Value), ia.Key, portfolio_id, ia.Key))
+        Me.elements.Add(New c_sells_element(Math.Abs(ia.Value), ia.Key, portfolio_id))
       Next
     End Sub
 
@@ -80,6 +80,14 @@ Namespace API.GlobalAPI
       Dim Instrument = CommonData.Lists.InstrumentList.GetItem(InstrumentID)
 
       Me.amount = New CommonModels.c_percentage_allocation(amount, unit_code)
+      Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
+      Me.portfolio = New CommonModels.c_generic_with_id(portfolio_id)
+    End Sub
+
+    Public Sub New(amount As Decimal, InstrumentID As Integer, portfolio_id As String)
+      Dim Instrument = CommonData.Lists.InstrumentList.GetItem(InstrumentID)
+
+      Me.amount = New CommonModels.c_percentage_allocation(amount, Instrument.GetAPINodeValue())
       Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
       Me.portfolio = New CommonModels.c_generic_with_id(portfolio_id)
     End Sub
