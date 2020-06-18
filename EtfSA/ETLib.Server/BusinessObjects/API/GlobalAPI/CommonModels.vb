@@ -17,7 +17,7 @@
     Public Class c_investable_choice
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(InstrumentAmounts As Dictionary(Of String, Decimal), unit_code As String)
+      Public Sub New(InstrumentAmounts As Dictionary(Of Integer, Decimal), unit_code As String)
         Me.investable_selections = New c_investable_selections(InstrumentAmounts, unit_code)
       End Sub
 
@@ -65,7 +65,7 @@
     Public Class c_investable_selections
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(InstrumentAmounts As Dictionary(Of String, Decimal), unit_code As String)
+      Public Sub New(InstrumentAmounts As Dictionary(Of Integer, Decimal), unit_code As String)
 
         For Each obj In InstrumentAmounts
           elements.Add(New c_element(obj.Key, Math.Abs(obj.Value), unit_code))
@@ -81,9 +81,12 @@
     Public Class c_element
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(instrument As String, percentage_allocation As Decimal, unit_code As String)
-        Me.investable = New c_investable(instrument)
+      Public Sub New(InstrumentID As Integer, percentage_allocation As Decimal, unit_code As String)
+        Dim Instrument = CommonData.Lists.InstrumentList.GetItem(InstrumentID)
+
+        Me.investable = New c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
         Me.percentage_allocation = New c_percentage_allocation(percentage_allocation.ToString("0.00"), unit_code)
+
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instrument.InvestableSelection+json"
@@ -95,8 +98,8 @@
     Public Class c_investable
       Inherits Base.GlobalAPIModelBase_WithID
 
-      Public Sub New(instrument As String)
-        MyBase.New("instrument", instrument)
+      Public Sub New(instrument As String, Node As String)
+        MyBase.New(Node, instrument)
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"

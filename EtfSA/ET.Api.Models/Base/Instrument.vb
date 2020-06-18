@@ -93,5 +93,4 @@
   ''' <remarks></remarks>
   Public Property LargeImageID As Integer
 
-
 End Class
