@@ -76,18 +76,10 @@ Namespace API.GlobalAPI
   Public Class c_sells_element
     Inherits Base.GlobalAPIModelBase
 
-    Public Sub New(amount As Decimal, InstrumentID As Integer, portfolio_id As String, unit_code As String)
+    Public Sub New(amount As Decimal, InstrumentID As Integer, portfolio_id As String, Optional unit_code As String = "")
       Dim Instrument = CommonData.Lists.InstrumentList.GetItem(InstrumentID)
 
-      Me.amount = New CommonModels.c_percentage_allocation(amount, unit_code)
-      Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
-      Me.portfolio = New CommonModels.c_generic_with_id(portfolio_id)
-    End Sub
-
-    Public Sub New(amount As Decimal, InstrumentID As Integer, portfolio_id As String)
-      Dim Instrument = CommonData.Lists.InstrumentList.GetItem(InstrumentID)
-
-      Me.amount = New CommonModels.c_percentage_allocation(amount, Instrument.GetAPINodeValue())
+      Me.amount = New CommonModels.c_percentage_allocation(amount, IIf(unit_code = "", Instrument.GetAPINodeValue(), unit_code))
       Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
       Me.portfolio = New CommonModels.c_generic_with_id(portfolio_id)
     End Sub
