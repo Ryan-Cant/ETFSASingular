@@ -272,7 +272,7 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared ChangeStatusProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.ChangeStatus, "Change Status", 0)
+    Public Shared ChangeStatusProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.ChangeStatus, "Change Status", 1)
     ''' <summary>
     ''' Gets and sets the Change Status value
     ''' </summary>
