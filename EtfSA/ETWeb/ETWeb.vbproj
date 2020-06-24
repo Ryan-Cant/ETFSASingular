@@ -154,6 +154,7 @@
     <Content Include="Maintenance\Security.aspx" />
     <Content Include="Maintenance\Users.aspx" />
     <Content Include="Reports\CheckQueries.aspx" />
+    <Content Include="Reports\DynamicReportSetup.aspx" />
     <Content Include="Reports\ReportData.aspx" />
     <Content Include="Reports\Reports.aspx" />
     <Content Include="Silverlight.js" />
@@ -342,6 +343,13 @@
     </Compile>
     <Compile Include="Reports\CheckQueries.aspx.vb">
       <DependentUpon>CheckQueries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Reports\DynamicReportSetup.aspx.designer.vb">
+      <DependentUpon>DynamicReportSetup.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\DynamicReportSetup.aspx.vb">
+      <DependentUpon>DynamicReportSetup.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Reports\ReportData.aspx.designer.vb">

@@ -9,6 +9,10 @@ Imports System.Data.SqlClient
 #End If
 
 Namespace Maintenance
+  Public Enum InvestableTypes
+    Instrument = 1
+    ModelPortfolio = 2
+  End Enum
 
   <Serializable()>
   Public Class Instrument
@@ -351,6 +355,34 @@ Namespace Maintenance
       End Set
     End Property
 
+    Public Shared InvestableTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestableTypeID, "Investable Type", 1)
+    ''' <summary>
+    ''' Gets and Sets the investable Type
+    ''' </summary>
+    <Display(Name:="Investable Type"),
+    Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.InvestableType), ValueMember:="InvestableTypeID")>
+    Public Property InvestableTypeID() As Integer
+      Get
+        Return GetProperty(InvestableTypeIDProperty)
+      End Get
+      Set(ByVal Value As Integer)
+        SetProperty(InvestableTypeIDProperty, Value)
+      End Set
+    End Property
+
+    Public Function GetAPINode() As String
+
+      Return CommonData.Lists.InvestableTypeList.GetItem(InvestableTypeID).InvestableType.ToLower()
+
+    End Function
+
+    Public Function GetAPINodeValue() As String
+
+      Return IIf(InvestableTypeID = InvestableTypes.Instrument, InstrumentCode, Instrument)
+
+    End Function
+
+
 #End Region
 
 #Region " Methods "
@@ -472,7 +504,7 @@ Namespace Maintenance
           LoadProperty(ISINProperty, .GetString(20))
           LoadProperty(InstrumentTypeIDProperty, .GetInt32(21))
           LoadProperty(IncomeTreatmentIDProperty, .GetInt32(22))
-
+          LoadProperty(InvestableTypeIDProperty, .GetInt32(23))
         End With
       End Using
 
@@ -506,6 +538,7 @@ Namespace Maintenance
       cm.Parameters.AddWithValue("@ISIN", GetProperty(ISINProperty))
       cm.Parameters.AddWithValue("@InstrumentTypeID", Singular.Misc.ZeroNothing(GetProperty(InstrumentTypeIDProperty)))
       cm.Parameters.AddWithValue("@IncomeTreatmentID", Singular.Misc.ZeroNothing(GetProperty(IncomeTreatmentIDProperty)))
+      cm.Parameters.AddWithValue("@InvestableTypeID", GetProperty(InvestableTypeIDProperty))
 
       Return Sub()
                'Post Save

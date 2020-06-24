@@ -149,6 +149,8 @@
     <Compile Include="BusinessObjects\Maintenance\InstrumentProviderList.vb" />
     <Compile Include="BusinessObjects\Maintenance\InstrumentType.vb" />
     <Compile Include="BusinessObjects\Maintenance\InstrumentTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InvestableType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InvestableTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROAssetClass.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROAssetClassList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROIncomeTreatment.vb" />
