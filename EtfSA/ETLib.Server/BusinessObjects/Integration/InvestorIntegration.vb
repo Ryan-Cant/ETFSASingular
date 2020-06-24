@@ -513,7 +513,7 @@ Namespace Integration
 
       'this will only happen when running from the scheduler
       If System.Web.HttpContext.Current Is Nothing AndAlso Singular.Settings.CurrentUserID = 0 Then Return True
-      'If Debugger.IsAttached Then Return True
+      If Debugger.IsAttached Then Return True
 
       Dim Investor = ETLib.Investors.Investor.GetInvestor(ETLib.Security.ETWebSecurity.CurrentIdentity.InvestorID)
       Return (Investor.InvestorStatusID >= ETLib.CommonData.Enums.InvestorStatus.FICAVerified)
