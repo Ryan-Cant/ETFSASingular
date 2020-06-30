@@ -94,14 +94,14 @@
   Public Property LargeImageID As Integer
 
   ''' <summary>
-  ''' Total Expense Ratio
+  ''' Total Expense Ratio total costs associated with managing and operating an investment fund
   ''' </summary>
   ''' <returns></returns>
   ''' <remarks></remarks>
   Public Property TotalExpenseRatio As Decimal
 
   ''' <summary>
-  ''' ISIN
+  ''' The International Securities Identification Number
   ''' </summary>
   ''' <returns></returns>
   ''' <remarks></remarks>
