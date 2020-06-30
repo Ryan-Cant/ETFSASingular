@@ -25,8 +25,8 @@ Namespace API.GlobalAPI
 
     Public Shared Sub PostWithdrawal(IDNo As String, PortfolioTypeID As Integer, RequestedPaymentDate As Date, WithdrawalAmount As Decimal,
                                      bank_account_oid As String,
-                                     InstrumentAmounts As Dictionary(Of String, Decimal),
-                                     InstrumentQuantities As Dictionary(Of String, Decimal),
+                                     InstrumentAmounts As Dictionary(Of Integer, Decimal),
+                                     InstrumentQuantities As Dictionary(Of Integer, Decimal),
                                      ByRef self_link As String)
 
       'need to follow up with Faan regarding the default bank account
@@ -47,7 +47,7 @@ Namespace API.GlobalAPI
 
     Public Shared Sub PostRecurringWithdrawal(IDNo As String, PortfolioTypeID As Integer, StartDate As Date, EscalationPercentage As Decimal, InitialWithdrawal As Decimal,
                                               Frequency As String, EscalationMonth As String, bank_account_oid As String,
-                                              payee_breakdown_percentage_allocation As Integer, InstrumentAmounts As Dictionary(Of String, Decimal))
+                                              payee_breakdown_percentage_allocation As Integer, InstrumentAmounts As Dictionary(Of Integer, Decimal))
 
       'need to follow up with Faan regarding the default bank account
 
@@ -69,7 +69,7 @@ Namespace API.GlobalAPI
       Inherits Base.GlobalAPIModelBase
 
       Public Sub New(contract As String, requested_payment_date As Date, bank_account_oid As String,
-                     WithdrawalAmount As Decimal, InstrumentAmounts As Dictionary(Of String, Decimal), InstrumentQuantities As Dictionary(Of String, Decimal))
+                     WithdrawalAmount As Decimal, InstrumentAmounts As Dictionary(Of Integer, Decimal), InstrumentQuantities As Dictionary(Of Integer, Decimal))
         Me.instruction_owner = New CommonModels.c_instruction_owner(contract)
         Me.type = New c_withdrawal_type(Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).WithdrawalTypeOID) '"42502721483310623"
         Me.raise_funds = New c_raise_funds(Math.Abs(WithdrawalAmount), InstrumentAmounts, InstrumentQuantities)
@@ -97,7 +97,7 @@ Namespace API.GlobalAPI
     Public Class c_raise_funds
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(Withdrawal As Decimal, InstrumentAmounts As Dictionary(Of String, Decimal), InstrumentQuantities As Dictionary(Of String, Decimal))
+      Public Sub New(Withdrawal As Decimal, InstrumentAmounts As Dictionary(Of Integer, Decimal), InstrumentQuantities As Dictionary(Of Integer, Decimal))
         Me.cash = New c_cash(0)
 
         '' This approach did not handle the scenario where there was a single sale that included both a unit and amount sale. 
@@ -185,7 +185,7 @@ Namespace API.GlobalAPI
 
       'End Sub
 
-      Public Sub New(InstrumentAmounts As Dictionary(Of String, Decimal), InstrumentQuantities As Dictionary(Of String, Decimal))
+      Public Sub New(InstrumentAmounts As Dictionary(Of Integer, Decimal), InstrumentQuantities As Dictionary(Of Integer, Decimal))
         ' Add Amount Sale lines.
         If InstrumentAmounts.Count > 0 Then
           For Each e In InstrumentAmounts
@@ -199,9 +199,6 @@ Namespace API.GlobalAPI
           Next
         End If
       End Sub
-
-
-
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.UnpaginatedList+json"
       Public Property elements As New element_list
@@ -227,9 +224,11 @@ Namespace API.GlobalAPI
     Public Class c_element_fund_raising_item_amount
       Inherits c_element_fund_raising_item_base
 
-      Public Sub New(WithdrawalAmount As Decimal, instrument_code As String)
+      Public Sub New(WithdrawalAmount As Decimal, InstrumentID As Integer)
+        Dim Instrument = CommonData.Lists.InstrumentList.GetItem(InstrumentID)
+
         Me.amount = New c_amount(WithdrawalAmount, "ZAR")
-        Me.instrument = New CommonModels.c_investable(instrument_code)
+        Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
         Me.portfolio = New c_portfolio()
       End Sub
 
@@ -240,9 +239,11 @@ Namespace API.GlobalAPI
     Public Class c_element_fund_raising_item_unit
       Inherits c_element_fund_raising_item_base
 
-      Public Sub New(WithdrawalAmount As Decimal, instrument_code As String)
-        Me.amount = New c_amount(WithdrawalAmount, instrument_code)
-        Me.instrument = New CommonModels.c_investable(instrument_code)
+      Public Sub New(WithdrawalAmount As Decimal, InstrumentID As String)
+        Dim Instrument = CommonData.Lists.InstrumentList.GetItem(InstrumentID)
+
+        Me.amount = New c_amount(WithdrawalAmount, Instrument.GetAPINodeValue())
+        Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
         Me.portfolio = New c_portfolio()
       End Sub
 
@@ -284,7 +285,7 @@ Namespace API.GlobalAPI
 
       Public Sub New(StartDate As Date, EscalationPercentage As Decimal, InitialWithdrawal As Decimal, Frequency As String, EscalationMonth As String,
                      party_oid As String, bank_account_oid As String, payee_breakdown_percentage_allocation As Integer,
-                     InstrumentAmounts As Dictionary(Of String, Decimal))
+                     InstrumentAmounts As Dictionary(Of Integer, Decimal))
         Me.start_date = StartDate.ToString("yyyy-MM-dd")
         Me.escalation_percentage = New CommonModels.c_escalation_percentage(EscalationPercentage, "Percent")
         Me.initial_withdrawal = New c_initial_withdrawal(InitialWithdrawal)

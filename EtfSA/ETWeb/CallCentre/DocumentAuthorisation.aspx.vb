@@ -104,7 +104,7 @@ Public Class DocumentAuthorisationVM
     Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
     Dim newInvHistory As InvestorHistory = InvHistoryList.AddNew
 
-    Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(investor.InvestorID, 0).FirstOrDefault
+    Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(investor.InvestorID, 1).FirstOrDefault
     Try
       If (Singular.Misc.IsNullNothing(ih, True)) Then
 
@@ -123,7 +123,7 @@ Public Class DocumentAuthorisationVM
           .PostalCode = investor.PostalCode
           .UserIDChanged = Singular.Security.CurrentIdentity.UserID
           .CreateDateTime = DateTime.Now
-          .ChangeStatus = 0
+          .ChangeStatus = 1
         End With
 
         InvHistoryList.Save()
@@ -136,7 +136,7 @@ Public Class DocumentAuthorisationVM
   <Singular.Web.WebCallable>
   Public Shared Function CheckPending(InvestorID As Integer) As Singular.Web.Result
     Try
-      Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID, 0).FirstOrDefault
+      Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID, 1).FirstOrDefault
       If Singular.Misc.IsNullNothing(ih) Then
         Return New Singular.Web.Result(True)
       End If
