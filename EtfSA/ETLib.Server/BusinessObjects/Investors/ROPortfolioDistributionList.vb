@@ -5,7 +5,7 @@ Imports Csla.Data
 Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
 #If SILVERLIGHT = False Then
-Imports MySql.Data.MySqlClient
+Imports System.Data.SqlClient
 #End If
 
 Namespace Investors
@@ -71,25 +71,26 @@ Namespace Investors
 
     Protected Overrides Sub DataPortal_Fetch(criteria As Object)
 
+      Singular.Settings.SetTauConnectionString()
       Dim crit As Criteria = criteria
       Dim taxFree As Boolean = False
-      Using cn As New MySqlConnection(Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.GeneralSettings).MySQLReplicationDatabaseConnectionString)
+      Using cn As New SqlConnection(Singular.Settings.ConnectionString)
         cn.Open()
         Try
-          Using cm As MySqlCommand = cn.CreateCommand
+          Using cm As SqlCommand = cn.CreateCommand
             'cm.CommandType = CommandType.Text
             'cm.CommandText = MySqlEmbeddedResource.DefaultMySqlEmbeddedResource.GetString("ROPortfolioDistributionList_Select.mysql")
             cm.CommandType = CommandType.StoredProcedure
-            cm.CommandText = "GetROPortfolioDistributionList"
-            cm.Parameters.AddWithValue("IDNo", crit.IDNo)
+            cm.CommandText = "GetProcs.GetROPortfolioDistributionList"
+            cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
             Select Case crit.PortfolioTypeID
               Case CommonData.Enums.PortfolioTypeID.Normal
-                cm.Parameters.AddWithValue("product", Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).NormalInvestmentPlanName)
+                cm.Parameters.AddWithValue("@product", Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).NormalInvestmentPlanName)
               Case CommonData.Enums.PortfolioTypeID.TaxFree
                 taxFree = True
-                cm.Parameters.AddWithValue("product", Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).TaxFreeSavingsPlanName)
+                cm.Parameters.AddWithValue("@product", Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).TaxFreeSavingsPlanName)
               Case CommonData.Enums.PortfolioTypeID.RetirementAnnuity
-                cm.Parameters.AddWithValue("product", Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).RetirementAnnuityPlanName)
+                cm.Parameters.AddWithValue("@product", Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).RetirementAnnuityPlanName)
             End Select
 
             Using sdr As New SafeDataReader(cm.ExecuteReader)

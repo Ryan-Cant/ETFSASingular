@@ -5,7 +5,7 @@ Imports Csla.Data
 Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
 #If SILVERLIGHT = False Then
-Imports MySql.Data.MySqlClient
+Imports System.Data.SqlClient
 #End If
 
 Namespace Investors
@@ -125,18 +125,18 @@ Namespace Investors
     End Sub
 
     Protected Overrides Sub DataPortal_Fetch(criteria As Object)
-
+      Singular.Settings.SetTauConnectionString()
       Dim crit As Criteria = criteria
-      Using cn As New MySqlConnection(Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.GeneralSettings).MySQLReplicationDatabaseConnectionString)
+      Using cn As New SqlConnection(Singular.Settings.ConnectionString)
         cn.Open()
         Try
-          Using cm As MySqlCommand = cn.CreateCommand
+          Using cm As SqlCommand = cn.CreateCommand
             'cm.CommandType = CommandType.Text
             'cm.CommandText = MySqlEmbeddedResource.DefaultMySqlEmbeddedResource.GetString("ROTransactionReportList_Select.mysql")
             cm.CommandType = CommandType.StoredProcedure
-            cm.CommandText = "GetROTransactionReportList"
-            cm.Parameters.AddWithValue("pid_no", crit.IDNo)
-            cm.Parameters.AddWithValue("ppolicy_no", crit.policy_no)
+            cm.CommandText = "GetProcs.GetROTransactionReportList"
+            cm.Parameters.AddWithValue("@pid_no", crit.IDNo)
+            cm.Parameters.AddWithValue("@ppolicy_no", crit.policy_no)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using
