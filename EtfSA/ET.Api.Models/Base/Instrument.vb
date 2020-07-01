@@ -93,5 +93,32 @@
   ''' <remarks></remarks>
   Public Property LargeImageID As Integer
 
+  ''' <summary>
+  ''' An identifier for InstrumentProviders
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property InstrumentProviderID As Integer
+
+  ''' <summary>
+  ''' An identifier for an Asset Class
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property AssetClassID As Integer
+
+  ''' <summary>
+  ''' An identifier for a Strategy
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property StrageryID As Integer
+
+  ''' <summary>
+  ''' An identifier for a Region
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property RegionID As Integer
 
 End Class
