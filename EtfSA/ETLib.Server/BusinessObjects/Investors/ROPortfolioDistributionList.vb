@@ -10,7 +10,7 @@ Imports System.Data.SqlClient
 
 Namespace Investors
 
-  <Serializable()> _
+  <Serializable()>
   Public Class ROPortfolioDistributionList
     Inherits SingularReadOnlyListBase(Of ROPortfolioDistributionList, ROPortfolioDistribution)
 
@@ -26,7 +26,7 @@ Namespace Investors
 
 #Region " Data Access "
 
-    <Serializable()> _
+    <Serializable()>
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
@@ -71,10 +71,9 @@ Namespace Investors
 
     Protected Overrides Sub DataPortal_Fetch(criteria As Object)
 
-      Singular.Settings.SetTauConnectionString()
       Dim crit As Criteria = criteria
       Dim taxFree As Boolean = False
-      Using cn As New SqlConnection(Singular.Settings.ConnectionString)
+      Using cn As New SqlConnection("server=singsqljhbdev\SQL17;Integrated Security=true;database=EtfSA_Tau_Dev")
         cn.Open()
         Try
           Using cm As SqlCommand = cn.CreateCommand
