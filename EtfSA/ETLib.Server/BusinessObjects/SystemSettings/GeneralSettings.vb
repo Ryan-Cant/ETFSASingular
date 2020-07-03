@@ -7,6 +7,10 @@ Namespace SystemSettings
   Public Class GeneralSettings
     Inherits Singular.SystemSettings.SettingsSection(Of GeneralSettings)
 
+    Public Shared Function TauConnectionString() As String
+      Return "server=singsqljhbdev\SQL17;Integrated Security=true;database=EtfSA_Tau_Dev"
+    End Function
+
     Public Overrides ReadOnly Property Description As String
       Get
         Return "General Apllications Settings"
@@ -18,6 +22,7 @@ Namespace SystemSettings
         Return "General Settings"
       End Get
     End Property
+
 
 #Region " Hyphen Settings "
 

@@ -127,7 +127,7 @@ Namespace Investors
     Protected Overrides Sub DataPortal_Fetch(criteria As Object)
 
       Dim crit As Criteria = criteria
-      Using cn As New SqlConnection("server=singsqljhbdev\SQL17;Integrated Security=true;database=EtfSA_Tau_Dev")
+      Using cn As New SqlConnection(ETLib.SystemSettings.GeneralSettings.TauConnectionString)
         cn.Open()
         Try
           Using cm As SqlCommand = cn.CreateCommand
