@@ -127,7 +127,7 @@ Namespace Investors
     Protected Overrides Sub DataPortal_Fetch(criteria As Object)
 
       Dim crit As Criteria = criteria
-      Using cn As New SqlConnection(ETLib.SystemSettings.GeneralSettings.TauConnectionString)
+      Using cn As New SqlConnection(Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.GeneralSettings).TauDatabaseConnectionString)
         cn.Open()
         Try
           Using cm As SqlCommand = cn.CreateCommand

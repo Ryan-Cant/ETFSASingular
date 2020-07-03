@@ -7,10 +7,6 @@ Namespace SystemSettings
   Public Class GeneralSettings
     Inherits Singular.SystemSettings.SettingsSection(Of GeneralSettings)
 
-    Public Shared Function TauConnectionString() As String
-      Return "server=singsqljhbdev\SQL17;Integrated Security=true;database=EtfSA_Tau_Dev"
-    End Function
-
     Public Overrides ReadOnly Property Description As String
       Get
         Return "General Apllications Settings"
@@ -22,7 +18,6 @@ Namespace SystemSettings
         Return "General Settings"
       End Get
     End Property
-
 
 #Region " Hyphen Settings "
 
@@ -71,29 +66,10 @@ Namespace SystemSettings
 
 #End Region
 
-#Region " MySQL Replication database settings "
+#Region " Tau Database settings "
 
-    <Category("MySQL Replication"), Display(Name:="Server")>
-    Public Property MySQLReplicationServer As String
-
-    <Category("MySQL Replication"), Display(Name:="Port")>
-    Public Property MySQLReplicationPort As String
-
-    <Category("MySQL Replication"), Display(Name:="Username")>
-    Public Property MySQLReplicationUsername As String
-
-    <Category("MySQL Replication"), Display(Name:="Password"), PasswordPropertyText(True)>
-    Public Property MySQLReplicationPassword As String
-
-    <Category("MySQL Replication"), Display(Name:="Database")>
-    Public Property MySQLReplicationDatabase As String
-
-    <Category("MySQL Replication"), Display(Name:="Connection String")>
-    Public ReadOnly Property MySQLReplicationDatabaseConnectionString As String
-      Get
-        Return Singular.Data.MySQL.ConnectionString(MySQLReplicationServer, MySQLReplicationDatabase, MySQLReplicationUsername, MySQLReplicationPassword, MySQLReplicationPort)
-      End Get
-    End Property
+    <Category("Tau Database"), Display(Name:="Connection String")>
+    Public Property TauDatabaseConnectionString As String = "server=SINGSQLJHBDEV\SQL17;Integrated Security=true;database=EtfSA_Tau_Dev;"
 
 #End Region
 

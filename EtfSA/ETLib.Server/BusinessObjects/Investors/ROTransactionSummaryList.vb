@@ -73,7 +73,7 @@ Namespace Investors
 
       Dim crit As Criteria = criteria
       Dim taxFree As Boolean = False
-      Using cn As New SqlConnection(ETLib.SystemSettings.GeneralSettings.TauConnectionString)
+      Using cn As New SqlConnection(Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.GeneralSettings).TauDatabaseConnectionString)
         cn.Open()
         Try
           Using cm As SqlCommand = cn.CreateCommand
