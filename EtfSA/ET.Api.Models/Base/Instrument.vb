@@ -113,6 +113,7 @@
   ''' <returns></returns>
   ''' <remarks></remarks>
   Public Property IncomeTreatment As Integer
+
   ''' <summary>
   ''' An identifier for InstrumentProviders
   ''' </summary>
