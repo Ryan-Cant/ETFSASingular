@@ -8,8 +8,8 @@ Namespace API.GlobalAPI
 
   Public Class Switch
 
-    Public Shared Sub PostSwitch(IDNo As String, PortfolioTypeID As Integer, Buy_InstrumentAmounts As Dictionary(Of String, Decimal),
-                                 Sell_InstrumentAmounts As Dictionary(Of String, Decimal), Sell_InstrumentUnits As Dictionary(Of String, Decimal),
+    Public Shared Sub PostSwitch(IDNo As String, PortfolioTypeID As Integer, Buy_InstrumentAmounts As Dictionary(Of Integer, Decimal),
+                                 Sell_InstrumentAmounts As Dictionary(Of Integer, Decimal), Sell_InstrumentUnits As Dictionary(Of Integer, Decimal),
                                  ByRef self_link As String)
 
       Dim result As String = ""
@@ -37,8 +37,8 @@ Namespace API.GlobalAPI
   Public Class Post_Switch
     Inherits Base.GlobalAPIModelBase
 
-    Public Sub New(contract As String, Buy_InstrumentAmounts As Dictionary(Of String, Decimal),
-                   Sell_InstrumentAmounts As Dictionary(Of String, Decimal), Sell_InstrumentUnits As Dictionary(Of String, Decimal), portfolio_id As String)
+    Public Sub New(contract As String, Buy_InstrumentAmounts As Dictionary(Of Integer, Decimal),
+                   Sell_InstrumentAmounts As Dictionary(Of Integer, Decimal), Sell_InstrumentUnits As Dictionary(Of Integer, Decimal), portfolio_id As String)
       Me.instruction_owner = New CommonModels.c_instruction_owner(contract)
       Me.buys = New c_buys(Buy_InstrumentAmounts, "Percent")
       Me.sells = New c_sells(Sell_InstrumentAmounts, Sell_InstrumentUnits, portfolio_id)
@@ -58,13 +58,13 @@ Namespace API.GlobalAPI
   Public Class c_sells
     Inherits Base.GlobalAPIModelBase
 
-    Public Sub New(InstrumentAmounts As Dictionary(Of String, Decimal), InstrumentUnits As Dictionary(Of String, Decimal), portfolio_id As String)
+    Public Sub New(InstrumentAmounts As Dictionary(Of Integer, Decimal), InstrumentUnits As Dictionary(Of Integer, Decimal), portfolio_id As String)
       Me.elements = New List(Of c_sells_element)
       For Each ia In InstrumentAmounts
         Me.elements.Add(New c_sells_element(Math.Abs(ia.Value), ia.Key, portfolio_id, "ZAR"))
       Next
       For Each ia In InstrumentUnits
-        Me.elements.Add(New c_sells_element(Math.Abs(ia.Value), ia.Key, portfolio_id, ia.Key))
+        Me.elements.Add(New c_sells_element(Math.Abs(ia.Value), ia.Key, portfolio_id))
       Next
     End Sub
 
@@ -76,9 +76,11 @@ Namespace API.GlobalAPI
   Public Class c_sells_element
     Inherits Base.GlobalAPIModelBase
 
-    Public Sub New(amount As Decimal, instrument As String, portfolio_id As String, unit_code As String)
-      Me.amount = New CommonModels.c_percentage_allocation(amount, unit_code)
-      Me.instrument = New CommonModels.c_investable(instrument)
+    Public Sub New(amount As Decimal, InstrumentID As Integer, portfolio_id As String, Optional unit_code As String = "")
+      Dim Instrument = CommonData.Lists.InstrumentList.GetItem(InstrumentID)
+
+      Me.amount = New CommonModels.c_percentage_allocation(amount, IIf(unit_code = "", Instrument.GetAPINodeValue(), unit_code))
+      Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
       Me.portfolio = New CommonModels.c_generic_with_id(portfolio_id)
     End Sub
 
@@ -92,7 +94,7 @@ Namespace API.GlobalAPI
   Public Class c_buys
     Inherits Base.GlobalAPIModelBase
 
-    Public Sub New(InstrumentAmounts As Dictionary(Of String, Decimal), unit_code As String)
+    Public Sub New(InstrumentAmounts As Dictionary(Of Integer, Decimal), unit_code As String)
       Me.investable_selections = New CommonModels.c_investable_selections(InstrumentAmounts, unit_code)
     End Sub
 

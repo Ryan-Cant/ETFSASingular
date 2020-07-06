@@ -142,7 +142,7 @@ Public Class BankingDetailsAuthorisationVM
   <Singular.Web.WebCallable>
   Public Shared Function CheckPending(InvestorID As Integer) As Singular.Web.Result
     Try
-      Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID, 0).FirstOrDefault
+      Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID, 1).FirstOrDefault
       If Singular.Misc.IsNullNothing(ih) Then
         Return New Singular.Web.Result(True)
       End If

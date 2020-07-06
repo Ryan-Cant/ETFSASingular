@@ -1,11 +1,11 @@
 ﻿Public Class Instrument
   Inherits APIModelBase
 
-	''' <summary>
-	'''Unique Identifier used to identify an Instrument
-	''' </summary>
-	''' <returns></returns>
-	''' <remarks></remarks>
+  ''' <summary>
+  '''Unique Identifier used to identify an Instrument
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Property InstrumentID As Integer
 
   ''' <summary>
@@ -44,19 +44,19 @@
   ''' <remarks></remarks>
   Public Property MoneyMarketInd As Boolean
 
-	''' <summary>
-	'''Used to mark instruments that are no longer available.
-	''' </summary>
-	''' <returns></returns>
-	''' <remarks></remarks>
-	Public Property OldInd As Boolean
+  ''' <summary>
+  '''Used to mark instruments that are no longer available.
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property OldInd As Boolean
 
-	''' <summary>
-	'''Description of the Instrument
-	''' </summary>
-	''' <returns></returns>
-	''' <remarks></remarks>
-	Public Property InstrumentDescription As String
+  ''' <summary>
+  '''Description of the Instrument
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property InstrumentDescription As String
 
   ''' <summary>
   '''Unique Identifier used to identify an InstrumentRiskTaking
@@ -93,6 +93,26 @@
   ''' <remarks></remarks>
   Public Property LargeImageID As Integer
 
+  ''' <summary>
+  ''' Total Expense Ratio total costs associated with managing and operating an investment fund
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property TotalExpenseRatio As Decimal
+
+  ''' <summary>
+  ''' The International Securities Identification Number
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property ISIN As String
+
+  ''' <summary>
+  ''' Income Treatment
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property IncomeTreatment As Integer
   ''' <summary>
   ''' An identifier for InstrumentProviders
   ''' </summary>
