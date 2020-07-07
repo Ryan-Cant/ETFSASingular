@@ -213,10 +213,6 @@ Public Class InvestorController
     Dim Investor As ETLib.Investors.Investor = GetItemFromBusinessObject()
     Dim FICAChanged As Boolean = False
 
-    If Investor.TaxNumber = "0000000000" Then
-      Investor.TaxNumber = ""
-    End If
-
     If Investor.InvestorStatusID >= 8 AndAlso
         Not ETLib.Integration.InvestorIntegration.ValidateUserPassword(ETLib.Security.ETWebSecurity.CurrentIdentity.UserID, Model.Password) Then
       Throw New HttpException(403, "Invalid Password")
