@@ -69,7 +69,7 @@ Namespace SystemSettings
 #Region " Tau Database settings "
 
     <Category("Tau Database"), Display(Name:="Connection String")>
-    Public Property TauDatabaseConnectionString As String = "server=SINGSQLJHBDEV\SQL17;Integrated Security=true;database=EtfSA_Tau_Dev;"
+    Public Property TauDatabaseConnectionString As String
 
 #End Region
 
