@@ -240,6 +240,9 @@
     Public Sub New(person_oid As String, country As String, tax_number As String, party As String, delivery_preference As String)
 
       MyBase.New(person_oid)
+      If tax_number = "0000000000" Then
+        tax_number = ""
+      End If
       Me.tax_residence_configuration = New c_tax_residence_configuration(tax_number, country)
       Me.party = New c_party(person_oid) 'party)
       Me.delivery_communication_preference = New c_delivery_communication_preference(delivery_preference)
