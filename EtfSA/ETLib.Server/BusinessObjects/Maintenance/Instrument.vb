@@ -358,7 +358,7 @@ Namespace Maintenance
     ''' Gets and Sets the investable Type
     ''' </summary>
     <Display(Name:="Investable Type"),
-    Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.InvestableType), ValueMember:="InvestableTypeID")>
+    Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.InvestableTypeList), ValueMember:="InvestableTypeID")>
     Public Property InvestableTypeID() As Integer
       Get
         Return GetProperty(InvestableTypeIDProperty)
