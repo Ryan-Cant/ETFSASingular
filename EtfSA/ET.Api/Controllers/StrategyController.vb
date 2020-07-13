@@ -4,7 +4,7 @@ Public Class StrategyController
   Inherits APIControllerBase(Of ETLib.Maintenance.Strategy, ETLib.Maintenance.StrategyList, Api.Models.Strategy)
 
   ''' <summary>
-  ''' Returns all the Strategy
+  ''' Returns all the Strategies
   ''' </summary>
   ''' <returns></returns>
   ''' <remarks></remarks>
