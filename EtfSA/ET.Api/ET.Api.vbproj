@@ -416,9 +416,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Views\AssetClass\" />
-    <Folder Include="Views\Region\" />
-    <Folder Include="Views\Strategy\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Singular.Server\Singular.Server.45.vbproj">
