@@ -313,9 +313,7 @@ Namespace Maintenance
     ''' <summary>
     ''' Gets and sets the ISIN code
     ''' </summary>
-    <Display(Name:="ISIN", Description:="ISIN code."),
-    Required(ErrorMessage:="ISIN required"),
-    StringLength(12, MinimumLength:=12, ErrorMessage:="ISIN must be 12 characters long")>
+    <Display(Name:="ISIN", Description:="ISIN code.")>
     Public Property ISIN() As String
       Get
         Return GetProperty(ISINProperty)
