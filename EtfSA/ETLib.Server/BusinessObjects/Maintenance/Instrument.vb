@@ -313,9 +313,7 @@ Namespace Maintenance
     ''' <summary>
     ''' Gets and sets the ISIN code
     ''' </summary>
-    <Display(Name:="ISIN", Description:="ISIN code."),
-    Required(ErrorMessage:="ISIN required"),
-    StringLength(12, MinimumLength:=12, ErrorMessage:="ISIN must be 12 characters long")>
+    <Display(Name:="ISIN", Description:="ISIN code.")>
     Public Property ISIN() As String
       Get
         Return GetProperty(ISINProperty)
@@ -360,7 +358,7 @@ Namespace Maintenance
     ''' Gets and Sets the investable Type
     ''' </summary>
     <Display(Name:="Investable Type"),
-    Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.InvestableType), ValueMember:="InvestableTypeID")>
+    Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.InvestableTypeList), ValueMember:="InvestableTypeID")>
     Public Property InvestableTypeID() As Integer
       Get
         Return GetProperty(InvestableTypeIDProperty)
