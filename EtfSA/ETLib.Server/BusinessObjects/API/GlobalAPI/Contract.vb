@@ -131,22 +131,42 @@
       If String.IsNullOrEmpty(result) Then Return Nothing
 
       Dim obj = System.Web.Helpers.Json.Decode(result)
+      Dim InstrumentList = ETLib.Maintenance.InstrumentList.GetInstrumentList()
+      Dim InvType = 1
 
       Dim pb As New PortfolioBalance With {.CashAvailable = obj.cash_value.total.number,
                                            .AvailableBalance = obj.total.number, .ValuationDate = Convert.ToDateTime(obj.valuation_date)}
       For Each portfolio_values In obj.portfolio_values.elements
-        For Each unit_values In portfolio_values.unit_values.elements
+        Dim CurrentModel = InstrumentList.Where(Function(f) f.Instrument = portfolio_values.portfolio_name).FirstOrDefault
+        If CurrentModel Is Nothing Then InvType = 1 Else InvType = CurrentModel.InvestableTypeID
+        If InvType = 1 Then
+          For Each unit_values In portfolio_values.unit_values.elements
+            Dim ib = New PortfolioBalance.InstrumentBalance
+            With ib
+              .Instrument = unit_values.instrument.name
+              .InstrumentCode = unit_values.instrument.code
+              .UnitsAvailable = unit_values.units.number
+              .Price = unit_values.price.number
+              .ValueAvailable = unit_values.value.number
+              .PriceDate = Convert.ToDateTime(unit_values.price.price_date)
+            End With
+            pb.Instruments.Add(ib)
+          Next
+        ElseIf InvType = 2 Then
           Dim ib = New PortfolioBalance.InstrumentBalance
-          With ib
-            .Instrument = unit_values.instrument.name
-            .InstrumentCode = unit_values.instrument.code
-            .UnitsAvailable = unit_values.units.number
-            .Price = unit_values.price.number
-            .ValueAvailable = unit_values.value.number
-            .PriceDate = Convert.ToDateTime(unit_values.price.price_date)
-          End With
+          ib.Instrument = portfolio_values.portfolio_name
+          ib.ValueAvailable = portfolio_values.value.number
+          For Each unit_values In portfolio_values.unit_values.elements
+            With ib
+              '.InstrumentCode = unit_values.instrument.code
+              .UnitsAvailable += unit_values.units.number
+              .Price += unit_values.price.number
+              .PriceDate = Convert.ToDateTime(unit_values.price.price_date)
+            End With
+          Next
           pb.Instruments.Add(ib)
-        Next
+        End If
+
       Next
 
       result = GlobalAPI.GetResponseStreamResult(String.Format("/rest/contracts/urn:tau:persistent:{0}:0/portfolio/total/?cash=Yes&date={1}", contract_oid, Now.ToString("yyyy-MM-dd")), HttpWebRequestType.GET)
@@ -158,24 +178,46 @@
       End If
 
       For Each portfolio_values In obj.portfolio_values.elements
-        For Each unit_values In portfolio_values.unit_values.elements
-          If unit_values.instrument.type = "Share Cash" Then
-            For Each unit_values_ShareChase In unit_values.unit_values.elements
-              pb.CashAvailable += unit_values_ShareChase.value.number
-            Next
-          Else
+        Dim CurrentModel = InstrumentList.Where(Function(f) f.Instrument = portfolio_values.portfolio_name).FirstOrDefault
+        If CurrentModel Is Nothing Then InvType = 1 Else InvType = CurrentModel.InvestableTypeID
+        If InvType = 1 Then
+          For Each unit_values In portfolio_values.unit_values.elements
+            If unit_values.instrument.type = "Share Cash" Then
+              For Each unit_values_ShareChase In unit_values.unit_values.elements
+                pb.CashAvailable += unit_values_ShareChase.value.number
+              Next
+            Else
+              Dim ib = pb.Instruments.Where(Function(f) f.InstrumentCode = unit_values.instrument.code).FirstOrDefault
+              If ib Is Nothing Then Continue For
+              With ib
+                .UnitsTotal = unit_values.units_total.number
+                .ValueTotal = unit_values.value_total.number
+                If unit_values.accrued IsNot Nothing Then .ValueAccrued = unit_values.accrued.number
+                .ValueReserved = unit_values.units_in_transit.number
+                .UnitsReserved = unit_values.value_in_transit.number
+              End With
+            End If
+          Next
+        ElseIf InvType = 2 Then
+          Dim ib = pb.Instruments.Where(Function(f) f.Instrument = portfolio_values.portfolio_name).FirstOrDefault
+          For Each unit_values In portfolio_values.unit_values.elements
+            If unit_values.instrument.type = "Share Cash" Then
+              For Each unit_values_ShareChase In unit_values.unit_values.elements
+                pb.CashAvailable += unit_values_ShareChase.value.number
+              Next
+            Else
+              If ib Is Nothing Then Continue For
+              With ib
+                .UnitsTotal += unit_values.units_total.number
+                .ValueTotal += unit_values.value_total.number
+                If unit_values.accrued IsNot Nothing Then .ValueAccrued += unit_values.accrued.number
+                .ValueReserved += unit_values.units_in_transit.number
+                .UnitsReserved += unit_values.value_in_transit.number
+              End With
+            End If
+          Next
+        End If
 
-            Dim ib = pb.Instruments.Where(Function(f) f.InstrumentCode = unit_values.instrument.code).FirstOrDefault
-            If ib Is Nothing Then Continue For
-            With ib
-              .UnitsTotal = unit_values.units_total.number
-              .ValueTotal = unit_values.value_total.number
-              If unit_values.accrued IsNot Nothing Then .ValueAccrued = unit_values.accrued.number
-              .ValueReserved = unit_values.units_in_transit.number
-              .UnitsReserved = unit_values.value_in_transit.number
-            End With
-          End If
-        Next
       Next
 
       result = GlobalAPI.GetResponseStreamResult(String.Format("/rest/contracts/urn:tau:persistent:{0}:0/instructions", contract_oid, Now.ToString("yyyy-MM-dd")), HttpWebRequestType.GET)
