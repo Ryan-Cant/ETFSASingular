@@ -2,10 +2,10 @@
   Inherits APIModelBase
 
   ''' <summary>
-	'''Unique Identifier used to identify a Strategy
-	''' </summary>
-	''' <returns></returns>
-	''' <remarks></remarks>
+  ''' Unique Identifier used to identify a Strategy
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
   Public Property StrategyID As Integer
 
   ''' <summary>
