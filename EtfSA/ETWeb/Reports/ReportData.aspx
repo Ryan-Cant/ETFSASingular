@@ -1,12 +1,27 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ReportData.aspx.vb" Inherits="ETWeb.ReportData" %>
-<asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
-</asp:Content>
-<asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
+﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" CodeBehind="ReportData.aspx.vb" Inherits="ETWeb.ReportData" %>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>Report Data</title>
+
+  <%= Singular.Web.Scripts.RenderLibraryScripts%>
+  <%= Singular.Web.CSSFile.RenderLibraryStyles%>
+  <%= ViewModel.IncludeGridReportResources%>
+
+</head>
+<body>
+  <form runat="server">
 
     <% Using h = Helpers
-                    
-        Dim GridReport As New Singular.Web.CustomControls.SGrid.GridReportContainer
+
+        Dim GridReport As New Singular.Web.CustomControls.SGrid.GridReportContainer()
         h.Control(GridReport)
-            
+
       End Using%>
-</asp:Content>
+
+    <asp:ScriptManager ID="SCMMain" runat="server" />
+    <singular:PageModelRenderer ID="pmrMain" runat="server" />
+        
+  </form>
+</body>
+</html>

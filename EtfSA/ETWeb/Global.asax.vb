@@ -78,6 +78,8 @@ Public Class Global_asax
 
     'Singular.Security.PasswordPolicy.MinPasswordLength = 8
 
+    Singular.Reporting.Dynamic.Settings.DropDowns.DatabaseSchema = "DropDowns"
+
   End Sub
 
   Public Overrides Sub Application_Start(sender As Object, e As EventArgs)
