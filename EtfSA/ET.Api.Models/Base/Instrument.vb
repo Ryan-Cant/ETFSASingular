@@ -133,7 +133,7 @@
   ''' </summary>
   ''' <returns></returns>
   ''' <remarks></remarks>
-  Public Property StrageryID As Integer
+  Public Property StrategyID As Integer
 
   ''' <summary>
   ''' An identifier for a Region
