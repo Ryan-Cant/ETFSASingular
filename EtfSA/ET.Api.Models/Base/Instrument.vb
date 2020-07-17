@@ -115,6 +115,13 @@
   Public Property IncomeTreatment As Integer
 
   ''' <summary>
+  ''' Income Treatment description
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property IncomeTreatmentDescription As String
+
+  ''' <summary>
   ''' Investable Type
   ''' </summary>
   ''' <returns></returns>

@@ -12,6 +12,11 @@ Namespace Maintenance
     ModelPortfolio = 2
   End Enum
 
+  Public Enum IncomeTreatments
+    IncomeTreatment1 = 1
+    IncomeTreatment2 = 2
+  End Enum
+
   <Serializable()>
   Public Class Instrument
     Inherits ETBusinessBase(Of Instrument)
@@ -385,6 +390,22 @@ Namespace Maintenance
       End Get
     End Property
 
+    Public Shared IncomeTreatmentDescriptionProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.IncomeTreatmentDescription)
+    ''' <summary>
+    ''' Gets the String Value for the Investable type 
+    ''' </summary>
+    <Browsable(False)>
+    Public ReadOnly Property IncomeTreatmentDescription As String
+      Get
+        If IncomeTreatmentID = IncomeTreatments.IncomeTreatment1 Then
+          Return "Income Treatment 1"
+        ElseIf IncomeTreatmentID = IncomeTreatments.IncomeTreatment2 Then
+          Return "Income Treatment 2"
+        Else
+          Return ""
+        End If
+      End Get
+    End Property
 
     Public Function GetAPINode() As String
 
