@@ -114,4 +114,11 @@
   ''' <remarks></remarks>
   Public Property IncomeTreatment As Integer
 
+  ''' <summary>
+  ''' Investable Type
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property InvestableTypeID As Integer
+
 End Class
