@@ -392,7 +392,7 @@ Namespace Maintenance
 
     Public Shared IncomeTreatmentDescriptionProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.IncomeTreatmentDescription)
     ''' <summary>
-    ''' Gets the String Value for the Investable type 
+    ''' Gets the String Value for the Income Treatment  
     ''' </summary>
     <Browsable(False)>
     Public ReadOnly Property IncomeTreatmentDescription As String
