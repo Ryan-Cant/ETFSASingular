@@ -1,5 +1,3 @@
-Imports Csla.Serialization
-
 Public Class CommonData
   Inherits Singular.CommonData.CommonDataBase(Of ETCachedLists)
 
@@ -244,6 +242,15 @@ Public Class CommonData
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.InvestableTypeList,
                             Function()
                               Return ETLib.Maintenance.InvestableTypeList.GetInvestableTypeList
+                            End Function)
+      End Get
+    End Property
+
+    Public ReadOnly Property InstrumentProviderList As ETLib.Maintenance.InstrumentProviderList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.InstrumentProviderList,
+                            Function()
+                              Return ETLib.Maintenance.InstrumentProviderList.GetInstrumentProviderList
                             End Function)
       End Get
     End Property

@@ -135,5 +135,13 @@
   ''' <remarks></remarks>
   Public Property InvestableType As String
 
+  ''' <summary>
+  ''' Instrument provider Image ID.
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property InstrumentProviderImageID As Integer
+
+
 
 End Class
