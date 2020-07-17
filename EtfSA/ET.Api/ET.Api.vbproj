@@ -215,13 +215,16 @@
     <Compile Include="Areas\HelpPage\SampleGeneration\TextSample.vb" />
     <Compile Include="Areas\HelpPage\XmlDocumentationProvider.vb" />
     <Compile Include="AuthorisationFilter.vb" />
+    <Compile Include="Controllers\AssetClassController.vb" />
     <Compile Include="Controllers\BankAccountTypeController.vb" />
     <Compile Include="Controllers\BankController.vb" />
+    <Compile Include="Controllers\InstrumentProviderController.vb" />
     <Compile Include="Controllers\InvestorFICAStatusController.vb" />
     <Compile Include="Controllers\InstrumentRistRatingController.vb" />
     <Compile Include="Controllers\FAQController.vb" />
     <Compile Include="Controllers\MaintenanceDocTypeController.vb" />
     <Compile Include="Controllers\MaintenanceDocumentController.vb" />
+    <Compile Include="Controllers\RegionController.vb" />
     <Compile Include="Controllers\StatementController.vb" />
     <Compile Include="Controllers\RecurringTradeRequestController.vb" />
     <Compile Include="Controllers\PaymentMethodsController.vb" />
@@ -234,6 +237,7 @@
     <Compile Include="Controllers\InvestorTypeController.vb" />
     <Compile Include="Controllers\LanguageController.vb" />
     <Compile Include="Controllers\PortfolioTypeController.vb" />
+    <Compile Include="Controllers\StrategyController.vb" />
     <Compile Include="Controllers\TradeCostsController.vb" />
     <Compile Include="Controllers\TradeRequestController.vb" />
     <Compile Include="Controllers\InvestorController.vb" />

@@ -71,17 +71,21 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Base\AssetClass.vb" />
     <Compile Include="Base\Bank.vb" />
     <Compile Include="Base\BankAccountType.vb" />
     <Compile Include="Base\ChangePassword.vb" />
+    <Compile Include="Base\InstrumentProvider.vb" />
     <Compile Include="Base\InvestorFICAStatus.vb" />
     <Compile Include="Base\MaintenanceDocType.vb" />
     <Compile Include="Base\InstrumentRiskRating.vb" />
     <Compile Include="Base\LoginDetails.vb" />
     <Compile Include="Base\FAQ.vb" />
     <Compile Include="Base\MaintenanceDocument.vb" />
+    <Compile Include="Base\Region.vb" />
     <Compile Include="Base\Statement.vb" />
     <Compile Include="Base\RecurringTradeRequest.vb" />
+    <Compile Include="Base\Strategy.vb" />
     <Compile Include="Base\TradeCost.vb" />
     <Compile Include="Base\UpdatePassword.vb" />
     <Compile Include="Base\ForgotPassword.vb" />
