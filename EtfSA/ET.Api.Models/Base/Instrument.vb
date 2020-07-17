@@ -121,4 +121,12 @@
   ''' <remarks></remarks>
   Public Property InvestableTypeID As Integer
 
+  ''' <summary>
+  ''' Investable Type string.
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property InvestableType As String
+
+
 End Class

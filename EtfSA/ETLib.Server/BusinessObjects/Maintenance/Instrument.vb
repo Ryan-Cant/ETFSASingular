@@ -1,6 +1,4 @@
 ﻿' Generated 17 Dec 2015 10:04 - Singular Systems Object Generator Version 2.2.677
-Imports Csla
-Imports Csla.Serialization
 Imports Csla.Data
 Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
@@ -156,7 +154,7 @@ Namespace Maintenance
     ''' Gets and sets the Call Type value
     ''' </summary>
     <Display(Name:="Risk Rating", Description:="The risk rating of the Instrument."),
-     Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROInstrumentRiskRatingList), valuemember:="InstrumentRiskRatingID")>
+     Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROInstrumentRiskRatingList), ValueMember:="InstrumentRiskRatingID")>
     Public Property InstrumentRiskRatingID() As Integer?
       Get
         Return GetProperty(InstrumentRiskRatingIDProperty)
@@ -369,6 +367,24 @@ Namespace Maintenance
         SetProperty(InvestableTypeIDProperty, Value)
       End Set
     End Property
+
+    Public Shared InvestableTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.InvestableType)
+    ''' <summary>
+    ''' Gets the String Value for the Investable type 
+    ''' </summary>
+    <Browsable(False)>
+    Public ReadOnly Property InvestableType As String
+      Get
+        If InvestableTypeID = InvestableTypes.Instrument Then
+          Return "Instrument"
+        ElseIf InvestableTypeID = InvestableTypes.ModelPortfolio Then
+          Return "Model Portfolio"
+        Else
+          Return ""
+        End If
+      End Get
+    End Property
+
 
     Public Function GetAPINode() As String
 
