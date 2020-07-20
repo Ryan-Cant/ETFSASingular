@@ -115,33 +115,31 @@
   Public Property IncomeTreatment As Integer
 
   ''' <summary>
-  ''' Income Treatment description
+  ''' An identifier for InstrumentProviders
   ''' </summary>
   ''' <returns></returns>
   ''' <remarks></remarks>
-  Public Property IncomeTreatmentDescription As String
+  Public Property InstrumentProviderID As Integer
 
   ''' <summary>
-  ''' Investable Type
+  ''' An identifier for an Asset Class
   ''' </summary>
   ''' <returns></returns>
   ''' <remarks></remarks>
-  Public Property InvestableTypeID As Integer
+  Public Property AssetClassID As Integer
 
   ''' <summary>
-  ''' Investable Type string.
+  ''' An identifier for a Strategy
   ''' </summary>
   ''' <returns></returns>
   ''' <remarks></remarks>
-  Public Property InvestableType As String
+  Public Property StrategyID As Integer
 
   ''' <summary>
-  ''' Instrument provider Image ID.
+  ''' An identifier for a Region
   ''' </summary>
   ''' <returns></returns>
   ''' <remarks></remarks>
-  Public Property InstrumentProviderImageID As Integer
-
-
+  Public Property RegionID As Integer
 
 End Class

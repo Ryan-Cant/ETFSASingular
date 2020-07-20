@@ -5,7 +5,7 @@ Imports Csla.Data
 Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
 #If SILVERLIGHT = False Then
-Imports MySql.Data.MySqlClient
+Imports System.Data.SqlClient
 #End If
 
 Namespace Investors
