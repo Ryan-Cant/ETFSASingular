@@ -392,7 +392,11 @@ Namespace Maintenance
     <Browsable(False)>
     Public ReadOnly Property IncomeTreatmentDescription As String
       Get
-        Return CommonData.Lists.ROIncomeTreatmentList.GetItem(IncomeTreatmentID).IncomeTreatment
+        If IncomeTreatmentID <> 0 Then
+          Return CommonData.Lists.ROIncomeTreatmentList.GetItem(IncomeTreatmentID).IncomeTreatment
+        Else
+          Return ""
+        End If
       End Get
     End Property
 
