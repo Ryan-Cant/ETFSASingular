@@ -414,7 +414,15 @@ Namespace Maintenance
     <Browsable(False)>
     Public ReadOnly Property InstrumentProviderImageID As Integer
       Get
-        Return CommonData.Lists.InstrumentProviderList.GetItem(InstrumentProviderID).ImageID
+        If InstrumentProviderImageID <> 0 Then
+          If CommonData.Lists.InstrumentProviderList.GetItem(InstrumentProviderID).ImageID IsNot Nothing Then
+            Return CommonData.Lists.InstrumentProviderList.GetItem(InstrumentProviderID).ImageID
+          Else
+            Return 4
+          End If
+        Else
+          Return 4
+        End If
       End Get
     End Property
 
