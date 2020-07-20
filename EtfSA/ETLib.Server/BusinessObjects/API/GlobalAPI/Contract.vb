@@ -131,15 +131,11 @@
       If String.IsNullOrEmpty(result) Then Return Nothing
 
       Dim obj = System.Web.Helpers.Json.Decode(result)
-      Dim InstrumentList = ETLib.Maintenance.InstrumentList.GetInstrumentList()
-      Dim InvType = 1
 
       Dim pb As New PortfolioBalance With {.CashAvailable = obj.cash_value.total.number,
                                            .AvailableBalance = obj.total.number, .ValuationDate = Convert.ToDateTime(obj.valuation_date)}
       For Each portfolio_values In obj.portfolio_values.elements
-        Dim CurrentModel = InstrumentList.Where(Function(f) f.Instrument = portfolio_values.portfolio_name).FirstOrDefault
-        If CurrentModel Is Nothing Then InvType = 1 Else InvType = CurrentModel.InvestableTypeID
-        If InvType = 1 Then
+        If portfolio_values.portfolio_name = "Instruments" Then
           For Each unit_values In portfolio_values.unit_values.elements
             Dim ib = New PortfolioBalance.InstrumentBalance
             With ib
@@ -152,16 +148,16 @@
             End With
             pb.Instruments.Add(ib)
           Next
-        ElseIf InvType = 2 Then
+        Else
           Dim ib = New PortfolioBalance.InstrumentBalance
           ib.Instrument = portfolio_values.portfolio_name
           ib.ValueAvailable = portfolio_values.value.number
+          ib.PriceDate = portfolio_values.unit_values.elements(0).price_date
           For Each unit_values In portfolio_values.unit_values.elements
             With ib
-              '.InstrumentCode = unit_values.instrument.code
+              'Cannot set .InstrumentCode as this is a grouping of multiple instruments
               .UnitsAvailable += unit_values.units.number
-              .Price += unit_values.price.number
-              .PriceDate = Convert.ToDateTime(unit_values.price.price_date)
+              .Price = 1
             End With
           Next
           pb.Instruments.Add(ib)
@@ -178,9 +174,7 @@
       End If
 
       For Each portfolio_values In obj.portfolio_values.elements
-        Dim CurrentModel = InstrumentList.Where(Function(f) f.Instrument = portfolio_values.portfolio_name).FirstOrDefault
-        If CurrentModel Is Nothing Then InvType = 1 Else InvType = CurrentModel.InvestableTypeID
-        If InvType = 1 Then
+        If portfolio_values.portfolio_name = "Instruments" Then
           For Each unit_values In portfolio_values.unit_values.elements
             If unit_values.instrument.type = "Share Cash" Then
               For Each unit_values_ShareChase In unit_values.unit_values.elements
@@ -198,7 +192,7 @@
               End With
             End If
           Next
-        ElseIf InvType = 2 Then
+        Else
           Dim ib = pb.Instruments.Where(Function(f) f.Instrument = portfolio_values.portfolio_name).FirstOrDefault
           For Each unit_values In portfolio_values.unit_values.elements
             If unit_values.instrument.type = "Share Cash" Then
