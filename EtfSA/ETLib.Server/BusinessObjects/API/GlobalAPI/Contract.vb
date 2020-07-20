@@ -150,14 +150,14 @@
           Next
         Else
           Dim ib = New PortfolioBalance.InstrumentBalance
-          ib.Instrument = portfolio_values.portfolio_name
-          ib.ValueAvailable = portfolio_values.value.number
-          ib.PriceDate = portfolio_values.unit_values.elements(0).price_date
+          If portfolio_values.portfolio_named IsNot Nothing Then ib.Instrument = portfolio_values.portfolio_named
+          If portfolio_values.value.number IsNot Nothing Then ib.ValueAvailable = portfolio_values.value.number
+          If portfolio_values.unit_values.elements(0).price_date IsNot Nothing Then ib.PriceDate = portfolio_values.unit_values.elements(0).price_date
+          ib.Price = 1
           For Each unit_values In portfolio_values.unit_values.elements
             With ib
               'Cannot set .InstrumentCode as this is a grouping of multiple instruments
               .UnitsAvailable += unit_values.units.number
-              .Price = 1
             End With
           Next
           pb.Instruments.Add(ib)
