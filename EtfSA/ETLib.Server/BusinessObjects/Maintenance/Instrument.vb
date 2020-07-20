@@ -12,11 +12,6 @@ Namespace Maintenance
     ModelPortfolio = 2
   End Enum
 
-  Public Enum IncomeTreatments
-    IncomeTreatment1 = 1
-    IncomeTreatment2 = 2
-  End Enum
-
   <Serializable()>
   Public Class Instrument
     Inherits ETBusinessBase(Of Instrument)
@@ -373,7 +368,7 @@ Namespace Maintenance
       End Set
     End Property
 
-    Public Shared InvestableTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.InvestableType)
+    Public Shared InvestableTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.InvestableType, "Investable Type", "")
     ''' <summary>
     ''' Gets the String Value for the Investable type 
     ''' </summary>
@@ -390,20 +385,14 @@ Namespace Maintenance
       End Get
     End Property
 
-    Public Shared IncomeTreatmentDescriptionProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.IncomeTreatmentDescription)
+    Public Shared IncomeTreatmentDescriptionProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.IncomeTreatmentDescription, "Income Treatment Description", "")
     ''' <summary>
     ''' Gets the String Value for the Income Treatment  
     ''' </summary>
     <Browsable(False)>
     Public ReadOnly Property IncomeTreatmentDescription As String
       Get
-        If IncomeTreatmentID = IncomeTreatments.IncomeTreatment1 Then
-          Return "Income Treatment 1"
-        ElseIf IncomeTreatmentID = IncomeTreatments.IncomeTreatment2 Then
-          Return "Income Treatment 2"
-        Else
-          Return ""
-        End If
+        Return CommonData.Lists.ROIncomeTreatmentList.GetItem(IncomeTreatmentID).IncomeTreatment
       End Get
     End Property
 
@@ -414,15 +403,11 @@ Namespace Maintenance
     <Browsable(False)>
     Public ReadOnly Property InstrumentProviderImageID As Integer
       Get
-        'If InstrumentProviderImageID <> 0 Then
-        '  If CommonData.Lists.InstrumentProviderList.GetItem(InstrumentProviderID).ImageID IsNot Nothing Then
-        '    Return CommonData.Lists.InstrumentProviderList.GetItem(InstrumentProviderID).ImageID
-        '  Else
-        Return 3236
-        '  End If
-        'Else
-        '  Return 4
-        'End If
+        If InstrumentProviderImageID <> 0 AndAlso CommonData.Lists.InstrumentProviderList.GetItem(InstrumentProviderID).ImageID IsNot Nothing Then
+          Return CommonData.Lists.InstrumentProviderList.GetItem(InstrumentProviderID).ImageID
+        Else
+          Return 0
+        End If
       End Get
     End Property
 
