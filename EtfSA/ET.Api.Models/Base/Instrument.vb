@@ -142,4 +142,32 @@
   ''' <remarks></remarks>
   Public Property RegionID As Integer
 
+  ''' <summary>
+  ''' Income Treatment description
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property IncomeTreatmentDescription As String
+
+  ''' <summary>
+  ''' Investable Type
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property InvestableTypeID As Integer
+
+  ''' <summary>
+  ''' Investable Type string.
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property InvestableType As String
+
+  ''' <summary>
+  ''' Instrument provider Image ID.
+  ''' </summary>
+  ''' <returns></returns>
+  ''' <remarks></remarks>
+  Public Property InstrumentProviderImageID As Integer
+
 End Class

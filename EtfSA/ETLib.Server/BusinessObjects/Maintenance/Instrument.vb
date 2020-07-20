@@ -1,6 +1,4 @@
 ﻿' Generated 17 Dec 2015 10:04 - Singular Systems Object Generator Version 2.2.677
-Imports Csla
-Imports Csla.Serialization
 Imports Csla.Data
 Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
@@ -156,7 +154,7 @@ Namespace Maintenance
     ''' Gets and sets the Call Type value
     ''' </summary>
     <Display(Name:="Risk Rating", Description:="The risk rating of the Instrument."),
-     Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROInstrumentRiskRatingList), valuemember:="InstrumentRiskRatingID")>
+     Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROInstrumentRiskRatingList), ValueMember:="InstrumentRiskRatingID")>
     Public Property InstrumentRiskRatingID() As Integer?
       Get
         Return GetProperty(InstrumentRiskRatingIDProperty)
@@ -366,6 +364,53 @@ Namespace Maintenance
       Set(ByVal Value As Integer)
         SetProperty(InvestableTypeIDProperty, Value)
       End Set
+    End Property
+
+    Public Shared InvestableTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.InvestableType, "Investable Type", "")
+    ''' <summary>
+    ''' Gets the String Value for the Investable type 
+    ''' </summary>
+    <Browsable(False)>
+    Public ReadOnly Property InvestableType As String
+      Get
+        If InvestableTypeID = InvestableTypes.Instrument Then
+          Return "Instrument"
+        ElseIf InvestableTypeID = InvestableTypes.ModelPortfolio Then
+          Return "Model Portfolio"
+        Else
+          Return ""
+        End If
+      End Get
+    End Property
+
+    Public Shared IncomeTreatmentDescriptionProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.IncomeTreatmentDescription, "Income Treatment Description", "")
+    ''' <summary>
+    ''' Gets the String Value for the Income Treatment  
+    ''' </summary>
+    <Browsable(False)>
+    Public ReadOnly Property IncomeTreatmentDescription As String
+      Get
+        If IncomeTreatmentID <> 0 Then
+          Return CommonData.Lists.ROIncomeTreatmentList.GetItem(IncomeTreatmentID).IncomeTreatment
+        Else
+          Return ""
+        End If
+      End Get
+    End Property
+
+    Public Shared InstrumentProviderImageIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InstrumentProviderImageID, "Instrument Provider Image ID", 0)
+    ''' <summary>
+    ''' Instrument Provider ImageID 
+    ''' </summary>
+    <Browsable(False)>
+    Public ReadOnly Property InstrumentProviderImageID As Integer?
+      Get
+        If InstrumentProviderImageID <> 0 AndAlso CommonData.Lists.InstrumentProviderList.GetItem(InstrumentProviderID).ImageID IsNot Nothing Then
+          Return CommonData.Lists.InstrumentProviderList.GetItem(InstrumentProviderID).ImageID
+        Else
+          Return 0
+        End If
+      End Get
     End Property
 
     Public Function GetAPINode() As String
