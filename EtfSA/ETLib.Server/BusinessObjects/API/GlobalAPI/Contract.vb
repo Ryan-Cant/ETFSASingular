@@ -150,9 +150,9 @@
           Next
         Else
           Dim ib = New PortfolioBalance.InstrumentBalance
-          If portfolio_values.portfolio_named IsNot Nothing Then ib.Instrument = portfolio_values.portfolio_named
-          If portfolio_values.value.number IsNot Nothing Then ib.ValueAvailable = portfolio_values.value.number
-          If portfolio_values.unit_values.elements(0).price_date IsNot Nothing Then ib.PriceDate = portfolio_values.unit_values.elements(0).price_date
+          ib.Instrument = portfolio_values.portfolio_named
+          ib.ValueAvailable = portfolio_values.value.number
+          If portfolio_values.unit_values.elements.Length > 0 Then ib.PriceDate = portfolio_values.unit_values.elements(0).price_date
           ib.Price = 1
           With ib
             For Each unit_values In portfolio_values.unit_values.elements
