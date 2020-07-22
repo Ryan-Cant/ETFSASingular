@@ -154,12 +154,12 @@
           If portfolio_values.value.number IsNot Nothing Then ib.ValueAvailable = portfolio_values.value.number
           If portfolio_values.unit_values.elements(0).price_date IsNot Nothing Then ib.PriceDate = portfolio_values.unit_values.elements(0).price_date
           ib.Price = 1
-          For Each unit_values In portfolio_values.unit_values.elements
-            With ib
+          With ib
+            For Each unit_values In portfolio_values.unit_values.elements
               'Cannot set .InstrumentCode as this is a grouping of multiple instruments
               .UnitsAvailable += unit_values.units.number
-            End With
-          Next
+            Next
+          End With
           pb.Instruments.Add(ib)
         End If
 
