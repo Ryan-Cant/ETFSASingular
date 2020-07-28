@@ -580,7 +580,7 @@ Namespace Integration
       IRR = ETLib.API.GlobalAPI.Contract.GetIRRCalculation(Investor.IDNo, Portfolio.PortfolioTypeID)
       Dim ROTranSummary As ETLib.Investors.ROTransactionSummaryList
 
-      ' '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
+      '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
       Dim NetContributions As Decimal = 0
       Try
         ROTranSummary = ETLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList(Investor.IDNo, Portfolio.PortfolioTypeID)
@@ -590,7 +590,7 @@ Namespace Integration
         NetContributions = 0.0
       End Try
 
-      ' '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
+      '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
       Dim Dividends As Decimal = 0
       Try
         Dividends = ETLib.Investors.ROPortfolioDistributionList.GetROPortfolioDistributionList(Investor.IDNo, Portfolio.PortfolioTypeID).GetNetAmount()
@@ -640,6 +640,9 @@ Namespace Integration
       If PendingTrades IsNot Nothing Then
         For Each tr In PendingTrades.Where(Function(f) Not String.IsNullOrEmpty(f.self_link) OrElse Singular.Misc.IsNullNothingOrEmpty(f.SubmittedDateTime)) ' ContractBalances.Instruments
           Dim ins = ContractBalances.Instruments.Where(Function(f) f.InstrumentCode = Instruments.GetItem(tr.InstrumentID).InstrumentCode).FirstOrDefault
+          If ins Is Nothing Then
+            ins = ContractBalances.Instruments.Where(Function(f) f.Instrument = Instruments.GetItem(tr.InstrumentID).Instrument).FirstOrDefault
+          End If
           If ins IsNot Nothing Then
             ins.ValuePending += tr.Amount
             ins.UnitsPending += tr.NoOfUnits
