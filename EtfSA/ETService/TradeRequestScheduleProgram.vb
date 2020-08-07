@@ -20,7 +20,7 @@
     Try
 
       Dim LinksUpdated As Integer = 0
-      Dim PendingTrades = ETLib.Trades.ROTradeRequestList.GetROTradeRequestListALL(True)
+      Dim PendingTrades = ETLib.Trades.ROTradeRequestList.GetROTradeRequestListALL(True).Where(Function(f) f.TradeRequestID = 599).ToList
       Dim links = (From pt In PendingTrades
                    Where Not String.IsNullOrEmpty(pt.self_link)
                    Group By pt.self_link, pt.PortfolioID Into Group

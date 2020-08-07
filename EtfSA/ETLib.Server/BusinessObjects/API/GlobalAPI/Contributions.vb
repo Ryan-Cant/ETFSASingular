@@ -21,6 +21,8 @@
           Return instruction_state.Done
         ElseIf base.instruction_state = "Failed" Then
           Return instruction_state.Failed
+        ElseIf base.instruction_state = "Raising funds" Then
+          Return instruction_state.Pending
         Else
           ' Hacked it for now, but we will probably need the sale value to be returned.
           ' If Not IsNothing(base.lump_sum_amount) Then
