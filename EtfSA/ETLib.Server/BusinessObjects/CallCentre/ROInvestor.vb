@@ -180,7 +180,10 @@ Namespace CallCentre.Documents
     Public Property IsExpanded As Boolean = True
 
     Public Shared DoneProperty As Csla.PropertyInfo(Of Boolean) = RegisterReadOnlyProperty(Of Boolean)(Function(c) c.Done, "return AllDone(self)")
+
     Public Property Done As Boolean = False
+
+    Public Property CanCreateTAUProfileInd As Boolean = False
 
 #End Region
 
@@ -273,6 +276,7 @@ Namespace CallCentre.Documents
         BankID = .GetInt32(11)
         LoadProperty(ChildListIndentifierIndProperty, .GetBoolean(12))
         LoadProperty(FailedMessageProperty, .GetString(13))
+        CanCreateTAUProfileInd = .GetBoolean(14)
       End With
 
     End Sub

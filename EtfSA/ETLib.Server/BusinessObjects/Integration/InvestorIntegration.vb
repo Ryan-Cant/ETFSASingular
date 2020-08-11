@@ -689,6 +689,21 @@ Namespace Integration
 
     End Sub
 
+    Public Shared Function checkInvestorPortfolios(Investor As ETLib.Investors.Investor) As Boolean
+
+      Dim InvestorPortfolioList As ETLib.Investors.PortfolioList = ETLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
+
+      For Each portfolio As ETLib.Investors.Portfolio In InvestorPortfolioList
+        Try
+          Return ETLib.API.GlobalAPI.Contract.CheckContract(Investor, portfolio, True)
+        Catch ex As Exception
+          Throw New Exception(String.Format("Error creating portfolios for Investor: '{0}', PortfolioID: {1}", Investor.ToString(), portfolio.PortfolioID), ex)
+          Return False
+        End Try
+      Next
+
+    End Function
+
     Public Shared Function CreateAndSignPortfolio(Investor As ETLib.Investors.Investor, PortfolioTypeID As Integer) As Guid
 
       Dim OTP = ETLib.Security.Crypto.GenerateOTP()

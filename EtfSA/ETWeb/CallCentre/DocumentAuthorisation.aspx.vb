@@ -146,6 +146,17 @@ Public Class DocumentAuthorisationVM
     End Try
   End Function
 
+  <Singular.Web.WebCallable>
+  Public Function CreateTUAProfile(InvestorID As Integer) As Singular.Web.Result
+    Try
+      Dim i As Investor = InvestorList.GetInvestorList(InvestorID).FirstOrDefault
+      Dim CheckContract = ETLib.Integration.InvestorIntegration.checkInvestorPortfolios(i)
+      Return New Singular.Web.Result(CheckContract)
+    Catch ex As Exception
+      Return New Singular.Web.Result(False, "An error occurred while submitting investor to Wealthport. ErrorID: " & Singular.Web.WebError.LogError(ex))
+    End Try
+  End Function
+
   Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer) As Singular.Web.Result
 
     Return New Singular.Web.Result(
