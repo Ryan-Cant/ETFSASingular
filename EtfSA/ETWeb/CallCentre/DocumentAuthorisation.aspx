@@ -248,7 +248,6 @@
           })
     }
     
-
       var CreateTUAProfile = function (ROInvestor) {
         ViewModel.CallServerMethod('CreateTUAProfile', { InvestorID: ROInvestor.InvestorID(), ShowLoadingBar: true}, function (result) {
           if (result.Success) {
