@@ -285,7 +285,6 @@ Namespace Scheduler
             For Each tr In sale.TradeRequestList
               Dim modelPortfolioInstrument = CommonData.Lists.InstrumentList.GetItem(tr.InstrumentID)
               Dim apva = API.GlobalAPI.Models.AggregatePortfolio.AggregatePortfolioValueAvailableModel.GetAggregatePortfolioValueAvailableModel(investor.IDNo, portfolio.PortfolioTypeID, contract)
-              Dim mp = API.GlobalAPI.Models.ModelPortfolio.ModelPortfolioModel.GetModelPortfolioModel(modelPortfolioInstrument.Instrument)
               'sale amounts are negative so we need to turn in to a positive
               Dim dict = apva.CalculateSaleSplits(modelPortfolioInstrument.Instrument, -tr.Amount)
 

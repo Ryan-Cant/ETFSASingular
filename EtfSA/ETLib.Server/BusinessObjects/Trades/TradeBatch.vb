@@ -158,7 +158,7 @@ Namespace Trades
 
 #Region " Methods "
 
-    Friend Sub CopyDetails(newTradeBatch As TradeBatch)
+    Friend Sub CopyDetails(ByRef newTradeBatch As TradeBatch)
 
       With newTradeBatch
         .Guid = Guid.NewGuid()

@@ -360,9 +360,9 @@ Namespace API.GlobalAPI.Base
 
     End Sub
 
-    Public Sub New(KeyType As String, NaturalURNKey As String, id As String)
 
-      'Me.id = String.Format("urn:tau:{0}:{1}:{2}", KeyType, NaturalURNKey, id)
+    Public Sub New(KeyType As String, NaturalURNKey As String, CreateForModelPortfolioTrade As Boolean)
+
       Me.id = String.Format("urn:tau:natural:{0}:{1}", KeyType, NaturalURNKey)
 
     End Sub

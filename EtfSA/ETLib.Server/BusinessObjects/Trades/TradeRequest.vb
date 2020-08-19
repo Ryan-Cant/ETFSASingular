@@ -191,9 +191,11 @@ Namespace Trades
 
 #Region " Methods "
 
-    Friend Sub ChangeParentTradeBatch(newTradeBatch As TradeBatch)
+    Friend Sub ChangeParentTradeBatch(ByRef newTradeBatch As TradeBatch)
+
       LoadProperty(TradeBatchIDProperty, Nothing)
       Me.SetParent(newTradeBatch)
+
     End Sub
 
     Public Function GetParent() As TradeBatch
