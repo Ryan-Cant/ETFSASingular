@@ -360,6 +360,13 @@ Namespace API.GlobalAPI.Base
 
     End Sub
 
+
+    Public Sub New(KeyType As String, NaturalURNKey As String, CreateForModelPortfolioTrade As Boolean)
+
+      Me.id = String.Format("urn:tau:natural:{0}:{1}", KeyType, NaturalURNKey)
+
+    End Sub
+
     Overridable Property id As String
 
   End Class

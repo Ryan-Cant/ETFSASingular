@@ -352,6 +352,11 @@ Public Class CommonData
       RetirementAnnuity = 4
     End Enum
 
+    Public Enum InvestableType As Integer
+      Instrument = 1
+      ModelPortfolio = 2
+    End Enum
+
   End Class
 
   Shared Sub New()
