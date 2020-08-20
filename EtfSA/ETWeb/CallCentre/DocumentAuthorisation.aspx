@@ -251,9 +251,7 @@
       var CreateTUAProfile = function (ROInvestor) {
         ViewModel.CallServerMethod('CreateTUAProfile', { InvestorID: ROInvestor.InvestorID(), ShowLoadingBar: true}, function (result) {
           if (result.Success) {
-            Singular.ShowMessage("Successfull", "The investor has been saved to Wealthport")
-          } else if (result.ErrorText === "") {
-            Singular.ShowMessage("Error", "An error occurred while submitting investor to Wealthport.");
+            Singular.ShowMessage("Successfull", result.ErrorText)
           } else {
             Singular.ShowMessage("Error", result.ErrorText);
           }

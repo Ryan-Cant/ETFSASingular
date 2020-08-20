@@ -689,18 +689,34 @@ Namespace Integration
 
     End Sub
 
-    Public Shared Function checkInvestorPortfolios(Investor As ETLib.Investors.Investor) As Boolean
+    Public Shared Function CheckInvestorPortfolios(Investor As ETLib.Investors.Investor) As Singular.Web.Result
 
       Dim InvestorPortfolioList As ETLib.Investors.PortfolioList = ETLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
+      Dim Message = ""
+      Dim Success = True
 
       For Each portfolio As ETLib.Investors.Portfolio In InvestorPortfolioList
+        Dim portfolioType = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID).PortfolioType
         Try
-          Return ETLib.API.GlobalAPI.Contract.CheckContract(Investor, portfolio, True)
+          Dim WasAdded = False
+          If ETLib.API.GlobalAPI.Contract.CheckContract(Investor, portfolio, True, WasAdded) Then
+            If WasAdded Then
+              Message += String.Format("{0} portfolio was succesfully added. <br/>", portfolioType)
+            Else
+              Message += String.Format("{0} portfolio already exists. <br/>", portfolioType)
+            End If
+          Else
+            Success = False
+            Message += String.Format("Failed to create a portfolio for {0}<br/>", portfolioType)
+          End If
         Catch ex As Exception
-          Throw New Exception(String.Format("Error creating portfolios for Investor: '{0}', PortfolioID: {1}", Investor.ToString(), portfolio.PortfolioID), ex)
-          Return False
+          Success = False
+          Dim ErrorID = Singular.Web.WebError.LogError(ex)
+          Message += String.Format("Error inserting portfolio for {0}. ErrorID: {1}<br/>", portfolioType, ErrorID)
         End Try
       Next
+
+      Return New Singular.Web.Result(Success, Message)
 
     End Function
 

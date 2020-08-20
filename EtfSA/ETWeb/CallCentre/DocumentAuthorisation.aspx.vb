@@ -150,8 +150,7 @@ Public Class DocumentAuthorisationVM
   Public Function CreateTUAProfile(InvestorID As Integer) As Singular.Web.Result
     Try
       Dim i As Investor = InvestorList.GetInvestorList(InvestorID).FirstOrDefault
-      Dim CheckContract = ETLib.Integration.InvestorIntegration.checkInvestorPortfolios(i)
-      Return New Singular.Web.Result(CheckContract)
+      Return ETLib.Integration.InvestorIntegration.CheckInvestorPortfolios(i)
     Catch ex As Exception
       Return New Singular.Web.Result(False, "An error occurred while submitting investor to Wealthport. ErrorID: " & Singular.Web.WebError.LogError(ex))
     End Try
