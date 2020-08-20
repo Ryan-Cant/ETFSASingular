@@ -177,9 +177,21 @@ Namespace CallCentre.Documents
       End Set
     End Property
 
+    Public Shared CanCreateTAUProfileIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.CanCreateTAUProfileInd, "Bank Name", False)
+    ''' <summary>
+    ''' Gets the value which determines if the profile can be created
+    ''' </summary>
+    <Display(Name:="Can Create TAU Profile", Description:="")>
+    Public ReadOnly Property CanCreateTAUProfileInd() As Boolean
+      Get
+        Return GetProperty(CanCreateTAUProfileIndProperty)
+      End Get
+    End Property
+
     Public Property IsExpanded As Boolean = True
 
     Public Shared DoneProperty As Csla.PropertyInfo(Of Boolean) = RegisterReadOnlyProperty(Of Boolean)(Function(c) c.Done, "return AllDone(self)")
+
     Public Property Done As Boolean = False
 
 #End Region
@@ -273,6 +285,7 @@ Namespace CallCentre.Documents
         BankID = .GetInt32(11)
         LoadProperty(ChildListIndentifierIndProperty, .GetBoolean(12))
         LoadProperty(FailedMessageProperty, .GetString(13))
+        LoadProperty(CanCreateTAUProfileIndProperty, .GetBoolean(14))
       End With
 
     End Sub
