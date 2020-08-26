@@ -150,7 +150,7 @@ Namespace API.GlobalAPI
           Next
         Else
           Dim ib = New PortfolioBalance.InstrumentBalance
-          ib.Instrument = portfolio_values.portfolio_named
+          ib.Instrument = portfolio_values.portfolio_name
           ib.ValueAvailable = portfolio_values.value.number
           If portfolio_values.unit_values.elements.Count > 0 Then ib.PriceDate = portfolio_values.unit_values.elements(0).price_date
           ib.Price = 1
