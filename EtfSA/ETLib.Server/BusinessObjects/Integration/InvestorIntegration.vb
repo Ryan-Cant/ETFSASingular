@@ -501,7 +501,7 @@ Namespace Integration
       Dim GlobalInstrumentBalance As ETLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance = Nothing
 
       If GlobalBalance IsNot Nothing AndAlso GlobalBalance.Instruments.Count > 0 Then
-        GlobalInstrumentBalance = GlobalBalance.Instruments.Where(Function(f) f.InstrumentCode = Instrument.InstrumentCode).FirstOrDefault
+        GlobalInstrumentBalance = GlobalBalance.Instruments.Where(Function(f) If(Instrument.InvestableTypeID = CommonData.Enums.InvestableType.Instrument, f.InstrumentCode = Instrument.InstrumentCode, f.Instrument = Instrument.Instrument)).FirstOrDefault
         If GlobalInstrumentBalance Is Nothing Then Singular.Web.WebError.LogError(New Exception("Unable to find GlobalInstrumentBalance for InstrumentID: " & InstrumentID & " for PortfolioID: " & PortfolioID))
       End If
 
