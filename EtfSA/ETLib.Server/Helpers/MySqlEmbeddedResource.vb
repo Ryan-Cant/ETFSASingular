@@ -22,17 +22,6 @@ Public Class MySqlEmbeddedResource
     Return Nothing
   End Function
 
-  Public Function GetString(ByVal assembly As System.Reflection.Assembly, ByVal name As String) As String
-    Using sr As System.IO.StreamReader = GetStream(assembly, name)
-      If sr Is Nothing Then
-        Throw New Exception("Resource with name " & name & " not found")
-      End If
-      Dim val As String = sr.ReadToEnd()
-      val = val.Replace("{database_name}", Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.GeneralSettings).MySQLReplicationDatabase)
-      Return val
-    End Using
-  End Function
-
   Public Class ResourceString
 
     Public Property Name As String
@@ -56,10 +45,6 @@ Public Class MySqlEmbeddedResource
     Next
     Return ReturnList
 
-  End Function
-
-  Public Function GetString(ByVal name As String) As String
-    Return GetString(GetType(MySqlEmbeddedResource).Assembly, name)
   End Function
 
   'Public Function GetString(ByVal Type As Type, ByVal CrudOperation As Injection.CrudOperation) As String Implements Injection.IResourceRetriever.GetString
