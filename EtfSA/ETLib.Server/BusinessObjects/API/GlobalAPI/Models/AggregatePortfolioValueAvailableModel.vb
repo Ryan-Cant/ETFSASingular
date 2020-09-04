@@ -99,7 +99,6 @@ Namespace API.GlobalAPI.Models.AggregatePortfolio
     Public Property portfolio_name As String
     Public Property unit_values As Unit_Values
     Public Property value As Value1
-    Public Property portfolio_named As String
   End Class
 
   Public Class Percentage_Of_Aggregate1
