@@ -357,6 +357,13 @@ Public Class CommonData
       ModelPortfolio = 2
     End Enum
 
+    Public Enum InvestorChangeStatus
+      Pending = 0
+      Authorised = 1
+      Rejected = 2
+      OriginalRecord = 3
+    End Enum
+
   End Class
 
   Shared Sub New()

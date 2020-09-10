@@ -4,6 +4,8 @@ Imports ETLib.Investors
 Imports System.Linq
 Imports Singular.Web
 Imports System.Windows.Forms
+Imports ETLib.CommonData.Enums
+
 Public Class DocumentAuthorisation
   Inherits ETPageBase(Of DocumentAuthorisationVM)
 
@@ -61,7 +63,7 @@ Public Class DocumentAuthorisationVM
   <Singular.Web.WebCallable>
   Public Shared Function GetInvestor(InvestorID As Integer) As Investor
     Dim investor As Investor = InvestorList.GetInvestorList(InvestorID).FirstOrDefault
-    Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID, 3).FirstOrDefault
+    Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID, InvestorChangeStatus.Pending).FirstOrDefault
     Try
       If (Singular.Misc.IsNullNothing(ih, True)) Then
 
@@ -104,7 +106,7 @@ Public Class DocumentAuthorisationVM
     Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
     Dim newInvHistory As InvestorHistory = InvHistoryList.AddNew
 
-    Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(investor.InvestorID, 1).FirstOrDefault
+    Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorChangeStatus.Pending, investor.InvestorID).FirstOrDefault
     Try
       If (Singular.Misc.IsNullNothing(ih, True)) Then
 
@@ -123,7 +125,7 @@ Public Class DocumentAuthorisationVM
           .PostalCode = investor.PostalCode
           .UserIDChanged = Singular.Security.CurrentIdentity.UserID
           .CreateDateTime = DateTime.Now
-          .ChangeStatus = 1
+          .ChangeStatus = 0
         End With
 
         InvHistoryList.Save()
@@ -136,7 +138,7 @@ Public Class DocumentAuthorisationVM
   <Singular.Web.WebCallable>
   Public Shared Function CheckPending(InvestorID As Integer) As Singular.Web.Result
     Try
-      Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID, 1).FirstOrDefault
+      Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorChangeStatus.Pending, InvestorID).FirstOrDefault
       If Singular.Misc.IsNullNothing(ih) Then
         Return New Singular.Web.Result(True)
       End If

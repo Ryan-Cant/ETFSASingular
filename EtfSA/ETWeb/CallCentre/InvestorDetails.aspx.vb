@@ -1,7 +1,7 @@
 ﻿Imports ETLib.CallCentre
 Imports ETLib.CallCentre.Documents
 Imports ETLib.Investors
-
+Imports ETLib.CommonData.Enums
 
 Public Class InvestorDetails
   Inherits ETPageBase(Of InvestorDetailsVM)
@@ -37,7 +37,7 @@ Public Class InvestorDetailsVM
             '    SendFile(DocInfo(0), DocInfo(1), True)
 
       Case "Refetch"
-        InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList(-1, 0)
+        InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList(InvestorChangeStatus.Pending)
 
       Case "Find"
         InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList(IDNo:=CommandArgs.ClientArgs, Authorised:=False)
@@ -46,7 +46,7 @@ Public Class InvestorDetailsVM
 
   <Singular.Web.WebCallable>
   Public Sub Reload()
-    InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList(-1, 0)
+    InvestorHistoryList = InvestorHistoryList.GetInvestorHistoryList(InvestorChangeStatus.Pending)
   End Sub
 
   <Singular.Web.WebCallable>
@@ -94,7 +94,7 @@ Public Class InvestorDetailsVM
       Throw New Exception(SaveHelper.ErrorText)
     End If
 
-    Return InvestorHistoryList.GetInvestorHistoryList(-1, 0)
+    Return InvestorHistoryList.GetInvestorHistoryList(InvestorChangeStatus.Pending)
 
   End Function
 
