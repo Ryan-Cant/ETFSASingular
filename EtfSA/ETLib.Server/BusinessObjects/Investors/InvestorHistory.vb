@@ -124,7 +124,7 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared ProvinceIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.ProvinceID, "Province", Nothing)
+    Public Shared ProvinceIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.ProvinceID, "Province", Nothing)
     ''' <summary>
     ''' Gets and sets the Province value
     ''' </summary>
