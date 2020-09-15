@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" 
+﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master"
   CodeBehind="DocumentAuthorisation.aspx.vb" Inherits="ETWeb.DocumentAuthorisation" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
 </asp:Content>
@@ -22,11 +22,10 @@
       End With
 
       With h.TableFor(Of ETLib.CallCentre.Documents.ROInvestor)(Function(c) c.ROInvestorList, False, False)
-
         .FirstRow.AddReadOnlyColumn(Function(c) c.InvestorName, 250)
         .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo, 250)
-
         .FirstRow.AddReadOnlyColumn(Function(c) c.Done, 60)
+
         With .FirstRow.AddColumn("")
           With .Helpers.Button("View")
             .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedInvestor($data)")
@@ -43,52 +42,50 @@
           End With
         End With
 
-
-
-        With .AddChildTable(Of ETLib.CallCentre.Documents.RODocument)(Function(c) c.RODocumentList, False, False)
+        With .AddChildTable(Of ETLib.CallCentre.Documents.RODocument)(Function(c) c.RODocumentList, ViewModel.UserIsInRollInd, False)
 
           'Document Type
-          .FirstRow.AddReadOnlyColumn(Function(c) c.DocumentType, 200)
+          With .FirstRow.AddColumn(Function(c) c.DocumentTypeID, 200)
+            .Editor.AddBinding(Singular.Web.KnockoutBindingString.disable, Function(c) Not c.IsNew)
+          End With
+
           'Document link
           With .FirstRow.AddColumn("Document")
-            .Style.Width = 250
-            .Helpers.LinkFor(, Function(c) c.DocumentName, "#").AddBinding(Singular.Web.KnockoutBindingString.click, "Singular.DoPostBack('GetDocument', DocumentID())")
+            .Style.Width = 350
+            .Helpers.DocumentManager(Function(c) c.Document)
           End With
-          'Auth / Reject
-          .FirstRow.AddColumn(Function(c) c.AuthType, 100).Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
 
-          'With .FirstRow.AddColumn(Function(c) c.RejectReason)
-          '  .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
-          '  '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = ETLib.CallCentre.Documents.AuthTypes.Rejected)
-          '  '.Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
-          'End With
-
-
-          'Update
           With .FirstRow.AddColumn("")
-            With .Helpers.Button("Update")
+            With .Helpers.Button("Reject")
               .Image.SrcDefined = Singular.Web.DefinedImageType.Disk
-              .AddBinding(Singular.Web.KnockoutBindingString.click, "Update($data)")
+              .AddBinding(Singular.Web.KnockoutBindingString.click, "Reject($data)")
+              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 0)
+            End With
+            With .Helpers.Button("Authorize")
+              .Image.SrcDefined = Singular.Web.DefinedImageType.Right
+              .AddBinding(Singular.Web.KnockoutBindingString.click, "Authorize($data)")
               .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 0)
             End With
             With .Helpers.HTMLTag("span", "Updating...")
               .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 1)
             End With
             With .Helpers.Image
-              .AddBinding(Singular.Web.KnockoutBindingString.src, "'../Singular/Images/' + (AuthType() == 1 ? 'IconAuth.png' : 'IconError.png')")
+              .AddBinding(Singular.Web.KnockoutBindingString.src, "'../Singular/Images/' + (AuthType == 1 ? 'IconAuth.png' : 'IconError.png')")
               .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 2)
             End With
           End With
+
           '"$data.IsSelfDirty()"
           With .AddRow
             'Rejected Reason
             .IncludeInHeader = False
-            .AddBinding(Singular.Web.KnockoutBindingString.if, Function(c) c.AuthType = ETLib.CallCentre.Documents.AuthTypes.Rejected AndAlso Not c.Done)
+            .AddBinding(Singular.Web.KnockoutBindingString.if, Function(c) Not c.IsNew AndAlso Not c.Done)
 
             With .AddColumn(Function(c) c.DocumentRejectionReasonID)
               '.Editor.AddBinding(Singular.Web.KnockoutBindingString.InlineLabel, "'Rejected Reason'")
               '.Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
               '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = ETLib.CallCentre.Documents.AuthTypes.Rejected AndAlso "$data.IsDirty()")
+              '.AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.ROInvestorList.IsDirty = False")
               .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
               '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = ETLib.CallCentre.Documents.AuthTypes.Rejected AndAlso Not c.Done)
               .ColSpan = 4
@@ -98,7 +95,7 @@
           With .AddRow
             'Rejected Reason
             .IncludeInHeader = False
-            .AddBinding(Singular.Web.KnockoutBindingString.if, Function(c) c.AuthType = ETLib.CallCentre.Documents.AuthTypes.Rejected AndAlso c.Done)
+            .AddBinding(Singular.Web.KnockoutBindingString.if, Function(c) Not c.IsNew AndAlso c.Done)
 
             With .AddColumn(Function(c) c.RejectReason)
               '.Editor.AddBinding(Singular.Web.KnockoutBindingString.InlineLabel, "'Rejected Reason'")
@@ -115,11 +112,9 @@
             .IncludeInHeader = False
             .AddBinding(Singular.Web.KnockoutBindingString.if, Function(c) c.IsBankStatement)
 
-
             With .AddColumn("")
               .ColSpan = 4
               .AddBinding(Singular.Web.KnockoutBindingString.enableChildren, Function(c) c.Done = 0)
-
               .Helpers.EditorRowFor(Function(c) c.GetParent.BankID).Editor.Style.Width = 150
               .Helpers.EditorRowFor(Function(c) c.GetParent.BranchCode).Editor.Style.Width = 150
               .Helpers.EditorRowFor(Function(c) c.GetParent.AccountNo).Editor.Style.Width = 150
@@ -128,14 +123,18 @@
 
           End With
 
-
         End With
 
       End With
 
-      With h.Button(Singular.Web.DefinedButtonType.Find, "Refetch", "Get more documents")
+      With h.Button(Singular.Web.DefinedButtonType.Find, "Refetch", "Refresh")
         .Style.Margin("10px")
         '.AddBinding(Singular.Web.KnockoutBindingString.visible, "AllInvestorsDone()")
+      End With
+
+      With h.Button(Singular.Web.DefinedButtonType.Save, "Save new document")
+        .AddBinding(Singular.Web.KnockoutBindingString.click, "SaveList($data)")
+        .AddBinding(Singular.Web.KnockoutBindingString.enable, "$root.IsDirty")
       End With
 
       'Investor dialog
@@ -161,6 +160,7 @@
           End With
 
         End With
+
       End With
 
       With h.Div
@@ -186,26 +186,35 @@
 
     End Using
 
-    %>
+  %>
 
   <script type="text/javascript">
 
+    var Reject = function (doc) {
+      doc.AuthType = 2
+      Update(doc)
+    }
+
+    var Authorize = function (doc) {
+      doc.AuthType = 1
+      Update(doc)
+    }
 
     var Update = function (doc) {
       if (!doc.Done()) {
-        if (doc.AuthType()) {
+        if (doc.DocumentTypeID() !== 0) {
           var Parent = doc.GetParent();
-          if (doc.AuthType() == 2 && !doc.DocumentRejectionReasonID()) {
+          if (doc.AuthType == 2 && !doc.DocumentRejectionReasonID()) {
             Singular.ShowMessage('Update', 'Please select a rejected reason.');
-          } else if (doc.AuthType() == 1 && doc.DocumentTypeID() == 6 && (!Parent.BranchCode() || !Parent.AccountNo() || !Parent.BankID())) {
+          } else if (doc.AuthType == 1 && doc.DocumentTypeID() == 6 && (!Parent.BranchCode() || !Parent.AccountNo() || !Parent.BankID())) {
             Singular.ShowMessage('Update', 'Please enter the bank details that are in the document.');
           } else {
             doc.Done(1);
-          ViewModel.CallServerMethod('Update', 
-            {
-              InvestorDocumentID: doc.InvestorDocumentID(), AuthType: doc.AuthType(), RejectReason: doc.RejectReason(),
-            BranchCode: Parent.BranchCode(), AccNo: Parent.AccountNo(), BankID: Parent.BankID()
-            },
+            ViewModel.CallServerMethod('Update',
+              {
+                InvestorDocumentID: doc.InvestorDocumentID(), AuthType: doc.AuthType, RejectReason: doc.RejectReason(),
+                BranchCode: Parent.BranchCode(), AccNo: Parent.AccountNo(), BankID: Parent.BankID(), CreatedBy: doc.CreatedBy()
+              },
               function (args) {
                 if (args.Success) {
                   doc.Done(2);
@@ -213,60 +222,70 @@
                   alert('Error: ' + args.ErrorText);
                   doc.Done(0);
                 }
-            });
+              });
           }
         } else {
-          Singular.ShowMessage('Update', 'Please select Authorise or Reject first.');
+          Singular.ShowMessage('Update', 'Please select a document type.');
         }
       }
+    }
 
-      }
+    var Save = function (Investor) {
+      ViewModel.CallServerMethod('StoreHistory', { NewInvestorHistory: Investor.Serialise() }, function (result) {
+        ViewModel.SelectedHistory.Set(result.Data);
+        ViewModel.SelectedHistory(null);
 
-      var Save = function (Investor) {
-          ViewModel.CallServerMethod('StoreHistory', { NewInvestorHistory: Investor.Serialise() }, function (result) {
-              ViewModel.SelectedHistory.Set(result.Data);
-              ViewModel.SelectedHistory(null);
-
-          });
-      }
-              
+      });
+    }
 
     //RejectReason: doc.RejectReason(),
     var Refetch = function () {
       Singular.SendROCommand('Find', ViewModel.FindIDNo(), function (data) {
         var x = 1;
       });
-      };
+    };
 
-      var CheckInvestor = function (ROInvestor) {
-          ViewModel.CallServerMethod('CheckPending', { InvestorID: ROInvestor.InvestorID() }, function (result) {
-              if (result.Success) {
-                  GetInvestor(ROInvestor);
-              } else {
-                  Singular.ShowMessage('Edit Investor', result.ErrorText);
-              }
-          })
+    var CheckInvestor = function (ROInvestor) {
+      ViewModel.CallServerMethod('CheckPending', { InvestorID: ROInvestor.InvestorID() }, function (result) {
+        if (result.Success) {
+          GetInvestor(ROInvestor);
+        } else {
+          Singular.ShowMessage('Edit Investor', result.ErrorText);
+        }
+      })
     }
-    
-      var CreateTUAProfile = function (ROInvestor) {
-        ViewModel.CallServerMethod('CreateTUAProfile', { InvestorID: ROInvestor.InvestorID(), ShowLoadingBar: true}, function (result) {
+
+    var CreateTUAProfile = function (ROInvestor) {
+      ViewModel.CallServerMethod('CreateTUAProfile', { InvestorID: ROInvestor.InvestorID(), ShowLoadingBar: true }, function (result) {
+        if (result.Success) {
+          Singular.ShowMessage("Successfull", result.ErrorText)
+        } else {
+          Singular.ShowMessage("Error", result.ErrorText);
+        }
+      })
+    }
+
+    function SaveList(data) {
+      ViewModel.CallServerMethod('SaveInvestorDocumentList', { ROInvestorList: ViewModel.ROInvestorList.Serialise() }, function (result) {
           if (result.Success) {
-            Singular.ShowMessage("Successfull", result.ErrorText)
+            ViewModel.ROInvestorList.Set(result.Data);
+            Singular.AddMessage(3, 'Save', 'Saved Successfully.').Fade(2000);
+            setTimeout(Refetch(data.InvestorID), 2000)
           } else {
-            Singular.ShowMessage("Error", result.ErrorText);
-          }
-        })
-      }
-    
-      var GetInvestor = function (ROInvestor) {
-          ViewModel.CallServerMethod('GetInvestor', { InvestorID: ROInvestor.InvestorID() }, function (result) {
-              ViewModel.SelectedHistory.Set(result.Data);
+            Singular.AddMessage(2, 'Warning', 'Please make sure the document type is selected and that the document is loaded before saving.').Fade(8000);
+        }
+      });
+    }
 
-          });
-      }
-      
+    var GetInvestor = function (ROInvestor) {
+      ViewModel.CallServerMethod('GetInvestor', { InvestorID: ROInvestor.InvestorID() }, function (result) {
+        ViewModel.SelectedHistory.Set(result.Data);
 
-    var AllDone = function (emp){
+      });
+    }
+
+
+    var AllDone = function (emp) {
       for (var i = 0; i < emp.RODocumentList().length; i++) {
         if (emp.RODocumentList()[i].Done() != 2) return false;
       }
