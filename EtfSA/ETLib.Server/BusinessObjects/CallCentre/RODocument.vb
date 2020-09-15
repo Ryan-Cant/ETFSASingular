@@ -29,7 +29,7 @@ Namespace CallCentre.Documents
       End Get
     End Property
 
-    Public Shared InvestorIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InvestorID, "Investor", 0)
+    Public Shared InvestorIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorID, "Investor", 0)
     ''' <summary>
     ''' Gets the Employee value
     ''' </summary>
