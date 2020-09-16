@@ -124,7 +124,7 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared ProvinceIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.ProvinceID, "Province", Nothing)
+    Public Shared ProvinceIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.ProvinceID, "Province", Nothing)
     ''' <summary>
     ''' Gets and sets the Province value
     ''' </summary>
@@ -395,7 +395,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@IDNo", GetProperty(IDNoProperty))
       cm.Parameters.AddWithValue("@Title", GetProperty(TitleProperty))
       cm.Parameters.AddWithValue("@TaxNumber", GetProperty(TaxNumberProperty))
-      cm.Parameters.AddWithValue("@ProvinceID", GetProperty(ProvinceIDProperty))
+      cm.Parameters.AddWithValue("@ProvinceID", Singular.Misc.ZeroDBNull(GetProperty(ProvinceIDProperty)))
       cm.Parameters.AddWithValue("@AddressLine1", GetProperty(AddressLine1Property))
       cm.Parameters.AddWithValue("@AddressLine2", GetProperty(AddressLine2Property))
       cm.Parameters.AddWithValue("@City", GetProperty(CityProperty))
