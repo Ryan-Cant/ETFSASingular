@@ -9,7 +9,9 @@ Namespace API.GlobalAPI
   Public Class Switch
 
     Public Shared Sub PostSwitch(IDNo As String, PortfolioTypeID As Integer, Buy_InstrumentAmounts As Dictionary(Of Integer, Decimal),
-                                 Sell_InstrumentAmounts As Dictionary(Of Integer, Decimal), Sell_InstrumentUnits As Dictionary(Of Integer, Decimal),
+                                 Sell_InstrumentAmounts As Dictionary(Of Integer, Decimal),
+                                 Sell_InstrumentUnits As Dictionary(Of Integer, Decimal),
+                                 InstrumentUnitsSell_ModelPortfolio As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
                                  ByRef self_link As String)
 
       Dim result As String = ""
@@ -22,7 +24,7 @@ Namespace API.GlobalAPI
       Dim sell_portfolio_id As String = CType(obj.portfolio_values.elements, System.Web.Helpers.DynamicJsonArray).Where(Function(f) f.portfolio_name = "Instruments").First.portfolio_ideal.id.split(":")(3)
 
       Dim Switch As New Post_Switch(contract_number, Buy_InstrumentAmounts,
-                                    Sell_InstrumentAmounts, Sell_InstrumentUnits, sell_portfolio_id)
+                                    Sell_InstrumentAmounts, Sell_InstrumentUnits, InstrumentUnitsSell_ModelPortfolio, sell_portfolio_id)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(Switch, , False)
       result = GlobalAPI.GetResponseStreamResult(Switch.GetMethod, HttpWebRequestType.POST, InputJson)
       self_link = GlobalAPI.GetLink(System.Web.Helpers.Json.Decode(result).links, "self")
@@ -38,10 +40,13 @@ Namespace API.GlobalAPI
     Inherits Base.GlobalAPIModelBase
 
     Public Sub New(contract As String, Buy_InstrumentAmounts As Dictionary(Of Integer, Decimal),
-                   Sell_InstrumentAmounts As Dictionary(Of Integer, Decimal), Sell_InstrumentUnits As Dictionary(Of Integer, Decimal), portfolio_id As String)
+                   Sell_InstrumentAmounts As Dictionary(Of Integer, Decimal),
+                   Sell_InstrumentUnits As Dictionary(Of Integer, Decimal),
+                   InstrumentUnitsSell_ModelPortfolio As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+                   portfolio_id As String)
       Me.instruction_owner = New CommonModels.c_instruction_owner(contract)
       Me.buys = New c_buys(Buy_InstrumentAmounts, "Percent")
-      Me.sells = New c_sells(Sell_InstrumentAmounts, Sell_InstrumentUnits, portfolio_id)
+      Me.sells = New c_sells(Sell_InstrumentAmounts, Sell_InstrumentUnits, InstrumentUnitsSell_ModelPortfolio, portfolio_id)
     End Sub
 
     Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.instruction.switche.SwitchInstruction+json"
@@ -58,14 +63,20 @@ Namespace API.GlobalAPI
   Public Class c_sells
     Inherits Base.GlobalAPIModelBase
 
-    Public Sub New(InstrumentAmounts As Dictionary(Of Integer, Decimal), InstrumentUnits As Dictionary(Of Integer, Decimal), portfolio_id As String)
+    Public Sub New(InstrumentAmounts As Dictionary(Of Integer, Decimal), InstrumentUnits As Dictionary(Of Integer, Decimal), InstrumentUnitsSell_ModelPortfolio As List(Of Tuple(Of Maintenance.Instrument, Decimal)), portfolio_id As String)
       Me.elements = New List(Of c_sells_element)
-      For Each ia In InstrumentAmounts
-        Me.elements.Add(New c_sells_element(Math.Abs(ia.Value), ia.Key, portfolio_id, "ZAR"))
-      Next
-      For Each ia In InstrumentUnits
-        Me.elements.Add(New c_sells_element(Math.Abs(ia.Value), ia.Key, portfolio_id))
-      Next
+      If InstrumentUnitsSell_ModelPortfolio Is Nothing Then
+        For Each ia In InstrumentAmounts
+          Me.elements.Add(New c_sells_element(Math.Abs(ia.Value), ia.Key, portfolio_id, "ZAR"))
+        Next
+        For Each ia In InstrumentUnits
+          Me.elements.Add(New c_sells_element(Math.Abs(ia.Value), ia.Key, portfolio_id))
+        Next
+      Else
+        For Each i In InstrumentUnitsSell_ModelPortfolio
+          Me.elements.Add(New c_sells_element(i.Item2, i.Item1, portfolio_id))
+        Next
+      End If
     End Sub
 
     Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.UnpaginatedList+json"
@@ -79,6 +90,12 @@ Namespace API.GlobalAPI
     Public Sub New(amount As Decimal, InstrumentID As Integer, portfolio_id As String, Optional unit_code As String = "")
       Dim Instrument = CommonData.Lists.InstrumentList.GetItem(InstrumentID)
 
+      Me.amount = New CommonModels.c_percentage_allocation(amount, IIf(unit_code = "", Instrument.GetAPINodeValue(), unit_code))
+      Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
+      Me.portfolio = New CommonModels.c_generic_with_id(portfolio_id)
+    End Sub
+
+    Public Sub New(amount As Decimal, Instrument As Maintenance.Instrument, portfolio_id As String, Optional unit_code As String = "")
       Me.amount = New CommonModels.c_percentage_allocation(amount, IIf(unit_code = "", Instrument.GetAPINodeValue(), unit_code))
       Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
       Me.portfolio = New CommonModels.c_generic_with_id(portfolio_id)
