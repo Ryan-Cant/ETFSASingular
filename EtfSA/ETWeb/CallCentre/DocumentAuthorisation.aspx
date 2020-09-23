@@ -54,24 +54,35 @@
             .Style.Width = 350
             .Helpers.DocumentManager(Function(c) c.Document)
           End With
-
           With .FirstRow.AddColumn("")
+
             With .Helpers.Button("Reject")
               .Image.SrcDefined = Singular.Web.DefinedImageType.Disk
-              .AddBinding(Singular.Web.KnockoutBindingString.click, "Reject($data)")
-              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 0)
+              .AddBinding(Singular.Web.KnockoutBindingString.click, "RejectOrAuthorise($data, 2)")
+              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ETLib.CommonData.Enums.DocumentUploadStage.NotBusy)
             End With
-            With .Helpers.Button("Authorize")
+
+            With .Helpers.Button("Authorise")
               .Image.SrcDefined = Singular.Web.DefinedImageType.Right
-              .AddBinding(Singular.Web.KnockoutBindingString.click, "Authorize($data)")
-              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 0)
+              .AddBinding(Singular.Web.KnockoutBindingString.click, "RejectOrAuthorise($data, 1)")
+              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ETLib.CommonData.Enums.DocumentUploadStage.NotBusy)
+
             End With
+
             With .Helpers.HTMLTag("span", "Updating...")
-              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 1)
+              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ETLib.CommonData.Enums.DocumentUploadStage.Busy)
             End With
             With .Helpers.Image
               .AddBinding(Singular.Web.KnockoutBindingString.src, "'../Singular/Images/' + (AuthType == 1 ? 'IconAuth.png' : 'IconError.png')")
-              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = 2)
+              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ETLib.CommonData.Enums.DocumentUploadStage.Done)
+            End With
+          End With
+
+          With .FirstRow.AddColumn("")
+            With .Helpers.Button("Clear")
+              .Image.SrcDefined = Singular.Web.DefinedImageType.Clear
+              .AddBinding(Singular.Web.KnockoutBindingString.click, "DeleteCurrentRow($parent, $data)")
+              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.IsNew)
             End With
           End With
 
@@ -190,14 +201,18 @@
 
   <script type="text/javascript">
 
-    var Reject = function (doc) {
-      doc.AuthType = 2
-      Update(doc)
-    }
-
-    var Authorize = function (doc) {
-      doc.AuthType = 1
-      Update(doc)
+    var RejectOrAuthorise = function (doc, authtype) {
+      var Action
+      doc.AuthType = authtype
+      if (doc.AuthType == 1) {
+        Action = "Authorise"
+      }
+      else if (doc.AuthType == 2) {
+        Action = "Reject"
+      }
+      Singular.ShowMessageQuestion(Action, 'Are you sure you want to ' + Action.toLowerCase() + ' this document?', function () {
+        Update(doc)
+      }, true);
     }
 
     var Update = function (doc) {
@@ -238,6 +253,10 @@
       });
     }
 
+    function DeleteCurrentRow(ROInvestor, RODocument) {
+      ROInvestor.RODocumentList.RemoveNoCheck(RODocument);
+    };
+
     //RejectReason: doc.RejectReason(),
     var Refetch = function () {
       Singular.SendROCommand('Find', ViewModel.FindIDNo(), function (data) {
@@ -267,12 +286,12 @@
 
     function SaveList(data) {
       ViewModel.CallServerMethod('SaveInvestorDocumentList', { ROInvestorList: ViewModel.ROInvestorList.Serialise() }, function (result) {
-          if (result.Success) {
-            ViewModel.ROInvestorList.Set(result.Data);
-            Singular.AddMessage(3, 'Save', 'Saved Successfully.').Fade(2000);
-            setTimeout(Refetch(data.InvestorID), 2000)
-          } else {
-            Singular.AddMessage(2, 'Warning', 'Please make sure the document type is selected and that the document is loaded before saving.').Fade(8000);
+        if (result.Success) {
+          ViewModel.ROInvestorList.Set(result.Data);
+          Singular.AddMessage(3, 'Save', 'Saved Successfully.').Fade(2000);
+          setTimeout(Refetch(data.InvestorID), 2000)
+        } else {
+          Singular.AddMessage(2, 'Warning', 'Please make sure the document type is selected and that the document is loaded before saving.').Fade(5000);
         }
       });
     }
@@ -283,7 +302,6 @@
 
       });
     }
-
 
     var AllDone = function (emp) {
       for (var i = 0; i < emp.RODocumentList().length; i++) {

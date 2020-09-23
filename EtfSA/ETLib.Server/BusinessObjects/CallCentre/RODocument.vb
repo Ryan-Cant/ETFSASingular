@@ -167,6 +167,7 @@ Namespace CallCentre.Documents
     Public Sub New()
 
       MarkAsChild()
+      CanDelete()
 
     End Sub
 
@@ -234,11 +235,6 @@ Namespace CallCentre.Documents
     Protected Overrides Sub SaveChildren()
       ' No Children
     End Sub
-
-    Protected Overrides Sub SetupDeleteCommand(cm As SqlCommand)
-      cm.Parameters.AddWithValue("@InvestorDocumentID", GetProperty(InvestorDocumentIDProperty))
-    End Sub
-
 
 #End Region
 

@@ -47,6 +47,7 @@ Public Class DocumentAuthorisationVM
         SendFile(DocInfo(0), DocInfo(1), True)
 
       Case "Refetch"
+        SelectedInvestor = Nothing    'fixes previous bug when reloading and refreshing
         ROInvestorList = Documents.ROInvestorList.GetROInvestorList(Nothing)
 
       Case "Find"
