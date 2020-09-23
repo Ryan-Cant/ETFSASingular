@@ -77,11 +77,15 @@
           End Using
         End Using
       Catch ex As Net.WebException
-        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
-          [error] = sr.ReadToEnd()
-          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, String.Format("Error: {0}", Json), [error])
-          System.Diagnostics.Debug.Print([error])
-        End Using
+        If ex.Response IsNot Nothing Then
+          Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
+            [error] = sr.ReadToEnd()
+          End Using
+        Else
+          [error] = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
+        End If
+        GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, String.Format("Error: {0}", Json), [error])
+        System.Diagnostics.Debug.Print([error])
       End Try
       Return result
 
