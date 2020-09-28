@@ -63,7 +63,7 @@ Public Class DocumentAuthorisationVM
   <Singular.Web.WebCallable>
   Public Shared Function GetInvestor(InvestorID As Integer) As Investor
     Dim investor As Investor = InvestorList.GetInvestorList(InvestorID).FirstOrDefault
-    Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID, InvestorChangeStatus.Pending).FirstOrDefault
+    Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID, InvestorChangeStatus.OriginalRecord).FirstOrDefault
     Try
       If (Singular.Misc.IsNullNothing(ih, True)) Then
 
@@ -87,7 +87,7 @@ Public Class DocumentAuthorisationVM
           .PostalCode = investor.PostalCode
           .UserIDChanged = Singular.Security.CurrentIdentity.UserID
           .CreateDateTime = DateTime.Now
-          .ChangeStatus = 3
+          .ChangeStatus = InvestorChangeStatus.OriginalRecord
         End With
 
 
@@ -125,7 +125,7 @@ Public Class DocumentAuthorisationVM
           .PostalCode = investor.PostalCode
           .UserIDChanged = Singular.Security.CurrentIdentity.UserID
           .CreateDateTime = DateTime.Now
-          .ChangeStatus = 0
+          .ChangeStatus = InvestorChangeStatus.Pending
         End With
 
         InvHistoryList.Save()

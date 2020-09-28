@@ -287,6 +287,17 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared ChangeStatusReadableProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ChangeStatusReadable, "Change Status", "")
+    ''' <summary>
+    ''' Gets and sets the Change Status value
+    ''' </summary>
+    <Display(Name:="Change Status", Description:="")>
+    Public ReadOnly Property ChangeStatusReadable() As String
+      Get
+        Return DirectCast(ChangeStatus, CommonData.Enums.InvestorChangeStatus).ToString
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "

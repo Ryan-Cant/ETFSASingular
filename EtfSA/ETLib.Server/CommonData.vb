@@ -357,7 +357,7 @@ Public Class CommonData
       ModelPortfolio = 2
     End Enum
 
-    Public Enum InvestorChangeStatus
+    Public Enum InvestorChangeStatus As Integer
       Pending = 0
       Authorised = 1
       Rejected = 2
