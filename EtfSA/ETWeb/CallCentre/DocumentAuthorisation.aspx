@@ -299,7 +299,6 @@
     var GetInvestor = function (ROInvestor) {
       ViewModel.CallServerMethod('GetInvestor', { InvestorID: ROInvestor.InvestorID() }, function (result) {
         ViewModel.SelectedHistory.Set(result.Data);
-
       });
     }
 
