@@ -50,11 +50,6 @@
 
       End With
 
-      'With h.Button(Singular.Web.DefinedButtonType.Find, "Refetch", "Get more documents")
-      '    .Style.Margin("10px")
-      '    '.AddBinding(Singular.Web.KnockoutBindingString.visible, "AllInvestorsDone()")
-      'End With
-
       'Investor dialog
       With h.Div
         .Bindings.AddDialogBinding(Function(c) c.SelectedHistory IsNot Nothing, Function(c) "Investor Details")
