@@ -639,9 +639,10 @@ Namespace Integration
 
       If PendingTrades IsNot Nothing Then
         For Each tr In PendingTrades.Where(Function(f) Not String.IsNullOrEmpty(f.self_link) OrElse Singular.Misc.IsNullNothingOrEmpty(f.SubmittedDateTime)) ' ContractBalances.Instruments
-          Dim ins = ContractBalances.Instruments.Where(Function(f) f.InstrumentCode = Instruments.GetItem(tr.InstrumentID).InstrumentCode).FirstOrDefault
+          Dim roIns = Instruments.GetItem(tr.InstrumentID)
+          Dim ins = ContractBalances.Instruments.Where(Function(f) f.InstrumentCode = roIns.InstrumentCode).FirstOrDefault
           If ins Is Nothing Then
-            ins = ContractBalances.Instruments.Where(Function(f) f.Instrument = Instruments.GetItem(tr.InstrumentID).Instrument).FirstOrDefault
+            ins = ContractBalances.Instruments.Where(Function(f) f.Instrument = roIns.Instrument).FirstOrDefault
           End If
           If ins IsNot Nothing Then
             ins.ValuePending += tr.Amount
@@ -650,8 +651,8 @@ Namespace Integration
           Else
             Dim iNew As New GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
             With iNew
-              .Instrument = Instruments.GetItem(tr.InstrumentID).Instrument
-              .InstrumentCode = Instruments.GetItem(tr.InstrumentID).InstrumentCode
+              .Instrument = roIns.Instrument
+              .InstrumentCode = roIns.InstrumentCode
               .ValuePending += tr.Amount
               .UnitsPending += tr.NoOfUnits
             End With
