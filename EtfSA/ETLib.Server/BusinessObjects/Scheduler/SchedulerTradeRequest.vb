@@ -313,6 +313,10 @@ Namespace Scheduler
     Private Sub SubmitSwitches(Optional WriteProgress As Action(Of String) = Nothing)
 
       Dim SwitchList = ETLib.Trades.TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Switch)
+      Dim SwitchListNew = ETLib.Trades.TradeBatchList.NewTradeBatchList
+      SwitchListNew.Add(SwitchList.GetItem(461))
+      SwitchList = SwitchListNew
+
       'Need to check if the SaleList has any TradeBatches that contain trade with mixed instrument types.
       'If there are mixed instrument types then they need to be separated into a new TradeBatch
       SwitchList = CreateUniqueTradeForSalesBatchByInvestableType(SwitchList)
@@ -341,14 +345,14 @@ Namespace Scheduler
 
           Dim InvestableType_Sale = CType((From tr In switch.TradeRequestList
                                            Join i In CommonData.Lists.InstrumentList On tr.InstrumentID Equals i.InstrumentID
-                                           Where tr.NoOfUnits < 0
+                                           Where tr.Amount < 0
                                            Group By i.InvestableTypeID Into Group
                                            Select InvestableTypeID).Single, CommonData.Enums.InvestableType)
 
           Dim InstrumentUnitsSell_Instrument As Dictionary(Of Integer, Decimal) = Nothing
           Dim InstrumentUnitsSell_ModelPortfolio As List(Of Tuple(Of Maintenance.Instrument, Decimal)) = Nothing
           If InvestableType_Sale = CommonData.Enums.InvestableType.ModelPortfolio Then
-            Dim tr = switch.TradeRequestList.FirstAndOnly
+            Dim tr = switch.TradeRequestList.Single(Function(f) f.Amount < 0)
             Dim modelPortfolioInstrument = CommonData.Lists.InstrumentList.GetItem(tr.InstrumentID)
             Dim contract As ETLib.API.GlobalAPI.Contract.Get_ContractSummary = ETLib.API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, portfolio.PortfolioTypeID)
             Dim apva = API.GlobalAPI.Models.AggregatePortfolio.AggregatePortfolioValueAvailableModel.GetAggregatePortfolioValueAvailableModel(investor.IDNo, portfolio.PortfolioTypeID, contract)
