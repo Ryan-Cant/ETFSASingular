@@ -95,9 +95,9 @@ Namespace API.GlobalAPI
       Me.portfolio = New CommonModels.c_generic_with_id(portfolio_id)
     End Sub
 
-    Public Sub New(amount As Decimal, Instrument As Maintenance.Instrument, portfolio_id As String, Optional unit_code As String = "")
-      Me.amount = New CommonModels.c_percentage_allocation(amount, IIf(unit_code = "", Instrument.GetAPINodeValue(), unit_code))
-      Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
+    Public Sub New(amount As Decimal, ModelPortfolioInstrument As Maintenance.Instrument, portfolio_id As String, Optional unit_code As String = "")
+      Me.amount = New CommonModels.c_percentage_allocation(amount, IIf(unit_code = "", ModelPortfolioInstrument.GetAPINodeValue(), unit_code))
+      Me.instrument = New CommonModels.c_investable(ModelPortfolioInstrument)
       Me.portfolio = New CommonModels.c_generic_with_id(portfolio_id)
     End Sub
 

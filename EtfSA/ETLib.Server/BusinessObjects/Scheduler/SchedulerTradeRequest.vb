@@ -313,9 +313,6 @@ Namespace Scheduler
     Private Sub SubmitSwitches(Optional WriteProgress As Action(Of String) = Nothing)
 
       Dim SwitchList = ETLib.Trades.TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Switch)
-      Dim SwitchListNew = ETLib.Trades.TradeBatchList.NewTradeBatchList
-      SwitchListNew.Add(SwitchList.GetItem(461))
-      SwitchList = SwitchListNew
 
       'Need to check if the SaleList has any TradeBatches that contain trade with mixed instrument types.
       'If there are mixed instrument types then they need to be separated into a new TradeBatch
