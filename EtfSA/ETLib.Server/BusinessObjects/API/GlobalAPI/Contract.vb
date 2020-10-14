@@ -150,9 +150,13 @@ Namespace API.GlobalAPI
           Next
         Else
           Dim ib = New PortfolioBalance.InstrumentBalance
-          Dim modelPortfolioROInstrument = ROInstrumentList.GetItemByInstrumentName(portfolio_values.portfolio_name)
           ib.Instrument = portfolio_values.portfolio_name
-          ib.InstrumentCode = modelPortfolioROInstrument.InstrumentCode
+          Dim modelPortfolioROInstrument = ROInstrumentList.GetItemByInstrumentName(portfolio_values.portfolio_name)
+          If modelPortfolioROInstrument IsNot Nothing Then
+            ib.InstrumentCode = modelPortfolioROInstrument.InstrumentCode
+          Else
+            Singular.Web.WebError.LogError(New Exception($"Portfolio balance instrument with name {portfolio_values.portfolio_name} not found"))
+          End If
           ib.ValueAvailable = portfolio_values.value.number
           If portfolio_values.unit_values.elements.Count > 0 Then ib.PriceDate = portfolio_values.unit_values.elements(0).price_date
           ib.Price = 1
