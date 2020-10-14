@@ -603,7 +603,7 @@ Namespace Integration
         ContractBalances = New GlobalAPI.Contract.PortfolioBalance
       Else
         ' Get available Balance from Global Take Global's pending trades into account as well.
-        ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, Portfolio.PortfolioTypeID)
+        ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, Portfolio.PortfolioTypeID, Instruments)
       End If
 
       ContractBalances.IRR = IRR

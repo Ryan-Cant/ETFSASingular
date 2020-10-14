@@ -123,7 +123,7 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Shared Function GetContractBalances(IDNo As String, PortfolioTypeID As Integer, Optional ByRef c As Get_ContractSummary = Nothing) As PortfolioBalance
+    Shared Function GetContractBalances(IDNo As String, PortfolioTypeID As Integer, ROInstrumentList As Maintenance.ROInstrumentList, Optional ByRef c As Get_ContractSummary = Nothing) As PortfolioBalance
 
       If c Is Nothing Then c = GetContractSummary(IDNo, PortfolioTypeID)
       If c Is Nothing Then Return Nothing
@@ -150,7 +150,9 @@ Namespace API.GlobalAPI
           Next
         Else
           Dim ib = New PortfolioBalance.InstrumentBalance
+          Dim modelPortfolioROInstrument = ROInstrumentList.GetItemByInstrumentName(portfolio_values.portfolio_name)
           ib.Instrument = portfolio_values.portfolio_name
+          ib.InstrumentCode = modelPortfolioROInstrument.InstrumentCode
           ib.ValueAvailable = portfolio_values.value.number
           If portfolio_values.unit_values.elements.Count > 0 Then ib.PriceDate = portfolio_values.unit_values.elements(0).price_date
           ib.Price = 1
