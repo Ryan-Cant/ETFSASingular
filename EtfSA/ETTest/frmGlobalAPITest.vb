@@ -54,7 +54,9 @@
 
     ETLib.API.GlobalAPI.Contract.CheckContract(inv, Portfolio.PortfolioID, True)
 
-    Dim asd = ETLib.API.GlobalAPI.Contract.GetContractBalances(inv.IDNo, Portfolio.PortfolioTypeID, ETLib.API.GlobalAPI.Contract.GetContractSummary(inv.IDNo, Portfolio.PortfolioTypeID))
+    Dim Instruments = ETLib.Maintenance.ROInstrumentList.GetROInstrumentList()
+
+    Dim asd = ETLib.API.GlobalAPI.Contract.GetContractBalances(inv.IDNo, Portfolio.PortfolioTypeID, Instruments, ETLib.API.GlobalAPI.Contract.GetContractSummary(inv.IDNo, Portfolio.PortfolioTypeID))
     Dim asd1 = ETLib.API.GlobalAPI.Models.ModelPortfolio.ModelPortfolioModel.GetModelPortfolioModel("etfSA Balanced Model").CalculateSaleSplits(Now, 1000)
 
     Dim tax_free_contributions As Object
