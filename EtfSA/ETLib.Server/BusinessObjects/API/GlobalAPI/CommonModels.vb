@@ -103,7 +103,7 @@
       End Sub
 
       Public Sub New(ModelPortfolioInstrument As Maintenance.Instrument)
-        MyBase.New("model_portfolio", ModelPortfolioInstrument.Instrument, True)
+        MyBase.New("model_portfolio", ModelPortfolioInstrument.GetAPINodeValue(), True)
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"

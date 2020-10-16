@@ -338,7 +338,7 @@ Namespace Scheduler
           Dim InstrumentAmountSell = (From s In switch.TradeRequestList
                                       Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
                                       Where s.Amount < 0 And s.NoOfUnits = 0
-                                      Select ins.InstrumentID, s.Amount).ToDictionary(Function(f) f.InstrumentID, Function(f) f.Amount)
+                                      Select New Tuple(Of Maintenance.Instrument, Decimal)(ins, s.Amount)).ToList
 
           Dim InvestableType_Sale = CType((From tr In switch.TradeRequestList
                                            Join i In CommonData.Lists.InstrumentList On tr.InstrumentID Equals i.InstrumentID
@@ -346,20 +346,20 @@ Namespace Scheduler
                                            Group By i.InvestableTypeID Into Group
                                            Select InvestableTypeID).Single, CommonData.Enums.InvestableType)
 
-          Dim InstrumentUnitsSell_Instrument As Dictionary(Of Integer, Decimal) = Nothing
-          Dim InstrumentUnitsSell_ModelPortfolio As List(Of Tuple(Of Maintenance.Instrument, Decimal)) = Nothing
+          Dim InstrumentUnitsSell_Instrument As List(Of Tuple(Of Maintenance.Instrument, Decimal)) = Nothing
+          Dim modelPortfolioInstrument As Maintenance.Instrument = Nothing
           If InvestableType_Sale = CommonData.Enums.InvestableType.ModelPortfolio Then
             Dim tr = switch.TradeRequestList.Single(Function(f) f.Amount < 0)
-            Dim modelPortfolioInstrument = CommonData.Lists.InstrumentList.GetItem(tr.InstrumentID)
+            modelPortfolioInstrument = CommonData.Lists.InstrumentList.GetItem(tr.InstrumentID)
             Dim contract As ETLib.API.GlobalAPI.Contract.Get_ContractSummary = ETLib.API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, portfolio.PortfolioTypeID)
             Dim apva = API.GlobalAPI.Models.AggregatePortfolio.AggregatePortfolioValueAvailableModel.GetAggregatePortfolioValueAvailableModel(investor.IDNo, portfolio.PortfolioTypeID, contract)
             'sale amounts are negative so we need to turn in to a positive
-            InstrumentUnitsSell_ModelPortfolio = apva.CalculateSaleSplits(modelPortfolioInstrument.Instrument, -tr.Amount)
+            InstrumentAmountSell = apva.CalculateSaleSplits(modelPortfolioInstrument.Instrument, -tr.Amount)
           Else
             InstrumentUnitsSell_Instrument = (From s In switch.TradeRequestList
                                               Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
                                               Where s.NoOfUnits < 0
-                                              Select ins.InstrumentID, s.NoOfUnits).ToDictionary(Function(f) f.InstrumentID, Function(f) f.NoOfUnits)
+                                              Select New Tuple(Of Maintenance.Instrument, Decimal)(ins, s.NoOfUnits)).ToList
           End If
 
           Dim InstrumentAmountBuy = (From s In switch.TradeRequestList
@@ -374,7 +374,7 @@ Namespace Scheduler
           End If
 
           Dim self_link As String = ""
-          API.GlobalAPI.Switch.PostSwitch(investor.IDNo, portfolio.PortfolioTypeID, InstrumentAmountBuy, InstrumentAmountSell, InstrumentUnitsSell_Instrument, InstrumentUnitsSell_ModelPortfolio, self_link)
+          API.GlobalAPI.Switch.PostSwitch(investor.IDNo, portfolio.PortfolioTypeID, InstrumentAmountBuy, InstrumentAmountSell, InstrumentUnitsSell_Instrument, modelPortfolioInstrument, self_link)
           For Each tr In switch.TradeRequestList
             tr.self_link = self_link
           Next

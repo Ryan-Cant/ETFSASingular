@@ -9,9 +9,9 @@ Namespace API.GlobalAPI
   Public Class Switch
 
     Public Shared Sub PostSwitch(IDNo As String, PortfolioTypeID As Integer, Buy_InstrumentAmounts As Dictionary(Of Integer, Decimal),
-                                 Sell_InstrumentAmounts As Dictionary(Of Integer, Decimal),
-                                 Sell_InstrumentUnits As Dictionary(Of Integer, Decimal),
-                                 InstrumentUnitsSell_ModelPortfolio As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+                                 Sell_InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+                                 Sell_InstrumentUnits As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+                                 InstrumentUnitsSell_ModelPortfolio As Maintenance.Instrument,
                                  ByRef self_link As String)
 
       Dim result As String = ""
@@ -40,9 +40,9 @@ Namespace API.GlobalAPI
     Inherits Base.GlobalAPIModelBase
 
     Public Sub New(contract As String, Buy_InstrumentAmounts As Dictionary(Of Integer, Decimal),
-                   Sell_InstrumentAmounts As Dictionary(Of Integer, Decimal),
-                   Sell_InstrumentUnits As Dictionary(Of Integer, Decimal),
-                   InstrumentUnitsSell_ModelPortfolio As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+                   Sell_InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+                   Sell_InstrumentUnits As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+                   InstrumentUnitsSell_ModelPortfolio As Maintenance.Instrument,
                    portfolio_id As String)
       Me.instruction_owner = New CommonModels.c_instruction_owner(contract)
       Me.buys = New c_buys(Buy_InstrumentAmounts, "Percent")
@@ -63,18 +63,16 @@ Namespace API.GlobalAPI
   Public Class c_sells
     Inherits Base.GlobalAPIModelBase
 
-    Public Sub New(InstrumentAmounts As Dictionary(Of Integer, Decimal), InstrumentUnits As Dictionary(Of Integer, Decimal), InstrumentUnitsSell_ModelPortfolio As List(Of Tuple(Of Maintenance.Instrument, Decimal)), portfolio_id As String)
+    Public Sub New(InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+                   InstrumentUnits As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+                   ModelPortfolioInstrument As Maintenance.Instrument, portfolio_id As String)
       Me.elements = New List(Of c_sells_element)
-      If InstrumentUnitsSell_ModelPortfolio Is Nothing Then
-        For Each ia In InstrumentAmounts
-          Me.elements.Add(New c_sells_element(Math.Abs(ia.Value), ia.Key, portfolio_id, "ZAR"))
-        Next
+      For Each ia In InstrumentAmounts
+        Me.elements.Add(New c_sells_element(Math.Abs(ia.Item2), ia.Item1, ModelPortfolioInstrument, portfolio_id, "ZAR"))
+      Next
+      If ModelPortfolioInstrument Is Nothing Then
         For Each ia In InstrumentUnits
-          Me.elements.Add(New c_sells_element(Math.Abs(ia.Value), ia.Key, portfolio_id))
-        Next
-      Else
-        For Each i In InstrumentUnitsSell_ModelPortfolio
-          Me.elements.Add(New c_sells_element(i.Item2, i.Item1, portfolio_id))
+          Me.elements.Add(New c_sells_element(Math.Abs(ia.Item2), ia.Item1, ModelPortfolioInstrument, portfolio_id))
         Next
       End If
     End Sub
@@ -95,10 +93,14 @@ Namespace API.GlobalAPI
       Me.portfolio = New CommonModels.c_generic_with_id(portfolio_id)
     End Sub
 
-    Public Sub New(amount As Decimal, ModelPortfolioInstrument As Maintenance.Instrument, portfolio_id As String, Optional unit_code As String = "")
-      Me.amount = New CommonModels.c_percentage_allocation(amount, IIf(unit_code = "", ModelPortfolioInstrument.GetAPINodeValue(), unit_code))
-      Me.instrument = New CommonModels.c_investable(ModelPortfolioInstrument)
-      Me.portfolio = New CommonModels.c_generic_with_id(portfolio_id)
+    Public Sub New(amount As Decimal, Instrument As Maintenance.Instrument, ModelPortfolioInstrument As Maintenance.Instrument, portfolio_id As String, Optional unit_code As String = "")
+      Me.amount = New CommonModels.c_percentage_allocation(amount, IIf(unit_code = "", Instrument.GetAPINodeValue(), unit_code))
+      Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
+      If ModelPortfolioInstrument Is Nothing Then
+        Me.portfolio = New CommonModels.c_generic_with_id(portfolio_id)
+      Else
+        Me.portfolio = New CommonModels.c_generic_with_id("model_portfolio", ModelPortfolioInstrument.Instrument)
+      End If
     End Sub
 
     Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.FundRaisingAmount+json"
