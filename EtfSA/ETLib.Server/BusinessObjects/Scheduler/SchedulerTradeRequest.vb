@@ -335,10 +335,7 @@ Namespace Scheduler
           Dim portfoliotype = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
           Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
 
-          Dim InstrumentAmountSell = (From s In switch.TradeRequestList
-                                      Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
-                                      Where s.Amount < 0 And s.NoOfUnits = 0
-                                      Select New Tuple(Of Maintenance.Instrument, Decimal)(ins, s.Amount)).ToList
+          Dim InstrumentAmountSell As List(Of Tuple(Of Maintenance.Instrument, Decimal)) = Nothing
 
           Dim InvestableType_Sale = CType((From tr In switch.TradeRequestList
                                            Join i In CommonData.Lists.InstrumentList On tr.InstrumentID Equals i.InstrumentID
@@ -356,6 +353,11 @@ Namespace Scheduler
             'sale amounts are negative so we need to turn in to a positive
             InstrumentAmountSell = apva.CalculateSaleSplits(modelPortfolioInstrument.Instrument, -tr.Amount)
           Else
+            InstrumentAmountSell = (From s In switch.TradeRequestList
+                                    Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
+                                    Where s.Amount < 0 And s.NoOfUnits = 0
+                                    Select New Tuple(Of Maintenance.Instrument, Decimal)(ins, s.Amount)).ToList
+
             InstrumentUnitsSell_Instrument = (From s In switch.TradeRequestList
                                               Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
                                               Where s.NoOfUnits < 0
