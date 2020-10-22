@@ -1,4 +1,6 @@
-﻿Namespace API.GlobalAPI
+﻿Imports ETLib.API.GlobalAPI.Models.AggregatePortfolio
+
+Namespace API.GlobalAPI
 
   Public Class Contract
 
@@ -65,7 +67,7 @@
 
     End Function
 
-    Public Shared Function GetContract(contractSummary As Get_ContractSummary) As Object
+    Public Shared Function GetContract(contractSummary As Get_ContractSummary) As Get_Contract
 
       Return Get_Contract.GetContract(contractSummary)
 
@@ -121,20 +123,18 @@
 
     End Function
 
-    Shared Function GetContractBalances(IDNo As String, PortfolioTypeID As Integer, Optional ByRef c As Get_ContractSummary = Nothing) As PortfolioBalance
+    Shared Function GetContractBalances(IDNo As String, PortfolioTypeID As Integer, ROInstrumentList As Maintenance.ROInstrumentList, Optional ByRef c As Get_ContractSummary = Nothing) As PortfolioBalance
 
       If c Is Nothing Then c = GetContractSummary(IDNo, PortfolioTypeID)
       If c Is Nothing Then Return Nothing
 
       Dim contract_oid As String = c.id
-      Dim result As String = GlobalAPI.GetResponseStreamResult(String.Format("/rest/contracts/urn:tau:persistent:{0}:0/portfolio/available/?cash=Yes&date={1}", contract_oid, Now.ToString("yyyy-MM-dd")), HttpWebRequestType.GET)
-      If String.IsNullOrEmpty(result) Then Return Nothing
 
-      Dim obj = System.Web.Helpers.Json.Decode(result)
+      Dim obj1 As AggregatePortfolioValueAvailableModel = AggregatePortfolioValueAvailableModel.GetAggregatePortfolioValueAvailableModel(IDNo, PortfolioTypeID, c)
 
-      Dim pb As New PortfolioBalance With {.CashAvailable = obj.cash_value.total.number,
-                                           .AvailableBalance = obj.total.number, .ValuationDate = Convert.ToDateTime(obj.valuation_date)}
-      For Each portfolio_values In obj.portfolio_values.elements
+      Dim pb As New PortfolioBalance With {.CashAvailable = obj1.cash_value.total.number,
+                                           .AvailableBalance = obj1.total.number, .ValuationDate = Convert.ToDateTime(obj1.valuation_date)}
+      For Each portfolio_values In obj1.portfolio_values.elements
         If portfolio_values.portfolio_name = "Instruments" Then
           For Each unit_values In portfolio_values.unit_values.elements
             Dim ib = New PortfolioBalance.InstrumentBalance
@@ -144,15 +144,21 @@
               .UnitsAvailable = unit_values.units.number
               .Price = unit_values.price.number
               .ValueAvailable = unit_values.value.number
-              .PriceDate = Convert.ToDateTime(unit_values.price.price_date)
+              .PriceDate = Convert.ToDateTime(unit_values.price_date)
             End With
             pb.Instruments.Add(ib)
           Next
         Else
           Dim ib = New PortfolioBalance.InstrumentBalance
-          ib.Instrument = portfolio_values.portfolio_named
+          ib.Instrument = portfolio_values.portfolio_name
+          Dim modelPortfolioROInstrument = ROInstrumentList.GetItemByInstrumentName(portfolio_values.portfolio_name)
+          If modelPortfolioROInstrument IsNot Nothing Then
+            ib.InstrumentCode = modelPortfolioROInstrument.InstrumentCode
+          Else
+            Singular.Web.WebError.LogError(New Exception($"Portfolio balance instrument with name {portfolio_values.portfolio_name} not found"))
+          End If
           ib.ValueAvailable = portfolio_values.value.number
-          If portfolio_values.unit_values.elements.Length > 0 Then ib.PriceDate = portfolio_values.unit_values.elements(0).price_date
+          If portfolio_values.unit_values.elements.Count > 0 Then ib.PriceDate = portfolio_values.unit_values.elements(0).price_date
           ib.Price = 1
           With ib
             For Each unit_values In portfolio_values.unit_values.elements
@@ -162,11 +168,10 @@
           End With
           pb.Instruments.Add(ib)
         End If
-
       Next
 
-      result = GlobalAPI.GetResponseStreamResult(String.Format("/rest/contracts/urn:tau:persistent:{0}:0/portfolio/total/?cash=Yes&date={1}", contract_oid, Now.ToString("yyyy-MM-dd")), HttpWebRequestType.GET)
-      obj = System.Web.Helpers.Json.Decode(result)
+      Dim result = GlobalAPI.GetResponseStreamResult(String.Format("/rest/contracts/urn:tau:persistent:{0}:0/portfolio/total/?cash=Yes&date={1}", contract_oid, Now.ToString("yyyy-MM-dd")), HttpWebRequestType.GET)
+      Dim obj = System.Web.Helpers.Json.Decode(result)
       pb.TotalBalance = obj.total.number
       If obj.cash_value.cash_values.elements.length > 0 Then
         Dim cash = CType(obj.cash_value.cash_values.elements, System.Web.Helpers.DynamicJsonArray).Where(Function(f) f.type = "Not Available").FirstOrDefault
@@ -213,11 +218,6 @@
         End If
 
       Next
-
-      result = GlobalAPI.GetResponseStreamResult(String.Format("/rest/contracts/urn:tau:persistent:{0}:0/instructions", contract_oid, Now.ToString("yyyy-MM-dd")), HttpWebRequestType.GET)
-      obj = System.Web.Helpers.Json.Decode(result)
-      Dim list = CType(obj.elements, System.Web.Helpers.DynamicJsonArray).Where(Function(f) f.instruction_state = "Awaiting cash confirmation").ToList
-      'For Each obj
 
       Return pb
 

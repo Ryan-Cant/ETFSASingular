@@ -12,7 +12,7 @@ Namespace CallCentre.Documents
 
   <Serializable()> _
   Public Class RODocumentList
-    Inherits SingularBusinessListBase(Of RODocumentList, RODocument)
+    Inherits ETBusinessListBase(Of RODocumentList, RODocument)
 
 #Region "  Parent  "
 
@@ -52,6 +52,7 @@ Namespace CallCentre.Documents
 
     Public Sub New()
 
+      AllowRemove = True
       ' must have parameter-less constructor
 
     End Sub

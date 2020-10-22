@@ -158,6 +158,20 @@ Namespace Trades
 
 #Region " Methods "
 
+    Friend Sub CopyDetails(ByRef newTradeBatch As TradeBatch)
+
+      With newTradeBatch
+        .Guid = Guid.NewGuid()
+        .PortfolioID = PortfolioID
+        .TradeTypeID = TradeTypeID
+        .PaymentMethodID = PaymentMethodID
+        .SubmittedDateTime = SubmittedDateTime
+        .CancelledDateTime = CancelledDateTime
+        .CancelledReason = CancelledReason
+      End With
+
+    End Sub
+
     Sub MarkAsSent()
 
       Me.SubmittedDateTime = Now
