@@ -1,4 +1,6 @@
-﻿Namespace API.GlobalAPI
+﻿Imports System.Net
+
+Namespace API.GlobalAPI
 
   Public Class GlobalAPI
     Inherits APIBase
@@ -22,6 +24,8 @@
     End Function
 
     Friend Shared Function GetRequest(address As String, HttpWebRequestType As HttpWebRequestType, Json As String) As System.Net.HttpWebRequest
+
+      ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 Or SecurityProtocolType.Tls11
 
       Dim req As System.Net.HttpWebRequest
       If address.ToLower.StartsWith("https") Then
