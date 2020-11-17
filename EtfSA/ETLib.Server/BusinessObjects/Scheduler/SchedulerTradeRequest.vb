@@ -280,13 +280,13 @@ Namespace Scheduler
             Dim InstrumentAmounts = (From s In sale.TradeRequestList
                                      Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
                                      Where s.NoOfUnits = 0
-                                     Select New Tuple(Of Maintenance.Instrument, Decimal)(ins, s.Amount)).ToList
+                                     Select New Tuple(Of Maintenance.Instrument, Decimal)(ins, Math.Abs(s.Amount))).ToList
 
             'we will only have items in the list if the trade submitted is greater than 90% of the holding
             Dim InstrumentQuantities = (From s In sale.TradeRequestList
                                         Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
                                         Where s.NoOfUnits <> 0
-                                        Select New Tuple(Of Maintenance.Instrument, Decimal)(ins, s.NoOfUnits)).ToList
+                                        Select New Tuple(Of Maintenance.Instrument, Decimal)(ins, Math.Abs(s.NoOfUnits))).ToList
 
             Dim self_link As String = ""
             API.GlobalAPI.Withdrawals.PostWithdrawal(investor.IDNo, portfolio.PortfolioTypeID, Now, TotalAmount, bank_oid, InstrumentAmounts, InstrumentQuantities, Nothing, self_link)
