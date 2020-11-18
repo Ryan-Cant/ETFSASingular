@@ -50,6 +50,7 @@
               cmd.Parameters.AddWithValue("@PortfolioID", link.PortfolioID)
               cmd.Parameters.AddWithValue("@self_link", link.self_link)
               cmd.Parameters.AddWithValue("@FailedReason", "Failed")
+              cmd.FetchType = Singular.CommandProc.FetchTypes.DataRow
               cmd2 = cmd.Execute()
 
               If IsNothing(cmd2) OrElse Singular.Misc.IsNullNothingOrEmpty(cmd2.DataRow(0)) Then
@@ -66,6 +67,7 @@
               cmd.Parameters.AddWithValue("@PortfolioID", link.PortfolioID)
               cmd.Parameters.AddWithValue("@self_link", link.self_link)
               cmd.Parameters.AddWithValue("@FailedReason", "Cancelled")
+              cmd.FetchType = Singular.CommandProc.FetchTypes.DataRow
               cmd2 = cmd.Execute()
 
               If IsNothing(cmd2) OrElse Singular.Misc.IsNullNothingOrEmpty(cmd2.DataRow(0)) Then
