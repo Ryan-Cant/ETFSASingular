@@ -50,6 +50,20 @@
               cmd.Parameters.AddWithValue("@PortfolioID", link.PortfolioID)
               cmd.Parameters.AddWithValue("@self_link", link.self_link)
               cmd.Parameters.AddWithValue("@FailedReason", "Failed")
+              cmd.FetchType = Singular.CommandProc.FetchTypes.DataRow
+              cmd2 = cmd.Execute()
+
+              If IsNothing(cmd2) OrElse Singular.Misc.IsNullNothingOrEmpty(cmd2.DataRow(0)) Then
+                WriteProgress("Pending Trade link update command failed: " & link.self_link)
+              Else
+                LinksUpdated += 1
+              End If
+            Case ETLib.API.GlobalAPI.Contributions.instruction_state.Cancelled
+              Dim cmd As New Singular.CommandProc("[CmdProcs].[cmdUpdTradeLinks]")
+              cmd.Parameters.AddWithValue("@PortfolioID", link.PortfolioID)
+              cmd.Parameters.AddWithValue("@self_link", link.self_link)
+              cmd.Parameters.AddWithValue("@FailedReason", "Cancelled")
+              cmd.FetchType = Singular.CommandProc.FetchTypes.DataRow
               cmd2 = cmd.Execute()
 
               If IsNothing(cmd2) OrElse Singular.Misc.IsNullNothingOrEmpty(cmd2.DataRow(0)) Then
