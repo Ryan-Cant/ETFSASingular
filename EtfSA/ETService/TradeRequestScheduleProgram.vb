@@ -71,7 +71,7 @@
               Else
                 LinksUpdated += 1
               End If
-            Case Else
+            Case ETLib.API.GlobalAPI.Contributions.instruction_state.LinkNotFound
               If amt = 0 Then
                 WriteProgress("Pending Trade link not found at Global: " & link.self_link)
               End If
