@@ -58,10 +58,6 @@
               Else
                 LinksUpdated += 1
               End If
-            Case ETLib.API.GlobalAPI.Contributions.instruction_state.LinkNotFound
-              If amt = 0 Then
-                WriteProgress("Pending Trade link not found at Global: " & link.self_link)
-              End If
             Case ETLib.API.GlobalAPI.Contributions.instruction_state.Cancelled
               Dim cmd As New Singular.CommandProc("[CmdProcs].[cmdUpdTradeLinks]")
               cmd.Parameters.AddWithValue("@PortfolioID", link.PortfolioID)
@@ -74,6 +70,10 @@
                 WriteProgress("Pending Trade link update command failed: " & link.self_link)
               Else
                 LinksUpdated += 1
+              End If
+            Case Else
+              If amt = 0 Then
+                WriteProgress("Pending Trade link not found at Global: " & link.self_link)
               End If
           End Select
         Catch ex As Exception
