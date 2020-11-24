@@ -150,7 +150,7 @@ Public Class DocumentAuthorisationVM
   End Function
 
   <Singular.Web.WebCallable>
-  Public Function CreateTUAProfile(InvestorID As Integer) As Singular.Web.Result
+  Public Function CreateTAUProfile(InvestorID As Integer) As Singular.Web.Result
     Try
       Dim i As Investor = InvestorList.GetInvestorList(InvestorID).FirstOrDefault
       Return ETLib.Integration.InvestorIntegration.CheckInvestorPortfolios(i)

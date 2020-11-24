@@ -35,9 +35,9 @@
             .AddBinding(Singular.Web.KnockoutBindingString.click, "CheckInvestor($data)")
             .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
           End With
-          With .Helpers.Button("CreateTUAProfile", "Create TAU Profile")
+          With .Helpers.Button("CreateTAUProfile", "Create TAU Profile")
             .AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.CanCreateTAUProfileInd = True)
-            .AddBinding(Singular.Web.KnockoutBindingString.click, "CreateTUAProfile($data)")
+            .AddBinding(Singular.Web.KnockoutBindingString.click, "CreateTAUProfile($data)")
             .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
           End With
         End With
@@ -274,8 +274,8 @@
       })
     }
 
-    var CreateTUAProfile = function (ROInvestor) {
-      ViewModel.CallServerMethod('CreateTUAProfile', { InvestorID: ROInvestor.InvestorID(), ShowLoadingBar: true }, function (result) {
+    var CreateTAUProfile = function (ROInvestor) {
+      ViewModel.CallServerMethod('CreateTAUProfile', { InvestorID: ROInvestor.InvestorID(), ShowLoadingBar: true }, function (result) {
         if (result.Success) {
           Singular.ShowMessage("Successfull", result.ErrorText)
         } else {
