@@ -35,7 +35,7 @@
             .AddBinding(Singular.Web.KnockoutBindingString.click, "CheckInvestor($data)")
             .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
           End With
-          With .Helpers.Button("CreateTUAProfile", "Create TUA Profile")
+          With .Helpers.Button("CreateTUAProfile", "Create TAU Profile")
             .AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.CanCreateTAUProfileInd = True)
             .AddBinding(Singular.Web.KnockoutBindingString.click, "CreateTUAProfile($data)")
             .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
