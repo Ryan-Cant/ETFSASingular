@@ -5,6 +5,7 @@ Imports System.Linq
 Imports Singular.Web
 Imports System.Windows.Forms
 Imports ETLib
+Imports ETLib.CommonData.Enums
 
 Public Class BankingDetailsAuthorisation
   Inherits ETPageBase(Of BankingDetailsAuthorisationVM)
@@ -142,7 +143,7 @@ Public Class BankingDetailsAuthorisationVM
   <Singular.Web.WebCallable>
   Public Shared Function CheckPending(InvestorID As Integer) As Singular.Web.Result
     Try
-      Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID, 1).FirstOrDefault
+      Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorChangeStatus.Pending, InvestorID).FirstOrDefault
       If Singular.Misc.IsNullNothing(ih) Then
         Return New Singular.Web.Result(True)
       End If

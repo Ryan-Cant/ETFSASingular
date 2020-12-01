@@ -7,10 +7,6 @@ Imports System.Data.SqlClient
 #End If
 
 Namespace Maintenance
-  Public Enum InvestableTypes
-    Instrument = 1
-    ModelPortfolio = 2
-  End Enum
 
   <Serializable()>
   Public Class Instrument
@@ -373,9 +369,9 @@ Namespace Maintenance
     <Browsable(False)>
     Public ReadOnly Property InvestableType As String
       Get
-        If InvestableTypeID = InvestableTypes.Instrument Then
+        If InvestableTypeID = CommonData.Enums.InvestableType.Instrument Then
           Return "Instrument"
-        ElseIf InvestableTypeID = InvestableTypes.ModelPortfolio Then
+        ElseIf InvestableTypeID = CommonData.Enums.InvestableType.ModelPortfolio Then
           Return "Model Portfolio"
         Else
           Return ""
@@ -421,7 +417,7 @@ Namespace Maintenance
 
     Public Function GetAPINodeValue() As String
 
-      Return IIf(InvestableTypeID = InvestableTypes.Instrument, InstrumentCode, Instrument)
+      Return IIf(InvestableTypeID = CommonData.Enums.InvestableType.Instrument, InstrumentCode, Instrument)
 
     End Function
 

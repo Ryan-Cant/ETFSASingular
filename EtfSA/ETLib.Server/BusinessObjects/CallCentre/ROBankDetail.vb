@@ -15,25 +15,9 @@ Namespace CallCentre.Documents
     Rejected = 2
   End Enum
 
-  Public Class Authorisable(Of C As SingularBusinessBase(Of C))
-    Inherits SingularBusinessBase(Of C)
-
-    <Singular.DataAnnotations.DropDownWeb(GetType(AuthTypes))>
-    Public Property AuthType As Integer
-
-    Public Property Done As Integer = 0 '0=No, 1=Busy, 2=Yes
-
-    <Display(Name:="Document Rejection Reason"), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Maintenance.RODocumentRejectionReasonList), AutoSetProperties:={"RejectReason"}, AutoSetFromProperties:={"DocumentRejectionReason"})>
-    Public Property DocumentRejectionReasonID As Integer
-
-    Public Property RejectReason As String
-
-  End Class
-
-
   <Serializable()> _
   Public Class ROBankDetail
-    Inherits Authorisable(Of ROBankDetail)
+    Inherits ETBusinessBase(Of ROBankDetail)
 
 #Region "  Properties and Methods  "
 

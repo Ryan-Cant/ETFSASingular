@@ -7,6 +7,7 @@
       Failed
       Pending
       LinkNotFound
+      Cancelled
     End Enum
 
     Public Shared Function PendingDirectDebitTradeDone(self_link As String, ByRef PendingAmount As Decimal) As instruction_state
@@ -17,17 +18,19 @@
       Dim base As ETLib.API.GlobalAPI.JSON.LumpSumContribution.Trade = Newtonsoft.Json.JsonConvert.DeserializeObject(Of ETLib.API.GlobalAPI.JSON.LumpSumContribution.Trade)(result)
 
       If Not IsNothing(base) Then
-        If base.instruction_state = "Done" Then
-          Return instruction_state.Done
-        ElseIf base.instruction_state = "Failed" Then
-          Return instruction_state.Failed
-        Else
-          ' Hacked it for now, but we will probably need the sale value to be returned.
-          ' If Not IsNothing(base.lump_sum_amount) Then
-          PendingAmount = -1
-          'End If
-          Return instruction_state.LinkNotFound
-        End If
+        Select Case base.instruction_state
+          Case "Done"
+            Return instruction_state.Done
+          Case "Failed"
+            Return instruction_state.Failed
+          Case "Raising funds"
+            Return instruction_state.Pending
+          Case "Cancelled"
+            Return instruction_state.Cancelled
+          Case Else
+            PendingAmount = -1
+            Return instruction_state.LinkNotFound
+        End Select
       Else
         Return instruction_state.LinkNotFound
       End If

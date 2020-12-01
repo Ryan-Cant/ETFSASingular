@@ -4,6 +4,8 @@ Imports ETLib.Investors
 Imports System.Linq
 Imports Singular.Web
 Imports System.Windows.Forms
+Imports ETLib.CommonData.Enums
+
 Public Class DocumentAuthorisation
   Inherits ETPageBase(Of DocumentAuthorisationVM)
 
@@ -27,12 +29,13 @@ Public Class DocumentAuthorisationVM
 
   Public Property FetchInvestor As Integer
 
+  Public Property UserIsInRollInd As Boolean
+
   Protected Overrides Sub Setup()
     MyBase.Setup()
 
-
+    UserIsInRollInd = ETLib.Security.ETWebSecurity.CurrentIdentity.IsInRole("Maintenance.Document Upload")
     ROInvestorList = Documents.ROInvestorList.GetROInvestorList(Nothing)
-
     ClientDataProvider.AddDataSource("BankList", ETLib.CommonData.Lists.BankList, False)
 
   End Sub
@@ -46,10 +49,14 @@ Public Class DocumentAuthorisationVM
         SendFile(DocInfo(0), DocInfo(1), True)
 
       Case "Refetch"
+        SelectedInvestor = Nothing    'fixes previous bug when reloading and refreshing
         ROInvestorList = Documents.ROInvestorList.GetROInvestorList(Nothing)
 
       Case "Find"
-        ROInvestorList = Documents.ROInvestorList.GetROInvestorList(CommandArgs.ClientArgs)
+        If FindIDNo = "" Then
+          FindIDNo = CommandArgs.ClientArgs
+        End If
+        ROInvestorList = Documents.ROInvestorList.GetROInvestorList(FindIDNo)
 
       Case "Exchange"
         ROInvestorList = ROInvestorList.GetROInvestorList(IDNo:=CommandArgs.ClientArgs)
@@ -61,14 +68,12 @@ Public Class DocumentAuthorisationVM
   <Singular.Web.WebCallable>
   Public Shared Function GetInvestor(InvestorID As Integer) As Investor
     Dim investor As Investor = InvestorList.GetInvestorList(InvestorID).FirstOrDefault
-    Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID, 3).FirstOrDefault
+    Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID, InvestorChangeStatus.OriginalRecord).FirstOrDefault
     Try
       If (Singular.Misc.IsNullNothing(ih, True)) Then
 
-
         Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
         Dim newInvHistory As InvestorHistory = InvHistoryList.AddNew
-
 
         With newInvHistory
           .InvestorID = investor.InvestorID
@@ -85,10 +90,8 @@ Public Class DocumentAuthorisationVM
           .PostalCode = investor.PostalCode
           .UserIDChanged = Singular.Security.CurrentIdentity.UserID
           .CreateDateTime = DateTime.Now
-          .ChangeStatus = 3
+          .ChangeStatus = InvestorChangeStatus.OriginalRecord
         End With
-
-
 
         InvHistoryList.Save()
       End If
@@ -104,7 +107,7 @@ Public Class DocumentAuthorisationVM
     Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
     Dim newInvHistory As InvestorHistory = InvHistoryList.AddNew
 
-    Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(investor.InvestorID, 1).FirstOrDefault
+    Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorChangeStatus.Pending, investor.InvestorID).FirstOrDefault
     Try
       If (Singular.Misc.IsNullNothing(ih, True)) Then
 
@@ -123,7 +126,7 @@ Public Class DocumentAuthorisationVM
           .PostalCode = investor.PostalCode
           .UserIDChanged = Singular.Security.CurrentIdentity.UserID
           .CreateDateTime = DateTime.Now
-          .ChangeStatus = 1
+          .ChangeStatus = InvestorChangeStatus.Pending
         End With
 
         InvHistoryList.Save()
@@ -136,7 +139,7 @@ Public Class DocumentAuthorisationVM
   <Singular.Web.WebCallable>
   Public Shared Function CheckPending(InvestorID As Integer) As Singular.Web.Result
     Try
-      Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID, 1).FirstOrDefault
+      Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorChangeStatus.Pending, InvestorID).FirstOrDefault
       If Singular.Misc.IsNullNothing(ih) Then
         Return New Singular.Web.Result(True)
       End If
@@ -146,7 +149,38 @@ Public Class DocumentAuthorisationVM
     End Try
   End Function
 
-  Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer) As Singular.Web.Result
+  <Singular.Web.WebCallable>
+  Public Function CreateTAUProfile(InvestorID As Integer) As Singular.Web.Result
+    Try
+      Dim i As Investor = InvestorList.GetInvestorList(InvestorID).FirstOrDefault
+      Return ETLib.Integration.InvestorIntegration.CheckInvestorPortfolios(i)
+    Catch ex As Exception
+      Return New Singular.Web.Result(False, "An error occurred while submitting investor to Wealthport. ErrorID: " & Singular.Web.WebError.LogError(ex))
+    End Try
+  End Function
+
+  <Singular.Web.WebCallable>
+  Public Shared Function SaveInvestorDocumentList(ROInvestorList As ROInvestorList) As Singular.Web.SaveResult
+    Dim NewRecordInd = False
+
+    For Each investor As ROInvestor In ROInvestorList
+      For Each document As RODocument In investor.RODocumentList
+        If document.IsNew AndAlso document.DocumentTypeID <> 0 Then
+          NewRecordInd = True
+        End If
+      Next
+    Next
+
+    If NewRecordInd Then
+      ROInvestorList.CheckAllRules()
+      Return New Singular.Web.SaveResult(ROInvestorList.TrySave())
+    Else
+      Return New Singular.Web.SaveResult(False)
+    End If
+
+  End Function
+
+  Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer, CreatedBy As Integer) As Singular.Web.Result
 
     Return New Singular.Web.Result(
       Function()
@@ -161,37 +195,42 @@ Public Class DocumentAuthorisationVM
           '    End If
           '  Next
           'End If
-          If AuthType = Documents.AuthTypes.Rejected AndAlso Singular.Misc.IsNullNothingOrEmpty(RejectReason) Then
-                  Return New Singular.Web.Result(False, "Missing reject reason")
-              Else
 
-                  'Update the document.
-                  Dim cProc As New Singular.CommandProc(
+          If AuthType = Documents.AuthTypes.Authorised AndAlso CreatedBy = ETLib.Security.ETWebSecurity.CurrentIdentity.UserID Then
+            Return New Singular.Web.Result(False, "You can't authorize a document you added.")
+          End If
+
+          If AuthType = Documents.AuthTypes.Rejected AndAlso Singular.Misc.IsNullNothingOrEmpty(RejectReason) Then
+            Return New Singular.Web.Result(False, "Missing reject reason")
+          Else
+
+            'Update the document.
+            Dim cProc As New Singular.CommandProc(
               "UpdProcs.UpdROCallCentreInvestorDocumentList",
               {"@InvestorDocumentID", "@AuthType", "@RejectReason", "@UserID", "@BranchCode", "@AccountNo", "@BankID"},
               {InvestorDocumentID, AuthType, RejectReason, Singular.Security.CurrentIdentity.UserID, BranchCode, AccNo, BankID})
-                  cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+            cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
 
-                  cProc = cProc.Execute
+            cProc = cProc.Execute
 
-                  Return New Singular.Web.Result(True)
-              End If
-          Catch ex As Exception
-              Return New Singular.Web.Result(False, "ErrorID: " & Singular.Web.WebError.LogError(ex))
-          End Try
+            Return New Singular.Web.Result(True)
+          End If
+        Catch ex As Exception
+          Return New Singular.Web.Result(False, "ErrorID: " & Singular.Web.WebError.LogError(ex))
+        End Try
 
       End Function)
 
-    End Function
+  End Function
 
-    Public Function RefreshLock() As Singular.Web.Result
-        Return New Singular.Web.Result(
-     Sub()
+  Public Function RefreshLock() As Singular.Web.Result
+    Return New Singular.Web.Result(
+    Sub()
 
-         Dim cProc As New Singular.CommandProc("CmdProcs.cmdRefreshDocumentLocks", "@UserID", Singular.Security.CurrentIdentity.UserID)
-         cProc.Execute()
+      Dim cProc As New Singular.CommandProc("CmdProcs.cmdRefreshDocumentLocks", "@UserID", Singular.Security.CurrentIdentity.UserID)
+      cProc.Execute()
 
-     End Sub)
-    End Function
+    End Sub)
+  End Function
 
 End Class

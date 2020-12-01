@@ -1,4 +1,6 @@
-﻿Namespace API.GlobalAPI
+﻿Imports System.Net
+
+Namespace API.GlobalAPI
 
   Public Class GlobalAPI
     Inherits APIBase
@@ -22,6 +24,8 @@
     End Function
 
     Friend Shared Function GetRequest(address As String, HttpWebRequestType As HttpWebRequestType, Json As String) As System.Net.HttpWebRequest
+
+      ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 Or SecurityProtocolType.Tls11
 
       Dim req As System.Net.HttpWebRequest
       If address.ToLower.StartsWith("https") Then
@@ -77,11 +81,15 @@
           End Using
         End Using
       Catch ex As Net.WebException
-        Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
-          [error] = sr.ReadToEnd()
-          GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, String.Format("Error: {0}", Json), [error])
-          System.Diagnostics.Debug.Print([error])
-        End Using
+        If ex.Response IsNot Nothing Then
+          Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
+            [error] = sr.ReadToEnd()
+          End Using
+        Else
+          [error] = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
+        End If
+        GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, String.Format("Error: {0}", Json), [error])
+        System.Diagnostics.Debug.Print([error])
       End Try
       Return result
 
@@ -357,6 +365,13 @@ Namespace API.GlobalAPI.Base
     Public Sub New(NaturalURNKey As String, id As String)
 
       Me.id = String.Format("urn:tau:natural:{0}:{1}", NaturalURNKey, id)
+
+    End Sub
+
+
+    Public Sub New(KeyType As String, NaturalURNKey As String, CreateForModelPortfolioTrade As Boolean)
+
+      Me.id = String.Format("urn:tau:natural:{0}:{1}", KeyType, NaturalURNKey)
 
     End Sub
 

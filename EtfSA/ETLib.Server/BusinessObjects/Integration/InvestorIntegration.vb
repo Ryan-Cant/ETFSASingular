@@ -501,7 +501,7 @@ Namespace Integration
       Dim GlobalInstrumentBalance As ETLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance = Nothing
 
       If GlobalBalance IsNot Nothing AndAlso GlobalBalance.Instruments.Count > 0 Then
-        GlobalInstrumentBalance = GlobalBalance.Instruments.Where(Function(f) f.InstrumentCode = Instrument.InstrumentCode).FirstOrDefault
+        GlobalInstrumentBalance = GlobalBalance.Instruments.Where(Function(f) If(Instrument.InvestableTypeID = CommonData.Enums.InvestableType.Instrument, f.InstrumentCode = Instrument.InstrumentCode, f.Instrument = Instrument.Instrument)).FirstOrDefault
         If GlobalInstrumentBalance Is Nothing Then Singular.Web.WebError.LogError(New Exception("Unable to find GlobalInstrumentBalance for InstrumentID: " & InstrumentID & " for PortfolioID: " & PortfolioID))
       End If
 
@@ -603,7 +603,7 @@ Namespace Integration
         ContractBalances = New GlobalAPI.Contract.PortfolioBalance
       Else
         ' Get available Balance from Global Take Global's pending trades into account as well.
-        ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, Portfolio.PortfolioTypeID)
+        ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, Portfolio.PortfolioTypeID, Instruments)
       End If
 
       ContractBalances.IRR = IRR
@@ -639,9 +639,10 @@ Namespace Integration
 
       If PendingTrades IsNot Nothing Then
         For Each tr In PendingTrades.Where(Function(f) Not String.IsNullOrEmpty(f.self_link) OrElse Singular.Misc.IsNullNothingOrEmpty(f.SubmittedDateTime)) ' ContractBalances.Instruments
-          Dim ins = ContractBalances.Instruments.Where(Function(f) f.InstrumentCode = Instruments.GetItem(tr.InstrumentID).InstrumentCode).FirstOrDefault
+          Dim roIns = Instruments.GetItem(tr.InstrumentID)
+          Dim ins = ContractBalances.Instruments.Where(Function(f) f.InstrumentCode = roIns.InstrumentCode).FirstOrDefault
           If ins Is Nothing Then
-            ins = ContractBalances.Instruments.Where(Function(f) f.Instrument = Instruments.GetItem(tr.InstrumentID).Instrument).FirstOrDefault
+            ins = ContractBalances.Instruments.Where(Function(f) f.Instrument = roIns.Instrument).FirstOrDefault
           End If
           If ins IsNot Nothing Then
             ins.ValuePending += tr.Amount
@@ -650,8 +651,8 @@ Namespace Integration
           Else
             Dim iNew As New GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
             With iNew
-              .Instrument = Instruments.GetItem(tr.InstrumentID).Instrument
-              .InstrumentCode = Instruments.GetItem(tr.InstrumentID).InstrumentCode
+              .Instrument = roIns.Instrument
+              .InstrumentCode = roIns.InstrumentCode
               .ValuePending += tr.Amount
               .UnitsPending += tr.NoOfUnits
             End With
@@ -688,6 +689,37 @@ Namespace Integration
       Next
 
     End Sub
+
+    Public Shared Function CheckInvestorPortfolios(Investor As ETLib.Investors.Investor) As Singular.Web.Result
+
+      Dim InvestorPortfolioList As ETLib.Investors.PortfolioList = ETLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
+      Dim Message = ""
+      Dim Success = True
+
+      For Each portfolio As ETLib.Investors.Portfolio In InvestorPortfolioList
+        Dim portfolioType = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID).PortfolioType
+        Try
+          Dim WasAdded = False
+          If ETLib.API.GlobalAPI.Contract.CheckContract(Investor, portfolio, True, WasAdded) Then
+            If WasAdded Then
+              Message += String.Format("{0} portfolio was succesfully added. <br/>", portfolioType)
+            Else
+              Message += String.Format("{0} portfolio already exists. <br/>", portfolioType)
+            End If
+          Else
+            Success = False
+            Message += String.Format("Failed to create a portfolio for {0}<br/>", portfolioType)
+          End If
+        Catch ex As Exception
+          Success = False
+          Dim ErrorID = Singular.Web.WebError.LogError(ex)
+          Message += String.Format("Error inserting portfolio for {0}. ErrorID: {1}<br/>", portfolioType, ErrorID)
+        End Try
+      Next
+
+      Return New Singular.Web.Result(Success, Message)
+
+    End Function
 
     Public Shared Function CreateAndSignPortfolio(Investor As ETLib.Investors.Investor, PortfolioTypeID As Integer) As Guid
 
