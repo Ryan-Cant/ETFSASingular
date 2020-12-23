@@ -1,0 +1,33 @@
+table.table {
+    width: 100%;
+    margin-bottom: 0px;
+
+    .form-control{
+        border-radius: 1px; 
+    }
+    > thead th {
+        border-bottom: 1px solid $concrete;
+        padding: 7px;
+        vertical-align: middle;
+        background: $veryLightGreyBlue;
+        font-size: 15px;
+        font-weight: 500;
+        color: $darkCoal;
+    }
+    > tfoot th {
+        font-weight: 500;
+        padding: 7px;
+    }
+    > tfoot th.editable-column {
+        font-weight: 500;
+        padding: 7px 15px;
+    }
+    .table-bordered thead td, .table-bordered thead th {
+         border-bottom-width: 1px; 
+    }
+
+    td {
+        padding: 7px;
+        vertical-align: middle;
+    } 
+}
