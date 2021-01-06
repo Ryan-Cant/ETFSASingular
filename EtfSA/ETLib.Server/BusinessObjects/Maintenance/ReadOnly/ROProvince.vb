@@ -29,14 +29,14 @@ Namespace Maintenance
       End Get
     End Property
 
-    Public Shared ProvinceProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Province, "Province", "")
+    Public Shared ProvinceNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ProvinceName, "Province", "")
     ''' <summary>
     ''' Gets the Province value
     ''' </summary>
     <Display(Name:="Province", Description:="")>
-  Public ReadOnly Property Province() As String
+    Public ReadOnly Property ProvinceName() As String
       Get
-        Return GetProperty(ProvinceProperty)
+        Return GetProperty(ProvinceNameProperty)
       End Get
     End Property
 
@@ -52,7 +52,7 @@ Namespace Maintenance
 
     Public Overrides Function ToString() As String
 
-      Return Me.Province
+      Return Me.ProvinceName
 
     End Function
 
@@ -74,7 +74,7 @@ Namespace Maintenance
 
       With sdr
         LoadProperty(ProvinceIDProperty, .GetInt32(0))
-        LoadProperty(ProvinceProperty, .GetString(1))
+        LoadProperty(ProvinceNameProperty, .GetString(1))
       End With
 
     End Sub

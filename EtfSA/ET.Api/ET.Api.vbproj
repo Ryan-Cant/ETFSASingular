@@ -426,8 +426,8 @@
       <Project>{5f74ab00-b5e2-47a3-8dbe-f726cb3d03cd}</Project>
       <Name>Singular.Web.461</Name>
     </ProjectReference>
-    <ProjectReference Include="..\ET.Api.Models\ET.Api.Models.vbproj">
-      <Project>{fec22daa-ded7-496a-a713-b7694f569ec3}</Project>
+    <ProjectReference Include="..\ET.Api.Models\ET.Api.Models.csproj">
+      <Project>{8b0c0e60-c13d-41b8-b947-f36f08edb3fb}</Project>
       <Name>ET.Api.Models</Name>
     </ProjectReference>
     <ProjectReference Include="..\ETLib.Server\ETLib.Server.vbproj">
@@ -465,7 +465,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>52154</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/ET_Neo.Api</IISUrl>
+          <IISUrl>http://localhost/ET.Api.Neo</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

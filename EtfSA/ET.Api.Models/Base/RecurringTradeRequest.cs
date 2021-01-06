@@ -1,0 +1,43 @@
+﻿namespace ET.Api.Models
+{
+  public class RecurringTradeRequest : APIModelBase
+  {
+    public int RecurringTradeRequestID { get; set; }
+    public int PortfolioID { get; set; }
+
+    /// <summary>
+    /// Unique Portfolio Type Identifier from the Portfolio Types list.
+    /// </summary>
+    public int PortfolioTypeID { get; set; }
+    public int DebitOrderDay { get; set; }
+    public int InstrumentID { get; set; }
+    public decimal Amount { get; set; }
+  }
+
+  public class RecurringTradeRequestPost : APIModelBase
+  {
+    /// <summary>
+    /// Unique Portfolio Type Identifier from the Portfolio Types list.
+    /// </summary>
+    public int PortfolioTypeID { get; set; }
+    public int DebitOrderDay { get; set; }
+    public int InstrumentID { get; set; }
+    public decimal Amount { get; set; }
+    public string OTP { get; set; }
+  }
+
+  public class RecurringTradeRequestCancel : APIModelBase
+  {
+    /// <summary>
+    /// Unique Portfolio Type Identifier from the Portfolio Types list.
+    /// </summary>
+    public int PortfolioTypeID { get; set; }
+    public int InstrumentID { get; set; }
+  }
+
+  public class DebitOrderDays : APIModelBase
+  {
+    public int DayOfMonth { get; set; }
+    public string Description { get; set; }
+  }
+}

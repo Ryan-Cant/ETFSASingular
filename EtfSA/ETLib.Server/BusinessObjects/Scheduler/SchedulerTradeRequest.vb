@@ -120,7 +120,7 @@ Namespace Scheduler
 
                   Dim self_link As String = ""
                   Dim FailedReason As String = ""
-                  API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, TotalAmount, pm.PaymentMethod, InstrumentAmounts, portfolio.PortfolioTypeID, bank_oid, FailedReason, self_link)
+                  API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, TotalAmount, pm.PaymentMethodName, InstrumentAmounts, portfolio.PortfolioTypeID, bank_oid, FailedReason, self_link)
                   For Each tr In purchase.TradeRequestList
                     tr.self_link = self_link
                     If Not String.IsNullOrEmpty(FailedReason) Then
@@ -137,7 +137,7 @@ Namespace Scheduler
                     Dim instrument = CommonData.Lists.InstrumentList.GetItem(tr.InstrumentID)
                     Dim self_link As String = ""
                     Dim FailedReason As String = ""
-                    If API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, tr.Amount, pm.PaymentMethod,
+                    If API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, tr.Amount, pm.PaymentMethodName,
                                                                            New Dictionary(Of Integer, Decimal) From {{instrument.InstrumentID, 100.0}}, portfolio.PortfolioTypeID, "", FailedReason, self_link) Then
 
                       tr.self_link = self_link
@@ -286,7 +286,7 @@ Namespace Scheduler
               Dim modelPortfolioInstrument = CommonData.Lists.InstrumentList.GetItem(tr.InstrumentID)
               Dim apva = API.GlobalAPI.Models.AggregatePortfolio.AggregatePortfolioValueAvailableModel.GetAggregatePortfolioValueAvailableModel(investor.IDNo, portfolio.PortfolioTypeID, contract)
               'sale amounts are negative so we need to turn in to a positive
-              Dim dict = apva.CalculateSaleSplits(modelPortfolioInstrument.Instrument, -tr.Amount)
+              Dim dict = apva.CalculateSaleSplits(modelPortfolioInstrument.InstrumentName, -tr.Amount)
 
               Dim self_link As String = ""
               API.GlobalAPI.Withdrawals.PostWithdrawal(investor.IDNo, portfolio.PortfolioTypeID, Now, tr.Amount, bank_oid, dict, New List(Of Tuple(Of Maintenance.Instrument, Decimal))(), modelPortfolioInstrument, self_link)

@@ -29,18 +29,18 @@ Namespace Maintenance
       End Get
     End Property
 
-    Public Shared MaintenanceDocTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.MaintenanceDocType, "Maintenance Doc Type", "")
+    Public Shared MaintenanceDocumentTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.MaintenanceDocumentType, "Maintenance Doc Type", "")
     ''' <summary>
     ''' Gets and sets the Maintenance Doc Type value
     ''' </summary>
     <Display(Name:="Maintenance Doc Type", Description:=""),
     StringLength(50, ErrorMessage:="Maintenance Doc Type cannot be more than 50 characters")>
-  Public Property MaintenanceDocType() As String
+    Public Property MaintenanceDocumentType() As String
       Get
-        Return GetProperty(MaintenanceDocTypeProperty)
+        Return GetProperty(MaintenanceDocumentTypeProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(MaintenanceDocTypeProperty, Value)
+        SetProperty(MaintenanceDocumentTypeProperty, Value)
       End Set
     End Property
 
@@ -56,14 +56,14 @@ Namespace Maintenance
 
     Public Overrides Function ToString() As String
 
-      If Me.MaintenanceDocType.Length = 0 Then
+      If Me.MaintenanceDocumentType.Length = 0 Then
         If Me.IsNew Then
           Return String.Format("New {0}", "Maintenance Doc Type")
         Else
           Return String.Format("Blank {0}", "Maintenance Doc Type")
         End If
       Else
-        Return Me.MaintenanceDocType
+        Return Me.MaintenanceDocumentType
       End If
 
     End Function
@@ -134,7 +134,7 @@ Namespace Maintenance
       Using BypassPropertyChecks
         With sdr
           LoadProperty(MaintenanceDocTypeIDProperty, .GetInt32(0))
-          LoadProperty(MaintenanceDocTypeProperty, .GetString(1))
+          LoadProperty(MaintenanceDocumentTypeProperty, .GetString(1))
         End With
       End Using
 
@@ -178,7 +178,7 @@ Namespace Maintenance
           If Me.IsNew Then
             paramMaintenanceDocTypeID.Direction = ParameterDirection.Output
           End If
-          .Parameters.AddWithValue("@MaintenanceDocType", GetProperty(MaintenanceDocTypeProperty))
+          .Parameters.AddWithValue("@MaintenanceDocType", GetProperty(MaintenanceDocumentTypeProperty))
 
           .ExecuteNonQuery()
 

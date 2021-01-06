@@ -29,19 +29,19 @@ Namespace Maintenance
       End Get
     End Property
 
-    Public Shared PortfolioTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.PortfolioType, "Portfolio Type", "")
+    Public Shared PortfolioTypeNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.PortfolioTypeName, "Portfolio Type", "")
     ''' <summary>
     ''' Gets and sets the Portfolio Type value
     ''' </summary>
     <Display(Name:="Portfolio Type", Description:=""),
      Required(ErrorMessage:="Portfolio Type required"),
     StringLength(50, ErrorMessage:="Portfolio Type cannot be more than 50 characters")>
-    Public Property PortfolioType() As String
+    Public Property PortfolioTypeName() As String
       Get
-        Return GetProperty(PortfolioTypeProperty)
+        Return GetProperty(PortfolioTypeNameProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(PortfolioTypeProperty, Value)
+        SetProperty(PortfolioTypeNameProperty, Value)
       End Set
     End Property
 
@@ -87,14 +87,14 @@ Namespace Maintenance
 
     Public Overrides Function ToString() As String
 
-      If Me.PortfolioType.Length = 0 Then
+      If Me.PortfolioTypeName.Length = 0 Then
         If Me.IsNew Then
           Return String.Format("New {0}", "Portfolio Type")
         Else
           Return String.Format("Blank {0}", "Portfolio Type")
         End If
       Else
-        Return Me.PortfolioType
+        Return Me.PortfolioTypeName
       End If
 
     End Function
@@ -108,8 +108,8 @@ Namespace Maintenance
     Protected Overrides Sub AddBusinessRules()
 
       MyBase.AddBusinessRules()
-      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of PortfolioTypeList, PortfolioType)({PortfolioTypeProperty})) 'server side rule
-      With AddWebRule(PortfolioTypeProperty) 'checks PortfolioType Duplicates
+      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of PortfolioTypeList, PortfolioType)({PortfolioTypeNameProperty})) 'server side rule
+      With AddWebRule(PortfolioTypeNameProperty) 'checks PortfolioType Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
                               "  if(list[i] != CtlError.Object && list[i].PortfolioType().toLowerCase().trim() == Value.toLowerCase().trim() ) {" & vbCrLf &
@@ -117,7 +117,7 @@ Namespace Maintenance
                               "  }" & vbCrLf &
                               "}"
       End With
-      AddDuplicateRule(Of InstrumentPortfolioType)(PortfolioTypeProperty, "Cannot have more than one of the same instrument in the same portfolio type", Function(c) c.InstrumentPortfolioTypeList, Function(c) c.InstrumentID)
+      AddDuplicateRule(Of InstrumentPortfolioType)(PortfolioTypeNameProperty, "Cannot have more than one of the same instrument in the same portfolio type", Function(c) c.InstrumentPortfolioTypeList, Function(c) c.InstrumentID)
 
     End Sub
 
@@ -175,7 +175,7 @@ Namespace Maintenance
       Using BypassPropertyChecks
         With sdr
           LoadProperty(PortfolioTypeIDProperty, .GetInt32(0))
-          LoadProperty(PortfolioTypeProperty, .GetString(1))
+          LoadProperty(PortfolioTypeNameProperty, .GetString(1))
           LoadProperty(TaxFreeProperty, .GetBoolean(2))
         End With
       End Using
@@ -211,7 +211,7 @@ Namespace Maintenance
     Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
 
       AddPrimaryKeyParam(cm, PortfolioTypeIDProperty)
-      cm.Parameters.AddWithValue("@PortfolioType", GetProperty(PortfolioTypeProperty))
+      cm.Parameters.AddWithValue("@PortfolioType", GetProperty(PortfolioTypeNameProperty))
       cm.Parameters.AddWithValue("@TaxFree", GetProperty(TaxFreeProperty))
 
       Return Sub()

@@ -53,7 +53,7 @@ Namespace Integration
               tim_file = New ETLib.API.ThisIsMeAPI.ThisIsMeFile(ETLib.API.ThisIsMeAPI.module.address, Document.Document, Document.DocumentName)
             End If
             ' POR
-            Dim Province = ETLib.Maintenance.ROProvinceList.GetROProvinceList().GetItem(Investor.ProvinceID).Province
+            Dim Province = ETLib.Maintenance.ROProvinceList.GetROProvinceList().GetItem(Investor.ProvinceID).ProvinceName
             TimResponse = ETLib.API.ThisIsMeAPI.AppendAddressModule(Investor.tim_id, Investor.EmailAddress, Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City, Province, "South Africa", tim_file)
           ElseIf DocumentTypeID = 5 Then
             If Document IsNot Nothing Then
@@ -501,7 +501,7 @@ Namespace Integration
       Dim GlobalInstrumentBalance As ETLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance = Nothing
 
       If GlobalBalance IsNot Nothing AndAlso GlobalBalance.Instruments.Count > 0 Then
-        GlobalInstrumentBalance = GlobalBalance.Instruments.Where(Function(f) If(Instrument.InvestableTypeID = CommonData.Enums.InvestableType.Instrument, f.InstrumentCode = Instrument.InstrumentCode, f.Instrument = Instrument.Instrument)).FirstOrDefault
+        GlobalInstrumentBalance = GlobalBalance.Instruments.Where(Function(f) If(Instrument.InvestableTypeID = CommonData.Enums.InvestableType.Instrument, f.InstrumentCode = Instrument.InstrumentCode, f.Instrument = Instrument.InstrumentName)).FirstOrDefault
         If GlobalInstrumentBalance Is Nothing Then Singular.Web.WebError.LogError(New Exception("Unable to find GlobalInstrumentBalance for InstrumentID: " & InstrumentID & " for PortfolioID: " & PortfolioID))
       End If
 
@@ -696,7 +696,7 @@ Namespace Integration
       Dim Success = True
 
       For Each portfolio As ETLib.Investors.Portfolio In InvestorPortfolioList
-        Dim portfolioType = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID).PortfolioType
+        Dim portfolioType = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID).PortfolioTypeName
         Try
           Dim WasAdded = False
           If ETLib.API.GlobalAPI.Contract.CheckContract(Investor, portfolio, True, WasAdded) Then
