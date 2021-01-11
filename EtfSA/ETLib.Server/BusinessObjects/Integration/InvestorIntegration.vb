@@ -755,12 +755,12 @@ Namespace Integration
 #Region " User "
 
 
-    Public Shared Function ValidateUserPassword(UserID As Integer, Password As String) As Boolean
+    Public Shared Function ValidateUserPassword(Password As String) As Boolean
 
       Dim cProc2 As Singular.CommandProc = Nothing
       Dim cProc As New Singular.CommandProc("CmdProcs.cmdVerifyPassword",
                                          New String() {"@UserID", "@OldPassword"},
-                                         New Object() {UserID,
+                                         New Object() {ETLib.Security.ETWebSecurity.CurrentIdentity().UserID,
                                                        Password})
       cProc.CommandType = CommandType.StoredProcedure
       cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow

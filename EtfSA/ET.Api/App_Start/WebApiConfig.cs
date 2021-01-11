@@ -16,8 +16,7 @@ namespace ET.Api
 
       config.Routes.MapHttpRoute(
           name: "ControllerAndAction",
-          routeTemplate: "api/{controller}/{action}",
-          defaults: new { id = RouteParameter.Optional }
+          routeTemplate: "api/{controller}/{action}"
       );
     }
   }

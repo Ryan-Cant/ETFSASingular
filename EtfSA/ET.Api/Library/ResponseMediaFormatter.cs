@@ -23,7 +23,7 @@ namespace ET.Api
 
     public override bool CanWriteType(Type type)
     {
-      return ReferenceEquals(type, typeof(Api.APIResponse));
+      return type == typeof(Api.APIResponse);
     }
 
     public override System.Threading.Tasks.Task WriteToStreamAsync(Type type, object value, System.IO.Stream writeStream, HttpContent content, TransportContext transportContext)
@@ -33,9 +33,7 @@ namespace ET.Api
         HttpContext.Current.Response.StatusCode = 400;
       }
 
-      // Dim a = content.
-
-      System.Net.Http.Formatting.JsonMediaTypeFormatter jsonFormatter = (System.Net.Http.Formatting.JsonMediaTypeFormatter)System.Web.Http.GlobalConfiguration.Configuration.Formatters.Where(f => f is System.Net.Http.Formatting.JsonMediaTypeFormatter).FirstOrDefault();
+      System.Net.Http.Formatting.JsonMediaTypeFormatter jsonFormatter = (System.Net.Http.Formatting.JsonMediaTypeFormatter)System.Web.Http.GlobalConfiguration.Configuration.Formatters.FirstOrDefault(f => f is System.Net.Http.Formatting.JsonMediaTypeFormatter);
       return jsonFormatter.WriteToStreamAsync(type, value, writeStream, content, transportContext);
     }
   }

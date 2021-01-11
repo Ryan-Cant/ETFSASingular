@@ -5,34 +5,35 @@
 namespace ET.Api
 {
   using ET.Api.Models;
-  using Microsoft.AspNetCore.Http;
-  using Microsoft.AspNetCore.Mvc;
   using System;
   using System.Collections.Generic;
 
-  public abstract partial class APIControllerBase<O, L, M> : Controller
+  public abstract partial class APIControllerBase<O, L, M> : System.Web.Http.ApiController
     where O : Singular.SingularBusinessBase<O>, new()
     where L : Singular.SingularBusinessListBase<L, O>, new()
     where M : APIModelBase, new()
   {
+    protected internal virtual string Name { get; set; } = typeof(O).Name;
+
     // GET api/Object
     protected M GetItem(O Obj)
     {
       try
       {
         var Model = new M();
+
         if (Obj is null)
         {
-          throw new BadHttpRequestException($"{Name} not found.", 410);
+          throw new System.Web.HttpException(410, $"{Name} not found.");
         }
 
         BuildModel(ref Model, Obj);
         return Model;
-      } 
+      }
       catch (ArgumentNullException)
       {
         throw;
-      } 
+      }
       catch (FormatException FormatEx)
       {
         throw Singular.Debug.GetBaseException(FormatEx);
@@ -40,10 +41,10 @@ namespace ET.Api
       catch (Csla.DataPortalException DataPortalEx)
       {
         var InnerEx = DataPortalEx.InnerException;
-        
-        if (InnerEx.InnerException is object && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
+
+        if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
         {
-          throw new BadHttpRequestException("A database error occurred.", 500);
+          throw new System.Web.HttpException(500, "A database error occurred.");
         }
         else
         {
@@ -63,109 +64,20 @@ namespace ET.Api
       {
         var Obj = new O();
         BuildObject(ref Obj, Model);
-        // If Obj.Guid = Guid.Empty Then
-        // Dim GUID As Guid
-        // GUID = GUID.NewGuid()
-        // Obj.Guid = GUID
-        // End If
 
         var Response = new APIResponse
         {
           GUID = Obj.Guid,
           ObjectType = Obj.GetType().Name
         };
+
+        var save = Obj.TrySave(typeof(L));
+        Response.Success = save.Success;
+        if (!save.Success)
         {
-          var withBlock = Obj.TrySave(typeof(L));
-          Response.Success = withBlock.Success;
-          if (!withBlock.Success)
+          if (save.Error is object)
           {
-            if (withBlock.Error is object)
-            {
-              throw withBlock.Error;
-            }
-
-            var ApiErrorList = new List<APIValidationMessage>();
-            APIHelpers.BuildErrorLists(ref ApiErrorList, Obj);
-            Response.APIValidationMessageList = ApiErrorList;
-            }
-          }
-
-            return Response;
-          }
-          catch (Csla.DataPortalException DataPortalEx)
-          {
-            var InnerEx = DataPortalEx.InnerException;
-
-            if (InnerEx.InnerException is object && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
-            {
-              throw new BadHttpRequestException("Status Code: 500. A database error occurred.");
-            }
-            else
-            {
-              throw;
-            }
-          }
-          catch (Exception)
-          {
-            throw;
-          }
-      }
-
-      // ' PUT api/Object
-      // Protected Function Put(ByVal guidString As String, ByVal Model As M) As APIResponse
-      // Try
-
-      // Dim guid As Guid = guid.Parse(guidString)
-      // 'Dim ObjectList As L = GetItemFromBusinessObject(guid)
-      // Dim Obj As O = GetItemFromBusinessObject(guid)
-
-      // 'Obj = ObjectList(0)
-      // If Obj Is Nothing Then
-      // Throw New HttpException(410, Name & " not found.")
-      // End If
-
-      // Return Put(Obj, Model)
-
-      // Catch ArgNullEx As ArgumentNullException
-      // If guidString = "" Then
-      // Throw New HttpException(400, "guidString argument cannot be empty.")
-      // Else
-      // Throw ArgNullEx
-      // End If
-      // Catch ArgumentOutOfRangeEx As ArgumentOutOfRangeException
-      // Throw New HttpException(410, "No " & Name & " exists for GUID " & guidString & ".")
-      // Catch FormatEx As System.FormatException
-      // Throw Singular.Debug.GetBaseException(FormatEx)
-      // End Try
-
-
-    // End Function
-
-    // PUT api/Object
-
-    protected APIResponse Put(ref O Obj, M Model)
-    {
-      try
-      {
-
-        // Dim guid As Guid = guid.Parse(guidString)
-        // Dim ObjectList As L = GetItemFromBusinessObject(guid)
-        // Dim Obj As O
-
-        // Obj = ObjectList(0)
-
-        BuildObject(ref Obj, Model);
-        var Response = new APIResponse();
-        Singular.SaveHelper Save = Obj.TrySave(typeof(L));
-        Response.GUID = Obj.Guid;
-        Response.ObjectType = Obj.GetType().Name;
-        Response.Success = Save.Success;
-        
-        if (!Save.Success)
-        {
-          if (Save.Error is object)
-          {
-              throw Save.Error;
+            throw save.Error;
           }
 
           var ApiErrorList = new List<APIValidationMessage>();
@@ -174,23 +86,69 @@ namespace ET.Api
         }
 
         return Response;
-        }
-        catch (Csla.DataPortalException DataPortalEx)
+      }
+      catch (Csla.DataPortalException DataPortalEx)
+      {
+        var InnerEx = DataPortalEx.InnerException;
+
+        if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
         {
-          var InnerEx = DataPortalEx.InnerException;
-          if (InnerEx.InnerException is object && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
-          {
-            throw new BadHttpRequestException($"Status Code: 500. A database error occurred: ({Singular.Debug.RecurseExceptionMessage(InnerEx)}");
-          }
-          else
-          {
-            throw;
-          }
+          throw new System.Web.HttpException(500, "A database error occurred.");
         }
-        catch (Exception)
+        else
         {
           throw;
         }
+      }
+      catch (Exception)
+      {
+        throw;
+      }
+    }
+
+    protected APIResponse Put(ref O Obj, M Model)
+    {
+      try
+      {
+        BuildObject(ref Obj, Model);
+
+        var Response = new APIResponse();
+        Singular.SaveHelper Save = Obj.TrySave(typeof(L));
+
+        Response.GUID = Obj.Guid;
+        Response.ObjectType = Obj.GetType().Name;
+        Response.Success = Save.Success;
+
+        if (!Save.Success)
+        {
+          if (Save.Error is object)
+          {
+            throw Save.Error;
+          }
+
+          var ApiErrorList = new List<APIValidationMessage>();
+          APIHelpers.BuildErrorLists(ref ApiErrorList, Obj);
+          Response.APIValidationMessageList = ApiErrorList;
+        }
+
+        return Response;
+      }
+      catch (Csla.DataPortalException DataPortalEx)
+      {
+        var InnerEx = DataPortalEx.InnerException;
+        if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
+        {
+          throw new System.Web.HttpException(500, $"A database error occurred: ({Singular.Debug.RecurseExceptionMessage(InnerEx)}");
+        }
+        else
+        {
+          throw;
+        }
+      }
+      catch (Exception)
+      {
+        throw;
+      }
     }
 
     // DELETE api/Object
@@ -198,31 +156,24 @@ namespace ET.Api
     {
       try
       {
-        var ObjectList = new L(); // = GetListFromBusinessObject()
+        var ObjectList = new L();
         ObjectList.Add(Obj);
 
         // This Might not work!!!
         Obj.MarkOld();
 
-        // Dim Obj As O = GetItemFromObjectList(ObjectList, Guid)
-
+        var canDel = Obj.CanDelete();
+        if (canDel.CanDeleteResult != Singular.CanDeleteArgs.CanDeleteResultType.CanDelete)
         {
-          var withBlock = Obj.CanDelete();
-          if (withBlock.CanDeleteResult != Singular.CanDeleteArgs.CanDeleteResultType.CanDelete)
+          throw new System.Web.HttpException(400, $"Cannot delete {Name}:{canDel.CanDeleteResult}: {canDel.Detail}");
+        }
+        else
+        {
+          ObjectList.Remove(Obj);
+          var save = ObjectList.TrySave();
+          if (!save.Success)
           {
-              throw new BadHttpRequestException($"Status Code: 400. Cannot delete {Name}:{withBlock.CanDeleteResult}: {withBlock.Detail}");
-          }
-          else
-          {
-            ObjectList.Remove(Obj);
-            {
-              var withBlock1 = ObjectList.TrySave();
-        
-              if (!withBlock1.Success)
-              {
-                throw new BadHttpRequestException($"Status Code :400. Cannot delete {Name}:{withBlock1.Error}");
-              }
-            }
+            throw new System.Web.HttpException(400, $"Cannot delete {Name}:{save.Error}");
           }
         }
       }
@@ -237,10 +188,10 @@ namespace ET.Api
       catch (Csla.DataPortalException DataPortalEx)
       {
         var InnerEx = DataPortalEx.InnerException;
-    
-        if (InnerEx.InnerException is object && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
+
+        if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
         {
-          throw new BadHttpRequestException("Status Code: 500. A database error occured.");
+          throw new System.Web.HttpException(500, "A database error occurred.");
         }
         else
         {
@@ -252,8 +203,6 @@ namespace ET.Api
         throw;
       }
     }
-
-    protected internal virtual string Name { get; set; } = typeof(O).Name;
 
     protected List<M> GetList(L ObjectList)
     {
@@ -274,9 +223,9 @@ namespace ET.Api
       {
         var InnerEx = DataPortalEx.InnerException;
 
-        if (InnerEx.InnerException is object && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
+        if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
         {
-          throw new BadHttpRequestException("Status Code: 500. A database error occurred.");
+          throw new System.Web.HttpException(500, "A database error occurred.");
         }
         else
         {
@@ -289,10 +238,9 @@ namespace ET.Api
       }
     }
 
-    // !!!!! NB: Any changes made to this Function should possibly be made in APIReadOnlyControllerBase as well. Please bare this in mind !!!!!
     protected internal void BuildModel(ref M Model, O BusinessObject)
     {
-      APIHelpers.BuildModelFromObject(ref Model, BusinessObject);
+      APIHelpers.BuildModelFromObject(Model, BusinessObject);
       SetModelCustomMappedProperties(ref Model, BusinessObject);
     }
 
@@ -302,7 +250,7 @@ namespace ET.Api
 
     private void BuildObject(ref O BusinessObject, M Model)
     {
-      APIHelpers.BuildObjectFromModel(ref BusinessObject, Model);
+      APIHelpers.BuildObjectFromModel(BusinessObject, Model);
       SetObjectCustomMappedProperties(ref BusinessObject, Model);
     }
 
