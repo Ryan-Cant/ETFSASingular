@@ -3,9 +3,7 @@
   using System;
   using System.Collections.Generic;
   using System.Net;
-  using Microsoft.AspNetCore.Http;
-  using Microsoft.AspNetCore.Mvc;
-  using Microsoft.VisualBasic;
+  using System.Web.Mvc;
 
   public class PortfolioController : APIControllerBase<ETLib.Investors.Portfolio, ETLib.Investors.PortfolioList, Models.Portfolio>
   {
@@ -13,34 +11,31 @@
     /// Returns a single Portfolio based on the PortfolioTypeID supplied.
     /// </summary>
     /// <param name="PortfolioTypeID"></param>
-    [Route("api/[controller]/GetPortfolio")]
     [HttpGet]
     public Models.Portfolio GetPortfolio(int PortfolioTypeID)
     {
-      return this.GetItem(ETLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID));
+      return GetItem(ETLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID));
     }
 
     /// <summary>
     /// Returns all Portfolios for the Logged in Investor.
     /// </summary>
-    [Route("api/[controller]/GetPortfolioList")]
     [HttpGet]
     public List<Models.Portfolio> GetPortfolioList()
     {
-      return this.GetList(ETLib.Investors.PortfolioList.GetPortfolioList());
+      return GetList(ETLib.Investors.PortfolioList.GetPortfolioList());
     }
 
     /// <summary>
     /// Creates a new Portfolio of the Portfolio Type specified in the request.
     /// </summary>
     /// <param name="Model"></param>
-    [Route("api/[controller]/PostPortfolio")]
     [HttpPost]
-    public APIResponse PostPortfolio([FromBody()] Models.PostPortfolio Model)
+    public APIResponse PostPortfolio([System.Web.Http.FromBody()] Models.PostPortfolio Model)
     {
       var PortfolioModel = new Models.Portfolio();
       PortfolioModel.PortfolioTypeID = Model.PortfolioTypeID;
-      return this.Post(PortfolioModel);
+      return Post(PortfolioModel);
     }
 
     /// <summary>
@@ -48,47 +43,47 @@
     /// provided a valid user password is supplied.
     /// </summary>
     /// <param name="Model"></param>
-    [Route("api/[controller]/PutPortfolioSign")]
     [HttpPost]
-    public APIResponse PutPortfolioSign([FromBody()] Models.PortfolioSign Model)
+    public APIResponse PutPortfolioSign([System.Web.Http.FromBody()] Models.PortfolioSign Model)
     {
       var Response = new APIResponse();
       var ApiErrorList = new List<APIValidationMessage>();
 
       // Verify Password
       bool Validated = ETLib.Integration.InvestorIntegration.ValidateUserPassword(Model.Password);
+
       if (Validated)
       {
         var Portfolio = ETLib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID);
-        if (Portfolio is object)
+        if (Portfolio != null)
         {
-          Portfolio.TermsAcceptedDate = DateAndTime.Now;
-          {
-            var withBlock = Portfolio.TrySave(typeof(ETLib.Investors.PortfolioList));
-            Response.Success = withBlock.Success;
-            Response.GUID = Portfolio.Guid;
-            if (!withBlock.Success)
-            {
-              if (withBlock.Error is object)
-              {
-                throw withBlock.Error;
-              }
+          Portfolio.TermsAcceptedDate = DateTime.Now;
 
-              APIHelpers.BuildErrorLists(ref ApiErrorList, Portfolio);
-              Response.APIValidationMessageList = ApiErrorList;
+          var save = Portfolio.TrySave(typeof(ETLib.Investors.PortfolioList));
+          Response.Success = save.Success;
+          Response.GUID = Portfolio.Guid;
+
+          if (!save.Success)
+          {
+            if (save.Error != null)
+            {
+              throw save.Error;
             }
+
+            APIHelpers.BuildErrorLists(ref ApiErrorList, Portfolio);
+            Response.APIValidationMessageList = ApiErrorList;
           }
         }
         else
         {
-          throw new BadHttpRequestException($"Status Code: {(int)HttpStatusCode.NotFound}. Not Found");
+          throw new System.Web.HttpException((int)HttpStatusCode.NotFound, "Not Found");
         }
 
         return Response;
       }
       else
       {
-        throw new BadHttpRequestException($"Status Code: {(int)HttpStatusCode.Forbidden}. Invalid Password");
+        throw new System.Web.HttpException((int)HttpStatusCode.Forbidden, "Invalid Password");
       }
     }
 
@@ -96,35 +91,35 @@
     /// This method will set the Reinvest dividends indicator
     /// </summary>
     /// <param name="Model"></param>
-    [Route("api/[controller]/PutReinvestDividends")]
     [HttpPost]
-    public APIResponse PutReinvestDividends([FromBody()] Models.PortfolioReinvestDividends Model)
+    public APIResponse PutReinvestDividends([System.Web.Http.FromBody()] Models.PortfolioReinvestDividends Model)
     {
       var Response = new APIResponse();
       var ApiErrorList = new List<APIValidationMessage>();
       var Portfolio = ETLib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID);
-      if (Portfolio is object)
+
+      if (Portfolio != null)
       {
         Portfolio.ReinvestDividends = Model.ReinvestDividends;
-        {
-          var withBlock = Portfolio.TrySave(typeof(ETLib.Investors.PortfolioList));
-          Response.Success = withBlock.Success;
-          Response.GUID = Portfolio.Guid;
-          if (!withBlock.Success)
-          {
-            if (withBlock.Error is object)
-            {
-              throw withBlock.Error;
-            }
 
-            APIHelpers.BuildErrorLists(ref ApiErrorList, Portfolio);
-            Response.APIValidationMessageList = ApiErrorList;
+        var save = Portfolio.TrySave(typeof(ETLib.Investors.PortfolioList));
+        Response.Success = save.Success;
+        Response.GUID = Portfolio.Guid;
+
+        if (!save.Success)
+        {
+          if (save.Error != null)
+          {
+            throw save.Error;
           }
+
+          APIHelpers.BuildErrorLists(ref ApiErrorList, Portfolio);
+          Response.APIValidationMessageList = ApiErrorList;
         }
       }
       else
       {
-        throw new BadHttpRequestException($"Status Code: {(int)HttpStatusCode.NotFound}.  Not Found");
+        throw new System.Web.HttpException((int)HttpStatusCode.NotFound, "Not Found");
       }
 
       return Response;
@@ -136,78 +131,64 @@
     /// provided a valid user password is supplied.
     /// </summary>
     /// <param name="Model"></param>
-    [Route("api/[controller]/PortfolioOpenAndSign")]
     [HttpPost]
-    public Api.APIResponse PortfolioOpenAndSign([FromBody()] Models.PortfolioSign Model)
+    public Api.APIResponse PortfolioOpenAndSign([System.Web.Http.FromBody()] Models.PortfolioSign Model)
     {
       var Response = new Api.APIResponse();
       var ApiErrorList = new List<APIValidationMessage>();
 
       // Verify Password
       bool Validated = ETLib.Integration.InvestorIntegration.ValidateUserPassword(Model.Password);
+
       if (Validated)
       {
-        var Investor = ETLib.Investors.Investor.GetInvestorFromIdentity();
+        var Investor = ETLib.Investors.Investor.GetInvestor();
         var NewPortfolioGuid = ETLib.Integration.InvestorIntegration.CreateAndSignPortfolio(Investor, Model.PortfolioTypeID);
+
         if (NewPortfolioGuid != Guid.Empty)
         {
           Response.Success = true;
           Response.GUID = NewPortfolioGuid;
         }
-        // If Not .Success Then
-        // If .Error IsNot Nothing Then
-        // Throw .Error
-        // End If
-
-        // APIHelpers.BuildErrorLists(ApiErrorList, Portfolio)
-        // Response.APIValidationMessageList = ApiErrorList
-
-        // End If
-        // End With
         else
         {
-          throw new BadHttpRequestException($"Status Code: {(int)HttpStatusCode.Conflict}. Portfolio already exists");
+          throw new System.Web.HttpException((int)HttpStatusCode.Conflict, "Portfolio already exists");
         }
 
         return Response;
       }
       else
       {
-        throw new BadHttpRequestException($"Status Code: {(int)HttpStatusCode.Forbidden}. Invalid Password");
+        throw new System.Web.HttpException((int)HttpStatusCode.Forbidden, "Invalid Password");
       }
     }
 
     /// <summary>
     /// Returns the specified Portfolio's balance from Global based on the PortfolioTypeID supplied.
     /// </summary>
-    [Route("api/[controller]/GetPortfolioBalance")]
     [HttpGet]
     public Models.PortfolioBalance GetPortfolioBalance(int PortfolioTypeID)
     {
-      var Investor = ETLib.Investors.Investor.GetInvestorFromIdentity();
+      var Investor = ETLib.Investors.Investor.GetInvestor();
       var Portfolio = ETLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID);
       var InvestorPortfolioBalance = ETLib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(Investor, Portfolio.PortfolioID);
-
-      // ' TODO: Move this to ETLib.Integration.InvestorIntegration.GetInvestorPortfolioBalance
-      // Dim TaxFree = ETLib.CommonData.Lists.PortFolioTypeList.GetItem(Portfolio.PortfolioTypeID).TaxFree
-      // Dim ROTranSummary = ETLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList(Investor.IDNo, TaxFree)
-      // Dim NetContributions = ROTranSummary.GetNetAmount()
-
       var PortfolioBalance = new Models.PortfolioBalance();
+
       Models.APIModelBase argModel = PortfolioBalance;
-      APIHelpers.BuildModelFromObject(ref argModel, InvestorPortfolioBalance);
-      if (!Information.IsNothing(PortfolioBalance))
+      APIHelpers.BuildModelFromObject(argModel, InvestorPortfolioBalance);
+
+      if (PortfolioBalance != null)
       {
         PortfolioBalance.PortfolioID = Portfolio.PortfolioID;
         PortfolioBalance.PortfolioTypeID = (int)Portfolio.PortfolioTypeID;
-        // .NetContributions = NetContributions
+
         foreach (var Instrument in InvestorPortfolioBalance.Instruments)
         {
           var InstrumentBalance = new Models.PortfolioBalance.PortfolioInstrumentBalance();
-          Models.APIModelBase argModel1 = InstrumentBalance;
-          APIHelpers.BuildModelFromObject( ref argModel1, Instrument);
+          APIHelpers.BuildModelFromObject(InstrumentBalance, Instrument);
           var currInstrument = ETLib.CommonData.Lists.InstrumentList.GetItemByInstrumentCode(Instrument.InstrumentCode);
-          if (currInstrument is object)
+
+          if (currInstrument != null)
           {
             InstrumentBalance.HasTradeCosts = currInstrument.HasTradeCosts;
           }

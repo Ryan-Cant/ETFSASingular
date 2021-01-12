@@ -6,10 +6,7 @@
   using System.Net;
   using System.Threading.Tasks;
   using ETLib.Security;
-  using Microsoft.AspNetCore.Authorization;
-  using Microsoft.AspNetCore.Mvc;
-  using Microsoft.VisualBasic;
-  using Microsoft.VisualBasic.CompilerServices;
+  using System.Web.Mvc;
 
   /// <summary>
   /// handles security related issues.
@@ -26,31 +23,25 @@
     /// Method used to get authentication token required for any requests that require authentication.
     /// </summary>
     [AllowAnonymous]
-    [Route("api/[controller]/Login")]
     [HttpGet]
-    public LoginResult Login([FromBody] Models.LoginDetails LoginDetails)
+    public LoginResult Login([System.Web.Http.FromBody] Models.LoginDetails LoginDetails)
     {
-      // Public Function Login(UserName As String, Password As String) As LoginResult
-
-      // Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
-      // APIHelpers.AddCustomResponseHeaders(HttpResponse)
-
       if (Singular.Misc.IsNullNothingOrEmpty(LoginDetails.UserName) || Singular.Misc.IsNullNothingOrEmpty(LoginDetails.Password))
       {
-        throw Task.FromException(new Exception(HttpStatusCode.Gone.ToString())).Exception;
+        throw new System.Web.Http.HttpResponseException(HttpStatusCode.BadRequest);
       }
 
-      // Login 
-      // 'Singular.Encryption.GetStringHash(Password, True)},
-      if (Singular.Web.Security.WebPrinciple<ETIdentity>.Login(new Singular.Security.IdentityCriterea() { Username = LoginDetails.UserName, Password = LoginDetails.Password }, Singular.Web.Security.AuthType.HTTPHeader))
+      if (Singular.Web.Security.WebPrinciple<ETIdentity>.Login(
+              new Singular.Security.IdentityCriterea() { Username = LoginDetails.UserName, Password = LoginDetails.Password }, 
+              Singular.Web.Security.AuthType.HTTPHeader))
       {
         Singular.Web.Security.IWebIdentity Ident = (Singular.Web.Security.IWebIdentity)Singular.Web.Security.Security.GetPrinciple().Identity;
-        var ExpiryDate = DateAndTime.Now.AddHours(1d);
+        var ExpiryDate = DateTime.Now.AddHours(1d);
         return new LoginResult() { AuthToken = Ident.GetAuthToken(ExpiryDate), ExpiryDate = ExpiryDate };
       }
       else
       {
-        throw Task.FromException(new Exception(HttpStatusCode.Unauthorized.ToString())).Exception;
+        throw new System.Web.Http.HttpResponseException(HttpStatusCode.Unauthorized);
       }
     }
 

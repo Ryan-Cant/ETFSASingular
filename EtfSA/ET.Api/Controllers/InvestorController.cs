@@ -122,7 +122,7 @@
     [System.Web.Mvc.HttpGet]
     public Models.Investor GetInvestor()
     {
-      var list = this.GetList(GetListFromBusinessObject());
+      var list = GetList(GetListFromBusinessObject());
       Models.Investor inv;
 
       if (list.Count > 0)
