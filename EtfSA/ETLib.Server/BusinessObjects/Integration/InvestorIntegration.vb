@@ -12,7 +12,7 @@ Namespace Integration
     Public Shared Function VerifyFicaDocument(Document As Singular.Documents.Document, DocumentTypeID As Integer) As Object
 
       Dim TimResponse As Object = Nothing
-      Dim Investor = ETLib.Investors.Investor.GetInvestor(ETLib.Security.ETWebSecurity.CurrentIdentity.InvestorID)
+      Dim Investor = ETLib.Investors.Investor.GetInvestor()
 
       If Not IsNothing(Investor) Then
 
@@ -493,7 +493,7 @@ Namespace Integration
 
     Public Shared Function GetGlobalInstrumentBalance(PortfolioID As Integer, InstrumentID As Integer) As ETLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
 
-      Dim Investor = ETLib.Investors.Investor.GetInvestor(ETLib.Security.ETWebSecurity.CurrentIdentity.InvestorID)
+      Dim Investor = ETLib.Investors.Investor.GetInvestor()
       If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then Return Nothing
 
       Dim Instrument = ETLib.Maintenance.InstrumentList.GetInstrumentList(InstrumentID).FirstOrDefault
@@ -515,7 +515,7 @@ Namespace Integration
       If System.Web.HttpContext.Current Is Nothing AndAlso Singular.Settings.CurrentUserID = 0 Then Return True
       If Debugger.IsAttached Then Return True
 
-      Dim Investor = ETLib.Investors.Investor.GetInvestor(ETLib.Security.ETWebSecurity.CurrentIdentity.InvestorID)
+      Dim Investor = ETLib.Investors.Investor.GetInvestor()
       Return (Investor.InvestorStatusID >= ETLib.CommonData.Enums.InvestorStatus.FICAVerified)
 
     End Function
@@ -1117,7 +1117,7 @@ Namespace Integration
         cProc = cProc.Execute()
 
         If cProc.DataRow(0).ToString = "Success" Then
-          Dim UpdatedInvestor = ETLib.Investors.Investor.GetInvestor(ETLib.Security.ETWebSecurity.CurrentIdentity.InvestorID)
+          Dim UpdatedInvestor = ETLib.Investors.Investor.GetInvestor()
           Dim OTPPreference As Investors.InvestorCommunicationPreference = UpdatedInvestor.InvestorCommunicationPreferenceList.GetItemByType(CommonData.Enums.CommunicationTypes.OTP)
           UpdateInvestorCommunicationPreferences(UpdatedInvestor, OTPPreference.CommunicationPreferenceTypeID)
           UpdatedInvestor.TrySave(GetType(ETLib.Investors.InvestorList))

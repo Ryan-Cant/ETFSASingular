@@ -8,7 +8,6 @@
     /// <summary>
     /// Returns all the Strategies
     /// </summary>
-    [Route("api/[controller]")]
     [HttpGet]
     public List<Models.Strategy> GetStrategyList()
     {

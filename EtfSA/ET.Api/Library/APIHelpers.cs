@@ -100,7 +100,7 @@
     public static APIResponse VerifyOTP(string OTP)
     {
       OTP = OTP.Trim();
-      var Investor = ETLib.Investors.Investor.GetInvestor(ETLib.Security.ETWebSecurity.CurrentIdentity().InvestorID);
+      var Investor = ETLib.Investors.Investor.GetInvestor();
       string result = ETLib.Integration.InvestorIntegration.VerifyOTP(Investor, Uri.EscapeDataString(OTP));
       var Response = new APIResponse();
       Response.ObjectType = "VerifyOTP";
