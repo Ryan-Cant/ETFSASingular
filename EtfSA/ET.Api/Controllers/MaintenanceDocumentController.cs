@@ -1,7 +1,7 @@
 ﻿namespace ET.Api
 {
   using System.Collections.Generic;
-  using System.Web.Mvc;
+  using System.Web.Http;
 
   public class MaintenanceDocumentController : APIControllerBase<ETLib.Maintenance.MaintenanceDocument, ETLib.Maintenance.MaintenanceDocumentList, Models.MaintenanceDocument>
   {

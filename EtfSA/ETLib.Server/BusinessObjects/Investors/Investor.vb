@@ -645,14 +645,20 @@ Namespace Investors
 
 #Region " Data Access & Factory Methods "
 
-    Public Shared Function GetInvestor() As Investor
+    Public Shared Function GetInvestor(InvestorID As Integer) As Investor
 
-      Dim list As InvestorList = InvestorList.GetInvestorList(ETLib.Security.ETWebSecurity.CurrentIdentity.InvestorID)
+      Dim list As InvestorList = InvestorList.GetInvestorList(InvestorID)
       If list.Count = 1 Then
         Return list(0)
       Else
         Return Nothing
       End If
+
+    End Function
+
+    Public Shared Function GetInvestor() As Investor
+
+      Return GetInvestor(ETLib.Security.ETWebSecurity.CurrentIdentity.InvestorID)
 
     End Function
 

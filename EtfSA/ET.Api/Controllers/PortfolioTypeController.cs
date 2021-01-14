@@ -1,6 +1,6 @@
 ﻿namespace ET.Api.Controllers
 {
-  using System.Web.Mvc;
+  using System.Web.Http;
   using System.Collections.Generic;
 
   public class PortfolioTypeController : APIControllerBase<ETLib.Maintenance.PortfolioType, ETLib.Maintenance.PortfolioTypeList, Models.PortfolioType>

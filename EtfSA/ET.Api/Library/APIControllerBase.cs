@@ -27,7 +27,7 @@ namespace ET.Api
           throw new System.Web.HttpException(410, $"{Name} not found.");
         }
 
-        BuildModel(ref Model, Obj);
+        BuildModel(Model, Obj);
         return Model;
       }
       catch (ArgumentNullException)
@@ -63,7 +63,7 @@ namespace ET.Api
       try
       {
         var Obj = new O();
-        BuildObject(ref Obj, Model);
+        BuildObject(Obj, Model);
 
         var Response = new APIResponse
         {
@@ -81,7 +81,7 @@ namespace ET.Api
           }
 
           var ApiErrorList = new List<APIValidationMessage>();
-          APIHelpers.BuildErrorLists(ref ApiErrorList, Obj);
+          APIHelpers.BuildErrorLists(ApiErrorList, Obj);
           Response.APIValidationMessageList = ApiErrorList;
         }
 
@@ -106,11 +106,11 @@ namespace ET.Api
       }
     }
 
-    protected APIResponse Put(ref O Obj, M Model)
+    protected APIResponse Put(O Obj, M Model)
     {
       try
       {
-        BuildObject(ref Obj, Model);
+        BuildObject(Obj, Model);
 
         var Response = new APIResponse();
         Singular.SaveHelper Save = Obj.TrySave(typeof(L));
@@ -127,7 +127,7 @@ namespace ET.Api
           }
 
           var ApiErrorList = new List<APIValidationMessage>();
-          APIHelpers.BuildErrorLists(ref ApiErrorList, Obj);
+          APIHelpers.BuildErrorLists(ApiErrorList, Obj);
           Response.APIValidationMessageList = ApiErrorList;
         }
 
@@ -213,7 +213,7 @@ namespace ET.Api
         foreach (O Obj in ObjectList)
         {
           Model = new M();
-          BuildModel(ref Model, Obj);
+          BuildModel(Model, Obj);
           ModelList.Add(Model);
         }
 
@@ -238,23 +238,23 @@ namespace ET.Api
       }
     }
 
-    protected internal void BuildModel(ref M Model, O BusinessObject)
+    protected internal void BuildModel(M Model, O BusinessObject)
     {
       APIHelpers.BuildModelFromObject(Model, BusinessObject);
-      SetModelCustomMappedProperties(ref Model, BusinessObject);
+      SetModelCustomMappedProperties(Model, BusinessObject);
     }
 
-    protected virtual void SetModelCustomMappedProperties(ref M Model, O BusinessObject)
+    protected virtual void SetModelCustomMappedProperties(M Model, O BusinessObject)
     {
     }
 
-    private void BuildObject(ref O BusinessObject, M Model)
+    private void BuildObject(O BusinessObject, M Model)
     {
       APIHelpers.BuildObjectFromModel(BusinessObject, Model);
-      SetObjectCustomMappedProperties(ref BusinessObject, Model);
+      SetObjectCustomMappedProperties(BusinessObject, Model);
     }
 
-    protected virtual void SetObjectCustomMappedProperties(ref O BusinessObject, M Model)
+    protected virtual void SetObjectCustomMappedProperties(O BusinessObject, M Model)
     {
     }
   }

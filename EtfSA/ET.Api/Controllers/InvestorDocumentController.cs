@@ -3,7 +3,7 @@
   using System;
   using System.Collections.Generic;
   using System.Linq;
-  using System.Web.Mvc;
+  using System.Web.Http;
 
   public class InvestorDocumentController : APIControllerBase<ETLib.Investors.InvestorDocument, ETLib.Investors.InvestorDocumentList, Models.InvestorDocument>
   {

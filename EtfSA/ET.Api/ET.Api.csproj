@@ -190,6 +190,7 @@
     <Compile Include="Controllers\StrategyController.cs" />
     <Compile Include="Controllers\TradeCostsController.cs" />
     <Compile Include="Controllers\TradeRequestController.cs" />
+    <Compile Include="Controllers\TradeTypeController.cs" />
     <Compile Include="ExceptionFilter.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>

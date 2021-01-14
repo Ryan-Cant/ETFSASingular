@@ -2,7 +2,7 @@
 {
   using System;
   using System.Collections.Generic;
-  using System.Web.Mvc;
+  using System.Web.Http;
   using Microsoft.VisualBasic;
 
   public class RecurringTradeRequestController : APIControllerBase<ETLib.Trades.RecurringTradeRequest, ETLib.Trades.RecurringTradeRequestList, Models.RecurringTradeRequest>
@@ -90,7 +90,7 @@
         }
 
         var ApiErrorList = new List<APIValidationMessage>();
-        APIHelpers.BuildErrorLists(ref ApiErrorList, rtr);
+        APIHelpers.BuildErrorLists(ApiErrorList, rtr);
         Response.APIValidationMessageList = ApiErrorList;
       }
 

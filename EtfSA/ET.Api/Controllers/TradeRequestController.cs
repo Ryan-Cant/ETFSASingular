@@ -1,6 +1,6 @@
 ﻿namespace ET.Api.Controllers
 {
-  using System.Web.Mvc;
+  using System.Web.Http;
   using System.Collections.Generic;
 
   public class TradeRequestController : APIControllerBase<ETLib.Trades.TradeBatch, ETLib.Trades.TradeBatchList, Models.TradeRequests.TradeRequest>
@@ -33,7 +33,7 @@
         }
 
         var ApiErrorList = new List<APIValidationMessage>();
-        APIHelpers.BuildErrorLists(ref ApiErrorList, tb);
+        APIHelpers.BuildErrorLists(ApiErrorList, tb);
         Response.APIValidationMessageList = ApiErrorList;
       }
 
@@ -70,7 +70,7 @@
         }
 
         var ApiErrorList = new List<Api.APIValidationMessage>();
-        Api.APIHelpers.BuildErrorLists(ref ApiErrorList, tb);
+        Api.APIHelpers.BuildErrorLists(ApiErrorList, tb);
         Response.APIValidationMessageList = ApiErrorList;
       }
 
@@ -105,7 +105,7 @@
         }
 
         var ApiErrorList = new List<Api.APIValidationMessage>();
-        Api.APIHelpers.BuildErrorLists(ref ApiErrorList, tb);
+        Api.APIHelpers.BuildErrorLists(ApiErrorList, tb);
         Response.APIValidationMessageList = ApiErrorList;
       }
 

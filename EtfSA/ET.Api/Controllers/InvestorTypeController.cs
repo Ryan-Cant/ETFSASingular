@@ -1,7 +1,7 @@
 ﻿namespace ET.Api.Controllers
 {
   using System.Collections.Generic;
-  using System.Web.Mvc;
+  using System.Web.Http;
 
   public class InvestorTypeController : APIControllerBase<ETLib.Maintenance.InvestorType, ETLib.Maintenance.InvestorTypeList, Models.InvestorType>
   {

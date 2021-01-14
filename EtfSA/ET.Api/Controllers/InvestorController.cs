@@ -49,7 +49,7 @@
       return invList;
     }
 
-    protected override void SetObjectCustomMappedProperties(ref ETLib.Investors.Investor BusinessObject, Models.Investor Model)
+    protected override void SetObjectCustomMappedProperties(ETLib.Investors.Investor BusinessObject, Models.Investor Model)
     {
       if (BusinessObject.InvestorBankDetailList != null && BusinessObject.InvestorBankDetailList.Count > 0)
       {
@@ -69,7 +69,7 @@
       }
     }
 
-    protected override void SetModelCustomMappedProperties(ref Models.Investor Model, ETLib.Investors.Investor BusinessObject)
+    protected override void SetModelCustomMappedProperties(Models.Investor Model, ETLib.Investors.Investor BusinessObject)
     {
       Model.InvestorFICAStatusIdentity = BusinessObject.InvestorFICAStatusIDIdentity;
       Model.IdentityStatusReason = BusinessObject.IdentityFailedReason;
@@ -151,7 +151,7 @@
       }
       else
       {
-        return Put(ref Investor, Model);
+        return Put(Investor, Model);
       }
     }
 
@@ -187,7 +187,7 @@
       
       if (!ChangePasswordRequest.IsValid)
       {
-        APIHelpers.BuildErrorLists(ref ApiErrorList, ChangePasswordRequest);
+        APIHelpers.BuildErrorLists(ApiErrorList, ChangePasswordRequest);
         Response.APIValidationMessageList = ApiErrorList;
       }
       else

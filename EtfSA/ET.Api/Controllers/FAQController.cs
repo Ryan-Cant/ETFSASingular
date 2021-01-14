@@ -1,7 +1,7 @@
 ﻿namespace ET.Api.Controllers
 {
   using System.Collections.Generic;
-  using System.Web.Mvc;
+  using System.Web.Http;
 
   public class FAQController : APIControllerBase<ETLib.Maintenance.FAQ, ETLib.Maintenance.FAQList, Models.FAQ>
   {

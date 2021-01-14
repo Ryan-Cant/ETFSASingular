@@ -1,6 +1,6 @@
 ﻿namespace ET.Api
 {
-  using System.Web.Mvc;
+  using System.Web.Http;
   using System.Collections.Generic;
 
   public class PaymentMethodController : APIReadOnlyControllerBase<ETLib.Maintenance.ROPaymentMethod, ETLib.Maintenance.ROPaymentMethodList, Models.PaymentMethod>

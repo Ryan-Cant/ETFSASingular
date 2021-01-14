@@ -6,7 +6,7 @@
   using System.Net;
   using System.Net.Http;
   using System.Net.Http.Headers;
-  using System.Web.Mvc;
+  using System.Web.Http;
 
   public class DocumentController : System.Web.Http.ApiController
   {
@@ -41,7 +41,7 @@
               throw save.Error;
             }
 
-            APIHelpers.BuildErrorLists(ref ApiErrorList, InvestorDocument);
+            APIHelpers.BuildErrorLists(ApiErrorList, InvestorDocument);
             Response.APIValidationMessageList = ApiErrorList;
           }
           else
@@ -129,7 +129,7 @@
               throw save.Error;
             }
 
-            APIHelpers.BuildErrorLists(ref ApiErrorList, InvestorDocument);
+            APIHelpers.BuildErrorLists(ApiErrorList, InvestorDocument);
             Response.APIValidationMessageList = ApiErrorList;
           }
           else
@@ -195,7 +195,7 @@
               throw save.Error;
             }
 
-            APIHelpers.BuildErrorLists(ref ApiErrorList, InvestorDocument);
+            APIHelpers.BuildErrorLists(ApiErrorList, InvestorDocument);
             Response.APIValidationMessageList = ApiErrorList;
           }
           else

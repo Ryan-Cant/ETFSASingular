@@ -7,7 +7,7 @@
 
   public class APIHelpers
   {
-    public static void BuildErrorLists(ref List<APIValidationMessage> APIErrorList, Singular.ISingularBusinessBase BusinessObject)
+    public static void BuildErrorLists(List<APIValidationMessage> APIErrorList, Singular.ISingularBusinessBase BusinessObject)
     {
       foreach (Singular.ObjectErrors.BusinessObjectRuleNode br in new Singular.ObjectErrors.BusinessObjectRuleList((Csla.Core.BusinessBase)BusinessObject))
       {
@@ -20,7 +20,7 @@
       foreach (System.Reflection.PropertyInfo ChildList in BusinessObject.GetType().GetProperties().Where(p => Singular.CSLALib.CSLALib.InheritsFromBusinessListBase(p.PropertyType)))
       {
         foreach (Singular.ISingularBusinessBase Child in (Singular.ISingularBusinessListBase)ChildList.GetValue(BusinessObject))
-          BuildErrorLists(ref APIErrorList, Child);
+          BuildErrorLists(APIErrorList, Child);
       }
     }
 
@@ -55,7 +55,7 @@
       }
     }
 
-    public static void BuildReadOnlyModelFromObject(ref Models.APIModelBase Model, Singular.ISingularReadOnlyBase BusinessObject)
+    public static void BuildReadOnlyModelFromObject(Models.APIModelBase Model, Singular.ISingularReadOnlyBase BusinessObject)
     {
       foreach (System.Reflection.PropertyInfo ModelProperty in Model.GetType().GetProperties())
       {

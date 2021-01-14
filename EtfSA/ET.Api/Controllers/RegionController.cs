@@ -1,6 +1,6 @@
 ﻿namespace ET.Api.Controllers
 {
-  using System.Web.Mvc;
+  using System.Web.Http;
   using System.Collections.Generic;
 
   public class RegionController : APIControllerBase<ETLib.Maintenance.Region, ETLib.Maintenance.RegionList, Models.Region>

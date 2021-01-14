@@ -5,7 +5,7 @@
   using System.Data;
   using System.Net;
   using ETLib.Security;
-  using System.Web.Mvc;
+  using System.Web.Http;
 
   /// <summary>
   /// handles security related issues.
@@ -54,8 +54,6 @@
     [HttpPost]
     public APIResponse Register([System.Web.Http.FromBody] Models.Registration RegisterModel)
     {
-      // Dim HttpResponse As System.Web.HttpResponse = HttpContext.Current.Response
-      // APIHelpers.AddCustomResponseHeaders(HttpResponse)
       try
       {
         var Reg = new Registration();

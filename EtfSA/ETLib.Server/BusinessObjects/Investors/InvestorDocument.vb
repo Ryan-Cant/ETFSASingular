@@ -149,7 +149,7 @@ Namespace Investors
 
                                 If System.Web.HttpContext.Current Is Nothing AndAlso Singular.Settings.CurrentUserID = 0 Then Return ""
 
-                                Dim Investor = ETLib.Investors.Investor.GetInvestor(ETLib.Security.ETWebSecurity.CurrentIdentity.InvestorID)
+                                Dim Investor = ETLib.Investors.Investor.GetInvestor()
                                 If Not Singular.Misc.IsNullNothing(c.DocumentTypeID, True) AndAlso Not IsNothing(Investor) Then
                                   If Singular.Misc.IsNullNothingOrEmpty(Investor.IDNo) Then
                                     Return "ID Number is required before a document can be submitted for verification."

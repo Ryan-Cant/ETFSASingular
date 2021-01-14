@@ -3,7 +3,7 @@
   using System;
   using System.Collections.Generic;
   using System.Net;
-  using System.Web.Mvc;
+  using System.Web.Http;
 
   public class PortfolioController : APIControllerBase<ETLib.Investors.Portfolio, ETLib.Investors.PortfolioList, Models.Portfolio>
   {
@@ -70,7 +70,7 @@
               throw save.Error;
             }
 
-            APIHelpers.BuildErrorLists(ref ApiErrorList, Portfolio);
+            APIHelpers.BuildErrorLists(ApiErrorList, Portfolio);
             Response.APIValidationMessageList = ApiErrorList;
           }
         }
@@ -113,7 +113,7 @@
             throw save.Error;
           }
 
-          APIHelpers.BuildErrorLists(ref ApiErrorList, Portfolio);
+          APIHelpers.BuildErrorLists(ApiErrorList, Portfolio);
           Response.APIValidationMessageList = ApiErrorList;
         }
       }
@@ -173,9 +173,7 @@
       var Portfolio = ETLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID);
       var InvestorPortfolioBalance = ETLib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(Investor, Portfolio.PortfolioID);
       var PortfolioBalance = new Models.PortfolioBalance();
-
-      Models.APIModelBase argModel = PortfolioBalance;
-      APIHelpers.BuildModelFromObject(argModel, InvestorPortfolioBalance);
+      APIHelpers.BuildModelFromObject(PortfolioBalance, InvestorPortfolioBalance);
 
       if (PortfolioBalance != null)
       {
