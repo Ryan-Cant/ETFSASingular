@@ -222,16 +222,16 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared ProvinceIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.ProvinceID, "Province", 0)
+    Public Shared ProvinceIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.ProvinceID, "Province", Nothing)
     ''' <summary>
     ''' Gets and sets the Province value
     ''' </summary>
     <Display(Name:="Province", Description:="South african Province from the Provinces table."), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Maintenance.ROProvinceList))>
-    Public Property ProvinceID() As Integer
+    Public Property ProvinceID() As Integer?
       Get
         Return GetProperty(ProvinceIDProperty)
       End Get
-      Set(ByVal Value As Integer)
+      Set(ByVal Value As Integer?)
         SetProperty(ProvinceIDProperty, Value)
       End Set
     End Property
