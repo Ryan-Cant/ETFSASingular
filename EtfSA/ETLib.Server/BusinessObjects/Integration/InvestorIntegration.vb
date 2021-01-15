@@ -12,7 +12,7 @@ Namespace Integration
     Public Shared Function VerifyFicaDocument(Document As Singular.Documents.Document, DocumentTypeID As Integer) As Object
 
       Dim TimResponse As Object = Nothing
-      Dim Investor = ETLib.Investors.Investor.GetInvestor(ETLib.Security.ETWebSecurity.CurrentIdentity.InvestorID)
+      Dim Investor = ETLib.Investors.Investor.GetInvestor()
 
       If Not IsNothing(Investor) Then
 
@@ -53,7 +53,7 @@ Namespace Integration
               tim_file = New ETLib.API.ThisIsMeAPI.ThisIsMeFile(ETLib.API.ThisIsMeAPI.module.address, Document.Document, Document.DocumentName)
             End If
             ' POR
-            Dim Province = ETLib.Maintenance.ROProvinceList.GetROProvinceList().GetItem(Investor.ProvinceID).Province
+            Dim Province = ETLib.Maintenance.ROProvinceList.GetROProvinceList().GetItem(Investor.ProvinceID).ProvinceName
             TimResponse = ETLib.API.ThisIsMeAPI.AppendAddressModule(Investor.tim_id, Investor.EmailAddress, Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City, Province, "South Africa", tim_file)
           ElseIf DocumentTypeID = 5 Then
             If Document IsNot Nothing Then
@@ -493,7 +493,7 @@ Namespace Integration
 
     Public Shared Function GetGlobalInstrumentBalance(PortfolioID As Integer, InstrumentID As Integer) As ETLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
 
-      Dim Investor = ETLib.Investors.Investor.GetInvestor(ETLib.Security.ETWebSecurity.CurrentIdentity.InvestorID)
+      Dim Investor = ETLib.Investors.Investor.GetInvestor()
       If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then Return Nothing
 
       Dim Instrument = ETLib.Maintenance.InstrumentList.GetInstrumentList(InstrumentID).FirstOrDefault
@@ -501,7 +501,7 @@ Namespace Integration
       Dim GlobalInstrumentBalance As ETLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance = Nothing
 
       If GlobalBalance IsNot Nothing AndAlso GlobalBalance.Instruments.Count > 0 Then
-        GlobalInstrumentBalance = GlobalBalance.Instruments.Where(Function(f) If(Instrument.InvestableTypeID = CommonData.Enums.InvestableType.Instrument, f.InstrumentCode = Instrument.InstrumentCode, f.Instrument = Instrument.Instrument)).FirstOrDefault
+        GlobalInstrumentBalance = GlobalBalance.Instruments.Where(Function(f) If(Instrument.InvestableTypeID = CommonData.Enums.InvestableType.Instrument, f.InstrumentCode = Instrument.InstrumentCode, f.Instrument = Instrument.InstrumentName)).FirstOrDefault
         If GlobalInstrumentBalance Is Nothing Then Singular.Web.WebError.LogError(New Exception("Unable to find GlobalInstrumentBalance for InstrumentID: " & InstrumentID & " for PortfolioID: " & PortfolioID))
       End If
 
@@ -515,7 +515,7 @@ Namespace Integration
       If System.Web.HttpContext.Current Is Nothing AndAlso Singular.Settings.CurrentUserID = 0 Then Return True
       If Debugger.IsAttached Then Return True
 
-      Dim Investor = ETLib.Investors.Investor.GetInvestor(ETLib.Security.ETWebSecurity.CurrentIdentity.InvestorID)
+      Dim Investor = ETLib.Investors.Investor.GetInvestor()
       Return (Investor.InvestorStatusID >= ETLib.CommonData.Enums.InvestorStatus.FICAVerified)
 
     End Function
@@ -696,7 +696,7 @@ Namespace Integration
       Dim Success = True
 
       For Each portfolio As ETLib.Investors.Portfolio In InvestorPortfolioList
-        Dim portfolioType = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID).PortfolioType
+        Dim portfolioType = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID).PortfolioTypeName
         Try
           Dim WasAdded = False
           If ETLib.API.GlobalAPI.Contract.CheckContract(Investor, portfolio, True, WasAdded) Then
@@ -755,12 +755,12 @@ Namespace Integration
 #Region " User "
 
 
-    Public Shared Function ValidateUserPassword(UserID As Integer, Password As String) As Boolean
+    Public Shared Function ValidateUserPassword(Password As String) As Boolean
 
       Dim cProc2 As Singular.CommandProc = Nothing
       Dim cProc As New Singular.CommandProc("CmdProcs.cmdVerifyPassword",
                                          New String() {"@UserID", "@OldPassword"},
-                                         New Object() {UserID,
+                                         New Object() {ETLib.Security.ETWebSecurity.CurrentIdentity().UserID,
                                                        Password})
       cProc.CommandType = CommandType.StoredProcedure
       cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
@@ -1117,7 +1117,7 @@ Namespace Integration
         cProc = cProc.Execute()
 
         If cProc.DataRow(0).ToString = "Success" Then
-          Dim UpdatedInvestor = ETLib.Investors.Investor.GetInvestor(ETLib.Security.ETWebSecurity.CurrentIdentity.InvestorID)
+          Dim UpdatedInvestor = ETLib.Investors.Investor.GetInvestor()
           Dim OTPPreference As Investors.InvestorCommunicationPreference = UpdatedInvestor.InvestorCommunicationPreferenceList.GetItemByType(CommonData.Enums.CommunicationTypes.OTP)
           UpdateInvestorCommunicationPreferences(UpdatedInvestor, OTPPreference.CommunicationPreferenceTypeID)
           UpdatedInvestor.TrySave(GetType(ETLib.Investors.InvestorList))

@@ -1,0 +1,99 @@
+﻿// Note: For instructions on enabling IIS6 or IIS7 classic mode, 
+// visit http://go.microsoft.com/?LinkId=9394802
+using System;
+using System.Configuration;
+using System.Web;
+using global::System.Web.Http;
+using System.Web.Mvc;
+using global::System.Web.Optimization;
+using System.Web.Routing;
+
+namespace ET.Api
+{
+  public class WebApiApplication : HttpApplication
+  {
+    public void Application_BeginRequest(object sender, EventArgs e)
+    {
+      System.Globalization.CultureInfo newCI = (System.Globalization.CultureInfo)System.Threading.Thread.CurrentThread.CurrentCulture.Clone();
+      newCI.NumberFormat.CurrencyDecimalSeparator = ".";
+      newCI.NumberFormat.NumberDecimalSeparator = ".";
+      newCI.NumberFormat.PercentDecimalSeparator = ".";
+      newCI.NumberFormat.NumberGroupSeparator = " ";
+
+      System.Threading.Thread.CurrentThread.CurrentCulture = newCI;
+
+      newCI = (System.Globalization.CultureInfo)System.Threading.Thread.CurrentThread.CurrentUICulture.Clone();
+      newCI.NumberFormat.CurrencyDecimalSeparator = ".";
+      newCI.NumberFormat.NumberDecimalSeparator = ".";
+      newCI.NumberFormat.PercentDecimalSeparator = ".";
+      newCI.NumberFormat.NumberGroupSeparator = " ";
+    }
+
+    public void Application_Start()
+    {
+      Singular.Settings.SetConnectionString(ConfigurationManager.ConnectionStrings["DataAccess"].ConnectionString);
+
+      AreaRegistration.RegisterAllAreas();
+
+      Api.WebApiConfig.Register(GlobalConfiguration.Configuration);
+      Api.FilterConfig.RegisterGlobalFilters(GlobalConfiguration.Configuration.Filters); // GlobalFilters.Filters
+      Api.RouteConfig.RegisterRoutes(RouteTable.Routes);
+      Api.BundleConfig.RegisterBundles(BundleTable.Bundles);
+
+      Singular.Encryption.Initialise(Environment.MachineName);
+
+      Singular.Web.WebError.SupportsWebError = true;
+      Singular.Documents.Settings.DocumentHashesEnabled = true;
+
+      GlobalConfiguration.Configuration.Formatters.Insert(0, new Api.FileMediaFormatter());
+      GlobalConfiguration.Configuration.Formatters.Insert(0, new Api.ResponseMediaFormatter());
+
+      // Set Default mail credentials for email sending
+      Singular.Emails.MailSettingsModule.MailSettings.DefaultCredential = new Singular.Emails.SingularMailSettings.MailCredential()
+                {
+                  FromServer = Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.CorrespondenceSettings>().OutgoingMailServer,
+                  FromAddress = Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.CorrespondenceSettings>().OutgoingMailAddress,
+                  FromPassword = Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.CorrespondenceSettings>().GetDecryptedOutgoingMailPassword(),
+                  FromAccount = Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.CorrespondenceSettings>().OutgoingMailUsername
+                };
+
+      Singular.SmsSending.SmsSender.SMSProvider = Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.CorrespondenceSettings>().SMSGateway;
+
+      switch (Singular.SmsSending.SmsSender.SMSProvider)
+      {
+        case Singular.SmsSending.SMSProviderType.Clickatell:
+          {
+            ((Singular.SmsSending.ClickatellSettings)Singular.SmsSending.SmsSender.Settings).ApiID = Int32.Parse(Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.CorrespondenceSettings>().SenderID);
+            break;
+          }
+      }
+
+      Singular.SmsSending.SmsSender.Settings.UserName = Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.CorrespondenceSettings>().UserName;
+      Singular.SmsSending.SmsSender.Settings.Password = Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.CorrespondenceSettings>().Password;
+      Singular.Security.Security.PasswordPolicy = new Singular.Security.PasswordPolicyDefinition()
+      {
+        MinPasswordLength = 8,
+        MaxPasswordLength = 100,
+        PasswordExpiryDays = 0,
+        MonthsPasswordNeedsToBeUnique = 0,
+        WarningPasswordExpiresDays = 0,
+        AllowConsecutiveCharacters = true
+      };
+    }
+
+    protected void Application_PreSendRequestHeaders()
+    {
+      Response.Headers.Remove("Server");
+      Response.Headers.Remove("X-AspNet-Version");
+      Response.Headers.Remove("X-AspNetMvc-Version");
+    }
+
+    // Sub Application_Error(ByVal sender As Object, ByVal e As EventArgs)
+    // Singular.Web.WebError.HandleApplicationError()
+    // End Sub
+
+    // Sub Session_Start(ByVal sender As Object, ByVal e As EventArgs)
+
+    // End Sub
+  }
+}

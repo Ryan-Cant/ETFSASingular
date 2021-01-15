@@ -43,19 +43,19 @@ Namespace Maintenance
       End Set
     End Property
 
-    Public Shared InstrumentProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Instrument, "Instrument", "")
+    Public Shared InstrumentNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.InstrumentName, "Instrument", "")
     ''' <summary>
     ''' Gets and sets the Instrument value
     ''' </summary>
     <Display(Name:="Instrument", Description:="Instrument name. "),
     Required(ErrorMessage:="Instrument required"),
     StringLength(50, ErrorMessage:="Instrument cannot be more than 50 characters")>
-    Public Property Instrument() As String
+    Public Property InstrumentName() As String
       Get
-        Return GetProperty(InstrumentProperty)
+        Return GetProperty(InstrumentNameProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(InstrumentProperty, Value)
+        SetProperty(InstrumentNameProperty, Value)
       End Set
     End Property
 
@@ -417,7 +417,7 @@ Namespace Maintenance
 
     Public Function GetAPINodeValue() As String
 
-      Return IIf(InvestableTypeID = CommonData.Enums.InvestableType.Instrument, InstrumentCode, Instrument)
+      Return IIf(InvestableTypeID = CommonData.Enums.InvestableType.Instrument, InstrumentCode, InstrumentName)
 
     End Function
 
@@ -434,14 +434,14 @@ Namespace Maintenance
 
     Public Overrides Function ToString() As String
 
-      If Me.Instrument.Length = 0 Then
+      If Me.InstrumentName.Length = 0 Then
         If Me.IsNew Then
           Return String.Format("New {0}", "Instrument")
         Else
           Return String.Format("Blank {0}", "Instrument")
         End If
       Else
-        Return Me.Instrument
+        Return Me.InstrumentName
       End If
 
     End Function
@@ -456,7 +456,7 @@ Namespace Maintenance
 
       MyBase.AddBusinessRules()
       Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of InstrumentList, Instrument)({InstrumentCodeProperty}))
-      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of InstrumentList, Instrument)({InstrumentProperty}))
+      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of InstrumentList, Instrument)({InstrumentNameProperty}))
       With AddWebRule(InstrumentCodeProperty)  'checks Instrument Code Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
@@ -468,7 +468,7 @@ Namespace Maintenance
 
 
 
-      With AddWebRule(InstrumentProperty)  'checks Instrument Code Duplicates
+      With AddWebRule(InstrumentNameProperty)  'checks Instrument Code Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
                               "  if(list[i] != CtlError.Object && list[i].Instrument().toLowerCase().trim() == Value.toLowerCase().trim()) {" & vbCrLf &
@@ -518,7 +518,7 @@ Namespace Maintenance
         With sdr
           LoadProperty(InstrumentIDProperty, .GetInt32(0))
           LoadProperty(InstrumentCodeProperty, .GetString(1))
-          LoadProperty(InstrumentProperty, .GetString(2))
+          LoadProperty(InstrumentNameProperty, .GetString(2))
           LoadProperty(MoneyMarketIndProperty, .GetBoolean(3))
           LoadProperty(CashIndProperty, .GetBoolean(4))
           LoadProperty(OldIndProperty, .GetBoolean(5))
@@ -558,7 +558,7 @@ Namespace Maintenance
       AddPrimaryKeyParam(cm, InstrumentIDProperty)
 
       cm.Parameters.AddWithValue("@InstrumentCode", GetProperty(InstrumentCodeProperty))
-      cm.Parameters.AddWithValue("@Instrument", GetProperty(InstrumentProperty))
+      cm.Parameters.AddWithValue("@Instrument", GetProperty(InstrumentNameProperty))
       cm.Parameters.AddWithValue("@MoneyMarketInd", GetProperty(MoneyMarketIndProperty))
       cm.Parameters.AddWithValue("@CashInd", GetProperty(CashIndProperty))
       cm.Parameters.AddWithValue("@OldInd", GetProperty(OldIndProperty))

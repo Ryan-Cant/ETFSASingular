@@ -1,0 +1,52 @@
+﻿namespace ET.Api.Models
+{
+  public class TradeCost : APIModelBase
+  {
+    /// <summary>
+    /// Strate Cost Percentage
+    /// </summary>
+    public decimal StrateCostPercentage { get; set; }
+
+    /// <summary>
+    /// Minimum Strate Cost
+    /// </summary>
+    public decimal StrateCostMin { get; set; }
+
+    /// <summary>
+    /// Maximum Strate Cost
+    /// </summary>
+    public decimal StrateCostMax { get; set; }
+
+    /// <summary>
+    /// Investor Protection Levy
+    /// </summary>
+    public decimal InvestorProtectionLevy { get; set; }
+
+    /// <summary>
+    /// VAT
+    /// </summary>
+    public decimal Vat { get; set; }
+    public decimal STT { get; set; }
+    public decimal CSDPCost { get; set; }
+
+    /// <summary>
+    /// Brokerage
+    /// </summary>
+    public decimal Brokerage { get; set; }
+
+    /// <summary>
+    /// Money Marked Instrument Rate
+    /// </summary>
+    public decimal MoneyMarkedRate { get; set; }
+
+    /// <summary>
+    /// Minimum Lump Sum Amount
+    /// </summary>
+    public decimal MinLumpSumAmount { get; set; }
+
+    /// <summary>
+    /// Limit of annual contributions to tax free account
+    /// </summary>
+    public decimal AnnualContributionLimit { get; set; }
+  }
+}
