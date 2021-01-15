@@ -1,4 +1,6 @@
-﻿Namespace API.GlobalAPI
+﻿Imports ETLib.API.GlobalAPI.Models.Contract
+
+Namespace API.GlobalAPI
 
   Public Class Contributions
 
@@ -161,45 +163,73 @@
 
       Dim RecurringContribution As Get_RecurringContribution = Nothing
       Dim c = Contract.GetContractSummary(IDNo, PortfolioTypeID)
-      Dim link As String = ""
-      If Not IsNothing(c) AndAlso Not IsNothing(c.links) AndAlso c.links.TryGetValue("all_recurring_contributions", link) Then
-        Dim [error] As String = ""
-        Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET, [error])
-        If String.IsNullOrEmpty([error]) Then
-          RecurringContribution = (From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
-                                   Where IsNothing(e.end_date)
-                                   Select New Get_RecurringContribution(e.id, e.start_date, e.end_date, e.next_anniversary_date, e.contribution_day,
-                                                                        e.escalation_day, e.escalation_month, e.last_processed_date, e.links)).FirstOrDefault
+      'Dim link As String = ""
+      'If Not IsNothing(c) AndAlso Not IsNothing(c.links) AndAlso c.links.TryGetValue("all_recurring_contributions", link) Then
+      '  Dim [error] As String = ""
+      '  Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET, [error])
+      '  If String.IsNullOrEmpty([error]) Then
+      '    RecurringContribution = (From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
+      '                             Where IsNothing(e.end_date)
+      '                             Select New Get_RecurringContribution(e.id, e.start_date, e.end_date, e.next_anniversary_date, e.contribution_day,
+      '                                                                  e.escalation_day, e.escalation_month, e.last_processed_date, e.links)).FirstOrDefault
 
+      '  End If
+      'End If
+      Dim obj As ContractModel = ContractModel.GetContractModel(c.id)
+
+      If Not IsNothing(obj) Then
+        Dim link As ContractModel.Link = obj.links.FirstOrDefault(Function(i) i.rel = "all_recurring_contributions")
+
+        If Not Singular.Misc.IsNullNothing(link) AndAlso Not String.IsNullOrEmpty(link.href) Then
+          Dim [error] As String = ""
+
+          Dim result = GlobalAPI.GetResponseStreamResult(link.href, HttpWebRequestType.GET, [error])
+          If String.IsNullOrEmpty([error]) Then
+            RecurringContribution = (From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
+                                     Where IsNothing(e.end_date)
+                                     Select New Get_RecurringContribution(e.id, e.start_date, e.end_date, e.next_anniversary_date, e.contribution_day,
+                                                                         e.escalation_day, e.escalation_month, e.last_processed_date, e.links)).FirstOrDefault
+          End If
         End If
       End If
+
       Return RecurringContribution
+
     End Function
 
-    Public Shared Function CancelRecurringContribution(IDNo As String, PortfolioTypeID As Integer) As String
+    Public Shared Function CancelRecurringContribution(IDNo As String, PortfolioTypeID As Integer) As Boolean
 
       Dim product_name As String = GlobalAPI.GetProductName(PortfolioTypeID)
       Dim RecurringContribution As Get_RecurringContribution = GetRecurringContribution(IDNo, PortfolioTypeID)
+
       If RecurringContribution IsNot Nothing Then
         Dim link As String = ""
+
         If RecurringContribution.links.TryGetValue("terminate", link) Then
           ' Some shit has changed so we dont need this anymore
           'link = String.Format("{0}&termination_date={1}", link, Now.Date.ToString("yyyy-MM-dd"))
           Dim TerminationDate As Date
+          Dim result As String = ""
+
           If Date.TryParse(RecurringContribution.last_processed_date, TerminationDate) Then
             TerminationDate = TerminationDate.AddDays(1)
-            link = String.Format("{0}&termination_date={1}", link, TerminationDate.ToString("yyyy-MM-dd"))
+            link = String.Format($"{link}&termination_date={TerminationDate.ToString("yyyy-MM-dd")}")
           End If
+
           Dim [error] As String = ""
-          Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.POST, [error])
-          If Not String.IsNullOrEmpty(result) Then result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
-          Return ""
+          result = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.POST, [error])
+          If Not String.IsNullOrEmpty(result) Then
+            result = GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
+            Return True
+          End If
         Else
-          Return String.Format("Error while cancelling the recurring contribution {0} for the product {1}. No cancel link found.", IDNo, product_name)
+          Web.WebError.LogError(New Exception($"Error while cancelling the recurring contribution {IDNo} for the product {product_name}. No cancel link found."))
         End If
       Else
-        Return String.Format("No recurring contribution for {0} for the product {1}", IDNo, product_name)
+        Web.WebError.LogError(New Exception($"No recurring contribution for {IDNo} for the product {product_name}"))
       End If
+
+      Return False
 
     End Function
 
