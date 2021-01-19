@@ -128,8 +128,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Province value
     ''' </summary>
-    <Display(Name:="Province", Description:=""), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Maintenance.ROProvinceList), DisplayMember:="Province", ValueMember:="ProvinceID"),
-    Required(ErrorMessage:="Province required")>
+    <Display(Name:="Province", Description:=""), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Maintenance.ROProvinceList), DisplayMember:="Province", ValueMember:="ProvinceID")>
     Public Property ProvinceID() As Integer?
       Get
         Return GetProperty(ProvinceIDProperty)
