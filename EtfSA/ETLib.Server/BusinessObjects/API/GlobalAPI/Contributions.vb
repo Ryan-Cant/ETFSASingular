@@ -163,18 +163,6 @@ Namespace API.GlobalAPI
 
       Dim RecurringContribution As Get_RecurringContribution = Nothing
       Dim c = Contract.GetContractSummary(IDNo, PortfolioTypeID)
-      'Dim link As String = ""
-      'If Not IsNothing(c) AndAlso Not IsNothing(c.links) AndAlso c.links.TryGetValue("all_recurring_contributions", link) Then
-      '  Dim [error] As String = ""
-      '  Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET, [error])
-      '  If String.IsNullOrEmpty([error]) Then
-      '    RecurringContribution = (From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
-      '                             Where IsNothing(e.end_date)
-      '                             Select New Get_RecurringContribution(e.id, e.start_date, e.end_date, e.next_anniversary_date, e.contribution_day,
-      '                                                                  e.escalation_day, e.escalation_month, e.last_processed_date, e.links)).FirstOrDefault
-
-      '  End If
-      'End If
       Dim obj As ContractModel = ContractModel.GetContractModel(c.id)
 
       If Not IsNothing(obj) Then
