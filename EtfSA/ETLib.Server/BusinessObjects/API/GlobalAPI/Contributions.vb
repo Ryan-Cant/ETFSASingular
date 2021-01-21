@@ -194,8 +194,6 @@ Namespace API.GlobalAPI
         Dim link As String = ""
 
         If RecurringContribution.links.TryGetValue("terminate", link) Then
-          ' Some shit has changed so we dont need this anymore
-          'link = String.Format("{0}&termination_date={1}", link, Now.Date.ToString("yyyy-MM-dd"))
           Dim TerminationDate As Date
           Dim result As String = ""
 
