@@ -29,19 +29,19 @@ Namespace Maintenance
       End Get
     End Property
 
-    Public Shared DocumentTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DocumentType, "Document Type", "")
+    Public Shared DocumentTypeNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DocumentTypeName, "Document Type", "")
     ''' <summary>
-    ''' Gets and sets the Document Type value
+    ''' Gets and sets the Document Type Name value
     ''' </summary>
     <Display(Name:="Document Type", Description:=""),
      Required(ErrorMessage:="Document Type required"),
     StringLength(50, ErrorMessage:="Document Type cannot be more than 50 characters")>
-    Public Property DocumentType() As String
+    Public Property DocumentTypeName() As String
       Get
-        Return GetProperty(DocumentTypeProperty)
+        Return GetProperty(DocumentTypeNameProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(DocumentTypeProperty, Value)
+        SetProperty(DocumentTypeNameProperty, Value)
       End Set
     End Property
 
@@ -57,14 +57,14 @@ Namespace Maintenance
 
     Public Overrides Function ToString() As String
 
-      If Me.DocumentType.Length = 0 Then
+      If Me.DocumentTypeName.Length = 0 Then
         If Me.IsNew Then
           Return String.Format("New {0}", "Document Type")
         Else
           Return String.Format("Blank {0}", "Document Type")
         End If
       Else
-        Return Me.DocumentType
+        Return Me.DocumentTypeName
       End If
 
     End Function
@@ -78,12 +78,12 @@ Namespace Maintenance
     Protected Overrides Sub AddBusinessRules()
 
       MyBase.AddBusinessRules()
-      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of DocumentTypeList, DocumentType)({DocumentTypeProperty})) 'server side rule
+      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of DocumentTypeList, DocumentType)({DocumentTypeNameProperty})) 'server side rule
 
-      With AddWebRule(DocumentTypeProperty) 'checks Document Type Duplicates
+      With AddWebRule(DocumentTypeNameProperty) 'checks Document Type Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].DocumentType().toLowerCase().trim()  == Value.toLowerCase().trim() ) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].DocumentTypeName().toLowerCase().trim()  == Value.toLowerCase().trim() ) {" & vbCrLf &
                               "    CtlError.AddError('Document Type must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"
@@ -128,7 +128,7 @@ Namespace Maintenance
       Using BypassPropertyChecks
         With sdr
           LoadProperty(DocumentTypeIDProperty, .GetInt32(0))
-          LoadProperty(DocumentTypeProperty, .GetString(1))
+          LoadProperty(DocumentTypeNameProperty, .GetString(1))
         End With
       End Using
 
@@ -142,7 +142,7 @@ Namespace Maintenance
 
       AddPrimaryKeyParam(cm, DocumentTypeIDProperty)
 
-      cm.Parameters.AddWithValue("@DocumentType", GetProperty(DocumentTypeProperty))
+      cm.Parameters.AddWithValue("@DocumentType", GetProperty(DocumentTypeNameProperty))
 
       Return Sub()
                'Post Save

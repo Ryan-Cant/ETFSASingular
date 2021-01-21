@@ -23,8 +23,6 @@ Public Class UserCommentList
     End Get
   End Property
 
-
-
   Protected Overrides Sub SetupCommandProc(cmd As Singular.CommandProc)
     cmd.CommandText = "RptProcs.rptUserCommentList"
 
@@ -35,12 +33,8 @@ Public Class InvestorCriteria
   Inherits DefaultCriteria
 
   <ComponentModel.DataAnnotations.Display(Name:="Investor Status"), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Investors.ROInvestorStatusList),
-    DisplayMember:="InvestorStatus", ValueMember:="InvestorStatusID", ComboDeselectText:="(ALL)", UnselectedText:="(All)")>
+    DisplayMember:="Status", ValueMember:="InvestorStatusID", ComboDeselectText:="(ALL)", UnselectedText:="(All)")>
   Public Property InvestorStatusID As Integer?
-
-
-
-
 
 End Class
 
@@ -68,10 +62,6 @@ Public Class TradeCriteria
   <ComponentModel.DataAnnotations.Display(Name:="Instrument"), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Maintenance.ROInstrumentList),
     DisplayMember:="Instrument", ValueMember:="InstrumentID")>
   Public Property InstrumentID As Integer?
-
-
-
-
 
 End Class
 

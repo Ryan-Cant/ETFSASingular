@@ -26,7 +26,7 @@ Namespace API.GlobalAPI.Models.AggregatePortfolio
           Dim i = Maintenance.Instrument.NewInstrument
           i.InvestableTypeID = CommonData.Enums.InvestableType.Instrument
           i.InstrumentCode = uv.instrument.code
-          i.Instrument = uv.instrument.id.Split(":")(3)
+          i.InstrumentName = uv.instrument.id.Split(":")(3)
           'i.InstrumentCode = i.Instrument
           dict.Add(New Tuple(Of Maintenance.Instrument, Decimal)(i, amt))
         Next

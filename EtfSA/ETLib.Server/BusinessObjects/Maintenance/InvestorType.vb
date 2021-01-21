@@ -29,19 +29,19 @@ Namespace Maintenance
       End Get
     End Property
 
-    Public Shared InvestorTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.InvestorType, "Investor Type", "")
+    Public Shared InvestorTypeNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.InvestorTypeName, "Investor Type", "")
     ''' <summary>
-    ''' Gets and sets the Investor Type value
+    ''' Gets and sets the Investor Type Name value
     ''' </summary>
     <Display(Name:="Investor Type", Description:=""),
      Required(ErrorMessage:="Investor Type required"),
     StringLength(50, ErrorMessage:="Investor Type cannot be more than 50 characters")>
-    Public Property InvestorType() As String
+    Public Property InvestorTypeName() As String
       Get
-        Return GetProperty(InvestorTypeProperty)
+        Return GetProperty(InvestorTypeNameProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(InvestorTypeProperty, Value)
+        SetProperty(InvestorTypeNameProperty, Value)
       End Set
     End Property
 
@@ -57,14 +57,14 @@ Namespace Maintenance
 
     Public Overrides Function ToString() As String
 
-      If Me.InvestorType.Length = 0 Then
+      If Me.InvestorTypeName.Length = 0 Then
         If Me.IsNew Then
           Return String.Format("New {0}", "Investor Type")
         Else
           Return String.Format("Blank {0}", "Investor Type")
         End If
       Else
-        Return Me.InvestorType
+        Return Me.InvestorTypeName
       End If
 
     End Function
@@ -78,12 +78,12 @@ Namespace Maintenance
     Protected Overrides Sub AddBusinessRules()
 
       MyBase.AddBusinessRules()
-      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of InvestorTypeList, InvestorType)({InvestorTypeProperty})) 'server side rule
+      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of InvestorTypeList, InvestorType)({InvestorTypeNameProperty})) 'server side rule
 
-      With AddWebRule(InvestorTypeProperty) 'checks Document Type Duplicates
+      With AddWebRule(InvestorTypeNameProperty) 'checks Document Type Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].InvestorType().toLowerCase().trim()  == Value.toLowerCase().trim() ) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].InvestorTypeName().toLowerCase().trim()  == Value.toLowerCase().trim() ) {" & vbCrLf &
                               "    CtlError.AddError('Investor Type must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"
@@ -130,7 +130,7 @@ Namespace Maintenance
       Using BypassPropertyChecks
         With sdr
           LoadProperty(InvestorTypeIDProperty, .GetInt32(0))
-          LoadProperty(InvestorTypeProperty, .GetString(1))
+          LoadProperty(InvestorTypeNameProperty, .GetString(1))
         End With
       End Using
 
@@ -144,7 +144,7 @@ Namespace Maintenance
 
       AddPrimaryKeyParam(cm, InvestorTypeIDProperty)
 
-      cm.Parameters.AddWithValue("@InvestorType", GetProperty(InvestorTypeProperty))
+      cm.Parameters.AddWithValue("@InvestorType", GetProperty(InvestorTypeNameProperty))
 
       Return Sub()
                'Post Save

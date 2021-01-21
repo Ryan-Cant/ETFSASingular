@@ -29,19 +29,19 @@ Namespace Maintenance
       End Get
     End Property
 
-    Public Shared TradeTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.TradeType, "Trade Type", "")
+    Public Shared TradeTypeNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.TradeTypeName, "Trade Type", "")
     ''' <summary>
-    ''' Gets and sets the Trade Type value
+    ''' Gets and sets the Trade Type Name value
     ''' </summary>
     <Display(Name:="Trade Type", Description:="Trade type (Instruction Type) for the related trade."),
     Required(ErrorMessage:="Trade Type required"),
     StringLength(100, ErrorMessage:="Trade Type cannot be more than 100 characters")>
-  Public Property TradeType() As String
+    Public Property TradeTypeName() As String
       Get
-        Return GetProperty(TradeTypeProperty)
+        Return GetProperty(TradeTypeNameProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(TradeTypeProperty, Value)
+        SetProperty(TradeTypeNameProperty, Value)
       End Set
     End Property
 
@@ -73,14 +73,14 @@ Namespace Maintenance
 
     Public Overrides Function ToString() As String
 
-      If Me.TradeType.Length = 0 Then
+      If Me.TradeTypeName.Length = 0 Then
         If Me.IsNew Then
           Return String.Format("New {0}", "Trade Type")
         Else
           Return String.Format("Blank {0}", "Trade Type")
         End If
       Else
-        Return Me.TradeType
+        Return Me.TradeTypeName
       End If
 
     End Function
@@ -95,13 +95,13 @@ Namespace Maintenance
 
       MyBase.AddBusinessRules()
 
-      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of TradeTypeList, TradeType)({TradeTypeProperty})) 'server side rule
+      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of TradeTypeList, TradeType)({TradeTypeNameProperty})) 'server side rule
 
-      With AddWebRule(TradeTypeProperty) 'checks Trade Type Duplicates
+      With AddWebRule(TradeTypeNameProperty) 'checks Trade Type Duplicates
 
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].TradeType().toLowerCase().trim()  == Value.toLowerCase().trim()) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].TradeTypeName().toLowerCase().trim()  == Value.toLowerCase().trim()) {" & vbCrLf &
                               "    CtlError.AddError('Trade Type must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"
@@ -145,7 +145,7 @@ Namespace Maintenance
       Using BypassPropertyChecks
         With sdr
           LoadProperty(TradeTypeIDProperty, .GetInt32(0))
-          LoadProperty(TradeTypeProperty, .GetString(1))
+          LoadProperty(TradeTypeNameProperty, .GetString(1))
           'LoadProperty(SaleIndProperty, .GetBoolean(2))
         End With
       End Using
@@ -160,7 +160,7 @@ Namespace Maintenance
 
       AddPrimaryKeyParam(cm, TradeTypeIDProperty)
 
-      cm.Parameters.AddWithValue("@TradeType", GetProperty(TradeTypeProperty))
+      cm.Parameters.AddWithValue("@TradeType", GetProperty(TradeTypeNameProperty))
       'cm.Parameters.AddWithValue("@SaleInd", GetProperty(SaleIndProperty))
 
       Return Sub()

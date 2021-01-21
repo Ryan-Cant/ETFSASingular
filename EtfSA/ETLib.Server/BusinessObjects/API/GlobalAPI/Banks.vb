@@ -29,7 +29,7 @@ Namespace API.GlobalAPI
         If AutoAdd Then
           Dim bat = CommonData.Lists.BankAccountTypeList.GetItem(InvestorBankDetail.BankAccountTypeID)
           Dim b = CommonData.Lists.BankList.GetItem(InvestorBankDetail.BankID)
-          result = Banks.PostBankAccount(InvestorBankDetail.AccountName, InvestorBankDetail.AccountNo, bat.BankAccountType, b.BankName, InvestorBankDetail.BranchCode, InvestorBankDetail.AccountName, Investor.IDNo)
+          result = Banks.PostBankAccount(InvestorBankDetail.AccountName, InvestorBankDetail.AccountNo, bat.BankAccountTypeName, b.BankName, InvestorBankDetail.BranchCode, InvestorBankDetail.AccountName, Investor.IDNo)
           Dim obj1 = System.Web.Helpers.Json.Decode(result)
 
           Return obj1.subject.id.ToString.Split(":")(3)
@@ -73,7 +73,7 @@ Namespace API.GlobalAPI
     Public Shared Function PostBankAccount(account_holder_name As String, account_number As String, account_type As String,
                    bank As String, branch As String, description As String, IDNo As String)
 
-      account_type = CommonData.Lists.BankAccountTypeList.Where(Function(f) f.BankAccountType = account_type).FirstOrDefault.GlobalBankAccountType.ToLower
+      account_type = CommonData.Lists.BankAccountTypeList.Where(Function(f) f.BankAccountTypeName = account_type).FirstOrDefault.GlobalBankAccountType.ToLower
       Dim ba As New BankAccounts(account_holder_name, account_number, account_type, bank, branch, description, IDNo)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(ba, , False)
       Dim result As String = GlobalAPI.GetResponseStreamResult(ba.GetMethod, HttpWebRequestType.POST, InputJson)

@@ -29,14 +29,14 @@ Namespace Maintenance
       End Get
     End Property
 
-    Public Shared PaymentMethodProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.PaymentMethod, "Payment Method", "")
+    Public Shared PaymentMethodNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.PaymentMethodName, "Payment Method", "")
     ''' <summary>
-    ''' Gets the Payment Method value
+    ''' Gets the Payment Method Name value
     ''' </summary>
     <Display(Name:="Payment Method", Description:="")>
-  Public ReadOnly Property PaymentMethod() As String
+    Public ReadOnly Property PaymentMethodName() As String
       Get
-        Return GetProperty(PaymentMethodProperty)
+        Return GetProperty(PaymentMethodNameProperty)
       End Get
     End Property
 
@@ -63,7 +63,7 @@ Namespace Maintenance
 
     Public Overrides Function ToString() As String
 
-      Return Me.PaymentMethod
+      Return Me.PaymentMethodName
 
     End Function
 
@@ -85,7 +85,7 @@ Namespace Maintenance
 
       With sdr
         LoadProperty(PaymentMethodIDProperty, .GetInt32(0))
-        LoadProperty(PaymentMethodProperty, .GetString(1))
+        LoadProperty(PaymentMethodNameProperty, .GetString(1))
         LoadProperty(CashIndProperty, .GetBoolean(2))
       End With
 

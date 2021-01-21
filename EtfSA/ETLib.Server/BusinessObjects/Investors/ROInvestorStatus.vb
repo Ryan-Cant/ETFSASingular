@@ -29,14 +29,14 @@ Namespace Investors
       End Get
     End Property
 
-    Public Shared InvestorStatusProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.InvestorStatus, "Investor Status", "")
+    Public Shared StatusProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Status, "Investor Status", "")
     ''' <summary>
-    ''' Gets the Investor Status value
+    ''' Gets the Status value
     ''' </summary>
     <Display(Name:="Investor Status", Description:="Description of the status of the investor's 8-step registration process")>
-    Public ReadOnly Property InvestorStatus() As String
+    Public ReadOnly Property Status() As String
       Get
-        Return GetProperty(InvestorStatusProperty)
+        Return GetProperty(StatusProperty)
       End Get
     End Property
 
@@ -52,7 +52,7 @@ Namespace Investors
 
     Public Overrides Function ToString() As String
 
-      Return Me.InvestorStatus
+      Return Me.Status
 
     End Function
 
@@ -74,7 +74,7 @@ Namespace Investors
 
       With sdr
         LoadProperty(InvestorStatusIDProperty, .GetInt32(0))
-        LoadProperty(InvestorStatusProperty, .GetString(1))
+        LoadProperty(StatusProperty, .GetString(1))
       End With
 
     End Sub

@@ -175,7 +175,7 @@ hell:
       address_file = New ETLib.API.ThisIsMeAPI.ThisIsMeFile(ETLib.API.ThisIsMeAPI.module.address, Document.Document, Document.DocumentName)
     End If
     Dim Province = ""
-    If i.ProvinceID <> 0 Then Province = ETLib.Maintenance.ROProvinceList.GetROProvinceList.GetItem(i.ProvinceID).Province
+    If i.ProvinceID <> 0 Then Province = ETLib.Maintenance.ROProvinceList.GetROProvinceList.GetItem(i.ProvinceID).ProvinceName
 
     Dim tax_doc = InvDocs.Where(Function(f) f.DocumentTypeID = ETLib.CommonData.Enums.DocumentType.TaxDocument).FirstOrDefault
     Dim tax_file As ETLib.API.ThisIsMeAPI.ThisIsMeFile = Nothing

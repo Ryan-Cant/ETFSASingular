@@ -1,0 +1,32 @@
+﻿namespace ET.Api.Models
+{
+  using System;
+
+  public class Registration : APIModelBase
+  {
+    /// <summary>
+    /// GUID that will be returned after submitting a registration request. (Not Required)
+    /// </summary>
+    public Guid Guid { get; set; }
+
+    /// <summary>
+    /// Investor's First Name (Required)
+    /// </summary>
+    public string FirstName { get; set; }
+
+    /// <summary>
+    /// Investor's Surname (Required)
+    /// </summary>
+    public string Surname { get; set; }
+
+    /// <summary>
+    /// Investor's Email Address. This will be used as the Investors username and must be unique. (Required)
+    /// </summary>
+    public string EmailAddress { get; set; }
+
+    /// <summary>
+    /// User's Password (Required)
+    /// </summary>
+    public string Password { get; set; }
+  }
+}

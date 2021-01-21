@@ -29,19 +29,19 @@ Namespace Maintenance
       End Get
     End Property
 
-    Public Shared BankAccountTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.BankAccountType, "Bank Account Type", "")
+    Public Shared BankAccountTypeNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.BankAccountTypeName, "Bank Account Type", "")
     ''' <summary>
-    ''' Gets and sets the Bank Account Type value
+    ''' Gets and sets the Bank Account Type Name value
     ''' </summary>
     <Display(Name:="Bank Account Type", Description:=""),
     Required(ErrorMessage:="Bank Account Type required"),
     StringLength(30, ErrorMessage:="Bank Account Type cannot be more than 30 characters")>
-  Public Property BankAccountType() As String
+    Public Property BankAccountTypeName() As String
       Get
-        Return GetProperty(BankAccountTypeProperty)
+        Return GetProperty(BankAccountTypeNameProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(BankAccountTypeProperty, Value)
+        SetProperty(BankAccountTypeNameProperty, Value)
       End Set
     End Property
 
@@ -73,14 +73,14 @@ Namespace Maintenance
 
     Public Overrides Function ToString() As String
 
-      If Me.BankAccountType.Length = 0 Then
+      If Me.BankAccountTypeName.Length = 0 Then
         If Me.IsNew Then
           Return String.Format("New {0}", "Bank Account Type")
         Else
           Return String.Format("Blank {0}", "Bank Account Type")
         End If
       Else
-        Return Me.BankAccountType
+        Return Me.BankAccountTypeName
       End If
 
     End Function
@@ -95,12 +95,12 @@ Namespace Maintenance
 
       MyBase.AddBusinessRules()
 
-      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of BankAccountTypeList, BankAccountType)({BankAccountTypeProperty})) 'server side rule
+      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of BankAccountTypeList, BankAccountType)({BankAccountTypeNameProperty})) 'server side rule
 
-      With AddWebRule(BankAccountTypeProperty) 'checks Bank Account Type Type Duplicates
+      With AddWebRule(BankAccountTypeNameProperty) 'checks Bank Account Type Type Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].BankAccountType().toLowerCase().trim() == Value.toLowerCase().trim()) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].BankAccountTypeName().toLowerCase().trim() == Value.toLowerCase().trim()) {" & vbCrLf &
                               "    CtlError.AddError('Bank Account Type must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"
@@ -162,7 +162,7 @@ Namespace Maintenance
       Using BypassPropertyChecks
         With sdr
           LoadProperty(BankAccountTypeIDProperty, .GetInt32(0))
-          LoadProperty(BankAccountTypeProperty, .GetString(1))
+          LoadProperty(BankAccountTypeNameProperty, .GetString(1))
           LoadProperty(GlobalBankAccountTypeProperty, .GetString(2))
         End With
       End Using
@@ -207,7 +207,7 @@ Namespace Maintenance
           If Me.IsNew Then
             paramBankAccountTypeID.Direction = ParameterDirection.Output
           End If
-          .Parameters.AddWithValue("@BankAccountType", GetProperty(BankAccountTypeProperty))
+          .Parameters.AddWithValue("@BankAccountType", GetProperty(BankAccountTypeNameProperty))
           .Parameters.AddWithValue("@GlobalBankAccountType", GetProperty(GlobalBankAccountTypeProperty))
 
           .ExecuteNonQuery()

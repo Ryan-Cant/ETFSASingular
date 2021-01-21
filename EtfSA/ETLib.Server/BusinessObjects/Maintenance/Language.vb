@@ -29,19 +29,19 @@ Namespace Maintenance
       End Get
     End Property
 
-    Public Shared LanguageProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Language, "Language", "")
+    Public Shared LanguageNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.LanguageName, "Language", "")
     ''' <summary>
-    ''' Gets and sets the Language value
+    ''' Gets and sets the Language Name value
     ''' </summary>
     <Display(Name:="Language", Description:="Language description"),
      Required(ErrorMessage:="Language required"),
     StringLength(30, ErrorMessage:="Language cannot be more than 30 characters")>
-    Public Property Language() As String
+    Public Property LanguageName() As String
       Get
-        Return GetProperty(LanguageProperty)
+        Return GetProperty(LanguageNameProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(LanguageProperty, Value)
+        SetProperty(LanguageNameProperty, Value)
       End Set
     End Property
 
@@ -73,14 +73,14 @@ Namespace Maintenance
 
     Public Overrides Function ToString() As String
 
-      If Me.Language.Length = 0 Then
+      If Me.LanguageName.Length = 0 Then
         If Me.IsNew Then
           Return String.Format("New {0}", "Language")
         Else
           Return String.Format("Blank {0}", "Language")
         End If
       Else
-        Return Me.Language
+        Return Me.LanguageName
       End If
 
     End Function
@@ -95,12 +95,12 @@ Namespace Maintenance
 
       MyBase.AddBusinessRules()
 
-      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of LanguageList, Language)({LanguageProperty})) 'server side rule
+      Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of LanguageList, Language)({LanguageNameProperty})) 'server side rule
       Me.BusinessRules.AddRule(New Singular.Rules.UniqueInCachedList(Of LanguageList, Language)({CultureCodeProperty})) '
-      With AddWebRule(LanguageProperty) 'checks Language Duplicates
+      With AddWebRule(LanguageNameProperty) 'checks Language Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].Language().toLowerCase().trim() == Value.toLowerCase().trim()) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].LanguageName().toLowerCase().trim() == Value.toLowerCase().trim()) {" & vbCrLf &
                               "    CtlError.AddError('Language must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"
@@ -171,7 +171,7 @@ Namespace Maintenance
       Using BypassPropertyChecks
         With sdr
           LoadProperty(LanguageIDProperty, .GetInt32(0))
-          LoadProperty(LanguageProperty, .GetString(1))
+          LoadProperty(LanguageNameProperty, .GetString(1))
           LoadProperty(CultureCodeProperty, .GetString(2))
         End With
       End Using
@@ -216,7 +216,7 @@ Namespace Maintenance
           If Me.IsNew Then
             paramLanguageID.Direction = ParameterDirection.Output
           End If
-          .Parameters.AddWithValue("@Language", GetProperty(LanguageProperty))
+          .Parameters.AddWithValue("@Language", GetProperty(LanguageNameProperty))
           .Parameters.AddWithValue("@CultureCode", GetProperty(CultureCodeProperty))
 
           .ExecuteNonQuery()
