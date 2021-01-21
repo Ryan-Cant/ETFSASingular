@@ -56,11 +56,11 @@ Public Class TradeCriteria
   Inherits DefaultCriteria
 
   <ComponentModel.DataAnnotations.Display(Name:="Trade Type"), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Trades.ROTradeTypeList),
-  DisplayMember:="TradeTypeName", ValueMember:="TradeTypeID")>
+  DisplayMember:="TradeType", ValueMember:="TradeTypeID")>
   Public Property TradeTypeID As Integer?
 
   <ComponentModel.DataAnnotations.Display(Name:="Instrument"), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Maintenance.ROInstrumentList),
-    DisplayMember:="InstrumentName", ValueMember:="InstrumentID")>
+    DisplayMember:="Instrument", ValueMember:="InstrumentID")>
   Public Property InstrumentID As Integer?
 
 End Class
