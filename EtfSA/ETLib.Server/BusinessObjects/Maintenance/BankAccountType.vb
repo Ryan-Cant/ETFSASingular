@@ -31,7 +31,7 @@ Namespace Maintenance
 
     Public Shared BankAccountTypeNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.BankAccountTypeName, "Bank Account Type", "")
     ''' <summary>
-    ''' Gets and sets the Bank Account Type value
+    ''' Gets and sets the Bank Account Type Name value
     ''' </summary>
     <Display(Name:="Bank Account Type", Description:=""),
     Required(ErrorMessage:="Bank Account Type required"),
@@ -100,7 +100,7 @@ Namespace Maintenance
       With AddWebRule(BankAccountTypeNameProperty) 'checks Bank Account Type Type Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].BankAccountType().toLowerCase().trim() == Value.toLowerCase().trim()) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].BankAccountTypeName().toLowerCase().trim() == Value.toLowerCase().trim()) {" & vbCrLf &
                               "    CtlError.AddError('Bank Account Type must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"

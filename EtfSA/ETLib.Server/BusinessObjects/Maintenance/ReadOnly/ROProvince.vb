@@ -31,7 +31,7 @@ Namespace Maintenance
 
     Public Shared ProvinceNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ProvinceName, "Province", "")
     ''' <summary>
-    ''' Gets the Province value
+    ''' Gets the Province Name value
     ''' </summary>
     <Display(Name:="Province", Description:="")>
     Public ReadOnly Property ProvinceName() As String

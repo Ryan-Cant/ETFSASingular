@@ -31,7 +31,7 @@ Namespace Investors
 
     Public Shared StatusProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Status, "Investor Status", "")
     ''' <summary>
-    ''' Gets the Investor Status value
+    ''' Gets the Status value
     ''' </summary>
     <Display(Name:="Investor Status", Description:="Description of the status of the investor's 8-step registration process")>
     Public ReadOnly Property Status() As String

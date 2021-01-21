@@ -35,7 +35,7 @@ Public Class InvestorCriteria
   Inherits DefaultCriteria
 
   <ComponentModel.DataAnnotations.Display(Name:="Investor Status"), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Investors.ROInvestorStatusList),
-    DisplayMember:="InvestorStatus", ValueMember:="InvestorStatusID", ComboDeselectText:="(ALL)", UnselectedText:="(All)")>
+    DisplayMember:="Status", ValueMember:="InvestorStatusID", ComboDeselectText:="(ALL)", UnselectedText:="(All)")>
   Public Property InvestorStatusID As Integer?
 
 

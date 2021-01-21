@@ -31,7 +31,7 @@ Namespace Maintenance
 
     Public Shared DocumentTypeNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DocumentTypeName, "Document Type", "")
     ''' <summary>
-    ''' Gets and sets the Document Type value
+    ''' Gets and sets the Document Type Name value
     ''' </summary>
     <Display(Name:="Document Type", Description:=""),
      Required(ErrorMessage:="Document Type required"),
@@ -83,7 +83,7 @@ Namespace Maintenance
       With AddWebRule(DocumentTypeNameProperty) 'checks Document Type Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].DocumentType().toLowerCase().trim()  == Value.toLowerCase().trim() ) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].DocumentTypeName().toLowerCase().trim()  == Value.toLowerCase().trim() ) {" & vbCrLf &
                               "    CtlError.AddError('Document Type must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"

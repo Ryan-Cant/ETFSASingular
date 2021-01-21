@@ -29,12 +29,12 @@ Namespace Maintenance
       End Get
     End Property
 
-    Public Shared MaintenanceDocumentTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.MaintenanceDocumentType, "Maintenance Doc Type", "")
+    Public Shared MaintenanceDocumentTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.MaintenanceDocumentType, "Maintenance Document Type", "")
     ''' <summary>
-    ''' Gets and sets the Maintenance Doc Type value
+    ''' Gets and sets the Maintenance Document Type value
     ''' </summary>
-    <Display(Name:="Maintenance Doc Type", Description:=""),
-    StringLength(50, ErrorMessage:="Maintenance Doc Type cannot be more than 50 characters")>
+    <Display(Name:="Maintenance Document Type", Description:=""),
+    StringLength(50, ErrorMessage:="Maintenance Document Type cannot be more than 50 characters")>
     Public Property MaintenanceDocumentType() As String
       Get
         Return GetProperty(MaintenanceDocumentTypeProperty)

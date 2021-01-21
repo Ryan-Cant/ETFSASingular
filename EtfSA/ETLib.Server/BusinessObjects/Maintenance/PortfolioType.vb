@@ -31,7 +31,7 @@ Namespace Maintenance
 
     Public Shared PortfolioTypeNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.PortfolioTypeName, "Portfolio Type", "")
     ''' <summary>
-    ''' Gets and sets the Portfolio Type value
+    ''' Gets and sets the Portfolio Type Name value
     ''' </summary>
     <Display(Name:="Portfolio Type", Description:=""),
      Required(ErrorMessage:="Portfolio Type required"),
@@ -112,7 +112,7 @@ Namespace Maintenance
       With AddWebRule(PortfolioTypeNameProperty) 'checks PortfolioType Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].PortfolioType().toLowerCase().trim() == Value.toLowerCase().trim() ) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].PortfolioTypeName().toLowerCase().trim() == Value.toLowerCase().trim() ) {" & vbCrLf &
                               "    CtlError.AddError('Portfolio Type must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"
