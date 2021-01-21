@@ -128,8 +128,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Province value
     ''' </summary>
-    <Display(Name:="Province", Description:=""), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Maintenance.ROProvinceList), DisplayMember:="Province", ValueMember:="ProvinceID"),
-    Required(ErrorMessage:="Province required")>
+    <Display(Name:="Province", Description:=""), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Maintenance.ROProvinceList), DisplayMember:="Province", ValueMember:="ProvinceID")>
     Public Property ProvinceID() As Integer?
       Get
         Return GetProperty(ProvinceIDProperty)
@@ -272,7 +271,7 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared ChangeStatusProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.ChangeStatus, "Change Status", 1)
+    Public Shared ChangeStatusProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.ChangeStatus, "Change Status", 0)
     ''' <summary>
     ''' Gets and sets the Change Status value
     ''' </summary>
@@ -285,6 +284,17 @@ Namespace Investors
       Set(ByVal Value As Integer)
         SetProperty(ChangeStatusProperty, Value)
       End Set
+    End Property
+
+    Public Shared ChangeStatusReadableProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ChangeStatusReadable, "Change Status", "")
+    ''' <summary>
+    ''' Gets and sets the Change Status value
+    ''' </summary>
+    <Display(Name:="Change Status", Description:="")>
+    Public ReadOnly Property ChangeStatusReadable() As String
+      Get
+        Return DirectCast(ChangeStatus, CommonData.Enums.InvestorChangeStatus).ToString
+      End Get
     End Property
 
 #End Region

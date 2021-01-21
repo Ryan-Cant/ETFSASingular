@@ -4,24 +4,25 @@ Imports Csla.Serialization
 Imports Csla.Data
 Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
+Imports Singular.DataAnnotations
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
 #End If
 
 Namespace CallCentre.Documents
 
-  <Serializable()> _
+  <Serializable()>
   Public Class ROInvestor
-    Inherits ETReadOnlyBase(Of ROInvestor)
+    Inherits ETBusinessBase(Of ROInvestor)
 
 #Region "  Properties and Methods  "
 
 #Region "  Properties  "
 
     Public Shared InvestorIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorID, "ID")
-        ''' <summary>
-        ''' Gets the ID value
-        ''' </summary>
+    ''' <summary>
+    ''' Gets the ID value
+    ''' </summary>
     <Display(AutoGenerateField:=False), Browsable(True)>
     Public Property InvestorID() As Integer?
       Get
@@ -150,7 +151,7 @@ Namespace CallCentre.Documents
         Return GetProperty(AccountNoProperty)
       End Get
       Set(value As String)
-    'only editable on client
+        'only editable on client
       End Set
     End Property
 
@@ -188,6 +189,7 @@ Namespace CallCentre.Documents
       End Get
     End Property
 
+    <AlwaysClean>
     Public Property IsExpanded As Boolean = True
 
     Public Shared DoneProperty As Csla.PropertyInfo(Of Boolean) = RegisterReadOnlyProperty(Of Boolean)(Function(c) c.Done, "return AllDone(self)")
@@ -239,6 +241,18 @@ Namespace CallCentre.Documents
 
     End Function
 
+    Public Shared Function NewROInvestor() As ROInvestor
+
+      Return DataPortal.CreateChild(Of ROInvestor)()
+
+    End Function
+
+    Public Shared Function NewRODocument() As RODocument
+
+      Return DataPortal.CreateChild(Of RODocument)()
+
+    End Function
+
 
 #End Region
 
@@ -268,6 +282,19 @@ Namespace CallCentre.Documents
 
     End Function
 
+    Protected Overrides Sub OnCreate()
+
+      'This is called when a new object is created
+      'Set any variables here, not in the constructor or NewInvestor() method.
+
+    End Sub
+
+    Public Sub New()
+
+      MarkAsChild()
+
+    End Sub
+
     Protected Sub Fetch(sdr As SafeDataReader)
 
       With sdr
@@ -287,6 +314,22 @@ Namespace CallCentre.Documents
         LoadProperty(FailedMessageProperty, .GetString(13))
         LoadProperty(CanCreateTAUProfileIndProperty, .GetBoolean(14))
       End With
+
+      MarkAsChild()
+      MarkOld()
+      BusinessRules.CheckRules()
+
+    End Sub
+
+    Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
+      'no save command for ROInvestor
+    End Function
+
+    Protected Overrides Sub SaveChildren()
+
+      If Me.RODocumentList IsNot Nothing AndAlso Me.RODocumentList.IsDirty Then
+        UpdateChild(GetProperty(RODocumentListProperty))
+      End If
 
     End Sub
 

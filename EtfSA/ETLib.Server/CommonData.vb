@@ -1,7 +1,7 @@
 Public Class CommonData
   Inherits Singular.CommonData.CommonDataBase(Of ETCachedLists)
 
-  Public Const VersionNo As String = "1.0.5.9"
+  Public Const VersionNo As String = "1.0.5.11"
 
   <Serializable()>
   Public Class ETCachedLists
@@ -334,6 +334,12 @@ Public Class CommonData
       Monthly = 1
     End Enum
 
+    Public Enum DocumentUploadStage As Integer
+      NotBusy = 0
+      Busy = 1
+      Done = 2
+    End Enum
+
     Public Enum DebitOrderDays As Integer
       MonthStart = 3
       MonthEnd = 27
@@ -355,6 +361,13 @@ Public Class CommonData
     Public Enum InvestableType As Integer
       Instrument = 1
       ModelPortfolio = 2
+    End Enum
+
+    Public Enum InvestorChangeStatus As Integer
+      Pending = 0
+      Authorised = 1
+      Rejected = 2
+      OriginalRecord = 3
     End Enum
 
   End Class

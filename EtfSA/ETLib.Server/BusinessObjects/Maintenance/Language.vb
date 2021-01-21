@@ -31,7 +31,7 @@ Namespace Maintenance
 
     Public Shared LanguageNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.LanguageName, "Language", "")
     ''' <summary>
-    ''' Gets and sets the Language value
+    ''' Gets and sets the Language Name value
     ''' </summary>
     <Display(Name:="Language", Description:="Language description"),
      Required(ErrorMessage:="Language required"),
@@ -100,7 +100,7 @@ Namespace Maintenance
       With AddWebRule(LanguageNameProperty) 'checks Language Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].Language().toLowerCase().trim() == Value.toLowerCase().trim()) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].LanguageName().toLowerCase().trim() == Value.toLowerCase().trim()) {" & vbCrLf &
                               "    CtlError.AddError('Language must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"

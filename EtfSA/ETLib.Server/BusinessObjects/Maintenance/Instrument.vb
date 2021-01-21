@@ -45,7 +45,7 @@ Namespace Maintenance
 
     Public Shared InstrumentNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.InstrumentName, "Instrument", "")
     ''' <summary>
-    ''' Gets and sets the Instrument value
+    ''' Gets and sets the Instrument Name value
     ''' </summary>
     <Display(Name:="Instrument", Description:="Instrument name. "),
     Required(ErrorMessage:="Instrument required"),
@@ -471,7 +471,7 @@ Namespace Maintenance
       With AddWebRule(InstrumentNameProperty)  'checks Instrument Code Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].Instrument().toLowerCase().trim() == Value.toLowerCase().trim()) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].InstrumentName().toLowerCase().trim() == Value.toLowerCase().trim()) {" & vbCrLf &
                               "    CtlError.AddError('Instrument must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"

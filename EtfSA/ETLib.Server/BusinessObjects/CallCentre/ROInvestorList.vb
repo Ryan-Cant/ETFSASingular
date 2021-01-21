@@ -12,7 +12,7 @@ Namespace CallCentre.Documents
 
   <Serializable()> _
   Public Class ROInvestorList
-    Inherits ETReadOnlyListBase(Of ROInvestorList, ROInvestor)
+    Inherits ETBusinessListBase(Of ROInvestorList, ROInvestor)
 
 #Region "  Business Methods  "
 
@@ -105,11 +105,9 @@ Namespace CallCentre.Documents
     Private Sub Fetch(sdr As SafeDataReader)
 
       Me.RaiseListChangedEvents = False
-      Me.IsReadOnly = False
       While sdr.Read
         Me.Add(ROInvestor.GetROInvestor(sdr))
       End While
-      Me.IsReadOnly = True
       Me.RaiseListChangedEvents = True
 
       Dim parent As ROInvestor = Nothing
@@ -118,9 +116,6 @@ Namespace CallCentre.Documents
           If parent Is Nothing OrElse parent.InvestorID <> sdr.GetInt32(1) Then
             parent = Me.GetItem(sdr.GetInt32(1))
           End If
-
-
-
           If parent.ChildListIndentifierInd = False Then
             parent.RODocumentList.RaiseListChangedEvents = False
             parent.RODocumentList.Add(RODocument.GetRODocument(sdr))
@@ -129,11 +124,10 @@ Namespace CallCentre.Documents
             parent.InvestorBankDetailDocumentList.RaiseListChangedEvents = False
             parent.InvestorBankDetailDocumentList.Add(Investors.InvestorBankDetailDocument.GetInvestorBankDetailDocument(sdr))
             parent.InvestorBankDetailDocumentList.RaiseListChangedEvents = True
-
           End If
 
-
         End While
+
       End If
 
     End Sub

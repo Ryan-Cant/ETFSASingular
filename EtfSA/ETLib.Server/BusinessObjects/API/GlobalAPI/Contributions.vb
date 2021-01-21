@@ -7,6 +7,7 @@
       Failed
       Pending
       LinkNotFound
+      Cancelled
     End Enum
 
     Public Shared Function PendingDirectDebitTradeDone(self_link As String, ByRef PendingAmount As Decimal) As instruction_state
@@ -24,6 +25,8 @@
             Return instruction_state.Failed
           Case "Raising funds"
             Return instruction_state.Pending
+          Case "Cancelled"
+            Return instruction_state.Cancelled
           Case Else
             PendingAmount = -1
             Return instruction_state.LinkNotFound

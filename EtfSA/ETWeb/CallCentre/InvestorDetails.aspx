@@ -8,75 +8,70 @@
   <%
     Using h = Helpers
 
-        With h.Toolbar()
-            .Helpers.HTML.Heading2("Investor Details")
+      With h.Toolbar()
+        .Helpers.HTML.Heading2("Investor Details")
+
+      End With
+
+      h.MessageHolder()
+
+      With h.FieldSet("Find")
+        .Helpers.EditorRowFor(Function(c) c.FindIDNo)
+        With .Helpers.Button(Singular.Web.DefinedButtonType.Find)
+          .AddBinding(Singular.Web.KnockoutBindingString.click, "Refetch()")
+        End With
+      End With
+
+      With h.TableFor(Of ETLib.Investors.InvestorHistory)(Function(c) c.InvestorHistoryList, False, False)
+
+        .FirstRow.AddReadOnlyColumn(Function(c) c.FirstName, 250)
+        .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo, 250)
+        .FirstRow.AddReadOnlyColumn(Function(c) c.ChangeStatusReadable, 60)
+
+        With .FirstRow.AddColumn("")
+          With .Helpers.Button("View")
+            .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedHistory($data)")
+            .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
+          End With
+        End With
+        With .FirstRow.AddColumn("")
+          With .Helpers.Button("Authorise")
+            .AddBinding(Singular.Web.KnockoutBindingString.click, "CheckUserID($data)")
+            .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
+          End With
+        End With
+        With .FirstRow.AddColumn("")
+          With .Helpers.Button("Reject")
+            .AddBinding(Singular.Web.KnockoutBindingString.click, "Reject($data)")
+            .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
+
+          End With
+        End With
+
+      End With
+
+      'Investor dialog
+      With h.Div
+        .Bindings.AddDialogBinding(Function(c) c.SelectedHistory IsNot Nothing, Function(c) "Investor Details")
+        .Style.Width = 500
+
+        With .Helpers.With(Of ETLib.Investors.Investor)(Function(c) c.SelectedHistory)
+
+          .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
+          .Helpers.ReadOnlyRowFor(Function(c) c.Surname)
+          .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
+          .Helpers.ReadOnlyRowFor(Function(c) c.Title)
+          .Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber)
+          .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
+          .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine1)
+          .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine2)
+          .Helpers.ReadOnlyRowFor(Function(c) c.City)
+          .Helpers.ReadOnlyRowFor(Function(c) c.Suburb)
+          .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
 
         End With
 
-        h.MessageHolder()
-
-        With h.FieldSet("Find")
-            .Helpers.EditorRowFor(Function(c) c.FindIDNo)
-            With .Helpers.Button(Singular.Web.DefinedButtonType.Find)
-                .AddBinding(Singular.Web.KnockoutBindingString.click, "Refetch()")
-            End With
-        End With
-
-        With h.TableFor(Of ETLib.Investors.InvestorHistory)(Function(c) c.InvestorHistoryList, False, False)
-
-            .FirstRow.AddReadOnlyColumn(Function(c) c.FirstName, 250)
-            .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo, 250)
-            .FirstRow.AddReadOnlyColumn(Function(c) c.ChangeStatus, 60)
-
-            With .FirstRow.AddColumn("")
-                With .Helpers.Button("View")
-                    .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedHistory($data)")
-                    .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
-                End With
-            End With
-            With .FirstRow.AddColumn("")
-                With .Helpers.Button("Authorise")
-                    .AddBinding(Singular.Web.KnockoutBindingString.click, "CheckUserID($data)")
-                    .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
-                End With
-            End With
-            With .FirstRow.AddColumn("")
-                With .Helpers.Button("Reject")
-                    .AddBinding(Singular.Web.KnockoutBindingString.click, "Reject($data)")
-                    .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
-
-                End With
-            End With
-
-        End With
-
-        'With h.Button(Singular.Web.DefinedButtonType.Find, "Refetch", "Get more documents")
-        '    .Style.Margin("10px")
-        '    '.AddBinding(Singular.Web.KnockoutBindingString.visible, "AllInvestorsDone()")
-        'End With
-
-        'Investor dialog
-        With h.Div
-            .Bindings.AddDialogBinding(Function(c) c.SelectedHistory IsNot Nothing, Function(c) "Investor Details")
-            .Style.Width = 500
-
-            With .Helpers.With(Of ETLib.Investors.Investor)(Function(c) c.SelectedHistory)
-
-                .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
-                .Helpers.ReadOnlyRowFor(Function(c) c.Surname)
-                .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
-                .Helpers.ReadOnlyRowFor(Function(c) c.Title)
-                .Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber)
-                .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
-                .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine1)
-                .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine2)
-                .Helpers.ReadOnlyRowFor(Function(c) c.City)
-                .Helpers.ReadOnlyRowFor(Function(c) c.Suburb)
-                .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
-
-            End With
-
-        End With
+      End With
 
     End Using
 

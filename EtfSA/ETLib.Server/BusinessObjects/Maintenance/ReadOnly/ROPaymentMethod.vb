@@ -31,7 +31,7 @@ Namespace Maintenance
 
     Public Shared PaymentMethodNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.PaymentMethodName, "Payment Method", "")
     ''' <summary>
-    ''' Gets the Payment Method value
+    ''' Gets the Payment Method Name value
     ''' </summary>
     <Display(Name:="Payment Method", Description:="")>
     Public ReadOnly Property PaymentMethodName() As String

@@ -31,7 +31,7 @@ Namespace Maintenance
 
     Public Shared InvestorTypeNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.InvestorTypeName, "Investor Type", "")
     ''' <summary>
-    ''' Gets and sets the Investor Type value
+    ''' Gets and sets the Investor Type Name value
     ''' </summary>
     <Display(Name:="Investor Type", Description:=""),
      Required(ErrorMessage:="Investor Type required"),
@@ -83,7 +83,7 @@ Namespace Maintenance
       With AddWebRule(InvestorTypeNameProperty) 'checks Document Type Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
-                              "  if(list[i] != CtlError.Object && list[i].InvestorType().toLowerCase().trim()  == Value.toLowerCase().trim() ) {" & vbCrLf &
+                              "  if(list[i] != CtlError.Object && list[i].InvestorTypeName().toLowerCase().trim()  == Value.toLowerCase().trim() ) {" & vbCrLf &
                               "    CtlError.AddError('Investor Type must be unique');" & vbCrLf &
                               "  }" & vbCrLf &
                               "}"

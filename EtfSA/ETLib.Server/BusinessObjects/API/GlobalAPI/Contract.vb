@@ -123,7 +123,7 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Shared Function GetContractBalances(IDNo As String, PortfolioTypeID As Integer, Optional ByRef c As Get_ContractSummary = Nothing) As PortfolioBalance
+    Shared Function GetContractBalances(IDNo As String, PortfolioTypeID As Integer, ROInstrumentList As Maintenance.ROInstrumentList, Optional ByRef c As Get_ContractSummary = Nothing) As PortfolioBalance
 
       If c Is Nothing Then c = GetContractSummary(IDNo, PortfolioTypeID)
       If c Is Nothing Then Return Nothing
@@ -151,6 +151,12 @@ Namespace API.GlobalAPI
         Else
           Dim ib = New PortfolioBalance.InstrumentBalance
           ib.Instrument = portfolio_values.portfolio_name
+          Dim modelPortfolioROInstrument = ROInstrumentList.GetItemByInstrumentName(portfolio_values.portfolio_name)
+          If modelPortfolioROInstrument IsNot Nothing Then
+            ib.InstrumentCode = modelPortfolioROInstrument.InstrumentCode
+          Else
+            Singular.Web.WebError.LogError(New Exception($"Portfolio balance instrument with name {portfolio_values.portfolio_name} not found"))
+          End If
           ib.ValueAvailable = portfolio_values.value.number
           If portfolio_values.unit_values.elements.Count > 0 Then ib.PriceDate = portfolio_values.unit_values.elements(0).price_date
           ib.Price = 1
