@@ -1,0 +1,7 @@
+{
+    "apiPath": "http://{domain}:5001/api",
+    "identityServer": {
+        "client_id": "js",
+        "url": "http://{domain}:5000"
+    }
+}

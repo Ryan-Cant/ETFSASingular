@@ -1,0 +1,254 @@
+$menu-width: 224px;
+$header-height: 48px;
+$footer-height: 50px;
+$footer-gap: 50px;
+$page-height: $header-height  + $footer-height + $footer-gap;
+
+div.container-xl {
+    max-width: 1160px;
+    padding: 0px 15px;
+    margin: 0px -15px;
+  }
+
+// .app-container {
+ 
+// }
+
+.app-left-panel {
+    position: fixed;
+    width: $menu-width;
+    z-index: 10;
+    height: 100%;
+}
+.app-header-panel {
+    position: absolute;
+    left: $menu-width;
+    right: 0;
+    z-index: 1;
+    background: #fff;
+
+    .page-progress {
+        position: fixed;
+        top: 0px;
+        left: $menu-width;
+        width: calc(100% - #{$menu-width});
+        border-radius: 0;
+        height: 8px;
+    }
+
+    &.pinned {
+        position: fixed;
+        z-index: 9;
+
+        .page-progress {
+            top: 42px;
+        }
+        
+        &.scrolled {
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.14);
+        }
+    }
+
+    .app-header {
+        height: $header-height;
+    }
+
+    .app-hamburger-container {
+        display: none;
+        margin-right: 15px;
+        height: $header-height;
+        width: $header-height;
+        font-size: 24px;
+        align-items: center;
+        justify-content: center;
+        background: $darkCoal;
+        color: #fff;
+        cursor: pointer;
+    }
+
+    .app-breadcrumb {
+        float: left;
+        padding: 12px 0px;
+    }
+    .app-user-icon {
+        float: right;
+        font-size: 20px;
+        padding: 9px 24px;
+        color: $bs-dark;
+        cursor: pointer;
+
+        &:hover .app-user-card {
+            display: inline-block;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .app-user-card {
+            text-align: right;
+            display: inline-block;
+            min-width: 250px;
+            position: fixed;
+            top: $header-height;
+            right: 24px;
+            z-index: 10;
+            font-size: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity ease 0.5s;
+                
+            .card-arrow {
+                border-width: 0 10px 10px 10px;
+                border-color: transparent transparent $bs-dark transparent;
+                border-style: solid;
+                position: absolute;
+                top: -8px;
+                right: 19px;
+                z-index: 1;
+            }
+        
+            a {
+                color: $bs-dark
+            }
+        }
+    }
+
+    .app-header-thumb {
+        position: fixed;
+        top: 10px;
+        right: 5px;
+        padding: 2px 5px;
+        border: 1px solid transparent;
+        background-color: #fff;
+
+        &:hover {
+            border: 1px solid #ddd;
+        }
+    }
+}
+
+div.bread-crumb {
+    display: inline;
+
+    div.bread-crumb-level {
+        display: inline;
+
+        span.bread-crumb-seperator {
+            padding: 0 10px;
+        }
+    }
+}
+
+.app-right-panel {
+    margin-left: $menu-width;
+    padding-top: $header-height;
+
+    .app-content-area {
+        min-height: calc(100vh - #{$page-height});
+
+    }
+}
+
+.app-footer {
+    padding: 13px 15px;
+    height: $footer-height;
+    text-align: center;
+    margin-top: $footer-gap;
+}
+
+div.toast-container {
+    position: fixed;
+    right: 0px;
+    top: $header-height;
+    padding: 10px;
+    backdrop-filter: blur(3px);
+    border-radius: 5px;
+}
+
+
+
+@media (min-width: 1361px) {
+    // Huge screens
+    
+    .container {
+        // If you don't want the container to be full width at larger screen sizes, comment this out.
+        max-width: 100%;
+        margin-left: 0;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    div.container-xl {
+        max-width: 1160px;
+        padding: 0px 20px;
+        margin: 0px -20px;
+      }
+    .app-header-panel {
+        width: calc(100% - #{$menu-width});
+        max-width: 100%;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    div.loader-container.page-loader {
+        > div.loader-overlay {
+            left: $menu-width;
+        }
+    }
+    
+}
+@media (max-width: 1360.98px) {
+    // Smaller than 1360px - menu will be hidden
+
+    .container {
+        margin-left: auto;
+    }
+
+    .app-left-panel {
+        display: none;
+
+        &.show {
+            display: block;
+            top: $header-height;
+            position: absolute;
+            height: auto;
+        }
+    }
+    .app-right-panel {
+        margin-left: 0px;
+    }
+    .app-header-panel {
+        left: 0;
+        width: 100%;
+
+        .app-header{
+            background: $offWhite;
+        }
+        
+        .app-hamburger-container {
+            display: flex;
+            float: left;
+        }
+        .app-header-thumb {
+            display: none;
+        }
+        .page-progress {
+            left: 0;
+            width: 100%;
+        }
+    }
+    .app-right-panel {
+        .app-content-area {
+            padding-top: 15px;
+        }
+    }
+}
+@include media-breakpoint-down(xs) { 
+    .app-header-panel {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+@media (max-width: 575px) {
+    // Smallest size
+
+    
+}
