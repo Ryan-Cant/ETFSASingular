@@ -163,10 +163,10 @@ Namespace API.GlobalAPI
 
       Dim RecurringContribution As Get_RecurringContribution = Nothing
       Dim c = Contract.GetContractSummary(IDNo, PortfolioTypeID)
-      Dim obj As ContractModel = ContractModel.GetContractModel(c.id)
+      Dim ContractModelObject As ContractModel = ContractModel.GetContractModel(c.id)
 
-      If Not IsNothing(obj) Then
-        Dim link As ContractModel.Link = obj.links.FirstOrDefault(Function(i) i.rel = "all_recurring_contributions")
+      If Not IsNothing(ContractModelObject) Then
+        Dim link As ContractModel.Link = ContractModelObject.links.FirstOrDefault(Function(i) i.rel = "all_recurring_contributions")
 
         If Not Singular.Misc.IsNullNothing(link) AndAlso Not String.IsNullOrEmpty(link.href) Then
           Dim [error] As String = ""
