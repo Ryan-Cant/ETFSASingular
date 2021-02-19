@@ -51,13 +51,13 @@ Namespace SystemSettings
 		<Category("Global API Settings"), Display(Description:="Constant Normal Investment Plan Name")>
 		Public Property NormalInvestmentPlanName As String
 
-		<Category("Global API Settings"), Display(Description:="Constant Tax Free Savings Plan Name")>
-		Public Property TaxFreeSavingsPlanName As String
+    <Category("Global API Settings"), Display(Description:="Constant Tax Free Savings Plan Name")>
+    Public Property TaxFreeSavingsPlanName As String
 
-		<Category("Global API Settings"), Display(Description:="Constant Retirement Annuity Plan Name")>
-		Public Property RetirementAnnuityPlanName As String
+    <Category("Global API Settings"), Display(Description:="Constant Retirement Annuity Plan Name")>
+    Public Property RetirementAnnuityPlanName As String
 
-		<Category("Global API Settings"), Display(Description:="Auto Approve Contract")>
+    <Category("Global API Settings"), Display(Description:="Auto Approve Contract")>
 		Public Property AutoApproveContract As Boolean
 
 		<Category("Global API Settings"), Display(Description:="Auto Approve Person")>
@@ -66,8 +66,8 @@ Namespace SystemSettings
 		<Category("Global API Settings"), Display(Description:="Withdrawal Type OID")>
 		Public Property WithdrawalTypeOID As String
 
-		<Category("Global API Settings"), Display(Description:="Instruments Portfolio OID")>
-		Public Property InstrumentsPortfolioOID As String
+    <Category("Global API Settings"), Display(Description:="Instruments Portfolio OID")>
+    Public Property InstrumentsPortfolioOID As String
 
     <Category("Global API Settings"), Display(Description:="Instrument Limit (max number of instruments to fetch)")>
     Public Property InstrumentLimit As Integer
@@ -91,14 +91,14 @@ Namespace SystemSettings
 #End Region
 
 #Region " Hyphen Settings "
-		<Category("Hyphen Settings"), Display(Description:="Hyphen Access Key")>
-		Public Property HyphenAccessKey As String
+    <Category("Hyphen Settings"), Display(Description:="Hyphen Access Key")>
+    Public Property HyphenAccessKey As String
 
-		<Display(Description:="Hyphen RESTful Secret Key"), CategoryAttribute("Hyphen Settings")>
-		Public Property HyphenSecretKey As String
+    <Display(Description:="Hyphen RESTful Secret Key"), CategoryAttribute("Hyphen Settings")>
+    Public Property HyphenSecretKey As String
 
 #End Region
 
-	End Class
+  End Class
 
 End Namespace
