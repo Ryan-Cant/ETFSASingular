@@ -69,14 +69,17 @@ Namespace SystemSettings
     <Category("Global API Settings"), Display(Description:="Instruments Portfolio OID")>
     Public Property InstrumentsPortfolioOID As String
 
-    <Category("Global API Settings"), Display(Description:="Instrument Limit (max number of instruments to fetch)")>
-    Public Property InstrumentLimit As Integer
+		<Category("Global API Settings"), Display(Description:="Instrument Limit (max number of instruments to fetch)")>
+		Public Property InstrumentLimit As Integer
+
+		<Category("Global API Settings"), Display(Description:="Default Brand")>
+		Public Property BrandName As String
 
 #End Region
 
 #Region " ThisIsMe API "
 
-    <Category("ThisIsMe API Settings"), Display(Description:="API Domain")>
+		<Category("ThisIsMe API Settings"), Display(Description:="API Domain")>
 		Public Property ThiIsMeAPI_Domain As String
 
 		<Category("ThisIsMe API Settings"), Display(Description:="Certificate FileName")>
