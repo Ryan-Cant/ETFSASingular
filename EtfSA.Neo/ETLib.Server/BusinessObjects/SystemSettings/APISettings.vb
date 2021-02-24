@@ -72,6 +72,9 @@ Namespace SystemSettings
     <Category("Global API Settings"), Display(Description:="Instrument Limit (max number of instruments to fetch)")>
     Public Property InstrumentLimit As Integer
 
+    <Category("Global API Settings"), Display(Description:="Default Brand")>
+    Public Property BrandName As String
+
 #End Region
 
 #Region " ThisIsMe API "

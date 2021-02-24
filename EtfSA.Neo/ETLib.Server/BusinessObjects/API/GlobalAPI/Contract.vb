@@ -34,8 +34,9 @@ Namespace API.GlobalAPI
       Dim fee_split_name As String = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).FeeSplitName
       Dim fee_split As String = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).FeeSplitOID
       Dim fee_structure_name As String = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).FeeStructureName
+      Dim brand_name As String = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).BrandName
+      Dim contract As New Contract.Post_Contract(Now.Date, agency_name, ifa_name, investor_oid, fee_split, fee_structure_name, product_name, brand_name)
 
-      Dim contract As New Contract.Post_Contract(Now.Date, agency_name, ifa_name, investor_oid, fee_split, fee_structure_name, product_name)
       Dim InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(contract, , False)
       Dim result As String = GlobalAPI.GetResponseStreamResult(contract.GetMethod, HttpWebRequestType.POST, InputJson)
 
@@ -291,7 +292,7 @@ Namespace API.GlobalAPI
     Public Class Post_Contract
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(commencement_date As Date, agency_name As String, ifa_name As String, investor_oid As String, fee_split_name As String, fee_structure_name As String, product_name As String)
+      Public Sub New(commencement_date As Date, agency_name As String, ifa_name As String, investor_oid As String, fee_split_name As String, fee_structure_name As String, product_name As String, brand_name As String)
 
         Me.agency = New c_agency(agency_name)
         Me.commencement_date = commencement_date.ToString("yyyy-MM-dd")
@@ -300,6 +301,7 @@ Namespace API.GlobalAPI
         Me.fee_split = New c_fee_split(fee_split_name)
         Me.fee_structure_name = New c_fee_structure_name(fee_structure_name)
         Me.product = New c_product(product_name)
+        Me.brand = New c_brand(brand_name)
 
       End Sub
 
@@ -311,6 +313,7 @@ Namespace API.GlobalAPI
       Public Property fee_split As c_fee_split
       Public Property fee_structure_name As c_fee_structure_name
       Public Property product As c_product
+      Public Property brand As c_brand
 
       Public Overrides Function GetMethod() As String
         Return "/rest/contracts"
@@ -382,6 +385,17 @@ Namespace API.GlobalAPI
 
       Public Sub New(product_name As String)
         MyBase.New("product", product_name)
+      End Sub
+
+      Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
+
+    End Class
+
+    Public Class c_brand
+      Inherits Base.GlobalAPIModelBase_WithID
+
+      Public Sub New(brand As String)
+        MyBase.New("brand", brand)
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
