@@ -152,13 +152,13 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Singular.Server\Singular.Server.45.vbproj">
+    <ProjectReference Include="..\..\Singular.Server\Singular.Server.472.vbproj">
       <Project>{2cb7ebc8-a8a2-441c-a6b8-a76f64b2158d}</Project>
-      <Name>Singular.Server.461</Name>
+      <Name>Singular.Server.472</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\Singular.Service\Singular.Service.461.vbproj">
+    <ProjectReference Include="..\..\Singular.Service\Singular.Service.472.vbproj">
       <Project>{ef6feada-aa15-462c-b346-13a840b0cb21}</Project>
-      <Name>Singular.Service.461</Name>
+      <Name>Singular.Service.472</Name>
     </ProjectReference>
     <ProjectReference Include="..\ETLib.Server\ET.Lib.Server.vbproj">
       <Project>{16f5d071-3939-42ac-bcd3-3008ca3185c6}</Project>

@@ -4,7 +4,7 @@ Imports ET.Lib.Investors
 Imports System.Linq
 Imports Singular.Web
 Imports System.Windows.Forms
-Imports ETLib
+Imports ET.Lib
 Imports ET.Lib.CommonData.Enums
 
 Public Class BankingDetailsAuthorisation

@@ -84,7 +84,7 @@ Public Class Global_asax
 
   Public Overrides Sub Application_Start(sender As Object, e As EventArgs)
     MyBase.Application_Start(sender, e)
-    Singular.Reporting.ProjectReportHierarchy = New ETReports.ETReportHierarchy
+    Singular.Reporting.ProjectReportHierarchy = New ET.Reports.ETReportHierarchy
 
   End Sub
   Overrides Sub Session_Start(ByVal sender As Object, ByVal e As EventArgs)

@@ -227,7 +227,7 @@
     </Compile>
     <Compile Include="CallCentre\InvestorDetails.aspx.vb">
       <DependentUpon>InvestorDetails.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="CallCentre\OperatorComments.aspx.designer.vb">
       <DependentUpon>OperatorComments.aspx</DependentUpon>
@@ -415,6 +415,7 @@
     <Content Include="Library\StatelessHandler.ashx" />
     <Content Include="HttpHandlers\IdentityCheckHandler.ashx" />
     <Content Include="HttpHandlers\Web.config" />
+    <Content Include="ET.Web.vbproj.vsspell" />
     <None Include="My Project\Application.myapp">
       <Generator>MyApplicationCodeGenerator</Generator>
       <LastGenOutput>Application.Designer.vb</LastGenOutput>
@@ -433,17 +434,17 @@
     <Folder Include="Scripts\" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Singular.Server\Singular.Server.461.vbproj">
+    <ProjectReference Include="..\..\Singular.Server\Singular.Server.472.vbproj">
       <Project>{2cb7ebc8-a8a2-441c-a6b8-a76f64b2158d}</Project>
-      <Name>Singular.Server.461</Name>
+      <Name>Singular.Server.472</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\Singular.Service\Singular.Service.461.vbproj">
+    <ProjectReference Include="..\..\Singular.Service\Singular.Service.472.vbproj">
       <Project>{ef6feada-aa15-462c-b346-13a840b0cb21}</Project>
-      <Name>Singular.Service.461</Name>
+      <Name>Singular.Service.472</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\Singular.Web\Singular.Web.461.vbproj">
+    <ProjectReference Include="..\..\Singular.Web\Singular.Web.472.vbproj">
       <Project>{5f74ab00-b5e2-47a3-8dbe-f726cb3d03cd}</Project>
-      <Name>Singular.Web.461</Name>
+      <Name>Singular.Web.472</Name>
     </ProjectReference>
     <ProjectReference Include="..\ETLib.Server\ET.Lib.Server.vbproj">
       <Project>{16f5d071-3939-42ac-bcd3-3008ca3185c6}</Project>
