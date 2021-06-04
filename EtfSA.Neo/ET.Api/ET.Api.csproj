@@ -303,7 +303,7 @@
       <Project>{8b0c0e60-c13d-41b8-b947-f36f08edb3fb}</Project>
       <Name>ET.Api.Models</Name>
     </ProjectReference>
-    <ProjectReference Include="..\ETLib.Server\ET.Lib.Server.vbproj">
+    <ProjectReference Include="..\ET.Lib.Server\ET.Lib.Server.vbproj">
       <Project>{16f5d071-3939-42ac-bcd3-3008ca3185c6}</Project>
       <Name>ET.Lib.Server</Name>
     </ProjectReference>

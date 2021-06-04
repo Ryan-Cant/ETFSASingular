@@ -7,7 +7,7 @@
 
   Using h = Helpers
 
-    h.Control(New Singular.Web.Security.UsersControl(Of ETWeb.UsersVM, ET.Lib.Security.UserList, ET.Lib.Security.User))
+    h.Control(New Singular.Web.Security.UsersControl(Of ET.Web.UsersVM, ET.Lib.Security.UserList, ET.Lib.Security.User))
 
     With h.HTMLTag("p")
       .Style.Height = "30px"

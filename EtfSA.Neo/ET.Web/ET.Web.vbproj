@@ -446,15 +446,15 @@
       <Project>{5f74ab00-b5e2-47a3-8dbe-f726cb3d03cd}</Project>
       <Name>Singular.Web.472</Name>
     </ProjectReference>
-    <ProjectReference Include="..\ETLib.Server\ET.Lib.Server.vbproj">
+    <ProjectReference Include="..\ET.Lib.Server\ET.Lib.Server.vbproj">
       <Project>{16f5d071-3939-42ac-bcd3-3008ca3185c6}</Project>
       <Name>ET.Lib.Server</Name>
     </ProjectReference>
-    <ProjectReference Include="..\ETReports\ET.Reports.vbproj">
+    <ProjectReference Include="..\ET.Reports\ET.Reports.vbproj">
       <Project>{49aafd07-d660-436d-9176-40b795b817b5}</Project>
       <Name>ET.Reports</Name>
     </ProjectReference>
-    <ProjectReference Include="..\ETService\ET.Service.vbproj">
+    <ProjectReference Include="..\ET.Service\ET.Service.vbproj">
       <Project>{3d100e0e-8219-4abb-8424-fcddf82a81e2}</Project>
       <Name>ET.Service</Name>
     </ProjectReference>
