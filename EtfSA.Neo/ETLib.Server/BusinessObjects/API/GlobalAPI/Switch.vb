@@ -91,7 +91,7 @@ Namespace API.GlobalAPI
       If ModelPortfolioInstrument Is Nothing Then
         Me.portfolio = New CommonModels.c_generic_with_id(portfolio_id)
       Else
-        Me.portfolio = New CommonModels.c_generic_with_id("model_portfolio", ModelPortfolioInstrument.Instrument)
+        Me.portfolio = New CommonModels.c_generic_with_id("model_portfolio", ModelPortfolioInstrument.InstrumentName)
       End If
     End Sub
 

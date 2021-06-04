@@ -352,7 +352,7 @@ Namespace Scheduler
             Dim contract As ETLib.API.GlobalAPI.Contract.Get_ContractSummary = ETLib.API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, portfolio.PortfolioTypeID)
             Dim apva = API.GlobalAPI.Models.AggregatePortfolio.AggregatePortfolioValueAvailableModel.GetAggregatePortfolioValueAvailableModel(investor.IDNo, portfolio.PortfolioTypeID, contract)
             'sale amounts are negative so we need to turn in to a positive
-            InstrumentAmountSell = apva.CalculateSaleSplits(modelPortfolioInstrument.Instrument, -tr.Amount)
+            InstrumentAmountSell = apva.CalculateSaleSplits(modelPortfolioInstrument.InstrumentName, -tr.Amount)
           Else
             InstrumentAmountSell = (From s In switch.TradeRequestList
                                     Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
