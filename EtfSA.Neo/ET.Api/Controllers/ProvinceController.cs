@@ -3,7 +3,7 @@
   using System.Web.Http;
   using System.Collections.Generic;
 
-  public class ProvinceController : APIReadOnlyControllerBase<ETLib.Maintenance.ROProvince, ETLib.Maintenance.ROProvinceList, Models.Province>
+  public class ProvinceController : APIReadOnlyControllerBase<ET.Lib.Maintenance.ROProvince, ET.Lib.Maintenance.ROProvinceList, Models.Province>
   {
     /// <summary>
     /// Returns all Provinces
@@ -11,7 +11,7 @@
     [HttpGet]
     public List<Models.Province> GetProvinceList()
     {
-      return GetList(ETLib.Maintenance.ROProvinceList.GetROProvinceList());
+      return GetList(ET.Lib.Maintenance.ROProvinceList.GetROProvinceList());
     }
   }
 }

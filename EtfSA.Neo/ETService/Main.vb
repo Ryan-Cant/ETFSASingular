@@ -10,11 +10,11 @@
     Singular.Service.LogFile.LoggingEnabled = False
 
     Dim mc = New Singular.Emails.SingularMailSettings.MailCredential()
-    mc.FriendlyFrom = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername
-    mc.FromAccount = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername
-    mc.FromPassword = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).GetDecryptedOutgoingMailPassword
-    mc.FromAddress = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername
-    mc.FromServer = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailServer
+    mc.FriendlyFrom = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername
+    mc.FromAccount = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername
+    mc.FromPassword = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).GetDecryptedOutgoingMailPassword
+    mc.FromAddress = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername
+    mc.FromServer = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).OutgoingMailServer
 
     Me.AddProgram(New SystemProgram)
     Me.AddProgram(New EmailScheduledProgram(mc))

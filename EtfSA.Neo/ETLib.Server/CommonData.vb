@@ -7,250 +7,250 @@ Public Class CommonData
   Public Class ETCachedLists
     Inherits Singular.CommonData.CommonDataBase(Of ETCachedLists).CachedLists
 
-    Public ReadOnly Property ROPaymentMethodList As ETLib.Maintenance.ROPaymentMethodList
+    Public ReadOnly Property ROPaymentMethodList As Maintenance.ROPaymentMethodList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROPaymentMethodList,
                             Function()
-                              Return ETLib.Maintenance.ROPaymentMethodList.GetROPaymentMethodList
+                              Return Maintenance.ROPaymentMethodList.GetROPaymentMethodList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property InstrumentList As ETLib.Maintenance.InstrumentList
+    Public ReadOnly Property InstrumentList As Maintenance.InstrumentList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.InstrumentList,
                             Function()
-                              Return ETLib.Maintenance.InstrumentList.GetInstrumentList
+                              Return Maintenance.InstrumentList.GetInstrumentList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property InvestorTypeList As ETLib.Maintenance.InvestorTypeList
+    Public ReadOnly Property InvestorTypeList As Maintenance.InvestorTypeList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.InvestorTypeList,
                             Function()
-                              Return ETLib.Maintenance.InvestorTypeList.GetInvestorTypeList
+                              Return Maintenance.InvestorTypeList.GetInvestorTypeList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property BankList As ETLib.Maintenance.BankList
+    Public ReadOnly Property BankList As Maintenance.BankList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.BankList,
                             Function()
-                              Return ETLib.Maintenance.BankList.GetBankList
+                              Return Maintenance.BankList.GetBankList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property ProvinceList As ETLib.Maintenance.ROProvinceList
+    Public ReadOnly Property ProvinceList As Maintenance.ROProvinceList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ProvinceList,
                     Function()
-                      Return ETLib.Maintenance.ROProvinceList.GetROProvinceList
+                      Return Maintenance.ROProvinceList.GetROProvinceList
                     End Function)
       End Get
 
     End Property
-    Public ReadOnly Property UserList As ETLib.Maintenance.ROUserList
+    Public ReadOnly Property UserList As Maintenance.ROUserList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.UserList,
                             Function()
-                              Return ETLib.Maintenance.ROUserList.GetROUserList
+                              Return Maintenance.ROUserList.GetROUserList
                             End Function)
       End Get
 
     End Property
 
-    Public ReadOnly Property BankAccountTypeList As ETLib.Maintenance.BankAccountTypeList
+    Public ReadOnly Property BankAccountTypeList As Maintenance.BankAccountTypeList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.BankAccountTypeList,
                             Function()
-                              Return ETLib.Maintenance.BankAccountTypeList.GetBankAccountTypeList
+                              Return Maintenance.BankAccountTypeList.GetBankAccountTypeList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property LanguageList As ETLib.Maintenance.LanguageList
+    Public ReadOnly Property LanguageList As Maintenance.LanguageList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.LanguageList,
                             Function()
-                              Return ETLib.Maintenance.LanguageList.GetLanguageList
+                              Return Maintenance.LanguageList.GetLanguageList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property PortFolioTypeList As ETLib.Maintenance.PortfolioTypeList
+    Public ReadOnly Property PortFolioTypeList As Maintenance.PortfolioTypeList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.PortFolioTypeList,
                             Function()
-                              Return ETLib.Maintenance.PortfolioTypeList.GetPortfolioTypeList
+                              Return Maintenance.PortfolioTypeList.GetPortfolioTypeList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property ThisIsMe As ETLib.API.ThisIsMeAPI
+    Public ReadOnly Property ThisIsMe As API.ThisIsMeAPI
       Get
         Return RegisterList(Singular.CommonData.ContextType.Session, Function(c) c.ThisIsMe,
                             Function()
-                              Return New ETLib.API.ThisIsMeAPI
+                              Return New API.ThisIsMeAPI
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property CallTypeList As ETLib.CallCentre.ROCallTypeList
+    Public ReadOnly Property CallTypeList As CallCentre.ROCallTypeList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.CallTypeList,
                             Function()
-                              Return ETLib.CallCentre.ROCallTypeList.GetROCallTypeList
+                              Return CallCentre.ROCallTypeList.GetROCallTypeList
                             End Function)
       End Get
     End Property
 
 
-    Public ReadOnly Property ROInvestorStatusList As ETLib.Investors.ROInvestorStatusList
+    Public ReadOnly Property ROInvestorStatusList As Investors.ROInvestorStatusList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInvestorStatusList,
                             Function()
-                              Return ETLib.Investors.ROInvestorStatusList.GetROInvestorStatusList
+                              Return Investors.ROInvestorStatusList.GetROInvestorStatusList
                             End Function)
       End Get
     End Property
 
 
 
-    Public ReadOnly Property ROTradeTypeList As ETLib.Trades.ROTradeTypeList
+    Public ReadOnly Property ROTradeTypeList As Trades.ROTradeTypeList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROTradeTypeList,
                             Function()
-                              Return ETLib.Trades.ROTradeTypeList.GetROTradeTypeList
+                              Return Trades.ROTradeTypeList.GetROTradeTypeList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property ROInstrumentRiskRatingList As ETLib.Maintenance.ROInstrumentRiskRatingList
+    Public ReadOnly Property ROInstrumentRiskRatingList As Maintenance.ROInstrumentRiskRatingList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentRiskRatingList,
                             Function()
-                              Return ETLib.Maintenance.ROInstrumentRiskRatingList.GetROInstrumentRiskRatingList
+                              Return Maintenance.ROInstrumentRiskRatingList.GetROInstrumentRiskRatingList
                             End Function)
       End Get
     End Property
 
 
-    Public ReadOnly Property ROInstrumentList As ETLib.Maintenance.ROInstrumentList
+    Public ReadOnly Property ROInstrumentList As Maintenance.ROInstrumentList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentList,
                             Function()
-                              Return ETLib.Maintenance.ROInstrumentList.GetROInstrumentList
+                              Return Maintenance.ROInstrumentList.GetROInstrumentList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property ROMaintenanceDocTypeList As ETLib.Maintenance.ROMaintenanceDocTypeList
+    Public ReadOnly Property ROMaintenanceDocTypeList As Maintenance.ROMaintenanceDocTypeList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROMaintenanceDocTypeList,
                             Function()
-                              Return ETLib.Maintenance.ROMaintenanceDocTypeList.GetROMaintenanceDocTypeList
+                              Return Maintenance.ROMaintenanceDocTypeList.GetROMaintenanceDocTypeList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property CommunicationTypeList As ETLib.Maintenance.CommunicationTypeList
+    Public ReadOnly Property CommunicationTypeList As Maintenance.CommunicationTypeList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.CommunicationTypeList,
                             Function()
-                              Return ETLib.Maintenance.CommunicationTypeList.GetCommunicationTypeList
+                              Return Maintenance.CommunicationTypeList.GetCommunicationTypeList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property RODocumentRejectionReasonList As ETLib.Maintenance.RODocumentRejectionReasonList
+    Public ReadOnly Property RODocumentRejectionReasonList As Maintenance.RODocumentRejectionReasonList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.RODocumentRejectionReasonList,
                             Function()
-                              Return ETLib.Maintenance.RODocumentRejectionReasonList.GetRODocumentRejectionReasonList
+                              Return Maintenance.RODocumentRejectionReasonList.GetRODocumentRejectionReasonList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property RODocumentTypeList As ETLib.Maintenance.RODocumentTypeList
+    Public ReadOnly Property RODocumentTypeList As Maintenance.RODocumentTypeList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.RODocumentTypeList,
                             Function()
-                              Return ETLib.Maintenance.RODocumentTypeList.GetRODocumentTypeList
+                              Return Maintenance.RODocumentTypeList.GetRODocumentTypeList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property ROInstrumentProviderList As ETLib.Maintenance.ROInstrumentProviderList
+    Public ReadOnly Property ROInstrumentProviderList As Maintenance.ROInstrumentProviderList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentProviderList,
                             Function()
-                              Return ETLib.Maintenance.ROInstrumentProviderList.GetROInstrumentProviderList
+                              Return Maintenance.ROInstrumentProviderList.GetROInstrumentProviderList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property RORegionList As ETLib.Maintenance.RORegionList
+    Public ReadOnly Property RORegionList As Maintenance.RORegionList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.RORegionList,
                             Function()
-                              Return ETLib.Maintenance.RORegionList.GetRORegionList
+                              Return Maintenance.RORegionList.GetRORegionList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property ROAssetClassList As ETLib.Maintenance.ROAssetClassList
+    Public ReadOnly Property ROAssetClassList As Maintenance.ROAssetClassList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROAssetClassList,
                             Function()
-                              Return ETLib.Maintenance.ROAssetClassList.GetROAssetClassList
+                              Return Maintenance.ROAssetClassList.GetROAssetClassList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property ROStrategyList As ETLib.Maintenance.ROStrategyList
+    Public ReadOnly Property ROStrategyList As Maintenance.ROStrategyList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROStrategyList,
                             Function()
-                              Return ETLib.Maintenance.ROStrategyList.GetROStrategyList
+                              Return Maintenance.ROStrategyList.GetROStrategyList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property ROInstrumentTypeList As ETLib.Maintenance.ROInstrumentTypeList
+    Public ReadOnly Property ROInstrumentTypeList As Maintenance.ROInstrumentTypeList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentTypeList,
                             Function()
-                              Return ETLib.Maintenance.ROInstrumentTypeList.GetROInstrumentTypeList
+                              Return Maintenance.ROInstrumentTypeList.GetROInstrumentTypeList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property ROIncomeTreatmentList As ETLib.Maintenance.ROIncomeTreatmentList
+    Public ReadOnly Property ROIncomeTreatmentList As Maintenance.ROIncomeTreatmentList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROIncomeTreatmentList,
                             Function()
-                              Return ETLib.Maintenance.ROIncomeTreatmentList.GetROIncomeTreatmentList
+                              Return Maintenance.ROIncomeTreatmentList.GetROIncomeTreatmentList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property InvestableTypeList As ETLib.Maintenance.InvestableTypeList
+    Public ReadOnly Property InvestableTypeList As Maintenance.InvestableTypeList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.InvestableTypeList,
                             Function()
-                              Return ETLib.Maintenance.InvestableTypeList.GetInvestableTypeList
+                              Return Maintenance.InvestableTypeList.GetInvestableTypeList
                             End Function)
       End Get
     End Property
 
-    Public ReadOnly Property InstrumentProviderList As ETLib.Maintenance.InstrumentProviderList
+    Public ReadOnly Property InstrumentProviderList As Maintenance.InstrumentProviderList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.InstrumentProviderList,
                             Function()
-                              Return ETLib.Maintenance.InstrumentProviderList.GetInstrumentProviderList
+                              Return Maintenance.InstrumentProviderList.GetInstrumentProviderList
                             End Function)
       End Get
     End Property

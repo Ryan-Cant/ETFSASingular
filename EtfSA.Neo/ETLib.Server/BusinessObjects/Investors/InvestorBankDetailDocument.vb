@@ -9,7 +9,7 @@ Imports Singular
 Imports Singular.Misc
 Imports Singular.DataAnnotations
 Imports System.Data.SqlClient
-Imports ETLib.CallCentre.Documents
+Imports ET.Lib.CallCentre.Documents
 
 
 
@@ -208,7 +208,7 @@ Namespace Investors
 
     Public Property Done As Integer = 0 '0=No, 1=Busy, 2=Yes
 
-    <Display(Name:="Document Rejection Reason"), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Maintenance.RODocumentRejectionReasonList), AutoSetProperties:={"RejectReason"}, AutoSetFromProperties:={"DocumentRejectionReason"})>
+    <Display(Name:="Document Rejection Reason"), Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.RODocumentRejectionReasonList), AutoSetProperties:={"RejectReason"}, AutoSetFromProperties:={"DocumentRejectionReason"})>
     Public Property DocumentRejectionReasonID As Integer
 
     Public Property RejectReason As String

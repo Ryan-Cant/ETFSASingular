@@ -20,7 +20,7 @@
     Try
 
       Dim LinksUpdated As Integer = 0
-      Dim PendingTrades = ETLib.Trades.ROTradeRequestList.GetROTradeRequestListALL(True)
+      Dim PendingTrades = ET.Lib.Trades.ROTradeRequestList.GetROTradeRequestListALL(True)
       Dim links = (From pt In PendingTrades
                    Where Not String.IsNullOrEmpty(pt.self_link)
                    Group By pt.self_link, pt.PortfolioID Into Group
@@ -31,8 +31,8 @@
         Try
 
           Dim cmd2 As Singular.CommandProc = Nothing
-          Select Case ETLib.API.GlobalAPI.Contributions.PendingDirectDebitTradeDone(link.self_link, amt)
-            Case ETLib.API.GlobalAPI.Contributions.instruction_state.Done
+          Select Case ET.Lib.API.GlobalAPI.Contributions.PendingDirectDebitTradeDone(link.self_link, amt)
+            Case ET.Lib.API.GlobalAPI.Contributions.instruction_state.Done
               Dim cmd As New Singular.CommandProc("[CmdProcs].[cmdUpdTradeLinks]")
               cmd.Parameters.AddWithValue("@PortfolioID", link.PortfolioID)
               cmd.Parameters.AddWithValue("@self_link", link.self_link)
@@ -45,7 +45,7 @@
               Else
                 LinksUpdated += 1
               End If
-            Case ETLib.API.GlobalAPI.Contributions.instruction_state.Failed
+            Case ET.Lib.API.GlobalAPI.Contributions.instruction_state.Failed
               Dim cmd As New Singular.CommandProc("[CmdProcs].[cmdUpdTradeLinks]")
               cmd.Parameters.AddWithValue("@PortfolioID", link.PortfolioID)
               cmd.Parameters.AddWithValue("@self_link", link.self_link)
@@ -58,7 +58,7 @@
               Else
                 LinksUpdated += 1
               End If
-            Case ETLib.API.GlobalAPI.Contributions.instruction_state.Cancelled
+            Case ET.Lib.API.GlobalAPI.Contributions.instruction_state.Cancelled
               Dim cmd As New Singular.CommandProc("[CmdProcs].[cmdUpdTradeLinks]")
               cmd.Parameters.AddWithValue("@PortfolioID", link.PortfolioID)
               cmd.Parameters.AddWithValue("@self_link", link.self_link)
@@ -71,7 +71,7 @@
               Else
                 LinksUpdated += 1
               End If
-            Case ETLib.API.GlobalAPI.Contributions.instruction_state.LinkNotFound
+            Case ET.Lib.API.GlobalAPI.Contributions.instruction_state.LinkNotFound
               If amt = 0 Then
                 WriteProgress("Pending Trade link not found at Global: " & link.self_link)
               End If

@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="CommunicationTypes.aspx.vb" Inherits="ETWeb.CommunicationTypes" %>
+﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="CommunicationTypes.aspx.vb" Inherits="ET.Web.CommunicationTypes" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
@@ -19,7 +19,7 @@
         End With
       End With
       With h.Div
-        With h.TableFor(Of ETLib.Maintenance.CommunicationType)(Function(c) c.CommunicationTypeList, False, False)
+        With h.TableFor(Of ET.Lib.Maintenance.CommunicationType)(Function(c) c.CommunicationTypeList, False, False)
           .Style.Width = "100%"
           .FirstRow.AddReadOnlyColumn(Function(c) c.CommunicationType).Style.Width = "237px"
           .FirstRow.AddColumn(Function(c) c.EmailTemplate)

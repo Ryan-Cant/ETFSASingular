@@ -73,7 +73,7 @@ Namespace Investors
 
       Dim crit As Criteria = criteria
       Dim taxFree As Boolean = False
-      Using cn As New SqlConnection(Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.GeneralSettings).TauDatabaseConnectionString)
+      Using cn As New SqlConnection(Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).TauDatabaseConnectionString)
         cn.Open()
         Try
           Using cm As SqlCommand = cn.CreateCommand
@@ -85,12 +85,12 @@ Namespace Investors
 
             Select Case crit.PortfolioTypeID
               Case CommonData.Enums.PortfolioTypeID.Normal
-                cm.Parameters.AddWithValue("@product", Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).NormalInvestmentPlanName)
+                cm.Parameters.AddWithValue("@product", Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).NormalInvestmentPlanName)
               Case CommonData.Enums.PortfolioTypeID.TaxFree
                 taxFree = True
-                cm.Parameters.AddWithValue("@product", Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).TaxFreeSavingsPlanName)
+                cm.Parameters.AddWithValue("@product", Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).TaxFreeSavingsPlanName)
               Case CommonData.Enums.PortfolioTypeID.RetirementAnnuity
-                cm.Parameters.AddWithValue("@product", Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).RetirementAnnuityPlanName)
+                cm.Parameters.AddWithValue("@product", Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).RetirementAnnuityPlanName)
             End Select
 
             Using sdr As New SafeDataReader(cm.ExecuteReader)

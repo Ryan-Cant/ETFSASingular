@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" CodeBehind="ReportData.aspx.vb" Inherits="ETWeb.ReportData" %>
+﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" CodeBehind="ReportData.aspx.vb" Inherits="ET.Web.ReportData" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>

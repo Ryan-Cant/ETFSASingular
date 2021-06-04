@@ -51,25 +51,25 @@ namespace ET.Api
       // Set Default mail credentials for email sending
       Singular.Emails.MailSettingsModule.MailSettings.DefaultCredential = new Singular.Emails.SingularMailSettings.MailCredential()
                 {
-                  FromServer = Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.CorrespondenceSettings>().OutgoingMailServer,
-                  FromAddress = Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.CorrespondenceSettings>().OutgoingMailAddress,
-                  FromPassword = Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.CorrespondenceSettings>().GetDecryptedOutgoingMailPassword(),
-                  FromAccount = Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.CorrespondenceSettings>().OutgoingMailUsername
+                  FromServer = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().OutgoingMailServer,
+                  FromAddress = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().OutgoingMailAddress,
+                  FromPassword = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().GetDecryptedOutgoingMailPassword(),
+                  FromAccount = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().OutgoingMailUsername
                 };
 
-      Singular.SmsSending.SmsSender.SMSProvider = Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.CorrespondenceSettings>().SMSGateway;
+      Singular.SmsSending.SmsSender.SMSProvider = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSGateway;
 
       switch (Singular.SmsSending.SmsSender.SMSProvider)
       {
         case Singular.SmsSending.SMSProviderType.Clickatell:
           {
-            ((Singular.SmsSending.ClickatellSettings)Singular.SmsSending.SmsSender.Settings).ApiID = Int32.Parse(Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.CorrespondenceSettings>().SenderID);
+            ((Singular.SmsSending.ClickatellSettings)Singular.SmsSending.SmsSender.Settings).ApiID = Int32.Parse(Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SenderID);
             break;
           }
       }
 
-      Singular.SmsSending.SmsSender.Settings.UserName = Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.CorrespondenceSettings>().UserName;
-      Singular.SmsSending.SmsSender.Settings.Password = Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.CorrespondenceSettings>().Password;
+      Singular.SmsSending.SmsSender.Settings.UserName = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().UserName;
+      Singular.SmsSending.SmsSender.Settings.Password = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().Password;
       Singular.Security.Security.PasswordPolicy = new Singular.Security.PasswordPolicyDefinition()
       {
         MinPasswordLength = 8,

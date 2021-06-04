@@ -1,11 +1,11 @@
-﻿Imports ETLib.CallCentre
-Imports ETLib.CallCentre.Documents
-Imports ETLib.Investors
+﻿Imports ET.Lib.CallCentre
+Imports ET.Lib.CallCentre.Documents
+Imports ET.Lib.Investors
 Imports System.Linq
 Imports Singular.Web
 Imports System.Windows.Forms
 Imports ETLib
-Imports ETLib.CommonData.Enums
+Imports ET.Lib.CommonData.Enums
 
 Public Class BankingDetailsAuthorisation
   Inherits ETPageBase(Of BankingDetailsAuthorisationVM)
@@ -64,7 +64,7 @@ Public Class BankingDetailsAuthorisationVM
     '    End If
     'Next
 
-    ClientDataProvider.AddDataSource("BankList", ETLib.CommonData.Lists.BankList, False)
+    ClientDataProvider.AddDataSource("BankList", ET.Lib.CommonData.Lists.BankList, False)
 
   End Sub
 
@@ -73,7 +73,7 @@ Public Class BankingDetailsAuthorisationVM
 
     Select Case Command
       Case "Save"
-        With SelectedHistory.TrySave(GetType(ETLib.Investors.InvestorList))
+        With SelectedHistory.TrySave(GetType(ET.Lib.Investors.InvestorList))
           If .Success Then
             SelectedHistory = .SavedObject
             ROInvestorList = Documents.ROInvestorList.GetROInvestorList(SelectedHistory.IDNo, -1)
@@ -166,7 +166,7 @@ Public Class BankingDetailsAuthorisationVM
                                        cmd.FetchType = Singular.CommandProc.FetchTypes.None
                                        cmd.Execute()
 
-                                       Dim mROInvestorList = ETLib.CallCentre.Documents.ROInvestorList.GetROInvestorList(mROInvestor.IDNo, -1)
+                                       Dim mROInvestorList = ET.Lib.CallCentre.Documents.ROInvestorList.GetROInvestorList(mROInvestor.IDNo, -1)
 
                                        Return mROInvestorList
 
@@ -201,7 +201,7 @@ Public Class BankingDetailsAuthorisationVM
     Try
       'Dim RejectReason As String = ""
       'If AuthType = Documents.AuthTypes.Rejected Then
-      '  For Each rejReason In ETLib.CommonData.Lists.RODocumentRejectionReasonList
+      '  For Each rejReason In ET.Lib.CommonData.Lists.RODocumentRejectionReasonList
       '    If rejReason.DocumentRejectionReasonID = DocumentRejectionReasonID Then
       '      RejectReason = rejReason.DocumentRejectionReason
       '      Exit For
@@ -220,7 +220,7 @@ Public Class BankingDetailsAuthorisationVM
         cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
 
         cProc = cProc.Execute
-        Dim mROInvestorList = ETLib.CallCentre.Documents.ROInvestorList.GetROInvestorList(IDNo, -1)
+        Dim mROInvestorList = ET.Lib.CallCentre.Documents.ROInvestorList.GetROInvestorList(IDNo, -1)
         Return mROInvestorList
       End If
     Catch ex As Exception

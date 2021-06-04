@@ -226,7 +226,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Province value
     ''' </summary>
-    <Display(Name:="Province", Description:="South african Province from the Provinces table."), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Maintenance.ROProvinceList))>
+    <Display(Name:="Province", Description:="South african Province from the Provinces table."), Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROProvinceList))>
     Public Property ProvinceID() As Integer?
       Get
         Return GetProperty(ProvinceIDProperty)
@@ -547,7 +547,7 @@ Namespace Investors
       Try
 
         Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
-        cProc.Parameters.AddWithValue("@InvestorID", ETLib.Security.ETWebSecurity.CurrentIdentity.InvestorID)
+        cProc.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
         'cProc.FetchType = CommandProc.FetchTypes.DataRow
         cProc = cProc.Execute()
 
@@ -658,7 +658,7 @@ Namespace Investors
 
     Public Shared Function GetInvestor() As Investor
 
-      Return GetInvestor(ETLib.Security.ETWebSecurity.CurrentIdentity.InvestorID)
+      Return GetInvestor(Security.ETWebSecurity.CurrentIdentity.InvestorID)
 
     End Function
 

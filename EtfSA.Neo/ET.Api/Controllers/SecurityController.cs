@@ -4,7 +4,7 @@
   using System.Collections.Generic;
   using System.Data;
   using System.Net;
-  using ETLib.Security;
+  using ET.Lib.Security;
   using System.Web.Http;
 
   /// <summary>
@@ -80,10 +80,10 @@
 
           if (Save.ErrorText.Contains("User already registered"))
           {
-            ETLib.Integration.InvestorIntegration.SendUserAlreadyRegisteredEmail(RegisterModel.EmailAddress);
+            ET.Lib.Integration.InvestorIntegration.SendUserAlreadyRegisteredEmail(RegisterModel.EmailAddress);
           }
         }
-        else if (!ETLib.Integration.InvestorIntegration.GenerateRegistrationEmail(NewReg))
+        else if (!ET.Lib.Integration.InvestorIntegration.GenerateRegistrationEmail(NewReg))
         {
           var ae = new APIValidationMessage();
           ae.Detail = "Verification Email not sent";
@@ -158,7 +158,7 @@
     public APIResponse ForgotPassword([System.Web.Http.FromBody] Models.ForgotPassword ForgotPasswordModel)
     {
       var Response = new APIResponse();
-      Response.Success = ETLib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(ForgotPasswordModel.EmailAddress);
+      Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(ForgotPasswordModel.EmailAddress);
 
       if (!Response.Success)
       {

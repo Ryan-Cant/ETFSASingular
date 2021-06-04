@@ -1,5 +1,5 @@
 <%@ Page Title="Log In" Language="vb" MasterPageFile="~/Site.Master" AutoEventWireup="false"
-    CodeBehind="Login.aspx.vb" Inherits="ETWeb.Login" %>
+    CodeBehind="Login.aspx.vb" Inherits="ET.Web.Login" %>
 
 <asp:Content ID="HeaderContent" runat="server" ContentPlaceHolderID="HeadContent">
 </asp:Content>

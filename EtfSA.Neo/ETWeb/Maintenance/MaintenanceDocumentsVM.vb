@@ -8,13 +8,13 @@ Public Class MaintenanceDocumentsVM
 
 
 
-  Public Shared MaintenanceDocumentListProperty As Csla.PropertyInfo(Of ETLib.Maintenance.MaintenanceDocumentList) = RegisterProperty(Of ETLib.Maintenance.MaintenanceDocumentList)(Function(c) c.MaintenanceDocumentList)
+  Public Shared MaintenanceDocumentListProperty As Csla.PropertyInfo(Of ET.Lib.Maintenance.MaintenanceDocumentList) = RegisterProperty(Of ET.Lib.Maintenance.MaintenanceDocumentList)(Function(c) c.MaintenanceDocumentList)
 
-  Public Property MaintenanceDocumentList As ETLib.Maintenance.MaintenanceDocumentList
+  Public Property MaintenanceDocumentList As ET.Lib.Maintenance.MaintenanceDocumentList
     Get
       Return GetProperty(MaintenanceDocumentListProperty)
     End Get
-    Set(value As ETLib.Maintenance.MaintenanceDocumentList)
+    Set(value As ET.Lib.Maintenance.MaintenanceDocumentList)
       SetProperty(MaintenanceDocumentListProperty, value)
     End Set
   End Property
@@ -23,12 +23,12 @@ Public Class MaintenanceDocumentsVM
   Protected Overrides Sub Setup()
     MyBase.Setup()
 
-    MaintenanceDocumentList = ETLib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList()
+    MaintenanceDocumentList = ET.Lib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList()
 
   End Sub
 
   <Singular.Web.WebCallable>
-  Public Shared Function SaveMaintenanceDocumentList(mMaintenanceDocumentList As ETLib.Maintenance.MaintenanceDocumentList) As Singular.Web.SaveResult
+  Public Shared Function SaveMaintenanceDocumentList(mMaintenanceDocumentList As ET.Lib.Maintenance.MaintenanceDocumentList) As Singular.Web.SaveResult
     mMaintenanceDocumentList.CheckAllRules()
     Return New Singular.Web.SaveResult(mMaintenanceDocumentList.TrySave())
 
@@ -36,9 +36,9 @@ Public Class MaintenanceDocumentsVM
 
 
   <Singular.Web.WebCallable>
-  Public Shared Function UnDoMaintenanceDocumentList(mMaintenanceDocumentList As ETLib.Maintenance.MaintenanceDocumentList) As Singular.Web.Result
+  Public Shared Function UnDoMaintenanceDocumentList(mMaintenanceDocumentList As ET.Lib.Maintenance.MaintenanceDocumentList) As Singular.Web.Result
     Return New Singular.Web.Result(Function()
-                                     Return ETLib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList()
+                                     Return ET.Lib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList()
                                    End Function)
 
   End Function
@@ -46,7 +46,7 @@ Public Class MaintenanceDocumentsVM
   '  MyBase.HandleCommand(Command, CommandArgs)
   '  Select Case Command
   '    Case "GetDocument"
-  '      Dim DocInfo = ETLib.CallCentre.Documents.RODocument.GetDocument(CommandArgs.ClientArgs)
+  '      Dim DocInfo = ET.Lib.CallCentre.Documents.RODocument.GetDocument(CommandArgs.ClientArgs)
   '      SendFile(DocInfo(0), DocInfo(1), True)
   '    Case "Save"
   '      With TrySave(MaintenanceDocumentList, True, True)

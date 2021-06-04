@@ -234,7 +234,7 @@ Namespace Trades
       With AddWebRule(PortfolioIDProperty)
         .ServerRuleFunction = Function(c)
                                 If c IsNot Nothing Then
-                                  If ETLib.Integration.InvestorIntegration.CheckReadyToInvest() Then
+                                  If Integration.InvestorIntegration.CheckReadyToInvest() Then
                                     Return ""
                                   Else
                                     Return "Investor FICA status incomplete, this is required in order to process a trade."

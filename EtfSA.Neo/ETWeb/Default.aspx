@@ -1,5 +1,5 @@
 <%@ Page Title="Home Page" Language="vb" MasterPageFile="~/Site.Master" AutoEventWireup="false"
-    CodeBehind="Default.aspx.vb" Inherits="ETWeb._Default" %>
+    CodeBehind="Default.aspx.vb" Inherits="ET.Web._Default" %>
 
 <asp:Content ID="HeaderContent" runat="server" ContentPlaceHolderID="HeadContent">
 </asp:Content>
@@ -9,13 +9,13 @@
     </h2>
     <p />
 
-    <%If ETLib.Security.ETWebSecurity.HasAuthenticatedUser Then%>
+    <%If ET.Lib.Security.ETWebSecurity.HasAuthenticatedUser Then%>
     <div>
         Users will see this text when logged in.
     </div>
     <%End If%>
 
-    <%If Not ETLib.Security.ETWebSecurity.HasAuthenticatedUser Then%>
+    <%If Not ET.Lib.Security.ETWebSecurity.HasAuthenticatedUser Then%>
     <div>
         Users will see this text when logged out.
     </div>

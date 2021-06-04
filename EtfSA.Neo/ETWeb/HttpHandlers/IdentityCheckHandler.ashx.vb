@@ -1,6 +1,6 @@
 ﻿Imports System.Web
 Imports System.Web.Services
-Imports ETLib.API.ThisIsMe.CallBacks
+Imports ET.Lib.API.ThisIsMe.CallBacks
 
 Public Class IdentityCheckHandler
   Implements System.Web.IHttpHandler
@@ -22,9 +22,9 @@ Public Class IdentityCheckHandler
             cmd = New Singular.CommandProc("CmdProcs.cmdStoreHTTPResponse", {"@Response", "@Address"}, {str, context.Request.UserAgent})
             cmd.Execute()
 
-            Dim obj As ETLib.API.ThisIsMe.CallBacks.VerificationStatusChange() = Nothing
+            Dim obj As ET.Lib.API.ThisIsMe.CallBacks.VerificationStatusChange() = Nothing
             Try
-              obj = Newtonsoft.Json.JsonConvert.DeserializeObject(Of ETLib.API.ThisIsMe.CallBacks.VerificationStatusChange())(str)
+              obj = Newtonsoft.Json.JsonConvert.DeserializeObject(Of ET.Lib.API.ThisIsMe.CallBacks.VerificationStatusChange())(str)
             Catch ex As Exception
 
             End Try
@@ -33,17 +33,17 @@ Public Class IdentityCheckHandler
             Dim InvestorFICAStatusIDAddress As Integer? = Nothing
             Dim InvestorFICAStatusTaxNumber As Integer? = Nothing
 
-            If obj IsNot Nothing AndAlso obj.Count > 0 AndAlso obj(0).triggered_alert = ETLib.API.ThisIsMeAPI.AlertType.WHEN_USER_UPDATES_SPECIFIED_MODULE_IN_PROFILE AndAlso
-              obj(0).info IsNot Nothing AndAlso obj(0).info.update_type.StartsWith(ETLib.API.ThisIsMeAPI.AlertType.USER_MODULE_STATUS_CHANGE) Then
-              If obj(0).info.update_to = ETLib.API.ThisIsMeAPI.VERIFIVATION_STATUS.VS1 Then
-                If obj(0).info.module = ETLib.API.ThisIsMeAPI.ModuleTypeNames.identity Then InvestorFICAStatusIDIdentity = ETLib.CommonData.Enums.InvestorFICAStatus.Approved
-                If obj(0).info.module = ETLib.API.ThisIsMeAPI.ModuleTypeNames.address Then InvestorFICAStatusIDAddress = ETLib.CommonData.Enums.InvestorFICAStatus.Approved
-                If obj(0).info.module = ETLib.API.ThisIsMeAPI.ModuleTypeNames.taxNumber Then InvestorFICAStatusIDAddress = ETLib.CommonData.Enums.InvestorFICAStatus.Approved
+            If obj IsNot Nothing AndAlso obj.Count > 0 AndAlso obj(0).triggered_alert = ET.Lib.API.ThisIsMeAPI.AlertType.WHEN_USER_UPDATES_SPECIFIED_MODULE_IN_PROFILE AndAlso
+              obj(0).info IsNot Nothing AndAlso obj(0).info.update_type.StartsWith(ET.Lib.API.ThisIsMeAPI.AlertType.USER_MODULE_STATUS_CHANGE) Then
+              If obj(0).info.update_to = ET.Lib.API.ThisIsMeAPI.VERIFIVATION_STATUS.VS1 Then
+                If obj(0).info.module = ET.Lib.API.ThisIsMeAPI.ModuleTypeNames.identity Then InvestorFICAStatusIDIdentity = ET.Lib.CommonData.Enums.InvestorFICAStatus.Approved
+                If obj(0).info.module = ET.Lib.API.ThisIsMeAPI.ModuleTypeNames.address Then InvestorFICAStatusIDAddress = ET.Lib.CommonData.Enums.InvestorFICAStatus.Approved
+                If obj(0).info.module = ET.Lib.API.ThisIsMeAPI.ModuleTypeNames.taxNumber Then InvestorFICAStatusIDAddress = ET.Lib.CommonData.Enums.InvestorFICAStatus.Approved
 
               Else
-                If obj(0).info.module = ETLib.API.ThisIsMeAPI.ModuleTypeNames.identity Then InvestorFICAStatusIDIdentity = ETLib.CommonData.Enums.InvestorFICAStatus.Rejected
-                If obj(0).info.module = ETLib.API.ThisIsMeAPI.ModuleTypeNames.address Then InvestorFICAStatusIDAddress = ETLib.CommonData.Enums.InvestorFICAStatus.Rejected
-                If obj(0).info.module = ETLib.API.ThisIsMeAPI.ModuleTypeNames.taxNumber Then InvestorFICAStatusIDAddress = ETLib.CommonData.Enums.InvestorFICAStatus.Rejected
+                If obj(0).info.module = ET.Lib.API.ThisIsMeAPI.ModuleTypeNames.identity Then InvestorFICAStatusIDIdentity = ET.Lib.CommonData.Enums.InvestorFICAStatus.Rejected
+                If obj(0).info.module = ET.Lib.API.ThisIsMeAPI.ModuleTypeNames.address Then InvestorFICAStatusIDAddress = ET.Lib.CommonData.Enums.InvestorFICAStatus.Rejected
+                If obj(0).info.module = ET.Lib.API.ThisIsMeAPI.ModuleTypeNames.taxNumber Then InvestorFICAStatusIDAddress = ET.Lib.CommonData.Enums.InvestorFICAStatus.Rejected
 
               End If
               Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdateFicaStatus]")

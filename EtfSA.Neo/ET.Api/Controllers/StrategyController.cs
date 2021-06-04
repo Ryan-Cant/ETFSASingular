@@ -3,7 +3,7 @@
   using System.Web.Http;
   using System.Collections.Generic;
 
-  public class StrategyController : APIControllerBase<ETLib.Maintenance.Strategy, ETLib.Maintenance.StrategyList, Models.Strategy>
+  public class StrategyController : APIControllerBase<ET.Lib.Maintenance.Strategy, ET.Lib.Maintenance.StrategyList, Models.Strategy>
   {
     /// <summary>
     /// Returns all the Strategies
@@ -11,7 +11,7 @@
     [HttpGet]
     public List<Models.Strategy> GetStrategyList()
     {
-      return GetList(ETLib.Maintenance.StrategyList.GetStrategyList());
+      return GetList(ET.Lib.Maintenance.StrategyList.GetStrategyList());
     }
   }
 }

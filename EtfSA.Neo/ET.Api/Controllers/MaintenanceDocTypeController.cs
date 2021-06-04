@@ -3,7 +3,7 @@
   using System.Collections.Generic;
   using System.Web.Http;
 
-  public class MaintenanceDocTypeController : APIControllerBase<ETLib.Maintenance.MaintenanceDocType, ETLib.Maintenance.MaintenanceDocTypeList, Models.MaintenanceDocType>
+  public class MaintenanceDocTypeController : APIControllerBase<ET.Lib.Maintenance.MaintenanceDocType, ET.Lib.Maintenance.MaintenanceDocTypeList, Models.MaintenanceDocType>
   {
     /// <summary>
     /// Returns all the Maintenance Document Types
@@ -12,7 +12,7 @@
     [System.Web.Http.AllowAnonymous]
     public List<Models.MaintenanceDocType> GetMaintenanceDocumentTypeList()
     {
-      return GetList(ETLib.Maintenance.MaintenanceDocTypeList.GetMaintenanceDocTypeList());
+      return GetList(ET.Lib.Maintenance.MaintenanceDocTypeList.GetMaintenanceDocTypeList());
     }
   }
 }

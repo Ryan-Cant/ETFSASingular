@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="OperatorComments.aspx.vb" Inherits="ETWeb.OperatorComments" %>
+﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="OperatorComments.aspx.vb" Inherits="ET.Web.OperatorComments" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
 </asp:Content>
@@ -24,7 +24,7 @@
 
       With h.Div
 
-        With Helpers.TableFor(Of ETLib.CallCentre.UserComment)(Function(c) c.UserCommentList, True, True)
+        With Helpers.TableFor(Of ET.Lib.CallCentre.UserComment)(Function(c) c.UserCommentList, True, True)
           .Style.Width = "85%"
           With .FirstRow
             With .AddColumn(Function(c) c.CallTypeID, 150)

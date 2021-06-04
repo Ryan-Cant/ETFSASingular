@@ -14,7 +14,7 @@ Namespace API
 #Region " API Details "
 
     'Private Shared Property API_DOMAIN As String = "https://avs.thisisme.com/callback.php?source=andrew" ' "https://uat.api.thisisme.com"
-    Private Shared Property API_DOMAIN As String = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).ThiIsMeAPI_Domain ' "https://uat.api.thisisme.com"
+    Private Shared Property API_DOMAIN As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).ThiIsMeAPI_Domain ' "https://uat.api.thisisme.com"
     'Private Const CertificatePath As String = "C:\Websites\CoreShares_Dev\bin\mycert.pfx"
     Public Shared ReadOnly Property CertificateFile As String
       Get
@@ -23,14 +23,14 @@ Namespace API
       End Get
     End Property
 
-    Private Shared Property CertificateFileName As String = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).ThiIsMeAPI_CertificateFileName
-    Private Shared Property CertificatePath As String = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).ThiIsMeAPI_CertificatePath
+    Private Shared Property CertificateFileName As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).ThiIsMeAPI_CertificateFileName
+    Private Shared Property CertificatePath As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).ThiIsMeAPI_CertificatePath
 
     'Public Shared ReadOnly Property CertificatePath As String
     '  Get
     '    Select Case Environment.MachineName
     '      Case "CRONWRIGHTA", "GUNTHERCH"
-    '        Return "C:\Clients\CoreShares\Development\CoreShares\ETLib.Server\mycert.pfx"
+    '        Return "C:\Clients\CoreShares\Development\CoreShares\Server\mycert.pfx"
     '      Case "SINGULARWEBS1"
     '        Return "C:\Certificates\CoreShares_ThisIsMe.pfx"
     '      Case Else
@@ -444,8 +444,8 @@ Namespace API
       If id_copy IsNot Nothing Then app.files = New List(Of ThisIsMeFile) From {id_copy}
       Dim response As String = GetHttpResponseString(AppendMethod, app.GetParamNames, app.GetParamValues, app.GetModules, app.files, "")
 
-      ETLib.API.ThisIsMeAPI.AddAlert(email_address, ETLib.API.ThisIsMeAPI.AlertType.USER_MODULE_STATUS_CHANGE, tim_id, {ModuleTypeNames.identity})
-      ETLib.API.ThisIsMeAPI.AddAlert(email_address, ETLib.API.ThisIsMeAPI.AlertType.WHEN_USER_UPDATES_SPECIFIED_MODULE_IN_PROFILE, tim_id, {ModuleTypeNames.identity})
+      API.ThisIsMeAPI.AddAlert(email_address, API.ThisIsMeAPI.AlertType.USER_MODULE_STATUS_CHANGE, tim_id, {ModuleTypeNames.identity})
+      API.ThisIsMeAPI.AddAlert(email_address, API.ThisIsMeAPI.AlertType.WHEN_USER_UPDATES_SPECIFIED_MODULE_IN_PROFILE, tim_id, {ModuleTypeNames.identity})
       Return response
 
     End Function
@@ -459,8 +459,8 @@ Namespace API
       If proof_of_address IsNot Nothing Then app.files = New List(Of ThisIsMeFile) From {proof_of_address}
       Dim response As String = GetHttpResponseString(AppendMethod, app.GetParamNames, app.GetParamValues, app.GetModules, app.files, "")
 
-      ETLib.API.ThisIsMeAPI.AddAlert(email_address, ETLib.API.ThisIsMeAPI.AlertType.USER_MODULE_STATUS_CHANGE, tim_id, {ModuleTypeNames.address})
-      ETLib.API.ThisIsMeAPI.AddAlert(email_address, ETLib.API.ThisIsMeAPI.AlertType.WHEN_USER_UPDATES_SPECIFIED_MODULE_IN_PROFILE, tim_id, {ModuleTypeNames.address})
+      API.ThisIsMeAPI.AddAlert(email_address, API.ThisIsMeAPI.AlertType.USER_MODULE_STATUS_CHANGE, tim_id, {ModuleTypeNames.address})
+      API.ThisIsMeAPI.AddAlert(email_address, API.ThisIsMeAPI.AlertType.WHEN_USER_UPDATES_SPECIFIED_MODULE_IN_PROFILE, tim_id, {ModuleTypeNames.address})
       Return response
 
     End Function
@@ -473,8 +473,8 @@ Namespace API
       If tax_doc_copy IsNot Nothing Then app.files = New List(Of ThisIsMeFile) From {tax_doc_copy}
       Dim response As String = GetHttpResponseString(AppendMethod, app.GetParamNames, app.GetParamValues, app.GetModules, app.files, "")
 
-      ETLib.API.ThisIsMeAPI.AddAlert(email_address, ETLib.API.ThisIsMeAPI.AlertType.USER_MODULE_STATUS_CHANGE, tim_id, {ModuleTypeNames.taxNumber})
-      ETLib.API.ThisIsMeAPI.AddAlert(email_address, ETLib.API.ThisIsMeAPI.AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, tim_id, {ModuleTypeNames.taxNumber})
+      API.ThisIsMeAPI.AddAlert(email_address, API.ThisIsMeAPI.AlertType.USER_MODULE_STATUS_CHANGE, tim_id, {ModuleTypeNames.taxNumber})
+      API.ThisIsMeAPI.AddAlert(email_address, API.ThisIsMeAPI.AlertType.WHEN_A_USERS_VERIFICATION_STATUS_CHANGES, tim_id, {ModuleTypeNames.taxNumber})
       Return response
 
     End Function

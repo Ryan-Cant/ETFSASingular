@@ -1,10 +1,10 @@
-﻿Imports ETLib.CallCentre
-Imports ETLib.CallCentre.Documents
-Imports ETLib.Investors
+﻿Imports ET.Lib.CallCentre
+Imports ET.Lib.CallCentre.Documents
+Imports ET.Lib.Investors
 Imports System.Linq
 Imports Singular.Web
 Imports System.Windows.Forms
-Imports ETLib.CommonData.Enums
+Imports ET.Lib.CommonData.Enums
 
 Public Class DocumentAuthorisation
   Inherits ETPageBase(Of DocumentAuthorisationVM)
@@ -34,9 +34,9 @@ Public Class DocumentAuthorisationVM
   Protected Overrides Sub Setup()
     MyBase.Setup()
 
-    UserIsInRollInd = ETLib.Security.ETWebSecurity.CurrentIdentity.IsInRole("Maintenance.Document Upload")
+    UserIsInRollInd = ET.Lib.Security.ETWebSecurity.CurrentIdentity.IsInRole("Maintenance.Document Upload")
     ROInvestorList = Documents.ROInvestorList.GetROInvestorList(Nothing)
-    ClientDataProvider.AddDataSource("BankList", ETLib.CommonData.Lists.BankList, False)
+    ClientDataProvider.AddDataSource("BankList", ET.Lib.CommonData.Lists.BankList, False)
 
   End Sub
 
@@ -153,7 +153,7 @@ Public Class DocumentAuthorisationVM
   Public Function CreateTAUProfile(InvestorID As Integer) As Singular.Web.Result
     Try
       Dim i As Investor = InvestorList.GetInvestorList(InvestorID).FirstOrDefault
-      Return ETLib.Integration.InvestorIntegration.CheckInvestorPortfolios(i)
+      Return ET.Lib.Integration.InvestorIntegration.CheckInvestorPortfolios(i)
     Catch ex As Exception
       Return New Singular.Web.Result(False, "An error occurred while submitting investor to Wealthport. ErrorID: " & Singular.Web.WebError.LogError(ex))
     End Try
@@ -188,7 +188,7 @@ Public Class DocumentAuthorisationVM
         Try
           'Dim RejectReason As String = ""
           'If AuthType = Documents.AuthTypes.Rejected Then
-          '  For Each rejReason In ETLib.CommonData.Lists.RODocumentRejectionReasonList
+          '  For Each rejReason In ET.Lib.CommonData.Lists.RODocumentRejectionReasonList
           '    If rejReason.DocumentRejectionReasonID = DocumentRejectionReasonID Then
           '      RejectReason = rejReason.DocumentRejectionReason
           '      Exit For
@@ -196,7 +196,7 @@ Public Class DocumentAuthorisationVM
           '  Next
           'End If
 
-          If AuthType = Documents.AuthTypes.Authorised AndAlso CreatedBy = ETLib.Security.ETWebSecurity.CurrentIdentity.UserID Then
+          If AuthType = Documents.AuthTypes.Authorised AndAlso CreatedBy = ET.Lib.Security.ETWebSecurity.CurrentIdentity.UserID Then
             Return New Singular.Web.Result(False, "You can't authorize a document you added.")
           End If
 

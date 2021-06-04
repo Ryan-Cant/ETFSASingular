@@ -3,7 +3,7 @@
   using System.Collections.Generic;
   using System.Web.Http;
 
-  public class LanguageController : APIControllerBase<ETLib.Maintenance.Language, ETLib.Maintenance.LanguageList, Models.Language>
+  public class LanguageController : APIControllerBase<ET.Lib.Maintenance.Language, ET.Lib.Maintenance.LanguageList, Models.Language>
   {
     /// <summary>
     /// Returns all Language Types
@@ -11,7 +11,7 @@
     [HttpGet]
     public List<Models.Language> GetLanguageList()
     {
-      return GetList(ETLib.Maintenance.LanguageList.GetLanguageList());
+      return GetList(ET.Lib.Maintenance.LanguageList.GetLanguageList());
     }
   }
 }

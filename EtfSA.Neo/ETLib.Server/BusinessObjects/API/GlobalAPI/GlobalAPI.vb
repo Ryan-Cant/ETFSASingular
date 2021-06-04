@@ -7,9 +7,9 @@ Namespace API.GlobalAPI
 
 #Region " API Details "
 
-    Private Shared API_USERNAME As String = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).API_UserName
-    Private Shared API_PASSWORD As String = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).API_Password
-    Private Shared API_DOMAIN As String = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).API_Domain
+    Private Shared API_USERNAME As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).API_UserName
+    Private Shared API_PASSWORD As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).API_Password
+    Private Shared API_DOMAIN As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).API_Domain
 
 #End Region
 
@@ -107,13 +107,13 @@ Namespace API.GlobalAPI
 
     Public Shared Function GetPartyIFAOptions() As Object
 
-      Return GetResponseStreamResult(String.Format("/rest/party/ifas/options/advisor_id=urn:tau:natural:ifa:{0}", Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).IFAName), HttpWebRequestType.GET)
+      Return GetResponseStreamResult(String.Format("/rest/party/ifas/options/advisor_id=urn:tau:natural:ifa:{0}", Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).IFAName), HttpWebRequestType.GET)
 
     End Function
 
     Public Shared Function GetContractOptions() As Object
 
-      Return GetResponseStreamResult(String.Format("/rest/contracts/options/?advisor_id=urn:tau:natural:{0}", Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).IFAName), HttpWebRequestType.GET)
+      Return GetResponseStreamResult(String.Format("/rest/contracts/options/?advisor_id=urn:tau:natural:{0}", Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).IFAName), HttpWebRequestType.GET)
 
     End Function
 
@@ -154,7 +154,7 @@ Namespace API.GlobalAPI
 
     Friend Shared Sub LogJsonResponse(Address As String, InputJson As String, OutputJson As String)
 
-      If Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).EnableGlobalAPILogging Then
+      If Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).EnableGlobalAPILogging Then
 
         Dim cmd As New Singular.CommandProc("CmdProcs.cmdLogJsonResponse",
                                             {"@Address", "@InputJson", "@OutputJson", "@CreatedBy"},
@@ -195,9 +195,9 @@ Namespace API.GlobalAPI
 
     '  Dim product_name As String = ""
     '  If TaxFreeInd Then
-    '    product_name = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).TaxFreeSavingsPlanName
+    '    product_name = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).TaxFreeSavingsPlanName
     '  Else
-    '    product_name = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).NormalInvestmentPlanName
+    '    product_name = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).NormalInvestmentPlanName
     '  End If
     '  Return product_name
 
@@ -209,11 +209,11 @@ Namespace API.GlobalAPI
 
       Select Case (PortfolioTypeID)
         Case CommonData.Enums.PortfolioTypeID.Normal
-          product_name = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).NormalInvestmentPlanName
+          product_name = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).NormalInvestmentPlanName
         Case CommonData.Enums.PortfolioTypeID.TaxFree
-          product_name = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).TaxFreeSavingsPlanName
+          product_name = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).TaxFreeSavingsPlanName
         Case CommonData.Enums.PortfolioTypeID.RetirementAnnuity
-          product_name = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).RetirementAnnuityPlanName
+          product_name = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).RetirementAnnuityPlanName
       End Select
       Return product_name
 

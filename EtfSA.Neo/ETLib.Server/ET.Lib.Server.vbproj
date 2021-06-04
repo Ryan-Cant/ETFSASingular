@@ -1,0 +1,374 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>
+    </SchemaVersion>
+    <ProjectGuid>{16F5D071-3939-42AC-BCD3-3008CA3185C6}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>ET.Lib</RootNamespace>
+    <AssemblyName>ET.Lib</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>Windows</MyType>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>ET.Lib.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>ET.Lib.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Csla">
+      <HintPath>..\..\Singular.Server\Dlls\Csla.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Data, Version=6.9.9.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+      <HintPath>..\packages\MySql.Data.6.9.9\lib\net45\MySql.Data.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=8.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.8.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RestSharp, Version=105.2.3.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\RestSharp.105.2.3\lib\net45\RestSharp.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Formatting, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.Helpers">
+      <HintPath>..\..\Singular.Web\Dlls\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Csla" />
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="Singular" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BusinessObjects\API\APIBase.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\GlobalAPI.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Banks.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\CommonModels.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Contract.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Contributions.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Instrument.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\JSON\LumpSumContribution.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\AggregatePortfolioValueAvailableModel.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\ContractModel.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\ModelPortfolioModel.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Person.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Statement.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Switch.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\tax_free_contributions.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Withdrawals.vb" />
+    <Compile Include="BusinessObjects\API\ThisIsMe\CallBacks.vb" />
+    <Compile Include="BusinessObjects\API\ThisIsMe\ThisIsMeAPI.vb" />
+    <Compile Include="BusinessObjects\CallCentre\CallType.vb" />
+    <Compile Include="BusinessObjects\CallCentre\CallTypeList.vb" />
+    <Compile Include="BusinessObjects\CallCentre\ReadOnly\ROCallType.vb" />
+    <Compile Include="BusinessObjects\CallCentre\ReadOnly\ROCallTypeList.vb" />
+    <Compile Include="BusinessObjects\CallCentre\ROBankDetail.vb" />
+    <Compile Include="BusinessObjects\CallCentre\ROBankDetailList.vb" />
+    <Compile Include="BusinessObjects\CallCentre\RODocument.vb" />
+    <Compile Include="BusinessObjects\CallCentre\RODocumentList.vb" />
+    <Compile Include="BusinessObjects\CallCentre\ROInvestor.vb" />
+    <Compile Include="BusinessObjects\CallCentre\ROInvestorList.vb" />
+    <Compile Include="BusinessObjects\CallCentre\UserComment.vb" />
+    <Compile Include="BusinessObjects\CallCentre\UserCommentList.vb" />
+    <Compile Include="BusinessObjects\HyphenVerification\HyphenRESTClient.vb" />
+    <Compile Include="BusinessObjects\HyphenVerification\HyphenVerification.vb" />
+    <Compile Include="BusinessObjects\HyphenVerification\HyphenVerificationList.vb" />
+    <Compile Include="BusinessObjects\Integration\InvestorIntegration.vb" />
+    <Compile Include="BusinessObjects\Investors\Document.vb" />
+    <Compile Include="BusinessObjects\Investors\DocumentList.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorBankDetailDocument.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorBankDetailDocumentList.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorHistory.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorHistoryList.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocument.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\AssetClass.vb" />
+    <Compile Include="BusinessObjects\Maintenance\AssetClassList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\IncomeTreatment.vb" />
+    <Compile Include="BusinessObjects\Maintenance\IncomeTreatmentList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InstrumentPortfolioType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InstrumentPortfolioTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InstrumentProvider.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InstrumentProviderList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InstrumentType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InstrumentTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InvestableType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InvestableTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROAssetClass.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROAssetClassList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROIncomeTreatment.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROIncomeTreatmentList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrumentProvider.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrumentProviderList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrumentType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrumentTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInvestorHistoryStatu.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInvestorHistoryStatuList.vb" />
+    <Compile Include="BusinessObjects\Investors\ROPortfolioDistribution.vb" />
+    <Compile Include="BusinessObjects\Investors\ROPortfolioDistributionList.vb" />
+    <Compile Include="BusinessObjects\Investors\ROTransactionSummary.vb" />
+    <Compile Include="BusinessObjects\Investors\ROTransactionSummaryList.vb" />
+    <Compile Include="BusinessObjects\Investors\Investor.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorBankDetail.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorBankDetailList.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorCommunicationPreference.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorCommunicationPreferenceList.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorDocument.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorDocumentList.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorList.vb" />
+    <Compile Include="BusinessObjects\Investors\Portfolio.vb" />
+    <Compile Include="BusinessObjects\Investors\PortfolioList.vb" />
+    <Compile Include="BusinessObjects\Investors\ROInvestorStatus.vb" />
+    <Compile Include="BusinessObjects\Investors\ROInvestorStatusList.vb" />
+    <Compile Include="BusinessObjects\Investors\ROTransactionSummaryReport.vb" />
+    <Compile Include="BusinessObjects\Investors\ROTransactionSummaryReportList.vb" />
+    <Compile Include="BusinessObjects\Library\ETBusinessBase.vb" />
+    <Compile Include="BusinessObjects\Library\ETReadOnlyBase.vb" />
+    <Compile Include="BusinessObjects\Maintenance\Bank.vb" />
+    <Compile Include="BusinessObjects\Maintenance\BankAccountType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\BankAccountTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\BankList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\CommunicationType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\CommunicationTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\DocumentRejectionReason.vb" />
+    <Compile Include="BusinessObjects\Maintenance\DocumentRejectionReasonList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\DocumentType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\DocumentTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\FAQ.vb" />
+    <Compile Include="BusinessObjects\Maintenance\FAQList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\Instrument.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InstrumentList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InstrumentRiskRating.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InstrumentRiskRatingList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InvestorType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\InvestorTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\Language.vb" />
+    <Compile Include="BusinessObjects\Maintenance\LanguageList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\MaintenanceDocType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\MaintenanceDocTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\MaintenanceDocument.vb" />
+    <Compile Include="BusinessObjects\Maintenance\MaintenanceDocumentList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\PortfolioType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\PortfolioTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrument.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrumentList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrumentRiskRating.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrumentRiskRatingList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInvestorFICAStatus.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInvestorFICAStatusList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROMaintenanceDocType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROMaintenanceDocTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROMaintenanceDocument.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROMaintenanceDocumentList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROPaymentMethod.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROPaymentMethodList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROProvince.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROProvinceList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROFAQ.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROFAQList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\RORegion.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\RORegionList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROStrategy.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROStrategyList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROUser.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROUserList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\Region.vb" />
+    <Compile Include="BusinessObjects\Maintenance\RegionList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ROAllowedCommunicationPreferenceType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ROAllowedCommunicationPreferenceTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\RODocumentRejectionReason.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\RODocumentRejectionReasonList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\RODocumentType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\RODocumentTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\Strategy.vb" />
+    <Compile Include="BusinessObjects\Maintenance\StrategyList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\TradeType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\TradeTypeList.vb" />
+    <Compile Include="BusinessObjects\Scheduler\SchedulerTradeRequest.vb" />
+    <Compile Include="BusinessObjects\Security\ChangePassword.vb" />
+    <Compile Include="BusinessObjects\Security\EmailVerification.vb" />
+    <Compile Include="BusinessObjects\Security\EmailVerificationList.vb" />
+    <Compile Include="BusinessObjects\Security\Registration.vb" />
+    <Compile Include="BusinessObjects\Security\RegistrationList.vb" />
+    <Compile Include="BusinessObjects\Security\User.vb" />
+    <Compile Include="BusinessObjects\Security\UserList.vb" />
+    <Compile Include="BusinessObjects\SystemSettings\CodeFuncAPISettings.vb" />
+    <Compile Include="BusinessObjects\SystemSettings\CorrespondenceSettings.vb" />
+    <Compile Include="BusinessObjects\SystemSettings\GeneralSettings.vb" />
+    <Compile Include="BusinessObjects\SystemSettings\APISettings.vb" />
+    <Compile Include="BusinessObjects\Trades\ReadOnly\ROBankDetailsChangedOnDate.vb" />
+    <Compile Include="BusinessObjects\Trades\ReadOnly\ROBankDetailsChangedOnDateList.vb" />
+    <Compile Include="BusinessObjects\Trades\RecurringTradeRequest.vb" />
+    <Compile Include="BusinessObjects\Trades\RecurringTradeRequestDetail.vb" />
+    <Compile Include="BusinessObjects\Trades\RecurringTradeRequestDetailList.vb" />
+    <Compile Include="BusinessObjects\Trades\RecurringTradeRequestList.vb" />
+    <Compile Include="BusinessObjects\Trades\ReadOnly\ROTradeRequest.vb" />
+    <Compile Include="BusinessObjects\Trades\ReadOnly\ROTradeRequestList.vb" />
+    <Compile Include="BusinessObjects\Trades\ReadOnly\ROTradeType.vb" />
+    <Compile Include="BusinessObjects\Trades\ReadOnly\ROTradeTypeList.vb" />
+    <Compile Include="BusinessObjects\Trades\TradeBatch.vb" />
+    <Compile Include="BusinessObjects\Trades\TradeBatchList.vb" />
+    <Compile Include="BusinessObjects\Trades\TradeRequest.vb" />
+    <Compile Include="BusinessObjects\Trades\TradeRequestList.vb" />
+    <Compile Include="CommonData.vb" />
+    <Compile Include="Helpers\MimeTypeHandler.vb" />
+    <Compile Include="Helpers\MySqlEmbeddedResource.vb" />
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Security\Crypto.vb" />
+    <Compile Include="Security\ETIdentity.vb" />
+    <Compile Include="Security\ETWebSecurity.vb" />
+    <Compile Include="Service References\Hyphen\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Service References\Hyphen\accountvalidation.wsdl" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\Hyphen\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\Hyphen\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\Hyphen\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\Hyphen\ET.Lib.Hyphen.WebService_AccountValidation_QueryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\Hyphen\ET.Lib.Hyphen.WebService_AccountValidation_Response.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\Hyphen\ET.Lib.Hyphen.WebService_AccountValidation_VerifyResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\Hyphen\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Singular.Server\Singular.Server.461.vbproj">
+      <Project>{2cb7ebc8-a8a2-441c-a6b8-a76f64b2158d}</Project>
+      <Name>Singular.Server.461</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Singular.Web\Singular.Web.461.vbproj">
+      <Project>{5f74ab00-b5e2-47a3-8dbe-f726cb3d03cd}</Project>
+      <Name>Singular.Web.461</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="BusinessObjects\Investors\MySQL\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Dlls\System.Net.Http.Formatting.dll" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

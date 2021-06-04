@@ -128,7 +128,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Province value
     ''' </summary>
-    <Display(Name:="Province", Description:=""), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Maintenance.ROProvinceList), DisplayMember:="Province", ValueMember:="ProvinceID")>
+    <Display(Name:="Province", Description:=""), Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROProvinceList), DisplayMember:="Province", ValueMember:="ProvinceID")>
     Public Property ProvinceID() As Integer?
       Get
         Return GetProperty(ProvinceIDProperty)
@@ -217,7 +217,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the User ID Changed value
     ''' </summary>
-    <Display(Name:="User ID Changed", Description:=""), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Maintenance.ROUserList), DisplayMember:="Surname", ValueMember:="UserID"),
+    <Display(Name:="User ID Changed", Description:=""), Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROUserList), DisplayMember:="Surname", ValueMember:="UserID"),
     Required(ErrorMessage:="User ID Changed required")>
     Public Property UserIDChanged() As Integer?
       Get
@@ -232,7 +232,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the User ID Authorised value
     ''' </summary>
-    <Display(Name:="User ID Authorised", Description:=""), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Maintenance.ROUserList), DisplayMember:="Surname", ValueMember:="UserID")>
+    <Display(Name:="User ID Authorised", Description:=""), Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROUserList), DisplayMember:="Surname", ValueMember:="UserID")>
     Public Property UserIDAuthorised() As Integer?
       Get
         Return GetProperty(UserIDAuthorisedProperty)

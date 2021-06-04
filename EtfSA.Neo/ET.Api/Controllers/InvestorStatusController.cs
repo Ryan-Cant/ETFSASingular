@@ -3,7 +3,7 @@
   using System.Collections.Generic;
   using System.Web.Http;
 
-  public class InvestorStatusController : APIReadOnlyControllerBase<ETLib.Investors.ROInvestorStatus, ETLib.Investors.ROInvestorStatusList, Models.InvestorStatus>
+  public class InvestorStatusController : APIReadOnlyControllerBase<ET.Lib.Investors.ROInvestorStatus, ET.Lib.Investors.ROInvestorStatusList, Models.InvestorStatus>
   {
     /// <summary>
     /// Returns all Investor Statuses
@@ -11,7 +11,7 @@
     [HttpGet]
     public List<Models.InvestorStatus> GetInvestorStatusList()
     {
-      return GetList(ETLib.Investors.ROInvestorStatusList.GetROInvestorStatusList());
+      return GetList(ET.Lib.Investors.ROInvestorStatusList.GetROInvestorStatusList());
     }
   }
 }

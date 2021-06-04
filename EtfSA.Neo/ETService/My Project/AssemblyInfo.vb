@@ -8,11 +8,11 @@ Imports System.Runtime.InteropServices
 
 ' Review the values of the assembly attributes
 
-<Assembly: AssemblyTitle("EtfSA.Service")>
-<Assembly: AssemblyDescription("")> 
-<Assembly: AssemblyCompany("")>
-<Assembly: AssemblyProduct("EtfSA.Service")>
-<Assembly: AssemblyCopyright("Copyright ©  2016")> 
+<Assembly: AssemblyTitle("ET.Service")>
+<Assembly: AssemblyDescription("")>
+<Assembly: AssemblyCompany("Singular Systems")>
+<Assembly: AssemblyProduct("ET.Service")>
+<Assembly: AssemblyCopyright("Copyright © Singular Systems 2021")>
 <Assembly: AssemblyTrademark("")> 
 
 <Assembly: ComVisible(False)>

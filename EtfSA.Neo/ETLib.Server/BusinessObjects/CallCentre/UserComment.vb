@@ -29,7 +29,7 @@ Namespace CallCentre
       End Get
     End Property
 
-    Public Shared UserIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.UserID, "User", ETLib.Security.ETWebSecurity.CurrentIdentity.UserID)
+    Public Shared UserIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.UserID, "User", Security.ETWebSecurity.CurrentIdentity.UserID)
     ''' <summary>
     ''' Gets and sets the User value
     ''' </summary>
@@ -226,7 +226,7 @@ Namespace CallCentre
           If Me.IsNew Then
             paramUserCommertID.Direction = ParameterDirection.Output
           End If
-          .Parameters.AddWithValue("@UserID", ETLib.Security.ETWebSecurity.CurrentIdentity.UserID)
+          .Parameters.AddWithValue("@UserID", Security.ETWebSecurity.CurrentIdentity.UserID)
           .Parameters.AddWithValue("@CallTypeID", GetProperty(CallTypeIDProperty))
           .Parameters.AddWithValue("@Comment", GetProperty(CommentProperty))
           '.Parameters.AddWithValue("@CommentDate", (New SmartDate(GetProperty(CommentDateProperty))).DBValue)

@@ -1,5 +1,5 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master"
-  CodeBehind="InvestorDetails.aspx.vb" Inherits="ETWeb.InvestorDetails" %>
+  CodeBehind="InvestorDetails.aspx.vb" Inherits="ET.Web.InvestorDetails" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
 </asp:Content>
@@ -22,7 +22,7 @@
         End With
       End With
 
-      With h.TableFor(Of ETLib.Investors.InvestorHistory)(Function(c) c.InvestorHistoryList, False, False)
+      With h.TableFor(Of ET.Lib.Investors.InvestorHistory)(Function(c) c.InvestorHistoryList, False, False)
 
         .FirstRow.AddReadOnlyColumn(Function(c) c.FirstName, 250)
         .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo, 250)
@@ -55,7 +55,7 @@
         .Bindings.AddDialogBinding(Function(c) c.SelectedHistory IsNot Nothing, Function(c) "Investor Details")
         .Style.Width = 500
 
-        With .Helpers.With(Of ETLib.Investors.Investor)(Function(c) c.SelectedHistory)
+        With .Helpers.With(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedHistory)
 
           .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
           .Helpers.ReadOnlyRowFor(Function(c) c.Surname)

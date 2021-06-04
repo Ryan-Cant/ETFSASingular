@@ -7,11 +7,11 @@ Imports System.Runtime.InteropServices
 ' associated with an assembly.
 
 ' Review the values of the assembly attributes
-<Assembly: AssemblyTitle("ETWeb")>
-<Assembly: AssemblyDescription("")> 
-<Assembly: AssemblyCompany("Microsoft")>
-<Assembly: AssemblyProduct("ETWeb")>
-<Assembly: AssemblyCopyright("Copyright © Microsoft 2012")> 
+<Assembly: AssemblyTitle("ET.Web")>
+<Assembly: AssemblyDescription("")>
+<Assembly: AssemblyCompany("Singular Systems")>
+<Assembly: AssemblyProduct("ET.Web")>
+<Assembly: AssemblyCopyright("Copyright © Singular Systems 2012")>
 <Assembly: AssemblyTrademark("")> 
 
 <Assembly: ComVisible(False)>
@@ -30,5 +30,5 @@ Imports System.Runtime.InteropServices
 ' by using the '*' as shown below:
 ' <Assembly: AssemblyVersion("1.0.*")> 
 
-<Assembly: AssemblyVersion(ETLib.CommonData.VersionNo)>
-<Assembly: AssemblyFileVersion(ETLib.CommonData.VersionNo)>
+<Assembly: AssemblyVersion(ET.Lib.CommonData.VersionNo)>
+<Assembly: AssemblyFileVersion(ET.Lib.CommonData.VersionNo)>

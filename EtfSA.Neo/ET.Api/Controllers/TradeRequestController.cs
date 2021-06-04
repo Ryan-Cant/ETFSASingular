@@ -3,7 +3,7 @@
   using System.Web.Http;
   using System.Collections.Generic;
 
-  public class TradeRequestController : APIControllerBase<ETLib.Trades.TradeBatch, ETLib.Trades.TradeBatchList, Models.TradeRequests.TradeRequest>
+  public class TradeRequestController : APIControllerBase<ET.Lib.Trades.TradeBatch, ET.Lib.Trades.TradeBatchList, Models.TradeRequests.TradeRequest>
   {
     /// <summary>
     /// This method create a purchase to be submitted to global when the scheduler runs.
@@ -19,9 +19,9 @@
         return OTPCheck; 
       }
       
-      var tb = ETLib.Integration.InvestorIntegration.CreatePurchaseTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.PaymentMethodID, Model.Amount);
+      var tb = ET.Lib.Integration.InvestorIntegration.CreatePurchaseTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.PaymentMethodID, Model.Amount);
       var Response = new APIResponse();
-      var save = tb.TrySave(typeof(ETLib.Trades.TradeBatchList));
+      var save = tb.TrySave(typeof(ET.Lib.Trades.TradeBatchList));
       Response.Success = save.Success;
       Response.GUID = tb.Guid;
 
@@ -56,9 +56,9 @@
         return OTPCheck;
       }
         
-      var tb = ETLib.Integration.InvestorIntegration.CreateSaleTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.Amount);
+      var tb = ET.Lib.Integration.InvestorIntegration.CreateSaleTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.Amount);
       var Response = new Api.APIResponse();
-      var save = tb.TrySave(typeof(ETLib.Trades.TradeBatchList));
+      var save = tb.TrySave(typeof(ET.Lib.Trades.TradeBatchList));
       Response.Success = save.Success;
       Response.GUID = tb.Guid;
 
@@ -91,9 +91,9 @@
         return OTPCheck;
       }
 
-      var tb = ETLib.Integration.InvestorIntegration.CreateSwitchTradeRequest(Model.PortfolioTypeID, Model.InstrumentID_From, Model.InstrumentID_To, Model.Amount);
+      var tb = ET.Lib.Integration.InvestorIntegration.CreateSwitchTradeRequest(Model.PortfolioTypeID, Model.InstrumentID_From, Model.InstrumentID_To, Model.Amount);
       var Response = new Api.APIResponse();
-      var save = tb.TrySave(typeof(ETLib.Trades.TradeBatchList));
+      var save = tb.TrySave(typeof(ET.Lib.Trades.TradeBatchList));
       Response.Success = save.Success;
       Response.GUID = tb.Guid;
 

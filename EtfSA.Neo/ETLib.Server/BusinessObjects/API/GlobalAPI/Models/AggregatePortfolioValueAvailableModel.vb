@@ -1,5 +1,5 @@
-﻿Imports ETLib.API.GlobalAPI.Base
-Imports ETLib.API.GlobalAPI.Contract
+﻿Imports ET.Lib.API.GlobalAPI.Base
+Imports ET.Lib.API.GlobalAPI.Contract
 
 Namespace API.GlobalAPI.Models.AggregatePortfolio
 

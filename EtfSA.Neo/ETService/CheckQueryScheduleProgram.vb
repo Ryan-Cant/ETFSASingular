@@ -36,7 +36,7 @@
         End If
       Next
 
-      Dim EmailAddress As String = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).EmailAddress
+      Dim EmailAddress As String = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).EmailAddress
 
       If FailedQueries <> "" AndAlso EmailAddress <> "" Then
         Dim Email = Singular.Emails.Email.NewEmail

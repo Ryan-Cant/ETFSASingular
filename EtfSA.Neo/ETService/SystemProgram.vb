@@ -8,7 +8,7 @@
   Protected Overrides Function StartSchedule() As Boolean
     WriteProgress("EtfSA System Service Started")
     WriteProgress("Scheduler Version: " & Main.SchedulerVersionNo)
-    WriteProgress("Business Layer Version: " & ETLib.CommonData.VersionNo)
+    WriteProgress("Business Layer Version: " & ET.Lib.CommonData.VersionNo)
     Return True
   End Function
 

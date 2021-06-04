@@ -211,7 +211,7 @@ Namespace Investors
             cm.CommandText = "GetProcs.getInvestorList"
 
             If Singular.Misc.IsNullNothing(crit.InvestorID, True) AndAlso crit.FetchAll = False Then
-              cm.Parameters.AddWithValue("@InvestorID", ETLib.Security.ETWebSecurity.CurrentIdentity.InvestorID)
+              cm.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
             Else
               cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
             End If

@@ -1,7 +1,7 @@
 Imports System.Web.SessionState
 
 Public Class Global_asax
-  Inherits Singular.Web.ApplicationSettings(Of ETLib.Security.ETIdentity)
+  Inherits Singular.Web.ApplicationSettings(Of ET.Lib.Security.ETIdentity)
 
   Overrides Sub Application_BeginRequest(ByVal sender As Object, ByVal e As EventArgs)
     ' Fires at the beginning of each request
@@ -24,9 +24,9 @@ Public Class Global_asax
   Protected Overrides Sub ApplicationSetup()
 
     'Set the Common Data Reset Time
-    ETLib.CommonData.DefaultLifeTime = New TimeSpan(1, 0, 0)
+    ET.Lib.CommonData.DefaultLifeTime = New TimeSpan(1, 0, 0)
     'Initialise Common Data Application Scope Lists
-    ETLib.CommonData.GetCachedLists()
+    ET.Lib.CommonData.GetCachedLists()
 
     Dim newCI As System.Globalization.CultureInfo = System.Threading.Thread.CurrentThread.CurrentCulture.Clone()
     newCI.NumberFormat.CurrencyDecimalSeparator = "."
@@ -47,26 +47,26 @@ Public Class Global_asax
     Singular.Web.Controls.DefaultButtonStyle = Singular.Web.ButtonStyle.Bootstrap
     Singular.Web.Controls.DefaultButtonPostBackType = Singular.Web.PostBackType.Ajax
     Singular.Web.Controls.DefaultDropDownType = Singular.DataAnnotations.DropDownWeb.SelectType.Combo
-    Singular.SystemSettings.RegisterSettingsClass(Of ETLib.SystemSettings.GeneralSettings)()
-    Singular.SystemSettings.RegisterSettingsClass(Of ETLib.SystemSettings.APISettings)()
-    Singular.SystemSettings.RegisterSettingsClass(Of ETLib.SystemSettings.CorrespondenceSettings)()
-    Singular.SystemSettings.RegisterSettingsClass(Of ETLib.SystemSettings.CodeFuncAPISettings)()
+    Singular.SystemSettings.RegisterSettingsClass(Of ET.Lib.SystemSettings.GeneralSettings)()
+    Singular.SystemSettings.RegisterSettingsClass(Of ET.Lib.SystemSettings.APISettings)()
+    Singular.SystemSettings.RegisterSettingsClass(Of ET.Lib.SystemSettings.CorrespondenceSettings)()
+    Singular.SystemSettings.RegisterSettingsClass(Of ET.Lib.SystemSettings.CodeFuncAPISettings)()
     Singular.Documents.Settings.DocumentHashesEnabled = True
 
 
     'Set Default mail credentials for email sending
-    Singular.Emails.MailSettings.DefaultCredential = New Singular.Emails.SingularMailSettings.MailCredential() With {.FromServer = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailServer,
-                                                                       .FromAddress = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailAddress,
-                                                                       .FromPassword = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).GetDecryptedOutgoingMailPassword,
-                                                                       .FromAccount = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername}
+    Singular.Emails.MailSettings.DefaultCredential = New Singular.Emails.SingularMailSettings.MailCredential() With {.FromServer = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).OutgoingMailServer,
+                                                                       .FromAddress = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).OutgoingMailAddress,
+                                                                       .FromPassword = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).GetDecryptedOutgoingMailPassword,
+                                                                       .FromAccount = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername}
 
-    Singular.SmsSending.SmsSender.SMSProvider = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).SMSGateway
+    Singular.SmsSending.SmsSender.SMSProvider = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).SMSGateway
     Select Case Singular.SmsSending.SmsSender.SMSProvider
       Case Singular.SmsSending.SMSProviderType.Clickatell
-        CType(Singular.SmsSending.SmsSender.Settings, Singular.SmsSending.ClickatellSettings).ApiID = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).SenderID
+        CType(Singular.SmsSending.SmsSender.Settings, Singular.SmsSending.ClickatellSettings).ApiID = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).SenderID
     End Select
-    Singular.SmsSending.SmsSender.Settings.UserName = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).UserName
-    Singular.SmsSending.SmsSender.Settings.Password = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).Password
+    Singular.SmsSending.SmsSender.Settings.UserName = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).UserName
+    Singular.SmsSending.SmsSender.Settings.Password = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).Password
 
     Singular.Security.PasswordPolicy = New Singular.Security.PasswordPolicyDefinition With {.MinPasswordLength = 8,
                                                                                             .MaxPasswordLength = 100,
@@ -91,7 +91,7 @@ Public Class Global_asax
     MyBase.Session_Start(sender, e)
 
     'Initialise Common Data Session Scope Lists
-    ETLib.CommonData.InitialiseSessionLists()
+    ET.Lib.CommonData.InitialiseSessionLists()
   End Sub
 
   Protected Sub Application_PreSendRequestHeaders()

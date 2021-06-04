@@ -20,8 +20,8 @@
     Dim sh As Singular.SaveHelper
     Try
 
-      Dim IL = ETLib.Maintenance.InstrumentList.GetInstrumentList
-      Dim GlogalInstrumentList = ETLib.API.GlobalAPI.Instrument.GetInstruments(Nothing, IL)
+      Dim IL = ET.Lib.Maintenance.InstrumentList.GetInstrumentList
+      Dim GlogalInstrumentList = ET.Lib.API.GlobalAPI.Instrument.GetInstruments(Nothing, IL)
       For Each GlogalInstrument In GlogalInstrumentList
         Dim i = IL.Where(Function(f) f.InstrumentCode.Trim.ToLower = GlogalInstrument.instrument.Trim.ToLower).FirstOrDefault
         If i IsNot Nothing Then

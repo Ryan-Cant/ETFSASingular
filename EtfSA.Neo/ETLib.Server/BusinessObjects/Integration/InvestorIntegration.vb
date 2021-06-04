@@ -1,5 +1,5 @@
 ﻿Imports System.Math
-Imports ETLib.API
+Imports ET.Lib.API
 
 Namespace Integration
 
@@ -12,7 +12,7 @@ Namespace Integration
     Public Shared Function VerifyFicaDocument(Document As Singular.Documents.Document, DocumentTypeID As Integer) As Object
 
       Dim TimResponse As Object = Nothing
-      Dim Investor = ETLib.Investors.Investor.GetInvestor()
+      Dim Investor = Investors.Investor.GetInvestor()
 
       If Not IsNothing(Investor) Then
 
@@ -20,15 +20,15 @@ Namespace Integration
         If Singular.Misc.IsNullNothingOrEmpty(Investor.tim_id) Then
 
           ' If Not then check if the Investor already exists at TIM and store the Tim_ID.
-          Dim check = ETLib.API.ThisIsMeAPI.IDCheck(Investor.IDNo)
+          Dim check = ThisIsMeAPI.IDCheck(Investor.IDNo)
           If Not IsNothing(check) AndAlso Not String.IsNullOrEmpty(check.response.tim_id) Then
             ' Save TimID to investor
             Investor.tim_id = check.response.tim_id
             Investor = Investor.SaveDirectly
           Else
             ' If they dont exist then cerate them and save the Tim_ID to the investor.
-            Dim ir As ETLib.API.ThisIsMeAPI.InviteResponse = ETLib.API.ThisIsMeAPI.Invite(Investor.FirstName, Investor.Surname, Investor.EmailAddress, Investor.Gender, Investor.Title,
-                                                                              ETLib.API.ThisIsMeAPI.CallbackURL, "", "", "")
+            Dim ir As ThisIsMeAPI.InviteResponse = ThisIsMeAPI.Invite(Investor.FirstName, Investor.Surname, Investor.EmailAddress, Investor.Gender, Investor.Title,
+                                                                              ThisIsMeAPI.CallbackURL, "", "", "")
             Investor.tim_id = ir.response.tim_id
             Investor = Investor.SaveDirectly
           End If
@@ -38,29 +38,29 @@ Namespace Integration
 
         If Not Singular.Misc.IsNullNothingOrEmpty(Investor.tim_id) Then
           ' Prepare the Document in the Required TIM format.
-          Dim tim_file As ETLib.API.ThisIsMeAPI.ThisIsMeFile = Nothing
+          Dim tim_file As ThisIsMeAPI.ThisIsMeFile = Nothing
 
 
           ' Once we have a tim_id then submit the document to TIM for verification based on its type.
           If DocumentTypeID = 1 Then
             If Document IsNot Nothing Then
-              tim_file = New ETLib.API.ThisIsMeAPI.ThisIsMeFile(ETLib.API.ThisIsMeAPI.module.identity, Document.Document, Document.DocumentName)
+              tim_file = New ThisIsMeAPI.ThisIsMeFile(ThisIsMeAPI.module.identity, Document.Document, Document.DocumentName)
             End If
             ' ID
-            TimResponse = ETLib.API.ThisIsMeAPI.AppendIdentityModule(Investor.tim_id, Investor.EmailAddress, Investor.IDNo, tim_file)
+            TimResponse = ThisIsMeAPI.AppendIdentityModule(Investor.tim_id, Investor.EmailAddress, Investor.IDNo, tim_file)
           ElseIf DocumentTypeID = 2 Then
             If Document IsNot Nothing Then
-              tim_file = New ETLib.API.ThisIsMeAPI.ThisIsMeFile(ETLib.API.ThisIsMeAPI.module.address, Document.Document, Document.DocumentName)
+              tim_file = New ThisIsMeAPI.ThisIsMeFile(ThisIsMeAPI.module.address, Document.Document, Document.DocumentName)
             End If
             ' POR
-            Dim Province = ETLib.Maintenance.ROProvinceList.GetROProvinceList().GetItem(Investor.ProvinceID).ProvinceName
-            TimResponse = ETLib.API.ThisIsMeAPI.AppendAddressModule(Investor.tim_id, Investor.EmailAddress, Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City, Province, "South Africa", tim_file)
+            Dim Province = Maintenance.ROProvinceList.GetROProvinceList().GetItem(Investor.ProvinceID).ProvinceName
+            TimResponse = ThisIsMeAPI.AppendAddressModule(Investor.tim_id, Investor.EmailAddress, Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City, Province, "South Africa", tim_file)
           ElseIf DocumentTypeID = 5 Then
             If Document IsNot Nothing Then
-              tim_file = New ETLib.API.ThisIsMeAPI.ThisIsMeFile(ETLib.API.ThisIsMeAPI.module.tax, Document.Document, Document.DocumentName)
+              tim_file = New ThisIsMeAPI.ThisIsMeFile(ThisIsMeAPI.module.tax, Document.Document, Document.DocumentName)
             End If
 
-            TimResponse = ETLib.API.ThisIsMeAPI.AppendTaxModule(Investor.tim_id, Investor.EmailAddress, Investor.TaxNumber, tim_file)
+            TimResponse = ThisIsMeAPI.AppendTaxModule(Investor.tim_id, Investor.EmailAddress, Investor.TaxNumber, tim_file)
           End If
 
         End If
@@ -80,8 +80,8 @@ Namespace Integration
                                                 CellNo As String,
                                                 PostalCode As String, AddressLine1 As String, AddressLine2 As String, Suburb As String, City As String, Province As String, Country As String,
                                                 account_type As String, bank_name As String, branch_code As String, account_number As String,
-                                                FICADocs As ETLib.Investors.InvestorDocumentList,
-                                                ByRef ErrorLog As String) As ETLib.API.ThisIsMeAPI.InviteResponse
+                                                FICADocs As Investors.InvestorDocumentList,
+                                                ByRef ErrorLog As String) As ThisIsMeAPI.InviteResponse
       'InvestorIntegration details as well
 
       Dim ir As New ThisIsMeAPI.InviteResponse
@@ -97,23 +97,23 @@ Namespace Integration
         Return ir
       End If
 
-      Dim TIMFiles As New List(Of ETLib.API.ThisIsMeAPI.ThisIsMeFile)
+      Dim TIMFiles As New List(Of ThisIsMeAPI.ThisIsMeFile)
       With TIMFiles
         For Each Doc In FICADocs
           Dim Document = Documents.Document.GetDocument(Doc.DocumentID)
           Select Case Doc.DocumentTypeID
             Case CommonData.Enums.DocumentType.Identity
-              .Add(New ETLib.API.ThisIsMeAPI.ThisIsMeFile(ETLib.API.ThisIsMeAPI.module.identity, Document.Document, Document.DocumentName))
+              .Add(New ThisIsMeAPI.ThisIsMeFile(ThisIsMeAPI.module.identity, Document.Document, Document.DocumentName))
             Case CommonData.Enums.DocumentType.ProofOfAddress
-              .Add(New ETLib.API.ThisIsMeAPI.ThisIsMeFile(ETLib.API.ThisIsMeAPI.module.address, Document.Document, Document.DocumentName))
+              .Add(New ThisIsMeAPI.ThisIsMeFile(ThisIsMeAPI.module.address, Document.Document, Document.DocumentName))
             Case CommonData.Enums.DocumentType.BankStatement
-              .Add(New ETLib.API.ThisIsMeAPI.ThisIsMeFile(ETLib.API.ThisIsMeAPI.module.bank_account, Document.Document, Document.DocumentName))
+              .Add(New ThisIsMeAPI.ThisIsMeFile(ThisIsMeAPI.module.bank_account, Document.Document, Document.DocumentName))
           End Select
 
         Next
       End With
 
-      ir = ETLib.API.ThisIsMeAPI.Invite(IDNo, FirstName, Surname, EmailAddress, gender, title,
+      ir = ThisIsMeAPI.Invite(IDNo, FirstName, Surname, EmailAddress, gender, title,
                                           CellNo,
                                           PostalCode, AddressLine1, AddressLine2, Suburb, City, Province, Country,
                                           account_type, bank_name, branch_code, account_number,
@@ -129,25 +129,25 @@ Namespace Integration
         Return False
       End If
 
-      If Investor.InvestorStatusID >= ETLib.CommonData.Enums.InvestorStatus.AllMandatesSigned Then
-        'OrElse Investor.InvestorStatusID = ETLib.CommonData.Enums.InvestorStatus.FICAFailed Then
+      If Investor.InvestorStatusID >= CommonData.Enums.InvestorStatus.AllMandatesSigned Then
+        'OrElse Investor.InvestorStatusID = CommonData.Enums.InvestorStatus.FICAFailed Then
         ErrorLog &= vbCrLf & "Correct status to submit"
         Try
 
-          Dim InvDocs = ETLib.Investors.InvestorDocumentList.GetInvestorDocumentList(Investor.InvestorID).Where(Function(c) c.DocumentTypeID = DocumentTypeID).FirstOrDefault
+          Dim InvDocs = Investors.InvestorDocumentList.GetInvestorDocumentList(Investor.InvestorID).Where(Function(c) c.DocumentTypeID = DocumentTypeID).FirstOrDefault
 
           'Get bank details and drop down items if available
-          ' Dim InvestorBankDetail As New ETLib.Investors.InvestorBankDetail
+          ' Dim InvestorBankDetail As New Investors.InvestorBankDetail
           Dim Province = ""
 
           ', BankAccountType = "", BankName = "", BranchCode = "", AccountNo = ""
 
           Dim TIMResponseError As Boolean = False
 
-          If DocumentTypeID = ETLib.CommonData.Enums.DocumentType.Identity Then
-            'ETLib.API.ThisIsMeAPI.AppendIdentityModule()
-          ElseIf DocumentTypeID = ETLib.CommonData.Enums.DocumentType.ProofOfAddress Then
-            'ETLib.API.ThisIsMeAPI.AppendAddressModule()
+          If DocumentTypeID = CommonData.Enums.DocumentType.Identity Then
+            'ThisIsMeAPI.AppendIdentityModule()
+          ElseIf DocumentTypeID = CommonData.Enums.DocumentType.ProofOfAddress Then
+            'ThisIsMeAPI.AppendAddressModule()
           Else
             Return False
           End If
@@ -182,26 +182,26 @@ Namespace Integration
 
 #Region " Trades "
 
-    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, InstrumentID As Integer, Amount As Decimal) As ETLib.Trades.RecurringTradeRequest
+    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, InstrumentID As Integer, Amount As Decimal) As Trades.RecurringTradeRequest
       Try
 
-        Dim Portfolio = ETLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
+        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
         If Portfolio IsNot Nothing Then
 
           ' First Find Unsent Recurring Trade Requests
-          Dim rtrl = ETLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(Portfolio.PortfolioID)
-          Dim rtr As ETLib.Trades.RecurringTradeRequest
+          Dim rtrl = Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(Portfolio.PortfolioID)
+          Dim rtr As Trades.RecurringTradeRequest
 
           If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
 
             'Since we dont have any unsent, check for active.. 
-            rtrl = ETLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Portfolio.PortfolioID, True)
+            rtrl = Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Portfolio.PortfolioID, True)
 
             ' Check that there is only one record returned. Otherwise we have a problem.
             If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
               ' No active, so create a new one..
-              rtr = ETLib.Trades.RecurringTradeRequest.NewRecurringTradeRequest
+              rtr = Trades.RecurringTradeRequest.NewRecurringTradeRequest
             Else
               ' Active Submitted Request found: Terminate existing and create new.
               rtrl(0).EndDate = Now
@@ -257,18 +257,18 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CancelRecurringTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer) As ETLib.Trades.RecurringTradeRequest
+    Public Shared Function CancelRecurringTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer) As Trades.RecurringTradeRequest
       Try
 
-        Dim Portfolio = ETLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
+        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
         If Portfolio IsNot Nothing Then
           ' First Create/find Existing Recurring Trade Requests
-          Dim rtrl = ETLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(Portfolio.PortfolioID)
-          Dim rtr As ETLib.Trades.RecurringTradeRequest
+          Dim rtrl = Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(Portfolio.PortfolioID)
+          Dim rtr As Trades.RecurringTradeRequest
 
           If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
-            rtrl = ETLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Portfolio.PortfolioID, True)
+            rtrl = Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Portfolio.PortfolioID, True)
             ' Check that there is only one record returned. Otherwise we have a problem.
             If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
               Return Nothing
@@ -319,15 +319,15 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreatePurchaseTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, PaymentMethodID As Integer, Amount As Decimal) As ETLib.Trades.TradeBatch
+    Public Shared Function CreatePurchaseTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, PaymentMethodID As Integer, Amount As Decimal) As Trades.TradeBatch
 
       Try
 
-        Dim Portfolio = ETLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
+        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
         If Portfolio IsNot Nothing Then
           ' First Create/find batch
-          Dim tb = ETLib.Trades.TradeBatch.NewTradeBatch
+          Dim tb = Trades.TradeBatch.NewTradeBatch
           With tb
 
             .PortfolioID = Portfolio.PortfolioID
@@ -358,16 +358,16 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreateSaleTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, Amount As Decimal, Optional Percentage As Decimal = 0.0) As ETLib.Trades.TradeBatch
+    Public Shared Function CreateSaleTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, Amount As Decimal, Optional Percentage As Decimal = 0.0) As Trades.TradeBatch
 
       Singular.Web.WebError.LogError("CreateSaleTradeRequest", "", "Entering function", "", "")
       Try
 
-        Dim Portfolio = ETLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
+        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
         If Portfolio IsNot Nothing Then
           ' First Create/find batch
-          Dim tb = ETLib.Trades.TradeBatch.NewTradeBatch
+          Dim tb = Trades.TradeBatch.NewTradeBatch
           With tb
 
             .PortfolioID = Portfolio.PortfolioID
@@ -378,8 +378,8 @@ Namespace Integration
             With tb.TradeRequestList
               Dim tr As Trades.TradeRequest = .AddNew()
               With tr
-                Singular.SystemSettings.ResetSettings(Of ETLib.SystemSettings.CodeFuncAPISettings)()
-                .ProcessBalanceCheck = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CodeFuncAPISettings).ProcessBalanceCheck
+                Singular.SystemSettings.ResetSettings(Of SystemSettings.CodeFuncAPISettings)()
+                .ProcessBalanceCheck = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.CodeFuncAPISettings).ProcessBalanceCheck
                 Try
                   .InstrumentID = InstrumentID
                 Catch ex As Exception
@@ -404,17 +404,17 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, InstrumentID_To As Integer, Amount As Decimal) As ETLib.Trades.TradeBatch
+    Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, InstrumentID_To As Integer, Amount As Decimal) As Trades.TradeBatch
 
       Try
 
 
-        Dim Portfolio = ETLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
+        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
         If Portfolio IsNot Nothing Then
 
           ' First Create/find batch
-          Dim tb = ETLib.Trades.TradeBatch.NewTradeBatch
+          Dim tb = Trades.TradeBatch.NewTradeBatch
           With tb
 
             .PortfolioID = Portfolio.PortfolioID
@@ -425,8 +425,8 @@ Namespace Integration
             With tb.TradeRequestList
               Dim tr_from As Trades.TradeRequest = .AddNew()
               With tr_from
-                Singular.SystemSettings.ResetSettings(Of ETLib.SystemSettings.CodeFuncAPISettings)()
-                .ProcessBalanceCheck = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CodeFuncAPISettings).ProcessBalanceCheck
+                Singular.SystemSettings.ResetSettings(Of SystemSettings.CodeFuncAPISettings)()
+                .ProcessBalanceCheck = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.CodeFuncAPISettings).ProcessBalanceCheck
                 .InstrumentID = InstrumentID_From
                 .Amount = -Abs(Amount)
               End With
@@ -454,7 +454,7 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CheckAvailableBalance(PortfolioID As Integer, InstrumentID As Integer, GlobalInstrumentBalance As ETLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance, Amount As Decimal, NoOfUnits As Decimal) As String
+    Public Shared Function CheckAvailableBalance(PortfolioID As Integer, InstrumentID As Integer, GlobalInstrumentBalance As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance, Amount As Decimal, NoOfUnits As Decimal) As String
 
       Dim PendingInstrumentTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, True).Where(Function(f) f.InstrumentID = InstrumentID)
       Dim PendingAmount As Decimal = 0.0
@@ -480,7 +480,7 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CheckAmountThreshold(GlobalInstrumentBalance As ETLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance, ByRef Amount As Decimal, ByRef NoOfUnits As Decimal) As Boolean
+    Public Shared Function CheckAmountThreshold(GlobalInstrumentBalance As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance, ByRef Amount As Decimal, ByRef NoOfUnits As Decimal) As Boolean
 
       If Abs(Amount) <= GlobalInstrumentBalance.ValueAvailable AndAlso Abs(Amount) >= (GlobalInstrumentBalance.ValueAvailable * 0.9) Then
         'Amount = 0
@@ -491,14 +491,14 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function GetGlobalInstrumentBalance(PortfolioID As Integer, InstrumentID As Integer) As ETLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
+    Public Shared Function GetGlobalInstrumentBalance(PortfolioID As Integer, InstrumentID As Integer) As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
 
-      Dim Investor = ETLib.Investors.Investor.GetInvestor()
+      Dim Investor = Investors.Investor.GetInvestor()
       If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then Return Nothing
 
-      Dim Instrument = ETLib.Maintenance.InstrumentList.GetInstrumentList(InstrumentID).FirstOrDefault
+      Dim Instrument = Maintenance.InstrumentList.GetInstrumentList(InstrumentID).FirstOrDefault
       Dim GlobalBalance = GetInvestorPortfolioBalance(Investor, PortfolioID)
-      Dim GlobalInstrumentBalance As ETLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance = Nothing
+      Dim GlobalInstrumentBalance As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance = Nothing
 
       If GlobalBalance IsNot Nothing AndAlso GlobalBalance.Instruments.Count > 0 Then
         GlobalInstrumentBalance = GlobalBalance.Instruments.Where(Function(f) If(Instrument.InvestableTypeID = CommonData.Enums.InvestableType.Instrument, f.InstrumentCode = Instrument.InstrumentCode, f.Instrument = Instrument.InstrumentName)).FirstOrDefault
@@ -515,8 +515,8 @@ Namespace Integration
       If System.Web.HttpContext.Current Is Nothing AndAlso Singular.Settings.CurrentUserID = 0 Then Return True
       If Debugger.IsAttached Then Return True
 
-      Dim Investor = ETLib.Investors.Investor.GetInvestor()
-      Return (Investor.InvestorStatusID >= ETLib.CommonData.Enums.InvestorStatus.FICAVerified)
+      Dim Investor = Investors.Investor.GetInvestor()
+      Return (Investor.InvestorStatusID >= CommonData.Enums.InvestorStatus.FICAVerified)
 
     End Function
 
@@ -537,11 +537,11 @@ Namespace Integration
         End If
       Next
 
-      Dim Instrument = ETLib.Maintenance.InstrumentList.GetInstrumentList(InstrumentID).FirstOrDefault
+      Dim Instrument = Maintenance.InstrumentList.GetInstrumentList(InstrumentID).FirstOrDefault
 
       Dim GlobalBalance = GetInvestorPortfolioBalance(Investor, PortfolioID)
 
-      Dim GlobalInstrumentBalance As ETLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
+      Dim GlobalInstrumentBalance As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
 
       If GlobalBalance IsNot Nothing AndAlso GlobalBalance.Instruments.Count > 0 Then
 
@@ -564,26 +564,26 @@ Namespace Integration
 
 #Region " Portfolio "
 
-    Public Shared Function GetInvestorPortfolioBalance(Investor As ETLib.Investors.Investor, PortfolioID As Integer) As GlobalAPI.Contract.PortfolioBalance
+    Public Shared Function GetInvestorPortfolioBalance(Investor As Investors.Investor, PortfolioID As Integer) As GlobalAPI.Contract.PortfolioBalance
 
       Dim ContractBalances As GlobalAPI.Contract.PortfolioBalance
 
-      Dim PortfolioList = ETLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
+      Dim PortfolioList = Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
       Dim Portfolio = PortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).First
 
       Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, True)
 
-      Dim Instruments = ETLib.Maintenance.ROInstrumentList.GetROInstrumentList()
+      Dim Instruments = Maintenance.ROInstrumentList.GetROInstrumentList()
 
       Dim IRR As Decimal = 0
 
-      IRR = ETLib.API.GlobalAPI.Contract.GetIRRCalculation(Investor.IDNo, Portfolio.PortfolioTypeID)
-      Dim ROTranSummary As ETLib.Investors.ROTransactionSummaryList
+      IRR = GlobalAPI.Contract.GetIRRCalculation(Investor.IDNo, Portfolio.PortfolioTypeID)
+      Dim ROTranSummary As Investors.ROTransactionSummaryList
 
       '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
       Dim NetContributions As Decimal = 0
       Try
-        ROTranSummary = ETLib.Investors.ROTransactionSummaryList.GetROTransactionSummaryList(Investor.IDNo, Portfolio.PortfolioTypeID)
+        ROTranSummary = Investors.ROTransactionSummaryList.GetROTransactionSummaryList(Investor.IDNo, Portfolio.PortfolioTypeID)
         NetContributions = ROTranSummary.GetNetAmount()
       Catch ex As Exception
         Singular.Web.WebError.LogError(ex, "GetROTransactionSummaryList", "Failed to get Net Contributions Value for Investor ID: " & Investor.IDNo)
@@ -593,7 +593,7 @@ Namespace Integration
       '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
       Dim Dividends As Decimal = 0
       Try
-        Dividends = ETLib.Investors.ROPortfolioDistributionList.GetROPortfolioDistributionList(Investor.IDNo, Portfolio.PortfolioTypeID).GetNetAmount()
+        Dividends = Investors.ROPortfolioDistributionList.GetROPortfolioDistributionList(Investor.IDNo, Portfolio.PortfolioTypeID).GetNetAmount()
       Catch ex As Exception
         Singular.Web.WebError.LogError(ex, "GetROPortfolioDistributionList", "Failed to get Dividend value for Investor ID: " & Investor.IDNo)
         Dividends = 0.0
@@ -664,7 +664,7 @@ Namespace Integration
 
       With ContractBalances
         For Each i In ContractBalances.Instruments
-          If i.InstrumentCode = ETLib.Maintenance.InstrumentList.GetInstrumentList(, True, , ).FirstOrDefault.InstrumentCode Then
+          If i.InstrumentCode = Maintenance.InstrumentList.GetInstrumentList(, True, , ).FirstOrDefault.InstrumentCode Then
             .AvailableBalance += -i.ValueAvailable
             .CashAvailable += i.ValueTotal
           End If
@@ -676,13 +676,13 @@ Namespace Integration
 
     End Function
 
-    Public Shared Sub CreateInvestorPortfolios(Investor As ETLib.Investors.Investor)
+    Public Shared Sub CreateInvestorPortfolios(Investor As Investors.Investor)
 
-      Dim InvestorPortfolioList As ETLib.Investors.PortfolioList = ETLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
+      Dim InvestorPortfolioList As Investors.PortfolioList = Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
 
-      For Each portfolio As ETLib.Investors.Portfolio In InvestorPortfolioList
+      For Each portfolio As Investors.Portfolio In InvestorPortfolioList
         Try
-          ETLib.API.GlobalAPI.Contract.CheckContract(Investor, portfolio, True)
+          ET.Lib.API.GlobalAPI.Contract.CheckContract(Investor, portfolio, True)
         Catch ex As Exception
           Throw New Exception(String.Format("Error creating portfolios for Investor: '{0}', PortfolioID: {1}", Investor.ToString(), portfolio.PortfolioID), ex)
         End Try
@@ -690,17 +690,17 @@ Namespace Integration
 
     End Sub
 
-    Public Shared Function CheckInvestorPortfolios(Investor As ETLib.Investors.Investor) As Singular.Web.Result
+    Public Shared Function CheckInvestorPortfolios(Investor As Investors.Investor) As Singular.Web.Result
 
-      Dim InvestorPortfolioList As ETLib.Investors.PortfolioList = ETLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
+      Dim InvestorPortfolioList As Investors.PortfolioList = Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
       Dim Message = ""
       Dim Success = True
 
-      For Each portfolio As ETLib.Investors.Portfolio In InvestorPortfolioList
+      For Each portfolio As Investors.Portfolio In InvestorPortfolioList
         Dim portfolioType = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID).PortfolioTypeName
         Try
           Dim WasAdded = False
-          If ETLib.API.GlobalAPI.Contract.CheckContract(Investor, portfolio, True, WasAdded) Then
+          If GlobalAPI.Contract.CheckContract(Investor, portfolio, True, WasAdded) Then
             If WasAdded Then
               Message += String.Format("{0} portfolio was succesfully added. <br/>", portfolioType)
             Else
@@ -721,9 +721,9 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreateAndSignPortfolio(Investor As ETLib.Investors.Investor, PortfolioTypeID As Integer) As Guid
+    Public Shared Function CreateAndSignPortfolio(Investor As Investors.Investor, PortfolioTypeID As Integer) As Guid
 
-      Dim OTP = ETLib.Security.Crypto.GenerateOTP()
+      Dim OTP = Security.Crypto.GenerateOTP()
 
       If Not IsNothing(Investor) Then
 
@@ -761,7 +761,7 @@ Namespace Integration
       Dim cProc2 As Singular.CommandProc = Nothing
       Dim cProc As New Singular.CommandProc("CmdProcs.cmdVerifyPassword",
                                          New String() {"@UserID", "@OldPassword"},
-                                         New Object() {ETLib.Security.ETWebSecurity.CurrentIdentity().UserID,
+                                         New Object() {Security.ETWebSecurity.CurrentIdentity().UserID,
                                                        Password})
       cProc.CommandType = CommandType.StoredProcedure
       cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
@@ -787,8 +787,8 @@ Namespace Integration
 
       Try
 
-        Dim NewSalt = Uri.EscapeDataString(Convert.ToBase64String(ETLib.Security.Crypto.CreateSalt()))
-        Dim EmailVerification = ETLib.Security.EmailVerification.NewEmailVerification
+        Dim NewSalt = Uri.EscapeDataString(Convert.ToBase64String(Security.Crypto.CreateSalt()))
+        Dim EmailVerification = Security.EmailVerification.NewEmailVerification
         With EmailVerification
           .EmailAddress = EmailAddress
           .EmailVerificationTypeID = EmailVerificationTypeID
@@ -796,7 +796,7 @@ Namespace Integration
           .Salt = NewSalt
         End With
 
-        Dim Save As Singular.SaveHelper = EmailVerification.TrySave(GetType(ETLib.Security.EmailVerificationList))
+        Dim Save As Singular.SaveHelper = EmailVerification.TrySave(GetType(Security.EmailVerificationList))
         With Save
           If Not .Success Then
             Throw .Error
@@ -815,13 +815,13 @@ Namespace Integration
     End Function
 
 
-    Public Shared Function GenerateRegistrationEmail(Registration As ETLib.Security.Registration) As Boolean
+    Public Shared Function GenerateRegistrationEmail(Registration As Security.Registration) As Boolean
       ' Creates a registration confirmation Email that will be sent by the scheduler.
       Dim Success As Boolean = False
       Try
         Dim Salt As String = GenerateVerificationEmailSalt(Registration.EmailAddress, CommonData.Enums.EmailVerificationType.Registration, Registration.RegistrationID)
         Dim RegLink As String
-        RegLink = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CodeFuncAPISettings).RegistrationVerificationURL
+        RegLink = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.CodeFuncAPISettings).RegistrationVerificationURL
         RegLink += Salt
 
         Dim Email = Singular.Emails.Email.NewEmail
@@ -850,7 +850,7 @@ Namespace Integration
       Try
         Dim Salt As String = GenerateVerificationEmailSalt(EmailAddress, CommonData.Enums.EmailVerificationType.ForgotPassword)
         Dim ForgotPasswordLink As String
-        ForgotPasswordLink = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CodeFuncAPISettings).ForgotPasswordURL
+        ForgotPasswordLink = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.CodeFuncAPISettings).ForgotPasswordURL
         ForgotPasswordLink += Salt
 
         Dim Email = Singular.Emails.Email.NewEmail
@@ -881,9 +881,9 @@ Namespace Integration
     ''' <param name="CellNo">If Update is Required</param>
     ''' <returns></returns>
     ''' <remarks></remarks>
-    Public Shared Function SendOTP(Investor As ETLib.Investors.Investor, Optional CommunicationPreferenceTypeID As Integer = 0, Optional CellNo As String = "") As Boolean
+    Public Shared Function SendOTP(Investor As Investors.Investor, Optional CommunicationPreferenceTypeID As Integer = 0, Optional CellNo As String = "") As Boolean
 
-      Dim OTP = ETLib.Security.Crypto.GenerateOTP()
+      Dim OTP = Security.Crypto.GenerateOTP()
 
       If Not IsNothing(Investor) Then
 
@@ -940,7 +940,7 @@ Namespace Integration
     End Function
 
 
-    Public Shared Function SendOTPChangeCellNo(Investor As ETLib.Investors.Investor, CellNo As String) As String
+    Public Shared Function SendOTPChangeCellNo(Investor As Investors.Investor, CellNo As String) As String
 
       Dim OTPEmail As String = ""
       Dim OTPSMS As String = ""
@@ -954,10 +954,10 @@ Namespace Integration
         If Singular.Misc.IsNullNothingOrEmpty(CellNo) OrElse Investor.CellNo = CellNo Then Return "Cell number has not changed or was not supplied."
 
         'Always verify Cell No with an SMS.
-        OTPSMS = ETLib.Security.Crypto.GenerateOTP()
+        OTPSMS = Security.Crypto.GenerateOTP()
         ' If the user is Capturing their Cell for the first time, we only verify VIA SMS.
         If Investor.InvestorStatusID >= CommonData.Enums.InvestorStatus.OTPMethodDefined Then ' Not Singular.Misc.IsNullNothingOrEmpty(Investor.CellNo)
-          OTPEmail = ETLib.Security.Crypto.GenerateOTP()
+          OTPEmail = Security.Crypto.GenerateOTP()
         End If
         OTPCombined = OTPSMS & OTPEmail
 
@@ -1007,9 +1007,9 @@ Namespace Integration
     End Function
 
 
-    Public Shared Function SendOTPChangeOTPMethod(Investor As ETLib.Investors.Investor, CommunicationPreferenceTypeID As Integer) As String
+    Public Shared Function SendOTPChangeOTPMethod(Investor As Investors.Investor, CommunicationPreferenceTypeID As Integer) As String
 
-      Dim OTP = ETLib.Security.Crypto.GenerateOTP()
+      Dim OTP = Security.Crypto.GenerateOTP()
 
       ' We need to ensure that this method checks to see if its the first time we are setting the method, in which case we only need to verify if its SMS.
 
@@ -1051,7 +1051,7 @@ Namespace Integration
         Else
           'We do not have a default OTP method yet, therefore we must create the defaults without sending verification.
           UpdateInvestorCommunicationPreferences(Investor, CommunicationPreferenceTypeID)
-          Investor.TrySave(GetType(ETLib.Investors.InvestorList))
+          Investor.TrySave(GetType(Investors.InvestorList))
         End If
 
         Return "Success"
@@ -1062,7 +1062,7 @@ Namespace Integration
     End Function
 
 
-    Public Shared Function VerifyOTP(Investor As ETLib.Investors.Investor, OTP As String) As String
+    Public Shared Function VerifyOTP(Investor As Investors.Investor, OTP As String) As String
 
       If Not IsNothing(Investor) Then
 
@@ -1088,7 +1088,7 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function VerifyOTPCellNo(Investor As ETLib.Investors.Investor, OTP As String) As String
+    Public Shared Function VerifyOTPCellNo(Investor As Investors.Investor, OTP As String) As String
 
       If Not IsNothing(Investor) Then
 
@@ -1106,7 +1106,7 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function VerifyOTPMethod(Investor As ETLib.Investors.Investor, OTP As String) As String
+    Public Shared Function VerifyOTPMethod(Investor As Investors.Investor, OTP As String) As String
 
       If Not IsNothing(Investor) Then
 
@@ -1118,10 +1118,10 @@ Namespace Integration
         cProc = cProc.Execute()
 
         If cProc.DataRow(0).ToString = "Success" Then
-          Dim UpdatedInvestor = ETLib.Investors.Investor.GetInvestor()
+          Dim UpdatedInvestor = Investors.Investor.GetInvestor()
           Dim OTPPreference As Investors.InvestorCommunicationPreference = UpdatedInvestor.InvestorCommunicationPreferenceList.GetItemByType(CommonData.Enums.CommunicationTypes.OTP)
           UpdateInvestorCommunicationPreferences(UpdatedInvestor, OTPPreference.CommunicationPreferenceTypeID)
-          UpdatedInvestor.TrySave(GetType(ETLib.Investors.InvestorList))
+          UpdatedInvestor.TrySave(GetType(Investors.InvestorList))
         End If
 
         Return cProc.DataRow(0).ToString
@@ -1133,7 +1133,7 @@ Namespace Integration
     End Function
 
 
-    Public Shared Function GetDetailedStatementFromGlobal(Investor As ETLib.Investors.Investor, PortfolioTypeID As Integer, StartDate As Date, EndDate As Date) As Singular.Documents.Document
+    Public Shared Function GetDetailedStatementFromGlobal(Investor As Investors.Investor, PortfolioTypeID As Integer, StartDate As Date, EndDate As Date) As Singular.Documents.Document
 
 
       Dim DetailedStatement = Singular.Documents.Document.NewDocument
@@ -1141,10 +1141,10 @@ Namespace Integration
 
       'If DetailedStatement Is Nothing Then
       Try
-        Dim Portfolio = ETLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID, Investor.InvestorID)
+        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID, Investor.InvestorID)
 
         With Portfolio
-          Dim GlobalDoc As Object = ETLib.API.GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, PortfolioTypeID, StartDate, EndDate)
+          Dim GlobalDoc As Object = GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, PortfolioTypeID, StartDate, EndDate)
           Select Case Portfolio.PortfolioTypeID
             Case CommonData.Enums.PortfolioTypeID.Normal
               DetailedStatement.DocumentName = "Normal_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
@@ -1176,13 +1176,13 @@ Namespace Integration
         Dim StartDate As Date = Singular.Misc.Dates.DateMonthStart(DateAdd(DateInterval.Month, -1, Now))
         Dim EndDate As Date = Singular.Misc.Dates.DateMonthEnd(StartDate)
 
-        Dim InvestorList = ETLib.Investors.InvestorList.GetInvestorListAll().Where(Function(f) f.InvestorStatusID >= ETLib.CommonData.Enums.InvestorStatus.ReadyToInvest)
+        Dim InvestorList = Investors.InvestorList.GetInvestorListAll().Where(Function(f) f.InvestorStatusID >= CommonData.Enums.InvestorStatus.ReadyToInvest)
         For Each Investor In InvestorList
-          Dim PortfolioList = ETLib.Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
+          Dim PortfolioList = Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
           For Each Portfolio In PortfolioList
             Dim DetailedStatement As Singular.Documents.Document
 
-            DetailedStatement = ETLib.Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, Portfolio.PortfolioTypeID, StartDate, EndDate)
+            DetailedStatement = Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, Portfolio.PortfolioTypeID, StartDate, EndDate)
             If Not IsNothing(DetailedStatement) Then
               Dim Email = Singular.Emails.Email.NewEmail
               Dim EmailAttactment = Singular.Emails.EmailAttachment.NewEmailAttachment(DetailedStatement.DocumentName, DetailedStatement.Document)
@@ -1209,24 +1209,24 @@ Namespace Integration
     End Function
 
 
-    Public Shared Sub UpdateInvestorCommunicationPreferences(ByRef Investor As ETLib.Investors.Investor, OTPMethod As Integer)
+    Public Shared Sub UpdateInvestorCommunicationPreferences(ByRef Investor As Investors.Investor, OTPMethod As Integer)
       ' Communication Preferences
       ' BBishop: At the time of implementing, OTP was the only communication preference exposed to the front end
       ' and all other communication preferences were defaulted to the same as the OTP preference. 
       ' This fuctionality has been future proofed using the CommunicationPreferenceType and AllowedCommunicationPreferenceType objects 
       ' which should be used when more communication preferences are exposed
       If Investor.InvestorCommunicationPreferenceList IsNot Nothing AndAlso Investor.InvestorCommunicationPreferenceList.Count > 0 Then
-        For Each icp As ETLib.Investors.InvestorCommunicationPreference In Investor.InvestorCommunicationPreferenceList
+        For Each icp As Investors.InvestorCommunicationPreference In Investor.InvestorCommunicationPreferenceList
           Select Case icp.CommunicationTypeID
-            Case ETLib.CommonData.Enums.CommunicationTypes.OTP ' OTP
+            Case CommonData.Enums.CommunicationTypes.OTP ' OTP
               icp.CommunicationPreferenceTypeID = OTPMethod
-            Case ETLib.CommonData.Enums.CommunicationTypes.Statement ' Statement
-              icp.CommunicationPreferenceTypeID = ETLib.CommonData.Enums.CommunicationPreferenceType.Email ' Statements can only be sent by Email
-            Case ETLib.CommonData.Enums.CommunicationTypes.TradeInstructionNotification ' Trade Instruction Notification
+            Case CommonData.Enums.CommunicationTypes.Statement ' Statement
+              icp.CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email ' Statements can only be sent by Email
+            Case CommonData.Enums.CommunicationTypes.TradeInstructionNotification ' Trade Instruction Notification
               icp.CommunicationPreferenceTypeID = OTPMethod
-            Case ETLib.CommonData.Enums.CommunicationTypes.CashDepositsOrWithdrawalsNotification ' Cash Deposits/Withdrawals Notification
+            Case CommonData.Enums.CommunicationTypes.CashDepositsOrWithdrawalsNotification ' Cash Deposits/Withdrawals Notification
               icp.CommunicationPreferenceTypeID = OTPMethod
-            Case ETLib.CommonData.Enums.CommunicationTypes.LoginNotification ' Login Notification
+            Case CommonData.Enums.CommunicationTypes.LoginNotification ' Login Notification
               icp.CommunicationPreferenceTypeID = OTPMethod
           End Select
         Next
@@ -1234,27 +1234,27 @@ Namespace Integration
         If OTPMethod <> 0 Then
           ' OTP
           With Investor.InvestorCommunicationPreferenceList.AddNew()
-            .CommunicationTypeID = ETLib.CommonData.Enums.CommunicationTypes.OTP
+            .CommunicationTypeID = CommonData.Enums.CommunicationTypes.OTP
             .CommunicationPreferenceTypeID = OTPMethod
           End With
           ' Statement
           With Investor.InvestorCommunicationPreferenceList.AddNew()
-            .CommunicationTypeID = ETLib.CommonData.Enums.CommunicationTypes.Statement
-            .CommunicationPreferenceTypeID = ETLib.CommonData.Enums.CommunicationPreferenceType.Email
+            .CommunicationTypeID = CommonData.Enums.CommunicationTypes.Statement
+            .CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email
           End With
           ' Trade Instruction Notification
           With Investor.InvestorCommunicationPreferenceList.AddNew()
-            .CommunicationTypeID = ETLib.CommonData.Enums.CommunicationTypes.TradeInstructionNotification
+            .CommunicationTypeID = CommonData.Enums.CommunicationTypes.TradeInstructionNotification
             .CommunicationPreferenceTypeID = OTPMethod
           End With
           ' Cash Deposits/Withdrawals Notification
           With Investor.InvestorCommunicationPreferenceList.AddNew()
-            .CommunicationTypeID = ETLib.CommonData.Enums.CommunicationTypes.CashDepositsOrWithdrawalsNotification
+            .CommunicationTypeID = CommonData.Enums.CommunicationTypes.CashDepositsOrWithdrawalsNotification
             .CommunicationPreferenceTypeID = OTPMethod
           End With
           ' Login Notification
           With Investor.InvestorCommunicationPreferenceList.AddNew()
-            .CommunicationTypeID = ETLib.CommonData.Enums.CommunicationTypes.LoginNotification
+            .CommunicationTypeID = CommonData.Enums.CommunicationTypes.LoginNotification
             .CommunicationPreferenceTypeID = OTPMethod
           End With
         End If
@@ -1285,13 +1285,13 @@ Namespace Integration
 
 #Region " Instruments "
 
-    Public Shared Sub UpdateInstrumentListPrices(ByRef InstrumentList As ETLib.Maintenance.InstrumentList)
+    Public Shared Sub UpdateInstrumentListPrices(ByRef InstrumentList As Maintenance.InstrumentList)
 
       ' Fetch Instrument list from Global and match instruments on Code.
       ' Then update the Prices on Instrument List
 
-      Dim GlobalInstrumentList As ETLib.API.GlobalAPI.Instrument.Get_InstrumentList
-      GlobalInstrumentList = ETLib.API.GlobalAPI.Instrument.GetInstruments
+      Dim GlobalInstrumentList As GlobalAPI.Instrument.Get_InstrumentList
+      GlobalInstrumentList = GlobalAPI.Instrument.GetInstruments
 
       If Not GlobalInstrumentList Is Nothing AndAlso Not InstrumentList Is Nothing Then
         For Each Instrument In InstrumentList
@@ -1316,24 +1316,24 @@ Namespace Integration
 
 #Region " Generic "
 
-    Public Shared Function GetPortfolioObject(guidString As String) As ETLib.Investors.Portfolio
-      Return ETLib.Investors.PortfolioList.GetPortfolioList(Guid.Parse(guidString)).GetItem(Guid.Parse(guidString))
+    Public Shared Function GetPortfolioObject(guidString As String) As Investors.Portfolio
+      Return Investors.PortfolioList.GetPortfolioList(Guid.Parse(guidString)).GetItem(Guid.Parse(guidString))
     End Function
 
-    Public Shared Function GetPortfolioObject(PortfolioTypeID As Integer) As ETLib.Investors.Portfolio
-      Return ETLib.Investors.PortfolioList.GetPortfolioList().Where(Function(f) f.PortfolioTypeID = PortfolioTypeID).FirstOrDefault
+    Public Shared Function GetPortfolioObject(PortfolioTypeID As Integer) As Investors.Portfolio
+      Return Investors.PortfolioList.GetPortfolioList().Where(Function(f) f.PortfolioTypeID = PortfolioTypeID).FirstOrDefault
     End Function
 
-    Public Shared Function GetPortfolioObject(PortfolioTypeID As Integer, InvestorID As Integer) As ETLib.Investors.Portfolio
-      Return ETLib.Investors.PortfolioList.GetPortfolioList(InvestorID, Nothing).Where(Function(f) f.PortfolioTypeID = PortfolioTypeID).FirstOrDefault
+    Public Shared Function GetPortfolioObject(PortfolioTypeID As Integer, InvestorID As Integer) As Investors.Portfolio
+      Return Investors.PortfolioList.GetPortfolioList(InvestorID, Nothing).Where(Function(f) f.PortfolioTypeID = PortfolioTypeID).FirstOrDefault
     End Function
 
-    Public Shared Function MarkReadyToInvest(Investor As ETLib.Investors.Investor) As Boolean
+    Public Shared Function MarkReadyToInvest(Investor As Investors.Investor) As Boolean
 
       Try
         If Investor.InvestorStatusID = 8 Then
           Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdReadyToInvest]")
-          cProc.Parameters.AddWithValue("@InvestorID", ETLib.Security.ETWebSecurity.CurrentIdentity.InvestorID)
+          cProc.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
           'cProc.FetchType = CommandProc.FetchTypes.DataRow
           cProc = cProc.Execute()
         Else

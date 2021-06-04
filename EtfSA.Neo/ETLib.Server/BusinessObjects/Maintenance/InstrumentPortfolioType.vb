@@ -49,7 +49,7 @@ Namespace Maintenance
     ''' </summary>
     <Display(Name:="Instrument", Description:=""),
     Required(ErrorMessage:="Instrument required"),
-    Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Maintenance.InstrumentList))>
+    Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.InstrumentList))>
     Public Property InstrumentID() As Integer?
       Get
         Return GetProperty(InstrumentIDProperty)

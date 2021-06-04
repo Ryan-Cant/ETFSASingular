@@ -5,7 +5,7 @@
   using System.Linq;
   using System.Web.Http;
 
-  public class InvestorDocumentController : APIControllerBase<ETLib.Investors.InvestorDocument, ETLib.Investors.InvestorDocumentList, Models.InvestorDocument>
+  public class InvestorDocumentController : APIControllerBase<ET.Lib.Investors.InvestorDocument, ET.Lib.Investors.InvestorDocumentList, Models.InvestorDocument>
   {
     /// <summary>
     /// This method returns the Investor document based  on the guiString passed as a parameter
@@ -13,7 +13,7 @@
     [HttpGet]
     public Models.InvestorDocument GetInvestorDocument(string guidString)
     {
-      return GetItem(ETLib.Investors.InvestorDocumentList.GetInvestorDocumentList(Guid.Parse(guidString)).FirstOrDefault());
+      return GetItem(ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(Guid.Parse(guidString)).FirstOrDefault());
     }
 
     /// <summary>
@@ -22,7 +22,7 @@
     [HttpGet]
     public List<Models.InvestorDocument> GetInvestorDocumentList()
     {
-      return GetList(ETLib.Investors.InvestorDocumentList.GetInvestorDocumentList());
+      return GetList(ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList());
     }
   }
 }

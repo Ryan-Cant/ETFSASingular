@@ -3,7 +3,7 @@ Public Class _Default
 
   Public Sub New()
 
-    'Dim x = ETLib.CommonData.Lists.ThisIsMe
+    'Dim x = ET.Lib.CommonData.Lists.ThisIsMe
     'x.IDCheck()
     'x.GetAvailableModulesMethod()
 
@@ -11,7 +11,7 @@ Public Class _Default
     'x.TestInvite()
 
     'If x.Authenticate Then
-    'ETLib.test.test(x.access_token)
+    'ET.Lib.test.test(x.access_token)
     'End If
 
   End Sub

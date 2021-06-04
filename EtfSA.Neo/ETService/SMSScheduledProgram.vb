@@ -7,31 +7,31 @@
 
   Protected Overrides ReadOnly Property AppID As Integer
     Get
-      Return Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).SenderID
+      Return Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).SenderID
     End Get
   End Property
 
   Protected Overrides ReadOnly Property Password As String
     Get
-      Return Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).Password
+      Return Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).Password
     End Get
   End Property
 
   Protected Overrides ReadOnly Property UserName As String
     Get
-      Return Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).UserName
+      Return Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).UserName
     End Get
   End Property
 
   Protected Overrides ReadOnly Property SenderID As String
     Get
-      Return Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).SenderID
+      Return Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).SenderID
     End Get
   End Property
 
   Public Overrides ReadOnly Property SMSProvider As Singular.SmsSending.SMSProviderType
     Get
-      Return Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).SMSGateway
+      Return Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).SMSGateway
     End Get
   End Property
 

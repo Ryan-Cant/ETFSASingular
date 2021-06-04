@@ -64,7 +64,7 @@ Namespace Security
         Dim cProc2 As Singular.CommandProc = Nothing
         Dim cProc As New Singular.CommandProc("CmdProcs.cmdChangePassword",
                                            New String() {"@UserID", "@OldPassword", "@NewPassword"},
-                                           New Object() {ETLib.Security.ETWebSecurity.CurrentIdentity.UserID,
+                                           New Object() {Security.ETWebSecurity.CurrentIdentity.UserID,
                                                          OldPassword,
                                                          NewPassword})
         cProc.CommandType = CommandType.StoredProcedure

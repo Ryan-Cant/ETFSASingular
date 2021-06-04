@@ -206,13 +206,13 @@
       <Project>{8b0c0e60-c13d-41b8-b947-f36f08edb3fb}</Project>
       <Name>ET.Api.Models</Name>
     </ProjectReference>
-    <ProjectReference Include="..\ETLib.Server\ETLib.Server.vbproj">
+    <ProjectReference Include="..\ETLib.Server\ET.Lib.Server.vbproj">
       <Project>{16f5d071-3939-42ac-bcd3-3008ca3185c6}</Project>
-      <Name>ETLib.Server</Name>
+      <Name>ET.Lib.Server</Name>
     </ProjectReference>
-    <ProjectReference Include="..\ETService\EtfSA.Service.vbproj">
+    <ProjectReference Include="..\ETService\ET.Service.vbproj">
       <Project>{3d100e0e-8219-4abb-8424-fcddf82a81e2}</Project>
-      <Name>EtfSA.Service</Name>
+      <Name>ET.Service</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

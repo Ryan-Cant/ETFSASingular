@@ -8,11 +8,11 @@ Imports System.Runtime.InteropServices
 
 ' Review the values of the assembly attributes
 
-<Assembly: AssemblyTitle("ETLib")>
-<Assembly: AssemblyDescription("")> 
-<Assembly: AssemblyCompany("Microsoft")>
-<Assembly: AssemblyProduct("ETLib")>
-<Assembly: AssemblyCopyright("Copyright © Microsoft 2012")> 
+<Assembly: AssemblyTitle("ET.Lib")>
+<Assembly: AssemblyDescription("")>
+<Assembly: AssemblyCompany("Singular Systems")>
+<Assembly: AssemblyProduct("ET.Lib")>
+<Assembly: AssemblyCopyright("Copyright © Singular Systems 2021")>
 <Assembly: AssemblyTrademark("")> 
 
 <Assembly: ComVisible(False)>
@@ -31,5 +31,5 @@ Imports System.Runtime.InteropServices
 ' by using the '*' as shown below:
 ' <Assembly: AssemblyVersion("1.0.*")> 
 
-<Assembly: AssemblyVersion(ETLib.CommonData.VersionNo)>
-<Assembly: AssemblyFileVersion(ETLib.CommonData.VersionNo)>
+<Assembly: AssemblyVersion(CommonData.VersionNo)>
+<Assembly: AssemblyFileVersion(CommonData.VersionNo)>

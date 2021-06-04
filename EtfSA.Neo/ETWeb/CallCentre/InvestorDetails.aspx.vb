@@ -1,7 +1,7 @@
-﻿Imports ETLib.CallCentre
-Imports ETLib.CallCentre.Documents
-Imports ETLib.Investors
-Imports ETLib.CommonData.Enums
+﻿Imports ET.Lib.CallCentre
+Imports ET.Lib.CallCentre.Documents
+Imports ET.Lib.Investors
+Imports ET.Lib.CommonData.Enums
 
 Public Class InvestorDetails
   Inherits ETPageBase(Of InvestorDetailsVM)
@@ -24,7 +24,7 @@ Public Class InvestorDetailsVM
 
     InvestorHistoryList = InvestorHistoryList.NewInvestorHistoryList()
 
-    ClientDataProvider.AddDataSource("BankList", ETLib.CommonData.Lists.BankList, False)
+    ClientDataProvider.AddDataSource("BankList", ET.Lib.CommonData.Lists.BankList, False)
 
   End Sub
 
@@ -68,7 +68,7 @@ Public Class InvestorDetailsVM
       .AuthDateTime = DateTime.Now
       .ChangeStatus = AuthoriseOrReject
     End With
-    Dim Investor = ETLib.Investors.Investor.GetInvestor(InvestorHistory.InvestorID)
+    Dim Investor = ET.Lib.Investors.Investor.GetInvestor(InvestorHistory.InvestorID)
     With Investor
       .FirstName = InvestorHistory.FirstName
       .Surname = InvestorHistory.Surname

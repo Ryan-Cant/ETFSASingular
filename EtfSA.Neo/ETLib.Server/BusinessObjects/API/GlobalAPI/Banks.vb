@@ -17,7 +17,7 @@ Namespace API.GlobalAPI
 
     Public Shared Function GetBankAccountOID(c As Contract.Get_ContractSummary, InvestorBankDetail As Investors.InvestorBankDetail, Investor As Investors.Investor, AutoAdd As Boolean) As String
 
-      Dim result = ETLib.API.GlobalAPI.Contract.GetContractOptions(c.id)
+      Dim result = Contract.GetContractOptions(c.id)
       Dim obj = System.Web.Helpers.Json.Decode(result)
       'Dim BankAccNo As String = "62638068595"
       Dim query = (From a In DirectCast(obj.payment_method_bank_accounts.elements, System.Web.Helpers.DynamicJsonArray)
@@ -45,7 +45,7 @@ Namespace API.GlobalAPI
 
     End Function
 
-    'Public Shared Function GetBankAccount(bank As ETLib.Investors.InvestorBankDetail, investor As ETLib.Investors.Investor, AutoAdd As Boolean) As Get_BankAccounts
+    'Public Shared Function GetBankAccount(bank As Investors.InvestorBankDetail, investor As Investors.Investor, AutoAdd As Boolean) As Get_BankAccounts
 
     '  Dim result As String = GlobalAPI.GetResponseStreamResult(String.Format("/rest/bank_accounts/bank_account_urn/{0}", bank.AccountNo), HttpWebRequestType.GET)
     '  If String.IsNullOrEmpty(result) Then

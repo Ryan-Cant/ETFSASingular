@@ -1,4 +1,4 @@
-﻿Imports ETLib.API.GlobalAPI.Models.AggregatePortfolio
+﻿Imports ET.Lib.API.GlobalAPI.Models.AggregatePortfolio
 
 Namespace API.GlobalAPI
 
@@ -29,18 +29,18 @@ Namespace API.GlobalAPI
 
       If String.IsNullOrEmpty(investor_oid) Then investor_oid = Person.GetInvestorOID(IDNo)
 
-      Dim agency_name As String = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).AgencyName
-      Dim ifa_name As String = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).IFAName
-      Dim fee_split_name As String = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).FeeSplitName
-      Dim fee_split As String = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).FeeSplitOID
-      Dim fee_structure_name As String = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).FeeStructureName
-      Dim brand_name As String = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).BrandName
+      Dim agency_name As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).AgencyName
+      Dim ifa_name As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).IFAName
+      Dim fee_split_name As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).FeeSplitName
+      Dim fee_split As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).FeeSplitOID
+      Dim fee_structure_name As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).FeeStructureName
+      Dim brand_name As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).BrandName
       Dim contract As New Contract.Post_Contract(Now.Date, agency_name, ifa_name, investor_oid, fee_split, fee_structure_name, product_name, brand_name)
 
       Dim InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(contract, , False)
       Dim result As String = GlobalAPI.GetResponseStreamResult(contract.GetMethod, HttpWebRequestType.POST, InputJson)
 
-      If Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).AutoApproveContract Then GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+      If Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).AutoApproveContract Then GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
 
     End Function
 
@@ -91,23 +91,23 @@ Namespace API.GlobalAPI
     End Function
 
     Public Shared Function CheckContract(Investor As Investors.Investor, Portfolio As Investors.Portfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False,
-                                               Optional ByRef contractSummary As ETLib.API.GlobalAPI.Contract.Get_ContractSummary = Nothing) As Boolean
+                                               Optional ByRef contractSummary As Get_ContractSummary = Nothing) As Boolean
 
-      If contractSummary Is Nothing Then contractSummary = ETLib.API.GlobalAPI.Contract.GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
+      If contractSummary Is Nothing Then contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
       If contractSummary Is Nothing Then
         If AutoAdd Then
           'create it
-          Dim PersonOID = ETLib.API.GlobalAPI.Person.GetPersonOID(Investor.IDNo)
+          Dim PersonOID = Person.GetPersonOID(Investor.IDNo)
           If String.IsNullOrEmpty(PersonOID) Then
             'create person if they don't exist on Global API
-            ETLib.API.GlobalAPI.Person.PostPerson(Investor, Portfolio)
+            Person.PostPerson(Investor, Portfolio)
           Else
             'create the contract
-            ETLib.API.GlobalAPI.Contract.PostContract(Investor.IDNo, Portfolio.PortfolioTypeID)
+            Contract.PostContract(Investor.IDNo, Portfolio.PortfolioTypeID)
           End If
           'check again if the contractSummary has been created
           System.Threading.Thread.Sleep(1000)
-          contractSummary = ETLib.API.GlobalAPI.Contract.GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
+          contractSummary = Contract.GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
           If contractSummary IsNot Nothing Then
             ' Set this to true if the contractSummary did not exist and we added it.
             WasAdded = True

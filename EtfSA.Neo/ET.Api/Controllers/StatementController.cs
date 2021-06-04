@@ -29,8 +29,8 @@
 
       try
       {
-        var Investor = ETLib.Investors.Investor.GetInvestor();
-        DetailedStatement = ETLib.Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, PortfolioTypeID, mStartDate, mEndDate);
+        var Investor = ET.Lib.Investors.Investor.GetInvestor();
+        DetailedStatement = ET.Lib.Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, PortfolioTypeID, mStartDate, mEndDate);
       }
       catch (Exception)
       {

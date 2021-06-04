@@ -1,4 +1,4 @@
-﻿Imports ETLib.HyphenVerification
+﻿Imports ET.Lib.HyphenVerification
 
 Public Class StatementScheduleProgram
   Inherits Singular.Service.ScheduleProgramBase
@@ -22,7 +22,7 @@ Public Class StatementScheduleProgram
     WriteProgress("Statement Email TimeUp")
     Try
 
-      Dim Success = ETLib.Integration.InvestorIntegration.GenerateStatementEmails()
+      Dim Success = ET.Lib.Integration.InvestorIntegration.GenerateStatementEmails()
       If Success Then
         WriteProgress("Statements Generated.")
       Else

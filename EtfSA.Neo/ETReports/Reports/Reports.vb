@@ -32,7 +32,7 @@ End Class
 Public Class InvestorCriteria
   Inherits DefaultCriteria
 
-  <ComponentModel.DataAnnotations.Display(Name:="Investor Status"), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Investors.ROInvestorStatusList),
+  <ComponentModel.DataAnnotations.Display(Name:="Investor Status"), Singular.DataAnnotations.DropDownWeb(GetType(ET.Lib.Investors.ROInvestorStatusList),
     DisplayMember:="Status", ValueMember:="InvestorStatusID", ComboDeselectText:="(ALL)", UnselectedText:="(All)")>
   Public Property InvestorStatusID As Integer?
 
@@ -55,11 +55,11 @@ End Class
 Public Class TradeCriteria
   Inherits DefaultCriteria
 
-  <ComponentModel.DataAnnotations.Display(Name:="Trade Type"), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Trades.ROTradeTypeList),
+  <ComponentModel.DataAnnotations.Display(Name:="Trade Type"), Singular.DataAnnotations.DropDownWeb(GetType(ET.Lib.Trades.ROTradeTypeList),
   DisplayMember:="TradeType", ValueMember:="TradeTypeID")>
   Public Property TradeTypeID As Integer?
 
-  <ComponentModel.DataAnnotations.Display(Name:="Instrument"), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Maintenance.ROInstrumentList),
+  <ComponentModel.DataAnnotations.Display(Name:="Instrument"), Singular.DataAnnotations.DropDownWeb(GetType(ET.Lib.Maintenance.ROInstrumentList),
     DisplayMember:="Instrument", ValueMember:="InstrumentID")>
   Public Property InstrumentID As Integer?
 

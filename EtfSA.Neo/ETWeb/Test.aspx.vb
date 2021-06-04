@@ -18,7 +18,7 @@ Public Class TestVM
 
     If Debugger.IsAttached Then
 
-      Dim x As New EtfSA.Service.GlobalInstrumentScheduleProgram()
+      Dim x As New ET.Service.GlobalInstrumentScheduleProgram()
       'x.TestStartSchedule()
       x.TestTimeUp()
 
@@ -31,7 +31,7 @@ Public Class TestVM
 
     If Debugger.IsAttached Then
 
-      Dim x As New EtfSA.Service.GlobalScheduleProgram()
+      Dim x As New ET.Service.GlobalScheduleProgram()
       'x.TestStartSchedule()
       x.TestTimeUp()
 
@@ -43,7 +43,7 @@ Public Class TestVM
 
     If Debugger.IsAttached Then
 
-      Dim x As New EtfSA.Service.TradeRequestScheduleProgram()
+      Dim x As New ET.Service.TradeRequestScheduleProgram()
       'x.TestStartSchedule()
       x.TestTimeUp()
 
@@ -53,7 +53,7 @@ Public Class TestVM
   <Singular.Web.WebCallable>
   Public Sub TestHyphenSchedule()
     If Debugger.IsAttached Then
-      Dim x As New EtfSA.Service.HyphenScheduleProgram()
+      Dim x As New ET.Service.HyphenScheduleProgram()
       x.TestTimeUp()
     End If
   End Sub
@@ -63,13 +63,13 @@ Public Class TestVM
     If Debugger.IsAttached Then
 
       Dim mc = New Singular.Emails.SingularMailSettings.MailCredential()
-      mc.FriendlyFrom = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername
-      mc.FromAccount = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername
-      mc.FromPassword = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).GetDecryptedOutgoingMailPassword
-      mc.FromAddress = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername
-      mc.FromServer = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.CorrespondenceSettings).OutgoingMailServer
+      mc.FriendlyFrom = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername
+      mc.FromAccount = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername
+      mc.FromPassword = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).GetDecryptedOutgoingMailPassword
+      mc.FromAddress = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername
+      mc.FromServer = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).OutgoingMailServer
 
-      Dim x As New EtfSA.Service.EmailScheduledProgram(mc)
+      Dim x As New ET.Service.EmailScheduledProgram(mc)
       x.TestTimeUp()
     End If
   End Sub

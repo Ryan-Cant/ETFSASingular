@@ -22,7 +22,7 @@ Namespace Trades
     Public ProcessBalanceCheck As Boolean = False
 
     ' Instrument Balance from Global. (Only fetched if ProcessBalanceCheck is True)
-    Public GlobalInstrumentBalance As ETLib.API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance = Nothing
+    Public GlobalInstrumentBalance As API.GlobalAPI.Contract.PortfolioBalance.InstrumentBalance = Nothing
 
     Public Shared TradeRequestIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.TradeRequestID, "ID", 0)
     ''' <summary>
@@ -59,7 +59,7 @@ Namespace Trades
       Set(ByVal Value As Integer?)
         SetProperty(InstrumentIDProperty, Value)
         If ProcessBalanceCheck AndAlso Not IsNothing(Singular.Misc.ZeroNothing(Value)) Then
-          GlobalInstrumentBalance = ETLib.Integration.InvestorIntegration.GetGlobalInstrumentBalance(Me.GetParent.PortfolioID, Value)
+          GlobalInstrumentBalance = Integration.InvestorIntegration.GetGlobalInstrumentBalance(Me.GetParent.PortfolioID, Value)
         End If
       End Set
     End Property
@@ -106,7 +106,7 @@ Namespace Trades
       End Get
       Set(ByVal Value As Decimal)
         If ProcessBalanceCheck AndAlso Not IsNothing(GlobalInstrumentBalance) AndAlso Not IsNothing(Singular.Misc.ZeroNothing(Value)) Then
-          If ETLib.Integration.InvestorIntegration.CheckAmountThreshold(GlobalInstrumentBalance, Value, Me.NoOfUnits) Then
+          If Integration.InvestorIntegration.CheckAmountThreshold(GlobalInstrumentBalance, Value, Me.NoOfUnits) Then
             PropertyHasChanged(NoOfUnitsProperty)
           End If
         End If
@@ -242,8 +242,8 @@ Namespace Trades
         .AddTriggerProperties({NoOfUnitsProperty})
         .ServerRuleFunction = Function(c)
                                 If c.ProcessBalanceCheck AndAlso c.GetParent() IsNot Nothing Then
-                                  Return ETLib.Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, c.GlobalInstrumentBalance, c.Amount, c.NoOfUnits)
-                                  'If ETLib.Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, GlobalInstrumentBalance, c.Amount, c.NoOfUnits) Then
+                                  Return Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, c.GlobalInstrumentBalance, c.Amount, c.NoOfUnits)
+                                  'If Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, GlobalInstrumentBalance, c.Amount, c.NoOfUnits) Then
                                   '  Return ""
                                   'Else
                                   '  Return "Your sell instruction plus the related " & vbCrLf &

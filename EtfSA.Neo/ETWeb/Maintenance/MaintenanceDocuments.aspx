@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="MaintenanceDocuments.aspx.vb" Inherits="ETWeb.MaintenanceDocuments" %>
+﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="MaintenanceDocuments.aspx.vb" Inherits="ET.Web.MaintenanceDocuments" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
@@ -22,7 +22,7 @@
       
       With h.Div
         
-        With .Helpers.TableFor(Of ETLib.Maintenance.MaintenanceDocument)(Function(c) c.MaintenanceDocumentList, True, True)
+        With .Helpers.TableFor(Of ET.Lib.Maintenance.MaintenanceDocument)(Function(c) c.MaintenanceDocumentList, True, True)
           .Style.Width = "800px"
          
           With .FirstRow.AddColumn("Document")

@@ -591,7 +591,7 @@ Namespace HyphenVerification
 
     Private Sub SetRequestAuthorisation(ByRef Request As REST.AvsRequestBase)
 
-      Request.Authorisation.AccessKey = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).HyphenAccessKey
+      Request.Authorisation.AccessKey = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).HyphenAccessKey
       Request.Authorisation.RequestDateTime = Now.ToString("yyyy-MM-dd HH:mm:ss.FFF")
 
       Dim RequestDataStr = ""
@@ -603,7 +603,7 @@ Namespace HyphenVerification
       End If
 
       Dim RequestTokenString As String = Request.Authorisation.AccessKey & " " & Request.Authorisation.RequestDateTime & " ""RequestData"":" & RequestDataStr
-      Request.Authorisation.RequestToken = Singular.Encryption.GetStringHash(RequestTokenString, Singular.Encryption.HashType.HmacSha256, False, Singular.Encryption.ASCIIEncoding.UTF8,, Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).HyphenSecretKey.Trim)
+      Request.Authorisation.RequestToken = Singular.Encryption.GetStringHash(RequestTokenString, Singular.Encryption.HashType.HmacSha256, False, Singular.Encryption.ASCIIEncoding.UTF8,, Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).HyphenSecretKey.Trim)
 
     End Sub
 

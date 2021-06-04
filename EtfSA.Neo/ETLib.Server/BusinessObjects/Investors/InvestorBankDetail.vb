@@ -228,17 +228,17 @@ Namespace Investors
       With AddWebRule(AccountNoProperty)
         .ServerRuleFunction = Function(c)
                                 Dim errors As String = ""
-                                ' ETLib.Investors.Investor.GetInvestor(ETLib.Security.ETWebSecurity.CurrentIdentity.InvestorID)
+                                ' Investors.Investor.GetInvestor(Security.ETWebSecurity.CurrentIdentity.InvestorID)
                                 If Not IsNothing(c.Parent) AndAlso Not Singular.Misc.IsNullNothingOrEmpty(c.AccountNo) Then
                                   Dim Investor = c.GetParent()
                                   If Not IsNothing(Investor) AndAlso c.IsDirty Then
                                     If Singular.Misc.IsNullNothingOrEmpty(Investor.IDNo) Then
                                       Return "ID Number is required before bank details can be verified."
                                     End If
-                                    If Not Investor.InvestorFICAStatusIDIdentity >= ETLib.CommonData.Enums.InvestorFICAStatus.PendingApproval Then
+                                    If Not Investor.InvestorFICAStatusIDIdentity >= CommonData.Enums.InvestorFICAStatus.PendingApproval Then
                                       Return "Your Identity Document Must be submitted before your bank details can be submitted for verified."
                                     End If
-                                    If Not Investor.InvestorStatusID >= ETLib.CommonData.Enums.InvestorStatus.FICAPending Then
+                                    If Not Investor.InvestorStatusID >= CommonData.Enums.InvestorStatus.FICAPending Then
                                       Return "You have not completed the required sign on steps."
                                     End If
                                   End If

@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="FAQ.aspx.vb" Inherits="ETWeb.FAQ" %>
+﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="FAQ.aspx.vb" Inherits="ET.Web.FAQ" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
@@ -23,7 +23,7 @@
       End With
       
       With h.Div
-        With Helpers.TableFor(Of ETLib.Maintenance.FAQ)(Function(c) c.FAQList, True, True)
+        With Helpers.TableFor(Of ET.Lib.Maintenance.FAQ)(Function(c) c.FAQList, True, True)
           .Style.Width = "90%"
           With .FirstRow
             With .AddColumn(Function(c) c.Question)

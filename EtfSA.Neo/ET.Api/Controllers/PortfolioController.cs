@@ -5,7 +5,7 @@
   using System.Net;
   using System.Web.Http;
 
-  public class PortfolioController : APIControllerBase<ETLib.Investors.Portfolio, ETLib.Investors.PortfolioList, Models.Portfolio>
+  public class PortfolioController : APIControllerBase<ET.Lib.Investors.Portfolio, ET.Lib.Investors.PortfolioList, Models.Portfolio>
   {
     /// <summary>
     /// Returns a single Portfolio based on the PortfolioTypeID supplied.
@@ -14,7 +14,7 @@
     [HttpGet]
     public Models.Portfolio GetPortfolio(int PortfolioTypeID)
     {
-      return GetItem(ETLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID));
+      return GetItem(ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID));
     }
 
     /// <summary>
@@ -23,7 +23,7 @@
     [HttpGet]
     public List<Models.Portfolio> GetPortfolioList()
     {
-      return GetList(ETLib.Investors.PortfolioList.GetPortfolioList());
+      return GetList(ET.Lib.Investors.PortfolioList.GetPortfolioList());
     }
 
     /// <summary>
@@ -50,16 +50,16 @@
       var ApiErrorList = new List<APIValidationMessage>();
 
       // Verify Password
-      bool Validated = ETLib.Integration.InvestorIntegration.ValidateUserPassword(Model.Password);
+      bool Validated = ET.Lib.Integration.InvestorIntegration.ValidateUserPassword(Model.Password);
 
       if (Validated)
       {
-        var Portfolio = ETLib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID);
+        var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID);
         if (Portfolio != null)
         {
           Portfolio.TermsAcceptedDate = DateTime.Now;
 
-          var save = Portfolio.TrySave(typeof(ETLib.Investors.PortfolioList));
+          var save = Portfolio.TrySave(typeof(ET.Lib.Investors.PortfolioList));
           Response.Success = save.Success;
           Response.GUID = Portfolio.Guid;
 
@@ -96,13 +96,13 @@
     {
       var Response = new APIResponse();
       var ApiErrorList = new List<APIValidationMessage>();
-      var Portfolio = ETLib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID);
+      var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID);
 
       if (Portfolio != null)
       {
         Portfolio.ReinvestDividends = Model.ReinvestDividends;
 
-        var save = Portfolio.TrySave(typeof(ETLib.Investors.PortfolioList));
+        var save = Portfolio.TrySave(typeof(ET.Lib.Investors.PortfolioList));
         Response.Success = save.Success;
         Response.GUID = Portfolio.Guid;
 
@@ -138,12 +138,12 @@
       var ApiErrorList = new List<APIValidationMessage>();
 
       // Verify Password
-      bool Validated = ETLib.Integration.InvestorIntegration.ValidateUserPassword(Model.Password);
+      bool Validated = ET.Lib.Integration.InvestorIntegration.ValidateUserPassword(Model.Password);
 
       if (Validated)
       {
-        var Investor = ETLib.Investors.Investor.GetInvestor();
-        var NewPortfolioGuid = ETLib.Integration.InvestorIntegration.CreateAndSignPortfolio(Investor, Model.PortfolioTypeID);
+        var Investor = ET.Lib.Investors.Investor.GetInvestor();
+        var NewPortfolioGuid = ET.Lib.Integration.InvestorIntegration.CreateAndSignPortfolio(Investor, Model.PortfolioTypeID);
 
         if (NewPortfolioGuid != Guid.Empty)
         {
@@ -169,9 +169,9 @@
     [HttpGet]
     public Models.PortfolioBalance GetPortfolioBalance(int PortfolioTypeID)
     {
-      var Investor = ETLib.Investors.Investor.GetInvestor();
-      var Portfolio = ETLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID);
-      var InvestorPortfolioBalance = ETLib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(Investor, Portfolio.PortfolioID);
+      var Investor = ET.Lib.Investors.Investor.GetInvestor();
+      var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID);
+      var InvestorPortfolioBalance = ET.Lib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(Investor, Portfolio.PortfolioID);
       var PortfolioBalance = new Models.PortfolioBalance();
       APIHelpers.BuildModelFromObject(PortfolioBalance, InvestorPortfolioBalance);
 
@@ -184,7 +184,7 @@
         {
           var InstrumentBalance = new Models.PortfolioBalance.PortfolioInstrumentBalance();
           APIHelpers.BuildModelFromObject(InstrumentBalance, Instrument);
-          var currInstrument = ETLib.CommonData.Lists.InstrumentList.GetItemByInstrumentCode(Instrument.InstrumentCode);
+          var currInstrument = ET.Lib.CommonData.Lists.InstrumentList.GetItemByInstrumentCode(Instrument.InstrumentCode);
 
           if (currInstrument != null)
           {

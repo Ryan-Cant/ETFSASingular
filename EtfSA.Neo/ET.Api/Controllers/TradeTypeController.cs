@@ -3,7 +3,7 @@
   using System.Collections.Generic;
   using System.Web.Http;
 
-  public class TradeTypeController : APIControllerBase<ETLib.Maintenance.TradeType, ETLib.Maintenance.TradeTypeList, Models.TradeType>
+  public class TradeTypeController : APIControllerBase<ET.Lib.Maintenance.TradeType, ET.Lib.Maintenance.TradeTypeList, Models.TradeType>
   {
 
     /// <summary>
@@ -14,7 +14,7 @@
     [HttpGet]
     public List<Models.TradeType> GetTradeTypeList()
     {
-      return this.GetList(ETLib.Maintenance.TradeTypeList.GetTradeTypeList());
+      return this.GetList(ET.Lib.Maintenance.TradeTypeList.GetTradeTypeList());
     }
   }
 }

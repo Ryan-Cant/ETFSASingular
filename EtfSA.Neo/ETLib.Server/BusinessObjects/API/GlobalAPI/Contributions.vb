@@ -1,4 +1,4 @@
-﻿Imports ETLib.API.GlobalAPI.Models.Contract
+﻿Imports ET.Lib.API.GlobalAPI.Models.Contract
 
 Namespace API.GlobalAPI
 
@@ -16,8 +16,8 @@ Namespace API.GlobalAPI
 
       If String.IsNullOrEmpty(self_link) Then Return False
 
-      Dim result As String = ETLib.API.GlobalAPI.GlobalAPI.GetResponseStreamResult(self_link, ETLib.API.HttpWebRequestType.GET)
-      Dim base As ETLib.API.GlobalAPI.JSON.LumpSumContribution.Trade = Newtonsoft.Json.JsonConvert.DeserializeObject(Of ETLib.API.GlobalAPI.JSON.LumpSumContribution.Trade)(result)
+      Dim result As String = GlobalAPI.GetResponseStreamResult(self_link, API.HttpWebRequestType.GET)
+      Dim base As API.GlobalAPI.JSON.LumpSumContribution.Trade = Newtonsoft.Json.JsonConvert.DeserializeObject(Of API.GlobalAPI.JSON.LumpSumContribution.Trade)(result)
 
       If Not IsNothing(base) Then
         Select Case base.instruction_state
@@ -55,14 +55,14 @@ Namespace API.GlobalAPI
         Dim invetor_oid As String = Person.GetInvestorOID(IDNo)
         Dim url = String.Format("/rest/role/investors/urn:tau:persistent:{0}:0/tax_free_contributions", invetor_oid)
 
-        Dim tax_free_contributions = ETLib.API.GlobalAPI.Models.tax_free_contributions.ReadJSON(GlobalAPI.GetResponseStreamResult(url, HttpWebRequestType.GET))
+        Dim tax_free_contributions = API.GlobalAPI.Models.tax_free_contributions.ReadJSON(GlobalAPI.GetResponseStreamResult(url, HttpWebRequestType.GET))
         Dim AnnualTotal As Decimal = 0
         Dim LifetimeTotal As Decimal = 0
         If tax_free_contributions IsNot Nothing Then
           tax_free_contributions.GetTotals(AnnualTotal, LifetimeTotal, DateTime.Now.Date)
         End If
 
-        Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).TaxFreeSavingsPlanName
+        Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).TaxFreeSavingsPlanName
         Dim l = String.Format("/rest/products/urn:tau:natural:product:{0}/tax_free_limit_annual", product_name)
         l = GlobalAPI.GetResponseStreamResult(l, HttpWebRequestType.GET)
         Dim elements1 = DirectCast(System.Web.Helpers.Json.Decode(l).elements, System.Web.Helpers.DynamicJsonArray).Where(Function(f) f.effective_date < Now.Date).OrderByDescending(Function(f) f.effective_date)
@@ -127,7 +127,7 @@ Namespace API.GlobalAPI
           LifetimeTotal = elements(LastTaxYearIndex).lifetime_total.number
         End If
 
-        Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).TaxFreeSavingsPlanName
+        Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).TaxFreeSavingsPlanName
         l = String.Format("/rest/products/urn:tau:natural:product:{0}/tax_free_limit_annual", product_name)
         l = GlobalAPI.GetResponseStreamResult(l, HttpWebRequestType.GET)
         Dim elements1 = DirectCast(System.Web.Helpers.Json.Decode(l).elements, System.Web.Helpers.DynamicJsonArray).Where(Function(f) f.effective_date < Now.Date).OrderByDescending(Function(f) f.effective_date)

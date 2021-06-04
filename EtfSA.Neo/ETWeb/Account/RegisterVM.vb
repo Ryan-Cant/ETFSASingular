@@ -21,7 +21,7 @@ Public Class RegisterVM
   Public Shared mEmailAddress As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.EmailAddress, "EmailAddress", "")
   Public Shared mPassword As Csla.PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Password, "Password", "")
 
-  <DisplayName("Investor Type:"), Required(ErrorMessage:="Investor Type is Required"), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Maintenance.InvestorTypeList))>
+  <DisplayName("Investor Type:"), Required(ErrorMessage:="Investor Type is Required"), Singular.DataAnnotations.DropDownWeb(GetType(ET.Lib.Maintenance.InvestorTypeList))>
   Public Property InvestorTypeID As Integer
 
   <DisplayName("Title:"), Required(ErrorMessage:="Title is Required"), Singular.DataAnnotations.DropDownWeb(GetType(TitleType))> _
@@ -62,8 +62,8 @@ Public Class RegisterVM
 
     Select Case Command
       Case "Register"
-        Dim UserList As ETLib.Security.UserList = ETLib.Security.UserList.NewUserList
-        Dim User As ETLib.Security.User = UserList.AddNew 'ETLib.Security.User.NewUser
+        Dim UserList As ET.Lib.Security.UserList = ET.Lib.Security.UserList.NewUserList
+        Dim User As ET.Lib.Security.User = UserList.AddNew 'ET.Lib.Security.User.NewUser
 
         With User
           .LoginName = Me.EmailAddress
@@ -79,8 +79,8 @@ Public Class RegisterVM
         UserList = UserList.Save()
 
         ''  No longer used, registration happens on the client website (API)
-        'Dim InvestorList As ETLib.Investors.InvestorList = ETLib.Investors.InvestorList.NewInvestorList
-        'Dim Investor As ETLib.Investors.Investor = InvestorList.AddNew
+        'Dim InvestorList As ET.Lib.Investors.InvestorList = ET.Lib.Investors.InvestorList.NewInvestorList
+        'Dim Investor As ET.Lib.Investors.Investor = InvestorList.AddNew
         'With Investor
         '  .InvestorTypeID = Me.InvestorTypeID
         '  .FirstName = Me.FirstName

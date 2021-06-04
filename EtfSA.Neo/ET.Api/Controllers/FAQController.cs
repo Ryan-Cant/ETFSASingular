@@ -3,7 +3,7 @@
   using System.Collections.Generic;
   using System.Web.Http;
 
-  public class FAQController : APIControllerBase<ETLib.Maintenance.FAQ, ETLib.Maintenance.FAQList, Models.FAQ>
+  public class FAQController : APIControllerBase<ET.Lib.Maintenance.FAQ, ET.Lib.Maintenance.FAQList, Models.FAQ>
   {
     /// <summary>
     /// Returns all Frequently asked questions
@@ -11,7 +11,7 @@
     [HttpGet]
     public List<Models.FAQ> GetFAQList()
     {
-      return GetList(ETLib.Maintenance.FAQList.GetFAQList());
+      return GetList(ET.Lib.Maintenance.FAQList.GetFAQList());
     }
   }
 }

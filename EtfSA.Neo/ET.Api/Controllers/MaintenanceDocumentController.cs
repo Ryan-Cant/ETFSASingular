@@ -3,7 +3,7 @@
   using System.Collections.Generic;
   using System.Web.Http;
 
-  public class MaintenanceDocumentController : APIControllerBase<ETLib.Maintenance.MaintenanceDocument, ETLib.Maintenance.MaintenanceDocumentList, Models.MaintenanceDocument>
+  public class MaintenanceDocumentController : APIControllerBase<ET.Lib.Maintenance.MaintenanceDocument, ET.Lib.Maintenance.MaintenanceDocumentList, Models.MaintenanceDocument>
   {
     /// <summary>
     /// Returns a list of Maintenance documents.
@@ -12,7 +12,7 @@
     [HttpGet]
     public List<Models.MaintenanceDocument> GetMaintenanceDocumentList()
     {
-      return GetList(ETLib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList());
+      return GetList(ET.Lib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList());
     }
   }
 }

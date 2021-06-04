@@ -26,11 +26,11 @@
         var Doc = document.Save();
         if (Doc != null)
         {
-          var InvestorDocument = ETLib.Investors.InvestorDocument.NewInvestorDocument();
+          var InvestorDocument = ET.Lib.Investors.InvestorDocument.NewInvestorDocument();
           InvestorDocument.DocumentID = Doc.DocumentID;
           InvestorDocument.DocumentTypeID = 1; // ID
 
-          var save = InvestorDocument.TrySave(typeof(ETLib.Investors.InvestorDocumentList));
+          var save = InvestorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
           Response.Success = save.Success;
           Response.GUID = InvestorDocument.Guid;
 
@@ -47,12 +47,12 @@
           else
           {
             // Verify Document using This Is Me Method
-            Singular.SystemSettings.General.ResetSettings<ETLib.SystemSettings.CodeFuncAPISettings>();
-            if (!Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.CodeFuncAPISettings>().BypassFicaSubmit)
+            Singular.SystemSettings.General.ResetSettings<ET.Lib.SystemSettings.CodeFuncAPISettings>();
+            if (!Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CodeFuncAPISettings>().BypassFicaSubmit)
             {
               try
               {
-                ETLib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 1);
+                ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 1);
               }
               catch (Exception)
               {
@@ -114,11 +114,11 @@
         var Doc = document.Save();
         if (Doc != null)
         {
-          var InvestorDocument = ETLib.Investors.InvestorDocument.NewInvestorDocument();
+          var InvestorDocument = ET.Lib.Investors.InvestorDocument.NewInvestorDocument();
           InvestorDocument.DocumentID = Doc.DocumentID;
           InvestorDocument.DocumentTypeID = 2;
 
-          var save = InvestorDocument.TrySave(typeof(ETLib.Investors.InvestorDocumentList));
+          var save = InvestorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
           Response.Success = save.Success;
           Response.GUID = InvestorDocument.Guid;
 
@@ -135,12 +135,12 @@
           else
           {
             // Verify Document using This Is Me Method
-            Singular.SystemSettings.General.ResetSettings<ETLib.SystemSettings.CodeFuncAPISettings>();
-            if (!Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.CodeFuncAPISettings>().BypassFicaSubmit)
+            Singular.SystemSettings.General.ResetSettings<ET.Lib.SystemSettings.CodeFuncAPISettings>();
+            if (!Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CodeFuncAPISettings>().BypassFicaSubmit)
             {
               try
               {
-                ETLib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 2);
+                ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 2);
               }
               catch (Exception)
               {
@@ -180,11 +180,11 @@
         var Doc = document.Save();
         if (Doc != null)
         {
-          var InvestorDocument = ETLib.Investors.InvestorDocument.NewInvestorDocument();
+          var InvestorDocument = ET.Lib.Investors.InvestorDocument.NewInvestorDocument();
           InvestorDocument.DocumentID = Doc.DocumentID;
           InvestorDocument.DocumentTypeID = 5;
 
-          var save = InvestorDocument.TrySave(typeof(ETLib.Investors.InvestorDocumentList));
+          var save = InvestorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
           Response.Success = save.Success;
           Response.GUID = InvestorDocument.Guid;
 
@@ -201,12 +201,12 @@
           else
           {
             // Verify Document using This Is Me Method
-            Singular.SystemSettings.General.ResetSettings<ETLib.SystemSettings.CodeFuncAPISettings>();
-            if (!Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.CodeFuncAPISettings>().BypassFicaSubmit)
+            Singular.SystemSettings.General.ResetSettings<ET.Lib.SystemSettings.CodeFuncAPISettings>();
+            if (!Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CodeFuncAPISettings>().BypassFicaSubmit)
             {
               try
               {
-                ETLib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 5);
+                ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 5);
               }
               catch (Exception)
               {
@@ -238,7 +238,7 @@
     [HttpGet]
     public HttpResponseMessage GetMaintenanceDocument(int MaintanaceDocumentTypeID)
     {
-      var MaintenanceDocumentList = ETLib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList();
+      var MaintenanceDocumentList = ET.Lib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList();
       var MaintDoc = MaintenanceDocumentList.GetItemByMaintenanceDocumentTypeID(MaintanaceDocumentTypeID);
 
       // --------------For testing --------------------------

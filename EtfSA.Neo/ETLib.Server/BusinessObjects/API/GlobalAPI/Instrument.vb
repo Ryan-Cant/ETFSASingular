@@ -1,21 +1,15 @@
-﻿Imports System
-Imports System.Net.Http
-Imports System.Net.Http.Headers
-Imports System.Threading.Tasks
-Imports System.Security.Cryptography
-
-Namespace API.GlobalAPI
+﻿Namespace API.GlobalAPI
 
   Public Class Instrument
 
     Public Shared Function GetInstruments(Optional PriceDate? As Date = Nothing,
-                                          Optional InstrumentList As ETLib.Maintenance.InstrumentList = Nothing) As List(Of Get_Instrument)
+                                          Optional InstrumentList As Maintenance.InstrumentList = Nothing) As List(Of Get_Instrument)
 
       If Not PriceDate.HasValue Then PriceDate = Now.Date
       Dim StartDate As Date = PriceDate.Value.AddDays(-1)
 
       Dim list As Get_InstrumentList,
-          limit As Integer = Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).InstrumentLimit,
+          limit As Integer = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).InstrumentLimit,
           result As String = GlobalAPI.GetResponseStreamResult(String.Format("/rest/instruments/?limit={0}", limit), HttpWebRequestType.GET)
 
       list = New Get_InstrumentList((From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)

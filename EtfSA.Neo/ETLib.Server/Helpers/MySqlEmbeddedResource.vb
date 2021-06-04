@@ -15,7 +15,7 @@ Public Class MySqlEmbeddedResource
 
   Public Function GetStream(ByVal assembly As System.Reflection.Assembly, ByVal name As String) As StreamReader
     For Each resName As String In assembly.GetManifestResourceNames()
-      If resName = String.Format("ETLib.{0}", name) Then
+      If resName = String.Format("{0}", name) Then
         Return New System.IO.StreamReader(assembly.GetManifestResourceStream(resName))
       End If
     Next
@@ -36,9 +36,9 @@ Public Class MySqlEmbeddedResource
     Dim assembly = GetType(MySqlEmbeddedResource).Assembly
 
     For Each resName As String In assembly.GetManifestResourceNames()
-      If resName.Replace("ETLib.", "").StartsWith("CheckQuery.") Then
+      If resName.Replace("", "").StartsWith("CheckQuery.") Then
         ReturnList.Add(New ResourceString With {
-                       .Name = resName.Replace("ETLib.", ""),
+                       .Name = resName.Replace("", ""),
                        .ResourceString = (New System.IO.StreamReader(assembly.GetManifestResourceStream(resName))).ReadToEnd()
                      })
       End If

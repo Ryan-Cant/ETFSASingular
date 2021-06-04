@@ -1,4 +1,4 @@
-﻿Imports ETLib.HyphenVerification
+﻿Imports ET.Lib.HyphenVerification
 
 Public Class HyphenScheduleProgram
   Inherits Singular.Service.ScheduleProgramBase

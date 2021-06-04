@@ -1,7 +1,7 @@
 ﻿' Generated 26 Feb 2016 08:50 - Singular Systems Object Generator Version 2.2.677
-Imports ETLib.API.GlobalAPI
-Imports ETLib.API.GlobalAPI.Models.AggregatePortfolio
-Imports ETLib.Trades
+Imports ET.Lib.API.GlobalAPI
+Imports ET.Lib.API.GlobalAPI.Models.AggregatePortfolio
+Imports ET.Lib.Trades
 
 Namespace Scheduler
 
@@ -77,7 +77,7 @@ Namespace Scheduler
 
     Private Sub SubmitPurchases(Optional WriteProgress As Action(Of String) = Nothing)
 
-      Dim PurchaseList = ETLib.Trades.TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Purchase)
+      Dim PurchaseList = TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Purchase)
 
       If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} purchases", PurchaseList.Count))
 
@@ -87,8 +87,8 @@ Namespace Scheduler
           Dim portfolio = Investors.Portfolio.GetPortfolio(purchase.InvestorID, purchase.PortfolioID)
           Dim investor = Investors.Investor.GetInvestor(portfolio.InvestorID)
           Dim WasAdded = False
-          Dim contract As ETLib.API.GlobalAPI.Contract.Get_ContractSummary = Nothing
-          If Not ETLib.API.GlobalAPI.Contract.CheckContract(investor, portfolio, True, WasAdded, contract) Then
+          Dim contract As Contract.Get_ContractSummary = Nothing
+          If Not API.GlobalAPI.Contract.CheckContract(investor, portfolio, True, WasAdded, contract) Then
 
             'this will check if the person exists and then if the contract exists. If either do not exist they will be added
             purchase.CancelledDateTime = Now
@@ -100,7 +100,7 @@ Namespace Scheduler
               Dim portfoliotype = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
               Dim InvestorBankDetail = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
               'get's the unique ID from Global. If the bank detail hasn't ever been submitted this will submit it as well
-              Dim bank_oid As String = ETLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, InvestorBankDetail, investor, True)
+              Dim bank_oid As String = Banks.GetBankAccountOID(contract, InvestorBankDetail, investor, True)
               Select Case purchase.PaymentMethodID
                 Case CommonData.Enums.PaymentMethod.DirectDebit
                   Dim PurchaseQuery = From trade In purchase.TradeRequestList
@@ -166,8 +166,8 @@ Namespace Scheduler
 
     Private Sub SubmitRecurringContributions(Optional WriteProgress As Action(Of String) = Nothing)
 
-      Dim RecurringTradeRequestList = ETLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList()
-      Dim RecurringTradeRequestList_Active = ETLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Nothing, False)
+      Dim RecurringTradeRequestList = Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList()
+      Dim RecurringTradeRequestList_Active = Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Nothing, False)
       If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} recurring purchases", RecurringTradeRequestList.Count))
 
       For Each rtr In RecurringTradeRequestList_Active
@@ -191,8 +191,8 @@ Namespace Scheduler
             Dim bank = i.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
 
             Dim WasAdded = False
-            Dim contract As ETLib.API.GlobalAPI.Contract.Get_ContractSummary = Nothing
-            If Not ETLib.API.GlobalAPI.Contract.CheckContract(i, p, True, WasAdded, contract) Then
+            Dim contract As Contract.Get_ContractSummary = Nothing
+            If Not API.GlobalAPI.Contract.CheckContract(i, p, True, WasAdded, contract) Then
               'this will check if the person exists and then if the contract exists. If either do not exist they will be added
               rtr.CancelSubmittedDateTime = Now
             Else
@@ -210,15 +210,13 @@ Namespace Scheduler
                   InstrumentAmounts(max) += (100 - TotalAmountSplit)
                 End If
 
-                'Dim bank_oid As String = ETLib.API.GlobalAPI.Banks.GetBankAccount(bank, i, True).id
-                'Dim contract As ETLib.API.GlobalAPI.Contract.Get_Contract = ETLib.API.GlobalAPI.Contract.GetContract(i.IDNo, CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree)
-                Dim bank_oid As String = ETLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank, i, True)
+                Dim bank_oid As String = Banks.GetBankAccountOID(contract, bank, i, True)
 
                 Dim StartDate As Date = New Date(rtr.StartDate.Value.Year, rtr.StartDate.Value.Month, rtr.DebitOrderDay)
                 While StartDate < Now
                   StartDate = StartDate.AddMonths(1)
                 End While
-                ETLib.API.GlobalAPI.Contributions.PostRecurringContribution(i.IDNo, pt.TaxFree, TotalAmount, StartDate, InstrumentAmounts, bank_oid, p.PortfolioTypeID)
+                Contributions.PostRecurringContribution(i.IDNo, pt.TaxFree, TotalAmount, StartDate, InstrumentAmounts, bank_oid, p.PortfolioTypeID)
                 rtr.MarkAsSent()
               End If
             End If
@@ -240,7 +238,7 @@ Namespace Scheduler
 
     Private Sub SubmitSales(Optional WriteProgress As Action(Of String) = Nothing)
 
-      Dim SaleList = ETLib.Trades.TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Withdrawal)
+      Dim SaleList = Trades.TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Withdrawal)
       'Need to check if the SaleList has any TradeBatches that contain trade with mixed instrument types.
       'If there are mixed instrument types then they need to be separated into a new TradeBatch
       SaleList = CreateUniqueTradeForSalesBatchByInvestableType(SaleList)
@@ -260,8 +258,8 @@ Namespace Scheduler
           Dim portfoliotype = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
           Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
 
-          Dim contract As ETLib.API.GlobalAPI.Contract.Get_ContractSummary = ETLib.API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, portfolio.PortfolioTypeID)
-          Dim bank_oid As String = ETLib.API.GlobalAPI.Banks.GetBankAccountOID(contract, bank, investor, True)
+          Dim contract As Contract.Get_ContractSummary = API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, portfolio.PortfolioTypeID)
+          Dim bank_oid As String = Banks.GetBankAccountOID(contract, bank, investor, True)
 
           If InvestableType = CommonData.Enums.InvestableType.ModelPortfolio Then
             For Each tr In sale.TradeRequestList
@@ -313,7 +311,7 @@ Namespace Scheduler
 
     Private Sub SubmitSwitches(Optional WriteProgress As Action(Of String) = Nothing)
 
-      Dim SwitchList = ETLib.Trades.TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Switch)
+      Dim SwitchList = Trades.TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Switch)
 
       'Need to check if the SaleList has any TradeBatches that contain trade with mixed instrument types.
       'If there are mixed instrument types then they need to be separated into a new TradeBatch
@@ -349,8 +347,8 @@ Namespace Scheduler
           If InvestableType_Sale = CommonData.Enums.InvestableType.ModelPortfolio Then
             Dim tr = switch.TradeRequestList.Single(Function(f) f.Amount < 0)
             modelPortfolioInstrument = CommonData.Lists.InstrumentList.GetItem(tr.InstrumentID)
-            Dim contract As ETLib.API.GlobalAPI.Contract.Get_ContractSummary = ETLib.API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, portfolio.PortfolioTypeID)
-            Dim apva = API.GlobalAPI.Models.AggregatePortfolio.AggregatePortfolioValueAvailableModel.GetAggregatePortfolioValueAvailableModel(investor.IDNo, portfolio.PortfolioTypeID, contract)
+            Dim contract As Contract.Get_ContractSummary = API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, portfolio.PortfolioTypeID)
+            Dim apva = AggregatePortfolioValueAvailableModel.GetAggregatePortfolioValueAvailableModel(investor.IDNo, portfolio.PortfolioTypeID, contract)
             'sale amounts are negative so we need to turn in to a positive
             InstrumentAmountSell = apva.CalculateSaleSplits(modelPortfolioInstrument.InstrumentName, -tr.Amount)
           Else

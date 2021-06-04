@@ -1,4 +1,4 @@
-﻿Imports ETLib.API.GlobalAPI.Base
+﻿Imports ET.Lib.API.GlobalAPI.Base
 
 Namespace API.GlobalAPI.Models.ModelPortfolio
 

@@ -7,14 +7,14 @@ Public Class OperatorCommentsVM
 
 #Region "Properties"
 
-  Public Shared Property UserCommentListProperty As Csla.PropertyInfo(Of ETLib.CallCentre.UserCommentList) =
-    RegisterProperty(Of ETLib.CallCentre.UserCommentList)(Function(c) c.UserCommentList)
+  Public Shared Property UserCommentListProperty As Csla.PropertyInfo(Of ET.Lib.CallCentre.UserCommentList) =
+    RegisterProperty(Of ET.Lib.CallCentre.UserCommentList)(Function(c) c.UserCommentList)
 
-  Public Property UserCommentList As ETLib.CallCentre.UserCommentList
+  Public Property UserCommentList As ET.Lib.CallCentre.UserCommentList
     Get
       Return GetProperty(UserCommentListProperty)
     End Get
-    Set(value As ETLib.CallCentre.UserCommentList)
+    Set(value As ET.Lib.CallCentre.UserCommentList)
       LoadProperty(UserCommentListProperty, value)
     End Set
   End Property
@@ -26,7 +26,7 @@ Public Class OperatorCommentsVM
 
   Protected Overrides Sub Setup()
     MyBase.Setup()
-    UserCommentList = ETLib.CallCentre.UserCommentList.GetUserCommentList(Singular.Security.CurrentIdentity.UserID, Date.Today)
+    UserCommentList = ET.Lib.CallCentre.UserCommentList.GetUserCommentList(Singular.Security.CurrentIdentity.UserID, Date.Today)
 
   End Sub
 
@@ -37,21 +37,21 @@ Public Class OperatorCommentsVM
 
       Case "Save"
 
-        Dim mUserCommentList As New ETLib.CallCentre.UserCommentList
+        Dim mUserCommentList As New ET.Lib.CallCentre.UserCommentList
         With TrySave(UserCommentList, True, True)
           If .Success Then
-            mUserCommentList = CType(.SavedObject, ETLib.CallCentre.UserCommentList)
-            LoadProperty(UserCommentListProperty, ETLib.CallCentre.UserCommentList.GetUserCommentList(Singular.Security.CurrentIdentity.UserID, Date.Today))
+            mUserCommentList = CType(.SavedObject, ET.Lib.CallCentre.UserCommentList)
+            LoadProperty(UserCommentListProperty, ET.Lib.CallCentre.UserCommentList.GetUserCommentList(Singular.Security.CurrentIdentity.UserID, Date.Today))
           End If
 
         End With
 
       Case "Undo"
-        LoadProperty(UserCommentListProperty, ETLib.CallCentre.UserCommentList.GetUserCommentList(Singular.Security.CurrentIdentity.UserID, Date.Today))
+        LoadProperty(UserCommentListProperty, ET.Lib.CallCentre.UserCommentList.GetUserCommentList(Singular.Security.CurrentIdentity.UserID, Date.Today))
 
       Case "CallAPI"
-        Dim Investor As ETLib.Investors.Investor = ETLib.Investors.Investor.GetInvestor(InvestorID)
-        ETLib.Integration.InvestorIntegration.CreateInvestorPortfolios(Investor)
+        Dim Investor As ET.Lib.Investors.Investor = ET.Lib.Investors.Investor.GetInvestor(InvestorID)
+        ET.Lib.Integration.InvestorIntegration.CreateInvestorPortfolios(Investor)
 
     End Select
   End Sub

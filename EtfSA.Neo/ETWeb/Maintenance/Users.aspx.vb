@@ -4,10 +4,10 @@ Public Class Users
 End Class
 
 Public Class UsersVM
-  Inherits Singular.Web.Security.UsersVM(Of UsersVM, ETLib.Security.UserList, ETLib.Security.User)
+  Inherits Singular.Web.Security.UsersVM(Of UsersVM, ET.Lib.Security.UserList, ET.Lib.Security.User)
 
-  Protected Overrides Function GetUserList() As ETLib.Security.UserList
-    Return Csla.DataPortal.Fetch(Of ETLib.Security.UserList)(New ETLib.Security.UserList.BaseCriteria)
+  Protected Overrides Function GetUserList() As ET.Lib.Security.UserList
+    Return Csla.DataPortal.Fetch(Of ET.Lib.Security.UserList)(New ET.Lib.Security.UserList.BaseCriteria)
   End Function
 
  

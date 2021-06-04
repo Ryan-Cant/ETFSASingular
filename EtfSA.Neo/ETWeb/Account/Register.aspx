@@ -1,5 +1,5 @@
 <%@ Page Title="Register" Language="vb" MasterPageFile="~/Site.Master" AutoEventWireup="false"
-  CodeBehind="Register.aspx.vb" Inherits="ETWeb.Register" %>
+  CodeBehind="Register.aspx.vb" Inherits="ET.Web.Register" %>
 
 <asp:Content ID="HeaderContent" runat="server" ContentPlaceHolderID="HeadContent">
 </asp:Content>

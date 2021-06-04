@@ -14,58 +14,58 @@ Public Class MaintenanceVM
 
     With AddMainSection("General")
 
-      '.AddMaintenancePage(Of ETLib.Maintenance.List)("Display Name")
-      With .AddMaintenancePage(Of ETLib.CallCentre.CallTypeList)("Call Types")
-        .AddRefreshType(Of ETLib.CallCentre.CallTypeList)()
-        .AddRefreshType(Of ETLib.CallCentre.ROCallTypeList)()
+      '.AddMaintenancePage(Of ET.Lib.Maintenance.List)("Display Name")
+      With .AddMaintenancePage(Of ET.Lib.CallCentre.CallTypeList)("Call Types")
+        .AddRefreshType(Of ET.Lib.CallCentre.CallTypeList)()
+        .AddRefreshType(Of ET.Lib.CallCentre.ROCallTypeList)()
       End With
-      With .AddMaintenancePage(Of ETLib.Maintenance.BankList)("Banks")
-        .AddRefreshType(Of ETLib.Maintenance.BankList)()
+      With .AddMaintenancePage(Of ET.Lib.Maintenance.BankList)("Banks")
+        .AddRefreshType(Of ET.Lib.Maintenance.BankList)()
       End With
-      With .AddMaintenancePage(Of ETLib.Maintenance.BankAccountTypeList)("Bank Account Types")
-        .AddRefreshType(Of ETLib.Maintenance.BankAccountTypeList)()
+      With .AddMaintenancePage(Of ET.Lib.Maintenance.BankAccountTypeList)("Bank Account Types")
+        .AddRefreshType(Of ET.Lib.Maintenance.BankAccountTypeList)()
       End With
-      With .AddMaintenancePage(Of ETLib.Maintenance.InvestorTypeList)("Investor Types")
-        .AddRefreshType(Of ETLib.Maintenance.InvestorTypeList)()
+      With .AddMaintenancePage(Of ET.Lib.Maintenance.InvestorTypeList)("Investor Types")
+        .AddRefreshType(Of ET.Lib.Maintenance.InvestorTypeList)()
       End With
-      With .AddMaintenancePage(Of ETLib.Maintenance.LanguageList)("Languages")
-        .AddRefreshType(Of ETLib.Maintenance.LanguageList)()
+      With .AddMaintenancePage(Of ET.Lib.Maintenance.LanguageList)("Languages")
+        .AddRefreshType(Of ET.Lib.Maintenance.LanguageList)()
       End With
-      With .AddMaintenancePage(Of ETLib.Maintenance.PortfolioTypeList)("Portfolio Types")
-        .AddRefreshType(Of ETLib.Maintenance.PortfolioTypeList)()
+      With .AddMaintenancePage(Of ET.Lib.Maintenance.PortfolioTypeList)("Portfolio Types")
+        .AddRefreshType(Of ET.Lib.Maintenance.PortfolioTypeList)()
       End With
-      With .AddMaintenancePage(Of ETLib.Maintenance.InstrumentList)("Instruments")
-        .AddRefreshType(Of ETLib.Maintenance.InstrumentList)()
-        .AddRefreshType(Of ETLib.Maintenance.ROInstrumentList)()
+      With .AddMaintenancePage(Of ET.Lib.Maintenance.InstrumentList)("Instruments")
+        .AddRefreshType(Of ET.Lib.Maintenance.InstrumentList)()
+        .AddRefreshType(Of ET.Lib.Maintenance.ROInstrumentList)()
       End With
-      With .AddMaintenancePage(Of ETLib.Maintenance.TradeTypeList)("Trade Types")
-        .AddRefreshType(Of ETLib.Maintenance.TradeTypeList)()
+      With .AddMaintenancePage(Of ET.Lib.Maintenance.TradeTypeList)("Trade Types")
+        .AddRefreshType(Of ET.Lib.Maintenance.TradeTypeList)()
       End With
-      With .AddMaintenancePage(Of ETLib.Maintenance.DocumentTypeList)("Document Types")
-        .AddRefreshType(Of ETLib.Maintenance.DocumentTypeList)()
+      With .AddMaintenancePage(Of ET.Lib.Maintenance.DocumentTypeList)("Document Types")
+        .AddRefreshType(Of ET.Lib.Maintenance.DocumentTypeList)()
       End With
-      With .AddMaintenancePage(Of ETLib.Maintenance.InstrumentRiskRatingList)("Instrument Risk Ratings")
-        .AddRefreshType(Of ETLib.Maintenance.ROInstrumentRiskRatingList)()
-        .AddRefreshType(Of ETLib.Maintenance.InstrumentRiskRatingList)()
+      With .AddMaintenancePage(Of ET.Lib.Maintenance.InstrumentRiskRatingList)("Instrument Risk Ratings")
+        .AddRefreshType(Of ET.Lib.Maintenance.ROInstrumentRiskRatingList)()
+        .AddRefreshType(Of ET.Lib.Maintenance.InstrumentRiskRatingList)()
       End With
-      With .AddMaintenancePage(Of ETLib.Maintenance.DocumentRejectionReasonList)("Document Rejection Reasons")
-        .AddRefreshType(Of ETLib.Maintenance.RODocumentRejectionReasonList)()
-        .AddRefreshType(Of ETLib.Maintenance.DocumentRejectionReasonList)()
+      With .AddMaintenancePage(Of ET.Lib.Maintenance.DocumentRejectionReasonList)("Document Rejection Reasons")
+        .AddRefreshType(Of ET.Lib.Maintenance.RODocumentRejectionReasonList)()
+        .AddRefreshType(Of ET.Lib.Maintenance.DocumentRejectionReasonList)()
       End With
-      With .AddMaintenancePage(Of ETLib.Maintenance.InstrumentProviderList)("Instrument Providers")
-        .AddRefreshType(Of ETLib.Maintenance.InstrumentProviderList)()
+      With .AddMaintenancePage(Of ET.Lib.Maintenance.InstrumentProviderList)("Instrument Providers")
+        .AddRefreshType(Of ET.Lib.Maintenance.InstrumentProviderList)()
       End With
-      With .AddMaintenancePage(Of ETLib.Maintenance.RegionList)("Regions")
-        .AddRefreshType(Of ETLib.Maintenance.RegionList)()
+      With .AddMaintenancePage(Of ET.Lib.Maintenance.RegionList)("Regions")
+        .AddRefreshType(Of ET.Lib.Maintenance.RegionList)()
       End With
-      With .AddMaintenancePage(Of ETLib.Maintenance.AssetClassList)("Asset Class")
-        .AddRefreshType(Of ETLib.Maintenance.AssetClassList)()
+      With .AddMaintenancePage(Of ET.Lib.Maintenance.AssetClassList)("Asset Class")
+        .AddRefreshType(Of ET.Lib.Maintenance.AssetClassList)()
       End With
-      With .AddMaintenancePage(Of ETLib.Maintenance.StrategyList)("Strategies")
-        .AddRefreshType(Of ETLib.Maintenance.StrategyList)()
+      With .AddMaintenancePage(Of ET.Lib.Maintenance.StrategyList)("Strategies")
+        .AddRefreshType(Of ET.Lib.Maintenance.StrategyList)()
       End With
-      '.AddMaintenancePage(Of ETLib.Maintenance.ROPaymentMethodList)("Payment Methods")
-      'With .AddMaintenancePage(Of ETLib.Maintenance.ROProvinceList)("Provinces")
+      '.AddMaintenancePage(Of ET.Lib.Maintenance.ROPaymentMethodList)("Payment Methods")
+      'With .AddMaintenancePage(Of ET.Lib.Maintenance.ROProvinceList)("Provinces")
 
       '  .AllowAdd = False
       '  .AllowRemove = False

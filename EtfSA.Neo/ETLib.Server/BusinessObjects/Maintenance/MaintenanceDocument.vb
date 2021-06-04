@@ -331,13 +331,13 @@ Namespace Maintenance
           '  .Parameters.AddWithValue("@DocumentName", GetProperty(DocumentNameProperty))
 
 
-          If Not Singular.Misc.IsNullNothing(ETLib.Security.ETWebSecurity.CurrentIdentity) Then
+          If Not Singular.Misc.IsNullNothing(Security.ETWebSecurity.CurrentIdentity) Then
             If Me.IsNew Then
-              .Parameters.AddWithValue("@CreatedBy", ETLib.Security.ETWebSecurity.CurrentIdentity.UserID)
+              .Parameters.AddWithValue("@CreatedBy", Security.ETWebSecurity.CurrentIdentity.UserID)
             Else
               .Parameters.AddWithValue("@CreatedBy", GetProperty(CreatedByProperty))
             End If
-            .Parameters.AddWithValue("@ModifiedBy", ETLib.Security.ETWebSecurity.CurrentIdentity.UserID)
+            .Parameters.AddWithValue("@ModifiedBy", Security.ETWebSecurity.CurrentIdentity.UserID)
           Else
             .Parameters.AddWithValue("@CreatedBy", GetProperty(CreatedByProperty))
             .Parameters.AddWithValue("@ModifiedBy", GetProperty(ModifiedByProperty))

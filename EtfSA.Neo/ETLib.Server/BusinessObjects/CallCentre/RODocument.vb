@@ -99,7 +99,7 @@ Namespace CallCentre.Documents
 
     Public Property Done As Integer = 0 '0=No, 1=Busy, 2=Yes
 
-    <Display(Name:="Document Rejection Reason"), Singular.DataAnnotations.DropDownWeb(GetType(ETLib.Maintenance.RODocumentRejectionReasonList), AutoSetProperties:={"RejectReason"}, AutoSetFromProperties:={"DocumentRejectionReason"}),
+    <Display(Name:="Document Rejection Reason"), Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.RODocumentRejectionReasonList), AutoSetProperties:={"RejectReason"}, AutoSetFromProperties:={"DocumentRejectionReason"}),
      DisplayName("Choose rejection reason")>
     Public Property DocumentRejectionReasonID As Integer
 
@@ -192,7 +192,7 @@ Namespace CallCentre.Documents
         Done = If(AuthType = 0, 0, 2)
         RejectReason = .GetString(8)
         'If AuthType = Documents.AuthTypes.Rejected Then
-        '  For Each rejReason In ETLib.CommonData.Lists.RODocumentRejectionReasonList
+        '  For Each rejReason In CommonData.Lists.RODocumentRejectionReasonList
         '    If rejReason.DocumentRejectionReason = .GetString(8) Then
         '      DocumentRejectionReasonID = rejReason.DocumentRejectionReasonID
         '      Exit For

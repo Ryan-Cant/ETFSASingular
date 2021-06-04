@@ -31,7 +31,7 @@ Namespace API.GlobalAPI
           If String.IsNullOrEmpty(result) Then Throw New Exception(String.Format("Unable to post new person {0} to Global", I.IDNo))
           o = System.Web.Helpers.Json.Decode(result)
           'confirm the create party by caling submit
-          If Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).AutoApprovePerson Then result = GlobalAPI.GetAndExecuteLink(o.links, "submit_request")
+          If Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).AutoApprovePerson Then result = GlobalAPI.GetAndExecuteLink(o.links, "submit_request")
           ids = o.all_ids
           person_oid = ids(0).split(":")(3)
           'create the investor using the oid from the party

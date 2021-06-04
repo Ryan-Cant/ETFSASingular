@@ -75,7 +75,7 @@ Namespace API.GlobalAPI
                      InstrumentQuantities As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
                      ModelPortfolioInstrument As Maintenance.Instrument)
         Me.instruction_owner = New CommonModels.c_instruction_owner(contract)
-        Me.type = New c_withdrawal_type(Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).WithdrawalTypeOID) '"42502721483310623"
+        Me.type = New c_withdrawal_type(Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).WithdrawalTypeOID) '"42502721483310623"
         Me.raise_funds = New c_raise_funds(Math.Abs(WithdrawalAmount), InstrumentAmounts, InstrumentQuantities, ModelPortfolioInstrument)
         Me.payments = New c_payments(requested_payment_date, bank_account_oid)
 
@@ -278,7 +278,7 @@ Namespace API.GlobalAPI
       Inherits Base.GlobalAPIModelBase_WithID
 
       Public Sub New()
-        MyBase.New(Singular.SystemSettings.GetSystemSetting(Of ETLib.SystemSettings.APISettings).InstrumentsPortfolioOID())
+        MyBase.New(Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).InstrumentsPortfolioOID())
       End Sub
 
       Public Sub New(ModelPortfolioInstrument As Maintenance.Instrument)

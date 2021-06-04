@@ -240,7 +240,7 @@ Namespace Investors
         cm.Parameters.AddWithValue("@RecordUID", Guid)
 
         If Singular.Misc.IsNullNothing(InvestorID, True) Then
-          cm.Parameters.AddWithValue("@InvestorID", ETLib.Security.ETWebSecurity.CurrentIdentity.InvestorID)
+          cm.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
         Else
           cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
         End If

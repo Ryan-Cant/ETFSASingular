@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="DynamicReportSetup.aspx.vb" Inherits="ETWeb.DynamicReportSetup" %>
+﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="DynamicReportSetup.aspx.vb" Inherits="ET.Web.DynamicReportSetup" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
 
   <style type="text/css">

@@ -21,7 +21,7 @@
     'fetch unsent trades and send them to Global
 
     Try
-      Dim sender = ETLib.Scheduler.SchedulerTradeRequest.NewSchedulerTradeRequest
+      Dim sender = ET.Lib.Scheduler.SchedulerTradeRequest.NewSchedulerTradeRequest
       sender.SubmitTradesToGlobal(WriteNowAction)
     Catch ex As Exception
       WriteProgress(String.Format("Error during submitting trades: {0}", Singular.Debug.RecurseExceptionMessage(ex)), ProgressType.Failure)

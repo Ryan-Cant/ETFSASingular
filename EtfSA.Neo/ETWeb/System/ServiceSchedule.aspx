@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ServiceSchedule.aspx.vb" Inherits="ETWeb.ServiceSchedule" %>
+﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ServiceSchedule.aspx.vb" Inherits="ET.Web.ServiceSchedule" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
 
   <style type="text/css">

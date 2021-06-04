@@ -9,13 +9,13 @@ Public Class CommunicationTypesVM
 #Region "Properties"
 
 
-  Public Shared CommunicationTypeListProperty As PropertyInfo(Of ETLib.Maintenance.CommunicationTypeList) = RegisterProperty(Of ETLib.Maintenance.CommunicationTypeList)(Function(c) c.CommunicationTypeList)
+  Public Shared CommunicationTypeListProperty As PropertyInfo(Of ET.Lib.Maintenance.CommunicationTypeList) = RegisterProperty(Of ET.Lib.Maintenance.CommunicationTypeList)(Function(c) c.CommunicationTypeList)
 
-  Public Property CommunicationTypeList() As ETLib.Maintenance.CommunicationTypeList
+  Public Property CommunicationTypeList() As ET.Lib.Maintenance.CommunicationTypeList
     Get
       Return GetProperty(CommunicationTypeListProperty)
     End Get
-    Set(value As ETLib.Maintenance.CommunicationTypeList)
+    Set(value As ET.Lib.Maintenance.CommunicationTypeList)
       SetProperty(CommunicationTypeListProperty, value)
     End Set
   End Property
@@ -26,7 +26,7 @@ Public Class CommunicationTypesVM
 
   Protected Overrides Sub Setup()
     MyBase.Setup()
-    CommunicationTypeList = ETLib.Maintenance.CommunicationTypeList.GetCommunicationTypeList
+    CommunicationTypeList = ET.Lib.Maintenance.CommunicationTypeList.GetCommunicationTypeList
   End Sub
 
   Protected Overrides Sub HandleCommand(Command As String, CommandArgs As Singular.Web.CommandArgs)
@@ -34,19 +34,19 @@ Public Class CommunicationTypesVM
 
     Select Case Command
       Case "Save"
-        'Dim mCommunicationTypeList As New ETLib.Maintenance.CommunicationTypeList
+        'Dim mCommunicationTypeList As New ET.Lib.Maintenance.CommunicationTypeList
         If CommunicationTypeList Is Nothing Then
-          CommunicationTypeList = ETLib.Maintenance.CommunicationTypeList.NewCommunicationTypeList
+          CommunicationTypeList = ET.Lib.Maintenance.CommunicationTypeList.NewCommunicationTypeList
         End If
         With TrySave(CommunicationTypeList, True, True)
           If .Success Then
-            'mCommunicationTypeList = CType(.SavedObject, ETLib.Maintenance.CommunicationTypeList)
-            LoadProperty(CommunicationTypeListProperty, ETLib.Maintenance.CommunicationTypeList.GetCommunicationTypeList)
+            'mCommunicationTypeList = CType(.SavedObject, ET.Lib.Maintenance.CommunicationTypeList)
+            LoadProperty(CommunicationTypeListProperty, ET.Lib.Maintenance.CommunicationTypeList.GetCommunicationTypeList)
           End If
         End With
 
       Case "Undo"
-        LoadProperty(CommunicationTypeListProperty, ETLib.Maintenance.CommunicationTypeList.GetCommunicationTypeList)
+        LoadProperty(CommunicationTypeListProperty, ET.Lib.Maintenance.CommunicationTypeList.GetCommunicationTypeList)
 
     End Select
 

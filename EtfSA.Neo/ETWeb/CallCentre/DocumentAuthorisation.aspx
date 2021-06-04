@@ -1,5 +1,5 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master"
-  CodeBehind="DocumentAuthorisation.aspx.vb" Inherits="ETWeb.DocumentAuthorisation" %>
+  CodeBehind="DocumentAuthorisation.aspx.vb" Inherits="ET.Web.DocumentAuthorisation" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
@@ -21,7 +21,7 @@
         End With
       End With
 
-      With h.TableFor(Of ETLib.CallCentre.Documents.ROInvestor)(Function(c) c.ROInvestorList, False, False)
+      With h.TableFor(Of ET.Lib.CallCentre.Documents.ROInvestor)(Function(c) c.ROInvestorList, False, False)
         .FirstRow.AddReadOnlyColumn(Function(c) c.InvestorName, 250)
         .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo, 250)
         .FirstRow.AddReadOnlyColumn(Function(c) c.Done, 60)
@@ -42,7 +42,7 @@
           End With
         End With
 
-        With .AddChildTable(Of ETLib.CallCentre.Documents.RODocument)(Function(c) c.RODocumentList, ViewModel.UserIsInRollInd, False)
+        With .AddChildTable(Of ET.Lib.CallCentre.Documents.RODocument)(Function(c) c.RODocumentList, ViewModel.UserIsInRollInd, False)
 
           'Document Type
           With .FirstRow.AddColumn(Function(c) c.DocumentTypeID, 200)
@@ -59,22 +59,22 @@
             With .Helpers.Button("Reject")
               .Image.SrcDefined = Singular.Web.DefinedImageType.Disk
               .AddBinding(Singular.Web.KnockoutBindingString.click, "RejectOrAuthorise($data, 2)")
-              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ETLib.CommonData.Enums.DocumentUploadStage.NotBusy)
+              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ET.Lib.CommonData.Enums.DocumentUploadStage.NotBusy)
             End With
 
             With .Helpers.Button("Authorise")
               .Image.SrcDefined = Singular.Web.DefinedImageType.Right
               .AddBinding(Singular.Web.KnockoutBindingString.click, "RejectOrAuthorise($data, 1)")
-              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ETLib.CommonData.Enums.DocumentUploadStage.NotBusy)
+              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ET.Lib.CommonData.Enums.DocumentUploadStage.NotBusy)
 
             End With
 
             With .Helpers.HTMLTag("span", "Updating...")
-              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ETLib.CommonData.Enums.DocumentUploadStage.Busy)
+              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ET.Lib.CommonData.Enums.DocumentUploadStage.Busy)
             End With
             With .Helpers.Image
               .AddBinding(Singular.Web.KnockoutBindingString.src, "'../Singular/Images/' + (AuthType == 1 ? 'IconAuth.png' : 'IconError.png')")
-              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ETLib.CommonData.Enums.DocumentUploadStage.Done)
+              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ET.Lib.CommonData.Enums.DocumentUploadStage.Done)
             End With
           End With
 
@@ -95,10 +95,10 @@
             With .AddColumn(Function(c) c.DocumentRejectionReasonID)
               '.Editor.AddBinding(Singular.Web.KnockoutBindingString.InlineLabel, "'Rejected Reason'")
               '.Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
-              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = ETLib.CallCentre.Documents.AuthTypes.Rejected AndAlso "$data.IsDirty()")
+              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = ET.Lib.CallCentre.Documents.AuthTypes.Rejected AndAlso "$data.IsDirty()")
               '.AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.ROInvestorList.IsDirty = False")
               .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
-              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = ETLib.CallCentre.Documents.AuthTypes.Rejected AndAlso Not c.Done)
+              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = ET.Lib.CallCentre.Documents.AuthTypes.Rejected AndAlso Not c.Done)
               .ColSpan = 4
             End With
           End With
@@ -111,9 +111,9 @@
             With .AddColumn(Function(c) c.RejectReason)
               '.Editor.AddBinding(Singular.Web.KnockoutBindingString.InlineLabel, "'Rejected Reason'")
               '.Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
-              ' .Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = ETLib.CallCentre.Documents.AuthTypes.Rejected AndAlso "!$data.IsDirty()")
+              ' .Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = ET.Lib.CallCentre.Documents.AuthTypes.Rejected AndAlso "!$data.IsDirty()")
               .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
-              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = ETLib.CallCentre.Documents.AuthTypes.Rejected AndAlso c.Done)
+              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = ET.Lib.CallCentre.Documents.AuthTypes.Rejected AndAlso c.Done)
               .ColSpan = 4
             End With
           End With
@@ -153,7 +153,7 @@
         .Bindings.AddDialogBinding(Function(c) c.SelectedHistory IsNot Nothing, Function(c) "Investor Details")
         .Style.Width = 500
 
-        With .Helpers.With(Of ETLib.Investors.Investor)(Function(c) c.SelectedHistory)
+        With .Helpers.With(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedHistory)
 
           .Helpers.EditorRowFor(Function(c) c.FirstName)
           .Helpers.EditorRowFor(Function(c) c.Surname)
@@ -178,7 +178,7 @@
         .Bindings.AddDialogBinding(Function(c) c.SelectedInvestor IsNot Nothing, Function(c) "Investor Details")
         .Style.Width = 500
 
-        With .Helpers.With(Of ETLib.CallCentre.Documents.ROInvestor)(Function(c) c.SelectedInvestor)
+        With .Helpers.With(Of ET.Lib.CallCentre.Documents.ROInvestor)(Function(c) c.SelectedInvestor)
 
           .Helpers.ReadOnlyRowFor(Function(c) c.InvestorName)
           .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
