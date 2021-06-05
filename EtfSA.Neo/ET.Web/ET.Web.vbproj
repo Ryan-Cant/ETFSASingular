@@ -474,7 +474,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>61585</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/ETWeb.Neo</IISUrl>
+          <IISUrl>http://localhost/ET.Web.Neo</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
