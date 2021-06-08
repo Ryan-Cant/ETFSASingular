@@ -3,7 +3,7 @@
   using System.Web.Http;
   using System.Collections.Generic;
 
-  public class PortfolioTypeController : APIControllerBase<ETLib.Maintenance.PortfolioType, ETLib.Maintenance.PortfolioTypeList, Models.PortfolioType>
+  public class PortfolioTypeController : APIControllerBase<ET.Lib.Maintenance.PortfolioType, ET.Lib.Maintenance.PortfolioTypeList, Models.PortfolioType>
   {
     /// <summary>
     /// Returns all Portfolio Types
@@ -11,7 +11,7 @@
     [HttpGet]
     public List<Models.PortfolioType> GetPortfolioTypeList()
     {
-      return GetList(ETLib.Maintenance.PortfolioTypeList.GetPortfolioTypeList());
+      return GetList(ET.Lib.Maintenance.PortfolioTypeList.GetPortfolioTypeList());
     }
   }
 }

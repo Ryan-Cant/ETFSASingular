@@ -5,7 +5,7 @@
   using System.Web.Http;
   using Microsoft.VisualBasic;
 
-  public class RecurringTradeRequestController : APIControllerBase<ETLib.Trades.RecurringTradeRequest, ETLib.Trades.RecurringTradeRequestList, Models.RecurringTradeRequest>
+  public class RecurringTradeRequestController : APIControllerBase<ET.Lib.Trades.RecurringTradeRequest, ET.Lib.Trades.RecurringTradeRequestList, Models.RecurringTradeRequest>
   {
     /// <summary>
     /// Returns a list of all recurring trade requests for the specified PortfolioTypeID.
@@ -14,27 +14,27 @@
     [HttpGet]
     public List<Models.RecurringTradeRequest> GetRecurringTradeRequestList(int PortfolioTypeID)
     {
-      var Investor = ETLib.Investors.Investor.GetInvestor();
-      var Portfolio = ETLib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID);
+      var Investor = ET.Lib.Investors.Investor.GetInvestor();
+      var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID);
       int? PortfolioID = default;
-      ETLib.Trades.RecurringTradeRequestList rtrl;
+      ET.Lib.Trades.RecurringTradeRequestList rtrl;
 
       if (Portfolio != null)
       {
         PortfolioID = Portfolio.PortfolioID;
-        rtrl = ETLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(PortfolioID);
+        rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(PortfolioID);
         if (Singular.Misc.IsNullNothingOrEmpty(rtrl) || rtrl.Count == 0)
         {
-          rtrl = ETLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(PortfolioID, true);
+          rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(PortfolioID, true);
         }
       }
       else
       {
         PortfolioID = (int?)Singular.Misc.ZeroNothing(PortfolioID);
-        rtrl = ETLib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(null, Investor.InvestorID);
+        rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(null, Investor.InvestorID);
         if (Singular.Misc.IsNullNothingOrEmpty(rtrl) || rtrl.Count == 0)
         {
-          rtrl = ETLib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(null, true, Investor.InvestorID);
+          rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(null, true, Investor.InvestorID);
         }
       }
 
@@ -76,9 +76,9 @@
         return OTPCheck; 
       }
       
-      var rtr = ETLib.Integration.InvestorIntegration.CreateRecurringTradeRequest(Model.PortfolioTypeID, Model.DebitOrderDay, Model.InstrumentID, Model.Amount);
+      var rtr = ET.Lib.Integration.InvestorIntegration.CreateRecurringTradeRequest(Model.PortfolioTypeID, Model.DebitOrderDay, Model.InstrumentID, Model.Amount);
       var Response = new APIResponse();
-      var save = rtr.TrySave(typeof(ETLib.Trades.RecurringTradeRequestList));
+      var save = rtr.TrySave(typeof(ET.Lib.Trades.RecurringTradeRequestList));
       Response.Success = save.Success;
       Response.GUID = rtr.Guid;
         
@@ -103,7 +103,7 @@
     [HttpPost]
     public APIResponse CancelRecurringTradeRequest([System.Web.Http.FromBody] Models.RecurringTradeRequestCancel Model)
     {
-      var rtr = ETLib.Integration.InvestorIntegration.CancelRecurringTradeRequest(Model.PortfolioTypeID, Model.InstrumentID);
+      var rtr = ET.Lib.Integration.InvestorIntegration.CancelRecurringTradeRequest(Model.PortfolioTypeID, Model.InstrumentID);
       var Response = new APIResponse();
 
       if (rtr is null)
@@ -116,7 +116,7 @@
         return Response;
       }
       
-      var save = rtr.TrySave(typeof(ETLib.Trades.RecurringTradeRequestList));
+      var save = rtr.TrySave(typeof(ET.Lib.Trades.RecurringTradeRequestList));
       Response.Success = save.Success;
       Response.GUID = rtr.Guid;
 
@@ -135,7 +135,7 @@
     public List<Models.DebitOrderDays> GetDebitOrderDaysList()
     {
       // Return Enum to the API
-      var Dod = Enum.GetValues(typeof(ETLib.CommonData.Enums.DebitOrderDays));
+      var Dod = Enum.GetValues(typeof(ET.Lib.CommonData.Enums.DebitOrderDays));
       var DebitOrderDaysList = new List<Models.DebitOrderDays>();
 
       foreach (var Detail in Dod)

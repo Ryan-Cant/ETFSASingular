@@ -3,7 +3,7 @@
   using System.Collections.Generic;
   using System.Web.Http;
 
-  public class InvestorFICAStatusController : APIReadOnlyControllerBase<ETLib.Maintenance.ROInvestorFICAStatus, ETLib.Maintenance.ROInvestorFICAStatusList, Models.InvestorFicaStatus>
+  public class InvestorFICAStatusController : APIReadOnlyControllerBase<ET.Lib.Maintenance.ROInvestorFICAStatus, ET.Lib.Maintenance.ROInvestorFICAStatusList, Models.InvestorFicaStatus>
   {
     /// <summary>
     /// Returns all Investor FICA Statuses
@@ -11,7 +11,7 @@
     [HttpGet]
     public List<Models.InvestorFicaStatus> GetInvestorFICAStatusList()
     {
-      return GetList(ETLib.Maintenance.ROInvestorFICAStatusList.GetROInvestorFICAStatusList());
+      return GetList(ET.Lib.Maintenance.ROInvestorFICAStatusList.GetROInvestorFICAStatusList());
     }
   }
 }

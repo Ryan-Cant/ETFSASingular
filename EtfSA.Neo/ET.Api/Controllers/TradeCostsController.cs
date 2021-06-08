@@ -12,7 +12,7 @@
     public Models.TradeCost GetTradeCostsList()
     {
       var Model = new Models.TradeCost();
-      var obj = Singular.SystemSettings.General.GetSystemSetting<ETLib.SystemSettings.GeneralSettings>();
+      var obj = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.GeneralSettings>();
 
       try
       {

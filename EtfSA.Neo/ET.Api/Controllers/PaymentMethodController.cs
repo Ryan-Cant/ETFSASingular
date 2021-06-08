@@ -3,7 +3,7 @@
   using System.Web.Http;
   using System.Collections.Generic;
 
-  public class PaymentMethodController : APIReadOnlyControllerBase<ETLib.Maintenance.ROPaymentMethod, ETLib.Maintenance.ROPaymentMethodList, Models.PaymentMethod>
+  public class PaymentMethodController : APIReadOnlyControllerBase<ET.Lib.Maintenance.ROPaymentMethod, ET.Lib.Maintenance.ROPaymentMethodList, Models.PaymentMethod>
   {
     /// <summary>
     /// Returns all Payment Methods
@@ -11,7 +11,7 @@
     [HttpGet]
     public List<Models.PaymentMethod> GetPaymentMethodList()
     {
-      return GetList(ETLib.Maintenance.ROPaymentMethodList.GetROPaymentMethodList());
+      return GetList(ET.Lib.Maintenance.ROPaymentMethodList.GetROPaymentMethodList());
     }
   }
 }

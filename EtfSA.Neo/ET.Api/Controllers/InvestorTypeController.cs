@@ -3,7 +3,7 @@
   using System.Collections.Generic;
   using System.Web.Http;
 
-  public class InvestorTypeController : APIControllerBase<ETLib.Maintenance.InvestorType, ETLib.Maintenance.InvestorTypeList, Models.InvestorType>
+  public class InvestorTypeController : APIControllerBase<ET.Lib.Maintenance.InvestorType, ET.Lib.Maintenance.InvestorTypeList, Models.InvestorType>
   {
     /// <summary>
     /// Returns all Investor Types
@@ -11,7 +11,7 @@
     [HttpGet]
     public List<Models.InvestorType> GetInvestorTypeList()
     {
-      return GetList(ETLib.Maintenance.InvestorTypeList.GetInvestorTypeList());
+      return GetList(ET.Lib.Maintenance.InvestorTypeList.GetInvestorTypeList());
     }
   }
 }

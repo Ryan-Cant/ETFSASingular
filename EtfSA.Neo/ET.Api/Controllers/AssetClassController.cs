@@ -3,7 +3,7 @@
   using System.Collections.Generic;
   using System.Web.Http;
 
-  public class AssetClassController : APIControllerBase<ETLib.Maintenance.AssetClass, ETLib.Maintenance.AssetClassList, Models.AssetClass>
+  public class AssetClassController : APIControllerBase<ET.Lib.Maintenance.AssetClass, ET.Lib.Maintenance.AssetClassList, Models.AssetClass>
   {
     /// <summary>
     /// Returns all the Asset Classes
@@ -12,7 +12,7 @@
     [HttpGet]
     public List<Models.AssetClass> GetAssetClassList()
     {
-     return GetList(ETLib.Maintenance.AssetClassList.GetAssetClassList());
+     return GetList(ET.Lib.Maintenance.AssetClassList.GetAssetClassList());
     }
   }
 }

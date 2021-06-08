@@ -3,7 +3,7 @@
   using System.Collections.Generic;
   using System.Web.Http;
 
-  public class InstrumentRiskRatingController : APIControllerBase<ETLib.Maintenance.InstrumentRiskRating, ETLib.Maintenance.InstrumentRiskRatingList, Models.InstrumentRiskRating>
+  public class InstrumentRiskRatingController : APIControllerBase<ET.Lib.Maintenance.InstrumentRiskRating, ET.Lib.Maintenance.InstrumentRiskRatingList, Models.InstrumentRiskRating>
   {
     /// <summary>
     /// Returns all Instrument Risk Ratings
@@ -11,7 +11,7 @@
     [HttpGet]
     public List<Models.InstrumentRiskRating> GetInstrumentRiskRatingList()
     {
-      return GetList(ETLib.Maintenance.InstrumentRiskRatingList.GetInstrumentRiskRatingList());
+      return GetList(ET.Lib.Maintenance.InstrumentRiskRatingList.GetInstrumentRiskRatingList());
     }
   }
 }

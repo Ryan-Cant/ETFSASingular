@@ -4,15 +4,15 @@
   using System.Collections.Generic;
   using System.Net;
 
-  public class InvestorController : APIControllerBase<ETLib.Investors.Investor, ETLib.Investors.InvestorList, Models.Investor>
+  public class InvestorController : APIControllerBase<ET.Lib.Investors.Investor, ET.Lib.Investors.InvestorList, Models.Investor>
   {
     
     #region " Investor Helpers "
 
-    protected ETLib.Investors.Investor GetItemFromBusinessObject()
+    protected ET.Lib.Investors.Investor GetItemFromBusinessObject()
     {
-      var invList = ETLib.Investors.InvestorList.GetInvestorList();
-      ETLib.Investors.Investor inv;
+      var invList = ET.Lib.Investors.InvestorList.GetInvestorList();
+      ET.Lib.Investors.Investor inv;
 
       if (invList.Count > 0)
       {
@@ -26,19 +26,19 @@
       return inv;
     }
 
-    private ETLib.Investors.InvestorList GetListFromBusinessObject()
+    private ET.Lib.Investors.InvestorList GetListFromBusinessObject()
     {
-      var invList = ETLib.Investors.InvestorList.GetInvestorList();
+      var invList = ET.Lib.Investors.InvestorList.GetInvestorList();
       if (invList.Count > 0)
       {
-        ETLib.Investors.Investor inv = invList[0];
-        if (inv.InvestorStatusID == (int?)ETLib.CommonData.Enums.InvestorStatus.FICAVerified)
+        ET.Lib.Investors.Investor inv = invList[0];
+        if (inv.InvestorStatusID == (int?)ET.Lib.CommonData.Enums.InvestorStatus.FICAVerified)
         {
           // Call Global API to fetch balances
           // If Investor has a balance, first ensure the balance is updated in the DB
           // then use Investor.UpdateInvestorStatusHistory sub to insert a new InvestorStatusHistory record
-          ETLib.Investors.Investor.UpdateInvestorStatusHistory();
-          invList = ETLib.Investors.InvestorList.GetInvestorList();
+          ET.Lib.Investors.Investor.UpdateInvestorStatusHistory();
+          invList = ET.Lib.Investors.InvestorList.GetInvestorList();
         }
       }
       else
@@ -49,7 +49,7 @@
       return invList;
     }
 
-    protected override void SetObjectCustomMappedProperties(ETLib.Investors.Investor BusinessObject, Models.Investor Model)
+    protected override void SetObjectCustomMappedProperties(ET.Lib.Investors.Investor BusinessObject, Models.Investor Model)
     {
       if (BusinessObject.InvestorBankDetailList != null && BusinessObject.InvestorBankDetailList.Count > 0)
       {
@@ -69,7 +69,7 @@
       }
     }
 
-    protected override void SetModelCustomMappedProperties(Models.Investor Model, ETLib.Investors.Investor BusinessObject)
+    protected override void SetModelCustomMappedProperties(Models.Investor Model, ET.Lib.Investors.Investor BusinessObject)
     {
       Model.InvestorFICAStatusIdentity = BusinessObject.InvestorFICAStatusIDIdentity;
       Model.IdentityStatusReason = BusinessObject.IdentityFailedReason;
@@ -90,27 +90,27 @@
         // Check Bank Details For this status.
         if (!Singular.Misc.IsNullNothingOrEmpty(BusinessObject.InvestorBankDetailList[0].BankDetailAuthorisedDate))
         {
-          Model.InvestorBankDetailStatus = (int)ETLib.CommonData.Enums.InvestorFICAStatus.Approved;
+          Model.InvestorBankDetailStatus = (int)ET.Lib.CommonData.Enums.InvestorFICAStatus.Approved;
           // TODO: Add check for Failed Bank Details
         }
         else if (!Singular.Misc.IsNullNothingOrEmpty(BusinessObject.InvestorBankDetailList[0].FailedMessage))
         {
-          Model.InvestorBankDetailStatus = (int)ETLib.CommonData.Enums.InvestorFICAStatus.Rejected;
+          Model.InvestorBankDetailStatus = (int)ET.Lib.CommonData.Enums.InvestorFICAStatus.Rejected;
           Model.BankDetailStatusReason = BusinessObject.InvestorBankDetailList[0].FailedMessage;
         }
         else
         {
-          Model.InvestorBankDetailStatus = (int)ETLib.CommonData.Enums.InvestorFICAStatus.PendingApproval;
+          Model.InvestorBankDetailStatus = (int)ET.Lib.CommonData.Enums.InvestorFICAStatus.PendingApproval;
         }
       }
       else
       {
-        Model.InvestorBankDetailStatus = (int)ETLib.CommonData.Enums.InvestorFICAStatus.NotSent;
+        Model.InvestorBankDetailStatus = (int)ET.Lib.CommonData.Enums.InvestorFICAStatus.NotSent;
       }
 
       if (BusinessObject.InvestorCommunicationPreferenceList != null && BusinessObject.InvestorCommunicationPreferenceList.Count > 0)
       {
-        Model.OTPMethod = (int)BusinessObject.InvestorCommunicationPreferenceList.GetItemByType((int)ETLib.CommonData.Enums.CommunicationTypes.OTP).CommunicationPreferenceTypeID;
+        Model.OTPMethod = (int)BusinessObject.InvestorCommunicationPreferenceList.GetItemByType((int)ET.Lib.CommonData.Enums.CommunicationTypes.OTP).CommunicationPreferenceTypeID;
       }
     }
 
@@ -145,7 +145,7 @@
     public APIResponse PutInvestor([System.Web.Http.FromBody()] Models.InvestorSign Model)
     {
       var Investor = GetItemFromBusinessObject();
-      if (Investor.InvestorStatusID >= 8 && !ETLib.Integration.InvestorIntegration.ValidateUserPassword(Model.Password))
+      if (Investor.InvestorStatusID >= 8 && !ET.Lib.Integration.InvestorIntegration.ValidateUserPassword(Model.Password))
       {
         throw new System.Web.HttpException((int)HttpStatusCode.Forbidden, "Invalid Password");
       }
@@ -181,7 +181,7 @@
       }
 
       // Verify Password
-      var ChangePasswordRequest = new ETLib.Security.ChangePassword();
+      var ChangePasswordRequest = new ET.Lib.Security.ChangePassword();
       ChangePasswordRequest.OldPassword = Model.OldPassword;
       ChangePasswordRequest.NewPassword = Model.NewPassword;
       
@@ -226,8 +226,8 @@
     {
       var Response = new APIResponse();
       Response.ObjectType = "RequestOTP";
-      var Investor = ETLib.Investors.Investor.GetInvestor();
-      Response.Success = ETLib.Integration.InvestorIntegration.SendOTP(Investor);
+      var Investor = ET.Lib.Investors.Investor.GetInvestor();
+      Response.Success = ET.Lib.Integration.InvestorIntegration.SendOTP(Investor);
 
       if (!Response.Success)
       {
@@ -252,8 +252,8 @@
     [System.Web.Mvc.HttpPost]
     public APIResponse ChangeCellNo(string CellNo)
     {
-      var Investor = ETLib.Investors.Investor.GetInvestor();
-      string result = ETLib.Integration.InvestorIntegration.SendOTPChangeCellNo(Investor, CellNo);
+      var Investor = ET.Lib.Investors.Investor.GetInvestor();
+      string result = ET.Lib.Integration.InvestorIntegration.SendOTPChangeCellNo(Investor, CellNo);
       var Response = new APIResponse();
       Response.ObjectType = "ChangeCellNo";
 
@@ -283,8 +283,8 @@
     [System.Web.Mvc.HttpPost]
     public APIResponse ChangeOTPMethod(int CommunicationPreferenceTypeID)
     {
-      var Investor = ETLib.Investors.Investor.GetInvestor();
-      string result = ETLib.Integration.InvestorIntegration.SendOTPChangeOTPMethod(Investor, CommunicationPreferenceTypeID);
+      var Investor = ET.Lib.Investors.Investor.GetInvestor();
+      string result = ET.Lib.Integration.InvestorIntegration.SendOTPChangeOTPMethod(Investor, CommunicationPreferenceTypeID);
       var Response = new APIResponse();
       Response.ObjectType = "ChangeOTPMethod";
 
@@ -314,8 +314,8 @@
     [System.Web.Mvc.HttpPost]
     public APIResponse VerifyCellNo(string OTP)
     {
-      var Investor = ETLib.Investors.Investor.GetInvestor();
-      string result = ETLib.Integration.InvestorIntegration.VerifyOTPCellNo(Investor, Uri.EscapeDataString(OTP));
+      var Investor = ET.Lib.Investors.Investor.GetInvestor();
+      string result = ET.Lib.Integration.InvestorIntegration.VerifyOTPCellNo(Investor, Uri.EscapeDataString(OTP));
       var Response = new APIResponse();
       Response.ObjectType = "VerifyOTP";
       if (result == "Success")
@@ -343,8 +343,8 @@
     [System.Web.Mvc.HttpPost]
     public APIResponse VerifyOTPMethod(string OTP)
     {
-      var Investor = ETLib.Investors.Investor.GetInvestor();
-      string result = ETLib.Integration.InvestorIntegration.VerifyOTPMethod(Investor, Uri.EscapeDataString(OTP));
+      var Investor = ET.Lib.Investors.Investor.GetInvestor();
+      string result = ET.Lib.Integration.InvestorIntegration.VerifyOTPMethod(Investor, Uri.EscapeDataString(OTP));
       var Response = new APIResponse();
       Response.ObjectType = "VerifyOTP";
 
@@ -374,8 +374,8 @@
     {
       var Response = new APIResponse();
       Response.ObjectType = "SetReadyToInvest";
-      var Investor = ETLib.Investors.Investor.GetInvestor();
-      Response.Success = ETLib.Integration.InvestorIntegration.MarkReadyToInvest(Investor);
+      var Investor = ET.Lib.Investors.Investor.GetInvestor();
+      Response.Success = ET.Lib.Integration.InvestorIntegration.MarkReadyToInvest(Investor);
 
       if (!Response.Success)
       {        

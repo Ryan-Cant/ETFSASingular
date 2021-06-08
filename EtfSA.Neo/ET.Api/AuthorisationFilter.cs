@@ -10,7 +10,7 @@ namespace ET.Api
   {
     public override Singular.Security.IPrincipal RefetchPrincipal(string UserName)
     {
-      return Singular.Web.Security.WebPrinciple<ETLib.Security.ETIdentity>.Refetch(UserName, Singular.Web.Security.AuthType.HTTPHeader);
+      return Singular.Web.Security.WebPrinciple<ET.Lib.Security.ETIdentity>.Refetch(UserName, Singular.Web.Security.AuthType.HTTPHeader);
     }
   }
 

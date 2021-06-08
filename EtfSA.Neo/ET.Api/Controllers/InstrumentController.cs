@@ -3,7 +3,7 @@
   using System.Collections.Generic;
   using System.Web.Mvc;
 
-  public class InstrumentController : APIControllerBase<ETLib.Maintenance.Instrument, ETLib.Maintenance.InstrumentList, Models.Instrument>
+  public class InstrumentController : APIControllerBase<ET.Lib.Maintenance.Instrument, ET.Lib.Maintenance.InstrumentList, Models.Instrument>
   {
     /// <summary>
     /// Returns all Instruments Including Instrument information from Global.
@@ -11,7 +11,7 @@
     [HttpGet]
     public List<Models.Instrument> GetInstrumentList()
     {
-      return GetList(ETLib.Maintenance.InstrumentList.GetInstrumentList());
+      return GetList(ET.Lib.Maintenance.InstrumentList.GetInstrumentList());
     }
 
     /// <summary>
@@ -20,7 +20,7 @@
     [HttpGet]
     public List<Models.Instrument> GetTradeableInstrumentList(int PortfolioTypeID)
     {
-      return GetList(ETLib.Maintenance.InstrumentList.GetInstrumentList(default, default, false, false, PortfolioTypeID));
+      return GetList(ET.Lib.Maintenance.InstrumentList.GetInstrumentList(default, default, false, false, PortfolioTypeID));
     }
   }
 }
