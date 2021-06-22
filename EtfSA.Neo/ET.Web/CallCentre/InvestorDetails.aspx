@@ -68,6 +68,8 @@
           .Helpers.ReadOnlyRowFor(Function(c) c.City)
           .Helpers.ReadOnlyRowFor(Function(c) c.Suburb)
           .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
+          .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
+          .Helpers.ReadOnlyRowFor(Function(c) c.CellNo)
 
         End With
 

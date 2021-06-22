@@ -166,8 +166,10 @@
           .Helpers.EditorRowFor(Function(c) c.City)
           .Helpers.EditorRowFor(Function(c) c.Suburb)
           .Helpers.EditorRowFor(Function(c) c.PostalCode)
+          .Helpers.EditorRowFor(Function(c) c.EmailAddress)
+          .Helpers.EditorRowFor(Function(c) c.CellNo)
           With .Helpers.Button("Save")
-            .AddBinding(Singular.Web.KnockoutBindingString.click, "Save($data)")
+            .AddBinding(Singular.Web.KnockoutBindingString.click, "checkDuplicate($data)")
           End With
 
         End With
@@ -250,6 +252,16 @@
         ViewModel.SelectedHistory.Set(result.Data);
         ViewModel.SelectedHistory(null);
 
+      });
+    }
+
+    var checkDuplicate = function (Investor) {
+      ViewModel.CallServerMethod('CheckDuplicate', { NewInvestorHistory: Investor.Serialise() }, function (result) {
+        if (!result.Success) {
+          Singular.ShowMessage("Error", result.ErrorText);
+        } else {
+          Save(Investor);
+        }
       });
     }
 
