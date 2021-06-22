@@ -88,6 +88,8 @@ Public Class DocumentAuthorisationVM
           .City = investor.City
           .Suburb = investor.Suburb
           .PostalCode = investor.PostalCode
+          .EmailAddress = investor.EmailAddress
+          .CellNo = investor.CellNo
           .UserIDChanged = Singular.Security.CurrentIdentity.UserID
           .CreateDateTime = DateTime.Now
           .ChangeStatus = InvestorChangeStatus.OriginalRecord
@@ -99,6 +101,29 @@ Public Class DocumentAuthorisationVM
     End Try
 
     Return investor
+  End Function
+
+  <Singular.Web.WebCallable>
+  Public Shared Function CheckDuplicate(NewInvestorHistory As Investor)
+    Dim investor As Investor = NewInvestorHistory
+
+    If Singular.Emails.ValidEmailAddress(investor.EmailAddress) = False Then
+      Return New Singular.Web.Result(False, "Please provide a valid email address.")
+    End If
+
+    Dim cProc As New Singular.CommandProc(
+      "CmdProcs.cmdCheckEmailAddress",
+      {"@EmailAddress", "@InvestorID"},
+      {investor.EmailAddress, investor.InvestorID})
+    cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+
+    Dim result = cProc.Execute()
+
+    If result.DataRow IsNot Nothing Then
+      Return New Singular.Web.Result(False, "This email already exists in the system. Please use a unique email address.")
+    Else
+      Return New Singular.Web.Result(True)
+    End If
   End Function
 
   <Singular.Web.WebCallable>
@@ -124,6 +149,8 @@ Public Class DocumentAuthorisationVM
           .City = investor.City
           .Suburb = investor.Suburb
           .PostalCode = investor.PostalCode
+          .EmailAddress = investor.EmailAddress
+          .CellNo = investor.CellNo
           .UserIDChanged = Singular.Security.CurrentIdentity.UserID
           .CreateDateTime = DateTime.Now
           .ChangeStatus = InvestorChangeStatus.Pending

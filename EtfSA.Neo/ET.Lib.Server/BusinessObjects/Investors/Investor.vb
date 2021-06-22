@@ -760,9 +760,9 @@ Namespace Investors
 
       cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
       cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))
-      'cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))
+      cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))
       'cm.Parameters.AddWithValue("@OTPMethod", Singular.Misc.ZeroNothingDBNull(OTPMethod))
-      'cm.Parameters.AddWithValue("@CellNo", GetProperty(CellNoProperty))
+      cm.Parameters.AddWithValue("@CellNo", GetProperty(CellNoProperty))
       cm.Parameters.AddWithValue("@IDNo", GetProperty(IDNoProperty))
       cm.Parameters.AddWithValue("@Title", GetProperty(TitleProperty))
       cm.Parameters.AddWithValue("@Gender", GetProperty(GenderProperty))

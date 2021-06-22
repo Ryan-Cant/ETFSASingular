@@ -213,6 +213,36 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared EmailAddressProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.EmailAddress, "Email Address", "")
+    ''' <summary>
+    ''' Gets and sets the Email Address value
+    ''' </summary>
+    <Display(Name:="Email Address", Description:="The email address for this particular user"),
+    StringLength(255, ErrorMessage:="Email Address cannot be more than 255 characters")>
+    Public Property EmailAddress() As String
+      Get
+        Return GetProperty(EmailAddressProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(EmailAddressProperty, Value)
+      End Set
+    End Property
+
+    Public Shared CellNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.CellNo, "Cell No", "")
+    ''' <summary>
+    ''' Gets and sets the Cell No value
+    ''' </summary>
+    <Display(Name:="Cell No", Description:=""),
+    StringLength(20, ErrorMessage:="Cell No cannot be more than 20 characters")>
+    Public Property CellNo() As String
+      Get
+        Return GetProperty(CellNoProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(CellNoProperty, Value)
+      End Set
+    End Property
+
     Public Shared UserIDChangedProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.UserIDChanged, "User ID Changed", Nothing)
     ''' <summary>
     ''' Gets and sets the User ID Changed value
@@ -386,6 +416,8 @@ Namespace Investors
           LoadProperty(CreateDateTimeProperty, .GetValue(15))
           LoadProperty(AuthDateTimeProperty, .GetValue(16))
           LoadProperty(ChangeStatusProperty, .GetInt32(17))
+          LoadProperty(EmailAddressProperty, .GetString(18))
+          LoadProperty(CellNoProperty, .GetString(19))
         End With
       End Using
 
@@ -416,6 +448,8 @@ Namespace Investors
       cm.Parameters.AddWithValue("@CreateDateTime", CreateDateTime)
       cm.Parameters.AddWithValue("@AuthDateTime", Singular.Misc.NothingDBNull(AuthDateTime))
       cm.Parameters.AddWithValue("@ChangeStatus", GetProperty(ChangeStatusProperty))
+      cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))
+      cm.Parameters.AddWithValue("@CellNo", GetProperty(CellNoProperty))
 
       Return Sub(scm)
                ' Post Save
