@@ -16,8 +16,11 @@
 
       With h.FieldSet("Find")
         .Helpers.EditorRowFor(Function(c) c.FindIDNo)
+        .Helpers.EditorRowFor(Function(c) c.IncludeOld)
+
         With .Helpers.Button(Singular.Web.DefinedButtonType.Find)
           .AddBinding(Singular.Web.KnockoutBindingString.click, "Refetch()")
+
         End With
       End With
 
@@ -34,10 +37,9 @@
         .FirstRow.AddColumn(Function(c) c.InvestorName, 250)
         .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo, 250)
 
-
         With .FirstRow.AddColumn("")
           With .Helpers.Button("View")
-            .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedInvestor($data);ViewModel.ViewInd(true)")
+            .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedInvestor($data)")
             .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
           End With
         End With
@@ -52,6 +54,7 @@
 
         With .AddChildTable(Of ET.Lib.Investors.InvestorBankDetailDocument)(Function(c) c.InvestorBankDetailDocumentList, True, True)
           .AddNewButton.AddBinding(Singular.Web.KnockoutBindingString.disable, "DisAddBtn()")
+          .RemoveButton.IsVisible = Function(c) c.AuthType = ET.Lib.CallCentre.Documents.AuthTypes.Rejected
           .RemoveButton.AddBinding(Singular.Web.KnockoutBindingString.click, "DeleteInvestorBankDetailDocument($data)")
           With .FirstRow.AddColumn(Function(c) c.DocumentTypeID, 200)
             .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.CreatedBy Is Nothing)
@@ -218,8 +221,7 @@
       '  End With
       'End With
 
-      With h.Div
-        .Bindings.AddDialogBinding(Function(c) c.ViewInd, Function(c) "Investor Details", "OnDialogClose")
+      With h.Dialog(Function(c) c.SelectedInvestor, Function(c) "Investor Details", "ViewModel.SelectedInvestor.Clear")
         .Style.Width = 500
 
         With .Helpers.With(Of ET.Lib.CallCentre.Documents.ROInvestor)(Function(c) c.SelectedInvestor)
@@ -230,6 +232,7 @@
           .Helpers.ReadOnlyRowFor(Function(c) c.AccountNo)
           .Helpers.ReadOnlyRowFor(Function(c) c.BranchCode)
           .Helpers.ReadOnlyRowFor(Function(c) c.FailedMessage)
+          .Helpers.ReadOnlyRowFor(Function(c) c.OldInd)
 
 
         End With
@@ -250,21 +253,24 @@
         return false;
       }
     }
+
     var DeleteInvestorBankDetailDocument = function (InvestorBankDetailDocument) {
-      if (InvestorBankDetailDocument.InvestorBankDetailDocumentID()) {
-        ViewModel.CallServerMethod('DeleteInvestorBankDetailDocument', { InvestorBankDetailDocumentID: InvestorBankDetailDocument.InvestorBankDetailDocumentID(), IDNo: ViewModel.IDNo() }, function (result) {
-          if (result.Success) {
-            ViewModel.ROInvestorList.Set(result.Data);
-            Singular.ShowMessage('Deleted', 'Item Successfully deleted');
-          } else {
-            Singular.ShowMessage('Error Deleting', result.ErrorText);
-          }
-        });
+      Singular.ShowMessageQuestion('Delete Document', 'Are you sure you want to delete this document?', function () {
+               if (InvestorBankDetailDocument.InvestorBankDetailDocumentID()) {
+          ViewModel.CallServerMethod('DeleteInvestorBankDetailDocument', { InvestorBankDetailDocumentID: InvestorBankDetailDocument.InvestorBankDetailDocumentID(), IDNo: ViewModel.IDNo() }, function (result) {
+            if (result.Success) {
+              ViewModel.ROInvestorList.Set(result.Data);
+              Singular.ShowMessage('Deleted', 'Item Successfully deleted');
+            } else {
+              Singular.ShowMessage('Error Deleting', result.ErrorText);
+            }
+          });
       } else {
         Refetch(1);
       }
-      
+      }, true);  
     }
+
     var showColumn = function (obj) {
 
       if (ViewModel.ROInvestorList().length == 1) {
@@ -344,9 +350,12 @@
     //RejectReason: doc.RejectReason(),
 
     var Refetch = function () {
-      var IDNo = arguments.length == 0 ? ViewModel.FindIDNo() : ViewModel.IDNo();
-      Singular.SendROCommand('Find', arguments.length == 0 ? ViewModel.FindIDNo() : ViewModel.IDNo(), function (data) {
-        var x = 1;
+      var id = arguments.length == 0 ? ViewModel.FindIDNo() : ViewModel.IDNo();
+
+      ViewModel.CallServerMethod('FindInvestor', {IDNo: id, IncludeOld: ViewModel.IncludeOld()}, function (data) {
+        if (data.Success){
+          ViewModel.ROInvestorList.Set(data.Data);
+        }  
       });
     };
 

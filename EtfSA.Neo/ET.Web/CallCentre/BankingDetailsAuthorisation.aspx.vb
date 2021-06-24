@@ -26,6 +26,9 @@ Public Class BankingDetailsAuthorisationVM
   Public Property ViewUnauthMsgInd As Boolean
   Public Property EnableAddBtnInd As Boolean
 
+  <System.ComponentModel.DisplayName("Include Old")>
+  Public Property IncludeOld As Boolean
+
   Public Property FilteredInvestorList As InvestorList
   'Public Property Document As Document
 
@@ -39,7 +42,6 @@ Public Class BankingDetailsAuthorisationVM
 
   Public Property IDNo As String
 
-  Public Property FindInvestor As Integer
   Public ReadOnly Property currentUserID As Integer
     Get
       Return Singular.Security.CurrentIdentity.UserID
@@ -88,7 +90,6 @@ Public Class BankingDetailsAuthorisationVM
           End If
         End With
 
-
       Case "GetDocument"
         Dim DocInfo = Documents.RODocument.GetDocument(CommandArgs.ClientArgs)
         SendFile(DocInfo(0), DocInfo(1), True)
@@ -96,33 +97,17 @@ Public Class BankingDetailsAuthorisationVM
       Case "Refetch"
         InvestorList = Investors.InvestorList.GetInvestorListAll()
 
-      Case "Find"
-
-        ROInvestorList = Documents.ROInvestorList.GetROInvestorList(CommandArgs.ClientArgs, -1)
-        If Not IsNothing(ROInvestorList.FirstOrDefault) Then
-
-          IDNo = ROInvestorList.FirstOrDefault.IDNo
-        End If
-        '      If (IsNothing(CommandArgs.ClientArgs)) Then
-        '          Setup()
-        '      Else
-        'FilteredInvestorList = InvestorList.GetInvestorList(IDNo:=CommandArgs.ClientArgs)
-        '          CurrentInvestor = Investor.GetInvestor(FilteredInvestorList(0).InvestorID)
-        '          CurrentBankDetail = CurrentInvestor.InvestorBankDetailList().Last()
-        '          If (IsNothing(FilteredInvestorList(0).InvestorBankDetailList.Last().BankDetailAuthorisedDate)) Then
-
-        '          Else
-        '              FilteredInvestorList = New InvestorList
-        '              CurrentInvestor = New Investor
-        '          End If
-        'End If
-
       Case "Exchange"
         ROInvestorList = ROInvestorList.GetROInvestorList(IDNo:=CommandArgs.ClientArgs)
       Case "Fetch"
         InvestorList = InvestorList.GetInvestorList(InvestorID:=CommandArgs.ClientArgs)
     End Select
   End Sub
+
+  <Singular.Web.WebCallable>
+  Public Shared Function FindInvestor(IDNo As String, IncludeOld As Boolean) As ROInvestorList
+    Return ROInvestorList.GetROInvestorList(IDNo, -1, IncludeOld)
+  End Function
 
   <Singular.Web.WebCallable>
   Public Shared Function GetInvestor(InvestorID As Integer) As Investor
