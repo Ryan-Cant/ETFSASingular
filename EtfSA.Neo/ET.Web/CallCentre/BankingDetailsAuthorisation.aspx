@@ -20,7 +20,7 @@
 
         With .Helpers.Button(Singular.Web.DefinedButtonType.Find)
           .AddBinding(Singular.Web.KnockoutBindingString.click, "Refetch()")
-
+          .Style.MarginVH(5, 0)
         End With
       End With
 
