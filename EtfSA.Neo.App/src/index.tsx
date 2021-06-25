@@ -1,9 +1,9 @@
 import 'core-js/stable';
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
-import './AppSetup';
-import App from './App';
-import { AppService, Types } from './Services/AppService';
+import './App/AppSetup';
+import App from './App/App';
+import { AppService, Types } from './App/Services/AppService';
 
 (async function init() {
 

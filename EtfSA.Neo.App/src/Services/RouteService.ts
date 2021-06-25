@@ -1,17 +1,19 @@
 import { Routing as NeoRouting } from '@singularsystems/neo-core';
 import { Routing } from '@singularsystems/neo-react';
 import { injectable } from 'inversify';
-import { AppService, Types } from './AppService';
+import { AppService, Types } from '../App/Services/AppService';
 
-import Home from '../Views/Home';
+import Home from '../App/Views/Home';
+import Login from '../Identity/Views/Login'
 
-import NotFound from '../Components/404NotFound';
-import LoggedOut from '../Views/Security/LoggedOut';
-import OidcLoginRedirect from '../Views/Security/OidcLoginRedirect';
-import OidcSilentLoginRedirect from '../Views/Security/SilentSignInRedirect';
+import NotFound from '../App/Components/404NotFound';
+import LoggedOut from '../App/Views/Security/LoggedOut';
+import OidcLoginRedirect from '../App/Views/Security/OidcLoginRedirect';
+import OidcSilentLoginRedirect from '../App/Views/Security/SilentSignInRedirect';
 
 // TODO: Remove this when it is no longer needed.
-import { demoMenuItem } from '../Views/Demo/DemoRoutes';
+import { demoMenuItem } from '../App/Views/Demo/DemoRoutes';
+
 
 @injectable()
 export class RouteService {
@@ -19,7 +21,7 @@ export class RouteService {
     private routeProvider: Routing.RouteProvider;
 
     constructor(private config = AppService.get(Types.Config)) {
-        
+
         this.routeProvider = new Routing.RouteProvider(
             this.getMenuRoutes(),
             this.getPureRoutes(),
@@ -38,8 +40,11 @@ export class RouteService {
         return [
             {
                 name: "Home", path: '/', component: Home, icon: "home", allowAnonymous: true
-            }, 
+            },
             demoMenuItem,
+            {
+                name: "Login", path: '/Login', component: Login, icon: "user", allowAnonymous: true
+            },
         ]
     }
 
