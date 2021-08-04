@@ -4,5 +4,13 @@
 			"path": "."
 		}
 	],
-	"settings": {}
+	"settings": {
+		"singular-neo.modelGeneration": {
+			"src\\Identity": {
+				"serverModelPath": "",
+				"serverApiPath": "",
+				"serverAlternatePaths": []
+			}
+		}
+	}
 }

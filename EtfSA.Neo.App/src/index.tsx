@@ -14,8 +14,8 @@ import { AppService, Types } from './App/Services/AppService';
 
         // Uncomment this if you want to redirect to IDS before the app ui is displayed.
         // const authService = AppService.get(Types.Neo.Security.AuthenticationService);
-        // if (window.location.href.indexOf("OidcLoginRedirect") < 0 && !authService.isAuthenticated) {
-        //     authService.beginSignIn("/");
+        // if (window.location.href.indexOf("OidcLoginRedirect") < 0) { //&& !authService.isAuthenticated)
+        //     // authService.beginSignIn("/");
         //     return;
         // }
 
