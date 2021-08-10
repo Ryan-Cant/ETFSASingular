@@ -4,10 +4,11 @@ import { injectable } from 'inversify';
 import Types from '../App/AppTypes';
 import { AppService } from '../App/Services/AppService';
 import LoginDetail from '../Identity/Models/Security/LoginDetail';
+import LoginResult from '../Identity/Models/Security/LoginResult';
 
 export interface IEtfSAApiClient {
 
-    doLogin(logindetail: LoginDetail): AxiosPromise<Array<Model.PlainObject<LoginDetail>>>;
+    doLogin(loginDetails: Model.PlainObject<LoginDetail>): AxiosPromise<Model.PlainObject<LoginResult>>;
 
 }
 
@@ -15,11 +16,13 @@ export interface IEtfSAApiClient {
 export default class EtfSAApiClient extends Data.ApiClientBase implements IEtfSAApiClient {
 
     constructor(config = AppService.get(Types.Config)) {
-        super(`${config.LoginDetailsApi.ApiPath}/LoginDetail`);
+        super(`${config.apiPath}/Security`);
     }
 
-    public doLogin(loginDetail: LoginDetail): AxiosPromise<Array<Model.PlainObject<LoginDetail>>> {
-        return this.axios.get(`${this.apiPath}/Login/${loginDetail}`);
+    public doLogin(LoginDetails: Model.PlainObject<LoginDetail>): AxiosPromise<Model.PlainObject<LoginResult>> {
+        console.log(`${this.apiPath}/Login/${LoginDetails}`);
+        return this.axios.get(`${this.apiPath}/Login?UserName=${LoginDetails.userName}&Password=${LoginDetails.password}`);
     }
+    
 
 }

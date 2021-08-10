@@ -1,0 +1,15 @@
+//Main scss
+@import "./Variables.scss";
+@import '~bootstrap/scss/bootstrap.scss';
+
+// Neo component styles
+@import "~@singularsystems/neo-react/styles/Neo.scss";
+
+// Component scss
+@import "./Components/Misc.scss";
+@import "./Components/Sidebar.scss";
+@import "./Components/Table.scss";
+
+//Views
+@import "../Views/Demo/Demo.scss";
+@import "./MasterPage.scss";

@@ -10,6 +10,7 @@
   /// <summary>
   /// handles security related issues.
   /// </summary>
+  [Route("api/[controller]")]
   public class SecurityController : System.Web.Http.ApiController
   {
     public class LoginResult
@@ -23,15 +24,16 @@
     /// </summary>
     [AllowAnonymous]
     [HttpGet]
-    public LoginResult Login([System.Web.Http.FromBody] Models.LoginDetails LoginDetails)
+    [Route("Login/{LoginDetails}")]
+    public LoginResult Login([System.Web.Http.FromUri] Models.LoginDetails LoginDetails)
     {
       if (Singular.Misc.IsNullNothingOrEmpty(LoginDetails.UserName) || Singular.Misc.IsNullNothingOrEmpty(LoginDetails.Password))
       {
-        throw new System.Web.Http.HttpResponseException(HttpStatusCode.BadRequest);
+        throw new HttpResponseException(HttpStatusCode.BadRequest);
       }
 
       if (Singular.Web.Security.WebPrinciple<ETIdentity>.Login(
-              new Singular.Security.IdentityCriterea() { Username = LoginDetails.UserName, Password = LoginDetails.Password }, 
+              new Singular.Security.IdentityCriterea() { Username = LoginDetails.UserName, Password = LoginDetails.Password },
               Singular.Web.Security.AuthType.HTTPHeader))
       {
         Singular.Web.Security.IWebIdentity Ident = (Singular.Web.Security.IWebIdentity)Singular.Web.Security.Security.GetPrinciple().Identity;
@@ -40,7 +42,7 @@
       }
       else
       {
-        throw new System.Web.Http.HttpResponseException(HttpStatusCode.Unauthorized);
+        throw new HttpResponseException(HttpStatusCode.Unauthorized);
       }
     }
 
