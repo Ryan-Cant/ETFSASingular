@@ -6,10 +6,12 @@ import { Observer } from 'mobx-react';
 import './Styles/App.scss';
 import Sidebar from './Components/Sidebar';
 import HeaderPanel from './Components/HeaderPanel';
-import NeoLogo from './assets/img/Neo-charcoal.png';
 import RouteView from './Components/RouteView';
 import { AppService, Types } from './Services/AppService';
-
+import investorHubLogo from "./assets/img/etf-sa-investor-hub-logo.png";
+import investorHubLogo2x from "./assets/img/etf-sa-investor-hub-logo@2x.png";
+import investorHubLogo3x from "./assets/img/etf-sa-investor-hub-logo@3x.png";
+import customDivider from "./assets/img/curved-path.svg";
 export default class App extends React.Component {
 
     private appLayout = AppService.get(Types.Services.AppLayout);
@@ -44,11 +46,17 @@ export default class App extends React.Component {
                                     <RouteView />
                                 </React.Suspense>
                             </div>
-
+                        </div> 
+                         <div className="app-footer-wrapper">
+                            <img src={customDivider} alt="custom-divider" className="customDivider" />
                             <div className="app-footer">
-                                Powered by <img src={NeoLogo} alt="Neo" style={{ width: 60 }} />
+                                <span>© 2021 ETFSA. All rights reserved.</span>
+                                <img 
+                                src={investorHubLogo} 
+                                srcSet={`${investorHubLogo2x}, ${investorHubLogo3x}`}
+                                alt="etfSA Investor Hub logo" className="investor-hub-logo" />
+                                <span>Disclaimer | Privacy Policy</span>
                             </div>
-
                         </div>
 
                         <Neo.ModalContainer />
