@@ -25,7 +25,7 @@ export default class Login extends Views.ViewBase<LoginVM> {
                             <Neo.Button className="signUpButton">
                                 Sign Up
                             </Neo.Button>
-                            <label className="accountWording">Don't have an account?</label>
+                            <label className="accountWording">Don't have an account? {this.viewModel.loginResult.userName} </label>
                         </div>
                     </div>
                 </section>
@@ -48,6 +48,8 @@ export default class Login extends Views.ViewBase<LoginVM> {
                                 <div className="col-md-8">
                                     <Neo.Button className="signInButton" onClick={() => this.viewModel.signIn()}>SIGN IN</Neo.Button>
                                 </div>
+                            </div>
+                            <div>
                             </div>
                         </Neo.Card>
                     </div>

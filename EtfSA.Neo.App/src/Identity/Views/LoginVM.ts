@@ -22,12 +22,14 @@ export default class LoginVM extends Views.ViewModelBase {
     public login = new LoginDetail();
     public loginResult = new LoginResult();
     public signIn = () => this.taskRunner.run(async () => {
-        console.log(this.login.toJSObject());
         var response = await this.taskRunner.waitFor(this.etfSAApiClient.doLogin(this.login.toJSObject()));
         if (response.data !== null) {
+            console.log(response.data);
             this.loginResult.set(response.data)
-            console.log(this.loginResult);
+            console.log(this.loginResult)
+            this.loginResult.userName = response.data.userName
             this.notifications.addSuccess("Login Successful", null, NotificationDuration.Standard);
+            window.location.href = 'Registration\\PersonalDetails';
         }
     }).catch((ex: string) => {
         this.notifications.addDanger("Login Error", "this pword/username failed", NotificationDuration.Standard);

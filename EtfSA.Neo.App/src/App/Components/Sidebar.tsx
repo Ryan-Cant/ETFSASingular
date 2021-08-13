@@ -7,7 +7,6 @@ import { observable } from 'mobx';
 import Scrollbar from 'react-custom-scrollbars';
 import { AppService, Types } from '../Services/AppService';
 import { ScreenSize } from '../Services/AppLayout';
-import sidebarBackground from '../assets/img/logo.svg';
 
 @observer
 class Sidebar extends React.Component {
@@ -29,8 +28,6 @@ class Sidebar extends React.Component {
         if (this.menuContainer.current) {
             if (this.appLayout.currentScreenSize === ScreenSize.Huge) {
                 this.menuContainer.current.style.left = "0px";
-            } else {
-                this.menuContainer.current.style.left = document.getElementById("menu-anchor")!.getBoundingClientRect().left + "px";
             }
         }
     }
@@ -48,10 +45,6 @@ class Sidebar extends React.Component {
                 onMouseLeave={this.hideMainMenu}>
 
                 <div className="sidebar">
-                    <div className="sidebar-header">
-                        <img src={sidebarBackground} alt="" />    
-                    </div>
-
                     <div className="sidebar-content">
                         {/* Full screen menu */}
                         {layout.currentScreenSize === ScreenSize.Huge &&

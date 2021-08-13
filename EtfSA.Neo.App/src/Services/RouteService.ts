@@ -5,11 +5,13 @@ import { AppService, Types } from '../App/Services/AppService';
 
 import Home from '../App/Views/Home';
 import Login from '../Identity/Views/Login'
+import PersonalDetails from '../Registration/Views/PersonalDetailsView'
 
 import NotFound from '../App/Components/404NotFound';
 import LoggedOut from '../App/Views/Security/LoggedOut';
 import OidcLoginRedirect from '../App/Views/Security/OidcLoginRedirect';
 import OidcSilentLoginRedirect from '../App/Views/Security/SilentSignInRedirect';
+
 
 // TODO: Remove this when it is no longer needed.
 import { demoMenuItem } from '../App/Views/Demo/DemoRoutes';
@@ -38,13 +40,14 @@ export class RouteService {
 
     private getMenuRoutes(): NeoRouting.IMenuRoute[] {
         return [
-            {
-                name: "Home", path: '/', component: Home, icon: "home", allowAnonymous: true
-            },
-            demoMenuItem,
+            // {
+            //     name: "Home", path: '/', component: Home, icon: "home", allowAnonymous: true
+            // },
+            // demoMenuItem,
             {
                 name: "Login", path: '/Login', component: Login, icon: "user", allowAnonymous: true
             },
+
         ]
     }
 
@@ -58,6 +61,9 @@ export class RouteService {
             },
             {
                 path: "/loggedout", component: LoggedOut, allowAnonymous: true
+            },
+            {
+                path: "/PersonalDetails", component: PersonalDetails, allowAnonymous:true
             },
         ]
     }

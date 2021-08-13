@@ -11,6 +11,8 @@
 				"serverApiPath": "",
 				"serverAlternatePaths": []
 			}
-		}
+		},
+		"liveServer.settings.host": "localhost",
+		"liveServer.settings.port": 3001
 	}
 }
