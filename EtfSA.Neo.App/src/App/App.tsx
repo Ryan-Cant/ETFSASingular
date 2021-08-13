@@ -6,7 +6,6 @@ import { Observer } from 'mobx-react';
 import './Styles/App.scss';
 import Sidebar from './Components/Sidebar';
 import HeaderPanel from './Components/HeaderPanel';
-import NeoLogo from './assets/img/Neo-charcoal.png';
 import RouteView from './Components/RouteView';
 import { AppService, Types } from './Services/AppService';
 import investorHubLogo from "./assets/img/etf-sa-investor-hub-logo.png";
@@ -32,7 +31,7 @@ export default class App extends React.Component {
                         <Sidebar />
 
                         {/* Top header panel */}
-                        {/* <HeaderPanel /> */}
+                        <HeaderPanel />
 
                         {/* Right content panel */}
                         <div className="app-right-panel">

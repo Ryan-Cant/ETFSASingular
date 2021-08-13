@@ -6,7 +6,6 @@ import UserStatus from './UserStatus';
 import { observer } from 'mobx-react';
 import { AppService, Types } from '../Services/AppService';
 import logo from "../assets/img/logo.png";
-
 @observer
 export default class HeaderPanel extends React.Component {
 

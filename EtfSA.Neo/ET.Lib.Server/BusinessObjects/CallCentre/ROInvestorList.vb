@@ -56,6 +56,7 @@ Namespace CallCentre.Documents
 
       Public Property IDNo As String
       Public Property userID As Integer
+      Public Property IncludeOld As Boolean
 
       Public Sub New()
 
@@ -94,11 +95,11 @@ Namespace CallCentre.Documents
 
 #Region "  .Net Data Access  "
 
-    Public Shared Function GetROInvestorList(IDNo As String, Optional userID As Integer? = Nothing) As ROInvestorList
+    Public Shared Function GetROInvestorList(IDNo As String, Optional userID As Integer? = Nothing, Optional IncludeOld As Boolean = False) As ROInvestorList
       If IsNothing(userID) Then
         userID = Singular.Security.CurrentIdentity.UserID
       End If
-      Return DataPortal.Fetch(Of ROInvestorList)(New Criteria() With {.IDNo = IDNo, .userID = userID})
+      Return DataPortal.Fetch(Of ROInvestorList)(New Criteria() With {.IDNo = IDNo, .userID = userID, .IncludeOld = IncludeOld})
 
     End Function
 
@@ -143,6 +144,7 @@ Namespace CallCentre.Documents
             cm.CommandText = "GetProcs.GetROCallCentreInvestorDocumentList"
             cm.Parameters.AddWithValue("@UserID", Singular.Misc.ZeroNothingDBNull(crit.userID))
             cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
+            cm.Parameters.AddWithValue("@IncludeOld", crit.IncludeOld)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

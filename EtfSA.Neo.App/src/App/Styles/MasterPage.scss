@@ -1,3 +1,7 @@
+@font-face {
+    font-family: 'Avenir-Roman';
+    src: url(../assets/fonts/avenir-roman.ttf) format('truetype');
+}
 $menu-width: 224px;
 $header-height: 122px;
 $footer-height: 50px;
@@ -20,9 +24,15 @@ div.container-xl {
     width: $menu-width;
     z-index: 10;
     height: 100%;
+    margin-top: $header-height;
+    display: none;
 }
+
 .app-header-panel {
     position: absolute;
+    left: $menu-width;
+    right: 0;
+    z-index: 1;
     background: #fff;
     width: 100%;
     z-index: 1;
@@ -50,6 +60,9 @@ div.container-xl {
     }
 
     .app-header {
+        position: relative;
+        display: flex;
+        place-content: center;
         height: $header-height;
         position: relative;
         display: flex;

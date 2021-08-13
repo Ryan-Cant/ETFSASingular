@@ -189,6 +189,17 @@ Namespace CallCentre.Documents
       End Get
     End Property
 
+    Public Shared OldIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.OldInd, "Old Indicator", False)
+    ''' <summary>
+    ''' Indicates whether the bank details being viewed are Old or Current
+    ''' </summary>
+    <Display(Name:="Old Bank Account", Description:="")>
+    Public ReadOnly Property OldInd() As Boolean
+      Get
+        Return GetProperty(OldIndProperty)
+      End Get
+    End Property
+
     <AlwaysClean>
     Public Property IsExpanded As Boolean = True
 
@@ -313,6 +324,7 @@ Namespace CallCentre.Documents
         LoadProperty(ChildListIndentifierIndProperty, .GetBoolean(12))
         LoadProperty(FailedMessageProperty, .GetString(13))
         LoadProperty(CanCreateTAUProfileIndProperty, .GetBoolean(14))
+        LoadProperty(OldIndProperty, .GetBoolean(15))
       End With
 
       MarkAsChild()
