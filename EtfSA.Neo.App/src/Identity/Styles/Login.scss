@@ -96,7 +96,7 @@ $etfSA-red-primary: #af3c30;
 }
 
 .app-footer {
-    margin-left:441px;
+    margin-left:460px;
     width: 1080px;
 }
 
@@ -111,8 +111,26 @@ $etfSA-red-primary: #af3c30;
 
 .app-footer-wrapper .app-footer {
     width: 100% !important;
+
 }
 
 .div-card body{
     width: 100%;
+}
+
+.sidebar img {
+    width: auto !important;
+    padding-left: 30%;
+    padding-top: 15%;
+}
+
+.motto {
+    font-size: 24px;
+    text-align: left;
+    padding-left: 30%;
+    padding-top:10px;
+
+    .motto .p {
+        margin-bottom: 0.2rem !important;
+    }
 }

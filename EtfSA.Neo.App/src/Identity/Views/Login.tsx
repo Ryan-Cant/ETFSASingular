@@ -39,11 +39,11 @@ export default class Login extends Views.ViewBase<LoginVM> {
                             </div>
 
                             <label style={{ marginLeft: "40%" }}>Username</label>
-                            <Neo.Input bind={this.viewModel.login.meta.userName} style={{ textAlign: "center", width: "20%", marginLeft: "40%" }} />
+                            <Neo.Input bind={this.viewModel.login.meta.userName} style={{ width: "20%", marginLeft: "40%" }} />
 
                             <Neo.Button variant="link" className="forgotPassword" >Forgot Password?</Neo.Button>
-                            <label style={{ marginLeft: "40%"}}>Password</label>
-                            <Neo.Input bind={this.viewModel.login.meta.password} input={{ type: "password" }} style={{ textAlign: "center", width: "20%", marginLeft: "40%" }} />
+                            <label style={{ marginLeft: "40%" }}>Password</label>
+                            <Neo.Input bind={this.viewModel.login.meta.password} input={{ type: "password" }} style={{ width: "20%", marginLeft: "40%" }} />
                             <div className="row mb-2">
                                 <div className="col-md-8">
                                     <Neo.Button className="signInButton" onClick={() => this.viewModel.signIn()}>SIGN IN</Neo.Button>

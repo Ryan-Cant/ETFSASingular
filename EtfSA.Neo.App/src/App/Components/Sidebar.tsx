@@ -7,6 +7,7 @@ import { observable } from 'mobx';
 import Scrollbar from 'react-custom-scrollbars';
 import { AppService, Types } from '../Services/AppService';
 import { ScreenSize } from '../Services/AppLayout';
+import sidebarBackground from '../assets/img/logo.png';
 
 @observer
 class Sidebar extends React.Component {
@@ -23,7 +24,7 @@ class Sidebar extends React.Component {
         this.hideMainMenu = this.hideMainMenu.bind(this);
     }
 
-    public componentDidUpdate () {
+    public componentDidUpdate() {
         // Position the menu relative to the menu anchor
         if (this.menuContainer.current) {
             if (this.appLayout.currentScreenSize === ScreenSize.Huge) {
@@ -41,20 +42,28 @@ class Sidebar extends React.Component {
 
         return (
             <div ref={this.menuContainer}
-                className={"app-left-panel " + (layout.menuVisible ? "show" : "")} 
+                className={"app-left-panel " + (layout.menuVisible ? "show" : "")}
                 onMouseLeave={this.hideMainMenu}>
 
                 <div className="sidebar">
+                    <div className="sidebar-header">
+                        <img src={sidebarBackground} alt="" />
+                        <section className="motto">
+                            <p>The home of <br />
+                                Exchange <br />
+                                Traded Funds</p>
+                        </section>
+                    </div>
                     <div className="sidebar-content">
                         {/* Full screen menu */}
                         {layout.currentScreenSize === ScreenSize.Huge &&
-                         <Scrollbar height="100%">
-                            <Menu items={this.routeService.routes.menuRoutes} level={1} />
-                        </Scrollbar>}
+                            <Scrollbar height="100%">
+                                <Menu items={this.routeService.routes.menuRoutes} level={1} />
+                            </Scrollbar>}
 
                         {/* Small screen menu */}
                         {layout.currentScreenSize !== ScreenSize.Huge &&
-                        <Menu items={this.routeService.routes.menuRoutes} level={1} />}
+                            <Menu items={this.routeService.routes.menuRoutes} level={1} />}
 
                     </div>
                 </div>
@@ -64,11 +73,11 @@ class Sidebar extends React.Component {
 }
 
 interface IMenuItemProps {
-    item: Routing.IMenuRoute, 
+    item: Routing.IMenuRoute,
     level: number
 };
 
-class Menu extends React.Component<{items: Routing.IMenuRoute[], level: number}> {
+class Menu extends React.Component<{ items: Routing.IMenuRoute[], level: number }> {
 
     public render() {
 
@@ -99,10 +108,10 @@ class MenuItem extends React.Component<IMenuItemProps> {
         this.onClick = this.onClick.bind(this);
     }
 
-    private onClick(e : React.MouseEvent<HTMLSpanElement, MouseEvent>) {
-         if (this.props.item.children) {
+    private onClick(e: React.MouseEvent<HTMLSpanElement, MouseEvent>) {
+        if (this.props.item.children) {
             e.stopPropagation();
-            
+
             this.isExpanded = !this.isExpanded;
         }
     }
@@ -114,19 +123,19 @@ class MenuItem extends React.Component<IMenuItemProps> {
         return (
             <li>
                 <div className={"menu-item" + (hasChildren ? " has-children" : "")}>
-                    
-                    {item.path ? 
-                        <NavLink exact={!hasChildren || this.isExpanded} to={item.path}>{item.icon && <i className={"fa-fw " + Utils.getFontAwesomeClass(item.icon)} />} {item.name}</NavLink> : 
+
+                    {item.path ?
+                        <NavLink exact={!hasChildren || this.isExpanded} to={item.path}>{item.icon && <i className={"fa-fw " + Utils.getFontAwesomeClass(item.icon)} />} {item.name}</NavLink> :
                         <span onClick={this.onClick}>{item.icon && <i className={"fa-fw " + Utils.getFontAwesomeClass(item.icon)} />} {item.name}</span>
                     }
-           
-                    {hasChildren && 
+
+                    {hasChildren &&
                         <div className={"menu-expander " + (this.isExpanded ? "expanded" : "collapsed")} onClick={this.onClick}>
                             <i className={"fa fa-" + (this.isExpanded ? "angle-down" : "angle-right")} />
                         </div>
                     }
                 </div>
-                 
+
                 {this.isExpanded && item.children && <Menu items={item.children} level={this.props.level + 1} />}
             </li>)
     }
