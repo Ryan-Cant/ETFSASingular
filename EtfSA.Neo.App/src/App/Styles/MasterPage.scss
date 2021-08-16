@@ -1,6 +1,6 @@
 @font-face {
     font-family: 'Avenir-Roman';
-    src: url(../assets/fonts/avenir-roman.ttf) format('truetype');
+    src: url(../../assets/fonts/avenir-roman.ttf) format('truetype');
 }
 $menu-width: 224px;
 $header-height: 122px;
@@ -15,9 +15,9 @@ div.container-xl {
     margin: 0px -15px;
 }
 
-// .app-container {
-
-// }
+.app-container {
+    max-width: 1440px;
+}
 
 .app-left-panel {
     position: fixed;

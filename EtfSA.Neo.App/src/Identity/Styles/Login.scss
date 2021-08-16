@@ -1,11 +1,12 @@
 @import '~bootstrap/scss/_functions.scss';
 @import '~bootstrap/scss/_variables.scss';
 
+$etfSA-red-primary: #af3c30;
+
 .btn-primary {
     border-radius: 1px;
     background-color: green;
     color: red;
-    
 }
 
 .signUpButton {
@@ -55,6 +56,10 @@
     border: none !important;
 }
 
+.neo-card.card {
+    margin-left:-250px;
+}
+
 .forgotPassword {
     padding-top: 50px;
     width: 200px;
@@ -68,6 +73,12 @@
 
 .sidebar {
     width: 441px;
+    box-shadow: none !important;
+}
+
+.app-left-panel {
+    display: block !important;
+    margin-top: 0px !important;
 }
 
 .sidebar .sidebar-content {
@@ -76,22 +87,32 @@
 
 .app-header {
     visibility: hidden;
+    display: none;
 }
 
-.app-footer-wrapper {
-    width: 1980px !important;
-    bottom: -100px !important;
+.app-header-panel.pinned {
+    visibility: hidden;
+    display: none;
 }
 
 .app-footer {
     margin-left:441px;
+    width: 1080px;
 }
 
 .app-right-panel .app-content-area {
-    margin-left: 177px;
-    width: 1900px !important;
+    margin-left: 441px;
 }
 
 .app-footer-wrapper .customDivider{
     margin-left:441px;
+    width: 102% !important;
+}
+
+.app-footer-wrapper .app-footer {
+    width: 100% !important;
+}
+
+.div-card body{
+    width: 100%;
 }
