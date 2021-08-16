@@ -2,7 +2,7 @@
 // In production, we register a service worker to serve assets from local cache.
 
 import { Views } from '@singularsystems/neo-react';
-import { AppService, Types } from './Services/AppService';
+import { AppService, Types } from './App/Services/AppService';
 
 // This lets the app load faster on subsequent visits in production, and gives
 // it offline capabilities. However, it also means that developers (and users)

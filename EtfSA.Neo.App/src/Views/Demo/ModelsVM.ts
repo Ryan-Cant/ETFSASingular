@@ -1,6 +1,6 @@
 import { NeoModel, ModelBase, Attributes, Misc } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
-import { AppService, Types } from '../../Services/AppService';
+import { AppService, Types } from '../../App/Services/AppService';
 import { IReactionDisposer, reaction } from 'mobx';
 
 @NeoModel

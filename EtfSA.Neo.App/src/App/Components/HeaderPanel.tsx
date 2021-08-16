@@ -1,6 +1,8 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { ScreenSize } from '../Services/AppLayout';
+import BreadCrumb from './BreadCrumb';
+import UserStatus from './UserStatus';
 import { observer } from 'mobx-react';
 import { AppService, Types } from '../Services/AppService';
 import logo from "../assets/img/logo.png";
@@ -8,7 +10,6 @@ import logo from "../assets/img/logo.png";
 export default class HeaderPanel extends React.Component {
 
     private appLayout = AppService.get(Types.Services.AppLayout);
-
 
     public render() {
 
@@ -30,10 +31,11 @@ export default class HeaderPanel extends React.Component {
                     <Neo.ProgressBar className="page-progress" progressState={globalTask.progressState} variant={globalTask.options.variant} type="animated" />}
 
                 <div className="app-header">
-                    <img className="header-logo" src={logo} alt="etfSA logo"/>
+                <img className="header-logo" src={logo} alt="etfSA logo"/>
 
                 </div>
             </div>
+
         )
     }
 }

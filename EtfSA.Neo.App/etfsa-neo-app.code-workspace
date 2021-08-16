@@ -4,5 +4,15 @@
 			"path": "."
 		}
 	],
-	"settings": {}
+	"settings": {
+		"singular-neo.modelGeneration": {
+			"src\\Identity": {
+				"serverModelPath": "",
+				"serverApiPath": "",
+				"serverAlternatePaths": []
+			}
+		},
+		"liveServer.settings.host": "localhost",
+		"liveServer.settings.port": 3001
+	}
 }

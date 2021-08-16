@@ -1,6 +1,6 @@
 import { AppServices } from '@singularsystems/neo-core';
 import { NeoReactTypes } from '@singularsystems/neo-react';
-import { IEtfSAApiClient } from './ApiClients/EtfSAApiClient';
+import { IEtfSAApiClient } from '../ApiClients/EtfSAApiClient';
 import { AppConfig } from './Models/AppConfig';
 import { AppDataService } from './Services/AppDataService';
 import { RouteService } from './Services/RouteService';

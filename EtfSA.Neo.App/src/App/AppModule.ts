@@ -1,17 +1,17 @@
 import { AppServices, Security } from '@singularsystems/neo-core';
-import Types from './AppTypes';
+import Types from '../App/AppTypes';
 
 import Axios from 'axios';
-import AuthorisationService from './Services/AuthorisationService';
-import { AppConfig } from './Models/AppConfig';
-import { OidcAuthService } from './Services/AuthenticationService';
-import { AppDataService } from './Services/AppDataService';
-import { RouteService } from './Services/RouteService';
-import AppLayout from './Services/AppLayout';
-import { EtfSAApiClient } from './ApiClients/EtfSAApiClient';
+import AuthorisationService from '../App/Services/AuthorisationService';
+import { AppConfig } from '../App/Models/AppConfig';
+import { OidcAuthService } from '../App/Services/AuthenticationService';
+import { AppDataService } from '../App/Services/AppDataService';
+import { RouteService } from '../App/Services/RouteService';
+import AppLayout from '../App/Services/AppLayout';
 import Slider, { Range } from 'rc-slider';
 import 'rc-slider/assets/index.css';
 import { SketchPicker } from 'react-color';
+import EtfSAApiClient from '../ApiClients/EtfSAApiClient';
 
 const appModule = new AppServices.Module("App", container => {
 

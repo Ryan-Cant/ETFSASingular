@@ -1,5 +1,5 @@
 import * as React from "react";
-import { AppService, Types } from '../../Services/AppService';
+import { AppService, Types } from '../../App/Services/AppService';
 
 export default class OidcSilentRedirect extends React.Component {
 

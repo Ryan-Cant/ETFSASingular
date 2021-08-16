@@ -2,7 +2,7 @@ import React from 'react';
 import { ModelBase, NeoModel, Attributes, List, Misc, ModalUtils, NumberUtils } from '@singularsystems/neo-core';
 import { observer } from 'mobx-react';
 import { NeoGrid, Neo, Views } from '@singularsystems/neo-react';
-import { AppService, Types } from '../../Services/AppService';
+import { AppService, Types } from '../../App/Services/AppService';
 
 @NeoModel
 class ChildItem extends ModelBase {

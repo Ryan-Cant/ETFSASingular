@@ -12,6 +12,7 @@ import investorHubLogo from "./assets/img/etf-sa-investor-hub-logo.png";
 import investorHubLogo2x from "./assets/img/etf-sa-investor-hub-logo@2x.png";
 import investorHubLogo3x from "./assets/img/etf-sa-investor-hub-logo@3x.png";
 import customDivider from "./assets/img/curved-path.svg";
+
 export default class App extends React.Component {
 
     private appLayout = AppService.get(Types.Services.AppLayout);
@@ -46,15 +47,17 @@ export default class App extends React.Component {
                                     <RouteView />
                                 </React.Suspense>
                             </div>
-                        </div> 
-                         <div className="app-footer-wrapper">
+
+                        </div>
+
+                        <div className="app-footer-wrapper">
                             <img src={customDivider} alt="custom-divider" className="customDivider" />
                             <div className="app-footer">
                                 <span>© 2021 ETFSA. All rights reserved.</span>
-                                <img 
-                                src={investorHubLogo} 
-                                srcSet={`${investorHubLogo2x}, ${investorHubLogo3x}`}
-                                alt="etfSA Investor Hub logo" className="investor-hub-logo" />
+                                <img
+                                    src={investorHubLogo}
+                                    srcSet={`${investorHubLogo2x}, ${investorHubLogo3x}`}
+                                    alt="etfSA Investor Hub logo" className="investor-hub-logo" />
                                 <span>Disclaimer | Privacy Policy</span>
                             </div>
                         </div>
@@ -64,7 +67,7 @@ export default class App extends React.Component {
                         <Neo.TooltipProvider />
                     </div>
                 </main>
-            </BrowserRouter>
+            </BrowserRouter >
         );
     }
 }

@@ -10,12 +10,21 @@
   /// <summary>
   /// handles security related issues.
   /// </summary>
+  [Route("api/[controller]")]
   public class SecurityController : System.Web.Http.ApiController
   {
     public class LoginResult
     {
-      public string AuthToken { get; set; }
-      public DateTime ExpiryDate { get; set; }
+      public string authToken { get; set; }
+      public DateTime expiryDate { get; set; }
+      public int userID { get; set; }
+      public string userName { get; set; }
+      public string fullName { get; set; }
+      public bool administrator { get; set; }
+      public DateTime passwordChangeDate { get; set; }
+      public string emailAddress { get; set; }
+      public bool firstTimeLogin { get; set; }
+      public int investorID { get; set; }
     }
 
     /// <summary>
@@ -23,24 +32,26 @@
     /// </summary>
     [AllowAnonymous]
     [HttpGet]
-    public LoginResult Login([System.Web.Http.FromBody] Models.LoginDetails LoginDetails)
+    [Route("Login/{LoginDetails}")]
+    public LoginResult Login([System.Web.Http.FromUri] Models.LoginDetails LoginDetails)
     {
       if (Singular.Misc.IsNullNothingOrEmpty(LoginDetails.UserName) || Singular.Misc.IsNullNothingOrEmpty(LoginDetails.Password))
       {
-        throw new System.Web.Http.HttpResponseException(HttpStatusCode.BadRequest);
+        throw new HttpResponseException(HttpStatusCode.BadRequest);
       }
 
       if (Singular.Web.Security.WebPrinciple<ETIdentity>.Login(
-              new Singular.Security.IdentityCriterea() { Username = LoginDetails.UserName, Password = LoginDetails.Password }, 
+              new Singular.Security.IdentityCriterea() { Username = LoginDetails.UserName, Password = LoginDetails.Password },
               Singular.Web.Security.AuthType.HTTPHeader))
       {
         Singular.Web.Security.IWebIdentity Ident = (Singular.Web.Security.IWebIdentity)Singular.Web.Security.Security.GetPrinciple().Identity;
         var ExpiryDate = DateTime.Now.AddHours(1);
-        return new LoginResult() { AuthToken = Ident.GetAuthToken(ExpiryDate), ExpiryDate = ExpiryDate };
+        return new LoginResult() { authToken = Ident.GetAuthToken(ExpiryDate), expiryDate = ExpiryDate, userID = Ident.UserID, 
+          userName = Ident.UserName, administrator = Ident.IsAdministrator, fullName = Ident.Name};
       }
       else
       {
-        throw new System.Web.Http.HttpResponseException(HttpStatusCode.Unauthorized);
+        throw new HttpResponseException(HttpStatusCode.Unauthorized);
       }
     }
 
@@ -67,7 +78,7 @@
         Response.Success = Save.Success;
         Response.ObjectType = "Registration";
         Registration NewReg = (Registration)Save.SavedObject;
-        
+
         if (!Save.Success)
         {
           var ae = new APIValidationMessage();
@@ -98,7 +109,7 @@
       catch (Csla.DataPortalException DataPortalEx)
       {
         var InnerEx = DataPortalEx.InnerException;
-        
+
         if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
         {
           throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "A database error occurred.");
@@ -186,7 +197,7 @@
       Response.ObjectType = "UpdatePassword";
       string Message = "";
       Singular.Security.Security.PasswordPolicy.ValidatePassword(UpdatePasswordModel.NewPassword, ref Message);
-      
+
       if (!string.IsNullOrEmpty(Message))
       {
         var ae = new Api.APIValidationMessage();
@@ -196,7 +207,7 @@
         ApiErrorList.Add(ae);
         Response.APIValidationMessageList = ApiErrorList;
         Response.Success = false;
-        
+
         return Response;
       }
 

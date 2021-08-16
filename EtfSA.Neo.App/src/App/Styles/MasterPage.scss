@@ -1,6 +1,6 @@
 @font-face {
     font-family: 'Avenir-Roman';
-    src: url(../assets/fonts/avenir-roman.ttf) format('truetype');
+    src: url(../../assets/fonts/avenir-roman.ttf) format('truetype');
 }
 $menu-width: 224px;
 $header-height: 122px;
@@ -13,11 +13,11 @@ div.container-xl {
     max-width: 1160px;
     padding: 0px 15px;
     margin: 0px -15px;
-  }
+}
 
-// .app-container {
- 
-// }
+.app-container {
+    max-width: 1440px;
+}
 
 .app-left-panel {
     position: fixed;
@@ -30,8 +30,11 @@ div.container-xl {
 
 .app-header-panel {
     position: absolute;
-    width: 100%;
+    left: $menu-width;
+    right: 0;
+    z-index: 1;
     background: #fff;
+    width: 100%;
     z-index: 1;
 
     .page-progress {
@@ -61,6 +64,9 @@ div.container-xl {
         display: flex;
         place-content: center;
         height: $header-height;
+        position: relative;
+        display: flex;
+        place-content: center;
         width: 100%;
         background-color: $etfSA-red-primary;
 
@@ -114,7 +120,7 @@ div.container-xl {
             opacity: 0;
             visibility: hidden;
             transition: opacity ease 0.5s;
-                
+
             .card-arrow {
                 border-width: 0 10px 10px 10px;
                 border-color: transparent transparent $bs-dark transparent;
@@ -124,9 +130,9 @@ div.container-xl {
                 right: 19px;
                 z-index: 1;
             }
-        
+
             a {
-                color: $bs-dark
+                color: $bs-dark;
             }
         }
     }
@@ -159,7 +165,7 @@ div.bread-crumb {
 
 .app-right-panel {
     margin-left: $menu-width;
-    padding-top: $header-height;
+    // padding-top: $header-height;
 
     .app-content-area {
         min-height: calc(100vh - #{$page-height});
@@ -218,11 +224,9 @@ div.toast-container {
     border-radius: 5px;
 }
 
-
-
 @media (min-width: 1361px) {
     // Huge screens
-    
+
     .container {
         // If you don't want the container to be full width at larger screen sizes, comment this out.
         max-width: 100%;
@@ -234,7 +238,7 @@ div.toast-container {
         max-width: 1160px;
         padding: 0px 20px;
         margin: 0px -20px;
-      }
+    }
     .app-header-panel {
         max-width: 100%;
     }
@@ -244,7 +248,6 @@ div.toast-container {
             left: $menu-width;
         }
     }
-    
 }
 @media (max-width: 1360.98px) {
     // Smaller than 1360px - menu will be hidden
@@ -325,5 +328,4 @@ div.toast-container {
             display: none;
         }
     }
-
 }
