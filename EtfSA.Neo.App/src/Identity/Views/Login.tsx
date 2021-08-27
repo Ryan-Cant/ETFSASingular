@@ -14,17 +14,19 @@ export default class Login extends Views.ViewBase<LoginVM> {
 
     private appLayout = AppService.get(Types.Services.AppLayout);
 
+    componentDidMount() {
+        this.appLayout.sideBarState = "login";
+        this.appLayout.headerState = "login";
+    }
 
     public render() {
 
         return (
-            <div className="pv-5">
+            <div>
                 <section>
-                    <div className="row mb-2">
-                        <div className="col-md-10 accountSignUp">
-                            <Neo.Button className="signUpButton">
-                                Sign Up
-                            </Neo.Button>
+                    <div>
+                        <div className="accountSignUp">
+                            <Neo.Button className="signUpButton" onClick={() => this.viewModel.register()}>Sign Up</Neo.Button>
                             <label className="accountWording">Don't have an account? {this.viewModel.loginResult.userName} </label>
                         </div>
                     </div>
@@ -32,23 +34,21 @@ export default class Login extends Views.ViewBase<LoginVM> {
 
                 <section>
                     <div>
-                        <Neo.Card title="">
+                        <Neo.Card title="" className={"loginInfoCard"}>
                             <div className="col-md-12">
-                                <h2 style={{ textAlign: 'center', marginLeft: '-80px' }}>Sign in to ETFSA</h2>
-                                <p style={{ textAlign: 'center', marginLeft: '-140px' }}>Enter your details below</p>
+                                <h2 style={{ textAlign: 'center', marginLeft: '-330px' }}>Sign in to ETFSA</h2>
+                                <p style={{ textAlign: 'center', marginLeft: '-390px' }}>Enter your details below</p>
                             </div>
 
-                            <label style={{ marginLeft: "40%" }}>Username</label>
-                            <Neo.Input bind={this.viewModel.login.meta.userName} style={{ width: "20%", marginLeft: "40%" }} />
+                            <label style={{ marginLeft: "30%" }}>Username</label>
+                            <Neo.Input bind={this.viewModel.login.meta.userName} style={{ width: "448px", marginLeft: "30%" }} />
 
                             <Neo.Button variant="link" className="forgotPassword" >Forgot Password?</Neo.Button>
-                            <label style={{ marginLeft: "40%" }}>Password</label>
-                            <Neo.Input bind={this.viewModel.login.meta.password} input={{ type: "password" }} style={{ width: "20%", marginLeft: "40%" }} />
-                            <div className="row mb-2">
-                                <div className="col-md-8">
+                            <label style={{ marginLeft: "30%" }}>Password</label>
+                            <Neo.Input bind={this.viewModel.login.meta.password} input={{ type: "password" }} style={{ width: "448px", marginLeft: "30%" }} />
+
                                     <Neo.Button className="signInButton" onClick={() => this.viewModel.signIn()}>SIGN IN</Neo.Button>
-                                </div>
-                            </div>
+
                             <div>
                             </div>
                         </Neo.Card>

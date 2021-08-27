@@ -7,8 +7,8 @@
 	"settings": {
 		"singular-neo.modelGeneration": {
 			"src\\Identity": {
-				"serverModelPath": "",
-				"serverApiPath": "",
+				"serverModelPath": "..\\EtfSA.Neo\\ET.Api",
+				"serverApiPath": "..\\EtfSA.Neo\\ET.Api",
 				"serverAlternatePaths": []
 			}
 		},

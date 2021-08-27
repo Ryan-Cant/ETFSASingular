@@ -2,12 +2,7 @@
 @import '~bootstrap/scss/_variables.scss';
 
 $etfSA-red-primary: #af3c30;
-
-.btn-primary {
-    border-radius: 1px;
-    background-color: green;
-    color: red;
-}
+$menu-width: 441px;
 
 .signUpButton {
     background: transparent !important;
@@ -38,6 +33,7 @@ $etfSA-red-primary: #af3c30;
 
 .accountSignUp {
     display: inline-block;
+    margin-left: calc(100% - 710px);
 }
 
 .signInButton {
@@ -49,15 +45,13 @@ $etfSA-red-primary: #af3c30;
     border: solid 1px #369afe !important;
     color :white !important;
     margin-top: 32px;
-    margin-left: 78.5%;
+    margin-left: calc(100% - 710px);
+
 }
 
-.card {
+.loginInfoCard {
+    margin-left: calc((100% - #{$menu-width})/5);
     border: none !important;
-}
-
-.neo-card.card {
-    margin-left:-250px;
 }
 
 .forgotPassword {
@@ -71,9 +65,12 @@ $etfSA-red-primary: #af3c30;
     color: #0080ff;
 }
 
-.sidebar {
+.sidebar-login {
     width: 441px;
     box-shadow: none !important;
+    background-color: $etfSA-red-primary;
+    height: 100%;
+    color:white;
 }
 
 .app-left-panel {
@@ -81,44 +78,15 @@ $etfSA-red-primary: #af3c30;
     margin-top: 0px !important;
 }
 
-.sidebar .sidebar-content {
+.sidebar-login .sidebar-content {
     visibility: hidden;
-}
-
-.app-header {
-    visibility: hidden;
-    display: none;
-}
-
-.app-header-panel.pinned {
-    visibility: hidden;
-    display: none;
-}
-
-.app-footer {
-    margin-left:460px;
-    width: 1080px;
-}
-
-.app-right-panel .app-content-area {
-    margin-left: 441px;
-}
-
-.app-footer-wrapper .customDivider{
-    margin-left:441px;
-    width: 102% !important;
-}
-
-.app-footer-wrapper .app-footer {
-    width: 100% !important;
-
 }
 
 .div-card body{
     width: 100%;
 }
 
-.sidebar img {
+.sidebar-login img {
     width: auto !important;
     padding-left: 30%;
     padding-top: 15%;
@@ -132,5 +100,44 @@ $etfSA-red-primary: #af3c30;
 
     .motto .p {
         margin-bottom: 0.2rem !important;
+    }
+}
+
+.app-footer-wrapper-login {
+    position: relative;
+    bottom: 2px;
+    width: 100%;
+    font-family: Avenir-Roman;
+    font-size: 14px;
+    font-weight: normal;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1.71;
+    letter-spacing: normal;
+    color: #242f57;
+
+    .customDivider-login {
+        position: absolute;
+        bottom: 35px;
+        width: calc(100% - #{$menu-width});
+        margin-left: $menu-width;
+    }
+
+    .app-footer-login {
+        display: flex;
+        place-content: space-between;
+        align-items: baseline;
+        width: calc(100% - #{$menu-width});
+        margin-left: $menu-width;
+        padding: 12px 9.7% 0px 9.7%;
+
+        .investor-hub-logo-login {
+            position: relative;
+            top: 3px;
+            right: 23.5px;
+            max-width: 135px;
+            max-height: 38px;
+            object-fit: contain;
+        }
     }
 }

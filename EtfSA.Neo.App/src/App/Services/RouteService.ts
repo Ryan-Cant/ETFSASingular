@@ -10,6 +10,8 @@ import NotFound from '../Components/404NotFound';
 import LoggedOut from '../Views/Security/LoggedOut';
 import OidcLoginRedirect from '../Views/Security/OidcLoginRedirect';
 import OidcSilentLoginRedirect from '../Views/Security/SilentSignInRedirect';
+import SignUpView from '../../Registration/Views/SignUpView';
+import { demoMenuItem } from '../Views/Demo/DemoRoutes';
 
 // // TODO: Remove this when it is no longer needed.
 // import { demoMenuItem } from '../Views/Demo/DemoRoutes';
@@ -38,12 +40,15 @@ export class RouteService {
 
     private getMenuRoutes(): NeoRouting.IMenuRoute[] {
         return [
+            // {
+                // name: "Home", path: '/', component: Home, icon: "home", allowAnonymous: true
+            // }, 
+            demoMenuItem,
             {
-                name: "Home", path: '/', component: Home, icon: "home", allowAnonymous: true
+                name: "Login", path: '/', component: Login, icon: "user", allowAnonymous: true
             }, 
-            // demoMenuItem,
             {
-                name: "Login", path: '/Login', component: Login, icon: "user", allowAnonymous: true
+                name: "Sign Up", path: '/signUp', component: SignUpView, icon: "user", allowAnonymous: true
             }, 
         ]
     }

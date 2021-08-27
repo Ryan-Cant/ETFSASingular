@@ -1,0 +1,50 @@
+@import '~bootstrap/scss/_functions.scss';
+@import '~bootstrap/scss/_variables.scss';
+
+$header-height: 122px;
+$footer-height: 50px;
+
+$etfSA-red-primary: #af3c30;
+
+.neo-card.card .card-header{
+    background-color: transparent !important;
+    border: none;
+    font-weight: 900;
+    font-size: 22px;
+    padding-left: 0px !important;
+}
+
+.neo-card.card .card-body{
+    padding: 0px !important;
+}
+
+.custom-control{
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.personalInfoLabels {
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.persInf{
+    max-width: 900px;
+    margin-left:26%;
+    margin-top:50px;
+}
+
+.NextStep {
+    width: 169px;
+    height: 42px;
+    border-radius: 8px;
+    background: #369afe !important;
+    border: solid 1px #369afe !important;
+    color :white !important;
+    margin-left: -18px;
+}
+
+.NextStep:disabled{
+    background: #dce9f7 !important;
+    border: solid 1px #dce9f7 !important;
+}
