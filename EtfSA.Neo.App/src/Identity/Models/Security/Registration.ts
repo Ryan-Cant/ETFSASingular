@@ -1,31 +1,37 @@
 import { Attributes, ModelBase, NeoModel, Rules, Validation } from '@singularsystems/neo-core';
-import { Required } from '@singularsystems/neo-core/dist/Validation/Decorators';
 
 @NeoModel
 export default class Registration extends ModelBase {
 
     public Guid: string = ""
-    @Required()
+
+    @Rules.Required()
     public FirstName: string = "";
-    @Required()
+
+    @Rules.Required()
     public Surname: string = "";
-    @Required()
+
+    @Rules.Required()
     @Rules.EmailAddress()
     public EmailAddress: string = "";
-    @Required()
+    
+    @Rules.Required()
     @Attributes.OnChanged<Registration>(c => c.validCellPhone)
     public Cellphone: string = "";
-    @Required()
+
+    @Rules.Required()
     public Password: string = "";
-    @Required()
+
+    @Rules.Required()
     public RenterPassword: string = "";
+
     public CellphoneOtp: boolean = false;
+
     public EmailOtp: boolean = false;
+
     public OTPTypeId: number = 0;
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
-
-        let complexPhoneNumber: string = '(([+][(]?[0-9]{1,3}[)]?)|([(]?[0-9]{4}[)]?))\s*[)]?[-\s\.]?[(]?[0-9]{1,3}[)]?([-\s\.]?[0-9]{3})([-\s\.]?[0-9]{3,4})';
 
         rules.failWhen(registration => registration.RenterPassword !== registration.Password, "Passwords are not the same");
 
@@ -36,7 +42,6 @@ export default class Registration extends ModelBase {
 
     public validCellPhone(cellphone: string) {
 
-        cellphone = this.Cellphone
         if (cellphone) {
             var pattern = new RegExp('^([0]|\\+[0-9]{1,3})[0-9]{9}$');
             return pattern.test(cellphone);
