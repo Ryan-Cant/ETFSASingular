@@ -1,11 +1,10 @@
-import { NeoModel } from '@singularsystems/neo-core';
+import { Components, NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import { AppService, Types } from '../../App/Services/AppService';
 import { NotificationDuration } from '../../App/Models/Enums/NotificationDuration'
 import LoginDetail from '../Models/Security/LoginDetail';
 import LoginResult from '../Models/Security/LoginResult';
 import SignUpView from '../../Registration/Views/SignUpView';
-
 
 @NeoModel
 export default class LoginVM extends Views.ViewModelBase {
@@ -22,17 +21,16 @@ export default class LoginVM extends Views.ViewModelBase {
 
     public login = new LoginDetail();
     public loginResult = new LoginResult();
-    public signIn = () => this.taskRunner.run(async () => {
+    public signIn = () => this.taskRunner.run(async (opt) => {
+        opt.errorHandling = Components.ErrorDisplayType.ThrowError;
         var response = await this.taskRunner.waitFor(this.etfSAApiClient.doLogin(this.login.toJSObject()));
         if (response.data !== null) {
             this.loginResult.set(response.data)
-            this.notifications.addSuccess("Login Successful", null, NotificationDuration.Standard);
+            this.notifications.addSuccess("Login Successful", null, NotificationDuration.Long);
             this.navigation.navigateToView(SignUpView);
         }
     }).catch((ex: string) => {
-        console.log("Error message here")
-        console.log(ex.toString())
-        this.notifications.addDanger("Login Error", "this pword/username failed", NotificationDuration.Standard);
+        this.notifications.addDanger("Login Error", "This account does not exist or your username and password do not match. Please make sure all fields are filled in correctly or reset your password.", NotificationDuration.Standard);
     })
 
     public register = () => {

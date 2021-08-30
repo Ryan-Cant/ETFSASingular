@@ -3,7 +3,6 @@ import { Routing } from '@singularsystems/neo-react';
 import { injectable } from 'inversify';
 import { AppService, Types } from './AppService';
 
-import Home from '../Views/Home';
 import Login from '../../Identity/Views/Login'
 
 import NotFound from '../Components/404NotFound';
@@ -40,9 +39,6 @@ export class RouteService {
 
     private getMenuRoutes(): NeoRouting.IMenuRoute[] {
         return [
-            // {
-                // name: "Home", path: '/', component: Home, icon: "home", allowAnonymous: true
-            // }, 
             demoMenuItem,
             {
                 name: "Login", path: '/', component: Login, icon: "user", allowAnonymous: true

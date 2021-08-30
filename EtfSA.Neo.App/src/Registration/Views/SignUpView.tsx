@@ -4,7 +4,6 @@ import SignUpVM from './SignUpVM';
 import { observer } from 'mobx-react';
 import '../Styles/SignUp.scss';
 import { AppService, Types } from '../../App/Services/AppService';
-import { Validation } from '@singularsystems/neo-core';
 
 @observer
 export default class SignUpView extends Views.ViewBase<SignUpVM> {

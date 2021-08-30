@@ -1,5 +1,4 @@
 import React from 'react';
-import { Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
 import { AppService, Types } from '../Services/AppService';
 import customDivider from "../assets/img/curved-path.svg";
@@ -15,7 +14,6 @@ export default class Footer extends React.Component {
     public render() {
 
         const layout = this.appLayout;
-        const globalTask = Views.ViewBase.currentView ? Views.ViewBase.currentView.taskRunner : undefined;
         return (
             <div>
                 {layout.sideBarState === "login" &&

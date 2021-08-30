@@ -1,8 +1,6 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { ScreenSize } from '../Services/AppLayout';
-import BreadCrumb from './BreadCrumb';
-import UserStatus from './UserStatus';
 import { observer } from 'mobx-react';
 import { AppService, Types } from '../Services/AppService';
 import logo from "../assets/img/logo.png";

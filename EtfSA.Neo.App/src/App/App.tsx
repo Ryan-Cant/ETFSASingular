@@ -9,16 +9,11 @@ import HeaderPanel from './Components/HeaderPanel';
 import RouteView from './Components/RouteView';
 import Footer from './Components/Footer';
 import { AppService, Types } from './Services/AppService';
-import investorHubLogo from "./assets/img/etf-sa-investor-hub-logo.png";
-import investorHubLogo2x from "./assets/img/etf-sa-investor-hub-logo@2x.png";
-import investorHubLogo3x from "./assets/img/etf-sa-investor-hub-logo@3x.png";
-import customDivider from "./assets/img/curved-path.svg";
 
 export default class App extends React.Component {
 
     private appLayout = AppService.get(Types.Services.AppLayout);
     private config = AppService.get(Types.Config);
-    
 
     public render() {
 

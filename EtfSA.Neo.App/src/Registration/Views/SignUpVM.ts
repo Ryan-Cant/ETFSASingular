@@ -1,11 +1,8 @@
-import { NeoModel, Utils } from '@singularsystems/neo-core';
+import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
-import { clearObserving } from 'mobx/lib/internal';
 import { NotificationDuration } from '../../App/Models/Enums/NotificationDuration';
 import { AppService, Types } from '../../App/Services/AppService';
 import Registration from '../../Identity/Models/Security/Registration';
-import APIResponse from '../../Identity/Models/Security/APIResponse';
-import ChooseAccountTypeView from './ChooseAccountTypeView';
 
 @NeoModel
 export default class SignUpVM extends Views.ViewModelBase {
