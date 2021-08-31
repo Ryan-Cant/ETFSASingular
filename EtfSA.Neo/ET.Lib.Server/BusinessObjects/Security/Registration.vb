@@ -121,11 +121,25 @@ Namespace Security
       End Get
     End Property
 
+    Public Shared OTPTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.OTPTypeId, "OTP Type ID", 0)
+    ''' <summary>
+    ''' Gets and sets the Email Address value
+    ''' </summary>
+    <Display(Name:="OTP Type", Description:=""), Required(ErrorMessage:="An OTP Type is required")>
+    Public Property OTPTypeId() As Integer
+      Get
+        Return GetProperty(OTPTypeIDProperty)
+      End Get
+      Set(ByVal Value As Integer)
+        SetProperty(OTPTypeIDProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Methods "
 
-        Protected Overrides Function GetIdValue() As Object
+    Protected Overrides Function GetIdValue() As Object
 
             Return GetProperty(RegistrationIDProperty)
 
@@ -281,6 +295,7 @@ Namespace Security
           LoadProperty(EmailAddressProperty, .GetString(4))
           LoadProperty(PasswordProperty, Password_Mask)
           LoadProperty(CreatedDateProperty, .GetSmartDate(6))
+          LoadProperty(OTPTypeIDProperty, .GetInt32(7))
         End With
       End Using
 
@@ -298,6 +313,7 @@ Namespace Security
       cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
       cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))
       cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))
+      cm.Parameters.AddWithValue("@OTPTypeID", GetProperty(OTPTypeIDProperty))
 
       If GetProperty(PasswordProperty) = Password_Mask Then
         'Password hasn't changed, the stored proc will ignore nulls.

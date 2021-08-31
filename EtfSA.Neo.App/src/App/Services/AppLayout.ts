@@ -30,6 +30,13 @@ export default class AppLayout {
     @observable.ref
     public isScrollTop = true;
 
+    @observable.ref
+    public sideBarState?: "login" | "hidden" | "menu";
+
+    @observable.ref
+    public headerState?: "login" | "show" | "menu";
+
+
     constructor() {
         window.addEventListener("resize", this.onWindowResize.bind(this));
         window.addEventListener("click", (e) => {

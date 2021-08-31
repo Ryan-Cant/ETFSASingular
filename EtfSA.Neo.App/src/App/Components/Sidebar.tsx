@@ -14,7 +14,6 @@ class Sidebar extends React.Component {
 
     private routeService = AppService.get(Types.Services.RouteService);
     private appLayout = AppService.get(Types.Services.AppLayout);
-
     private menuContainer: React.RefObject<HTMLDivElement>;
 
     constructor(props: any) {
@@ -44,29 +43,58 @@ class Sidebar extends React.Component {
             <div ref={this.menuContainer}
                 className={"app-left-panel " + (layout.menuVisible ? "show" : "")}
                 onMouseLeave={this.hideMainMenu}>
+                {layout.sideBarState === "login" &&
+                    <div className="sidebar-login">
+                        <div className="sidebar-header-login">
+                            <img src={sidebarBackground} alt="" />
+                            <section className="motto">
+                                <p>The home of <br />
+                                    Exchange <br />
+                                    Traded Funds</p>
+                            </section>
+                        </div>
+                        <div className="sidebar-content-login">
+                            {/* Full screen menu */}
+                            {layout.currentScreenSize === ScreenSize.Huge &&
+                                <Scrollbar height="100%">
+                                    <Menu items={this.routeService.routes.menuRoutes} level={1} />
+                                </Scrollbar>}
 
-                <div className="sidebar">
-                    <div className="sidebar-header">
-                        <img src={sidebarBackground} alt="" />
-                        <section className="motto">
-                            <p>The home of <br />
-                                Exchange <br />
-                                Traded Funds</p>
-                        </section>
+                            {/* Small screen menu */}
+                            {layout.currentScreenSize !== ScreenSize.Huge &&
+                                <Menu items={this.routeService.routes.menuRoutes} level={1} />}
+
+                        </div>
                     </div>
-                    <div className="sidebar-content">
-                        {/* Full screen menu */}
-                        {layout.currentScreenSize === ScreenSize.Huge &&
-                            <Scrollbar height="100%">
-                                <Menu items={this.routeService.routes.menuRoutes} level={1} />
-                            </Scrollbar>}
+                }
 
-                        {/* Small screen menu */}
-                        {layout.currentScreenSize !== ScreenSize.Huge &&
-                            <Menu items={this.routeService.routes.menuRoutes} level={1} />}
-
+                {layout.sideBarState === "hidden" &&
+                    <div className="sidebar-hidden">
+                        <div className="sidebar-header-hidden">
+                        </div>
                     </div>
-                </div>
+                }
+
+                {layout.sideBarState === "menu" &&
+                    <div className="sidebar-menu">
+                        <div className="sidebar-header-menu">
+                            <img src={sidebarBackground} alt="" />
+                        </div>
+                        <div className="sidebar-content-menu">
+                            {/* Full screen menu */}
+                            {layout.currentScreenSize === ScreenSize.Huge &&
+                                <Scrollbar height="100%">
+                                    <Menu items={this.routeService.routes.menuRoutes} level={1} />
+                                </Scrollbar>}
+
+                            {/* Small screen menu */}
+                            {layout.currentScreenSize !== ScreenSize.Huge &&
+                                <Menu items={this.routeService.routes.menuRoutes} level={1} />}
+
+                        </div>
+                    </div>
+                }
+
             </div>
         );
     }

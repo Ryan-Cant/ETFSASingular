@@ -28,5 +28,10 @@
     /// User's Password (Required)
     /// </summary>
     public string Password { get; set; }
+
+    /// <summary>
+    /// Users OTP Choice (Required)
+    /// </summary>
+    public int OTPTypeId { get; set; }
   }
 }

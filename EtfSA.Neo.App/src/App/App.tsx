@@ -7,11 +7,8 @@ import './Styles/App.scss';
 import Sidebar from './Components/Sidebar';
 import HeaderPanel from './Components/HeaderPanel';
 import RouteView from './Components/RouteView';
+import Footer from './Components/Footer';
 import { AppService, Types } from './Services/AppService';
-import investorHubLogo from "./assets/img/etf-sa-investor-hub-logo.png";
-import investorHubLogo2x from "./assets/img/etf-sa-investor-hub-logo@2x.png";
-import investorHubLogo3x from "./assets/img/etf-sa-investor-hub-logo@3x.png";
-import customDivider from "./assets/img/curved-path.svg";
 
 export default class App extends React.Component {
 
@@ -21,11 +18,10 @@ export default class App extends React.Component {
     public render() {
 
         const layout = this.appLayout;
-
         return (
             <BrowserRouter basename={this.config.baseUrl} getUserConfirmation={Routing.PageLeaveHandler.showNavigationConfirmation}>
                 <main>
-                    <div className="app-container">
+                    <div className={"app-container"}>
 
                         {/* Left menu panel */}
                         <Sidebar />
@@ -50,17 +46,8 @@ export default class App extends React.Component {
 
                         </div>
 
-                        <div className="app-footer-wrapper">
-                            <img src={customDivider} alt="custom-divider" className="customDivider" />
-                            <div className="app-footer">
-                                <span>© 2021 ETFSA. All rights reserved.</span>
-                                <img
-                                    src={investorHubLogo}
-                                    srcSet={`${investorHubLogo2x}, ${investorHubLogo3x}`}
-                                    alt="etfSA Investor Hub logo" className="investor-hub-logo" />
-                                <span>Disclaimer | Privacy Policy</span>
-                            </div>
-                        </div>
+                        {/* Page Footer */}
+                        <Footer />
 
                         <Neo.ModalContainer />
                         <Neo.ToastContainer notificationStore={NotifyUtils.store} />

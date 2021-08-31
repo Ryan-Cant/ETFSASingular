@@ -12,6 +12,7 @@ import Slider, { Range } from 'rc-slider';
 import 'rc-slider/assets/index.css';
 import { SketchPicker } from 'react-color';
 import EtfSAApiClient from '../ApiClients/EtfSAApiClient';
+import { EtfSAErrorHandler } from './Components/EtfSAErrorHandler';
 
 const appModule = new AppServices.Module("App", container => {
 
@@ -36,6 +37,7 @@ const appModule = new AppServices.Module("App", container => {
     container.bind(Types.Neo.Components.Slider).toConstantValue(Slider);
     container.bind(Types.Neo.Components.Range).toConstantValue(Range);
     container.bind(Types.Neo.Components.SketchPicker).toConstantValue(SketchPicker);
+    container.bind(Types.Neo.UI.ErrorHandler).to(EtfSAErrorHandler).inSingletonScope();
 
 });
 
