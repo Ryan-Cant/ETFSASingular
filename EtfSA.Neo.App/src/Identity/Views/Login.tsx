@@ -17,6 +17,7 @@ export default class Login extends Views.ViewBase<LoginVM> {
     componentDidMount() {
         this.appLayout.sideBarState = "login";
         this.appLayout.headerState = "login";
+        this.appLayout.menuVisible = true;
     }
 
     public render() {
