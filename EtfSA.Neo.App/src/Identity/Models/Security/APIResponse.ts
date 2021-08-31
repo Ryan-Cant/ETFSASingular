@@ -3,12 +3,12 @@ import APIValidationMessage from './APIValidationMessage';
 
 @NeoModel
 export default class APIResponse extends ModelBase {
-    public Success: boolean = false;
+    public success: boolean = false;
 
-    public GUID: string = Utils.emptyGuid();
-    public ObjectType: string = "";
+    public guid: string = Utils.emptyGuid();
+    public objectType: string = "";
 
-    public APIValidationMessageList: Array<APIValidationMessage> | null = new List(APIValidationMessage);
+    public apiValidationMessageList: Array<APIValidationMessage> | null = new List(APIValidationMessage);
     
     
     protected addBusinessRules(rules: Validation.Rules<this>) {

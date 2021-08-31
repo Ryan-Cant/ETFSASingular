@@ -20,15 +20,15 @@ export default class SignUpVM extends Views.ViewModelBase {
 
     public register = () => this.taskRunner.run(async () => {
 
-        if (this.registration.CellphoneOtp) {
-            this.registration.OTPTypeId = 1;
+        if (this.registration.cellphoneOtp) {
+            this.registration.otpTypeId = 1;
         } else {
-            this.registration.OTPTypeId = 2;
+            this.registration.otpTypeId = 2;
         }
 
         var response = await this.etfSAApiClient.doRegistration(this.registration.toJSObject());
         if (response.data !== null) {
-            if (response.data.Success) {
+            if (response.data.success) {
                 this.notifications.addSuccess("Registration Successful", "You have been successfully registered", NotificationDuration.Standard);
             }
             else {
@@ -40,13 +40,13 @@ export default class SignUpVM extends Views.ViewModelBase {
     })
 
     public switchOTP(emailOTP: boolean) {
-        this.registration.EmailOtp = false;
-        this.registration.CellphoneOtp = false;
+        this.registration.emailOtp = false;
+        this.registration.cellphoneOtp = false;
         if(emailOTP){
-            this.registration.EmailOtp = true;
+            this.registration.emailOtp = true;
         }
         else{
-            this.registration.CellphoneOtp = true;
+            this.registration.cellphoneOtp = true;
         }
     }
 

@@ -3,11 +3,11 @@ import { ModelBase, NeoModel, Validation } from '@singularsystems/neo-core';
 @NeoModel
 export default class APIValidationMessage extends ModelBase {
 
-    public ValidationCategory: string = "";
+    public validationCategory: string = "";
 
-    public PrimaryProperty: string = "";
+    public primaryProperty: string = "";
 
-    public Detail: string = "";
+    public detail: string = "";
   
     protected addBusinessRules(rules: Validation.Rules<this>) {
         

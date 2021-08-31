@@ -11,15 +11,15 @@ export class EtfSAErrorHandler extends Components.ErrorHandler {
             
             let rawErrorData = error.response!.data;
             
-            if (error.response?.data.APIValidationMessageList.length >= 1) {
+            if (error.response?.data.apiValidationMessageList.length >= 1) {
 
-                error.response?.data.APIValidationMessageList.forEach((rawErrorData: { PrimaryProperty: string; Detail: any; }) => {
-                    if (error.response?.data.APIValidationMessageList.length > 1) {
+                error.response?.data.apiValidationMessageList.forEach((rawErrorData: { primaryProperty: string; detail: string; }) => {
+                    if (error.response?.data.apiValidationMessageList.length > 1) {
                         errorDisplay.header = "An error has occurred"
                     } else {
-                    errorDisplay.header = rawErrorData.PrimaryProperty;
+                    errorDisplay.header = rawErrorData.primaryProperty;
                     }
-                    errorDisplay.body += this.stringToHTML(rawErrorData.Detail);
+                    errorDisplay.body += this.HTMLtoText(rawErrorData.detail);
                 });
 
             } else {
@@ -57,7 +57,7 @@ export class EtfSAErrorHandler extends Components.ErrorHandler {
         return errorDisplay
     }
 
-    public stringToHTML = function (str: string) {
+    public HTMLtoText = function (str: string) {
         var parser = new DOMParser();
         var doc = parser.parseFromString(str, 'text/html');
         return doc.body.innerText;

@@ -26,29 +26,29 @@ export default class SignUpView extends Views.ViewBase<SignUpVM> {
                     <div className="persInf">
                         <Neo.Card title="Personal Information" className={"personalInfoLabels"} >
                             <Neo.GridLayout md={2} lg={3}  >
-                                <Neo.FormGroup bind={this.viewModel.registration.meta.FirstName} label={"Name"} />
-                                <Neo.FormGroup bind={this.viewModel.registration.meta.Surname} />
+                                <Neo.FormGroup bind={this.viewModel.registration.meta.firstName} label={"Name"} />
+                                <Neo.FormGroup bind={this.viewModel.registration.meta.surname} />
                             </Neo.GridLayout>
                         </Neo.Card>
                         <Neo.Card title="Contact Information" className={"personalInfoLabels"}>
 
                             <Neo.GridLayout md={2} lg={3}>
-                                <Neo.FormGroup bind={this.viewModel.registration.meta.EmailAddress} label={"E-mail address"} />
-                                <Neo.FormGroup bind={this.viewModel.registration.meta.Cellphone} />
+                                <Neo.FormGroup bind={this.viewModel.registration.meta.emailAddress} label={"E-mail address"} />
+                                <Neo.FormGroup bind={this.viewModel.registration.meta.cellphone} />
                             </Neo.GridLayout>
                         </Neo.Card>
                         <Neo.Card title="Security" className={"personalInfoLabels"}>
                             <Neo.GridLayout md={2} lg={3}>
-                                <Neo.FormGroup bind={this.viewModel.registration.meta.Password} input={{ type: "password" }} />
-                                <Neo.FormGroup bind={this.viewModel.registration.meta.RenterPassword} input={{ type: "password" }} label={"Re-enter password"} />
+                                <Neo.FormGroup bind={this.viewModel.registration.meta.password} input={{ type: "password" }} />
+                                <Neo.FormGroup bind={this.viewModel.registration.meta.renterPassword} input={{ type: "password" }} label={"Re-enter password"} />
                             </Neo.GridLayout>
                         </Neo.Card>
 
                         <Neo.Card title="Where would you like to receive your OTP?">
 
                             <Neo.GridLayout md={2} lg={3}>
-                                <Neo.Input bind={this.viewModel.registration.meta.CellphoneOtp} input={{ type: "checkbox" }} label={"Cellphone"} onClickCapture={() => this.viewModel.switchOTP(false)} />
-                                <Neo.Input bind={this.viewModel.registration.meta.EmailOtp} input={{ type: "checkbox" }} label={"E-mail"} onClickCapture={() => this.viewModel.switchOTP(true)} />
+                                <Neo.Input bind={this.viewModel.registration.meta.cellphoneOtp} input={{ type: "checkbox" }} label={"Cellphone"} onClickCapture={() => this.viewModel.switchOTP(false)} />
+                                <Neo.Input bind={this.viewModel.registration.meta.emailOtp} input={{ type: "checkbox" }} label={"E-mail"} onClickCapture={() => this.viewModel.switchOTP(true)} />
                             </Neo.GridLayout>
 
                             <div className="col-md-8">

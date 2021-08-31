@@ -6,38 +6,38 @@ export default class Registration extends ModelBase {
     public Guid: string = ""
 
     @Rules.Required()
-    public FirstName: string = "";
+    public firstName: string = "";
 
     @Rules.Required()
-    public Surname: string = "";
+    public surname: string = "";
 
     @Rules.Required()
     @Rules.EmailAddress()
-    public EmailAddress: string = "";
+    public emailAddress: string = "";
     
     @Rules.Required()
     @Attributes.OnChanged<Registration>(c => c.validCellPhone)
-    public Cellphone: string = "";
+    public cellphone: string = "";
 
     @Rules.Required()
-    public Password: string = "";
+    public password: string = "";
 
     @Rules.Required()
-    public RenterPassword: string = "";
+    public renterPassword: string = "";
 
-    public CellphoneOtp: boolean = false;
+    public cellphoneOtp: boolean = false;
 
-    public EmailOtp: boolean = false;
+    public emailOtp: boolean = false;
 
-    public OTPTypeId: number = 0;
+    public otpTypeId: number = 0;
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
 
-        rules.failWhen(registration => registration.RenterPassword !== registration.Password, "Passwords are not the same");
+        rules.failWhen(registration => registration.renterPassword !== registration.password, "Passwords are not the same");
 
-        rules.failWhen(registration => registration.CellphoneOtp === false && registration.EmailOtp === false, "You must select an OTP option.")
+        rules.failWhen(registration => registration.cellphoneOtp === false && registration.emailOtp === false, "You must select an OTP option.")
 
-        rules.failWhen(registration => registration.validCellPhone(registration.Cellphone) === false, "Invalid phone number")
+        rules.failWhen(registration => registration.validCellPhone(registration.cellphone) === false, "Invalid phone number")
     }
 
     public validCellPhone(cellphone: string) {
