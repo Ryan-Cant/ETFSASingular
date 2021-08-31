@@ -7,6 +7,8 @@ using global::System.Web.Http;
 using System.Web.Mvc;
 using global::System.Web.Optimization;
 using System.Web.Routing;
+using Newtonsoft.Json.Serialization;
+using Newtonsoft.Json;
 
 namespace ET.Api
 {
@@ -48,14 +50,20 @@ namespace ET.Api
       GlobalConfiguration.Configuration.Formatters.Insert(0, new Api.FileMediaFormatter());
       GlobalConfiguration.Configuration.Formatters.Insert(0, new Api.ResponseMediaFormatter());
 
+      var json = GlobalConfiguration.Configuration.Formatters.JsonFormatter;
+      //json.UseDataContractJsonSerializer = true;
+      json.SerializerSettings.ContractResolver = new CamelCasePropertyNamesContractResolver();
+      json.SerializerSettings.PreserveReferencesHandling = PreserveReferencesHandling.Objects;
+      json.SerializerSettings.ReferenceLoopHandling = ReferenceLoopHandling.Serialize;
+
       // Set Default mail credentials for email sending
       Singular.Emails.MailSettingsModule.MailSettings.DefaultCredential = new Singular.Emails.SingularMailSettings.MailCredential()
-                {
-                  FromServer = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().OutgoingMailServer,
-                  FromAddress = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().OutgoingMailAddress,
-                  FromPassword = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().GetDecryptedOutgoingMailPassword(),
-                  FromAccount = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().OutgoingMailUsername
-                };
+      {
+        FromServer = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().OutgoingMailServer,
+        FromAddress = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().OutgoingMailAddress,
+        FromPassword = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().GetDecryptedOutgoingMailPassword(),
+        FromAccount = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().OutgoingMailUsername
+      };
 
       Singular.SmsSending.SmsSender.SMSProvider = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSGateway;
 
