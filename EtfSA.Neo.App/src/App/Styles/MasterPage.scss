@@ -15,17 +15,11 @@ div.container-xl {
     margin: 0px -15px;
 }
 
-// .app-container {
-//     max-width: 1440px;
-// }
-
 .app-left-panel {
     position: fixed;
     width: $menu-width;
     z-index: 10;
     height: 100%;
-    margin-top: $header-height;
-    display: none;
 }
 
 .app-header-panel-menu {
