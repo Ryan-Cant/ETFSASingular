@@ -6,7 +6,7 @@ import { AppService } from '../App/Services/AppService';
 import APIResponse from '../Identity/Models/Security/APIResponse';
 import LoginDetail from '../Identity/Models/Security/LoginDetail';
 import LoginResult from '../Identity/Models/Security/LoginResult';
-import Registration from '../Identity/Models/Security/Registration';
+import Registration from '../Registration/Models/Registration';
 
 export interface IEtfSAApiClient {
 

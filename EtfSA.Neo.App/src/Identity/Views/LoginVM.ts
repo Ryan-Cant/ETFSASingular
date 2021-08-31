@@ -4,7 +4,7 @@ import { AppService, Types } from '../../App/Services/AppService';
 import { NotificationDuration } from '../../App/Models/Enums/NotificationDuration'
 import LoginDetail from '../Models/Security/LoginDetail';
 import LoginResult from '../Models/Security/LoginResult';
-import SignUpView from '../../Registration/Views/SignUpView';
+import SignUpView from '../../Registration/Views/RegisterView';
 
 @NeoModel
 export default class LoginVM extends Views.ViewModelBase {
@@ -27,7 +27,7 @@ export default class LoginVM extends Views.ViewModelBase {
         if (response.data !== null) {
             this.loginResult.set(response.data)
             this.notifications.addSuccess("Login Successful", null, NotificationDuration.Long);
-            this.navigation.navigateToView(SignUpView);
+            this.navigation.navigateToView(SignUpView, {userId: this.loginResult.userID});
         }
     }).catch((ex: string) => {
         this.notifications.addDanger("Login Error", "This account does not exist or your username and password do not match. Please make sure all fields are filled in correctly or reset your password.", NotificationDuration.Standard);

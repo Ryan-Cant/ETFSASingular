@@ -137,7 +137,7 @@ export default class ModelsView extends Views.ViewBase<ModelsVM> {
                         need to observe. It would be better if we could react to changes from outside the model.
                     </p>
                     <p>
-                        Mobx caters for this with the <code>reaction</code> (<a href="https://mobx.js.org/refguide/reaction.html">docs</a>) helper function. This function signature looks like this: <code>reaction&lt;T&gt;(expression: () => T, effect(value: T) => void)</code>.
+                        {/* Mobx caters for this with the <code>reaction</code> (<a href="https://mobx.js.org/refguide/reaction.html">docs</a>) helper function. This function signature looks like this: <code>reaction&lt;T&gt;(expression: () => T, effect(value: T) => void)</code>. */}
                         <br />
                         To use it, you pass a callback function as the first argument. This function can access one or more observable properties, and return a value or object. 
                         Whenever any of the values you accessed in this function change, the function you passed in as the effect argument will be called.

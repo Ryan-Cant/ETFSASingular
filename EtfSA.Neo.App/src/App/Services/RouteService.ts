@@ -9,7 +9,7 @@ import NotFound from '../Components/404NotFound';
 import LoggedOut from '../Views/Security/LoggedOut';
 import OidcLoginRedirect from '../Views/Security/OidcLoginRedirect';
 import OidcSilentLoginRedirect from '../Views/Security/SilentSignInRedirect';
-import SignUpView from '../../Registration/Views/SignUpView';
+import SignUpView from '../../Registration/Views/RegisterView';
 import { demoMenuItem } from '../Views/Demo/DemoRoutes';
 
 // // TODO: Remove this when it is no longer needed.

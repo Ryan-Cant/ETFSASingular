@@ -36,6 +36,14 @@ export default class AppLayout {
     @observable.ref
     public headerState?: "login" | "show" | "menu";
 
+    @observable.ref
+    public currentRegistrationState?: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8"
+
+    @observable.ref
+    public TotalRegistrationState?: "8"
+
+    @observable.ref
+    public TotalRegistrationStateString?: "Account Type"
 
     constructor() {
         window.addEventListener("resize", this.onWindowResize.bind(this));
