@@ -6,6 +6,7 @@ import { NotificationDuration } from '../../App/Models/Enums/NotificationDuratio
 import { AppService, Types } from '../../App/Services/AppService';
 import Registration from '../Models/Registration';
 import { injectable } from 'inversify';
+import OTPComponent, { OTPComponentVM } from './OTPComponent';
 
 
 export interface IRegistrationPersonalDetailsComponentProps {
@@ -26,6 +27,7 @@ export class RegistrationPersonalDetailsComponentVM extends Views.ViewModelBase 
     }
 
     public registration = new Registration();
+    public OTPComponentVM = new OTPComponentVM(this.taskRunner);
 
     public register = () => this.taskRunner.run(async () => {
 
@@ -71,6 +73,7 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
         this.appLayout.currentRegistrationState = "1"
         this.appLayout.TotalRegistrationState = "8"
         this.appLayout.TotalRegistrationStateString = "Account Type"
+        this.appLayout.CurrentRegistrationStateString = "Personal Details"
     }
 
     public render() {

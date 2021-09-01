@@ -43,7 +43,10 @@ export default class AppLayout {
     public TotalRegistrationState?: "8"
 
     @observable.ref
-    public TotalRegistrationStateString?: "Account Type"
+    public CurrentRegistrationStateString?: "Personal Details" | "Account Type" | "Identification" | "Political Sensitivity" | "Proof of residence" | "Bank details" | "3rd party bank details" | "Tax details" | "Mandate" | "Completion"
+
+    @observable.ref
+    public TotalRegistrationStateString?: "Account Type" | "Identification" | "Political Sensitivity" | "Proof of residence" | "Bank details" | "3rd party bank details" | "Tax details" | "Mandate" | "Completion"
 
     constructor() {
         window.addEventListener("resize", this.onWindowResize.bind(this));

@@ -1,6 +1,7 @@
 import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import { AppService, Types } from '../../App/Services/AppService';
+import { OTPComponentVM } from '../Components/OTPComponent';
 import { RegistrationPersonalDetailsComponentVM } from '../Components/RegistrationPersonalDetailsComponent';
 import Registration from '../Models/Registration';
 
@@ -20,7 +21,8 @@ export default class RegisterVM extends Views.ViewModelBase {
     public registration = new Registration();
     
     public registrationPersonalDetailsComponentVM = new RegistrationPersonalDetailsComponentVM(this.taskRunner);
-    
+    public OTPComponentVM = new OTPComponentVM(this.taskRunner);
+    public otpState: number = 1
 	// public async load() {
 	// 	const response = await this.taskRunner.waitFor(this.etfSAApiClient.fetchRegistration());
 	// 	this.registration.set(response.data)

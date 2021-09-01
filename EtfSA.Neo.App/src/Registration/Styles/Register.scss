@@ -1,5 +1,7 @@
 $header-height: 122px;
 $footer-height: 50px;
+$footer-gap: 12px;
+$page-height: $header-height + $footer-height + $footer-gap + 50px;
 $etfSA-red-primary: #af3c30;
 
 .personalInfoLabels {
@@ -27,6 +29,11 @@ $etfSA-red-primary: #af3c30;
     .custom-control {
         margin-top: 20px;
         margin-bottom: 30px;
+        
+        .custom-control-input:checked ~ .custom-control-label::before {
+            background: #369afe;
+            border-color: #369afe;
+        }
     }
 
     .btn.btn-primary {
@@ -96,5 +103,46 @@ $etfSA-red-primary: #af3c30;
         letter-spacing: normal;
         color: #242f57;
         margin-top: -20px;
+    }
+}
+
+.app-right-panel-otp {
+    width:483px;
+    float:right;
+    border-left: black 1px solid;
+    height: 100%;
+    padding-left: 10px;
+
+    .form-group{
+        padding-right: 21px;
+        padding-left: 21px;
+    }
+
+    .form-control{
+        border-radius: 5px;
+        border: solid 1px #d2d5e1;
+        height: 51px;
+        width: 56px;
+    }
+}
+
+
+
+.mainComponents {
+    .col-md-4{
+        max-width:28%;
+        right: 0px;
+        box-shadow: -4px 0 12px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    .otpComponent {
+        height: calc(100vh - 18px);
+        display: inline-block;
+        margin-top: -122px;
+        position: absolute;
+        padding-top: 140px;
+        background-color: white;
+        z-index: 99;
+    
     }
 }
