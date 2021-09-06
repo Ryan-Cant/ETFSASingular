@@ -1,9 +1,11 @@
-import { Attributes, ModelBase, NeoModel, Rules, Validation } from '@singularsystems/neo-core';
+import { Attributes, ModelBase, NeoModel, Rules, Utils, Validation } from '@singularsystems/neo-core';
 
 @NeoModel
 export default class Registration extends ModelBase {
 
-    public Guid: string = ""
+    public guid: string = Utils.emptyGuid();
+
+    public registrationId: number = 0;
 
     @Rules.Required()
     public firstName: string = "";
@@ -17,7 +19,7 @@ export default class Registration extends ModelBase {
     
     @Rules.Required()
     @Attributes.OnChanged<Registration>(c => c.validCellPhone)
-    public cellphone: string = "";
+    public cellNo: string = "";
 
     @Rules.Required()
     public password: string = "";
@@ -37,7 +39,7 @@ export default class Registration extends ModelBase {
 
         rules.failWhen(registration => registration.cellphoneOtp === false && registration.emailOtp === false, "You must select an OTP option.")
 
-        rules.failWhen(registration => registration.validCellPhone(registration.cellphone) === false, "Invalid phone number")
+        rules.failWhen(registration => registration.validCellPhone(registration.cellNo) === false, "Invalid phone number")
     }
 
     public validCellPhone(cellphone: string) {

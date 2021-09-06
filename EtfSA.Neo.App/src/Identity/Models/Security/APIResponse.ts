@@ -10,6 +10,7 @@ export default class APIResponse extends ModelBase {
 
     public apiValidationMessageList: Array<APIValidationMessage> | null = new List(APIValidationMessage);
     
+    public additionalData: string = "";
     
     protected addBusinessRules(rules: Validation.Rules<this>) {
     }

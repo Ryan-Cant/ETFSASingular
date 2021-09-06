@@ -4,6 +4,9 @@ import { AppService, Types } from '../../App/Services/AppService';
 import { OTPComponentVM } from '../Components/OTPComponent';
 import { RegistrationPersonalDetailsComponentVM } from '../Components/RegistrationPersonalDetailsComponent';
 import Registration from '../Models/Registration';
+import RegisterParams from '../Models/RegisterParams';
+import OTPRegistrationVerification from '../Models/OTPRegistrationVerification';
+
 
 
 @NeoModel
@@ -20,9 +23,12 @@ export default class RegisterVM extends Views.ViewModelBase {
 
     public registration = new Registration();
     
+
     public registrationPersonalDetailsComponentVM = new RegistrationPersonalDetailsComponentVM(this.taskRunner);
-    public OTPComponentVM = new OTPComponentVM(this.taskRunner);
-    public otpState: number = 1
+    public oTPComponentVM = new OTPComponentVM(this.taskRunner);
+    public registerParams = new RegisterParams();
+    public otpRegistrationVerification = new OTPRegistrationVerification()
+
 	// public async load() {
 	// 	const response = await this.taskRunner.waitFor(this.etfSAApiClient.fetchRegistration());
 	// 	this.registration.set(response.data)

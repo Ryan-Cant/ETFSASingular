@@ -10,38 +10,39 @@ Imports System.Data.SqlClient
 
 Namespace Security
 
-    <Serializable()> _
-    Public Class RegistrationList
-        Inherits ETBusinessListBase(Of RegistrationList, Registration)
+  <Serializable()>
+  Public Class RegistrationList
+    Inherits ETBusinessListBase(Of RegistrationList, Registration)
 
 #Region " Business Methods "
 
-        Public Function GetItem(RegistrationID As Integer) As Registration
+    Public Function GetItem(RegistrationID As Integer) As Registration
 
-            For Each child As Registration In Me
-                If child.RegistrationID = RegistrationID Then
-                    Return child
-                End If
-            Next
-            Return Nothing
+      For Each child As Registration In Me
+        If child.RegistrationID = RegistrationID Then
+          Return child
+        End If
+      Next
+      Return Nothing
 
-        End Function
+    End Function
 
-        Public Overrides Function ToString() As String
+    Public Overrides Function ToString() As String
 
-            Return "Registrations"
+      Return "Registrations"
 
-        End Function
+    End Function
 
 #End Region
 
 #Region " Data Access "
 
-        <Serializable()> _
-        Public Class Criteria
-            Inherits CriteriaBase(Of Criteria)
+    <Serializable()>
+    Public Class Criteria
+      Inherits CriteriaBase(Of Criteria)
 
       Public GUID As Guid
+      Public RegistrationID As Integer
 
       Public Sub New()
 
@@ -54,23 +55,23 @@ Namespace Security
 
       End Sub
 
-        End Class
+    End Class
 
-        Public Shared Function NewRegistrationList() As RegistrationList
+    Public Shared Function NewRegistrationList() As RegistrationList
 
-            Return New RegistrationList()
+      Return New RegistrationList()
 
-        End Function
+    End Function
 
-        Public Sub New()
+    Public Sub New()
 
-            ' must have parameter-less constructor
+      ' must have parameter-less constructor
 
-        End Sub
+    End Sub
 
-        Public Shared Function GetRegistrationList() As RegistrationList
+    Public Shared Function GetRegistrationList() As RegistrationList
 
-            Return DataPortal.Fetch(Of RegistrationList)(New Criteria())
+      Return DataPortal.Fetch(Of RegistrationList)(New Criteria())
 
     End Function
 
@@ -80,38 +81,45 @@ Namespace Security
 
     End Function
 
-        Private Sub Fetch(sdr As SafeDataReader)
+    Public Shared Function GetRegistrationList(ByVal RegistrationID As Integer) As RegistrationList
 
-            Me.RaiseListChangedEvents = False
-            While sdr.Read
-                Me.Add(Registration.GetRegistration(sdr))
-            End While
-            Me.RaiseListChangedEvents = True
+      Return DataPortal.Fetch(Of RegistrationList)(New Criteria() With {.RegistrationID = RegistrationID})
 
-        End Sub
+    End Function
 
-        Protected Overrides Sub DataPortal_Fetch(criteria As Object)
+    Private Sub Fetch(sdr As SafeDataReader)
 
-            Dim crit As Criteria = criteria
-            Using cn As New SqlConnection(Singular.Settings.ConnectionString)
-                cn.Open()
-                Try
-                    Using cm As SqlCommand = cn.CreateCommand
-                        cm.CommandType = CommandType.StoredProcedure
-                        cm.CommandText = "GetProcs.getRegistrationList"
-                        Using sdr As New SafeDataReader(cm.ExecuteReader)
-                            Fetch(sdr)
-                        End Using
-                    End Using
-                Finally
-                    cn.Close()
-                End Try
+      Me.RaiseListChangedEvents = False
+      While sdr.Read
+        Me.Add(Registration.GetRegistration(sdr))
+      End While
+      Me.RaiseListChangedEvents = True
+
+    End Sub
+
+    Protected Overrides Sub DataPortal_Fetch(criteria As Object)
+
+      Dim crit As Criteria = criteria
+      Using cn As New SqlConnection(Singular.Settings.ConnectionString)
+        cn.Open()
+        Try
+          Using cm As SqlCommand = cn.CreateCommand
+            cm.CommandType = CommandType.StoredProcedure
+            cm.CommandText = "GetProcs.getRegistrationList"
+            cm.Parameters.AddWithValue("@RegistrationID", Singular.Misc.ZeroDBNull(crit.RegistrationID))
+            Using sdr As New SafeDataReader(cm.ExecuteReader)
+              Fetch(sdr)
             End Using
+          End Using
+        Finally
+          cn.Close()
+        End Try
+      End Using
 
-        End Sub
+    End Sub
 
 #End Region
 
-    End Class
+  End Class
 
 End Namespace

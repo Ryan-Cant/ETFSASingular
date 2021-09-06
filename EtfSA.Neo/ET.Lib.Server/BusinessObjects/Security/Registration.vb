@@ -88,7 +88,7 @@ Namespace Security
     StringLength(100, ErrorMessage:="Password cannot be more than 100 characters"),
     PasswordPropertyText(),
     Singular.DataAnnotations.LocalisedDisplay(GetType(SingularObservableResources), "Password"),
-    Singular.DataAnnotations.DropDownColumn(ShowColumn:=False)> _
+    Singular.DataAnnotations.DropDownColumn(ShowColumn:=False)>
     Public Property Password() As String
       Get
         Return Password_Mask
@@ -135,27 +135,41 @@ Namespace Security
       End Set
     End Property
 
+    Public Shared CellNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.CellNo, "Cell No", "")
+    ''' <summary>
+    ''' Gets and sets the Email Address value
+    ''' </summary>
+    <Display(Name:="Cell Phone", Description:="")>
+    Public Property CellNo() As String
+      Get
+        Return GetProperty(CellNoProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(CellNoProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Methods "
 
     Protected Overrides Function GetIdValue() As Object
 
-            Return GetProperty(RegistrationIDProperty)
+      Return GetProperty(RegistrationIDProperty)
 
-        End Function
+    End Function
 
-        Public Overrides Function ToString() As String
+    Public Overrides Function ToString() As String
 
-            If Me.EmailAddress.Length = 0 Then
-                If Me.IsNew Then
-                    Return String.Format("New {0}", "Registration")
-                Else
-                    Return String.Format("Blank {0}", "Registration")
-                End If
-            Else
-                Return Me.EmailAddress
-            End If
+      If Me.EmailAddress.Length = 0 Then
+        If Me.IsNew Then
+          Return String.Format("New {0}", "Registration")
+        Else
+          Return String.Format("Blank {0}", "Registration")
+        End If
+      Else
+        Return Me.EmailAddress
+      End If
 
     End Function
 
@@ -170,7 +184,7 @@ Namespace Security
       MyBase.AddBusinessRules()
 
       Me.BusinessRules.AddRule(New CheckEmailAddressRule(EmailAddressProperty))
-     
+
       With AddWebRule(PasswordProperty)
         .ServerRuleFunction =
           Function(r)
@@ -296,6 +310,7 @@ Namespace Security
           LoadProperty(PasswordProperty, Password_Mask)
           LoadProperty(CreatedDateProperty, .GetSmartDate(6))
           LoadProperty(OTPTypeIDProperty, .GetInt32(7))
+          LoadProperty(CellNoProperty, .GetString(8))
         End With
       End Using
 
@@ -314,6 +329,7 @@ Namespace Security
       cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))
       cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))
       cm.Parameters.AddWithValue("@OTPTypeID", GetProperty(OTPTypeIDProperty))
+      cm.Parameters.AddWithValue("@CellNo", GetProperty(CellNoProperty))
 
       If GetProperty(PasswordProperty) = Password_Mask Then
         'Password hasn't changed, the stored proc will ignore nulls.
@@ -336,7 +352,7 @@ Namespace Security
     End Sub
 
     Protected Overrides Sub SetupDeleteCommand(cm As SqlCommand)
-      cm.Parameters.AddWithValue("@RegistrationID", GetProperty(RegistrationIDProperty))
+      cm.Parameters.AddWithValue("@RegistrationGuid", GetProperty(RegistrationIDProperty))
     End Sub
 
 #End Region

@@ -7,11 +7,15 @@ import APIResponse from '../Identity/Models/Security/APIResponse';
 import LoginDetail from '../Identity/Models/Security/LoginDetail';
 import LoginResult from '../Identity/Models/Security/LoginResult';
 import Registration from '../Registration/Models/Registration';
+import OTPRegistrationVerification from '../Registration/Models/OTPRegistrationVerification';
 
 export interface IEtfSAApiClient {
 
     doLogin(loginDetails: Model.PlainObject<LoginDetail>): AxiosPromise<Model.PlainObject<LoginResult>>;
     doRegistration(RegisterModel: Model.PlainObject<Registration>): AxiosPromise<Model.PlainObject<APIResponse>>;
+    doRegistrationOTPVerification(OTPRegistrationVerification: Model.PlainObject<OTPRegistrationVerification>) : AxiosPromise<Model.PlainObject<APIResponse>>;
+    sendNewOtp(OTPRegistrationVerification: Model.PlainObject<OTPRegistrationVerification>) : AxiosPromise<Model.PlainObject<APIResponse>>;
+
 }
 
 @injectable()
@@ -27,6 +31,14 @@ export default class EtfSAApiClient extends Data.ApiClientBase implements IEtfSA
 
     public doRegistration(RegisterModel: Model.PlainObject<Registration>): AxiosPromise<Model.PlainObject<APIResponse>> {
         return this.axios.post(`${this.apiPath}/Register`, RegisterModel);
+    }
+
+    public doRegistrationOTPVerification(OTPRegistrationVerification: Model.PlainObject<OTPRegistrationVerification>) : AxiosPromise<Model.PlainObject<APIResponse>> {
+        return this.axios.post(`${this.apiPath}/CheckRegistrationOTPVerification`, OTPRegistrationVerification)
+    }
+
+    public sendNewOtp(OTPRegistrationVerification: Model.PlainObject<OTPRegistrationVerification>) : AxiosPromise<Model.PlainObject<APIResponse>> {
+        return this.axios.post(`${this.apiPath}/ResendOtp`, OTPRegistrationVerification)
     }
     
 

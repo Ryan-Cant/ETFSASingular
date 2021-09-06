@@ -143,6 +143,16 @@ $etfSA-red-primary: #af3c30;
         padding-top: 140px;
         background-color: white;
         z-index: 99;
+        width: 100%;
     
     }
+
+    .otp {
+        border-radius: 5px;
+        border: solid 1px #d2d5e1;
+        height: 51px;
+        margin-right:42px;
+        width: 56px !important; //using important as the style is being set on the element from the otp 
+    }
+
 }

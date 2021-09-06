@@ -250,6 +250,8 @@
     <Compile Include="BusinessObjects\Security\EmailVerificationList.vb" />
     <Compile Include="BusinessObjects\Security\Registration.vb" />
     <Compile Include="BusinessObjects\Security\RegistrationList.vb" />
+    <Compile Include="BusinessObjects\Security\RegistrationOTP.vb" />
+    <Compile Include="BusinessObjects\Security\RegistrationOTPList.vb" />
     <Compile Include="BusinessObjects\Security\User.vb" />
     <Compile Include="BusinessObjects\Security\UserList.vb" />
     <Compile Include="BusinessObjects\SystemSettings\CodeFuncAPISettings.vb" />
