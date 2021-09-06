@@ -9,8 +9,6 @@ import RegisterVM from '../Views/RegisterVM';
 import OtpInput from 'react-otp-input';
 import { NotificationDuration } from '../../App/Models/Enums/NotificationDuration';
 import { OtpState } from '../Models/Enums/OtpState';
-import Registration from '../Models/Registration';
-
 
 export interface IOTPComponentProps {
     viewModel: OTPComponentVM;
@@ -52,6 +50,7 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
             if (response.data.success) {
                 this.props.registerViewParams.registerParams.otpState = OtpState.None ;
                 this.props.viewModel.notifications.addSuccess("OTP", "OTP Entered correctly", NotificationDuration.Standard);
+                this.fetchInvestor()
             }
             else {
                 this.props.viewModel.notifications.addDanger("OTP", "OTP Incorrect", NotificationDuration.Standard);
@@ -64,6 +63,10 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
     inputFromChildComponent = (combinedValueArray: any, currentValue: any, refForTheCurrentValue: any) => {
         console.log(combinedValueArray, currentValue, refForTheCurrentValue)
     }
+
+    public async fetchInvestor() {
+    }
+
 
     state = { otp: '' };
 

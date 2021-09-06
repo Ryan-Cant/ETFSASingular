@@ -1,5 +1,6 @@
 import { ModelBase, NeoModel } from '@singularsystems/neo-core';
 import { OtpState } from './Enums/OtpState';
+import { RegistrationState } from './Enums/RegistrationState';
 
 @NeoModel
 export default class RegisterParams extends ModelBase {
@@ -8,6 +9,5 @@ export default class RegisterParams extends ModelBase {
 
     public otpSuccess: boolean = false;
 
-    public registerState: number = 1;
-
+    public registrationState: number = RegistrationState.AccountType;  //RegistrationState.PersonalDetails
 }

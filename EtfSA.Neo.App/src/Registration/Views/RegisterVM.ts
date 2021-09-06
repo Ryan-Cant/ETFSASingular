@@ -6,6 +6,8 @@ import { RegistrationPersonalDetailsComponentVM } from '../Components/Registrati
 import Registration from '../Models/Registration';
 import RegisterParams from '../Models/RegisterParams';
 import OTPRegistrationVerification from '../Models/OTPRegistrationVerification';
+import AccountTypeComponent, { AccountTypeComponentVM } from '../Components/AccountTypeComponent';
+import { Investor } from '../Models/Investor';
 
 
 
@@ -21,11 +23,15 @@ export default class RegisterVM extends Views.ViewModelBase {
         super(taskRunner);
     }
 
-    public registration = new Registration();
-    
-
+    // components
     public registrationPersonalDetailsComponentVM = new RegistrationPersonalDetailsComponentVM(this.taskRunner);
     public oTPComponentVM = new OTPComponentVM(this.taskRunner);
+    public accountTypeComponentVM = new AccountTypeComponentVM(this.taskRunner);
+
+    public registration = new Registration(); 
+    public investor = new Investor()
+
+    //model parameters
     public registerParams = new RegisterParams();
     public otpRegistrationVerification = new OTPRegistrationVerification()
 
