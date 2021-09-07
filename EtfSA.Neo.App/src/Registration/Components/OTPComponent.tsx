@@ -9,6 +9,7 @@ import RegisterVM from '../Views/RegisterVM';
 import OtpInput from 'react-otp-input';
 import { NotificationDuration } from '../../App/Models/Enums/NotificationDuration';
 import { OtpState } from '../Models/Enums/OtpState';
+import { RegistrationState } from '../Models/Enums/RegistrationState';
 
 export interface IOTPComponentProps {
     viewModel: OTPComponentVM;
@@ -48,7 +49,7 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
         var response = await this.props.viewModel.etfSAApiClient.doRegistrationOTPVerification(this.props.registerViewParams.otpRegistrationVerification.toJSObject());
         if (response.data !== null) {
             if (response.data.success) {
-                this.props.registerViewParams.registerParams.otpState = OtpState.None ;
+                this.props.registerViewParams.registerParams.otpState = OtpState.None;
                 this.props.viewModel.notifications.addSuccess("OTP", "OTP Entered correctly", NotificationDuration.Standard);
                 this.fetchInvestor()
             }
@@ -65,8 +66,17 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
     }
 
     public async fetchInvestor() {
+        console.log("fetch investor")
+        var response = await this.props.viewModel.etfSAApiClient.fetchInvestorFromRegistration(this.props.registerViewParams.otpRegistrationVerification.toJSObject());
+        if (response.data !== null) {
+            console.log(response.data)
+            this.props.registerViewParams.investor.set(response.data);
+            this.props.registerViewParams.registerParams.registrationState = RegistrationState.AccountType;
+        }
+        else {
+            this.props.viewModel.notifications.addDanger("Fetching Investor", "Fetching investor failed", NotificationDuration.Standard);
+        }
     }
-
 
     state = { otp: '' };
 
@@ -108,7 +118,7 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
                     <div className="otpComponent">
                         <p className="emailHeader">Verify E-mail</p>
                         <p className="emailSubHeader">Verify your email address by clicking on the link in the mail sent to you</p>
-                        <Neo.Button className="dismiss" onClick={() => this.dismiss() } >DISMISS</Neo.Button>
+                        <Neo.Button className="dismiss" onClick={() => this.dismiss()} >DISMISS</Neo.Button>
                     </div>
                 }
             </div>

@@ -5,6 +5,11 @@
   public class Investor : APIModelBase
   {
     /// <summary>
+    /// Investor ID.
+    /// </summary>
+    public int InvestorID { get; set; }
+
+    /// <summary>
     /// Investor GUID returned from the DB.
     /// </summary>
     public Guid Guid { get; set; }
@@ -169,14 +174,5 @@
 
     // Comment: AccountName not required in the front end API, only needed by Global so will just use the Investor's name
     // public string AccountName { get; set; }
-  }
-
-  public class InvestorSign : Investor
-  {
-    /// <summary>
-    /// Password required when the investor makes an update to his profile after the status has reached FICA Approved.
-    /// The status will go back to FICA pending and the Proof Of Address will need to be resubmitted if the user changes their details at this stage.
-    /// </summary>
-    public string Password { get; set; }
   }
 }

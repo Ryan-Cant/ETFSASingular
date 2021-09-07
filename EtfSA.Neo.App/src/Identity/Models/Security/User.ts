@@ -1,4 +1,4 @@
-import { Attributes, Misc, ModelBase, NeoModel, Rules, Validation } from '@singularsystems/neo-core';
+import { ModelBase, NeoModel } from '@singularsystems/neo-core';
 
 @NeoModel
 export default class User extends ModelBase {

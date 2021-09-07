@@ -836,10 +836,10 @@ Namespace Integration
 
           Success = True
         ElseIf (Registration.OTPTypeId = CommonData.Enums.OTPType.Cellphone) Then
-
+          Dim Random As New Random
           Dim newOTP As String = ""
           While newOTP.Length < 4
-            Dim rndChar As Integer = GetRandomCharInt()
+            Dim rndChar As Integer = Random.Next(0, 9)
             newOTP += rndChar.ToString()
           End While
 
@@ -871,16 +871,6 @@ Namespace Integration
       Return Success
 
     End Function
-
-    Private Shared Function GetRandomCharInt() As Integer
-
-      Dim arr(0) As Byte
-      Dim rndCrypt As New System.Security.Cryptography.RNGCryptoServiceProvider
-      rndCrypt.GetBytes(arr)
-      Return (arr(0) Mod 93 + 33)
-
-    End Function
-
 
     Public Shared Function GenerateForgotPasswordEmail(EmailAddress As String) As Boolean
 

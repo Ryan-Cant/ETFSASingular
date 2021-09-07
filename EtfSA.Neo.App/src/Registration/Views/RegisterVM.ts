@@ -6,10 +6,10 @@ import { RegistrationPersonalDetailsComponentVM } from '../Components/Registrati
 import Registration from '../Models/Registration';
 import RegisterParams from '../Models/RegisterParams';
 import OTPRegistrationVerification from '../Models/OTPRegistrationVerification';
-import AccountTypeComponent, { AccountTypeComponentVM } from '../Components/AccountTypeComponent';
-import { Investor } from '../Models/Investor';
-
-
+import { AccountTypeComponentVM } from '../Components/AccountTypeComponent';
+import Investor from '../Models/Investor';
+import User from '../../Identity/Models/Security/User';
+import { NotificationDuration } from '../../App/Models/Enums/NotificationDuration';
 
 @NeoModel
 export default class RegisterVM extends Views.ViewModelBase {
@@ -28,19 +28,38 @@ export default class RegisterVM extends Views.ViewModelBase {
     public oTPComponentVM = new OTPComponentVM(this.taskRunner);
     public accountTypeComponentVM = new AccountTypeComponentVM(this.taskRunner);
 
-    public registration = new Registration(); 
+    public registration = new Registration();
     public investor = new Investor()
 
     //model parameters
     public registerParams = new RegisterParams();
     public otpRegistrationVerification = new OTPRegistrationVerification()
 
-	// public async load() {
-	// 	const response = await this.taskRunner.waitFor(this.etfSAApiClient.fetchRegistration());
-	// 	this.registration.set(response.data)
-	// }
+    public user = new User();
 
-    public async initialise() {
-        // this.load()
+    public async setUser(userId: number) {
+        if (userId && userId.toString() !== '0')  {
+            this.user.userId = userId;
+            var response = await this.taskRunner.waitFor(this.etfSAApiClient.fetchInvestor(this.user));
+            if (response.data !== null) {
+                console.log(response.data);
+                this.investor.set(response.data);
+                this.setRegistrationState()
+            } else {
+                this.notifications.addDanger("Investor", "Failed to fetch investor", NotificationDuration.Standard);
+            }
+        }
     }
+
+    public async setRegistrationState() {
+        var response = await this.taskRunner.waitFor(this.etfSAApiClient.checkRegistrationState(this.investor.toJSObject()));
+        if (response.data) {
+            console.log(response.data);
+            this.registerParams.registrationState = response.data.investorStatusID + 1
+        } else {
+            this.notifications.addDanger("Investor", "Failed to fetch investor status", NotificationDuration.Standard);
+        }
+    }
+
+
 }

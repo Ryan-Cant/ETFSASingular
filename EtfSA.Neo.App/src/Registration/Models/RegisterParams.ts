@@ -9,5 +9,5 @@ export default class RegisterParams extends ModelBase {
 
     public otpSuccess: boolean = false;
 
-    public registrationState: number = RegistrationState.AccountType;  //RegistrationState.PersonalDetails
+    public registrationState: number = RegistrationState.PersonalDetails
 }

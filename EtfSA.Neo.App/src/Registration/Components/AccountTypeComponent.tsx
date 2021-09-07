@@ -4,12 +4,13 @@ import { observer } from 'mobx-react';
 import { NeoModel } from '@singularsystems/neo-core';
 import { NotificationDuration } from '../../App/Models/Enums/NotificationDuration';
 import { AppService, Types } from '../../App/Services/AppService';
-import Registration from '../Models/Registration';
 import { injectable } from 'inversify';
-import { OTPComponentVM } from './OTPComponent';
 import RegisterVM from '../Views/RegisterVM';
-import { OtpType } from '../Models/Enums/OtpType';
 import '../Styles/AccountTypeComponent.scss'
+import { InvestorTypes } from '../Models/Enums/InvestorTypes';
+import { PortfolioSign } from '../Models/Portfolio';
+import { PortfolioType } from '../Models/Enums/PortfolioType';
+import { RegistrationState } from '../Models/Enums/RegistrationState';
 
 export interface IAccountTypeComponentProps {
     viewModel: AccountTypeComponentVM;
@@ -37,6 +38,7 @@ export class AccountTypeComponentVM extends Views.ViewModelBase {
     public discretionaryInvestment: boolean = false;
     public taxFreeInvestment: boolean = false;
 
+    public PortfolioSign = new PortfolioSign()
 }
 
 
@@ -58,6 +60,52 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
             return false;
         } else {
             return true;
+        }
+    }
+
+    public updateAccountType = () => this.props.viewModel.taskRunner.run(async () => {
+
+        if (this.props.viewModel.individualType) {
+            this.props.registerVM.investor.investorTypeID = InvestorTypes.Individual
+        }
+
+        console.log("investor");
+        console.log(this.props.registerVM.investor.toJSObject());
+
+        var response = await this.props.viewModel.etfSAApiClient.updateInvestor(this.props.registerVM.investor.toJSObject());
+        if (response.data !== null) {
+            if (response.data.success) {
+                this.openPortfolio()
+            }
+            else {
+                this.props.viewModel.notifications.addDanger("OTP", "OTP Incorrect", NotificationDuration.Standard);
+            }
+        }
+    }).catch((ex: string) => {
+        this.props.viewModel.notifications.addDanger("OTP", "An error has occurred", NotificationDuration.Standard);
+    })
+
+    public async openPortfolio() {
+        this.props.viewModel.PortfolioSign.investorID = this.props.registerVM.investor.investorID;
+
+        if (this.props.viewModel.discretionaryInvestment) {
+            this.props.viewModel.PortfolioSign.portfolioTypeID = PortfolioType.Discretionary
+        } else {
+            this.props.viewModel.PortfolioSign.portfolioTypeID = PortfolioType.TaxFree
+        }
+        console.log("Portfolio Sign")
+        console.log(this.props.viewModel.PortfolioSign.investorID);
+        console.log(this.props.viewModel.PortfolioSign.portfolioTypeID);
+
+        var response = await this.props.viewModel.etfSAApiClient.openPortfolio(this.props.viewModel.PortfolioSign.toJSObject());
+        if (response.data !== null) {
+            if (response.data.success) {
+                this.props.registerVM.registerParams.registrationState = RegistrationState.Identification
+                this.props.viewModel.notifications.addSuccess("Account Selected", "Account selected successfully", NotificationDuration.Standard);
+            }
+            else {
+                this.props.viewModel.notifications.addDanger("Account Selected", "OTP Incorrect", NotificationDuration.Standard);
+            }
         }
     }
 
@@ -84,7 +132,7 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
                     </Neo.Card>
 
                     <div className="col-md-8">
-                        <Neo.Button className="NextStep" disabled={this.checkTypeValid()} >Next Step</Neo.Button>
+                        <Neo.Button className="NextStep" onClick={this.updateAccountType} disabled={this.checkTypeValid()} >Next Step</Neo.Button>
                     </div>
                 </div>
             </div>

@@ -12,6 +12,7 @@
     /// </summary>
     /// <param name="PortfolioTypeID"></param>
     [HttpGet]
+    [AllowAnonymous]
     public Models.Portfolio GetPortfolio(int PortfolioTypeID)
     {
       return GetItem(ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID));
@@ -21,6 +22,7 @@
     /// Returns all Portfolios for the Logged in Investor.
     /// </summary>
     [HttpGet]
+    [AllowAnonymous]
     public List<Models.Portfolio> GetPortfolioList()
     {
       return GetList(ET.Lib.Investors.PortfolioList.GetPortfolioList());
@@ -31,6 +33,7 @@
     /// </summary>
     /// <param name="Model"></param>
     [HttpPost]
+    [AllowAnonymous]
     public APIResponse PostPortfolio([System.Web.Http.FromBody()] Models.PostPortfolio Model)
     {
       var PortfolioModel = new Models.Portfolio();
@@ -44,16 +47,12 @@
     /// </summary>
     /// <param name="Model"></param>
     [HttpPost]
+    [AllowAnonymous]
     public APIResponse PutPortfolioSign([System.Web.Http.FromBody()] Models.PortfolioSign Model)
     {
       var Response = new APIResponse();
       var ApiErrorList = new List<APIValidationMessage>();
 
-      // Verify Password
-      bool Validated = ET.Lib.Integration.InvestorIntegration.ValidateUserPassword(Model.Password);
-
-      if (Validated)
-      {
         var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID);
         if (Portfolio != null)
         {
@@ -80,11 +79,6 @@
         }
 
         return Response;
-      }
-      else
-      {
-        throw new System.Web.HttpException((int)HttpStatusCode.Forbidden, "Invalid Password");
-      }
     }
 
     /// <summary>
@@ -132,18 +126,14 @@
     /// </summary>
     /// <param name="Model"></param>
     [HttpPost]
-    public Api.APIResponse PortfolioOpenAndSign([System.Web.Http.FromBody()] Models.PortfolioSign Model)
+    [AllowAnonymous]
+    public Api.APIResponse PortfolioOpenAndSign([System.Web.Http.FromBody()] Models.PortfolioSign PortfolioSign)
     {
       var Response = new Api.APIResponse();
       var ApiErrorList = new List<APIValidationMessage>();
 
-      // Verify Password
-      bool Validated = ET.Lib.Integration.InvestorIntegration.ValidateUserPassword(Model.Password);
-
-      if (Validated)
-      {
-        var Investor = ET.Lib.Investors.Investor.GetInvestor();
-        var NewPortfolioGuid = ET.Lib.Integration.InvestorIntegration.CreateAndSignPortfolio(Investor, Model.PortfolioTypeID);
+        var Investor = ET.Lib.Investors.Investor.GetInvestor(PortfolioSign.InvestorID);
+        var NewPortfolioGuid = ET.Lib.Integration.InvestorIntegration.CreateAndSignPortfolio(Investor, PortfolioSign.PortfolioTypeID);
 
         if (NewPortfolioGuid != Guid.Empty)
         {
@@ -157,11 +147,6 @@
 
         return Response;
       }
-      else
-      {
-        throw new System.Web.HttpException((int)HttpStatusCode.Forbidden, "Invalid Password");
-      }
-    }
 
     /// <summary>
     /// Returns the specified Portfolio's balance from Global based on the PortfolioTypeID supplied.

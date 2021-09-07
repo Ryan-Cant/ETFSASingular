@@ -11,7 +11,7 @@ export class EtfSAErrorHandler extends Components.ErrorHandler {
             
             let rawErrorData = error.response!.data;
             
-            if (error.response?.data.apiValidationMessageList.length >= 1) {
+            if (error.response?.data?.apiValidationMessageList && error.response?.data.apiValidationMessageList.length >= 1) {
 
                 error.response?.data.apiValidationMessageList.forEach((rawErrorData: { primaryProperty: string; detail: string; }) => {
                     if (error.response?.data.apiValidationMessageList.length > 1) {

@@ -10,17 +10,24 @@ import { OtpState } from '../Models/Enums/OtpState';
 import { RegistrationState } from '../Models/Enums/RegistrationState';
 import AccountTypeComponent from '../Components/AccountTypeComponent';
 
+class LoginParameter {
+    public userId = { required: false, isQuery: true };
+}
+
 @observer
-export default class RegisterView extends Views.ViewBase<RegisterVM> {
+export default class RegisterView extends Views.ViewBase<RegisterVM, LoginParameter> {
+
+    public static params = new LoginParameter();
 
     constructor(props: unknown) {
         super("Register", RegisterVM, props);
     }
     private appLayout = AppService.get(Types.Services.AppLayout);
 
-    componentDidMount() {
+    protected viewParamsUpdated() {
         this.appLayout.sideBarState = "hidden";
         this.appLayout.headerState = "show";
+        this.viewModel.setUser(this.viewParams.userId.value as number);
     }
 
     public render() {
