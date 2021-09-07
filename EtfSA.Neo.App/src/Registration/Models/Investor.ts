@@ -13,12 +13,14 @@ export default class Investor extends ModelBase {
 
     public emailAddress: string = "";
 
+    @Attributes.Integer()
     public otpMethod: number = 0;
 
     public cellNo: string = "";
 
     public idNo: string = "";
 
+    @Attributes.Date()
     public birthDate: Date | null = null;
 
     public investorTypeID: number = 0;
@@ -41,14 +43,17 @@ export default class Investor extends ModelBase {
 
     public investorStatusID: number = 0;
 
+    @Attributes.Integer()
     public investorFICAStatusIdentity: number = 0;
 
     public identityStatusReason: string = "";
 
+    @Attributes.Integer()
     public investorFICAStatusAddress: number = 0;
 
     public addressStatusReason: string = "";
 
+    @Attributes.Integer()
     public investorBankDetailStatus: number = 0;
 
     public bankDetailStatusReason: string = "";
@@ -61,10 +66,12 @@ export default class Investor extends ModelBase {
 
     public branchCode: string = "";
 
+    @Attributes.Date()
     public bankDetailAuthorisedDate: Date | null = null;
 
     public hideTour: boolean = false;
 
+    @Attributes.Integer()
     public investorFICAStatusTaxNumber: number = 0;
 
     public taxStatusReason: string = "";
