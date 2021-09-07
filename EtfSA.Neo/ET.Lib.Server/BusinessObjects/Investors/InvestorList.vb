@@ -141,7 +141,6 @@ Namespace Investors
 
     End Function
 
-
     'Public Shared Function GetInvestorList(InvestorID) As InvestorList
 
     '  Return DataPortal.Fetch(Of InvestorList)(New Criteria(InvestorID))
@@ -221,6 +220,7 @@ Namespace Investors
             'If Singular.Misc.IsNullNothing(crit.InvestorID, True) AndAlso crit.FetchAll = False Then
             '  cm.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
             'Else
+            'This is just temporary until the security has been implemented
             cm.Parameters.AddWithValue("@InvestorID", Singular.Misc.ZeroDBNull(crit.InvestorID))
             cm.Parameters.AddWithValue("@UserID", Singular.Misc.ZeroDBNull(crit.UserID))
             'End If

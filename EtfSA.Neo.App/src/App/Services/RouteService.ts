@@ -42,10 +42,7 @@ export class RouteService {
             demoMenuItem,
             {
                 name: "Login", path: '/', component: Login, icon: "user", allowAnonymous: true
-            }, 
-            // {
-            //     name: "Register", path: '/register', component: RegisterView, icon: "user", allowAnonymous: true
-            // }, 
+            }
         ]
     }
 

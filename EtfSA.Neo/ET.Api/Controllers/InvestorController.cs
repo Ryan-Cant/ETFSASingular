@@ -394,21 +394,15 @@
         Inv.FirstName = Investor.FirstName;
         Inv.Surname = Investor.Surname;
         Inv.EmailAddress = Investor.EmailAddress;
-        //Inv.OTPMethod = Investor.
         Inv.CellNo = Investor.CellNo;
         Inv.IDNo = Investor.IDNo;
         Inv.BirthDate = Investor.BirthDate;
-        //Inv.InvestorTypeID = (int)Investor.InvestorTypeID;
         Inv.TaxNumber = Investor.TaxNumber;
-
         Inv.AddressLine1 = Investor.AddressLine1;
         Inv.AddressLine2 = Investor.AddressLine2;
         Inv.PostalCode = Investor.PostalCode;
-        //Inv.ProvinceID = (int)Investor.ProvinceID;
         Inv.Suburb = Investor.Suburb;
         Inv.City = Investor.City;
-        //Inv.CountryID = (int)Investor.CountryID;
-
         Inv.InvestorFICAStatusAddress = Investor.InvestorFICAStatusIDAddress;
         Inv.InvestorFICAStatusIdentity = Investor.InvestorFICAStatusIDIdentity;
         Inv.InvestorFICAStatusTaxNumber = Investor.InvestorFICAStatusIDTaxNumber;
@@ -419,10 +413,10 @@
     }
 
     /// <summary>
-    /// Method to verify OTP.
-    /// This method requires the OTP and the Registration ID.
+    /// Method to fetch the investor via the Registration ID.
+    /// This method requires the Registration ID.
     /// </summary>
-    /// <param name="Registration"></param>   
+    /// <param name="OTPRegistrationVerification"></param>   
     [AllowAnonymous]
     [HttpGet]
     [Route("FetchInvestorFromRegistration/{OTPRegistrationVerification}")]
@@ -447,14 +441,13 @@
         Inv.Surname = Investor.Surname;
         Inv.EmailAddress = Investor.EmailAddress;
         Inv.CellNo = Investor.CellNo;
-
       }
 
       return Inv;
     }
 
     /// <summary>
-    /// This methods returns the current logged in Investor.
+    /// This methods returns the current logged in Investor's Status.
     /// </summary>
     [HttpGet]
     [AllowAnonymous]

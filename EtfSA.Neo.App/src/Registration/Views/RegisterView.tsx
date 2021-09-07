@@ -48,7 +48,6 @@ export default class RegisterView extends Views.ViewBase<RegisterVM, LoginParame
                         <AccountTypeComponent viewModel={this.viewModel.accountTypeComponentVM} registerVM={this.viewModel} />
                     </div>
                 }
-
             </div>
         );
     }

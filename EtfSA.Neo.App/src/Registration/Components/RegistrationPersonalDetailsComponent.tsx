@@ -31,14 +31,12 @@ export class RegistrationPersonalDetailsComponentVM extends Views.ViewModelBase 
     public registration = new Registration();
     public OTPComponentVM = new OTPComponentVM(this.taskRunner);
 
-
     public switchOTP(emailOTP: boolean) {
         this.registration.emailOtp = false;
         this.registration.cellphoneOtp = false;
         if (emailOTP) {
             this.registration.emailOtp = true;
-        }
-        else {
+        } else {
             this.registration.cellphoneOtp = true;
         }
     }
@@ -47,7 +45,6 @@ export class RegistrationPersonalDetailsComponentVM extends Views.ViewModelBase 
 
 @observer
 export default class RegistrationPersonalDetailsComponent extends React.Component<IRegistrationPersonalDetailsComponentProps> {
-
 
     private appLayout = AppService.get(Types.Services.AppLayout);
 
@@ -76,8 +73,7 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
                 if (this.props.registerVM.registerParams.otpSuccess) {
                     this.props.viewModel.notifications.addSuccess("Registration Successful", "You have been successfully registered", NotificationDuration.Standard);
                 }
-            }
-            else {
+            } else {
                 this.props.viewModel.notifications.addDanger("Sign Up Error", "validation error", NotificationDuration.Standard);
             }
         }

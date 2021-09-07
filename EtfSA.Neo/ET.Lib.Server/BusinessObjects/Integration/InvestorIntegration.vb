@@ -836,13 +836,13 @@ Namespace Integration
 
           Success = True
         ElseIf (Registration.OTPTypeId = CommonData.Enums.OTPType.Cellphone) Then
+
           Dim Random As New Random
           Dim newOTP As String = ""
           While newOTP.Length < 4
             Dim rndChar As Integer = Random.Next(0, 9)
             newOTP += rndChar.ToString()
           End While
-
 
           Dim OTP As New Security.RegistrationOTP With {
           .OTP = newOTP,
@@ -857,7 +857,6 @@ Namespace Integration
                                                                                              CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP", "DateTime"}, {newOTP, Now.ToString("dd-MM-yyy hh:mm:ss tt")})
             Sms.AddRecipient(Registration.CellNo, Registration.FirstName & " " & Registration.Surname)
             Sms.SendAndSave()
-
             Success = True
           Else
             Success = False

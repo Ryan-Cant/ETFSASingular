@@ -59,6 +59,4 @@ export default class RegisterVM extends Views.ViewModelBase {
             this.notifications.addDanger("Investor", "Failed to fetch investor status", NotificationDuration.Standard);
         }
     }
-
-
 }

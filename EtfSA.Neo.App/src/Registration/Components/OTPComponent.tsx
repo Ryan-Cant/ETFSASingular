@@ -38,8 +38,7 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
         if (response.data !== null) {
             if (response.data.success) {
                 this.props.viewModel.notifications.addSuccess("OTP", "OTP Resent", NotificationDuration.Standard);
-            }
-            else {
+            } else {
                 this.props.viewModel.notifications.addDanger("OTP", "OTP Resend failed. Please retry", NotificationDuration.Standard);
             }
         }
@@ -52,8 +51,7 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
                 this.props.registerViewParams.registerParams.otpState = OtpState.None;
                 this.props.viewModel.notifications.addSuccess("OTP", "OTP Entered correctly", NotificationDuration.Standard);
                 this.fetchInvestor()
-            }
-            else {
+            } else {
                 this.props.viewModel.notifications.addDanger("OTP", "OTP Incorrect", NotificationDuration.Standard);
             }
         }
@@ -68,8 +66,7 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
             console.log(response.data)
             this.props.registerViewParams.investor.set(response.data);
             this.props.registerViewParams.registerParams.registrationState = RegistrationState.AccountType;
-        }
-        else {
+        } else {
             this.props.viewModel.notifications.addDanger("Fetching Investor", "Fetching investor failed", NotificationDuration.Standard);
         }
     }

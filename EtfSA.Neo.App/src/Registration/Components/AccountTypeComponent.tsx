@@ -72,8 +72,7 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
         if (response.data !== null) {
             if (response.data.success) {
                 this.openPortfolio()
-            }
-            else {
+            } else {
                 this.props.viewModel.notifications.addDanger("OTP", "OTP Incorrect", NotificationDuration.Standard);
             }
         }
@@ -94,8 +93,7 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
             if (response.data.success) {
                 this.props.registerVM.registerParams.registrationState = RegistrationState.Identification
                 this.props.viewModel.notifications.addSuccess("Account Selected", "Account selected successfully", NotificationDuration.Standard);
-            }
-            else {
+            } else {
                 this.props.viewModel.notifications.addDanger("Account Selected", "OTP Incorrect", NotificationDuration.Standard);
             }
         }
