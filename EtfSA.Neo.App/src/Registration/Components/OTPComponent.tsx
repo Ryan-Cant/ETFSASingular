@@ -61,10 +61,6 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
         this.props.viewModel.notifications.addDanger("OTP", "An error has occurred", NotificationDuration.Standard);
     })
 
-    inputFromChildComponent = (combinedValueArray: any, currentValue: any, refForTheCurrentValue: any) => {
-        console.log(combinedValueArray, currentValue, refForTheCurrentValue)
-    }
-
     public async fetchInvestor() {
         console.log("fetch investor")
         var response = await this.props.viewModel.etfSAApiClient.fetchInvestorFromRegistration(this.props.registerViewParams.otpRegistrationVerification.toJSObject());

@@ -42,7 +42,6 @@ export default class RegisterVM extends Views.ViewModelBase {
             this.user.userId = userId;
             var response = await this.taskRunner.waitFor(this.etfSAApiClient.fetchInvestor(this.user));
             if (response.data !== null) {
-                console.log(response.data);
                 this.investor.set(response.data);
                 this.setRegistrationState()
             } else {

@@ -68,10 +68,6 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
         if (this.props.viewModel.individualType) {
             this.props.registerVM.investor.investorTypeID = InvestorTypes.Individual
         }
-
-        console.log("investor");
-        console.log(this.props.registerVM.investor.toJSObject());
-
         var response = await this.props.viewModel.etfSAApiClient.updateInvestor(this.props.registerVM.investor.toJSObject());
         if (response.data !== null) {
             if (response.data.success) {
@@ -93,10 +89,6 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
         } else {
             this.props.viewModel.PortfolioSign.portfolioTypeID = PortfolioType.TaxFree
         }
-        console.log("Portfolio Sign")
-        console.log(this.props.viewModel.PortfolioSign.investorID);
-        console.log(this.props.viewModel.PortfolioSign.portfolioTypeID);
-
         var response = await this.props.viewModel.etfSAApiClient.openPortfolio(this.props.viewModel.PortfolioSign.toJSObject());
         if (response.data !== null) {
             if (response.data.success) {
