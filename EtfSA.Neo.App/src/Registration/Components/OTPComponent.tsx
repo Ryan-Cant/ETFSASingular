@@ -111,7 +111,7 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
                     <div className="otpComponent">
                         <p className="emailHeader">Verify E-mail</p>
                         <p className="emailSubHeader">Verify your email address by clicking on the link in the mail sent to you</p>
-                        <Neo.Button className="dismiss" onClick={() => this.dismiss()} >DISMISS</Neo.Button>
+                        <Neo.Button className="dismiss" onClick={ () => this.dismiss() } style={{border: "none"}} >DISMISS</Neo.Button>
                     </div>
                 }
             </div>

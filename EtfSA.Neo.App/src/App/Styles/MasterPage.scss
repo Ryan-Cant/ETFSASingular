@@ -8,6 +8,7 @@ $footer-height: 50px;
 $footer-gap: 12px;
 $page-height: $header-height + $footer-height + $footer-gap + 50px;
 $etfSA-red-primary: #af3c30;
+$etfSA-blue-primary: #369afe;
 
 div.container-xl {
     max-width: 1160px;
@@ -310,7 +311,23 @@ div.toast-container {
     width: 169px;
     height: 42px;
     border-radius: 8px;
-    background-color: #369afe;
+    background-color: $etfSA-blue-primary;
+
+    .btn-primary:hover {
+        background-color: $etfSA-blue-primary;
+    }
+
+    .btn-primary:active {
+        background-color: $etfSA-blue-primary;
+    }
+
+    .btn-primary:focus {
+        background-color: $etfSA-blue-primary;
+    }
+
+    .btn-primary:visited {
+        background-color: $etfSA-blue-primary;
+    }
 }
 
 @media (min-width: 1361px) {

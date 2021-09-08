@@ -385,10 +385,8 @@
     {
 
       var Inv = new Models.Investor();
-      ET.Lib.Investors.Investor Investor = ET.Lib.Investors.InvestorList.GetInvestorFromUserList(UserID)[0];
+      ET.Lib.Investors.Investor Investor = ET.Lib.Investors.InvestorList.GetInvestorFromUserList(UserID)[0] ?? throw new Exception("Investor not found");
 
-      if (Investor != null)
-      {
         Inv.InvestorID = Investor.InvestorID;
         Inv.Guid = Investor.Guid;
         Inv.FirstName = Investor.FirstName;
@@ -407,7 +405,6 @@
         Inv.InvestorFICAStatusIdentity = Investor.InvestorFICAStatusIDIdentity;
         Inv.InvestorFICAStatusTaxNumber = Investor.InvestorFICAStatusIDTaxNumber;
         Inv.InvestorStatusID = (int)Investor.InvestorStatusID;
-      }
 
       return Inv;
     }
@@ -431,17 +428,15 @@
       cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
       cProc = cProc.Execute();
 
-      ET.Lib.Investors.Investor Investor = ET.Lib.Investors.InvestorList.GetInvestorList((int)cProc.DataRow[0])[0];
+      ET.Lib.Investors.Investor Investor = ET.Lib.Investors.InvestorList.GetInvestorList((int)cProc.DataRow[0])[0] ?? throw new Exception("Investor not found");
+   
       var Inv = new Models.Investor();
-      if (Investor != null)
-      {
-        Inv.InvestorID = Investor.InvestorID;
-        Inv.Guid = Investor.Guid;
-        Inv.FirstName = Investor.FirstName;
-        Inv.Surname = Investor.Surname;
-        Inv.EmailAddress = Investor.EmailAddress;
-        Inv.CellNo = Investor.CellNo;
-      }
+      Inv.InvestorID = Investor.InvestorID;
+      Inv.Guid = Investor.Guid;
+      Inv.FirstName = Investor.FirstName;
+      Inv.Surname = Investor.Surname;
+      Inv.EmailAddress = Investor.EmailAddress;
+      Inv.CellNo = Investor.CellNo;
 
       return Inv;
     }
@@ -454,15 +449,11 @@
     public Models.InvestorStatus GetInvestorStatus(int InvestorID)
     {
 
-      ET.Lib.Investors.InvestorStatus InvestorStatus = ET.Lib.Investors.InvestorStatusList.GetInvestorStatusList(InvestorID)[0];
+      ET.Lib.Investors.InvestorStatus InvestorStatus = ET.Lib.Investors.InvestorStatusList.GetInvestorStatusList(InvestorID)[0] ?? throw new Exception("No investor found");
 
       Models.InvestorStatus ModelInvestorStatus = new Models.InvestorStatus();
-
-      if (InvestorStatus != null)
-      {
-        ModelInvestorStatus.InvestorStatusID = InvestorStatus.InvestorStatusID;
-        ModelInvestorStatus.Status = InvestorStatus.Status;
-      }
+      ModelInvestorStatus.InvestorStatusID = InvestorStatus.InvestorStatusID;
+      ModelInvestorStatus.Status = InvestorStatus.Status;
 
       return ModelInvestorStatus;
     }
@@ -478,7 +469,7 @@
       var OldInvestor = ET.Lib.Investors.InvestorList.GetInvestorList(Investor.InvestorID)[0];
       if (Investor.InvestorStatusID >= 8)
       {
-        throw new System.Web.HttpException((int)HttpStatusCode.Forbidden, "Invalid Password");
+        throw new System.Web.HttpException((int)HttpStatusCode.Forbidden, "Investor already updated");
       }
       else
       {

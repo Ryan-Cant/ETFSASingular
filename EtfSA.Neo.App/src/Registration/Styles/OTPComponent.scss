@@ -68,6 +68,7 @@
         height: 42px;
         border-radius: 8px;
         color: #369afe;
+        border: #369afe 1px solid;
     }
 
     .btn:hover {
@@ -80,13 +81,14 @@
         color: #369afe;
     }
 
-    .btn:active {
-        background: transparent;
+    .btn-link {
+        height: 42px;
         color: #369afe;
+        border: none !important;
     }
 
-    .dismiss .btn{
-        border: #369afe
+    .btn-link:hover:active {
+        border: none;
     }
 }
 
