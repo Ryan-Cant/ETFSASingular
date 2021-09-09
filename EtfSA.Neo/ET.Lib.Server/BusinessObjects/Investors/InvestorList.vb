@@ -68,6 +68,7 @@ Namespace Investors
       Public Property InvestorID As Integer
       Public FetchAll As Boolean = False
       Public LatestAuthInd As Boolean = False
+      Public UserID As Integer
       Public Property IDNo As String
 
       Public Sub New()
@@ -131,6 +132,12 @@ Namespace Investors
     Public Shared Function GetInvestorListAll() As InvestorList
 
       Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.FetchAll = True})
+
+    End Function
+
+    Public Shared Function GetInvestorFromUserList(UserID As Integer?) As InvestorList
+
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.UserID = UserID})
 
     End Function
 
@@ -210,11 +217,13 @@ Namespace Investors
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getInvestorList"
 
-            If Singular.Misc.IsNullNothing(crit.InvestorID, True) AndAlso crit.FetchAll = False Then
-              cm.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
-            Else
-              cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
-            End If
+            'If Singular.Misc.IsNullNothing(crit.InvestorID, True) AndAlso crit.FetchAll = False Then
+            '  cm.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
+            'Else
+            'This is just temporary until the security has been implemented
+            cm.Parameters.AddWithValue("@InvestorID", Singular.Misc.ZeroDBNull(crit.InvestorID))
+            cm.Parameters.AddWithValue("@UserID", Singular.Misc.ZeroDBNull(crit.UserID))
+            'End If
             'If Singular.Misc.IsNullNothing(crit.IDNo, False) Then
             '    cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
             'End If

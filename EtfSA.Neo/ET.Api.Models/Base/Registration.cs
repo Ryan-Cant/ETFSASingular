@@ -33,5 +33,10 @@
     /// Users OTP Choice (Required)
     /// </summary>
     public int OTPTypeId { get; set; }
+
+    /// <summary>
+    /// Users Cell No (Required)
+    /// </summary>
+    public string CellNo { get; set; }
   }
 }

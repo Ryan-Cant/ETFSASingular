@@ -36,6 +36,17 @@ export default class AppLayout {
     @observable.ref
     public headerState?: "login" | "show" | "menu";
 
+    @observable.ref
+    public currentRegistrationState?: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8"
+
+    @observable.ref
+    public TotalRegistrationState?: "8"
+
+    @observable.ref
+    public CurrentRegistrationStateString?: "Personal Details" | "Account Type" | "Identification" | "Political Sensitivity" | "Proof of residence" | "Bank details" | "3rd party bank details" | "Tax details" | "Mandate" | "Completion"
+
+    @observable.ref
+    public TotalRegistrationStateString?: "Account Type" | "Identification" | "Political Sensitivity" | "Proof of residence" | "Bank details" | "3rd party bank details" | "Tax details" | "Mandate" | "Completion"
 
     constructor() {
         window.addEventListener("resize", this.onWindowResize.bind(this));

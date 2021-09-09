@@ -1,0 +1,106 @@
+.otpComponent {
+    padding-left: 41px;
+    margin-left: -15px;
+
+    .header {
+        margin: 0 29px 3px 0;
+        font-family: Avenir;
+        font-size: 22px;
+        font-weight: 900;
+        font-stretch: normal;
+        font-style: normal;
+        line-height: 1.36;
+        letter-spacing: normal;
+        color: #242f57;
+    }
+
+    .subHeader {
+        margin: 0 22.3px 6px 0;
+        opacity: 0.9;
+        font-family: Avenir;
+        font-size: 14px;
+        font-weight: 900;
+        font-stretch: normal;
+        font-style: normal;
+        line-height: normal;
+        letter-spacing: 0.58px;
+        color: #000;
+    }
+
+    .emailHeader {
+        height: 30px;
+        font-family: Avenir;
+        font-size: 22px;
+        font-weight: 900;
+        font-stretch: normal;
+        font-style: normal;
+        line-height: 1.36;
+        letter-spacing: normal;
+        color: #242f57;
+    }
+
+    .emailSubHeader {
+        width: 50%;
+        font-family: Avenir-Roman;
+        font-size: 14px;
+        font-weight: normal;
+        font-stretch: normal;
+        font-style: normal;
+        line-height: 1.71;
+        letter-spacing: normal;
+        color: #636e95;
+    }
+
+    .btn-link {
+        font-family: Avenir;
+        padding-left: 30%;
+        font-size: 14px;
+        font-weight: 900;
+        font-style: normal;
+        line-height: 1.57;
+        letter-spacing: 0.5px;
+        color: #369afe;
+    }
+
+    .btn {
+        background: transparent;
+        float: left;
+        height: 42px;
+        border-radius: 8px;
+        color: #369afe;
+    }
+
+    .btn:hover {
+        background: transparent;
+        color: #369afe;
+    }
+
+    .btn:focus {
+        background: transparent;
+        color: #369afe;
+    }
+
+    .btn:active {
+        background: transparent;
+        color: #369afe;
+    }
+
+    .dismiss .btn{
+        border: #369afe
+    }
+}
+
+.otpInput {
+    .form-control {
+        width: 51px;
+        height: 56px;
+        border-radius: 5px;
+        text-align: center;
+        display: inline-block;
+        margin-right: 40px;
+    }
+
+    .form-group {
+        padding-right: 42px;
+    }
+}

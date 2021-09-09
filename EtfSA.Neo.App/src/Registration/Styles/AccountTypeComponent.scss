@@ -1,18 +1,6 @@
-@import "~bootstrap/scss/_functions.scss";
-@import "~bootstrap/scss/_variables.scss";
-
-$header-height: 122px;
-$footer-height: 50px;
-$etfSA-red-primary: #af3c30;
-
-.personalInfoLabels {
-    font-size: 14px;
-    font-weight: 900;
-}
-
-.persInf {
+.accountTypeLabels {
     max-width: 900px;
-    margin-left: 26%;
+    margin-left: 20%;
     margin-top: 50px;
 
     .neo-card.card .card-header {
@@ -23,13 +11,15 @@ $etfSA-red-primary: #af3c30;
         padding-left: 0px;
     }
 
-    .neo-card.card .card-body {
-        padding: 0px;
-    }
-
     .custom-control {
-        margin-top: 20px;
-        margin-bottom: 30px;
+        margin-left: -20px;
+        padding-bottom: 20px;
+        border-radius: 8px;
+
+        .custom-control-input:checked ~ .custom-control-label::before {
+            background: #369afe;
+            border-color: #369afe;
+        }
     }
 
     .btn.btn-primary {
@@ -41,10 +31,11 @@ $etfSA-red-primary: #af3c30;
         color: white;
         margin-left: -18px;
     }
-    
+
     .btn-primary.disabled,
     .btn-primary:disabled {
         background: #dce9f7;
         border: solid 1px #dce9f7;
     }
+
 }

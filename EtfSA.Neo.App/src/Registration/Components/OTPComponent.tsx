@@ -1,0 +1,121 @@
+import React from 'react';
+import { Neo, Views } from '@singularsystems/neo-react';
+import { observer } from 'mobx-react';
+import { NeoModel } from '@singularsystems/neo-core';
+import { AppService, Types } from '../../App/Services/AppService';
+import { injectable } from 'inversify';
+import '../Styles/OTPComponent.scss'
+import RegisterVM from '../Views/RegisterVM';
+import OtpInput from 'react-otp-input';
+import { NotificationDuration } from '../../App/Models/Enums/NotificationDuration';
+import { OtpState } from '../Models/Enums/OtpState';
+import { RegistrationState } from '../Models/Enums/RegistrationState';
+
+export interface IOTPComponentProps {
+    viewModel: OTPComponentVM;
+    registerViewParams: RegisterVM;
+}
+
+@injectable()
+@NeoModel
+export class OTPComponentVM extends Views.ViewModelBase {
+
+    constructor(
+        taskRunner = AppService.get(Types.Neo.TaskRunner),
+        public etfSAApiClient = AppService.get(Types.ApiClients.EtfSAApiClient),
+        public notifications = AppService.get(Types.Neo.UI.GlobalNotifications)) {
+
+        super(taskRunner);
+    }
+}
+
+
+@observer
+export default class OTPComponent extends React.Component<IOTPComponentProps> {
+
+    public sendNewOtp = () => this.props.viewModel.taskRunner.run(async () => {
+        var response = await this.props.viewModel.etfSAApiClient.sendNewOtp(this.props.registerViewParams.otpRegistrationVerification.toJSObject());
+        if (response.data !== null) {
+            if (response.data.success) {
+                this.props.viewModel.notifications.addSuccess("OTP", "OTP Resent", NotificationDuration.Standard);
+            } else {
+                this.props.viewModel.notifications.addDanger("OTP", "OTP Resend failed. Please retry", NotificationDuration.Standard);
+            }
+        }
+    })
+
+    public checkOTP = () => this.props.viewModel.taskRunner.run(async () => {
+        var response = await this.props.viewModel.etfSAApiClient.doRegistrationOTPVerification(this.props.registerViewParams.otpRegistrationVerification.toJSObject());
+        if (response.data !== null) {
+            if (response.data.success) {
+                this.props.registerViewParams.registerParams.otpState = OtpState.None;
+                this.props.viewModel.notifications.addSuccess("OTP", "OTP Entered correctly", NotificationDuration.Standard);
+                this.fetchInvestor()
+            } else {
+                this.props.viewModel.notifications.addDanger("OTP", "OTP Incorrect", NotificationDuration.Standard);
+            }
+        }
+    }).catch((ex: string) => {
+        this.props.viewModel.notifications.addDanger("OTP", "An error has occurred", NotificationDuration.Standard);
+    })
+
+    public async fetchInvestor() {
+        console.log("fetch investor")
+        var response = await this.props.viewModel.etfSAApiClient.fetchInvestorFromRegistration(this.props.registerViewParams.otpRegistrationVerification.toJSObject());
+        if (response.data !== null) {
+            console.log(response.data)
+            this.props.registerViewParams.investor.set(response.data);
+            this.props.registerViewParams.registerParams.registrationState = RegistrationState.AccountType;
+        } else {
+            this.props.viewModel.notifications.addDanger("Fetching Investor", "Fetching investor failed", NotificationDuration.Standard);
+        }
+    }
+
+    state = { otp: '' };
+
+    handleChange = (otp: string) => {
+        this.setState({ otp })
+        if (otp.length === 4) {
+            this.props.registerViewParams.otpRegistrationVerification.otp = otp;
+            this.checkOTP();
+        }
+    };
+
+    public dismiss() {
+        this.props.registerViewParams.registerParams.otpState = OtpState.None;
+    }
+
+    public render() {
+
+        return (
+            <div>
+                {this.props.registerViewParams.registerParams.otpState === OtpState.CellNo &&
+                    <div className="otpComponent">
+                        <p className="header">One Time Pin (OTP)</p>
+                        <p className="subHeader">Sent to your cellphone</p>
+                        <div className="otpInput">
+                            <OtpInput
+                                value={this.state.otp}
+                                onChange={this.handleChange}
+                                numInputs={4}
+                                separator={<span></span>}
+                                inputStyle={"otp"}
+                                isInputNum={true}
+                                containerStyle={"otp-container"}
+                            />
+                        </div>
+                        <Neo.Button variant="link" className="resendLink" onClick={this.sendNewOtp} >DID NOT RECEIVE ONE?</Neo.Button>
+                    </div>
+                }
+                {this.props.registerViewParams.registerParams.otpState === OtpState.Email &&
+                    <div className="otpComponent">
+                        <p className="emailHeader">Verify E-mail</p>
+                        <p className="emailSubHeader">Verify your email address by clicking on the link in the mail sent to you</p>
+                        <Neo.Button className="dismiss" onClick={() => this.dismiss()} >DISMISS</Neo.Button>
+                    </div>
+                }
+            </div>
+
+        );
+    }
+}

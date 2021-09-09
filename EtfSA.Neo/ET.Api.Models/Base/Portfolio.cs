@@ -60,9 +60,9 @@
     public int PortfolioTypeID { get; set; }
 
     /// <summary>
-    /// User's password, required to verify the user when accepting terms.
+    /// Investor ID 
     /// </summary>
-    public string Password { get; set; }
+    public int InvestorID { get; set; }
   }
 
   public class PortfolioReinvestDividends : APIModelBase

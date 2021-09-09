@@ -815,25 +815,53 @@ Namespace Integration
     End Function
 
 
-    Public Shared Function GenerateRegistrationEmail(Registration As Security.Registration) As Boolean
+    Public Shared Function GenerateRegistrationVerification(Registration As Security.Registration) As Boolean
       ' Creates a registration confirmation Email that will be sent by the scheduler.
       Dim Success As Boolean = False
       Try
-        Dim Salt As String = GenerateVerificationEmailSalt(Registration.EmailAddress, CommonData.Enums.EmailVerificationType.Registration, Registration.RegistrationID)
-        Dim RegLink As String
-        RegLink = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.CodeFuncAPISettings).RegistrationVerificationURL
-        RegLink += Salt
+        If (Registration.OTPTypeId = CommonData.Enums.OTPType.Email) Then
+          Dim Salt As String = GenerateVerificationEmailSalt(Registration.EmailAddress, CommonData.Enums.EmailVerificationType.Registration, Registration.RegistrationID)
+          Dim RegLink As String
+          RegLink = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.CodeFuncAPISettings).RegistrationVerificationURL
+          RegLink += Salt
 
-        Dim Email = Singular.Emails.Email.NewEmail
-        With Email
-          .ToEmailAddress = Registration.EmailAddress
-          .Subject = "etfSA Registration Confirmation"
-          .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.NewUserActivation, CommonData.Enums.CommunicationPreferenceType.Email, {"ActivationLink", "FirstName"}, {RegLink, Registration.FirstName})
+          Dim Email = Singular.Emails.Email.NewEmail
+          With Email
+            .ToEmailAddress = Registration.EmailAddress
+            .Subject = "etfSA Registration Confirmation"
+            .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.NewUserActivation, CommonData.Enums.CommunicationPreferenceType.Email, {"ActivationLink", "FirstName"}, {RegLink, Registration.FirstName})
 
-          .SendAndSave()
-        End With
+            .SendAndSave()
+          End With
 
-        Success = True
+          Success = True
+        ElseIf (Registration.OTPTypeId = CommonData.Enums.OTPType.Cellphone) Then
+
+          Dim Random As New Random
+          Dim newOTP As String = ""
+          While newOTP.Length < 4
+            Dim rndChar As Integer = Random.Next(0, 9)
+            newOTP += rndChar.ToString()
+          End While
+
+          Dim OTP As New Security.RegistrationOTP With {
+          .OTP = newOTP,
+          .RegistrationID = Registration.RegistrationID
+          }
+
+          Dim sh As Singular.SaveHelper = OTP.TrySave(GetType(Security.RegistrationOTPList))
+          If (sh.Success) Then
+
+            Dim Sms = Singular.SmsSending.Sms.NewSms()
+            Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
+                                                                                             CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP", "DateTime"}, {newOTP, Now.ToString("dd-MM-yyy hh:mm:ss tt")})
+            Sms.AddRecipient(Registration.CellNo, Registration.FirstName & " " & Registration.Surname)
+            Sms.SendAndSave()
+            Success = True
+          Else
+            Success = False
+          End If
+        End If
 
       Catch ex As Exception
         Throw ex
@@ -842,7 +870,6 @@ Namespace Integration
       Return Success
 
     End Function
-
 
     Public Shared Function GenerateForgotPasswordEmail(EmailAddress As String) As Boolean
 

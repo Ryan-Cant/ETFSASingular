@@ -1,12 +1,15 @@
 ﻿namespace ET.Api.Controllers
 {
+  using Singular;
   using System;
   using System.Collections.Generic;
+  using System.Data;
   using System.Net;
+  using System.Web.Http;
 
   public class InvestorController : APIControllerBase<ET.Lib.Investors.Investor, ET.Lib.Investors.InvestorList, Models.Investor>
   {
-    
+
     #region " Investor Helpers "
 
     protected ET.Lib.Investors.Investor GetItemFromBusinessObject()
@@ -37,7 +40,7 @@
           // Call Global API to fetch balances
           // If Investor has a balance, first ensure the balance is updated in the DB
           // then use Investor.UpdateInvestorStatusHistory sub to insert a new InvestorStatusHistory record
-          ET.Lib.Investors.Investor.UpdateInvestorStatusHistory();
+          ET.Lib.Investors.Investor.UpdateInvestorStatusHistory(inv.InvestorID);
           invList = ET.Lib.Investors.InvestorList.GetInvestorList();
         }
       }
@@ -77,7 +80,7 @@
       Model.AddressStatusReason = BusinessObject.AddressFailedReason;
       Model.InvestorFICAStatusTaxNumber = BusinessObject.InvestorFICAStatusIDTaxNumber;
       Model.TaxStatusReason = BusinessObject.TaxFailedReason;
-      
+
       if (BusinessObject.InvestorBankDetailList != null && BusinessObject.InvestorBankDetailList.Count > 0)
       {
         Model.BankID = (int)BusinessObject.InvestorBankDetailList[0].BankID;
@@ -119,7 +122,8 @@
     /// <summary>
     /// This methods returns the current logged in Investor.
     /// </summary>
-    [System.Web.Mvc.HttpGet]
+    [HttpGet]
+    [AllowAnonymous]
     public Models.Investor GetInvestor()
     {
       var list = GetList(GetListFromBusinessObject());
@@ -138,28 +142,10 @@
     }
 
     /// <summary>
-    /// Updates investor details and validates rules based on current investor status.
-    /// Password is required if the investor
-    /// </summary>
-    [System.Web.Mvc.HttpPost]
-    public APIResponse PutInvestor([System.Web.Http.FromBody()] Models.InvestorSign Model)
-    {
-      var Investor = GetItemFromBusinessObject();
-      if (Investor.InvestorStatusID >= 8 && !ET.Lib.Integration.InvestorIntegration.ValidateUserPassword(Model.Password))
-      {
-        throw new System.Web.HttpException((int)HttpStatusCode.Forbidden, "Invalid Password");
-      }
-      else
-      {
-        return Put(Investor, Model);
-      }
-    }
-
-    /// <summary>
     /// This method is used to Change the Investor's Password
     /// Investor must be Logged in to change password.
     /// </summary>
-    [System.Web.Mvc.HttpGet]
+    [HttpGet]
     public APIResponse ChangePassword([System.Web.Http.FromBody()] Models.ChangePassword Model)
     {
       var Response = new APIResponse();
@@ -167,7 +153,7 @@
       Response.ObjectType = "UpdatePassword";
       string Message = "";
       Singular.Security.Security.PasswordPolicy.ValidatePassword(Model.NewPassword, ref Message);
-      
+
       if (!string.IsNullOrEmpty(Message))
       {
         var ae = new APIValidationMessage();
@@ -184,7 +170,7 @@
       var ChangePasswordRequest = new ET.Lib.Security.ChangePassword();
       ChangePasswordRequest.OldPassword = Model.OldPassword;
       ChangePasswordRequest.NewPassword = Model.NewPassword;
-      
+
       if (!ChangePasswordRequest.IsValid)
       {
         APIHelpers.BuildErrorLists(ApiErrorList, ChangePasswordRequest);
@@ -378,7 +364,7 @@
       Response.Success = ET.Lib.Integration.InvestorIntegration.MarkReadyToInvest(Investor);
 
       if (!Response.Success)
-      {        
+      {
         var ae = new APIValidationMessage();
         ae.Detail = "Failed to update Investor status.";
         ae.PrimaryProperty = "InvestorStatus";
@@ -389,5 +375,116 @@
 
       return Response;
     }
+
+    /// <summary>
+    /// This methods returns the current logged in Investor.
+    /// </summary>
+    [HttpGet]
+    [AllowAnonymous]
+    public Models.Investor GetInvestor(int UserID)
+    {
+
+      var Inv = new Models.Investor();
+      ET.Lib.Investors.Investor Investor = ET.Lib.Investors.InvestorList.GetInvestorFromUserList(UserID)[0];
+
+      if (Investor != null)
+      {
+        Inv.InvestorID = Investor.InvestorID;
+        Inv.Guid = Investor.Guid;
+        Inv.FirstName = Investor.FirstName;
+        Inv.Surname = Investor.Surname;
+        Inv.EmailAddress = Investor.EmailAddress;
+        Inv.CellNo = Investor.CellNo;
+        Inv.IDNo = Investor.IDNo;
+        Inv.BirthDate = Investor.BirthDate;
+        Inv.TaxNumber = Investor.TaxNumber;
+        Inv.AddressLine1 = Investor.AddressLine1;
+        Inv.AddressLine2 = Investor.AddressLine2;
+        Inv.PostalCode = Investor.PostalCode;
+        Inv.Suburb = Investor.Suburb;
+        Inv.City = Investor.City;
+        Inv.InvestorFICAStatusAddress = Investor.InvestorFICAStatusIDAddress;
+        Inv.InvestorFICAStatusIdentity = Investor.InvestorFICAStatusIDIdentity;
+        Inv.InvestorFICAStatusTaxNumber = Investor.InvestorFICAStatusIDTaxNumber;
+        Inv.InvestorStatusID = (int)Investor.InvestorStatusID;
+      }
+
+      return Inv;
+    }
+
+    /// <summary>
+    /// Method to fetch the investor via the Registration ID.
+    /// This method requires the Registration ID.
+    /// </summary>
+    /// <param name="OTPRegistrationVerification"></param>   
+    [AllowAnonymous]
+    [HttpGet]
+    [Route("FetchInvestorFromRegistration/{OTPRegistrationVerification}")]
+    public Models.Investor FetchInvestorFromRegistration([System.Web.Http.FromUri] Models.OTPRegistrationVerification OTPRegistrationVerification)
+    {
+      var Response = new Api.APIResponse();
+      Response.ObjectType = "Fetch Investor";
+
+      var cProc = new Singular.CommandProc("[cmdProcs].[cmdfetchInvestorFromRegistration]");
+      cProc.Parameters.AddWithValue("@RegistrationID", OTPRegistrationVerification.RegistrationId);
+      cProc.CommandType = CommandType.StoredProcedure;
+      cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
+      cProc = cProc.Execute();
+
+      ET.Lib.Investors.Investor Investor = ET.Lib.Investors.InvestorList.GetInvestorList((int)cProc.DataRow[0])[0];
+      var Inv = new Models.Investor();
+      if (Investor != null)
+      {
+        Inv.InvestorID = Investor.InvestorID;
+        Inv.Guid = Investor.Guid;
+        Inv.FirstName = Investor.FirstName;
+        Inv.Surname = Investor.Surname;
+        Inv.EmailAddress = Investor.EmailAddress;
+        Inv.CellNo = Investor.CellNo;
+      }
+
+      return Inv;
+    }
+
+    /// <summary>
+    /// This methods returns the current logged in Investor's Status.
+    /// </summary>
+    [HttpGet]
+    [AllowAnonymous]
+    public Models.InvestorStatus GetInvestorStatus(int InvestorID)
+    {
+
+      ET.Lib.Investors.InvestorStatus InvestorStatus = ET.Lib.Investors.InvestorStatusList.GetInvestorStatusList(InvestorID)[0];
+
+      Models.InvestorStatus ModelInvestorStatus = new Models.InvestorStatus();
+
+      if (InvestorStatus != null)
+      {
+        ModelInvestorStatus.InvestorStatusID = InvestorStatus.InvestorStatusID;
+        ModelInvestorStatus.Status = InvestorStatus.Status;
+      }
+
+      return ModelInvestorStatus;
+    }
+
+    /// <summary>
+    /// Updates investor details and validates rules based on current investor status.
+    /// Password is required if the investor
+    /// </summary>
+    [HttpPut]
+    [AllowAnonymous]
+    public APIResponse PutInvestor([System.Web.Http.FromBody()] Models.Investor Investor)
+    {
+      var OldInvestor = ET.Lib.Investors.InvestorList.GetInvestorList(Investor.InvestorID)[0];
+      if (Investor.InvestorStatusID >= 8)
+      {
+        throw new System.Web.HttpException((int)HttpStatusCode.Forbidden, "Invalid Password");
+      }
+      else
+      {
+        return Put(OldInvestor, Investor);
+      }
+    }
+
   }
 }

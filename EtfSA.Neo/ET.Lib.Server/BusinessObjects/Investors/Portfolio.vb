@@ -264,8 +264,8 @@ Namespace Investors
 
     Protected Overrides Sub InsertUpdate(cm As SqlCommand)
       MyBase.InsertUpdate(cm)
-      
-      Investor.UpdateInvestorStatusHistory()
+
+      Investor.UpdateInvestorStatusHistory(Me.InvestorID)
 
     End Sub
 

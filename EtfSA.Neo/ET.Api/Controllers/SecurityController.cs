@@ -4,9 +4,10 @@
   using System.Collections.Generic;
   using System.Data;
   using System.Net;
-  using ET.Lib.Security;
   using System.Web.Http;
-
+  using ET.Lib.Investors;
+  using ET.Lib.Security;
+    
   /// <summary>
   /// handles security related issues.
   /// </summary>
@@ -46,8 +47,15 @@
       {
         Singular.Web.Security.IWebIdentity Ident = (Singular.Web.Security.IWebIdentity)Singular.Web.Security.Security.GetPrinciple().Identity;
         var ExpiryDate = DateTime.Now.AddHours(1);
-        return new LoginResult() { authToken = Ident.GetAuthToken(ExpiryDate), expiryDate = ExpiryDate, userID = Ident.UserID, 
-          userName = Ident.UserName, administrator = Ident.IsAdministrator, fullName = Ident.Name};
+        return new LoginResult()
+        {
+          authToken = Ident.GetAuthToken(ExpiryDate),
+          expiryDate = ExpiryDate,
+          userID = Ident.UserID,
+          userName = Ident.UserName,
+          administrator = Ident.IsAdministrator,
+          fullName = Ident.Name
+        };
       }
       else
       {
@@ -94,7 +102,7 @@
             ET.Lib.Integration.InvestorIntegration.SendUserAlreadyRegisteredEmail(RegisterModel.EmailAddress);
           }
         }
-        else if (!ET.Lib.Integration.InvestorIntegration.GenerateRegistrationEmail(NewReg))
+        else if (!ET.Lib.Integration.InvestorIntegration.GenerateRegistrationVerification(NewReg))
         {
           var ae = new APIValidationMessage();
           ae.Detail = "Verification Email not sent";
@@ -103,7 +111,7 @@
           ApiErrorList.Add(ae);
           Response.APIValidationMessageList = ApiErrorList;
         }
-
+        Response.AdditionalData = NewReg.RegistrationID.ToString();
         return Response;
       }
       catch (Csla.DataPortalException DataPortalEx)
@@ -234,5 +242,69 @@
 
       return Response;
     }
-  }
+
+    /// <summary>
+    /// Method to verify OTP.
+    /// This method requires the OTP and the Registration ID.
+    /// </summary>
+    /// <param name="Registration"></param>   
+    [AllowAnonymous]
+    [HttpPost]
+    public APIResponse CheckRegistrationOTPVerification([System.Web.Http.FromBody] Models.OTPRegistrationVerification OTPRegistrationVerification)
+    {
+      var Response = new Api.APIResponse();
+      Response.ObjectType = "Registration OTP Verification";
+
+      var cProc = new Singular.CommandProc("[cmdProcs].[cmdCheckRegistrationOTP]");
+      cProc.Parameters.AddWithValue("@RegistrationID", OTPRegistrationVerification.RegistrationId);
+      cProc.Parameters.AddWithValue("@OTP", OTPRegistrationVerification.Otp);
+      cProc.CommandType = CommandType.StoredProcedure;
+      cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
+      cProc = cProc.Execute();
+
+      Response.Success = cProc.DataRow == null ? true : false;
+
+      if (!Response.Success)
+      {
+        var ae = new APIValidationMessage();
+        ae.Detail = cProc.DataRow[0].ToString();
+        ae.PrimaryProperty = "OTP Error";
+        var ApiErrorList = new List<APIValidationMessage>();
+        ApiErrorList.Add(ae);
+        Response.APIValidationMessageList = ApiErrorList;
+      }
+
+      return Response;
+    }
+
+    /// <summary>
+    /// Method to verify OTP.
+    /// This method requires the OTP and the Registration ID.
+    /// </summary>
+    /// <param name="Registration"></param>   
+    [AllowAnonymous]
+    [HttpPost]
+    public APIResponse ResendOtp([System.Web.Http.FromBody] Models.OTPRegistrationVerification OTPRegistrationVerification)
+    {
+      var Response = new Api.APIResponse();
+      Response.ObjectType = "Resend OTP";
+
+      Registration Reg = RegistrationList.GetRegistrationList(OTPRegistrationVerification.RegistrationId)[0];
+
+      Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateRegistrationVerification(Reg);
+
+      if(!Response.Success){
+        var ae = new APIValidationMessage();
+        ae.Detail = "OTP failed to resend";
+        ae.PrimaryProperty = "OTP Resent";
+        var ApiErrorList = new List<APIValidationMessage>();
+        ApiErrorList.Add(ae);
+        Response.APIValidationMessageList = ApiErrorList;
+      }
+
+      return Response;
+    } 
+
+  } 
+
 }

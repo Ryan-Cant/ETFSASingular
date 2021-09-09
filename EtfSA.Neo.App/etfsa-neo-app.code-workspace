@@ -10,6 +10,11 @@
 				"serverModelPath": "..\\EtfSA.Neo\\ET.Api",
 				"serverApiPath": "..\\EtfSA.Neo\\ET.Api",
 				"serverAlternatePaths": []
+			},
+			"src\\Registration": {
+				"serverModelPath": "..\\EtfSA.Neo\\ET.Api.Models",
+				"serverApiPath": "..\\EtfSA.Neo\\ET.Api",
+				"serverAlternatePaths": []
 			}
 		},
 		"liveServer.settings.host": "localhost",
