@@ -122,6 +122,7 @@
     /// <summary>
     /// This methods returns the current logged in Investor.
     /// </summary>
+    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpGet]
     [AllowAnonymous]
     public Models.Investor GetInvestor()
@@ -379,6 +380,7 @@
     /// <summary>
     /// This methods returns the current logged in Investor.
     /// </summary>
+    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpGet]
     [AllowAnonymous]
     public Models.Investor GetInvestor(int UserID)
@@ -414,6 +416,7 @@
     /// This method requires the Registration ID.
     /// </summary>
     /// <param name="OTPRegistrationVerification"></param>   
+    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [AllowAnonymous]
     [HttpGet]
     [Route("FetchInvestorFromRegistration/{OTPRegistrationVerification}")]
@@ -444,6 +447,7 @@
     /// <summary>
     /// This methods returns the current logged in Investor's Status.
     /// </summary>
+    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpGet]
     [AllowAnonymous]
     public Models.InvestorStatus GetInvestorStatus(int InvestorID)
@@ -462,6 +466,7 @@
     /// Updates investor details and validates rules based on current investor status.
     /// Password is required if the investor
     /// </summary>
+    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpPut]
     [AllowAnonymous]
     public APIResponse PutInvestor([System.Web.Http.FromBody()] Models.Investor Investor)

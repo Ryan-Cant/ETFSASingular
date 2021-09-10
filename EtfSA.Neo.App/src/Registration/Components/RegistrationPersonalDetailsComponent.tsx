@@ -50,31 +50,33 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
         this.appLayout.CurrentRegistrationStateString = "Personal Details"
     }
 
-    public register = () => this.props.viewModel.taskRunner.run(async () => {
+    public register() {
+        this.props.viewModel.taskRunner.run(async () => {
 
-        if (this.props.viewModel.registration.cellphoneOtp) {
-            this.props.viewModel.registration.otpTypeId = OtpType.CellNo;
-        } else {
-            this.props.viewModel.registration.otpTypeId = OtpType.Email;
-        }
-
-        var response = await this.props.viewModel.etfSAApiClient.doRegistration(this.props.viewModel.registration.toJSObject());
-        if (response.data) {
-            if (response.data.success) {
-                this.props.registerVM.registerParams.otpState = this.props.viewModel.registration.otpTypeId;
-                if (response.data.additionalData) {
-                    this.props.registerVM.otpRegistrationVerification.registrationId = parseInt(response.data.additionalData)
-                }
-                if (this.props.registerVM.registerParams.otpSuccess) {
-                    this.props.viewModel.notifications.addSuccess("Registration Successful", "You have been successfully registered", NotificationDuration.Standard);
-                }
+            if (this.props.viewModel.registration.cellphoneOtp) {
+                this.props.viewModel.registration.otpTypeId = OtpType.CellNo;
             } else {
-                this.props.viewModel.notifications.addDanger("Sign Up Error", "validation error", NotificationDuration.Standard);
+                this.props.viewModel.registration.otpTypeId = OtpType.Email;
             }
-        }
-    }).catch((ex: string) => {
-        this.props.viewModel.notifications.addDanger("Sign Up Error", "An error has occurred", NotificationDuration.Standard);
-    })
+
+            var response = await this.props.viewModel.etfSAApiClient.doRegistration(this.props.viewModel.registration.toJSObject());
+            if (response.data) {
+                if (response.data.success) {
+                    this.props.registerVM.registerParams.otpState = this.props.viewModel.registration.otpTypeId;
+                    if (response.data.additionalData) {
+                        this.props.registerVM.otpRegistrationVerification.registrationId = parseInt(response.data.additionalData)
+                    }
+                    if (this.props.registerVM.registerParams.otpSuccess) {
+                        this.props.viewModel.notifications.addSuccess("Registration Successful", "You have been successfully registered", NotificationDuration.Standard);
+                    }
+                } else {
+                    this.props.viewModel.notifications.addDanger("Sign Up Error", "validation error", NotificationDuration.Standard);
+                }
+            }
+        }).catch((ex: string) => {
+            this.props.viewModel.notifications.addDanger("Sign Up Error", "An error has occurred", NotificationDuration.Standard);
+        });
+    }
 
     public render() {
 
@@ -112,7 +114,7 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
                             </Neo.GridLayout>
 
                             <div className="col-md-8">
-                                <Neo.Button className="NextStep" onClick={() => this.register()} disabled={!viewModel.registration.isValid || this.props.registerVM.registerParams.otpState !== 0}>NEXT STEP</Neo.Button>
+                                <Neo.Button className="NextStep" onClick={this.register.bind(this)} disabled={!viewModel.registration.isValid || this.props.registerVM.registerParams.otpState !== 0}>NEXT STEP</Neo.Button>
                             </div>
 
                         </Neo.Card>

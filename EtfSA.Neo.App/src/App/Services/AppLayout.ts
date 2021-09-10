@@ -30,12 +30,16 @@ export default class AppLayout {
     @observable.ref
     public isScrollTop = true;
 
+    //These states allow components on the front end to render a different version of the sidebar depending on which screen the user is on
     @observable.ref
     public sideBarState?: "login" | "hidden" | "menu";
 
+    //These states allow components on the front end to render a different version of the header depending on which screen the user is on
     @observable.ref
     public headerState?: "login" | "show" | "menu";
 
+    //These below states are set on the app layout. During the registration process, values need to be adjusted on the sidebar 
+    //and so when a component is mounted, it sets which state the user is on via the app layout
     @observable.ref
     public currentRegistrationState?: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8"
 

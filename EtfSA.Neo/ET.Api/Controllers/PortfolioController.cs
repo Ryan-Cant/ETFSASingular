@@ -11,6 +11,7 @@
     /// Returns a single Portfolio based on the PortfolioTypeID supplied.
     /// </summary>
     /// <param name="PortfolioTypeID"></param>
+    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpGet]
     [AllowAnonymous]
     public Models.Portfolio GetPortfolio(int PortfolioTypeID)
@@ -21,6 +22,7 @@
     /// <summary>
     /// Returns all Portfolios for the Logged in Investor.
     /// </summary>
+    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpGet]
     [AllowAnonymous]
     public List<Models.Portfolio> GetPortfolioList()
@@ -32,6 +34,7 @@
     /// Creates a new Portfolio of the Portfolio Type specified in the request.
     /// </summary>
     /// <param name="Model"></param>
+    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpPost]
     [AllowAnonymous]
     public APIResponse PostPortfolio([System.Web.Http.FromBody()] Models.PostPortfolio Model)
@@ -46,6 +49,7 @@
     /// provided a valid user password is supplied.
     /// </summary>
     /// <param name="Model"></param>
+    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpPost]
     [AllowAnonymous]
     public APIResponse PutPortfolioSign([System.Web.Http.FromBody()] Models.PortfolioSign Model)
@@ -125,6 +129,7 @@
     /// provided a valid user password is supplied.
     /// </summary>
     /// <param name="Model"></param>
+    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpPost]
     [AllowAnonymous]
     public Api.APIResponse PortfolioOpenAndSign([System.Web.Http.FromBody()] Models.PortfolioSign PortfolioSign)

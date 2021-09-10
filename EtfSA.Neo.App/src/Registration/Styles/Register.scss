@@ -147,6 +147,18 @@ $etfSA-red-primary: #af3c30;
     
     }
 
+    .otp-component-email {
+        height: calc(100vh - 330px);
+        display: inline-block;
+        margin-top: -480px;
+        position: absolute;
+        padding-top: 140px;
+        background-color: white;
+        z-index: 99;
+        width: 100%;
+    
+    }
+
     .otp {
         border-radius: 5px;
         border: solid 1px #d2d5e1;
