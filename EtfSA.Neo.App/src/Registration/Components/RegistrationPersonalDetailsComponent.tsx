@@ -32,13 +32,8 @@ export class RegistrationPersonalDetailsComponentVM extends Views.ViewModelBase 
     public OTPComponentVM = new OTPComponentVM(this.taskRunner);
 
     public switchOTP(emailOTP: boolean) {
-        this.registration.emailOtp = false;
-        this.registration.cellphoneOtp = false;
-        if (emailOTP) {
-            this.registration.emailOtp = true;
-        } else {
-            this.registration.cellphoneOtp = true;
-        }
+        this.registration.emailOtp = emailOTP;
+        this.registration.cellphoneOtp = !emailOTP;
     }
 
 }
@@ -64,7 +59,7 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
         }
 
         var response = await this.props.viewModel.etfSAApiClient.doRegistration(this.props.viewModel.registration.toJSObject());
-        if (response.data !== null) {
+        if (response.data) {
             if (response.data.success) {
                 this.props.registerVM.registerParams.otpState = this.props.viewModel.registration.otpTypeId;
                 if (response.data.additionalData) {
@@ -90,20 +85,20 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
                 <section>
                     <div className="persInf">
                         <Neo.Card title="Personal Information" className={"personalInfoLabels"} disabled={this.props.registerVM.registerParams.otpState !== 0} >
-                            <Neo.GridLayout md={2} lg={3}  >
+                            <Neo.GridLayout md={2} lg={2}  >
                                 <Neo.FormGroup bind={viewModel.registration.meta.firstName} label={"Name"} />
                                 <Neo.FormGroup bind={viewModel.registration.meta.surname} />
                             </Neo.GridLayout>
                         </Neo.Card>
                         <Neo.Card title="Contact Information" className={"personalInfoLabels"} disabled={this.props.registerVM.registerParams.otpState !== 0}>
 
-                            <Neo.GridLayout md={2} lg={3}>
+                            <Neo.GridLayout md={2} lg={2}>
                                 <Neo.FormGroup bind={viewModel.registration.meta.emailAddress} label={"E-mail address"} />
                                 <Neo.FormGroup bind={viewModel.registration.meta.cellNo} />
                             </Neo.GridLayout>
                         </Neo.Card>
                         <Neo.Card title="Security" className={"personalInfoLabels"} disabled={this.props.registerVM.registerParams.otpState !== 0}>
-                            <Neo.GridLayout md={2} lg={3}>
+                            <Neo.GridLayout md={2} lg={2}>
                                 <Neo.FormGroup bind={viewModel.registration.meta.password} input={{ type: "password" }} />
                                 <Neo.FormGroup bind={viewModel.registration.meta.renterPassword} input={{ type: "password" }} label={"Re-enter password"} />
                             </Neo.GridLayout>
@@ -111,7 +106,7 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
 
                         <Neo.Card title="Where would you like to receive your OTP?" disabled={this.props.registerVM.registerParams.otpState !== 0}>
 
-                            <Neo.GridLayout md={2} lg={3}>
+                            <Neo.GridLayout md={2} lg={2}>
                                 <Neo.Input bind={viewModel.registration.meta.cellphoneOtp} input={{ type: "checkbox" }} label={"Cellphone"} onClickCapture={() => viewModel.switchOTP(false)} />
                                 <Neo.Input bind={viewModel.registration.meta.emailOtp} input={{ type: "checkbox" }} label={"E-mail"} onClickCapture={() => viewModel.switchOTP(true)} />
                             </Neo.GridLayout>

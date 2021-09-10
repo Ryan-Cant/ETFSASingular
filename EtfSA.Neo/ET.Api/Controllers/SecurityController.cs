@@ -32,9 +32,9 @@
     /// Method used to get authentication token required for any requests that require authentication.
     /// </summary>
     [AllowAnonymous]
-    [HttpGet]
+    [HttpPost]
     [Route("Login/{LoginDetails}")]
-    public LoginResult Login([System.Web.Http.FromUri] Models.LoginDetails LoginDetails)
+    public LoginResult Login([System.Web.Http.FromBody] Models.LoginDetails LoginDetails)
     {
       if (Singular.Misc.IsNullNothingOrEmpty(LoginDetails.UserName) || Singular.Misc.IsNullNothingOrEmpty(LoginDetails.Password))
       {
@@ -289,7 +289,7 @@
       var Response = new Api.APIResponse();
       Response.ObjectType = "Resend OTP";
 
-      Registration Reg = RegistrationList.GetRegistrationList(OTPRegistrationVerification.RegistrationId)[0];
+      Registration Reg = Registration.GetRegistration(OTPRegistrationVerification.RegistrationId);
 
       Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateRegistrationVerification(Reg);
 

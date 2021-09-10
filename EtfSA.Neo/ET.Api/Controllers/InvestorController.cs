@@ -385,26 +385,26 @@
     {
 
       var Inv = new Models.Investor();
-      ET.Lib.Investors.Investor Investor = ET.Lib.Investors.InvestorList.GetInvestorFromUserList(UserID)[0] ?? throw new Exception("Investor not found");
+      ET.Lib.Investors.Investor Investor = ET.Lib.Investors.InvestorList.GetInvestorListFromUserID(UserID)[0] ?? throw new Exception("Investor not found");
 
-        Inv.InvestorID = Investor.InvestorID;
-        Inv.Guid = Investor.Guid;
-        Inv.FirstName = Investor.FirstName;
-        Inv.Surname = Investor.Surname;
-        Inv.EmailAddress = Investor.EmailAddress;
-        Inv.CellNo = Investor.CellNo;
-        Inv.IDNo = Investor.IDNo;
-        Inv.BirthDate = Investor.BirthDate;
-        Inv.TaxNumber = Investor.TaxNumber;
-        Inv.AddressLine1 = Investor.AddressLine1;
-        Inv.AddressLine2 = Investor.AddressLine2;
-        Inv.PostalCode = Investor.PostalCode;
-        Inv.Suburb = Investor.Suburb;
-        Inv.City = Investor.City;
-        Inv.InvestorFICAStatusAddress = Investor.InvestorFICAStatusIDAddress;
-        Inv.InvestorFICAStatusIdentity = Investor.InvestorFICAStatusIDIdentity;
-        Inv.InvestorFICAStatusTaxNumber = Investor.InvestorFICAStatusIDTaxNumber;
-        Inv.InvestorStatusID = (int)Investor.InvestorStatusID;
+      Inv.InvestorID = Investor.InvestorID;
+      Inv.Guid = Investor.Guid;
+      Inv.FirstName = Investor.FirstName;
+      Inv.Surname = Investor.Surname;
+      Inv.EmailAddress = Investor.EmailAddress;
+      Inv.CellNo = Investor.CellNo;
+      Inv.IDNo = Investor.IDNo;
+      Inv.BirthDate = Investor.BirthDate;
+      Inv.TaxNumber = Investor.TaxNumber;
+      Inv.AddressLine1 = Investor.AddressLine1;
+      Inv.AddressLine2 = Investor.AddressLine2;
+      Inv.PostalCode = Investor.PostalCode;
+      Inv.Suburb = Investor.Suburb;
+      Inv.City = Investor.City;
+      Inv.InvestorFICAStatusAddress = Investor.InvestorFICAStatusIDAddress;
+      Inv.InvestorFICAStatusIdentity = Investor.InvestorFICAStatusIDIdentity;
+      Inv.InvestorFICAStatusTaxNumber = Investor.InvestorFICAStatusIDTaxNumber;
+      Inv.InvestorStatusID = (int)Investor.InvestorStatusID;
 
       return Inv;
     }
@@ -428,8 +428,8 @@
       cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
       cProc = cProc.Execute();
 
-      ET.Lib.Investors.Investor Investor = ET.Lib.Investors.InvestorList.GetInvestorList((int)cProc.DataRow[0])[0] ?? throw new Exception("Investor not found");
-   
+      ET.Lib.Investors.Investor Investor = ET.Lib.Investors.Investor.GetInvestor((int)cProc.DataRow[0]) ?? throw new Exception("Investor not found");
+
       var Inv = new Models.Investor();
       Inv.InvestorID = Investor.InvestorID;
       Inv.Guid = Investor.Guid;
@@ -449,7 +449,7 @@
     public Models.InvestorStatus GetInvestorStatus(int InvestorID)
     {
 
-      ET.Lib.Investors.InvestorStatus InvestorStatus = ET.Lib.Investors.InvestorStatusList.GetInvestorStatusList(InvestorID)[0] ?? throw new Exception("No investor found");
+      ET.Lib.Investors.InvestorStatus InvestorStatus = ET.Lib.Investors.InvestorStatus.GetInvestorStatus(InvestorID) ?? throw new Exception("No investor found");
 
       Models.InvestorStatus ModelInvestorStatus = new Models.InvestorStatus();
       ModelInvestorStatus.InvestorStatusID = InvestorStatus.InvestorStatusID;
@@ -466,16 +466,8 @@
     [AllowAnonymous]
     public APIResponse PutInvestor([System.Web.Http.FromBody()] Models.Investor Investor)
     {
-      var OldInvestor = ET.Lib.Investors.InvestorList.GetInvestorList(Investor.InvestorID)[0];
-      if (Investor.InvestorStatusID >= 8)
-      {
-        throw new System.Web.HttpException((int)HttpStatusCode.Forbidden, "Investor already updated");
-      }
-      else
-      {
-        return Put(OldInvestor, Investor);
-      }
+      var OldInvestor = ET.Lib.Investors.Investor.GetInvestor(Investor.InvestorID) ?? throw new Exception("Investor not found");
+      return Put(OldInvestor, Investor);
     }
-
   }
 }

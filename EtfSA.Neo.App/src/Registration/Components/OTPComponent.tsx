@@ -60,10 +60,8 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
     })
 
     public async fetchInvestor() {
-        console.log("fetch investor")
         var response = await this.props.viewModel.etfSAApiClient.fetchInvestorFromRegistration(this.props.registerViewParams.otpRegistrationVerification.toJSObject());
         if (response.data !== null) {
-            console.log(response.data)
             this.props.registerViewParams.investor.set(response.data);
             this.props.registerViewParams.registerParams.registrationState = RegistrationState.AccountType;
         } else {

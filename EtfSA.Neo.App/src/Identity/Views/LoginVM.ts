@@ -23,7 +23,7 @@ export default class LoginVM extends Views.ViewModelBase {
     public loginResult = new LoginResult();
     public signIn = () => this.taskRunner.run(async (opt) => {
         opt.errorHandling = Components.ErrorDisplayType.ThrowError;
-        var response = await this.taskRunner.waitFor(this.etfSAApiClient.doLogin(this.login.toJSObject()));
+        var response = await this.etfSAApiClient.doLogin(this.login.toJSObject());
         if (response.data !== null) {
             this.loginResult.set(response.data)
             this.notifications.addSuccess("Login Successful", null, NotificationDuration.Long);

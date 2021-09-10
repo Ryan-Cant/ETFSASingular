@@ -35,7 +35,7 @@ export default class EtfSAApiClient extends Data.ApiClientBase implements IEtfSA
     }
 
     public doLogin(LoginDetails: Model.PlainObject<LoginDetail>): AxiosPromise<Model.PlainObject<LoginResult>> {
-        return this.axios.get(`${this.apiPath}/Security/Login?UserName=${LoginDetails.userName}&Password=${LoginDetails.password}`);
+        return this.axios.post(`${this.apiPath}/Security/Login`, LoginDetails);
     }
 
     public doRegistration(RegisterModel: Model.PlainObject<Registration>): AxiosPromise<Model.PlainObject<APIResponse>> {

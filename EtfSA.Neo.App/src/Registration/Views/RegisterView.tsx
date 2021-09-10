@@ -34,7 +34,7 @@ export default class RegisterView extends Views.ViewBase<RegisterVM, LoginParame
         return (
             <div className="mainComponents" >
                 {this.viewModel.registerParams.registrationState === RegistrationState.PersonalDetails &&
-                    <div className="col-md-8" style={{ display: "inline-block", marginLeft: "10%" }}>
+                    <div className="col-md-8">
                         <RegistrationPersonalDetailsComponent viewModel={this.viewModel.registrationPersonalDetailsComponentVM} registerVM={this.viewModel} />
                     </div>
                 }
@@ -44,7 +44,7 @@ export default class RegisterView extends Views.ViewBase<RegisterVM, LoginParame
                     </div>
                 }
                 {this.viewModel.registerParams.registrationState === RegistrationState.AccountType &&
-                    <div className="col-md-8" style={{ display: "inline-block", marginLeft: "10%" }}>
+                    <div className="col-md-8">
                         <AccountTypeComponent viewModel={this.viewModel.accountTypeComponentVM} registerVM={this.viewModel} />
                     </div>
                 }

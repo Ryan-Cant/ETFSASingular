@@ -135,7 +135,7 @@ Namespace Investors
 
     End Function
 
-    Public Shared Function GetInvestorFromUserList(UserID As Integer?) As InvestorList
+    Public Shared Function GetInvestorListFromUserID(UserID As Integer?) As InvestorList
 
       Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.UserID = UserID})
 
