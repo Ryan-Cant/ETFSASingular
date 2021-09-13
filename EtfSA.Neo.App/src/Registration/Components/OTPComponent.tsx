@@ -28,6 +28,9 @@ export class OTPComponentVM extends Views.ViewModelBase {
 
         super(taskRunner);
     }
+
+    public showResendOTPModal: boolean = false;
+
 }
 
 @observer
@@ -38,14 +41,17 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
         this.dismiss = this.dismiss.bind(this);
         this.sendNewOtp = this.sendNewOtp.bind(this);
         this.checkOTP = this.checkOTP.bind(this);
+        this.sendNewOtpQuestion = this.sendNewOtpQuestion.bind(this);
     }
 
     public sendNewOtp() {
         this.props.viewModel.taskRunner.run(async () => {
             var response = await this.props.viewModel.etfSAApiClient.sendNewOtp(this.props.registerViewParams.otpRegistrationVerification.toJSObject());
-            if (response.data !== null) {
+            if (response.data) {
+                console.log(response.data)
                 if (response.data.success) {
-                    this.props.viewModel.notifications.addSuccess("OTP", "OTP Resent", NotificationDuration.Standard);
+                    this.sendNewOtpQuestion()
+                    this.props.viewModel.notifications.addSuccess("OTP", "OTP Resent", NotificationDuration.Long);
                 } else {
                     this.props.viewModel.notifications.addDanger("OTP", "OTP Resend failed. Please retry", NotificationDuration.Standard);
                 }
@@ -81,6 +87,10 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
             } else {
                 this.props.viewModel.notifications.addDanger("Sign Up Error", "Validation error", NotificationDuration.Standard);
             }
+    }
+
+    public sendNewOtpQuestion() {
+        this.props.viewModel.showResendOTPModal = !this.props.viewModel.showResendOTPModal;
     }
 
     public async setRegistrationParameters() {
@@ -120,6 +130,14 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
 
         return (
             <div>
+
+                <Neo.Modal title="Custom buttons" show={this.props.viewModel.showResendOTPModal} onClose={() => this.props.viewModel.showResendOTPModal = false}
+                    buttons={
+                        [{ text: "Resend OTP", variant: "success", onClick: this.sendNewOtp }, { text: "Cancel", variant: "danger", onClick: this.sendNewOtpQuestion }]
+                    }>
+                    “Would you like a new OTP to be re-sent to {this.props.registerViewParams.registerParams.cellNo} ?
+                </Neo.Modal>
+
                 {this.props.registerViewParams.registerParams.otpState === OtpState.CellNo &&
                     <div className="otpComponent">
                         <p className="header">One Time Pin (OTP)</p>
@@ -135,7 +153,7 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
                                 containerStyle={"otp-container"}
                             />
                         </div>
-                        <Neo.Button variant="link" className="resendLink" onClick={this.sendNewOtp} >DID NOT RECEIVE ONE?</Neo.Button>
+                        <Neo.Button variant="link" className="resendLink" onClick={this.sendNewOtpQuestion} hidden={this.props.viewModel.showResendOTPModal} >DID NOT RECEIVE ONE?</Neo.Button>
                     </div>
                 }
                 {this.props.registerViewParams.registerParams.otpState === OtpState.Email &&
