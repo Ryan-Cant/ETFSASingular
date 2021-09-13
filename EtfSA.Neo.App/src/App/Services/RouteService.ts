@@ -10,6 +10,7 @@ import LoggedOut from '../Views/Security/LoggedOut';
 import OidcLoginRedirect from '../Views/Security/OidcLoginRedirect';
 import OidcSilentLoginRedirect from '../Views/Security/SilentSignInRedirect';
 import RegisterView from '../../Registration/Views/RegisterView';
+import RegistrationActivation from '../../Identity/Views/RegistrationActivationView';
 import { demoMenuItem } from '../Views/Demo/DemoRoutes';
 
 // // TODO: Remove this when it is no longer needed.
@@ -59,6 +60,9 @@ export class RouteService {
             },
             {
                 path: "/register", component: RegisterView, allowAnonymous: true
+            },
+            {
+                path: "/registerActivation", component: RegistrationActivation, allowAnonymous: true
             }
         ]
     }

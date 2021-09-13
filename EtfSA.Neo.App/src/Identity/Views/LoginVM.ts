@@ -21,6 +21,7 @@ export default class LoginVM extends Views.ViewModelBase {
 
     public login = new LoginDetail();
     public loginResult = new LoginResult();
+    public token: string = ""
     public signIn() {
         this.taskRunner.run(async (opt) => {
             opt.errorHandling = Components.ErrorDisplayType.ThrowError;
@@ -38,4 +39,5 @@ export default class LoginVM extends Views.ViewModelBase {
     public register() {
         this.navigation.navigateToView(RegisterView, { userId: 0 });
     }
+
 }

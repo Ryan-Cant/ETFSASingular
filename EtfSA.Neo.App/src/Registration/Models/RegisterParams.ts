@@ -5,7 +5,7 @@ import { RegistrationState } from './Enums/RegistrationState';
 @NeoModel
 export default class RegisterParams extends ModelBase {
 
-    public otpState: number = OtpState.CellNo;
+    public otpState: number = OtpState.None;
 
     public otpSuccess: boolean = false;
 
