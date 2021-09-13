@@ -10,6 +10,7 @@ import OtpInput from 'react-otp-input';
 import { NotificationDuration } from '../../App/Models/Enums/NotificationDuration';
 import { OtpState } from '../Models/Enums/OtpState';
 import { RegistrationState } from '../Models/Enums/RegistrationState';
+import { OtpType } from '../Models/Enums/OtpType';
 
 export interface IOTPComponentProps {
     viewModel: OTPComponentVM;
@@ -28,7 +29,6 @@ export class OTPComponentVM extends Views.ViewModelBase {
         super(taskRunner);
     }
 }
-
 
 @observer
 export default class OTPComponent extends React.Component<IOTPComponentProps> {
@@ -57,11 +57,11 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
     public checkOTP() {
         this.props.viewModel.taskRunner.run(async () => {
             var response = await this.props.viewModel.etfSAApiClient.doRegistrationOTPVerification(this.props.registerViewParams.otpRegistrationVerification.toJSObject());
-            if (response.data !== null) {
+            if (response.data) {
                 if (response.data.success) {
-                    this.props.registerViewParams.registerParams.otpState = OtpState.None;
+                    this.props.registerViewParams.registerParams.otpState = OtpState.Email;
                     this.props.viewModel.notifications.addSuccess("OTP", "OTP Entered correctly", NotificationDuration.Standard);
-                    this.fetchInvestor()
+                    this.registerWithEmail()
                 } else {
                     this.props.viewModel.notifications.addDanger("OTP", "OTP Incorrect", NotificationDuration.Standard);
                 }
@@ -70,6 +70,29 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
             this.props.viewModel.notifications.addDanger("OTP", "An error has occurred", NotificationDuration.Standard);
         });
     }
+
+    public async registerWithEmail() {
+        this.setRegistrationParameters()
+        var response = await this.props.viewModel.etfSAApiClient.doRegistration(this.props.registerViewParams.registration.toJSObject());
+        if (response.data)
+            if (response.data.success) {
+                if (response.data.additionalData) {
+                    this.props.registerViewParams.otpRegistrationVerification.registrationId = parseInt(response.data.additionalData)
+                }
+            } else {
+                this.props.viewModel.notifications.addDanger("Sign Up Error", "Validation error", NotificationDuration.Standard);
+            }
+    }
+
+    public async setRegistrationParameters() {
+        this.props.registerViewParams.registration.firstName = this.props.registerViewParams.registerParams.firstName;
+        this.props.registerViewParams.registration.surname = this.props.registerViewParams.registerParams.surname;
+        this.props.registerViewParams.registration.emailAddress = this.props.registerViewParams.registerParams.emailAddress;
+        this.props.registerViewParams.registration.cellNo = this.props.registerViewParams.registerParams.cellNo;
+        this.props.registerViewParams.registration.password = this.props.registerViewParams.registerParams.password;
+        this.props.registerViewParams.registration.otpTypeId = OtpType.Email;
+    }
+
 
     public async fetchInvestor() {
         var response = await this.props.viewModel.etfSAApiClient.fetchInvestorFromRegistration(this.props.registerViewParams.otpRegistrationVerification.toJSObject());

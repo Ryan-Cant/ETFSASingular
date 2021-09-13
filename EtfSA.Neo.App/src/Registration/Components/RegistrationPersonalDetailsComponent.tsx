@@ -59,6 +59,12 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
                 this.props.viewModel.registration.otpTypeId = OtpType.Email;
             }
 
+            this.props.registerVM.registerParams.cellNo = this.props.viewModel.registration.cellNo;
+            this.props.registerVM.registerParams.emailAddress = this.props.viewModel.registration.emailAddress;
+            this.props.registerVM.registerParams.firstName = this.props.viewModel.registration.firstName;
+            this.props.registerVM.registerParams.surname = this.props.viewModel.registration.surname;
+            this.props.registerVM.registerParams.password = this.props.viewModel.registration.password;
+
             var response = await this.props.viewModel.etfSAApiClient.doRegistration(this.props.viewModel.registration.toJSObject());
             if (response.data) {
                 if (response.data.success) {

@@ -10,4 +10,15 @@ export default class RegisterParams extends ModelBase {
     public otpSuccess: boolean = false;
 
     public registrationState: number = RegistrationState.PersonalDetails
+
+    public emailAddress: string = "";
+
+    public cellNo: string = "";
+
+    public firstName: string = "";
+
+    public surname: string = "";
+
+    public password: string = "";
+
 }
