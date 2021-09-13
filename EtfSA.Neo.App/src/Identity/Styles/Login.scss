@@ -17,6 +17,7 @@ $menu-width: 441px;
 }
 
 .accountSignUp {
+    font-family: Avenir-Roman;
     display: inline-block;
     margin-left: calc(100% - 710px);
 
@@ -47,6 +48,7 @@ $menu-width: 441px;
 .loginInfoCard {
     margin-left: calc((100% - #{$menu-width})/5);
     border: none;
+    font-family: Avenir-Roman;
 
     .neo-card.card {
         margin-top: 0px;
@@ -81,6 +83,7 @@ $menu-width: 441px;
 }
 
 .sidebar-login {
+    font-family: Avenir-Roman;
     width: 441px;
     box-shadow: none;
     background-color: $etfSA-red-primary;
@@ -103,6 +106,7 @@ $menu-width: 441px;
 }
 
 .motto {
+    font-family: Avenir-Roman;
     font-size: 24px;
     text-align: left;
     padding-left: 30%;

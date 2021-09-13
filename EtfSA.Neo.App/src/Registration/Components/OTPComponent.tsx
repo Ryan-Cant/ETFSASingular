@@ -40,7 +40,6 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
         this.checkOTP = this.checkOTP.bind(this);
     }
 
-
     public sendNewOtp() {
         this.props.viewModel.taskRunner.run(async () => {
             var response = await this.props.viewModel.etfSAApiClient.sendNewOtp(this.props.registerViewParams.otpRegistrationVerification.toJSObject());
@@ -92,7 +91,6 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
         this.props.registerViewParams.registration.password = this.props.registerViewParams.registerParams.password;
         this.props.registerViewParams.registration.otpTypeId = OtpType.Email;
     }
-
 
     public async fetchInvestor() {
         var response = await this.props.viewModel.etfSAApiClient.fetchInvestorFromRegistration(this.props.registerViewParams.otpRegistrationVerification.toJSObject());
