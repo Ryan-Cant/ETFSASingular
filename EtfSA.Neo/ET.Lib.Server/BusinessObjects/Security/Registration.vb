@@ -271,6 +271,17 @@ Namespace Security
 
 #Region " Data Access & Factory Methods "
 
+    Public Shared Function GetRegistration(InvestorID As Integer) As Registration
+
+      Dim list As RegistrationList = RegistrationList.GetRegistrationList(InvestorID)
+      If list.Count = 1 Then
+        Return list(0)
+      Else
+        Return Nothing
+      End If
+
+    End Function
+
     Protected Overrides Sub OnCreate()
 
       'This is called when a new object is created

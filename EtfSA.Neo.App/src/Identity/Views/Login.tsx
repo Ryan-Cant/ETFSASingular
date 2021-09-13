@@ -5,6 +5,8 @@ import { observer } from 'mobx-react';
 import { AppService, Types } from '../../App/Services/AppService';
 import '../Styles/Login.scss';
 
+
+
 @observer
 export default class Login extends Views.ViewBase<LoginVM> {
 
@@ -48,7 +50,7 @@ export default class Login extends Views.ViewBase<LoginVM> {
                             <label style={{ marginLeft: "30%" }}>Password</label>
                             <Neo.Input bind={this.viewModel.login.meta.password} input={{ type: "password" }} style={{ width: "448px", marginLeft: "30%" }} />
 
-                                    <Neo.Button className="signInButton" onClick={() => this.viewModel.signIn()}>SIGN IN</Neo.Button>
+                            <Neo.Button className="signInButton" onClick={() => this.viewModel.signIn()}>SIGN IN</Neo.Button>
 
                             <div>
                             </div>

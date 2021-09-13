@@ -47,6 +47,8 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
 
     private appLayout = AppService.get(Types.Services.AppLayout);
 
+    
+
     componentDidMount() {
         this.appLayout.currentRegistrationState = "2"
         this.appLayout.TotalRegistrationState = "8"
@@ -63,22 +65,24 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
         }
     }
 
-    public updateAccountType = () => this.props.viewModel.taskRunner.run(async () => {
+    public updateAccountType() {
+        this.props.viewModel.taskRunner.run(async () => {
 
-        if (this.props.viewModel.individualType) {
-            this.props.registerVM.investor.investorTypeID = InvestorTypes.Individual
-        }
-        var response = await this.props.viewModel.etfSAApiClient.updateInvestor(this.props.registerVM.investor.toJSObject());
-        if (response.data !== null) {
-            if (response.data.success) {
-                this.openPortfolio()
-            } else {
-                this.props.viewModel.notifications.addDanger("OTP", "OTP Incorrect", NotificationDuration.Standard);
+            if (this.props.viewModel.individualType) {
+                this.props.registerVM.investor.investorTypeID = InvestorTypes.Individual
             }
-        }
-    }).catch((ex: string) => {
-        this.props.viewModel.notifications.addDanger("OTP", "An error has occurred", NotificationDuration.Standard);
-    })
+            var response = await this.props.viewModel.etfSAApiClient.updateInvestor(this.props.registerVM.investor.toJSObject());
+            if (response.data !== null) {
+                if (response.data.success) {
+                    this.openPortfolio()
+                } else {
+                    this.props.viewModel.notifications.addDanger("OTP", "OTP Incorrect", NotificationDuration.Standard);
+                }
+            }
+        }).catch((ex: string) => {
+            this.props.viewModel.notifications.addDanger("OTP", "An error has occurred", NotificationDuration.Standard);
+        });
+    }
 
     public async openPortfolio() {
         this.props.viewModel.PortfolioSign.investorID = this.props.registerVM.investor.investorID;
@@ -122,7 +126,7 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
                     </Neo.Card>
 
                     <div className="col-md-8">
-                        <Neo.Button className="NextStep" onClick={this.updateAccountType} disabled={this.checkTypeValid()} >Next Step</Neo.Button>
+                        <Neo.Button className="NextStep" onClick={this.updateAccountType.bind(this)} disabled={this.checkTypeValid()} >Next Step</Neo.Button>
                     </div>
                 </div>
             </div>

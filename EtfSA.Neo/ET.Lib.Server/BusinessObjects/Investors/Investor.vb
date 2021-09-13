@@ -548,6 +548,7 @@ Namespace Investors
 
         Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
         'cProc.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
+        'TODO: Remove the below once forms authentication has been implemented in Neo
         cProc.Parameters.AddWithValue("@InvestorID", InvestorID) 'Security.ETWebSecurity.CurrentIdentity.InvestorID)
         'cProc.FetchType = CommandProc.FetchTypes.DataRow
         cProc = cProc.Execute()

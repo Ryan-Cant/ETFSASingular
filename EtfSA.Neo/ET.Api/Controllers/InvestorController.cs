@@ -122,6 +122,7 @@
     /// <summary>
     /// This methods returns the current logged in Investor.
     /// </summary>
+    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpGet]
     [AllowAnonymous]
     public Models.Investor GetInvestor()
@@ -379,35 +380,33 @@
     /// <summary>
     /// This methods returns the current logged in Investor.
     /// </summary>
+    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpGet]
     [AllowAnonymous]
     public Models.Investor GetInvestor(int UserID)
     {
 
       var Inv = new Models.Investor();
-      ET.Lib.Investors.Investor Investor = ET.Lib.Investors.InvestorList.GetInvestorFromUserList(UserID)[0];
+      ET.Lib.Investors.Investor Investor = ET.Lib.Investors.InvestorList.GetInvestorListFromUserID(UserID)[0] ?? throw new Exception("Investor not found");
 
-      if (Investor != null)
-      {
-        Inv.InvestorID = Investor.InvestorID;
-        Inv.Guid = Investor.Guid;
-        Inv.FirstName = Investor.FirstName;
-        Inv.Surname = Investor.Surname;
-        Inv.EmailAddress = Investor.EmailAddress;
-        Inv.CellNo = Investor.CellNo;
-        Inv.IDNo = Investor.IDNo;
-        Inv.BirthDate = Investor.BirthDate;
-        Inv.TaxNumber = Investor.TaxNumber;
-        Inv.AddressLine1 = Investor.AddressLine1;
-        Inv.AddressLine2 = Investor.AddressLine2;
-        Inv.PostalCode = Investor.PostalCode;
-        Inv.Suburb = Investor.Suburb;
-        Inv.City = Investor.City;
-        Inv.InvestorFICAStatusAddress = Investor.InvestorFICAStatusIDAddress;
-        Inv.InvestorFICAStatusIdentity = Investor.InvestorFICAStatusIDIdentity;
-        Inv.InvestorFICAStatusTaxNumber = Investor.InvestorFICAStatusIDTaxNumber;
-        Inv.InvestorStatusID = (int)Investor.InvestorStatusID;
-      }
+      Inv.InvestorID = Investor.InvestorID;
+      Inv.Guid = Investor.Guid;
+      Inv.FirstName = Investor.FirstName;
+      Inv.Surname = Investor.Surname;
+      Inv.EmailAddress = Investor.EmailAddress;
+      Inv.CellNo = Investor.CellNo;
+      Inv.IDNo = Investor.IDNo;
+      Inv.BirthDate = Investor.BirthDate;
+      Inv.TaxNumber = Investor.TaxNumber;
+      Inv.AddressLine1 = Investor.AddressLine1;
+      Inv.AddressLine2 = Investor.AddressLine2;
+      Inv.PostalCode = Investor.PostalCode;
+      Inv.Suburb = Investor.Suburb;
+      Inv.City = Investor.City;
+      Inv.InvestorFICAStatusAddress = Investor.InvestorFICAStatusIDAddress;
+      Inv.InvestorFICAStatusIdentity = Investor.InvestorFICAStatusIDIdentity;
+      Inv.InvestorFICAStatusTaxNumber = Investor.InvestorFICAStatusIDTaxNumber;
+      Inv.InvestorStatusID = (int)Investor.InvestorStatusID;
 
       return Inv;
     }
@@ -417,6 +416,7 @@
     /// This method requires the Registration ID.
     /// </summary>
     /// <param name="OTPRegistrationVerification"></param>   
+    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [AllowAnonymous]
     [HttpGet]
     [Route("FetchInvestorFromRegistration/{OTPRegistrationVerification}")]
@@ -431,17 +431,15 @@
       cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
       cProc = cProc.Execute();
 
-      ET.Lib.Investors.Investor Investor = ET.Lib.Investors.InvestorList.GetInvestorList((int)cProc.DataRow[0])[0];
+      ET.Lib.Investors.Investor Investor = ET.Lib.Investors.Investor.GetInvestor((int)cProc.DataRow[0]) ?? throw new Exception("Investor not found");
+
       var Inv = new Models.Investor();
-      if (Investor != null)
-      {
-        Inv.InvestorID = Investor.InvestorID;
-        Inv.Guid = Investor.Guid;
-        Inv.FirstName = Investor.FirstName;
-        Inv.Surname = Investor.Surname;
-        Inv.EmailAddress = Investor.EmailAddress;
-        Inv.CellNo = Investor.CellNo;
-      }
+      Inv.InvestorID = Investor.InvestorID;
+      Inv.Guid = Investor.Guid;
+      Inv.FirstName = Investor.FirstName;
+      Inv.Surname = Investor.Surname;
+      Inv.EmailAddress = Investor.EmailAddress;
+      Inv.CellNo = Investor.CellNo;
 
       return Inv;
     }
@@ -449,20 +447,17 @@
     /// <summary>
     /// This methods returns the current logged in Investor's Status.
     /// </summary>
+    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpGet]
     [AllowAnonymous]
     public Models.InvestorStatus GetInvestorStatus(int InvestorID)
     {
 
-      ET.Lib.Investors.InvestorStatus InvestorStatus = ET.Lib.Investors.InvestorStatusList.GetInvestorStatusList(InvestorID)[0];
+      ET.Lib.Investors.InvestorStatus InvestorStatus = ET.Lib.Investors.InvestorStatus.GetInvestorStatus(InvestorID) ?? throw new Exception("No investor found");
 
       Models.InvestorStatus ModelInvestorStatus = new Models.InvestorStatus();
-
-      if (InvestorStatus != null)
-      {
-        ModelInvestorStatus.InvestorStatusID = InvestorStatus.InvestorStatusID;
-        ModelInvestorStatus.Status = InvestorStatus.Status;
-      }
+      ModelInvestorStatus.InvestorStatusID = InvestorStatus.InvestorStatusID;
+      ModelInvestorStatus.Status = InvestorStatus.Status;
 
       return ModelInvestorStatus;
     }
@@ -471,20 +466,13 @@
     /// Updates investor details and validates rules based on current investor status.
     /// Password is required if the investor
     /// </summary>
+    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpPut]
     [AllowAnonymous]
     public APIResponse PutInvestor([System.Web.Http.FromBody()] Models.Investor Investor)
     {
-      var OldInvestor = ET.Lib.Investors.InvestorList.GetInvestorList(Investor.InvestorID)[0];
-      if (Investor.InvestorStatusID >= 8)
-      {
-        throw new System.Web.HttpException((int)HttpStatusCode.Forbidden, "Invalid Password");
-      }
-      else
-      {
-        return Put(OldInvestor, Investor);
-      }
+      var OldInvestor = ET.Lib.Investors.Investor.GetInvestor(Investor.InvestorID) ?? throw new Exception("Investor not found");
+      return Put(OldInvestor, Investor);
     }
-
   }
 }

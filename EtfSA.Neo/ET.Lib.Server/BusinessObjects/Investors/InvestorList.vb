@@ -135,7 +135,7 @@ Namespace Investors
 
     End Function
 
-    Public Shared Function GetInvestorFromUserList(UserID As Integer?) As InvestorList
+    Public Shared Function GetInvestorListFromUserID(UserID As Integer?) As InvestorList
 
       Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.UserID = UserID})
 
@@ -220,7 +220,7 @@ Namespace Investors
             'If Singular.Misc.IsNullNothing(crit.InvestorID, True) AndAlso crit.FetchAll = False Then
             '  cm.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
             'Else
-            'This is just temporary until the security has been implemented
+            'TODO: Remove the below once forms authentication has been implemented in Neo
             cm.Parameters.AddWithValue("@InvestorID", Singular.Misc.ZeroDBNull(crit.InvestorID))
             cm.Parameters.AddWithValue("@UserID", Singular.Misc.ZeroDBNull(crit.UserID))
             'End If

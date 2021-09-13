@@ -112,6 +112,17 @@ Namespace Investors
       ' Set any variables here, not in the constructor or NewInvestorStatus() method.
 
     End Sub
+    Public Shared Function GetInvestorStatus(InvestorID As Integer) As InvestorStatus
+
+      Dim list As InvestorStatusList = InvestorStatusList.GetInvestorStatusList(InvestorID)
+      If list.Count = 1 Then
+        Return list(0)
+      Else
+        Return Nothing
+      End If
+
+    End Function
+
 
     Public Shared Function NewInvestorStatus() As InvestorStatus
 

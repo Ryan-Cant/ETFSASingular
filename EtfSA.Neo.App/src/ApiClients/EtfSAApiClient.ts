@@ -24,6 +24,7 @@ export interface IEtfSAApiClient {
     openPortfolio(PortfolioSign: Model.PlainObject<PortfolioSign>): AxiosPromise<Model.PlainObject<APIResponse>>;
     fetchInvestor(User: Model.PlainObject<User>): AxiosPromise<Model.PlainObject<Investor>>;
     checkRegistrationState(Investor: Model.PlainObject<Investor>): AxiosPromise<Model.PlainObject<InvestorStatus>>;
+    checkRegistrationActivation(Token: string): AxiosPromise<Model.PlainObject<APIResponse>>;
 
 }
 
@@ -35,7 +36,7 @@ export default class EtfSAApiClient extends Data.ApiClientBase implements IEtfSA
     }
 
     public doLogin(LoginDetails: Model.PlainObject<LoginDetail>): AxiosPromise<Model.PlainObject<LoginResult>> {
-        return this.axios.get(`${this.apiPath}/Security/Login?UserName=${LoginDetails.userName}&Password=${LoginDetails.password}`);
+        return this.axios.post(`${this.apiPath}/Security/Login`, LoginDetails);
     }
 
     public doRegistration(RegisterModel: Model.PlainObject<Registration>): AxiosPromise<Model.PlainObject<APIResponse>> {
@@ -68,5 +69,9 @@ export default class EtfSAApiClient extends Data.ApiClientBase implements IEtfSA
     
     public checkRegistrationState(Investor: Model.PlainObject<Investor>): AxiosPromise<Model.PlainObject<InvestorStatus>> {
         return this.axios.get(`${this.apiPath}/Investor/GetInvestorStatus?InvestorId=${Investor.investorID}`);
+    }
+
+    public checkRegistrationActivation(Token: string): AxiosPromise<Model.PlainObject<APIResponse>> {
+        return this.axios.post(`${this.apiPath}/Security/ActivateRegistationEmail?QueryString=${Token}`);
     }
 }

@@ -53,7 +53,6 @@ export default class RegisterVM extends Views.ViewModelBase {
     public async setRegistrationState() {
         var response = await this.taskRunner.waitFor(this.etfSAApiClient.checkRegistrationState(this.investor.toJSObject()));
         if (response.data) {
-            console.log(response.data);
             this.registerParams.registrationState = response.data.investorStatusID + 1
         } else {
             this.notifications.addDanger("Investor", "Failed to fetch investor status", NotificationDuration.Standard);
