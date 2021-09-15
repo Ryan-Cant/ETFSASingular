@@ -48,10 +48,9 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
         this.props.viewModel.taskRunner.run(async () => {
             var response = await this.props.viewModel.etfSAApiClient.sendNewOtp(this.props.registerViewParams.otpRegistrationVerification.toJSObject());
             if (response.data) {
-                console.log(response.data)
                 if (response.data.success) {
-                    this.sendNewOtpQuestion()
-                    this.props.viewModel.notifications.addSuccess("OTP", "OTP Resent", NotificationDuration.Long);
+                    this.sendNewOtpQuestion();
+                    this.props.viewModel.notifications.addSuccess("OTP", "OTP Resent", NotificationDuration.Standard);
                 } else {
                     this.props.viewModel.notifications.addDanger("OTP", "OTP Resend failed. Please retry", NotificationDuration.Standard);
                 }
@@ -66,7 +65,7 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
                 if (response.data.success) {
                     this.props.registerViewParams.registerParams.otpState = OtpState.Email;
                     this.props.viewModel.notifications.addSuccess("OTP", "OTP Entered correctly", NotificationDuration.Standard);
-                    this.registerWithEmail()
+                    this.registerWithEmail();
                 } else {
                     this.props.viewModel.notifications.addDanger("OTP", "OTP Incorrect", NotificationDuration.Standard);
                 }
@@ -82,7 +81,7 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
         if (response.data)
             if (response.data.success) {
                 if (response.data.additionalData) {
-                    this.props.registerViewParams.otpRegistrationVerification.registrationId = parseInt(response.data.additionalData)
+                    this.props.registerViewParams.otpRegistrationVerification.registrationId = parseInt(response.data.additionalData);
                 }
             } else {
                 this.props.viewModel.notifications.addDanger("Sign Up Error", "Validation error", NotificationDuration.Standard);

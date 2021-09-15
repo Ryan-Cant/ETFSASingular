@@ -36,7 +36,7 @@ export default class RegistrationActivationView extends Views.ViewBase<Registrat
                 <section>
                     <div>
                         {this.viewModel.registrationSuccessful &&
-                            <div className="registration-successful">
+                            <div className="registration">
                                 <Neo.Card title="Registration Successful" >
                                     <Neo.GridLayout md={1} lg={1}  >
                                         <p>You can now proceed to login</p>
@@ -46,7 +46,7 @@ export default class RegistrationActivationView extends Views.ViewBase<Registrat
                             </div>
                         }
                         {!this.viewModel.registrationSuccessful &&
-                            <div className="registration-successful">
+                            <div className="registration">
                                 <Neo.Card title="Registration Failed" >
                                     <Neo.GridLayout md={1} lg={1}  >
                                         <p>This link has expired. Try logging in or re-registering</p>

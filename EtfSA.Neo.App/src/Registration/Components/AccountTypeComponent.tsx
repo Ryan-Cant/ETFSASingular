@@ -41,13 +41,10 @@ export class AccountTypeComponentVM extends Views.ViewModelBase {
     public PortfolioSign = new PortfolioSign()
 }
 
-
 @observer
 export default class AccountTypeComponent extends React.Component<IAccountTypeComponentProps> {
 
-    private appLayout = AppService.get(Types.Services.AppLayout);
-
-    
+    private appLayout = AppService.get(Types.Services.AppLayout); 
 
     componentDidMount() {
         this.appLayout.currentRegistrationState = "2"
