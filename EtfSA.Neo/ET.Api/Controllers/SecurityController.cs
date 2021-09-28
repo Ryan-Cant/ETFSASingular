@@ -5,36 +5,23 @@
   using System.Data;
   using System.Net;
   using System.Web.Http;
+  using ET.Api.Models.Security;
   using ET.Lib.Investors;
   using ET.Lib.Security;
     
   /// <summary>
   /// handles security related issues.
   /// </summary>
-  [Route("api/[controller]")]
+  [RoutePrefix("api/security")]
   public class SecurityController : System.Web.Http.ApiController
   {
-    public class LoginResult
-    {
-      public string authToken { get; set; }
-      public DateTime expiryDate { get; set; }
-      public int userID { get; set; }
-      public string userName { get; set; }
-      public string fullName { get; set; }
-      public bool administrator { get; set; }
-      public DateTime passwordChangeDate { get; set; }
-      public string emailAddress { get; set; }
-      public bool firstTimeLogin { get; set; }
-      public int investorID { get; set; }
-    }
-
     /// <summary>
     /// Method used to get authentication token required for any requests that require authentication.
     /// </summary>
     [AllowAnonymous]
     [HttpPost]
-    [Route("Login/{LoginDetails}")]
-    public LoginResult Login([System.Web.Http.FromBody] Models.LoginDetails LoginDetails)
+    [Route("Login")]
+    public LoginResult Login([FromBody] Models.LoginDetails LoginDetails)
     {
       if (Singular.Misc.IsNullNothingOrEmpty(LoginDetails.UserName) || Singular.Misc.IsNullNothingOrEmpty(LoginDetails.Password))
       {
@@ -45,22 +32,39 @@
               new Singular.Security.IdentityCriterea() { Username = LoginDetails.UserName, Password = LoginDetails.Password },
               Singular.Web.Security.AuthType.HTTPHeader))
       {
-        Singular.Web.Security.IWebIdentity Ident = (Singular.Web.Security.IWebIdentity)Singular.Web.Security.Security.GetPrinciple().Identity;
-        var ExpiryDate = DateTime.Now.AddHours(1);
+        var identity = ETWebSecurity.CurrentIdentity();
+
         return new LoginResult()
         {
-          authToken = Ident.GetAuthToken(ExpiryDate),
-          expiryDate = ExpiryDate,
-          userID = Ident.UserID,
-          userName = Ident.UserName,
-          administrator = Ident.IsAdministrator,
-          fullName = Ident.Name
+          TokenInfo = this.GetTokenInfo(identity),
+          UserID = identity.UserID,
+          UserName = identity.Name,
+          Administrator = identity.IsAdministrator,
+          FullName = identity.Name,
+          InvestorID = identity.InvestorID,
         };
       }
       else
       {
         throw new HttpResponseException(HttpStatusCode.Unauthorized);
       }
+    }
+
+    [HttpPost]
+    [Route("refresh-token-info")]
+    public TokenInfo RefreshTokenInfo()
+    {
+      return this.GetTokenInfo(ETWebSecurity.CurrentIdentity());
+    }
+
+    private TokenInfo GetTokenInfo(ETIdentity identity)
+    {
+      var expiryDate = DateTime.Now.AddMinutes(20);
+      return new TokenInfo()
+      {
+        AuthToken = identity.GetAuthToken(expiryDate),
+        ExpiryDate = expiryDate,
+      };
     }
 
     /// <summary>
@@ -71,7 +75,8 @@
     /// <param name="RegisterModel"></param>
     [AllowAnonymous]
     [HttpPost]
-    public APIResponse Register([System.Web.Http.FromBody] Models.Registration RegisterModel)
+    [Route("register")]
+    public APIResponse Register([FromBody] Models.Registration RegisterModel)
     {
       try
       {
@@ -141,6 +146,7 @@
     /// <param name="QueryString"></param>
     [AllowAnonymous]
     [HttpPost]
+    [Route("register/activate")]
     public APIResponse ActivateRegistationEmail(string QueryString)
     {
       var cProc = new Singular.CommandProc("[updProcs].[updRegistration]");
@@ -174,7 +180,8 @@
     /// <param name="ForgotPasswordModel"></param>
     [AllowAnonymous]
     [HttpPost]
-    public APIResponse ForgotPassword([System.Web.Http.FromBody] Models.ForgotPassword ForgotPasswordModel)
+    [Route("forgot-password")]
+    public APIResponse ForgotPassword([FromBody] Models.ForgotPassword ForgotPasswordModel)
     {
       var Response = new APIResponse();
       Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(ForgotPasswordModel.EmailAddress);
@@ -199,6 +206,7 @@
     /// <param name="UpdatePasswordModel"></param>
     [AllowAnonymous]
     [HttpPost]
+    [Route("update-password")]
     public APIResponse UpdatePassword([System.Web.Http.FromBody] Models.UpdatePassword UpdatePasswordModel)
     {
       var Response = new Api.APIResponse();
@@ -250,7 +258,8 @@
     /// <param name="Registration"></param>   
     [AllowAnonymous]
     [HttpPost]
-    public APIResponse CheckRegistrationOTPVerification([System.Web.Http.FromBody] Models.OTPRegistrationVerification OTPRegistrationVerification)
+    [Route("check-otp")]
+    public APIResponse CheckRegistrationOTPVerification([FromBody] Models.OTPRegistrationVerification OTPRegistrationVerification)
     {
       var Response = new Api.APIResponse();
       Response.ObjectType = "Registration OTP Verification";
@@ -284,6 +293,7 @@
     /// <param name="Registration"></param>   
     [AllowAnonymous]
     [HttpPost]
+    [Route("resend-otp")]
     public APIResponse ResendOtp([System.Web.Http.FromBody] Models.OTPRegistrationVerification OTPRegistrationVerification)
     {
       var Response = new Api.APIResponse();

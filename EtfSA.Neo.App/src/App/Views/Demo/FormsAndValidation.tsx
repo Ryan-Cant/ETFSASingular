@@ -1,5 +1,5 @@
 import React from 'react';
-import { SimpleModelWithRules, SimpleModelNoRules, ModelWithWarnings, ModelWithMultipleDisplayRule, ObjectRuleModel } from '../../Models/Demo/ModelWithRules';
+import { SimpleModelWithRules, SimpleModelNoRules, ModelWithWarnings, ModelWithMultipleDisplayRule, ObjectRuleModel } from '../../../Models/Demo/ModelWithRules';
 import { Neo, NeoGrid, Views } from '@singularsystems/neo-react';
 import { ModalUtils, Validation, Model } from '@singularsystems/neo-core';
 import { observer } from 'mobx-react';

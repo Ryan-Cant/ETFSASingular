@@ -1,6 +1,6 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
-import DateModel from '../../Models/Demo/DateModel';
+import DateModel from '../../../Models/Demo/DateModel';
 import { DateUtils } from '@singularsystems/neo-core';
 import { observer } from 'mobx-react';
 

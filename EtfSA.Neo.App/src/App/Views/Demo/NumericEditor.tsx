@@ -1,6 +1,6 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
-import NumberModel from '../../Models/Demo/NumberModel';
+import NumberModel from '../../../Models/Demo/NumberModel';
 import { observer } from 'mobx-react';
 import { Misc } from '@singularsystems/neo-core';
 

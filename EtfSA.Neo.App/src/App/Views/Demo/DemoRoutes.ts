@@ -17,7 +17,7 @@ import LoadingBarDemo from './LoadingBar';
 import DropDownDemo from './DropDown';
 import PagingDemo from './PagingView';
 import FileDemo from './FileManagerView';
-import { countries } from '../../Models/Demo/Country';
+import { countries } from '../../../Models/Demo/Country';
 import SliderView from './SliderView';
 import ColorPickerView from './ColorPickerView';
 

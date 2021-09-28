@@ -1,7 +1,3 @@
 {
-    "apiPath": "http://localhost/ET.Api.Neo/api",
-    "identityServer": {
-        "client_id": "js",
-        "url": "http://{domain}:3000"
-    }
+    "apiPath": "http://localhost/ET.Api.Neo/api"
 }

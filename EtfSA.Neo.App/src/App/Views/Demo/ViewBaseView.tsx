@@ -2,7 +2,7 @@ import React from 'react';
 import { Views, Neo } from '@singularsystems/neo-react';
 import ViewBaseViewModel from './ViewBaseVM';
 import { Link } from 'react-router-dom';
-import { countries } from '../../Models/Demo/Country';
+import { countries } from '../../../Models/Demo/Country';
 import CountryView from './ViewParams';
 import LoadingBar from './LoadingBar';
 import UIElements from './UIElements';

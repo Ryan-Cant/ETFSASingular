@@ -4,7 +4,7 @@ import ModelsVM from './ModelsVM';
 import { observer } from 'mobx-react';
 import { Link } from 'react-router-dom';
 import ViewBaseView from './ViewBaseView';
-import { countries } from '../../Models/Demo/Country';
+import { countries } from '../../../Models/Demo/Country';
 
 @observer
 export default class ModelsView extends Views.ViewBase<ModelsVM> {

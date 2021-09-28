@@ -2,15 +2,14 @@ import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
 import { NeoModel } from '@singularsystems/neo-core';
-import { NotificationDuration } from '../../App/Models/Enums/NotificationDuration';
+import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import { AppService, Types } from '../../App/Services/AppService';
 import { injectable } from 'inversify';
 import RegisterVM from '../Views/RegisterVM';
-import '../Styles/AccountTypeComponent.scss'
-import { InvestorTypes } from '../Models/Enums/InvestorTypes';
-import { PortfolioSign } from '../Models/Portfolio';
-import { PortfolioType } from '../Models/Enums/PortfolioType';
-import { RegistrationState } from '../Models/Enums/RegistrationState';
+import { InvestorTypes } from '../../Models/Registration/Enums/InvestorTypes';
+import { PortfolioSign } from '../../Models/Registration/Portfolio';
+import { PortfolioType } from '../../Models/Registration/Enums/PortfolioType';
+import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
 
 export interface IAccountTypeComponentProps {
     viewModel: AccountTypeComponentVM;

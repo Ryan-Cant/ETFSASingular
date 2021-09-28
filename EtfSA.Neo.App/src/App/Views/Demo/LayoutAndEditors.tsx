@@ -1,7 +1,7 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
-import SimpleModel from '../../Models/Demo/SimpleModel';
+import SimpleModel from '../../../Models/Demo/SimpleModel';
 
 const disableType = [{ text: "Enabled", data: "Enabled" }, { text: "Disabled", data: "Disabled" }, { text: "Read Only", data: "Read Only" }];
 
