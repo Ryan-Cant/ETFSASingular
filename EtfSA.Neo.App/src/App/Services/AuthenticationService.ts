@@ -1,4 +1,4 @@
-import { Model, NeoModel } from '@singularsystems/neo-core';
+import { NeoModel } from '@singularsystems/neo-core';
 import { injectable } from 'inversify';
 import { AppService, Types } from './AppService';
 import IAuthenticationService from '@singularsystems/neo-core/dist/Security/IAuthenticationService';
@@ -46,7 +46,6 @@ export default class HeaderTokenAuthService implements IAuthenticationService {
     }
 
     public async endSignIn(): Promise<string> {
-        await this.loadUserFromToken();
         
         // TODO: Check if registration is required.
         // this.navigation.navigateToView(RegisterView);
@@ -59,8 +58,11 @@ export default class HeaderTokenAuthService implements IAuthenticationService {
 
     }
 
-    public storeUser(userInfo: Model.PartialPlainObject<LoginResult>) {
-        sessionStorage.setItem(storageKey, JSON.stringify(userInfo));
+    public storeUser(userInfo: LoginResult) {
+        this.appUser = new AppUser(userInfo);
+        userInfo.tokenInfo.refreshExpiryDate();
+
+        this.onUserChanged();
     }
 
     /** Returns true if there is a user, and the token has not expired */
@@ -80,9 +82,13 @@ export default class HeaderTokenAuthService implements IAuthenticationService {
             clearTimeout(this.timerHandle);
         }
         if (this.appUser) {
+            sessionStorage.setItem(storageKey, JSON.stringify(this.appUser.userInfo.toJSObject({ suppressTrackingState: true })));
+
             const expiryMs = this.appUser.userInfo.tokenInfo.expiryDate.getTime() - Date.now();
             // Refresh the token 1 minute before expiry.
-            setTimeout(this.refreshUserToken, expiryMs - 60000);
+            this.timerHandle = setTimeout(this.refreshUserToken, expiryMs - 60000);
+        } else {
+            sessionStorage.removeItem(storageKey);
         }
     }
 
@@ -90,6 +96,8 @@ export default class HeaderTokenAuthService implements IAuthenticationService {
         try {
             const result = await this.securityApiClient.refreshTokenInfo();
             this.appUser!.userInfo.tokenInfo = TokenInfo.fromJSObject<TokenInfo>(result.data);
+            this.appUser!.userInfo.tokenInfo.refreshExpiryDate();
+
             this.onUserChanged();
 
         } catch (e) {
