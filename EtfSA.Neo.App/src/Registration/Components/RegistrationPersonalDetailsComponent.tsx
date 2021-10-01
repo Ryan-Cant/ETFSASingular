@@ -2,13 +2,13 @@ import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
 import { NeoModel } from '@singularsystems/neo-core';
-import { NotificationDuration } from '../../App/Models/Enums/NotificationDuration';
+import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import { AppService, Types } from '../../App/Services/AppService';
-import Registration from '../Models/Registration';
+import Registration from '../../Models/Registration/Registration';
 import { injectable } from 'inversify';
 import { OTPComponentVM } from './OTPComponent';
 import RegisterVM from '../Views/RegisterVM';
-import { OtpType } from '../Models/Enums/OtpType';
+import { OtpType } from '../../Models/Registration/Enums/OtpType';
 
 export interface IRegistrationPersonalDetailsComponentProps {
     viewModel: RegistrationPersonalDetailsComponentVM;
@@ -22,7 +22,7 @@ export class RegistrationPersonalDetailsComponentVM extends Views.ViewModelBase 
     constructor(
         taskRunner = AppService.get(Types.Neo.TaskRunner),
         public notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
-        public etfSAApiClient = AppService.get(Types.ApiClients.EtfSAApiClient),
+        public securityApiClient = AppService.get(Types.ApiClients.SecurityApiClient),
         public navigation = AppService.get(Types.Neo.Routing.NavigationHelper)) {
 
         super(taskRunner);
@@ -50,6 +50,7 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
         this.appLayout.CurrentRegistrationStateString = "Personal Details"
     }
 
+    // TODO: This code needs to move to the VM.
     public register() {
         this.props.viewModel.taskRunner.run(async () => {
 
@@ -65,7 +66,7 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
             this.props.registerVM.registerParams.surname = this.props.viewModel.registration.surname;
             this.props.registerVM.registerParams.password = this.props.viewModel.registration.password;
 
-            var response = await this.props.viewModel.etfSAApiClient.doRegistration(this.props.viewModel.registration.toJSObject());
+            var response = await this.props.viewModel.securityApiClient.register(this.props.viewModel.registration.toJSObject());
             if (response.data) {
                 if (response.data.success) {
                     this.props.registerVM.registerParams.otpState = this.props.viewModel.registration.otpTypeId;

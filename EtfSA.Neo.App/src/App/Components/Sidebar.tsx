@@ -7,7 +7,7 @@ import { observable } from 'mobx';
 import Scrollbar from 'react-custom-scrollbars';
 import { AppService, Types } from '../Services/AppService';
 import { ScreenSize } from '../Services/AppLayout';
-import sidebarBackground from '../assets/img/logo.png';
+import sidebarBackground from '../../assets/img/logo.png';
 
 @observer
 class Sidebar extends React.Component {

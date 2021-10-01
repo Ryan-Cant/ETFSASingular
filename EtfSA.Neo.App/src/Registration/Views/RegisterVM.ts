@@ -3,13 +3,12 @@ import { Views } from '@singularsystems/neo-react';
 import { AppService, Types } from '../../App/Services/AppService';
 import { OTPComponentVM } from '../Components/OTPComponent';
 import { RegistrationPersonalDetailsComponentVM } from '../Components/RegistrationPersonalDetailsComponent';
-import Registration from '../Models/Registration';
-import RegisterParams from '../Models/RegisterParams';
-import OTPRegistrationVerification from '../Models/OTPRegistrationVerification';
+import Registration from '../../Models/Registration/Registration';
+import RegisterParams from '../../Models/Registration/RegisterParams';
+import OTPRegistrationVerification from '../../Models/Security/OTPRegistrationVerification';
 import { AccountTypeComponentVM } from '../Components/AccountTypeComponent';
-import Investor from '../Models/Investor';
-import User from '../../Identity/Models/Security/User';
-import { NotificationDuration } from '../../App/Models/Enums/NotificationDuration';
+import Investor from '../../Models/Registration/Investor';
+import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 
 @NeoModel
 export default class RegisterVM extends Views.ViewModelBase {
@@ -35,18 +34,14 @@ export default class RegisterVM extends Views.ViewModelBase {
     public registerParams = new RegisterParams();
     public otpRegistrationVerification = new OTPRegistrationVerification()
 
-    public user = new User();
+    public async initialise() {
 
-    public async setUser(userId: number) {
-        if (userId && userId.toString() !== '0')  {
-            this.user.userId = userId;
-            var response = await this.taskRunner.waitFor(this.etfSAApiClient.fetchInvestor(this.user));
-            if (response.data !== null) {
-                this.investor.set(response.data);
-                this.setRegistrationState()
-            } else {
-                this.notifications.addDanger("Investor", "Failed to fetch investor", NotificationDuration.Standard);
-            }
+        const response = await this.taskRunner.waitFor(this.etfSAApiClient.fetchInvestor());
+        if (response.data !== null) {
+            this.investor.set(response.data);
+            this.setRegistrationState()
+        } else {
+            this.notifications.addDanger("Investor", "Failed to fetch investor", NotificationDuration.Standard);
         }
     }
 

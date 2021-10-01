@@ -1,8 +1,8 @@
 import React from "react";
 import { Neo, Views } from '@singularsystems/neo-react';
-import DropDownModel, { EnumItems } from "../../Models/Demo/DropDownModel";
+import DropDownModel, { EnumItems } from "../../../Models/Demo/DropDownModel";
 import { EnumHelper, Data } from '@singularsystems/neo-core';
-import DemoApiClient from '../../Models/Demo/DemoApiClient';
+import DemoApiClient from '../../../Models/Demo/DemoApiClient';
 import { observer } from 'mobx-react';
 
 @observer

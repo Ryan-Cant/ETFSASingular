@@ -1,10 +1,10 @@
 import React from 'react';
 import { observer } from 'mobx-react';
 import { AppService, Types } from '../Services/AppService';
-import customDivider from "../assets/img/curved-path.svg";
-import investorHubLogo from "../assets/img/etf-sa-investor-hub-logo.png";
-import investorHubLogo2x from "../assets/img/etf-sa-investor-hub-logo@2x.png";
-import investorHubLogo3x from "../assets/img/etf-sa-investor-hub-logo@3x.png";
+import customDivider from "../../assets/img/curved-path.svg";
+import investorHubLogo from "../../assets/img/etf-sa-investor-hub-logo.png";
+import investorHubLogo2x from "../../assets/img/etf-sa-investor-hub-logo@2x.png";
+import investorHubLogo3x from "../../assets/img/etf-sa-investor-hub-logo@3x.png";
 
 @observer
 export default class Footer extends React.Component {

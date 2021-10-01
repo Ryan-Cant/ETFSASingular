@@ -4,13 +4,12 @@ import { observer } from 'mobx-react';
 import { NeoModel } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../App/Services/AppService';
 import { injectable } from 'inversify';
-import '../Styles/OTPComponent.scss'
 import RegisterVM from '../Views/RegisterVM';
 import OtpInput from 'react-otp-input';
-import { NotificationDuration } from '../../App/Models/Enums/NotificationDuration';
-import { OtpState } from '../Models/Enums/OtpState';
-import { RegistrationState } from '../Models/Enums/RegistrationState';
-import { OtpType } from '../Models/Enums/OtpType';
+import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
+import { OtpState } from '../../Models/Registration/Enums/OtpState';
+import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
+import { OtpType } from '../../Models/Registration/Enums/OtpType';
 
 export interface IOTPComponentProps {
     viewModel: OTPComponentVM;
@@ -23,6 +22,7 @@ export class OTPComponentVM extends Views.ViewModelBase {
 
     constructor(
         taskRunner = AppService.get(Types.Neo.TaskRunner),
+        public securityApiClient = AppService.get(Types.ApiClients.SecurityApiClient),
         public etfSAApiClient = AppService.get(Types.ApiClients.EtfSAApiClient),
         public notifications = AppService.get(Types.Neo.UI.GlobalNotifications)) {
 
@@ -44,9 +44,10 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
         this.sendNewOtpQuestion = this.sendNewOtpQuestion.bind(this);
     }
 
+    // TODO: A lot of this code needs to move to the VM.
     public sendNewOtp() {
         this.props.viewModel.taskRunner.run(async () => {
-            var response = await this.props.viewModel.etfSAApiClient.sendNewOtp(this.props.registerViewParams.otpRegistrationVerification.toJSObject());
+            var response = await this.props.viewModel.securityApiClient.resendOtp(this.props.registerViewParams.otpRegistrationVerification.toJSObject());
             if (response.data) {
                 if (response.data.success) {
                     this.sendNewOtpQuestion();
@@ -60,7 +61,7 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
 
     public checkOTP() {
         this.props.viewModel.taskRunner.run(async () => {
-            var response = await this.props.viewModel.etfSAApiClient.doRegistrationOTPVerification(this.props.registerViewParams.otpRegistrationVerification.toJSObject());
+            var response = await this.props.viewModel.securityApiClient.checkRegistrationOTPVerification(this.props.registerViewParams.otpRegistrationVerification.toJSObject());
             if (response.data) {
                 if (response.data.success) {
                     this.props.registerViewParams.registerParams.otpState = OtpState.Email;
@@ -77,7 +78,7 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
 
     public async registerWithEmail() {
         this.setRegistrationParameters()
-        var response = await this.props.viewModel.etfSAApiClient.doRegistration(this.props.registerViewParams.registration.toJSObject());
+        var response = await this.props.viewModel.securityApiClient.register(this.props.registerViewParams.registration.toJSObject());
         if (response.data)
             if (response.data.success) {
                 if (response.data.additionalData) {

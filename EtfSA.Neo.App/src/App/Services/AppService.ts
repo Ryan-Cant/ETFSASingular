@@ -1,5 +1,5 @@
 import { AppServices, Misc } from '@singularsystems/neo-core';
-import Types from '../AppTypes';
+import Types from '../../AppTypes';
  
 const AppService: AppServices.IAppService = new AppServices.AppService();
  

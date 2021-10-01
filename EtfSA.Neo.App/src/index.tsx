@@ -1,8 +1,8 @@
 import 'core-js/stable';
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
-import './App/AppSetup';
-import App from './App/App';
+import './AppSetup';
+import App from './App';
 import { AppService, Types } from './App/Services/AppService';
 
 (async function init() {
@@ -12,12 +12,8 @@ import { AppService, Types } from './App/Services/AppService';
     try {
         await AppService.get(Types.Neo.Config.ConfigService).loadConfig();
 
-        // Uncomment this if you want to redirect to IDS before the app ui is displayed.
-        // const authService = AppService.get(Types.Neo.Security.AuthenticationService);
-        // if (window.location.href.indexOf("OidcLoginRedirect") < 0) { //&& !authService.isAuthenticated)
-        //     // authService.beginSignIn("/");
-        //     return;
-        // }
+        const authService = AppService.get(Types.Services.AppAuthenticationService);
+        await authService.loadUserFromToken();
 
     } catch (e) {
         console.log(e);

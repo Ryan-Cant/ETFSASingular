@@ -1,8 +1,8 @@
 import React from 'react';
 import { Neo, NeoGrid, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
-import { CountryCriteria, CountryLookup } from '../../Models/Demo/Paging';
-import DemoApiClient from '../../Models/Demo/DemoApiClient';
+import { CountryCriteria, CountryLookup } from '../../../Models/Demo/Paging';
+import DemoApiClient from '../../../Models/Demo/DemoApiClient';
 import { Data, Model } from '@singularsystems/neo-core';
 
 @observer

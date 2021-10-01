@@ -2,9 +2,9 @@ import React from 'react';
 import { Views, Neo } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
 import { Components, ModalUtils, Misc, Utils } from '@singularsystems/neo-core';
-import FileModel from '../../Models/Demo/FileModel';
+import FileModel from '../../../Models/Demo/FileModel';
 import { observable } from 'mobx';
-import DemoApiClient from '../../Models/Demo/DemoApiClient';
+import DemoApiClient from '../../../Models/Demo/DemoApiClient';
 
 @observer
 export default class FileManagerView extends Views.ViewBase {

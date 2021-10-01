@@ -3,15 +3,14 @@ import { Routing } from '@singularsystems/neo-react';
 import { injectable } from 'inversify';
 import { AppService, Types } from './AppService';
 
-import Login from '../../Identity/Views/Login'
+import Login from '../Views/Security/Login'
 
 import NotFound from '../Components/404NotFound';
 import LoggedOut from '../Views/Security/LoggedOut';
-import OidcLoginRedirect from '../Views/Security/OidcLoginRedirect';
-import OidcSilentLoginRedirect from '../Views/Security/SilentSignInRedirect';
 import RegisterView from '../../Registration/Views/RegisterView';
-import RegistrationActivation from '../../Identity/Views/RegistrationActivationView';
+import RegistrationActivation from '../../Registration/Views/RegistrationActivationView';
 import { demoMenuItem } from '../Views/Demo/DemoRoutes';
+import Home from '../../Home';
 
 // // TODO: Remove this when it is no longer needed.
 // import { demoMenuItem } from '../Views/Demo/DemoRoutes';
@@ -42,19 +41,16 @@ export class RouteService {
         return [
             demoMenuItem,
             {
-                name: "Login", path: '/', component: Login, icon: "user", allowAnonymous: true
+                name: "Home", path: "/", component: Home, icon: "home"
+            },
+            {
+                name: "Login", path: '/login', component: Login, icon: "user", allowAnonymous: true
             }
         ]
     }
 
     private getPureRoutes(): NeoRouting.IRoute[] {
         return [
-            {
-                path: "/OidcLoginRedirect", component: OidcLoginRedirect, allowAnonymous: true
-            },
-            {
-                path: "/OidcSilentLoginRedirect", component: OidcSilentLoginRedirect, allowAnonymous: true
-            },
             {
                 path: "/loggedout", component: LoggedOut, allowAnonymous: true
             },

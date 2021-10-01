@@ -3,7 +3,7 @@ import { Neo, Views } from '@singularsystems/neo-react';
 import { ScreenSize } from '../Services/AppLayout';
 import { observer } from 'mobx-react';
 import { AppService, Types } from '../Services/AppService';
-import logo from "../assets/img/logo.png";
+import logo from "../../assets/img/logo.png";
 @observer
 export default class HeaderPanel extends React.Component {
 

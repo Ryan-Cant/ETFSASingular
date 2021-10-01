@@ -37,10 +37,10 @@ namespace ET.Api
 
       AreaRegistration.RegisterAllAreas();
 
-      Api.WebApiConfig.Register(GlobalConfiguration.Configuration);
-      Api.FilterConfig.RegisterGlobalFilters(GlobalConfiguration.Configuration.Filters); // GlobalFilters.Filters
-      Api.RouteConfig.RegisterRoutes(RouteTable.Routes);
-      Api.BundleConfig.RegisterBundles(BundleTable.Bundles);
+      GlobalConfiguration.Configure(WebApiConfig.Register);
+      FilterConfig.RegisterGlobalFilters(GlobalConfiguration.Configuration.Filters); // GlobalFilters.Filters
+      RouteConfig.RegisterRoutes(RouteTable.Routes);
+      BundleConfig.RegisterBundles(BundleTable.Bundles);
 
       Singular.Encryption.Initialise(Environment.MachineName);
 
@@ -94,6 +94,11 @@ namespace ET.Api
       Response.Headers.Remove("Server");
       Response.Headers.Remove("X-AspNet-Version");
       Response.Headers.Remove("X-AspNetMvc-Version");
+    }
+
+    protected void Application_AuthenticateRequest()
+    {
+      Singular.Web.Security.WebPrinciple<Lib.Security.ETIdentity>.InitialiseRequest(this.Context);
     }
 
     // Sub Application_Error(ByVal sender As Object, ByVal e As EventArgs)
