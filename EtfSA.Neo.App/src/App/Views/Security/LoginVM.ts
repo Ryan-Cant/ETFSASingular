@@ -4,6 +4,7 @@ import { AppService, Types } from '../../Services/AppService';
 import { NotificationDuration } from '../../../Models/Enums/NotificationDuration'
 import LoginDetails from '../../../Models/Security/LoginDetails';
 import RegisterView from '../../../Registration/Views/RegisterView';
+import LoginResult from '../../../Models/Security/LoginResult';
 
 @NeoModel
 export default class LoginVM extends Views.ViewModelBase {
@@ -26,7 +27,7 @@ export default class LoginVM extends Views.ViewModelBase {
             opt.errorHandling = Components.ErrorDisplayType.ThrowError;
             const response = await this.securityApiClient.login(this.loginDetails.toJSObject());
 
-            this.authenticationService.storeUser(response.data);
+            this.authenticationService.storeUser(LoginResult.fromJSObject<LoginResult>(response.data));
             this.authenticationService.endSignIn();
                
             this.notifications.addSuccess("Login Successful", null, NotificationDuration.Standard);

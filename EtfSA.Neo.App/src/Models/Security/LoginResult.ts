@@ -1,18 +1,28 @@
-import { Attributes, LookupBase, NeoModel, Rules } from '@singularsystems/neo-core';
+import { Attributes, DateUtils, ModelBase, NeoModel, Rules } from '@singularsystems/neo-core';
 
 @NeoModel
-export class TokenInfo extends LookupBase {
+export class TokenInfo extends ModelBase {
 
     public authToken: string = "";
 
+    /**
+     * Gets the no of seconds until the token expires.
+     */
+    @Attributes.Integer()
+    public expiresIn: number = 0;
+
+    // Client only properties / methods
+    
     @Attributes.Date()
     public expiryDate!: Date;
 
-    // Client only properties / methods
+    public refreshExpiryDate() {
+        this.expiryDate = DateUtils.add(new Date(), { seconds: this.expiresIn });
+    }
 }
 
 @NeoModel
-export default class LoginResult extends LookupBase {
+export default class LoginResult extends ModelBase {
 
     @Attributes.ChildObject(TokenInfo)
     public tokenInfo!: TokenInfo;

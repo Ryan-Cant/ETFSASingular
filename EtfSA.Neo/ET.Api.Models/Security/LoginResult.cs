@@ -29,6 +29,9 @@
   {
     public string AuthToken { get; set; }
 
-    public DateTime ExpiryDate { get; set; }
+    /// <summary>
+    /// Gets the no of seconds until the token expires.
+    /// </summary>
+    public int ExpiresIn { get; set; }
   }
 }

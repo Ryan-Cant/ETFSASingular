@@ -63,7 +63,7 @@
       return new TokenInfo()
       {
         AuthToken = identity.GetAuthToken(expiryDate),
-        ExpiryDate = expiryDate,
+        ExpiresIn = (int)expiryDate.Subtract(DateTime.Now).TotalSeconds,
       };
     }
 
