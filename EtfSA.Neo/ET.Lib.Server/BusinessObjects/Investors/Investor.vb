@@ -542,14 +542,13 @@ Namespace Investors
       SetProperty(InvestorStatusIDProperty, InvestorStatusID)
     End Sub
 
-    Public Shared Sub UpdateInvestorStatusHistory(InvestorID As Integer)
+    Public Shared Sub UpdateInvestorStatusHistory()
       ' Run proc to check if Status has changed. If status has changed this proc will insert a new status history record
       Try
 
         Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
-        'cProc.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
         'TODO: Remove the below once forms authentication has been implemented in Neo
-        cProc.Parameters.AddWithValue("@InvestorID", InvestorID) 'Security.ETWebSecurity.CurrentIdentity.InvestorID)
+        cProc.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
         'cProc.FetchType = CommandProc.FetchTypes.DataRow
         cProc = cProc.Execute()
 
@@ -801,7 +800,7 @@ Namespace Investors
     Protected Overrides Sub InsertUpdate(cm As SqlCommand)
       MyBase.InsertUpdate(cm)
 
-      UpdateInvestorStatusHistory(Me.InvestorID)
+      UpdateInvestorStatusHistory()
 
     End Sub
 

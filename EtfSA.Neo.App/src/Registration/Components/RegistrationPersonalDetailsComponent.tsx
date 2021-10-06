@@ -48,6 +48,8 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
         this.appLayout.TotalRegistrationState = "8"
         this.appLayout.TotalRegistrationStateString = "Account Type"
         this.appLayout.CurrentRegistrationStateString = "Personal Details"
+        this.appLayout.sideBarState = "hidden";
+        this.appLayout.headerState = "show";        
     }
 
     // TODO: This code needs to move to the VM.

@@ -6,20 +6,33 @@ import { AppService } from '../App/Services/AppService';
 import APIResponse from '../Models/APIResponse';
 import OTPRegistrationVerification from '../Models/Security/OTPRegistrationVerification';
 import Investor from '../Models/Registration/Investor';
-import { PortfolioSign } from '../Models/Registration/Portfolio';
 import InvestorStatus from '../Models/Registration/InvestorStatus';
 
-export interface IEtfSAApiClient {
+export interface IInvestorApiClient {
 
+        /**
+     * Method used to get the investor based on the registration Id.
+     */
     fetchInvestorFromRegistration(OTPRegistrationVerification: Model.PlainObject<OTPRegistrationVerification>): AxiosPromise<Model.PlainObject<Investor>>;
+
+        /**
+     * Method used to update the investor information.
+     */
     updateInvestor(Investor: Model.PlainObject<Investor>): AxiosPromise<Model.PlainObject<APIResponse>>;
-    openPortfolio(PortfolioSign: Model.PlainObject<PortfolioSign>): AxiosPromise<Model.PlainObject<APIResponse>>;
+
+        /**
+     * Method used to get the investor model from the DB context.
+     */
     fetchInvestor(): AxiosPromise<Model.PlainObject<Investor>>;
-    checkRegistrationState(Investor: Model.PlainObject<Investor>): AxiosPromise<Model.PlainObject<InvestorStatus>>;
+
+        /**
+     * Method used to check the current registration state of the investor.
+     */
+    checkRegistrationState(InvestorId: number): AxiosPromise<Model.PlainObject<InvestorStatus>>;
 }
 
 @injectable()
-export default class EtfSAApiClient extends Data.ApiClientBase implements IEtfSAApiClient {
+export default class InvestorApiClient extends Data.ApiClientBase implements IInvestorApiClient {
 
     constructor(config = AppService.get(Types.Config)) {
         super(`${config.apiPath}`);
@@ -33,15 +46,11 @@ export default class EtfSAApiClient extends Data.ApiClientBase implements IEtfSA
         return this.axios.put(`${this.apiPath}/Investor/PutInvestor`, Investor)
     }
 
-    public openPortfolio(PortfolioSign: Model.PlainObject<PortfolioSign>): AxiosPromise<Model.PlainObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}/Portfolio/PortfolioOpenAndSign`, PortfolioSign)
-    }
-
     public fetchInvestor(): AxiosPromise<Model.PlainObject<Investor>> {
         return this.axios.get(`${this.apiPath}/Investor/GetInvestor`);
     } 
     
-    public checkRegistrationState(Investor: Model.PlainObject<Investor>): AxiosPromise<Model.PlainObject<InvestorStatus>> {
-        return this.axios.get(`${this.apiPath}/Investor/GetInvestorStatus?InvestorId=${Investor.investorID}`);
+    public checkRegistrationState(InvestorId: number): AxiosPromise<Model.PlainObject<InvestorStatus>> {
+        return this.axios.get(`${this.apiPath}/Investor/GetInvestorStatus?InvestorId=${InvestorId}`);
     }
 }

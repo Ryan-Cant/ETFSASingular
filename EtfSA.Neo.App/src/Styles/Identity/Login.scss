@@ -87,8 +87,11 @@ $menu-width: 441px;
     width: 441px;
     box-shadow: none;
     background-color: $etfSA-red-primary;
-    height: 100%;
+    height: calc(100% + 50px);
     color:white;
+    margin-top: -50px;
+    flex-grow: floor($number: 0);
+
 }
 
 .sidebar-login .sidebar-content {

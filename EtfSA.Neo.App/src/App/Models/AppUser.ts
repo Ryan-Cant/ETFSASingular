@@ -22,4 +22,8 @@ export default class AppUser implements Security.IUser {
     public get accessToken() {
         return this.userInfo.tokenInfo.authToken;
     }
+    
+    public get investorID() {
+        return this.userInfo.investorID;
+    }
 }
