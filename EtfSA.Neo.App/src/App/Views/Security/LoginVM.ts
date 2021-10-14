@@ -30,7 +30,6 @@ export default class LoginVM extends Views.ViewModelBase {
             const response = await this.securityApiClient.login(this.loginDetails.toJSObject());
 
             this.authenticationService.storeUser(LoginResult.fromJSObject<LoginResult>(response.data));
-            // this.authenticationService.endSignIn();
 
             this.notifications.addSuccess("Login Successful", null, NotificationDuration.Standard);
 

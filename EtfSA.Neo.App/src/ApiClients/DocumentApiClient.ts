@@ -7,20 +7,12 @@ import APIResponse from '../Models/APIResponse';
 
 export interface IDocumentApiClient {
 
-
-    // /**
-    //  * Uploads a document.
-    //  * Note: This method returns the url of the api endpoint. It performs no logic.
-    //  * @returns Status.
-    //  */
-    //  getDocumentUploadUrl(IDNumber: string, IDType: number): string;
-
-         /**
+    /**
      * Uploads a document.
      * Note: This method returns the url of the api endpoint. It performs no logic.
      * @returns Status.
      */
-     getDocumentUploadUrl(): string;
+    getDocumentUploadUrl(): string;
 
 
     /**
@@ -28,7 +20,7 @@ export interface IDocumentApiClient {
      */
     fetchDocument(DocumentId: number): AxiosPromise<Model.PlainObject<Document>>;
 
-        /**
+    /**
      * Method used to combine both the front and back ic cards into one document
      */
     combineIDCardDocuments(IDFront: number, IDBack: number): AxiosPromise<Model.PlainObject<APIResponse>>;
@@ -45,10 +37,6 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
     public fetchDocument(DocumentId: number): AxiosPromise<Model.PlainTrackedObject<Document>> {
         return this.axios.post(`${this.apiPath}/fetch-document`, DocumentId);
     }
-
-    // public getDocumentUploadUrl(IDNumber: string, IDType: number): string {
-    //     return `${this.apiPath}/InsertIDDocument?idNumber=${encodeURIComponent(IDNumber)}&idType=${encodeURIComponent(IDType)}`;
-    // }
 
     public getDocumentUploadUrl(): string {
         return `${this.apiPath}/insert-id-document`;

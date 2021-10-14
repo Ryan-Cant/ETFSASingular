@@ -8,7 +8,7 @@ import { PortfolioSign } from '../Models/Registration/Portfolio';
 
 export interface IPortfolioApiClient {
 
-        /**
+    /**
      * Method used to create and sign a new portfolio for an investor.
      */
     openPortfolio(PortfolioSign: Model.PlainObject<PortfolioSign>): AxiosPromise<Model.PlainObject<APIResponse>>;

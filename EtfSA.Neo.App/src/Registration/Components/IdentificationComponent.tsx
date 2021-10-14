@@ -201,7 +201,6 @@ export default class IdentificationComponent extends React.Component<IIdentifica
                         <div>
                         </div>
                     </div>
-
                 </section>
             </div>
         );
