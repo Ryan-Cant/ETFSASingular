@@ -8,13 +8,14 @@ import { ISecurityApiClient } from './ApiClients/SecurityApiClient';
 import HeaderTokenAuthService from './App/Services/AuthenticationService';
 import { IPortfolioApiClient } from './ApiClients/PortfolioApiClient';
 import { IInvestorApiClient } from './ApiClients/InvestorApiClient';
+import { IDocumentApiClient } from './ApiClients/DocumentApiClient';
 
 const Types = {
     ApiClients: {
         SecurityApiClient: new AppServices.ServiceIdentifier<ISecurityApiClient>("SecurityApiClient"),
         InvestorApiClient: new AppServices.ServiceIdentifier<IInvestorApiClient>("InvestorApiClient"),
         PortfolioApiClient: new AppServices.ServiceIdentifier<IPortfolioApiClient>("PortfolioApiClient"),
-
+        DocumentApiClient: new AppServices.ServiceIdentifier<IDocumentApiClient>("DocumentApiClient"),
     },
     Services: {
         AppAuthenticationService: AppServices.NeoTypes.Security.AuthenticationService.asType<HeaderTokenAuthService>(),

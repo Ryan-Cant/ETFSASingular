@@ -1,5 +1,6 @@
 ﻿namespace ET.Api.Controllers
 {
+  using ET.Lib.Investors;
   using System;
   using System.Collections.Generic;
   using System.Net;
@@ -124,14 +125,15 @@
     [System.Web.Mvc.HttpGet]
     public Models.Investor GetInvestor()
     {
-      
+
       var Investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new Exception("Investor not found");
       var InvestorModel = new Models.Investor()
       {
         InvestorID = Investor.InvestorID,
         Guid = Investor.Guid,
         FirstName = Investor.FirstName,
-        Surname = Investor.EmailAddress,
+        Surname = Investor.Surname,
+        EmailAddress = Investor.EmailAddress,
         CellNo = Investor.CellNo,
         IDNo = Investor.IDNo,
         BirthDate = Investor.BirthDate,
@@ -150,7 +152,7 @@
         InvestorFICAStatusTaxNumber = Investor.InvestorFICAStatusIDTaxNumber,
         TaxStatusReason = Investor.TaxFailedReason
       };
-      
+
       if (Investor.InvestorTypeID != null)
       {
         InvestorModel.InvestorTypeID = (int)Investor.InvestorTypeID;
@@ -439,12 +441,70 @@
     /// Updates investor details and validates rules based on current investor status.
     /// Password is required if the investor
     /// </summary>
-    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpPut]
-    public APIResponse PutInvestor([System.Web.Http.FromBody()] Models.Investor Investor)
+    public APIResponse PutInvestor([System.Web.Http.FromBody()] Models.Investor InvestorModel)
     {
-      var OldInvestor = ET.Lib.Investors.Investor.GetInvestor(Investor.InvestorID) ?? throw new Exception("Investor not found");
-      return Put(OldInvestor, Investor);
+      var Investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
+
+      try
+      {
+        Investor.Guid = InvestorModel.Guid;
+        Investor.FirstName = InvestorModel.FirstName;
+        Investor.Surname = InvestorModel.Surname;
+        Investor.CellNo = InvestorModel.CellNo;
+        Investor.IDNo = InvestorModel.IDNo;
+        Investor.TaxNumber = InvestorModel.TaxNumber;
+        Investor.AddressLine1 = InvestorModel.AddressLine1;
+        Investor.AddressLine2 = InvestorModel.AddressLine2;
+        Investor.City = InvestorModel.City;
+        Investor.Suburb = InvestorModel.Suburb;
+        Investor.PostalCode = InvestorModel.PostalCode;
+        Investor.AddressFailedReason = InvestorModel.AddressStatusReason;
+        Investor.HideTour = InvestorModel.HideTour;
+        Investor.InvestorFICAStatusIDTaxNumber = InvestorModel.InvestorFICAStatusTaxNumber;
+        Investor.TaxFailedReason = InvestorModel.TaxStatusReason;
+        Investor.InvestorTypeID = InvestorModel.InvestorTypeID;
+        Investor.ProvinceID = InvestorModel.ProvinceID;
+        Investor.CountryID = InvestorModel.CountryID;
+
+        var Response = new APIResponse();
+        Singular.SaveHelper Save = Investor.TrySave(typeof(InvestorList));
+
+        Response.GUID = Investor.Guid;
+        Response.ObjectType = Investor.GetType().Name;
+        Response.Success = Save.Success;
+
+        if (!Save.Success)
+        {
+          if (Save.Error is object)
+          {
+            throw Save.Error;
+          }
+
+          var ApiErrorList = new List<APIValidationMessage>();
+          APIHelpers.BuildErrorLists(ApiErrorList, Investor);
+          Response.APIValidationMessageList = ApiErrorList;
+        }
+
+        return Response;
+      }
+      catch (Csla.DataPortalException DataPortalEx)
+      {
+        var InnerEx = DataPortalEx.InnerException;
+        if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
+        {
+          throw new System.Web.HttpException(500, $"A database error occurred: ({Singular.Debug.RecurseExceptionMessage(InnerEx)}");
+        }
+        else
+        {
+          throw;
+        }
+      }
+      catch (Exception)
+      {
+        throw;
+      }
     }
+
   }
 }

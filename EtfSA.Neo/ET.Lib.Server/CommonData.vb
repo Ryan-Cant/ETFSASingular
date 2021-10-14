@@ -259,6 +259,12 @@ Public Class CommonData
 
   Public Shadows Class Enums
 
+    Public Enum IDType As Integer
+      IDBook = 1
+      IDCard = 6
+      Passport = 7
+    End Enum
+
     Public Enum EmailVerificationType As Integer
       Registration = 1
       ForgotPassword = 2

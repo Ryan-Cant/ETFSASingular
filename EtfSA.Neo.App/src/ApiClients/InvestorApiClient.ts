@@ -10,24 +10,24 @@ import InvestorStatus from '../Models/Registration/InvestorStatus';
 
 export interface IInvestorApiClient {
 
-        /**
-     * Method used to get the investor based on the registration Id.
-     */
+    /**
+ * Method used to get the investor based on the registration Id.
+ */
     fetchInvestorFromRegistration(OTPRegistrationVerification: Model.PlainObject<OTPRegistrationVerification>): AxiosPromise<Model.PlainObject<Investor>>;
 
-        /**
-     * Method used to update the investor information.
-     */
+    /**
+ * Method used to update the investor information.
+ */
     updateInvestor(Investor: Model.PlainObject<Investor>): AxiosPromise<Model.PlainObject<APIResponse>>;
 
-        /**
-     * Method used to get the investor model from the DB context.
-     */
+    /**
+ * Method used to get the investor model from the DB context.
+ */
     fetchInvestor(): AxiosPromise<Model.PlainObject<Investor>>;
 
-        /**
-     * Method used to check the current registration state of the investor.
-     */
+    /**
+ * Method used to check the current registration state of the investor.
+ */
     checkRegistrationState(InvestorId: number): AxiosPromise<Model.PlainObject<InvestorStatus>>;
 }
 
@@ -48,8 +48,8 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
 
     public fetchInvestor(): AxiosPromise<Model.PlainObject<Investor>> {
         return this.axios.get(`${this.apiPath}/Investor/GetInvestor`);
-    } 
-    
+    }
+
     public checkRegistrationState(InvestorId: number): AxiosPromise<Model.PlainObject<InvestorStatus>> {
         return this.axios.get(`${this.apiPath}/Investor/GetInvestorStatus?InvestorId=${InvestorId}`);
     }

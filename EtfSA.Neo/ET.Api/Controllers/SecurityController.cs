@@ -146,8 +146,8 @@
     /// <param name="QueryString"></param>
     [AllowAnonymous]
     [HttpPost]
-    [Route("register/activate")]
-    public APIResponse ActivateRegistationEmail(string QueryString)
+    [Route("register/activate-registration-email/{QueryString}")]
+    public APIResponse ActivateRegistrationEmail([FromUri] string QueryString)
     {
       var cProc = new Singular.CommandProc("[updProcs].[updRegistration]");
       cProc.Parameters.AddWithValue("@QueryString", Uri.EscapeDataString(QueryString));

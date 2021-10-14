@@ -1,64 +1,119 @@
 ﻿namespace ET.Api.Controllers
 {
+  using ET.Api.Library;
   using System;
   using System.Collections.Generic;
+  using System.Collections.Specialized;
   using System.IO;
   using System.Net;
   using System.Net.Http;
-  using System.Net.Http.Headers;
+  using System.Threading.Tasks;
   using System.Web.Http;
+  using iText.Kernel.Pdf;
+  using iText.Kernel.Utils;
+  using System.Net.Http.Headers;
 
+  [RoutePrefix("api/document")]
   public class DocumentController : System.Web.Http.ApiController
   {
+
     /// <summary>
     /// Inserts the supplied document and creates an Investor Document of Type ID Document
     /// </summary>
-    /// <param name="document"></param>
-    [HttpPost]
-    public APIResponse InsertIDDocument(Singular.Documents.Document document)
+    /// <param name="form"></param>
+    [System.Web.Http.HttpPost]
+    [Route("insert-id-document")]
+    public async Task<APIResponse> InsertIDDocument()
     {
+      _ = Request ?? throw new ArgumentNullException(nameof(Request));
+
+      // Check if the request contains multipart/form-data.
+      if (!Request.Content.IsMimeMultipartContent())
+      {
+        throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
+      }
+
+      var provider = await Request.Content.ReadAsMultipartAsync<InMemoryMultipartFormDataStreamProvider>(new InMemoryMultipartFormDataStreamProvider());
+
+      //access form data
+      NameValueCollection formData = provider.FormData;
+
+      //access files
+      IList<HttpContent> files = provider.Files;
+
+      //Example: reading a file's stream like below
+      HttpContent uploadedFile = files[0];
+      Stream stream = await uploadedFile.ReadAsStreamAsync();
+
+      string IDNumber = provider.FormData.Keys[0] == "IDNo" ? provider.FormData[0] : throw new Exception("ID No not provided for");
+      var IDType = provider.FormData.Keys[1] == "IDType" ? provider.FormData[1] : throw new Exception("ID Type not provided for");
+
       var Response = new APIResponse();
       var ApiErrorList = new List<APIValidationMessage>();
+      var NewDocument = new Singular.Documents.Document();
+      using (var memoryStream = new MemoryStream())
+      {
+        stream.CopyTo(memoryStream);
+        NewDocument.Document = memoryStream.ToArray();
+        NewDocument.DocumentName = uploadedFile.Headers.ContentDisposition.FileName.Trim('_');
+        NewDocument.DocumentName = NewDocument.DocumentName.Trim('_');
+      }
 
       try
       {
         // First Save Document
-        var Doc = document.Save();
+        var Doc = NewDocument.Save();
         if (Doc != null)
         {
-          var InvestorDocument = ET.Lib.Investors.InvestorDocument.NewInvestorDocument();
-          InvestorDocument.DocumentID = Doc.DocumentID;
-          InvestorDocument.DocumentTypeID = 1; // ID
 
-          var save = InvestorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
-          Response.Success = save.Success;
-          Response.GUID = InvestorDocument.Guid;
+          var Investor = ET.Lib.Investors.Investor.GetInvestor();
+          Investor.ForeignInvestor = (Int32.Parse(IDType) == 1 || Int32.Parse(IDType) == 6) ? false : true;
+          Investor.IDNo = IDNumber;
 
-          if (!save.Success)
+          var investorSave = Investor.TrySave(typeof(ET.Lib.Investors.InvestorList));
+
+          if (investorSave.Success)
           {
-            if (save.Error != null)
-            {
-              throw save.Error;
-            }
 
-            APIHelpers.BuildErrorLists(ApiErrorList, InvestorDocument);
-            Response.APIValidationMessageList = ApiErrorList;
+            var InvestorDocument = ET.Lib.Investors.InvestorDocument.NewInvestorDocument();
+            InvestorDocument.DocumentID = Doc.DocumentID;
+            InvestorDocument.DocumentTypeID = Int32.Parse(IDType);
+
+            var save = InvestorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
+            Response.Success = save.Success;
+            Response.GUID = InvestorDocument.Guid;
+            Response.AdditionalData = Doc.DocumentID.ToString();
+
+            if (!save.Success)
+            {
+              if (save.Error != null)
+              {
+                throw save.Error;
+              }
+
+              APIHelpers.BuildErrorLists(ApiErrorList, InvestorDocument);
+              Response.APIValidationMessageList = ApiErrorList;
+            }
+            else
+            {
+              // Verify Document using This Is Me Method
+              Singular.SystemSettings.General.ResetSettings<ET.Lib.SystemSettings.CodeFuncAPISettings>();
+              if (!Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CodeFuncAPISettings>().BypassFicaSubmit)
+              {
+                try
+                {
+                  ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 1);
+                }
+                catch (Exception)
+                {
+                  throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Automated FICA Verification Failed: Please Contact the call center for manual document verification.");
+                }
+              }
+            }
           }
           else
           {
-            // Verify Document using This Is Me Method
-            Singular.SystemSettings.General.ResetSettings<ET.Lib.SystemSettings.CodeFuncAPISettings>();
-            if (!Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CodeFuncAPISettings>().BypassFicaSubmit)
-            {
-              try
-              {
-                ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 1);
-              }
-              catch (Exception)
-              {
-                throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Automated FICA Verification Failed: Please Contact the call center for manual document verification.");
-              }
-            }
+            throw new System.Web.HttpException((int)HttpStatusCode.NotFound, investorSave.ErrorText);
           }
         }
         else
@@ -81,7 +136,98 @@
       return Response;
     }
 
-    [HttpGet]
+    [System.Web.Http.HttpGet]
+    [Route("combine-id-card-documents")]
+    public APIResponse combineIDCardDocuments([FromUri] int IDFront, int IDBack)
+    {
+      var Response = new APIResponse();
+      var ApiErrorList = new List<APIValidationMessage>();
+
+      var FrontDocument = Singular.Documents.Document.GetDocument(IDFront);
+      var BackDocument = Singular.Documents.Document.GetDocument(IDBack);
+
+      var NewDocument = new Singular.Documents.Document();
+      NewDocument.Document = Combine(FrontDocument, BackDocument);
+
+      string FrontDocumentName = FrontDocument.DocumentName.Replace(".pdf", "").Replace(".jpeg", "");
+      string BackDocumentName = BackDocument.DocumentName.Replace(".pdf", "").Replace(".jpeg", "");
+
+      NewDocument.DocumentName = FrontDocumentName + " " + BackDocumentName + ".pdf";
+
+      var Doc = NewDocument.Save();
+      if (Doc != null)
+      {
+
+        var InvestorDocument = ET.Lib.Investors.InvestorDocument.NewInvestorDocument();
+        InvestorDocument.DocumentID = Doc.DocumentID;
+        InvestorDocument.DocumentTypeID = (int)ET.Lib.CommonData.Enums.IDType.IDCard;
+
+        var save = InvestorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
+        if (save.Success)
+        {
+          Response.AdditionalData = Doc.DocumentID.ToString();
+          Response.Success = true;
+          FrontDocument.DeleteSelfGeneric();
+          BackDocument.DeleteSelfGeneric();
+        } else {
+          if (save.Error != null)
+          {
+            throw save.Error;
+          }
+          APIHelpers.BuildErrorLists(ApiErrorList, InvestorDocument);
+          Response.APIValidationMessageList = ApiErrorList;
+        }
+      }
+      return Response;
+    }
+
+    public byte[] Combine(Singular.Documents.Document FrontDocument, Singular.Documents.Document BackDocument)
+    {
+      try
+      {
+
+        using (MemoryStream Ms = new MemoryStream())
+        using (PdfDocument Pdf = new PdfDocument(new PdfWriter(Ms).SetSmartMode(true)))
+        {
+          // Create reader from bytes
+          using (MemoryStream MemoryStream = new MemoryStream(FrontDocument.Document))
+          {
+            // Create reader from bytes
+            using (PdfReader Reader = new PdfReader(MemoryStream))
+            {
+              PdfDocument FrontCardDoc = new PdfDocument(Reader);
+              FrontCardDoc.CopyPagesTo(1, FrontCardDoc.GetNumberOfPages(), Pdf);
+            }
+          }
+
+          // Create reader from bytes
+          using (MemoryStream MemoryStream = new MemoryStream(BackDocument.Document))
+          {
+            // Create reader from bytes
+            using (PdfReader Reader = new PdfReader(MemoryStream))
+            {
+              PdfDocument BackCardDocument = new PdfDocument(Reader);
+              BackCardDocument.CopyPagesTo(1, BackCardDocument.GetNumberOfPages(), Pdf);
+            }
+          }
+
+          // Close pdf
+          Pdf.Close();
+
+          // Return array
+          return Ms.ToArray();
+        }
+
+      }
+      catch (Exception ex)
+      {
+
+        throw new Exception(ex.InnerException.ToString());
+      }
+    }
+
+
+    [System.Web.Http.HttpGet]
     [AllowAnonymous]
     public HttpResponseMessage GetImage(int DocumentID)
     {
@@ -102,7 +248,7 @@
     /// Inserts the supplied document and creates an Investor Document of Type Proof of Residence Document
     /// </summary>
     /// <param name="document"></param>
-    [HttpPost]
+    [System.Web.Http.HttpPost]
     public APIResponse InsertPoRDocument(Singular.Documents.Document document)
     {
       var Response = new APIResponse();
@@ -154,7 +300,7 @@
       {
         if (ex is System.Web.HttpException)
         {
-          throw ;
+          throw;
         }
         else
         {
@@ -169,7 +315,7 @@
     /// Inserts the supplied document and creates an Investor Document of Type Tax Document
     /// </summary>
     /// <param name="document"></param>
-    [HttpPost]
+    [System.Web.Http.HttpPost]
     public APIResponse InsertTaxDocument(Singular.Documents.Document document)
     {
       var Response = new APIResponse();
@@ -235,7 +381,7 @@
     /// Returns Maintenance Document of a specific Type ID
     /// </summary>
     [AllowAnonymous]
-    [HttpGet]
+    [System.Web.Http.HttpGet]
     public HttpResponseMessage GetMaintenanceDocument(int MaintanaceDocumentTypeID)
     {
       var MaintenanceDocumentList = ET.Lib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList();

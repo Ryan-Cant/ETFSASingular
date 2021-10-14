@@ -31,10 +31,10 @@ export default class LoginVM extends Views.ViewModelBase {
 
             this.authenticationService.storeUser(LoginResult.fromJSObject<LoginResult>(response.data));
             // this.authenticationService.endSignIn();
-               
+
             this.notifications.addSuccess("Login Successful", null, NotificationDuration.Standard);
 
-            this.registrationStateNavigation()    
+            this.registrationStateNavigation()
 
         }).catch((ex: string) => {
             this.notifications.addDanger("Login Error", "This account does not exist or your username and password do not match. Please make sure all fields are filled in correctly or reset your password.", NotificationDuration.Long);
@@ -49,16 +49,16 @@ export default class LoginVM extends Views.ViewModelBase {
     // navigates to either the dashboard or registration page based on investors state
     public async registrationStateNavigation() {
         if (this.authenticationService.user?.investorID){
-        const response = await this.investorApiClient.checkRegistrationState(this.authenticationService.user?.investorID);
-        if(response){
-            if (response.data.investorStatusID < 9) {
-            this.navigation.navigateToView(RegisterView, response.data.investorStatusID)
+            const response = await this.investorApiClient.checkRegistrationState(this.authenticationService.user?.investorID);
+            if(response){
+                if (response.data.investorStatusID < 9) {
+                    this.navigation.navigateToView(RegisterView, response.data.investorStatusID)
+                } else {
+                    this.navigation.navigateToView(Home)
+                }
             } else {
-                this.navigation.navigateToView(Home)
+                return null;
             }
-        } else {
-            return null;
-        }
         }
         return null;
     }

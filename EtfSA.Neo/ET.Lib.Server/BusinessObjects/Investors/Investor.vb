@@ -487,6 +487,20 @@ Namespace Investors
         SetProperty(TaxFailedReasonProperty, Value)
       End Set
     End Property
+
+    Public Shared ForeignInvestorProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ForeignInvestor)
+    ''' <summary>
+    ''' Gets and sets the Tax Document Failed Reason value
+    ''' </summary>
+    <Display(Name:="Foreign Investor", Description:="Determines whether the investor is local or foreign")>
+    Public Property ForeignInvestor() As Boolean
+      Get
+        Return GetProperty(ForeignInvestorProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(ForeignInvestorProperty, Value)
+      End Set
+    End Property
 #End Region
 
 #Region " Child Lists "
@@ -623,7 +637,7 @@ Namespace Investors
         .ServerRuleFunction = Function(c)
                                 Dim errors As String = ""
                                 If Not Singular.Misc.IsNullNothingOrEmpty(c.IDNo) Then
-                                  If Not Singular.Misc.IDNumber.ValidIDNumber(c.IDNo, errors) Then
+                                  If Not Singular.Misc.IDNumber.ValidIDNumber(c.IDNo, errors, c.ForeignInvestor) Then
                                     Return errors
                                   Else
                                     If c.InvestorStatusID >= 6 AndAlso c.IDNo <> c.OriginalIDNo Then

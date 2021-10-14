@@ -1,0 +1,110 @@
+import { Attributes, List, ModelBase, NeoModel, Rules, Validation } from '@singularsystems/neo-core';
+
+@NeoModel
+export class PortfolioBalance extends ModelBase {
+
+    public portfolioID: number = 0;
+
+    public portfolioTypeID: number = 0;
+
+    public taxFreeInd: boolean = false;
+
+    @Attributes.Float()
+    public cashAvailable: number = 0.0;
+
+    @Attributes.Float()
+    public totalBalance: number = 0.0;
+
+    @Attributes.Float()
+    public availableBalance: number = 0.0;
+
+    @Rules.Required()
+    @Attributes.Date()
+    public valuationDate: Date | null = null;
+
+    @Attributes.Float()
+    public pendingBalance: number = 0.0;
+
+    @Attributes.Float()
+    public irr: number = 0.0;
+
+    @Attributes.Float()
+    public netContributions: number = 0.0;
+
+    @Attributes.Float()
+    public dividends: number = 0.0;
+
+    public instruments = new List(PortfolioInstrumentBalance);
+
+    // Client only properties / methods
+
+    protected addBusinessRules(rules: Validation.Rules<this>) {
+        super.addBusinessRules(rules);
+    }
+
+    public toString(): string {
+        if (this.isNew) {
+            return "New portfolio balance";
+        } else {
+            return "Portfolio Balance";
+        }
+    }
+}
+
+@NeoModel
+export class PortfolioInstrumentBalance extends ModelBase {
+
+    public instrument: string = "";
+
+    public instrumentCode: string = "";
+
+    @Attributes.Float()
+    public price: number = 0.0;
+
+    @Attributes.Float()
+    public unitsAvailable: number = 0.0;
+
+    @Attributes.Float()
+    public unitsTotal: number = 0.0;
+
+    @Attributes.Float()
+    public unitsReserved: number = 0.0;
+
+    @Attributes.Float()
+    public valueTotal: number = 0.0;
+
+    @Attributes.Float()
+    public valueReserved: number = 0.0;
+
+    @Attributes.Float()
+    public valueAvailable: number = 0.0;
+
+    @Attributes.Float()
+    public valueAccrued: number = 0.0;
+
+    @Rules.Required()
+    @Attributes.Date()
+    public priceDate: Date | null = null;
+
+    @Attributes.Float()
+    public unitsPending: number = 0.0;
+
+    @Attributes.Float()
+    public valuePending: number = 0.0;
+
+    public hasTradeCosts: boolean = false;
+
+    // Client only properties / methods
+
+    protected addBusinessRules(rules: Validation.Rules<this>) {
+        super.addBusinessRules(rules);
+    }
+
+    public toString(): string {
+        if (this.isNew || !this.instrument) {
+            return "New portfolio instrument balance";
+        } else {
+            return this.instrument;
+        }
+    }
+}
