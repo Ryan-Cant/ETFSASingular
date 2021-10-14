@@ -1,7 +1,8 @@
-import { Attributes, ModelBase, NeoModel, Validation } from '@singularsystems/neo-core';
+import { Attributes, NeoModel, Validation } from '@singularsystems/neo-core';
+import ApiModelBase from '../ApiModelBase';
 
 @NeoModel
-export default class FAQ extends ModelBase {
+export default class FAQ extends ApiModelBase {
 
     @Attributes.Integer()
     public faqid: number = 0;

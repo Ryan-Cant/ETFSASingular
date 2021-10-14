@@ -1,7 +1,8 @@
-import { ModelBase, NeoModel, Utils, Validation } from '@singularsystems/neo-core';
+import { NeoModel, Utils, Validation } from '@singularsystems/neo-core';
+import ApiModelBase from '../ApiModelBase';
 
 @NeoModel
-export default class InvestorDocument extends ModelBase {
+export default class InvestorDocument extends ApiModelBase {
 
     public guid: string = Utils.emptyGuid();
 

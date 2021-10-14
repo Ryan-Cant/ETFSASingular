@@ -1,7 +1,8 @@
-import { ModelBase, NeoModel, Validation } from '@singularsystems/neo-core';
+import { NeoModel, Validation } from '@singularsystems/neo-core';
+import ApiModelBase from '../ApiModelBase';
 
 @NeoModel
-export default class Province extends ModelBase {
+export default class Province extends ApiModelBase {
 
     public provinceID: number = 0;
 

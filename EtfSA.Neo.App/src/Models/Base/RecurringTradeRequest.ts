@@ -1,7 +1,8 @@
-import { Attributes, ModelBase, NeoModel, Validation } from '@singularsystems/neo-core';
+import { Attributes, NeoModel, Validation } from '@singularsystems/neo-core';
+import ApiModelBase from '../ApiModelBase';
 
 @NeoModel
-export class RecurringTradeRequest extends ModelBase {
+export class RecurringTradeRequest extends ApiModelBase {
 
     public recurringTradeRequestID: number = 0;
 
@@ -33,7 +34,7 @@ export class RecurringTradeRequest extends ModelBase {
 }
 
 @NeoModel
-export class RecurringTradeRequestPost extends ModelBase {
+export class RecurringTradeRequestPost extends ApiModelBase {
 
     public portfolioTypeID: number = 0;
 
@@ -63,7 +64,7 @@ export class RecurringTradeRequestPost extends ModelBase {
 }
 
 @NeoModel
-export class RecurringTradeRequestCancel extends ModelBase {
+export class RecurringTradeRequestCancel extends ApiModelBase {
 
     public portfolioTypeID: number = 0;
 
@@ -85,7 +86,7 @@ export class RecurringTradeRequestCancel extends ModelBase {
 }
 
 @NeoModel
-export class DebitOrderDays extends ModelBase {
+export class DebitOrderDays extends ApiModelBase {
 
     @Attributes.Integer()
     public dayOfMonth: number = 0;

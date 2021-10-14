@@ -8,7 +8,6 @@ import RegisterVM from '../Views/RegisterVM';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import { DocumentTypes } from '../../Models/Registration/Enums/DocumentTypes';
 import APIResponse from '../../Models/APIResponse';
-import Registration from '../../Models/Registration/Registration';
 import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
 
 export interface IIdentificationComponentProps {
@@ -145,8 +144,8 @@ export default class IdentificationComponent extends React.Component<IIdentifica
                                 <Neo.FileContext
                                     uploadEndpoint={viewModel.documentApiClient.getDocumentUploadUrl()}
                                     additionalData={{
-                                        ["IDNo"]: viewModel.idNo,
-                                        ["IDType"]: viewModel.selectedIDType === IDType['ID Book'] ? DocumentTypes.IDBook : DocumentTypes.Passport
+                                        "IDNo": viewModel.idNo,
+                                        "IDType": viewModel.selectedIDType === IDType['ID Book'] ? DocumentTypes.IDBook : DocumentTypes.Passport
                                     }}
                                     afterUpload={this.afterUpload.bind(this)}
                                     allowedExtensions={viewModel.allowedExtensions}
@@ -167,8 +166,8 @@ export default class IdentificationComponent extends React.Component<IIdentifica
                                     uploadEndpoint={this.props.viewModel.documentApiClient.getDocumentUploadUrl()}
                                     afterUpload={this.afterUploadFrontCard.bind(this)}
                                     additionalData={{
-                                        ["IDNo"]: viewModel.idNo,
-                                        ["IDType"]: DocumentTypes.IDCard
+                                        "IDNo" : viewModel.idNo,
+                                        "IDType": DocumentTypes.IDCard
                                     }}
                                     allowedExtensions={viewModel.allowedExtensions}>
                                     <Neo.FileDropArea>
@@ -185,8 +184,8 @@ export default class IdentificationComponent extends React.Component<IIdentifica
                                     uploadEndpoint={this.props.viewModel.documentApiClient.getDocumentUploadUrl()}
                                     afterUpload={this.afterUploadBackCard.bind(this)}
                                     additionalData={{
-                                        ["IDNo"]: viewModel.idNo,
-                                        ["IDType"]: DocumentTypes.IDCard
+                                        "IDNo": viewModel.idNo,
+                                        "IDType": DocumentTypes.IDCard
                                     }}
                                     allowedExtensions={viewModel.allowedExtensions}>
                                     <Neo.FileDropArea>

@@ -1,7 +1,8 @@
-import { Attributes, ModelBase, NeoModel, Validation } from '@singularsystems/neo-core';
+import { Attributes, NeoModel, Validation } from '@singularsystems/neo-core';
+import ApiModelBase from '../ApiModelBase';
 
 @NeoModel
-export default class MaintenanceDocument extends ModelBase {
+export default class MaintenanceDocument extends ApiModelBase {
 
     public maintenanceDocumentID: number = 0;
 

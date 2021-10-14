@@ -1,7 +1,8 @@
-import { Attributes, ModelBase, NeoModel, Validation } from '@singularsystems/neo-core';
+import { Attributes, NeoModel, Validation } from '@singularsystems/neo-core';
+import ApiModelBase from '../ApiModelBase';
 
 @NeoModel
-export default class Instrument extends ModelBase {
+export default class Instrument extends ApiModelBase {
 
     public instrumentID: number = 0;
 

@@ -1,7 +1,8 @@
-import { Attributes, List, ModelBase, NeoModel, Rules, Validation } from '@singularsystems/neo-core';
+import { Attributes, List, NeoModel, Rules, Validation } from '@singularsystems/neo-core';
+import ApiModelBase from '../ApiModelBase';
 
 @NeoModel
-export class PortfolioBalance extends ModelBase {
+export class PortfolioBalance extends ApiModelBase {
 
     public portfolioID: number = 0;
 
@@ -52,7 +53,7 @@ export class PortfolioBalance extends ModelBase {
 }
 
 @NeoModel
-export class PortfolioInstrumentBalance extends ModelBase {
+export class PortfolioInstrumentBalance extends ApiModelBase {
 
     public instrument: string = "";
 
