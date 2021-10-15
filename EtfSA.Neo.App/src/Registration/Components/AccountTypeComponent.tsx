@@ -47,8 +47,8 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
     private appLayout = AppService.get(Types.Services.AppLayout); 
 
     componentDidMount() {
-        this.appLayout.currentRegistrationState = "2"
-        this.appLayout.TotalRegistrationState = "8"
+        this.appLayout.currentRegistrationState = RegistrationState.AccountType
+        this.appLayout.TotalRegistrationState = RegistrationState.Mandate
         this.appLayout.TotalRegistrationStateString = "Identification"
         this.appLayout.CurrentRegistrationStateString = "Account Type"
     }

@@ -788,11 +788,12 @@ Namespace Integration
       Try
 
         Dim NewSalt = Uri.EscapeDataString(Convert.ToBase64String(Security.Crypto.CreateSalt()))
+        NewSalt = NewSalt.Replace("%", "")
         Dim EmailVerification = Security.EmailVerification.NewEmailVerification
         With EmailVerification
           .EmailAddress = EmailAddress
           .EmailVerificationTypeID = EmailVerificationTypeID
-          .PrimaryKeyID = PrimaryKeyID
+          .PrimaryKeyID = PrimaryKeyID '
           .Salt = NewSalt
         End With
 

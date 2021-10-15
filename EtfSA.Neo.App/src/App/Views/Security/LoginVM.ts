@@ -6,6 +6,7 @@ import LoginDetails from '../../../Models/Security/LoginDetails';
 import RegisterView from '../../../Registration/Views/RegisterView';
 import LoginResult from '../../../Models/Security/LoginResult';
 import Home from '../../../Home';
+import { RegistrationState } from '../../../Models/Registration/Enums/RegistrationState'
 
 @NeoModel
 export default class LoginVM extends Views.ViewModelBase {
@@ -50,7 +51,7 @@ export default class LoginVM extends Views.ViewModelBase {
         if (this.authenticationService.user?.investorID){
             const response = await this.investorApiClient.checkRegistrationState(this.authenticationService.user?.investorID);
             if(response){
-                if (response.data.investorStatusID < 9) {
+                if (response.data.investorStatusID < RegistrationState.Mandate) {
                     this.navigation.navigateToView(RegisterView, response.data.investorStatusID)
                 } else {
                     this.navigation.navigateToView(Home)

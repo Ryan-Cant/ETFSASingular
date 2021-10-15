@@ -9,6 +9,7 @@ import { injectable } from 'inversify';
 import { OTPComponentVM } from './OTPComponent';
 import RegisterVM from '../Views/RegisterVM';
 import { OtpType } from '../../Models/Registration/Enums/OtpType';
+import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
 
 export interface IRegistrationPersonalDetailsComponentProps {
     viewModel: RegistrationPersonalDetailsComponentVM;
@@ -44,8 +45,8 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
     private appLayout = AppService.get(Types.Services.AppLayout);
 
     componentDidMount() {
-        this.appLayout.currentRegistrationState = "1"
-        this.appLayout.TotalRegistrationState = "8"
+        this.appLayout.currentRegistrationState = RegistrationState.PersonalDetails
+        this.appLayout.TotalRegistrationState = RegistrationState.Mandate
         this.appLayout.TotalRegistrationStateString = "Account Type"
         this.appLayout.CurrentRegistrationStateString = "Personal Details"
         this.appLayout.sideBarState = "hidden";

@@ -1,5 +1,5 @@
 export enum OtpState {
     None = 0,
-    CellNo = 1,
-    Email = 2,
+    Email = 1,
+    CellNo = 2
 }

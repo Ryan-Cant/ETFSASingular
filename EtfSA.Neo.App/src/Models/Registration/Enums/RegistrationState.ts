@@ -5,8 +5,7 @@ export enum RegistrationState {
     PoliticalSensitivity = 4,
     ProofOfResidence = 5,
     BankDetails = 6,
-    ThirdPartyBankDetails = 7,
-    TaxDetails = 8,
-    Mandate = 9,
-    AccountCreated = 10
+    TaxDetails = 7,
+    Mandate = 8,
+    AccountCreated = 9
 }

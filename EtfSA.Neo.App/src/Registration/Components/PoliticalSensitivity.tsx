@@ -5,6 +5,7 @@ import { NeoModel } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../App/Services/AppService';
 import { injectable } from 'inversify';
 import RegisterVM from '../Views/RegisterVM';
+import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
 
 export interface IPoliticalSensitivityComponentProps {
     viewModel: PoliticalSensitivityComponentVM;
@@ -32,8 +33,8 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
     private appLayout = AppService.get(Types.Services.AppLayout);
 
     componentDidMount() {
-        this.appLayout.currentRegistrationState = "4"
-        this.appLayout.TotalRegistrationState = "8"
+        this.appLayout.currentRegistrationState = RegistrationState.PoliticalSensitivity
+        this.appLayout.TotalRegistrationState = RegistrationState.Mandate
         this.appLayout.TotalRegistrationStateString = "Proof of residence"
         this.appLayout.CurrentRegistrationStateString = "Political Sensitivity"
         this.appLayout.sideBarState = "hidden";

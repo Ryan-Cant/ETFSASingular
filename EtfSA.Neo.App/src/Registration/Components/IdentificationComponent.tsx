@@ -9,16 +9,11 @@ import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import { DocumentTypes } from '../../Models/Registration/Enums/DocumentTypes';
 import APIResponse from '../../Models/APIResponse';
 import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
+import { IDType } from '../../Models/Registration/Enums/IDType';
 
 export interface IIdentificationComponentProps {
     viewModel: IdentificationComponentVM;
     registerVM: RegisterVM;
-}
-
-export enum IDType {
-    "ID Book" = 1,
-    "ID Card" = 2,
-    Passport = 3
 }
 
 @injectable()
@@ -57,7 +52,7 @@ export class IdentificationComponentVM extends Views.ViewModelBase {
     public setIDType() {
         if (this.selectedIDType === IDType['ID Book']) {
             this.idType = DocumentTypes.IDBook;
-        } else if (this.selectedIDType === IDType['ID Card']) {
+        } else if (this.selectedIDType === IDType.IDCard) {
             this.idType = DocumentTypes.IDCard;
         } else if (this.selectedIDType === IDType.Passport) {
             this.idType = DocumentTypes.Passport;
@@ -72,8 +67,8 @@ export default class IdentificationComponent extends React.Component<IIdentifica
     private appLayout = AppService.get(Types.Services.AppLayout);
 
     componentDidMount() {
-        this.appLayout.currentRegistrationState = "3"
-        this.appLayout.TotalRegistrationState = "8"
+        this.appLayout.currentRegistrationState = RegistrationState.Identification
+        this.appLayout.TotalRegistrationState = RegistrationState.Mandate
         this.appLayout.TotalRegistrationStateString = "Political Sensitivity"
         this.appLayout.CurrentRegistrationStateString = "Identification"
         this.appLayout.sideBarState = "hidden";
@@ -81,43 +76,37 @@ export default class IdentificationComponent extends React.Component<IIdentifica
     }
 
     private afterUpload(APIResponse: APIResponse) {
-        if (APIResponse.success && this.props.viewModel.selectedIDType !== IDType['ID Card']) {
-            this.props.viewModel.taskRunner.run("Uploading Document", async () => {
+        if (APIResponse.success && this.props.viewModel.selectedIDType !== IDType.IDCard) {
                 this.props.viewModel.documentIDUploaded = true;
                 var Msg = "You have successfully uploaded your " + (this.props.viewModel.selectedIDType === IDType['ID Book'] ? "ID Book" : "Passport");
                 NotifyUtils.addSuccess("Success", Msg, NotificationDuration.Standard);
                 this.props.registerVM.registerParams.registrationState = RegistrationState.PoliticalSensitivity;
-            });
         }
     };
 
     private afterUploadFrontCard(APIResponse: APIResponse) {
-        if (APIResponse.success && this.props.viewModel.selectedIDType === IDType['ID Card']) {
-            this.props.viewModel.taskRunner.run("Uploading ID Cards", async () => {
+        if (APIResponse.success && this.props.viewModel.selectedIDType === IDType.IDCard) {
                 this.props.viewModel.documentCardFrontUploaded = true;
                 this.props.viewModel.documentCardFrontUploadedID = parseInt(APIResponse.additionalData);
                 if (this.props.viewModel.documentCardFrontUploaded && this.props.viewModel.documentCardBackUploaded) {
                     this.combineIDCards()
                 }
-            })
         }
     }
 
     private afterUploadBackCard(APIResponse: APIResponse) {
-        if (APIResponse.success && this.props.viewModel.selectedIDType === IDType['ID Card']) {
-            this.props.viewModel.taskRunner.run("Uploading ID Cards", async () => {
+        if (APIResponse.success && this.props.viewModel.selectedIDType === IDType.IDCard) {
                 this.props.viewModel.documentCardBackUploaded = true;
                 this.props.viewModel.documentCardBackUploadedID = parseInt(APIResponse.additionalData)
                 if (this.props.viewModel.documentCardFrontUploaded && this.props.viewModel.documentCardBackUploaded) {
                     this.combineIDCards()
                 }
-            })
         }
     }
 
     private async combineIDCards() {
         this.props.viewModel.taskRunner.run("Combining ID Cards", async () => {
-            var response = await this.props.viewModel.documentApiClient.combineIDCardDocuments(this.props.viewModel.documentCardFrontUploadedID, this.props.viewModel.documentCardBackUploadedID,)
+            var response = await this.props.viewModel.documentApiClient.combineIDCardDocuments(this.props.viewModel.documentCardFrontUploadedID, this.props.viewModel.documentCardBackUploadedID)
             if (response.data.success) {
                 NotifyUtils.addSuccess("Success", "You have successfully uploaded and combined your ID cards", NotificationDuration.Standard)
                 this.props.registerVM.registerParams.registrationState = RegistrationState.PoliticalSensitivity;
@@ -139,13 +128,13 @@ export default class IdentificationComponent extends React.Component<IIdentifica
                                 <Neo.FormGroup hidden={viewModel.selectedIDType === null} bind={viewModel.meta.idNo} label={viewModel.selectedIDType === IDType.Passport ? "Passport Number" : "ID Number"} />
                             </Neo.GridLayout>
 
-                            <Neo.Card hidden={viewModel.selectedIDType === null || viewModel.selectedIDType === IDType['ID Card'] || viewModel.idNo.length === 0} title={viewModel.selectedIDType === IDType['ID Book'] ? "ID Book" : "Passport"}  >
+                            <Neo.Card hidden={viewModel.selectedIDType === null || viewModel.selectedIDType === IDType.IDCard || viewModel.idNo.length === 0} title={viewModel.selectedIDType === IDType.IDBook ? "ID Book" : "Passport"}  >
 
                                 <Neo.FileContext
                                     uploadEndpoint={viewModel.documentApiClient.getDocumentUploadUrl()}
                                     additionalData={{
                                         "IDNo": viewModel.idNo,
-                                        "IDType": viewModel.selectedIDType === IDType['ID Book'] ? DocumentTypes.IDBook : DocumentTypes.Passport
+                                        "IDType": viewModel.selectedIDType === IDType.IDBook ? DocumentTypes.IDBook : DocumentTypes.Passport
                                     }}
                                     afterUpload={this.afterUpload.bind(this)}
                                     allowedExtensions={viewModel.allowedExtensions}
@@ -161,12 +150,12 @@ export default class IdentificationComponent extends React.Component<IIdentifica
 
                             </Neo.Card>
 
-                            <Neo.Card title="Front of your Card" hidden={viewModel.selectedIDType === null || viewModel.selectedIDType !== IDType['ID Card'] || viewModel.documentCardFrontUploadedID !== 0 || viewModel.idNo.length === 0} >
+                            <Neo.Card title="Front of your Card" hidden={viewModel.selectedIDType === null || viewModel.selectedIDType !== IDType.IDCard || viewModel.documentCardFrontUploadedID !== 0 || viewModel.idNo.length === 0} >
                                 <Neo.FileContext
                                     uploadEndpoint={this.props.viewModel.documentApiClient.getDocumentUploadUrl()}
                                     afterUpload={this.afterUploadFrontCard.bind(this)}
                                     additionalData={{
-                                        "IDNo" : viewModel.idNo,
+                                        "IDNo": viewModel.idNo,
                                         "IDType": DocumentTypes.IDCard
                                     }}
                                     allowedExtensions={viewModel.allowedExtensions}>
@@ -179,7 +168,7 @@ export default class IdentificationComponent extends React.Component<IIdentifica
                                 </Neo.FileContext>
                             </Neo.Card>
 
-                            <Neo.Card title="Back of your Card" hidden={viewModel.selectedIDType === null || viewModel.selectedIDType !== IDType['ID Card'] || viewModel.documentCardBackUploadedID !== 0 || viewModel.idNo.length === 0} >
+                            <Neo.Card title="Back of your Card" hidden={viewModel.selectedIDType === null || viewModel.selectedIDType !== IDType.IDCard || viewModel.documentCardBackUploadedID !== 0 || viewModel.idNo.length === 0} >
                                 <Neo.FileContext
                                     uploadEndpoint={this.props.viewModel.documentApiClient.getDocumentUploadUrl()}
                                     afterUpload={this.afterUploadBackCard.bind(this)}

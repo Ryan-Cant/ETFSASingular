@@ -102,7 +102,7 @@
               {
                 try
                 {
-                  ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 1);
+                  //ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 1);
                 }
                 catch (Exception)
                 {

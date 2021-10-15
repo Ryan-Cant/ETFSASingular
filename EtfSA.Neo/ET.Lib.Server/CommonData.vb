@@ -377,8 +377,8 @@ Public Class CommonData
     End Enum
 
     Public Enum OTPType As Integer
-      Cellphone = 1
-      Email = 2
+      Email = 1
+      Cellphone = 2
     End Enum
 
   End Class
