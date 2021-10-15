@@ -17,8 +17,8 @@
 				"serverAlternatePaths": []
 			},
 			"src": {
-				"serverModelPath": "",
-				"serverApiPath": "",
+				"serverModelPath": "..\\EtfSA.Neo\\ET.Api.Models",
+				"serverApiPath": "..\\EtfSA.Neo\\ET.Api",
 				"serverAlternatePaths": []
 			}
 		},

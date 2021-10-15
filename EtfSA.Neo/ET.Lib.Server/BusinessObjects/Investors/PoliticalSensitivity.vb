@@ -11,7 +11,7 @@ Imports Singular.DataAnnotations
 Imports System.Data.SqlClient
 
 
-Namespace Investor
+Namespace Investors
 
   <Serializable()>
   Public Class PoliticalSensitivity
@@ -210,6 +210,17 @@ Namespace Investor
 
     End Function
 
+    Public Shared Function GetPoliticalSensitivity() As PoliticalSensitivity
+
+      Dim list As PoliticalSensitivityList = PoliticalSensitivityList.GetPoliticalSensitivityList()
+      If list.Count = 1 Then
+        Return list(0)
+      Else
+        Return Nothing
+      End If
+
+    End Function
+
     Protected Sub Fetch(sdr As SafeDataReader)
 
       Using BypassPropertyChecks
@@ -240,13 +251,13 @@ Namespace Investor
 
       AddPrimaryKeyParam(cm, PoliticalSensitivityIDProperty)
 
-      cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
+      cm.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
       cm.Parameters.AddWithValue("@AssociatedInd", GetProperty(AssociatedIndProperty))
       cm.Parameters.AddWithValue("@Jurisdiction", GetProperty(JurisdictionProperty))
       cm.Parameters.AddWithValue("@Duration", GetProperty(DurationProperty))
       cm.Parameters.AddWithValue("@Year", GetProperty(YearProperty))
       cm.Parameters.AddWithValue("@Position", GetProperty(PositionProperty))
-      cm.Parameters.AddWithValue("@CreatedBy", GetProperty(CreatedByProperty))
+      cm.Parameters.AddWithValue("@CreatedBy", Security.ETWebSecurity.CurrentIdentity.UserID)
 
       Return Sub(scm)
                ' Post Save

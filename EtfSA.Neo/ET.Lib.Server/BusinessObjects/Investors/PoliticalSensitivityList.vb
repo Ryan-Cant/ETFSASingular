@@ -11,7 +11,7 @@ Imports Singular.DataAnnotations
 Imports System.Data.SqlClient
 
 
-Namespace Investor
+Namespace Investors
 
   <Serializable()>
   Public Class PoliticalSensitivityList
@@ -88,6 +88,7 @@ Namespace Investor
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getPoliticalSensitivityList"
+            cm.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

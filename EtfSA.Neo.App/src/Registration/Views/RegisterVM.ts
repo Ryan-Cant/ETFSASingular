@@ -11,6 +11,7 @@ import Investor from '../../Models/Registration/Investor';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import { IdentificationComponentVM } from '../Components/IdentificationComponent';
 import { PoliticalSensitivityComponentVM } from '../Components/PoliticalSensitivity';
+import { ProofOfResidenceComponentVM } from '../Components/ProofOfResidenceComponent';
 
 @NeoModel
 export default class RegisterVM extends Views.ViewModelBase {
@@ -31,6 +32,7 @@ export default class RegisterVM extends Views.ViewModelBase {
     public accountTypeComponentVM = new AccountTypeComponentVM(this.taskRunner);
     public identificationComponentVM = new IdentificationComponentVM(this.taskRunner);
     public politicalSensitivityComponentVM = new PoliticalSensitivityComponentVM(this.taskRunner);
+    public proofOfResidenceComponentVM = new ProofOfResidenceComponentVM(this.taskRunner);
 
     public registration = new Registration();
     public investor = new Investor()
