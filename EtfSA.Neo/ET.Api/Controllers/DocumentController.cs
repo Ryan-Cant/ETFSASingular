@@ -169,7 +169,9 @@
           Response.Success = true;
           FrontDocument.DeleteSelfGeneric();
           BackDocument.DeleteSelfGeneric();
-        } else {
+        }
+        else
+        {
           if (save.Error != null)
           {
             throw save.Error;
@@ -226,6 +228,109 @@
       }
     }
 
+    /// <summary>
+    /// Inserts the supplied document and creates an Investor Document of Type ID Document
+    /// </summary>
+    /// <param name="form"></param>
+    [System.Web.Http.HttpPost]
+    [Route("upload-proof-of-address")]
+    public async Task<APIResponse> UploadProofOfAddress()
+    {
+      _ = Request ?? throw new ArgumentNullException(nameof(Request));
+
+      // Check if the request contains multipart/form-data.
+      if (!Request.Content.IsMimeMultipartContent())
+      {
+        throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
+      }
+
+      var provider = await Request.Content.ReadAsMultipartAsync<InMemoryMultipartFormDataStreamProvider>(new InMemoryMultipartFormDataStreamProvider());
+
+      //access form data
+      NameValueCollection formData = provider.FormData;
+
+      //access files
+      IList<HttpContent> files = provider.Files;
+
+      //Example: reading a file's stream like below
+      HttpContent uploadedFile = files[0];
+      Stream stream = await uploadedFile.ReadAsStreamAsync();
+
+      var Response = new APIResponse();
+      var ApiErrorList = new List<APIValidationMessage>();
+      var NewDocument = new Singular.Documents.Document();
+      using (var memoryStream = new MemoryStream())
+      {
+        stream.CopyTo(memoryStream);
+        NewDocument.Document = memoryStream.ToArray();
+        NewDocument.DocumentName = uploadedFile.Headers.ContentDisposition.FileName.Trim('_');
+        NewDocument.DocumentName = NewDocument.DocumentName.Trim('_');
+      }
+
+      try
+      {
+        // First Save Document
+        var Doc = NewDocument.Save();
+        if (Doc != null)
+        {
+
+          var Investor = ET.Lib.Investors.Investor.GetInvestor();
+
+          var InvestorDocument = ET.Lib.Investors.InvestorDocument.NewInvestorDocument();
+          InvestorDocument.DocumentID = Doc.DocumentID;
+          InvestorDocument.DocumentTypeID = (int)ET.Lib.CommonData.Enums.DocumentType.ProofOfAddress;
+
+          var save = InvestorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
+          Response.Success = save.Success;
+          Response.GUID = InvestorDocument.Guid;
+          Response.AdditionalData = Doc.DocumentID.ToString();
+
+          if (!save.Success)
+          {
+            if (save.Error != null)
+            {
+              throw save.Error;
+            }
+
+            APIHelpers.BuildErrorLists(ApiErrorList, InvestorDocument);
+            Response.APIValidationMessageList = ApiErrorList;
+          }
+          else
+          {
+            // Verify Document using This Is Me Method
+            Singular.SystemSettings.General.ResetSettings<ET.Lib.SystemSettings.CodeFuncAPISettings>();
+            if (!Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CodeFuncAPISettings>().BypassFicaSubmit)
+            {
+              try
+              {
+                //ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 1);
+              }
+              catch (Exception)
+              {
+                throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Automated FICA Verification Failed: Please Contact the call center for manual document verification.");
+              }
+            }
+          }
+        }
+        else
+        {
+          throw new System.Web.HttpException((int)HttpStatusCode.NotFound, "Document Not Found");
+        }
+      }
+      catch (Exception ex)
+      {
+        if (ex is System.Web.HttpException)
+        {
+          throw;
+        }
+        else
+        {
+          throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Document Failed to save");
+        }
+      }
+
+      return Response;
+    }
 
     [System.Web.Http.HttpGet]
     [AllowAnonymous]

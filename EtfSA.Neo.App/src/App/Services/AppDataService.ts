@@ -1,5 +1,7 @@
 import { Data } from '@singularsystems/neo-core';
 import { injectable } from 'inversify';
+import { AppService, Types } from '../../App/Services/AppService';
+
 
 export enum LifeTime {
     Short = 30,
@@ -8,6 +10,13 @@ export enum LifeTime {
 
 @injectable()
 export class AppDataService extends Data.CachedDataService {
-    // Register cached data here:
-    // public examples = this.register(this.apiClient.examples.get, LifeTime.Short);
+
+    constructor(
+        appDataCache = AppService.get(Types.Services.AppDataCache),
+        private provinceApi = AppService.get(Types.ApiClients.ProvinceApiClient)) {
+        super(appDataCache);
+     }
+
+    public provinces = this.register(this.provinceApi.getProvinces, LifeTime.Long);
+
 }

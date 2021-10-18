@@ -138,9 +138,9 @@
         IDNo = Investor.IDNo,
         BirthDate = Investor.BirthDate,
         TaxNumber = Investor.TaxNumber,
-
         AddressLine1 = Investor.AddressLine1,
         AddressLine2 = Investor.AddressLine2,
+        AddressLine3 = Investor.AddressLine3,
         City = Investor.City,
         Suburb = Investor.Suburb,
         PostalCode = Investor.PostalCode,
@@ -456,6 +456,7 @@
         Investor.TaxNumber = InvestorModel.TaxNumber;
         Investor.AddressLine1 = InvestorModel.AddressLine1;
         Investor.AddressLine2 = InvestorModel.AddressLine2;
+        Investor.AddressLine3 = InvestorModel.AddressLine3;
         Investor.City = InvestorModel.City;
         Investor.Suburb = InvestorModel.Suburb;
         Investor.PostalCode = InvestorModel.PostalCode;
@@ -466,6 +467,91 @@
         Investor.InvestorTypeID = InvestorModel.InvestorTypeID;
         Investor.ProvinceID = InvestorModel.ProvinceID;
         Investor.CountryID = InvestorModel.CountryID;
+
+        var Response = new APIResponse();
+        Singular.SaveHelper Save = Investor.TrySave(typeof(InvestorList));
+
+        Response.GUID = Investor.Guid;
+        Response.ObjectType = Investor.GetType().Name;
+        Response.Success = Save.Success;
+
+        if (!Save.Success)
+        {
+          if (Save.Error is object)
+          {
+            throw Save.Error;
+          }
+
+          var ApiErrorList = new List<APIValidationMessage>();
+          APIHelpers.BuildErrorLists(ApiErrorList, Investor);
+          Response.APIValidationMessageList = ApiErrorList;
+        }
+
+        return Response;
+      }
+      catch (Csla.DataPortalException DataPortalEx)
+      {
+        var InnerEx = DataPortalEx.InnerException;
+        if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
+        {
+          throw new System.Web.HttpException(500, $"A database error occurred: ({Singular.Debug.RecurseExceptionMessage(InnerEx)}");
+        }
+        else
+        {
+          throw;
+        }
+      }
+      catch (Exception)
+      {
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// This methods returns the current logged in investor's address details.
+    /// </summary>
+    [System.Web.Mvc.HttpGet]
+    [Route("get-investor-address-details")]
+    public Models.InvestorAddressDetail GetInvestorAddressDetails()
+    {
+
+      var Investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new Exception("Investor not found");
+      var InvestorModel = new Models.InvestorAddressDetail()
+      {
+        InvestorID = Investor.InvestorID,
+        AddressLine1 = Investor.AddressLine1,
+        AddressLine2 = Investor.AddressLine2,
+        AddressLine3 = Investor.AddressLine3,
+        City = Investor.City,
+        Suburb = Investor.Suburb,
+        PostalCode = Investor.PostalCode,
+        ProvinceID = (int)Investor.ProvinceID
+      };
+
+
+      return InvestorModel;
+    }
+
+
+    /// <summary>
+    /// Updates investor address details only.
+    /// </summary>
+    [HttpPut]
+    [Route("put-investor-address-details")]
+    public APIResponse PutInvestorAddressDetail([System.Web.Http.FromBody()] Models.InvestorAddressDetail InvestorAddressDetailModel)
+    {
+      var Investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
+
+      try
+      {
+        Investor.AddressLine1 = InvestorAddressDetailModel.AddressLine1;
+        Investor.AddressLine2 = InvestorAddressDetailModel.AddressLine2;
+        Investor.AddressLine3 = InvestorAddressDetailModel.AddressLine3;
+        Investor.City = InvestorAddressDetailModel.City;
+        Investor.Suburb = InvestorAddressDetailModel.Suburb;
+        Investor.PostalCode = InvestorAddressDetailModel.PostalCode;
+        Investor.ProvinceID = InvestorAddressDetailModel.ProvinceID;
+        Investor.CountryID = InvestorAddressDetailModel.CountryID;
 
         var Response = new APIResponse();
         Singular.SaveHelper Save = Investor.TrySave(typeof(InvestorList));

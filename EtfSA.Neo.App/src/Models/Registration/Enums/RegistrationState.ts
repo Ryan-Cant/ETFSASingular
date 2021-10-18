@@ -1,4 +1,5 @@
 export enum RegistrationState {
+    NoState = 99,
     PersonalDetails = 1,
     AccountType = 2,
     Identification = 3,

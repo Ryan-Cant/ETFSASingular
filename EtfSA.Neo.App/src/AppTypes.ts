@@ -10,6 +10,7 @@ import { IPortfolioApiClient } from './ApiClients/PortfolioApiClient';
 import { IInvestorApiClient } from './ApiClients/InvestorApiClient';
 import { IDocumentApiClient } from './ApiClients/DocumentApiClient';
 import { IPoliticalSensitivityApiClient } from './ApiClients/PoliticalSensitivityApiClient';
+import { IProvinceApiClient } from './ApiClients/ProvinceApiClient';
 
 const Types = {
     ApiClients: {
@@ -18,6 +19,7 @@ const Types = {
         PortfolioApiClient: new AppServices.ServiceIdentifier<IPortfolioApiClient>("PortfolioApiClient"),
         DocumentApiClient: new AppServices.ServiceIdentifier<IDocumentApiClient>("DocumentApiClient"),
         PoliticalSensitivityApiClient: new AppServices.ServiceIdentifier<IPoliticalSensitivityApiClient>("PoliticalSensitivityApiClient"),
+        ProvinceApiClient: new AppServices.ServiceIdentifier<IProvinceApiClient>("ProvinceApiClient"),
     },
     Services: {
         AppAuthenticationService: AppServices.NeoTypes.Security.AuthenticationService.asType<HeaderTokenAuthService>(),

@@ -29,7 +29,7 @@ export class PoliticalSensitivityComponentVM extends Views.ViewModelBase {
         super(taskRunner);
     }
 
-    public politicalSensitivity: PoliticalSensitivity = new PoliticalSensitivity;
+    public politicalSensitivity: PoliticalSensitivity = new PoliticalSensitivity();
 
     public yesNoSelection: YesNo | null = null;
 

@@ -15,7 +15,7 @@ export default class PoliticalSensitivity extends APIModelBase {
     public duration: string = "";
 
     @Attributes.Integer()
-    public year?: number;
+    public year: number = 0;
 
     public position: string = "";
 

@@ -14,7 +14,6 @@ export interface IDocumentApiClient {
      */
     getDocumentUploadUrl(): string;
 
-
     /**
      * Method used to fetch the document from the DB
      */
@@ -24,6 +23,14 @@ export interface IDocumentApiClient {
      * Method used to combine both the front and back ic cards into one document
      */
     combineIDCardDocuments(IDFront: number, IDBack: number): AxiosPromise<Model.PlainObject<APIResponse>>;
+
+    /**
+     * Uploads a document.
+     * Note: This method returns the url of the proof of address api endpoint. It performs no logic.
+     * @returns Status.
+     */
+    getDocumentProofOfAddressUploadUrl(): string;
+
 
 }
 
@@ -40,6 +47,10 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
 
     public getDocumentUploadUrl(): string {
         return `${this.apiPath}/insert-id-document`;
+    }
+    
+    public getDocumentProofOfAddressUploadUrl(): string {
+        return `${this.apiPath}/upload-proof-of-address`;
     }
 
     public combineIDCardDocuments(IDFront: number, IDBack: number): AxiosPromise<Model.PlainObject<APIResponse>> {
