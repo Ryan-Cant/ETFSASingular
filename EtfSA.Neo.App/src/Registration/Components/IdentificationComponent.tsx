@@ -50,7 +50,7 @@ export class IdentificationComponentVM extends Views.ViewModelBase {
     public idType: number = 0
 
     public setIDType() {
-        if (this.selectedIDType === IDType['ID Book']) {
+        if (this.selectedIDType === IDType.IDBook) {
             this.idType = DocumentTypes.IDBook;
         } else if (this.selectedIDType === IDType.IDCard) {
             this.idType = DocumentTypes.IDCard;
@@ -78,7 +78,7 @@ export default class IdentificationComponent extends React.Component<IIdentifica
     private afterUpload(APIResponse: APIResponse) {
         if (APIResponse.success && this.props.viewModel.selectedIDType !== IDType.IDCard) {
                 this.props.viewModel.documentIDUploaded = true;
-                var Msg = "You have successfully uploaded your " + (this.props.viewModel.selectedIDType === IDType['ID Book'] ? "ID Book" : "Passport");
+                var Msg = "You have successfully uploaded your " + (this.props.viewModel.selectedIDType === IDType.IDBook? "ID Book" : "Passport");
                 NotifyUtils.addSuccess("Success", Msg, NotificationDuration.Standard);
                 this.props.registerVM.registerParams.registrationState = RegistrationState.PoliticalSensitivity;
         }
