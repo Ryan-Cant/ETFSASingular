@@ -12,6 +12,9 @@
   using iText.Kernel.Pdf;
   using iText.Kernel.Utils;
   using System.Net.Http.Headers;
+  using System.Drawing;
+  using System.Drawing.Imaging;
+  using System.Data;
 
   [RoutePrefix("api/document")]
   public class DocumentController : System.Web.Http.ApiController
@@ -48,6 +51,15 @@
       string IDNumber = provider.FormData.Keys[0] == "IDNo" ? provider.FormData[0] : throw new Exception("ID No not provided for");
       var IDType = provider.FormData.Keys[1] == "IDType" ? provider.FormData[1] : throw new Exception("ID Type not provided for");
 
+      if(Int32.Parse(IDType) != 2)
+      {
+        var cProc = new Singular.CommandProc("[cmdProcs].[cmdRemoveOldInvestorIDDocuments]");
+        cProc.Parameters.AddWithValue("@InvestorID", ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID);
+        cProc.CommandType = CommandType.StoredProcedure;
+        cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
+        cProc = cProc.Execute();
+      }
+
       var Response = new APIResponse();
       var ApiErrorList = new List<APIValidationMessage>();
       var NewDocument = new Singular.Documents.Document();
@@ -67,8 +79,9 @@
         {
 
           var Investor = ET.Lib.Investors.Investor.GetInvestor();
-          Investor.ForeignInvestor = (Int32.Parse(IDType) == 1 || Int32.Parse(IDType) == 6) ? false : true;
+          Investor.ForeignInvestor = Int32.Parse(IDType) == 3 ? true : false;
           Investor.IDNo = IDNumber;
+          Investor.IDTypeID = Int32.Parse(IDType) == 3 ? (int)ET.Lib.CommonData.Enums.IDType.IDBook : (int)ET.Lib.CommonData.Enums.IDType.Passport;
 
           var investorSave = Investor.TrySave(typeof(ET.Lib.Investors.InvestorList));
 
@@ -77,7 +90,7 @@
 
             var InvestorDocument = ET.Lib.Investors.InvestorDocument.NewInvestorDocument();
             InvestorDocument.DocumentID = Doc.DocumentID;
-            InvestorDocument.DocumentTypeID = Int32.Parse(IDType);
+            InvestorDocument.DocumentTypeID = (int)ET.Lib.CommonData.Enums.DocumentType.Identity;
 
             var save = InvestorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
             Response.Success = save.Success;
@@ -147,12 +160,28 @@
       var BackDocument = Singular.Documents.Document.GetDocument(IDBack);
 
       var NewDocument = new Singular.Documents.Document();
-      NewDocument.Document = Combine(FrontDocument, BackDocument);
+
+      if (MimeTypes.MimeTypeMap.GetMimeType(FrontDocument.DocumentName) != MimeTypes.MimeTypeMap.GetMimeType(BackDocument.DocumentName))
+      {
+        throw new Exception("Unable to combine pdf and jpeg files. Please ensure both uploads are of the same file type.");
+      }
 
       string FrontDocumentName = FrontDocument.DocumentName.Replace(".pdf", "").Replace(".jpeg", "");
       string BackDocumentName = BackDocument.DocumentName.Replace(".pdf", "").Replace(".jpeg", "");
 
-      NewDocument.DocumentName = FrontDocumentName + " " + BackDocumentName + ".pdf";
+      if (FrontDocument.DocumentName.Contains(".pdf") || BackDocument.DocumentName.Contains(".pdf"))
+      {
+        NewDocument.Document = CombinePDFs(FrontDocument, BackDocument);
+        NewDocument.DocumentName = FrontDocumentName + " " + BackDocumentName + ".pdf";
+      }
+
+      if (FrontDocument.DocumentName.Contains(".jpeg") || BackDocument.DocumentName.Contains(".jpeg"))
+      {
+        NewDocument.Document = CombineImages(FrontDocument.Document, BackDocument.Document);
+        NewDocument.DocumentName = FrontDocumentName + " " + BackDocumentName + ".jpeg";
+      }
+
+
 
       var Doc = NewDocument.Save();
       if (Doc != null)
@@ -160,7 +189,7 @@
 
         var InvestorDocument = ET.Lib.Investors.InvestorDocument.NewInvestorDocument();
         InvestorDocument.DocumentID = Doc.DocumentID;
-        InvestorDocument.DocumentTypeID = (int)ET.Lib.CommonData.Enums.IDType.IDCard;
+        InvestorDocument.DocumentTypeID = (int)ET.Lib.CommonData.Enums.IDType.IDBook;
 
         var save = InvestorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
         if (save.Success)
@@ -183,7 +212,7 @@
       return Response;
     }
 
-    public byte[] Combine(Singular.Documents.Document FrontDocument, Singular.Documents.Document BackDocument)
+    public byte[] CombinePDFs(Singular.Documents.Document FrontDocument, Singular.Documents.Document BackDocument)
     {
       try
       {
@@ -226,6 +255,27 @@
 
         throw new Exception(ex.InnerException.ToString());
       }
+    }
+
+    private byte[] CombineImages(byte[] DocumentFront, byte[] DocumentBack)
+    {
+      byte[] mergedImageData = new byte[0];
+      using (var msBase = new MemoryStream(DocumentBack))
+      {
+        System.Drawing.Image imgBase = System.Drawing.Image.FromStream(msBase);
+        Graphics gBase = Graphics.FromImage(imgBase);
+        using (var msInfo = new MemoryStream(DocumentFront))
+        {
+          Image imgInfo = Image.FromStream(msInfo);
+          Graphics gInfo = Graphics.FromImage(imgInfo);
+          gBase.DrawImage(imgInfo, new Point(0, 0));
+          MemoryStream mergedImageStream = new MemoryStream();
+          imgBase.Save(mergedImageStream, ImageFormat.Png);
+          mergedImageData = mergedImageStream.ToArray();
+          mergedImageStream.Close();
+        }
+      }
+      return mergedImageData;
     }
 
     /// <summary>
@@ -395,6 +445,7 @@
               }
               catch (Exception)
               {
+                { }
                 throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Automated FICA Verification Failed: Please Contact the call center for manual document verification.");
               }
             }
