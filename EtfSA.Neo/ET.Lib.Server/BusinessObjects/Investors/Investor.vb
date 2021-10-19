@@ -490,7 +490,7 @@ Namespace Investors
 
     Public Shared ForeignInvestorProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ForeignInvestor)
     ''' <summary>
-    ''' Gets and sets the Tax Document Failed Reason value
+    ''' Gets and sets the Foreign Investor value
     ''' </summary>
     <Display(Name:="Foreign Investor", Description:="Determines whether the investor is local or foreign")>
     Public Property ForeignInvestor() As Boolean
@@ -499,6 +499,21 @@ Namespace Investors
       End Get
       Set(ByVal Value As Boolean)
         SetProperty(ForeignInvestorProperty, Value)
+      End Set
+    End Property
+
+
+    Public Shared IDTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.IDTypeID, 0)
+    ''' <summary>
+    ''' Gets and sets the ID Type ID value
+    ''' </summary>
+    <Display(Name:="ID Type", Description:="Determines what type of ID the investor has")>
+    Public Property IDTypeID() As Integer
+      Get
+        Return GetProperty(IDTypeIDProperty)
+      End Get
+      Set(ByVal Value As Integer)
+        SetProperty(IDTypeIDProperty, Value)
       End Set
     End Property
 #End Region
@@ -750,6 +765,7 @@ Namespace Investors
           LoadProperty(HideTourProperty, .GetBoolean(30))
           LoadProperty(InvestorFICAStatusIDTaxNumberProperty, .GetInt32(31))
           LoadProperty(TaxFailedReasonProperty, .GetString(32))
+          LoadProperty(IDTypeIDProperty, .GetInt32(33))
 
         End With
       End Using
@@ -801,6 +817,7 @@ Namespace Investors
       'cm.Parameters.AddWithValue("@InvestorStatusID", GetProperty(InvestorStatusIDProperty))
       cm.Parameters.AddWithValue("@HideTour", GetProperty(HideTourProperty))
       cm.Parameters.AddWithValue("@TaxFailedReason", GetProperty(TaxFailedReasonProperty))
+      cm.Parameters.AddWithValue("@IDTypeID", GetProperty(IDTypeIDProperty))
 
       Return Sub()
                'Post Save
