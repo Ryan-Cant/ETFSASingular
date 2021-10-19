@@ -67,7 +67,6 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
             if (response.data) {
                 if (response.data.success) {
                     this.props.registerViewParams.registerParams.otpState = OtpState.Email;
-                    this.props.viewModel.notifications.addSuccess("OTP", "OTP Entered correctly", NotificationDuration.Standard);
                     this.registerWithEmail();
                 } else {
                     this.props.viewModel.notifications.addDanger("OTP", "OTP Incorrect", NotificationDuration.Standard);

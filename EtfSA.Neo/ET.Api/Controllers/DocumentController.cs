@@ -51,7 +51,7 @@
       string IDNumber = provider.FormData.Keys[0] == "IDNo" ? provider.FormData[0] : throw new Exception("ID No not provided for");
       var IDType = provider.FormData.Keys[1] == "IDType" ? provider.FormData[1] : throw new Exception("ID Type not provided for");
 
-      if(Int32.Parse(IDType) != 2)
+      if (Int32.Parse(IDType) != 2)
       {
         var cProc = new Singular.CommandProc("[cmdProcs].[cmdRemoveOldInvestorIDDocuments]");
         cProc.Parameters.AddWithValue("@InvestorID", ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID);
@@ -177,7 +177,9 @@
 
       if (FrontDocument.DocumentName.Contains(".jpeg") || BackDocument.DocumentName.Contains(".jpeg"))
       {
-        NewDocument.Document = CombineImages(FrontDocument.Document, BackDocument.Document);
+
+        List<byte[]> Documents = new List<byte[]> { FrontDocument.Document, BackDocument.Document };
+        NewDocument.Document = CombineImages(Documents);
         NewDocument.DocumentName = FrontDocumentName + " " + BackDocumentName + ".jpeg";
       }
 
@@ -210,6 +212,15 @@
         }
       }
       return Response;
+    }
+
+    public static byte[] ImageToByteArray(Image img)
+    {
+      using (var stream = new MemoryStream())
+      {
+        img.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
+        return stream.ToArray();
+      }
     }
 
     public byte[] CombinePDFs(Singular.Documents.Document FrontDocument, Singular.Documents.Document BackDocument)
@@ -257,25 +268,69 @@
       }
     }
 
-    private byte[] CombineImages(byte[] DocumentFront, byte[] DocumentBack)
+    private byte[] CombineImages(List<byte[]> Documents)
     {
+
       byte[] mergedImageData = new byte[0];
-      using (var msBase = new MemoryStream(DocumentBack))
+
+      List<System.Drawing.Bitmap> images = new List<System.Drawing.Bitmap>();
+      System.Drawing.Bitmap finalImage = null;
+
+      try
       {
-        System.Drawing.Image imgBase = System.Drawing.Image.FromStream(msBase);
-        Graphics gBase = Graphics.FromImage(imgBase);
-        using (var msInfo = new MemoryStream(DocumentFront))
+        int width = 0;
+        int height = 0;
+
+        foreach (byte[] image in Documents)
         {
-          Image imgInfo = Image.FromStream(msInfo);
-          Graphics gInfo = Graphics.FromImage(imgInfo);
-          gBase.DrawImage(imgInfo, new Point(0, 0));
-          MemoryStream mergedImageStream = new MemoryStream();
-          imgBase.Save(mergedImageStream, ImageFormat.Png);
-          mergedImageData = mergedImageStream.ToArray();
-          mergedImageStream.Close();
+
+          var msInfo = new MemoryStream(image);
+          //create a Bitmap from the file and add it to the list
+          System.Drawing.Bitmap bitmap = new System.Drawing.Bitmap(msInfo);
+
+          //update the size of the final bitmap
+          width += bitmap.Width;
+          height = bitmap.Height > height ? bitmap.Height : height;
+
+          images.Add(bitmap);
+        }
+
+        //create a bitmap to hold the combined image
+        finalImage = new System.Drawing.Bitmap(width, height);
+
+        //get a graphics object from the image so we can draw on it
+        using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(finalImage))
+        {
+          //set background color
+          g.Clear(System.Drawing.Color.Black);
+
+          //go through each image and draw it on the final image
+          int offset = 0;
+          foreach (System.Drawing.Bitmap image in images)
+          {
+            g.DrawImage(image,
+              new System.Drawing.Rectangle(offset, 0, image.Width, image.Height));
+            offset += image.Width;
+          }
+        }
+        return ImageToByteArray(finalImage);
+      }
+      catch (Exception ex)
+      {
+        if (finalImage != null)
+          finalImage.Dispose();
+
+        throw ex;
+      }
+      finally
+      {
+        //clean up memory
+        foreach (System.Drawing.Bitmap image in images)
+        {
+          image.Dispose();
         }
       }
-      return mergedImageData;
+
     }
 
     /// <summary>

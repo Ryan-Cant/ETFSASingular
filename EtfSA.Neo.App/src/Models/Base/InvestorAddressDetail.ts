@@ -11,13 +11,13 @@ export default class InvestorAddressDetail extends APIModelBase {
     @Required()
     public provinceID: number = 0;
 
-    @Required()
+    @Required("Building or complex is required")
     public addressLine1: string = "";
 
-    @Required()
+    @Required("Address Line 1 is required")
     public addressLine2: string = "";
 
-    @Required()
+    @Required("Address Line 2 is required")
     public addressLine3: string = "";
 
     @Required()
@@ -34,8 +34,6 @@ export default class InvestorAddressDetail extends APIModelBase {
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
-
-        rules.failWhen(iad => iad.provinceID === 0, "A province is required")
     }
 
     public toString(): string {
