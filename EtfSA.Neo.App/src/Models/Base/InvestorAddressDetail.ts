@@ -5,19 +5,15 @@ import APIModelBase from '../Library/APIModelBase';
 @NeoModel
 export default class InvestorAddressDetail extends APIModelBase {
 
-    @Required()
     public countryID: number = 0;
 
-    @Required()
     public provinceID: number = 0;
 
-    @Required("Building or complex is required")
     public addressLine1: string = "";
 
     @Required("Address Line 1 is required")
     public addressLine2: string = "";
 
-    @Required("Address Line 2 is required")
     public addressLine3: string = "";
 
     @Required()
@@ -28,12 +24,18 @@ export default class InvestorAddressDetail extends APIModelBase {
 
     @Required()
     @Attributes.Integer()
+
+    @Required()
     public postalCode: string = "";
 
     // Client only properties / methods
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
+
+        rules.failWhen(iad => iad.provinceID === 0, "Province is required")
+
+        rules.failWhen(iad => iad.postalCode.length > 10, "Postal code must contain 10 or less characters")
     }
 
     public toString(): string {

@@ -261,6 +261,7 @@ Public Class CommonData
 
     Public Enum IDType As Integer
       IDBook = 1
+      IDCard = 2
       Passport = 7
     End Enum
 

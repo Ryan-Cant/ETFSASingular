@@ -9,7 +9,6 @@ import { RegistrationState } from '../../Models/Registration/Enums/RegistrationS
 import APIResponse from '../../Models/APIResponse';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import InvestorAddressDetail from '../../Models/Base/InvestorAddressDetail';
-import Province from '../../Models/Base/Province';
 
 export interface IProofOfResidenceComponentProps {
     viewModel: ProofOfResidenceComponentVM;
@@ -32,11 +31,11 @@ export class ProofOfResidenceComponentVM extends Views.ViewModelBase {
         super(taskRunner);
     }
 
-    public investorAddressDetail: InvestorAddressDetail = new InvestorAddressDetail;
+    public investorAddressDetail = new InvestorAddressDetail();
 
     public allowedExtensions: string[] = [".jpeg", ".pdf",];
 
-    public proofOfAddressUploaded: boolean = true;
+    public proofOfAddressUploaded: boolean = false;
 
     public provinceList = new Data.ApiClientDataSource(this.provinceApiClient.getProvinces);
 
@@ -68,20 +67,20 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
     afterUpload(APIResponse: APIResponse) {
         if (APIResponse.success) {
             this.props.viewModel.proofOfAddressUploaded = true;
-            NotifyUtils.addSuccess("Success", "You have successfully uploaded your proof of address ", NotificationDuration.Standard);
+            console.log(this.props.viewModel.investorAddressDetail.isValid)
+            NotifyUtils.addSuccess("Success", "You have successfully uploaded your proof of address document", NotificationDuration.Standard);
         }
     }
 
     updateInvestorAddress() {
         this.props.viewModel.taskRunner.run("Updating investor address details", async () => {
-            var response = await this.props.viewModel.investorApiClient.updateInvestorAddressDetail(this.props.viewModel.investorAddressDetail)
+            var response = await this.props.viewModel.investorApiClient.updateInvestorAddressDetail(this.props.viewModel.investorAddressDetail.toJSObject())
             if (response.data.success) {
                 this.props.viewModel.notifications.addSuccess("Address Details", "Your address details have been successfully updated", NotificationDuration.Standard);
                 this.props.registerVM.registerParams.registrationState = RegistrationState.BankDetails
             }
         })
     }
-
 
     public render() {
 
@@ -100,7 +99,7 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
                             </Neo.GridLayout>
                             <Neo.GridLayout md={2} lg={2}  >
                                 <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.provinceID} select={{ itemSource: viewModel.provinceList }} />
-                                <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.postalCode} />
+                                <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.postalCode} maxLength={10} />
                             </Neo.GridLayout>
                         </Neo.Card>
 
@@ -113,7 +112,7 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
                             >
                                 <Neo.FileDropArea>
                                     <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
-                                    <p className="upload-text">Drag your file here or browse to upload.</p>
+                                    <p className="upload-text">Drag your file here or browse to {!viewModel.proofOfAddressUploaded ? "upload" : "update"}.</p>
                                     <p className="file-type-text">Jpeg or pdf</p>
                                     <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
                                 </Neo.FileDropArea>
@@ -123,8 +122,6 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
                                 <Neo.Button className="NextStep" onClick={this.updateInvestorAddress.bind(this)} disabled={!viewModel.investorAddressDetail.isValid || !viewModel.proofOfAddressUploaded} >Next Step</Neo.Button>
                             </div>
                         </Neo.Card>
-
-
                     </div>
                 </section>
             </div >
