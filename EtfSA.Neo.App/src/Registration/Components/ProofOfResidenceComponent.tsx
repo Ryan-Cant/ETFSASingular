@@ -37,7 +37,7 @@ export class ProofOfResidenceComponentVM extends Views.ViewModelBase {
 
     public proofOfAddressUploaded: boolean = false;
 
-    public provinceList = new Data.ApiClientDataSource(this.provinceApiClient.getProvinces);
+    public provinceList = new Data.ApiClientDataSource(this.provinceApiClient.getProvinceList);
 
     initialise() {
         this.taskRunner.run("Fetching investor address details", async () => {

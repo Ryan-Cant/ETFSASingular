@@ -4,11 +4,6 @@
   public class InvestorAddressDetail : APIModelBase
   {
     /// <summary>
-    /// Investor ID.
-    /// </summary>
-    public int InvestorID { get; set; }
-
-    /// <summary>
     /// Unique identifier defining the Country of Residence of the investor.
     /// </summary>
     public int CountryID { get; set; }

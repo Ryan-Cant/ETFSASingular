@@ -321,7 +321,7 @@ Public Class CommonData
       ProofOfAddress = 2
       BankStatement = 3
       TaxDocument = 5
-
+      DebitOrderAuthority = 8
     End Enum
 
     Public Enum TradeType As Integer

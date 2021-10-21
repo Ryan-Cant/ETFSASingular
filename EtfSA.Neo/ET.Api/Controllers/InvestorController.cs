@@ -518,7 +518,6 @@
       var Investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new Exception("Investor not found");
       var InvestorModel = new Models.InvestorAddressDetail()
       {
-        InvestorID = Investor.InvestorID,
         AddressLine1 = Investor.AddressLine1,
         AddressLine2 = Investor.AddressLine2,
         AddressLine3 = Investor.AddressLine3,

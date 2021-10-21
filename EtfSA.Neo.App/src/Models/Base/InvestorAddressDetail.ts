@@ -1,5 +1,4 @@
-import { Attributes, NeoModel, Validation } from '@singularsystems/neo-core';
-import { Required } from '@singularsystems/neo-core/dist/Validation/Decorators';
+import { NeoModel, Rules, Validation } from '@singularsystems/neo-core';
 import APIModelBase from '../Library/APIModelBase';
 
 @NeoModel
@@ -11,21 +10,18 @@ export default class InvestorAddressDetail extends APIModelBase {
 
     public addressLine1: string = "";
 
-    @Required("Address Line 1 is required")
+    @Rules.Required("Address Line 1 is required")
     public addressLine2: string = "";
 
     public addressLine3: string = "";
 
-    @Required()
+    @Rules.Required()
     public city: string = "";
 
-    @Required()
+    @Rules.Required()
     public suburb: string = "";
 
-    @Required()
-    @Attributes.Integer()
-
-    @Required()
+    @Rules.Required()
     public postalCode: string = "";
 
     // Client only properties / methods

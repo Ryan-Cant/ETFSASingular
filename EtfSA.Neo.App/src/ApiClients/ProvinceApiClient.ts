@@ -10,7 +10,7 @@ export interface IProvinceApiClient {
     /**
      * Method fetch the provinces.
      */
-     getProvinces(): AxiosPromise<List<Model.PlainObject<Province>>>;
+     getProvinceList(): AxiosPromise<List<Model.PlainObject<Province>>>;
 }
 
 @injectable()
@@ -20,7 +20,7 @@ export default class ProvinceApiClient extends Data.ApiClientBase implements IPr
         super(`${config.apiPath}/province`);
     }
 
-    public getProvinces(): AxiosPromise<List<Model.PlainObject<Province>>> {
+    public getProvinceList(): AxiosPromise<List<Model.PlainObject<Province>>> {
         return this.axios.get(`${this.apiPath}/get-province`)
     }
 

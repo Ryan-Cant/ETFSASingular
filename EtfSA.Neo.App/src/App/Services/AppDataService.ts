@@ -17,6 +17,6 @@ export class AppDataService extends Data.CachedDataService {
         super(appDataCache);
      }
 
-    public provinces = this.register(this.provinceApi.getProvinces, LifeTime.Long);
+    public provinces = this.register(this.provinceApi.getProvinceList, LifeTime.Long);
 
 }

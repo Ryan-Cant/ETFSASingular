@@ -15,6 +15,7 @@
   using System.Drawing;
   using System.Drawing.Imaging;
   using System.Data;
+  using Microsoft.AspNetCore.Mvc;
 
   [RoutePrefix("api/document")]
   public class DocumentController : System.Web.Http.ApiController
@@ -24,7 +25,7 @@
     /// Inserts the supplied document and creates an Investor Document of Type ID Document
     /// </summary>
     [System.Web.Http.HttpPost]
-    [Route("insert-id-document")]
+    [System.Web.Http.Route("insert-id-document")]
     public async Task<APIResponse> InsertIDDocument()
     {
       _ = Request ?? throw new ArgumentNullException(nameof(Request));
@@ -52,12 +53,7 @@
 
       if (Int32.Parse(IDType) != (int)ET.Lib.CommonData.Enums.IDType.IDCard)
       {
-        var cProc = new Singular.CommandProc("[cmdProcs].[cmdRemoveOldInvestorDocuments]");
-        cProc.Parameters.AddWithValue("@InvestorID", ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID);
-        cProc.Parameters.AddWithValue("@DocumentTypeID", ET.Lib.CommonData.Enums.DocumentType.Identity);
-        cProc.CommandType = CommandType.StoredProcedure;
-        cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
-        cProc = cProc.Execute();
+        RemoveOldDocument((int)ET.Lib.CommonData.Enums.DocumentType.Identity);
       }
 
       var Response = new APIResponse();
@@ -150,7 +146,7 @@
     }
 
     [System.Web.Http.HttpGet]
-    [Route("combine-id-card-documents")]
+    [System.Web.Http.Route("combine-id-card-documents")]
     public APIResponse combineIDCardDocuments([FromUri] int IDFront, int IDBack)
     {
       var Response = new APIResponse();
@@ -182,8 +178,6 @@
         NewDocument.Document = CombineImages(Documents);
         NewDocument.DocumentName = FrontDocumentName + " " + BackDocumentName + ".jpeg";
       }
-
-
 
       var Doc = NewDocument.Save();
       if (Doc != null)
@@ -340,14 +334,6 @@
         throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
       }
 
-      var cProc = new Singular.CommandProc("[cmdProcs].[cmdRemoveOldInvestorDocuments]");
-      cProc.Parameters.AddWithValue("@InvestorID", ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID);
-      cProc.Parameters.AddWithValue("@DocumentTypeID", ET.Lib.CommonData.Enums.DocumentType.ProofOfAddress);
-
-      cProc.CommandType = CommandType.StoredProcedure;
-      cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
-      cProc = cProc.Execute();
-
       var provider = await Request.Content.ReadAsMultipartAsync<InMemoryMultipartFormDataStreamProvider>(new InMemoryMultipartFormDataStreamProvider());
 
       //access form data
@@ -372,12 +358,28 @@
 
     }
 
+    public void RemoveOldDocument(int DocumentTypeID)
+    {
+      try
+      {
+        var cProc = new Singular.CommandProc("[cmdProcs].[cmdRemoveOldInvestorDocuments]");
+        cProc.Parameters.AddWithValue("@InvestorID", ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID);
+        cProc.Parameters.AddWithValue("@DocumentTypeID", DocumentTypeID);
+        cProc.CommandType = CommandType.StoredProcedure;
+        cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
+        cProc = cProc.Execute();
+      } catch (Exception ex)
+      {
+        throw new Exception(ex.InnerException.Message);
+      }
+    }
+
 
     /// <summary>
     /// Inserts the supplied document and creates an Investor Document of Type Proof of Residence Document    
     /// </summary>
     [System.Web.Http.HttpPost]
-    [Route("upload-proof-of-address")]
+    [System.Web.Http.Route("upload-proof-of-address")]
     public async Task<APIResponse> UploadProofOfAddress()
     {
       _ = Request ?? throw new ArgumentNullException(nameof(Request));
@@ -388,6 +390,8 @@
       var ApiErrorList = new List<APIValidationMessage>();
 
       Singular.Documents.Document NewDocument = await ConvertUploadedFileToSingularDocument();
+
+      RemoveOldDocument((int)ET.Lib.CommonData.Enums.DocumentType.ProofOfAddress);
 
       try
       {
@@ -422,7 +426,7 @@
             {
               try
               {
-                ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 2);
+                ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, (int)ET.Lib.CommonData.Enums.DocumentType.ProofOfAddress);
               }
               catch (Exception)
               {
@@ -463,74 +467,6 @@
       result.Headers.CacheControl.MaxAge = TimeSpan.FromDays(180d);
 
       return result;
-    }
-
-    /// <summary>
-    /// Inserts the supplied document and creates an Investor Document of Type Proof of Residence Document
-    /// </summary>
-    /// <param name="document"></param>
-    [System.Web.Http.HttpPost]
-    public APIResponse InsertPoRDocument(Singular.Documents.Document document)
-    {
-      var Response = new APIResponse();
-      var ApiErrorList = new List<APIValidationMessage>();
-
-      try
-      {
-        // First Save Document
-        var Doc = document.Save();
-        if (Doc != null)
-        {
-          var InvestorDocument = ET.Lib.Investors.InvestorDocument.NewInvestorDocument();
-          InvestorDocument.DocumentID = Doc.DocumentID;
-          InvestorDocument.DocumentTypeID = 2;
-
-          var save = InvestorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
-          Response.Success = save.Success;
-          Response.GUID = InvestorDocument.Guid;
-
-          if (!save.Success)
-          {
-            if (save.Error != null)
-            {
-              throw save.Error;
-            }
-
-            APIHelpers.BuildErrorLists(ApiErrorList, InvestorDocument);
-            Response.APIValidationMessageList = ApiErrorList;
-          }
-          else
-          {
-            // Verify Document using This Is Me Method
-            Singular.SystemSettings.General.ResetSettings<ET.Lib.SystemSettings.CodeFuncAPISettings>();
-            if (!Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CodeFuncAPISettings>().BypassFicaSubmit)
-            {
-              try
-              {
-                ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 2);
-              }
-              catch (Exception)
-              {
-                { }
-                throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Automated FICA Verification Failed: Please Contact the call center for manual document verification.");
-              }
-            }
-          }
-        }
-      }
-      catch (Exception ex)
-      {
-        if (ex is System.Web.HttpException)
-        {
-          throw;
-        }
-        else
-        {
-          throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Document Failed to save");
-        }
-      }
-
-      return Response;
     }
 
     /// <summary>
@@ -603,13 +539,13 @@
     /// Returns Maintenance Document of a specific Type ID
     /// </summary>
     [AllowAnonymous]
-    [System.Web.Http.HttpGet]
-    public HttpResponseMessage GetMaintenanceDocument(int MaintanaceDocumentTypeID)
+    [System.Web.Http.HttpPost]
+    [System.Web.Http.Route("get-maintenance-document")]
+    public HttpResponseMessage GetMaintenanceDocument([System.Web.Http.FromUri] int MaintanaceDocumentTypeID)
     {
       var MaintenanceDocumentList = ET.Lib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList();
       var MaintDoc = MaintenanceDocumentList.GetItemByMaintenanceDocumentTypeID(MaintanaceDocumentTypeID);
 
-      // --------------For testing --------------------------
       Singular.Documents.Document doc;
       doc = Singular.Documents.Document.GetDocument((int)MaintDoc.DocumentID);
 
@@ -619,6 +555,66 @@
       }
 
       return Request.CreateResponse(HttpStatusCode.OK, doc, new FileMediaFormatter());
+    }
+
+
+    /// <summary>
+    /// Inserts the supplied document and creates an Investor Document of Type Proof of Residence Document    
+    /// </summary>
+    [System.Web.Http.HttpPost]
+    [System.Web.Http.Route("upload-debit-order-authority")]
+    public async Task<APIResponse> UploadDebitOrderAuthority()
+    {
+      _ = Request ?? throw new ArgumentNullException(nameof(Request));
+
+      // Check if the request contains multipart/form-data.
+
+      var Response = new APIResponse();
+      var ApiErrorList = new List<APIValidationMessage>();
+
+      Singular.Documents.Document NewDocument = await ConvertUploadedFileToSingularDocument();
+      RemoveOldDocument((int)ET.Lib.CommonData.Enums.DocumentType.DebitOrderAuthority);
+
+      try
+      {
+
+        // First Save Document
+        var Doc = NewDocument.Save();
+        if (Doc != null)
+        {
+          var InvestorDocument = ET.Lib.Investors.InvestorDocument.NewInvestorDocument();
+          InvestorDocument.DocumentID = Doc.DocumentID;
+          InvestorDocument.DocumentTypeID = (int)ET.Lib.CommonData.Enums.DocumentType.DebitOrderAuthority;
+
+          var save = InvestorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
+          Response.Success = save.Success;
+          Response.GUID = InvestorDocument.Guid;
+
+          if (!save.Success)
+          {
+            if (save.Error != null)
+            {
+              throw save.Error;
+            }
+
+            APIHelpers.BuildErrorLists(ApiErrorList, InvestorDocument);
+            Response.APIValidationMessageList = ApiErrorList;
+          }
+        }
+      }
+      catch (Exception ex)
+      {
+        if (ex is System.Web.HttpException)
+        {
+          throw;
+        }
+        else
+        {
+          throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Document Failed to save");
+        }
+      }
+
+      return Response;
     }
   }
 }
