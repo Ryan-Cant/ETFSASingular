@@ -183,7 +183,6 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
                 <section>
                     <div className="persInf">
                         <Neo.Card title="Your bank details" className={"proof-of-residence"} >
-                            <Neo.Form validationDisplayMode={DisplayMode.Always} >
                                 <Neo.GridLayout md={1} lg={1}  >
                                     <Neo.FormGroup bind={viewModel.investorBankDetail.meta.bankID} onChange={this.setBranchCode.bind(this)} select={{ itemSource: this.props.viewModel.bankList }} />
                                     <Neo.FormGroup bind={viewModel.investorBankDetail.meta.bankAccountTypeID} select={{ itemSource: this.props.viewModel.bankAccountTypeList }} />
@@ -191,11 +190,9 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
                                     <Neo.FormGroup display={viewModel.investorBankDetail.meta.branchCode} label={"Branch code"} />
                                     <Neo.FormGroup bind={viewModel.meta.addThirdPartyDetails} label={"Would you like to add a 3rd party bank account for debit orders?"} onChange={this.setThirdPartyCapture.bind(this)} />
                                 </Neo.GridLayout>
-                            </Neo.Form>
                         </Neo.Card>
 
                         <Neo.Card title="Adding a 3rd party bank account for debit orders" hidden={!this.props.viewModel.addThirdPartyDetails}>
-                            <Neo.Form validationDisplayMode={DisplayMode.Always} >
                                 <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.thirdPartyFirstName} label={"Account holder first name(s)"} />
                                 <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.thirdPartySurname} label={"Account holder surname"} />
                                 <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.bankID} onChange={this.setThirdPartyBranchCode.bind(this)} select={{ itemSource: this.props.viewModel.bankList }} />
@@ -203,7 +200,6 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
                                 <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.accountNo} label={"Account Number"} />
                                 <Neo.FormGroup display={viewModel.investorThirdPartyBankDetail.meta.branchCode} label={"Branch code"} />
                                 <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.thirdPartyIDNo} label={"ID Number"} />
-                            </Neo.Form>
                         </Neo.Card>
                         <div className="debit-order-authority">
                             <Neo.Card title="Debit order authority" hidden={!this.props.viewModel.addThirdPartyDetails} className="upload-proof-of-address" >
