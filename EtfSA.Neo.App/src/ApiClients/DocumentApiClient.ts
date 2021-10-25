@@ -4,7 +4,7 @@ import { injectable } from 'inversify';
 import Types from '../AppTypes';
 import { AppService } from '../App/Services/AppService';
 import APIResponse from '../Models/APIResponse';
-import { Stream } from 'stream';
+import MaintenanceDocType from '../Models/Base/MaintenanceDocType'; 
 
 export interface IDocumentApiClient {
 
@@ -23,7 +23,7 @@ export interface IDocumentApiClient {
     /**
      * Method used to fetch the document from the DB
      */
-     fetchMaintenanceDocument(MaintanaceDocumentTypeID: number): AxiosPromise<any>;
+    fetchMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer>;
 
     /**
      * Method used to combine both the front and back ic cards into one document
@@ -37,11 +37,11 @@ export interface IDocumentApiClient {
      */
     getDocumentProofOfAddressUploadUrl(): string;
 
-        /**
-     * Uploads a debit order authority document.
-     * Note: This method returns the url of the proof of address api endpoint. It performs no logic.
-     * @returns Status.
-     */
+    /**
+ * Uploads a debit order authority document.
+ * Note: This method returns the url of the proof of address api endpoint. It performs no logic.
+ * @returns Status.
+ */
     getDebitOrderAuthorityUploadUrl(): string
 
 
@@ -58,14 +58,14 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
         return `${this.apiPath}/GetDocument?DocumentID=${DocumentID}`
     }
 
-    public fetchMaintenanceDocument(MaintanaceDocumentTypeID: number): AxiosPromise<any> {
-        return this.axios.post(`${this.apiPath}/get-maintenance-document?MaintanaceDocumentTypeID=${MaintanaceDocumentTypeID}`)
+    public fetchMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer> {
+        return this.axios.post(`${this.apiPath}/get-maintenance-document?MaintenanceDocTypeID=${MaintenanceDocTypeID}`, "", { responseType: "arraybuffer" })
     }
-    
+
     public getDocumentUploadUrl(): string {
         return `${this.apiPath}/insert-id-document`;
     }
-    
+
     public getDocumentProofOfAddressUploadUrl(): string {
         return `${this.apiPath}/upload-proof-of-address`;
     }

@@ -25,13 +25,23 @@
     public string BranchCode { get; set; }
 
     /// <summary>
-    /// Account name of bank account
+    /// First name of the third party account holder
     /// </summary>
-    public string AccountName { get; set; }
+    public string ThirdPartyFirstName { get; set; }
+
+    /// <summary>
+    /// Surname of the third party account holder
+    /// </summary>
+    public string ThirdPartySurname { get; set; }
 
     /// <summary>
     /// Third parties ID No
     /// </summary>
     public string ThirdPartyIDNo { get; set; }
+
+    /// <summary>
+    /// Third parties debit authority document ID
+    /// </summary>
+    public int DocumentID { get; set; }
   }
 }

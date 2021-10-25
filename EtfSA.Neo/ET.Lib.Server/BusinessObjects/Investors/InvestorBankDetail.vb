@@ -122,13 +122,13 @@ Namespace Investors
     ''' Gets the Account Name value
     ''' </summary>
     <Display(Name:="Account Name", Description:="")>
-    Public ReadOnly Property AccountName() As String
+    Public Property AccountName() As String
       Get
         Return GetProperty(AccountNameProperty)
       End Get
-      'Set(ByVal Value As String)
-      '  SetProperty(AccountNameProperty, Value)
-      'End Set
+      Set(ByVal Value As String)
+        SetProperty(AccountNameProperty, Value)
+      End Set
     End Property
 
     Public Shared BankDetailAuthorisedDateProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.BankDetailAuthorisedDate, "Bank Detail Authorised Date")
@@ -265,9 +265,9 @@ Namespace Investors
                                     If Not Investor.InvestorFICAStatusIDIdentity >= CommonData.Enums.InvestorFICAStatus.PendingApproval Then
                                       Return "Your Identity Document Must be submitted before your bank details can be submitted for verified."
                                     End If
-                                    If Not Investor.InvestorStatusID >= CommonData.Enums.InvestorStatus.FICAPending Then
-                                      Return "You have not completed the required sign on steps."
-                                    End If
+                                    'If Not Investor.InvestorStatusID >= CommonData.Enums.InvestorStatus.FICAPending Then
+                                    '  Return "You have not completed the required sign on steps."
+                                    'End If
                                   End If
                                 End If
                                 Return ""
@@ -344,6 +344,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@BankAccountTypeID", GetProperty(BankAccountTypeIDProperty))
       cm.Parameters.AddWithValue("@BranchCode", GetProperty(BranchCodeProperty))
       cm.Parameters.AddWithValue("@ThirdPartyIDNo", GetProperty(ThirdPartyIDNoProperty))
+      cm.Parameters.AddWithValue("@AccountName", GetProperty(AccountNameProperty))
 
       'cm.Parameters.AddWithValue("@BankDetailAuthorisedDate", Singular.Misc.NothingDBNull(BankDetailAuthorisedDate))
 

@@ -16,17 +16,25 @@ export default class InvestorBankDetail extends APIModelBase {
     @Rules.Required()
     public branchCode: string = "";
 
-    @Rules.Required()
-    public accountName: string = "";
+    public thirdPartyFirstName: string = "";
+    
+    public thirdPartySurname: string = "";
 
     public thirdPartyIDNo: string = "";
 
+    public documentID: number = 0;
+
     // Client only properties / methods
+
+    public isThirdParty: boolean = false;
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
 
         rules.failWhen(ibd => ibd.bankID === 0, "A bank is required");
+        rules.failWhen(ibd => ibd.thirdPartyFirstName.trim() === '' && ibd.isThirdParty , "Account holder first name(s) are required")
+        rules.failWhen(ibd => ibd.thirdPartySurname.trim() === '' && ibd.isThirdParty, "Account holder surname is required")
+        rules.failWhen(ibd => ibd.thirdPartyIDNo.trim() === '' && ibd.isThirdParty, "ID number is required")
     }
 
     public toString(): string {

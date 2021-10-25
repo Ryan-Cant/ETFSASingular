@@ -16,6 +16,8 @@
   using System.Drawing.Imaging;
   using System.Data;
   using Microsoft.AspNetCore.Mvc;
+  using System.Reflection.Metadata;
+  using Utf8Json.Internal;
 
   [RoutePrefix("api/document")]
   public class DocumentController : System.Web.Http.ApiController
@@ -368,7 +370,8 @@
         cProc.CommandType = CommandType.StoredProcedure;
         cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
         cProc = cProc.Execute();
-      } catch (Exception ex)
+      }
+      catch (Exception ex)
       {
         throw new Exception(ex.InnerException.Message);
       }
@@ -538,25 +541,25 @@
     /// <summary>
     /// Returns Maintenance Document of a specific Type ID
     /// </summary>
-    [AllowAnonymous]
     [System.Web.Http.HttpPost]
     [System.Web.Http.Route("get-maintenance-document")]
-    public HttpResponseMessage GetMaintenanceDocument([System.Web.Http.FromUri] int MaintanaceDocumentTypeID)
+    public HttpResponseMessage GetMaintenanceDocument([System.Web.Http.FromUri] int MaintenanceDocTypeID)
     {
+      _ = MaintenanceDocTypeID == 0 ? throw new Exception("Missing maintenane doc type") : "";
+
       var MaintenanceDocumentList = ET.Lib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList();
-      var MaintDoc = MaintenanceDocumentList.GetItemByMaintenanceDocumentTypeID(MaintanaceDocumentTypeID);
+      var MaintDoc = MaintenanceDocumentList.GetItemByMaintenanceDocumentTypeID(MaintenanceDocTypeID);
 
       Singular.Documents.Document doc;
       doc = Singular.Documents.Document.GetDocument((int)MaintDoc.DocumentID);
 
       if (doc is null)
       {
-        throw new System.Web.HttpException((int)HttpStatusCode.Gone, $"Maintenance document not found for MaintenanceDocumentTypeID {MaintanaceDocumentTypeID}.");
+        throw new System.Web.HttpException((int)HttpStatusCode.Gone, $"Maintenance document not found for MaintenanceDocumentTypeID {MaintenanceDocTypeID}.");
       }
 
       return Request.CreateResponse(HttpStatusCode.OK, doc, new FileMediaFormatter());
     }
-
 
     /// <summary>
     /// Inserts the supplied document and creates an Investor Document of Type Proof of Residence Document    
@@ -565,41 +568,27 @@
     [System.Web.Http.Route("upload-debit-order-authority")]
     public async Task<APIResponse> UploadDebitOrderAuthority()
     {
-      _ = Request ?? throw new ArgumentNullException(nameof(Request));
-
-      // Check if the request contains multipart/form-data.
-
-      var Response = new APIResponse();
-      var ApiErrorList = new List<APIValidationMessage>();
-
-      Singular.Documents.Document NewDocument = await ConvertUploadedFileToSingularDocument();
-      RemoveOldDocument((int)ET.Lib.CommonData.Enums.DocumentType.DebitOrderAuthority);
-
       try
       {
+        _ = Request ?? throw new ArgumentNullException(nameof(Request));
 
-        // First Save Document
+        // Check if the request contains multipart/form-data.
+        var Response = new APIResponse();
+        var ApiErrorList = new List<APIValidationMessage>();
+
+        Singular.Documents.Document NewDocument = await ConvertUploadedFileToSingularDocument();
+        RemoveOldDocument((int)ET.Lib.CommonData.Enums.DocumentType.DebitOrderAuthority);
+
+        // Save Document to be used by another controller
         var Doc = NewDocument.Save();
         if (Doc != null)
         {
-          var InvestorDocument = ET.Lib.Investors.InvestorDocument.NewInvestorDocument();
-          InvestorDocument.DocumentID = Doc.DocumentID;
-          InvestorDocument.DocumentTypeID = (int)ET.Lib.CommonData.Enums.DocumentType.DebitOrderAuthority;
 
-          var save = InvestorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
-          Response.Success = save.Success;
-          Response.GUID = InvestorDocument.Guid;
+          Response.Success = true;
+          Response.GUID = Doc.Guid;
 
-          if (!save.Success)
-          {
-            if (save.Error != null)
-            {
-              throw save.Error;
-            }
-
-            APIHelpers.BuildErrorLists(ApiErrorList, InvestorDocument);
-            Response.APIValidationMessageList = ApiErrorList;
-          }
+          Response.AdditionalData = Doc.DocumentID.ToString();
+          return Response;
         }
       }
       catch (Exception ex)
@@ -613,8 +602,7 @@
           throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Document Failed to save");
         }
       }
-
-      return Response;
+      return null;
     }
   }
 }
