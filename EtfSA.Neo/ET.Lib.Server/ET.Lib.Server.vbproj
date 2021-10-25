@@ -138,6 +138,8 @@
     <Compile Include="BusinessObjects\Investors\DocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailDocument.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailDocumentList.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorForeignTax.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorForeignTaxList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorHistory.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorHistoryList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorStatus.vb" />
@@ -148,6 +150,8 @@
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Maintenance\AssetClass.vb" />
     <Compile Include="BusinessObjects\Maintenance\AssetClassList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\Country.vb" />
+    <Compile Include="BusinessObjects\Maintenance\CountryList.vb" />
     <Compile Include="BusinessObjects\Maintenance\IncomeTreatment.vb" />
     <Compile Include="BusinessObjects\Maintenance\IncomeTreatmentList.vb" />
     <Compile Include="BusinessObjects\Maintenance\InstrumentPortfolioType.vb" />

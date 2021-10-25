@@ -9,6 +9,7 @@ import Investor from '../Models/Registration/Investor';
 import InvestorStatus from '../Models/Registration/InvestorStatus';
 import InvestorAddressDetail from '../Models/Base/InvestorAddressDetail';
 import InvestorBankDetail from '../Models/Base/InvestorBankDetail';
+import InvestorTaxDetail from '../Models/Base/InvestorTaxDetail';
 
 export interface IInvestorApiClient {
 
@@ -28,10 +29,15 @@ export interface IInvestorApiClient {
      updateInvestorAddressDetail(InvestorAddressDetail: Model.PlainObject<InvestorAddressDetail>): AxiosPromise<Model.PlainObject<APIResponse>>;
      
      
-         /**
+    /**
      * Method used to update the investor's bank detail information.
      */
      updateInvestorBankDetail(InvestorBankDetail: Model.PlainObject<InvestorBankDetail>): AxiosPromise<Model.PlainObject<APIResponse>>;
+
+    /**
+     * Method used to update the investor's tax detail information.
+     */
+     updateInvestorTaxDetail(InvestorTaxDetail: Model.PlainObject<InvestorTaxDetail>): AxiosPromise<Model.PlainObject<APIResponse>>;
 
     /**
      * Method used to get the investor model from the DB context.
@@ -82,5 +88,9 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
 
     public checkRegistrationState(InvestorId: number): AxiosPromise<Model.PlainObject<InvestorStatus>> {
         return this.axios.get(`${this.apiPath}/Investor/GetInvestorStatus?InvestorId=${InvestorId}`);
+    }
+
+    public updateInvestorTaxDetail(InvestorTaxDetail: Model.PlainObject<InvestorTaxDetail>): AxiosPromise<Model.PlainObject<APIResponse>> {
+        return this.axios.put(`${this.apiPath}/Investor/put-investor-bank-details`, InvestorTaxDetail)
     }
 }
