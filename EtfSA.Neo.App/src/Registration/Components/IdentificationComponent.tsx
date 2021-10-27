@@ -31,7 +31,6 @@ export class IdentificationComponentVM extends Views.ViewModelBase {
         super(taskRunner);
     }
 
-
     public selectedIDType: IDType | null = null;
 
     public allowedExtensions: string[] = [".jpeg", ".pdf",];
@@ -138,65 +137,67 @@ export default class IdentificationComponent extends React.Component<IIdentifica
                                     <Neo.FormGroup hidden={viewModel.selectedIDType === null} bind={viewModel.meta.idNo} label={viewModel.selectedIDType === IDType.Passport ? "Passport Number" : "ID Number"} />
                                 </Neo.GridLayout>
                             </Neo.Form>
-                            <Neo.Card hidden={viewModel.selectedIDType === null || viewModel.selectedIDType === IDType.IDCard} title={viewModel.selectedIDType === IDType.IDBook ? "ID Book" : "Passport"}  >
 
-                                <Neo.FileContext
-                                    uploadEndpoint={viewModel.documentApiClient.getDocumentUploadUrl()}
-                                    additionalData={{
-                                        "IDNo": viewModel.idNo,
-                                        "IDType": viewModel.selectedIDType === IDType.IDBook ? IDType.IDBook : IDType.Passport
-                                    }}
-                                    afterUpload={this.afterUpload.bind(this)}
-                                    allowedExtensions={viewModel.allowedExtensions}
-                                    taskRunnerLoadingText={"Uploading ID"}
-                                >
-                                    <Neo.FileDropArea>
-                                        <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
-                                        <p className="upload-text">Drag your file here or browse to {!viewModel.documentIDUploaded ? "upload" : "update"}.</p>
-                                        <p className="file-type-text">Jpeg or pdf</p>
-                                        <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
+                            {viewModel.selectedIDType && viewModel.selectedIDType !== IDType.IDCard &&
+                                <Neo.Card title={viewModel.selectedIDType === IDType.IDBook ? "ID Book" : "Passport"}  >
+                                    <Neo.FileContext
+                                        uploadEndpoint={viewModel.documentApiClient.getDocumentUploadUrl()}
+                                        additionalData={{
+                                            "IDNo": viewModel.idNo,
+                                            "IDType": viewModel.selectedIDType === IDType.IDBook ? IDType.IDBook : IDType.Passport
+                                        }}
+                                        afterUpload={this.afterUpload.bind(this)}
+                                        allowedExtensions={viewModel.allowedExtensions}
+                                        taskRunnerLoadingText={"Uploading ID"}
+                                    >
+                                        <Neo.FileDropArea>
+                                            <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
+                                            <p className="upload-text">Drag your file here or browse to {!viewModel.documentIDUploaded ? "upload" : "update"}.</p>
+                                            <p className="file-type-text">Jpeg or pdf</p>
+                                            <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
 
-                                    </Neo.FileDropArea>
-                                </Neo.FileContext>
+                                        </Neo.FileDropArea>
+                                    </Neo.FileContext>
+                                </Neo.Card>}
 
-                            </Neo.Card>
-
-                            <Neo.Card title="Front of your Card" hidden={viewModel.selectedIDType === null || viewModel.selectedIDType !== IDType.IDCard} >
-                                <Neo.FileContext
-                                    uploadEndpoint={this.props.viewModel.documentApiClient.getDocumentUploadUrl()}
-                                    afterUpload={this.afterUploadFrontCard.bind(this)}
-                                    additionalData={{
-                                        "IDNo": viewModel.idNo,
-                                        "IDType": IDType.IDCard
-                                    }}
-                                    allowedExtensions={viewModel.allowedExtensions}>
-                                    <Neo.FileDropArea>
-                                        <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
-                                        <p className="upload-text">Drag the front of your card here or browse to {!viewModel.documentIDUploaded ? "upload" : "update"}.</p>
-                                        <p className="file-type-text">Jpeg or pdf</p>
-                                        <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
-                                    </Neo.FileDropArea>
-                                </Neo.FileContext>
-                            </Neo.Card>
-
-                            <Neo.Card title="Back of your Card" hidden={viewModel.selectedIDType === null || viewModel.selectedIDType !== IDType.IDCard} >
-                                <Neo.FileContext
-                                    uploadEndpoint={this.props.viewModel.documentApiClient.getDocumentUploadUrl()}
-                                    afterUpload={this.afterUploadBackCard.bind(this)}
-                                    additionalData={{
-                                        "IDNo": viewModel.idNo,
-                                        "IDType": IDType.IDCard
-                                    }}
-                                    allowedExtensions={viewModel.allowedExtensions}>
-                                    <Neo.FileDropArea>
-                                        <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
-                                        <p className="upload-text">Drag the back of your card here or browse to {!viewModel.documentIDUploaded ? "upload" : "update"}.</p>
-                                        <p className="file-type-text">Jpeg or pdf</p>
-                                        <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
-                                    </Neo.FileDropArea>
-                                </Neo.FileContext>
-                            </Neo.Card>
-
+                            {viewModel.selectedIDType && viewModel.selectedIDType === IDType.IDCard &&
+                                <Neo.Card title="Front of your Card" hidden={viewModel.selectedIDType === null || viewModel.selectedIDType !== IDType.IDCard} >
+                                    <Neo.FileContext
+                                        uploadEndpoint={this.props.viewModel.documentApiClient.getDocumentUploadUrl()}
+                                        afterUpload={this.afterUploadFrontCard.bind(this)}
+                                        additionalData={{
+                                            "IDNo": viewModel.idNo,
+                                            "IDType": IDType.IDCard
+                                        }}
+                                        allowedExtensions={viewModel.allowedExtensions}>
+                                        <Neo.FileDropArea>
+                                            <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
+                                            <p className="upload-text">Drag the front of your card here or browse to {!viewModel.documentIDUploaded ? "upload" : "update"}.</p>
+                                            <p className="file-type-text">Jpeg or pdf</p>
+                                            <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
+                                        </Neo.FileDropArea>
+                                    </Neo.FileContext>
+                                </Neo.Card>
+                            }
+                            {viewModel.selectedIDType && viewModel.selectedIDType === IDType.IDCard &&
+                                <Neo.Card title="Back of your Card" hidden={viewModel.selectedIDType === null || viewModel.selectedIDType !== IDType.IDCard} >
+                                    <Neo.FileContext
+                                        uploadEndpoint={this.props.viewModel.documentApiClient.getDocumentUploadUrl()}
+                                        afterUpload={this.afterUploadBackCard.bind(this)}
+                                        additionalData={{
+                                            "IDNo": viewModel.idNo,
+                                            "IDType": IDType.IDCard
+                                        }}
+                                        allowedExtensions={viewModel.allowedExtensions}>
+                                        <Neo.FileDropArea>
+                                            <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
+                                            <p className="upload-text">Drag the back of your card here or browse to {!viewModel.documentIDUploaded ? "upload" : "update"}.</p>
+                                            <p className="file-type-text">Jpeg or pdf</p>
+                                            <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
+                                        </Neo.FileDropArea>
+                                    </Neo.FileContext>
+                                </Neo.Card>
+                            }
                             <div className="col-md-8">
                                 <Neo.Button className="NextStep" onClick={this.uploadDocuments.bind(this)} disabled={viewModel.idNo.length === 0 || (viewModel.selectedIDType !== IDType.IDCard && !viewModel.documentIDUploaded) || (viewModel.selectedIDType === IDType.IDCard && (!viewModel.documentCardBackUploaded || !viewModel.documentCardFrontUploaded))} >Next Step</Neo.Button>
                             </div>

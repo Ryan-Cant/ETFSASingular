@@ -1,5 +1,5 @@
 export enum DocumentType {
-    IDBook = 1,
+    Identity = 1,
     ProofOfAddress = 2,
     BankStatement = 3,
     ProofOfBankingDetails = 4,
