@@ -113,7 +113,10 @@
               {
                 try
                 {
-                  //ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 1);
+                  if (Int32.Parse(IDType) != (int)ET.Lib.CommonData.Enums.IDType.IDCard)
+                  {
+                    ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, (int)ET.Lib.CommonData.Enums.DocumentType.Identity);
+                  }
                 }
                 catch (Exception)
                 {
@@ -196,6 +199,20 @@
           Response.Success = true;
           FrontDocument.DeleteSelfGeneric();
           BackDocument.DeleteSelfGeneric();
+
+          Singular.SystemSettings.General.ResetSettings<ET.Lib.SystemSettings.CodeFuncAPISettings>();
+          if (!Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CodeFuncAPISettings>().BypassFicaSubmit)
+          {
+            try
+            {
+                ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, (int)ET.Lib.CommonData.Enums.DocumentType.Identity);
+            }
+            catch (Exception)
+            {
+              throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Automated FICA Verification Failed: Please Contact the call center for manual document verification.");
+            }
+          }
+
         }
         else
         {
