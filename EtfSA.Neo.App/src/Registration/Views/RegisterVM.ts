@@ -14,6 +14,7 @@ import { PoliticalSensitivityComponentVM } from '../Components/PoliticalSensitiv
 import { ProofOfResidenceComponentVM } from '../Components/ProofOfResidenceComponent';
 import { BankDetailsComponentVM } from '../Components/BankDetailsComponent';
 import { TaxDetailsComponentVM } from '../Components/TaxDetailsComponent';
+import { MandateComponentVM } from '../Components/MandateComponent';
 
 @NeoModel
 export default class RegisterVM extends Views.ViewModelBase {
@@ -37,6 +38,7 @@ export default class RegisterVM extends Views.ViewModelBase {
     public proofOfResidenceComponentVM = new ProofOfResidenceComponentVM(this.taskRunner);
     public bankDetailsComponentVM = new BankDetailsComponentVM(this.taskRunner);
     public taxDetailsComponentVM = new TaxDetailsComponentVM(this.taskRunner);
+    public mandateComponentVM = new MandateComponentVM(this.taskRunner);
 
     public registration = new Registration();
     public investor = new Investor()

@@ -177,6 +177,11 @@
     /// </summary>
     public string TaxStatusReason { get; set; }
 
+    /// <summary>
+    /// Indicates whether the investor requires investment advice
+    /// </summary>
+    public bool RequiresInvestmentAdvice { get; set; }
+
     // Comment: AccountName not required in the front end API, only needed by Global so will just use the Investor's name
     // public string AccountName { get; set; }
   }

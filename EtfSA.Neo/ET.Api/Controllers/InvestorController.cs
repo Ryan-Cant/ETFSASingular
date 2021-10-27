@@ -468,6 +468,7 @@
         Investor.InvestorTypeID = InvestorModel.InvestorTypeID;
         Investor.ProvinceID = InvestorModel.ProvinceID;
         Investor.CountryID = InvestorModel.CountryID;
+        Investor.RequiresInvestmentAdvice = InvestorModel.RequiresInvestmentAdvice;
 
         var Response = new APIResponse();
         Singular.SaveHelper Save = Investor.TrySave(typeof(InvestorList));

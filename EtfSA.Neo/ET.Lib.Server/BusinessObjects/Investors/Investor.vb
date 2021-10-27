@@ -531,6 +531,21 @@ Namespace Investors
         SetProperty(IDTypeIDProperty, Value)
       End Set
     End Property
+
+    Public Shared RequiresInvestmentAdviceProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.RequiresInvestmentAdvice)
+    ''' <summary>
+    ''' Gets and sets the Foreign Investor value
+    ''' </summary>
+    <Display(Name:="Requires investment advice", Description:="Determines investor requires investment advice")>
+    Public Property RequiresInvestmentAdvice() As Boolean
+      Get
+        Return GetProperty(RequiresInvestmentAdviceProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(RequiresInvestmentAdviceProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Child Lists "
@@ -793,6 +808,7 @@ Namespace Investors
           LoadProperty(TaxFailedReasonProperty, .GetString(32))
           LoadProperty(IDTypeIDProperty, .GetInt32(33))
           LoadProperty(AddressLine3Property, .GetString(34))
+          LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(35))
 
 
         End With
@@ -846,6 +862,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@HideTour", GetProperty(HideTourProperty))
       cm.Parameters.AddWithValue("@TaxFailedReason", GetProperty(TaxFailedReasonProperty))
       cm.Parameters.AddWithValue("@IDTypeID", GetProperty(IDTypeIDProperty))
+      cm.Parameters.AddWithValue("@RequiresInvestmentAdvice", GetProperty(RequiresInvestmentAdviceProperty))
 
       Return Sub()
                'Post Save
