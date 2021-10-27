@@ -6,10 +6,10 @@ import { AppService, Types } from '../../App/Services/AppService';
 import { injectable } from 'inversify';
 import RegisterVM from '../Views/RegisterVM';
 import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
+// eslint-disable-next-line
 import APIResponse from '../../Models/APIResponse';
 import InvestorBankDetail from '../../Models/Base/InvestorBankDetail';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
-import MaintenanceDocType from '../../Models/Base/MaintenanceDocType';
 import { MaintenanceDocumentType } from '../../Models/Base/Enums/MaintenanceDocumentType';
 import { DisplayMode } from '@singularsystems/neo-core/dist/Validation';
 
@@ -113,7 +113,6 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
     private downloadDebitOrderAuthorityForm() {
         this.props.viewModel.taskRunner.run("Fetching Document", async () => {
             var response = await this.props.viewModel.documentApiClient.fetchMaintenanceDocument(MaintenanceDocumentType.DebitOrderAuthority);
-            console.log(response)
             if (response) {
                 const arr = new Uint8Array(response.data);
                 const blob = new Blob([arr], { type: response.headers["content-type"] });
@@ -146,8 +145,8 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
             }
 
             if (this.props.viewModel.addThirdPartyDetails && this.props.viewModel.debitOrderAuthorityUploaded && this.props.viewModel.investorThirdPartyBankDetail.isValid) {
-                var response = await this.props.viewModel.investorApiClient.updateInvestorBankDetail(this.props.viewModel.investorThirdPartyBankDetail.toJSObject());
-                if (response.data.success) {
+                var thirdPartyResponse = await this.props.viewModel.investorApiClient.updateInvestorBankDetail(this.props.viewModel.investorThirdPartyBankDetail.toJSObject());
+                if (thirdPartyResponse.data.success) {
                     NotifyUtils.addSuccess("Success", "You have successfully uploaded your bank details", NotificationDuration.Standard)
                 } else {
                     this.props.viewModel.saveErrorOccured = true

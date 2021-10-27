@@ -12,6 +12,7 @@ import IdentificationComponent from '../Components/IdentificationComponent';
 import PoliticalSensitivityComponent from '../Components/PoliticalSensitivity';
 import ProofOfResidenceComponent from '../Components/ProofOfResidenceComponent';
 import BankDetailsComponent from '../Components/BankDetailsComponent';
+import TaxDetailsComponent from '../Components/TaxDetailsComponent';
 
 class LoginParameter {
 
@@ -68,6 +69,11 @@ export default class RegisterView extends Views.ViewBase<RegisterVM, LoginParame
                 {this.viewModel.registerParams.registrationState === RegistrationState.BankDetails &&
                     <div className="col-md-8">
                         <BankDetailsComponent viewModel={this.viewModel.bankDetailsComponentVM} registerVM={this.viewModel} />
+                    </div>
+                }
+                {this.viewModel.registerParams.registrationState === RegistrationState.TaxDetails &&
+                    <div className="col-md-8">
+                        <TaxDetailsComponent viewModel={this.viewModel.taxDetailsComponentVM} registerVM={this.viewModel} />
                     </div>
                 }
             </div>

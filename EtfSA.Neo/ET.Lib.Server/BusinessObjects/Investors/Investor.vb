@@ -568,6 +568,17 @@ Namespace Investors
         Return GetProperty(InvestorDocumentListProperty)
       End Get
     End Property
+
+    Public Shared InvestorForeignTaxListProperty As PropertyInfo(Of InvestorForeignTaxList) = RegisterProperty(Of InvestorForeignTaxList)(Function(c) c.InvestorForeignTaxList, "Investor Foreign Tax List")
+
+    Public ReadOnly Property InvestorForeignTaxList() As InvestorForeignTaxList
+      Get
+        If GetProperty(InvestorForeignTaxListProperty) Is Nothing Then
+          LoadProperty(InvestorForeignTaxListProperty, InvestorForeignTaxList.NewInvestorForeignTaxList())
+        End If
+        Return GetProperty(InvestorForeignTaxListProperty)
+      End Get
+    End Property
 #End Region
 
 #Region " Methods "
@@ -865,6 +876,10 @@ Namespace Investors
 
       If Me.InvestorCommunicationPreferenceList IsNot Nothing AndAlso Me.InvestorCommunicationPreferenceList.IsDirty Then
         UpdateChild(GetProperty(InvestorCommunicationPreferenceListProperty))
+      End If
+
+      If Me.InvestorForeignTaxList IsNot Nothing AndAlso Me.InvestorForeignTaxList.IsDirty Then
+        UpdateChild(GetProperty(InvestorForeignTaxListProperty))
       End If
 
     End Sub

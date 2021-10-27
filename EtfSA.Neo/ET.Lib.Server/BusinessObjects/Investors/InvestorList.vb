@@ -205,6 +205,25 @@ Namespace Investors
         Next
       Next
 
+      parent = Nothing
+      If sdr.NextResult() Then
+        While sdr.Read
+          If parent Is Nothing OrElse parent.InvestorID <> sdr.GetInt32(1) Then
+            parent = Me.GetItem(sdr.GetInt32(1))
+          End If
+          parent.InvestorForeignTaxList.RaiseListChangedEvents = False
+          parent.InvestorForeignTaxList.Add(InvestorForeignTax.GetInvestorForeignTax(sdr))
+          parent.InvestorForeignTaxList.RaiseListChangedEvents = True
+        End While
+      End If
+
+      For Each child As Investor In Me
+        child.CheckRules()
+        For Each InvestorForeignTax As InvestorForeignTax In child.InvestorForeignTaxList
+          InvestorForeignTax.CheckRules()
+        Next
+      Next
+
     End Sub
 
     Protected Overrides Sub DataPortal_Fetch(criteria As Object)

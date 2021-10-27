@@ -668,6 +668,66 @@
       {
         throw;
       }
-    }    
+    }
+
+    /// <summary>
+    /// Updates investor address details only.
+    /// </summary>
+    [HttpPut]
+    [Route("put-investor-tax-details")]
+    public APIResponse PutInvestorTaxDetail([System.Web.Http.FromBody()] Models.InvestorTaxDetail InvestorTaxDetailModel)
+    {
+      var Investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
+
+      try
+      {
+        Investor.TaxNumber = InvestorTaxDetailModel.TaxNumber;
+        
+        foreach (Models.InvestorForeignTax foreignTaxModel in InvestorTaxDetailModel.InvestorForeignTaxes) {
+          Investor.InvestorForeignTaxList.Add(new InvestorForeignTax
+          {
+            CountryID = foreignTaxModel.CountryID,
+            TaxNumber = foreignTaxModel.TaxNumber
+          });
+        };
+
+        var Response = new APIResponse();
+        Singular.SaveHelper Save = Investor.TrySave(typeof(InvestorList));
+
+        Response.GUID = Investor.Guid;
+        Response.ObjectType = Investor.GetType().Name;
+        Response.Success = Save.Success;
+
+       if (!Save.Success)
+        {
+          if (Save.Error is object)
+          {
+            throw Save.Error;
+          }
+
+          var ApiErrorList = new List<APIValidationMessage>();
+          APIHelpers.BuildErrorLists(ApiErrorList, Investor);
+          Response.APIValidationMessageList = ApiErrorList;
+        }
+
+        return Response;
+      }
+      catch (Csla.DataPortalException DataPortalEx)
+      {
+        var InnerEx = DataPortalEx.InnerException;
+        if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
+        {
+          throw new System.Web.HttpException(500, $"A database error occurred: ({Singular.Debug.RecurseExceptionMessage(InnerEx)}");
+        }
+        else
+        {
+          throw;
+        }
+      }
+      catch (Exception)
+      {
+        throw;
+      }
+    }
   }
 }

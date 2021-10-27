@@ -2,23 +2,17 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace ET.Api.Models.Base
+namespace ET.Api.Models
 {
-  class InvestorTaxDetail
+  public class InvestorTaxDetail : APIModelBase
   {
     /// <summary>
     /// Investors Tax Number.
     /// </summary>
     public string TaxNumber { get; set; }
 
-    /// <summary>
-    /// Country Investor has tax number in
-    /// </summary>
-    public int CountyID { get; set; }
 
-    /// <summary>
-    /// Investors Tax Document ID
-    /// </summary>
-    public int DocumentID { get; set; }
+    public ICollection<InvestorForeignTax> InvestorForeignTaxes { get; set; } = new List<InvestorForeignTax>();
+
   }
 }

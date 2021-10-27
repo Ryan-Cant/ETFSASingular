@@ -34,17 +34,13 @@ Namespace Investors
 
     Public Shared InvestorIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InvestorID, "Investor", Nothing)
     ''' <summary>
-    ''' Gets and sets the Investor value
+    ''' Gets the Investor value
     ''' </summary>
-    <Display(Name:="Investor", Description:=""),
-    Required(ErrorMessage:="Investor required")>
-    Public Property InvestorID() As Integer?
+    <Display(AutoGenerateField:=False)>
+    Public ReadOnly Property InvestorID() As Integer?
       Get
         Return GetProperty(InvestorIDProperty)
       End Get
-      Set(ByVal Value As Integer?)
-        SetProperty(InvestorIDProperty, Value)
-      End Set
     End Property
 
     Public Shared TaxNumberProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.TaxNumber, "Tax Number", "")
@@ -52,7 +48,7 @@ Namespace Investors
     ''' Gets and sets the Tax Number value
     ''' </summary>
     <Display(Name:="Tax Number", Description:=""),
-    StringLength(10, ErrorMessage:="Tax Number cannot be more than 10 characters")>
+    StringLength(20, ErrorMessage:="Tax Number cannot be more than 20 characters")>
     Public Property TaxNumber() As String
       Get
         Return GetProperty(TaxNumberProperty)
@@ -84,6 +80,12 @@ Namespace Investors
     Protected Overrides Function GetIdValue() As Object
 
       Return GetProperty(InvestorForeignTaxIDProperty)
+
+    End Function
+
+    Public Function GetParent() As Investor
+
+      Return CType(CType(Me.Parent, InvestorForeignTaxList).Parent, Investor)
 
     End Function
 
@@ -165,7 +167,7 @@ Namespace Investors
 
       AddPrimaryKeyParam(cm, InvestorForeignTaxIDProperty)
 
-      cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
+      cm.Parameters.AddWithValue("@InvestorID", Me.GetParent().InvestorID)
       cm.Parameters.AddWithValue("@TaxNumber", GetProperty(TaxNumberProperty))
       cm.Parameters.AddWithValue("@CountryID", GetProperty(CountryIDProperty))
 

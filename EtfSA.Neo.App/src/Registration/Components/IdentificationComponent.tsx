@@ -6,6 +6,7 @@ import { AppService, Types } from '../../App/Services/AppService';
 import { injectable } from 'inversify';
 import RegisterVM from '../Views/RegisterVM';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
+// eslint-disable-next-line
 import APIResponse from '../../Models/APIResponse';
 import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
 import { IDType } from '../../Models/Registration/Enums/IDType';

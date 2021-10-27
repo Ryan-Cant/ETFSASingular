@@ -51,7 +51,7 @@ Namespace Investors
 
     End Class
 
-    Public Shared Function NewInvestorForeignTaxeList() As InvestorForeignTaxList
+    Public Shared Function NewInvestorForeignTaxList() As InvestorForeignTaxList
 
       Return New InvestorForeignTaxList()
 
@@ -63,7 +63,7 @@ Namespace Investors
 
     End Sub
 
-    Public Shared Function GetInvestorForeignTaxeList() As InvestorForeignTaxList
+    Public Shared Function GetInvestorForeignTaxList() As InvestorForeignTaxList
 
       Return DataPortal.Fetch(Of InvestorForeignTaxList)(New Criteria())
 

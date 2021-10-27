@@ -1,11 +1,12 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
-import { Data, List, NeoModel, NotifyUtils } from '@singularsystems/neo-core';
+import { Data, NeoModel, NotifyUtils } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../App/Services/AppService';
 import { injectable } from 'inversify';
 import RegisterVM from '../Views/RegisterVM';
 import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
+// eslint-disable-next-line
 import APIResponse from '../../Models/APIResponse';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import InvestorAddressDetail from '../../Models/Base/InvestorAddressDetail';
