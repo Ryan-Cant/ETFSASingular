@@ -33,11 +33,11 @@ export default class AppLayout {
 
     //These states allow components on the front end to render a different version of the sidebar depending on which screen the user is on
     @observable.ref
-    public sideBarState?: "login" | "hidden" | "menu";
+    public sideBarState?: "login" | "hidden" | "menu" = "menu";
 
     //These states allow components on the front end to render a different version of the header depending on which screen the user is on
     @observable.ref
-    public headerState?: "login" | "show" | "menu";
+    public headerState?: "login" | "show" | "menu" = "show";
 
     //These below states are set on the app layout. During the registration process, values need to be adjusted on the sidebar 
     //and so when a component is mounted, it sets which state the user is on via the app layout
