@@ -125,58 +125,111 @@
     [HttpPost]
     public Api.APIResponse PortfolioOpenAndSign([System.Web.Http.FromBody()] Models.PortfolioSign Model)
     {
-      var Response = new Api.APIResponse();
-      var ApiErrorList = new List<APIValidationMessage>();
+         var Response = new Api.APIResponse();
+        var ApiErrorList = new List<APIValidationMessage>();
 
-      var Investor = ET.Lib.Investors.Investor.GetInvestor();
-      var NewPortfolioGuid = ET.Lib.Integration.InvestorIntegration.CreateAndSignPortfolio(Investor, Model.PortfolioTypeID);
+        var Investor = ET.Lib.Investors.Investor.GetInvestor();
+        var NewPortfolioGuid = ET.Lib.Integration.InvestorIntegration.CreateAndSignPortfolio(Investor, Model.PortfolioTypeID);
 
-      if (NewPortfolioGuid != Guid.Empty)
-      {
-        Response.Success = true;
-        Response.GUID = NewPortfolioGuid;
+        if (NewPortfolioGuid != Guid.Empty)
+        {
+          Response.Success = true;
+          Response.GUID = NewPortfolioGuid;
+        }
+        else
+        {
+          throw new System.Web.HttpException((int)HttpStatusCode.Conflict, "Portfolio already exists");
+        }
+        return Response;
       }
-      else
-      {
-        throw new System.Web.HttpException((int)HttpStatusCode.Conflict, "Portfolio already exists");
-      }
-
-      return Response;
-    }
 
     /// <summary>
-    /// Returns the specified Portfolio's balance from Global based on the PortfolioTypeID supplied.
+    /// Creates a new Portfolio of the Portfolio Type specified in the request.
     /// </summary>
-    [HttpGet]
-    public Models.PortfolioBalance GetPortfolioBalance(int PortfolioTypeID)
-    {
-      var Investor = ET.Lib.Investors.Investor.GetInvestor();
-      var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID);
-      var InvestorPortfolioBalance = ET.Lib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(Investor, Portfolio.PortfolioID);
-      var PortfolioBalance = new Models.PortfolioBalance();
-      APIHelpers.BuildModelFromObject(PortfolioBalance, InvestorPortfolioBalance);
-
-      if (PortfolioBalance != null)
+    /// <param name="Model"></param>
+      [HttpPost]
+      public Api.APIResponse PortfolioOpen([System.Web.Http.FromBody()] Models.PortfolioSign Model)
       {
-        PortfolioBalance.PortfolioID = Portfolio.PortfolioID;
-        PortfolioBalance.PortfolioTypeID = (int)Portfolio.PortfolioTypeID;
+      try
+      { 
+        var Response = new Api.APIResponse();
+        var ApiErrorList = new List<APIValidationMessage>();
 
-        foreach (var Instrument in InvestorPortfolioBalance.Instruments)
+        var Investor = ET.Lib.Investors.Investor.GetInvestor();
+
+        ET.Lib.Investors.Portfolio Portfolio = ET.Lib.Investors.Portfolio.NewPortfolio();
+        Portfolio.PortfolioTypeID = Model.PortfolioTypeID;
+
+        Singular.SaveHelper Save = Portfolio.TrySave(typeof(ET.Lib.Investors.PortfolioList));
+
+        Response.GUID = Investor.Guid;
+        Response.ObjectType = Investor.GetType().Name;
+        Response.Success = Save.Success;
+
+        if (!Save.Success)
         {
-          var InstrumentBalance = new Models.PortfolioBalance.PortfolioInstrumentBalance();
-          APIHelpers.BuildModelFromObject(InstrumentBalance, Instrument);
-          var currInstrument = ET.Lib.CommonData.Lists.InstrumentList.GetItemByInstrumentCode(Instrument.InstrumentCode);
-
-          if (currInstrument != null)
+          if (Save.Error is object)
           {
-            InstrumentBalance.HasTradeCosts = currInstrument.HasTradeCosts;
+            throw Save.Error;
           }
 
-          PortfolioBalance.Instruments.Add(InstrumentBalance);
+          APIHelpers.BuildErrorLists(ApiErrorList, Investor);
+          Response.APIValidationMessageList = ApiErrorList;
+        }
+
+        return Response;
+      }
+      catch (Csla.DataPortalException DataPortalEx)
+      {
+        var InnerEx = DataPortalEx.InnerException;
+        if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
+        {
+          throw new System.Web.HttpException(500, $"A database error occurred: ({Singular.Debug.RecurseExceptionMessage(InnerEx)}");
+        }
+        else
+        {
+          throw;
         }
       }
+      catch (Exception)
+      {
+        throw;
+      }
+    }
 
-      return PortfolioBalance;
+      /// <summary>
+      /// Returns the specified Portfolio's balance from Global based on the PortfolioTypeID supplied.
+      /// </summary>
+      [HttpGet]
+      public Models.PortfolioBalance GetPortfolioBalance(int PortfolioTypeID)
+      {
+        var Investor = ET.Lib.Investors.Investor.GetInvestor();
+        var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID);
+        var InvestorPortfolioBalance = ET.Lib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(Investor, Portfolio.PortfolioID);
+        var PortfolioBalance = new Models.PortfolioBalance();
+        APIHelpers.BuildModelFromObject(PortfolioBalance, InvestorPortfolioBalance);
+
+        if (PortfolioBalance != null)
+        {
+          PortfolioBalance.PortfolioID = Portfolio.PortfolioID;
+          PortfolioBalance.PortfolioTypeID = (int)Portfolio.PortfolioTypeID;
+
+          foreach (var Instrument in InvestorPortfolioBalance.Instruments)
+          {
+            var InstrumentBalance = new Models.PortfolioBalance.PortfolioInstrumentBalance();
+            APIHelpers.BuildModelFromObject(InstrumentBalance, Instrument);
+            var currInstrument = ET.Lib.CommonData.Lists.InstrumentList.GetItemByInstrumentCode(Instrument.InstrumentCode);
+
+            if (currInstrument != null)
+            {
+              InstrumentBalance.HasTradeCosts = currInstrument.HasTradeCosts;
+            }
+
+            PortfolioBalance.Instruments.Add(InstrumentBalance);
+          }
+        }
+
+        return PortfolioBalance;
+      }
     }
   }
-}

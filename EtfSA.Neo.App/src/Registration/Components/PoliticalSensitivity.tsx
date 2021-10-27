@@ -67,6 +67,10 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
         });
     }
 
+    public setPoliticalSensitivity() {
+        this.props.viewModel.politicalSensitivity.associatedInd = this.props.viewModel.yesNoSelection === YesNo.Yes;
+    }
+
     public render() {
 
         const viewModel = this.props.viewModel;
@@ -79,7 +83,7 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
                                 <p>Domestic Prominent Influential Person (DPIP) or Foreign Prominent Public Official (FPPO) A DPIP is an individual who holds, including in an acting position for a period exceeding 6 (six) months or has held at any time in the preceding 12 (twelve) months, in the Republic of South Africa a prominent public function. </p>
                                 <p>A FPPO is an individual who currently holds or has held at any time in the preceding 12 (twelve) months, in any foreign country a prominent public function.</p>
                                 <p className="associated-label"> I consider myself to be, or to be associated with a DPIP or FPPO </p>
-                                <Neo.FormGroup bind={viewModel.meta.yesNoSelection} suppressLabel={true} radioList={{ enumType: YesNo }} />
+                                <Neo.FormGroup bind={viewModel.meta.yesNoSelection} suppressLabel={true} radioList={{ enumType: YesNo }} onChange={this.setPoliticalSensitivity.bind(this)} />
                             </Neo.GridLayout>
                         </Neo.Card>
 
