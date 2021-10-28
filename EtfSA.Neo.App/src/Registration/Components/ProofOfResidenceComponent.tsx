@@ -1,18 +1,17 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
-import { Data, List, NeoModel, NotifyUtils } from '@singularsystems/neo-core';
+import { ITaskRunner, NeoModel } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../App/Services/AppService';
 import { injectable } from 'inversify';
-import RegisterVM from '../Views/RegisterVM';
 import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
 import APIResponse from '../../Models/APIResponse';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import InvestorAddressDetail from '../../Models/Base/InvestorAddressDetail';
 
 export interface IProofOfResidenceComponentProps {
-    viewModel: ProofOfResidenceComponentVM;
-    registerVM: RegisterVM;
+    taskRunner: ITaskRunner;
+    onRegisterStateChange: (state: RegistrationState) => void
 }
 
 @injectable()
@@ -55,6 +54,8 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
 
     private appLayout = AppService.get(Types.Services.AppLayout);
 
+    private viewModel = new ProofOfResidenceComponentVM();
+
     componentDidMount() {
         this.appLayout.currentRegistrationState = RegistrationState.ProofOfResidence
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate
@@ -84,7 +85,6 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
 
     public render() {
 
-        const viewModel = this.props.viewModel;
         return (
             <div>
                 <section>

@@ -9,7 +9,7 @@ import { OtpState } from '../../Models/Registration/Enums/OtpState';
 import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
 import AccountTypeComponent from '../Components/AccountTypeComponent';
 import IdentificationComponent from '../Components/IdentificationComponent';
-import PoliticalSensitivityComponent from '../Components/PoliticalSensitivity';
+import PoliticalSensitivityComponent from '../Components/PoliticalSensitivityComponent';
 import ProofOfResidenceComponent from '../Components/ProofOfResidenceComponent';
 
 class LoginParameter {
@@ -51,17 +51,23 @@ export default class RegisterView extends Views.ViewBase<RegisterVM, LoginParame
                 }
                 {this.viewModel.registerParams.registrationState === RegistrationState.Identification &&
                     <div className="col-md-8">
-                        <IdentificationComponent viewModel={this.viewModel.identificationComponentVM} registerVM={this.viewModel} />
+                        <IdentificationComponent
+                            taskRunner={this.taskRunner}
+                            onRegisterStateChange={state => this.viewModel.registerParams.registrationState = state} />
                     </div>
                 }
                 {this.viewModel.registerParams.registrationState === RegistrationState.PoliticalSensitivity &&
                     <div className="col-md-8">
-                        <PoliticalSensitivityComponent viewModel={this.viewModel.politicalSensitivityComponentVM} registerVM={this.viewModel} />
+                        <PoliticalSensitivityComponent
+                            taskRunner={this.taskRunner}
+                            onRegisterStateChange={state => this.viewModel.registerParams.registrationState = state} />
                     </div>
                 }
                 {this.viewModel.registerParams.registrationState === RegistrationState.ProofOfResidence &&
                     <div className="col-md-8">
-                        <ProofOfResidenceComponent viewModel={this.viewModel.proofOfResidenceComponentVM} registerVM={this.viewModel} />
+                        <ProofOfResidenceComponent
+                            taskRunner={this.taskRunner}
+                            onRegisterStateChange={state => this.viewModel.registerParams.registrationState = state} />
                     </div>
                 }
             </div>
