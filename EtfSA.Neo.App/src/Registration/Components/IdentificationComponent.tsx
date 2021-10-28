@@ -47,7 +47,7 @@ export class IdentificationComponentVM extends Views.ViewModelBase {
 
     public documentCardBackUploadedID: number = 0;
 
-    @Rules.Required("Required")
+    @Rules.Required("Identity required")
     public idNo: string = "";
 
     public idType: number = 0;
@@ -161,7 +161,7 @@ export default class IdentificationComponent extends React.Component<IIdentifica
                                 </Neo.Card>}
 
                             {viewModel.selectedIDType && viewModel.selectedIDType === IDType.IDCard &&
-                                <Neo.Card title="Front of your Card" hidden={viewModel.selectedIDType === null || viewModel.selectedIDType !== IDType.IDCard} >
+                                <Neo.Card title="Front of your Card">
                                     <Neo.FileContext
                                         uploadEndpoint={viewModel.documentApiClient.getDocumentUploadUrl()}
                                         afterUpload={this.afterUploadFrontCard.bind(this)}
@@ -180,7 +180,7 @@ export default class IdentificationComponent extends React.Component<IIdentifica
                                 </Neo.Card>
                             }
                             {viewModel.selectedIDType && viewModel.selectedIDType === IDType.IDCard &&
-                                <Neo.Card title="Back of your Card" hidden={viewModel.selectedIDType === null || viewModel.selectedIDType !== IDType.IDCard} >
+                                <Neo.Card title="Back of your Card" >
                                     <Neo.FileContext
                                         uploadEndpoint={viewModel.documentApiClient.getDocumentUploadUrl()}
                                         afterUpload={this.afterUploadBackCard.bind(this)}
