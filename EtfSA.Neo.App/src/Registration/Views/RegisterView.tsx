@@ -51,7 +51,9 @@ export default class RegisterView extends Views.ViewBase<RegisterVM, LoginParame
                 }
                 {this.viewModel.registerParams.registrationState === RegistrationState.Identification &&
                     <div className="col-md-8">
-                        <IdentificationComponent viewModel={this.viewModel.identificationComponentVM} registerVM={this.viewModel} />
+                        <IdentificationComponent
+                            taskRunner={this.taskRunner}
+                            onRegisterStateChange={state => this.viewModel.registerParams.registrationState = state} />
                     </div>
                 }
                 {this.viewModel.registerParams.registrationState === RegistrationState.PoliticalSensitivity &&

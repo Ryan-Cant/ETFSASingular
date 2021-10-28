@@ -37,22 +37,21 @@ export default class Login extends Views.ViewBase<LoginVM> {
                     <div>
                         <Neo.Card title="" className={"loginInfoCard"}>
                             <Neo.Form model={loginDetails} onSubmit={() => this.viewModel.signIn()}>
-                            <div className="col-md-12">
-                                <h2 style={{ textAlign: 'center', marginLeft: '-330px' }}>Sign in to ETFSA</h2>
-                                <p style={{ textAlign: 'center', marginLeft: '-390px' }}>Enter your details below</p>
-                            </div>
+                                <div className="col-md-12">
+                                    <h2 style={{ textAlign: 'center', marginLeft: '-330px' }}>Sign in to ETFSA</h2>
+                                    <p style={{ textAlign: 'center', marginLeft: '-390px' }}>Enter your details below</p>
+                                </div>
 
-                            <label style={{ marginLeft: "30%" }}>Username</label>
-                            <Neo.Input bind={loginDetails.meta.userName} style={{ width: "448px", marginLeft: "30%" }} />
+                                <label style={{ marginLeft: "30%" }}>Username</label>
+                                <Neo.Input bind={loginDetails.meta.userName} style={{ width: "448px", marginLeft: "30%" }} />
 
-                            <Neo.Button variant="link" className="forgotPassword" >Forgot Password?</Neo.Button>
-                            <label style={{ marginLeft: "30%" }}>Password</label>
-                            <Neo.Input bind={loginDetails.meta.password} input={{ type: "password" }} style={{ width: "448px", marginLeft: "30%" }} />
+                                <Neo.Button variant="link" className="forgotPassword" >Forgot Password?</Neo.Button>
 
-                            <Neo.Button className="signInButton" isSubmit>SIGN IN</Neo.Button>
+                                <label style={{ marginLeft: "30%" }}>Password</label>
+                                <Neo.Input bind={loginDetails.meta.password} input={{ type: "password" }} style={{ width: "448px", marginLeft: "30%" }} />
 
-                            <div>
-                            </div>
+                                <Neo.Button className="signInButton" isSubmit>SIGN IN</Neo.Button>
+
                             </Neo.Form>
                         </Neo.Card>
                     </div>
