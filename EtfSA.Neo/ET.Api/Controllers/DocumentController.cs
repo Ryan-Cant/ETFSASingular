@@ -51,14 +51,14 @@
       string IDNumber = provider.FormData.Keys[0] == "IDNo" ? provider.FormData[0] : throw new Exception("ID No not provided for");
       var IDType = provider.FormData.Keys[1] == "IDType" ? provider.FormData[1] : throw new Exception("ID Type not provided for");
 
-      if (Int32.Parse(IDType) != 2)
-      {
-        var cProc = new Singular.CommandProc("[cmdProcs].[cmdRemoveOldInvestorIDDocuments]");
-        cProc.Parameters.AddWithValue("@InvestorID", ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID);
-        cProc.CommandType = CommandType.StoredProcedure;
-        cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
-        cProc = cProc.Execute();
-      }
+      //if (Int32.Parse(IDType) != 2)
+      //{
+      //  var cProc = new Singular.CommandProc("[cmdProcs].[cmdRemoveOldInvestorIDDocuments]");
+      //  cProc.Parameters.AddWithValue("@InvestorID", ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID);
+      //  cProc.CommandType = CommandType.StoredProcedure;
+      //  cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
+      //  cProc = cProc.Execute();
+      //}
 
       var Response = new APIResponse();
       var ApiErrorList = new List<APIValidationMessage>();

@@ -9,7 +9,7 @@ import { OtpState } from '../../Models/Registration/Enums/OtpState';
 import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
 import AccountTypeComponent from '../Components/AccountTypeComponent';
 import IdentificationComponent from '../Components/IdentificationComponent';
-import PoliticalSensitivityComponent from '../Components/PoliticalSensitivity';
+import PoliticalSensitivityComponent from '../Components/PoliticalSensitivityComponent';
 import ProofOfResidenceComponent from '../Components/ProofOfResidenceComponent';
 
 class LoginParameter {

@@ -75,6 +75,8 @@ export default class IdentificationComponent extends React.Component<IIdentifica
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate
         this.appLayout.TotalRegistrationStateString = "Political Sensitivity"
         this.appLayout.CurrentRegistrationStateString = "Identification"
+        this.appLayout.sideBarState = "hidden";
+        this.appLayout.headerState = "show";
     }
 
     private afterUpload(APIResponse: APIResponse) {

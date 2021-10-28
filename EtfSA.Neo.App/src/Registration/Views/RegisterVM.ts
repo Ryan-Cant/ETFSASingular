@@ -10,7 +10,7 @@ import { AccountTypeComponentVM } from '../Components/AccountTypeComponent';
 import Investor from '../../Models/Registration/Investor';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import { IdentificationComponentVM } from '../Components/IdentificationComponent';
-import { PoliticalSensitivityComponentVM } from '../Components/PoliticalSensitivity';
+import { PoliticalSensitivityComponentVM } from '../Components/PoliticalSensitivityComponent';
 import { ProofOfResidenceComponentVM } from '../Components/ProofOfResidenceComponent';
 
 @NeoModel
