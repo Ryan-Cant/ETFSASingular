@@ -1,13 +1,15 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
-import { ITaskRunner, NeoModel } from '@singularsystems/neo-core';
+import { Data, ITaskRunner, NeoModel, NotifyUtils } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../App/Services/AppService';
 import { injectable } from 'inversify';
 import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
+// eslint-disable-next-line
 import APIResponse from '../../Models/APIResponse';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import InvestorAddressDetail from '../../Models/Base/InvestorAddressDetail';
+import { StaticDataSource } from '@singularsystems/neo-core/dist/Data';
 
 export interface IProofOfResidenceComponentProps {
     taskRunner: ITaskRunner;
@@ -55,7 +57,7 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
     private appLayout = AppService.get(Types.Services.AppLayout);
 
     private viewModel = new ProofOfResidenceComponentVM();
-
+    
     componentDidMount() {
         this.appLayout.currentRegistrationState = RegistrationState.ProofOfResidence
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate
@@ -67,24 +69,25 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
 
     afterUpload(APIResponse: APIResponse) {
         if (APIResponse.success) {
-            this.props.viewModel.proofOfAddressUploaded = true;
-            console.log(this.props.viewModel.investorAddressDetail.isValid)
+            this.viewModel.proofOfAddressUploaded = true;
+            console.log(this.viewModel.investorAddressDetail.isValid)
             NotifyUtils.addSuccess("Success", "You have successfully uploaded your proof of address document", NotificationDuration.Standard);
         }
     }
 
     updateInvestorAddress() {
-        this.props.viewModel.taskRunner.run("Updating investor address details", async () => {
-            var response = await this.props.viewModel.investorApiClient.updateInvestorAddressDetail(this.props.viewModel.investorAddressDetail.toJSObject())
+        this.viewModel.taskRunner.run("Updating investor address details", async () => {
+            var response = await this.viewModel.investorApiClient.updateInvestorAddressDetail(this.viewModel.investorAddressDetail.toJSObject())
             if (response.data.success) {
-                this.props.viewModel.notifications.addSuccess("Address Details", "Your address details have been successfully updated", NotificationDuration.Standard);
-                this.props.registerVM.registerParams.registrationState = RegistrationState.BankDetails
+                this.viewModel.notifications.addSuccess("Address Details", "Your address details have been successfully updated", NotificationDuration.Standard);
+                this.props.onRegisterStateChange(RegistrationState.BankDetails)
             }
         })
     }
 
     public render() {
 
+        const viewModel = this.viewModel;
         return (
             <div>
                 <section>
@@ -98,7 +101,7 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
                                 <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.city} />
                             </Neo.GridLayout>
                             <Neo.GridLayout md={2} lg={2}  >
-                                <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.provinceID} select={{ itemSource: viewModel.provinceList }} />
+                                <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.provinceID} select={{ itemSource: this.viewModel.provinceList }} />
                                 <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.postalCode} maxLength={10} />
                             </Neo.GridLayout>
                         </Neo.Card>
