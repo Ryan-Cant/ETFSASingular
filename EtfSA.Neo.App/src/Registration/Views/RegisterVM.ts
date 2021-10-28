@@ -28,7 +28,6 @@ export default class RegisterVM extends Views.ViewModelBase {
     public registrationPersonalDetailsComponentVM = new RegistrationPersonalDetailsComponentVM(this.taskRunner);
     public oTPComponentVM = new OTPComponentVM(this.taskRunner);
     public accountTypeComponentVM = new AccountTypeComponentVM(this.taskRunner);
-    // public identificationComponentVM = new IdentificationComponentVM(this.taskRunner);
     public politicalSensitivityComponentVM = new PoliticalSensitivityComponentVM(this.taskRunner);
 
     public registration = new Registration();
