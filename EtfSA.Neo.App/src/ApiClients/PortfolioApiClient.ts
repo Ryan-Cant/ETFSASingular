@@ -17,6 +17,11 @@ export interface IPortfolioApiClient {
     * Method used to create new portfolio for an investor.
     */
     portfolioOpen(PortfolioSign: Model.PlainObject<PortfolioSign>): AxiosPromise<Model.PlainObject<APIResponse>>;
+
+    /**
+    * Method used to sign all portfolios linked to an investor.
+    */
+    portfolioSign(): AxiosPromise<Model.PlainObject<APIResponse>>;
 }
 
 @injectable()
@@ -32,5 +37,9 @@ export default class PortfolioApiClient extends Data.ApiClientBase implements IP
 
     public portfolioOpen(PortfolioSign: Model.PlainObject<PortfolioSign>): AxiosPromise<Model.PlainObject<APIResponse>> {
         return this.axios.post(`${this.apiPath}/Portfolio/PortfolioOpen`, PortfolioSign)
+    }
+
+    public portfolioSign(): AxiosPromise<Model.PlainObject<APIResponse>> {
+        return this.axios.post(`${this.apiPath}/Portfolio/PortfolioSign`)
     }
 }

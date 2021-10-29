@@ -39,8 +39,6 @@ export class TaxDetailsComponentVM extends Views.ViewModelBase {
 
     public InvestorForeignTaxList = new List(InvestorForeignTax);
 
-    public addForeignTaxDetails: boolean = false;
-
     public countryList = new Data.ApiClientDataSource(this.countryApiClient.getCountryList);
 
     public yesNoLocalSelection: YesNo | null = null;
@@ -48,8 +46,6 @@ export class TaxDetailsComponentVM extends Views.ViewModelBase {
     public yesNoForeignSelection: YesNo | null = null;
 
     public sarsIssuedDocumentUploaded: boolean = false;
-
-    public index: number = 0;
 
     initialise() {
     }
@@ -120,7 +116,6 @@ export default class TaxDetailsComponent extends React.Component<ITaxDetailsComp
             this.viewModel.yesNoForeignSelection = YesNo.No;
         }
     }
-
 
     public render() {
 

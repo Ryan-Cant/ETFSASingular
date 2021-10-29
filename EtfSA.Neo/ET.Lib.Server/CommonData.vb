@@ -322,6 +322,7 @@ Public Class CommonData
       BankStatement = 3
       TaxDocument = 5
       DebitOrderAuthority = 8
+      InvestmentAdviceMandate = 9
     End Enum
 
     Public Enum TradeType As Integer

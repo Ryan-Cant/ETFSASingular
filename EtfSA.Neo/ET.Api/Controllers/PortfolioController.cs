@@ -231,5 +231,52 @@
 
         return PortfolioBalance;
       }
+
+    /// <summary>
+    /// Creates a new Portfolio of the Portfolio Type specified in the request.
+    /// </summary>
+    /// <param name="Model"></param>
+    [HttpPost]
+    public Api.APIResponse PortfolioSign()
+    {
+      try
+      {
+        var Response = new Api.APIResponse();
+        var ApiErrorList = new List<APIValidationMessage>();
+
+        var Investor = ET.Lib.Investors.Investor.GetInvestor();
+
+        var PortfolioList = ET.Lib.Investors.PortfolioList.GetPortfolioList();
+
+        foreach (ET.Lib.Investors.Portfolio Portfolio in PortfolioList)
+        {
+          Portfolio.TermsAcceptedDate = DateTime.Now;
+        }
+
+        PortfolioList.Save();
+
+        Response.GUID = Investor.Guid;
+        Response.ObjectType = Investor.GetType().Name;
+        Response.Success = true;
+
+        return Response;
+      }
+      catch (Csla.DataPortalException DataPortalEx)
+      {
+        var InnerEx = DataPortalEx.InnerException;
+        if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
+        {
+          throw new System.Web.HttpException(500, $"A database error occurred: ({Singular.Debug.RecurseExceptionMessage(InnerEx)}");
+        }
+        else
+        {
+          throw;
+        }
+      }
+      catch (Exception)
+      {
+        throw;
+      }
     }
+  }
   }

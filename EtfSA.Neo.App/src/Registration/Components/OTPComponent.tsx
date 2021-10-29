@@ -101,6 +101,7 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
         this.props.registerViewParams.registration.cellNo = this.props.registerViewParams.registerParams.cellNo;
         this.props.registerViewParams.registration.password = this.props.registerViewParams.registerParams.password;
         this.props.registerViewParams.registration.otpTypeId = OtpType.Email;
+        this.props.registerViewParams.registration.sendEmailOnly = true;
     }
 
     public async fetchInvestor() {

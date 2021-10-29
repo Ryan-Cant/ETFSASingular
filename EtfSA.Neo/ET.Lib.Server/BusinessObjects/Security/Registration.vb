@@ -149,6 +149,20 @@ Namespace Security
       End Set
     End Property
 
+    Public Shared SendEmailOnlyProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.SendEmailOnly)
+    ''' <summary>
+    ''' Gets and sets the Email Address value
+    ''' </summary>
+    <Display(Name:="Send Email Only", Description:="")>
+    Public Property SendEmailOnly() As Boolean
+      Get
+        Return GetProperty(SendEmailOnlyProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(SendEmailOnlyProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -341,6 +355,7 @@ Namespace Security
       cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))
       cm.Parameters.AddWithValue("@OTPTypeID", GetProperty(OTPTypeIDProperty))
       cm.Parameters.AddWithValue("@CellNo", GetProperty(CellNoProperty))
+      cm.Parameters.AddWithValue("@SendEmailOnly", GetProperty(SendEmailOnlyProperty))
 
       If GetProperty(PasswordProperty) = Password_Mask Then
         'Password hasn't changed, the stored proc will ignore nulls.

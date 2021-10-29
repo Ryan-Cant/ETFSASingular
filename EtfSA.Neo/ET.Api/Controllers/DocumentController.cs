@@ -75,11 +75,10 @@
         var Doc = NewDocument.Save();
         if (Doc != null)
         {
-
           var Investor = ET.Lib.Investors.Investor.GetInvestor();
           Investor.ForeignInvestor = Int32.Parse(IDType) == 3 ? true : false;
           Investor.IDNo = IDNumber;
-          Investor.IDTypeID = Int32.Parse(IDType) == 3 ? (int)ET.Lib.CommonData.Enums.IDType.IDBook : (int)ET.Lib.CommonData.Enums.IDType.Passport;
+          Investor.IDTypeID = Int32.Parse(IDType) == 1 ? (int)ET.Lib.CommonData.Enums.IDType.IDBook : (int)ET.Lib.CommonData.Enums.IDType.Passport;
 
           var investorSave = Investor.TrySave(typeof(ET.Lib.Investors.InvestorList));
 

@@ -80,6 +80,7 @@
     {
       try
       {
+
         var Reg = new Registration();
         APIHelpers.BuildObjectFromModel(Reg, RegisterModel);
 

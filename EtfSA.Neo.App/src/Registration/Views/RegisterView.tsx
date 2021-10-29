@@ -89,7 +89,9 @@ export default class RegisterView extends Views.ViewBase<RegisterVM, LoginParame
                 }
                 {this.viewModel.registerParams.registrationState === RegistrationState.Mandate &&
                     <div className="col-md-8">
-                        <MandateComponent viewModel={this.viewModel.mandateComponentVM} registerVM={this.viewModel} />
+                        <MandateComponent
+                            taskRunner={this.taskRunner}
+                            onRegisterStateChange={state => this.viewModel.registerParams.registrationState = state} />
                     </div>
                 }
             </div>

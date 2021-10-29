@@ -1,15 +1,16 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
-import { NeoModel } from '@singularsystems/neo-core';
+import { ITaskRunner, NeoModel, NotifyUtils } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../App/Services/AppService';
 import { injectable } from 'inversify';
-import RegisterVM from '../Views/RegisterVM';
 import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
+import { MaintenanceDocumentType } from '../../Models/Base/Enums/MaintenanceDocumentType';
+import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 
 export interface IMandataComponentProps {
-    viewModel: MandateComponentVM;
-    registerVM: RegisterVM;
+    taskRunner: ITaskRunner;
+    onRegisterStateChange: (state: RegistrationState) => void
 }
 
 @injectable()
@@ -20,8 +21,7 @@ export class MandateComponentVM extends Views.ViewModelBase {
         taskRunner = AppService.get(Types.Neo.TaskRunner),
         public notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         public securityApiClient = AppService.get(Types.ApiClients.SecurityApiClient),
-        public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
-        public countryApiClient = AppService.get(Types.ApiClients.CountryApiClient),
+        public portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
         public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
         public navigation = AppService.get(Types.Neo.Routing.NavigationHelper)) {
 
@@ -41,6 +41,8 @@ export default class MandateComponent extends React.Component<IMandataComponentP
 
     private appLayout = AppService.get(Types.Services.AppLayout);
 
+    private viewModel = new MandateComponentVM();
+
     componentDidMount() {
         this.appLayout.currentRegistrationState = RegistrationState.Mandate
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate
@@ -50,14 +52,62 @@ export default class MandateComponent extends React.Component<IMandataComponentP
         this.appLayout.headerState = "show";
     }
 
-    public signMandates(){
+    public async signMandates(){
+        var response = await this.viewModel.portfolioApiClient.portfolioSign();
+        if (response.data.success){
+            NotifyUtils.addSuccess("Mandates signed", "You have successfully signed all mandates linked to your investment profile", NotificationDuration.Standard)
+            this.props.onRegisterStateChange(RegistrationState.AccountCreated);
+        }
+    }
 
+    private downloadTermsAndConditions() {
+        this.viewModel.taskRunner.run("Fetching Document", async () => {
+            var response = await this.viewModel.documentApiClient.fetchMaintenanceDocument(MaintenanceDocumentType.TermsAndConditions);
+            if (response) {
+                const arr = new Uint8Array(response.data);
+                const blob = new Blob([arr], { type: response.headers["content-type"] });
+                let downloadUrl = URL.createObjectURL(blob),
+                    filename = response.headers.x_filename;
+
+                let a = document.createElement('a');
+                if (typeof a.download === "undefined") {
+                    window.location.href = downloadUrl;
+                } else {
+                    a.href = downloadUrl;
+                    a.download = filename;
+                    document.body.append(a);
+                    a.click();
+                }
+            }
+        });
+    }
+
+    private downloadAdviceMandate() {
+        this.viewModel.taskRunner.run("Fetching Document", async () => {
+            var response = await this.viewModel.documentApiClient.fetchMaintenanceDocument(MaintenanceDocumentType.InvestmentAdviceMandate);
+            if (response) {
+                const arr = new Uint8Array(response.data);
+                const blob = new Blob([arr], { type: response.headers["content-type"] });
+                let downloadUrl = URL.createObjectURL(blob),
+                    filename = response.headers.x_filename;
+
+                let a = document.createElement('a');
+                if (typeof a.download === "undefined") {
+                    window.location.href = downloadUrl;
+                } else {
+                    a.href = downloadUrl;
+                    a.download = filename;
+                    document.body.append(a);
+                    a.click();
+                }
+            }
+        });
     }
 
 
     public render() {
 
-        const viewModel = this.props.viewModel;
+        const viewModel = this.viewModel;
         return (
             <div>
                 <section>
@@ -66,10 +116,10 @@ export default class MandateComponent extends React.Component<IMandataComponentP
                             <p>Please sign and read the mandate below to proceed</p>
 
                             <Neo.FormGroup bind={viewModel.meta.agreeToTerms} label={"I agree to the terms"} ></Neo.FormGroup>
-                            <Neo.Button variant="link" onClick={viewModel.documentApiClient.getDebitOrderAuthorityUploadUrl}>Download terms and conditions</Neo.Button>
+                            <Neo.Button variant="link" onClick={this.downloadTermsAndConditions.bind(this)}>Download terms and conditions</Neo.Button>
 
                             <Neo.FormGroup bind={viewModel.meta.requireInvestmentAdvice} label={"Do you need investment advice?"} ></Neo.FormGroup>
-                            <Neo.Button variant="link" onClick={viewModel.documentApiClient.getDebitOrderAuthorityUploadUrl}>Download terms and conditions</Neo.Button>
+                            <Neo.Button variant="link" onClick={this.downloadAdviceMandate.bind(this)}>Download advice mandate</Neo.Button>
                             <p>etfSA can act as your financial advisor. Annual fee 50BPS per annum.</p>
 
                             <div className="col-md-8">

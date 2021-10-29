@@ -36,6 +36,8 @@ export default class Registration extends APIModelBase {
 
     public otpTypeId: number = 0;
 
+    public sendEmailOnly: boolean = false;
+
     protected addBusinessRules(rules: Validation.Rules<this>) {
 
         rules.failWhen(registration => registration.renterPassword !== registration.password, "Passwords are not the same");

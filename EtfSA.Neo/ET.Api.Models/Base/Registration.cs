@@ -38,5 +38,12 @@
     /// Users Cell No (Required)
     /// </summary>
     public string CellNo { get; set; }
+
+    /// <summary>
+    /// Determines if the controller should only send the verification email.
+    /// </summary>
+    public bool SendEmailOnly { get; set; }
+
+
   }
 }
