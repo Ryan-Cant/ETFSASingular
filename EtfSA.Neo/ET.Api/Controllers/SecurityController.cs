@@ -92,6 +92,11 @@
         Response.ObjectType = "Registration";
         Registration NewReg = (Registration)Save.SavedObject;
 
+        if (Save.Success)
+        {
+          Response.AdditionalData = NewReg.RegistrationID.ToString();
+        }
+
         if (!Save.Success)
         {
           var ae = new APIValidationMessage();
@@ -116,7 +121,6 @@
           ApiErrorList.Add(ae);
           Response.APIValidationMessageList = ApiErrorList;
         }
-        Response.AdditionalData = NewReg.RegistrationID.ToString();
         return Response;
       }
       catch (Csla.DataPortalException DataPortalEx)
@@ -146,8 +150,8 @@
     /// <param name="QueryString"></param>
     [AllowAnonymous]
     [HttpPost]
-    [Route("register/activate")]
-    public APIResponse ActivateRegistationEmail(string QueryString)
+    [Route("register/activate-registration-email/{QueryString}")]
+    public APIResponse ActivateRegistrationEmail([FromUri] string QueryString)
     {
       var cProc = new Singular.CommandProc("[updProcs].[updRegistration]");
       cProc.Parameters.AddWithValue("@QueryString", Uri.EscapeDataString(QueryString));

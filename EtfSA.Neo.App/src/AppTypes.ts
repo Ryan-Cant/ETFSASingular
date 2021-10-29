@@ -1,17 +1,21 @@
 import { AppServices } from '@singularsystems/neo-core';
 import { NeoReactTypes } from '@singularsystems/neo-react';
-import { IEtfSAApiClient } from './ApiClients/EtfSAApiClient';
 import { AppConfig } from './Models/AppConfig';
 import { AppDataService } from './App/Services/AppDataService';
 import { RouteService } from './App/Services/RouteService';
 import AppLayout from './App/Services/AppLayout';
 import { ISecurityApiClient } from './ApiClients/SecurityApiClient';
 import HeaderTokenAuthService from './App/Services/AuthenticationService';
+import { IPortfolioApiClient } from './ApiClients/PortfolioApiClient';
+import { IInvestorApiClient } from './ApiClients/InvestorApiClient';
+import { IDocumentApiClient } from './ApiClients/DocumentApiClient';
 
 const Types = {
     ApiClients: {
-        EtfSAApiClient: new AppServices.ServiceIdentifier<IEtfSAApiClient>("ApiClient.EtfSAApiClient"),
         SecurityApiClient: new AppServices.ServiceIdentifier<ISecurityApiClient>("SecurityApiClient"),
+        InvestorApiClient: new AppServices.ServiceIdentifier<IInvestorApiClient>("InvestorApiClient"),
+        PortfolioApiClient: new AppServices.ServiceIdentifier<IPortfolioApiClient>("PortfolioApiClient"),
+        DocumentApiClient: new AppServices.ServiceIdentifier<IDocumentApiClient>("DocumentApiClient"),
     },
     Services: {
         AppAuthenticationService: AppServices.NeoTypes.Security.AuthenticationService.asType<HeaderTokenAuthService>(),

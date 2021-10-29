@@ -20,7 +20,6 @@ export default class RegistrationActivationVM extends Views.ViewModelBase {
 
     public setToken(token: string) {
         this.token = token;
-        console.log(token);
         this.activateRegistration()
     }
 

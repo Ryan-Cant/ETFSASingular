@@ -1,12 +1,12 @@
 ﻿namespace ET.Api.Controllers
 {
-  using Singular;
+  using ET.Lib.Investors;
   using System;
   using System.Collections.Generic;
-  using System.Data;
   using System.Net;
   using System.Web.Http;
 
+  [RoutePrefix("api/investor")]
   public class InvestorController : APIControllerBase<ET.Lib.Investors.Investor, ET.Lib.Investors.InvestorList, Models.Investor>
   {
 
@@ -40,7 +40,7 @@
           // Call Global API to fetch balances
           // If Investor has a balance, first ensure the balance is updated in the DB
           // then use Investor.UpdateInvestorStatusHistory sub to insert a new InvestorStatusHistory record
-          ET.Lib.Investors.Investor.UpdateInvestorStatusHistory(inv.InvestorID);
+          ET.Lib.Investors.Investor.UpdateInvestorStatusHistory();
           invList = ET.Lib.Investors.InvestorList.GetInvestorList();
         }
       }
@@ -122,31 +122,74 @@
     /// <summary>
     /// This methods returns the current logged in Investor.
     /// </summary>
-    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
-    [HttpGet]
-    [AllowAnonymous]
+    [System.Web.Mvc.HttpGet]
     public Models.Investor GetInvestor()
     {
-      var list = GetList(GetListFromBusinessObject());
-      Models.Investor inv;
 
-      if (list.Count > 0)
+      var Investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new Exception("Investor not found");
+      var InvestorModel = new Models.Investor()
       {
-        inv = list[0];
-      }
-      else
+        InvestorID = Investor.InvestorID,
+        Guid = Investor.Guid,
+        FirstName = Investor.FirstName,
+        Surname = Investor.Surname,
+        EmailAddress = Investor.EmailAddress,
+        CellNo = Investor.CellNo,
+        IDNo = Investor.IDNo,
+        BirthDate = Investor.BirthDate,
+        TaxNumber = Investor.TaxNumber,
+
+        AddressLine1 = Investor.AddressLine1,
+        AddressLine2 = Investor.AddressLine2,
+        City = Investor.City,
+        Suburb = Investor.Suburb,
+        PostalCode = Investor.PostalCode,
+        InvestorFICAStatusIdentity = Investor.InvestorFICAStatusIDIdentity,
+        IdentityStatusReason = Investor.IdentityFailedReason,
+        InvestorFICAStatusAddress = Investor.InvestorFICAStatusIDAddress,
+        AddressStatusReason = Investor.AddressFailedReason,
+        HideTour = Investor.HideTour,
+        InvestorFICAStatusTaxNumber = Investor.InvestorFICAStatusIDTaxNumber,
+        TaxStatusReason = Investor.TaxFailedReason
+      };
+
+      if (Investor.InvestorTypeID != null)
       {
-        throw new System.Web.HttpException((int)HttpStatusCode.Gone, "Investor not found.");
+        InvestorModel.InvestorTypeID = (int)Investor.InvestorTypeID;
       }
 
-      return inv;
+      if (Investor.ProvinceID != null)
+      {
+        InvestorModel.ProvinceID = (int)Investor.ProvinceID;
+      }
+
+      if (Investor.CountryID != null)
+      {
+        InvestorModel.CountryID = (int)Investor.CountryID;
+      }
+
+      if (Investor.InvestorStatusID != null)
+      {
+        InvestorModel.InvestorStatusID = (int)Investor.InvestorStatusID;
+      }
+
+      if (Investor.InvestorBankDetailList.Count != 0)
+      {
+        InvestorModel.BankID = (int)Investor.InvestorBankDetailList[0].BankID;
+        InvestorModel.AccountNo = Investor.InvestorBankDetailList[0].AccountNo;
+        InvestorModel.BankAccountTypeID = (int)Investor.InvestorBankDetailList[0].BankAccountTypeID;
+        InvestorModel.BranchCode = Investor.InvestorBankDetailList[0].BranchCode;
+        InvestorModel.BankDetailAuthorisedDate = Investor.InvestorBankDetailList[0].BankDetailAuthorisedDate;
+      }
+
+      return InvestorModel;
     }
 
     /// <summary>
     /// This method is used to Change the Investor's Password
     /// Investor must be Logged in to change password.
     /// </summary>
-    [HttpGet]
+    [System.Web.Mvc.HttpGet]
     public APIResponse ChangePassword([System.Web.Http.FromBody()] Models.ChangePassword Model)
     {
       var Response = new APIResponse();
@@ -378,78 +421,10 @@
     }
 
     /// <summary>
-    /// This methods returns the current logged in Investor.
-    /// </summary>
-    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
-    [HttpGet]
-    [AllowAnonymous]
-    public Models.Investor GetInvestor(int UserID)
-    {
-
-      var Inv = new Models.Investor();
-      ET.Lib.Investors.Investor Investor = ET.Lib.Investors.InvestorList.GetInvestorListFromUserID(UserID)[0] ?? throw new Exception("Investor not found");
-
-      Inv.InvestorID = Investor.InvestorID;
-      Inv.Guid = Investor.Guid;
-      Inv.FirstName = Investor.FirstName;
-      Inv.Surname = Investor.Surname;
-      Inv.EmailAddress = Investor.EmailAddress;
-      Inv.CellNo = Investor.CellNo;
-      Inv.IDNo = Investor.IDNo;
-      Inv.BirthDate = Investor.BirthDate;
-      Inv.TaxNumber = Investor.TaxNumber;
-      Inv.AddressLine1 = Investor.AddressLine1;
-      Inv.AddressLine2 = Investor.AddressLine2;
-      Inv.PostalCode = Investor.PostalCode;
-      Inv.Suburb = Investor.Suburb;
-      Inv.City = Investor.City;
-      Inv.InvestorFICAStatusAddress = Investor.InvestorFICAStatusIDAddress;
-      Inv.InvestorFICAStatusIdentity = Investor.InvestorFICAStatusIDIdentity;
-      Inv.InvestorFICAStatusTaxNumber = Investor.InvestorFICAStatusIDTaxNumber;
-      Inv.InvestorStatusID = (int)Investor.InvestorStatusID;
-
-      return Inv;
-    }
-
-    /// <summary>
-    /// Method to fetch the investor via the Registration ID.
-    /// This method requires the Registration ID.
-    /// </summary>
-    /// <param name="OTPRegistrationVerification"></param>   
-    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
-    [AllowAnonymous]
-    [HttpGet]
-    [Route("FetchInvestorFromRegistration/{OTPRegistrationVerification}")]
-    public Models.Investor FetchInvestorFromRegistration([System.Web.Http.FromUri] Models.OTPRegistrationVerification OTPRegistrationVerification)
-    {
-      var Response = new Api.APIResponse();
-      Response.ObjectType = "Fetch Investor";
-
-      var cProc = new Singular.CommandProc("[cmdProcs].[cmdfetchInvestorFromRegistration]");
-      cProc.Parameters.AddWithValue("@RegistrationID", OTPRegistrationVerification.RegistrationId);
-      cProc.CommandType = CommandType.StoredProcedure;
-      cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
-      cProc = cProc.Execute();
-
-      ET.Lib.Investors.Investor Investor = ET.Lib.Investors.Investor.GetInvestor((int)cProc.DataRow[0]) ?? throw new Exception("Investor not found");
-
-      var Inv = new Models.Investor();
-      Inv.InvestorID = Investor.InvestorID;
-      Inv.Guid = Investor.Guid;
-      Inv.FirstName = Investor.FirstName;
-      Inv.Surname = Investor.Surname;
-      Inv.EmailAddress = Investor.EmailAddress;
-      Inv.CellNo = Investor.CellNo;
-
-      return Inv;
-    }
-
-    /// <summary>
     /// This methods returns the current logged in Investor's Status.
     /// </summary>
     /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpGet]
-    [AllowAnonymous]
     public Models.InvestorStatus GetInvestorStatus(int InvestorID)
     {
 
@@ -466,13 +441,70 @@
     /// Updates investor details and validates rules based on current investor status.
     /// Password is required if the investor
     /// </summary>
-    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpPut]
-    [AllowAnonymous]
-    public APIResponse PutInvestor([System.Web.Http.FromBody()] Models.Investor Investor)
+    public APIResponse PutInvestor([System.Web.Http.FromBody()] Models.Investor InvestorModel)
     {
-      var OldInvestor = ET.Lib.Investors.Investor.GetInvestor(Investor.InvestorID) ?? throw new Exception("Investor not found");
-      return Put(OldInvestor, Investor);
+      var Investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
+
+      try
+      {
+        Investor.Guid = InvestorModel.Guid;
+        Investor.FirstName = InvestorModel.FirstName;
+        Investor.Surname = InvestorModel.Surname;
+        Investor.CellNo = InvestorModel.CellNo;
+        Investor.IDNo = InvestorModel.IDNo;
+        Investor.TaxNumber = InvestorModel.TaxNumber;
+        Investor.AddressLine1 = InvestorModel.AddressLine1;
+        Investor.AddressLine2 = InvestorModel.AddressLine2;
+        Investor.City = InvestorModel.City;
+        Investor.Suburb = InvestorModel.Suburb;
+        Investor.PostalCode = InvestorModel.PostalCode;
+        Investor.AddressFailedReason = InvestorModel.AddressStatusReason;
+        Investor.HideTour = InvestorModel.HideTour;
+        Investor.InvestorFICAStatusIDTaxNumber = InvestorModel.InvestorFICAStatusTaxNumber;
+        Investor.TaxFailedReason = InvestorModel.TaxStatusReason;
+        Investor.InvestorTypeID = InvestorModel.InvestorTypeID;
+        Investor.ProvinceID = InvestorModel.ProvinceID;
+        Investor.CountryID = InvestorModel.CountryID;
+
+        var Response = new APIResponse();
+        Singular.SaveHelper Save = Investor.TrySave(typeof(InvestorList));
+
+        Response.GUID = Investor.Guid;
+        Response.ObjectType = Investor.GetType().Name;
+        Response.Success = Save.Success;
+
+        if (!Save.Success)
+        {
+          if (Save.Error is object)
+          {
+            throw Save.Error;
+          }
+
+          var ApiErrorList = new List<APIValidationMessage>();
+          APIHelpers.BuildErrorLists(ApiErrorList, Investor);
+          Response.APIValidationMessageList = ApiErrorList;
+        }
+
+        return Response;
+      }
+      catch (Csla.DataPortalException DataPortalEx)
+      {
+        var InnerEx = DataPortalEx.InnerException;
+        if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
+        {
+          throw new System.Web.HttpException(500, $"A database error occurred: ({Singular.Debug.RecurseExceptionMessage(InnerEx)}");
+        }
+        else
+        {
+          throw;
+        }
+      }
+      catch (Exception)
+      {
+        throw;
+      }
     }
+
   }
 }

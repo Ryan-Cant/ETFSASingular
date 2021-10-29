@@ -23,7 +23,8 @@ export class AccountTypeComponentVM extends Views.ViewModelBase {
     constructor(
         taskRunner = AppService.get(Types.Neo.TaskRunner),
         public notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
-        public etfSAApiClient = AppService.get(Types.ApiClients.EtfSAApiClient),
+        public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
+        public portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
         public navigation = AppService.get(Types.Neo.Routing.NavigationHelper)) {
 
         super(taskRunner);
@@ -46,10 +47,12 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
     private appLayout = AppService.get(Types.Services.AppLayout); 
 
     componentDidMount() {
-        this.appLayout.currentRegistrationState = "2"
-        this.appLayout.TotalRegistrationState = "8"
+        this.appLayout.currentRegistrationState = RegistrationState.AccountType
+        this.appLayout.TotalRegistrationState = RegistrationState.Mandate
         this.appLayout.TotalRegistrationStateString = "Identification"
         this.appLayout.CurrentRegistrationStateString = "Account Type"
+        this.appLayout.sideBarState = "hidden";
+        this.appLayout.headerState = "show";
     }
 
     public checkTypeValid() {
@@ -67,7 +70,7 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
             if (this.props.viewModel.individualType) {
                 this.props.registerVM.investor.investorTypeID = InvestorTypes.Individual
             }
-            var response = await this.props.viewModel.etfSAApiClient.updateInvestor(this.props.registerVM.investor.toJSObject());
+            var response = await this.props.viewModel.investorApiClient.updateInvestor(this.props.registerVM.investor.toJSObject());
             if (response.data !== null) {
                 if (response.data.success) {
                     this.openPortfolio()
@@ -88,7 +91,7 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
         } else {
             this.props.viewModel.PortfolioSign.portfolioTypeID = PortfolioType.TaxFree
         }
-        var response = await this.props.viewModel.etfSAApiClient.openPortfolio(this.props.viewModel.PortfolioSign.toJSObject());
+        var response = await this.props.viewModel.portfolioApiClient.openPortfolio(this.props.viewModel.PortfolioSign.toJSObject());
         if (response.data !== null) {
             if (response.data.success) {
                 this.props.registerVM.registerParams.registrationState = RegistrationState.Identification

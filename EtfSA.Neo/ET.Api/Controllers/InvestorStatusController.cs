@@ -3,6 +3,7 @@
   using System.Collections.Generic;
   using System.Web.Http;
 
+  [RoutePrefix("api/investor-status")]
   public class InvestorStatusController : APIReadOnlyControllerBase<ET.Lib.Investors.ROInvestorStatus, ET.Lib.Investors.ROInvestorStatusList, Models.InvestorStatus>
   {
     /// <summary>

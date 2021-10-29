@@ -487,6 +487,35 @@ Namespace Investors
         SetProperty(TaxFailedReasonProperty, Value)
       End Set
     End Property
+
+    Public Shared ForeignInvestorProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ForeignInvestor)
+    ''' <summary>
+    ''' Gets and sets the Foreign Investor value
+    ''' </summary>
+    <Display(Name:="Foreign Investor", Description:="Determines whether the investor is local or foreign")>
+    Public Property ForeignInvestor() As Boolean
+      Get
+        Return GetProperty(ForeignInvestorProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(ForeignInvestorProperty, Value)
+      End Set
+    End Property
+
+
+    Public Shared IDTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.IDTypeID, 0)
+    ''' <summary>
+    ''' Gets and sets the ID Type ID value
+    ''' </summary>
+    <Display(Name:="ID Type", Description:="Determines what type of ID the investor has")>
+    Public Property IDTypeID() As Integer
+      Get
+        Return GetProperty(IDTypeIDProperty)
+      End Get
+      Set(ByVal Value As Integer)
+        SetProperty(IDTypeIDProperty, Value)
+      End Set
+    End Property
 #End Region
 
 #Region " Child Lists "
@@ -542,14 +571,13 @@ Namespace Investors
       SetProperty(InvestorStatusIDProperty, InvestorStatusID)
     End Sub
 
-    Public Shared Sub UpdateInvestorStatusHistory(InvestorID As Integer)
+    Public Shared Sub UpdateInvestorStatusHistory()
       ' Run proc to check if Status has changed. If status has changed this proc will insert a new status history record
       Try
 
         Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
-        'cProc.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
         'TODO: Remove the below once forms authentication has been implemented in Neo
-        cProc.Parameters.AddWithValue("@InvestorID", InvestorID) 'Security.ETWebSecurity.CurrentIdentity.InvestorID)
+        cProc.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
         'cProc.FetchType = CommandProc.FetchTypes.DataRow
         cProc = cProc.Execute()
 
@@ -624,7 +652,7 @@ Namespace Investors
         .ServerRuleFunction = Function(c)
                                 Dim errors As String = ""
                                 If Not Singular.Misc.IsNullNothingOrEmpty(c.IDNo) Then
-                                  If Not Singular.Misc.IDNumber.ValidIDNumber(c.IDNo, errors) Then
+                                  If Not Singular.Misc.IDNumber.ValidIDNumber(c.IDNo, errors, c.ForeignInvestor) Then
                                     Return errors
                                   Else
                                     If c.InvestorStatusID >= 6 AndAlso c.IDNo <> c.OriginalIDNo Then
@@ -737,6 +765,7 @@ Namespace Investors
           LoadProperty(HideTourProperty, .GetBoolean(30))
           LoadProperty(InvestorFICAStatusIDTaxNumberProperty, .GetInt32(31))
           LoadProperty(TaxFailedReasonProperty, .GetString(32))
+          LoadProperty(IDTypeIDProperty, .GetInt32(33))
 
         End With
       End Using
@@ -788,6 +817,7 @@ Namespace Investors
       'cm.Parameters.AddWithValue("@InvestorStatusID", GetProperty(InvestorStatusIDProperty))
       cm.Parameters.AddWithValue("@HideTour", GetProperty(HideTourProperty))
       cm.Parameters.AddWithValue("@TaxFailedReason", GetProperty(TaxFailedReasonProperty))
+      cm.Parameters.AddWithValue("@IDTypeID", GetProperty(IDTypeIDProperty))
 
       Return Sub()
                'Post Save
@@ -801,7 +831,7 @@ Namespace Investors
     Protected Overrides Sub InsertUpdate(cm As SqlCommand)
       MyBase.InsertUpdate(cm)
 
-      UpdateInvestorStatusHistory(Me.InvestorID)
+      UpdateInvestorStatusHistory()
 
     End Sub
 

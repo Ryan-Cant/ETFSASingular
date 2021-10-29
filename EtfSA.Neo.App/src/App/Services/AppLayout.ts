@@ -1,6 +1,7 @@
 import { observable, action } from 'mobx';
 import { Utils } from '@singularsystems/neo-core';
 import { injectable } from 'inversify';
+import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
 
 export enum ScreenSize {
     ExtraSmall = 1,
@@ -32,19 +33,19 @@ export default class AppLayout {
 
     //These states allow components on the front end to render a different version of the sidebar depending on which screen the user is on
     @observable.ref
-    public sideBarState?: "login" | "hidden" | "menu";
+    public sideBarState?: "login" | "hidden" | "menu" = "menu";
 
     //These states allow components on the front end to render a different version of the header depending on which screen the user is on
     @observable.ref
-    public headerState?: "login" | "show" | "menu";
+    public headerState?: "login" | "show" | "menu" = "show";
 
     //These below states are set on the app layout. During the registration process, values need to be adjusted on the sidebar 
     //and so when a component is mounted, it sets which state the user is on via the app layout
     @observable.ref
-    public currentRegistrationState?: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8"
+    public currentRegistrationState?: RegistrationState.PersonalDetails | RegistrationState.AccountType | RegistrationState.Identification | RegistrationState.PoliticalSensitivity | RegistrationState.ProofOfResidence | RegistrationState.BankDetails | RegistrationState.TaxDetails | RegistrationState.Mandate
 
     @observable.ref
-    public TotalRegistrationState?: "8"
+    public TotalRegistrationState?: RegistrationState.Mandate
 
     @observable.ref
     public CurrentRegistrationStateString?: "Personal Details" | "Account Type" | "Identification" | "Political Sensitivity" | "Proof of residence" | "Bank details" | "3rd party bank details" | "Tax details" | "Mandate" | "Completion"

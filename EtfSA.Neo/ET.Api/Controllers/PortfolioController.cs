@@ -5,15 +5,14 @@
   using System.Net;
   using System.Web.Http;
 
+  [RoutePrefix("api/portfolio")]
   public class PortfolioController : APIControllerBase<ET.Lib.Investors.Portfolio, ET.Lib.Investors.PortfolioList, Models.Portfolio>
   {
     /// <summary>
     /// Returns a single Portfolio based on the PortfolioTypeID supplied.
     /// </summary>
     /// <param name="PortfolioTypeID"></param>
-    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpGet]
-    [AllowAnonymous]
     public Models.Portfolio GetPortfolio(int PortfolioTypeID)
     {
       return GetItem(ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID));
@@ -22,9 +21,7 @@
     /// <summary>
     /// Returns all Portfolios for the Logged in Investor.
     /// </summary>
-    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpGet]
-    [AllowAnonymous]
     public List<Models.Portfolio> GetPortfolioList()
     {
       return GetList(ET.Lib.Investors.PortfolioList.GetPortfolioList());
@@ -34,9 +31,7 @@
     /// Creates a new Portfolio of the Portfolio Type specified in the request.
     /// </summary>
     /// <param name="Model"></param>
-    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpPost]
-    [AllowAnonymous]
     public APIResponse PostPortfolio([System.Web.Http.FromBody()] Models.PostPortfolio Model)
     {
       var PortfolioModel = new Models.Portfolio();
@@ -49,40 +44,38 @@
     /// provided a valid user password is supplied.
     /// </summary>
     /// <param name="Model"></param>
-    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpPost]
-    [AllowAnonymous]
     public APIResponse PutPortfolioSign([System.Web.Http.FromBody()] Models.PortfolioSign Model)
     {
       var Response = new APIResponse();
       var ApiErrorList = new List<APIValidationMessage>();
 
-        var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID);
-        if (Portfolio != null)
+      var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID);
+      if (Portfolio != null)
+      {
+        Portfolio.TermsAcceptedDate = DateTime.Now;
+
+        var save = Portfolio.TrySave(typeof(ET.Lib.Investors.PortfolioList));
+        Response.Success = save.Success;
+        Response.GUID = Portfolio.Guid;
+
+        if (!save.Success)
         {
-          Portfolio.TermsAcceptedDate = DateTime.Now;
-
-          var save = Portfolio.TrySave(typeof(ET.Lib.Investors.PortfolioList));
-          Response.Success = save.Success;
-          Response.GUID = Portfolio.Guid;
-
-          if (!save.Success)
+          if (save.Error != null)
           {
-            if (save.Error != null)
-            {
-              throw save.Error;
-            }
-
-            APIHelpers.BuildErrorLists(ApiErrorList, Portfolio);
-            Response.APIValidationMessageList = ApiErrorList;
+            throw save.Error;
           }
-        }
-        else
-        {
-          throw new System.Web.HttpException((int)HttpStatusCode.NotFound, "Not Found");
-        }
 
-        return Response;
+          APIHelpers.BuildErrorLists(ApiErrorList, Portfolio);
+          Response.APIValidationMessageList = ApiErrorList;
+        }
+      }
+      else
+      {
+        throw new System.Web.HttpException((int)HttpStatusCode.NotFound, "Not Found");
+      }
+
+      return Response;
     }
 
     /// <summary>
@@ -129,29 +122,27 @@
     /// provided a valid user password is supplied.
     /// </summary>
     /// <param name="Model"></param>
-    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
     [HttpPost]
-    [AllowAnonymous]
-    public Api.APIResponse PortfolioOpenAndSign([System.Web.Http.FromBody()] Models.PortfolioSign PortfolioSign)
+    public Api.APIResponse PortfolioOpenAndSign([System.Web.Http.FromBody()] Models.PortfolioSign Model)
     {
       var Response = new Api.APIResponse();
       var ApiErrorList = new List<APIValidationMessage>();
 
-        var Investor = ET.Lib.Investors.Investor.GetInvestor(PortfolioSign.InvestorID);
-        var NewPortfolioGuid = ET.Lib.Integration.InvestorIntegration.CreateAndSignPortfolio(Investor, PortfolioSign.PortfolioTypeID);
+      var Investor = ET.Lib.Investors.Investor.GetInvestor();
+      var NewPortfolioGuid = ET.Lib.Integration.InvestorIntegration.CreateAndSignPortfolio(Investor, Model.PortfolioTypeID);
 
-        if (NewPortfolioGuid != Guid.Empty)
-        {
-          Response.Success = true;
-          Response.GUID = NewPortfolioGuid;
-        }
-        else
-        {
-          throw new System.Web.HttpException((int)HttpStatusCode.Conflict, "Portfolio already exists");
-        }
-
-        return Response;
+      if (NewPortfolioGuid != Guid.Empty)
+      {
+        Response.Success = true;
+        Response.GUID = NewPortfolioGuid;
       }
+      else
+      {
+        throw new System.Web.HttpException((int)HttpStatusCode.Conflict, "Portfolio already exists");
+      }
+
+      return Response;
+    }
 
     /// <summary>
     /// Returns the specified Portfolio's balance from Global based on the PortfolioTypeID supplied.

@@ -253,7 +253,6 @@ div.bread-crumb {
 
 .app-footer-wrapper-hidden {
     position: absolute;
-    bottom: 2px;
     width: 100%;
     font-family: Avenir-Roman;
     font-size: 14px;
@@ -434,4 +433,8 @@ div.toast-container {
             display: none;
         }
     }
+}
+
+.neo-file-drop {
+    border: 1px dashed #97a0c3;
 }

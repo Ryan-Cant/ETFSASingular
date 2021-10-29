@@ -8,9 +8,11 @@ import OTPComponent from '../Components/OTPComponent';
 import { OtpState } from '../../Models/Registration/Enums/OtpState';
 import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
 import AccountTypeComponent from '../Components/AccountTypeComponent';
+import IdentificationComponent from '../Components/IdentificationComponent';
+import PoliticalSensitivityComponent from '../Components/PoliticalSensitivityComponent';
 
 class LoginParameter {
-    
+
 }
 
 @observer
@@ -44,6 +46,18 @@ export default class RegisterView extends Views.ViewBase<RegisterVM, LoginParame
                 {this.viewModel.registerParams.registrationState === RegistrationState.AccountType &&
                     <div className="col-md-8">
                         <AccountTypeComponent viewModel={this.viewModel.accountTypeComponentVM} registerVM={this.viewModel} />
+                    </div>
+                }
+                {this.viewModel.registerParams.registrationState === RegistrationState.Identification &&
+                    <div className="col-md-8">
+                        <IdentificationComponent
+                            taskRunner={this.taskRunner}
+                            onRegisterStateChange={state => this.viewModel.registerParams.registrationState = state} />
+                    </div>
+                }
+                {this.viewModel.registerParams.registrationState === RegistrationState.PoliticalSensitivity &&
+                    <div className="col-md-8">
+                        <PoliticalSensitivityComponent viewModel={this.viewModel.politicalSensitivityComponentVM} registerVM={this.viewModel} />
                     </div>
                 }
             </div>

@@ -9,6 +9,7 @@ import OTPRegistrationVerification from '../../Models/Security/OTPRegistrationVe
 import { AccountTypeComponentVM } from '../Components/AccountTypeComponent';
 import Investor from '../../Models/Registration/Investor';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
+import { PoliticalSensitivityComponentVM } from '../Components/PoliticalSensitivityComponent';
 
 @NeoModel
 export default class RegisterVM extends Views.ViewModelBase {
@@ -16,7 +17,8 @@ export default class RegisterVM extends Views.ViewModelBase {
     constructor(
         taskRunner = AppService.get(Types.Neo.TaskRunner),
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
-        private etfSAApiClient = AppService.get(Types.ApiClients.EtfSAApiClient),
+        private investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
+        private authenticationService = AppService.get(Types.Services.AppAuthenticationService),
         private navigation = AppService.get(Types.Neo.Routing.NavigationHelper)) {
 
         super(taskRunner);
@@ -26,6 +28,7 @@ export default class RegisterVM extends Views.ViewModelBase {
     public registrationPersonalDetailsComponentVM = new RegistrationPersonalDetailsComponentVM(this.taskRunner);
     public oTPComponentVM = new OTPComponentVM(this.taskRunner);
     public accountTypeComponentVM = new AccountTypeComponentVM(this.taskRunner);
+    public politicalSensitivityComponentVM = new PoliticalSensitivityComponentVM(this.taskRunner);
 
     public registration = new Registration();
     public investor = new Investor()
@@ -35,18 +38,21 @@ export default class RegisterVM extends Views.ViewModelBase {
     public otpRegistrationVerification = new OTPRegistrationVerification()
 
     public async initialise() {
-
-        const response = await this.taskRunner.waitFor(this.etfSAApiClient.fetchInvestor());
+        if (this.authenticationService.user?.investorID) {
+        const response = await this.taskRunner.waitFor(this.investorApiClient.fetchInvestor());
         if (response.data !== null) {
             this.investor.set(response.data);
             this.setRegistrationState()
         } else {
             this.notifications.addDanger("Investor", "Failed to fetch investor", NotificationDuration.Standard);
         }
+    } else {
+        this.registerParams.registrationState = 1;
+    }
     }
 
     public async setRegistrationState() {
-        var response = await this.taskRunner.waitFor(this.etfSAApiClient.checkRegistrationState(this.investor.toJSObject()));
+        var response = await this.taskRunner.waitFor(this.investorApiClient.checkRegistrationState(this.investor.investorID));
         if (response.data) {
             this.registerParams.registrationState = response.data.investorStatusID + 1
         } else {

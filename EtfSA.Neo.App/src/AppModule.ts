@@ -11,9 +11,11 @@ import AppLayout from './App/Services/AppLayout';
 import Slider, { Range } from 'rc-slider';
 import 'rc-slider/assets/index.css';
 import { SketchPicker } from 'react-color';
-import EtfSAApiClient from './ApiClients/EtfSAApiClient';
 import SecurityApiClient from './ApiClients/SecurityApiClient';
 import { EtfSAErrorHandler } from './App/Components/EtfSAErrorHandler';
+import InvestorApiClient from './ApiClients/InvestorApiClient';
+import PortfolioApiClient from './ApiClients/PortfolioApiClient';
+import DocumentApiClient from './ApiClients/DocumentApiClient';
 
 const appModule = new AppServices.Module("App", container => {
 
@@ -27,8 +29,10 @@ const appModule = new AppServices.Module("App", container => {
 
     // Api clients
     container.bind(Types.Neo.Axios).toConstantValue(Axios);
-    container.bind(Types.ApiClients.EtfSAApiClient).to(EtfSAApiClient).inSingletonScope();
+    container.bind(Types.ApiClients.InvestorApiClient).to(InvestorApiClient).inSingletonScope();
     container.bind(Types.ApiClients.SecurityApiClient).to(SecurityApiClient).inSingletonScope();
+    container.bind(Types.ApiClients.PortfolioApiClient).to(PortfolioApiClient).inSingletonScope();
+    container.bind(Types.ApiClients.DocumentApiClient).to(DocumentApiClient).inSingletonScope();
 
     // Services
     container.bind(Types.Services.AppDataCache).to(AppDataService).inSingletonScope();

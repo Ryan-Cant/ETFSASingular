@@ -64,7 +64,7 @@ export interface ISecurityApiClient {
 export default class SecurityApiClient extends Data.ApiClientBase implements ISecurityApiClient {
 
     constructor (config = AppService.get(Types.Config)) {
-        super(`${config.apiPath}/Security`);
+        super(`${config.apiPath}/security`);
     }
 
     public login(LoginDetails: Model.PartialPlainObject<LoginDetails>): AxiosPromise<Model.PlainObject<LoginResult>> {
@@ -80,7 +80,7 @@ export default class SecurityApiClient extends Data.ApiClientBase implements ISe
     }
 
     public activateRegistationEmail(QueryString: string): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}/register/activate`, QueryString);
+        return this.axios.post(`${this.apiPath}/register/activate-registration-email/${QueryString}`);
     }
 
     public forgotPassword(ForgotPasswordModel: Model.PartialPlainObject<ForgotPassword>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {

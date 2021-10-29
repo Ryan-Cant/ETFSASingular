@@ -10,6 +10,7 @@ import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import { OtpState } from '../../Models/Registration/Enums/OtpState';
 import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
 import { OtpType } from '../../Models/Registration/Enums/OtpType';
+import Home from '../../Home';
 
 export interface IOTPComponentProps {
     viewModel: OTPComponentVM;
@@ -23,7 +24,8 @@ export class OTPComponentVM extends Views.ViewModelBase {
     constructor(
         taskRunner = AppService.get(Types.Neo.TaskRunner),
         public securityApiClient = AppService.get(Types.ApiClients.SecurityApiClient),
-        public etfSAApiClient = AppService.get(Types.ApiClients.EtfSAApiClient),
+        public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
+        public navigation = AppService.get(Types.Neo.Routing.NavigationHelper),
         public notifications = AppService.get(Types.Neo.UI.GlobalNotifications)) {
 
         super(taskRunner);
@@ -103,7 +105,7 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
     }
 
     public async fetchInvestor() {
-        var response = await this.props.viewModel.etfSAApiClient.fetchInvestorFromRegistration(this.props.registerViewParams.otpRegistrationVerification.toJSObject());
+        var response = await this.props.viewModel.investorApiClient.fetchInvestorFromRegistration(this.props.registerViewParams.otpRegistrationVerification.toJSObject());
         if (response.data !== null) {
             this.props.registerViewParams.investor.set(response.data);
             this.props.registerViewParams.registerParams.registrationState = RegistrationState.AccountType;
@@ -124,6 +126,7 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
 
     public dismiss() {
         this.props.registerViewParams.registerParams.otpState = OtpState.None;
+        this.props.viewModel.navigation.navigateToView(Home);
     }
 
     public render() {
