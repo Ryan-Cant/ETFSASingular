@@ -1,21 +1,19 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
-import { Data, NeoModel, NotifyUtils } from '@singularsystems/neo-core';
+import { Data, ITaskRunner, NeoModel, NotifyUtils } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../App/Services/AppService';
 import { injectable } from 'inversify';
-import RegisterVM from '../Views/RegisterVM';
 import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
 // eslint-disable-next-line
 import APIResponse from '../../Models/APIResponse';
 import InvestorBankDetail from '../../Models/Base/InvestorBankDetail';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import { MaintenanceDocumentType } from '../../Models/Base/Enums/MaintenanceDocumentType';
-import { DisplayMode } from '@singularsystems/neo-core/dist/Validation';
 
 export interface IBankDetailsComponentProps {
-    viewModel: BankDetailsComponentVM;
-    registerVM: RegisterVM;
+    taskRunner: ITaskRunner;
+    onRegisterStateChange: (state: RegistrationState) => void
 }
 
 @injectable()
@@ -60,6 +58,8 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
 
     private appLayout = AppService.get(Types.Services.AppLayout);
 
+    private viewModel = new BankDetailsComponentVM();
+
     private thirdPartyBankDetailID: number = 0;
     private thirdPartyDocumentId: number = 0;
 
@@ -74,36 +74,36 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
 
     afterUpload(APIResponse: APIResponse) {
         if (APIResponse.success) {
-            this.props.viewModel.debitOrderAuthorityUploaded = true;
-            this.props.viewModel.investorThirdPartyBankDetail.documentID = parseInt(APIResponse.additionalData)
+            this.viewModel.debitOrderAuthorityUploaded = true;
+            this.viewModel.investorThirdPartyBankDetail.documentID = parseInt(APIResponse.additionalData)
             NotifyUtils.addSuccess("Debit Order Authority", "You have successfully uploaded your debit order authority", NotificationDuration.Standard)
         }
     }
 
     private setBranchCode() {
-        if (this.props.viewModel.investorBankDetail.bankID && this.props.viewModel.bankList.data.length > 0 && this.props.viewModel.investorBankDetail.bankID !== 0) {
-            var defaultBranchCode = this.props.viewModel.bankList.data.find(x => x.bankID === this.props.viewModel.investorBankDetail.bankID)?.defaultBranchCode
+        if (this.viewModel.investorBankDetail.bankID && this.viewModel.bankList.data.length > 0 && this.viewModel.investorBankDetail.bankID !== 0) {
+            var defaultBranchCode = this.viewModel.bankList.data.find(b => b.bankID === this.viewModel.investorBankDetail.bankID)?.defaultBranchCode
             if (defaultBranchCode) {
-                this.props.viewModel.investorBankDetail.branchCode = defaultBranchCode
+                this.viewModel.investorBankDetail.branchCode = defaultBranchCode
             }
         }
     }
 
     private setThirdPartyBranchCode() {
-        if (this.props.viewModel.investorThirdPartyBankDetail.bankID && this.props.viewModel.bankList.data.length > 0 && this.props.viewModel.investorThirdPartyBankDetail.bankID !== 0) {
-            var defaultBranchCode = this.props.viewModel.bankList.data.find(x => x.bankID === this.props.viewModel.investorThirdPartyBankDetail.bankID)?.defaultBranchCode
+        if (this.viewModel.investorThirdPartyBankDetail.bankID && this.viewModel.bankList.data.length > 0 && this.viewModel.investorThirdPartyBankDetail.bankID !== 0) {
+            var defaultBranchCode = this.viewModel.bankList.data.find(b => b.bankID === this.viewModel.investorThirdPartyBankDetail.bankID)?.defaultBranchCode
             if (defaultBranchCode) {
-                this.props.viewModel.investorThirdPartyBankDetail.branchCode = defaultBranchCode
+                this.viewModel.investorThirdPartyBankDetail.branchCode = defaultBranchCode
             }
         }
     }
 
     private setThirdPartyCapture() {
-        if (this.props.viewModel.addThirdPartyDetails) {
+        if (this.viewModel.addThirdPartyDetails) {
             this.appLayout.CurrentRegistrationStateString = "3rd party bank details"
             this.appLayout.TotalRegistrationStateString = "Tax details"
         }
-        if (!this.props.viewModel.addThirdPartyDetails) {
+        if (!this.viewModel.addThirdPartyDetails) {
             this.appLayout.CurrentRegistrationStateString = "Bank details"
             this.appLayout.TotalRegistrationStateString = "3rd party bank details"
         }
@@ -111,8 +111,8 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
     }
 
     private downloadDebitOrderAuthorityForm() {
-        this.props.viewModel.taskRunner.run("Fetching Document", async () => {
-            var response = await this.props.viewModel.documentApiClient.fetchMaintenanceDocument(MaintenanceDocumentType.DebitOrderAuthority);
+        this.viewModel.taskRunner.run("Fetching Document", async () => {
+            var response = await this.viewModel.documentApiClient.fetchMaintenanceDocument(MaintenanceDocumentType.DebitOrderAuthority);
             if (response) {
                 const arr = new Uint8Array(response.data);
                 const blob = new Blob([arr], { type: response.headers["content-type"] });
@@ -133,79 +133,75 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
     }
 
     private updateInvestorBankDetails() {
-        this.props.viewModel.taskRunner.run("Updating Bank Detail(s)", async () => {
+        this.viewModel.taskRunner.run("Updating Bank Detail(s)", async () => {
 
-            if (this.props.viewModel.investorBankDetail.isValid) {
-                var response = await this.props.viewModel.investorApiClient.updateInvestorBankDetail(this.props.viewModel.investorBankDetail.toJSObject());
-                if (response.data.success) {
+            if (this.viewModel.investorBankDetail.isValid) {
+                var primaryBankDetailResponse = await this.viewModel.investorApiClient.updateInvestorBankDetail(this.viewModel.investorBankDetail.toJSObject());
+                if (primaryBankDetailResponse.data.success) {
                     NotifyUtils.addSuccess("Success", "You have successfully uploaded your bank details", NotificationDuration.Standard)
                 } else {
-                    this.props.viewModel.saveErrorOccured = true
+                    this.viewModel.saveErrorOccured = true
                 }
             }
 
-            if (this.props.viewModel.addThirdPartyDetails && this.props.viewModel.debitOrderAuthorityUploaded && this.props.viewModel.investorThirdPartyBankDetail.isValid) {
-                var thirdPartyResponse = await this.props.viewModel.investorApiClient.updateInvestorBankDetail(this.props.viewModel.investorThirdPartyBankDetail.toJSObject());
-                if (thirdPartyResponse.data.success) {
+            if (this.viewModel.addThirdPartyDetails && this.viewModel.debitOrderAuthorityUploaded && this.viewModel.investorThirdPartyBankDetail.isValid) {
+                var thirdPartyBankDetailResponse = await this.viewModel.investorApiClient.updateInvestorBankDetail(this.viewModel.investorThirdPartyBankDetail.toJSObject());
+                if (thirdPartyBankDetailResponse.data.success) {
                     NotifyUtils.addSuccess("Success", "You have successfully uploaded your bank details", NotificationDuration.Standard)
                 } else {
-                    this.props.viewModel.saveErrorOccured = true
+                    this.viewModel.saveErrorOccured = true
                 }
             }
 
-            if (!this.props.viewModel.saveErrorOccured) {
-                this.props.registerVM.registerParams.registrationState = RegistrationState.TaxDetails;
+            if (!this.viewModel.saveErrorOccured) {
+                this.props.onRegisterStateChange(RegistrationState.TaxDetails);
             }
 
         })
     }
 
     private checkIfValid() {
-        if (this.props.viewModel.investorBankDetail.isValid && !this.props.viewModel.addThirdPartyDetails) {
+        if (this.viewModel.investorBankDetail.isValid && !this.viewModel.addThirdPartyDetails) {
             return false;
-        } else if (this.props.viewModel.investorBankDetail.isValid && this.props.viewModel.addThirdPartyDetails &&
-            this.props.viewModel.investorThirdPartyBankDetail.isValid && this.props.viewModel.debitOrderAuthorityUploaded) {
+        } else if (this.viewModel.investorBankDetail.isValid && this.viewModel.addThirdPartyDetails &&
+            this.viewModel.investorThirdPartyBankDetail.isValid && this.viewModel.debitOrderAuthorityUploaded) {
             return false;
         }
         return true;
     }
 
     private setThirdParty() {
-        this.props.viewModel.investorThirdPartyBankDetail.isThirdParty = this.props.viewModel.addThirdPartyDetails;
+        this.viewModel.investorThirdPartyBankDetail.isThirdParty = this.viewModel.addThirdPartyDetails;
     }
 
     public render() {
 
-        const viewModel = this.props.viewModel;
+        const viewModel = this.viewModel;
         return (
             <div>
                 <section>
                     <div className="persInf">
                         <Neo.Card title="Your bank details" className={"proof-of-residence"} >
-                            <Neo.Form validationDisplayMode={DisplayMode.Always} >
                                 <Neo.GridLayout md={1} lg={1}  >
-                                    <Neo.FormGroup bind={viewModel.investorBankDetail.meta.bankID} onChange={this.setBranchCode.bind(this)} select={{ itemSource: this.props.viewModel.bankList }} />
-                                    <Neo.FormGroup bind={viewModel.investorBankDetail.meta.bankAccountTypeID} select={{ itemSource: this.props.viewModel.bankAccountTypeList }} />
+                                    <Neo.FormGroup bind={viewModel.investorBankDetail.meta.bankID} onChange={this.setBranchCode.bind(this)} select={{ itemSource: this.viewModel.bankList }} />
+                                    <Neo.FormGroup bind={viewModel.investorBankDetail.meta.bankAccountTypeID} select={{ itemSource: this.viewModel.bankAccountTypeList }} />
                                     <Neo.FormGroup bind={viewModel.investorBankDetail.meta.accountNo} label={"Account Number"} />
                                     <Neo.FormGroup display={viewModel.investorBankDetail.meta.branchCode} label={"Branch code"} />
                                     <Neo.FormGroup bind={viewModel.meta.addThirdPartyDetails} label={"Would you like to add a 3rd party bank account for debit orders?"} onChange={this.setThirdPartyCapture.bind(this)} />
                                 </Neo.GridLayout>
-                            </Neo.Form>
                         </Neo.Card>
 
-                        <Neo.Card title="Adding a 3rd party bank account for debit orders" hidden={!this.props.viewModel.addThirdPartyDetails}>
-                            <Neo.Form validationDisplayMode={DisplayMode.Always} >
+                        <Neo.Card title="Adding a 3rd party bank account for debit orders" hidden={!this.viewModel.addThirdPartyDetails}>
                                 <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.thirdPartyFirstName} label={"Account holder first name(s)"} />
                                 <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.thirdPartySurname} label={"Account holder surname"} />
-                                <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.bankID} onChange={this.setThirdPartyBranchCode.bind(this)} select={{ itemSource: this.props.viewModel.bankList }} />
-                                <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.bankAccountTypeID} select={{ itemSource: this.props.viewModel.bankAccountTypeList }} />
+                                <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.bankID} onChange={this.setThirdPartyBranchCode.bind(this)} select={{ itemSource: this.viewModel.bankList }} />
+                                <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.bankAccountTypeID} select={{ itemSource: this.viewModel.bankAccountTypeList }} />
                                 <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.accountNo} label={"Account Number"} />
                                 <Neo.FormGroup display={viewModel.investorThirdPartyBankDetail.meta.branchCode} label={"Branch code"} />
                                 <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.thirdPartyIDNo} label={"ID Number"} />
-                            </Neo.Form>
                         </Neo.Card>
                         <div className="debit-order-authority">
-                            <Neo.Card title="Debit order authority" hidden={!this.props.viewModel.addThirdPartyDetails} className="upload-proof-of-address" >
+                            <Neo.Card title="Debit order authority" hidden={!this.viewModel.addThirdPartyDetails} >
                                 <p>You will need to download, complete and upload the form below</p>
                                 <Neo.Button variant="link" className="download-order-authority" onClick={this.downloadDebitOrderAuthorityForm.bind(this)}>DOWNLOAD DEBIT ORDER AUTHORITY FORM</Neo.Button>
                                 <p className="upload-completed-form" style={{ fontWeight: 900, marginTop: 0 }} >Upload completed debit order authority form</p>

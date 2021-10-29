@@ -376,11 +376,6 @@ Public Class CommonData
       OriginalRecord = 3
     End Enum
 
-    Public Enum OTPType As Integer
-      Email = 1
-      Cellphone = 2
-    End Enum
-
   End Class
 
   Shared Sub New()
