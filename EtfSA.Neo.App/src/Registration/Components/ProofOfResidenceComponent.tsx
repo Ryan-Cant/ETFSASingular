@@ -9,7 +9,6 @@ import { RegistrationState } from '../../Models/Registration/Enums/RegistrationS
 import APIResponse from '../../Models/APIResponse';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import InvestorAddressDetail from '../../Models/Base/InvestorAddressDetail';
-import { StaticDataSource } from '@singularsystems/neo-core/dist/Data';
 
 export interface IProofOfResidenceComponentProps {
     taskRunner: ITaskRunner;

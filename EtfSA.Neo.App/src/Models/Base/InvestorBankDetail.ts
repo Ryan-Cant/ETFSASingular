@@ -1,5 +1,4 @@
-import { Attributes, NeoModel, Rules, Validation } from '@singularsystems/neo-core';
-import { Required } from '@singularsystems/neo-core/dist/Validation/Decorators';
+import { NeoModel, Rules, Validation } from '@singularsystems/neo-core';
 import APIModelBase from '../Library/APIModelBase';
 
 @NeoModel

@@ -4,7 +4,6 @@ import { injectable } from 'inversify';
 import Types from '../AppTypes';
 import { AppService } from '../App/Services/AppService';
 import APIResponse from '../Models/APIResponse';
-import MaintenanceDocType from '../Models/Base/MaintenanceDocType'; 
 
 export interface IDocumentApiClient {
 
