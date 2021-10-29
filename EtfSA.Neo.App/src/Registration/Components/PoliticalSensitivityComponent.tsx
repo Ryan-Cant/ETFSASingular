@@ -53,9 +53,7 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
     }
 
     public putPoliticalSensitivity() {
-
         this.viewModel.taskRunner.run("Saving Political Sensitivity", async () => {
-
             var response = await this.viewModel.politicalSensitivityApiClient.putInvestorPoliticalSensitivity(this.viewModel.politicalSensitivity.toJSObject());
             if (response.data) {
                 if (response.data.success) {
@@ -104,7 +102,6 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
                             </div>
                         </Neo.Card>
                     </div>
-
                 </section>
             </div >
         );
