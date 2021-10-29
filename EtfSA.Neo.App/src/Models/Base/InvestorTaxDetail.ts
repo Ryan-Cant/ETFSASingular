@@ -5,7 +5,6 @@ import InvestorForeignTax from './InvestorForeignTax';
 @NeoModel
 export default class InvestorTaxDetail extends APIModelBase {
 
-    @Rules.Required()
     @Attributes.OnChanged<InvestorTaxDetail>(c => c.validTaxNumber)
     public taxNumber: string = "";
 
@@ -16,10 +15,13 @@ export default class InvestorTaxDetail extends APIModelBase {
     @Attributes.NoTracking()
     public isForeignTaxNumber: boolean = false;
 
+    public isRegisteredForLocalTax: boolean = false
+
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
 
         rules.failWhen(ift => ift.taxNumber !== "" && ift.validTaxNumber() === false, "Invalid tax number")
+        rules.failWhen(ift => ift.taxNumber.trim() === "" && ift.isRegisteredForLocalTax, "Tax number is required")
     }
 
     public toString(): string {

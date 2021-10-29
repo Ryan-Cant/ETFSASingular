@@ -468,6 +468,13 @@ div.toast-container {
     border: none;
 }
 
+
+.btn-primary.disabled,
+.btn-primary:disabled {
+    background: #dce9f7;
+    border: solid 1px #dce9f7;
+}
+
 // .upload-icon:focus {
 //     background-color: transparent;
 //     border: none;
