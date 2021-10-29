@@ -262,7 +262,7 @@ Public Class CommonData
     Public Enum IDType As Integer
       IDBook = 1
       IDCard = 2
-      Passport = 7
+      Passport = 3
     End Enum
 
     Public Enum EmailVerificationType As Integer
@@ -374,11 +374,6 @@ Public Class CommonData
       Authorised = 1
       Rejected = 2
       OriginalRecord = 3
-    End Enum
-
-    Public Enum OTPType As Integer
-      Email = 1
-      Cellphone = 2
     End Enum
 
   End Class
