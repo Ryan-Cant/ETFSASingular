@@ -377,7 +377,7 @@
 
     }
 
-    public void RemoveOldDocument(int DocumentTypeID)
+    public static void RemoveOldDocument(int DocumentTypeID)
     {
       try
       {
