@@ -48,7 +48,7 @@ export default class MandateComponent extends React.Component<IMandataComponentP
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate
         this.appLayout.CurrentRegistrationStateString = "Mandate"
         this.appLayout.TotalRegistrationStateString = "Completion"
-        this.appLayout.sideBarState = "hidden";
+        this.appLayout.sideBarState = "registration";
         this.appLayout.headerState = "show";
     }
 

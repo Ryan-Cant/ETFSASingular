@@ -68,7 +68,7 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate
         this.appLayout.TotalRegistrationStateString = "3rd party bank details"
         this.appLayout.CurrentRegistrationStateString = "Bank details"
-        this.appLayout.sideBarState = "hidden";
+        this.appLayout.sideBarState = "registration";
         this.appLayout.headerState = "show";
     }
 

@@ -62,7 +62,7 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate
         this.appLayout.TotalRegistrationStateString = "Bank details"
         this.appLayout.CurrentRegistrationStateString = "Proof of residence"
-        this.appLayout.sideBarState = "hidden";
+        this.appLayout.sideBarState = "registration";
         this.appLayout.headerState = "show";
     }
 

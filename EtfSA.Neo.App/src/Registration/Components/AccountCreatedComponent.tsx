@@ -1,12 +1,9 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
-import { ITaskRunner, NeoModel, NotifyUtils } from '@singularsystems/neo-core';
+import { ITaskRunner, NeoModel } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../App/Services/AppService';
 import { injectable } from 'inversify';
-import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
-import { MaintenanceDocumentType } from '../../Models/Base/Enums/MaintenanceDocumentType';
-import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import Home from '../../Home';
 
 export interface IAccountCreatedComponentProps {
@@ -42,20 +39,20 @@ export default class AccountCreatedComponent extends React.Component<IAccountCre
         this.appLayout.headerState = "show";
     }
 
-    public navigateToDashboard(){
+    public navigateToDashboard() {
         this.viewModel.navigation.navigateToView(Home)
     }
 
     public render() {
 
-        const viewModel = this.viewModel;
         return (
             <div>
                 <section>
                     <div className="account-created">
-                        <Neo.Card label="Account Created">
+                        <Neo.Card>
                             <div className="col-md-8">
-                                <Neo.Button className="dashboard-navigation" onClick={this.navigateToDashboard.bind(this)} >TAKE ME TO MY DASHBOARD</Neo.Button>
+                                <p>Account Created</p>
+                                <Neo.Button className="dashboard-navigation" onClick={this.navigateToDashboard.bind(this)}>TAKE ME TO MY DASHBOARD</Neo.Button>
                             </div>
                         </Neo.Card>
                     </div>

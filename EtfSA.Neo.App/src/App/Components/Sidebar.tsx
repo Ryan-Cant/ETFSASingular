@@ -68,13 +68,18 @@ class Sidebar extends React.Component {
                     </div>
                 }
 
-                {layout.sideBarState === "hidden" &&
+                {layout.sideBarState === "registration" &&
                     <div className="sidebar-hidden">
                         <div className="sidebar-header-hidden">
-                        <p className="oval"> {this.appLayout.currentRegistrationState} / {this.appLayout.TotalRegistrationState}</p>
-                        <div className={"sidebar-personalDetails"} >{this.appLayout.CurrentRegistrationStateString}</div> 
-                        <div className={"sidebar-nextState"}><br /> Next: {this.appLayout.TotalRegistrationStateString}</div>
+                            <p className="oval"> {this.appLayout.currentRegistrationState} / {this.appLayout.TotalRegistrationState}</p>
+                            <div className={"sidebar-personalDetails"} >{this.appLayout.CurrentRegistrationStateString}</div>
+                            <div className={"sidebar-nextState"}><br /> Next: {this.appLayout.TotalRegistrationStateString}</div>
                         </div>
+                    </div>
+                }
+
+                {layout.sideBarState === "hidden" &&
+                    <div className="sidebar-hidden">
                     </div>
                 }
 

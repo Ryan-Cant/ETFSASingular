@@ -1,7 +1,7 @@
 import React from 'react';
 import { Neo, NeoGrid, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
-import { Attributes, Data, ITaskRunner, List, NeoModel, NotifyUtils } from '@singularsystems/neo-core';
+import { Data, ITaskRunner, List, NeoModel, NotifyUtils } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../App/Services/AppService';
 import { injectable } from 'inversify';
 import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
@@ -63,7 +63,7 @@ export default class TaxDetailsComponent extends React.Component<ITaxDetailsComp
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate
         this.appLayout.CurrentRegistrationStateString = "Tax details"
         this.appLayout.TotalRegistrationStateString = "Mandate"
-        this.appLayout.sideBarState = "hidden";
+        this.appLayout.sideBarState = "registration";
         this.appLayout.headerState = "show";
     }
 
