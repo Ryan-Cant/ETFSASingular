@@ -14,6 +14,7 @@ import ProofOfResidenceComponent from '../Components/ProofOfResidenceComponent';
 import BankDetailsComponent from '../Components/BankDetailsComponent';
 import TaxDetailsComponent from '../Components/TaxDetailsComponent';
 import MandateComponent from '../Components/MandateComponent';
+import AccountCreatedComponent from '../Components/AccountCreatedComponent';
 
 class LoginParameter {
 
@@ -92,6 +93,12 @@ export default class RegisterView extends Views.ViewBase<RegisterVM, LoginParame
                         <MandateComponent
                             taskRunner={this.taskRunner}
                             onRegisterStateChange={state => this.viewModel.registerParams.registrationState = state} />
+                    </div>
+                }
+                {this.viewModel.registerParams.registrationState === RegistrationState.AccountCreated &&
+                    <div className="col-md-8">
+                        <AccountCreatedComponent
+                            taskRunner={this.taskRunner} />
                     </div>
                 }
             </div>
