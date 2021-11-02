@@ -11,6 +11,7 @@ import RegisterView from '../../Registration/Views/RegisterView';
 import RegistrationActivation from '../../Registration/Views/RegistrationActivationView';
 import { demoMenuItem } from '../Views/Demo/DemoRoutes';
 import Home from '../../Home';
+import ForgotPasswordView from '../../Registration/Views/ForgotPasswordView';
 
 // // TODO: Remove this when it is no longer needed.
 // import { demoMenuItem } from '../Views/Demo/DemoRoutes';
@@ -59,6 +60,9 @@ export class RouteService {
             },
             {
                 path: "/registerActivation", component: RegistrationActivation, allowAnonymous: true
+            },
+            {
+                path: "/forgotPassword", component: ForgotPasswordView, allowAnonymous: true
             }
         ]
     }
