@@ -302,7 +302,7 @@ div.toast-container {
     border-radius: 5px;
 }
 
-.neo-card.card{
+.neo-card.card {
     border: none;
 }
 
@@ -440,11 +440,11 @@ div.toast-container {
 }
 
 .upload-icon {
-    background-image: url('../assets/img/icon-upload.png');
+    background-image: url("../assets/img/icon-upload.png");
     background-repeat: no-repeat;
     background-position: center;
     width: 100%;
-    height:43px;
+    height: 43px;
     background-color: transparent;
     border: none;
     margin-top: 10px;
@@ -452,7 +452,7 @@ div.toast-container {
 }
 
 .upload-icon:hover {
-    background-image: url('../assets/img/icon-upload.png');
+    background-image: url("../assets/img/icon-upload.png");
     background-repeat: no-repeat;
     background-position: center;
     background-color: transparent;
@@ -460,14 +460,13 @@ div.toast-container {
 }
 
 .upload-icon:focus {
-    background-image: url('../assets/img/icon-upload.png');
+    background-image: url("../assets/img/icon-upload.png");
     background-repeat: no-repeat;
     background-position: center;
     background-color: transparent;
     border-color: transparent;
     border: none;
 }
-
 
 .btn-primary.disabled,
 .btn-primary:disabled {
@@ -500,3 +499,6 @@ div.toast-container {
     margin-bottom: 0px;
 }
 
+.app-user-icon {
+    float: right;
+}
