@@ -104,6 +104,13 @@ export default class MandateComponent extends React.Component<IMandataComponentP
         });
     }
 
+    public tcTextColor(){
+        return this.viewModel.agreeToTerms ? "#369afe" : "#636e95";
+    }
+
+    public adviceTextColor(){
+        return this.viewModel.requireInvestmentAdvice ? "#369afe" : "#636e95";
+    }
 
     public render() {
 
@@ -115,12 +122,12 @@ export default class MandateComponent extends React.Component<IMandataComponentP
                         <Neo.Card label="Sign your mandate" className={"mandate"}>
                             <p>Please sign and read the mandate below to proceed</p>
 
-                            <Neo.FormGroup bind={viewModel.meta.agreeToTerms} label={"I agree to the terms"} ></Neo.FormGroup>
+                            <Neo.FormGroup bind={viewModel.meta.agreeToTerms} label={"I agree to the terms"} style={{color: this.tcTextColor()}} ></Neo.FormGroup>
                             <Neo.Button variant="link" onClick={this.downloadTermsAndConditions.bind(this)}>Download terms and conditions</Neo.Button>
 
-                            <Neo.FormGroup bind={viewModel.meta.requireInvestmentAdvice} label={"Do you need investment advice?"} ></Neo.FormGroup>
+                            <Neo.FormGroup bind={viewModel.meta.requireInvestmentAdvice} label={"Do you need investment advice?"} style={{color: this.adviceTextColor()}} ></Neo.FormGroup>
                             <Neo.Button variant="link" onClick={this.downloadAdviceMandate.bind(this)}>Download advice mandate</Neo.Button>
-                            <p>etfSA can act as your financial advisor. Annual fee 50BPS per annum.</p>
+                            <p style={{fontSize: "14px"}}>etfSA can act as your financial advisor. Annual fee 50BPS per annum.</p>
 
                             <div className="col-md-8">
                                 <Neo.Button className="next-step" onClick={this.signMandates.bind(this)} disabled={!viewModel.agreeToTerms} >NEXT STEP</Neo.Button>
