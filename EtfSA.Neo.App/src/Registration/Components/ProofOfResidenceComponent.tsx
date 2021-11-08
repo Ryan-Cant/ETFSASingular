@@ -41,7 +41,7 @@ export class ProofOfResidenceComponentVM extends Views.ViewModelBase {
 
     public async initialise() {
         this.taskRunner.run("Fetching investor address details", async () => {
-            var response = await this.investorApiClient.fetchInvestorAddressDetail()
+            var response = await this.investorApiClient.fetchInvestorAddressDetail();
             if (response) {
                 this.investorAddressDetail.set(response.data);
             }
@@ -57,10 +57,10 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
     private viewModel = new ProofOfResidenceComponentVM();
 
     componentDidMount() {
-        this.appLayout.currentRegistrationState = RegistrationState.ProofOfResidence
-        this.appLayout.TotalRegistrationState = RegistrationState.Mandate
-        this.appLayout.TotalRegistrationStateString = "Bank details"
-        this.appLayout.CurrentRegistrationStateString = "Proof of residence"
+        this.appLayout.currentRegistrationState = RegistrationState.ProofOfResidence;
+        this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
+        this.appLayout.TotalRegistrationStateString = "Bank details";
+        this.appLayout.CurrentRegistrationStateString = "Proof of residence";
         this.appLayout.sideBarState = "hidden";
         this.appLayout.headerState = "show";
         this.viewModel.initialise();
@@ -75,10 +75,10 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
 
     updateInvestorAddress() {
         this.viewModel.taskRunner.run("Updating investor address details", async () => {
-            var response = await this.viewModel.investorApiClient.updateInvestorAddressDetail(this.viewModel.investorAddressDetail.toJSObject())
+            var response = await this.viewModel.investorApiClient.updateInvestorAddressDetail(this.viewModel.investorAddressDetail.toJSObject());
             if (response.data.success) {
                 this.viewModel.notifications.addSuccess("Address Details", "Your address details have been successfully updated", NotificationDuration.Standard);
-                this.props.onRegisterStateChange(RegistrationState.BankDetails)
+                this.props.onRegisterStateChange(RegistrationState.BankDetails);
             }
         })
     }
