@@ -1,11 +1,10 @@
-import { Attributes, ModelBase, NeoModel, Rules, Utils, Validation } from '@singularsystems/neo-core';
+import { Attributes, NeoModel, Rules, Utils, Validation } from '@singularsystems/neo-core';
+import APIModelBase from '../Library/APIModelBase';
 
 @NeoModel
-export default class Registration extends ModelBase {
+export default class Registration extends APIModelBase {
 
     public guid: string = Utils.emptyGuid();
-
-    public registrationId: number = 0;
 
     @Rules.Required()
     public firstName: string = "";
@@ -24,6 +23,10 @@ export default class Registration extends ModelBase {
     @Rules.Required()
     public password: string = "";
 
+    // Client only properties / methods
+    
+    public registrationId: number = 0;
+    
     @Rules.Required()
     public renterPassword: string = "";
 

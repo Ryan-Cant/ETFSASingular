@@ -9,7 +9,6 @@ import OTPRegistrationVerification from '../../Models/Security/OTPRegistrationVe
 import { AccountTypeComponentVM } from '../Components/AccountTypeComponent';
 import Investor from '../../Models/Registration/Investor';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
-import { PoliticalSensitivityComponentVM } from '../Components/PoliticalSensitivityComponent';
 
 @NeoModel
 export default class RegisterVM extends Views.ViewModelBase {
@@ -28,7 +27,6 @@ export default class RegisterVM extends Views.ViewModelBase {
     public registrationPersonalDetailsComponentVM = new RegistrationPersonalDetailsComponentVM(this.taskRunner);
     public oTPComponentVM = new OTPComponentVM(this.taskRunner);
     public accountTypeComponentVM = new AccountTypeComponentVM(this.taskRunner);
-    public politicalSensitivityComponentVM = new PoliticalSensitivityComponentVM(this.taskRunner);
 
     public registration = new Registration();
     public investor = new Investor()

@@ -1205,18 +1205,18 @@ Namespace Integration
         Dim EndDate As Date = Singular.Misc.Dates.DateMonthEnd(StartDate)
 
         Dim InvestorList = Investors.InvestorList.GetInvestorListAll().Where(Function(f) f.InvestorStatusID >= CommonData.Enums.InvestorStatus.ReadyToInvest)
-        For Each Investor In InvestorList
-          Dim PortfolioList = Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
+        For Each Inv In InvestorList
+          Dim PortfolioList = Investors.PortfolioList.GetPortfolioList(Inv.InvestorID)
           For Each Portfolio In PortfolioList
             Dim DetailedStatement As Singular.Documents.Document
 
-            DetailedStatement = Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Investor, Portfolio.PortfolioTypeID, StartDate, EndDate)
+            DetailedStatement = Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Inv, Portfolio.PortfolioTypeID, StartDate, EndDate)
             If Not IsNothing(DetailedStatement) Then
               Dim Email = Singular.Emails.Email.NewEmail
               Dim EmailAttactment = Singular.Emails.EmailAttachment.NewEmailAttachment(DetailedStatement.DocumentName, DetailedStatement.Document)
               With Email
                 .Subject = "etfSA Monthly Statement"
-                .ToEmailAddress = Investor.EmailAddress
+                .ToEmailAddress = Inv.EmailAddress
                 .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.MonthlyStatement, CommonData.Enums.CommunicationPreferenceType.Email, {""}, {""})
                 .EmailAttachmentList.Add(EmailAttactment)
 
