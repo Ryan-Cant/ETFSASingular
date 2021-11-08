@@ -39,16 +39,15 @@ export class ProofOfResidenceComponentVM extends Views.ViewModelBase {
 
     public provinceList = new Data.ApiClientDataSource(this.provinceApiClient.getProvinces);
 
-    initialise() {
-        this.taskRunner.run("Fetching investor address details", async () => {
-            var response = await this.investorApiClient.fetchInvestorAddressDetail()
-            if (response) {
-                this.investorAddressDetail.set(response.data);
-            }
-        })
+    public async initialise() {
+      this.taskRunner.run("Fetching investor address details", async () => {
+        var response = await this.investorApiClient.fetchInvestorAddressDetail()
+        if (response) {
+          this.investorAddressDetail.set(response.data);
+        }
+      })
     }
 }
-
 
 @observer
 export default class ProofOfResidenceComponent extends React.Component<IProofOfResidenceComponentProps> {
@@ -64,6 +63,7 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
         this.appLayout.CurrentRegistrationStateString = "Proof of residence"
         this.appLayout.sideBarState = "hidden";
         this.appLayout.headerState = "show";
+        this.viewModel.initialise();
     }
 
     afterUpload(APIResponse: APIResponse) {

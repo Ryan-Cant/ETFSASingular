@@ -66,7 +66,7 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
     }
 
     public fetchInvestorAddressDetail(): AxiosPromise<Model.PlainObject<InvestorAddressDetail>> {
-        return this.axios.get(`${this.apiPath}/Investor/GetInvestor`);
+        return this.axios.get(`${this.apiPath}/Investor/get-investor-address-details`);
     }
 
     public checkRegistrationState(InvestorId: number): AxiosPromise<Model.PlainObject<InvestorStatus>> {
