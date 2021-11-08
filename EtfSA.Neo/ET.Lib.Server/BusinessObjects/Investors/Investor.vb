@@ -784,7 +784,6 @@ Namespace Investors
           LoadProperty(AddressLine3Property, .GetString(34))
           LoadProperty(ForeignInvestorProperty, .GetBoolean(36))
 
-
         End With
       End Using
 

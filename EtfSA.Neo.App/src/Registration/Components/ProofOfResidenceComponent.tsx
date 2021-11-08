@@ -88,8 +88,6 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
 
         const viewModel = this.viewModel;
         return (
-            <div>
-                <section>
                     <div className="register-card">
                         <Neo.Card title="Your proof of residence" className={"proof-of-residence"} >
                             <Neo.GridLayout md={1} lg={1}  >
@@ -125,8 +123,6 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
                             </div>
                         </Neo.Card>
                     </div>
-                </section>
-            </div >
         );
     }
 }

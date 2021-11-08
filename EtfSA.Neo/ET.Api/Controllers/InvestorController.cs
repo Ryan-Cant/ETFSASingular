@@ -528,7 +528,6 @@
         ProvinceID = (int)Investor.ProvinceID
       };
 
-
       return InvestorModel;
     }
 
