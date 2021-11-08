@@ -69,7 +69,6 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
     afterUpload(APIResponse: APIResponse) {
         if (APIResponse.success) {
             this.viewModel.proofOfAddressUploaded = true;
-            console.log(this.viewModel.investorAddressDetail.isValid)
             NotifyUtils.addSuccess("Success", "You have successfully uploaded your proof of address document", NotificationDuration.Standard);
         }
     }
