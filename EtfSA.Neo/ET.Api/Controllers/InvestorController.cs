@@ -537,8 +537,8 @@
     /// Updates investor address details only.
     /// </summary>
     [HttpPut]
-    [Route("put-investor-address-details")]
-    public APIResponse PutInvestorAddressDetail([System.Web.Http.FromBody()] Models.InvestorAddressDetail InvestorAddressDetailModel)
+    [Route("update-investor-address-details")]
+    public APIResponse UpdateInvestorAddressDetail([System.Web.Http.FromBody()] Models.InvestorAddressDetail InvestorAddressDetailModel)
     {
       var Investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
 

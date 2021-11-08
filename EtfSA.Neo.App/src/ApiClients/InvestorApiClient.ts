@@ -58,7 +58,7 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
     }
 
     public updateInvestorAddressDetail(InvestorAddressDetail: Model.PlainObject<InvestorAddressDetail>): AxiosPromise<Model.PlainObject<APIResponse>> {
-        return this.axios.put(`${this.apiPath}/Investor/put-investor-address-details`, InvestorAddressDetail)
+        return this.axios.put(`${this.apiPath}/Investor/update-investor-address-details`, InvestorAddressDetail)
     }
 
     public fetchInvestor(): AxiosPromise<Model.PlainObject<Investor>> {
