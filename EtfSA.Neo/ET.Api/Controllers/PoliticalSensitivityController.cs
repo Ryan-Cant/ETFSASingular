@@ -3,6 +3,7 @@
   using System.Web.Http;
   using System.Collections.Generic;
 
+  [Route("api/political-sensitivity")]
   public class PoliticalSensitivityController : APIControllerBase<ET.Lib.Investors.PoliticalSensitivity, ET.Lib.Investors.PoliticalSensitivityList, Models.PoliticalSensitivity>
   {
     /// <summary>
