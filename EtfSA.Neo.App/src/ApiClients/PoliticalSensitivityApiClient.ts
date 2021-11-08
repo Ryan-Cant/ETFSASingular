@@ -16,7 +16,7 @@ export interface IPoliticalSensitivityApiClient {
     /**
      * Method to save the investors political sensitivity.
      */     
-    putInvestorPoliticalSensitivity(PoliticalSensitivity: Model.PlainObject<PoliticalSensitivity>): AxiosPromise<Model.PlainObject<APIResponse>>;
+    saveInvestorPoliticalSensitivity(PoliticalSensitivity: Model.PlainObject<PoliticalSensitivity>): AxiosPromise<Model.PlainObject<APIResponse>>;
 
 }
 
@@ -31,7 +31,7 @@ export default class PoliticalSensitivityApiClient extends Data.ApiClientBase im
         return this.axios.get(`${this.apiPath}/get-investor-political-sensitivity`)
     }
 
-    public putInvestorPoliticalSensitivity(PoliticalSensitivity: Model.PlainObject<PoliticalSensitivity>): AxiosPromise<Model.PlainObject<APIResponse>> {
+    public saveInvestorPoliticalSensitivity(PoliticalSensitivity: Model.PlainObject<PoliticalSensitivity>): AxiosPromise<Model.PlainObject<APIResponse>> {
         return this.axios.post(`${this.apiPath}/put-investor-political-sensitivity`, PoliticalSensitivity)
     }
 

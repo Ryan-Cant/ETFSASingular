@@ -22,13 +22,13 @@
     }
 
     /// <summary>
-    /// Puts Investors Political Sensitivity
+    /// Save Investors Political Sensitivity
     /// </summary>
     [HttpPost]
-    [Route("put-investor-political-sensitivity")]
-    public APIResponse PutInvestorPoliticalSensitivity(Models.PoliticalSensitivity PoliticalSensitivityModel)
+    [Route("save-investor-political-sensitivity")]
+    public APIResponse SaveInvestorPoliticalSensitivity(Models.PoliticalSensitivity PoliticalSensitivityModel)
     {
-
+        
       var PoliticalSensitivity = new ET.Lib.Investors.PoliticalSensitivity();
       APIHelpers.BuildObjectFromModel(PoliticalSensitivity, PoliticalSensitivityModel);
 
