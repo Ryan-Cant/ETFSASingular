@@ -3,14 +3,12 @@
   using System.Web.Http;
   using System.Collections.Generic;
 
-  [RoutePrefix("api/political-sensitivity")]
   public class PoliticalSensitivityController : APIControllerBase<ET.Lib.Investors.PoliticalSensitivity, ET.Lib.Investors.PoliticalSensitivityList, Models.PoliticalSensitivity>
   {
     /// <summary>
     /// Returns Investors Political Sensitivity
     /// </summary>
     [HttpGet]
-    [Route("get-investor-political-sensitivity")]
     public Models.PoliticalSensitivity GetInvestorPoliticalSensitivity()
     {
       ET.Lib.Investors.PoliticalSensitivity InvestorPoliticalSensitivity = ET.Lib.Investors.PoliticalSensitivity.GetPoliticalSensitivity();
@@ -25,7 +23,6 @@
     /// Save Investors Political Sensitivity
     /// </summary>
     [HttpPost]
-    [Route("save-investor-political-sensitivity")]
     public APIResponse SaveInvestorPoliticalSensitivity(Models.PoliticalSensitivity PoliticalSensitivityModel)
     {
         
