@@ -9,7 +9,6 @@ import { RegistrationState } from '../../Models/Registration/Enums/RegistrationS
 import APIResponse from '../../Models/APIResponse';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import InvestorAddressDetail from '../../Models/Base/InvestorAddressDetail';
-import { StaticDataSource } from '@singularsystems/neo-core/dist/Data';
 
 export interface IProofOfResidenceComponentProps {
     taskRunner: ITaskRunner;
@@ -91,7 +90,7 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
         return (
             <div>
                 <section>
-                    <div className="persInf">
+                    <div className="register-card">
                         <Neo.Card title="Your proof of residence" className={"proof-of-residence"} >
                             <Neo.GridLayout md={1} lg={1}  >
                                 <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.addressLine1} label={"Building or complex"} />

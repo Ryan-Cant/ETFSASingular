@@ -782,6 +782,7 @@ Namespace Investors
           LoadProperty(TaxFailedReasonProperty, .GetString(32))
           LoadProperty(IDTypeIDProperty, .GetInt32(33))
           LoadProperty(AddressLine3Property, .GetString(34))
+          LoadProperty(ForeignInvestorProperty, .GetBoolean(36))
 
 
         End With
