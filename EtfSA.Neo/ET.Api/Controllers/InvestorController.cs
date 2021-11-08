@@ -531,7 +531,6 @@
       return InvestorModel;
     }
 
-
     /// <summary>
     /// Updates investor address details only.
     /// </summary>

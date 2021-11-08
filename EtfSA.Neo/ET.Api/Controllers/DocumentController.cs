@@ -335,6 +335,7 @@
 
     public async Task<Singular.Documents.Document> ConvertUploadedFileToSingularDocument()
     {
+      // Check if the request contains multipart/form-data.
       if (!Request.Content.IsMimeMultipartContent())
       {
         throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
@@ -379,8 +380,6 @@
     public async Task<APIResponse> UploadProofOfAddress()
     {
       _ = Request ?? throw new ArgumentNullException(nameof(Request));
-
-      // Check if the request contains multipart/form-data.
 
       var Response = new APIResponse();
       var ApiErrorList = new List<APIValidationMessage>();
