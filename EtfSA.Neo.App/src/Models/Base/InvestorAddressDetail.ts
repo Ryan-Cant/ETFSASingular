@@ -33,9 +33,9 @@ export default class InvestorAddressDetail extends APIModelBase {
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
 
-        rules.failWhen(iad => iad.provinceID === 0, "Province is required")
+        rules.failWhen(iad => iad.provinceID === 0, "Province is required");
 
-        rules.failWhen(iad => iad.postalCode.length > 10, "Postal code must contain 10 or less characters")
+        rules.failWhen(iad => iad.postalCode.length > 10, "Postal code must contain 10 or less characters");
     }
 
     public toString(): string {

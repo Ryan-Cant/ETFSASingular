@@ -223,6 +223,7 @@
       }
     }
 
+    // combines two pdfs into one
     public byte[] CombinePDFs(Singular.Documents.Document FrontDocument, Singular.Documents.Document BackDocument)
     {
       try
@@ -268,6 +269,7 @@
       }
     }
 
+    // Combines a list of images into a single image
     private byte[] CombineImages(List<byte[]> Documents)
     {
 
@@ -332,9 +334,12 @@
       }
 
     }
-
+    // Converts an uploaded request into a Singular Document and removes the unapproved linked document type
     public async Task<Singular.Documents.Document> ConvertUploadedFileToSingularDocument()
     {
+      // check if there is a request.
+      _ = Request ?? throw new ArgumentNullException(nameof(Request));
+
       // Check if the request contains multipart/form-data.
       if (!Request.Content.IsMimeMultipartContent())
       {
@@ -379,7 +384,6 @@
     [Route("upload-proof-of-address")]
     public async Task<APIResponse> UploadProofOfAddress()
     {
-      _ = Request ?? throw new ArgumentNullException(nameof(Request));
 
       var Response = new APIResponse();
       var ApiErrorList = new List<APIValidationMessage>();
