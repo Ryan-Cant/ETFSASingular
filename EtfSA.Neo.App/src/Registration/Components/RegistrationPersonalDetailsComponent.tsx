@@ -95,7 +95,7 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
         return (
             <div>
                 <section>
-                    <div className="persInf">
+                    <div className="register-card">
                         <Neo.Card title="Personal Information" className={"personalInfoLabels"} disabled={this.props.registerVM.registerParams.otpState !== 0} >
                             <Neo.GridLayout md={2} lg={2}  >
                                 <Neo.FormGroup bind={viewModel.registration.meta.firstName} label={"Name"} />
