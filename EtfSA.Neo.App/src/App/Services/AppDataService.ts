@@ -12,11 +12,8 @@ export enum LifeTime {
 export class AppDataService extends Data.CachedDataService {
 
     constructor(
-        appDataCache = AppService.get(Types.Services.AppDataCache),
-        private provinceApi = AppService.get(Types.ApiClients.ProvinceApiClient)) {
+        appDataCache = AppService.get(Types.Services.AppDataCache)){
         super(appDataCache);
      }
-
-    public provinces = this.register(this.provinceApi.getProvinces, LifeTime.Long);
 
 }
