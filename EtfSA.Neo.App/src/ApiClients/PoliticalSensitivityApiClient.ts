@@ -32,7 +32,7 @@ export default class PoliticalSensitivityApiClient extends Data.ApiClientBase im
     }
 
     public saveInvestorPoliticalSensitivity(PoliticalSensitivity: Model.PlainObject<PoliticalSensitivity>): AxiosPromise<Model.PlainObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}/put-investor-political-sensitivity`, PoliticalSensitivity)
+        return this.axios.post(`${this.apiPath}/save-investor-political-sensitivity`, PoliticalSensitivity)
     }
 
 }
