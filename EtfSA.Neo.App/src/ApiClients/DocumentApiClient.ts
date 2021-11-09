@@ -37,12 +37,11 @@ export interface IDocumentApiClient {
     getDocumentProofOfAddressUploadUrl(): string;
 
     /**
- * Uploads a debit order authority document.
- * Note: This method returns the url of the proof of address api endpoint. It performs no logic.
- * @returns Status.
- */
+     * Uploads a debit order authority document.
+     * Note: This method returns the url of the proof of address api endpoint. It performs no logic.
+     * @returns Status.
+     */
     getDebitOrderAuthorityUploadUrl(): string
-
 
 }
 

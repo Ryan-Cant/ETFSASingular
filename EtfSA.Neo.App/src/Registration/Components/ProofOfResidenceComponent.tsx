@@ -118,7 +118,7 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
                     </Neo.FileContext>
 
                     <div className="col-md-8">
-                        <Neo.Button className="NextStep" onClick={this.updateInvestorAddress.bind(this)} disabled={!viewModel.investorAddressDetail.isValid || !viewModel.proofOfAddressUploaded} >Next Step</Neo.Button>
+                        <Neo.Button onClick={this.updateInvestorAddress.bind(this)} disabled={!viewModel.investorAddressDetail.isValid || !viewModel.proofOfAddressUploaded} >Next Step</Neo.Button>
                     </div>
                 </Neo.Card>
             </div>

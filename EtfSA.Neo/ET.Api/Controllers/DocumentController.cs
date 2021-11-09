@@ -53,11 +53,6 @@
       string IDNumber = provider.FormData.Keys[0] == "IDNo" ? provider.FormData[0] : throw new Exception("ID No not provided for");
       var IDType = provider.FormData.Keys[1] == "IDType" ? provider.FormData[1] : throw new Exception("ID Type not provided for");
 
-      if (Int32.Parse(IDType) != (int)ET.Lib.CommonData.Enums.IDType.IDCard)
-      {
-        RemoveOldDocument((int)ET.Lib.CommonData.Enums.DocumentType.Identity);
-      }
-
       var Response = new APIResponse();
       var ApiErrorList = new List<APIValidationMessage>();
       var NewDocument = new Singular.Documents.Document();
@@ -373,24 +368,6 @@
       return NewDocument;
 
     }
-    public void RemoveOldDocument(int DocumentTypeID)
-    {
-      try
-      {
-        var cProc = new Singular.CommandProc("[cmdProcs].[cmdRemoveOldInvestorDocuments]");
-        cProc.Parameters.AddWithValue("@InvestorID", ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID);
-        cProc.Parameters.AddWithValue("@DocumentTypeID", DocumentTypeID);
-        cProc.CommandType = CommandType.StoredProcedure;
-        cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
-        cProc = cProc.Execute();
-      }
-      catch (Exception ex)
-      {
-        throw new Exception(ex.InnerException.Message);
-      }
-    }
-
-
 
     /// <summary>
     /// Inserts the supplied document and creates an Investor Document of Type Proof of Residence Document    
@@ -404,8 +381,6 @@
       var ApiErrorList = new List<APIValidationMessage>();
 
       Singular.Documents.Document NewDocument = await ConvertUploadedFileToSingularDocument();
-
-      RemoveOldDocument((int)ET.Lib.CommonData.Enums.DocumentType.ProofOfAddress);
 
       try
       {
@@ -588,7 +563,6 @@
         var ApiErrorList = new List<APIValidationMessage>();
 
         Singular.Documents.Document NewDocument = await ConvertUploadedFileToSingularDocument();
-        RemoveOldDocument((int)ET.Lib.CommonData.Enums.DocumentType.DebitOrderAuthority);
 
         // Save Document to be used by another controller
         var Doc = NewDocument.Save();

@@ -96,7 +96,7 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
                 <Neo.Card className="notify-etfsa-checkbox">
                     <Neo.Input bind={viewModel.meta.agree} label={"I undertake to notify etfSA in writing if these circumstances change"} disabled={viewModel.yesNoSelection === null} />
                     <div className="col-md-8">
-                        <Neo.Button className="next-step" onClick={this.putPoliticalSensitivity.bind(this)} disabled={!viewModel.agree}>NEXT STEP</Neo.Button>
+                        <Neo.Button onClick={this.putPoliticalSensitivity.bind(this)} disabled={!viewModel.agree}>NEXT STEP</Neo.Button>
                     </div>
                 </Neo.Card>
             </div>

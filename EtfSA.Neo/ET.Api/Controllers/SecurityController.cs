@@ -268,7 +268,7 @@
       var Response = new Api.APIResponse();
       Response.ObjectType = "Registration OTP Verification";
 
-      var cProc = new Singular.CommandProc("[cmdProcs].[cmdCheckRegistrationOTP]");
+      var cProc = new Singular.CommandProc("[cmdProcs].[cmdVerifyRegistrationOTP]");
       cProc.Parameters.AddWithValue("@RegistrationID", OTPRegistrationVerification.RegistrationId);
       cProc.Parameters.AddWithValue("@OTP", OTPRegistrationVerification.Otp);
       cProc.CommandType = CommandType.StoredProcedure;

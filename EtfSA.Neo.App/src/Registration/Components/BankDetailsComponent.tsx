@@ -60,9 +60,6 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
 
     private viewModel = new BankDetailsComponentVM();
 
-    private thirdPartyBankDetailID: number = 0;
-    private thirdPartyDocumentId: number = 0;
-
     componentDidMount() {
         this.appLayout.currentRegistrationState = RegistrationState.BankDetails
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate
@@ -180,7 +177,7 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
         return (
             <div>
                 <section>
-                    <div className="persInf">
+                    <div className="register-card">
                         <Neo.Card title="Your bank details" className={"proof-of-residence"} >
                                 <Neo.GridLayout md={1} lg={1}  >
                                     <Neo.FormGroup bind={viewModel.investorBankDetail.meta.bankID} onChange={this.setBranchCode.bind(this)} select={{ itemSource: this.viewModel.bankList }} />
@@ -200,6 +197,7 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
                                 <Neo.FormGroup display={viewModel.investorThirdPartyBankDetail.meta.branchCode} label={"Branch code"} />
                                 <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.thirdPartyIDNo} label={"ID Number"} />
                         </Neo.Card>
+                        
                         <div className="debit-order-authority">
                             <Neo.Card title="Debit order authority" hidden={!this.viewModel.addThirdPartyDetails} >
                                 <p>You will need to download, complete and upload the form below</p>
@@ -222,7 +220,7 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
 
                             <Neo.Card>
                                 <div className="col-md-8">
-                                    <Neo.Button className="NextStep" onClick={this.updateInvestorBankDetails.bind(this)} disabled={this.checkIfValid()} >Next Step</Neo.Button>
+                                    <Neo.Button onClick={this.updateInvestorBankDetails.bind(this)} disabled={this.checkIfValid()} >Next Step</Neo.Button>
                                 </div>
                             </Neo.Card>
                         </div>

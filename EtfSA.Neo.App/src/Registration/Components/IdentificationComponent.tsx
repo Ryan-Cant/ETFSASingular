@@ -199,7 +199,7 @@ export default class IdentificationComponent extends React.Component<IIdentifica
                                 </Neo.Card>
                             }
                             <div className="col-md-8">
-                                <Neo.Button className="NextStep" onClick={this.uploadDocuments.bind(this)} disabled={viewModel.idNo.length === 0 || (viewModel.selectedIDType !== IDType.IDCard && !viewModel.documentIDUploaded) || (viewModel.selectedIDType === IDType.IDCard && (!viewModel.documentCardBackUploaded || !viewModel.documentCardFrontUploaded))} >Next Step</Neo.Button>
+                                <Neo.Button onClick={this.uploadDocuments.bind(this)} disabled={viewModel.idNo.length === 0 || (viewModel.selectedIDType !== IDType.IDCard && !viewModel.documentIDUploaded) || (viewModel.selectedIDType === IDType.IDCard && (!viewModel.documentCardBackUploaded || !viewModel.documentCardFrontUploaded))} >Next Step</Neo.Button>
                             </div>
                         </Neo.Card>
                     </div>

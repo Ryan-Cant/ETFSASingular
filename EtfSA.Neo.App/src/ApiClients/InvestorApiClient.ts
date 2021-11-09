@@ -28,7 +28,7 @@ export interface IInvestorApiClient {
      updateInvestorAddressDetail(InvestorAddressDetail: Model.PlainObject<InvestorAddressDetail>): AxiosPromise<Model.PlainObject<APIResponse>>;
      
      
-         /**
+    /**
      * Method used to update the investor's bank detail information.
      */
      updateInvestorBankDetail(InvestorBankDetail: Model.PlainObject<InvestorBankDetail>): AxiosPromise<Model.PlainObject<APIResponse>>;

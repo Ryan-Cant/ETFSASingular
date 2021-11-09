@@ -23,7 +23,7 @@ export default class BankAccountTypeApiClient extends Data.ApiClientBase impleme
 
 
     public getBankAccountTypeList(): AxiosPromise<List<Model.PlainObject<BankAccountType>>> {
-        return this.axios.get(`${this.apiPath}/get-bank-account-type-list`)
+        return this.axios.get(`${this.apiPath}`)
     }
 
 }

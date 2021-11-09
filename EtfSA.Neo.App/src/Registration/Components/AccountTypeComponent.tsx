@@ -137,7 +137,7 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
                     </Neo.Card>
 
                     <div className="col-md-8">
-                        <Neo.Button className="NextStep" onClick={this.updateAccountType.bind(this)} disabled={this.checkTypeValid()} >Next Step</Neo.Button>
+                        <Neo.Button onClick={this.updateAccountType.bind(this)} disabled={this.checkTypeValid()} >Next Step</Neo.Button>
                     </div>
                 </div>
             </div>
