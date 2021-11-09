@@ -72,9 +72,9 @@
         {
 
           var Investor = ET.Lib.Investors.Investor.GetInvestor();
-          Investor.ForeignInvestor = Int32.Parse(IDType) == 3 ? true : false;
+          Investor.ForeignInvestor = Int32.Parse(IDType) == (int)ET.Lib.CommonData.Enums.IDType.Passport ? true : false;
           Investor.IDNo = IDNumber;
-          Investor.IDTypeID = Int32.Parse(IDType) == 3 ? (int)ET.Lib.CommonData.Enums.IDType.IDBook : (int)ET.Lib.CommonData.Enums.IDType.Passport;
+          Investor.IDTypeID = Int32.Parse(IDType);
 
           var investorSave = Investor.TrySave(typeof(ET.Lib.Investors.InvestorList));
 
@@ -108,7 +108,9 @@
               {
                 try
                 {
-                  //ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 1);
+                  if (Investor.IDTypeID != (int)ET.Lib.CommonData.Enums.IDType.IDCard) { 
+                  ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, (int)ET.Lib.CommonData.Enums.DocumentType.Identity);
+                  }
                 }
                 catch (Exception)
                 {
@@ -191,6 +193,21 @@
           Response.Success = true;
           FrontDocument.DeleteSelfGeneric();
           BackDocument.DeleteSelfGeneric();
+
+          // Verify Document using This Is Me Method
+          Singular.SystemSettings.General.ResetSettings<ET.Lib.SystemSettings.CodeFuncAPISettings>();
+          if (!Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CodeFuncAPISettings>().BypassFicaSubmit)
+          {
+            try
+            {
+                ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, (int)ET.Lib.CommonData.Enums.DocumentType.Identity);
+            }
+            catch (Exception)
+            {
+              throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Automated FICA Verification Failed: Please Contact the call center for manual document verification.");
+            }
+          }
+
         }
         else
         {
@@ -336,14 +353,6 @@
       {
         throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
       }
-
-      var cProc = new Singular.CommandProc("[cmdProcs].[cmdRemoveOldInvestorDocuments]");
-      cProc.Parameters.AddWithValue("@InvestorID", ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID);
-      cProc.Parameters.AddWithValue("@DocumentTypeID", ET.Lib.CommonData.Enums.DocumentType.ProofOfAddress);
-
-      cProc.CommandType = CommandType.StoredProcedure;
-      cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
-      cProc = cProc.Execute();
 
       var provider = await Request.Content.ReadAsMultipartAsync<InMemoryMultipartFormDataStreamProvider>(new InMemoryMultipartFormDataStreamProvider());
 

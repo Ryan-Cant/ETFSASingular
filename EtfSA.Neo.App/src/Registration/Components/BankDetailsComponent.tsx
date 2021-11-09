@@ -206,7 +206,7 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
                             <Neo.Card title="Debit order authority" hidden={!this.viewModel.addThirdPartyDetails} >
                                 <p>You will need to download, complete and upload the form below</p>
                                 <Neo.Loader task={this.viewModel.taskRunner}>
-                                        <Neo.Button variant="link" className="download-order-authority" onClick={this.downloadDebitOrderAuthorityForm.bind(this)}>DOWNLOAD DEBIT ORDER AUTHORITY FORM</Neo.Button>
+                                    <Neo.Button variant="link" className="download-order-authority" onClick={this.downloadDebitOrderAuthorityForm.bind(this)}>DOWNLOAD DEBIT ORDER AUTHORITY FORM</Neo.Button>
                                 </Neo.Loader>
                                 <p className="upload-completed-form" style={{ fontWeight: 900, marginTop: 0 }} >Upload completed debit order authority form</p>
                                 <Neo.FileContext
