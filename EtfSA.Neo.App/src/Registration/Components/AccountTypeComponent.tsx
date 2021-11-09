@@ -38,8 +38,8 @@ export class AccountTypeComponentVM extends Views.ViewModelBase {
     public discretionaryInvestment: boolean = false;
     public taxFreeInvestment: boolean = false;
 
-    public PortfolioSignTaxFree = new PortfolioSign()
-    public PortfolioSignDiscrentionary = new PortfolioSign()
+    public PortfolioSignTaxFree = new PortfolioSign();
+    public PortfolioSignDiscrentionary = new PortfolioSign();
     public AccountOpened: boolean = false;
 }
 
@@ -49,10 +49,10 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
     private appLayout = AppService.get(Types.Services.AppLayout);
 
     componentDidMount() {
-        this.appLayout.currentRegistrationState = RegistrationState.AccountType
-        this.appLayout.TotalRegistrationState = RegistrationState.Mandate
-        this.appLayout.TotalRegistrationStateString = "Identification"
-        this.appLayout.CurrentRegistrationStateString = "Account Type"
+        this.appLayout.currentRegistrationState = RegistrationState.AccountType;
+        this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
+        this.appLayout.TotalRegistrationStateString = "Identification";
+        this.appLayout.CurrentRegistrationStateString = "Account Type";
         this.appLayout.sideBarState = "hidden";
         this.appLayout.headerState = "show";
     }

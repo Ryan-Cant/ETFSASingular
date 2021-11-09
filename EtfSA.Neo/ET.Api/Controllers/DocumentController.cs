@@ -219,6 +219,7 @@
       }
     }
 
+    // combines two pdfs into one
     public byte[] CombinePDFs(Singular.Documents.Document FrontDocument, Singular.Documents.Document BackDocument)
     {
       try
@@ -264,6 +265,7 @@
       }
     }
 
+    // Combines a list of images into a single image
     private byte[] CombineImages(List<byte[]> Documents)
     {
 
@@ -328,13 +330,25 @@
       }
 
     }
-
+    // Converts an uploaded request into a Singular Document and removes the unapproved linked document type
     public async Task<Singular.Documents.Document> ConvertUploadedFileToSingularDocument()
     {
+      // check if there is a request.
+      _ = Request ?? throw new ArgumentNullException(nameof(Request));
+
+      // Check if the request contains multipart/form-data.
       if (!Request.Content.IsMimeMultipartContent())
       {
         throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
       }
+
+      var cProc = new Singular.CommandProc("[cmdProcs].[cmdRemoveOldInvestorDocuments]");
+      cProc.Parameters.AddWithValue("@InvestorID", ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID);
+      cProc.Parameters.AddWithValue("@DocumentTypeID", ET.Lib.CommonData.Enums.DocumentType.ProofOfAddress);
+
+      cProc.CommandType = CommandType.StoredProcedure;
+      cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
+      cProc = cProc.Execute();
 
       var provider = await Request.Content.ReadAsMultipartAsync<InMemoryMultipartFormDataStreamProvider>(new InMemoryMultipartFormDataStreamProvider());
 
@@ -359,7 +373,6 @@
       return NewDocument;
 
     }
-
     public void RemoveOldDocument(int DocumentTypeID)
     {
       try
@@ -378,6 +391,7 @@
     }
 
 
+
     /// <summary>
     /// Inserts the supplied document and creates an Investor Document of Type Proof of Residence Document    
     /// </summary>
@@ -385,9 +399,6 @@
     [System.Web.Http.Route("upload-proof-of-address")]
     public async Task<APIResponse> UploadProofOfAddress()
     {
-      _ = Request ?? throw new ArgumentNullException(nameof(Request));
-
-      // Check if the request contains multipart/form-data.
 
       var Response = new APIResponse();
       var ApiErrorList = new List<APIValidationMessage>();
@@ -471,8 +482,7 @@
 
       return result;
     }
-
-    /// <summary>
+   
     /// Inserts the supplied document and creates an Investor Document of Type Tax Document
     /// </summary>
     /// <param name="document"></param>
@@ -540,6 +550,7 @@
 
     /// <summary>
     /// Returns Maintenance Document of a specific Type ID
+    /// Inserts the supplied document and creates an Investor Document of Type Tax Document
     /// </summary>
     [System.Web.Http.HttpPost]
     [System.Web.Http.Route("get-maintenance-document")]

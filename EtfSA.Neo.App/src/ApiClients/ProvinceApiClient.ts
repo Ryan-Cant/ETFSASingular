@@ -21,7 +21,7 @@ export default class ProvinceApiClient extends Data.ApiClientBase implements IPr
     }
 
     public getProvinceList(): AxiosPromise<List<Model.PlainObject<Province>>> {
-        return this.axios.get(`${this.apiPath}/get-province`)
+        return this.axios.get(`${this.apiPath}`)
     }
 
 }
