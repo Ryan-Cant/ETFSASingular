@@ -815,7 +815,6 @@ Namespace Integration
 
     End Function
 
-
     Public Shared Function CreateOTP(TotalCharacters As Integer) As String
 
       Dim Random As Random = New Random()
