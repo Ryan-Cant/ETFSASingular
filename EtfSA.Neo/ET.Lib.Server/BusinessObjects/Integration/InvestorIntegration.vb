@@ -818,16 +818,8 @@ Namespace Integration
     Public Shared Function CreateOTP(TotalCharacters As Integer) As String
 
       Dim Random As Random = New Random()
-      Dim newOTP As String = ""
 
-      'Create an OTP that allows the first character to be 0. 
-      While newOTP.Length < TotalCharacters
-
-        Dim rndChar As Int16 = Random.Next(0, 9)
-        newOTP += rndChar.ToString()
-      End While
-
-      Return newOTP
+      Return Right($"{New String("0"c, TotalCharacters - 1)}{Random.[Next](0, CInt(Math.Pow(10, TotalCharacters)) - 1)}", TotalCharacters)
 
     End Function
 
