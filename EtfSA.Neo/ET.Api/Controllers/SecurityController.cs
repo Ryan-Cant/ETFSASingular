@@ -89,7 +89,7 @@
 
         if (Reg.OTPTypeId == (int)ET.Lib.CommonData.Enums.CommunicationPreferenceType.SMS)
         {
-          Reg.OTP = CreateOTP(4);
+          Reg.OTP = ET.Lib.Integration.InvestorIntegration.CreateOTP(4);
         }
 
         var Save = Reg.TrySave(typeof(RegistrationList));
@@ -150,20 +150,6 @@
       {
         throw;
       }
-    }
-
-    public String CreateOTP(int totalCharacters)
-    {
-      Random Random = new Random();
-      String newOTP = "";
-
-      while (newOTP.Length < totalCharacters)
-      {
-        int rndChar = Random.Next(0, 9);
-        newOTP += rndChar.ToString();
-      }
-
-      return newOTP;
     }
 
     /// <summary>
@@ -329,7 +315,8 @@
 
       Registration Reg = Registration.GetRegistration(OTPRegistrationVerification.RegistrationId);
 
-      String newOtp = CreateOTP(4);
+      // Generate new OTP
+      String newOtp = ET.Lib.Integration.InvestorIntegration.CreateOTP(4);
 
       var cProc = new Singular.CommandProc("[cmdProcs].[updRegistrationOTP]");
       cProc.Parameters.AddWithValue("@RegistrationID", OTPRegistrationVerification.RegistrationId);
@@ -339,7 +326,7 @@
 
       try
       {
-
+        // Generate SMS for investor to resend the newly generated OTP.
         Singular.SmsSending.Sms Sms = Singular.SmsSending.Sms.NewSms();
         Sms.Message = ET.Lib.CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(ET.Lib.CommonData.Enums.CommunicationTypes.OTP,
                                                                                          ET.Lib.CommonData.Enums.CommunicationPreferenceType.SMS, new[] { "OTP", "DateTime" }, new[] { newOtp, DateTime.Now.ToString("dd-MM-yyy hh:mm:ss tt") });

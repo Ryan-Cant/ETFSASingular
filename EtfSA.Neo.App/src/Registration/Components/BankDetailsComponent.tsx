@@ -60,8 +60,6 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
 
     private viewModel = new BankDetailsComponentVM();
 
-    private showLoader: boolean = false;
-
     componentDidMount() {
         this.appLayout.currentRegistrationState = RegistrationState.BankDetails
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate
@@ -111,7 +109,6 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
 
     private async downloadDebitOrderAuthorityForm() {
         this.viewModel.taskRunner.run("Downloading Debit Order Authority Form", async (opt) => {
-            this.showLoader = true;
             var response = await this.viewModel.documentApiClient.fetchMaintenanceDocument(MaintenanceDocumentType.DebitOrderAuthority);
             if (response) {
                 const arr = new Uint8Array(response.data);
@@ -130,7 +127,6 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
                 }
             }
         });
-        this.showLoader = false;
     }
 
     private updateInvestorBankDetails() {
@@ -139,18 +135,18 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
             if (this.viewModel.investorBankDetail.isValid) {
                 var primaryBankDetailResponse = await this.viewModel.investorApiClient.updateInvestorBankDetail(this.viewModel.investorBankDetail.toJSObject());
                 if (primaryBankDetailResponse.data.success) {
-                    NotifyUtils.addSuccess("Success", "You have successfully uploaded your bank details", NotificationDuration.Standard)
+                    NotifyUtils.addSuccess("Success", "You have successfully uploaded your bank details", NotificationDuration.Standard);
                 } else {
-                    this.viewModel.saveErrorOccured = true
+                    this.viewModel.saveErrorOccured = true;
                 }
             }
 
             if (this.viewModel.addThirdPartyDetails && this.viewModel.debitOrderAuthorityUploaded && this.viewModel.investorThirdPartyBankDetail.isValid) {
                 var thirdPartyBankDetailResponse = await this.viewModel.investorApiClient.updateInvestorBankDetail(this.viewModel.investorThirdPartyBankDetail.toJSObject());
                 if (thirdPartyBankDetailResponse.data.success) {
-                    NotifyUtils.addSuccess("Success", "You have successfully uploaded your bank details", NotificationDuration.Standard)
+                    NotifyUtils.addSuccess("Success", "You have successfully uploaded your bank details", NotificationDuration.Standard);
                 } else {
-                    this.viewModel.saveErrorOccured = true
+                    this.viewModel.saveErrorOccured = true;
                 }
             }
 
@@ -208,7 +204,7 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
                                 <Neo.Loader task={this.viewModel.taskRunner}>
                                     <Neo.Button variant="link" className="download-order-authority" onClick={this.downloadDebitOrderAuthorityForm.bind(this)}>DOWNLOAD DEBIT ORDER AUTHORITY FORM</Neo.Button>
                                 </Neo.Loader>
-                                <p className="upload-completed-form" style={{ fontWeight: 900, marginTop: 0 }} >Upload completed debit order authority form</p>
+                                <p className="upload-completed-form">Upload completed debit order authority form</p>
                                 <Neo.FileContext
                                     uploadEndpoint={viewModel.documentApiClient.getDebitOrderAuthorityUploadUrl()}
                                     afterUpload={this.afterUpload.bind(this)}

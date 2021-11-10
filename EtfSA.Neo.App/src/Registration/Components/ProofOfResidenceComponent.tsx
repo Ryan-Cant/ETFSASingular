@@ -80,7 +80,7 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
                 this.viewModel.notifications.addSuccess("Address Details", "Your address details have been successfully updated", NotificationDuration.Standard);
                 this.props.onRegisterStateChange(RegistrationState.BankDetails);
             }
-        })
+        });
     }
 
     public render() {

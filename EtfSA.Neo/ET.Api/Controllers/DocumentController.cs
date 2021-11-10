@@ -483,7 +483,7 @@
         {
           var InvestorDocument = ET.Lib.Investors.InvestorDocument.NewInvestorDocument();
           InvestorDocument.DocumentID = Doc.DocumentID;
-          InvestorDocument.DocumentTypeID = 5;
+          InvestorDocument.DocumentTypeID = (int)ET.Lib.CommonData.Enums.DocumentType.TaxDocument;
 
           var save = InvestorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
           Response.Success = save.Success;
@@ -507,11 +507,11 @@
             {
               try
               {
-                ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 5);
+                ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, (int)ET.Lib.CommonData.Enums.DocumentType.TaxDocument);
               }
               catch (Exception)
               {
-                throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Tax document upload failed.");
+                throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Automated FICA Verification Failed: Please Contact the call center for manual document verification.");
               }
             }
           }

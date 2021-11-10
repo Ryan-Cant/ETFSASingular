@@ -137,7 +137,7 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
                     buttons={
                         [{ text: "Resend OTP", variant: "success", onClick: this.sendNewOtp }, { text: "Cancel", variant: "danger", onClick: this.sendNewOtpQuestion }]
                     }>
-                    “Would you like a new OTP to be re-sent to {this.props.registerViewParams.registerParams.cellNo} ?
+                    Would you like a new OTP to be re-sent to {this.props.registerViewParams.registerParams.cellNo}?
                 </Neo.Modal>
 
                 {this.props.registerViewParams.registerParams.otpState === OtpState.CellNo &&

@@ -816,6 +816,22 @@ Namespace Integration
     End Function
 
 
+    Public Shared Function CreateOTP(TotalCharacters As Integer) As String
+
+      Dim Random As Random = New Random()
+      Dim newOTP As String = ""
+
+      'Create an OTP that allows the first character to be 0. 
+      While newOTP.Length < TotalCharacters
+
+        Dim rndChar As Int16 = Random.Next(0, 9)
+        newOTP += rndChar.ToString()
+      End While
+
+      Return newOTP
+
+    End Function
+
     Public Shared Function GenerateRegistrationVerification(Registration As Security.Registration) As Boolean
       ' Creates a registration confirmation Email that will be sent by the scheduler.
       Dim Success As Boolean = False
@@ -844,33 +860,6 @@ Namespace Integration
       End Try
 
       Return Success
-
-    End Function
-
-    Public Shared Function GenerateRegistrationOTP(Registration As Security.Registration)
-
-      Dim Success As Boolean = False
-      Dim Random As New Random
-      Dim newOTP As String = ""
-      While newOTP.Length < 4
-        Dim rndChar As Integer = Random.Next(0, 9)
-        newOTP += rndChar.ToString()
-      End While
-
-      Registration.OTP = newOTP
-
-      Dim sh As Singular.SaveHelper = Registration.TrySave(GetType(Security.RegistrationList))
-      If (sh.Success) Then
-
-        Dim Sms = Singular.SmsSending.Sms.NewSms()
-        Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
-                                                                                         CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP", "DateTime"}, {newOTP, Now.ToString("dd-MM-yyy hh:mm:ss tt")})
-        Sms.AddRecipient(Registration.CellNo, Registration.FirstName & " " & Registration.Surname)
-        Sms.SendAndSave()
-        Success = True
-      Else
-        Success = False
-      End If
 
     End Function
 
