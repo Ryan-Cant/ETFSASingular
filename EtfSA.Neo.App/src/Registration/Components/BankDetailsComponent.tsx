@@ -22,13 +22,13 @@ export class BankDetailsComponentVM extends Views.ViewModelBase {
 
     constructor(
         taskRunner = AppService.get(Types.Neo.TaskRunner),
-        public notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
-        public securityApiClient = AppService.get(Types.ApiClients.SecurityApiClient),
+        private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
+        private securityApiClient = AppService.get(Types.ApiClients.SecurityApiClient),
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
-        public bankApiClient = AppService.get(Types.ApiClients.BankApiClient),
-        public bankAccountTypeApiClient = AppService.get(Types.ApiClients.BankAccountTypeApiClient),
+        private bankApiClient = AppService.get(Types.ApiClients.BankApiClient),
+        private bankAccountTypeApiClient = AppService.get(Types.ApiClients.BankAccountTypeApiClient),
         public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
-        public navigation = AppService.get(Types.Neo.Routing.NavigationHelper)) {
+        private navigation = AppService.get(Types.Neo.Routing.NavigationHelper)) {
 
         super(taskRunner);
     }
@@ -61,10 +61,10 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
     private viewModel = new BankDetailsComponentVM();
 
     componentDidMount() {
-        this.appLayout.currentRegistrationState = RegistrationState.BankDetails
-        this.appLayout.TotalRegistrationState = RegistrationState.Mandate
-        this.appLayout.TotalRegistrationStateString = "3rd party bank details"
-        this.appLayout.CurrentRegistrationStateString = "Bank details"
+        this.appLayout.currentRegistrationState = RegistrationState.BankDetails;
+        this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
+        this.appLayout.TotalRegistrationStateString = "3rd party bank details";
+        this.appLayout.CurrentRegistrationStateString = "Bank details";
         this.appLayout.sideBarState = "hidden";
         this.appLayout.headerState = "show";
     }
@@ -72,16 +72,16 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
     private afterUpload(apiResponse: APIResponse) {
         if (apiResponse.success) {
             this.viewModel.debitOrderAuthorityUploaded = true;
-            this.viewModel.investorThirdPartyBankDetail.documentID = parseInt(apiResponse.additionalData)
-            NotifyUtils.addSuccess("Debit Order Authority", "You have successfully uploaded your debit order authority", NotificationDuration.Standard)
+            this.viewModel.investorThirdPartyBankDetail.documentID = parseInt(apiResponse.additionalData);
+            NotifyUtils.addSuccess("Debit Order Authority", "You have successfully uploaded your debit order authority", NotificationDuration.Standard);
         }
     }
 
     private setBranchCode() {
         if (this.viewModel.investorBankDetail.bankID && this.viewModel.bankList.data.length > 0 && this.viewModel.investorBankDetail.bankID !== 0) {
-            var defaultBranchCode = this.viewModel.bankList.data.find(b => b.bankID === this.viewModel.investorBankDetail.bankID)?.defaultBranchCode
+            var defaultBranchCode = this.viewModel.bankList.data.find(b => b.bankID === this.viewModel.investorBankDetail.bankID)?.defaultBranchCode;
             if (defaultBranchCode) {
-                this.viewModel.investorBankDetail.branchCode = defaultBranchCode
+                this.viewModel.investorBankDetail.branchCode = defaultBranchCode;
             }
         }
     }
@@ -90,19 +90,19 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
         if (this.viewModel.investorThirdPartyBankDetail.bankID && this.viewModel.bankList.data.length > 0 && this.viewModel.investorThirdPartyBankDetail.bankID !== 0) {
             var defaultBranchCode = this.viewModel.bankList.data.find(b => b.bankID === this.viewModel.investorThirdPartyBankDetail.bankID)?.defaultBranchCode
             if (defaultBranchCode) {
-                this.viewModel.investorThirdPartyBankDetail.branchCode = defaultBranchCode
+                this.viewModel.investorThirdPartyBankDetail.branchCode = defaultBranchCode;
             }
         }
     }
 
     private setThirdPartyCapture() {
         if (this.viewModel.addThirdPartyDetails) {
-            this.appLayout.CurrentRegistrationStateString = "3rd party bank details"
-            this.appLayout.TotalRegistrationStateString = "Tax details"
+            this.appLayout.CurrentRegistrationStateString = "3rd party bank details";
+            this.appLayout.TotalRegistrationStateString = "Tax details";
         }
         if (!this.viewModel.addThirdPartyDetails) {
-            this.appLayout.CurrentRegistrationStateString = "Bank details"
-            this.appLayout.TotalRegistrationStateString = "3rd party bank details"
+            this.appLayout.CurrentRegistrationStateString = "Bank details";
+            this.appLayout.TotalRegistrationStateString = "3rd party bank details";
         }
         this.setThirdParty()
     }
@@ -174,28 +174,30 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
     public render() {
 
         const viewModel = this.viewModel;
+        const bankDetailMeta = this.viewModel.investorBankDetail.meta;
+        const thirdPartyBankDetailMeta = this.viewModel.investorThirdPartyBankDetail.meta;
         return (
             <div>
                 <section>
                     <div className="register-card">
                         <Neo.Card title="Your bank details" className={"proof-of-residence"} >
                             <Neo.GridLayout md={1} lg={1}  >
-                                <Neo.FormGroup bind={viewModel.investorBankDetail.meta.bankID} onChange={this.setBranchCode.bind(this)} select={{ itemSource: this.viewModel.bankList }} />
-                                <Neo.FormGroup bind={viewModel.investorBankDetail.meta.bankAccountTypeID} select={{ itemSource: this.viewModel.bankAccountTypeList }} />
-                                <Neo.FormGroup bind={viewModel.investorBankDetail.meta.accountNo} label={"Account Number"} />
-                                <Neo.FormGroup display={viewModel.investorBankDetail.meta.branchCode} label={"Branch code"} />
+                                <Neo.FormGroup bind={bankDetailMeta.bankID} onChange={this.setBranchCode.bind(this)} select={{ itemSource: this.viewModel.bankList }} />
+                                <Neo.FormGroup bind={bankDetailMeta.bankAccountTypeID} select={{ itemSource: this.viewModel.bankAccountTypeList }} />
+                                <Neo.FormGroup bind={bankDetailMeta.accountNo} label={"Account Number"} />
+                                <Neo.FormGroup display={bankDetailMeta.branchCode} label={"Branch code"} />
                                 <Neo.FormGroup bind={viewModel.meta.addThirdPartyDetails} label={"Would you like to add a 3rd party bank account for debit orders?"} onChange={this.setThirdPartyCapture.bind(this)} />
                             </Neo.GridLayout>
                         </Neo.Card>
 
                         <Neo.Card title="Adding a 3rd party bank account for debit orders" hidden={!this.viewModel.addThirdPartyDetails}>
-                            <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.thirdPartyFirstName} label={"Account holder first name(s)"} />
-                            <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.thirdPartySurname} label={"Account holder surname"} />
-                            <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.bankID} onChange={this.setThirdPartyBranchCode.bind(this)} select={{ itemSource: this.viewModel.bankList }} />
-                            <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.bankAccountTypeID} select={{ itemSource: this.viewModel.bankAccountTypeList }} />
-                            <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.accountNo} label={"Account Number"} />
-                            <Neo.FormGroup display={viewModel.investorThirdPartyBankDetail.meta.branchCode} label={"Branch code"} />
-                            <Neo.FormGroup bind={viewModel.investorThirdPartyBankDetail.meta.thirdPartyIDNo} label={"ID Number"} />
+                            <Neo.FormGroup bind={thirdPartyBankDetailMeta.thirdPartyFirstName} label={"Account holder first name(s)"} />
+                            <Neo.FormGroup bind={thirdPartyBankDetailMeta.thirdPartySurname} label={"Account holder surname"} />
+                            <Neo.FormGroup bind={thirdPartyBankDetailMeta.bankID} onChange={this.setThirdPartyBranchCode.bind(this)} select={{ itemSource: this.viewModel.bankList }} />
+                            <Neo.FormGroup bind={thirdPartyBankDetailMeta.bankAccountTypeID} select={{ itemSource: this.viewModel.bankAccountTypeList }} />
+                            <Neo.FormGroup bind={thirdPartyBankDetailMeta.accountNo} label={"Account Number"} />
+                            <Neo.FormGroup display={thirdPartyBankDetailMeta.branchCode} label={"Branch code"} />
+                            <Neo.FormGroup bind={thirdPartyBankDetailMeta.thirdPartyIDNo} label={"ID Number"} />
                         </Neo.Card>
 
                         <div className="debit-order-authority">
