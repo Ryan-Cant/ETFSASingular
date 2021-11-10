@@ -130,7 +130,7 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
     }
 
     private updateInvestorBankDetails() {
-        this.viewModel.taskRunner.run("Updating Bank Detail(s)", async () => {
+        this.viewModel.taskRunner.run("Updating Bank Details", async () => {
 
             if (this.viewModel.investorBankDetail.isValid) {
                 var primaryBankDetailResponse = await this.viewModel.investorApiClient.updateInvestorBankDetail(this.viewModel.investorBankDetail.toJSObject());
