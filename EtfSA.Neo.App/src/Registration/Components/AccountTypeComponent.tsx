@@ -104,7 +104,7 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
 
     public async createPortfolio(portfolioSign: PortfolioSign) {
         var response = await this.props.viewModel.portfolioApiClient.openPortfolio(portfolioSign.toJSObject());
-        var account = portfolioSign.portfolioTypeID === PortfolioType.TaxFree ? "Tax free" : "Discrentionary";
+        var account = portfolioSign.portfolioTypeID === PortfolioType.TaxFree ? "Tax free" : "Discretionary";
         if (response.data.success) {
             this.props.viewModel.notifications.addSuccess("Account Selected", account + " account selected successfully", NotificationDuration.Standard);
             this.props.viewModel.AccountOpened = true;
@@ -121,7 +121,7 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
                 <div className="accountTypeLabels">
                     <Neo.Card title="Choose your account type" >
                         <Neo.GridLayout md={1} lg={1}  >
-                            <Neo.Input bind={this.props.viewModel.meta.individualType} label={"Individual (coming soon)"} />
+                            <Neo.Input bind={this.props.viewModel.meta.individualType} label={"Individual"} />
                             <Neo.Input bind={this.props.viewModel.meta.minorType} label={"Minor (coming soon)"} disabled={true} />
                             <Neo.Input bind={this.props.viewModel.meta.companyType} label={"Company (coming soon)"} disabled={true} />
                             <Neo.Input bind={this.props.viewModel.meta.trustType} label={"Trust (coming soon)"} disabled={true} />

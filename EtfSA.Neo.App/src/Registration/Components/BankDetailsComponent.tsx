@@ -69,10 +69,10 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
         this.appLayout.headerState = "show";
     }
 
-    afterUpload(APIResponse: APIResponse) {
-        if (APIResponse.success) {
+    private afterUpload(apiResponse: APIResponse) {
+        if (apiResponse.success) {
             this.viewModel.debitOrderAuthorityUploaded = true;
-            this.viewModel.investorThirdPartyBankDetail.documentID = parseInt(APIResponse.additionalData)
+            this.viewModel.investorThirdPartyBankDetail.documentID = parseInt(apiResponse.additionalData)
             NotifyUtils.addSuccess("Debit Order Authority", "You have successfully uploaded your debit order authority", NotificationDuration.Standard)
         }
     }
