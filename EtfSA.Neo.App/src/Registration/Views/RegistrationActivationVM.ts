@@ -29,7 +29,7 @@ export default class RegistrationActivationVM extends Views.ViewModelBase {
             var response = await this.securityApiClient.activateRegistationEmail(this.token);
             if (response.data) {
                 if(response.data.success){
-                    this.notifications.addSuccess("Registration Successful", null, NotificationDuration.Long);
+                    this.notifications.addSuccess("Registration Successful", null, NotificationDuration.Standard);
                     this.registrationSuccessful = true;
                 } else {
                     this.registrationSuccessful = false;

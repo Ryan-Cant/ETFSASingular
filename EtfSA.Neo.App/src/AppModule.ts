@@ -17,6 +17,9 @@ import InvestorApiClient from './ApiClients/InvestorApiClient';
 import PortfolioApiClient from './ApiClients/PortfolioApiClient';
 import DocumentApiClient from './ApiClients/DocumentApiClient';
 import PoliticalSensitivityApiClient from './ApiClients/PoliticalSensitivityApiClient';
+import ProvinceApiClient from './ApiClients/ProvinceApiClient';
+import BankApiClient from './ApiClients/BankApiClient';
+import BankAccountTypeApiClient from './ApiClients/BankAccountTypeApiClient';
 
 const appModule = new AppServices.Module("App", container => {
 
@@ -35,6 +38,9 @@ const appModule = new AppServices.Module("App", container => {
     container.bind(Types.ApiClients.PortfolioApiClient).to(PortfolioApiClient).inSingletonScope();
     container.bind(Types.ApiClients.DocumentApiClient).to(DocumentApiClient).inSingletonScope();
     container.bind(Types.ApiClients.PoliticalSensitivityApiClient).to(PoliticalSensitivityApiClient).inSingletonScope();
+    container.bind(Types.ApiClients.ProvinceApiClient).to(ProvinceApiClient).inSingletonScope();
+    container.bind(Types.ApiClients.BankApiClient).to(BankApiClient).inSingletonScope();
+    container.bind(Types.ApiClients.BankAccountTypeApiClient).to(BankAccountTypeApiClient).inSingletonScope();
 
     // Services
     container.bind(Types.Services.AppDataCache).to(AppDataService).inSingletonScope();

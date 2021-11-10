@@ -240,8 +240,8 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Tax Number value
     ''' </summary>
-    <Display(Name:="Address Line 1", Description:=""),
-    StringLength(50, ErrorMessage:="Address Line 1 cannot be more than 50 characters")>
+    <Display(Name:="Building or complex", Description:=""),
+    StringLength(100, ErrorMessage:="Building or complex cannot be more than 100 characters")>
     Public Property AddressLine1() As String
       Get
         Return GetProperty(AddressLine1Property)
@@ -255,14 +255,29 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Tax Number value
     ''' </summary>
-    <Display(Name:="Address Line 2", Description:=""),
-    StringLength(50, ErrorMessage:="Address Line 1 cannot be more than 50 characters")>
+    <Display(Name:="Address Line 1", Description:=""),
+    StringLength(100, ErrorMessage:="Address Line 1 cannot be more than 100 characters")>
     Public Property AddressLine2() As String
       Get
         Return GetProperty(AddressLine2Property)
       End Get
       Set(ByVal Value As String)
         SetProperty(AddressLine2Property, Value)
+      End Set
+    End Property
+
+    Public Shared AddressLine3Property As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressLine3, "Address Line 2", "")
+    ''' <summary>
+    ''' Gets and sets the Tax Number value
+    ''' </summary>
+    <Display(Name:="Address Line 2", Description:=""),
+    StringLength(100, ErrorMessage:="Address Line 2 cannot be more than 100 characters")>
+    Public Property AddressLine3() As String
+      Get
+        Return GetProperty(AddressLine3Property)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(AddressLine3Property, Value)
       End Set
     End Property
 
@@ -766,6 +781,8 @@ Namespace Investors
           LoadProperty(InvestorFICAStatusIDTaxNumberProperty, .GetInt32(31))
           LoadProperty(TaxFailedReasonProperty, .GetString(32))
           LoadProperty(IDTypeIDProperty, .GetInt32(33))
+          LoadProperty(AddressLine3Property, .GetString(34))
+          LoadProperty(ForeignInvestorProperty, .GetBoolean(36))
 
         End With
       End Using

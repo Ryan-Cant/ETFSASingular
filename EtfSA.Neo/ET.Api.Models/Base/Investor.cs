@@ -72,14 +72,19 @@
     public int ProvinceID { get; set; }
 
     /// <summary>
-    /// First Address line.
+    /// Complex or building address line
     /// </summary>
     public string AddressLine1 { get; set; }
 
     /// <summary>
-    /// Second Address Line.
+    /// First Address Line.
     /// </summary>
     public string AddressLine2 { get; set; }
+    
+    /// <summary>
+    /// Second Address Line.
+    /// </summary>
+    public string AddressLine3 { get; set; }
 
     /// <summary>
     /// City of Residence.

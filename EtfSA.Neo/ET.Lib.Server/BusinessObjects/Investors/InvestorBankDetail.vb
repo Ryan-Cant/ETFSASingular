@@ -10,7 +10,7 @@ Imports System.Data.SqlClient
 
 Namespace Investors
 
-  <Serializable()> _
+  <Serializable()>
   Public Class InvestorBankDetail
     Inherits ETBusinessBase(Of InvestorBankDetail)
 
@@ -23,7 +23,7 @@ Namespace Investors
     ''' Gets the ID value
     ''' </summary>
     <Display(AutoGenerateField:=False), Key>
-  Public ReadOnly Property InvestorBankDetailID() As Integer
+    Public ReadOnly Property InvestorBankDetailID() As Integer
       Get
         Return GetProperty(InvestorBankDetailIDProperty)
       End Get
@@ -122,13 +122,13 @@ Namespace Investors
     ''' Gets the Account Name value
     ''' </summary>
     <Display(Name:="Account Name", Description:="")>
-    Public ReadOnly Property AccountName() As String
+    Public Property AccountName() As String
       Get
         Return GetProperty(AccountNameProperty)
       End Get
-      'Set(ByVal Value As String)
-      '  SetProperty(AccountNameProperty, Value)
-      'End Set
+      Set(ByVal Value As String)
+        SetProperty(AccountNameProperty, Value)
+      End Set
     End Property
 
     Public Shared BankDetailAuthorisedDateProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.BankDetailAuthorisedDate, "Bank Detail Authorised Date")
@@ -174,21 +174,48 @@ Namespace Investors
       'End Set
     End Property
 
+    Public Shared ThirdPartyIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ThirdPartyInd)
+    ''' <summary>
+    ''' Gets the Failed Message value
+    ''' </summary>
+    <Display(Name:="Third Party?", Description:="")>
+    Public Property ThirdPartyInd() As Boolean
+      Get
+        Return GetProperty(ThirdPartyIndProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(ThirdPartyIndProperty, Value)
+      End Set
+    End Property
 
-        Public Shared InvestorBankDetailDocumentListProperty As PropertyInfo(Of InvestorBankDetailDocumentList) = RegisterProperty(Of InvestorBankDetailDocumentList)(Function(c) c.InvestorBankDetailDocumentList, "Investor Bank Detail List")
-        Public ReadOnly Property InvestorBankDetailDocumentList() As InvestorBankDetailDocumentList
-            Get
-                If GetProperty(InvestorBankDetailDocumentListProperty) Is Nothing Then
-                    LoadProperty(InvestorBankDetailDocumentListProperty, Investors.InvestorBankDetailDocumentList.NewInvestorBankDetailDocumentList())
-                End If
-                Return GetProperty(InvestorBankDetailDocumentListProperty)
-            End Get
-        End Property
+    Public Shared ThirdPartyIDNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ThirdPartyIDNo, "Third Party ID No", "")
+    ''' <summary>
+    ''' Gets the Failed Message value
+    ''' </summary>
+    <Display(Name:="Third Party ID Number", Description:="")>
+    Public Property ThirdPartyIDNo() As String
+      Get
+        Return GetProperty(ThirdPartyIDNoProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(ThirdPartyIDNoProperty, Value)
+      End Set
+    End Property
+
+    Public Shared InvestorBankDetailDocumentListProperty As PropertyInfo(Of InvestorBankDetailDocumentList) = RegisterProperty(Of InvestorBankDetailDocumentList)(Function(c) c.InvestorBankDetailDocumentList, "Investor Bank Detail List")
+    Public ReadOnly Property InvestorBankDetailDocumentList() As InvestorBankDetailDocumentList
+      Get
+        If GetProperty(InvestorBankDetailDocumentListProperty) Is Nothing Then
+          LoadProperty(InvestorBankDetailDocumentListProperty, Investors.InvestorBankDetailDocumentList.NewInvestorBankDetailDocumentList())
+        End If
+        Return GetProperty(InvestorBankDetailDocumentListProperty)
+      End Get
+    End Property
 #End Region
 
 #Region " Methods "
 
-        Public Function GetParent() As Investor
+    Public Function GetParent() As Investor
 
       Return CType(CType(Me.Parent, InvestorBankDetailList).Parent, Investor)
 
@@ -221,7 +248,7 @@ Namespace Investors
 
 #Region " Validation Rules "
 
-        Protected Overrides Sub AddBusinessRules()
+    Protected Overrides Sub AddBusinessRules()
 
       MyBase.AddBusinessRules()
 
@@ -238,9 +265,9 @@ Namespace Investors
                                     If Not Investor.InvestorFICAStatusIDIdentity >= CommonData.Enums.InvestorFICAStatus.PendingApproval Then
                                       Return "Your Identity Document Must be submitted before your bank details can be submitted for verified."
                                     End If
-                                    If Not Investor.InvestorStatusID >= CommonData.Enums.InvestorStatus.FICAPending Then
-                                      Return "You have not completed the required sign on steps."
-                                    End If
+                                    'If Not Investor.InvestorStatusID >= CommonData.Enums.InvestorStatus.FICAPending Then
+                                    '  Return "You have not completed the required sign on steps."
+                                    'End If
                                   End If
                                 End If
                                 Return ""
@@ -285,8 +312,8 @@ Namespace Investors
 
       Using BypassPropertyChecks
         With sdr
-                    LoadProperty(InvestorBankDetailIDProperty, .GetInt32(0))
-                    LoadProperty(InvestorIDProperty, Singular.Misc.ZeroNothing(.GetInt32(1)))
+          LoadProperty(InvestorBankDetailIDProperty, .GetInt32(0))
+          LoadProperty(InvestorIDProperty, Singular.Misc.ZeroNothing(.GetInt32(1)))
           LoadProperty(BankIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
           LoadProperty(AccountNoProperty, .GetString(3))
           LoadProperty(BankAccountTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
@@ -295,6 +322,8 @@ Namespace Investors
           LoadProperty(BankDetailAuthorisedDateProperty, .GetValue(7))
           LoadProperty(OldIndProperty, .GetBoolean(8))
           LoadProperty(FailedMessageProperty, .GetString(9))
+          LoadProperty(ThirdPartyIndProperty, .GetBoolean(10))
+          LoadProperty(ThirdPartyIDNoProperty, .GetString(11))
         End With
       End Using
 
@@ -314,6 +343,8 @@ Namespace Investors
       cm.Parameters.AddWithValue("@AccountNo", GetProperty(AccountNoProperty))
       cm.Parameters.AddWithValue("@BankAccountTypeID", GetProperty(BankAccountTypeIDProperty))
       cm.Parameters.AddWithValue("@BranchCode", GetProperty(BranchCodeProperty))
+      cm.Parameters.AddWithValue("@ThirdPartyIDNo", GetProperty(ThirdPartyIDNoProperty))
+      cm.Parameters.AddWithValue("@AccountName", GetProperty(AccountNameProperty))
 
       'cm.Parameters.AddWithValue("@BankDetailAuthorisedDate", Singular.Misc.NothingDBNull(BankDetailAuthorisedDate))
 

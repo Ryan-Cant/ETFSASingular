@@ -7,6 +7,8 @@ import APIResponse from '../Models/APIResponse';
 import OTPRegistrationVerification from '../Models/Security/OTPRegistrationVerification';
 import Investor from '../Models/Registration/Investor';
 import InvestorStatus from '../Models/Registration/InvestorStatus';
+import InvestorAddressDetail from '../Models/Base/InvestorAddressDetail';
+import InvestorBankDetail from '../Models/Base/InvestorBankDetail';
 
 export interface IInvestorApiClient {
 
@@ -21,9 +23,25 @@ export interface IInvestorApiClient {
     updateInvestor(Investor: Model.PlainObject<Investor>): AxiosPromise<Model.PlainObject<APIResponse>>;
 
     /**
+     * Method used to update the investor's address information.
+     */
+     updateInvestorAddressDetail(InvestorAddressDetail: Model.PlainObject<InvestorAddressDetail>): AxiosPromise<Model.PlainObject<APIResponse>>;
+     
+     
+    /**
+     * Method used to update the investor's bank detail information.
+     */
+     updateInvestorBankDetail(InvestorBankDetail: Model.PlainObject<InvestorBankDetail>): AxiosPromise<Model.PlainObject<APIResponse>>;
+
+    /**
      * Method used to get the investor model from the DB context.
      */
     fetchInvestor(): AxiosPromise<Model.PlainObject<Investor>>;
+
+    /**
+     * Method used to get the investor address detail model from the DB context.
+     */
+    fetchInvestorAddressDetail(): AxiosPromise<Model.PlainObject<InvestorAddressDetail>>;
 
     /**
      * Method used to check the current registration state of the investor.
@@ -46,8 +64,20 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
         return this.axios.put(`${this.apiPath}/Investor/PutInvestor`, Investor)
     }
 
+    public updateInvestorAddressDetail(InvestorAddressDetail: Model.PlainObject<InvestorAddressDetail>): AxiosPromise<Model.PlainObject<APIResponse>> {
+        return this.axios.put(`${this.apiPath}/Investor/update-investor-address-details`, InvestorAddressDetail)
+    }
+
+    public updateInvestorBankDetail(InvestorBankDetail: Model.PlainObject<InvestorBankDetail>): AxiosPromise<Model.PlainObject<APIResponse>> {
+        return this.axios.put(`${this.apiPath}/Investor/put-investor-bank-details`, InvestorBankDetail)
+    }
+
     public fetchInvestor(): AxiosPromise<Model.PlainObject<Investor>> {
         return this.axios.get(`${this.apiPath}/Investor/GetInvestor`);
+    }
+
+    public fetchInvestorAddressDetail(): AxiosPromise<Model.PlainObject<InvestorAddressDetail>> {
+        return this.axios.get(`${this.apiPath}/Investor/get-investor-address-details`);
     }
 
     public checkRegistrationState(InvestorId: number): AxiosPromise<Model.PlainObject<InvestorStatus>> {

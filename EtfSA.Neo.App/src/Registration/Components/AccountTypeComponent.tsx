@@ -38,26 +38,27 @@ export class AccountTypeComponentVM extends Views.ViewModelBase {
     public discretionaryInvestment: boolean = false;
     public taxFreeInvestment: boolean = false;
 
-    public PortfolioSign = new PortfolioSign()
+    public PortfolioSignTaxFree = new PortfolioSign();
+    public PortfolioSignDiscrentionary = new PortfolioSign();
+    public AccountOpened: boolean = false;
 }
 
 @observer
 export default class AccountTypeComponent extends React.Component<IAccountTypeComponentProps> {
 
-    private appLayout = AppService.get(Types.Services.AppLayout); 
+    private appLayout = AppService.get(Types.Services.AppLayout);
 
     componentDidMount() {
-        this.appLayout.currentRegistrationState = RegistrationState.AccountType
-        this.appLayout.TotalRegistrationState = RegistrationState.Mandate
-        this.appLayout.TotalRegistrationStateString = "Identification"
-        this.appLayout.CurrentRegistrationStateString = "Account Type"
+        this.appLayout.currentRegistrationState = RegistrationState.AccountType;
+        this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
+        this.appLayout.TotalRegistrationStateString = "Identification";
+        this.appLayout.CurrentRegistrationStateString = "Account Type";
         this.appLayout.sideBarState = "hidden";
         this.appLayout.headerState = "show";
     }
 
     public checkTypeValid() {
-        if ((this.props.viewModel.individualType && this.props.viewModel.discretionaryInvestment && !this.props.viewModel.taxFreeInvestment) ||
-            (this.props.viewModel.individualType && !this.props.viewModel.discretionaryInvestment && this.props.viewModel.taxFreeInvestment)) {
+        if (this.props.viewModel.individualType && (this.props.viewModel.discretionaryInvestment || this.props.viewModel.taxFreeInvestment)) {
             return false;
         } else {
             return true;
@@ -74,31 +75,42 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
             if (response.data !== null) {
                 if (response.data.success) {
                     this.openPortfolio()
+                    this.props.registerVM.registerParams.registrationState = RegistrationState.Identification;
                 } else {
-                    this.props.viewModel.notifications.addDanger("OTP", "OTP Incorrect", NotificationDuration.Standard);
+                    this.props.viewModel.notifications.addDanger("Investor", "An error occured when selecting your investor type. Please try again", NotificationDuration.Standard);
                 }
             }
         }).catch((ex: string) => {
-            this.props.viewModel.notifications.addDanger("OTP", "An error has occurred", NotificationDuration.Standard);
+            this.props.viewModel.notifications.addDanger("Investor", "An error occured when selecting your investor type. Please try again", NotificationDuration.Standard);
         });
     }
 
     public async openPortfolio() {
-        this.props.viewModel.PortfolioSign.investorID = this.props.registerVM.investor.investorID;
+        if (this.props.viewModel.meta.discretionaryInvestment) {
+            this.props.viewModel.PortfolioSignDiscrentionary.investorID = this.props.registerVM.investor.investorID;
+            this.props.viewModel.PortfolioSignDiscrentionary.portfolioTypeID = PortfolioType.Discretionary
+            this.createPortfolio(this.props.viewModel.PortfolioSignDiscrentionary);
+        };
 
-        if (this.props.viewModel.discretionaryInvestment) {
-            this.props.viewModel.PortfolioSign.portfolioTypeID = PortfolioType.Discretionary
-        } else {
-            this.props.viewModel.PortfolioSign.portfolioTypeID = PortfolioType.TaxFree
+        if (this.props.viewModel.meta.taxFreeInvestment) {
+            this.props.viewModel.PortfolioSignTaxFree.investorID = this.props.registerVM.investor.investorID;
+            this.props.viewModel.PortfolioSignTaxFree.portfolioTypeID = PortfolioType.TaxFree
+            this.createPortfolio(this.props.viewModel.PortfolioSignTaxFree);
+        };
+        if (this.props.viewModel.AccountOpened) {
         }
-        var response = await this.props.viewModel.portfolioApiClient.openPortfolio(this.props.viewModel.PortfolioSign.toJSObject());
-        if (response.data !== null) {
-            if (response.data.success) {
-                this.props.registerVM.registerParams.registrationState = RegistrationState.Identification
-                this.props.viewModel.notifications.addSuccess("Account Selected", "Account selected successfully", NotificationDuration.Standard);
-            } else {
-                this.props.viewModel.notifications.addDanger("Account Selected", "OTP Incorrect", NotificationDuration.Standard);
-            }
+
+    };
+
+    public async createPortfolio(portfolioSign: PortfolioSign) {
+        var response = await this.props.viewModel.portfolioApiClient.openPortfolio(portfolioSign.toJSObject());
+        var account = portfolioSign.portfolioTypeID === PortfolioType.TaxFree ? "Tax free" : "Discretionary";
+        if (response.data.success) {
+            this.props.viewModel.notifications.addSuccess("Account Selected", account + " account selected successfully", NotificationDuration.Standard);
+            this.props.viewModel.AccountOpened = true;
+        } else {
+            this.props.viewModel.notifications.addDanger("Account Selected", "An error occured when selecting your " + account + " account. Please retry resubmit", NotificationDuration.Standard);
+            this.props.viewModel.AccountOpened = false;
         }
     }
 
@@ -110,10 +122,10 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
                     <Neo.Card title="Choose your account type" >
                         <Neo.GridLayout md={1} lg={1}  >
                             <Neo.Input bind={this.props.viewModel.meta.individualType} label={"Individual"} />
-                            <Neo.Input bind={this.props.viewModel.meta.minorType} label={"Minor"} disabled={true} />
-                            <Neo.Input bind={this.props.viewModel.meta.companyType} label={"Company"} disabled={true} />
-                            <Neo.Input bind={this.props.viewModel.meta.trustType} label={"Trust"} disabled={true} />
-                            <Neo.Input bind={this.props.viewModel.meta.clubType} label={"Club/Association/Stokvel"} disabled={true} />
+                            <Neo.Input bind={this.props.viewModel.meta.minorType} label={"Minor (coming soon)"} disabled={true} />
+                            <Neo.Input bind={this.props.viewModel.meta.companyType} label={"Company (coming soon)"} disabled={true} />
+                            <Neo.Input bind={this.props.viewModel.meta.trustType} label={"Trust (coming soon)"} disabled={true} />
+                            <Neo.Input bind={this.props.viewModel.meta.clubType} label={"Club/Association/Stokvel (coming soon)"} disabled={true} />
                         </Neo.GridLayout>
                     </Neo.Card>
 
@@ -125,7 +137,7 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
                     </Neo.Card>
 
                     <div className="col-md-8">
-                        <Neo.Button className="NextStep" onClick={this.updateAccountType.bind(this)} disabled={this.checkTypeValid()} >Next Step</Neo.Button>
+                        <Neo.Button onClick={this.updateAccountType.bind(this)} disabled={this.checkTypeValid()} >Next Step</Neo.Button>
                     </div>
                 </div>
             </div>

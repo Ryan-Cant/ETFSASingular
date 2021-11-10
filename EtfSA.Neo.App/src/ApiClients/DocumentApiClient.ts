@@ -14,16 +14,34 @@ export interface IDocumentApiClient {
      */
     getDocumentUploadUrl(): string;
 
+    /**
+     * Method used to fetch the document from the DB
+     */
+    fetchDocument(DocumentId: number): string;
 
     /**
      * Method used to fetch the document from the DB
      */
-    fetchDocument(DocumentId: number): AxiosPromise<Model.PlainObject<Document>>;
+    fetchMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer>;
 
     /**
      * Method used to combine both the front and back ic cards into one document
      */
     combineIDCardDocuments(IDFront: number, IDBack: number): AxiosPromise<Model.PlainObject<APIResponse>>;
+
+    /**
+     * Uploads a proof of residence document.
+     * Note: This method returns the url of the proof of address api endpoint. It performs no logic.
+     * @returns Status.
+     */
+    getDocumentProofOfAddressUploadUrl(): string;
+
+    /**
+     * Uploads a debit order authority document.
+     * Note: This method returns the url of the proof of address api endpoint. It performs no logic.
+     * @returns Status.
+     */
+    getDebitOrderAuthorityUploadUrl(): string
 
 }
 
@@ -34,17 +52,28 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
         super(`${config.apiPath}/Document`);
     }
 
-    public fetchDocument(DocumentId: number): AxiosPromise<Model.PlainTrackedObject<Document>> {
-        return this.axios.post(`${this.apiPath}/fetch-document`, DocumentId);
+    public fetchDocument(DocumentID: number): string {
+        return `${this.apiPath}/GetDocument?DocumentID=${DocumentID}`
+    }
+
+    public fetchMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer> {
+        return this.axios.post(`${this.apiPath}/get-maintenance-document?MaintenanceDocTypeID=${MaintenanceDocTypeID}`, "", { responseType: "arraybuffer" })
     }
 
     public getDocumentUploadUrl(): string {
         return `${this.apiPath}/insert-id-document`;
     }
 
+    public getDocumentProofOfAddressUploadUrl(): string {
+        return `${this.apiPath}/upload-proof-of-address`;
+    }
+
     public combineIDCardDocuments(IDFront: number, IDBack: number): AxiosPromise<Model.PlainObject<APIResponse>> {
         return this.axios.get(`${this.apiPath}/combine-id-card-documents?IDFront=${IDFront}&IDBack=${IDBack}`);
+    }
 
+    public getDebitOrderAuthorityUploadUrl(): string {
+        return `${this.apiPath}/upload-debit-order-authority`;
     }
 
 }

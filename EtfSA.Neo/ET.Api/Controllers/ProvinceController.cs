@@ -3,6 +3,7 @@
   using System.Web.Http;
   using System.Collections.Generic;
 
+  [Route("api/province")]
   public class ProvinceController : APIReadOnlyControllerBase<ET.Lib.Maintenance.ROProvince, ET.Lib.Maintenance.ROProvinceList, Models.Province>
   {
     /// <summary>

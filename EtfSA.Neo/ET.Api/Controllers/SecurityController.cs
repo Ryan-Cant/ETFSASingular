@@ -8,7 +8,7 @@
   using ET.Api.Models.Security;
   using ET.Lib.Investors;
   using ET.Lib.Security;
-    
+
   /// <summary>
   /// handles security related issues.
   /// </summary>
@@ -87,6 +87,11 @@
         Response.GUID = Reg.Guid;
         Response.ObjectType = RegisterModel.GetType().Name;
 
+        if (Reg.OTPTypeId == (int)ET.Lib.CommonData.Enums.CommunicationPreferenceType.SMS)
+        {
+          Reg.OTP = ET.Lib.Integration.InvestorIntegration.CreateOTP(4);
+        }
+
         var Save = Reg.TrySave(typeof(RegistrationList));
         Response.Success = Save.Success;
         Response.ObjectType = "Registration";
@@ -95,6 +100,11 @@
         if (Save.Success)
         {
           Response.AdditionalData = NewReg.RegistrationID.ToString();
+          Singular.SmsSending.Sms Sms = Singular.SmsSending.Sms.NewSms();
+          Sms.Message = ET.Lib.CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(ET.Lib.CommonData.Enums.CommunicationTypes.OTP,
+                                                                                           ET.Lib.CommonData.Enums.CommunicationPreferenceType.SMS, new[] { "OTP", "DateTime" }, new[] { Reg.OTP, DateTime.Now.ToString("dd-MM-yyy hh:mm:ss tt") });
+          Sms.AddRecipient(Reg.CellNo, Reg.FirstName + " " + Reg.Surname);
+          Sms.SendAndSave();
         }
 
         if (!Save.Success)
@@ -268,7 +278,7 @@
       var Response = new Api.APIResponse();
       Response.ObjectType = "Registration OTP Verification";
 
-      var cProc = new Singular.CommandProc("[cmdProcs].[cmdCheckRegistrationOTP]");
+      var cProc = new Singular.CommandProc("[cmdProcs].[cmdVerifyRegistrationOTP]");
       cProc.Parameters.AddWithValue("@RegistrationID", OTPRegistrationVerification.RegistrationId);
       cProc.Parameters.AddWithValue("@OTP", OTPRegistrationVerification.Otp);
       cProc.CommandType = CommandType.StoredProcedure;
@@ -305,9 +315,27 @@
 
       Registration Reg = Registration.GetRegistration(OTPRegistrationVerification.RegistrationId);
 
-      Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateRegistrationVerification(Reg);
+      // Generate new OTP
+      String newOtp = ET.Lib.Integration.InvestorIntegration.CreateOTP(4);
 
-      if(!Response.Success){
+      var cProc = new Singular.CommandProc("[cmdProcs].[updRegistrationOTP]");
+      cProc.Parameters.AddWithValue("@RegistrationID", OTPRegistrationVerification.RegistrationId);
+      cProc.Parameters.AddWithValue("@OTP", newOtp);
+      cProc.CommandType = CommandType.StoredProcedure;
+      cProc = cProc.Execute();
+
+      try
+      {
+        // Generate SMS for investor to resend the newly generated OTP.
+        Singular.SmsSending.Sms Sms = Singular.SmsSending.Sms.NewSms();
+        Sms.Message = ET.Lib.CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(ET.Lib.CommonData.Enums.CommunicationTypes.OTP,
+                                                                                         ET.Lib.CommonData.Enums.CommunicationPreferenceType.SMS, new[] { "OTP", "DateTime" }, new[] { newOtp, DateTime.Now.ToString("dd-MM-yyy hh:mm:ss tt") });
+        Sms.AddRecipient(Reg.CellNo, Reg.FirstName + " " + Reg.Surname);
+        Sms.SendAndSave();
+        Response.Success = true;
+      }
+      catch(Exception)
+      {
         var ae = new APIValidationMessage();
         ae.Detail = "OTP failed to resend";
         ae.PrimaryProperty = "OTP Resent";
@@ -317,8 +345,8 @@
       }
 
       return Response;
-    } 
+    }
 
-  } 
+  }
 
 }

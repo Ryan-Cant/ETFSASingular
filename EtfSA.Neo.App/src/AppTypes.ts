@@ -10,6 +10,9 @@ import { IPortfolioApiClient } from './ApiClients/PortfolioApiClient';
 import { IInvestorApiClient } from './ApiClients/InvestorApiClient';
 import { IDocumentApiClient } from './ApiClients/DocumentApiClient';
 import { IPoliticalSensitivityApiClient } from './ApiClients/PoliticalSensitivityApiClient';
+import { IProvinceApiClient } from './ApiClients/ProvinceApiClient';
+import { IBankApiClient } from './ApiClients/BankApiClient';
+import { IBankAccountTypeApiClient } from './ApiClients/BankAccountTypeApiClient';
 
 const Types = {
     ApiClients: {
@@ -18,6 +21,9 @@ const Types = {
         PortfolioApiClient: new AppServices.ServiceIdentifier<IPortfolioApiClient>("PortfolioApiClient"),
         DocumentApiClient: new AppServices.ServiceIdentifier<IDocumentApiClient>("DocumentApiClient"),
         PoliticalSensitivityApiClient: new AppServices.ServiceIdentifier<IPoliticalSensitivityApiClient>("PoliticalSensitivityApiClient"),
+        ProvinceApiClient: new AppServices.ServiceIdentifier<IProvinceApiClient>("ProvinceApiClient"),
+        BankApiClient: new AppServices.ServiceIdentifier<IBankApiClient>("BankApiClient"),
+        BankAccountTypeApiClient: new AppServices.ServiceIdentifier<IBankAccountTypeApiClient>("BankAccountTypeApiClient"),
     },
     Services: {
         AppAuthenticationService: AppServices.NeoTypes.Security.AuthenticationService.asType<HeaderTokenAuthService>(),

@@ -3,12 +3,12 @@
   using System.Collections.Generic;
   using System.Web.Http;
 
+  [Route("api/bank")]
   public class BankController : APIControllerBase<ET.Lib.Maintenance.Bank, ET.Lib.Maintenance.BankList, Models.Bank>
   {
     /// <summary>
     /// Returns all the Banks
     /// </summary>
-    /// <returns></returns>
     [HttpGet]
     public List<Models.Bank> GetBankList()
     {

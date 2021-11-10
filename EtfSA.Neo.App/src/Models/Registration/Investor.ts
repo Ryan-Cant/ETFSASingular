@@ -35,6 +35,8 @@ export default class Investor extends ModelBase {
 
     public addressLine2: string = "";
 
+    public addressLine3: string = "";
+
     public city: string = "";
 
     public suburb: string = "";
