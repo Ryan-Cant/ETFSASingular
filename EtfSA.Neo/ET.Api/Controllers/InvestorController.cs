@@ -495,7 +495,8 @@
         var InnerEx = DataPortalEx.InnerException;
         if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
         {
-          throw new System.Web.HttpException(500, $"A database error occurred: ({Singular.Debug.RecurseExceptionMessage(InnerEx)}");
+          Singular.Web.WebError.LogError(DataPortalEx);
+          throw new System.Web.HttpException(500, $"An error has occurred. Please try again. If the error persists, please contact an administrator.");
         }
         else
         {
@@ -577,7 +578,8 @@
         var InnerEx = DataPortalEx.InnerException;
         if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
         {
-          throw new System.Web.HttpException(500, $"A database error occurred: ({Singular.Debug.RecurseExceptionMessage(InnerEx)}");
+          Singular.Web.WebError.LogError(DataPortalEx);
+          throw new System.Web.HttpException(500, $"An error has occurred. Please try again. If the error persists, please contact an administrator.");
         }
         else
         {
@@ -626,7 +628,7 @@
           investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
 
           var cProc = new Singular.CommandProc("[InsProcs].[insInvestorBankDetailDocument]");
-          cProc.Parameters.AddWithValue("@InvestorBankDetailDocumentID", 0,ParameterDirection.Output);
+          cProc.Parameters.AddWithValue("@InvestorBankDetailDocumentID", 0, ParameterDirection.Output);
           cProc.Parameters.AddWithValue("@InvestorID", ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID);
           cProc.Parameters.AddWithValue("@InvestorBankDetailID", investor.InvestorBankDetailList[investor.InvestorBankDetailList.Count - 1].InvestorBankDetailID);
           cProc.Parameters.AddWithValue("@DocumentID", InvestorBankDetailModel.DocumentID);
@@ -655,7 +657,8 @@
         var InnerEx = DataPortalEx.InnerException;
         if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
         {
-          throw new System.Web.HttpException(500, $"A database error occurred: ({Singular.Debug.RecurseExceptionMessage(InnerEx)}");
+          Singular.Web.WebError.LogError(DataPortalEx);
+          throw new System.Web.HttpException(500, $"An error has occurred. Please try again. If the error persists, please contact an administrator.");
         }
         else
         {
@@ -666,6 +669,6 @@
       {
         throw;
       }
-    }    
+    }
   }
 }

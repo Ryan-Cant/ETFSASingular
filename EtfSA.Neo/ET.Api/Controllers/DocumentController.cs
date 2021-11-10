@@ -426,7 +426,6 @@
               }
               catch (Exception)
               {
-                { }
                 throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Automated FICA Verification Failed: Please Contact the call center for manual document verification.");
               }
             }
@@ -543,7 +542,7 @@
       var maintenanceDocumentList = ET.Lib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList();
       var maintDoc = maintenanceDocumentList.GetItemByMaintenanceDocumentTypeID(MaintenanceDocTypeID);
 
-      var doc = Singular.Documents.Document.GetDocument((int)maintDoc.DocumentID) ?? 
+      var doc = Singular.Documents.Document.GetDocument((int)maintDoc.DocumentID) ??
         throw new System.Web.HttpException((int)HttpStatusCode.Gone, $"Maintenance document not found for MaintenanceDocumentTypeID {MaintenanceDocTypeID}.");
 
       return Request.CreateResponse(HttpStatusCode.OK, doc, new FileMediaFormatter());
