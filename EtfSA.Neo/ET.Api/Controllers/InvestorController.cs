@@ -374,27 +374,27 @@
     [System.Web.Mvc.HttpPost]
     public APIResponse VerifyOTPMethod(string OTP)
     {
-      var Investor = ET.Lib.Investors.Investor.GetInvestor();
-      string Result = ET.Lib.Integration.InvestorIntegration.VerifyOTPMethod(Investor, Uri.EscapeDataString(OTP));
-      var Response = new APIResponse();
-      Response.ObjectType = "VerifyOTP";
+      var investor = ET.Lib.Investors.Investor.GetInvestor();
+      string result = ET.Lib.Integration.InvestorIntegration.VerifyOTPMethod(investor, Uri.EscapeDataString(OTP));
+      var response = new APIResponse();
+      response.ObjectType = "VerifyOTP";
 
-      if (Result == "Success")
+      if (result == "Success")
       {
-        Response.Success = true;
+        response.Success = true;
       }
       else
       {
-        Response.Success = false;
+        response.Success = false;
         var ae = new APIValidationMessage();
-        ae.Detail = Result;
+        ae.Detail = result;
         ae.PrimaryProperty = "OTP";
-        var ApiErrorList = new List<APIValidationMessage>();
-        ApiErrorList.Add(ae);
-        Response.APIValidationMessageList = ApiErrorList;
+        var apiErrorList = new List<APIValidationMessage>();
+        apiErrorList.Add(ae);
+        response.APIValidationMessageList = apiErrorList;
       }
 
-      return Response;
+      return response;
     }
 
     /// <summary>
