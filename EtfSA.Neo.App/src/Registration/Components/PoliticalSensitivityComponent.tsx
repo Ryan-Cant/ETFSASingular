@@ -11,7 +11,7 @@ import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 
 export interface IPoliticalSensitivityComponentProps {
     taskRunner: ITaskRunner;
-    onRegisterStateChange: (state: RegistrationState) => void
+    onRegisterStateChange: (state: RegistrationState) => void;
 }
 
 @injectable()

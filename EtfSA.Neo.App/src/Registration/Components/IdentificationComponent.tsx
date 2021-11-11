@@ -13,7 +13,7 @@ import { ValidationDisplayMode } from '@singularsystems/neo-core/dist/Validation
 
 interface IIdentificationComponentProps {
     taskRunner: ITaskRunner;
-    onRegisterStateChange: (state: RegistrationState) => void
+    onRegisterStateChange: (state: RegistrationState) => void;
 }
 
 @injectable()

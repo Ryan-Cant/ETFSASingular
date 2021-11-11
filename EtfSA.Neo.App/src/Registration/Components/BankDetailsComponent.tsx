@@ -13,7 +13,7 @@ import { MaintenanceDocumentType } from '../../Models/Base/Enums/MaintenanceDocu
 
 export interface IBankDetailsComponentProps {
     taskRunner: ITaskRunner;
-    onRegisterStateChange: (state: RegistrationState) => void
+    onRegisterStateChange: (state: RegistrationState) => void;
 }
 
 @injectable()

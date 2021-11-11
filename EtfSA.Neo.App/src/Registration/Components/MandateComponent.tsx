@@ -11,7 +11,7 @@ import { AxiosResponse } from 'axios';
 
 export interface IMandataComponentProps {
     taskRunner: ITaskRunner;
-    onRegisterStateChange: (state: RegistrationState) => void
+    onRegisterStateChange: (state: RegistrationState) => void;
 }
 
 @injectable()

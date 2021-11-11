@@ -7,7 +7,7 @@ import { injectable } from 'inversify';
 import Home from '../../Home';
 
 export interface IAccountCreatedComponentProps {
-    taskRunner: ITaskRunner
+    taskRunner: ITaskRunner;
 }
 
 @injectable()

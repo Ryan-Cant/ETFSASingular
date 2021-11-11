@@ -12,7 +12,7 @@ import InvestorAddressDetail from '../../Models/Base/InvestorAddressDetail';
 
 export interface IProofOfResidenceComponentProps {
     taskRunner: ITaskRunner;
-    onRegisterStateChange: (state: RegistrationState) => void
+    onRegisterStateChange: (state: RegistrationState) => void;
 }
 
 @injectable()
