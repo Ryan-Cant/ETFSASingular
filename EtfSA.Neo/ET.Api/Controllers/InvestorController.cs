@@ -374,27 +374,27 @@
     [System.Web.Mvc.HttpPost]
     public APIResponse VerifyOTPMethod(string OTP)
     {
-      var Investor = ET.Lib.Investors.Investor.GetInvestor();
-      string result = ET.Lib.Integration.InvestorIntegration.VerifyOTPMethod(Investor, Uri.EscapeDataString(OTP));
-      var Response = new APIResponse();
-      Response.ObjectType = "VerifyOTP";
+      var investor = ET.Lib.Investors.Investor.GetInvestor();
+      string result = ET.Lib.Integration.InvestorIntegration.VerifyOTPMethod(investor, Uri.EscapeDataString(OTP));
+      var response = new APIResponse();
+      response.ObjectType = "VerifyOTP";
 
       if (result == "Success")
       {
-        Response.Success = true;
+        response.Success = true;
       }
       else
       {
-        Response.Success = false;
+        response.Success = false;
         var ae = new APIValidationMessage();
         ae.Detail = result;
         ae.PrimaryProperty = "OTP";
-        var ApiErrorList = new List<APIValidationMessage>();
-        ApiErrorList.Add(ae);
-        Response.APIValidationMessageList = ApiErrorList;
+        var apiErrorList = new List<APIValidationMessage>();
+        apiErrorList.Add(ae);
+        response.APIValidationMessageList = apiErrorList;
       }
 
-      return Response;
+      return response;
     }
 
     /// <summary>
@@ -413,9 +413,9 @@
         var ae = new APIValidationMessage();
         ae.Detail = "Failed to update Investor status.";
         ae.PrimaryProperty = "InvestorStatus";
-        var ApiErrorList = new List<APIValidationMessage>();
-        ApiErrorList.Add(ae);
-        Response.APIValidationMessageList = ApiErrorList;
+        var apiErrorList = new List<APIValidationMessage>();
+        apiErrorList.Add(ae);
+        Response.APIValidationMessageList = apiErrorList;
       }
 
       return Response;
@@ -445,36 +445,36 @@
     [HttpPut]
     public APIResponse PutInvestor([System.Web.Http.FromBody()] Models.Investor InvestorModel)
     {
-      var Investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
+      var investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
 
       try
       {
-        Investor.Guid = InvestorModel.Guid;
-        Investor.FirstName = InvestorModel.FirstName;
-        Investor.Surname = InvestorModel.Surname;
-        Investor.CellNo = InvestorModel.CellNo;
-        Investor.IDNo = InvestorModel.IDNo;
-        Investor.TaxNumber = InvestorModel.TaxNumber;
-        Investor.AddressLine1 = InvestorModel.AddressLine1;
-        Investor.AddressLine2 = InvestorModel.AddressLine2;
-        Investor.AddressLine3 = InvestorModel.AddressLine3;
-        Investor.City = InvestorModel.City;
-        Investor.Suburb = InvestorModel.Suburb;
-        Investor.PostalCode = InvestorModel.PostalCode;
-        Investor.AddressFailedReason = InvestorModel.AddressStatusReason;
-        Investor.HideTour = InvestorModel.HideTour;
-        Investor.InvestorFICAStatusIDTaxNumber = InvestorModel.InvestorFICAStatusTaxNumber;
-        Investor.TaxFailedReason = InvestorModel.TaxStatusReason;
-        Investor.InvestorTypeID = InvestorModel.InvestorTypeID;
-        Investor.ProvinceID = InvestorModel.ProvinceID;
-        Investor.CountryID = InvestorModel.CountryID;
+        investor.Guid = InvestorModel.Guid;
+        investor.FirstName = InvestorModel.FirstName;
+        investor.Surname = InvestorModel.Surname;
+        investor.CellNo = InvestorModel.CellNo;
+        investor.IDNo = InvestorModel.IDNo;
+        investor.TaxNumber = InvestorModel.TaxNumber;
+        investor.AddressLine1 = InvestorModel.AddressLine1;
+        investor.AddressLine2 = InvestorModel.AddressLine2;
+        investor.AddressLine3 = InvestorModel.AddressLine3;
+        investor.City = InvestorModel.City;
+        investor.Suburb = InvestorModel.Suburb;
+        investor.PostalCode = InvestorModel.PostalCode;
+        investor.AddressFailedReason = InvestorModel.AddressStatusReason;
+        investor.HideTour = InvestorModel.HideTour;
+        investor.InvestorFICAStatusIDTaxNumber = InvestorModel.InvestorFICAStatusTaxNumber;
+        investor.TaxFailedReason = InvestorModel.TaxStatusReason;
+        investor.InvestorTypeID = InvestorModel.InvestorTypeID;
+        investor.ProvinceID = InvestorModel.ProvinceID;
+        investor.CountryID = InvestorModel.CountryID;
 
-        var Response = new APIResponse();
-        Singular.SaveHelper Save = Investor.TrySave(typeof(InvestorList));
+        var response = new APIResponse();
+        Singular.SaveHelper Save = investor.TrySave(typeof(InvestorList));
 
-        Response.GUID = Investor.Guid;
-        Response.ObjectType = Investor.GetType().Name;
-        Response.Success = Save.Success;
+        response.GUID = investor.Guid;
+        response.ObjectType = investor.GetType().Name;
+        response.Success = Save.Success;
 
         if (!Save.Success)
         {
@@ -483,19 +483,20 @@
             throw Save.Error;
           }
 
-          var ApiErrorList = new List<APIValidationMessage>();
-          APIHelpers.BuildErrorLists(ApiErrorList, Investor);
-          Response.APIValidationMessageList = ApiErrorList;
+          var apiErrorList = new List<APIValidationMessage>();
+          APIHelpers.BuildErrorLists(apiErrorList, investor);
+          response.APIValidationMessageList = apiErrorList;
         }
 
-        return Response;
+        return response;
       }
       catch (Csla.DataPortalException DataPortalEx)
       {
         var InnerEx = DataPortalEx.InnerException;
         if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
         {
-          throw new System.Web.HttpException(500, $"A database error occurred: ({Singular.Debug.RecurseExceptionMessage(InnerEx)}");
+          Singular.Web.WebError.LogError(DataPortalEx);
+          throw new System.Web.HttpException(500, $"An error has occurred. Please try again. If the error persists, please contact an administrator.");
         }
         else
         {
@@ -516,19 +517,19 @@
     public Models.InvestorAddressDetail GetInvestorAddressDetails()
     {
 
-      var Investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new Exception("Investor not found");
-      var InvestorModel = new Models.InvestorAddressDetail()
+      var investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new Exception("Investor not found");
+      var investorModel = new Models.InvestorAddressDetail()
       {
-        AddressLine1 = Investor.AddressLine1,
-        AddressLine2 = Investor.AddressLine2,
-        AddressLine3 = Investor.AddressLine3,
-        City = Investor.City,
-        Suburb = Investor.Suburb,
-        PostalCode = Investor.PostalCode,
-        ProvinceID = (int)Investor.ProvinceID
+        AddressLine1 = investor.AddressLine1,
+        AddressLine2 = investor.AddressLine2,
+        AddressLine3 = investor.AddressLine3,
+        City = investor.City,
+        Suburb = investor.Suburb,
+        PostalCode = investor.PostalCode,
+        ProvinceID = (int)investor.ProvinceID
       };
 
-      return InvestorModel;
+      return investorModel;
     }
 
     /// <summary>
@@ -538,25 +539,25 @@
     [Route("update-investor-address-details")]
     public APIResponse UpdateInvestorAddressDetail([System.Web.Http.FromBody()] Models.InvestorAddressDetail InvestorAddressDetailModel)
     {
-      var Investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
+      var investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
 
       try
       {
-        Investor.AddressLine1 = InvestorAddressDetailModel.AddressLine1;
-        Investor.AddressLine2 = InvestorAddressDetailModel.AddressLine2;
-        Investor.AddressLine3 = InvestorAddressDetailModel.AddressLine3;
-        Investor.City = InvestorAddressDetailModel.City;
-        Investor.Suburb = InvestorAddressDetailModel.Suburb;
-        Investor.PostalCode = InvestorAddressDetailModel.PostalCode;
-        Investor.ProvinceID = InvestorAddressDetailModel.ProvinceID;
-        Investor.CountryID = InvestorAddressDetailModel.CountryID;
+        investor.AddressLine1 = InvestorAddressDetailModel.AddressLine1;
+        investor.AddressLine2 = InvestorAddressDetailModel.AddressLine2;
+        investor.AddressLine3 = InvestorAddressDetailModel.AddressLine3;
+        investor.City = InvestorAddressDetailModel.City;
+        investor.Suburb = InvestorAddressDetailModel.Suburb;
+        investor.PostalCode = InvestorAddressDetailModel.PostalCode;
+        investor.ProvinceID = InvestorAddressDetailModel.ProvinceID;
+        investor.CountryID = InvestorAddressDetailModel.CountryID;
 
-        var Response = new APIResponse();
-        Singular.SaveHelper Save = Investor.TrySave(typeof(InvestorList));
+        var response = new APIResponse();
+        Singular.SaveHelper Save = investor.TrySave(typeof(InvestorList));
 
-        Response.GUID = Investor.Guid;
-        Response.ObjectType = Investor.GetType().Name;
-        Response.Success = Save.Success;
+        response.GUID = investor.Guid;
+        response.ObjectType = investor.GetType().Name;
+        response.Success = Save.Success;
 
         if (!Save.Success)
         {
@@ -565,19 +566,20 @@
             throw Save.Error;
           }
 
-          var ApiErrorList = new List<APIValidationMessage>();
-          APIHelpers.BuildErrorLists(ApiErrorList, Investor);
-          Response.APIValidationMessageList = ApiErrorList;
+          var apiErrorList = new List<APIValidationMessage>();
+          APIHelpers.BuildErrorLists(apiErrorList, investor);
+          response.APIValidationMessageList = apiErrorList;
         }
 
-        return Response;
+        return response;
       }
       catch (Csla.DataPortalException DataPortalEx)
       {
         var InnerEx = DataPortalEx.InnerException;
         if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
         {
-          throw new System.Web.HttpException(500, $"A database error occurred: ({Singular.Debug.RecurseExceptionMessage(InnerEx)}");
+          Singular.Web.WebError.LogError(DataPortalEx);
+          throw new System.Web.HttpException(500, $"An error has occurred. Please try again. If the error persists, please contact an administrator.");
         }
         else
         {
@@ -597,7 +599,7 @@
     [Route("put-investor-bank-details")]
     public APIResponse PutInvestorBankDetail([System.Web.Http.FromBody()] Models.InvestorBankDetail InvestorBankDetailModel)
     {
-      var Investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
+      var investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
 
       try
       {
@@ -605,30 +607,30 @@
         InvestorBankDetail investorBankDetail = new InvestorBankDetail()
         {
           BankID = InvestorBankDetailModel.BankID,
-          AccountName = InvestorBankDetailModel.ThirdPartyIDNo == "" ? Investor.FirstName + " " + Investor.Surname : InvestorBankDetailModel.ThirdPartyFirstName + " " + InvestorBankDetailModel.ThirdPartySurname,
+          AccountName = InvestorBankDetailModel.ThirdPartyIDNo == "" ? investor.FirstName + " " + investor.Surname : InvestorBankDetailModel.ThirdPartyFirstName + " " + InvestorBankDetailModel.ThirdPartySurname,
           BankAccountTypeID = InvestorBankDetailModel.BankAccountTypeID,
           BranchCode = InvestorBankDetailModel.BranchCode,
           AccountNo = InvestorBankDetailModel.AccountNo,
           ThirdPartyIDNo = InvestorBankDetailModel.ThirdPartyIDNo
         };
 
-        Investor.InvestorBankDetailList.Add(investorBankDetail);
+        investor.InvestorBankDetailList.Add(investorBankDetail);
 
-        var Response = new APIResponse();
-        Singular.SaveHelper Save = Investor.TrySave(typeof(InvestorList));
+        var response = new APIResponse();
+        Singular.SaveHelper save = investor.TrySave(typeof(InvestorList));
 
-        Response.GUID = Investor.Guid;
-        Response.ObjectType = Investor.GetType().Name;
-        Response.Success = Save.Success;
+        response.GUID = investor.Guid;
+        response.ObjectType = investor.GetType().Name;
+        response.Success = save.Success;
 
-        if (Save.Success && InvestorBankDetailModel.DocumentID != 0)
+        if (save.Success && InvestorBankDetailModel.DocumentID != 0)
         {
-          Investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
+          investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
 
           var cProc = new Singular.CommandProc("[InsProcs].[insInvestorBankDetailDocument]");
-          cProc.Parameters.AddWithValue("@InvestorBankDetailDocumentID", 0,ParameterDirection.Output);
+          cProc.Parameters.AddWithValue("@InvestorBankDetailDocumentID", 0, ParameterDirection.Output);
           cProc.Parameters.AddWithValue("@InvestorID", ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID);
-          cProc.Parameters.AddWithValue("@InvestorBankDetailID", Investor.InvestorBankDetailList[Investor.InvestorBankDetailList.Count - 1].InvestorBankDetailID);
+          cProc.Parameters.AddWithValue("@InvestorBankDetailID", investor.InvestorBankDetailList[investor.InvestorBankDetailList.Count - 1].InvestorBankDetailID);
           cProc.Parameters.AddWithValue("@DocumentID", InvestorBankDetailModel.DocumentID);
           cProc.Parameters.AddWithValue("@DocumentTypeID", ET.Lib.CommonData.Enums.DocumentType.DebitOrderAuthority);
           cProc.Parameters.AddWithValue("@CreatedBy", ET.Lib.Security.ETWebSecurity.CurrentIdentity().UserID);
@@ -636,26 +638,27 @@
           cProc.FetchType = Singular.CommandProc.FetchTypes.None;
           cProc = cProc.Execute();
         }
-        else if (!Save.Success)
+        else if (!save.Success)
         {
-          if (Save.Error is object)
+          if (save.Error is object)
           {
-            throw Save.Error;
+            throw save.Error;
           }
 
-          var ApiErrorList = new List<APIValidationMessage>();
-          APIHelpers.BuildErrorLists(ApiErrorList, Investor);
-          Response.APIValidationMessageList = ApiErrorList;
+          var apiErrorList = new List<APIValidationMessage>();
+          APIHelpers.BuildErrorLists(apiErrorList, investor);
+          response.APIValidationMessageList = apiErrorList;
         }
 
-        return Response;
+        return response;
       }
       catch (Csla.DataPortalException DataPortalEx)
       {
         var InnerEx = DataPortalEx.InnerException;
         if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
         {
-          throw new System.Web.HttpException(500, $"A database error occurred: ({Singular.Debug.RecurseExceptionMessage(InnerEx)}");
+          Singular.Web.WebError.LogError(DataPortalEx);
+          throw new System.Web.HttpException(500, $"An error has occurred. Please try again. If the error persists, please contact an administrator.");
         }
         else
         {
@@ -666,6 +669,6 @@
       {
         throw;
       }
-    }    
+    }
   }
 }

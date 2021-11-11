@@ -265,9 +265,6 @@ Namespace Investors
                                     If Not Investor.InvestorFICAStatusIDIdentity >= CommonData.Enums.InvestorFICAStatus.PendingApproval Then
                                       Return "Your Identity Document Must be submitted before your bank details can be submitted for verified."
                                     End If
-                                    'If Not Investor.InvestorStatusID >= CommonData.Enums.InvestorStatus.FICAPending Then
-                                    '  Return "You have not completed the required sign on steps."
-                                    'End If
                                   End If
                                 End If
                                 Return ""
