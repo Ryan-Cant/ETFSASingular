@@ -39,9 +39,9 @@ export class ProofOfResidenceComponentVM extends Views.ViewModelBase {
 
     public provinceList = new Data.ApiClientDataSource(this.provinceApiClient.getProvinceList);
 
-    initialise() {
+    public async initialise() {
         this.taskRunner.run("Fetching investor address details", async () => {
-            var response = await this.investorApiClient.fetchInvestorAddressDetail()
+            var response = await this.investorApiClient.fetchInvestorAddressDetail();
             if (response) {
                 this.investorAddressDetail.set(response.data);
             }
@@ -49,84 +49,79 @@ export class ProofOfResidenceComponentVM extends Views.ViewModelBase {
     }
 }
 
-
 @observer
 export default class ProofOfResidenceComponent extends React.Component<IProofOfResidenceComponentProps> {
 
     private appLayout = AppService.get(Types.Services.AppLayout);
 
     private viewModel = new ProofOfResidenceComponentVM();
-    
+
     componentDidMount() {
-        this.appLayout.currentRegistrationState = RegistrationState.ProofOfResidence
-        this.appLayout.TotalRegistrationState = RegistrationState.Mandate
-        this.appLayout.TotalRegistrationStateString = "Bank details"
-        this.appLayout.CurrentRegistrationStateString = "Proof of residence"
+      this.appLayout.currentRegistrationState = RegistrationState.ProofOfResidence;
+      this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
+      this.appLayout.TotalRegistrationStateString = "Bank details";
+      this.appLayout.CurrentRegistrationStateString = "Proof of residence";
         this.appLayout.sideBarState = "registration";
         this.appLayout.headerState = "show";
+        this.viewModel.initialise();
     }
 
     afterUpload(APIResponse: APIResponse) {
         if (APIResponse.success) {
             this.viewModel.proofOfAddressUploaded = true;
-            console.log(this.viewModel.investorAddressDetail.isValid)
             NotifyUtils.addSuccess("Success", "You have successfully uploaded your proof of address document", NotificationDuration.Standard);
         }
     }
 
     updateInvestorAddress() {
         this.viewModel.taskRunner.run("Updating investor address details", async () => {
-            var response = await this.viewModel.investorApiClient.updateInvestorAddressDetail(this.viewModel.investorAddressDetail.toJSObject())
+            var response = await this.viewModel.investorApiClient.updateInvestorAddressDetail(this.viewModel.investorAddressDetail.toJSObject());
             if (response.data.success) {
                 this.viewModel.notifications.addSuccess("Address Details", "Your address details have been successfully updated", NotificationDuration.Standard);
-                this.props.onRegisterStateChange(RegistrationState.BankDetails)
+                this.props.onRegisterStateChange(RegistrationState.BankDetails);
             }
-        })
+        });
     }
 
     public render() {
 
         const viewModel = this.viewModel;
         return (
-            <div>
-                <section>
-                    <div className="persInf">
-                        <Neo.Card title="Your proof of residence" className={"proof-of-residence"} >
-                            <Neo.GridLayout md={1} lg={1}  >
-                                <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.addressLine1} label={"Building or complex"} />
-                                <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.addressLine2} label={"Street address 1"} />
-                                <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.addressLine3} label={"Street address 2"} />
-                                <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.suburb} />
-                                <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.city} />
-                            </Neo.GridLayout>
-                            <Neo.GridLayout md={2} lg={2}  >
-                                <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.provinceID} select={{ itemSource: this.viewModel.provinceList }} />
-                                <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.postalCode} maxLength={10} />
-                            </Neo.GridLayout>
-                        </Neo.Card>
+            <div className="register-card">
+                <Neo.Card title="Your proof of residence" className={"proof-of-residence"} >
+                    <Neo.GridLayout md={1} lg={1}  >
+                        <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.addressLine1} label={"Building or complex"} />
+                        <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.addressLine2} label={"Street address 1"} />
+                        <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.addressLine3} label={"Street address 2"} />
+                        <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.suburb} />
+                        <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.city} />
+                    </Neo.GridLayout>
+                    <Neo.GridLayout md={2} lg={2}  >
+                        <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.provinceID} select={{ itemSource: this.viewModel.provinceList }} />
+                        <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.postalCode} maxLength={10} />
+                    </Neo.GridLayout>
+                </Neo.Card>
 
-                        <Neo.Card title="Proof of address" className="upload-proof-of-address">
-                            <Neo.FileContext
-                                uploadEndpoint={viewModel.documentApiClient.getDocumentProofOfAddressUploadUrl()}
-                                afterUpload={this.afterUpload.bind(this)}
-                                allowedExtensions={viewModel.allowedExtensions}
-                                taskRunnerLoadingText={"Uploading Proof of Address"}
-                            >
-                                <Neo.FileDropArea>
-                                    <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
-                                    <p className="upload-text">Drag your file here or browse to {!viewModel.proofOfAddressUploaded ? "upload" : "update"}.</p>
-                                    <p className="file-type-text">Jpeg or pdf</p>
-                                    <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
-                                </Neo.FileDropArea>
-                            </Neo.FileContext>
+                <Neo.Card title="Proof of address" className="upload-proof-of-address">
+                    <Neo.FileContext
+                        uploadEndpoint={viewModel.documentApiClient.getDocumentProofOfAddressUploadUrl()}
+                        afterUpload={this.afterUpload.bind(this)}
+                        allowedExtensions={viewModel.allowedExtensions}
+                        taskRunnerLoadingText={"Uploading Proof of Address"}
+                    >
+                        <Neo.FileDropArea>
+                            <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
+                            <p className="upload-text">Drag your file here or browse to {!viewModel.proofOfAddressUploaded ? "upload" : "update"}.</p>
+                            <p className="file-type-text">Jpeg or pdf</p>
+                            <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
+                        </Neo.FileDropArea>
+                    </Neo.FileContext>
 
-                            <div className="col-md-8">
-                                <Neo.Button className="NextStep" onClick={this.updateInvestorAddress.bind(this)} disabled={!viewModel.investorAddressDetail.isValid || !viewModel.proofOfAddressUploaded} >Next Step</Neo.Button>
-                            </div>
-                        </Neo.Card>
+                    <div className="col-md-8">
+                        <Neo.Button onClick={this.updateInvestorAddress.bind(this)} disabled={!viewModel.investorAddressDetail.isValid || !viewModel.proofOfAddressUploaded} >Next Step</Neo.Button>
                     </div>
-                </section>
-            </div >
+                </Neo.Card>
+            </div>
         );
     }
 }

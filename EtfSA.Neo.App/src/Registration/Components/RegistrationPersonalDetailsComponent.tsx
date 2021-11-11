@@ -95,7 +95,7 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
         return (
             <div>
                 <section>
-                    <div className="persInf">
+                    <div className="register-card">
                         <Neo.Card title="Personal Information" className={"personalInfoLabels"} disabled={this.props.registerVM.registerParams.otpState !== 0} >
                             <Neo.GridLayout md={2} lg={2}  >
                                 <Neo.FormGroup bind={viewModel.registration.meta.firstName} label={"Name"} />
@@ -124,7 +124,7 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
                             </Neo.GridLayout>
 
                             <div className="col-md-8">
-                                <Neo.Button className="NextStep" onClick={this.register.bind(this)} disabled={!viewModel.registration.isValid || this.props.registerVM.registerParams.otpState !== 0}>NEXT STEP</Neo.Button>
+                                <Neo.Button onClick={this.register.bind(this)} disabled={!viewModel.registration.isValid || this.props.registerVM.registerParams.otpState !== 0}>NEXT STEP</Neo.Button>
                             </div>
 
                         </Neo.Card>

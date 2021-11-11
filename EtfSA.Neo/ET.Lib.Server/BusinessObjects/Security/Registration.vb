@@ -16,9 +16,9 @@ Imports System.Data.SqlClient
 
 Namespace Security
 
-    <Serializable()> _
-    Public Class Registration
-        Inherits ETBusinessBase(Of Registration)
+  <Serializable()>
+  Public Class Registration
+    Inherits ETBusinessBase(Of Registration)
 
     Protected Const Password_Mask As String = "********"
 
@@ -38,9 +38,9 @@ Namespace Security
     End Property
 
     Public Shared FirstNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.FirstName, "First Name", " ")
-        ''' <summary>
-        ''' Gets and sets the First Name value
-        ''' </summary>
+    ''' <summary>
+    ''' Gets and sets the First Name value
+    ''' </summary>
     <Display(Name:="First Name", Description:=""),
     StringLength(200, ErrorMessage:="First Name cannot be more than 200 characters"), Required(AllowEmptyStrings:=False, ErrorMessage:="First Name is required")>
     Public Property FirstName() As String
@@ -163,6 +163,32 @@ Namespace Security
       End Set
     End Property
 
+    Public Shared OTPProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.OTP, "OTP", "")
+    ''' <summary>
+    ''' Gets and sets the OTP
+    ''' </summary>
+    <Display(Name:="OTP", Description:="")>
+    Public Property OTP() As String
+      Get
+        Return GetProperty(OTPProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(OTPProperty, Value)
+      End Set
+    End Property
+    Public Shared OTPProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.OTP, "OTP", "")
+    ''' <summary>
+    ''' Gets and sets the OTP
+    ''' </summary>
+    <Display(Name:="OTP", Description:="")>
+    Public Property OTP() As String
+      Get
+        Return GetProperty(OTPProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(OTPProperty, Value)
+      End Set
+    End Property
 #End Region
 
 #Region " Methods "
@@ -336,12 +362,15 @@ Namespace Security
           LoadProperty(CreatedDateProperty, .GetSmartDate(6))
           LoadProperty(OTPTypeIDProperty, .GetInt32(7))
           LoadProperty(CellNoProperty, .GetString(8))
+          LoadProperty(OTPProperty, .GetString(9))
         End With
       End Using
 
       MarkAsChild()
       MarkOld()
       BusinessRules.CheckRules()
+      cm.Parameters.AddWithValue("@OTP", GetProperty(OTPProperty))
+      cm.Parameters.AddWithValue("@SendEmailOnly", GetProperty(SendEmailOnlyProperty))
 
     End Sub
 
@@ -355,7 +384,6 @@ Namespace Security
       cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))
       cm.Parameters.AddWithValue("@OTPTypeID", GetProperty(OTPTypeIDProperty))
       cm.Parameters.AddWithValue("@CellNo", GetProperty(CellNoProperty))
-      cm.Parameters.AddWithValue("@SendEmailOnly", GetProperty(SendEmailOnlyProperty))
 
       If GetProperty(PasswordProperty) = Password_Mask Then
         'Password hasn't changed, the stored proc will ignore nulls.

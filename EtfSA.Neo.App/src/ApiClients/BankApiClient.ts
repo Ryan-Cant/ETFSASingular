@@ -23,7 +23,7 @@ export default class BankApiClient extends Data.ApiClientBase implements IBankAp
 
 
     public getBankList(): AxiosPromise<List<Model.PlainObject<Bank>>> {
-        return this.axios.get(`${this.apiPath}/get-bank-list`)
+        return this.axios.get(`${this.apiPath}`)
     }
 
 }

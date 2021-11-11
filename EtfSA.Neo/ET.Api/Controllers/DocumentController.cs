@@ -53,32 +53,27 @@
       string IDNumber = provider.FormData.Keys[0] == "IDNo" ? provider.FormData[0] : throw new Exception("ID No not provided for");
       var IDType = provider.FormData.Keys[1] == "IDType" ? provider.FormData[1] : throw new Exception("ID Type not provided for");
 
-      if (Int32.Parse(IDType) != (int)ET.Lib.CommonData.Enums.IDType.IDCard)
-      {
-        RemoveOldDocument((int)ET.Lib.CommonData.Enums.DocumentType.Identity);
-      }
-
-      var Response = new APIResponse();
-      var ApiErrorList = new List<APIValidationMessage>();
-      var NewDocument = new Singular.Documents.Document();
+      var response = new APIResponse();
+      var apiErrorList = new List<APIValidationMessage>();
+      var newDocument = new Singular.Documents.Document();
       using (var memoryStream = new MemoryStream())
       {
         stream.CopyTo(memoryStream);
-        NewDocument.Document = memoryStream.ToArray();
-        NewDocument.DocumentName = uploadedFile.Headers.ContentDisposition.FileName.Trim('_');
-        NewDocument.DocumentName = NewDocument.DocumentName.Trim('_');
+        newDocument.Document = memoryStream.ToArray();
+        newDocument.DocumentName = uploadedFile.Headers.ContentDisposition.FileName.Trim('_');
+        newDocument.DocumentName = newDocument.DocumentName.Trim('_');
       }
 
       try
       {
         // First Save Document
-        var Doc = NewDocument.Save();
+        var Doc = newDocument.Save();
         if (Doc != null)
         {
           var Investor = ET.Lib.Investors.Investor.GetInvestor();
-          Investor.ForeignInvestor = Int32.Parse(IDType) == 3 ? true : false;
+          Investor.ForeignInvestor = Int32.Parse(IDType) == (int)ET.Lib.CommonData.Enums.IDType.Passport ? true : false;
           Investor.IDNo = IDNumber;
-          Investor.IDTypeID = Int32.Parse(IDType) == 1 ? (int)ET.Lib.CommonData.Enums.IDType.IDBook : (int)ET.Lib.CommonData.Enums.IDType.Passport;
+          Investor.IDTypeID = Int32.Parse(IDType);
 
           var investorSave = Investor.TrySave(typeof(ET.Lib.Investors.InvestorList));
 
@@ -90,9 +85,9 @@
             InvestorDocument.DocumentTypeID = (int)ET.Lib.CommonData.Enums.DocumentType.Identity;
 
             var save = InvestorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
-            Response.Success = save.Success;
-            Response.GUID = InvestorDocument.Guid;
-            Response.AdditionalData = Doc.DocumentID.ToString();
+            response.Success = save.Success;
+            response.GUID = InvestorDocument.Guid;
+            response.AdditionalData = Doc.DocumentID.ToString();
 
             if (!save.Success)
             {
@@ -101,8 +96,8 @@
                 throw save.Error;
               }
 
-              APIHelpers.BuildErrorLists(ApiErrorList, InvestorDocument);
-              Response.APIValidationMessageList = ApiErrorList;
+              APIHelpers.BuildErrorLists(apiErrorList, InvestorDocument);
+              response.APIValidationMessageList = apiErrorList;
             }
             else
             {
@@ -112,7 +107,7 @@
               {
                 try
                 {
-                  if (Int32.Parse(IDType) != (int)ET.Lib.CommonData.Enums.IDType.IDCard)
+                  if (Investor.IDTypeID != (int)ET.Lib.CommonData.Enums.IDType.IDCard)
                   {
                     ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, (int)ET.Lib.CommonData.Enums.DocumentType.Identity);
                   }
@@ -146,44 +141,44 @@
         }
       }
 
-      return Response;
+      return response;
     }
 
     [System.Web.Http.HttpGet]
     [System.Web.Http.Route("combine-id-card-documents")]
     public APIResponse combineIDCardDocuments([FromUri] int IDFront, int IDBack)
     {
-      var Response = new APIResponse();
-      var ApiErrorList = new List<APIValidationMessage>();
+      var response = new APIResponse();
+      var apiErrorList = new List<APIValidationMessage>();
 
-      var FrontDocument = Singular.Documents.Document.GetDocument(IDFront);
-      var BackDocument = Singular.Documents.Document.GetDocument(IDBack);
+      var frontDocument = Singular.Documents.Document.GetDocument(IDFront);
+      var backDocument = Singular.Documents.Document.GetDocument(IDBack);
 
-      var NewDocument = new Singular.Documents.Document();
+      var newDocument = new Singular.Documents.Document();
 
-      if (MimeTypes.MimeTypeMap.GetMimeType(FrontDocument.DocumentName) != MimeTypes.MimeTypeMap.GetMimeType(BackDocument.DocumentName))
+      if (MimeTypes.MimeTypeMap.GetMimeType(frontDocument.DocumentName) != MimeTypes.MimeTypeMap.GetMimeType(backDocument.DocumentName))
       {
         throw new Exception("Unable to combine pdf and jpeg files. Please ensure both uploads are of the same file type.");
       }
 
-      string FrontDocumentName = FrontDocument.DocumentName.Replace(".pdf", "").Replace(".jpeg", "");
-      string BackDocumentName = BackDocument.DocumentName.Replace(".pdf", "").Replace(".jpeg", "");
+      string frontDocumentName = frontDocument.DocumentName.Replace(".pdf", "").Replace(".jpeg", "");
+      string backDocumentName = backDocument.DocumentName.Replace(".pdf", "").Replace(".jpeg", "");
 
-      if (FrontDocument.DocumentName.Contains(".pdf") || BackDocument.DocumentName.Contains(".pdf"))
+      if (frontDocument.DocumentName.Contains(".pdf") || backDocument.DocumentName.Contains(".pdf"))
       {
-        NewDocument.Document = CombinePDFs(FrontDocument, BackDocument);
-        NewDocument.DocumentName = FrontDocumentName + " " + BackDocumentName + ".pdf";
+        newDocument.Document = CombinePDFs(frontDocument, backDocument);
+        newDocument.DocumentName = frontDocumentName + " " + backDocumentName + ".pdf";
       }
 
-      if (FrontDocument.DocumentName.Contains(".jpeg") || BackDocument.DocumentName.Contains(".jpeg"))
+      if (frontDocument.DocumentName.Contains(".jpeg") || backDocument.DocumentName.Contains(".jpeg"))
       {
 
-        List<byte[]> Documents = new List<byte[]> { FrontDocument.Document, BackDocument.Document };
-        NewDocument.Document = CombineImages(Documents);
-        NewDocument.DocumentName = FrontDocumentName + " " + BackDocumentName + ".jpeg";
+        List<byte[]> Documents = new List<byte[]> { frontDocument.Document, backDocument.Document };
+        newDocument.Document = CombineImages(Documents);
+        newDocument.DocumentName = frontDocumentName + " " + backDocumentName + ".jpeg";
       }
 
-      var Doc = NewDocument.Save();
+      var Doc = newDocument.Save();
       if (Doc != null)
       {
 
@@ -194,17 +189,18 @@
         var save = InvestorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
         if (save.Success)
         {
-          Response.AdditionalData = Doc.DocumentID.ToString();
-          Response.Success = true;
-          FrontDocument.DeleteSelfGeneric();
-          BackDocument.DeleteSelfGeneric();
+          response.AdditionalData = Doc.DocumentID.ToString();
+          response.Success = true;
+          frontDocument.DeleteSelfGeneric();
+          backDocument.DeleteSelfGeneric();
 
+          // Verify Document using This Is Me Method
           Singular.SystemSettings.General.ResetSettings<ET.Lib.SystemSettings.CodeFuncAPISettings>();
           if (!Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CodeFuncAPISettings>().BypassFicaSubmit)
           {
             try
             {
-                ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, (int)ET.Lib.CommonData.Enums.DocumentType.Identity);
+              ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, (int)ET.Lib.CommonData.Enums.DocumentType.Identity);
             }
             catch (Exception)
             {
@@ -219,11 +215,11 @@
           {
             throw save.Error;
           }
-          APIHelpers.BuildErrorLists(ApiErrorList, InvestorDocument);
-          Response.APIValidationMessageList = ApiErrorList;
+          APIHelpers.BuildErrorLists(apiErrorList, InvestorDocument);
+          response.APIValidationMessageList = apiErrorList;
         }
       }
-      return Response;
+      return response;
     }
 
     public static byte[] ImageToByteArray(Image img)
@@ -235,41 +231,42 @@
       }
     }
 
+    // combines two pdfs into one
     public byte[] CombinePDFs(Singular.Documents.Document FrontDocument, Singular.Documents.Document BackDocument)
     {
       try
       {
 
-        using (MemoryStream Ms = new MemoryStream())
-        using (PdfDocument Pdf = new PdfDocument(new PdfWriter(Ms).SetSmartMode(true)))
+        using (MemoryStream ms = new MemoryStream())
+        using (PdfDocument pdf = new PdfDocument(new PdfWriter(ms).SetSmartMode(true)))
         {
           // Create reader from bytes
-          using (MemoryStream MemoryStream = new MemoryStream(FrontDocument.Document))
+          using (MemoryStream memoryStream = new MemoryStream(FrontDocument.Document))
           {
             // Create reader from bytes
-            using (PdfReader Reader = new PdfReader(MemoryStream))
+            using (PdfReader Reader = new PdfReader(memoryStream))
             {
-              PdfDocument FrontCardDoc = new PdfDocument(Reader);
-              FrontCardDoc.CopyPagesTo(1, FrontCardDoc.GetNumberOfPages(), Pdf);
+              PdfDocument frontCardDoc = new PdfDocument(Reader);
+              frontCardDoc.CopyPagesTo(1, frontCardDoc.GetNumberOfPages(), pdf);
             }
           }
 
           // Create reader from bytes
-          using (MemoryStream MemoryStream = new MemoryStream(BackDocument.Document))
+          using (MemoryStream memoryStream = new MemoryStream(BackDocument.Document))
           {
             // Create reader from bytes
-            using (PdfReader Reader = new PdfReader(MemoryStream))
+            using (PdfReader reader = new PdfReader(memoryStream))
             {
-              PdfDocument BackCardDocument = new PdfDocument(Reader);
-              BackCardDocument.CopyPagesTo(1, BackCardDocument.GetNumberOfPages(), Pdf);
+              PdfDocument backCardDocument = new PdfDocument(reader);
+              backCardDocument.CopyPagesTo(1, backCardDocument.GetNumberOfPages(), pdf);
             }
           }
 
           // Close pdf
-          Pdf.Close();
+          pdf.Close();
 
           // Return array
-          return Ms.ToArray();
+          return ms.ToArray();
         }
 
       }
@@ -280,10 +277,9 @@
       }
     }
 
+    // Combines a list of images into a single image
     private byte[] CombineImages(List<byte[]> Documents)
     {
-
-      byte[] mergedImageData = new byte[0];
 
       List<System.Drawing.Bitmap> images = new List<System.Drawing.Bitmap>();
       System.Drawing.Bitmap finalImage = null;
@@ -344,9 +340,13 @@
       }
 
     }
-
+    // Converts an uploaded request into a Singular Document and removes the unapproved linked document type
     public async Task<Singular.Documents.Document> ConvertUploadedFileToSingularDocument()
     {
+      // check if there is a request.
+      _ = Request ?? throw new ArgumentNullException(nameof(Request));
+
+      // Check if the request contains multipart/form-data.
       if (!Request.Content.IsMimeMultipartContent())
       {
         throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
@@ -363,36 +363,17 @@
       //Example: reading a file's stream like below
       HttpContent uploadedFile = files[0];
       Stream stream = await uploadedFile.ReadAsStreamAsync();
-      var NewDocument = new Singular.Documents.Document();
+      var newDocument = new Singular.Documents.Document();
       using (var memoryStream = new MemoryStream())
       {
         stream.CopyTo(memoryStream);
-        NewDocument.Document = memoryStream.ToArray();
-        NewDocument.DocumentName = uploadedFile.Headers.ContentDisposition.FileName.Trim('_');
-        NewDocument.DocumentName = NewDocument.DocumentName.Trim('_');
+        newDocument.Document = memoryStream.ToArray();
+        newDocument.DocumentName = uploadedFile.Headers.ContentDisposition.FileName.Trim('_');
+        newDocument.DocumentName = newDocument.DocumentName.Trim('_');
       }
 
-      return NewDocument;
-
+      return newDocument;
     }
-
-    public static void RemoveOldDocument(int DocumentTypeID)
-    {
-      try
-      {
-        var cProc = new Singular.CommandProc("[cmdProcs].[cmdRemoveOldInvestorDocuments]");
-        cProc.Parameters.AddWithValue("@InvestorID", ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID);
-        cProc.Parameters.AddWithValue("@DocumentTypeID", DocumentTypeID);
-        cProc.CommandType = CommandType.StoredProcedure;
-        cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
-        cProc = cProc.Execute();
-      }
-      catch (Exception ex)
-      {
-        throw new Exception(ex.InnerException.Message);
-      }
-    }
-
 
     /// <summary>
     /// Inserts the supplied document and creates an Investor Document of Type Proof of Residence Document    
@@ -401,31 +382,26 @@
     [System.Web.Http.Route("upload-proof-of-address")]
     public async Task<APIResponse> UploadProofOfAddress()
     {
-      _ = Request ?? throw new ArgumentNullException(nameof(Request));
 
-      // Check if the request contains multipart/form-data.
+      var response = new APIResponse();
+      var apiErrorList = new List<APIValidationMessage>();
 
-      var Response = new APIResponse();
-      var ApiErrorList = new List<APIValidationMessage>();
-
-      Singular.Documents.Document NewDocument = await ConvertUploadedFileToSingularDocument();
-
-      RemoveOldDocument((int)ET.Lib.CommonData.Enums.DocumentType.ProofOfAddress);
+      Singular.Documents.Document newDocument = await ConvertUploadedFileToSingularDocument();
 
       try
       {
 
         // First Save Document
-        var Doc = NewDocument.Save();
-        if (Doc != null)
+        var doc = newDocument.Save();
+        if (doc != null)
         {
-          var InvestorDocument = ET.Lib.Investors.InvestorDocument.NewInvestorDocument();
-          InvestorDocument.DocumentID = Doc.DocumentID;
-          InvestorDocument.DocumentTypeID = (int)ET.Lib.CommonData.Enums.DocumentType.ProofOfAddress;
+          var investorDocument = ET.Lib.Investors.InvestorDocument.NewInvestorDocument();
+          investorDocument.DocumentID = doc.DocumentID;
+          investorDocument.DocumentTypeID = (int)ET.Lib.CommonData.Enums.DocumentType.ProofOfAddress;
 
-          var save = InvestorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
-          Response.Success = save.Success;
-          Response.GUID = InvestorDocument.Guid;
+          var save = investorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
+          response.Success = save.Success;
+          response.GUID = investorDocument.Guid;
 
           if (!save.Success)
           {
@@ -434,8 +410,8 @@
               throw save.Error;
             }
 
-            APIHelpers.BuildErrorLists(ApiErrorList, InvestorDocument);
-            Response.APIValidationMessageList = ApiErrorList;
+            APIHelpers.BuildErrorLists(apiErrorList, investorDocument);
+            response.APIValidationMessageList = apiErrorList;
           }
           else
           {
@@ -445,11 +421,10 @@
             {
               try
               {
-                ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, (int)ET.Lib.CommonData.Enums.DocumentType.ProofOfAddress);
+                ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(doc, (int)ET.Lib.CommonData.Enums.DocumentType.ProofOfAddress);
               }
               catch (Exception)
               {
-                { }
                 throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Automated FICA Verification Failed: Please Contact the call center for manual document verification.");
               }
             }
@@ -468,7 +443,7 @@
         }
       }
 
-      return Response;
+      return response;
     }
 
     [System.Web.Http.HttpGet]
@@ -488,7 +463,6 @@
       return result;
     }
 
-    /// <summary>
     /// Inserts the supplied document and creates an Investor Document of Type Tax Document
     /// </summary>
     /// <param name="document"></param>
@@ -505,7 +479,7 @@
         {
           var InvestorDocument = ET.Lib.Investors.InvestorDocument.NewInvestorDocument();
           InvestorDocument.DocumentID = Doc.DocumentID;
-          InvestorDocument.DocumentTypeID = 5;
+          InvestorDocument.DocumentTypeID = (int)ET.Lib.CommonData.Enums.DocumentType.TaxDocument;
 
           var save = InvestorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
           Response.Success = save.Success;
@@ -529,11 +503,11 @@
             {
               try
               {
-                ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, 5);
+                ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, (int)ET.Lib.CommonData.Enums.DocumentType.TaxDocument);
               }
               catch (Exception)
               {
-                throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Tax document upload failed.");
+                throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Automated FICA Verification Failed: Please Contact the call center for manual document verification.");
               }
             }
           }
@@ -556,6 +530,7 @@
 
     /// <summary>
     /// Returns Maintenance Document of a specific Type ID
+    /// Inserts the supplied document and creates an Investor Document of Type Tax Document
     /// </summary>
     [System.Web.Http.HttpPost]
     [System.Web.Http.Route("get-maintenance-document")]
@@ -563,16 +538,11 @@
     {
       _ = MaintenanceDocTypeID == 0 ? throw new Exception("Missing maintenane doc type") : "";
 
-      var MaintenanceDocumentList = ET.Lib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList();
-      var MaintDoc = MaintenanceDocumentList.GetItemByMaintenanceDocumentTypeID(MaintenanceDocTypeID);
+      var maintenanceDocumentList = ET.Lib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList();
+      var maintDoc = maintenanceDocumentList.GetItemByMaintenanceDocumentTypeID(MaintenanceDocTypeID);
 
-      Singular.Documents.Document doc;
-      doc = Singular.Documents.Document.GetDocument((int)MaintDoc.DocumentID);
-
-      if (doc is null)
-      {
+      var doc = Singular.Documents.Document.GetDocument((int)maintDoc.DocumentID) ??
         throw new System.Web.HttpException((int)HttpStatusCode.Gone, $"Maintenance document not found for MaintenanceDocumentTypeID {MaintenanceDocTypeID}.");
-      }
 
       return Request.CreateResponse(HttpStatusCode.OK, doc, new FileMediaFormatter());
     }
@@ -589,22 +559,21 @@
         _ = Request ?? throw new ArgumentNullException(nameof(Request));
 
         // Check if the request contains multipart/form-data.
-        var Response = new APIResponse();
-        var ApiErrorList = new List<APIValidationMessage>();
+        var response = new APIResponse();
+        var apiErrorList = new List<APIValidationMessage>();
 
-        Singular.Documents.Document NewDocument = await ConvertUploadedFileToSingularDocument();
-        RemoveOldDocument((int)ET.Lib.CommonData.Enums.DocumentType.DebitOrderAuthority);
+        Singular.Documents.Document newDocument = await ConvertUploadedFileToSingularDocument();
 
         // Save Document to be used by another controller
-        var Doc = NewDocument.Save();
-        if (Doc != null)
+        var doc = newDocument.Save();
+        if (doc != null)
         {
 
-          Response.Success = true;
-          Response.GUID = Doc.Guid;
+          response.Success = true;
+          response.GUID = doc.Guid;
 
-          Response.AdditionalData = Doc.DocumentID.ToString();
-          return Response;
+          response.AdditionalData = doc.DocumentID.ToString();
+          return response;
         }
       }
       catch (Exception ex)

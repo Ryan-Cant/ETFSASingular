@@ -71,7 +71,7 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
     }
 
     public updateInvestorAddressDetail(InvestorAddressDetail: Model.PlainObject<InvestorAddressDetail>): AxiosPromise<Model.PlainObject<APIResponse>> {
-        return this.axios.put(`${this.apiPath}/Investor/put-investor-address-details`, InvestorAddressDetail)
+        return this.axios.put(`${this.apiPath}/Investor/update-investor-address-details`, InvestorAddressDetail)
     }
 
     public updateInvestorBankDetail(InvestorBankDetail: Model.PlainObject<InvestorBankDetail>): AxiosPromise<Model.PlainObject<APIResponse>> {
@@ -83,7 +83,7 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
     }
 
     public fetchInvestorAddressDetail(): AxiosPromise<Model.PlainObject<InvestorAddressDetail>> {
-        return this.axios.get(`${this.apiPath}/Investor/GetInvestor`);
+        return this.axios.get(`${this.apiPath}/Investor/get-investor-address-details`);
     }
 
     public checkRegistrationState(InvestorId: number): AxiosPromise<Model.PlainObject<InvestorStatus>> {

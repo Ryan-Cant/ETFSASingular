@@ -809,7 +809,7 @@ Namespace Investors
           LoadProperty(IDTypeIDProperty, .GetInt32(33))
           LoadProperty(AddressLine3Property, .GetString(34))
           LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(35))
-
+          LoadProperty(ForeignInvestorProperty, .GetBoolean(36))
 
         End With
       End Using

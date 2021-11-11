@@ -53,10 +53,8 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
     }
 
     public putPoliticalSensitivity() {
-
         this.viewModel.taskRunner.run("Saving Political Sensitivity", async () => {
-
-            var response = await this.viewModel.politicalSensitivityApiClient.putInvestorPoliticalSensitivity(this.viewModel.politicalSensitivity.toJSObject());
+            var response = await this.viewModel.politicalSensitivityApiClient.saveInvestorPoliticalSensitivity(this.viewModel.politicalSensitivity.toJSObject());
             if (response.data) {
                 if (response.data.success) {
                     this.viewModel.notifications.addSuccess("Political Sensitivity", "You have been successfully updated your political sensitivity", NotificationDuration.Standard);
@@ -68,7 +66,7 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
         });
     }
 
-    public setAssociation(){
+    public setAssociation() {
         this.viewModel.politicalSensitivity.associatedInd = this.viewModel.yesNoSelection === YesNo.Yes;
     }
 
@@ -76,37 +74,32 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
 
         const viewModel = this.viewModel;
         return (
-            <div>
-                <section>
-                    <div className="persInf">
-                        <Neo.Card title="Politically sensitive persons details as follows" className={"politicalsensitivityLabels"} >
-                            <Neo.GridLayout md={1} lg={1}  >
-                                <p>Domestic Prominent Influential Person (DPIP) or Foreign Prominent Public Official (FPPO) A DPIP is an individual who holds, including in an acting position for a period exceeding 6 (six) months or has held at any time in the preceding 12 (twelve) months, in the Republic of South Africa a prominent public function. </p>
-                                <p>A FPPO is an individual who currently holds or has held at any time in the preceding 12 (twelve) months, in any foreign country a prominent public function.</p>
-                                <p className="associated-label"> I consider myself to be, or to be associated with a DPIP or FPPO </p>
-                                <Neo.FormGroup bind={viewModel.meta.yesNoSelection} suppressLabel={true} radioList={{ enumType: YesNo }} onChange={this.setAssociation.bind(this)} />
-                            </Neo.GridLayout>
-                        </Neo.Card>
+            <div className="register-card">
+                <Neo.Card title="Politically sensitive persons details as follows" className={"politicalsensitivityLabels"} >
+                    <Neo.GridLayout md={1} lg={1}  >
+                        <p>Domestic Prominent Influential Person (DPIP) or Foreign Prominent Public Official (FPPO) A DPIP is an individual who holds, including in an acting position for a period exceeding 6 (six) months or has held at any time in the preceding 12 (twelve) months, in the Republic of South Africa a prominent public function. </p>
+                        <p>A FPPO is an individual who currently holds or has held at any time in the preceding 12 (twelve) months, in any foreign country a prominent public function.</p>
+                        <p className="associated-label"> I consider myself to be, or to be associated with a DPIP or FPPO </p>
+                        <Neo.FormGroup bind={viewModel.meta.yesNoSelection} suppressLabel={true} radioList={{ enumType: YesNo }} onChange={this.setAssociation.bind(this)} />
+                    </Neo.GridLayout>
+                </Neo.Card>
 
-                        <Neo.Card className="political-sensitivities-info" hidden={viewModel.yesNoSelection === YesNo.No || viewModel.yesNoSelection === null}>
-                            <Neo.GridLayout md={2} lg={2}  >
-                                <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.jurisdiction} />
-                                <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.duration} />
-                                <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.year} />
-                                <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.position} />
-                            </Neo.GridLayout>
-                        </Neo.Card>
+                <Neo.Card className="political-sensitivities-info" hidden={viewModel.yesNoSelection === YesNo.No || viewModel.yesNoSelection === null}>
+                    <Neo.GridLayout md={2} lg={2}  >
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.jurisdiction} />
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.duration} />
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.year} />
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.position} />
+                    </Neo.GridLayout>
+                </Neo.Card>
 
-                        <Neo.Card className="notify-etfsa-checkbox">
-                            <Neo.Input bind={viewModel.meta.agree} label={"I undertake to notify etfSA in writing if these circumstances change"} disabled={viewModel.yesNoSelection === null} />
-                            <div className="col-md-8">
-                                <Neo.Button className="next-step" onClick={this.putPoliticalSensitivity.bind(this)} disabled={!viewModel.agree}>NEXT STEP</Neo.Button>
-                            </div>
-                        </Neo.Card>
+                <Neo.Card className="notify-etfsa-checkbox">
+                    <Neo.Input bind={viewModel.meta.agree} label={"I undertake to notify etfSA in writing if these circumstances change"} disabled={viewModel.yesNoSelection === null} />
+                    <div className="col-md-8">
+                        <Neo.Button onClick={this.putPoliticalSensitivity.bind(this)} disabled={!viewModel.agree}>NEXT STEP</Neo.Button>
                     </div>
-
-                </section>
-            </div >
+                </Neo.Card>
+            </div>
         );
     }
 }

@@ -38,8 +38,8 @@ export class AccountTypeComponentVM extends Views.ViewModelBase {
     public discretionaryInvestment: boolean = false;
     public taxFreeInvestment: boolean = false;
 
-    public PortfolioSignTaxFree = new PortfolioSign()
-    public PortfolioSignDiscrentionary = new PortfolioSign()
+    public PortfolioSignTaxFree = new PortfolioSign();
+    public PortfolioSignDiscrentionary = new PortfolioSign();
     public AccountOpened: boolean = false;
 }
 
@@ -49,10 +49,10 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
     private appLayout = AppService.get(Types.Services.AppLayout);
 
     componentDidMount() {
-        this.appLayout.currentRegistrationState = RegistrationState.AccountType
-        this.appLayout.TotalRegistrationState = RegistrationState.Mandate
-        this.appLayout.TotalRegistrationStateString = "Identification"
-        this.appLayout.CurrentRegistrationStateString = "Account Type"
+      this.appLayout.currentRegistrationState = RegistrationState.AccountType;
+      this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
+      this.appLayout.TotalRegistrationStateString = "Identification";
+      this.appLayout.CurrentRegistrationStateString = "Account Type";
         this.appLayout.sideBarState = "registration";
         this.appLayout.headerState = "show";
     }
@@ -103,8 +103,8 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
     };
 
     public async createPortfolio(portfolioSign: PortfolioSign) {
-        var response = await this.props.viewModel.portfolioApiClient.portfolioOpen(portfolioSign.toJSObject());
-        var account = portfolioSign.portfolioTypeID === PortfolioType.TaxFree ? "Tax free" : "Discrentionary";
+        var response = await this.props.viewModel.portfolioApiClient.openPortfolio(portfolioSign.toJSObject());
+        var account = portfolioSign.portfolioTypeID === PortfolioType.TaxFree ? "Tax free" : "Discretionary";
         if (response.data.success) {
             this.props.viewModel.notifications.addSuccess("Account Selected", account + " account selected successfully", NotificationDuration.Standard);
             this.props.viewModel.AccountOpened = true;
@@ -121,7 +121,7 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
                 <div className="accountTypeLabels">
                     <Neo.Card title="Choose your account type" >
                         <Neo.GridLayout md={1} lg={1}  >
-                            <Neo.Input bind={this.props.viewModel.meta.individualType} label={"Individual (coming soon)"} />
+                            <Neo.Input bind={this.props.viewModel.meta.individualType} label={"Individual"} />
                             <Neo.Input bind={this.props.viewModel.meta.minorType} label={"Minor (coming soon)"} disabled={true} />
                             <Neo.Input bind={this.props.viewModel.meta.companyType} label={"Company (coming soon)"} disabled={true} />
                             <Neo.Input bind={this.props.viewModel.meta.trustType} label={"Trust (coming soon)"} disabled={true} />
@@ -137,7 +137,7 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
                     </Neo.Card>
 
                     <div className="col-md-8">
-                        <Neo.Button className="NextStep" onClick={this.updateAccountType.bind(this)} disabled={this.checkTypeValid()} >Next Step</Neo.Button>
+                        <Neo.Button onClick={this.updateAccountType.bind(this)} disabled={this.checkTypeValid()} >Next Step</Neo.Button>
                     </div>
                 </div>
             </div>
