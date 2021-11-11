@@ -14,7 +14,7 @@ import InvestorForeignTax from '../../Models/Base/InvestorForeignTax';
 
 export interface ITaxDetailsComponentProps {
     taskRunner: ITaskRunner;
-    onRegisterStateChange: (state: RegistrationState) => void
+    onRegisterStateChange: (state: RegistrationState) => void;
 }
 
 @injectable()
@@ -59,10 +59,10 @@ export default class TaxDetailsComponent extends React.Component<ITaxDetailsComp
     private viewModel = new TaxDetailsComponentVM();
 
     componentDidMount() {
-        this.appLayout.currentRegistrationState = RegistrationState.TaxDetails
-        this.appLayout.TotalRegistrationState = RegistrationState.Mandate
-        this.appLayout.CurrentRegistrationStateString = "Tax details"
-        this.appLayout.TotalRegistrationStateString = "Mandate"
+        this.appLayout.currentRegistrationState = RegistrationState.TaxDetails;
+        this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
+        this.appLayout.CurrentRegistrationStateString = "Tax details";
+        this.appLayout.TotalRegistrationStateString = "Mandate";
         this.appLayout.sideBarState = "registration";
         this.appLayout.headerState = "show";
     }
@@ -70,7 +70,7 @@ export default class TaxDetailsComponent extends React.Component<ITaxDetailsComp
     afterUpload(APIResponse: APIResponse) {
         if (APIResponse.success) {
             this.viewModel.sarsIssuedDocumentUploaded = true;
-            NotifyUtils.addSuccess("Tax Details", "You have successfully uploaded your tax details document", NotificationDuration.Standard)
+            NotifyUtils.addSuccess("Tax Details", "You have successfully uploaded your tax details document", NotificationDuration.Standard);
         }
     }
 
@@ -92,7 +92,7 @@ export default class TaxDetailsComponent extends React.Component<ITaxDetailsComp
     private async uploadTaxDetails() {
         this.viewModel.taskRunner.run("Updating investor tax details", async () => {
             this.viewModel.investorTaxDetail.investorForeignTaxes = this.viewModel.InvestorForeignTaxList;
-            var response = await this.viewModel.investorApiClient.updateInvestorTaxDetail(this.viewModel.investorTaxDetail.toJSObject())
+            var response = await this.viewModel.investorApiClient.updateInvestorTaxDetail(this.viewModel.investorTaxDetail.toJSObject());
             if (response.data.success) {
                 NotifyUtils.addSuccess("Tax Details", "You have successfully updated your tax details", NotificationDuration.Standard)
                 this.props.onRegisterStateChange(RegistrationState.Mandate);

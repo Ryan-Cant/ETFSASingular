@@ -63,7 +63,6 @@ class Sidebar extends React.Component {
                             {/* Small screen menu */}
                             {layout.currentScreenSize !== ScreenSize.Huge &&
                                 <Menu items={this.routeService.routes.menuRoutes} level={1} />}
-
                         </div>
                     </div>
                 }

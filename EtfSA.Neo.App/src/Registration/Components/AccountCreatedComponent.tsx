@@ -40,7 +40,7 @@ export default class AccountCreatedComponent extends React.Component<IAccountCre
     }
 
     public navigateToDashboard() {
-        this.viewModel.navigation.navigateToView(Home)
+        this.viewModel.navigation.navigateToView(Home);
     }
 
     public render() {
