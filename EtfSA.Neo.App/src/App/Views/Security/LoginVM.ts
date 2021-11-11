@@ -7,7 +7,6 @@ import RegisterView from '../../../Registration/Views/RegisterView';
 import LoginResult from '../../../Models/Security/LoginResult';
 import Home from '../../../Home';
 import { RegistrationState } from '../../../Models/Registration/Enums/RegistrationState'
-import ForgotPasswordView from '../../../Registration/Views/ForgotPasswordView';
 
 @NeoModel
 export default class LoginVM extends Views.ViewModelBase {

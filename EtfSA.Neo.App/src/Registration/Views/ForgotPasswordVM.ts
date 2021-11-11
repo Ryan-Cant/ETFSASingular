@@ -1,4 +1,4 @@
-import { Components, NeoModel, NotifyUtils } from '@singularsystems/neo-core';
+import { NeoModel, NotifyUtils } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import { AppService, Types } from '../../App/Services/AppService';
 import Home from '../../Home';

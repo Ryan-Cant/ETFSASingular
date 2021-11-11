@@ -22,6 +22,7 @@
     /// Returns all Portfolios for the Logged in Investor.
     /// </summary>
     [HttpGet]
+    [Route("get-portfolio-list")]
     public List<Models.Portfolio> GetPortfolioList()
     {
       return GetList(ET.Lib.Investors.PortfolioList.GetPortfolioList());
@@ -125,46 +126,47 @@
     [HttpPost]
     public Api.APIResponse PortfolioOpenAndSign([System.Web.Http.FromBody()] Models.PortfolioSign Model)
     {
-         var Response = new Api.APIResponse();
-        var ApiErrorList = new List<APIValidationMessage>();
+      var Response = new Api.APIResponse();
+      var ApiErrorList = new List<APIValidationMessage>();
 
-        var Investor = ET.Lib.Investors.Investor.GetInvestor();
-        var NewPortfolioGuid = ET.Lib.Integration.InvestorIntegration.CreateAndSignPortfolio(Investor, Model.PortfolioTypeID);
+      var Investor = ET.Lib.Investors.Investor.GetInvestor();
+      var NewPortfolioGuid = ET.Lib.Integration.InvestorIntegration.CreateAndSignPortfolio(Investor, Model.PortfolioTypeID);
 
-        if (NewPortfolioGuid != Guid.Empty)
-        {
-          Response.Success = true;
-          Response.GUID = NewPortfolioGuid;
-        }
-        else
-        {
-          throw new System.Web.HttpException((int)HttpStatusCode.Conflict, "Portfolio already exists");
-        }
-        return Response;
+      if (NewPortfolioGuid != Guid.Empty)
+      {
+        Response.Success = true;
+        Response.GUID = NewPortfolioGuid;
       }
+      else
+      {
+        throw new System.Web.HttpException((int)HttpStatusCode.Conflict, "Portfolio already exists");
+      }
+      return Response;
+    }
 
     /// <summary>
     /// Creates a new Portfolio of the Portfolio Type specified in the request.
     /// </summary>
     /// <param name="Model"></param>
-      [HttpPost]
-      public Api.APIResponse PortfolioOpen([System.Web.Http.FromBody()] Models.PortfolioSign Model)
-      {
+    [HttpPost]
+    [Route("open-portfolio")]
+    public Api.APIResponse PortfolioOpen([System.Web.Http.FromBody()] Models.PortfolioSign Model)
+    {
       try
-      { 
-        var Response = new Api.APIResponse();
-        var ApiErrorList = new List<APIValidationMessage>();
+      {
+        var response = new Api.APIResponse();
+        var apiErrorList = new List<APIValidationMessage>();
 
-        var Investor = ET.Lib.Investors.Investor.GetInvestor();
+        var investor = ET.Lib.Investors.Investor.GetInvestor();
 
-        ET.Lib.Investors.Portfolio Portfolio = ET.Lib.Investors.Portfolio.NewPortfolio();
-        Portfolio.PortfolioTypeID = Model.PortfolioTypeID;
+        ET.Lib.Investors.Portfolio portfolio = ET.Lib.Investors.Portfolio.NewPortfolio();
+        portfolio.PortfolioTypeID = Model.PortfolioTypeID;
 
-        Singular.SaveHelper Save = Portfolio.TrySave(typeof(ET.Lib.Investors.PortfolioList));
+        Singular.SaveHelper Save = portfolio.TrySave(typeof(ET.Lib.Investors.PortfolioList));
 
-        Response.GUID = Investor.Guid;
-        Response.ObjectType = Investor.GetType().Name;
-        Response.Success = Save.Success;
+        response.GUID = investor.Guid;
+        response.ObjectType = investor.GetType().Name;
+        response.Success = Save.Success;
 
         if (!Save.Success)
         {
@@ -173,11 +175,11 @@
             throw Save.Error;
           }
 
-          APIHelpers.BuildErrorLists(ApiErrorList, Investor);
-          Response.APIValidationMessageList = ApiErrorList;
+          APIHelpers.BuildErrorLists(apiErrorList, investor);
+          response.APIValidationMessageList = apiErrorList;
         }
 
-        return Response;
+        return response;
       }
       catch (Csla.DataPortalException DataPortalEx)
       {
@@ -197,69 +199,74 @@
       }
     }
 
-      /// <summary>
-      /// Returns the specified Portfolio's balance from Global based on the PortfolioTypeID supplied.
-      /// </summary>
-      [HttpGet]
-      public Models.PortfolioBalance GetPortfolioBalance(int PortfolioTypeID)
+    /// <summary>
+    /// Returns the specified Portfolio's balance from Global based on the PortfolioTypeID supplied.
+    /// </summary>
+    [HttpGet]
+    public Models.PortfolioBalance GetPortfolioBalance(int PortfolioTypeID)
+    {
+      var Investor = ET.Lib.Investors.Investor.GetInvestor();
+      var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID);
+      var InvestorPortfolioBalance = ET.Lib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(Investor, Portfolio.PortfolioID);
+      var PortfolioBalance = new Models.PortfolioBalance();
+      APIHelpers.BuildModelFromObject(PortfolioBalance, InvestorPortfolioBalance);
+
+      if (PortfolioBalance != null)
       {
-        var Investor = ET.Lib.Investors.Investor.GetInvestor();
-        var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID);
-        var InvestorPortfolioBalance = ET.Lib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(Investor, Portfolio.PortfolioID);
-        var PortfolioBalance = new Models.PortfolioBalance();
-        APIHelpers.BuildModelFromObject(PortfolioBalance, InvestorPortfolioBalance);
+        PortfolioBalance.PortfolioID = Portfolio.PortfolioID;
+        PortfolioBalance.PortfolioTypeID = (int)Portfolio.PortfolioTypeID;
 
-        if (PortfolioBalance != null)
+        foreach (var Instrument in InvestorPortfolioBalance.Instruments)
         {
-          PortfolioBalance.PortfolioID = Portfolio.PortfolioID;
-          PortfolioBalance.PortfolioTypeID = (int)Portfolio.PortfolioTypeID;
+          var InstrumentBalance = new Models.PortfolioBalance.PortfolioInstrumentBalance();
+          APIHelpers.BuildModelFromObject(InstrumentBalance, Instrument);
+          var currInstrument = ET.Lib.CommonData.Lists.InstrumentList.GetItemByInstrumentCode(Instrument.InstrumentCode);
 
-          foreach (var Instrument in InvestorPortfolioBalance.Instruments)
+          if (currInstrument != null)
           {
-            var InstrumentBalance = new Models.PortfolioBalance.PortfolioInstrumentBalance();
-            APIHelpers.BuildModelFromObject(InstrumentBalance, Instrument);
-            var currInstrument = ET.Lib.CommonData.Lists.InstrumentList.GetItemByInstrumentCode(Instrument.InstrumentCode);
-
-            if (currInstrument != null)
-            {
-              InstrumentBalance.HasTradeCosts = currInstrument.HasTradeCosts;
-            }
-
-            PortfolioBalance.Instruments.Add(InstrumentBalance);
+            InstrumentBalance.HasTradeCosts = currInstrument.HasTradeCosts;
           }
-        }
 
-        return PortfolioBalance;
+          PortfolioBalance.Instruments.Add(InstrumentBalance);
+        }
       }
+
+      return PortfolioBalance;
+    }
 
     /// <summary>
     /// Creates a new Portfolio of the Portfolio Type specified in the request.
     /// </summary>
     /// <param name="Model"></param>
     [HttpPost]
-    public Api.APIResponse PortfolioSign()
+    [Route("sign-portfolio")]
+    public Api.APIResponse SignPortfolio([FromUri] bool RequiresInvestmentAdvice)
     {
       try
       {
-        var Response = new Api.APIResponse();
-        var ApiErrorList = new List<APIValidationMessage>();
+        var response = new Api.APIResponse();
+        var apiErrorList = new List<APIValidationMessage>();
 
-        var Investor = ET.Lib.Investors.Investor.GetInvestor();
+        var portfolioList = ET.Lib.Investors.PortfolioList.GetPortfolioList();
 
-        var PortfolioList = ET.Lib.Investors.PortfolioList.GetPortfolioList();
-
-        foreach (ET.Lib.Investors.Portfolio Portfolio in PortfolioList)
+        foreach (ET.Lib.Investors.Portfolio portfolio in portfolioList)
         {
-          Portfolio.TermsAcceptedDate = DateTime.Now;
+          portfolio.TermsAcceptedDate = DateTime.Now;
+        }
+        if (RequiresInvestmentAdvice)
+        {
+          var investor = ET.Lib.Investors.Investor.GetInvestor();
+          investor.RequiresInvestmentAdvice = RequiresInvestmentAdvice;
+          investor.TrySave(typeof(ET.Lib.Investors.InvestorList));
         }
 
-        PortfolioList.Save();
+        portfolioList.Save();
 
-        Response.GUID = Investor.Guid;
-        Response.ObjectType = Investor.GetType().Name;
-        Response.Success = true;
+        response.GUID = portfolioList[0].Guid;
+        response.ObjectType = portfolioList[0].GetType().Name;
+        response.Success = true;
 
-        return Response;
+        return response;
       }
       catch (Csla.DataPortalException DataPortalEx)
       {
@@ -279,4 +286,4 @@
       }
     }
   }
-  }
+}

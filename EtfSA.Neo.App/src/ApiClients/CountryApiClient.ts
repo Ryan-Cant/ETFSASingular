@@ -23,7 +23,7 @@ export default class CountryApiClient extends Data.ApiClientBase implements ICou
 
 
     public getCountryList(): AxiosPromise<List<Model.PlainObject<Country>>> {
-        return this.axios.get(`${this.apiPath}/get-country-list`)
+        return this.axios.get(`${this.apiPath}`)
     }
 
 }

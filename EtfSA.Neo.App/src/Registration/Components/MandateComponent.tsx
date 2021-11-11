@@ -53,7 +53,7 @@ export default class MandateComponent extends React.Component<IMandataComponentP
     }
 
     public async signMandates(){
-        var response = await this.viewModel.portfolioApiClient.portfolioSign();
+        var response = await this.viewModel.portfolioApiClient.portfolioSign(this.viewModel.requireInvestmentAdvice);
         if (response.data.success){
             NotifyUtils.addSuccess("Mandates signed", "You have successfully signed all mandates linked to your investment profile", NotificationDuration.Standard)
             this.props.onRegisterStateChange(RegistrationState.AccountCreated);
@@ -118,7 +118,7 @@ export default class MandateComponent extends React.Component<IMandataComponentP
         return (
             <div>
                 <section>
-                    <div className="persInf">
+                    <div className="register-card">
                         <Neo.Card label="Sign your mandate" className={"mandate"}>
                             <p>Please sign and read the mandate below to proceed</p>
 
