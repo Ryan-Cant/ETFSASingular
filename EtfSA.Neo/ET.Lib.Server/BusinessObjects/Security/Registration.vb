@@ -176,19 +176,6 @@ Namespace Security
         SetProperty(OTPProperty, Value)
       End Set
     End Property
-    Public Shared OTPProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.OTP, "OTP", "")
-    ''' <summary>
-    ''' Gets and sets the OTP
-    ''' </summary>
-    <Display(Name:="OTP", Description:="")>
-    Public Property OTP() As String
-      Get
-        Return GetProperty(OTPProperty)
-      End Get
-      Set(ByVal Value As String)
-        SetProperty(OTPProperty, Value)
-      End Set
-    End Property
 #End Region
 
 #Region " Methods "
@@ -369,8 +356,7 @@ Namespace Security
       MarkAsChild()
       MarkOld()
       BusinessRules.CheckRules()
-      cm.Parameters.AddWithValue("@OTP", GetProperty(OTPProperty))
-      cm.Parameters.AddWithValue("@SendEmailOnly", GetProperty(SendEmailOnlyProperty))
+
 
     End Sub
 
@@ -384,6 +370,8 @@ Namespace Security
       cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))
       cm.Parameters.AddWithValue("@OTPTypeID", GetProperty(OTPTypeIDProperty))
       cm.Parameters.AddWithValue("@CellNo", GetProperty(CellNoProperty))
+      cm.Parameters.AddWithValue("@OTP", GetProperty(OTPProperty))
+      cm.Parameters.AddWithValue("@SendEmailOnly", GetProperty(SendEmailOnlyProperty))
 
       If GetProperty(PasswordProperty) = Password_Mask Then
         'Password hasn't changed, the stored proc will ignore nulls.

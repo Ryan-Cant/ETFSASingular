@@ -600,25 +600,24 @@
       _ = Request ?? throw new ArgumentNullException(nameof(Request));
 
       // Check if the request contains multipart/form-data.
-      var Response = new APIResponse();
-      var ApiErrorList = new List<APIValidationMessage>();
+      var response = new APIResponse();
+      var apiErrorList = new List<APIValidationMessage>();
 
-      Singular.Documents.Document NewDocument = await ConvertUploadedFileToSingularDocument();
-      RemoveOldDocument((int)ET.Lib.CommonData.Enums.DocumentType.TaxDocument);
+      Singular.Documents.Document newDocument = await ConvertUploadedFileToSingularDocument();
 
       try
       {
         // Save Document to be used by another controller
-        var Doc = NewDocument.Save();
-        if (Doc != null)
+        var doc = newDocument.Save();
+        if (doc != null)
         {
-          var InvestorDocument = ET.Lib.Investors.InvestorDocument.NewInvestorDocument();
-          InvestorDocument.DocumentID = Doc.DocumentID;
-          InvestorDocument.DocumentTypeID = (int)ET.Lib.CommonData.Enums.DocumentType.TaxDocument;
+          var investorDocument = ET.Lib.Investors.InvestorDocument.NewInvestorDocument();
+          investorDocument.DocumentTypeID = (int)ET.Lib.CommonData.Enums.DocumentType.TaxDocument;
+          investorDocument.DocumentID = doc.DocumentID;
 
-          var save = InvestorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
-          Response.Success = save.Success;
-          Response.GUID = InvestorDocument.Guid;
+          var save = investorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
+          response.Success = save.Success;
+          response.GUID = investorDocument.Guid;
 
           if (!save.Success)
           {
@@ -627,8 +626,8 @@
               throw save.Error;
             }
 
-            APIHelpers.BuildErrorLists(ApiErrorList, InvestorDocument);
-            Response.APIValidationMessageList = ApiErrorList;
+            APIHelpers.BuildErrorLists(apiErrorList, investorDocument);
+            response.APIValidationMessageList = apiErrorList;
           }
           else
           {
@@ -638,7 +637,7 @@
             {
               try
               {
-                ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(Doc, (int)ET.Lib.CommonData.Enums.DocumentType.TaxDocument);
+                ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(doc, (int)ET.Lib.CommonData.Enums.DocumentType.TaxDocument);
               }
               catch (Exception)
               {
@@ -659,7 +658,7 @@
           throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Document Failed to save");
         }
       }
-      return Response;
+      return response;
     }
   }
 }

@@ -684,11 +684,6 @@
       {
         Investor.TaxNumber = String.IsNullOrEmpty(InvestorTaxDetailModel.TaxNumber) ? "0000000000" : InvestorTaxDetailModel.TaxNumber;
 
-        if (Investor.TaxNumber == "0000000000")
-        {
-          DocumentController.RemoveOldDocument((int)ET.Lib.CommonData.Enums.DocumentType.TaxDocument);
-        }
-
         foreach (Models.InvestorForeignTax foreignTaxModel in InvestorTaxDetailModel.InvestorForeignTaxes) {
           Investor.InvestorForeignTaxList.Add(new InvestorForeignTax
           {
