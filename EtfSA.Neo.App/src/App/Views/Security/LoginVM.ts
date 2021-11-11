@@ -17,7 +17,7 @@ export default class LoginVM extends Views.ViewModelBase {
         private securityApiClient = AppService.get(Types.ApiClients.SecurityApiClient),
         private authenticationService = AppService.get(Types.Services.AppAuthenticationService),
         private investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
-        public navigation = AppService.get(Types.Neo.Routing.NavigationHelper),
+        private navigation = AppService.get(Types.Neo.Routing.NavigationHelper),
     ) {
 
         super(taskRunner);
@@ -62,7 +62,5 @@ export default class LoginVM extends Views.ViewModelBase {
         }
         return null;
     }
-
-
 
 }

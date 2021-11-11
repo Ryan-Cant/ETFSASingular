@@ -10,7 +10,6 @@ Imports Singular.Misc
 Imports Singular.DataAnnotations
 Imports System.Data.SqlClient
 
-
 Namespace Maintenance
 
   <Serializable()>
@@ -45,7 +44,6 @@ Namespace Maintenance
       Inherits CriteriaBase(Of Criteria)
 
       Public Sub New()
-
 
       End Sub
 

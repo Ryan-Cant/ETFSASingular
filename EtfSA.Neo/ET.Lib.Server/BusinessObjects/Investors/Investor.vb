@@ -536,7 +536,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Foreign Investor value
     ''' </summary>
-    <Display(Name:="Requires investment advice", Description:="Determines investor requires investment advice")>
+    <Display(Name:="Requires investment advice", Description:="Determines if the investor requires investment advice")>
     Public Property RequiresInvestmentAdvice() As Boolean
       Get
         Return GetProperty(RequiresInvestmentAdviceProperty)

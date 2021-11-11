@@ -597,9 +597,7 @@
     [System.Web.Http.Route("upload-tax-detail-document")]
     public async Task<APIResponse> UploadTaxDetailDocument()
     {
-      _ = Request ?? throw new ArgumentNullException(nameof(Request));
 
-      // Check if the request contains multipart/form-data.
       var response = new APIResponse();
       var apiErrorList = new List<APIValidationMessage>();
 

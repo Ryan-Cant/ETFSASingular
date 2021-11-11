@@ -44,6 +44,5 @@
     /// </summary>
     public bool SendEmailOnly { get; set; }
 
-
   }
 }

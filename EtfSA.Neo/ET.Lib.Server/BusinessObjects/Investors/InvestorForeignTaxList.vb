@@ -10,7 +10,6 @@ Imports Singular.Misc
 Imports Singular.DataAnnotations
 Imports System.Data.SqlClient
 
-
 Namespace Investors
 
   <Serializable()>
@@ -45,7 +44,6 @@ Namespace Investors
       Inherits CriteriaBase(Of Criteria)
 
       Public Sub New()
-
 
       End Sub
 

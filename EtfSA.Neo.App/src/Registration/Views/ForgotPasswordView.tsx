@@ -30,8 +30,6 @@ export default class ForgotPasswordView extends Views.ViewBase<ForgotPasswordVM,
         const viewModel = this.viewModel;
 
         return (
-            <div>
-                <section>
                     <div className="reset-password">
                         {!viewModel.emailReceived &&
                             <Neo.Card title="Reset Password" >
@@ -63,8 +61,6 @@ export default class ForgotPasswordView extends Views.ViewBase<ForgotPasswordVM,
 
                         }
                     </div>
-                </section>
-            </div>
         );
     }
 }

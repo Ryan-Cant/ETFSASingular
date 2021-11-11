@@ -678,47 +678,48 @@
     [Route("update-investor-tax-details")]
     public APIResponse UpdateInvestorTaxDetail([System.Web.Http.FromBody()] Models.InvestorTaxDetail InvestorTaxDetailModel)
     {
-      var Investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
+      var investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
 
       try
       {
-        Investor.TaxNumber = String.IsNullOrEmpty(InvestorTaxDetailModel.TaxNumber) ? "0000000000" : InvestorTaxDetailModel.TaxNumber;
+        investor.TaxNumber = String.IsNullOrEmpty(InvestorTaxDetailModel.TaxNumber) ? "0000000000" : InvestorTaxDetailModel.TaxNumber;
 
         foreach (Models.InvestorForeignTax foreignTaxModel in InvestorTaxDetailModel.InvestorForeignTaxes) {
-          Investor.InvestorForeignTaxList.Add(new InvestorForeignTax
+          investor.InvestorForeignTaxList.Add(new InvestorForeignTax
           {
             CountryID = foreignTaxModel.CountryID,
             TaxNumber = foreignTaxModel.TaxNumber
           });
         };
 
-        var Response = new APIResponse();
-        Singular.SaveHelper Save = Investor.TrySave(typeof(InvestorList));
+        var response = new APIResponse();
+        Singular.SaveHelper save = investor.TrySave(typeof(InvestorList));
 
-        Response.GUID = Investor.Guid;
-        Response.ObjectType = Investor.GetType().Name;
-        Response.Success = Save.Success;
+        response.GUID = investor.Guid;
+        response.ObjectType = investor.GetType().Name;
+        response.Success = save.Success;
 
-       if (!Save.Success)
+       if (!save.Success)
         {
-          if (Save.Error is object)
+          if (save.Error is object)
           {
-            throw Save.Error;
+            throw save.Error;
           }
 
-          var ApiErrorList = new List<APIValidationMessage>();
-          APIHelpers.BuildErrorLists(ApiErrorList, Investor);
-          Response.APIValidationMessageList = ApiErrorList;
+          var apiErrorList = new List<APIValidationMessage>();
+          APIHelpers.BuildErrorLists(apiErrorList, investor);
+          response.APIValidationMessageList = apiErrorList;
         }
 
-        return Response;
+        return response;
       }
       catch (Csla.DataPortalException DataPortalEx)
       {
         var InnerEx = DataPortalEx.InnerException;
         if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
         {
-          throw new System.Web.HttpException(500, $"A database error occurred: ({Singular.Debug.RecurseExceptionMessage(InnerEx)}");
+          Singular.Web.WebError.LogError(DataPortalEx);
+          throw new System.Web.HttpException(500, $"An error has occurred. Please try again. If the error persists, please contact an administrator.");
         }
         else
         {

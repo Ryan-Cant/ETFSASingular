@@ -15,7 +15,6 @@ export default class InvestorForeignTax extends APIModelBase {
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
 
-
     }
 
     public toString(): string {
@@ -25,6 +24,5 @@ export default class InvestorForeignTax extends APIModelBase {
             return this.taxNumber;
         }
     }
-
 
 }

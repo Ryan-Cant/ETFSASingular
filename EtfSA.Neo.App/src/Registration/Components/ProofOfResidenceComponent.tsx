@@ -57,10 +57,10 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
     private viewModel = new ProofOfResidenceComponentVM();
 
     componentDidMount() {
-      this.appLayout.currentRegistrationState = RegistrationState.ProofOfResidence;
-      this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
-      this.appLayout.TotalRegistrationStateString = "Bank details";
-      this.appLayout.CurrentRegistrationStateString = "Proof of residence";
+        this.appLayout.currentRegistrationState = RegistrationState.ProofOfResidence;
+        this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
+        this.appLayout.TotalRegistrationStateString = "Bank details";
+        this.appLayout.CurrentRegistrationStateString = "Proof of residence";
         this.appLayout.sideBarState = "registration";
         this.appLayout.headerState = "show";
         this.viewModel.initialise();

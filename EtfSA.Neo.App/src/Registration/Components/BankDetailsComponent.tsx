@@ -61,10 +61,10 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
     private viewModel = new BankDetailsComponentVM();
 
     componentDidMount() {
-      this.appLayout.currentRegistrationState = RegistrationState.BankDetails;
-      this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
-      this.appLayout.TotalRegistrationStateString = "3rd party bank details";
-      this.appLayout.CurrentRegistrationStateString = "Bank details";
+        this.appLayout.currentRegistrationState = RegistrationState.BankDetails;
+        this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
+        this.appLayout.TotalRegistrationStateString = "3rd party bank details";
+        this.appLayout.CurrentRegistrationStateString = "Bank details";
         this.appLayout.sideBarState = "registration";
         this.appLayout.headerState = "show";
     }

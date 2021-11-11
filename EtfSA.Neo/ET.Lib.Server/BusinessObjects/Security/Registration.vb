@@ -357,7 +357,6 @@ Namespace Security
       MarkOld()
       BusinessRules.CheckRules()
 
-
     End Sub
 
     Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
