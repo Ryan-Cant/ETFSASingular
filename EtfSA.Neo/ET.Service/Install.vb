@@ -7,7 +7,7 @@ Namespace Installer
 
     Private serviceInstaller As ServiceInstaller
     Private processInstaller As ServiceProcessInstaller
-    Private Const SchedulerServiceName As String = "EtfSA.Service"
+    Private Const SchedulerServiceName As String = "EtfSA.Neo.Service"
 
     Public Sub New()
       ' Setup Base Class
