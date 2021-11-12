@@ -70,7 +70,6 @@
         var Doc = newDocument.Save();
         if (Doc != null)
         {
-
           var Investor = ET.Lib.Investors.Investor.GetInvestor();
           Investor.ForeignInvestor = Int32.Parse(IDType) == (int)ET.Lib.CommonData.Enums.IDType.Passport ? true : false;
           Investor.IDNo = IDNumber;
@@ -589,6 +588,75 @@
         }
       }
       return null;
+    }
+
+    /// <summary>
+    /// Inserts the supplied document and creates an Investor Document of Type Tax Document    
+    /// </summary>
+    [System.Web.Http.HttpPost]
+    [System.Web.Http.Route("upload-tax-detail-document")]
+    public async Task<APIResponse> UploadTaxDetailDocument()
+    {
+
+      var response = new APIResponse();
+      var apiErrorList = new List<APIValidationMessage>();
+
+      Singular.Documents.Document newDocument = await ConvertUploadedFileToSingularDocument();
+
+      try
+      {
+        // Save Document to be used by another controller
+        var doc = newDocument.Save();
+        if (doc != null)
+        {
+          var investorDocument = ET.Lib.Investors.InvestorDocument.NewInvestorDocument();
+          investorDocument.DocumentTypeID = (int)ET.Lib.CommonData.Enums.DocumentType.TaxDocument;
+          investorDocument.DocumentID = doc.DocumentID;
+
+          var save = investorDocument.TrySave(typeof(ET.Lib.Investors.InvestorDocumentList));
+          response.Success = save.Success;
+          response.GUID = investorDocument.Guid;
+
+          if (!save.Success)
+          {
+            if (save.Error != null)
+            {
+              throw save.Error;
+            }
+
+            APIHelpers.BuildErrorLists(apiErrorList, investorDocument);
+            response.APIValidationMessageList = apiErrorList;
+          }
+          else
+          {
+            // Verify Document using This Is Me Method
+            Singular.SystemSettings.General.ResetSettings<ET.Lib.SystemSettings.CodeFuncAPISettings>();
+            if (!Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CodeFuncAPISettings>().BypassFicaSubmit)
+            {
+              try
+              {
+                ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(doc, (int)ET.Lib.CommonData.Enums.DocumentType.TaxDocument);
+              }
+              catch (Exception)
+              {
+                throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Tax document upload failed.");
+              }
+            }
+          }
+        }
+      }
+      catch (Exception ex)
+      {
+        if (ex is System.Web.HttpException)
+        {
+          throw;
+        }
+        else
+        {
+          throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Document Failed to save");
+        }
+      }
+      return response;
     }
   }
 }

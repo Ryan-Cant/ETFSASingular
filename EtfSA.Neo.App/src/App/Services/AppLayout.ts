@@ -33,7 +33,7 @@ export default class AppLayout {
 
     //These states allow components on the front end to render a different version of the sidebar depending on which screen the user is on
     @observable.ref
-    public sideBarState?: "login" | "hidden" | "menu" = "menu";
+    public sideBarState?: "login" | "hidden" | "menu" | "registration" = "menu";
 
     //These states allow components on the front end to render a different version of the header depending on which screen the user is on
     @observable.ref

@@ -6,7 +6,8 @@ export enum MaintenanceDocumentType {
     TermsAndConditions = 3,
     PrivacyPolicy = 4,
     RetirementAnnuityMandate = 5,
-    DebitOrderAuthority = 6
+    DebitOrderAuthority = 6,
+    InvestmentAdviceMandate = 7
 }
 
 EnumHelper.decorateEnum(MaintenanceDocumentType, decorator => {

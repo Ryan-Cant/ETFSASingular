@@ -13,7 +13,7 @@ import { ValidationDisplayMode } from '@singularsystems/neo-core/dist/Validation
 
 interface IIdentificationComponentProps {
     taskRunner: ITaskRunner;
-    onRegisterStateChange: (state: RegistrationState) => void
+    onRegisterStateChange: (state: RegistrationState) => void;
 }
 
 @injectable()
@@ -75,7 +75,7 @@ export default class IdentificationComponent extends React.Component<IIdentifica
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate
         this.appLayout.TotalRegistrationStateString = "Political Sensitivity"
         this.appLayout.CurrentRegistrationStateString = "Identification"
-        this.appLayout.sideBarState = "hidden";
+        this.appLayout.sideBarState = "registration";
         this.appLayout.headerState = "show";
     }
 
@@ -172,7 +172,7 @@ export default class IdentificationComponent extends React.Component<IIdentifica
                                         allowedExtensions={viewModel.allowedExtensions}>
                                         <Neo.FileDropArea>
                                             <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
-                                            <p className="upload-text">Drag the front of your card here or browse to {!viewModel.documentIDUploaded ? "upload" : "update"}.</p>
+                                            <p className="upload-text">Drag the front of your card here or browse to {!viewModel.documentCardFrontUploaded ? "upload" : "update"}.</p>
                                             <p className="file-type-text">Jpeg or pdf</p>
                                             <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
                                         </Neo.FileDropArea>
@@ -191,7 +191,7 @@ export default class IdentificationComponent extends React.Component<IIdentifica
                                         allowedExtensions={viewModel.allowedExtensions}>
                                         <Neo.FileDropArea>
                                             <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
-                                            <p className="upload-text">Drag the back of your card here or browse to {!viewModel.documentIDUploaded ? "upload" : "update"}.</p>
+                                            <p className="upload-text">Drag the back of your card here or browse to {!viewModel.documentCardBackUploaded ? "upload" : "update"}.</p>
                                             <p className="file-type-text">Jpeg or pdf</p>
                                             <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
                                         </Neo.FileDropArea>

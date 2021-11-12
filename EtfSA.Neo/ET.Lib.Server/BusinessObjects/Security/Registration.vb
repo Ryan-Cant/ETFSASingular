@@ -16,9 +16,9 @@ Imports System.Data.SqlClient
 
 Namespace Security
 
-    <Serializable()> _
-    Public Class Registration
-        Inherits ETBusinessBase(Of Registration)
+  <Serializable()>
+  Public Class Registration
+    Inherits ETBusinessBase(Of Registration)
 
     Protected Const Password_Mask As String = "********"
 
@@ -38,9 +38,9 @@ Namespace Security
     End Property
 
     Public Shared FirstNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.FirstName, "First Name", " ")
-        ''' <summary>
-        ''' Gets and sets the First Name value
-        ''' </summary>
+    ''' <summary>
+    ''' Gets and sets the First Name value
+    ''' </summary>
     <Display(Name:="First Name", Description:=""),
     StringLength(200, ErrorMessage:="First Name cannot be more than 200 characters"), Required(AllowEmptyStrings:=False, ErrorMessage:="First Name is required")>
     Public Property FirstName() As String
@@ -146,6 +146,20 @@ Namespace Security
       End Get
       Set(ByVal Value As String)
         SetProperty(CellNoProperty, Value)
+      End Set
+    End Property
+
+    Public Shared SendEmailOnlyProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.SendEmailOnly)
+    ''' <summary>
+    ''' Gets and sets the Email Address value
+    ''' </summary>
+    <Display(Name:="Send Email Only", Description:="")>
+    Public Property SendEmailOnly() As Boolean
+      Get
+        Return GetProperty(SendEmailOnlyProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(SendEmailOnlyProperty, Value)
       End Set
     End Property
 
@@ -356,6 +370,7 @@ Namespace Security
       cm.Parameters.AddWithValue("@OTPTypeID", GetProperty(OTPTypeIDProperty))
       cm.Parameters.AddWithValue("@CellNo", GetProperty(CellNoProperty))
       cm.Parameters.AddWithValue("@OTP", GetProperty(OTPProperty))
+      cm.Parameters.AddWithValue("@SendEmailOnly", GetProperty(SendEmailOnlyProperty))
 
       If GetProperty(PasswordProperty) = Password_Mask Then
         'Password hasn't changed, the stored proc will ignore nulls.

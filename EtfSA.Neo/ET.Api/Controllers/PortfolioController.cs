@@ -22,6 +22,7 @@
     /// Returns all Portfolios for the Logged in Investor.
     /// </summary>
     [HttpGet]
+    [Route("get-portfolio-list")]
     public List<Models.Portfolio> GetPortfolioList()
     {
       return GetList(ET.Lib.Investors.PortfolioList.GetPortfolioList());
@@ -140,8 +141,62 @@
       {
         throw new System.Web.HttpException((int)HttpStatusCode.Conflict, "Portfolio already exists");
       }
-
       return Response;
+    }
+
+    /// <summary>
+    /// Creates a new Portfolio of the Portfolio Type specified in the request.
+    /// </summary>
+    /// <param name="Model"></param>
+    [HttpPost]
+    [Route("open-portfolio")]
+    public Api.APIResponse PortfolioOpen([System.Web.Http.FromBody()] Models.PortfolioSign Model)
+    {
+      try
+      {
+        var response = new Api.APIResponse();
+        var apiErrorList = new List<APIValidationMessage>();
+
+        var investor = ET.Lib.Investors.Investor.GetInvestor();
+
+        ET.Lib.Investors.Portfolio portfolio = ET.Lib.Investors.Portfolio.NewPortfolio();
+        portfolio.PortfolioTypeID = Model.PortfolioTypeID;
+
+        Singular.SaveHelper Save = portfolio.TrySave(typeof(ET.Lib.Investors.PortfolioList));
+
+        response.GUID = investor.Guid;
+        response.ObjectType = investor.GetType().Name;
+        response.Success = Save.Success;
+
+        if (!Save.Success)
+        {
+          if (Save.Error is object)
+          {
+            throw Save.Error;
+          }
+
+          APIHelpers.BuildErrorLists(apiErrorList, investor);
+          response.APIValidationMessageList = apiErrorList;
+        }
+
+        return response;
+      }
+      catch (Csla.DataPortalException DataPortalEx)
+      {
+        var InnerEx = DataPortalEx.InnerException;
+        if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
+        {
+          throw new System.Web.HttpException(500, $"A database error occurred: ({Singular.Debug.RecurseExceptionMessage(InnerEx)}");
+        }
+        else
+        {
+          throw;
+        }
+      }
+      catch (Exception)
+      {
+        throw;
+      }
     }
 
     /// <summary>
@@ -177,6 +232,58 @@
       }
 
       return PortfolioBalance;
+    }
+
+    /// <summary>
+    /// Creates a new Portfolio of the Portfolio Type specified in the request.
+    /// </summary>
+    /// <param name="Model"></param>
+    [HttpPost]
+    [Route("sign-portfolio")]
+    public Api.APIResponse SignPortfolio([FromUri] bool RequiresInvestmentAdvice)
+    {
+      try
+      {
+        var response = new Api.APIResponse();
+        var apiErrorList = new List<APIValidationMessage>();
+
+        var portfolioList = ET.Lib.Investors.PortfolioList.GetPortfolioList();
+
+        foreach (ET.Lib.Investors.Portfolio portfolio in portfolioList)
+        {
+          portfolio.TermsAcceptedDate = DateTime.Now;
+        }
+        if (RequiresInvestmentAdvice)
+        {
+          var investor = ET.Lib.Investors.Investor.GetInvestor();
+          investor.RequiresInvestmentAdvice = RequiresInvestmentAdvice;
+          investor.TrySave(typeof(ET.Lib.Investors.InvestorList));
+        }
+
+        portfolioList.Save();
+
+        response.GUID = portfolioList[0].Guid;
+        response.ObjectType = portfolioList[0].GetType().Name;
+        response.Success = true;
+
+        return response;
+      }
+      catch (Csla.DataPortalException DataPortalEx)
+      {
+        var InnerEx = DataPortalEx.InnerException;
+        if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
+        {
+          throw new System.Web.HttpException(500, $"A database error occurred: ({Singular.Debug.RecurseExceptionMessage(InnerEx)}");
+        }
+        else
+        {
+          throw;
+        }
+      }
+      catch (Exception)
+      {
+        throw;
+      }
     }
   }
 }

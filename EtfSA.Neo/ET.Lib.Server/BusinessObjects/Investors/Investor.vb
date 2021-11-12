@@ -531,6 +531,21 @@ Namespace Investors
         SetProperty(IDTypeIDProperty, Value)
       End Set
     End Property
+
+    Public Shared RequiresInvestmentAdviceProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.RequiresInvestmentAdvice)
+    ''' <summary>
+    ''' Gets and sets the Foreign Investor value
+    ''' </summary>
+    <Display(Name:="Requires investment advice", Description:="Determines if the investor requires investment advice")>
+    Public Property RequiresInvestmentAdvice() As Boolean
+      Get
+        Return GetProperty(RequiresInvestmentAdviceProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(RequiresInvestmentAdviceProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Child Lists "
@@ -566,6 +581,17 @@ Namespace Investors
           LoadProperty(InvestorDocumentListProperty, InvestorDocumentList.NewInvestorDocumentList())
         End If
         Return GetProperty(InvestorDocumentListProperty)
+      End Get
+    End Property
+
+    Public Shared InvestorForeignTaxListProperty As PropertyInfo(Of InvestorForeignTaxList) = RegisterProperty(Of InvestorForeignTaxList)(Function(c) c.InvestorForeignTaxList, "Investor Foreign Tax List")
+
+    Public ReadOnly Property InvestorForeignTaxList() As InvestorForeignTaxList
+      Get
+        If GetProperty(InvestorForeignTaxListProperty) Is Nothing Then
+          LoadProperty(InvestorForeignTaxListProperty, InvestorForeignTaxList.NewInvestorForeignTaxList())
+        End If
+        Return GetProperty(InvestorForeignTaxListProperty)
       End Get
     End Property
 #End Region
@@ -782,6 +808,7 @@ Namespace Investors
           LoadProperty(TaxFailedReasonProperty, .GetString(32))
           LoadProperty(IDTypeIDProperty, .GetInt32(33))
           LoadProperty(AddressLine3Property, .GetString(34))
+          LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(35))
           LoadProperty(ForeignInvestorProperty, .GetBoolean(36))
 
         End With
@@ -835,6 +862,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@HideTour", GetProperty(HideTourProperty))
       cm.Parameters.AddWithValue("@TaxFailedReason", GetProperty(TaxFailedReasonProperty))
       cm.Parameters.AddWithValue("@IDTypeID", GetProperty(IDTypeIDProperty))
+      cm.Parameters.AddWithValue("@RequiresInvestmentAdvice", GetProperty(RequiresInvestmentAdviceProperty))
 
       Return Sub()
                'Post Save
@@ -865,6 +893,10 @@ Namespace Investors
 
       If Me.InvestorCommunicationPreferenceList IsNot Nothing AndAlso Me.InvestorCommunicationPreferenceList.IsDirty Then
         UpdateChild(GetProperty(InvestorCommunicationPreferenceListProperty))
+      End If
+
+      If Me.InvestorForeignTaxList IsNot Nothing AndAlso Me.InvestorForeignTaxList.IsDirty Then
+        UpdateChild(GetProperty(InvestorForeignTaxListProperty))
       End If
 
     End Sub
