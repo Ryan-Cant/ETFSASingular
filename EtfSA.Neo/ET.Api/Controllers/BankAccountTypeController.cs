@@ -4,7 +4,7 @@ using System.Web.Http;
 namespace ET.Api
 {
   [Route("api/bank-account-type")]
-  public class BankAccountTypeController : Api.APIControllerBase<ET.Lib.Maintenance.BankAccountType, ET.Lib.Maintenance.BankAccountTypeList, Models.BankAccountType>
+  public class BankAccountTypeController : Api.APIReadOnlyControllerBase<ET.Lib.Maintenance.ROBankAccountType, ET.Lib.Maintenance.ROBankAccountTypeList, Models.BankAccountType>
   {
 
     /// <summary>
@@ -13,7 +13,7 @@ namespace ET.Api
     [HttpGet]
     public List<Models.BankAccountType> GetBankAccountTypeList()
     {
-      return GetList(ET.Lib.Maintenance.BankAccountTypeList.GetBankAccountTypeList());
+      return GetList(ET.Lib.Maintenance.ROBankAccountTypeList.GetROBankAccountTypeList());
     }
   }
 }

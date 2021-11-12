@@ -4,6 +4,7 @@
   using System;
   using System.Collections.Generic;
   using System.Data;
+  using System.Linq;
   using System.Net;
   using System.Web.Http;
 
@@ -678,19 +679,17 @@
     [Route("update-investor-tax-details")]
     public APIResponse UpdateInvestorTaxDetail([System.Web.Http.FromBody()] Models.InvestorTaxDetail InvestorTaxDetailModel)
     {
-      var investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
+      var investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new Exception("Investor not found");
 
       try
       {
         investor.TaxNumber = String.IsNullOrEmpty(InvestorTaxDetailModel.TaxNumber) ? "0000000000" : InvestorTaxDetailModel.TaxNumber;
 
-        foreach (Models.InvestorForeignTax foreignTaxModel in InvestorTaxDetailModel.InvestorForeignTaxes) {
-          investor.InvestorForeignTaxList.Add(new InvestorForeignTax
-          {
-            CountryID = foreignTaxModel.CountryID,
-            TaxNumber = foreignTaxModel.TaxNumber
-          });
-        };
+        investor.InvestorForeignTaxList.AddRange(InvestorTaxDetailModel.InvestorForeignTaxes.Select(c => new InvestorForeignTax
+        {
+          CountryID = c.CountryID,
+          TaxNumber = c.TaxNumber
+        }));
 
         var response = new APIResponse();
         Singular.SaveHelper save = investor.TrySave(typeof(InvestorList));
