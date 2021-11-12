@@ -32,14 +32,14 @@ Namespace Maintenance
       End Get
     End Property
 
-    Public Shared BankAccountTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.BankAccountType, "Bank Account Type", "")
+    Public Shared BankAccountTypeNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.BankAccountTypeName, "Bank Account Type", "")
     ''' <summary>
     ''' Gets the Bank Account Type value
     ''' </summary>
     <Display(Name:="Bank Account Type", Description:="")>
-    Public ReadOnly Property BankAccountType() As String
+    Public ReadOnly Property BankAccountTypeName() As String
       Get
-        Return GetProperty(BankAccountTypeProperty)
+        Return GetProperty(BankAccountTypeNameProperty)
       End Get
     End Property
 
@@ -66,7 +66,7 @@ Namespace Maintenance
 
     Public Overrides Function ToString() As String
 
-      Return Me.BankAccountType
+      Return Me.BankAccountTypeName
 
     End Function
 
@@ -88,7 +88,7 @@ Namespace Maintenance
 
       With sdr
         LoadProperty(BankAccountTypeIDProperty, .GetInt32(0))
-        LoadProperty(BankAccountTypeProperty, .GetString(1))
+        LoadProperty(BankAccountTypeNameProperty, .GetString(1))
         LoadProperty(GlobalBankAccountTypeProperty, .GetString(2))
       End With
 

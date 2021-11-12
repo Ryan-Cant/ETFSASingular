@@ -676,7 +676,7 @@
     /// Updates investor address details only.
     /// </summary>
     [HttpPut]
-    [Route("update-investor-tax-details")]
+    [Route("investor-tax-details")]
     public APIResponse UpdateInvestorTaxDetail([System.Web.Http.FromBody()] Models.InvestorTaxDetail InvestorTaxDetailModel)
     {
       var investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new Exception("Investor not found");
