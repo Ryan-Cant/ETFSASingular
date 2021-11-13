@@ -54,14 +54,16 @@ export default class MandateComponent extends React.Component<IMandataComponentP
     }
 
     public async signMandates() {
+        this.viewModel.taskRunner.run("Signing Mandates", async () => {
         var response = await this.viewModel.portfolioApiClient.portfolioSign(this.viewModel.requireInvestmentAdvice);
         if (response.data.success) {
-            NotifyUtils.addSuccess("Mandates signed", "You have successfully signed all mandates linked to your investment profile", NotificationDuration.Standard)
+            NotifyUtils.addSuccess("Mandates signed", "You have successfully signed all mandates linked to your investment profile", NotificationDuration.Standard);
             this.props.onRegisterStateChange(RegistrationState.AccountCreated);
         }
+    });
     }
 
-    private async downloadDocument(response: AxiosResponse<ArrayBuffer>) {
+    private async convertDocumentAndDownload(response: AxiosResponse<ArrayBuffer>) {
         const arr = new Uint8Array(response.data);
         const blob = new Blob([arr], { type: response.headers["content-type"] });
         let downloadUrl = URL.createObjectURL(blob),
@@ -78,29 +80,20 @@ export default class MandateComponent extends React.Component<IMandataComponentP
         }
     }
 
-    private downloadAdviceMandate() {
+    private downloadMaintenanceDocument(maintenanceDocumentType: MaintenanceDocumentType) {
         this.viewModel.taskRunner.run("Fetching Document", async () => {
-            var response = await this.viewModel.documentApiClient.fetchMaintenanceDocument(MaintenanceDocumentType.InvestmentAdviceMandate);
+            var response = await this.viewModel.documentApiClient.fetchMaintenanceDocument(maintenanceDocumentType);
             if (response) {
-                this.downloadDocument(response);
+                this.convertDocumentAndDownload(response);
             }
         });
     }
 
-    private downloadTermsAndConditions() {
-        this.viewModel.taskRunner.run("Fetching Document", async () => {
-            var response = await this.viewModel.documentApiClient.fetchMaintenanceDocument(MaintenanceDocumentType.TermsAndConditions);
-            if (response) {
-                this.downloadDocument(response);
-            }
-        });
-    }
-
-    public tcTextColor() {
+    private tcTextColor() {
         return this.viewModel.agreeToTerms ? "#369afe" : "#636e95";
     }
 
-    public adviceTextColor() {
+    private adviceTextColor() {
         return this.viewModel.requireInvestmentAdvice ? "#369afe" : "#636e95";
     }
 
@@ -115,11 +108,11 @@ export default class MandateComponent extends React.Component<IMandataComponentP
                             <p>Please sign and read the mandate below to proceed</p>
 
                             <Neo.FormGroup bind={viewModel.meta.agreeToTerms} label={"I agree to the terms"} style={{ color: this.tcTextColor() }} ></Neo.FormGroup>
-                            <Neo.Button variant="link" onClick={this.downloadTermsAndConditions.bind(this)}>Download terms and conditions</Neo.Button>
+                            <Neo.Button variant="link" onClick={() => this.downloadMaintenanceDocument(MaintenanceDocumentType.TermsAndConditions)}>Download terms and conditions</Neo.Button>
 
                             <Neo.FormGroup bind={viewModel.meta.requireInvestmentAdvice} label={"Do you need investment advice?"} style={{ color: this.adviceTextColor() }} ></Neo.FormGroup>
-                            <Neo.Button variant="link" onClick={this.downloadAdviceMandate.bind(this)}>Download advice mandate</Neo.Button>
-                            <p style={{ fontSize: "14px" }}>etfSA can act as your financial advisor. Annual fee 50BPS per annum.</p>
+                            <Neo.Button variant="link" onClick={() => this.downloadMaintenanceDocument(MaintenanceDocumentType.InvestmentAdviceMandate)}>Download advice mandate</Neo.Button>
+                            <p className={"financial-advisor-text"}>etfSA can act as your financial advisor. Annual fee 50BPS per annum.</p>
 
                             <div className="col-md-8">
                                 <Neo.Button className="next-step" onClick={this.signMandates.bind(this)} disabled={!viewModel.agreeToTerms} >NEXT STEP</Neo.Button>
