@@ -14,7 +14,6 @@ namespace ET.Api
 {
   public class WebApiApplication : HttpApplication
   {
-    public const string VersionNo = "2.0.0.0";
     public void Application_BeginRequest(object sender, EventArgs e)
     {
       System.Globalization.CultureInfo newCI = (System.Globalization.CultureInfo)System.Threading.Thread.CurrentThread.CurrentCulture.Clone();
