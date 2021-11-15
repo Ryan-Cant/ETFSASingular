@@ -236,9 +236,9 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared AddressLine1Property As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressLine1, "Address Line 1", "")
+    Public Shared AddressLine1Property As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressLine1, "Building or complex", "")
     ''' <summary>
-    ''' Gets and sets the Tax Number value
+    ''' Gets and sets the Address line 1 value
     ''' </summary>
     <Display(Name:="Building or complex", Description:=""),
     StringLength(100, ErrorMessage:="Building or complex cannot be more than 100 characters")>
@@ -251,12 +251,12 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared AddressLine2Property As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressLine2, "Address Line 2", "")
+    Public Shared AddressLine2Property As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressLine2, "Street address 1", "")
     ''' <summary>
-    ''' Gets and sets the Tax Number value
+    ''' Gets and sets the Address line 2 value
     ''' </summary>
-    <Display(Name:="Address Line 1", Description:=""),
-    StringLength(100, ErrorMessage:="Address Line 1 cannot be more than 100 characters")>
+    <Display(Name:="Street address 1", Description:=""),
+    StringLength(100, ErrorMessage:="Street address 1 cannot be more than 100 characters")>
     Public Property AddressLine2() As String
       Get
         Return GetProperty(AddressLine2Property)
@@ -266,12 +266,12 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared AddressLine3Property As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressLine3, "Address Line 2", "")
+    Public Shared AddressLine3Property As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressLine3, "Street address 2", "")
     ''' <summary>
-    ''' Gets and sets the Tax Number value
+    ''' Gets and sets the Address line 3
     ''' </summary>
-    <Display(Name:="Address Line 2", Description:=""),
-    StringLength(100, ErrorMessage:="Address Line 2 cannot be more than 100 characters")>
+    <Display(Name:="Street address 2", Description:=""),
+    StringLength(100, ErrorMessage:="Street address 2 cannot be more than 100 characters")>
     Public Property AddressLine3() As String
       Get
         Return GetProperty(AddressLine3Property)
@@ -531,6 +531,20 @@ Namespace Investors
         SetProperty(IDTypeIDProperty, Value)
       End Set
     End Property
+
+    Public Shared PoliticallyExposedPersonProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.PoliticallyExposedPerson)
+    ''' <summary>
+    ''' Gets and sets the Politically Exposed Person value
+    ''' </summary>
+    <Display(Name:="Politically Exposed Person?", Description:="Determines whether the investor is politically exposed")>
+    Public Property PoliticallyExposedPerson() As Boolean
+      Get
+        Return GetProperty(PoliticallyExposedPersonProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(PoliticallyExposedPersonProperty, Value)
+      End Set
+    End Property
 #End Region
 
 #Region " Child Lists "
@@ -783,7 +797,7 @@ Namespace Investors
           LoadProperty(IDTypeIDProperty, .GetInt32(33))
           LoadProperty(AddressLine3Property, .GetString(34))
           LoadProperty(ForeignInvestorProperty, .GetBoolean(36))
-
+          LoadProperty(PoliticallyExposedPersonProperty, .GetBoolean(37))
         End With
       End Using
 
@@ -821,6 +835,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@ProvinceID", Singular.Misc.ZeroNothingDBNull(ProvinceID))
       cm.Parameters.AddWithValue("@AddressLine1", GetProperty(AddressLine1Property))
       cm.Parameters.AddWithValue("@AddressLine2", GetProperty(AddressLine2Property))
+      cm.Parameters.AddWithValue("@AddressLine3", GetProperty(AddressLine3Property))
       cm.Parameters.AddWithValue("@City", GetProperty(CityProperty))
       cm.Parameters.AddWithValue("@Suburb", GetProperty(SuburbProperty))
       cm.Parameters.AddWithValue("@PostalCode", GetProperty(PostalCodeProperty))
@@ -835,6 +850,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@HideTour", GetProperty(HideTourProperty))
       cm.Parameters.AddWithValue("@TaxFailedReason", GetProperty(TaxFailedReasonProperty))
       cm.Parameters.AddWithValue("@IDTypeID", GetProperty(IDTypeIDProperty))
+      cm.Parameters.AddWithValue("@PoliticallyExposedPerson", GetProperty(PoliticallyExposedPersonProperty))
 
       Return Sub()
                'Post Save

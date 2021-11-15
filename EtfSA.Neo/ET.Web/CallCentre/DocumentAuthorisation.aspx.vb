@@ -85,6 +85,7 @@ Public Class DocumentAuthorisationVM
           .ProvinceID = investor.ProvinceID
           .AddressLine1 = investor.AddressLine1
           .AddressLine2 = investor.AddressLine2
+          .AddressLine3 = investor.AddressLine3
           .City = investor.City
           .Suburb = investor.Suburb
           .PostalCode = investor.PostalCode
@@ -93,6 +94,7 @@ Public Class DocumentAuthorisationVM
           .UserIDChanged = Singular.Security.CurrentIdentity.UserID
           .CreateDateTime = DateTime.Now
           .ChangeStatus = InvestorChangeStatus.OriginalRecord
+          .PoliticallyExposedPerson = investor.PoliticallyExposedPerson
         End With
 
         InvHistoryList.Save()
@@ -146,6 +148,7 @@ Public Class DocumentAuthorisationVM
           .ProvinceID = investor.ProvinceID
           .AddressLine1 = investor.AddressLine1
           .AddressLine2 = investor.AddressLine2
+          .AddressLine3 = investor.AddressLine3
           .City = investor.City
           .Suburb = investor.Suburb
           .PostalCode = investor.PostalCode
@@ -154,6 +157,7 @@ Public Class DocumentAuthorisationVM
           .UserIDChanged = Singular.Security.CurrentIdentity.UserID
           .CreateDateTime = DateTime.Now
           .ChangeStatus = InvestorChangeStatus.Pending
+          .PoliticallyExposedPerson = investor.PoliticallyExposedPerson
         End With
 
         InvHistoryList.Save()

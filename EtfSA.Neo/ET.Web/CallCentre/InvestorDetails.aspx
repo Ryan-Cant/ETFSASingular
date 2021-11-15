@@ -65,11 +65,13 @@
           .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
           .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine1)
           .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine2)
+          .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine3)
           .Helpers.ReadOnlyRowFor(Function(c) c.City)
           .Helpers.ReadOnlyRowFor(Function(c) c.Suburb)
           .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
           .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
           .Helpers.ReadOnlyRowFor(Function(c) c.CellNo)
+          .Helpers.ReadOnlyRowFor(Function(c) c.PoliticallyExposedPerson)
 
         End With
 
