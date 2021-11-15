@@ -3,6 +3,7 @@ import { Neo, Views } from '@singularsystems/neo-react';
 import LoginVM from './LoginVM';
 import { observer } from 'mobx-react';
 import { AppService, Types } from '../../Services/AppService';
+import ForgotPasswordView from '../../../Registration/Views/ForgotPasswordView';
 
 @observer
 export default class Login extends Views.ViewBase<LoginVM> {
@@ -17,6 +18,12 @@ export default class Login extends Views.ViewBase<LoginVM> {
         this.appLayout.sideBarState = "login";
         this.appLayout.headerState = "login";
         this.appLayout.menuVisible = true;
+    }
+
+    private forgotPassword(){
+        this.navigation.navigateToView(ForgotPasswordView);
+        this.appLayout.headerState = "show";
+        this.appLayout.sideBarState = "hidden";
     }
 
     public render() {
@@ -45,7 +52,7 @@ export default class Login extends Views.ViewBase<LoginVM> {
                                 <label style={{ marginLeft: "30%" }}>Username</label>
                                 <Neo.Input bind={loginDetails.meta.userName} style={{ width: "448px", marginLeft: "30%" }} />
 
-                                <Neo.Button variant="link" className="forgotPassword" >Forgot Password?</Neo.Button>
+                                <Neo.Button variant="link" className="forgotPassword" onClick={this.forgotPassword.bind(this)} >Forgot Password?</Neo.Button>
 
                                 <label style={{ marginLeft: "30%" }}>Password</label>
                                 <Neo.Input bind={loginDetails.meta.password} input={{ type: "password" }} style={{ width: "448px", marginLeft: "30%" }} />

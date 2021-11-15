@@ -12,7 +12,7 @@ import InvestorAddressDetail from '../../Models/Base/InvestorAddressDetail';
 
 export interface IProofOfResidenceComponentProps {
     taskRunner: ITaskRunner;
-    onRegisterStateChange: (state: RegistrationState) => void
+    onRegisterStateChange: (state: RegistrationState) => void;
 }
 
 @injectable()
@@ -61,7 +61,7 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
         this.appLayout.TotalRegistrationStateString = "Bank details";
         this.appLayout.CurrentRegistrationStateString = "Proof of residence";
-        this.appLayout.sideBarState = "hidden";
+        this.appLayout.sideBarState = "registration";
         this.appLayout.headerState = "show";
         this.viewModel.initialise();
     }

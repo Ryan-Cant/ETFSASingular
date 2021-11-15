@@ -4,6 +4,7 @@
   using System;
   using System.Collections.Generic;
   using System.Data;
+  using System.Linq;
   using System.Net;
   using System.Web.Http;
 
@@ -639,6 +640,65 @@
           cProc = cProc.Execute();
         }
         else if (!save.Success)
+        {
+          if (save.Error is object)
+          {
+            throw save.Error;
+          }
+
+          var apiErrorList = new List<APIValidationMessage>();
+          APIHelpers.BuildErrorLists(apiErrorList, investor);
+          response.APIValidationMessageList = apiErrorList;
+        }
+
+        return response;
+      }
+      catch (Csla.DataPortalException DataPortalEx)
+      {
+        var InnerEx = DataPortalEx.InnerException;
+        if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
+        {
+          Singular.Web.WebError.LogError(DataPortalEx);
+          throw new System.Web.HttpException(500, $"An error has occurred. Please try again. If the error persists, please contact an administrator.");
+        }
+        else
+        {
+          throw;
+        }
+      }
+      catch (Exception)
+      {
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// Updates investor address details only.
+    /// </summary>
+    [HttpPut]
+    [Route("investor-tax-details")]
+    public APIResponse UpdateInvestorTaxDetail([System.Web.Http.FromBody()] Models.InvestorTaxDetail InvestorTaxDetailModel)
+    {
+      var investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new Exception("Investor not found");
+
+      try
+      {
+        investor.TaxNumber = String.IsNullOrEmpty(InvestorTaxDetailModel.TaxNumber) ? "0000000000" : InvestorTaxDetailModel.TaxNumber;
+
+        investor.InvestorForeignTaxList.AddRange(InvestorTaxDetailModel.InvestorForeignTaxes.Select(c => new InvestorForeignTax
+        {
+          CountryID = c.CountryID,
+          TaxNumber = c.TaxNumber
+        }));
+
+        var response = new APIResponse();
+        Singular.SaveHelper save = investor.TrySave(typeof(InvestorList));
+
+        response.GUID = investor.Guid;
+        response.ObjectType = investor.GetType().Name;
+        response.Success = save.Success;
+
+       if (!save.Success)
         {
           if (save.Error is object)
           {

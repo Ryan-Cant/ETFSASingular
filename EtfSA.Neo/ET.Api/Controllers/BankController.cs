@@ -4,7 +4,7 @@
   using System.Web.Http;
 
   [Route("api/bank")]
-  public class BankController : APIControllerBase<ET.Lib.Maintenance.Bank, ET.Lib.Maintenance.BankList, Models.Bank>
+  public class BankController : APIReadOnlyControllerBase<ET.Lib.Maintenance.ROBank, ET.Lib.Maintenance.ROBankList, Models.Bank>
   {
     /// <summary>
     /// Returns all the Banks
@@ -12,7 +12,7 @@
     [HttpGet]
     public List<Models.Bank> GetBankList()
     {
-      return GetList(ET.Lib.Maintenance.BankList.GetBankList());
+      return GetList(ET.Lib.Maintenance.ROBankList.GetROBankList());
     }
   }
 }

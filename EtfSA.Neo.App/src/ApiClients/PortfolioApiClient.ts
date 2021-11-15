@@ -9,19 +9,28 @@ import { PortfolioSign } from '../Models/Registration/Portfolio';
 export interface IPortfolioApiClient {
 
     /**
-     * Method used to create and sign a new portfolio for an investor.
-     */
-    openPortfolio(PortfolioSign: Model.PlainObject<PortfolioSign>): AxiosPromise<Model.PlainObject<APIResponse>>;
+    * Method used to create new portfolio for an investor.
+    */
+    portfolioOpen(PortfolioSign: Model.PlainObject<PortfolioSign>): AxiosPromise<Model.PlainObject<APIResponse>>;
+
+    /**
+    * Method used to sign all portfolios linked to an investor.
+    */
+    portfolioSign(RequiresInvestmentAdvice: boolean): AxiosPromise<Model.PlainObject<APIResponse>>;
 }
 
 @injectable()
 export default class PortfolioApiClient extends Data.ApiClientBase implements IPortfolioApiClient {
 
     constructor(config = AppService.get(Types.Config)) {
-        super(`${config.apiPath}`);
+        super(`${config.apiPath}/portfolio`);
     }
 
-    public openPortfolio(PortfolioSign: Model.PlainObject<PortfolioSign>): AxiosPromise<Model.PlainObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}/Portfolio/PortfolioOpenAndSign`, PortfolioSign)
+    public portfolioOpen(PortfolioSign: Model.PlainObject<PortfolioSign>): AxiosPromise<Model.PlainObject<APIResponse>> {
+        return this.axios.post(`${this.apiPath}/open-portfolio`, PortfolioSign)
+    }
+
+    public portfolioSign(RequiresInvestmentAdvice: boolean): AxiosPromise<Model.PlainObject<APIResponse>> {
+        return this.axios.post(`${this.apiPath}/sign-portfolio?RequiresInvestmentAdvice=${RequiresInvestmentAdvice}`)
     }
 }

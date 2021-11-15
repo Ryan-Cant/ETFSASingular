@@ -11,7 +11,7 @@ import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 
 export interface IPoliticalSensitivityComponentProps {
     taskRunner: ITaskRunner;
-    onRegisterStateChange: (state: RegistrationState) => void
+    onRegisterStateChange: (state: RegistrationState) => void;
 }
 
 @injectable()
@@ -48,7 +48,7 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate
         this.appLayout.TotalRegistrationStateString = "Proof of residence"
         this.appLayout.CurrentRegistrationStateString = "Political Sensitivity"
-        this.appLayout.sideBarState = "hidden";
+        this.appLayout.sideBarState = "registration";
         this.appLayout.headerState = "show";
     }
 

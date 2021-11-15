@@ -13,6 +13,7 @@ import { IPoliticalSensitivityApiClient } from './ApiClients/PoliticalSensitivit
 import { IProvinceApiClient } from './ApiClients/ProvinceApiClient';
 import { IBankApiClient } from './ApiClients/BankApiClient';
 import { IBankAccountTypeApiClient } from './ApiClients/BankAccountTypeApiClient';
+import { ICountryApiClient } from './ApiClients/CountryApiClient';
 
 const Types = {
     ApiClients: {
@@ -24,6 +25,7 @@ const Types = {
         ProvinceApiClient: new AppServices.ServiceIdentifier<IProvinceApiClient>("ProvinceApiClient"),
         BankApiClient: new AppServices.ServiceIdentifier<IBankApiClient>("BankApiClient"),
         BankAccountTypeApiClient: new AppServices.ServiceIdentifier<IBankAccountTypeApiClient>("BankAccountTypeApiClient"),
+        CountryApiClient: new AppServices.ServiceIdentifier<ICountryApiClient>("CountryApiClient"),
     },
     Services: {
         AppAuthenticationService: AppServices.NeoTypes.Security.AuthenticationService.asType<HeaderTokenAuthService>(),
