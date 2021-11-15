@@ -2,7 +2,7 @@
 <Settings>
   <Connection>
     <ServerName>SINGSQLJHBDEV\SQL14</ServerName>
-    <DatabaseName>EtfSA_Dev</DatabaseName>
+    <DatabaseName>EtfSA_Neo_Dev</DatabaseName>
     <IntegratedSecurityInd>True</IntegratedSecurityInd>
   </Connection>
 </Settings>
