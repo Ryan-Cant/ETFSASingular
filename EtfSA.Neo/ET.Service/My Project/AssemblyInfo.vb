@@ -8,10 +8,10 @@ Imports System.Runtime.InteropServices
 
 ' Review the values of the assembly attributes
 
-<Assembly: AssemblyTitle("ET.Service")>
+<Assembly: AssemblyTitle("ET.Neo.Service")>
 <Assembly: AssemblyDescription("")>
 <Assembly: AssemblyCompany("Singular Systems")>
-<Assembly: AssemblyProduct("ET.Service")>
+<Assembly: AssemblyProduct("ET.Neo.Service")>
 <Assembly: AssemblyCopyright("Copyright © Singular Systems 2021")>
 <Assembly: AssemblyTrademark("")> 
 
