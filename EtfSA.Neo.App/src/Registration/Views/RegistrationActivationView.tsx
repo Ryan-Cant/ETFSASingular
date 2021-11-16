@@ -6,9 +6,8 @@ import { AppService, Types } from '../../App/Services/AppService';
 import Login from '../../App/Views/Security/Login';
 import RegisterView from '../../Registration/Views/RegisterView';
 
-
 class RegistrationToken {
-    public token = {}
+    public token = { required: true, isQuery: true }
 }
 
 @observer
