@@ -18,7 +18,7 @@ export default class FileManagerView extends Views.ViewBase {
         this.unSelectedFile = new FileModel();
         this.selectedFile = new FileModel();
         this.selectedFile.documentId = Utils.uuidv4();
-        this.selectedFile.document = new this.selectedFile.meta.document.propertyInfo.type();
+        // this.selectedFile.document = new this.selectedFile.meta.document.propertyInfo.type();
         this.selectedFile.document!.fileName = "Document.pdf";
 
         this.selectedFile2 = this.selectedFile.clone();
