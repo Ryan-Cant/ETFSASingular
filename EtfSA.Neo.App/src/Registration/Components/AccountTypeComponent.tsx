@@ -53,7 +53,7 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
         this.appLayout.TotalRegistrationStateString = "Identification";
         this.appLayout.CurrentRegistrationStateString = "Account Type";
-        this.appLayout.sideBarState = "hidden";
+        this.appLayout.sideBarState = "registration";
         this.appLayout.headerState = "show";
     }
 
@@ -103,7 +103,7 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
     };
 
     public async createPortfolio(portfolioSign: PortfolioSign) {
-        var response = await this.props.viewModel.portfolioApiClient.openPortfolio(portfolioSign.toJSObject());
+        var response = await this.props.viewModel.portfolioApiClient.portfolioOpen(portfolioSign.toJSObject());
         var account = portfolioSign.portfolioTypeID === PortfolioType.TaxFree ? "Tax free" : "Discretionary";
         if (response.data.success) {
             this.props.viewModel.notifications.addSuccess("Account Selected", account + " account selected successfully", NotificationDuration.Standard);

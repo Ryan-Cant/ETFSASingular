@@ -13,7 +13,7 @@ import { MaintenanceDocumentType } from '../../Models/Base/Enums/MaintenanceDocu
 
 export interface IBankDetailsComponentProps {
     taskRunner: ITaskRunner;
-    onRegisterStateChange: (state: RegistrationState) => void
+    onRegisterStateChange: (state: RegistrationState) => void;
 }
 
 @injectable()
@@ -65,7 +65,7 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
         this.appLayout.TotalRegistrationStateString = "3rd party bank details";
         this.appLayout.CurrentRegistrationStateString = "Bank details";
-        this.appLayout.sideBarState = "hidden";
+        this.appLayout.sideBarState = "registration";
         this.appLayout.headerState = "show";
     }
 

@@ -12,6 +12,9 @@ import IdentificationComponent from '../Components/IdentificationComponent';
 import PoliticalSensitivityComponent from '../Components/PoliticalSensitivityComponent';
 import ProofOfResidenceComponent from '../Components/ProofOfResidenceComponent';
 import BankDetailsComponent from '../Components/BankDetailsComponent';
+import TaxDetailsComponent from '../Components/TaxDetailsComponent';
+import MandateComponent from '../Components/MandateComponent';
+import AccountCreatedComponent from '../Components/AccountCreatedComponent';
 
 class LoginParameter {
 
@@ -76,6 +79,26 @@ export default class RegisterView extends Views.ViewBase<RegisterVM, LoginParame
                         <BankDetailsComponent
                             taskRunner={this.taskRunner}
                             onRegisterStateChange={state => this.viewModel.registerParams.registrationState = state} />
+                    </div>
+                }
+                {this.viewModel.registerParams.registrationState === RegistrationState.TaxDetails &&
+                    <div className="col-md-8">
+                        <TaxDetailsComponent
+                            taskRunner={this.taskRunner}
+                            onRegisterStateChange={state => this.viewModel.registerParams.registrationState = state} />
+                    </div>
+                }
+                {this.viewModel.registerParams.registrationState === RegistrationState.Mandate &&
+                    <div className="col-md-8">
+                        <MandateComponent
+                            taskRunner={this.taskRunner}
+                            onRegisterStateChange={state => this.viewModel.registerParams.registrationState = state} />
+                    </div>
+                }
+                {this.viewModel.registerParams.registrationState === RegistrationState.AccountCreated &&
+                    <div className="col-md-8">
+                        <AccountCreatedComponent
+                            taskRunner={this.taskRunner} />
                     </div>
                 }
             </div>

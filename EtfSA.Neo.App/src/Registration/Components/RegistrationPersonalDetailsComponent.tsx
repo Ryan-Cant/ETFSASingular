@@ -49,7 +49,7 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate
         this.appLayout.TotalRegistrationStateString = "Account Type"
         this.appLayout.CurrentRegistrationStateString = "Personal Details"
-        this.appLayout.sideBarState = "hidden";
+        this.appLayout.sideBarState = "registration";
         this.appLayout.headerState = "show";
     }
 

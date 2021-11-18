@@ -29,7 +29,7 @@ export default class Footer extends React.Component {
                         </div>
                     </div>
                 }
-                {layout.sideBarState === "hidden" &&
+                {layout.sideBarState !== "login" &&
                     <div className="app-footer-wrapper-hidden">
                         <img src={customDivider} alt="custom-divider-hidden" className="customDivider-hidden" />
                         <div className="app-footer-hidden">

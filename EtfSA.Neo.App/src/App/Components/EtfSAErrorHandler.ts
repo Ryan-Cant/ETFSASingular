@@ -4,6 +4,8 @@ import { AxiosError } from "axios";
 
 export class EtfSAErrorHandler extends Components.ErrorHandler {
     public parseAxiosError(header: string, body: string, error: AxiosError): IErrorDisplay {
+        
+        body = body.replace("Cannot continue due to the following validation errors:", "");
 
         const errorDisplay: IErrorDisplay = { header: header, body: body, statusText: error.message, statusCode: error.response?.status } as IErrorDisplay
 

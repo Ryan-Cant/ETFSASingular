@@ -38,10 +38,19 @@ export interface IDocumentApiClient {
 
     /**
      * Uploads a debit order authority document.
-     * Note: This method returns the url of the proof of address api endpoint. It performs no logic.
+     * Note: This method returns the url of the debit order authority api endpoint. It performs no logic.
      * @returns Status.
      */
     getDebitOrderAuthorityUploadUrl(): string
+
+    
+    /**
+     * Uploads a tax detail document.
+     * Note: This method returns the url of the tax detail api endpoint. It performs no logic.
+     * @returns Status.
+     */
+     getTaxDetailsDocumentURL(): string
+
 
 }
 
@@ -74,6 +83,10 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
 
     public getDebitOrderAuthorityUploadUrl(): string {
         return `${this.apiPath}/upload-debit-order-authority`;
+    }
+
+    public getTaxDetailsDocumentURL(): string {
+        return `${this.apiPath}/upload-tax-detail-document`;   
     }
 
 }

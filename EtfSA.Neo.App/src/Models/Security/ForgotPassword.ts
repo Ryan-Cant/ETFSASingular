@@ -1,9 +1,11 @@
-import { NeoModel, Validation } from '@singularsystems/neo-core';
+import { NeoModel, Rules, Validation } from '@singularsystems/neo-core';
 import APIModelBase from '../ApiModelBase';
 
 @NeoModel
 export default class ForgotPassword extends APIModelBase {
 
+    @Rules.Required()
+    @Rules.EmailAddress()
     public emailAddress: string = "";
 
     // Client only properties / methods

@@ -80,6 +80,7 @@
     {
       try
       {
+
         var Reg = new Registration();
         APIHelpers.BuildObjectFromModel(Reg, RegisterModel);
 
@@ -224,7 +225,7 @@
     public APIResponse UpdatePassword([System.Web.Http.FromBody] Models.UpdatePassword UpdatePasswordModel)
     {
       var Response = new Api.APIResponse();
-      Response.ObjectType = "UpdatePassword";
+      Response.ObjectType = "Update Password";
       string Message = "";
       Singular.Security.Security.PasswordPolicy.ValidatePassword(UpdatePasswordModel.NewPassword, ref Message);
 
@@ -232,7 +233,7 @@
       {
         var ae = new Api.APIValidationMessage();
         ae.Detail = Message;
-        ae.PrimaryProperty = "UpdatePassword";
+        ae.PrimaryProperty = "Update Password";
         var ApiErrorList = new List<Api.APIValidationMessage>();
         ApiErrorList.Add(ae);
         Response.APIValidationMessageList = ApiErrorList;
@@ -250,13 +251,13 @@
       cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
       cProc = cProc.Execute();
 
-      Response.Success = (int)cProc.DataRow[0] != 0;
+      Response.Success = (bool)cProc.DataRow[0];
 
       if (!Response.Success)
       {
         var ae = new Api.APIValidationMessage();
         ae.Detail = cProc.DataRow[1].ToString();
-        ae.PrimaryProperty = "UpdatePassword";
+        ae.PrimaryProperty = "Update Password";
         var ApiErrorList = new List<Api.APIValidationMessage>();
         ApiErrorList.Add(ae);
         Response.APIValidationMessageList = ApiErrorList;

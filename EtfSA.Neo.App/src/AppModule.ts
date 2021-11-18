@@ -20,6 +20,7 @@ import PoliticalSensitivityApiClient from './ApiClients/PoliticalSensitivityApiC
 import ProvinceApiClient from './ApiClients/ProvinceApiClient';
 import BankApiClient from './ApiClients/BankApiClient';
 import BankAccountTypeApiClient from './ApiClients/BankAccountTypeApiClient';
+import CountryApiClient from './ApiClients/CountryApiClient';
 
 const appModule = new AppServices.Module("App", container => {
 
@@ -41,6 +42,7 @@ const appModule = new AppServices.Module("App", container => {
     container.bind(Types.ApiClients.ProvinceApiClient).to(ProvinceApiClient).inSingletonScope();
     container.bind(Types.ApiClients.BankApiClient).to(BankApiClient).inSingletonScope();
     container.bind(Types.ApiClients.BankAccountTypeApiClient).to(BankAccountTypeApiClient).inSingletonScope();
+    container.bind(Types.ApiClients.CountryApiClient).to(CountryApiClient).inSingletonScope();
 
     // Services
     container.bind(Types.Services.AppDataCache).to(AppDataService).inSingletonScope();

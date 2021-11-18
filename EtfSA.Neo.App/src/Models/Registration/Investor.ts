@@ -1,7 +1,8 @@
-import { Attributes, ModelBase, NeoModel, Utils, Validation } from '@singularsystems/neo-core';
+import { Attributes, NeoModel, Utils, Validation } from '@singularsystems/neo-core';
+import APIModelBase from '../Library/APIModelBase';
 
 @NeoModel
-export default class Investor extends ModelBase {
+export default class Investor extends APIModelBase {
 
     public investorID: number = 0;
 
@@ -77,6 +78,8 @@ export default class Investor extends ModelBase {
     public investorFICAStatusTaxNumber: number = 0;
 
     public taxStatusReason: string = "";
+
+    public requiresInvestmentAdvice: boolean = false;
 
     // Client only properties / methods
 
