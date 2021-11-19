@@ -163,6 +163,7 @@
           .Helpers.EditorRowFor(Function(c) c.ProvinceID)
           .Helpers.EditorRowFor(Function(c) c.AddressLine1)
           .Helpers.EditorRowFor(Function(c) c.AddressLine2)
+          .Helpers.EditorRowFor(Function(c) c.AddressLine3)
           .Helpers.EditorRowFor(Function(c) c.City)
           .Helpers.EditorRowFor(Function(c) c.Suburb)
           .Helpers.EditorRowFor(Function(c) c.PostalCode)

@@ -85,6 +85,7 @@ Public Class DocumentAuthorisationVM
           .ProvinceID = investor.ProvinceID
           .AddressLine1 = investor.AddressLine1
           .AddressLine2 = investor.AddressLine2
+          .AddressLine3 = investor.AddressLine3
           .City = investor.City
           .Suburb = investor.Suburb
           .PostalCode = investor.PostalCode
@@ -146,6 +147,7 @@ Public Class DocumentAuthorisationVM
           .ProvinceID = investor.ProvinceID
           .AddressLine1 = investor.AddressLine1
           .AddressLine2 = investor.AddressLine2
+          .AddressLine3 = investor.AddressLine3
           .City = investor.City
           .Suburb = investor.Suburb
           .PostalCode = investor.PostalCode
