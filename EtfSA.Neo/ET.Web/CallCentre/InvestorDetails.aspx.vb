@@ -84,7 +84,6 @@ Public Class InvestorDetailsVM
       .PostalCode = InvestorHistory.PostalCode
       .CellNo = InvestorHistory.CellNo
       .EmailAddress = InvestorHistory.EmailAddress
-      .PoliticallyExposedPerson = InvestorHistory.PoliticallyExposedPerson
     End With
     Dim SaveHelper = Investor.TrySave(GetType(InvestorList))
     If SaveHelper.Success Then

@@ -71,7 +71,6 @@
           .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
           .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
           .Helpers.ReadOnlyRowFor(Function(c) c.CellNo)
-          .Helpers.ReadOnlyRowFor(Function(c) c.PoliticallyExposedPerson)
 
         End With
 

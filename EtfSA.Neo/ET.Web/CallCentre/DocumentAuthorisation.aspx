@@ -169,7 +169,6 @@
           .Helpers.EditorRowFor(Function(c) c.PostalCode)
           .Helpers.EditorRowFor(Function(c) c.EmailAddress)
           .Helpers.EditorRowFor(Function(c) c.CellNo)
-          .Helpers.EditorRowFor(Function(c) c.PoliticallyExposedPerson)
           With .Helpers.Button("Save")
             .AddBinding(Singular.Web.KnockoutBindingString.click, "checkDuplicate($data)")
           End With

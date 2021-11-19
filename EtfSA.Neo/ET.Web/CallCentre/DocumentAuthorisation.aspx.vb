@@ -94,7 +94,6 @@ Public Class DocumentAuthorisationVM
           .UserIDChanged = Singular.Security.CurrentIdentity.UserID
           .CreateDateTime = DateTime.Now
           .ChangeStatus = InvestorChangeStatus.OriginalRecord
-          .PoliticallyExposedPerson = investor.PoliticallyExposedPerson
         End With
 
         InvHistoryList.Save()
@@ -157,7 +156,6 @@ Public Class DocumentAuthorisationVM
           .UserIDChanged = Singular.Security.CurrentIdentity.UserID
           .CreateDateTime = DateTime.Now
           .ChangeStatus = InvestorChangeStatus.Pending
-          .PoliticallyExposedPerson = investor.PoliticallyExposedPerson
         End With
 
         InvHistoryList.Save()

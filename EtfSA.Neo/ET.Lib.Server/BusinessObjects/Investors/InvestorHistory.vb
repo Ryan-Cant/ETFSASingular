@@ -342,20 +342,6 @@ Namespace Investors
       End Get
     End Property
 
-    Public Shared PoliticallyExposedPersonProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.PoliticallyExposedPerson, "Politically Exposed Person?", 0)
-    ''' <summary>
-    ''' Gets and sets the Politically Exposed Person value
-    ''' </summary>
-    <Display(Name:="Politically Exposed Person?", Description:="Indicates whether or not an individual is politically exposed")>
-    Public Property PoliticallyExposedPerson() As Boolean
-      Get
-        Return GetProperty(PoliticallyExposedPersonProperty)
-      End Get
-      Set(Value As Boolean)
-        SetProperty(PoliticallyExposedPersonProperty, Value)
-      End Set
-    End Property
-
 #End Region
 
 #Region " Methods "
@@ -448,7 +434,6 @@ Namespace Investors
           LoadProperty(EmailAddressProperty, .GetString(18))
           LoadProperty(CellNoProperty, .GetString(19))
           LoadProperty(AddressLine3Property, .GetString(20))
-          LoadProperty(PoliticallyExposedPersonProperty, .GetBoolean(21))
         End With
       End Using
 
@@ -482,7 +467,6 @@ Namespace Investors
       cm.Parameters.AddWithValue("@ChangeStatus", GetProperty(ChangeStatusProperty))
       cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))
       cm.Parameters.AddWithValue("@CellNo", GetProperty(CellNoProperty))
-      cm.Parameters.AddWithValue("@PoliticallyExposedPerson", GetProperty(PoliticallyExposedPersonProperty))
 
       Return Sub(scm)
                ' Post Save
