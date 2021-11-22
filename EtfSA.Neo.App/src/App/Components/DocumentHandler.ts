@@ -22,8 +22,7 @@ export default class DcoumentHandler  {
                 a.click();
             } else {
                 window.open(a.href);
-            }
-           
+            }           
         }
     }
 
