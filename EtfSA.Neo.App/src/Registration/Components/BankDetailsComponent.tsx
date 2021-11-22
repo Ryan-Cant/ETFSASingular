@@ -114,7 +114,7 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
         this.viewModel.taskRunner.run("Downloading Debit Order Authority Form", async (opt) => {
             var response = await this.viewModel.documentApiClient.fetchMaintenanceDocument(MaintenanceDocumentType.DebitOrderAuthority);
             if (response) {
-                this.viewModel.documentHandler.convertAndViewDocument(response, true)
+                this.viewModel.documentHandler.convertAndDownloadDocument(response, true)
             }
         });
     }
