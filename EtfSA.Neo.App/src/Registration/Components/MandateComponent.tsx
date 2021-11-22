@@ -7,7 +7,7 @@ import { injectable } from 'inversify';
 import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
 import { MaintenanceDocumentType } from '../../Models/Base/Enums/MaintenanceDocumentType';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
-import { AxiosResponse } from 'axios';
+import DocumentHandler from '../../App/Components/DocumentHandler'
 
 export interface IMandataComponentProps {
     taskRunner: ITaskRunner;
@@ -28,6 +28,8 @@ export class MandateComponentVM extends Views.ViewModelBase {
 
         super(taskRunner);
     }
+
+    public documentHandler = new DocumentHandler();
 
     public agreeToTerms: boolean = false;
 
@@ -63,28 +65,11 @@ export default class MandateComponent extends React.Component<IMandataComponentP
     });
     }
 
-    private async convertDocumentAndDownload(response: AxiosResponse<ArrayBuffer>) {
-        const arr = new Uint8Array(response.data);
-        const blob = new Blob([arr], { type: response.headers["content-type"] });
-        let downloadUrl = URL.createObjectURL(blob),
-            filename = response.headers.x_filename;
-
-        let a = document.createElement('a');
-        if (typeof a.download === "undefined") {
-            window.location.href = downloadUrl;
-        } else {
-            a.href = downloadUrl;
-            a.download = filename;
-            document.body.append(a);
-            a.click();
-        }
-    }
-
     private downloadMaintenanceDocument(maintenanceDocumentType: MaintenanceDocumentType) {
         this.viewModel.taskRunner.run("Fetching Document", async () => {
             var response = await this.viewModel.documentApiClient.fetchMaintenanceDocument(maintenanceDocumentType);
             if (response) {
-                this.convertDocumentAndDownload(response);
+                this.viewModel.documentHandler.convertAndDownloadDocument(response, true)
             }
         });
     }

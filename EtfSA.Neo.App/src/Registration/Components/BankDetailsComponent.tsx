@@ -10,6 +10,7 @@ import APIResponse from '../../Models/APIResponse';
 import InvestorBankDetail from '../../Models/Base/InvestorBankDetail';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import { MaintenanceDocumentType } from '../../Models/Base/Enums/MaintenanceDocumentType';
+import DocumentHandler from '../../App/Components/DocumentHandler'
 
 export interface IBankDetailsComponentProps {
     taskRunner: ITaskRunner;
@@ -48,6 +49,8 @@ export class BankDetailsComponentVM extends Views.ViewModelBase {
     public debitOrderAuthorityUploaded: boolean = false;
 
     public saveErrorOccured: boolean = false;
+    
+    public documentHandler = new DocumentHandler();
 
     initialise() {
     }
@@ -111,20 +114,7 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
         this.viewModel.taskRunner.run("Downloading Debit Order Authority Form", async (opt) => {
             var response = await this.viewModel.documentApiClient.fetchMaintenanceDocument(MaintenanceDocumentType.DebitOrderAuthority);
             if (response) {
-                const arr = new Uint8Array(response.data);
-                const blob = new Blob([arr], { type: response.headers["content-type"] });
-                let downloadUrl = URL.createObjectURL(blob),
-                    filename = response.headers.x_filename;
-
-                let a = document.createElement('a');
-                if (typeof a.download === "undefined") {
-                    window.location.href = downloadUrl;
-                } else {
-                    a.href = downloadUrl;
-                    a.download = filename;
-                    document.body.append(a);
-                    a.click();
-                }
+                this.viewModel.documentHandler.convertAndDownloadDocument(response, true)
             }
         });
     }
