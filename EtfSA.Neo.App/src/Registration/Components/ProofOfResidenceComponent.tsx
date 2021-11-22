@@ -33,7 +33,7 @@ export class ProofOfResidenceComponentVM extends Views.ViewModelBase {
 
     public investorAddressDetail = new InvestorAddressDetail();
 
-    public allowedExtensions: string[] = [".jpeg", ".pdf",];
+    public allowedExtensions: string[] = [".jpg", ".jpeg", ".pdf",];
 
     public proofOfAddressUploaded: boolean = false;
 
@@ -61,8 +61,6 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
         this.appLayout.TotalRegistrationStateString = "Bank details";
         this.appLayout.CurrentRegistrationStateString = "Proof of residence";
-        this.appLayout.sideBarState = "registration";
-        this.appLayout.headerState = "show";
         this.viewModel.initialise();
     }
 

@@ -1,66 +1,61 @@
 import React from 'react';
-import { Neo, Views } from '@singularsystems/neo-react';
+import { Neo } from '@singularsystems/neo-react';
+import ETViewBase from '../ETViewBase';
 import LoginVM from './LoginVM';
 import { observer } from 'mobx-react';
-import { AppService, Types } from '../../Services/AppService';
-import ForgotPasswordView from '../../../Registration/Views/ForgotPasswordView';
+import ForgotPasswordView from './ForgotPasswordView';
 
 @observer
-export default class Login extends Views.ViewBase<LoginVM> {
+export default class Login extends ETViewBase<LoginVM> {
 
     constructor(props: unknown) {
         super("Login", LoginVM, props);
+
+        this.hideHeader = true;
+        this.sidebarType = "main-logo";
+
+        this.forgotPassword = this.forgotPassword.bind(this);
     }
 
-    private appLayout = AppService.get(Types.Services.AppLayout);
-
-    componentDidMount() {
-        this.appLayout.sideBarState = "login";
-        this.appLayout.headerState = "login";
-        this.appLayout.menuVisible = true;
-    }
-
-    private forgotPassword(){
+    private forgotPassword(e: React.MouseEvent<HTMLAnchorElement>) {
+        e.preventDefault()
         this.navigation.navigateToView(ForgotPasswordView);
-        this.appLayout.headerState = "show";
-        this.appLayout.sideBarState = "hidden";
     }
 
     public render() {
         const loginDetails = this.viewModel.loginDetails;
 
         return (
-            <div>
+            <div className="login-page">
                 <section>
                     <div>
-                        <div className="accountSignUp">
-                            <Neo.Button className="signUpButton" onClick={() => this.viewModel.register()}>Sign Up</Neo.Button>
-                            <label className="accountWording">Don't have an account?</label>
+                        <div className="account-sign-up">
+                            <span>Don't have an account?</span>
+                            <Neo.Button className="ml-3" isOutline onClick={() => this.viewModel.register()}>Sign Up</Neo.Button>
+                            
                         </div>
                     </div>
                 </section>
 
                 <section>
-                    <div>
-                        <Neo.Card title="" className={"loginInfoCard"}>
-                            <Neo.Form model={loginDetails} onSubmit={() => this.viewModel.signIn()}>
-                                <div className="col-md-12">
-                                    <h2 style={{ textAlign: 'center', marginLeft: '-330px' }}>Sign in to ETFSA</h2>
-                                    <p style={{ textAlign: 'center', marginLeft: '-390px' }}>Enter your details below</p>
-                                </div>
+                    <div className="login-details-entry public-form-container">
+                        <Neo.Form model={loginDetails} onSubmit={() => this.viewModel.signIn()}>
+                            <div className="mb-5">
+                                <h2>Sign in to ETFSA</h2>
+                                <p className="larger-text">Enter your details below</p>
+                            </div>
 
-                                <label style={{ marginLeft: "30%" }}>Username</label>
-                                <Neo.Input bind={loginDetails.meta.userName} style={{ width: "448px", marginLeft: "30%" }} />
+                            <Neo.FormGroup bind={loginDetails.meta.userName} />
 
-                                <Neo.Button variant="link" className="forgotPassword" onClick={this.forgotPassword.bind(this)} >Forgot Password?</Neo.Button>
+                            <div className="login-password-container">
+                                <Neo.FormGroup bind={loginDetails.meta.password} input={{ type: "password" }} />
+                                <a href="/" onClick={this.forgotPassword}>Forgot Password?</a>
+                            </div>
 
-                                <label style={{ marginLeft: "30%" }}>Password</label>
-                                <Neo.Input bind={loginDetails.meta.password} input={{ type: "password" }} style={{ width: "448px", marginLeft: "30%" }} />
-
-                                <Neo.Button className="signInButton" isSubmit>SIGN IN</Neo.Button>
-
-                            </Neo.Form>
-                        </Neo.Card>
+                            <div className="text-right">
+                                <Neo.Button isSubmit>SIGN IN</Neo.Button>
+                            </div>
+                        </Neo.Form>
                     </div>
 
                 </section>

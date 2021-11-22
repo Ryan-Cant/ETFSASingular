@@ -30,14 +30,7 @@ export class AccountCreatedComponentVM extends Views.ViewModelBase {
 @observer
 export default class AccountCreatedComponent extends React.Component<IAccountCreatedComponentProps> {
 
-    private appLayout = AppService.get(Types.Services.AppLayout);
-
     private viewModel = new AccountCreatedComponentVM();
-
-    componentDidMount() {
-        this.appLayout.sideBarState = "hidden";
-        this.appLayout.headerState = "show";
-    }
 
     public navigateToDashboard() {
         this.viewModel.navigation.navigateToView(Home);

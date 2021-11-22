@@ -33,7 +33,7 @@ export class IdentificationComponentVM extends Views.ViewModelBase {
 
     public selectedIDType: IDType | null = null;
 
-    public allowedExtensions: string[] = [".jpeg", ".pdf",];
+    public allowedExtensions: string[] = [".jpg", ".jpeg", ".pdf",];
 
     public documentIDUploaded: boolean = false;
 
@@ -75,8 +75,6 @@ export default class IdentificationComponent extends React.Component<IIdentifica
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate
         this.appLayout.TotalRegistrationStateString = "Political Sensitivity"
         this.appLayout.CurrentRegistrationStateString = "Identification"
-        this.appLayout.sideBarState = "registration";
-        this.appLayout.headerState = "show";
     }
 
     private afterUpload(APIResponse: APIResponse) {

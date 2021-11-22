@@ -49,8 +49,6 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate
         this.appLayout.TotalRegistrationStateString = "Account Type"
         this.appLayout.CurrentRegistrationStateString = "Personal Details"
-        this.appLayout.sideBarState = "registration";
-        this.appLayout.headerState = "show";
     }
 
     // TODO: This code needs to move to the VM.
@@ -118,18 +116,16 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
 
                         <Neo.Card title="Where would you like to receive your OTP?" disabled={this.props.registerVM.registerParams.otpState !== 0}>
 
-                            <Neo.GridLayout md={2} lg={2}>
+                            <Neo.GridLayout md={2} lg={2} className="mb-3">
                                 <Neo.Input bind={viewModel.registration.meta.cellphoneOtp} input={{ type: "checkbox" }} label={"Cellphone"} onClickCapture={() => viewModel.switchOTP(false)} />
                                 <Neo.Input bind={viewModel.registration.meta.emailOtp} input={{ type: "checkbox" }} label={"E-mail"} onClickCapture={() => viewModel.switchOTP(true)} />
                             </Neo.GridLayout>
 
-                            <div className="col-md-8">
+                            <div className="text-right">
                                 <Neo.Button onClick={this.register.bind(this)} disabled={!viewModel.registration.isValid || this.props.registerVM.registerParams.otpState !== 0}>NEXT STEP</Neo.Button>
                             </div>
 
                         </Neo.Card>
-                        <div>
-                        </div>
                     </div>
 
                 </section>

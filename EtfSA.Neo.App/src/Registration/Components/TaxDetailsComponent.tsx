@@ -63,8 +63,6 @@ export default class TaxDetailsComponent extends React.Component<ITaxDetailsComp
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
         this.appLayout.CurrentRegistrationStateString = "Tax details";
         this.appLayout.TotalRegistrationStateString = "Mandate";
-        this.appLayout.sideBarState = "registration";
-        this.appLayout.headerState = "show";
     }
 
     afterUpload(APIResponse: APIResponse) {

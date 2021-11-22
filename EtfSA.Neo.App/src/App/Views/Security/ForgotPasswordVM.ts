@@ -1,10 +1,10 @@
 import { NeoModel, NotifyUtils } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
-import { AppService, Types } from '../../App/Services/AppService';
-import Home from '../../Home';
-import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
-import ForgotPassword from '../../Models/Security/ForgotPassword';
-import UpdatePassword from '../../Models/Security/UpdatePassword';
+import { AppService, Types } from '../../../App/Services/AppService';
+import Home from '../../../Home';
+import { NotificationDuration } from '../../../Models/Enums/NotificationDuration';
+import ForgotPassword from '../../../Models/Security/ForgotPassword';
+import UpdatePassword from '../../../Models/Security/UpdatePassword';
 
 @NeoModel
 export default class ForgotPasswordVM extends Views.ViewModelBase {

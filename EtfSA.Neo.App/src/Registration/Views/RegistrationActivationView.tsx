@@ -1,31 +1,30 @@
 import React from 'react';
-import { Neo, Views } from '@singularsystems/neo-react';
+import { Neo } from '@singularsystems/neo-react';
 import RegistrationActivationVM from './RegistrationActivationVM';
 import { observer } from 'mobx-react';
-import { AppService, Types } from '../../App/Services/AppService';
 import Login from '../../App/Views/Security/Login';
 import RegisterView from '../../Registration/Views/RegisterView';
+import ETViewBase from '../../App/Views/ETViewBase';
 
-class RegistrationToken {
+class RegistrationActivationParams {
     public token = { required: true, isQuery: true }
 }
 
 @observer
-export default class RegistrationActivationView extends Views.ViewBase<RegistrationActivationVM, RegistrationToken> {
+export default class RegistrationActivationView extends ETViewBase<RegistrationActivationVM, RegistrationActivationParams> {
 
-    public static params = new RegistrationToken();
+    public static params = new RegistrationActivationParams();
 
     constructor(props: unknown) {
         super("Registration Activation", RegistrationActivationVM, props);
     }
 
-    private appLayout = AppService.get(Types.Services.AppLayout);
-
     protected viewParamsUpdated() {
         this.viewModel.setToken(this.viewParams.token.asString());
-        this.appLayout.sideBarState = "login";
-        this.appLayout.headerState = "login";
-        this.appLayout.menuVisible = true;
+    }
+
+    public get hideSideBar() {
+        return true;
     }
 
     public render() {

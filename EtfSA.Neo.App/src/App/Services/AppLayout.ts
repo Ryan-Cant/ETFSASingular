@@ -2,6 +2,8 @@ import { observable, action } from 'mobx';
 import { Utils } from '@singularsystems/neo-core';
 import { injectable } from 'inversify';
 import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
+import { IETViewBase } from '../Views/ETViewBase';
+import { Views } from '@singularsystems/neo-react';
 
 export enum ScreenSize {
     ExtraSmall = 1,
@@ -20,24 +22,18 @@ export enum ScreenSize {
 export default class AppLayout {
 
     @observable.ref
-    public pinHeader = true;
-
-    @observable
-    public menuVisible = false;
-
-    @observable.ref
     public currentScreenSize = ScreenSize.Medium;
 
     @observable.ref
     public isScrollTop = true;
 
-    //These states allow components on the front end to render a different version of the sidebar depending on which screen the user is on
-    @observable.ref
-    public sideBarState?: "login" | "hidden" | "menu" | "registration" = "menu";
+    public get sidebarType() {
+        return (Views.ViewBase.currentView as unknown as IETViewBase)?.sidebarType ?? "menu";
+    }
 
-    //These states allow components on the front end to render a different version of the header depending on which screen the user is on
-    @observable.ref
-    public headerState?: "login" | "show" | "menu" = "show";
+    public get showHeader() {
+        return !(Views.ViewBase.currentView as unknown as IETViewBase)?.hideHeader;
+    }
 
     //These below states are set on the app layout. During the registration process, values need to be adjusted on the sidebar 
     //and so when a component is mounted, it sets which state the user is on via the app layout
@@ -55,15 +51,6 @@ export default class AppLayout {
 
     constructor() {
         window.addEventListener("resize", this.onWindowResize.bind(this));
-        window.addEventListener("click", (e) => {
-
-            // Hide the menu on click.
-            const anchor = document.getElementById("menu-anchor");
-            if (!this.isChildOf(e.target! as Element, anchor!)) {
-                this.menuVisible = false;
-            }
-            
-        });
         
         document.addEventListener("scroll", () => {
             // This event is fired a lot, which is why we are using peek().
@@ -71,13 +58,10 @@ export default class AppLayout {
                 this.isScrollTop = window.scrollY === 0;
             }
         });
-
-        this.onWindowResize();
     }
 
     @action
     private onWindowResize() {
-        this.menuVisible = false;
         
         if (window.innerWidth <= 576) {
             this.currentScreenSize = ScreenSize.ExtraSmall;
@@ -92,22 +76,29 @@ export default class AppLayout {
         } else {
             this.currentScreenSize = ScreenSize.Huge;
         }
+
+        this.setContentHeight()
     }
 
-    public showMenu(e: React.MouseEvent<HTMLDivElement, MouseEvent>) {
-        this.menuVisible = !this.menuVisible;
+    private header?: HTMLDivElement;
+    private footer?: HTMLDivElement;
+    private contentPanel?: HTMLDivElement;
+
+    public setup() {
+        this.header = document.getElementById("header-panel") as HTMLDivElement;
+        this.footer = document.getElementById("footer-panel") as HTMLDivElement;
+        this.contentPanel = document.getElementById("content-panel") as HTMLDivElement;
+
+        this.onWindowResize();
     }
 
-    private isChildOf(element : Element, parent : Element) {
-        while (true) {
-            if (element === parent) {
-                return true;
+    public setContentHeight() {
+        if (this.contentPanel) {
+            let headerHeight = 0;
+            if (this.header) {
+                headerHeight = this.header.clientHeight + parseInt(window.getComputedStyle(this.header).marginBottom);
             }
-            if (element.parentElement) {
-                element = element.parentElement;
-            } else {
-                return false;
-            }
+            this.contentPanel.style.minHeight = (window.innerHeight - headerHeight - this.footer!.clientHeight) + "px";
         }
     }
 }

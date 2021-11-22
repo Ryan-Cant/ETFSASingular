@@ -53,8 +53,6 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
         this.appLayout.TotalRegistrationStateString = "Identification";
         this.appLayout.CurrentRegistrationStateString = "Account Type";
-        this.appLayout.sideBarState = "registration";
-        this.appLayout.headerState = "show";
     }
 
     public checkTypeValid() {

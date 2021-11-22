@@ -48,8 +48,6 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
         this.appLayout.TotalRegistrationState = RegistrationState.Mandate
         this.appLayout.TotalRegistrationStateString = "Proof of residence"
         this.appLayout.CurrentRegistrationStateString = "Political Sensitivity"
-        this.appLayout.sideBarState = "registration";
-        this.appLayout.headerState = "show";
     }
 
     public putPoliticalSensitivity() {

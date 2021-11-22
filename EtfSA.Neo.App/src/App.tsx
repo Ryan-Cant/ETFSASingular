@@ -2,48 +2,55 @@ import * as React from 'react';
 import { BrowserRouter } from 'react-router-dom';
 import { NotifyUtils } from '@singularsystems/neo-core';
 import { Neo, Routing, Views } from '@singularsystems/neo-react';
-import { Observer } from 'mobx-react';
+import { observer, Observer } from 'mobx-react';
 import './Styles/App.scss';
-import Sidebar from './App/Components/Sidebar';
+import LeftPanel from './App/Components/LeftPanel';
 import HeaderPanel from './App/Components/HeaderPanel';
 import RouteView from './App/Components/RouteView';
 import Footer from './App/Components/Footer';
 import { AppService, Types } from './App/Services/AppService';
 
+@observer
 export default class App extends React.Component {
 
     private appLayout = AppService.get(Types.Services.AppLayout);
     private config = AppService.get(Types.Config);
 
+    componentDidMount() {
+        this.appLayout.setup();
+    }
+
     public render() {
 
         const layout = this.appLayout;
+        
         return (
             <BrowserRouter basename={this.config.baseUrl} getUserConfirmation={Routing.PageLeaveHandler.showNavigationConfirmation}>
                 <main>
-                    <div className={"app-container"}>
+                    <div className={"app-container" + (layout.sidebarType === "main-logo" ? " big-sidebar-container" : "")}>
 
                         {/* Left menu panel */}
-                        <Sidebar />
+                        <LeftPanel />
 
                         {/* Top header panel */}
                         <HeaderPanel />
 
                         {/* Right content panel */}
-                        <div className="app-right-panel">
+                        <div id="content-panel" className="app-right-panel">
+                            <div className="container">
 
-                            <Observer>
-                                {() => (
-                                    <Neo.Loader task={Views.ViewBase.currentView ? Views.ViewBase.currentView.taskRunner : undefined} className="page-loader" showSpinner={false} />
-                                )}
-                            </Observer>
+                                <Observer>
+                                    {() => (
+                                        <Neo.Loader task={Views.ViewBase.currentView ? Views.ViewBase.currentView.taskRunner : undefined} className="page-loader" showSpinner={false} />
+                                    )}
+                                </Observer>
 
-                            <div className={"app-content-area container" + (layout.pinHeader ? " pinned" : "")}>
-                                <React.Suspense fallback={<div>Loading...</div>}>
-                                    <RouteView />
-                                </React.Suspense>
+                                <div className="app-content-area">
+                                    <React.Suspense fallback={<div>Loading...</div>}>
+                                        <RouteView />
+                                    </React.Suspense>
+                                </div>
                             </div>
-
                         </div>
 
                         {/* Page Footer */}

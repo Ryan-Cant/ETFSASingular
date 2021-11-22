@@ -1,48 +1,49 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
-import { ScreenSize } from '../Services/AppLayout';
 import { observer } from 'mobx-react';
 import { AppService, Types } from '../Services/AppService';
 import logo from "../../assets/img/logo.png";
+import { IETViewBase } from '../Views/ETViewBase';
 @observer
 export default class HeaderPanel extends React.Component {
 
     private appLayout = AppService.get(Types.Services.AppLayout);
 
+    componentDidMount() {
+        this.appLayout.setup();
+    }
+
+    componentDidUpdate() {
+        this.appLayout.setup();
+    }
+
     public render() {
 
         const layout = this.appLayout;
+
+        const showHeader = !(Views.ViewBase.currentView as unknown as IETViewBase)?.hideHeader;
         const globalTask = Views.ViewBase.currentView ? Views.ViewBase.currentView.taskRunner : undefined;
 
-        let headerClassName = "app-header-panel-" + this.appLayout.headerState;
-        if (layout.pinHeader && layout.currentScreenSize === ScreenSize.Huge) {
-            headerClassName += " pinned";
-        }
+        let headerClassName = "app-header-panel";
+
         if (!layout.isScrollTop) {
             headerClassName += " scrolled";
         }
 
         return (
-            <div className={headerClassName}>
-
+            <div>
                 {globalTask && globalTask.isBusy &&
-                    <Neo.ProgressBar className="page-progress" progressState={globalTask.progressState} variant={globalTask.options.variant} type="animated" />}
+                    <Neo.ProgressBar className="page-progress-bar" progressState={globalTask.progressState} variant={globalTask.options.variant} type="animated" />}
 
-                {this.appLayout.headerState === "login" &&
-                    <div className="app-header-login">
-                    </div>
-                }
-                {this.appLayout.headerState === "menu" &&
-                    <div className="app-header-menu">
-                        <img className="header-logo" src={logo} alt="etfSA logo" />
-                    </div>
-                }
-                {this.appLayout.headerState === "show" &&
-                    <div className="app-header-show">
-                        <img className="header-logo" src={logo} alt="etfSA logo" />
-                    </div>
-                }
+                {showHeader && 
+                    <div id="header-panel" className={headerClassName}>
+
+                        <div className="app-header-logo">
+                            <img className="header-logo" src={logo} alt="etfSA logo" />
+                        </div>
+                    </div>}
             </div>
+
 
         )
     }

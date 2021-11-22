@@ -11,7 +11,7 @@ import RegisterView from '../../Registration/Views/RegisterView';
 import RegistrationActivation from '../../Registration/Views/RegistrationActivationView';
 import { demoMenuItem } from '../Views/Demo/DemoRoutes';
 import Home from '../../Home';
-import ForgotPasswordView from '../../Registration/Views/ForgotPasswordView';
+import ForgotPasswordView from '../Views/Security/ForgotPasswordView';
 
 // // TODO: Remove this when it is no longer needed.
 // import { demoMenuItem } from '../Views/Demo/DemoRoutes';
