@@ -17,39 +17,34 @@ export default class RegistrationActivationView extends ETViewBase<RegistrationA
 
     constructor(props: unknown) {
         super("Registration Activation", RegistrationActivationVM, props);
+
+        this.sidebarType = "none";
     }
 
     protected viewParamsUpdated() {
         this.viewModel.setToken(this.viewParams.token.asString());
     }
 
-    public get hideSideBar() {
-        return true;
-    }
-
     public render() {
         return (
             <div>
                 <section>
-                    <div>
+                    <div className="registration-activation text-center">
                         {this.viewModel.registrationSuccessful &&
-                            <div className="registration">
-                                <Neo.Card title="Registration Successful" >
-                                    <Neo.GridLayout md={1} lg={1}  >
-                                        <p>You can now proceed to login</p>
-                                        <Neo.Button onClick={() => this.navigation.navigateToView(Login)}>Login Now</Neo.Button>
-                                    </Neo.GridLayout>   
-                                </Neo.Card>
+                            <div>
+                                <h4 className="mb-4">Registration Successful</h4>
+                                
+                                <p>You can now proceed to login</p>
+                                
+                                <Neo.Button onClick={() => this.navigation.navigateToView(Login)}>Login Now</Neo.Button>
                             </div>
                         }
                         {!this.viewModel.registrationSuccessful &&
-                            <div className="registration">
-                                <Neo.Card title="Registration Failed" >
-                                    <Neo.GridLayout md={1} lg={1}  >
-                                        <p>This link has expired. Try logging in or re-registering</p>
-                                        <Neo.Button onClick={() => this.navigation.navigateToView(RegisterView, { userId: 0 as number } )}>Retry Registration</Neo.Button>
-                                    </Neo.GridLayout>
-                                </Neo.Card>
+                            <div>
+                                <h4 className="mb-4">Registration Failed</h4>
+                                
+                                <p>This link has expired. Try <a href={this.navigation.getPathForView(Login)}>logging in</a> or <a href={this.navigation.getPathForView(RegisterView)}>re-registering</a>.</p>
+                                    
                             </div>
                         }
                     </div>

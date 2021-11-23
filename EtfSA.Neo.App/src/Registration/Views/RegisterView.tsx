@@ -2,8 +2,6 @@ import React from 'react';
 import RegisterVM from './RegisterVM';
 import { observer } from 'mobx-react';
 import RegistrationPersonalDetailsComponent from '../Components/RegistrationPersonalDetailsComponent';
-import OTPComponent from '../Components/OTPComponent';
-import { OtpState } from '../../Models/Registration/Enums/OtpState';
 import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
 import AccountTypeComponent from '../Components/AccountTypeComponent';
 import IdentificationComponent from '../Components/IdentificationComponent';
@@ -32,74 +30,67 @@ export default class RegisterView extends ETViewBase<RegisterVM, LoginParameter>
     }
 
     public render() {
+        if (this.viewModel.registrationState === RegistrationState.AccountCreated) {
+            return <AccountCreatedComponent taskRunner={this.taskRunner} />
+        }
+
         return (
             <div className="row">
-                <div className="col-3">
+                <div className="d-none d-md-block col-md-4 col-lg-3">
                     {this.renderSidebar()}
                 </div>
-                <div className="col-9">
-                    <div className="mainComponents" >
-                        {this.viewModel.registerParams.registrationState === RegistrationState.PersonalDetails &&
+                <div className="col-12 col-md-8 col-lg-9">
+                    <div className="register-main-container" >
+                        {this.viewModel.registrationState === RegistrationState.PersonalDetails &&
                             <div>
                                 <RegistrationPersonalDetailsComponent viewModel={this.viewModel.registrationPersonalDetailsComponentVM} registerVM={this.viewModel} />
                             </div>
                         }
-                        {this.viewModel.registerParams.otpState !== OtpState.None &&
-                            <div className="otpComponent">
-                                <OTPComponent viewModel={this.viewModel.oTPComponentVM} registerViewParams={this.viewModel} />
-                            </div>
-                        }
-                        {this.viewModel.registerParams.registrationState === RegistrationState.AccountType &&
+                        {this.viewModel.registrationState === RegistrationState.AccountType &&
                             <div>
                                 <AccountTypeComponent viewModel={this.viewModel.accountTypeComponentVM} registerVM={this.viewModel} />
                             </div>
                         }
-                        {this.viewModel.registerParams.registrationState === RegistrationState.Identification &&
+                        {this.viewModel.registrationState === RegistrationState.Identification &&
                             <div>
                                 <IdentificationComponent
                                     taskRunner={this.taskRunner}
-                                    onRegisterStateChange={state => this.viewModel.registerParams.registrationState = state} />
+                                    onRegisterStateChange={state => this.viewModel.registrationState = state} />
                             </div>
                         }
-                        {this.viewModel.registerParams.registrationState === RegistrationState.PoliticalSensitivity &&
+                        {this.viewModel.registrationState === RegistrationState.PoliticalSensitivity &&
                             <div>
                                 <PoliticalSensitivityComponent
                                     taskRunner={this.taskRunner}
-                                    onRegisterStateChange={state => this.viewModel.registerParams.registrationState = state} />
+                                    onRegisterStateChange={state => this.viewModel.registrationState = state} />
                             </div>
                         }
-                        {this.viewModel.registerParams.registrationState === RegistrationState.ProofOfResidence &&
+                        {this.viewModel.registrationState === RegistrationState.ProofOfResidence &&
                             <div>
                                 <ProofOfResidenceComponent
                                     taskRunner={this.taskRunner}
-                                    onRegisterStateChange={state => this.viewModel.registerParams.registrationState = state} />
+                                    onRegisterStateChange={state => this.viewModel.registrationState = state} />
                             </div>
                         }
-                        {this.viewModel.registerParams.registrationState === RegistrationState.BankDetails &&
+                        {this.viewModel.registrationState === RegistrationState.BankDetails &&
                             <div>
                                 <BankDetailsComponent
                                     taskRunner={this.taskRunner}
-                                    onRegisterStateChange={state => this.viewModel.registerParams.registrationState = state} />
+                                    onRegisterStateChange={state => this.viewModel.registrationState = state} />
                             </div>
                         }
-                        {this.viewModel.registerParams.registrationState === RegistrationState.TaxDetails &&
+                        {this.viewModel.registrationState === RegistrationState.TaxDetails &&
                             <div>
                                 <TaxDetailsComponent
                                     taskRunner={this.taskRunner}
-                                    onRegisterStateChange={state => this.viewModel.registerParams.registrationState = state} />
+                                    onRegisterStateChange={state => this.viewModel.registrationState = state} />
                             </div>
                         }
-                        {this.viewModel.registerParams.registrationState === RegistrationState.Mandate &&
+                        {this.viewModel.registrationState === RegistrationState.Mandate &&
                             <div>
                                 <MandateComponent
                                     taskRunner={this.taskRunner}
-                                    onRegisterStateChange={state => this.viewModel.registerParams.registrationState = state} />
-                            </div>
-                        }
-                        {this.viewModel.registerParams.registrationState === RegistrationState.AccountCreated &&
-                            <div>
-                                <AccountCreatedComponent
-                                    taskRunner={this.taskRunner} />
+                                    onRegisterStateChange={state => this.viewModel.registrationState = state} />
                             </div>
                         }
                     </div>
@@ -110,14 +101,14 @@ export default class RegisterView extends ETViewBase<RegisterVM, LoginParameter>
 
     private renderSidebar() {
         const viewModel = this.viewModel,
-            currentState = viewModel.registerParams.registrationState;
+            currentState = viewModel.registrationState;
 
         let nextState = EnumHelper.getItemMetadata(RegistrationState, currentState + 1).display;
         if (!isNaN(parseInt(nextState))) {
             nextState = "Completion";
         }
 
-        const percent = viewModel.registerParams.registrationState / RegistrationState.Mandate;
+        const percent = viewModel.registrationState / RegistrationState.Mandate;
         const radius = 32;
         const circumference = radius * 2 * Math.PI;
         const offset = circumference - percent * circumference;

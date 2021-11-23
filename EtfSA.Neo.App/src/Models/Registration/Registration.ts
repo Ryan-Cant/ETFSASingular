@@ -1,5 +1,6 @@
 import { Attributes, NeoModel, Rules, Utils, Validation } from '@singularsystems/neo-core';
 import APIModelBase from '../Library/APIModelBase';
+import { OtpType } from './Enums/OtpType';
 
 @NeoModel
 export default class Registration extends APIModelBase {
@@ -23,6 +24,10 @@ export default class Registration extends APIModelBase {
     @Rules.Required()
     public password: string = "";
 
+    public otpTypeId: OtpType = 0;
+
+    public sendEmailOnly: boolean = false;
+
     // Client only properties / methods
     
     public registrationId: number = 0;
@@ -30,13 +35,19 @@ export default class Registration extends APIModelBase {
     @Rules.Required()
     public renterPassword: string = "";
 
-    public cellphoneOtp: boolean = false;
+    public get cellphoneOtp() {
+        return this.otpTypeId === OtpType.CellNo;
+    }
+    public set cellphoneOtp(value: boolean) {
+        this.otpTypeId = OtpType.CellNo;
+    }
 
-    public emailOtp: boolean = false;
-
-    public otpTypeId: number = 0;
-
-    public sendEmailOnly: boolean = false;
+    public get emailOtp() {
+        return this.otpTypeId === OtpType.Email;
+    }
+    public set emailOtp(value: boolean) {
+        this.otpTypeId = OtpType.Email;
+    }
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
 

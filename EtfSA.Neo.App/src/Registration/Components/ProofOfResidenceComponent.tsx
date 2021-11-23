@@ -52,15 +52,9 @@ export class ProofOfResidenceComponentVM extends Views.ViewModelBase {
 @observer
 export default class ProofOfResidenceComponent extends React.Component<IProofOfResidenceComponentProps> {
 
-    private appLayout = AppService.get(Types.Services.AppLayout);
-
     private viewModel = new ProofOfResidenceComponentVM();
 
     componentDidMount() {
-        this.appLayout.currentRegistrationState = RegistrationState.ProofOfResidence;
-        this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
-        this.appLayout.TotalRegistrationStateString = "Bank details";
-        this.appLayout.CurrentRegistrationStateString = "Proof of residence";
         this.viewModel.initialise();
     }
 
@@ -115,7 +109,7 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
                         </Neo.FileDropArea>
                     </Neo.FileContext>
 
-                    <div className="col-md-8">
+                    <div className="my-4">
                         <Neo.Button onClick={this.updateInvestorAddress.bind(this)} disabled={!viewModel.investorAddressDetail.isValid || !viewModel.proofOfAddressUploaded} >Next Step</Neo.Button>
                     </div>
                 </Neo.Card>

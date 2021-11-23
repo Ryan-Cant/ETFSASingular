@@ -52,7 +52,8 @@ export default class ForgotPasswordView extends ETViewBase<ForgotPasswordVM, For
                     </div>
                 }
                 {viewModel.emailReceived &&
-                    <Neo.Card title="Update Password" >
+                    <div>
+                        <h2>Update Password</h2>
                         <Neo.Form onSubmit={() => this.viewModel.updateUserPassword()}>
                             <Neo.GridLayout md={1} lg={1}  >
                                 <div className="mb-5">
@@ -63,9 +64,7 @@ export default class ForgotPasswordView extends ETViewBase<ForgotPasswordVM, For
                                 <Neo.Button disabled={viewModel.emailReceived && !viewModel.updatePassword.isValid} isSubmit>Submit</Neo.Button>
                             </Neo.GridLayout>
                         </Neo.Form>
-                    </Neo.Card>
-
-                }
+                    </div>}
             </div>
         );
     }

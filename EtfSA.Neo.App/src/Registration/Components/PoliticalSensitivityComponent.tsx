@@ -39,16 +39,7 @@ export class PoliticalSensitivityComponentVM extends Views.ViewModelBase {
 @observer
 export default class PoliticalSensitivityComponent extends React.Component<IPoliticalSensitivityComponentProps> {
 
-    private appLayout = AppService.get(Types.Services.AppLayout);
-
     private viewModel = new PoliticalSensitivityComponentVM();
-
-    componentDidMount() {
-        this.appLayout.currentRegistrationState = RegistrationState.PoliticalSensitivity
-        this.appLayout.TotalRegistrationState = RegistrationState.Mandate
-        this.appLayout.TotalRegistrationStateString = "Proof of residence"
-        this.appLayout.CurrentRegistrationStateString = "Political Sensitivity"
-    }
 
     public putPoliticalSensitivity() {
         this.viewModel.taskRunner.run("Saving Political Sensitivity", async () => {
@@ -93,7 +84,8 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
 
                 <Neo.Card className="notify-etfsa-checkbox">
                     <Neo.Input bind={viewModel.meta.agree} label={"I undertake to notify etfSA in writing if these circumstances change"} disabled={viewModel.yesNoSelection === null} />
-                    <div className="col-md-8">
+                    
+                    <div className="my-4">
                         <Neo.Button onClick={this.putPoliticalSensitivity.bind(this)} disabled={!viewModel.agree}>NEXT STEP</Neo.Button>
                     </div>
                 </Neo.Card>

@@ -17,7 +17,7 @@ export default class App extends React.Component {
     private config = AppService.get(Types.Config);
 
     componentDidMount() {
-        this.appLayout.setup();
+        setTimeout(() => this.appLayout.setup(), 0);
     }
 
     public render() {

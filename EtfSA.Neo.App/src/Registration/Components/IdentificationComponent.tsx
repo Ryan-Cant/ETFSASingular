@@ -66,16 +66,7 @@ export class IdentificationComponentVM extends Views.ViewModelBase {
 @observer
 export default class IdentificationComponent extends React.Component<IIdentificationComponentProps> {
 
-    private appLayout = AppService.get(Types.Services.AppLayout);
-
     private viewModel = new IdentificationComponentVM();
-
-    componentDidMount() {
-        this.appLayout.currentRegistrationState = RegistrationState.Identification
-        this.appLayout.TotalRegistrationState = RegistrationState.Mandate
-        this.appLayout.TotalRegistrationStateString = "Political Sensitivity"
-        this.appLayout.CurrentRegistrationStateString = "Identification"
-    }
 
     private afterUpload(APIResponse: APIResponse) {
         if (APIResponse.success && this.viewModel.selectedIDType !== IDType.IDCard) {
@@ -196,7 +187,7 @@ export default class IdentificationComponent extends React.Component<IIdentifica
                                     </Neo.FileContext>
                                 </Neo.Card>
                             }
-                            <div className="col-md-8">
+                            <div className="my-4">
                                 <Neo.Button onClick={this.uploadDocuments.bind(this)} disabled={viewModel.idNo.length === 0 || (viewModel.selectedIDType !== IDType.IDCard && !viewModel.documentIDUploaded) || (viewModel.selectedIDType === IDType.IDCard && (!viewModel.documentCardBackUploaded || !viewModel.documentCardFrontUploaded))} >Next Step</Neo.Button>
                             </div>
                         </Neo.Card>

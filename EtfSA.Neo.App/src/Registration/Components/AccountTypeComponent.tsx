@@ -46,15 +46,6 @@ export class AccountTypeComponentVM extends Views.ViewModelBase {
 @observer
 export default class AccountTypeComponent extends React.Component<IAccountTypeComponentProps> {
 
-    private appLayout = AppService.get(Types.Services.AppLayout);
-
-    componentDidMount() {
-        this.appLayout.currentRegistrationState = RegistrationState.AccountType;
-        this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
-        this.appLayout.TotalRegistrationStateString = "Identification";
-        this.appLayout.CurrentRegistrationStateString = "Account Type";
-    }
-
     public checkTypeValid() {
         if (this.props.viewModel.individualType && (this.props.viewModel.discretionaryInvestment || this.props.viewModel.taxFreeInvestment)) {
             return false;
@@ -73,7 +64,7 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
             if (response.data !== null) {
                 if (response.data.success) {
                     this.openPortfolio()
-                    this.props.registerVM.registerParams.registrationState = RegistrationState.Identification;
+                    this.props.registerVM.registrationState = RegistrationState.Identification;
                 } else {
                     this.props.viewModel.notifications.addDanger("Investor", "An error occured when selecting your investor type. Please try again", NotificationDuration.Standard);
                 }
@@ -116,7 +107,7 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
 
         return (
             <div>
-                <div className="accountTypeLabels">
+                <div className="register-account-type">
                     <Neo.Card title="Choose your account type" >
                         <Neo.GridLayout md={1} lg={1}  >
                             <Neo.Input bind={this.props.viewModel.meta.individualType} label={"Individual"} />
@@ -134,7 +125,7 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
                         </Neo.GridLayout>
                     </Neo.Card>
 
-                    <div className="col-md-8">
+                    <div className="my-4">
                         <Neo.Button onClick={this.updateAccountType.bind(this)} disabled={this.checkTypeValid()} >Next Step</Neo.Button>
                     </div>
                 </div>

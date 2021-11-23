@@ -40,16 +40,7 @@ export class MandateComponentVM extends Views.ViewModelBase {
 @observer
 export default class MandateComponent extends React.Component<IMandataComponentProps> {
 
-    private appLayout = AppService.get(Types.Services.AppLayout);
-
     private viewModel = new MandateComponentVM();
-
-    componentDidMount() {
-        this.appLayout.currentRegistrationState = RegistrationState.Mandate
-        this.appLayout.TotalRegistrationState = RegistrationState.Mandate
-        this.appLayout.CurrentRegistrationStateString = "Mandate"
-        this.appLayout.TotalRegistrationStateString = "Completion"
-    }
 
     public async signMandates() {
         this.viewModel.taskRunner.run("Signing Mandates", async () => {
@@ -101,18 +92,22 @@ export default class MandateComponent extends React.Component<IMandataComponentP
         return (
             <div>
                 <section>
-                    <div className="register-card">
+                    <div className="register-mandate">
                         <Neo.Card label="Sign your mandate" className={"mandate"}>
                             <p>Please sign and read the mandate below to proceed</p>
 
-                            <Neo.FormGroup bind={viewModel.meta.agreeToTerms} label={"I agree to the terms"} style={{ color: this.tcTextColor() }} ></Neo.FormGroup>
-                            <Neo.Button variant="link" onClick={() => this.downloadMaintenanceDocument(MaintenanceDocumentType.TermsAndConditions)}>Download terms and conditions</Neo.Button>
+                            <Neo.FormGroup className="mb-1" bind={viewModel.meta.agreeToTerms} label={"I agree to the terms"} style={{ color: this.tcTextColor() }} ></Neo.FormGroup>
+                            <a href="/" onClick={e => {this.downloadMaintenanceDocument(MaintenanceDocumentType.TermsAndConditions); e.preventDefault() }}>
+                                Download terms and conditions
+                            </a>
 
-                            <Neo.FormGroup bind={viewModel.meta.requireInvestmentAdvice} label={"Do you need investment advice?"} style={{ color: this.adviceTextColor() }} ></Neo.FormGroup>
-                            <Neo.Button variant="link" onClick={() => this.downloadMaintenanceDocument(MaintenanceDocumentType.InvestmentAdviceMandate)}>Download advice mandate</Neo.Button>
-                            <p className={"financial-advisor-text"}>etfSA can act as your financial advisor. Annual fee 50BPS per annum.</p>
+                            <Neo.FormGroup className="mt-3 mb-1" bind={viewModel.meta.requireInvestmentAdvice} label={"Do you need investment advice?"} style={{ color: this.adviceTextColor() }} ></Neo.FormGroup>
+                            <a href="/" onClick={e => { this.downloadMaintenanceDocument(MaintenanceDocumentType.InvestmentAdviceMandate); e.preventDefault() }}>
+                                Download advice mandate
+                            </a>
+                            <p className="mt-3 financial-advisor-text">etfSA can act as your financial advisor. Annual fee 50BPS per annum.</p>
 
-                            <div className="col-md-8">
+                            <div className="my-4">
                                 <Neo.Button className="next-step" onClick={this.signMandates.bind(this)} disabled={!viewModel.agreeToTerms} >NEXT STEP</Neo.Button>
                             </div>
                         </Neo.Card>
@@ -122,5 +117,3 @@ export default class MandateComponent extends React.Component<IMandataComponentP
         );
     }
 }
-
-

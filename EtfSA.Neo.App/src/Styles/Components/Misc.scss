@@ -1,9 +1,14 @@
 @import '~bootstrap/scss/_functions.scss';
 @import '~bootstrap/scss/_variables.scss';
 
+h4 {
+    font-size: 22px;
+    font-weight: 900;
+}
 // Input override
 .form-control {
-    border-radius: 1px;
+    border-radius: 3px;
+    border: $form-border solid 1px;
 }
 
 .btn {
@@ -29,6 +34,29 @@ div.form-group {
 
 .larger-text {
     font-size: 18px
+}
+
+.custom-control-label::before {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: $form-border solid 1px;
+    border-radius: 5px;
+    top: 0px;
+    left: -26px;
+}
+.custom-control-label {
+    top: 2px;
+    left: 2px;
+}
+.custom-control-label::after {
+    width: 1.25rem;
+    height: 1.25rem;
+    top: 0px;
+    left: -26px;
+}
+
+.invalid-feedback {
+    font-size: 13px;
 }
 
 // Alerts and toasts

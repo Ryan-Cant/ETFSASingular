@@ -4,12 +4,7 @@ $footer-gap: 12px;
 $page-height: $header-height + $footer-height + $footer-gap + 50px;
 $etfSA-red-primary: #af3c30;
 
-.personalInfoLabels {
-    font-size: 14px;
-    font-weight: 900;
-}
-
-.register-card {
+.register-main-container {
 
     .neo-card.card .card-header {
         background-color: transparent;
@@ -21,6 +16,22 @@ $etfSA-red-primary: #af3c30;
 
     .neo-card.card .card-body {
         padding: 0px;
+    }
+
+    .btn {
+        min-width: 150px;
+    }
+
+    .custom-control {
+        margin: 0.5rem 0;
+    }
+
+    .otp {
+        border-radius: 5px;
+        border: solid 1px #d2d5e1;
+        height: 51px;
+        margin-right:42px;
+        width: 56px !important; //using important as the style is being set on the element from the otp 
     }
 }
 
@@ -61,47 +72,14 @@ $etfSA-red-primary: #af3c30;
     }
 }
 
-.app-right-panel-otp {
-    width:483px;
-    float:right;
-    border-left: black 1px solid;
-    height: 100%;
-    padding-left: 10px;
-
-    .form-group{
-        padding-right: 21px;
-        padding-left: 21px;
-    }
-
-    .form-control{
-        border-radius: 5px;
-        border: solid 1px #d2d5e1;
-        height: 51px;
-        width: 56px;
+.register-mandate {
+    .custom-control {
+        margin: 0;
     }
 }
 
-
-
-.mainComponents {
-    
-    .otpComponent {
-        height: 100%;
-        display: inline-block;
-        position: absolute;
-        padding-top: 60px;
-        background-color: white;
-        z-index: 99;
-        top: 0;
-    
+.register-account-created {
+    h3 {
+        font-weight: bold;
     }
-
-    .otp {
-        border-radius: 5px;
-        border: solid 1px #d2d5e1;
-        height: 51px;
-        margin-right:42px;
-        width: 56px !important; //using important as the style is being set on the element from the otp 
-    }
-
 }

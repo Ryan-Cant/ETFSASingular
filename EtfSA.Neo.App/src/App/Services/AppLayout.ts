@@ -1,7 +1,6 @@
 import { observable, action } from 'mobx';
 import { Utils } from '@singularsystems/neo-core';
 import { injectable } from 'inversify';
-import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
 import { IETViewBase } from '../Views/ETViewBase';
 import { Views } from '@singularsystems/neo-react';
 
@@ -34,20 +33,6 @@ export default class AppLayout {
     public get showHeader() {
         return !(Views.ViewBase.currentView as unknown as IETViewBase)?.hideHeader;
     }
-
-    //These below states are set on the app layout. During the registration process, values need to be adjusted on the sidebar 
-    //and so when a component is mounted, it sets which state the user is on via the app layout
-    @observable.ref
-    public currentRegistrationState?: RegistrationState.PersonalDetails | RegistrationState.AccountType | RegistrationState.Identification | RegistrationState.PoliticalSensitivity | RegistrationState.ProofOfResidence | RegistrationState.BankDetails | RegistrationState.TaxDetails | RegistrationState.Mandate
-
-    @observable.ref
-    public TotalRegistrationState?: RegistrationState.Mandate
-
-    @observable.ref
-    public CurrentRegistrationStateString?: "Personal Details" | "Account Type" | "Identification" | "Political Sensitivity" | "Proof of residence" | "Bank details" | "3rd party bank details" | "Tax details" | "Mandate" | "Completion"
-
-    @observable.ref
-    public TotalRegistrationStateString?: "Account Type" | "Identification" | "Political Sensitivity" | "Proof of residence" | "Bank details" | "3rd party bank details" | "Tax details" | "Mandate" | "Completion"
 
     constructor() {
         window.addEventListener("resize", this.onWindowResize.bind(this));

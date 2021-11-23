@@ -1,5 +1,5 @@
 import React from 'react';
-import { Neo, NeoGrid, Views } from '@singularsystems/neo-react';
+import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
 import { Data, ITaskRunner, List, NeoModel, NotifyUtils } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../App/Services/AppService';
@@ -33,11 +33,11 @@ export class TaxDetailsComponentVM extends Views.ViewModelBase {
         super(taskRunner);
     }
 
-    public allowedExtensions: string[] = [".jpeg", ".pdf",];
+    public allowedExtensions: string[] = [".jpg", ".jpeg", ".pdf",];
 
     public investorTaxDetail = new InvestorTaxDetail();
 
-    public InvestorForeignTaxList = new List(InvestorForeignTax);
+    public investorForeignTaxList = new List(InvestorForeignTax);
 
     public countryList = new Data.ApiClientDataSource(this.countryApiClient.getCountryList);
 
@@ -49,21 +49,20 @@ export class TaxDetailsComponentVM extends Views.ViewModelBase {
 
     initialise() {
     }
+
+    removeForeignTaxItem(item: InvestorForeignTax) {
+        this.investorForeignTaxList.remove(item);
+
+        if (this.investorForeignTaxList.length === 0) {
+            this.yesNoForeignSelection = YesNo.No;
+        }
+    }
 }
 
 @observer
 export default class TaxDetailsComponent extends React.Component<ITaxDetailsComponentProps> {
 
-    private appLayout = AppService.get(Types.Services.AppLayout);
-
     private viewModel = new TaxDetailsComponentVM();
-
-    componentDidMount() {
-        this.appLayout.currentRegistrationState = RegistrationState.TaxDetails;
-        this.appLayout.TotalRegistrationState = RegistrationState.Mandate;
-        this.appLayout.CurrentRegistrationStateString = "Tax details";
-        this.appLayout.TotalRegistrationStateString = "Mandate";
-    }
 
     afterUpload(APIResponse: APIResponse) {
         if (APIResponse.success) {
@@ -74,9 +73,9 @@ export default class TaxDetailsComponent extends React.Component<ITaxDetailsComp
 
     addForeignTax() {
         if (this.viewModel.yesNoForeignSelection === YesNo.Yes) {
-            this.viewModel.InvestorForeignTaxList.addNew();
+            this.viewModel.investorForeignTaxList.addNew();
         } else {
-            this.viewModel.InvestorForeignTaxList = new List(InvestorForeignTax);
+            this.viewModel.investorForeignTaxList = new List(InvestorForeignTax);
         }
     }
 
@@ -89,7 +88,7 @@ export default class TaxDetailsComponent extends React.Component<ITaxDetailsComp
 
     private async uploadTaxDetails() {
         this.viewModel.taskRunner.run("Updating investor tax details", async () => {
-            this.viewModel.investorTaxDetail.investorForeignTaxes = this.viewModel.InvestorForeignTaxList;
+            this.viewModel.investorTaxDetail.investorForeignTaxes = this.viewModel.investorForeignTaxList;
             var response = await this.viewModel.investorApiClient.updateInvestorTaxDetail(this.viewModel.investorTaxDetail.toJSObject());
             if (response.data.success) {
                 NotifyUtils.addSuccess("Tax Details", "You have successfully updated your tax details", NotificationDuration.Standard)
@@ -103,16 +102,10 @@ export default class TaxDetailsComponent extends React.Component<ITaxDetailsComp
             return true;
         } else if (this.viewModel.yesNoLocalSelection === YesNo.Yes && (!this.viewModel.investorTaxDetail.isValid || !this.viewModel.sarsIssuedDocumentUploaded)) {
             return true;
-        } else if (this.viewModel.yesNoForeignSelection === YesNo.Yes && !this.viewModel.InvestorForeignTaxList.isValid){
+        } else if (this.viewModel.yesNoForeignSelection === YesNo.Yes && !this.viewModel.investorForeignTaxList.isValid){
             return true;
         }
         return false
-    }
-
-    setNoForeignTax() {
-        if (this.viewModel.InvestorForeignTaxList.length === 0) {
-            this.viewModel.yesNoForeignSelection = YesNo.No;
-        }
     }
 
     public render() {
@@ -144,30 +137,37 @@ export default class TaxDetailsComponent extends React.Component<ITaxDetailsComp
 
                             </Neo.GridLayout>
                         </Neo.Card>
-                        <div className={"border-bridge"}></div>
-                        <Neo.Card title="Are you a resident for tax purposes anywhere other than South Africa?" >
-                            <Neo.FormGroup bind={viewModel.meta.yesNoForeignSelection} suppressLabel={true} radioList={{ enumType: YesNo }} onChange={this.addForeignTax.bind(this)} />
-                            <div className="additional-tax-countries" hidden={viewModel.yesNoForeignSelection !== YesNo.Yes}>
-                                <NeoGrid.Grid items={viewModel.InvestorForeignTaxList} addButton={{ text: "ADD ANOTHER COUNTRY", variant: "link", icon: "none" }}>
-                                    {(item, meta) => (
-                                        <NeoGrid.Row  >
-                                            <Neo.Card>
-                                                <p>Country</p>
-                                                <NeoGrid.Column bind={meta.countryID} select={{ itemSource: viewModel.countryList }} />
-                                                <NeoGrid.ButtonColumn showDelete onClick={this.setNoForeignTax.bind(this)}  />
-                                            </Neo.Card>
-                                            <Neo.Card>
-                                                <p>Tax number</p>
-                                                <NeoGrid.Column bind={meta.taxNumber} />
-                                            </Neo.Card>
-                                        </NeoGrid.Row>
-                                    )}
-                                </NeoGrid.Grid>
+
+                        <hr />
+
+                        <h4 className="mt-4">Are you a resident for tax purposes anywhere other than South Africa?</h4>
+                        
+                        <Neo.FormGroup bind={viewModel.meta.yesNoForeignSelection} suppressLabel={true} radioList={{ enumType: YesNo }} onChange={this.addForeignTax.bind(this)} />
+
+                        <div className="additional-tax-countries mt-3" hidden={viewModel.yesNoForeignSelection !== YesNo.Yes}>
+                            
+                            {viewModel.investorForeignTaxList.map((taxInfo, index) => (
+                                <div>
+                                    <Neo.FormGroup bind={taxInfo.meta.countryID} select={{ itemSource: viewModel.countryList }} />
+                                    <Neo.FormGroup bind={taxInfo.meta.taxNumber} />
+                                    {index > 0 && 
+                                        <div className="mb-3">
+                                            <a href="/" onClick={e => { viewModel.removeForeignTaxItem(taxInfo); e.preventDefault() }}>
+                                                REMOVE
+                                            </a>
+                                        </div>}
+                                </div>
+                            ))}
+                            <div className="my-3 text-right">
+                                <a href="/" onClick={e => { viewModel.investorForeignTaxList.addNew(); e.preventDefault() }}>
+                                    ADD ANOTHER COUNTRY
+                                </a>
                             </div>
-                            <div className="col-md-8">
-                                <Neo.Button className="NextStep" onClick={this.uploadTaxDetails.bind(this)} disabled={this.disableNextStep()}>NEXT STEP</Neo.Button>
-                            </div>
-                        </Neo.Card>
+                        </div>
+
+                        <div className="my-4">
+                            <Neo.Button className="NextStep" onClick={this.uploadTaxDetails.bind(this)} disabled={this.disableNextStep()}>NEXT STEP</Neo.Button>
+                        </div>
 
                     </div>
                 </section >
