@@ -1,41 +1,50 @@
 /* tslint:disable:max-classes-per-file */
 import React from 'react';
 import { Routing, Utils } from '@singularsystems/neo-core';
-import { NavLink } from 'react-router-dom';
+import { Neo } from '@singularsystems/neo-react';
+import { Link, NavLink } from 'react-router-dom';
 import { observer } from 'mobx-react';
 import { observable } from 'mobx';
-import Scrollbar from 'react-custom-scrollbars';
-import { AppService, Types } from '../Services/AppService';
-import { ScreenSize } from '../Services/AppLayout';
+import { AppService, Types } from '../../Services/AppService';
+import { contactUsRoute, dashboardRoute, faqRoute, IAppMenuItem, investorProfileRoute } from '../../Services/RouteService';
 
 @observer
 class Sidebar extends React.Component {
 
     private routeService = AppService.get(Types.Services.RouteService);
-    private appLayout = AppService.get(Types.Services.AppLayout);
+    private routingState = AppService.get(Types.Neo.Routing.GlobalRoutingState);
 
     public render() {
-        const layout = this.appLayout;
 
         return (
-            <div className={"app-left-panel"}>
-
+            <div className="sidebar">
                 <div className="sidebar-menu">
-                    <div className="sidebar-content-menu">
-                        {/* Full screen menu */}
-                        {layout.currentScreenSize === ScreenSize.Huge &&
-                            <Scrollbar height="100%">
-                                <Menu items={this.routeService.routes.menuRoutes} level={1} />
-                            </Scrollbar>}
 
-                        {/* Small screen menu */}
-                        {layout.currentScreenSize !== ScreenSize.Huge &&
-                            <Menu items={this.routeService.routes.menuRoutes} level={1} />}
-
-                    </div>
+                    {this.renderMenuItem(dashboardRoute)}
+                    {this.renderMenuItem(investorProfileRoute)}
+                    {this.renderMenuItem(faqRoute)}
+                    {this.renderMenuItem(contactUsRoute)}
                 </div>
             </div>
+            
         );
+    }
+
+    private renderMenuItem(menuItem: IAppMenuItem) {
+        const isSelected = this.routingState.currentRoute?.path === menuItem.path;
+        console.log(this.routingState.currentRoute?.path);
+        console.log(menuItem.path);
+
+        return (
+            <Neo.Tooltip content={menuItem.name} position="right">
+                <Link to={menuItem.path!}>
+                    <div className={"sidebar-menu-item" + (isSelected ? " active" : "")}>
+                        <div className="sidebar-menu-icon">
+                            <i className={Utils.getFontAwesomeClass(menuItem.icon!)} /> 
+                        </div>
+                    </div>
+                </Link>
+            </Neo.Tooltip>)
     }
 }
 

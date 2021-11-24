@@ -5,6 +5,7 @@
   using System.Data;
   using System.Net;
   using System.Web.Http;
+  using ET.Api.Models.Investors;
   using ET.Api.Models.Security;
   using ET.Lib.Investors;
   using ET.Lib.Security;
@@ -34,15 +35,22 @@
       {
         var identity = ETWebSecurity.CurrentIdentity();
 
-        return new LoginResult()
+        var loginResult = new LoginResult()
         {
           TokenInfo = this.GetTokenInfo(identity),
           UserID = identity.UserID,
           UserName = identity.Name,
           Administrator = identity.IsAdministrator,
-          FullName = identity.Name,
+          FullName = identity.UserNameReadable,
           InvestorID = identity.InvestorID,
         };
+
+        if (loginResult.InvestorID != null)
+        {
+          loginResult.Investor = InvestorLookup.Fetch(loginResult.InvestorID.Value);
+        }
+
+        return loginResult;
       }
       else
       {
@@ -335,7 +343,7 @@
         Sms.SendAndSave();
         Response.Success = true;
       }
-      catch(Exception)
+      catch (Exception)
       {
         var ae = new APIValidationMessage();
         ae.Detail = "OTP failed to resend";

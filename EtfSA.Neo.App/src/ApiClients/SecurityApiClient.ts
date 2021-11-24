@@ -1,7 +1,7 @@
 import { Data, Model } from '@singularsystems/neo-core';
 import { AxiosPromise } from 'axios';
 import { injectable } from 'inversify';
-import { AppService, Types } from '../App/Services/AppService';
+import { AppService, Types } from '../Services/AppService';
 import LoginDetails from '../Models/Security/LoginDetails';
 import LoginResult, { TokenInfo } from '../Models/Security/LoginResult';
 import Registration from '../Models/Registration/Registration';

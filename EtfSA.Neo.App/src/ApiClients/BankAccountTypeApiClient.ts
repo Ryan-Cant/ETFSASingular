@@ -2,7 +2,7 @@ import { Data, List, Model } from '@singularsystems/neo-core';
 import { AxiosPromise } from 'axios';
 import { injectable } from 'inversify';
 import Types from '../AppTypes';
-import { AppService } from '../App/Services/AppService';
+import { AppService } from '../Services/AppService';
 import BankAccountType from '../Models/Base/BankAccountType';
 
 export interface IBankAccountTypeApiClient {

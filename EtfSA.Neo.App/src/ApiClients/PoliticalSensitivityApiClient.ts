@@ -2,7 +2,7 @@ import { Data, Model } from '@singularsystems/neo-core';
 import { AxiosPromise } from 'axios';
 import { injectable } from 'inversify';
 import Types from '../AppTypes';
-import { AppService } from '../App/Services/AppService';
+import { AppService } from '../Services/AppService';
 import APIResponse from '../Models/APIResponse';
 import PoliticalSensitivity from '../Models/Base/PoliticalSensitivity';
 

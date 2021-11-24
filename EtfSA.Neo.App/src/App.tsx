@@ -8,7 +8,7 @@ import LeftPanel from './App/Components/LeftPanel';
 import HeaderPanel from './App/Components/HeaderPanel';
 import RouteView from './App/Components/RouteView';
 import Footer from './App/Components/Footer';
-import { AppService, Types } from './App/Services/AppService';
+import { AppService, Types } from './Services/AppService';
 
 @observer
 export default class App extends React.Component {
@@ -23,11 +23,12 @@ export default class App extends React.Component {
     public render() {
 
         const layout = this.appLayout;
+        const containerAppendStyle = layout.sidebarType === "main-logo" ? " big-sidebar-container" : (layout.sidebarType === "menu" ? " has-side-menu" : "");
         
         return (
             <BrowserRouter basename={this.config.baseUrl} getUserConfirmation={Routing.PageLeaveHandler.showNavigationConfirmation}>
                 <main>
-                    <div className={"app-container" + (layout.sidebarType === "main-logo" ? " big-sidebar-container" : "")}>
+                    <div className={"app-container" + containerAppendStyle}>
 
                         {/* Left menu panel */}
                         <LeftPanel />

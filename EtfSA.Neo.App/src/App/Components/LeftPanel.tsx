@@ -1,5 +1,5 @@
 import React from 'react';
-import { AppService, Types } from '../Services/AppService';
+import { AppService, Types } from '../../Services/AppService';
 import Sidebar from './Sidebar';
 import eftsaLogo from '../../assets/img/logo.png';
 import { observer } from 'mobx-react';
@@ -33,7 +33,6 @@ export default class LeftPanel extends React.Component {
                             Traded Funds</p>
                     </section>
                 </div>
-
             </div>
         )
     }

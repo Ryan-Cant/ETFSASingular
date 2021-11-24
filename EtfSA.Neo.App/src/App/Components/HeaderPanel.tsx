@@ -1,9 +1,10 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
-import { AppService, Types } from '../Services/AppService';
+import { AppService, Types } from '../../Services/AppService';
 import logo from "../../assets/img/logo.png";
-import { IETViewBase } from '../Views/ETViewBase';
+import { IETViewBase } from '../../Views/ETViewBase';
+import UserStatus from './UserStatus';
 @observer
 export default class HeaderPanel extends React.Component {
 
@@ -33,7 +34,7 @@ export default class HeaderPanel extends React.Component {
         return (
             <div>
                 {globalTask && globalTask.isBusy &&
-                    <Neo.ProgressBar className="page-progress-bar" progressState={globalTask.progressState} variant={globalTask.options.variant} type="animated" />}
+                    <Neo.ProgressBar className="page-progress-bar" progressState={globalTask.progressState} variant="dark" reverse type="animated" />}
 
                 {showHeader && 
                     <div id="header-panel" className={headerClassName}>
@@ -41,10 +42,14 @@ export default class HeaderPanel extends React.Component {
                         <div className="app-header-logo">
                             <img className="header-logo" src={logo} alt="etfSA logo" />
                         </div>
+
+                        <div className="container">
+                            <div className="app-header-end">
+                                <UserStatus />
+                            </div>
+                        </div>
                     </div>}
             </div>
-
-
         )
     }
 }

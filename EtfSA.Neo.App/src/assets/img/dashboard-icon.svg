@@ -1,0 +1,11 @@
+<svg width="24" height="23" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" fill-rule="evenodd">
+        <path d="M0 .194h24v22.08H0z"/>
+        <g transform="translate(3.692 3.591)" fill="#0080FF">
+            <rect width="5.538" height="7.643" rx=".923"/>
+            <rect x="8.308" width="8.308" height="7.643" rx=".923"/>
+            <rect transform="matrix(-1 0 0 1 27.692 0)" x="11.077" y="10.19" width="5.538" height="5.095" rx=".923"/>
+            <rect transform="matrix(-1 0 0 1 8.308 0)" y="10.19" width="8.308" height="5.095" rx=".923"/>
+        </g>
+    </g>
+</svg>
