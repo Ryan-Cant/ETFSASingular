@@ -38,8 +38,13 @@ $black: #000000;
 $lightPurple: #9579ac;
 $concrete: #dee2e6;
 
+$etfSA-red-primary: #af3c30;
+$text-color: #242f57;
+$text-light: #636e95;
+$text-lighter: #97a0c3;
+
 // override bootstrap 4 variables
-$bs-primary: #369afe ;
+$bs-primary: #369afe;
 $bs-secondary: #58595b;
 $bs-success: #109110;
 $bs-danger: #D90000;
@@ -64,9 +69,9 @@ $alert-bg-level: -9.5;
 $alert-border-level:-8;
 $alert-color-level: 7;
 
-$form-border: #ced4da;
+$form-border: #d2d5e1;
 $form-widget-color: #e9ecef;
-$form-focused-border: #419de5;
+$form-focused-border: #369afe;
 $form-focused-shadow-color: rgba(20, 91, 146, 0.25);
 $form-focused-shadow: 0 0 0 0.2rem $form-focused-shadow-color;
 

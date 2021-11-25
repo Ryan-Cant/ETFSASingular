@@ -2,13 +2,12 @@
     font-family: "Avenir-Roman";
     src: url(../assets/fonts/avenir-roman.ttf) format("truetype");
 }
-$menu-width: 224px;
-$header-height: 122px;
-$footer-height: 50px;
-$footer-gap: 12px;
-$page-height: $header-height + $footer-height + $footer-gap + 50px;
-$etfSA-red-primary: #af3c30;
-$etfSA-blue-primary: #369afe;
+
+body {
+    font-family: Avenir-Roman;
+    font-size: 15px;
+    color: $text-color;
+}
 
 div.container-xl {
     max-width: 1160px;
@@ -16,68 +15,42 @@ div.container-xl {
     margin: 0px -15px;
 }
 
-.app-left-panel {
+.page-progress-bar {
     position: fixed;
-    width: $menu-width;
-    z-index: 10;
-    height: 100%;
+    top: 0px;
+    border-radius: 0;
+    height: 8px;
+    width: 100%;
 }
 
-.app-header-panel-menu {
-    position: absolute;
-    left: $menu-width;
-    right: 0;
+.app-container.has-side-menu {
+    background: #f5f5f5;
+}
+
+.app-header-panel {
+    background-color: $etfSA-red-primary;
+    color: #fff;
+    height: 80px;
     z-index: 1;
-    background: #fff;
-    width: 100%;
-    z-index: 1;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
 
-    .page-progress {
-        position: fixed;
-        top: 0px;
-        left: $menu-width;
-        width: calc(100% - #{$menu-width});
-        border-radius: 0;
-        height: 8px;
-    }
-
-    &.pinned {
-        position: fixed;
-        z-index: 9;
-
-        .page-progress {
-            top: 42px;
-        }
-
-        &.scrolled {
-            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.14);
-        }
-    }
-
-    .app-header-menu {
-        position: relative;
-        display: flex;
-        place-content: center;
-        height: $header-height;
-        position: relative;
-        display: flex;
-        place-content: center;
+    .app-header-logo {
+        position: absolute;
         width: 100%;
-        background-color: $etfSA-red-primary;
+        text-align: center;
+        top: 35px
+    }
 
-        .header-logo {
-            width: 87px;
-            height: 86px;
-            margin-top: 79px;
-            object-fit: contain;
-        }
+    .app-header-end {
+        flex-grow: 1;
+        text-align: right;  
     }
 
     .app-hamburger-container {
         display: none;
         margin-right: 15px;
-        height: $header-height;
-        width: $header-height;
         font-size: 24px;
         align-items: center;
         justify-content: center;
@@ -89,60 +62,6 @@ div.container-xl {
     .app-breadcrumb {
         float: left;
         padding: 12px 0px;
-    }
-    .app-user-icon {
-        float: right;
-        font-size: 20px;
-        padding: 9px 24px;
-        color: $bs-dark;
-        cursor: pointer;
-
-        &:hover .app-user-card {
-            display: inline-block;
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .app-user-card {
-            text-align: right;
-            display: inline-block;
-            min-width: 250px;
-            position: fixed;
-            top: $header-height;
-            right: 24px;
-            z-index: 10;
-            font-size: 1rem;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity ease 0.5s;
-
-            .card-arrow {
-                border-width: 0 10px 10px 10px;
-                border-color: transparent transparent $bs-dark transparent;
-                border-style: solid;
-                position: absolute;
-                top: -8px;
-                right: 19px;
-                z-index: 1;
-            }
-
-            a {
-                color: $bs-dark;
-            }
-        }
-    }
-
-    .app-header-thumb {
-        position: fixed;
-        top: 10px;
-        right: 5px;
-        padding: 2px 5px;
-        border: 1px solid transparent;
-        background-color: #fff;
-
-        &:hover {
-            border: 1px solid #ddd;
-        }
     }
 }
 
@@ -158,137 +77,30 @@ div.bread-crumb {
     }
 }
 
-.app-header-login {
-    visibility: hidden;
-    display: none;
-}
-
-.app-header-panel-login.pinned {
-    visibility: hidden;
-    display: none;
-}
-
-.app-header-menu {
-    display: flex;
-}
-
-.app-header-panel-menu {
-    display: flex;
-    position: relative;
-    left: 0;
-}
-
-.app-header-panel-menu.pinned {
-    display: flex;
-}
-
-.app-header-show {
-    place-content: center;
-    height: $header-height;
-    position: relative;
-    display: flex;
-    width: 100%;
-    background-color: $etfSA-red-primary;
-
-    .header-logo {
-        width: 87px;
-        height: 86px;
-        margin-top: 79px;
-        object-fit: contain;
-    }
-}
-
 .app-right-panel {
-    margin-left: $menu-width;
-    // padding-top: $header-height;
-
-    .app-content-area {
-        min-height: calc(100vh - #{$page-height});
-        // margin-left: 441px;
-    }
+    padding-top: 2rem;
 }
 
-.app-footer-wrapper {
-    position: relative;
-    bottom: 2px;
-    width: 100%;
-    font-family: Avenir-Roman;
-    font-size: 14px;
-    font-weight: normal;
-    font-stretch: normal;
-    font-style: normal;
-    line-height: 1.71;
-    letter-spacing: normal;
-    color: #242f57;
+.app-footer {
+    padding-bottom: 0.5rem;
 
-    .customDivider {
-        position: absolute;
-        bottom: 35px;
-        width: 100%;
-    }
+    .app-footer-divider {
+        border-bottom: 1px solid #D2D5E1;
+        text-align: center;
 
-    .app-footer {
-        display: flex;
-        place-content: space-between;
-        align-items: baseline;
-        width: 100%;
-        padding: 12px 9.7% 0px 9.7%;
-
-        span {
+        img {
             position: relative;
-            top: -3px;
-            height: fit-content;
-        }
-
-        .investor-hub-logo {
-            position: relative;
-            top: 3px;
-            right: 23.5px;
-            max-width: 135px;
-            max-height: 38px;
-            object-fit: contain;
+            top: 1px;
         }
     }
-}
 
-.app-footer-wrapper-hidden {
-    position: absolute;
-    width: 100%;
-    font-family: Avenir-Roman;
-    font-size: 14px;
-    font-weight: normal;
-    font-stretch: normal;
-    font-style: normal;
-    line-height: 1.71;
-    letter-spacing: normal;
-    color: #242f57;
-
-    .customDivider-hidden {
-        position: absolute;
-        bottom: 35px;
-        width: 100%;
-    }
-
-    .app-footer-hidden {
-        display: flex;
-        place-content: space-between;
-        align-items: baseline;
-        width: 100%;
-        padding: 12px 9.7% 0px 9.7%;
-
-        span {
-            position: relative;
-            top: -3px;
-            height: fit-content;
+    .app-footer-content {
+        img.footer-logo {
+            max-width: 136px;
         }
 
-        .investor-hub-logo-hidden {
-            position: relative;
-            top: 0px;
-            right: 23.5px;
-            max-width: 135px;
-            max-height: 38px;
-            object-fit: contain;
+        .col-footer-content {
+            padding-top: 0.75rem;
         }
     }
 }
@@ -296,8 +108,6 @@ div.bread-crumb {
 div.toast-container {
     position: fixed;
     right: 0px;
-    top: $header-height;
-    padding: 10px;
     backdrop-filter: blur(3px);
     border-radius: 5px;
 }
@@ -306,92 +116,13 @@ div.toast-container {
     border: none;
 }
 
-.btn-primary {
-    width: 169px;
-    height: 42px;
-    border-radius: 8px;
-    background-color: $etfSA-blue-primary;
-
-    .btn-primary:hover {
-        background-color: $etfSA-blue-primary;
-    }
-
-    .btn-primary:active {
-        background-color: $etfSA-blue-primary;
-    }
-
-    .btn-primary:focus {
-        background-color: $etfSA-blue-primary;
-    }
-
-    .btn-primary:visited {
-        background-color: $etfSA-blue-primary;
-    }
-}
-
-@media (min-width: 1361px) {
-    // Huge screens
-
-    .container {
-        // If you don't want the container to be full width at larger screen sizes, comment this out.
-        max-width: 100%;
-        margin-left: 0;
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-    div.container-xl {
-        max-width: 1160px;
-        padding: 0px 20px;
-        margin: 0px -20px;
-    }
-    .app-header-panel {
-        max-width: 100%;
-    }
-
-    div.loader-container.page-loader {
-        > div.loader-overlay {
-            left: $menu-width;
-        }
-    }
-}
 @media (max-width: 1360.98px) {
-    // Smaller than 1360px - menu will be hidden
 
-    .container {
-        margin-left: auto;
-    }
-
-    .app-left-panel {
-        display: none;
-
-        &.show {
-            display: block;
-            top: $header-height;
-            position: absolute;
-            height: auto;
-        }
-    }
-    .app-right-panel {
-        margin-left: 0px;
-    }
     .app-header-panel {
-        left: 0;
-        width: 100%;
+        
         .app-content-area .app-hamburger-container {
             display: flex;
             float: left;
-        }
-        .app-header-thumb {
-            display: none;
-        }
-        .page-progress {
-            left: 0;
-            width: 100%;
-        }
-    }
-    .app-right-panel {
-        .app-content-area {
-            padding-top: 15px;
         }
     }
 
@@ -399,39 +130,18 @@ div.toast-container {
         width: 105px;
     }
 }
-@include media-breakpoint-down(xs) {
-    .app-header-panel {
-        padding-left: 0;
-        padding-right: 0;
+@include media-breakpoint-down(lg) {
+    .app-footer {
+        font-size: 13px;
     }
 }
-@media (max-width: 575px) {
-    // Smallest size
-    .app-footer-wrapper {
-        bottom: 7px;
-        padding: 0;
-        margin: 0;
-
-        .app-footer {
-            font-size: 9px;
-            flex-direction: column;
-            align-items: center;
-
-            .investor-hub-logo {
-                right: 0;
-                padding: 5px 0 10px 0;
-            }
-
-            :first-child {
-                order: 1;
-                margin-top: 5px;
-            }
-        }
-
-        .customDivider {
-            display: none;
-        }
+@include media-breakpoint-down(sm) {
+    .app-footer {
+        font-size: 12px;
     }
+}
+@include media-breakpoint-down(xs) {
+
 }
 
 .neo-file-drop {
@@ -488,8 +198,4 @@ div.toast-container {
     text-align: center;
     font-size: 14px;
     margin-bottom: 0px;
-}
-
-.app-user-icon {
-    float: right;
 }

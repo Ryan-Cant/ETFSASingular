@@ -3,6 +3,7 @@
   using System;
   using System.Collections.Generic;
   using System.Text;
+  using ET.Api.Models.Investors;
 
   public class LoginResult
   {
@@ -22,7 +23,14 @@
 
     public bool FirstTimeLogin { get; set; }
 
-    public int InvestorID { get; set; }
+    public int? InvestorID { get; set; }
+
+    public int? InvestorStatusID { get; set; }
+
+    /// <summary>
+    /// The current selected investor for the user.
+    /// </summary>
+    public InvestorLookup Investor { get; set; }
   }
 
   public class TokenInfo

@@ -4,8 +4,8 @@
   "private": true,
   "homepage": "/etfsa_neo_app",
   "dependencies": {
-    "@singularsystems/neo-core": "^0.10.20",
-    "@singularsystems/neo-react": "^0.10.13",
+    "@singularsystems/neo-core": "^0.10.29",
+    "@singularsystems/neo-react": "^0.10.21",
     "@types/rc-slider": "^8.6.5",
     "@types/react-custom-scrollbars": "^4.0.5",
     "axios": "^0.21.1",
@@ -15,7 +15,6 @@
     "inversify": "5.0.1",
     "mobx": "4.9.2",
     "mobx-react": "5.4.3",
-    "oidc-client": "^1.8.2",
     "rc-slider": "9.2.4",
     "react": "^16.13.1",
     "react-color": "^2.18.0",

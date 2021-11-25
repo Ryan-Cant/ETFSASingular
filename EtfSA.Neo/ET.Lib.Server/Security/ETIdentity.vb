@@ -10,7 +10,7 @@ Namespace Security
 
     Private mEmailAddress As String
     Private mFirstTimeLogin As Boolean
-    Private mInvestorID As Integer
+    Private mInvestorID As Integer?
 
     Public ReadOnly Property EmailAddress As String
       Get
@@ -24,7 +24,7 @@ Namespace Security
       End Get
     End Property
 
-    Public ReadOnly Property InvestorID As Integer
+    Public ReadOnly Property InvestorID As Integer?
       Get
         Return mInvestorID
       End Get
@@ -51,7 +51,7 @@ Namespace Security
 
       mEmailAddress = sdr.GetString(StartIndex)
       mFirstTimeLogin = sdr.GetBoolean(StartIndex + 1)
-      mInvestorID = sdr.GetInt32(StartIndex + 2)
+      mInvestorID = sdr.GetValue(StartIndex + 2)
 
     End Sub
 

@@ -2,95 +2,126 @@ import { Data, Model } from '@singularsystems/neo-core';
 import { AxiosPromise } from 'axios';
 import { injectable } from 'inversify';
 import Types from '../AppTypes';
-import { AppService } from '../App/Services/AppService';
+import { AppService } from '../Services/AppService';
 import APIResponse from '../Models/APIResponse';
-import OTPRegistrationVerification from '../Models/Security/OTPRegistrationVerification';
 import Investor from '../Models/Registration/Investor';
-import InvestorStatus from '../Models/Registration/InvestorStatus';
 import InvestorAddressDetail from '../Models/Base/InvestorAddressDetail';
 import InvestorBankDetail from '../Models/Base/InvestorBankDetail';
 import InvestorTaxDetail from '../Models/Base/InvestorTaxDetail';
+import InvestorLookup from '../Models/Investor/InvestorLookup';
 
 export interface IInvestorApiClient {
 
     /**
-     * Method used to get the investor based on the registration Id.
+     * This methods returns the current logged in Investor.
      */
-    fetchInvestorFromRegistration(OTPRegistrationVerification: Model.PlainObject<OTPRegistrationVerification>): AxiosPromise<Model.PlainObject<Investor>>;
+    getInvestor(): AxiosPromise<Model.PlainTrackedObject<Investor>>;
 
     /**
-     * Method used to update the investor information.
+     * Method used to Change the Investor's Cell Number.
+     * An OTP will be generated and split, the first half is sent to the new number and the other half to the Email Address.
+     * Notifications will be sent to The old number and Email.
      */
-    updateInvestor(Investor: Model.PlainObject<Investor>): AxiosPromise<Model.PlainObject<APIResponse>>;
+    changeCellNo(CellNo: string): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
+
+    /**
+     * Method used to Change the Investor's Default OTP Communication Preference.
+     * An OTP will be generated and sent to the investor's Current Cell Number.
+     */
+    changeOTPMethod(CommunicationPreferenceTypeID: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
+
+    /**
+     * This method is used to verify the Investor's new Cell Number.
+     * The OTP provided will be the concatenated OTP from the SMS and the Email.
+     */
+    verifyCellNo(OTP: string): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
+
+    /**
+     * Updates the Investor Status to "Ready to Invest", provided the user has been FICA verified.
+     */
+    putReadyToInvest(): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
+
+    /**
+     * Updates investor details and validates rules based on current investor status.
+     * Password is required if the investor
+     */
+    putInvestor(InvestorModel: Model.PartialPlainObject<Investor>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
+
+    /**
+     * This methods returns the current logged in investor's address details.
+     */
+    getInvestorAddressDetails(): AxiosPromise<Model.PlainTrackedObject<InvestorAddressDetail>>;
 
     /**
      * Method used to update the investor's address information.
      */
-     updateInvestorAddressDetail(InvestorAddressDetail: Model.PlainObject<InvestorAddressDetail>): AxiosPromise<Model.PlainObject<APIResponse>>;
-     
-     
+    updateInvestorAddressDetail(InvestorAddressDetail: Model.PlainObject<InvestorAddressDetail>): AxiosPromise<Model.PlainObject<APIResponse>>;
+
     /**
-     * Method used to update the investor's bank detail information.
+     * Updates investor address details only.
      */
-     updateInvestorBankDetail(InvestorBankDetail: Model.PlainObject<InvestorBankDetail>): AxiosPromise<Model.PlainObject<APIResponse>>;
+    putInvestorBankDetail(InvestorBankDetailModel: Model.PartialPlainObject<InvestorBankDetail>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
+    
 
     /**
      * Method used to update the investor's tax detail information.
      */
-     updateInvestorTaxDetail(InvestorTaxDetail: Model.PlainObject<InvestorTaxDetail>): AxiosPromise<Model.PlainObject<APIResponse>>;
+    updateInvestorTaxDetail(InvestorTaxDetail: Model.PlainObject<InvestorTaxDetail>): AxiosPromise<Model.PlainObject<APIResponse>>;
 
     /**
-     * Method used to get the investor model from the DB context.
+     * Gets investor details for the users selected investor.
      */
-    fetchInvestor(): AxiosPromise<Model.PlainObject<Investor>>;
-
-    /**
-     * Method used to get the investor address detail model from the DB context.
-     */
-    fetchInvestorAddressDetail(): AxiosPromise<Model.PlainObject<InvestorAddressDetail>>;
-
-    /**
-     * Method used to check the current registration state of the investor.
-     */
-    checkRegistrationState(InvestorId: number): AxiosPromise<Model.PlainObject<InvestorStatus>>;
+    getInvestorLookup(): AxiosPromise<Model.PlainObject<InvestorLookup>>;
 }
 
 @injectable()
 export default class InvestorApiClient extends Data.ApiClientBase implements IInvestorApiClient {
 
     constructor(config = AppService.get(Types.Config)) {
-        super(`${config.apiPath}`);
+        super(`${config.apiPath}/investor`);
     }
 
-    public fetchInvestorFromRegistration(OTPRegistrationVerification: Model.PlainObject<OTPRegistrationVerification>): AxiosPromise<Model.PlainObject<Investor>> {
-        return this.axios.get(`${this.apiPath}/Investor/FetchInvestorFromRegistration?RegistrationID=${OTPRegistrationVerification.registrationId}`);
+    public getInvestor(): AxiosPromise<Model.PlainTrackedObject<Investor>> {
+        return this.axios.get(`${this.apiPath}/GetInvestor`);
     }
 
-    public updateInvestor(Investor: Model.PlainObject<Investor>): AxiosPromise<Model.PlainObject<APIResponse>> {
-        return this.axios.put(`${this.apiPath}/Investor/PutInvestor`, Investor)
+    public changeCellNo(CellNo: string): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
+        return this.axios.post(`${this.apiPath}/ChangeCellNo`, CellNo);
+    }
+
+    public changeOTPMethod(CommunicationPreferenceTypeID: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
+        return this.axios.post(`${this.apiPath}/ChangeOTPMethod`, CommunicationPreferenceTypeID);
+    }
+
+    public verifyCellNo(OTP: string): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
+        return this.axios.post(`${this.apiPath}/VerifyCellNo`, OTP);
+    }
+
+    public putReadyToInvest(): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
+        return this.axios.post(`${this.apiPath}/PutReadyToInvest`);
+    }
+
+    public putInvestor(InvestorModel: Model.PartialPlainObject<Investor>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
+        return this.axios.put(`${this.apiPath}/PutInvestor`, InvestorModel);
+    }
+
+    public getInvestorAddressDetails(): AxiosPromise<Model.PlainTrackedObject<InvestorAddressDetail>> {
+        return this.axios.get(`${this.apiPath}/get-investor-address-details`);
     }
 
     public updateInvestorAddressDetail(InvestorAddressDetail: Model.PlainObject<InvestorAddressDetail>): AxiosPromise<Model.PlainObject<APIResponse>> {
-        return this.axios.put(`${this.apiPath}/Investor/update-investor-address-details`, InvestorAddressDetail)
+        return this.axios.put(`${this.apiPath}/update-investor-address-details`, InvestorAddressDetail)
     }
 
-    public updateInvestorBankDetail(InvestorBankDetail: Model.PlainObject<InvestorBankDetail>): AxiosPromise<Model.PlainObject<APIResponse>> {
-        return this.axios.put(`${this.apiPath}/Investor/put-investor-bank-details`, InvestorBankDetail)
-    }
-
-    public fetchInvestor(): AxiosPromise<Model.PlainObject<Investor>> {
-        return this.axios.get(`${this.apiPath}/Investor/GetInvestor`);
-    }
-
-    public fetchInvestorAddressDetail(): AxiosPromise<Model.PlainObject<InvestorAddressDetail>> {
-        return this.axios.get(`${this.apiPath}/Investor/get-investor-address-details`);
-    }
-
-    public checkRegistrationState(InvestorId: number): AxiosPromise<Model.PlainObject<InvestorStatus>> {
-        return this.axios.get(`${this.apiPath}/Investor/GetInvestorStatus?InvestorId=${InvestorId}`);
+    public putInvestorBankDetail(InvestorBankDetailModel: Model.PartialPlainObject<InvestorBankDetail>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
+        return this.axios.put(`${this.apiPath}/put-investor-bank-details`, InvestorBankDetailModel);
     }
 
     public updateInvestorTaxDetail(InvestorTaxDetail: Model.PlainObject<InvestorTaxDetail>): AxiosPromise<Model.PlainObject<APIResponse>> {
-        return this.axios.put(`${this.apiPath}/Investor/investor-tax-details`, InvestorTaxDetail)
+        return this.axios.put(`${this.apiPath}/investor-tax-details`, InvestorTaxDetail)
+    }
+
+    public getInvestorLookup(): AxiosPromise<Model.PlainObject<InvestorLookup>> {
+        return this.axios.get(`${this.apiPath}/lookup`);
     }
 }

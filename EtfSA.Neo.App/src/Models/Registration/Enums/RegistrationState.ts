@@ -1,3 +1,5 @@
+import { EnumHelper } from "@singularsystems/neo-core";
+
 export enum RegistrationState {
     PersonalDetails = 1,
     AccountType = 2,
@@ -9,3 +11,7 @@ export enum RegistrationState {
     Mandate = 8,
     AccountCreated = 9
 }
+
+EnumHelper.decorateEnum(RegistrationState, e => {
+    e.describe(RegistrationState.AccountCreated, "Completion")
+})

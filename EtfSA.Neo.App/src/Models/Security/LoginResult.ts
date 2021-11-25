@@ -1,7 +1,8 @@
-import { Attributes, DateUtils, ModelBase, NeoModel, Rules } from '@singularsystems/neo-core';
+import { Attributes, DateUtils, LookupBase, Misc, ModelBase, NeoModel, Rules } from '@singularsystems/neo-core';
+import InvestorLookup from '../Investor/InvestorLookup';
 
 @NeoModel
-export class TokenInfo extends ModelBase {
+export class TokenInfo extends LookupBase {
 
     public authToken: string = "";
 
@@ -14,10 +15,11 @@ export class TokenInfo extends ModelBase {
     // Client only properties / methods
     
     @Attributes.Date()
-    public expiryDate!: Date;
+    private createdOn = new Date();
 
-    public refreshExpiryDate() {
-        this.expiryDate = DateUtils.add(new Date(), { seconds: this.expiresIn });
+    @Attributes.Date()
+    public get expiryDate(): Date {
+        return DateUtils.add(this.createdOn, { seconds: this.expiresIn });
     }
 }
 
@@ -43,7 +45,13 @@ export default class LoginResult extends ModelBase {
 
     public firstTimeLogin: boolean = false;
 
-    public investorID: number = 0;
+    @Attributes.Nullable()
+    public investorID: number | null = 0;
+
+    @Attributes.Nullable()
+    @Attributes.Serialisation(Misc.SerialiseType.FullOnly)
+    @Attributes.ChildObject(InvestorLookup)
+    public investor: InvestorLookup | null = null;
 
     // Client only properties / methods
 }

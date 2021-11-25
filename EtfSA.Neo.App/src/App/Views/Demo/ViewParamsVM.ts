@@ -1,7 +1,7 @@
 import { List, NeoModel } from '@singularsystems/neo-core';
 import Country, { countries } from '../../../Models/Demo/Country';
 import { Views } from '@singularsystems/neo-react';
-import { AppService, Types } from '../../Services/AppService';
+import { AppService, Types } from '../../../Services/AppService';
 
 @NeoModel
 export default class ViewParamsViewModel extends Views.ViewModelBase {
