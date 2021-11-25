@@ -48,10 +48,6 @@ export class RegistrationPersonalDetailsComponentVM extends Views.ViewModelBase 
                         this.registration.registrationId = parseInt(response.data.additionalData);
                         this.showOtpPanel = true;
                     }
-                    // This was always false?
-                    // if (this.registerVM.registerParams.otpSuccess) {
-                    //     this.notifications.addSuccess("Registration Successful", "You have been successfully registered", NotificationDuration.Standard);
-                    // }
                 } else {
                     this.notifications.addDanger("Sign Up Error", "validation error", NotificationDuration.Standard);
                 }

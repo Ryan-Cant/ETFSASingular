@@ -8,6 +8,7 @@ import { ISecurityApiClient } from './ApiClients/SecurityApiClient';
 import HeaderTokenAuthService from './Services/AuthenticationService';
 import { IPortfolioApiClient } from './ApiClients/PortfolioApiClient';
 import { IInvestorApiClient } from './ApiClients/InvestorApiClient';
+import { IInvestorQueryApiClient } from './ApiClients/InvestorQueryApiClient';
 import { IDocumentApiClient } from './ApiClients/DocumentApiClient';
 import { IPoliticalSensitivityApiClient } from './ApiClients/PoliticalSensitivityApiClient';
 import { IProvinceApiClient } from './ApiClients/ProvinceApiClient';
@@ -20,6 +21,7 @@ const Types = {
     ApiClients: {
         SecurityApiClient: new AppServices.ServiceIdentifier<ISecurityApiClient>("SecurityApiClient"),
         InvestorApiClient: new AppServices.ServiceIdentifier<IInvestorApiClient>("InvestorApiClient"),
+        InvestorQueryApiClient: new AppServices.ServiceIdentifier<IInvestorQueryApiClient>("InvestorQueryApiClient"),
         PortfolioApiClient: new AppServices.ServiceIdentifier<IPortfolioApiClient>("PortfolioApiClient"),
         DocumentApiClient: new AppServices.ServiceIdentifier<IDocumentApiClient>("DocumentApiClient"),
         PoliticalSensitivityApiClient: new AppServices.ServiceIdentifier<IPoliticalSensitivityApiClient>("PoliticalSensitivityApiClient"),

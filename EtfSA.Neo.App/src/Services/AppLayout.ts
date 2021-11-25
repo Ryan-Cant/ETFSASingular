@@ -62,7 +62,8 @@ export default class AppLayout {
             this.currentScreenSize = ScreenSize.Huge;
         }
 
-        this.setContentHeight()
+        this.setContentHeight();
+        this.setContainerMargin();
     }
 
     private header?: HTMLDivElement;
@@ -84,6 +85,30 @@ export default class AppLayout {
                 headerHeight = this.header.clientHeight + parseInt(window.getComputedStyle(this.header).marginBottom);
             }
             this.contentPanel.style.minHeight = (window.innerHeight - headerHeight - this.footer!.clientHeight) + "px";
+        }
+    }
+
+    public setContainerMargin() {
+
+        // Due to the fixed left menu, the bootstrap container needs to be shifted to the right, and narrowed when the screen gets too small.
+        // Below the medium breakpoint, the menu will be hidden by default, so the behaviour only applies above this size.
+        const containers = document.querySelectorAll(".container");
+        
+        const first = containers[0];
+        if (first) {
+            containers.forEach(c => (c as HTMLElement).style.width = "100%");
+            const menuHidden = window.innerWidth <= 768;
+
+            const windowWidth = window.innerWidth - 17;
+            const remainingSpace = windowWidth - first.getBoundingClientRect().width;
+
+            containers.forEach(c => {
+                const element = c as HTMLElement;
+                element.style.marginLeft = remainingSpace < 140 && !menuHidden ? "70px" : "auto";
+                if (remainingSpace <= 70 && !menuHidden) {
+                    element.style.width = (windowWidth - 70) + "px";
+                }
+            });
         }
     }
 }

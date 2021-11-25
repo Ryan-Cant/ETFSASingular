@@ -1,4 +1,3 @@
-import { NeoModel } from '@singularsystems/neo-core';
 import { injectable } from 'inversify';
 import { AppService, Types } from './AppService';
 import IAuthenticationService from '@singularsystems/neo-core/dist/Security/IAuthenticationService';

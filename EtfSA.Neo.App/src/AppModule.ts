@@ -22,6 +22,7 @@ import BankApiClient from './ApiClients/BankApiClient';
 import BankAccountTypeApiClient from './ApiClients/BankAccountTypeApiClient';
 import CountryApiClient from './ApiClients/CountryApiClient';
 import UserProfileService from './Services/UserProfileService';
+import InvestorQueryApiClient from './ApiClients/InvestorQueryApiClient';
 
 const appModule = new AppServices.Module("App", container => {
 
@@ -36,6 +37,7 @@ const appModule = new AppServices.Module("App", container => {
     // Api clients
     container.bind(Types.Neo.Axios).toConstantValue(Axios);
     container.bind(Types.ApiClients.InvestorApiClient).to(InvestorApiClient).inSingletonScope();
+    container.bind(Types.ApiClients.InvestorQueryApiClient).to(InvestorQueryApiClient).inSingletonScope();
     container.bind(Types.ApiClients.SecurityApiClient).to(SecurityApiClient).inSingletonScope();
     container.bind(Types.ApiClients.PortfolioApiClient).to(PortfolioApiClient).inSingletonScope();
     container.bind(Types.ApiClients.DocumentApiClient).to(DocumentApiClient).inSingletonScope();

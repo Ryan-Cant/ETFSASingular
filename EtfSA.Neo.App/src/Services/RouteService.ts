@@ -24,10 +24,10 @@ export interface IAppRoute extends NeoRouting.IRoute, IRouteExtensions {
 }
 
 export interface IAppMenuItem extends NeoRouting.IMenuRoute, IRouteExtensions {
-
+    requiresReadyInvestor?: boolean;
 }
 
-export const dashboardRoute: IAppMenuItem = { name: "Home", path: "/", component: Home, icon: "chart-line" };
+export const dashboardRoute: IAppMenuItem = { name: "Home", path: "/", component: Home, icon: "chart-line", requiresReadyInvestor: true };
 export const investorProfileRoute: IAppMenuItem = { name: "Profile", path: "/investor/profile", component: InvestorProfileView, icon: "file-alt" };
 export const faqRoute: IAppMenuItem = { name: "Frequently asked questions", path: "/faq", component: FAQView, icon: "question", allowAnonymous: true };
 export const contactUsRoute: IAppMenuItem = { name: "Contact Us", path: "/contact-us", component: ContactUsView, icon: "phone", allowAnonymous: true };
