@@ -1,6 +1,6 @@
 import { ModelBase, NeoModel } from '@singularsystems/neo-core';
 import { injectable } from 'inversify';
-import InvestorLookup from '../Models/Investor/InvestorLookup';
+import InvestorLookup from '../Models/Investors/InvestorLookup';
 import { RegistrationState } from '../Models/Registration/Enums/RegistrationState';
 import { AppService, Types } from './AppService';
 
@@ -9,7 +9,7 @@ import { AppService, Types } from './AppService';
 export default class UserProfileService extends ModelBase {
 
     constructor(private authenticationService = AppService.get(Types.Services.AppAuthenticationService),
-        private investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient)) {
+        private investorQueryApiClient = AppService.get(Types.ApiClients.InvestorQueryApiClient)) {
         super();
     }
 
@@ -57,7 +57,7 @@ export default class UserProfileService extends ModelBase {
 
     private async fetchInvestor() {
 
-        this.investorPromise = this.investorApiClient.getInvestorLookup();
+        this.investorPromise = this.investorQueryApiClient.getInvestorLookup();
         const result = await this.investorPromise;
 
         this._investor = InvestorLookup.fromJSObject<InvestorLookup>(result.data);

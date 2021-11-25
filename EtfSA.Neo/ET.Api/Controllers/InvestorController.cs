@@ -603,18 +603,5 @@
         throw;
       }
     }
-
-    /// <summary>
-    /// Gets investor details for the users selected investor.
-    /// </summary>
-    /// <returns></returns>
-    [HttpGet()]
-    [Route("lookup")]
-    public InvestorLookup GetInvestorLookup()
-    {
-      var investorId = ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID ?? throw new InvalidOperationException("No investor selected");
-
-      return InvestorLookup.Fetch(investorId);
-    }
   }
 }

@@ -8,7 +8,6 @@ import Investor from '../Models/Registration/Investor';
 import InvestorAddressDetail from '../Models/Base/InvestorAddressDetail';
 import InvestorBankDetail from '../Models/Base/InvestorBankDetail';
 import InvestorTaxDetail from '../Models/Base/InvestorTaxDetail';
-import InvestorLookup from '../Models/Investor/InvestorLookup';
 
 export interface IInvestorApiClient {
 
@@ -61,17 +60,11 @@ export interface IInvestorApiClient {
      * Updates investor address details only.
      */
     putInvestorBankDetail(InvestorBankDetailModel: Model.PartialPlainObject<InvestorBankDetail>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
-    
 
     /**
      * Method used to update the investor's tax detail information.
      */
     updateInvestorTaxDetail(InvestorTaxDetail: Model.PlainObject<InvestorTaxDetail>): AxiosPromise<Model.PlainObject<APIResponse>>;
-
-    /**
-     * Gets investor details for the users selected investor.
-     */
-    getInvestorLookup(): AxiosPromise<Model.PlainObject<InvestorLookup>>;
 }
 
 @injectable()
@@ -119,9 +112,5 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
 
     public updateInvestorTaxDetail(InvestorTaxDetail: Model.PlainObject<InvestorTaxDetail>): AxiosPromise<Model.PlainObject<APIResponse>> {
         return this.axios.put(`${this.apiPath}/investor-tax-details`, InvestorTaxDetail)
-    }
-
-    public getInvestorLookup(): AxiosPromise<Model.PlainObject<InvestorLookup>> {
-        return this.axios.get(`${this.apiPath}/lookup`);
     }
 }

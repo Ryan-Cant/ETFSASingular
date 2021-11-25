@@ -5,7 +5,7 @@
   "homepage": "/etfsa_neo_app",
   "dependencies": {
     "@singularsystems/neo-core": "^0.10.29",
-    "@singularsystems/neo-react": "^0.10.21",
+    "@singularsystems/neo-react": "^0.10.22",
     "@types/rc-slider": "^8.6.5",
     "@types/react-custom-scrollbars": "^4.0.5",
     "axios": "^0.21.1",

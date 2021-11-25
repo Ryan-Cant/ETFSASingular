@@ -336,6 +336,7 @@
     <Compile Include="Areas\HelpPage\XmlDocumentationProvider.cs" />
     <Compile Include="AuthorisationFilter.cs" />
     <Compile Include="Controllers\CountryController.cs" />
+    <Compile Include="Controllers\InvestorQueryController.cs" />
     <Compile Include="Controllers\PoliticalSensitivityController.cs" />
     <Compile Include="Controllers\AssetClassController.cs" />
     <Compile Include="Controllers\BankAccountTypeController.cs" />

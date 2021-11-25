@@ -2,16 +2,18 @@
 
 .sidebar {
     position: fixed;
-    top: 100px;
+    top: 128px;
 
     .sidebar-menu {
         color: $bs-primary;
 
         .sidebar-menu-item {
-            padding: 1rem;
+            padding: 1rem 0.75rem;
             border-radius: 0px 10px 10px 0px;
             margin-top: 2px;
+            border-left: 3px solid transparent;
             color: #7c88b1;
+
             .sidebar-menu-icon {
                 width: 32px;
                 font-size: 21px;
@@ -24,7 +26,7 @@
             
             &.active {
                 background: #fff;
-                border-left: 3px solid $bs-primary;
+                border-color: $bs-primary;
                 color: $bs-primary;
             }
         }
