@@ -90,9 +90,10 @@ export default class AppLayout {
 
     public setContainerMargin() {
 
+        // Due to the fixed left menu, the bootstrap container needs to be shifted to the right, and narrowed when the screen gets too small.
+        // Below the medium breakpoint, the menu will be hidden by default, so the behaviour only applies above this size.
         const containers = document.querySelectorAll(".container");
-        //75
-
+        
         const first = containers[0];
         if (first) {
             containers.forEach(c => (c as HTMLElement).style.width = "100%");
