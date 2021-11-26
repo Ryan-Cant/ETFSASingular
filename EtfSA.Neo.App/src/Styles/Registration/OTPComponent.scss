@@ -1,166 +1,145 @@
-.otpComponent {
-    padding-left: 41px;
-    margin-left: -15px;
-    font-family: Avenir-Roman;
-
-    .header {
-        margin: 0 29px 3px 0;
-        font-size: 22px;
-        font-weight: 900;
-        font-stretch: normal;
-        font-style: normal;
-        line-height: 1.36;
-        letter-spacing: normal;
-        color: #242f57;
+.otp-container {
+    .otp-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        z-index: 1;
+        background: rgba(0,0,0,0.2);
     }
 
-    .subHeader {
-        margin: 0 22.3px 6px 0;
-        opacity: 0.9;
-        font-size: 14px;
-        font-weight: 900;
-        font-stretch: normal;
-        font-style: normal;
-        line-height: normal;
-        letter-spacing: 0.58px;
-        color: #000;
+    .otp-right-panel {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1;
+        padding: 2rem;
+        padding-top: 6rem;
+        background: #fff;
+        box-shadow: -4px 0 12px 4px rgba(0, 0, 0, 0.1);
+    
+        .header {
+            margin: 0 29px 3px 0;
+            font-size: 22px;
+            font-weight: 900;
+            font-stretch: normal;
+            font-style: normal;
+            line-height: 1.36;
+            letter-spacing: normal;
+            color: #242f57;
+        }
+    
+        .subHeader {
+            margin: 0 22.3px 6px 0;
+            opacity: 0.9;
+            font-size: 14px;
+            font-weight: 900;
+            font-stretch: normal;
+            font-style: normal;
+            line-height: normal;
+            letter-spacing: 0.58px;
+            color: #000;
+        }
+    
+        .emailHeader {
+            height: 30px;
+            font-size: 22px;
+            font-weight: 900;
+            font-stretch: normal;
+            font-style: normal;
+            line-height: 1.36;
+            letter-spacing: normal;
+            color: #242f57;
+        }
+    
+        .emailSubHeader {
+            width: 50%;
+            font-size: 14px;
+            font-weight: normal;
+            font-stretch: normal;
+            font-style: normal;
+            line-height: 1.71;
+            letter-spacing: normal;
+            color: #636e95;
+        }
+    
+        .btn-link {
+            padding-left: 30%;
+            font-size: 14px;
+            font-weight: 900;
+            font-style: normal;
+            line-height: 1.57;
+            letter-spacing: 0.5px;
+            color: #369afe;
+        }
     }
-
-    .emailHeader {
-        height: 30px;
-        font-size: 22px;
-        font-weight: 900;
-        font-stretch: normal;
-        font-style: normal;
-        line-height: 1.36;
-        letter-spacing: normal;
-        color: #242f57;
+    
+    .otpInput {
+        font-family: Avenir-Roman;
+        .form-control {
+            width: 51px;
+            height: 56px;
+            border-radius: 5px;
+            text-align: center;
+            display: inline-block;
+            margin-right: 40px;
+        }
+    
+        .form-group {
+            padding-right: 42px;
+        }
     }
-
-    .emailSubHeader {
-        width: 50%;
-        font-size: 14px;
-        font-weight: normal;
-        font-stretch: normal;
-        font-style: normal;
-        line-height: 1.71;
-        letter-spacing: normal;
-        color: #636e95;
+    
+    .otp-component-email {
+        padding-left: 41px;
+        margin-left: -15px;
+        font-family: Avenir-Roman;
+    
+        .header {
+            margin: 0 29px 3px 0;
+            font-size: 22px;
+            font-weight: 900;
+            font-stretch: normal;
+            font-style: normal;
+            line-height: 1.36;
+            letter-spacing: normal;
+            color: #242f57;
+        }
+    
+        .sub-header {
+            margin: 0 22.3px 6px 0;
+            opacity: 0.9;
+            font-size: 14px;
+            font-weight: 900;
+            font-stretch: normal;
+            font-style: normal;
+            line-height: normal;
+            letter-spacing: 0.58px;
+            color: #000;
+        }
+    
+        .email-header {
+            height: 30px;
+            font-size: 22px;
+            font-weight: 900;
+            font-stretch: normal;
+            font-style: normal;
+            line-height: 1.36;
+            letter-spacing: normal;
+            color: #242f57;
+        }
+    
+        .email-sub-header {
+            width: 50%;
+            font-size: 14px;
+            font-weight: normal;
+            font-stretch: normal;
+            font-style: normal;
+            line-height: 1.71;
+            letter-spacing: normal;
+            color: #636e95;
+        }
     }
-
-    .btn-link {
-        padding-left: 30%;
-        font-size: 14px;
-        font-weight: 900;
-        font-style: normal;
-        line-height: 1.57;
-        letter-spacing: 0.5px;
-        color: #369afe;
-    }
-
-    .btn {
-        background: transparent;
-        float: left;
-        height: 42px;
-        border-radius: 8px;
-        color: #369afe;
-        border: #369afe 1px solid;
-    }
-
-    .btn:hover {
-        background: transparent;
-        color: #369afe;
-    }
-
-    .btn:focus {
-        background: transparent;
-        color: #369afe;
-    }
-
-    .btn-link {
-        height: 42px;
-        color: #369afe;
-        border: none !important;
-    }
-
-    .btn-link:hover:active {
-        border: none;
-    }
-}
-
-.otpInput {
-    font-family: Avenir-Roman;
-    .form-control {
-        width: 51px;
-        height: 56px;
-        border-radius: 5px;
-        text-align: center;
-        display: inline-block;
-        margin-right: 40px;
-    }
-
-    .form-group {
-        padding-right: 42px;
-    }
-}
-
-.otp-component-email {
-    padding-left: 41px;
-    margin-left: -15px;
-    font-family: Avenir-Roman;
-
-    .header {
-        margin: 0 29px 3px 0;
-        font-size: 22px;
-        font-weight: 900;
-        font-stretch: normal;
-        font-style: normal;
-        line-height: 1.36;
-        letter-spacing: normal;
-        color: #242f57;
-    }
-
-    .sub-header {
-        margin: 0 22.3px 6px 0;
-        opacity: 0.9;
-        font-size: 14px;
-        font-weight: 900;
-        font-stretch: normal;
-        font-style: normal;
-        line-height: normal;
-        letter-spacing: 0.58px;
-        color: #000;
-    }
-
-    .email-header {
-        height: 30px;
-        font-size: 22px;
-        font-weight: 900;
-        font-stretch: normal;
-        font-style: normal;
-        line-height: 1.36;
-        letter-spacing: normal;
-        color: #242f57;
-    }
-
-    .email-sub-header {
-        width: 50%;
-        font-size: 14px;
-        font-weight: normal;
-        font-stretch: normal;
-        font-style: normal;
-        line-height: 1.71;
-        letter-spacing: normal;
-        color: #636e95;
-    }
-
-    .btn {
-        background: transparent;
-        float: left;
-        height: 42px;
-        border-radius: 8px;
-        color: #369afe;
-        border: #369afe 1px solid;
-    }
-
 }

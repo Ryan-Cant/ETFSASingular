@@ -415,7 +415,6 @@
     <Content Include="Library\StatelessHandler.ashx" />
     <Content Include="HttpHandlers\IdentityCheckHandler.ashx" />
     <Content Include="HttpHandlers\Web.config" />
-    <Content Include="ET.Web.vbproj.vsspell" />
     <None Include="My Project\Application.myapp">
       <Generator>MyApplicationCodeGenerator</Generator>
       <LastGenOutput>Application.Designer.vb</LastGenOutput>

@@ -138,12 +138,12 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared AddressLine1Property As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressLine1, "Address Line 1", "")
+    Public Shared AddressLine1Property As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressLine1, "Building or complex", "")
     ''' <summary>
-    ''' Gets and sets the Address Line 1 value
+    ''' Gets and sets the Street address 1 value
     ''' </summary>
-    <Display(Name:="Address Line 1", Description:=""),
-    StringLength(100, ErrorMessage:="Address Line 1 cannot be more than 100 characters")>
+    <Display(Name:="Building or complex", Description:=""),
+    StringLength(100, ErrorMessage:="Street address 1 cannot be more than 100 characters")>
     Public Property AddressLine1() As String
       Get
         Return GetProperty(AddressLine1Property)
@@ -153,18 +153,33 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared AddressLine2Property As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressLine2, "Address Line 2", "")
+    Public Shared AddressLine2Property As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressLine2, "Street address 1", "")
     ''' <summary>
-    ''' Gets and sets the Address Line 2 value
+    ''' Gets and sets the Street address 1 value
     ''' </summary>
-    <Display(Name:="Address Line 2", Description:=""),
-    StringLength(100, ErrorMessage:="Address Line 2 cannot be more than 100 characters")>
+    <Display(Name:="Street address 1", Description:=""),
+    StringLength(100, ErrorMessage:="Street address 2 cannot be more than 100 characters")>
     Public Property AddressLine2() As String
       Get
         Return GetProperty(AddressLine2Property)
       End Get
       Set(ByVal Value As String)
         SetProperty(AddressLine2Property, Value)
+      End Set
+    End Property
+
+    Public Shared AddressLine3Property As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressLine3, "Street address 2", "")
+    ''' <summary>
+    ''' Gets and sets the Street address 2 value
+    ''' </summary>
+    <Display(Name:="Street address 2", Description:=""),
+    StringLength(100, ErrorMessage:="Street address 2 cannot be more than 100 characters")>
+    Public Property AddressLine3() As String
+      Get
+        Return GetProperty(AddressLine3Property)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(AddressLine3Property, Value)
       End Set
     End Property
 
@@ -418,6 +433,7 @@ Namespace Investors
           LoadProperty(ChangeStatusProperty, .GetInt32(17))
           LoadProperty(EmailAddressProperty, .GetString(18))
           LoadProperty(CellNoProperty, .GetString(19))
+          LoadProperty(AddressLine3Property, .GetString(20))
         End With
       End Using
 
@@ -440,6 +456,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@ProvinceID", Singular.Misc.ZeroDBNull(GetProperty(ProvinceIDProperty)))
       cm.Parameters.AddWithValue("@AddressLine1", GetProperty(AddressLine1Property))
       cm.Parameters.AddWithValue("@AddressLine2", GetProperty(AddressLine2Property))
+      cm.Parameters.AddWithValue("@AddressLine3", GetProperty(AddressLine3Property))
       cm.Parameters.AddWithValue("@City", GetProperty(CityProperty))
       cm.Parameters.AddWithValue("@Suburb", GetProperty(SuburbProperty))
       cm.Parameters.AddWithValue("@PostalCode", GetProperty(PostalCodeProperty))

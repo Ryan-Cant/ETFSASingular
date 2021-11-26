@@ -22,7 +22,7 @@
     /// Returns all Portfolios for the Logged in Investor.
     /// </summary>
     [HttpGet]
-    [Route("get-portfolio-list")]
+    [Route("portfolio-list")]
     public List<Models.Portfolio> GetPortfolioList()
     {
       return GetList(ET.Lib.Investors.PortfolioList.GetPortfolioList());
@@ -186,7 +186,8 @@
         var InnerEx = DataPortalEx.InnerException;
         if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
         {
-          throw new System.Web.HttpException(500, $"A database error occurred: ({Singular.Debug.RecurseExceptionMessage(InnerEx)}");
+          Singular.Web.WebError.LogError(DataPortalEx);
+          throw new System.Web.HttpException(500, $"An error has occurred. Please try again. If the error persists, please contact an administrator.");
         }
         else
         {
@@ -273,7 +274,8 @@
         var InnerEx = DataPortalEx.InnerException;
         if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
         {
-          throw new System.Web.HttpException(500, $"A database error occurred: ({Singular.Debug.RecurseExceptionMessage(InnerEx)}");
+          Singular.Web.WebError.LogError(DataPortalEx);
+          throw new System.Web.HttpException(500, $"An error has occurred. Please try again. If the error persists, please contact an administrator.");
         }
         else
         {

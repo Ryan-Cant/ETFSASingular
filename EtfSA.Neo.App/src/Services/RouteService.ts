@@ -1,0 +1,85 @@
+import { Routing as NeoRouting } from '@singularsystems/neo-core';
+import { Routing } from '@singularsystems/neo-react';
+import { injectable } from 'inversify';
+import { AppService, Types } from './AppService';
+
+import Login from '../Views/Security/Login'
+
+import NotFound from '../App/Components/404NotFound';
+import LoggedOut from '../Views/Security/LoggedOut';
+import RegisterView from '../Views/Registration/RegisterView';
+import RegistrationActivation from '../Views/Registration/RegistrationActivationView';
+import Home from '../Views/Home';
+import ForgotPasswordView from '../Views/Security/ForgotPasswordView';
+import InvestorProfileView from '../Views/Investor/InvestorProfileView';
+import FAQView from '../Views/FAQView';
+import ContactUsView from '../Views/ContactUsView';
+
+interface IRouteExtensions {
+    
+}
+
+export interface IAppRoute extends NeoRouting.IRoute, IRouteExtensions {
+
+}
+
+export interface IAppMenuItem extends NeoRouting.IMenuRoute, IRouteExtensions {
+    requiresReadyInvestor?: boolean;
+}
+
+export const dashboardRoute: IAppMenuItem = { name: "Home", path: "/", component: Home, icon: "chart-line", requiresReadyInvestor: true };
+export const investorProfileRoute: IAppMenuItem = { name: "Profile", path: "/investor/profile", component: InvestorProfileView, icon: "file-alt" };
+export const faqRoute: IAppMenuItem = { name: "Frequently asked questions", path: "/faq", component: FAQView, icon: "question", allowAnonymous: true };
+export const contactUsRoute: IAppMenuItem = { name: "Contact Us", path: "/contact-us", component: ContactUsView, icon: "phone", allowAnonymous: true };
+
+@injectable()
+export class RouteService {
+
+    private routeProvider: Routing.RouteProvider;
+
+    constructor(private config = AppService.get(Types.Config)) {
+        
+        this.routeProvider = new Routing.RouteProvider(
+            this.getMenuRoutes(),
+            this.getPureRoutes(),
+            NotFound,
+        )
+    }
+
+    /**
+     * Gets the routes provider
+     */
+    public get routes(): Routing.RouteProvider {
+        return this.routeProvider;
+    }
+
+    private getMenuRoutes(): IAppMenuItem[] {
+        return [
+            dashboardRoute,
+            investorProfileRoute,
+            faqRoute,
+            contactUsRoute
+        ]
+    }
+
+    private getPureRoutes(): IAppRoute[] {
+        return [
+            {
+                path: '/login', component: Login, allowAnonymous: true
+            },
+            {
+                path: "/loggedout", component: LoggedOut, allowAnonymous: true
+            },
+            {
+                path: "/register", component: RegisterView, allowAnonymous: true
+            },
+            {
+                path: "/registerActivation", component: RegistrationActivation, allowAnonymous: true
+            },
+            {
+                path: "/forgotPassword", component: ForgotPasswordView, allowAnonymous: true
+            },
+            investorProfileRoute
+        ]
+    }
+}

@@ -10,6 +10,6 @@ export class AppConfig extends AppServices.ConfigModel {
      * Transforms property values loaded from config.json
      */
     public initialise() {
-        
+        this.baseUrl = "/etfsa_neo_app";
     }
 }

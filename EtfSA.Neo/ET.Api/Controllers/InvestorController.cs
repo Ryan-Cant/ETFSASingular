@@ -1,9 +1,11 @@
 ﻿namespace ET.Api.Controllers
 {
+  using ET.Api.Models.Investors;
   using ET.Lib.Investors;
   using System;
   using System.Collections.Generic;
   using System.Data;
+  using System.Linq;
   using System.Net;
   using System.Web.Http;
 
@@ -124,6 +126,7 @@
     /// This methods returns the current logged in Investor.
     /// </summary>
     [System.Web.Mvc.HttpGet]
+    [System.Web.Mvc.Route("GetInvestor")]
     public Models.Investor GetInvestor()
     {
 
@@ -187,100 +190,13 @@
     }
 
     /// <summary>
-    /// This method is used to Change the Investor's Password
-    /// Investor must be Logged in to change password.
-    /// </summary>
-    [System.Web.Mvc.HttpGet]
-    public APIResponse ChangePassword([System.Web.Http.FromBody()] Models.ChangePassword Model)
-    {
-      var Response = new APIResponse();
-      var ApiErrorList = new List<APIValidationMessage>();
-      Response.ObjectType = "UpdatePassword";
-      string Message = "";
-      Singular.Security.Security.PasswordPolicy.ValidatePassword(Model.NewPassword, ref Message);
-
-      if (!string.IsNullOrEmpty(Message))
-      {
-        var ae = new APIValidationMessage();
-        ae.Detail = Message;
-        ae.PrimaryProperty = "New Password";
-        ApiErrorList.Add(ae);
-        Response.APIValidationMessageList = ApiErrorList;
-        Response.Success = false;
-
-        return Response;
-      }
-
-      // Verify Password
-      var ChangePasswordRequest = new ET.Lib.Security.ChangePassword();
-      ChangePasswordRequest.OldPassword = Model.OldPassword;
-      ChangePasswordRequest.NewPassword = Model.NewPassword;
-
-      if (!ChangePasswordRequest.IsValid)
-      {
-        APIHelpers.BuildErrorLists(ApiErrorList, ChangePasswordRequest);
-        Response.APIValidationMessageList = ApiErrorList;
-      }
-      else
-      {
-        try
-        {
-          string ChangePasswordResult = ChangePasswordRequest.SaveNewPassword();
-          if (string.IsNullOrEmpty(ChangePasswordResult))
-          {
-            Response.Success = true;
-          }
-          else
-          {
-            var ae = new APIValidationMessage();
-            ae.Detail = ChangePasswordResult;
-            ae.PrimaryProperty = "ChangePassword";
-            ApiErrorList.Add(ae);
-            Response.APIValidationMessageList = ApiErrorList;
-          }
-        }
-        catch (Exception)
-        {
-          throw;
-        }
-      }
-
-      return Response;
-    }
-
-    /// <summary>
-    /// This is the Generic method used to Generate and Send an OTP to the Investor.
-    /// The Investor's Default OTP Communication Method will be used (Email / SMS).
-    /// </summary>
-    [System.Web.Mvc.HttpGet]
-    public APIResponse RequestOTP()
-    {
-      var Response = new APIResponse();
-      Response.ObjectType = "RequestOTP";
-      var Investor = ET.Lib.Investors.Investor.GetInvestor();
-      Response.Success = ET.Lib.Integration.InvestorIntegration.SendOTP(Investor);
-
-      if (!Response.Success)
-      {
-        Response.Success = false;
-        var ae = new APIValidationMessage();
-        ae.Detail = "One time pin failed to generate";
-        ae.PrimaryProperty = "OTP";
-        var ApiErrorList = new List<APIValidationMessage>();
-        ApiErrorList.Add(ae);
-        Response.APIValidationMessageList = ApiErrorList;
-      }
-
-      return Response;
-    }
-
-    /// <summary>
     /// Method used to Change the Investor's Cell Number.
     /// An OTP will be generated and split, the first half is sent to the new number and the other half to the Email Address.
     /// Notifications will be sent to The old number and Email.
     /// </summary>
     /// <param name="CellNo"></param>
-    [System.Web.Mvc.HttpPost]
+    [System.Web.Mvc.HttpPost()]
+    [System.Web.Mvc.Route("ChangeCellNo")]
     public APIResponse ChangeCellNo(string CellNo)
     {
       var Investor = ET.Lib.Investors.Investor.GetInvestor();
@@ -312,6 +228,7 @@
     /// </summary>
     /// <param name="CommunicationPreferenceTypeID"></param>
     [System.Web.Mvc.HttpPost]
+    [System.Web.Mvc.Route("ChangeOTPMethod")]
     public APIResponse ChangeOTPMethod(int CommunicationPreferenceTypeID)
     {
       var Investor = ET.Lib.Investors.Investor.GetInvestor();
@@ -343,6 +260,7 @@
     /// </summary>
     /// <param name="OTP"></param>
     [System.Web.Mvc.HttpPost]
+    [System.Web.Mvc.Route("VerifyCellNo")]
     public APIResponse VerifyCellNo(string OTP)
     {
       var Investor = ET.Lib.Investors.Investor.GetInvestor();
@@ -368,39 +286,10 @@
     }
 
     /// <summary>
-    /// This method is used to verify the Investor's default OTP method change.
-    /// </summary>
-    /// <param name="OTP"></param>
-    [System.Web.Mvc.HttpPost]
-    public APIResponse VerifyOTPMethod(string OTP)
-    {
-      var investor = ET.Lib.Investors.Investor.GetInvestor();
-      string result = ET.Lib.Integration.InvestorIntegration.VerifyOTPMethod(investor, Uri.EscapeDataString(OTP));
-      var response = new APIResponse();
-      response.ObjectType = "VerifyOTP";
-
-      if (result == "Success")
-      {
-        response.Success = true;
-      }
-      else
-      {
-        response.Success = false;
-        var ae = new APIValidationMessage();
-        ae.Detail = result;
-        ae.PrimaryProperty = "OTP";
-        var apiErrorList = new List<APIValidationMessage>();
-        apiErrorList.Add(ae);
-        response.APIValidationMessageList = apiErrorList;
-      }
-
-      return response;
-    }
-
-    /// <summary>
     /// Updates the Investor Status to "Ready to Invest", provided the user has been FICA verified.
     /// </summary>
     [System.Web.Mvc.HttpPost]
+    [System.Web.Mvc.Route("PutReadyToInvest")]
     public APIResponse PutReadyToInvest()
     {
       var Response = new APIResponse();
@@ -421,28 +310,13 @@
       return Response;
     }
 
-    /// <summary>
-    /// This methods returns the current logged in Investor's Status.
-    /// </summary>
-    /// TODO: Remove AllowAnonymous once forms authentication has been implemented in Neo
-    [HttpGet]
-    public Models.InvestorStatus GetInvestorStatus(int InvestorID)
-    {
-
-      ET.Lib.Investors.InvestorStatus InvestorStatus = ET.Lib.Investors.InvestorStatus.GetInvestorStatus(InvestorID) ?? throw new Exception("No investor found");
-
-      Models.InvestorStatus ModelInvestorStatus = new Models.InvestorStatus();
-      ModelInvestorStatus.InvestorStatusID = InvestorStatus.InvestorStatusID;
-      ModelInvestorStatus.Status = InvestorStatus.Status;
-
-      return ModelInvestorStatus;
-    }
 
     /// <summary>
     /// Updates investor details and validates rules based on current investor status.
     /// Password is required if the investor
     /// </summary>
     [HttpPut]
+    [System.Web.Mvc.Route("PutInvestor")]
     public APIResponse PutInvestor([System.Web.Http.FromBody()] Models.Investor InvestorModel)
     {
       var investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
@@ -675,22 +549,20 @@
     /// Updates investor address details only.
     /// </summary>
     [HttpPut]
-    [Route("update-investor-tax-details")]
+    [Route("investor-tax-details")]
     public APIResponse UpdateInvestorTaxDetail([System.Web.Http.FromBody()] Models.InvestorTaxDetail InvestorTaxDetailModel)
     {
-      var investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
+      var investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new Exception("Investor not found");
 
       try
       {
         investor.TaxNumber = String.IsNullOrEmpty(InvestorTaxDetailModel.TaxNumber) ? "0000000000" : InvestorTaxDetailModel.TaxNumber;
 
-        foreach (Models.InvestorForeignTax foreignTaxModel in InvestorTaxDetailModel.InvestorForeignTaxes) {
-          investor.InvestorForeignTaxList.Add(new InvestorForeignTax
-          {
-            CountryID = foreignTaxModel.CountryID,
-            TaxNumber = foreignTaxModel.TaxNumber
-          });
-        };
+        investor.InvestorForeignTaxList.AddRange(InvestorTaxDetailModel.InvestorForeignTaxes.Select(c => new InvestorForeignTax
+        {
+          CountryID = c.CountryID,
+          TaxNumber = c.TaxNumber
+        }));
 
         var response = new APIResponse();
         Singular.SaveHelper save = investor.TrySave(typeof(InvestorList));

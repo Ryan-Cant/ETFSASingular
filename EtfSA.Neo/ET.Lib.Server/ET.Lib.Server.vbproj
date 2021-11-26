@@ -150,8 +150,6 @@
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Maintenance\AssetClass.vb" />
     <Compile Include="BusinessObjects\Maintenance\AssetClassList.vb" />
-    <Compile Include="BusinessObjects\Maintenance\Country.vb" />
-    <Compile Include="BusinessObjects\Maintenance\CountryList.vb" />
     <Compile Include="BusinessObjects\Maintenance\IncomeTreatment.vb" />
     <Compile Include="BusinessObjects\Maintenance\IncomeTreatmentList.vb" />
     <Compile Include="BusinessObjects\Maintenance\InstrumentPortfolioType.vb" />
@@ -164,6 +162,12 @@
     <Compile Include="BusinessObjects\Maintenance\InvestableTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROAssetClass.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROAssetClassList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROBank.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROBankAccountType.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROBankAccountTypeList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROBankList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROCountry.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROCountryList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROIncomeTreatment.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROIncomeTreatmentList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrumentProvider.vb" />

@@ -3,7 +3,7 @@ import * as React from 'react';
 import * as ReactDOM from 'react-dom';
 import './AppSetup';
 import App from './App';
-import { AppService, Types } from './App/Services/AppService';
+import { AppService, Types } from './Services/AppService';
 
 (async function init() {
 

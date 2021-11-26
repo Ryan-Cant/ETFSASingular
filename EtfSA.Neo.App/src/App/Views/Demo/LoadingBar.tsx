@@ -3,7 +3,7 @@ import { ModalUtils, TaskRunner } from '@singularsystems/neo-core';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observable } from 'mobx';
 import { observer } from 'mobx-react';
-import { AppService, Types } from '../../Services/AppService';
+import { AppService, Types } from '../../../Services/AppService';
 
 @observer
 export default class LoadingBar extends Views.PersistentViewBase<Views.EmptyViewModel> {

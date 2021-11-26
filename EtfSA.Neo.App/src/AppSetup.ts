@@ -1,4 +1,4 @@
-import { AppService } from './App/Services/AppService';
+import { AppService } from './Services/AppService';
 import { appModule } from './AppModule';
 import { AppServices } from '@singularsystems/neo-core';
 import { NeoReactModule } from '@singularsystems/neo-react';

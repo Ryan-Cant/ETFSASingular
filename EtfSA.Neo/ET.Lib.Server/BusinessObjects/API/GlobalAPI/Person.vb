@@ -18,7 +18,7 @@ Namespace API.GlobalAPI
         Dim countryOID As String = GlobalAPI.GetCountryOID("South Africa")
 
         Dim person As New c_person_post(I.FirstName, I.Surname, I.IDNo, I.FirstName(0), I.BirthDate, I.Gender, "English", "Single", I.Title,
-                                        I.CellNo, I.EmailAddress, "", "", I.AddressLine1, I.AddressLine2, "", I.Suburb, I.City, "", I.PostalCode, country, countryOID)
+                                        I.CellNo, I.EmailAddress, "", "", I.AddressLine1, I.AddressLine2, I.AddressLine3, I.Suburb, I.City, "", I.PostalCode, country, countryOID)
         Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(person, , False)
 
         Dim person_oid As String = ""

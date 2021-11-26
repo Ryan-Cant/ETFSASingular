@@ -78,6 +78,7 @@ Public Class InvestorDetailsVM
       .ProvinceID = InvestorHistory.ProvinceID
       .AddressLine1 = InvestorHistory.AddressLine1
       .AddressLine2 = InvestorHistory.AddressLine2
+      .AddressLine3 = InvestorHistory.AddressLine3
       .City = InvestorHistory.City
       .Suburb = InvestorHistory.Suburb
       .PostalCode = InvestorHistory.PostalCode
