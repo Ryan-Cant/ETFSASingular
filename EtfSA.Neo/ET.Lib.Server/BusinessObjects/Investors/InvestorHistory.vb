@@ -342,6 +342,20 @@ Namespace Investors
       End Get
     End Property
 
+    Public Shared RequiresInvestmentAdviceProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.RequiresInvestmentAdvice)
+    ''' <summary>
+    ''' Gets and sets the Foreign Investor value
+    ''' </summary>
+    <Display(Name:="Requires investment advice", Description:="Determines if the investor requires investment advice")>
+    Public Property RequiresInvestmentAdvice() As Boolean
+      Get
+        Return GetProperty(RequiresInvestmentAdviceProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(RequiresInvestmentAdviceProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -434,6 +448,7 @@ Namespace Investors
           LoadProperty(EmailAddressProperty, .GetString(18))
           LoadProperty(CellNoProperty, .GetString(19))
           LoadProperty(AddressLine3Property, .GetString(20))
+          LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(21))
         End With
       End Using
 
@@ -467,6 +482,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@ChangeStatus", GetProperty(ChangeStatusProperty))
       cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))
       cm.Parameters.AddWithValue("@CellNo", GetProperty(CellNoProperty))
+      cm.Parameters.AddWithValue("@RequiresInvestmentAdvice", GetProperty(RequiresInvestmentAdviceProperty))
 
       Return Sub(scm)
                ' Post Save
