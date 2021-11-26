@@ -9,7 +9,13 @@ h4 {
 .form-control {
     border-radius: 3px;
     border: $form-border solid 1px;
+
+    &[readonly] {
+        color: #bfc7e0;
+        background: #fff;
+    }
 }
+
 
 .btn {
     min-width: 128px;
@@ -66,6 +72,12 @@ div.form-group {
     background: #fff;
     padding: 1rem 1.5rem;
     border-radius: 10px;
+}
+
+.status-image {
+    img {
+        height: 53px;
+    }
 }
 
 // Alerts and toasts

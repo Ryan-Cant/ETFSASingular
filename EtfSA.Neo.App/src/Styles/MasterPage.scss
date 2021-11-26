@@ -40,7 +40,11 @@ div.container-xl {
         position: absolute;
         width: 100%;
         text-align: center;
-        top: 35px
+        top: 35px;
+        
+        img {
+            z-index: 2;
+        }
     }
 
     .app-header-end {
@@ -63,6 +67,10 @@ div.container-xl {
         float: left;
         padding: 12px 0px;
     }
+
+    .container {
+        position: relative;
+    }
 }
 
 div.bread-crumb {
@@ -79,6 +87,7 @@ div.bread-crumb {
 
 .app-right-panel {
     padding-top: 2rem;
+    padding-bottom: 1rem;
 }
 
 .app-footer {

@@ -43,5 +43,9 @@
     /// Third parties debit authority document ID
     /// </summary>
     public int DocumentID { get; set; }
+
+    public int FicaStatus { get; set; }
+
+    public string RejectedReason { get; set; }
   }
 }

@@ -15,7 +15,7 @@ export default class RegisterVM extends Views.ViewModelBase {
         taskRunner = AppService.get(Types.Neo.TaskRunner),
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         private investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
-        private userProfileService = AppService.get(Types.Services.UserProfileService),
+        private investorService = AppService.get(Types.Services.CurrentInvestorService),
         private navigation = AppService.get(Types.Neo.Routing.NavigationHelper)) {
 
         super(taskRunner);
@@ -31,7 +31,7 @@ export default class RegisterVM extends Views.ViewModelBase {
     public accountTypeComponentVM = new AccountTypeComponentVM(this.taskRunner);
 
     public async initialise() {
-        const investorInfo = await this.userProfileService.getInvestorAsync();
+        const investorInfo = await this.investorService.getInvestorAsync();
         if (investorInfo) {
             this.registrationState = investorInfo.investorStatusID + 1;
 

@@ -21,7 +21,7 @@ import ProvinceApiClient from './ApiClients/ProvinceApiClient';
 import BankApiClient from './ApiClients/BankApiClient';
 import BankAccountTypeApiClient from './ApiClients/BankAccountTypeApiClient';
 import CountryApiClient from './ApiClients/CountryApiClient';
-import UserProfileService from './Services/UserProfileService';
+import CurrentInvestorService from './Services/CurrentInvestorService';
 import InvestorQueryApiClient from './ApiClients/InvestorQueryApiClient';
 
 const appModule = new AppServices.Module("App", container => {
@@ -51,7 +51,7 @@ const appModule = new AppServices.Module("App", container => {
     container.bind(Types.Services.AppDataCache).to(AppDataService).inSingletonScope();
     container.bind(Types.Services.AppLayout).to(AppLayout).inSingletonScope();
     container.bind(Types.Services.RouteService).to(RouteService).inSingletonScope();
-    container.bind(Types.Services.UserProfileService).to(UserProfileService).inSingletonScope();
+    container.bind(Types.Services.CurrentInvestorService).to(CurrentInvestorService).inSingletonScope();
 
     // Components
     container.bind(Types.Neo.Components.Slider).toConstantValue(Slider);

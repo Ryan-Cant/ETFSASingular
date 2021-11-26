@@ -5,10 +5,13 @@ import { AppService, Types } from '../../Services/AppService';
 import logo from "../../assets/img/logo.png";
 import { IETViewBase } from '../../Views/ETViewBase';
 import UserStatus from './UserStatus';
+import AccountInformationPanel from '../../Views/Investor/Components/AccountInformationPanel';
+
 @observer
 export default class HeaderPanel extends React.Component {
 
     private appLayout = AppService.get(Types.Services.AppLayout);
+    private investorService = AppService.get(Types.Services.CurrentInvestorService);
 
     componentDidMount() {
         this.appLayout.setup();
@@ -47,6 +50,9 @@ export default class HeaderPanel extends React.Component {
                             <div className="app-header-end">
                                 <UserStatus />
                             </div>
+
+                            {this.investorService.accountInformationVM &&
+                                <AccountInformationPanel viewModel={this.investorService.accountInformationVM} />}
                         </div>
                     </div>}
             </div>

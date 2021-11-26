@@ -9,7 +9,7 @@ import { investorProfileRoute } from '../../Services/RouteService';
 class RouteView extends Routing.RouteView {
 
     private routeService = AppService.get(Types.Services.RouteService);
-    private userProfileService = AppService.get(Types.Services.UserProfileService);
+    private investorService = AppService.get(Types.Services.CurrentInvestorService);
     private navigation = AppService.get(Types.Neo.Routing.NavigationHelper);
 
     constructor(props: any) {
@@ -27,13 +27,13 @@ class RouteView extends Routing.RouteView {
 
         if (!route.allowAnonymous) {
 
-            if (this.userProfileService.investor === null) {
+            if (this.investorService.investor === null) {
                 return <div>Restoring profile...</div>
             }
-            if (this.userProfileService.mustCompleteRegistration) {
+            if (this.investorService.mustCompleteRegistration) {
                 return <Redirect to={this.navigation.getPathForView(RegisterView)} />
             }
-            if (!this.userProfileService.readyToInvest && route.path !== investorProfileRoute.path) {
+            if (!this.investorService.readyToInvest && route.path !== investorProfileRoute.path) {
                 return <Redirect to={investorProfileRoute.path!} />
             }
         }

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
-import { Data, ITaskRunner, Model, NeoModel, NotifyUtils } from '@singularsystems/neo-core';
+import { ITaskRunner, NeoModel, NotifyUtils } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../../Services/AppService';
 import { injectable } from 'inversify';
 import { RegistrationState } from '../../../Models/Registration/Enums/RegistrationState';
@@ -10,7 +10,7 @@ import APIResponse from '../../../Models/APIResponse';
 import InvestorBankDetail from '../../../Models/Base/InvestorBankDetail';
 import { NotificationDuration } from '../../../Models/Enums/NotificationDuration';
 import { MaintenanceDocumentType } from '../../../Models/Base/Enums/MaintenanceDocumentType';
-import Bank from '../../../Models/Base/Bank';
+import BankAccountDetails from '../../Investor/Components/BankAccountDetails';
 import DocumentHandler from '../../../App/Components/DocumentHandler'
 
 export interface IBankDetailsComponentProps {
@@ -26,8 +26,6 @@ export class BankDetailsComponentVM extends Views.ViewModelBase {
         taskRunner = AppService.get(Types.Neo.TaskRunner),
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
-        private bankApiClient = AppService.get(Types.ApiClients.BankApiClient),
-        private bankAccountTypeApiClient = AppService.get(Types.ApiClients.BankAccountTypeApiClient),
         public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
         private navigation = AppService.get(Types.Neo.Routing.NavigationHelper)) {
 
@@ -52,16 +50,6 @@ export class BankDetailsComponentVM extends Views.ViewModelBase {
             this.investorThirdPartyBankDetail = null;
         }
     }
-
-    public static setBranchCode(bankDetail: InvestorBankDetail, bank?: Model.PlainObject<Bank> | null) {
-        if (bank && bank.defaultBranchCode) {
-            bankDetail.branchCode = bank.defaultBranchCode;
-        }
-    }
-
-    public bankList = new Data.ApiClientDataSource(this.bankApiClient.getBankList);
-
-    public bankAccountTypeList = new Data.ApiClientDataSource(this.bankAccountTypeApiClient.getBankAccountTypeList);
 
     public debitOrderAuthorityUploaded: boolean = false;
 
@@ -135,7 +123,6 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
     public render() {
 
         const viewModel = this.viewModel;
-        const bankDetailMeta = this.viewModel.investorBankDetail.meta;
         const thirdPartyBankDetailMeta = this.viewModel.investorThirdPartyBankDetail?.meta;
 
         return (
@@ -145,12 +132,8 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
 
                         <h4 className="mt-3">Your bank details</h4>
                         
-                        <Neo.FormGroup 
-                            bind={bankDetailMeta.bankID} 
-                            select={{ itemSource: this.viewModel.bankList, onItemSelected: bank => BankDetailsComponentVM.setBranchCode(viewModel.investorBankDetail!, bank) }} />
-                        <Neo.FormGroup bind={bankDetailMeta.bankAccountTypeID} select={{ itemSource: this.viewModel.bankAccountTypeList }} />
-                        <Neo.FormGroup bind={bankDetailMeta.accountNo} label={"Account Number"} />
-                        <Neo.FormGroup display={bankDetailMeta.branchCode} label={"Branch code"} />
+                        <BankAccountDetails bankAccount={viewModel.investorBankDetail} />
+
                         <Neo.Checkbox bind={viewModel.meta.addThirdPartyDetails} label={"Would you like to add a 3rd party bank account for debit orders?"} />
 
                         {viewModel.investorThirdPartyBankDetail && thirdPartyBankDetailMeta &&
@@ -159,12 +142,9 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
 
                                 <Neo.FormGroup bind={thirdPartyBankDetailMeta.thirdPartyFirstName} label={"Account holder first name(s)"} />
                                 <Neo.FormGroup bind={thirdPartyBankDetailMeta.thirdPartySurname} label={"Account holder surname"} />
-                                <Neo.FormGroup 
-                                    bind={thirdPartyBankDetailMeta.bankID} 
-                                    select={{ itemSource: this.viewModel.bankList, onItemSelected: bank => BankDetailsComponentVM.setBranchCode(viewModel.investorThirdPartyBankDetail!, bank) }} />
-                                <Neo.FormGroup bind={thirdPartyBankDetailMeta.bankAccountTypeID} select={{ itemSource: this.viewModel.bankAccountTypeList }} />
-                                <Neo.FormGroup bind={thirdPartyBankDetailMeta.accountNo} label={"Account Number"} />
-                                <Neo.FormGroup display={thirdPartyBankDetailMeta.branchCode} label={"Branch code"} />
+
+                                <BankAccountDetails bankAccount={viewModel.investorThirdPartyBankDetail} />
+                               
                                 <Neo.FormGroup bind={thirdPartyBankDetailMeta.thirdPartyIDNo} label={"ID Number"} />
 
                                 <div className="debit-order-authority">

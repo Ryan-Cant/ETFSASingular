@@ -15,7 +15,7 @@ import { IProvinceApiClient } from './ApiClients/ProvinceApiClient';
 import { IBankApiClient } from './ApiClients/BankApiClient';
 import { IBankAccountTypeApiClient } from './ApiClients/BankAccountTypeApiClient';
 import { ICountryApiClient } from './ApiClients/CountryApiClient';
-import UserProfileService from './Services/UserProfileService';
+import CurrentInvestorService from './Services/CurrentInvestorService';
 
 const Types = {
     ApiClients: {
@@ -35,7 +35,7 @@ const Types = {
         AppDataCache: new AppServices.ServiceIdentifier<AppDataService>("Services.AppDataCache"),
         AppLayout: new AppServices.ServiceIdentifier<AppLayout>("Services.AppLayout"),
         RouteService: new AppServices.ServiceIdentifier<RouteService>("Services.RouteService"),
-        UserProfileService: new AppServices.ServiceIdentifier<UserProfileService>("Services.UserProfileService")
+        CurrentInvestorService: new AppServices.ServiceIdentifier<CurrentInvestorService>("Services.CurrentInvestorService")
     },
     Config: AppServices.NeoTypes.Config.ConfigModel.asType<AppConfig>(),
     Neo: NeoReactTypes,

@@ -3,10 +3,11 @@ import { injectable } from 'inversify';
 import InvestorLookup from '../Models/Investors/InvestorLookup';
 import { RegistrationState } from '../Models/Registration/Enums/RegistrationState';
 import { AppService, Types } from './AppService';
+import AccountInformationVM, { InfoPanelView } from '../Views/Investor/Components/AccountInformationVM';
 
 @injectable()
 @NeoModel
-export default class UserProfileService extends ModelBase {
+export default class CurrentInvestorService extends ModelBase {
 
     constructor(private authenticationService = AppService.get(Types.Services.AppAuthenticationService),
         private investorQueryApiClient = AppService.get(Types.ApiClients.InvestorQueryApiClient)) {
@@ -15,6 +16,7 @@ export default class UserProfileService extends ModelBase {
 
     private _investor: InvestorLookup | null = null;
     private investorPromise: Promise<any> | null = null;
+    private _accountInformationVM: AccountInformationVM | null = null;
 
     /**
      * Returns the current investor. May return null, and fetch the investor.
@@ -53,6 +55,36 @@ export default class UserProfileService extends ModelBase {
 
     public setInvestor(investor: InvestorLookup | null) {
         this._investor = investor;
+    }
+
+    public beginShowAccountInformationPanel(view?: InfoPanelView) {
+        if (this.accountInformationVM === null) {
+            throw Error("Investor is required");
+        }
+        this.accountInformationVM.showInfoPanel(view ?? null);
+    }
+
+    public toggleAccountInformationPanel() {
+        if (this.accountInformationVM?.showAccountInformationPanel) {
+            this.accountInformationVM.showAccountInformationPanel = false;
+        } else {
+            this.beginShowAccountInformationPanel();
+        }
+    }
+
+    public get accountInformationVM() {
+        const userInvestorId = this.authenticationService.user?.investorID;
+        if (userInvestorId) {
+            if (this._accountInformationVM?.investorId !== userInvestorId) {
+                if (this._accountInformationVM !== null) {
+                    this._accountInformationVM.dispose();
+                }
+                this._accountInformationVM = new AccountInformationVM(userInvestorId);
+            }
+            return this._accountInformationVM;
+        } else {
+            return null
+        }
     }
 
     private async fetchInvestor() {

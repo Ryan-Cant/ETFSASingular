@@ -10,10 +10,10 @@ interface IInvestmentSelectionComponentProps {
 @observer
 export default class InvestmentSelectionComponent extends React.Component<IInvestmentSelectionComponentProps> {
 
-    private userProfileService = AppService.get(Types.Services.UserProfileService);
+    private investorService = AppService.get(Types.Services.CurrentInvestorService);
 
     public render() {
-        const investorInfo = this.userProfileService.investor;
+        const investorInfo = this.investorService.investor;
 
         return investorInfo && (
             <div className="investor-selection-component">

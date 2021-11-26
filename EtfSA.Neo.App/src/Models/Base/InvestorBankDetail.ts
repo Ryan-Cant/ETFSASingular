@@ -1,5 +1,6 @@
 import { NeoModel, Rules, Validation } from '@singularsystems/neo-core';
 import APIModelBase from '../Library/APIModelBase';
+import Bank from './Bank';
 
 @NeoModel
 export default class InvestorBankDetail extends APIModelBase {
@@ -23,9 +24,17 @@ export default class InvestorBankDetail extends APIModelBase {
 
     public documentID: number = 0;
 
+    public ficaStatus: number = 0;
+
+    public rejectedReason: string = "";
+
     // Client only properties / methods
 
     public isThirdParty: boolean = false;
+
+    public setBranchCode(bank?: Bank | null) {  
+        this.branchCode = bank?.defaultBranchCode ?? "";
+    }
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);

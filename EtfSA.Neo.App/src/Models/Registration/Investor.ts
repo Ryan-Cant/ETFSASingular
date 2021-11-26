@@ -1,4 +1,5 @@
 import { Attributes, NeoModel, Utils, Validation } from '@singularsystems/neo-core';
+import InvestorBankDetail from '../Base/InvestorBankDetail';
 import APIModelBase from '../Library/APIModelBase';
 
 @NeoModel
@@ -56,22 +57,6 @@ export default class Investor extends APIModelBase {
 
     public addressStatusReason: string = "";
 
-    @Attributes.Integer()
-    public investorBankDetailStatus: number = 0;
-
-    public bankDetailStatusReason: string = "";
-
-    public bankID: number = 0;
-
-    public accountNo: string = "";
-
-    public bankAccountTypeID: number = 0;
-
-    public branchCode: string = "";
-
-    @Attributes.Date()
-    public bankDetailAuthorisedDate: Date | null = null;
-
     public hideTour: boolean = false;
 
     @Attributes.Integer()
@@ -80,6 +65,9 @@ export default class Investor extends APIModelBase {
     public taxStatusReason: string = "";
 
     public requiresInvestmentAdvice: boolean = false;
+
+    @Attributes.ChildObject(InvestorBankDetail)
+    public primaryBankDetails: InvestorBankDetail | null = null;
 
     // Client only properties / methods
 

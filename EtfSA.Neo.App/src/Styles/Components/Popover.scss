@@ -32,11 +32,12 @@
 
     .popover-body {
         padding: 0.5rem 0;
+        text-align: left;
         color: $text-color;
         min-width: 200px;
 
         .popover-item {
-            padding: 0.5rem 1rem;
+            padding: 0.5rem 1.5rem;
             border: 1px solid transparent;
             border-left: none;
             border-right: none;

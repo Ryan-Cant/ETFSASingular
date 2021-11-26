@@ -241,6 +241,26 @@ Namespace Investors
 
     End Function
 
+    Public Function ConvertToApiModel() As ET.Api.Models.InvestorBankDetail
+
+      Dim apiModel = New ET.Api.Models.InvestorBankDetail()
+      apiModel.BankID = Me.BankID.Value
+      apiModel.AccountNo = Me.AccountNo
+      apiModel.BankAccountTypeID = Me.BankAccountTypeID.Value
+      apiModel.BranchCode = Me.BranchCode
+      apiModel.RejectedReason = Me.FailedMessage
+
+      If Me.BankDetailAuthorisedDate IsNot Nothing Then
+        apiModel.FicaStatus = CommonData.Enums.InvestorFICAStatus.Approved
+      ElseIf Not String.IsNullOrEmpty(Me.FailedMessage) Then
+        apiModel.FicaStatus = CommonData.Enums.InvestorFICAStatus.Rejected
+      Else
+        apiModel.FicaStatus = CommonData.Enums.InvestorFICAStatus.PendingApproval
+      End If
+
+      Return apiModel
+    End Function
+
 
 #End Region
 

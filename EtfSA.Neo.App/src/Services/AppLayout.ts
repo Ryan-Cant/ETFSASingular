@@ -78,7 +78,7 @@ export default class AppLayout {
         this.onWindowResize();
     }
 
-    public setContentHeight() {
+    private setContentHeight() {
         if (this.contentPanel) {
             let headerHeight = 0;
             if (this.header) {
@@ -88,7 +88,7 @@ export default class AppLayout {
         }
     }
 
-    public setContainerMargin() {
+    private setContainerMargin() {
 
         // Due to the fixed left menu, the bootstrap container needs to be shifted to the right, and narrowed when the screen gets too small.
         // Below the medium breakpoint, the menu will be hidden by default, so the behaviour only applies above this size.

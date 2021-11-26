@@ -55,26 +55,6 @@
       return invList;
     }
 
-    protected override void SetObjectCustomMappedProperties(ET.Lib.Investors.Investor BusinessObject, Models.Investor Model)
-    {
-      if (BusinessObject.InvestorBankDetailList != null && BusinessObject.InvestorBankDetailList.Count > 0)
-      {
-        var ibd = BusinessObject.InvestorBankDetailList[0];
-        ibd.BankID = Model.BankID;
-        ibd.AccountNo = Model.AccountNo;
-        ibd.BankAccountTypeID = Model.BankAccountTypeID;
-        ibd.BranchCode = Model.BranchCode;
-      }
-      else if (!Singular.Misc.IsNullNothingOrEmpty(Model.AccountNo))
-      {
-        var NewBD = BusinessObject.InvestorBankDetailList.AddNew();
-        NewBD.BankID = Model.BankID;
-        NewBD.AccountNo = Model.AccountNo;
-        NewBD.BankAccountTypeID = Model.BankAccountTypeID;
-        NewBD.BranchCode = Model.BranchCode;
-      }
-    }
-
     protected override void SetModelCustomMappedProperties(Models.Investor Model, ET.Lib.Investors.Investor BusinessObject)
     {
       Model.InvestorFICAStatusIdentity = BusinessObject.InvestorFICAStatusIDIdentity;
@@ -83,36 +63,6 @@
       Model.AddressStatusReason = BusinessObject.AddressFailedReason;
       Model.InvestorFICAStatusTaxNumber = BusinessObject.InvestorFICAStatusIDTaxNumber;
       Model.TaxStatusReason = BusinessObject.TaxFailedReason;
-
-      if (BusinessObject.InvestorBankDetailList != null && BusinessObject.InvestorBankDetailList.Count > 0)
-      {
-        Model.BankID = (int)BusinessObject.InvestorBankDetailList[0].BankID;
-        Model.AccountNo = BusinessObject.InvestorBankDetailList[0].AccountNo;
-        Model.BranchCode = BusinessObject.InvestorBankDetailList[0].BranchCode;
-        Model.BankAccountTypeID = (int)BusinessObject.InvestorBankDetailList[0].BankAccountTypeID;
-        Model.BankDetailAuthorisedDate = BusinessObject.InvestorBankDetailList[0].BankDetailAuthorisedDate;
-        Model.BankDetailStatusReason = "";
-
-        // Check Bank Details For this status.
-        if (!Singular.Misc.IsNullNothingOrEmpty(BusinessObject.InvestorBankDetailList[0].BankDetailAuthorisedDate))
-        {
-          Model.InvestorBankDetailStatus = (int)ET.Lib.CommonData.Enums.InvestorFICAStatus.Approved;
-          // TODO: Add check for Failed Bank Details
-        }
-        else if (!Singular.Misc.IsNullNothingOrEmpty(BusinessObject.InvestorBankDetailList[0].FailedMessage))
-        {
-          Model.InvestorBankDetailStatus = (int)ET.Lib.CommonData.Enums.InvestorFICAStatus.Rejected;
-          Model.BankDetailStatusReason = BusinessObject.InvestorBankDetailList[0].FailedMessage;
-        }
-        else
-        {
-          Model.InvestorBankDetailStatus = (int)ET.Lib.CommonData.Enums.InvestorFICAStatus.PendingApproval;
-        }
-      }
-      else
-      {
-        Model.InvestorBankDetailStatus = (int)ET.Lib.CommonData.Enums.InvestorFICAStatus.NotSent;
-      }
 
       if (BusinessObject.InvestorCommunicationPreferenceList != null && BusinessObject.InvestorCommunicationPreferenceList.Count > 0)
       {
@@ -131,6 +81,7 @@
     {
 
       var Investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new Exception("Investor not found");
+      
       var InvestorModel = new Models.Investor()
       {
         InvestorID = Investor.InvestorID,
@@ -177,13 +128,11 @@
         InvestorModel.InvestorStatusID = (int)Investor.InvestorStatusID;
       }
 
-      if (Investor.InvestorBankDetailList.Count != 0)
+      var activeAccounts = Investor.InvestorBankDetailList.Where(c => !c.OldInd);
+      var primaryAccount = activeAccounts.FirstOrDefault(c => !c.ThirdPartyInd);
+      if (primaryAccount != null)
       {
-        InvestorModel.BankID = (int)Investor.InvestorBankDetailList[0].BankID;
-        InvestorModel.AccountNo = Investor.InvestorBankDetailList[0].AccountNo;
-        InvestorModel.BankAccountTypeID = (int)Investor.InvestorBankDetailList[0].BankAccountTypeID;
-        InvestorModel.BranchCode = Investor.InvestorBankDetailList[0].BranchCode;
-        InvestorModel.BankDetailAuthorisedDate = Investor.InvestorBankDetailList[0].BankDetailAuthorisedDate;
+        InvestorModel.PrimaryBankDetails = primaryAccount.ConvertToApiModel();
       }
 
       return InvestorModel;

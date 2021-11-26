@@ -128,41 +128,6 @@
     public string AddressStatusReason { get; set; }
 
     /// <summary>
-    /// Current Status of Bank Detail approval.
-    /// </summary>
-    public int InvestorBankDetailStatus { get; set; }
-
-    /// <summary>
-    /// Reason bank details were rejected if applicable.
-    /// </summary>
-    public string BankDetailStatusReason { get; set; }
-
-    /// <summary>
-    /// Related Bank ID from the Banks Object.
-    /// </summary>
-    public int BankID { get; set; }
-
-    /// <summary>
-    /// Investors Bank Account NUmber.
-    /// </summary>
-    public string AccountNo { get; set; }
-
-    /// <summary>
-    /// Bank Account Type from the BankAccountTypes object.
-    /// </summary>
-    public int BankAccountTypeID { get; set; }
-
-    /// <summary>
-    /// Bank Branch Code.
-    /// </summary>
-    public string BranchCode { get; set; }
-
-    /// <summary>
-    /// Date and Time the Bank details were authorised by Hyphen. (If this is populated the bank details are valid.)
-    /// </summary>
-    public DateTime? BankDetailAuthorisedDate { get; set; }
-
-    /// <summary>
     /// Hides the "Take a Tour" info if this is selected.
     /// </summary>
     public bool HideTour { get; set; }
@@ -184,5 +149,10 @@
 
     // Comment: AccountName not required in the front end API, only needed by Global so will just use the Investor's name
     // public string AccountName { get; set; }
+
+    /// <summary>
+    /// The first active non third party bank detail linked to the investor.
+    /// </summary>
+    public InvestorBankDetail PrimaryBankDetails { get; set; }
   }
 }

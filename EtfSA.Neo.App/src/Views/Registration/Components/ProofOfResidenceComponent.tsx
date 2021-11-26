@@ -1,7 +1,7 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
-import { Data, ITaskRunner, NeoModel, NotifyUtils } from '@singularsystems/neo-core';
+import { ITaskRunner, NeoModel, NotifyUtils } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../../Services/AppService';
 import { injectable } from 'inversify';
 import { RegistrationState } from '../../../Models/Registration/Enums/RegistrationState';
@@ -25,7 +25,7 @@ export class ProofOfResidenceComponentVM extends Views.ViewModelBase {
         public securityApiClient = AppService.get(Types.ApiClients.SecurityApiClient),
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
         public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
-        public provinceApiClient = AppService.get(Types.ApiClients.ProvinceApiClient),
+        public dataCache = AppService.get(Types.Services.AppDataCache),
         public navigation = AppService.get(Types.Neo.Routing.NavigationHelper)) {
 
         super(taskRunner);
@@ -36,8 +36,6 @@ export class ProofOfResidenceComponentVM extends Views.ViewModelBase {
     public allowedExtensions: string[] = [".jpg", ".jpeg", ".pdf",];
 
     public proofOfAddressUploaded: boolean = false;
-
-    public provinceList = new Data.ApiClientDataSource(this.provinceApiClient.getProvinceList);
 
     public async initialise() {
         this.taskRunner.run("Fetching investor address details", async () => {
@@ -89,7 +87,7 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
                         <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.city} />
                     </Neo.GridLayout>
                     <Neo.GridLayout md={2} lg={2}  >
-                        <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.provinceID} select={{ itemSource: this.viewModel.provinceList }} />
+                        <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.provinceID} select={{ itemSource: this.viewModel.dataCache.provinces }} />
                         <Neo.FormGroup bind={viewModel.investorAddressDetail.meta.postalCode} maxLength={10} />
                     </Neo.GridLayout>
                 </Neo.Card>

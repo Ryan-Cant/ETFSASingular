@@ -2,6 +2,16 @@
     margin-top: 22px;
     position: relative;
 
+    .user-settings-icon {
+        margin-right: 1rem;
+        cursor: pointer;
+        color: rgba(255, 255, 255, 0.9);
+
+        &:hover {
+            color: #fff;
+        }
+    }
+
     .app-user-header {
         display: inline-flex;
         align-items: center;
