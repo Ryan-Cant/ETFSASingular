@@ -38,13 +38,10 @@ div.container-xl {
 
     .app-header-logo {
         position: absolute;
-        width: 100%;
         text-align: center;
         top: 35px;
-        
-        img {
-            z-index: 2;
-        }
+        z-index: 2;
+        left: calc(50% - 48px);
     }
 
     .app-header-end {

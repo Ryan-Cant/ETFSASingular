@@ -1,9 +1,10 @@
-import { ModelBase, NeoModel } from '@singularsystems/neo-core';
+import { Attributes, ModelBase, NeoModel } from '@singularsystems/neo-core';
 import { injectable } from 'inversify';
 import InvestorLookup from '../Models/Investors/InvestorLookup';
 import { RegistrationState } from '../Models/Registration/Enums/RegistrationState';
 import { AppService, Types } from './AppService';
-import AccountInformationVM, { InfoPanelView } from '../Views/Investor/Components/AccountInformationVM';
+import AccountInformationVM, { InfoPanelView } from '../Views/InformationPanel/AccountInformationVM';
+import InvestorFicaStatusLookup from '../Models/Investors/InvestorFicaStatusLookup';
 
 @injectable()
 @NeoModel
@@ -15,7 +16,15 @@ export default class CurrentInvestorService extends ModelBase {
     }
 
     private _investor: InvestorLookup | null = null;
+    @Attributes.Observable(false)
     private investorPromise: Promise<any> | null = null;
+
+    private _ficaStatuses: InvestorFicaStatusLookup | null = null;
+    @Attributes.Observable(false)
+    private ficaStatusPromise: Promise<any> | null = null;
+    
+    
+
     private _accountInformationVM: AccountInformationVM | null = null;
 
     /**
@@ -35,6 +44,23 @@ export default class CurrentInvestorService extends ModelBase {
         return null;
     }
 
+    public get ficaStatuses() {
+        const userInvestorId = this.authenticationService.user?.investorID;
+        if (userInvestorId) {
+            if (this._ficaStatuses?.investorID !== userInvestorId) {
+                this.fetchFicaInfo();
+                return null;
+            } else {
+                return this._ficaStatuses;
+            }
+        }
+        return null;
+    }
+
+    public clearFicaStatuses() {
+        this._ficaStatuses = null;
+    }
+
     public get mustCompleteRegistration() {
         return this._investor && this._investor.investorStatusID < RegistrationState.Mandate;
     }
@@ -45,11 +71,21 @@ export default class CurrentInvestorService extends ModelBase {
 
     public async getInvestorAsync() {
         const investor = this.investor;
-        if (investor != null) {
+        if (investor !== null) {
             return Promise.resolve(this._investor!);
         } else {
             await this.investorPromise;
             return this.investor!;
+        }
+    }
+
+    public async getFicaStatusesAsync() {
+        const ficaStatuses = this.ficaStatuses;
+        if (ficaStatuses !== null) {
+            return Promise.resolve(this._ficaStatuses);
+        } else {
+            await this.ficaStatusPromise;
+            return this.ficaStatuses;
         }
     }
 
@@ -79,7 +115,7 @@ export default class CurrentInvestorService extends ModelBase {
                 if (this._accountInformationVM !== null) {
                     this._accountInformationVM.dispose();
                 }
-                this._accountInformationVM = new AccountInformationVM(userInvestorId);
+                this._accountInformationVM = new AccountInformationVM(userInvestorId, this);
             }
             return this._accountInformationVM;
         } else {
@@ -88,11 +124,26 @@ export default class CurrentInvestorService extends ModelBase {
     }
 
     private async fetchInvestor() {
-
-        this.investorPromise = this.investorQueryApiClient.getInvestorLookup();
-        const result = await this.investorPromise;
-
-        this._investor = InvestorLookup.fromJSObject<InvestorLookup>(result.data);
+        if (!this.investorPromise) {
+            this.investorPromise = this.investorQueryApiClient.getInvestorLookup();
+            const result = await this.investorPromise;
+    
+            this._investor = InvestorLookup.fromJSObject<InvestorLookup>(result.data);
+            this.investorPromise = null;
+        }
+        
         return this._investor;
+    }
+
+    private async fetchFicaInfo() {
+        if (!this.ficaStatusPromise) {
+            this.ficaStatusPromise = this.investorQueryApiClient.getFicaStatus();
+            const result = await this.ficaStatusPromise;
+
+            this._ficaStatuses = InvestorFicaStatusLookup.fromJSObject<InvestorFicaStatusLookup>(result.data);
+            this.ficaStatusPromise = null;
+        }
+        
+        return this._ficaStatuses;
     }
 }

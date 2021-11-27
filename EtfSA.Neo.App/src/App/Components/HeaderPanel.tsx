@@ -5,7 +5,7 @@ import { AppService, Types } from '../../Services/AppService';
 import logo from "../../assets/img/logo.png";
 import { IETViewBase } from '../../Views/ETViewBase';
 import UserStatus from './UserStatus';
-import AccountInformationPanel from '../../Views/Investor/Components/AccountInformationPanel';
+import AccountInformationPanel from '../../Views/InformationPanel/AccountInformationPanel';
 
 @observer
 export default class HeaderPanel extends React.Component {
@@ -42,11 +42,11 @@ export default class HeaderPanel extends React.Component {
                 {showHeader && 
                     <div id="header-panel" className={headerClassName}>
 
-                        <div className="app-header-logo">
-                            <img className="header-logo" src={logo} alt="etfSA logo" />
-                        </div>
-
                         <div className="container">
+                            <div className="app-header-logo">
+                                <img className="header-logo" src={logo} alt="etfSA logo" />
+                            </div>
+
                             <div className="app-header-end">
                                 <UserStatus />
                             </div>

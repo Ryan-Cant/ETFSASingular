@@ -1,6 +1,7 @@
 ﻿namespace ET.Api.Controllers
 {
   using ET.Api.Models.Investors;
+  using ET.Api.Services;
   using ET.Lib.Investors;
   using System;
   using System.Collections.Generic;
@@ -550,6 +551,62 @@
       catch (Exception)
       {
         throw;
+      }
+    }
+
+    /// <summary>
+    /// Updates the current investors id number and links the identity documents to the investor.
+    /// </summary>
+    /// <param name="command"></param>
+    [HttpPost]
+    [Route("investor-identity")]
+    public void UpdateInvestorIdentity([FromBody] UpdateIdentityCommand command)
+    {
+      command.AssertValid();
+
+      var investor = Investor.GetInvestor();
+      if (investor.InvestorID != command.InvestorId)
+      {
+        throw new Models.InvalidDomainOperationException("Investor id must match the users selected investor id.");
+      }
+
+      investor.IDNo = command.IdNo;
+      investor.IDTypeID = (int)command.IDType;
+      investor.ForeignInvestor = command.IDType == Models.Enums.IDType.Passport;
+           
+      Singular.Documents.Document file;
+
+      if (command.AdditionalDocumentId is null)
+      {
+        file = Lib.Documents.DocumentHelper.GetInvestorDocument(command.DocumentId);
+      }
+      else
+      {
+        var combiningService = new DocumentCombiningService();
+        file = combiningService.CombineAndSaveInvestorDocuments(investor.InvestorID, command.DocumentId, command.AdditionalDocumentId.Value, "IdCard");
+      }
+
+      var investorDocument = new InvestorDocument();
+      investorDocument.DocumentID = file.DocumentID;
+      investorDocument.DocumentTypeID = (int)Lib.CommonData.Enums.DocumentType.Identity;
+
+      Lib.TransactionHelper.PerformUnitOfWork(() =>
+      {
+        investorDocument = investorDocument.Save();
+        investor = investor.Save();
+      });
+
+      if (!Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CodeFuncAPISettings>().BypassFicaSubmit)
+      {
+        try
+        {
+           ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(file, (int)ET.Lib.CommonData.Enums.DocumentType.Identity);
+        }
+        catch (Exception)
+        {
+          // TODO: this should mark a status on the document / investor. The user shouldn't have to do it.
+          //throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Automated FICA Verification Failed: Please Contact the call center for manual document verification.");
+        }
       }
     }
   }

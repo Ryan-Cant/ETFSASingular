@@ -1,6 +1,9 @@
+import { FileUtils } from '@singularsystems/neo-core';
 import { Neo } from '@singularsystems/neo-react';
 import React from 'react';
+import ClickLink from '../../../App/Components/ClickLink';
 import StatusImage from '../../../App/Components/StatusImage';
+import { DocumentType } from '../../../Models/Enums/DocumentType';
 import Investor from '../../../Models/Registration/Investor';
 import { AppService, Types } from '../../../Services/AppService';
 
@@ -11,6 +14,14 @@ interface IAccountIdentityInfoProps {
 export default class AccountAddressInfo extends React.Component<IAccountIdentityInfoProps> {
 
     private appDataCache = AppService.get(Types.Services.AppDataCache);
+    private documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient);
+
+    private downloadTask = AppService.get(Types.Neo.TaskRunner);
+
+    private async downloadProofOfAddress() {
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocument(DocumentType.ProofOfAddress));
+        FileUtils.showSaveFile(response);
+    }
 
     public render() {
         const investor = this.props.investor;
@@ -33,7 +44,7 @@ export default class AccountAddressInfo extends React.Component<IAccountIdentity
                 </div>
 
                 <div>
-                    <a href="/" onClick={e => { e.preventDefault() }}>Download proof <i className="fa fa-download" /></a>
+                    <ClickLink onClick={e => this.downloadProofOfAddress()}>Download proof <i className="fa fa-download" /></ClickLink>
                 </div>
                 
                 <Neo.Button className="mt-3">Change</Neo.Button>

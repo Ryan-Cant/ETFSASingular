@@ -46,6 +46,7 @@ namespace ET.Api
 
       Singular.Web.WebError.SupportsWebError = true;
       Singular.Documents.Settings.DocumentHashesEnabled = true;
+      Lib.Documents.DocumentHelper.Setup();
 
       GlobalConfiguration.Configuration.Formatters.Insert(0, new Api.FileMediaFormatter());
       GlobalConfiguration.Configuration.Formatters.Insert(0, new Api.ResponseMediaFormatter());

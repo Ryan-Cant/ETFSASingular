@@ -3,8 +3,8 @@ import React from 'react';
 import StatusImage from '../../../App/Components/StatusImage';
 import InvestorBankDetail from '../../../Models/Base/InvestorBankDetail';
 import { FicaStatus } from '../../../Models/Enums/FicaStatus';
-import AccountInformationVM from './AccountInformationVM';
-import BankAccountDetails from './BankAccountDetails';
+import AccountInformationVM from '../../InformationPanel/AccountInformationVM';
+import BankAccountDetails from '../../Investor/Components/BankAccountDetails';
 
 interface IAccountIdentityInfoProps {
     viewModel: AccountInformationVM;
@@ -29,7 +29,7 @@ export default class BankDetailsInfo extends React.Component<IAccountIdentityInf
                         <BankAccountDetails bankAccount={bankDetails} readOnly />
                     </div>}
 
-                <Neo.Button className="mt-3" onClick={() => { viewModel.editBankDetail = new InvestorBankDetail(); viewModel.showAccountInformationPanel = false; }}>Change</Neo.Button>
+                <Neo.Button className="mt-3" onClick={() => { viewModel.beginEditBankDetails(); }}>Change</Neo.Button>
 
             </div>
         )

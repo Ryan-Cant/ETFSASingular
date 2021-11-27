@@ -4,6 +4,7 @@ import InfoPanelBump from '../../assets/img/info-panel-bump.png';
 
 interface IInfoPanelProps {
     onHide: () => void;
+    beginHide?: boolean;
 }
 
 @observer
@@ -27,6 +28,12 @@ export default class InfoPanel extends React.Component<IInfoPanelProps> {
         }
     }
 
+    componentDidUpdate() {
+        if (this.props.beginHide) {
+            this.beginHide();
+        }
+    }
+
     componentWillUnmount() {
         window.removeEventListener("mousedown", this.onMouseDown);
     }
@@ -41,6 +48,10 @@ export default class InfoPanel extends React.Component<IInfoPanelProps> {
             target = target!.parentElement;
         }  while (target && ++level < 10)
 
+        this.beginHide();
+    }
+
+    private beginHide() {
         if (this.panelRef.current) {
             this.panelRef.current.classList.remove("show");
             setTimeout(() => this.props.onHide(), 300);

@@ -80,6 +80,17 @@ div.form-group {
     }
 }
 
+.upload-section {
+    label {
+        font-weight: 600;
+    }
+    .custom-control.custom-radio {
+        padding-bottom: 0.5rem;
+        color: $text-light;
+    }
+}
+
+
 // Alerts and toasts
 @each $color, $value in $theme-colors {
     .toast-header-#{$color} {

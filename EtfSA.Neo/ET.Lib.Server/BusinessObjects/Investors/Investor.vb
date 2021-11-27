@@ -748,8 +748,6 @@ Namespace Investors
 
     Public Sub New()
 
-      MarkAsChild()
-
     End Sub
 
     Friend Shared Function GetInvestor(dr As SafeDataReader) As Investor
@@ -813,7 +811,6 @@ Namespace Investors
         End With
       End Using
 
-      MarkAsChild()
       MarkOld()
       BusinessRules.CheckRules()
 

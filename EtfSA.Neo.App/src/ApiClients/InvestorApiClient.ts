@@ -8,6 +8,7 @@ import Investor from '../Models/Registration/Investor';
 import InvestorAddressDetail from '../Models/Base/InvestorAddressDetail';
 import InvestorBankDetail from '../Models/Base/InvestorBankDetail';
 import InvestorTaxDetail from '../Models/Base/InvestorTaxDetail';
+import UpdateIdentityCommand from '../Models/Investors/UpdateIdentityCommand';
 
 export interface IInvestorApiClient {
 
@@ -65,6 +66,11 @@ export interface IInvestorApiClient {
      * Method used to update the investor's tax detail information.
      */
     updateInvestorTaxDetail(InvestorTaxDetail: Model.PlainObject<InvestorTaxDetail>): AxiosPromise<Model.PlainObject<APIResponse>>;
+
+    /** 
+     * Updates the current investors id number and links the identity documents to the investor.
+     */
+    updateInvestorIdentity(command: Model.PartialPlainObject<UpdateIdentityCommand>): AxiosPromise;
 }
 
 @injectable()
@@ -112,5 +118,9 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
 
     public updateInvestorTaxDetail(InvestorTaxDetail: Model.PlainObject<InvestorTaxDetail>): AxiosPromise<Model.PlainObject<APIResponse>> {
         return this.axios.put(`${this.apiPath}/investor-tax-details`, InvestorTaxDetail)
+    }
+
+    public updateInvestorIdentity(command: Model.PartialPlainObject<UpdateIdentityCommand>): AxiosPromise {
+        return this.axios.post(`${this.apiPath}/investor-identity`, command);
     }
 }

@@ -134,10 +134,9 @@
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerification.vb" />
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerificationList.vb" />
     <Compile Include="BusinessObjects\Integration\InvestorIntegration.vb" />
-    <Compile Include="BusinessObjects\Investors\Document.vb" />
-    <Compile Include="BusinessObjects\Investors\DocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailDocument.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailDocumentList.vb" />
+    <Compile Include="BusinessObjects\Documents\InvestorDocumentFile.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorForeignTax.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorForeignTaxList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorHistory.vb" />
@@ -285,8 +284,10 @@
     <Compile Include="BusinessObjects\Trades\TradeRequest.vb" />
     <Compile Include="BusinessObjects\Trades\TradeRequestList.vb" />
     <Compile Include="CommonData.vb" />
+    <Compile Include="BusinessObjects\Documents\DocumentHelper.vb" />
     <Compile Include="Helpers\MimeTypeHandler.vb" />
     <Compile Include="Helpers\MySqlEmbeddedResource.vb" />
+    <Compile Include="Helpers\TransactionHelper.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>

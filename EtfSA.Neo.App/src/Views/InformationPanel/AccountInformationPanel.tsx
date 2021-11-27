@@ -1,12 +1,12 @@
 import React from 'react';
-import InfoPanel from '../../../App/Components/InfoPanel';
+import InfoPanel from '../../App/Components/InfoPanel';
 import { observer } from 'mobx-react';
 import { Neo } from '@singularsystems/neo-react';
 import AccountInformationVM, { InfoPanelView } from './AccountInformationVM';
-import AccountIdentityInfo from './AccountIdentityInfo';
-import AccountAddressInfo from './AccountAddressInfo';
-import BankDetailsInfo, { BankDetailsEditModal } from './BankDetailsInfo';
-import TaxInfo from './TaxInfo';
+import AccountIdentityInfo, { AccountIdentityEditModal } from './Components/AccountIdentityInfo';
+import AccountAddressInfo from './Components/AccountAddressInfo';
+import BankDetailsInfo, { BankDetailsEditModal } from './Components/BankDetailsInfo';
+import TaxInfo from './Components/TaxInfo';
 import { observable } from 'mobx';
 
 interface IAccountInformationProps {
@@ -36,9 +36,7 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
 
         return (
             <>  
-                <BankDetailsEditModal viewModel={viewModel} />
-                
-                {viewModel.showAccountInformationPanel && <InfoPanel onHide={() => viewModel.showAccountInformationPanel = false}>
+                {viewModel.showAccountInformationPanel && <InfoPanel onHide={() => viewModel.endHideInfoPanel()} beginHide={viewModel.hidingInformationPanel}>
                     
                         <div className="account-information-panel">
                             {this.renderHomeView(viewModel.selectedView === null || this.hidingSelectedView)}
@@ -46,7 +44,7 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
                             <div className={"animation-slide-x account-information-details " +  (viewModel.selectedView !== null && !this.hidingSelectedView ? "show" : "hide")}>
                                 <a className="back" href="/" onClick={e => {this.hideSelectedView(); e.preventDefault();}}><i className="fa fa-angle-left"/> Back to Settings</a>
 
-                                {viewModel.selectedView === InfoPanelView.Identity && <AccountIdentityInfo investor={viewModel.investor} />}
+                                {viewModel.selectedView === InfoPanelView.Identity && <AccountIdentityInfo viewModel={viewModel} />}
                                 {viewModel.selectedView === InfoPanelView.Address && <AccountAddressInfo investor={viewModel.investor} />}
                                 {viewModel.selectedView === InfoPanelView.BankDetails && <BankDetailsInfo viewModel={viewModel} />}
                                 {viewModel.selectedView === InfoPanelView.TaxDetails && <TaxInfo investor={viewModel.investor} />}
@@ -55,6 +53,9 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
                         </div>
                     
                 </InfoPanel>}
+
+                <BankDetailsEditModal viewModel={viewModel} />
+                <AccountIdentityEditModal viewModel={viewModel} />
             </>
         )
     }

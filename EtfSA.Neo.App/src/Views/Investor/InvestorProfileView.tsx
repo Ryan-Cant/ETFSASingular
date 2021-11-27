@@ -5,7 +5,7 @@ import { observer } from 'mobx-react';
 import ETViewBase from '../ETViewBase';
 import InvestmentSelectionComponent from '../../App/Components/InvestmentSelectionComponent';
 import StatusImage from '../../App/Components/StatusImage';
-import { InfoPanelView } from './Components/AccountInformationVM';
+import { InfoPanelView } from '../InformationPanel/AccountInformationVM';
 import ClickLink from '../../App/Components/ClickLink';
 
 @observer
@@ -18,7 +18,7 @@ export default class InvestorProfileView extends ETViewBase<InvestorProfileVM> {
     public render() {
         const viewModel = this.viewModel,
             investorService = viewModel.currentInvestorService,
-            ficaStatuses = viewModel.ficaStatuses;
+            ficaStatuses = investorService.ficaStatuses;
 
         return (
             <div>
