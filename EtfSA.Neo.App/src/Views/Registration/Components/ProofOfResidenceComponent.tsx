@@ -7,12 +7,13 @@ import { injectable } from 'inversify';
 import { RegistrationState } from '../../../Models/Registration/Enums/RegistrationState';
 // eslint-disable-next-line
 import { NotificationDuration } from '../../../Models/Enums/NotificationDuration';
-import InvestorAddressDetail from '../../../Models/Base/InvestorAddressDetail';
 import { UpdatableAddressDetails } from '../../Investor/Components/AddressDetails';
 import UpdateAddressCommand from '../../../Models/Investors/UpdateAddressCommand';
+import Investor from '../../../Models/Registration/Investor';
 
 export interface IProofOfResidenceComponentProps {
     taskRunner: ITaskRunner;
+    investor: Investor;
     onRegisterStateChange: (state: RegistrationState) => void;
 }
 
@@ -21,6 +22,7 @@ export interface IProofOfResidenceComponentProps {
 export class ProofOfResidenceComponentVM extends Views.ViewModelBase {
 
     constructor(
+        public investor: Investor,
         taskRunner = AppService.get(Types.Neo.TaskRunner),
         public notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
@@ -28,15 +30,11 @@ export class ProofOfResidenceComponentVM extends Views.ViewModelBase {
         public authenticationService = AppService.get(Types.Services.AppAuthenticationService)) {
 
         super(taskRunner);
+
+        this.command = new UpdateAddressCommand(investor.investorID!, investor.addressDetails);
     }
 
     public command: UpdateAddressCommand | null = null;
-
-    public async initialise() {
-        const response = await this.taskRunner.waitFor(this.investorApiClient.getInvestorAddressDetails());
-        const addressDetails = InvestorAddressDetail.fromJSObject<InvestorAddressDetail>(response.data);
-        this.command = new UpdateAddressCommand(this.authenticationService.user!.investorID!, addressDetails);
-    }
 
     updateInvestorAddress() {
         this.taskRunner.run("Updating address details", async () => {
@@ -50,7 +48,7 @@ export class ProofOfResidenceComponentVM extends Views.ViewModelBase {
 @observer
 export default class ProofOfResidenceComponent extends React.Component<IProofOfResidenceComponentProps> {
 
-    private viewModel = new ProofOfResidenceComponentVM();
+    private viewModel = new ProofOfResidenceComponentVM(this.props.investor);
 
     componentDidMount() {
         this.viewModel.initialise();

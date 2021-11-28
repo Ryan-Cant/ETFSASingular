@@ -26,21 +26,6 @@ export interface IDocumentApiClient {
      * Method used to fetch the document from the DB
      */
     fetchMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer>;
-
-    /**
-     * Uploads a proof of residence document.
-     * Note: This method returns the url of the proof of address api endpoint. It performs no logic.
-     * @returns Status.
-     */
-    getDocumentProofOfAddressUploadUrl(): string;
-
-    /**
-     * Uploads a debit order authority document.
-     * Note: This method returns the url of the debit order authority api endpoint. It performs no logic.
-     * @returns Status.
-     */
-    getDebitOrderAuthorityUploadUrl(): string
-
     
     /**
      * Uploads a tax detail document.
@@ -66,7 +51,7 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
     }
 
     public fetchMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer> {
-        return this.axios.post(`${this.apiPath}/get-maintenance-document?MaintenanceDocTypeID=${MaintenanceDocTypeID}`, "", { responseType: "arraybuffer" })
+        return this.axios.get(`${this.apiPath}/maintenance-document?MaintenanceDocTypeID=${MaintenanceDocTypeID}`, { responseType: "arraybuffer" })
     }
 
     public getInvestorDocumentUploadUrl(): string {
@@ -75,14 +60,6 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
 
     public getInvestorDocument(documentType: DocumentType): AxiosPromise<Blob> {
         return this.axios.get(`${this.apiPath}/investor-document?documentType=${documentType}`, { responseType: "blob" });
-    }
-
-    public getDocumentProofOfAddressUploadUrl(): string {
-        return `${this.apiPath}/upload-proof-of-address`;
-    }
-
-    public getDebitOrderAuthorityUploadUrl(): string {
-        return `${this.apiPath}/upload-debit-order-authority`;
     }
 
     public getTaxDetailsDocumentURL(): string {

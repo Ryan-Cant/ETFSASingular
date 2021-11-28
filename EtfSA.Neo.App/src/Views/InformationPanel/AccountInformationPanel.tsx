@@ -5,7 +5,7 @@ import { Neo } from '@singularsystems/neo-react';
 import AccountInformationVM, { InfoPanelView } from './AccountInformationVM';
 import AccountIdentityInfo, { AccountIdentityEditModal } from './Components/AccountIdentityInfo';
 import AccountAddressInfo, { AccountAddressEditModal } from './Components/AccountAddressInfo';
-import BankDetailsInfo, { BankDetailsEditModal } from './Components/BankDetailsInfo';
+import BankDetailsInfo, { BankDetailsEditModal, ThirdPartyBankDetailsEditModal } from './Components/BankDetailsInfo';
 import TaxInfo from './Components/TaxInfo';
 import { observable } from 'mobx';
 
@@ -57,7 +57,7 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
                 <AccountIdentityEditModal viewModel={viewModel} />
                 <AccountAddressEditModal viewModel={viewModel} />
                 <BankDetailsEditModal viewModel={viewModel} />
-                
+                <ThirdPartyBankDetailsEditModal viewModel={viewModel} />
             </>
         )
     }

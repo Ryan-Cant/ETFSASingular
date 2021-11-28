@@ -86,6 +86,8 @@
       var InvestorModel = new Models.Investor()
       {
         InvestorID = Investor.InvestorID,
+        InvestorTypeID = Investor.InvestorTypeID ?? 0,
+        InvestorStatusID = Investor.InvestorStatusID ?? 0,
         Guid = Investor.Guid,
         FirstName = Investor.FirstName,
         Surname = Investor.Surname,
@@ -114,21 +116,18 @@
         }
       };
 
-      if (Investor.InvestorTypeID != null)
-      {
-        InvestorModel.InvestorTypeID = (int)Investor.InvestorTypeID;
-      }
-
-      if (Investor.InvestorStatusID != null)
-      {
-        InvestorModel.InvestorStatusID = (int)Investor.InvestorStatusID;
-      }
-
       var activeAccounts = Investor.InvestorBankDetailList.Where(c => !c.OldInd);
+
       var primaryAccount = activeAccounts.FirstOrDefault(c => !c.ThirdPartyInd);
       if (primaryAccount != null)
       {
         InvestorModel.PrimaryBankDetails = primaryAccount.ConvertToApiModel();
+      }
+
+      var thirdPartyAccount = activeAccounts.FirstOrDefault(c => c.ThirdPartyInd);
+      if (thirdPartyAccount != null)
+      {
+        InvestorModel.ThirdPartyBankDetails = thirdPartyAccount.ConvertToApiModel();
       }
 
       return InvestorModel;
@@ -367,107 +366,71 @@
 
       var addressDetail = command.AddressDetail;
 
-        investor.AddressLine1 = addressDetail.AddressLine1;
-        investor.AddressLine2 = addressDetail.AddressLine2;
-        investor.AddressLine3 = addressDetail.AddressLine3;
-        investor.City = addressDetail.City;
-        investor.Suburb = addressDetail.Suburb;
-        investor.PostalCode = addressDetail.PostalCode;
-        investor.ProvinceID = addressDetail.ProvinceID;
-        investor.CountryID = addressDetail.CountryID;
+      investor.AddressLine1 = addressDetail.AddressLine1;
+      investor.AddressLine2 = addressDetail.AddressLine2;
+      investor.AddressLine3 = addressDetail.AddressLine3;
+      investor.City = addressDetail.City;
+      investor.Suburb = addressDetail.Suburb;
+      investor.PostalCode = addressDetail.PostalCode;
+      investor.ProvinceID = addressDetail.ProvinceID;
+      investor.CountryID = addressDetail.CountryID;
 
-        var file = Lib.Documents.DocumentHelper.GetInvestorDocument(command.DocumentId);
+      var file = Lib.Documents.DocumentHelper.GetInvestorDocument(command.DocumentId);
 
-        var investorDocument = new InvestorDocument();
-        investorDocument.DocumentID = file.DocumentID;
-        investorDocument.DocumentTypeID = (int)Lib.CommonData.Enums.DocumentType.ProofOfAddress;
+      var investorDocument = new InvestorDocument();
+      investorDocument.DocumentID = file.DocumentID;
+      investorDocument.DocumentTypeID = (int)Lib.CommonData.Enums.DocumentType.ProofOfAddress;
 
-        Lib.TransactionHelper.PerformUnitOfWork(() =>
-        {
-          investorDocument = investorDocument.Save();
-          investor = investor.Save();
-        });
+      Lib.TransactionHelper.PerformUnitOfWork(() =>
+      {
+        // TODO: just save through investor?
+        investorDocument = investorDocument.Save();
+        investor = investor.Save();
+      });
 
-        this.VerifyFicaDocument(file, Lib.CommonData.Enums.DocumentType.Identity);
+      this.VerifyFicaDocument(file, Lib.CommonData.Enums.DocumentType.Identity);
     }
 
     /// <summary>
     /// Updates investor address details only.
     /// </summary>
     [HttpPut]
-    [Route("put-investor-bank-details")]
-    public APIResponse PutInvestorBankDetail([System.Web.Http.FromBody()] Models.InvestorBankDetail InvestorBankDetailModel)
+    [Route("investor-bank-details")]
+    public void PutInvestorBankDetail([FromBody()] List<Models.InvestorBankDetail> bankDetails)
     {
-      var investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
+      var investor = Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
 
-      try
+      foreach (var bankDetail in bankDetails)
       {
-
-        InvestorBankDetail investorBankDetail = new InvestorBankDetail()
+        if (investor.InvestorID != bankDetail.InvestorID)
         {
-          BankID = InvestorBankDetailModel.BankID,
-          AccountName = InvestorBankDetailModel.ThirdPartyIDNo == "" ? investor.FirstName + " " + investor.Surname : InvestorBankDetailModel.ThirdPartyFirstName + " " + InvestorBankDetailModel.ThirdPartySurname,
-          BankAccountTypeID = InvestorBankDetailModel.BankAccountTypeID,
-          BranchCode = InvestorBankDetailModel.BranchCode,
-          AccountNo = InvestorBankDetailModel.AccountNo,
-          ThirdPartyIDNo = InvestorBankDetailModel.ThirdPartyIDNo
+          throw new Models.InvalidDomainOperationException("Investor id must match the users selected investor id.");
+        }
+
+        var investorBankDetail = new InvestorBankDetail()
+        {
+          BankID = bankDetail.BankID,
+          AccountName = bankDetail.IsThirdParty ? bankDetail.AccountName : investor.FirstName + " " + investor.Surname,
+          BankAccountTypeID = bankDetail.BankAccountTypeID,
+          BranchCode = bankDetail.BranchCode,
+          AccountNo = bankDetail.AccountNo,
+          ThirdPartyIDNo = bankDetail.ThirdPartyIDNo,
+          ThirdPartyInd = bankDetail.IsThirdParty,
         };
 
+        if (bankDetail.DocumentID != null)
+        {
+          Lib.Documents.DocumentHelper.AssertInvestorDocument(bankDetail.DocumentID.Value, investor.InvestorID);
+
+          var bankDocument = investorBankDetail.InvestorBankDetailDocumentList.AddNew();
+          bankDocument.DocumentID = bankDetail.DocumentID;
+          bankDocument.DocumentTypeID = (int)Lib.CommonData.Enums.DocumentType.DebitOrderAuthority;
+        }
+
         investor.InvestorBankDetailList.Add(investorBankDetail);
-
-        var response = new APIResponse();
-        Singular.SaveHelper save = investor.TrySave(typeof(InvestorList));
-
-        response.GUID = investor.Guid;
-        response.ObjectType = investor.GetType().Name;
-        response.Success = save.Success;
-
-        if (save.Success && InvestorBankDetailModel.DocumentID != 0)
-        {
-          investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
-
-          var cProc = new Singular.CommandProc("[InsProcs].[insInvestorBankDetailDocument]");
-          cProc.Parameters.AddWithValue("@InvestorBankDetailDocumentID", 0, ParameterDirection.Output);
-          cProc.Parameters.AddWithValue("@InvestorID", ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID);
-          cProc.Parameters.AddWithValue("@InvestorBankDetailID", investor.InvestorBankDetailList[investor.InvestorBankDetailList.Count - 1].InvestorBankDetailID);
-          cProc.Parameters.AddWithValue("@DocumentID", InvestorBankDetailModel.DocumentID);
-          cProc.Parameters.AddWithValue("@DocumentTypeID", ET.Lib.CommonData.Enums.DocumentType.DebitOrderAuthority);
-          cProc.Parameters.AddWithValue("@CreatedBy", ET.Lib.Security.ETWebSecurity.CurrentIdentity().UserID);
-          cProc.CommandType = CommandType.StoredProcedure;
-          cProc.FetchType = Singular.CommandProc.FetchTypes.None;
-          cProc = cProc.Execute();
-        }
-        else if (!save.Success)
-        {
-          if (save.Error is object)
-          {
-            throw save.Error;
-          }
-
-          var apiErrorList = new List<APIValidationMessage>();
-          APIHelpers.BuildErrorLists(apiErrorList, investor);
-          response.APIValidationMessageList = apiErrorList;
-        }
-
-        return response;
       }
-      catch (Csla.DataPortalException DataPortalEx)
-      {
-        var InnerEx = DataPortalEx.InnerException;
-        if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
-        {
-          Singular.Web.WebError.LogError(DataPortalEx);
-          throw new System.Web.HttpException(500, $"An error has occurred. Please try again. If the error persists, please contact an administrator.");
-        }
-        else
-        {
-          throw;
-        }
-      }
-      catch (Exception)
-      {
-        throw;
-      }
+
+      investor.Save();
     }
 
     /// <summary>
@@ -563,9 +526,10 @@
       var investorDocument = new InvestorDocument();
       investorDocument.DocumentID = file.DocumentID;
       investorDocument.DocumentTypeID = (int)Lib.CommonData.Enums.DocumentType.Identity;
-
+      
       Lib.TransactionHelper.PerformUnitOfWork(() =>
       {
+        // TODO: just save through investor?
         investorDocument = investorDocument.Save();
         investor = investor.Save();
       });

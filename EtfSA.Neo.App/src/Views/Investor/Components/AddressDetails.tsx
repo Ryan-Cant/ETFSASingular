@@ -1,4 +1,5 @@
 import { Neo } from '@singularsystems/neo-react';
+import { observer } from 'mobx-react';
 import React from 'react';
 import InvestorAddressDetail from '../../../Models/Base/InvestorAddressDetail';
 import UpdateAddressCommand from '../../../Models/Investors/UpdateAddressCommand';
@@ -8,6 +9,7 @@ interface IUpdatableAddressDetailsProps {
     command: UpdateAddressCommand;
 }
 
+@observer
 export class UpdatableAddressDetails extends React.Component<IUpdatableAddressDetailsProps> {
 
     private documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient);

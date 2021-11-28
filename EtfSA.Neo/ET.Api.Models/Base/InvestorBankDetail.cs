@@ -4,6 +4,7 @@
 
   public class InvestorBankDetail : APIModelBase
   {
+    public int InvestorID { get; set; }
     /// <summary>
     /// Related Bank ID from the Banks Object.
     /// </summary>
@@ -25,14 +26,11 @@
     public string BranchCode { get; set; }
 
     /// <summary>
-    /// First name of the third party account holder
+    /// Account holder name
     /// </summary>
-    public string ThirdPartyFirstName { get; set; }
+    public string AccountName { get; set; }
 
-    /// <summary>
-    /// Surname of the third party account holder
-    /// </summary>
-    public string ThirdPartySurname { get; set; }
+    public bool IsThirdParty { get; set; }
 
     /// <summary>
     /// Third parties ID No
@@ -42,7 +40,7 @@
     /// <summary>
     /// Third parties debit authority document ID
     /// </summary>
-    public int DocumentID { get; set; }
+    public int? DocumentID { get; set; }
 
     public int FicaStatus { get; set; }
 

@@ -118,5 +118,10 @@
     /// The first active non third party bank detail linked to the investor.
     /// </summary>
     public InvestorBankDetail PrimaryBankDetails { get; set; }
+
+    /// <summary>
+    /// First active third party bank detail linked to the investor.
+    /// </summary>
+    public InvestorBankDetail ThirdPartyBankDetails { get; set; }
   }
 }

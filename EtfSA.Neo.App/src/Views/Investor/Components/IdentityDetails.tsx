@@ -36,7 +36,7 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
                             allowedExtensions={this.documentApiClient.allowedInvestorDocumentExtensions}
                             taskRunnerLoadingText={"Uploading ID"}>
 
-                            <Neo.FileDropArea>
+                            <Neo.FileDropArea className="test">
                                 <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
                                 <p className="upload-text">
                                     Drag {command.idType === IDType.IDCard ? "the front of your card" : "your file"} here or browse to {!command.documentId ? "upload" : "update"}.

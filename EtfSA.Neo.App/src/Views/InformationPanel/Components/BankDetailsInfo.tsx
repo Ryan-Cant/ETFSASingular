@@ -1,10 +1,11 @@
 import { Neo } from '@singularsystems/neo-react';
 import React from 'react';
+import ClickLink from '../../../App/Components/ClickLink';
 import StatusImage from '../../../App/Components/StatusImage';
 import InvestorBankDetail from '../../../Models/Base/InvestorBankDetail';
 import { FicaStatus } from '../../../Models/Enums/FicaStatus';
 import AccountInformationVM from '../../InformationPanel/AccountInformationVM';
-import BankAccountDetails from '../../Investor/Components/BankAccountDetails';
+import BankAccountDetails, { ThirdPartyBankAccountDetails } from '../../Investor/Components/BankAccountDetails';
 
 interface IAccountIdentityInfoProps {
     viewModel: AccountInformationVM;
@@ -31,6 +32,10 @@ export default class BankDetailsInfo extends React.Component<IAccountIdentityInf
 
                 <Neo.Button className="mt-3" onClick={() => { viewModel.beginEditBankDetails(); }}>Change</Neo.Button>
 
+                <h4 className="mt-5">3rd Party Bank Details</h4>
+
+                <ClickLink onClick={() => { viewModel.beginEdit3rdPartyBankDetails(); }}>Add 3rd Party Bank Details</ClickLink>
+
             </div>
         )
     }
@@ -54,5 +59,25 @@ export class BankDetailsEditModal extends React.Component<IAccountIdentityInfoPr
             </Neo.Modal>
         )
     }
-    
+}
+
+export class ThirdPartyBankDetailsEditModal extends React.Component<IAccountIdentityInfoProps> {
+
+    public render() {
+        const viewModel = this.props.viewModel;
+        
+        return (
+            <Neo.Modal title="New 3rd Party Bank Details" bindModel={viewModel.meta.edit3rdPartyBankDetail} 
+                size="lg"
+                closeButton={false}
+                acceptButton={{ text: "Save Details", onClick: () => viewModel.save3rdPartyBankDetail()}}>
+
+                {(bankDetails: InvestorBankDetail) => (
+                    <div>
+                        <ThirdPartyBankAccountDetails bankAccount={bankDetails} />
+                    </div>
+                )}
+            </Neo.Modal>
+        )
+    }
 }

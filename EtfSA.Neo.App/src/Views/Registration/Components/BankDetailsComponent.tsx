@@ -6,15 +6,14 @@ import { AppService, Types } from '../../../Services/AppService';
 import { injectable } from 'inversify';
 import { RegistrationState } from '../../../Models/Registration/Enums/RegistrationState';
 // eslint-disable-next-line
-import APIResponse from '../../../Models/APIResponse';
 import InvestorBankDetail from '../../../Models/Base/InvestorBankDetail';
 import { NotificationDuration } from '../../../Models/Enums/NotificationDuration';
-import { MaintenanceDocumentType } from '../../../Models/Base/Enums/MaintenanceDocumentType';
-import BankAccountDetails from '../../Investor/Components/BankAccountDetails';
-import DocumentHandler from '../../../App/Components/DocumentHandler'
+import BankAccountDetails, { ThirdPartyBankAccountDetails } from '../../Investor/Components/BankAccountDetails';
+import Investor from '../../../Models/Registration/Investor';
 
 export interface IBankDetailsComponentProps {
     taskRunner: ITaskRunner;
+    investor: Investor;
     onRegisterStateChange: (state: RegistrationState) => void;
 }
 
@@ -23,6 +22,7 @@ export interface IBankDetailsComponentProps {
 export class BankDetailsComponentVM extends Views.ViewModelBase {
 
     constructor(
+        private investor: Investor,
         taskRunner = AppService.get(Types.Neo.TaskRunner),
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
@@ -30,11 +30,12 @@ export class BankDetailsComponentVM extends Views.ViewModelBase {
         private navigation = AppService.get(Types.Neo.Routing.NavigationHelper)) {
 
         super(taskRunner);
+
+        this.investorBankDetail = investor.primaryBankDetails ?? new InvestorBankDetail();
+        this.investorBankDetail.investorID = investor.investorID;
     }
 
-    public allowedExtensions: string[] = [".jpg", ".jpeg", ".pdf",];
-
-    public investorBankDetail = new InvestorBankDetail();
+    public investorBankDetail: InvestorBankDetail;
 
     public investorThirdPartyBankDetail: InvestorBankDetail | null = null;
 
@@ -44,6 +45,7 @@ export class BankDetailsComponentVM extends Views.ViewModelBase {
     public set addThirdPartyDetails(value: boolean) {
         if (value) {
             const investorThirdPartyBankDetail = new InvestorBankDetail();
+            investorThirdPartyBankDetail.investorID = this.investor.investorID;
             investorThirdPartyBankDetail.isThirdParty = true;
             this.investorThirdPartyBankDetail = investorThirdPartyBankDetail;
         } else {
@@ -55,8 +57,6 @@ export class BankDetailsComponentVM extends Views.ViewModelBase {
 
     public saveErrorOccured: boolean = false;
     
-    public documentHandler = new DocumentHandler();
-
     initialise() {
     }
 }
@@ -64,24 +64,7 @@ export class BankDetailsComponentVM extends Views.ViewModelBase {
 @observer
 export default class BankDetailsComponent extends React.Component<IBankDetailsComponentProps> {
 
-    private viewModel = new BankDetailsComponentVM();
-
-    private afterUpload(apiResponse: APIResponse) {
-        if (apiResponse.success && this.viewModel.investorThirdPartyBankDetail) {
-            this.viewModel.debitOrderAuthorityUploaded = true;
-            this.viewModel.investorThirdPartyBankDetail.documentID = parseInt(apiResponse.additionalData);
-            NotifyUtils.addSuccess("Debit Order Authority", "You have successfully uploaded your debit order authority", NotificationDuration.Standard);
-        }
-    }
-
-    private async downloadDebitOrderAuthorityForm() {
-        this.viewModel.taskRunner.run("Downloading Debit Order Authority Form", async (opt) => {
-            var response = await this.viewModel.documentApiClient.fetchMaintenanceDocument(MaintenanceDocumentType.DebitOrderAuthority);
-            if (response) {
-                this.viewModel.documentHandler.convertAndDownloadDocument(response, true)
-            }
-        });
-    }
+    private viewModel = new BankDetailsComponentVM(this.props.investor);
 
     private updateInvestorBankDetails() {
         this.viewModel.taskRunner.run("Updating Bank Details", async () => {
@@ -121,9 +104,7 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
     }
 
     public render() {
-
         const viewModel = this.viewModel;
-        const thirdPartyBankDetailMeta = this.viewModel.investorThirdPartyBankDetail?.meta;
 
         return (
             <div>
@@ -136,38 +117,11 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
 
                         <Neo.Checkbox bind={viewModel.meta.addThirdPartyDetails} label={"Would you like to add a 3rd party bank account for debit orders?"} />
 
-                        {viewModel.investorThirdPartyBankDetail && thirdPartyBankDetailMeta &&
+                        {viewModel.investorThirdPartyBankDetail &&
                             <div>
                                 <h4 className="mt-3">Adding a 3rd party bank account for debit orders</h4>
 
-                                <Neo.FormGroup bind={thirdPartyBankDetailMeta.thirdPartyFirstName} label={"Account holder first name(s)"} />
-                                <Neo.FormGroup bind={thirdPartyBankDetailMeta.thirdPartySurname} label={"Account holder surname"} />
-
-                                <BankAccountDetails bankAccount={viewModel.investorThirdPartyBankDetail} />
-                               
-                                <Neo.FormGroup bind={thirdPartyBankDetailMeta.thirdPartyIDNo} label={"ID Number"} />
-
-                                <div className="debit-order-authority">
-                                    <h4 className="mt-3">Debit order authority</h4>
-                                    
-                                        <p>You will need to download, complete and upload the form below</p>
-                                        <Neo.Loader task={this.viewModel.taskRunner}>
-                                            <Neo.Button variant="link" className="download-order-authority" onClick={this.downloadDebitOrderAuthorityForm.bind(this)}>DOWNLOAD DEBIT ORDER AUTHORITY FORM</Neo.Button>
-                                        </Neo.Loader>
-                                        <p className="upload-completed-form">Upload completed debit order authority form</p>
-                                        <Neo.FileContext
-                                            uploadEndpoint={viewModel.documentApiClient.getDebitOrderAuthorityUploadUrl()}
-                                            afterUpload={this.afterUpload.bind(this)}
-                                            allowedExtensions={viewModel.allowedExtensions}
-                                            taskRunnerLoadingText={"Uploading Proof of Address"}>
-                                            <Neo.FileDropArea>
-                                                <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
-                                                <p className="upload-text">Drag your file here or browse to {!viewModel.debitOrderAuthorityUploaded ? "upload" : "update"}.</p>
-                                                <p className="file-type-text">Jpeg or pdf</p>
-                                                <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
-                                            </Neo.FileDropArea>
-                                        </Neo.FileContext>
-                                </div>
+                                <ThirdPartyBankAccountDetails bankAccount={viewModel.investorThirdPartyBankDetail} />
                             </div>}
 
                         <div className="my-4">

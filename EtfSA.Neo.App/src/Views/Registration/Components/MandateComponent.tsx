@@ -7,7 +7,7 @@ import { injectable } from 'inversify';
 import { RegistrationState } from '../../../Models/Registration/Enums/RegistrationState';
 import { MaintenanceDocumentType } from '../../../Models/Base/Enums/MaintenanceDocumentType';
 import { NotificationDuration } from '../../../Models/Enums/NotificationDuration';
-import DocumentHandler from '../../../App/Components/DocumentHandler'
+import DocumentHandler from '../../../Services/DocumentHandler'
 
 export interface IMandataComponentProps {
     taskRunner: ITaskRunner;
@@ -28,8 +28,6 @@ export class MandateComponentVM extends Views.ViewModelBase {
 
         super(taskRunner);
     }
-
-    public documentHandler = new DocumentHandler();
 
     public agreeToTerms: boolean = false;
 
@@ -58,7 +56,7 @@ export default class MandateComponent extends React.Component<IMandataComponentP
         this.viewModel.taskRunner.run("Fetching Document", async () => {
             var response = await this.viewModel.documentApiClient.fetchMaintenanceDocument(maintenanceDocumentType);
             if (response) {
-                this.viewModel.documentHandler.convertAndDownloadDocument(response, true)
+                DocumentHandler.convertAndDownloadDocument(response, true)
             }
         });
     }

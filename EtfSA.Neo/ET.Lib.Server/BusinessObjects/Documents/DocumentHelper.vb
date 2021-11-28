@@ -1,4 +1,5 @@
-﻿Imports Singular.Documents
+﻿Imports ET.Api.Models
+Imports Singular.Documents
 
 Namespace Documents
 
@@ -20,6 +21,18 @@ Namespace Documents
         })
 
     End Function
+
+    ''' <summary>
+    ''' Asserts that the document belongs to the provided investor.
+    ''' </summary>
+    Public Shared Sub AssertInvestorDocument(DocumentId As Integer, InvestorID As Integer)
+
+      Dim Info = DocumentInfo.Fetch(DocumentId)
+
+      If Info.InvestorID <> InvestorID Then
+        Throw New InvalidDomainOperationException("Invalid document reference")
+      End If
+    End Sub
 
     ''' <summary>
     ''' Gets a document without enforcing it's owner. Only call this if the document id did not come from the client.

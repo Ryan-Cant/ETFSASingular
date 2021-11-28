@@ -5,6 +5,8 @@ import Bank from './Bank';
 @NeoModel
 export default class InvestorBankDetail extends APIModelBase {
 
+    public investorID: number = 0;
+
     public bankID: number = 0;
     
     @Rules.Required()
@@ -16,21 +18,19 @@ export default class InvestorBankDetail extends APIModelBase {
     @Rules.Required()
     public branchCode: string = "";
 
-    public thirdPartyFirstName: string = "";
+    public accountName: string = "";
     
-    public thirdPartySurname: string = "";
-
     public thirdPartyIDNo: string = "";
 
-    public documentID: number = 0;
+    public documentID: number | null = null;
 
     public ficaStatus: number = 0;
 
     public rejectedReason: string = "";
 
-    // Client only properties / methods
-
     public isThirdParty: boolean = false;
+
+    // Client only properties / methods
 
     public setBranchCode(bank?: Bank | null) {  
         this.branchCode = bank?.defaultBranchCode ?? "";
@@ -40,9 +40,8 @@ export default class InvestorBankDetail extends APIModelBase {
         super.addBusinessRules(rules);
 
         rules.failWhen(ibd => ibd.bankID === 0, "A bank is required");
-        rules.failWhen(ibd => ibd.thirdPartyFirstName.trim() === '' && ibd.isThirdParty , "Account holder first name(s) are required")
-        rules.failWhen(ibd => ibd.thirdPartySurname.trim() === '' && ibd.isThirdParty, "Account holder surname is required")
-        rules.failWhen(ibd => ibd.thirdPartyIDNo.trim() === '' && ibd.isThirdParty, "ID number is required")
+        rules.failWhen(ibd => ibd.accountName.trim() === '' && ibd.isThirdParty , "Account holder name is required").onProperties(c => c.accountName);
+        rules.failWhen(ibd => ibd.thirdPartyIDNo.trim() === '' && ibd.isThirdParty, "ID number is required").onProperties(c => c.thirdPartyIDNo);
     }
 
     public toString(): string {

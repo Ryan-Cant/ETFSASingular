@@ -105,10 +105,25 @@ export default class AccountInformationVM extends Views.ViewModelBase {
 
     public beginEditBankDetails() {
         this.editBankDetail = new InvestorBankDetail();
+        this.editBankDetail.investorID = this.investorId;
         this.beginHideInfoPanel();
     }
 
     public saveBankDetail() {
+        
+    }
+
+    // 3rd Party Bank Details
+
+    public edit3rdPartyBankDetail: InvestorBankDetail | null = null;
+
+    public beginEdit3rdPartyBankDetails() {
+        this.edit3rdPartyBankDetail = new InvestorBankDetail();
+        this.edit3rdPartyBankDetail.investorID = this.investorId;
+        this.beginHideInfoPanel();
+    }
+
+    public save3rdPartyBankDetail() {
         
     }
 }
