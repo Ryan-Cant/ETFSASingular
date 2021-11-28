@@ -27,7 +27,6 @@ export default class AccountIdentityInfo extends React.Component<IAccountIdentit
                 </div>
 
                 <Neo.Button className="mt-3" onClick={() => { viewModel.beginEditIdentity(); }}>Change</Neo.Button>
-
             </div>
         )
     }

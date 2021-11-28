@@ -1,4 +1,6 @@
-﻿namespace ET.Api.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace ET.Api.Models
 {
 
   public class InvestorAddressDetail : APIModelBase
@@ -21,6 +23,7 @@
     /// <summary>
     /// First Address Line.
     /// </summary>
+    [Required]
     public string AddressLine2 { get; set; }
 
     /// <summary>
@@ -31,16 +34,19 @@
     /// <summary>
     /// City of Residence.
     /// </summary>
+    [Required]
     public string City { get; set; }
 
     /// <summary>
     /// Suburb of Residence.
     /// </summary>
+    [Required]
     public string Suburb { get; set; }
 
     /// <summary>
     /// Postal Code
     /// </summary>
+    [Required]
     public string PostalCode { get; set; }
   }
 }

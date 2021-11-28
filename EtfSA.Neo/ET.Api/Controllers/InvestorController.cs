@@ -82,7 +82,7 @@
     {
 
       var Investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new Exception("Investor not found");
-      
+
       var InvestorModel = new Models.Investor()
       {
         InvestorID = Investor.InvestorID,
@@ -94,34 +94,29 @@
         IDNo = Investor.IDNo,
         BirthDate = Investor.BirthDate,
         TaxNumber = Investor.TaxNumber,
-        AddressLine1 = Investor.AddressLine1,
-        AddressLine2 = Investor.AddressLine2,
-        AddressLine3 = Investor.AddressLine3,
-        City = Investor.City,
-        Suburb = Investor.Suburb,
-        PostalCode = Investor.PostalCode,
         InvestorFICAStatusIdentity = Investor.InvestorFICAStatusIDIdentity,
         IdentityStatusReason = Investor.IdentityFailedReason,
         InvestorFICAStatusAddress = Investor.InvestorFICAStatusIDAddress,
         AddressStatusReason = Investor.AddressFailedReason,
         HideTour = Investor.HideTour,
         InvestorFICAStatusTaxNumber = Investor.InvestorFICAStatusIDTaxNumber,
-        TaxStatusReason = Investor.TaxFailedReason
+        TaxStatusReason = Investor.TaxFailedReason,
+        AddressDetails =
+        {
+          CountryID = Investor.CountryID ?? 0,
+          ProvinceID = Investor.ProvinceID ?? 0,
+          AddressLine1 = Investor.AddressLine1,
+          AddressLine2 = Investor.AddressLine2,
+          AddressLine3 = Investor.AddressLine3,
+          City = Investor.City,
+          Suburb = Investor.Suburb,
+          PostalCode = Investor.PostalCode,
+        }
       };
 
       if (Investor.InvestorTypeID != null)
       {
         InvestorModel.InvestorTypeID = (int)Investor.InvestorTypeID;
-      }
-
-      if (Investor.ProvinceID != null)
-      {
-        InvestorModel.ProvinceID = (int)Investor.ProvinceID;
-      }
-
-      if (Investor.CountryID != null)
-      {
-        InvestorModel.CountryID = (int)Investor.CountryID;
       }
 
       if (Investor.InvestorStatusID != null)
@@ -279,19 +274,19 @@
         investor.CellNo = InvestorModel.CellNo;
         investor.IDNo = InvestorModel.IDNo;
         investor.TaxNumber = InvestorModel.TaxNumber;
-        investor.AddressLine1 = InvestorModel.AddressLine1;
-        investor.AddressLine2 = InvestorModel.AddressLine2;
-        investor.AddressLine3 = InvestorModel.AddressLine3;
-        investor.City = InvestorModel.City;
-        investor.Suburb = InvestorModel.Suburb;
-        investor.PostalCode = InvestorModel.PostalCode;
+        investor.AddressLine1 = InvestorModel.AddressDetails.AddressLine1;
+        investor.AddressLine2 = InvestorModel.AddressDetails.AddressLine2;
+        investor.AddressLine3 = InvestorModel.AddressDetails.AddressLine3;
+        investor.City = InvestorModel.AddressDetails.City;
+        investor.Suburb = InvestorModel.AddressDetails.Suburb;
+        investor.PostalCode = InvestorModel.AddressDetails.PostalCode;
+        investor.ProvinceID = InvestorModel.AddressDetails.ProvinceID;
+        investor.CountryID = InvestorModel.AddressDetails.CountryID;
         investor.AddressFailedReason = InvestorModel.AddressStatusReason;
         investor.HideTour = InvestorModel.HideTour;
         investor.InvestorFICAStatusIDTaxNumber = InvestorModel.InvestorFICAStatusTaxNumber;
         investor.TaxFailedReason = InvestorModel.TaxStatusReason;
         investor.InvestorTypeID = InvestorModel.InvestorTypeID;
-        investor.ProvinceID = InvestorModel.ProvinceID;
-        investor.CountryID = InvestorModel.CountryID;
 
         var response = new APIResponse();
         Singular.SaveHelper Save = investor.TrySave(typeof(InvestorList));
@@ -360,60 +355,40 @@
     /// Updates investor address details only.
     /// </summary>
     [HttpPut]
-    [Route("update-investor-address-details")]
-    public APIResponse UpdateInvestorAddressDetail([System.Web.Http.FromBody()] Models.InvestorAddressDetail InvestorAddressDetailModel)
+    [Route("address-details")]
+    public void UpdateInvestorAddressDetail([FromBody] UpdateAddressCommand command)
     {
-      var investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
+      var investor = Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
 
-      try
+      if (investor.InvestorID != command.InvestorId)
       {
-        investor.AddressLine1 = InvestorAddressDetailModel.AddressLine1;
-        investor.AddressLine2 = InvestorAddressDetailModel.AddressLine2;
-        investor.AddressLine3 = InvestorAddressDetailModel.AddressLine3;
-        investor.City = InvestorAddressDetailModel.City;
-        investor.Suburb = InvestorAddressDetailModel.Suburb;
-        investor.PostalCode = InvestorAddressDetailModel.PostalCode;
-        investor.ProvinceID = InvestorAddressDetailModel.ProvinceID;
-        investor.CountryID = InvestorAddressDetailModel.CountryID;
-
-        var response = new APIResponse();
-        Singular.SaveHelper Save = investor.TrySave(typeof(InvestorList));
-
-        response.GUID = investor.Guid;
-        response.ObjectType = investor.GetType().Name;
-        response.Success = Save.Success;
-
-        if (!Save.Success)
-        {
-          if (Save.Error is object)
-          {
-            throw Save.Error;
-          }
-
-          var apiErrorList = new List<APIValidationMessage>();
-          APIHelpers.BuildErrorLists(apiErrorList, investor);
-          response.APIValidationMessageList = apiErrorList;
-        }
-
-        return response;
+        throw new Models.InvalidDomainOperationException("Investor id must match the users selected investor id.");
       }
-      catch (Csla.DataPortalException DataPortalEx)
-      {
-        var InnerEx = DataPortalEx.InnerException;
-        if (InnerEx.InnerException != null && InnerEx.InnerException.GetType() == typeof(System.Data.SqlClient.SqlException))
+
+      var addressDetail = command.AddressDetail;
+
+        investor.AddressLine1 = addressDetail.AddressLine1;
+        investor.AddressLine2 = addressDetail.AddressLine2;
+        investor.AddressLine3 = addressDetail.AddressLine3;
+        investor.City = addressDetail.City;
+        investor.Suburb = addressDetail.Suburb;
+        investor.PostalCode = addressDetail.PostalCode;
+        investor.ProvinceID = addressDetail.ProvinceID;
+        investor.CountryID = addressDetail.CountryID;
+
+        var file = Lib.Documents.DocumentHelper.GetInvestorDocument(command.DocumentId);
+
+        var investorDocument = new InvestorDocument();
+        investorDocument.DocumentID = file.DocumentID;
+        investorDocument.DocumentTypeID = (int)Lib.CommonData.Enums.DocumentType.ProofOfAddress;
+
+        Lib.TransactionHelper.PerformUnitOfWork(() =>
         {
-          Singular.Web.WebError.LogError(DataPortalEx);
-          throw new System.Web.HttpException(500, $"An error has occurred. Please try again. If the error persists, please contact an administrator.");
-        }
-        else
-        {
-          throw;
-        }
-      }
-      catch (Exception)
-      {
-        throw;
-      }
+          investorDocument = investorDocument.Save();
+          investor = investor.Save();
+        });
+
+        this.VerifyFicaDocument(file, Lib.CommonData.Enums.DocumentType.Identity);
     }
 
     /// <summary>
@@ -521,7 +496,7 @@
         response.ObjectType = investor.GetType().Name;
         response.Success = save.Success;
 
-       if (!save.Success)
+        if (!save.Success)
         {
           if (save.Error is object)
           {
@@ -557,7 +532,6 @@
     /// <summary>
     /// Updates the current investors id number and links the identity documents to the investor.
     /// </summary>
-    /// <param name="command"></param>
     [HttpPost]
     [Route("investor-identity")]
     public void UpdateInvestorIdentity([FromBody] UpdateIdentityCommand command)
@@ -573,7 +547,7 @@
       investor.IDNo = command.IdNo;
       investor.IDTypeID = (int)command.IDType;
       investor.ForeignInvestor = command.IDType == Models.Enums.IDType.Passport;
-           
+
       Singular.Documents.Document file;
 
       if (command.AdditionalDocumentId is null)
@@ -596,11 +570,16 @@
         investor = investor.Save();
       });
 
+      this.VerifyFicaDocument(file, Lib.CommonData.Enums.DocumentType.Identity);
+    }
+
+    private void VerifyFicaDocument(Singular.Documents.Document document, Lib.CommonData.Enums.DocumentType documentType)
+    {
       if (!Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CodeFuncAPISettings>().BypassFicaSubmit)
       {
         try
         {
-           ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(file, (int)ET.Lib.CommonData.Enums.DocumentType.Identity);
+          ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(document, (int)documentType);
         }
         catch (Exception)
         {

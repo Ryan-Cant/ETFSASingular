@@ -3,6 +3,7 @@ import { Views } from "@singularsystems/neo-react";
 import InvestorBankDetail from "../../Models/Base/InvestorBankDetail";
 import { FicaStatus } from "../../Models/Enums/FicaStatus";
 import { NotificationDuration } from "../../Models/Enums/NotificationDuration";
+import UpdateAddressCommand from "../../Models/Investors/UpdateAddressCommand";
 import UpdateIdentityCommand from "../../Models/Investors/UpdateIdentityCommand";
 import Investor from "../../Models/Registration/Investor";
 import { AppService, Types } from "../../Services/AppService";
@@ -74,6 +75,28 @@ export default class AccountInformationVM extends Views.ViewModelBase {
                 this.notifications.addSuccess("ID", "Your documents have been updated.", NotificationDuration.Standard);
             }
         });
+    }
+
+    // Address details
+
+    public editAddress: UpdateAddressCommand | null = null;
+
+    public beginEditAddress() {
+        this.editAddress = new UpdateAddressCommand(this.investorId, this.investor!.addressDetails.clone());
+        this.beginHideInfoPanel();
+    }
+
+    public saveAddress() {
+        this.taskRunner.run(async () => {
+            if (this.editAddress) {
+                await this.investorApiClient.updateInvestorAddressDetail(this.editAddress.toJSObject());
+                this.investor!.addressDetails = this.editAddress.addressDetail;
+                this.investor!.investorFICAStatusAddress = FicaStatus.Pending;
+                this.investorService.clearFicaStatuses();
+                this.editAddress = null;
+                this.notifications.addSuccess("Address details", "Your address has been updated.", NotificationDuration.Standard);
+            }
+        })
     }
 
     // Bank details

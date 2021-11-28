@@ -4,16 +4,17 @@ import React from 'react';
 import ClickLink from '../../../App/Components/ClickLink';
 import StatusImage from '../../../App/Components/StatusImage';
 import { DocumentType } from '../../../Models/Enums/DocumentType';
-import Investor from '../../../Models/Registration/Investor';
+import UpdateAddressCommand from '../../../Models/Investors/UpdateAddressCommand';
 import { AppService, Types } from '../../../Services/AppService';
+import { AddressDetails, UpdatableAddressDetails } from '../../Investor/Components/AddressDetails';
+import AccountInformationVM from '../AccountInformationVM';
 
-interface IAccountIdentityInfoProps {
-    investor: Investor;
+interface IAccountAddressInfoProps {
+    viewModel: AccountInformationVM;
 }
 
-export default class AccountAddressInfo extends React.Component<IAccountIdentityInfoProps> {
+export default class AccountAddressInfo extends React.Component<IAccountAddressInfoProps> {
 
-    private appDataCache = AppService.get(Types.Services.AppDataCache);
     private documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient);
 
     private downloadTask = AppService.get(Types.Neo.TaskRunner);
@@ -24,7 +25,8 @@ export default class AccountAddressInfo extends React.Component<IAccountIdentity
     }
 
     public render() {
-        const investor = this.props.investor;
+        const viewModel = this.props.viewModel,
+            investor = viewModel.investor!;
 
         return (
             <div>
@@ -34,22 +36,32 @@ export default class AccountAddressInfo extends React.Component<IAccountIdentity
                 </div>
                 
                 <div className="mt-3">
-                    <Neo.FormGroup display={investor.meta.addressLine1} label={"Building or complex"} />
-                    <Neo.FormGroup display={investor.meta.addressLine2} label={"Street address 1"} />
-                    <Neo.FormGroup display={investor.meta.addressLine3} label={"Street address 2"} />
-                    <Neo.FormGroup display={investor.meta.suburb} />
-                    <Neo.FormGroup display={investor.meta.city} />
-                    <Neo.FormGroup display={investor.meta.provinceID} select={{ itemSource: this.appDataCache.provinces }} />
-                    <Neo.FormGroup display={investor.meta.postalCode} maxLength={10} />
+                    <AddressDetails addressDetail={investor.addressDetails} readOnly maxColumns={1} />
                 </div>
 
                 <div>
                     <ClickLink onClick={e => this.downloadProofOfAddress()}>Download proof <i className="fa fa-download" /></ClickLink>
                 </div>
                 
-                <Neo.Button className="mt-3">Change</Neo.Button>
-
+                <Neo.Button className="mt-3" onClick={() => { viewModel.beginEditAddress(); }}>Change</Neo.Button>
             </div>
         )
+    }
+}
+
+export class AccountAddressEditModal extends React.Component<IAccountAddressInfoProps> {
+
+    public render() {
+        const viewModel = this.props.viewModel;
+
+        return (
+            <Neo.Modal title="Change / Edit Address" bindModel={viewModel.meta.editAddress}
+                size="lg"
+                closeButton={false}
+                acceptButton={{ text: "Submit", onClick: () => viewModel.saveAddress()}}>
+                {(command: UpdateAddressCommand) => (
+                    <UpdatableAddressDetails command={command} />
+                )}
+            </Neo.Modal>)
     }
 }

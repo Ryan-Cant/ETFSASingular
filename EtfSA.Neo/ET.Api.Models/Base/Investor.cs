@@ -61,47 +61,6 @@
     public string TaxNumber { get; set; }
 
     /// <summary>
-    /// Unique identifier defining the Country of Residence of the investor.
-    /// Currently only allowing South African investors. (CountryID = 1)
-    /// </summary>
-    public int CountryID { get; set; }
-
-    /// <summary>
-    /// Unique identifier that identify a Province from the province table
-    /// </summary>
-    public int ProvinceID { get; set; }
-
-    /// <summary>
-    /// Complex or building address line
-    /// </summary>
-    public string AddressLine1 { get; set; }
-
-    /// <summary>
-    /// First Address Line.
-    /// </summary>
-    public string AddressLine2 { get; set; }
-    
-    /// <summary>
-    /// Second Address Line.
-    /// </summary>
-    public string AddressLine3 { get; set; }
-
-    /// <summary>
-    /// City of Residence.
-    /// </summary>
-    public string City { get; set; }
-
-    /// <summary>
-    /// Suburb of Residence.
-    /// </summary>
-    public string Suburb { get; set; }
-
-    /// <summary>
-    /// Postal Code
-    /// </summary>
-    public string PostalCode { get; set; }
-
-    /// <summary>
     /// Current Sign on Status of the investor.
     /// Used to identify what steps the Investor still needs to complete before they are ready to invest.
     /// </summary>
@@ -149,6 +108,11 @@
 
     // Comment: AccountName not required in the front end API, only needed by Global so will just use the Investor's name
     // public string AccountName { get; set; }
+
+    /// <summary>
+    /// Gets or sets the investor address details.
+    /// </summary>
+    public InvestorAddressDetail AddressDetails { get; } = new InvestorAddressDetail();
 
     /// <summary>
     /// The first active non third party bank detail linked to the investor.

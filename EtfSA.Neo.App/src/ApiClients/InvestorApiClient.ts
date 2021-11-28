@@ -9,6 +9,7 @@ import InvestorAddressDetail from '../Models/Base/InvestorAddressDetail';
 import InvestorBankDetail from '../Models/Base/InvestorBankDetail';
 import InvestorTaxDetail from '../Models/Base/InvestorTaxDetail';
 import UpdateIdentityCommand from '../Models/Investors/UpdateIdentityCommand';
+import UpdateAddressCommand from '../Models/Investors/UpdateAddressCommand';
 
 export interface IInvestorApiClient {
 
@@ -55,7 +56,7 @@ export interface IInvestorApiClient {
     /**
      * Method used to update the investor's address information.
      */
-    updateInvestorAddressDetail(InvestorAddressDetail: Model.PlainObject<InvestorAddressDetail>): AxiosPromise<Model.PlainObject<APIResponse>>;
+    updateInvestorAddressDetail(InvestorAddressDetail: Model.PlainObject<UpdateAddressCommand>): AxiosPromise<void>;
 
     /**
      * Updates investor address details only.
@@ -70,7 +71,7 @@ export interface IInvestorApiClient {
     /** 
      * Updates the current investors id number and links the identity documents to the investor.
      */
-    updateInvestorIdentity(command: Model.PartialPlainObject<UpdateIdentityCommand>): AxiosPromise;
+    updateInvestorIdentity(command: Model.PartialPlainObject<UpdateIdentityCommand>): AxiosPromise<void>;
 }
 
 @injectable()
@@ -108,8 +109,8 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
         return this.axios.get(`${this.apiPath}/get-investor-address-details`);
     }
 
-    public updateInvestorAddressDetail(InvestorAddressDetail: Model.PlainObject<InvestorAddressDetail>): AxiosPromise<Model.PlainObject<APIResponse>> {
-        return this.axios.put(`${this.apiPath}/update-investor-address-details`, InvestorAddressDetail)
+    public updateInvestorAddressDetail(InvestorAddressDetail: Model.PlainObject<UpdateAddressCommand>): AxiosPromise<void> {
+        return this.axios.put(`${this.apiPath}/address-details`, InvestorAddressDetail)
     }
 
     public putInvestorBankDetail(InvestorBankDetailModel: Model.PartialPlainObject<InvestorBankDetail>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
@@ -120,7 +121,7 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
         return this.axios.put(`${this.apiPath}/investor-tax-details`, InvestorTaxDetail)
     }
 
-    public updateInvestorIdentity(command: Model.PartialPlainObject<UpdateIdentityCommand>): AxiosPromise {
+    public updateInvestorIdentity(command: Model.PartialPlainObject<UpdateIdentityCommand>): AxiosPromise<void> {
         return this.axios.post(`${this.apiPath}/investor-identity`, command);
     }
 }

@@ -1,4 +1,5 @@
 import { Attributes, NeoModel, Utils, Validation } from '@singularsystems/neo-core';
+import InvestorAddressDetail from '../Base/InvestorAddressDetail';
 import InvestorBankDetail from '../Base/InvestorBankDetail';
 import APIModelBase from '../Library/APIModelBase';
 
@@ -29,22 +30,6 @@ export default class Investor extends APIModelBase {
 
     public taxNumber: string = "";
 
-    public countryID: number = 0;
-
-    public provinceID: number = 0;
-
-    public addressLine1: string = "";
-
-    public addressLine2: string = "";
-
-    public addressLine3: string = "";
-
-    public city: string = "";
-
-    public suburb: string = "";
-
-    public postalCode: string = "";
-
     public investorStatusID: number = 0;
 
     @Attributes.Integer()
@@ -65,6 +50,9 @@ export default class Investor extends APIModelBase {
     public taxStatusReason: string = "";
 
     public requiresInvestmentAdvice: boolean = false;
+
+    @Attributes.ChildObject(InvestorAddressDetail)
+    public addressDetails = new InvestorAddressDetail();
 
     @Attributes.ChildObject(InvestorBankDetail)
     public primaryBankDetails: InvestorBankDetail | null = null;

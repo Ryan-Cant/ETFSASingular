@@ -4,7 +4,7 @@ import { observer } from 'mobx-react';
 import { Neo } from '@singularsystems/neo-react';
 import AccountInformationVM, { InfoPanelView } from './AccountInformationVM';
 import AccountIdentityInfo, { AccountIdentityEditModal } from './Components/AccountIdentityInfo';
-import AccountAddressInfo from './Components/AccountAddressInfo';
+import AccountAddressInfo, { AccountAddressEditModal } from './Components/AccountAddressInfo';
 import BankDetailsInfo, { BankDetailsEditModal } from './Components/BankDetailsInfo';
 import TaxInfo from './Components/TaxInfo';
 import { observable } from 'mobx';
@@ -45,7 +45,7 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
                                 <a className="back" href="/" onClick={e => {this.hideSelectedView(); e.preventDefault();}}><i className="fa fa-angle-left"/> Back to Settings</a>
 
                                 {viewModel.selectedView === InfoPanelView.Identity && <AccountIdentityInfo viewModel={viewModel} />}
-                                {viewModel.selectedView === InfoPanelView.Address && <AccountAddressInfo investor={viewModel.investor} />}
+                                {viewModel.selectedView === InfoPanelView.Address && <AccountAddressInfo viewModel={viewModel} />}
                                 {viewModel.selectedView === InfoPanelView.BankDetails && <BankDetailsInfo viewModel={viewModel} />}
                                 {viewModel.selectedView === InfoPanelView.TaxDetails && <TaxInfo investor={viewModel.investor} />}
                             </div>}
@@ -54,8 +54,10 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
                     
                 </InfoPanel>}
 
-                <BankDetailsEditModal viewModel={viewModel} />
                 <AccountIdentityEditModal viewModel={viewModel} />
+                <AccountAddressEditModal viewModel={viewModel} />
+                <BankDetailsEditModal viewModel={viewModel} />
+                
             </>
         )
     }
