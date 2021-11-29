@@ -41,9 +41,9 @@ Namespace Scheduler
       ProcessBankAccountChanges(WriteProgress)
 
       SubmitPurchases(WriteProgress)
-      SubmitRecurringContributions(WriteProgress)
       SubmitSales(WriteProgress)
       SubmitSwitches(WriteProgress)
+      SubmitRecurringContributions(WriteProgress)
 
     End Sub
 

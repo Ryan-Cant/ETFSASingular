@@ -615,14 +615,17 @@ Namespace Investors
     Public Shared Sub UpdateInvestorStatusHistory()
       ' Run proc to check if Status has changed. If status has changed this proc will insert a new status history record
       Try
+        If Security.ETWebSecurity.CurrentIdentity.IsInRole("Call Centre Admin.Access Investor Details") Then
+          Return
+        Else
+          Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
+          'TODO: Remove the below once forms authentication has been implemented in Neo
+          cProc.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
+          'cProc.FetchType = CommandProc.FetchTypes.DataRow
+          cProc = cProc.Execute()
 
-        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
-        'TODO: Remove the below once forms authentication has been implemented in Neo
-        cProc.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
-        'cProc.FetchType = CommandProc.FetchTypes.DataRow
-        cProc = cProc.Execute()
-
-        'LoadProperty(InvestorStatusIDProperty, cProc.DataRowValue)
+          'LoadProperty(InvestorStatusIDProperty, cProc.DataRowValue)
+        End If
 
       Catch ex As Exception
         Throw ex
