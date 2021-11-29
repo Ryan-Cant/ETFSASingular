@@ -1,16 +1,19 @@
 import { Neo } from '@singularsystems/neo-react';
 import React from 'react';
 import StatusImage from '../../../App/Components/StatusImage';
-import Investor from '../../../Models/Registration/Investor';
+import InvestorTaxDetail from '../../../Models/Base/InvestorTaxDetail';
+import TaxDetails from '../../Investor/Components/TaxDetails';
+import AccountInformationVM from '../AccountInformationVM';
 
 interface IAccountIdentityInfoProps {
-    investor: Investor;
+    viewModel: AccountInformationVM;
 }
 
-export default class BankDetailsInfo extends React.Component<IAccountIdentityInfoProps> {
+export default class TaxDetailsInfo extends React.Component<IAccountIdentityInfoProps> {
 
     public render() {
-        const investor = this.props.investor;
+        const viewModel = this.props.viewModel, 
+            investor = viewModel.investor!;
 
         return (
             <div>
@@ -20,12 +23,33 @@ export default class BankDetailsInfo extends React.Component<IAccountIdentityInf
                 </div>
                 
                 <div className="mt-3">
-                    <Neo.FormGroup label="Number" display={investor.meta.taxNumber} />
+                    <TaxDetails taxDetail={investor.investorTaxDetail} readOnly />
                 </div>
 
-                <Neo.Button className="mt-3">Add Foreign Tax Details</Neo.Button>
+                <Neo.Button className="mt-3" onClick={() => viewModel.beginEditTaxDetails()}>Change</Neo.Button>
 
             </div>
+        )
+    }
+}
+
+export class TaxDetailsEditModal extends React.Component<IAccountIdentityInfoProps> {
+
+    public render() {
+        const viewModel = this.props.viewModel;
+        
+        return (
+            <Neo.Modal title="Tax Details" bindModel={viewModel.meta.editTaxDetails} 
+                size="lg"
+                closeButton={false}
+                acceptButton={{ text: "Save Details", onClick: () => viewModel.saveTaxDetails()}}>
+
+                {(taxDetails: InvestorTaxDetail) => (
+                    <div>
+                        <TaxDetails taxDetail={taxDetails} />
+                    </div>
+                )}
+            </Neo.Modal>
         )
     }
 }

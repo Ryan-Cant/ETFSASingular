@@ -5,8 +5,8 @@ import { Neo } from '@singularsystems/neo-react';
 import AccountInformationVM, { InfoPanelView } from './AccountInformationVM';
 import AccountIdentityInfo, { AccountIdentityEditModal } from './Components/AccountIdentityInfo';
 import AccountAddressInfo, { AccountAddressEditModal } from './Components/AccountAddressInfo';
-import BankDetailsInfo, { BankDetailsEditModal, ThirdPartyBankDetailsEditModal } from './Components/BankDetailsInfo';
-import TaxInfo from './Components/TaxInfo';
+import { BankDetailsInfo, ThirdPartyBankDetailsInfo, BankDetailsEditModal, ThirdPartyBankDetailsEditModal } from './Components/BankDetailsInfo';
+import TaxInfo, { TaxDetailsEditModal } from './Components/TaxInfo';
 import { observable } from 'mobx';
 
 interface IAccountInformationProps {
@@ -36,28 +36,34 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
 
         return (
             <>  
-                {viewModel.showAccountInformationPanel && <InfoPanel onHide={() => viewModel.endHideInfoPanel()} beginHide={viewModel.hidingInformationPanel}>
-                    
-                        <div className="account-information-panel">
-                            {this.renderHomeView(viewModel.selectedView === null || this.hidingSelectedView)}
-                            {viewModel.investor &&
-                            <div className={"animation-slide-x account-information-details " +  (viewModel.selectedView !== null && !this.hidingSelectedView ? "show" : "hide")}>
-                                <a className="back" href="/" onClick={e => {this.hideSelectedView(); e.preventDefault();}}><i className="fa fa-angle-left"/> Back to Settings</a>
+                {viewModel.showAccountInformationPanel && 
+                    <InfoPanel onHide={() => viewModel.endHideInfoPanel()} beginHide={viewModel.hidingInformationPanel} arrowAnchorSelector=".user-settings-icon">
+                        
+                            <div className="account-information-panel">
+                                {this.renderHomeView(viewModel.selectedView === null || this.hidingSelectedView)}
+                                
+                                <div className={"animation-slide-x account-information-details " +  (viewModel.selectedView !== null && !this.hidingSelectedView ? "show" : "hide")}>
+                                    <a className="back" href="/" onClick={e => {this.hideSelectedView(); e.preventDefault();}}><i className="fa fa-angle-left"/> Back to Settings</a>
 
-                                {viewModel.selectedView === InfoPanelView.Identity && <AccountIdentityInfo viewModel={viewModel} />}
-                                {viewModel.selectedView === InfoPanelView.Address && <AccountAddressInfo viewModel={viewModel} />}
-                                {viewModel.selectedView === InfoPanelView.BankDetails && <BankDetailsInfo viewModel={viewModel} />}
-                                {viewModel.selectedView === InfoPanelView.TaxDetails && <TaxInfo investor={viewModel.investor} />}
-                            </div>}
-
-                        </div>
-                    
-                </InfoPanel>}
+                                    <Neo.Loader task={this.props.viewModel.taskRunner}>
+                                        {viewModel.investor && 
+                                            <>
+                                                {viewModel.selectedView === InfoPanelView.Identity && <AccountIdentityInfo viewModel={viewModel} />}
+                                                {viewModel.selectedView === InfoPanelView.Address && <AccountAddressInfo viewModel={viewModel} />}
+                                                {viewModel.selectedView === InfoPanelView.BankDetails && <BankDetailsInfo viewModel={viewModel} />}
+                                                {viewModel.selectedView === InfoPanelView.AdditionalBankDetails && <ThirdPartyBankDetailsInfo viewModel={viewModel} />}
+                                                {viewModel.selectedView === InfoPanelView.TaxDetails && <TaxInfo viewModel={viewModel} />}
+                                            </>}
+                                    </Neo.Loader>
+                                </div>
+                            </div>
+                    </InfoPanel>}
 
                 <AccountIdentityEditModal viewModel={viewModel} />
                 <AccountAddressEditModal viewModel={viewModel} />
                 <BankDetailsEditModal viewModel={viewModel} />
                 <ThirdPartyBankDetailsEditModal viewModel={viewModel} />
+                <TaxDetailsEditModal viewModel={viewModel} />
             </>
         )
     }
@@ -75,7 +81,7 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
 
                     {this.renderMainLink("Bank Details", InfoPanelView.BankDetails)}
                     {this.renderMainLink("Tax Details", InfoPanelView.TaxDetails)}
-                    {this.renderMainLink("Additional Bank Account", InfoPanelView.AdditionalBankDetails)}
+                    {this.renderMainLink("3rd Party Bank Account", InfoPanelView.AdditionalBankDetails)}
                 </Neo.Loader>
             </div>
         )

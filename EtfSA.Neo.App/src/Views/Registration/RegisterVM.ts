@@ -24,23 +24,24 @@ export default class RegisterVM extends Views.ViewModelBase {
     public registration = new Registration();
     public investor = new Investor()
 
-    public registrationState: number = RegistrationState.PersonalDetails;
+    public registrationState: number = 0;
 
     // components
     public registrationPersonalDetailsComponentVM = new RegistrationPersonalDetailsComponentVM(this);
     public accountTypeComponentVM = new AccountTypeComponentVM(this.taskRunner);
 
     public async initialise() {
-        const investorInfo = await this.investorService.getInvestorAsync();
+        const investorInfo = await this.taskRunner.waitFor(this.investorService.getInvestorAsync());
         if (investorInfo) {
-            this.registrationState = investorInfo.investorStatusID + 1;
-
+            
             const response = await this.taskRunner.waitFor(this.investorApiClient.getInvestor());
             if (response.data !== null) {
                 this.investor.set(response.data);
             } else {
                 this.notifications.addDanger("Investor", "Failed to fetch investor", NotificationDuration.Standard);
             }
+
+            this.registrationState = investorInfo.investorStatusID + 1;
         } else {
             this.registrationState = RegistrationState.PersonalDetails;
         }

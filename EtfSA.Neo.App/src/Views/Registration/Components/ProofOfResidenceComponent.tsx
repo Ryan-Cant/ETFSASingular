@@ -48,7 +48,7 @@ export class ProofOfResidenceComponentVM extends Views.ViewModelBase {
 @observer
 export default class ProofOfResidenceComponent extends React.Component<IProofOfResidenceComponentProps> {
 
-    private viewModel = new ProofOfResidenceComponentVM(this.props.investor);
+    private viewModel = new ProofOfResidenceComponentVM(this.props.investor, this.props.taskRunner);
 
     componentDidMount() {
         this.viewModel.initialise();
@@ -60,6 +60,8 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
 
     async updateInvestorAddress() {
         await this.viewModel.updateInvestorAddress();
+
+        this.viewModel.notifications.addSuccess("Address Details", "Your address details have been successfully updated", NotificationDuration.Standard);
         this.props.onRegisterStateChange(RegistrationState.BankDetails);
     }
 
@@ -68,14 +70,14 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
         const viewModel = this.viewModel;
         return (
             <div className="register-card">
-                <h4>Your proof of residence</h4>
+                <h4 className="mb-4">Your proof of residence</h4>
                 
                 {viewModel.command &&
                     <div>
                         <UpdatableAddressDetails command={viewModel.command} />
 
                         <div className="my-4">
-                            <Neo.Button onClick={() => this.viewModel.updateInvestorAddress()} disabled={!viewModel.command.isValid}>Next Step</Neo.Button>
+                            <Neo.Button onClick={() => this.updateInvestorAddress()} disabled={!viewModel.command.isValid}>Next Step</Neo.Button>
                         </div>
                     </div>}
             </div>

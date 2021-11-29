@@ -10,6 +10,7 @@ import InvestorBankDetail from '../../../Models/Base/InvestorBankDetail';
 import { NotificationDuration } from '../../../Models/Enums/NotificationDuration';
 import BankAccountDetails, { ThirdPartyBankAccountDetails } from '../../Investor/Components/BankAccountDetails';
 import Investor from '../../../Models/Registration/Investor';
+import { ChildObject } from '@singularsystems/neo-core/dist/Model/Decorators';
 
 export interface IBankDetailsComponentProps {
     taskRunner: ITaskRunner;
@@ -37,6 +38,7 @@ export class BankDetailsComponentVM extends Views.ViewModelBase {
 
     public investorBankDetail: InvestorBankDetail;
 
+    @ChildObject(InvestorBankDetail)
     public investorThirdPartyBankDetail: InvestorBankDetail | null = null;
 
     public get addThirdPartyDetails() {
@@ -52,55 +54,31 @@ export class BankDetailsComponentVM extends Views.ViewModelBase {
             this.investorThirdPartyBankDetail = null;
         }
     }
-
-    public debitOrderAuthorityUploaded: boolean = false;
-
-    public saveErrorOccured: boolean = false;
     
-    initialise() {
+    public updateInvestorBankDetails() {
+        this.taskRunner.run("Updating Bank Details", async () => {
+
+            const toUpdate = [this.investorBankDetail.toJSObject()];
+
+            if (this.investorThirdPartyBankDetail) {
+                toUpdate.push(this.investorThirdPartyBankDetail.toJSObject());
+            }
+
+            await this.investorApiClient.updateInvestorBankDetail(toUpdate);
+        });
     }
 }
 
 @observer
 export default class BankDetailsComponent extends React.Component<IBankDetailsComponentProps> {
 
-    private viewModel = new BankDetailsComponentVM(this.props.investor);
+    private viewModel = new BankDetailsComponentVM(this.props.investor, this.props.taskRunner);
 
-    private updateInvestorBankDetails() {
-        this.viewModel.taskRunner.run("Updating Bank Details", async () => {
-
-            if (this.viewModel.investorBankDetail.isValid) {
-                var primaryBankDetailResponse = await this.viewModel.investorApiClient.putInvestorBankDetail(this.viewModel.investorBankDetail.toJSObject());
-                if (primaryBankDetailResponse.data.success) {
-                    NotifyUtils.addSuccess("Success", "You have successfully uploaded your bank details", NotificationDuration.Standard);
-                } else {
-                    this.viewModel.saveErrorOccured = true;
-                }
-            }
-
-            if (this.viewModel.investorThirdPartyBankDetail && this.viewModel.debitOrderAuthorityUploaded && this.viewModel.investorThirdPartyBankDetail.isValid) {
-                var thirdPartyBankDetailResponse = await this.viewModel.investorApiClient.putInvestorBankDetail(this.viewModel.investorThirdPartyBankDetail.toJSObject());
-                if (thirdPartyBankDetailResponse.data.success) {
-                    NotifyUtils.addSuccess("Success", "You have successfully uploaded your bank details", NotificationDuration.Standard);
-                } else {
-                    this.viewModel.saveErrorOccured = true;
-                }
-            }
-
-            if (!this.viewModel.saveErrorOccured) {
-                this.props.onRegisterStateChange(RegistrationState.TaxDetails);
-            }
-        })
-    }
-
-    private checkIfValid() {
-        if (this.viewModel.investorBankDetail.isValid && !this.viewModel.addThirdPartyDetails) {
-            return false;
-        } else if (this.viewModel.investorBankDetail.isValid && this.viewModel.investorThirdPartyBankDetail &&
-            this.viewModel.investorThirdPartyBankDetail.isValid && this.viewModel.debitOrderAuthorityUploaded) {
-            return false;
-        }
-        return true;
+    private async updateBankDetails() {
+        await this.viewModel.updateInvestorBankDetails();
+        
+        NotifyUtils.addSuccess("Success", "You have successfully updated your bank details", NotificationDuration.Standard);
+        this.props.onRegisterStateChange(RegistrationState.TaxDetails);
     }
 
     public render() {
@@ -111,7 +89,7 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
                 <section>
                     <div className="register-bank-details">
 
-                        <h4 className="mt-3">Your bank details</h4>
+                        <h4 className="mb-4">Your bank details</h4>
                         
                         <BankAccountDetails bankAccount={viewModel.investorBankDetail} />
 
@@ -119,13 +97,13 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
 
                         {viewModel.investorThirdPartyBankDetail &&
                             <div>
-                                <h4 className="mt-3">Adding a 3rd party bank account for debit orders</h4>
+                                <h4 className="my-4">Adding a 3rd party bank account for debit orders</h4>
 
                                 <ThirdPartyBankAccountDetails bankAccount={viewModel.investorThirdPartyBankDetail} />
                             </div>}
 
                         <div className="my-4">
-                            <Neo.Button onClick={this.updateInvestorBankDetails.bind(this)} disabled={this.checkIfValid()} >Next Step</Neo.Button>
+                            <Neo.Button onClick={() => this.updateBankDetails()} disabled={!viewModel.isValid}>Next Step</Neo.Button>
                         </div>
                     </div>
                 </section>

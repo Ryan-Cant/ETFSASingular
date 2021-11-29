@@ -20,19 +20,7 @@ export interface IDocumentApiClient {
     /**
      * Method used to fetch the document from the DB
      */
-    fetchDocument(DocumentId: number): string;
-
-    /**
-     * Method used to fetch the document from the DB
-     */
     fetchMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer>;
-    
-    /**
-     * Uploads a tax detail document.
-     * Note: This method returns the url of the tax detail api endpoint. It performs no logic.
-     * @returns Status.
-     */
-    getTaxDetailsDocumentURL(): string
 
     // Client only
 
@@ -46,10 +34,6 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
         super(`${config.apiPath}/Document`);
     }
 
-    public fetchDocument(DocumentID: number): string {
-        return `${this.apiPath}/GetDocument?DocumentID=${DocumentID}`
-    }
-
     public fetchMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer> {
         return this.axios.get(`${this.apiPath}/maintenance-document?MaintenanceDocTypeID=${MaintenanceDocTypeID}`, { responseType: "arraybuffer" })
     }
@@ -60,10 +44,6 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
 
     public getInvestorDocument(documentType: DocumentType): AxiosPromise<Blob> {
         return this.axios.get(`${this.apiPath}/investor-document?documentType=${documentType}`, { responseType: "blob" });
-    }
-
-    public getTaxDetailsDocumentURL(): string {
-        return `${this.apiPath}/upload-tax-detail-document`;   
     }
 
     // Client only

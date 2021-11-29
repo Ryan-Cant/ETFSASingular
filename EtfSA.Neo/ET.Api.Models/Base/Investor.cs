@@ -56,11 +56,6 @@
     public int InvestorTypeID { get; set; }
 
     /// <summary>
-    /// SARS Tax Number
-    /// </summary>
-    public string TaxNumber { get; set; }
-
-    /// <summary>
     /// Current Sign on Status of the investor.
     /// Used to identify what steps the Investor still needs to complete before they are ready to invest.
     /// </summary>
@@ -123,5 +118,10 @@
     /// First active third party bank detail linked to the investor.
     /// </summary>
     public InvestorBankDetail ThirdPartyBankDetails { get; set; }
+
+    /// <summary>
+    /// Investors tax details
+    /// </summary>
+    public InvestorTaxDetail InvestorTaxDetail { get; } = new InvestorTaxDetail();
   }
 }

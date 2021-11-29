@@ -78,3 +78,16 @@
         }
     }
 }
+
+@include media-breakpoint-down(lg) {
+    .app-info-panel {
+        .account-information-panel .animation-slide-x {
+            padding-top: 3rem;
+        }
+    }
+}
+@include media-breakpoint-down(xs) {
+    .app-info-panel {
+        right: 0;
+    }
+}

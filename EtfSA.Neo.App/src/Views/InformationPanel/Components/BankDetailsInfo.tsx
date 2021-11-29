@@ -11,7 +11,7 @@ interface IAccountIdentityInfoProps {
     viewModel: AccountInformationVM;
 }
 
-export default class BankDetailsInfo extends React.Component<IAccountIdentityInfoProps> {
+export class BankDetailsInfo extends React.Component<IAccountIdentityInfoProps> {
 
     public render() {
         const viewModel = this.props.viewModel,
@@ -31,11 +31,38 @@ export default class BankDetailsInfo extends React.Component<IAccountIdentityInf
                     </div>}
 
                 <Neo.Button className="mt-3" onClick={() => { viewModel.beginEditBankDetails(); }}>Change</Neo.Button>
+            </div>
+        )
+    }
+}
 
-                <h4 className="mt-5">3rd Party Bank Details</h4>
+export class ThirdPartyBankDetailsInfo extends React.Component<IAccountIdentityInfoProps> {
 
-                <ClickLink onClick={() => { viewModel.beginEdit3rdPartyBankDetails(); }}>Add 3rd Party Bank Details</ClickLink>
+    public render() {
+        const viewModel = this.props.viewModel,
+            investor = viewModel.investor!,
+            bankDetails = investor.thirdPartyBankDetails;
 
+        return (
+            <div>
+                <div className="info-panel-status-header">
+                    <h4>3rd Party Bank Account</h4>
+                    <StatusImage status={bankDetails?.ficaStatus ?? FicaStatus.NotSent} />
+                </div>
+                
+                <div className="mt-3">
+                    {bankDetails &&
+                        <div>
+                            <ThirdPartyBankAccountDetails bankAccount={bankDetails} readOnly />
+
+                            <Neo.Button className="mt-3" onClick={() => { viewModel.beginEdit3rdPartyBankDetails(); }}>Change</Neo.Button>
+                        </div>}
+
+                    {!bankDetails &&
+                        <div>
+                            <ClickLink onClick={() => { viewModel.beginEdit3rdPartyBankDetails(); }}><i className="fa fa-plus" /> Add 3rd Party Bank Details</ClickLink>
+                        </div>}
+                </div>
             </div>
         )
     }

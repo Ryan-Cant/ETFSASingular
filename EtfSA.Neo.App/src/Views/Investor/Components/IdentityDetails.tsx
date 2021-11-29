@@ -22,9 +22,10 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
 
                 <Neo.Form>
 
-                    <Neo.FormGroup bind={command.meta.idNo} label={command.idType === IDType.Passport ? "Passport Number" : "ID Number"} />
                     <Neo.FormGroupInline bind={command.meta.idType} className="mt-4" suppressLabel radioList={{ enumType: IDType }} />
-
+                    {command.idType !== null && 
+                        <Neo.FormGroup bind={command.meta.idNo} label={command.idType === IDType.Passport ? "Passport Number" : "ID Number"} />}
+                    
                 </Neo.Form>
 
                 {command.idType !== null &&

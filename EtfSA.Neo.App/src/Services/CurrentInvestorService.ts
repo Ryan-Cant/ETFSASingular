@@ -23,14 +23,12 @@ export default class CurrentInvestorService extends ModelBase {
     @Attributes.Observable(false)
     private ficaStatusPromise: Promise<any> | null = null;
     
-    
-
     private _accountInformationVM: AccountInformationVM | null = null;
 
     /**
      * Returns the current investor. May return null, and fetch the investor.
      */
-    public get investor() {
+    public get investor(): InvestorLookup | null {
 
         const userInvestorId = this.authenticationService.user?.investorID;
         if (userInvestorId) {

@@ -16,7 +16,7 @@ export default class RegistrationActivationVM extends Views.ViewModelBase {
     }
 
     public token: string = "";
-    public registrationSuccessful?: boolean;
+    public registrationSuccessful: boolean | null = null;
 
     public setToken(token: string) {
         this.token = token;
@@ -36,7 +36,7 @@ export default class RegistrationActivationVM extends Views.ViewModelBase {
                 }
             }
         }).catch((ex: string) => {
-            this.notifications.addDanger("Registration Error", "The link provided does not exist or has expired.", NotificationDuration.Standard);
+            this.registrationSuccessful = false;
         });
     }
 }

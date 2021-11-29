@@ -244,11 +244,15 @@ Namespace Investors
     Public Function ConvertToApiModel() As ET.Api.Models.InvestorBankDetail
 
       Dim apiModel = New ET.Api.Models.InvestorBankDetail()
+      apiModel.InvestorID = Me.InvestorID
       apiModel.BankID = Me.BankID.Value
       apiModel.AccountNo = Me.AccountNo
       apiModel.BankAccountTypeID = Me.BankAccountTypeID.Value
       apiModel.BranchCode = Me.BranchCode
       apiModel.RejectedReason = Me.FailedMessage
+      apiModel.AccountName = Me.AccountName
+      apiModel.ThirdPartyIDNo = Me.ThirdPartyIDNo
+      apiModel.IsThirdParty = Me.ThirdPartyInd
 
       If Me.BankDetailAuthorisedDate IsNot Nothing Then
         apiModel.FicaStatus = CommonData.Enums.InvestorFICAStatus.Approved
@@ -381,7 +385,7 @@ Namespace Investors
     End Function
 
     Protected Overrides Sub SaveChildren()
-      'No Children
+      UpdateChild(InvestorBankDetailDocumentList)
     End Sub
 
     Protected Overrides Sub SetupDeleteCommand(cm As SqlCommand)

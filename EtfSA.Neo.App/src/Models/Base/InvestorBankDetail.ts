@@ -1,4 +1,5 @@
 import { NeoModel, Rules, Validation } from '@singularsystems/neo-core';
+import { FicaStatus } from '../Enums/FicaStatus';
 import APIModelBase from '../Library/APIModelBase';
 import Bank from './Bank';
 
@@ -7,7 +8,8 @@ export default class InvestorBankDetail extends APIModelBase {
 
     public investorID: number = 0;
 
-    public bankID: number = 0;
+    @Rules.Required()
+    public bankID: number | null = null;
     
     @Rules.Required()
     public accountNo: string = "";
@@ -24,7 +26,7 @@ export default class InvestorBankDetail extends APIModelBase {
 
     public documentID: number | null = null;
 
-    public ficaStatus: number = 0;
+    public ficaStatus: number = FicaStatus.Pending;
 
     public rejectedReason: string = "";
 
@@ -39,9 +41,8 @@ export default class InvestorBankDetail extends APIModelBase {
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
 
-        rules.failWhen(ibd => ibd.bankID === 0, "A bank is required");
-        rules.failWhen(ibd => ibd.accountName.trim() === '' && ibd.isThirdParty , "Account holder name is required").onProperties(c => c.accountName);
-        rules.failWhen(ibd => ibd.thirdPartyIDNo.trim() === '' && ibd.isThirdParty, "ID number is required").onProperties(c => c.thirdPartyIDNo);
+        rules.failWhen(ibd => !ibd.accountName?.trim() && ibd.isThirdParty , "Account holder name is required").onProperties(c => c.accountName);
+        rules.failWhen(ibd => !ibd.thirdPartyIDNo?.trim() && ibd.isThirdParty, "ID number is required").onProperties(c => c.thirdPartyIDNo);
     }
 
     public toString(): string {

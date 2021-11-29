@@ -1,10 +1,14 @@
 import { Attributes, NeoModel, Rules, Validation, ValueObject } from '@singularsystems/neo-core';
+import { AppService, Types } from '../../Services/AppService';
+import { IDCheckResult } from '../Enums/IDCheckResult';
 import { IDType } from '../Registration/Enums/IDType';
 
 @NeoModel
 export default class UpdateIdentityCommand extends ValueObject {
 
-    public investorId: number = 0;
+    constructor(public investorId: number) {
+        super();
+    }
 
     @Rules.Required("Identity required")
     public idNo: string = "";
@@ -24,6 +28,27 @@ export default class UpdateIdentityCommand extends ValueObject {
         super.addBusinessRules(rules);
 
         rules.failWhen(c => c.idType === IDType.IDCard && c.additionalDocumentId === null, "Back side of Id card must be provided.").onModel();
+        rules.add(this.checkIDNo).onProperties(c => c.idNo);
+    }
+
+    private checkIDNo(context: Validation.IRuleContext) {
+        
+        if (this.idNo) {
+            context.beginAsync("Checking identification...", async asyncContext => {
+
+                if (this.idNo) {
+                    const result = await AppService.get(Types.ApiClients.InvestorApiClient).checkIDNumber(this.investorId, this.idNo);
+                    if (result.data === IDCheckResult.IdAlreadyExists) {
+                        asyncContext.addError("This ID number already exists");
+                    } else if (result.data === IDCheckResult.InvalidIDNumber && this.idType !== IDType.Passport) {
+                        asyncContext.addError("ID number is invalid");
+                    }
+                }
+                
+                asyncContext.endAsync();
+
+            }, { delayMs: 1000 });
+        }
     }
 
     public toString(): string {

@@ -140,24 +140,7 @@ Namespace Investors
 #Region " Validation Rules "
 
     Protected Overrides Sub AddBusinessRules()
-
       MyBase.AddBusinessRules()
-
-      With AddWebRule(DocumentTypeIDProperty)
-        .ServerRuleFunction = Function(c)
-                                Dim errors As String = ""
-
-                                If System.Web.HttpContext.Current Is Nothing AndAlso Singular.Settings.CurrentUserID = 0 Then Return ""
-
-                                Dim Investor = Investors.Investor.GetInvestor()
-                                If Not Singular.Misc.IsNullNothing(c.DocumentTypeID, True) AndAlso Not IsNothing(Investor) Then
-                                  If Singular.Misc.IsNullNothingOrEmpty(Investor.IDNo) Then
-                                    Return "ID Number is required before a document can be submitted for verification."
-                                  End If
-                                End If
-                                Return ""
-                              End Function
-      End With
 
     End Sub
 

@@ -6,7 +6,7 @@ import { AppService, Types } from '../../../Services/AppService';
 import { injectable } from 'inversify';
 import { RegistrationState } from '../../../Models/Registration/Enums/RegistrationState';
 import PoliticalSensitivity from '../../../Models/Base/PoliticalSensitivity';
-import { YesNo } from '../../../Models/Registration/Enums/YesNo';
+import { YesNo } from '../../../Models/Enums/YesNo';
 import { NotificationDuration } from '../../../Models/Enums/NotificationDuration';
 
 export interface IPoliticalSensitivityComponentProps {
@@ -39,7 +39,7 @@ export class PoliticalSensitivityComponentVM extends Views.ViewModelBase {
 @observer
 export default class PoliticalSensitivityComponent extends React.Component<IPoliticalSensitivityComponentProps> {
 
-    private viewModel = new PoliticalSensitivityComponentVM();
+    private viewModel = new PoliticalSensitivityComponentVM(this.props.taskRunner);
 
     public putPoliticalSensitivity() {
         this.viewModel.taskRunner.run("Saving Political Sensitivity", async () => {
@@ -64,15 +64,16 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
         const viewModel = this.viewModel;
         return (
             <div className="register-card">
-                <Neo.Card title="Politically sensitive persons details as follows" className={"politicalsensitivityLabels"} >
-                    <Neo.GridLayout md={1} lg={1}  >
-                        <p>Domestic Prominent Influential Person (DPIP) or Foreign Prominent Public Official (FPPO) A DPIP is an individual who holds, including in an acting position for a period exceeding 6 (six) months or has held at any time in the preceding 12 (twelve) months, in the Republic of South Africa a prominent public function. </p>
-                        <p>A FPPO is an individual who currently holds or has held at any time in the preceding 12 (twelve) months, in any foreign country a prominent public function.</p>
-                        <p className="associated-label"> I consider myself to be, or to be associated with a DPIP or FPPO </p>
-                        <Neo.FormGroup bind={viewModel.meta.yesNoSelection} suppressLabel={true} radioList={{ enumType: YesNo }} onChange={this.setAssociation.bind(this)} />
-                    </Neo.GridLayout>
-                </Neo.Card>
-
+                <h4>Politically sensitive persons details as follows </h4>
+                    
+                <p className="my-4">Domestic Prominent Influential Person (DPIP) or Foreign Prominent Public Official (FPPO) A DPIP is an individual who holds, including in an acting position for a period exceeding 6 (six) months or has held at any time in the preceding 12 (twelve) months, in the Republic of South Africa a prominent public function. </p>
+                <p className="my-4">A FPPO is an individual who currently holds or has held at any time in the preceding 12 (twelve) months, in any foreign country a prominent public function.</p>
+                
+                <Neo.FormGroup bind={viewModel.meta.yesNoSelection} 
+                    label="I consider myself to be, or to be associated with a DPIP or FPPO?" 
+                    radioList={{ enumType: YesNo }} 
+                    onChange={this.setAssociation.bind(this)} />
+                   
                 <Neo.Card className="political-sensitivities-info" hidden={viewModel.yesNoSelection === YesNo.No || viewModel.yesNoSelection === null}>
                     <Neo.GridLayout md={2} lg={2}  >
                         <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.jurisdiction} />

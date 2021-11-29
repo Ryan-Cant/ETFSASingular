@@ -50,31 +50,33 @@ export class ThirdPartyBankAccountDetails extends React.Component<IBankAccountDe
             <div>
                 <Neo.FormGroup bind={bankAccount.meta.accountName} readOnly={readOnly} label={"Account holder name"} />
 
-                <BankAccountDetails bankAccount={bankAccount} />
+                <BankAccountDetails bankAccount={bankAccount} readOnly={readOnly} />
                 
-                <Neo.FormGroup bind={bankAccount.meta.thirdPartyIDNo} label={"ID Number"} />
+                <Neo.FormGroup bind={bankAccount.meta.thirdPartyIDNo} readOnly={readOnly} label={"ID Number"} />
 
                 {!readOnly && 
                     <div className="debit-order-authority">
-                        <h4 className="mt-3">Debit order authority</h4>
+                        <h4 className="mt-4">Debit order authority</h4>
                         
                             <p>You will need to download, complete and upload the form below</p>
                             
-                            <Neo.Button task={this.downloadTask} variant="link" className="download-order-authority" onClick={() => this.downloadDebitOrderAuthorityForm()}>DOWNLOAD DEBIT ORDER AUTHORITY FORM</Neo.Button>
+                            <Neo.Button task={this.downloadTask} variant="link" className="btn-link-inline" onClick={() => this.downloadDebitOrderAuthorityForm()}>DOWNLOAD DEBIT ORDER AUTHORITY FORM</Neo.Button>
                             
-                            <p className="upload-completed-form">Upload completed debit order authority form</p>
-                            <Neo.FileContext
-                                uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl()}
-                                afterUpload={docId => bankAccount.documentID = docId}
-                                allowedExtensions={this.documentApiClient.allowedInvestorDocumentExtensions}
-                                taskRunnerLoadingText={"Uploading Proof of Address"}>
-                                <Neo.FileDropArea>
-                                    <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
-                                    <p className="upload-text">Drag your file here or browse to {!bankAccount.documentID ? "upload" : "update"}.</p>
-                                    <p className="file-type-text">Jpeg or pdf</p>
-                                    <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
-                                </Neo.FileDropArea>
-                            </Neo.FileContext>
+                            <div className="upload-section mt-3">
+                                <label>Upload completed debit order authority form</label>
+                                <Neo.FileContext
+                                    uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl()}
+                                    afterUpload={docId => bankAccount.documentID = docId}
+                                    allowedExtensions={this.documentApiClient.allowedInvestorDocumentExtensions}
+                                    taskRunnerLoadingText={"Uploading Proof of Address"}>
+                                    <Neo.FileDropArea>
+                                        <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
+                                        <p className="upload-text">Drag your file here or browse to {!bankAccount.documentID ? "upload" : "update"}.</p>
+                                        <p className="file-type-text">Jpeg or pdf</p>
+                                        <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
+                                    </Neo.FileDropArea>
+                                </Neo.FileContext>
+                            </div>
                     </div>}
             </div>
         )

@@ -9,9 +9,11 @@ import { RegistrationState } from '../../../Models/Registration/Enums/Registrati
 import { IDType } from '../../../Models/Registration/Enums/IDType';
 import UpdateIdentityCommand from '../../../Models/Investors/UpdateIdentityCommand';
 import IdentityDetails from '../../Investor/Components/IdentityDetails';
+import Investor from '../../../Models/Registration/Investor';
 
 interface IIdentificationComponentProps {
     taskRunner: ITaskRunner;
+    investor: Investor;
     onRegisterStateChange: (state: RegistrationState) => void;
 }
 
@@ -20,6 +22,7 @@ interface IIdentificationComponentProps {
 export class IdentificationComponentVM extends Views.ViewModelBase {
 
     constructor(
+        investor: Investor,
         taskRunner = AppService.get(Types.Neo.TaskRunner),
         public notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         public securityApiClient = AppService.get(Types.ApiClients.SecurityApiClient),
@@ -28,10 +31,12 @@ export class IdentificationComponentVM extends Views.ViewModelBase {
         public navigation = AppService.get(Types.Neo.Routing.NavigationHelper)) {
 
         super(taskRunner);
+
+        this.command = new UpdateIdentityCommand(investor.investorID);
     }
 
     
-    public command = new UpdateIdentityCommand();
+    public command: UpdateIdentityCommand;
 
     public async saveIdentity() {
         if (this.command.isValid) {
@@ -43,7 +48,7 @@ export class IdentificationComponentVM extends Views.ViewModelBase {
 @observer
 export default class IdentificationComponent extends React.Component<IIdentificationComponentProps> {
 
-    private viewModel = new IdentificationComponentVM();
+    private viewModel = new IdentificationComponentVM(this.props.investor, this.props.taskRunner);
 
     private async saveIdentity() {
         await this.viewModel.saveIdentity();
@@ -59,8 +64,8 @@ export default class IdentificationComponent extends React.Component<IIdentifica
 
         return (
             <div>
-                <h4 className="mt-3">Upload your ID</h4>
-                
+                <h4>Upload your ID</h4>
+
                 <IdentityDetails command={this.viewModel.command} />
                 
                 <div className="my-4">

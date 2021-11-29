@@ -41,7 +41,7 @@ export default class InvestorProfileView extends ETViewBase<InvestorProfileVM> {
                                     <ClickLink onClick={() => investorService.beginShowAccountInformationPanel(InfoPanelView.Address)}>VIEW PROOF</ClickLink>
                                     <small>Please note your name change has been submitted. Once verified by the etfSA team you’ll be able to trade on this account again</small>
                                     <div className="mt-3">
-                                        <Neo.Button isOutline>UPLOAD NEW</Neo.Button>
+                                        <Neo.Button isOutline onClick={() => investorService.accountInformationVM!.beginEditAddress(this.taskRunner)}>UPLOAD NEW</Neo.Button>
                                     </div>
                                 </div>)}
 
@@ -59,8 +59,11 @@ export default class InvestorProfileView extends ETViewBase<InvestorProfileVM> {
 
                             {this.getSection(ficaStatuses.bankDetailsThirdPartyStatus,
                                 <div>
-                                    <span>Additional Bank Account</span>
-                                    {ficaStatuses.thirdPartyBankDetailsCount === 0 ? <p className="mt-2">None linked</p> : 
+                                    <span>3rd Party Bank Account</span>
+                                    {ficaStatuses.thirdPartyBankDetailsCount === 0 ? 
+                                    <div className="mt-2">
+                                        <ClickLink onClick={() => investorService.accountInformationVM!.beginEdit3rdPartyBankDetails()}><i className="fa fa-plus" /> Add 3rd Party Bank Details</ClickLink>
+                                    </div> : 
                                     <ClickLink onClick={() => investorService.beginShowAccountInformationPanel(InfoPanelView.AdditionalBankDetails)}>VIEW DETAILS</ClickLink>}
                                 </div>)}
 

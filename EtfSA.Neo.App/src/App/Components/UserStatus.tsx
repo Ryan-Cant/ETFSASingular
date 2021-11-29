@@ -38,13 +38,15 @@ export default class UserStatus extends React.Component {
 
     public render() {
         const user = this.authService.user;
+        const isRegistered = !this.investorService.mustCompleteRegistration;
 
         return (
             user && 
             <div>
                 <div className="app-user-container" ref={this.containerRef}>
 
-                    <i className="fa fa-cog user-settings-icon" onClick={() => this.investorService.toggleAccountInformationPanel()} />
+                    {isRegistered &&
+                        <i className="fa fa-cog user-settings-icon" onClick={() => this.investorService.toggleAccountInformationPanel()} />}
                     
                     <div className="app-user-header" onClick={e => { this.showPopover = !this.showPopover; }}>
                         <span className="app-user-icon">
@@ -59,9 +61,9 @@ export default class UserStatus extends React.Component {
 
                 {this.showPopover && this.containerRef.current && 
                     <Popover anchorElement={this.containerRef.current} alignment="right" yOffset={30} onHide={() => this.showPopover = false}>
-                        <div className="popover-item" onClick={() => this.investorService.beginShowAccountInformationPanel()}>
+                        {isRegistered && <div className="popover-item" onClick={() => this.investorService.beginShowAccountInformationPanel()}>
                             Personal Details
-                        </div>
+                        </div>}
                         <div className="popover-item" onClick={() => this.navigation.navigateToView(ContactUsView)}>
                             Need Help?
                         </div>

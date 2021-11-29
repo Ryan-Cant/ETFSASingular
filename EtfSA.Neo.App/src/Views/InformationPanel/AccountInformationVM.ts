@@ -1,6 +1,7 @@
-import {  NeoModel } from "@singularsystems/neo-core";
+import {  ITaskRunner, NeoModel } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
 import InvestorBankDetail from "../../Models/Base/InvestorBankDetail";
+import InvestorTaxDetail from "../../Models/Base/InvestorTaxDetail";
 import { FicaStatus } from "../../Models/Enums/FicaStatus";
 import { NotificationDuration } from "../../Models/Enums/NotificationDuration";
 import UpdateAddressCommand from "../../Models/Investors/UpdateAddressCommand";
@@ -23,7 +24,8 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     constructor(public readonly investorId: number,
         private investorService: CurrentInvestorService,
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
-        private notifications = AppService.get(Types.Neo.UI.GlobalNotifications)) {
+        private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
+        private routingState = AppService.get(Types.Neo.Routing.GlobalRoutingState)) {
         super();
     }
 
@@ -35,16 +37,22 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     public async showInfoPanel(view: InfoPanelView | null) {
         this.selectedView = view;
 
+        this.showAccountInformationPanel = true;
+
+        await this.ensureInvestor(this.taskRunner);
+    }
+
+    private async ensureInvestor(taskRunner: ITaskRunner) {
         if (!this.investor) {
-            const result = await this.taskRunner.waitFor(this.investorApiClient.getInvestor());
+            const result = await taskRunner.waitFor(this.investorApiClient.getInvestor());
             this.investor = Investor.fromJSObject<Investor>(result.data);
         }
-
-        this.showAccountInformationPanel = true;
     }
 
     public beginHideInfoPanel() {
-        this.hidingInformationPanel = true;
+        if (this.showAccountInformationPanel) {
+            this.hidingInformationPanel = true;
+        }
     }
 
     public endHideInfoPanel() {
@@ -54,18 +62,21 @@ export default class AccountInformationVM extends Views.ViewModelBase {
 
     public investor: Investor | null = null;
 
+    public globalTaskRunner() {
+        return Views.ViewBase.currentView!.taskRunner;
+    }
+
     // Identity
 
     public editIdentity: UpdateIdentityCommand | null = null;
 
     public beginEditIdentity() {
-        this.editIdentity = new UpdateIdentityCommand();
-        this.editIdentity.investorId = this.investorId;
+        this.editIdentity = new UpdateIdentityCommand(this.investorId);
         this.beginHideInfoPanel();
     }
 
     public saveIdentity() {
-        this.taskRunner.run(async () => {
+        this.globalTaskRunner().run(async () => {
             if (this.editIdentity) {
                 await this.investorApiClient.updateInvestorIdentity(this.editIdentity.toJSObject());
                 this.investor!.idNo = this.editIdentity.idNo;
@@ -81,22 +92,27 @@ export default class AccountInformationVM extends Views.ViewModelBase {
 
     public editAddress: UpdateAddressCommand | null = null;
 
-    public beginEditAddress() {
+    public async beginEditAddress(taskRunner?: ITaskRunner) {
+
+        await this.ensureInvestor(taskRunner ?? this.taskRunner);
+
         this.editAddress = new UpdateAddressCommand(this.investorId, this.investor!.addressDetails.clone());
         this.beginHideInfoPanel();
     }
 
     public saveAddress() {
-        this.taskRunner.run(async () => {
+        this.globalTaskRunner().run(async () => {
             if (this.editAddress) {
                 await this.investorApiClient.updateInvestorAddressDetail(this.editAddress.toJSObject());
-                this.investor!.addressDetails = this.editAddress.addressDetail;
-                this.investor!.investorFICAStatusAddress = FicaStatus.Pending;
+                if (this.investor) {
+                    this.investor.addressDetails = this.editAddress.addressDetail;
+                    this.investor.investorFICAStatusAddress = FicaStatus.Pending;
+                }
                 this.investorService.clearFicaStatuses();
                 this.editAddress = null;
                 this.notifications.addSuccess("Address details", "Your address has been updated.", NotificationDuration.Standard);
             }
-        })
+        });
     }
 
     // Bank details
@@ -110,7 +126,17 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     }
 
     public saveBankDetail() {
-        
+        this.globalTaskRunner().run(async () => {
+            if (this.editBankDetail) {
+                await this.investorApiClient.updateInvestorBankDetail([this.editBankDetail.toJSObject()]);
+                if (this.investor) {
+                    this.investor.primaryBankDetails = this.editBankDetail;
+                }
+                this.investorService.clearFicaStatuses();
+                this.editBankDetail = null;
+                this.notifications.addSuccess("Bank details", "Your bank details have been updated.", NotificationDuration.Standard);
+            }
+        });
     }
 
     // 3rd Party Bank Details
@@ -120,10 +146,47 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     public beginEdit3rdPartyBankDetails() {
         this.edit3rdPartyBankDetail = new InvestorBankDetail();
         this.edit3rdPartyBankDetail.investorID = this.investorId;
+        this.edit3rdPartyBankDetail.isThirdParty = true;
         this.beginHideInfoPanel();
     }
 
     public save3rdPartyBankDetail() {
-        
+        this.globalTaskRunner().run(async () => {
+            if (this.edit3rdPartyBankDetail) {
+                await this.investorApiClient.updateInvestorBankDetail([this.edit3rdPartyBankDetail.toJSObject()]);
+                if (this.investor) {
+                    this.investor.thirdPartyBankDetails = this.editBankDetail;
+                }
+                this.investorService.clearFicaStatuses();
+                this.edit3rdPartyBankDetail = null;
+                this.notifications.addSuccess("3rd Party Bank Account", "Your bank details have been updated.", NotificationDuration.Standard);
+            }
+        });
+    }
+
+    // Tax Details
+
+    public editTaxDetails: InvestorTaxDetail | null = null;
+
+    public beginEditTaxDetails() {
+        this.editTaxDetails = this.investor!.investorTaxDetail.clone(); 
+        this.beginHideInfoPanel();
+    }
+
+    public saveTaxDetails() {
+        this.globalTaskRunner().run(async () => {
+            if (this.editTaxDetails) {
+                this.editTaxDetails.beforeSave();
+                
+                await this.investorApiClient.updateInvestorTaxDetail(this.editTaxDetails.toJSObject());
+                if (this.investor) {
+                    this.investor.investorTaxDetail = this.editTaxDetails;
+                    this.investor.investorFICAStatusTaxNumber = FicaStatus.Pending;
+                }
+                this.investorService.clearFicaStatuses();
+                this.editTaxDetails = null;
+                this.notifications.addSuccess("Tax details", "Your tax details have been updated.", NotificationDuration.Standard);
+            }
+        });
     }
 }
