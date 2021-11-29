@@ -1,7 +1,7 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
-import { ITaskRunner, NeoModel, NotifyUtils } from '@singularsystems/neo-core';
+import { Attributes, ITaskRunner, NeoModel, NotifyUtils } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../../Services/AppService';
 import { injectable } from 'inversify';
 import { RegistrationState } from '../../../Models/Registration/Enums/RegistrationState';
@@ -10,7 +10,6 @@ import InvestorBankDetail from '../../../Models/Base/InvestorBankDetail';
 import { NotificationDuration } from '../../../Models/Enums/NotificationDuration';
 import BankAccountDetails, { ThirdPartyBankAccountDetails } from '../../Investor/Components/BankAccountDetails';
 import Investor from '../../../Models/Registration/Investor';
-import { ChildObject } from '@singularsystems/neo-core/dist/Model/Decorators';
 
 export interface IBankDetailsComponentProps {
     taskRunner: ITaskRunner;
@@ -38,7 +37,7 @@ export class BankDetailsComponentVM extends Views.ViewModelBase {
 
     public investorBankDetail: InvestorBankDetail;
 
-    @ChildObject(InvestorBankDetail)
+    @Attributes.ChildObject(InvestorBankDetail)
     public investorThirdPartyBankDetail: InvestorBankDetail | null = null;
 
     public get addThirdPartyDetails() {
