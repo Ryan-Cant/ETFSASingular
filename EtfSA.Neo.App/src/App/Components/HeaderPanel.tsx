@@ -51,8 +51,8 @@ export default class HeaderPanel extends React.Component {
                                 <UserStatus />
                             </div>
 
-                            {this.investorService.accountInformationVM &&
-                                <AccountInformationPanel viewModel={this.investorService.accountInformationVM} />}
+                            {this.investorService.investorData &&
+                                <AccountInformationPanel viewModel={this.investorService.investorData.accountInformationVM} />}
                         </div>
                     </div>}
             </div>

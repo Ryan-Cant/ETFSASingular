@@ -19,6 +19,7 @@ export default class InfoPanel extends React.Component<IInfoPanelProps> {
 
     private panelRef = React.createRef<HTMLDivElement>();
     private arrowRef = React.createRef<HTMLImageElement>();
+    private timerHandle: any;
 
     componentDidMount() {
         window.addEventListener("mousedown", this.onMouseDown);
@@ -50,6 +51,9 @@ export default class InfoPanel extends React.Component<IInfoPanelProps> {
 
     componentWillUnmount() {
         window.removeEventListener("mousedown", this.onMouseDown);
+        if (this.timerHandle) {
+            clearTimeout(this.timerHandle);
+        }
     }
 
     private onMouseDown(e: MouseEvent) {
@@ -68,7 +72,7 @@ export default class InfoPanel extends React.Component<IInfoPanelProps> {
     private beginHide() {
         if (this.panelRef.current) {
             this.panelRef.current.classList.remove("show");
-            setTimeout(() => this.props.onHide(), 300);
+            this.timerHandle = setTimeout(() => this.props.onHide(), 300);
         }
     }
 

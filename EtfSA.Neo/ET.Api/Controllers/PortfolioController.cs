@@ -204,10 +204,11 @@
     /// Returns the specified Portfolio's balance from Global based on the PortfolioTypeID supplied.
     /// </summary>
     [HttpGet]
-    public Models.PortfolioBalance GetPortfolioBalance(int PortfolioTypeID)
+    [Route("balance/{portfolioTypeId}")]
+    public Models.PortfolioBalance GetPortfolioBalance([FromUri] int portfolioTypeId)
     {
       var Investor = ET.Lib.Investors.Investor.GetInvestor();
-      var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID);
+      var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(portfolioTypeId);
       var InvestorPortfolioBalance = ET.Lib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(Investor, Portfolio.PortfolioID);
       var PortfolioBalance = new Models.PortfolioBalance();
       APIHelpers.BuildModelFromObject(PortfolioBalance, InvestorPortfolioBalance);

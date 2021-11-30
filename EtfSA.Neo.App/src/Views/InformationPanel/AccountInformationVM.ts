@@ -8,7 +8,8 @@ import UpdateAddressCommand from "../../Models/Investors/UpdateAddressCommand";
 import UpdateIdentityCommand from "../../Models/Investors/UpdateIdentityCommand";
 import Investor from "../../Models/Registration/Investor";
 import { AppService, Types } from "../../Services/AppService";
-import CurrentInvestorService from "../../Services/CurrentInvestorService";
+import AppInvestorData from "../../Models/Investors/AppInvestorData";
+import AppLayout from "../../Services/AppLayout";
 
 export enum InfoPanelView {
     Identity = 1,
@@ -22,7 +23,7 @@ export enum InfoPanelView {
 export default class AccountInformationVM extends Views.ViewModelBase {
 
     constructor(public readonly investorId: number,
-        private investorService: CurrentInvestorService,
+        private appInvestorData: AppInvestorData,
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         private routingState = AppService.get(Types.Neo.Routing.GlobalRoutingState)) {
@@ -35,11 +36,17 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     public hidingInformationPanel = false;
     
     public async showInfoPanel(view: InfoPanelView | null) {
-        this.selectedView = view;
-
-        this.showAccountInformationPanel = true;
+        this.endHideInfoPanel();
+        
+        setTimeout(() => {
+            // When clicking outside of the account info view, it will begin hiding.
+            // This timeout ensures the control is unmounted before being rendered again so that it stops hiding.
+            this.selectedView = view;
+            this.showAccountInformationPanel = true;
+        }, 0);
 
         await this.ensureInvestor(this.taskRunner);
+    
     }
 
     private async ensureInvestor(taskRunner: ITaskRunner) {
@@ -62,10 +69,6 @@ export default class AccountInformationVM extends Views.ViewModelBase {
 
     public investor: Investor | null = null;
 
-    public globalTaskRunner() {
-        return Views.ViewBase.currentView!.taskRunner;
-    }
-
     // Identity
 
     public editIdentity: UpdateIdentityCommand | null = null;
@@ -76,12 +79,12 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     }
 
     public saveIdentity() {
-        this.globalTaskRunner().run(async () => {
+        AppLayout.globalTaskRunner!.run(async () => {
             if (this.editIdentity) {
                 await this.investorApiClient.updateInvestorIdentity(this.editIdentity.toJSObject());
                 this.investor!.idNo = this.editIdentity.idNo;
                 this.investor!.investorFICAStatusIdentity = FicaStatus.Pending;
-                this.investorService.clearFicaStatuses();
+                this.appInvestorData.clearFicaStatuses();
                 this.editIdentity = null;
                 this.notifications.addSuccess("ID", "Your documents have been updated.", NotificationDuration.Standard);
             }
@@ -101,14 +104,14 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     }
 
     public saveAddress() {
-        this.globalTaskRunner().run(async () => {
+        AppLayout.globalTaskRunner!.run(async () => {
             if (this.editAddress) {
                 await this.investorApiClient.updateInvestorAddressDetail(this.editAddress.toJSObject());
                 if (this.investor) {
                     this.investor.addressDetails = this.editAddress.addressDetail;
                     this.investor.investorFICAStatusAddress = FicaStatus.Pending;
                 }
-                this.investorService.clearFicaStatuses();
+                this.appInvestorData.clearFicaStatuses();
                 this.editAddress = null;
                 this.notifications.addSuccess("Address details", "Your address has been updated.", NotificationDuration.Standard);
             }
@@ -126,13 +129,13 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     }
 
     public saveBankDetail() {
-        this.globalTaskRunner().run(async () => {
+        AppLayout.globalTaskRunner!.run(async () => {
             if (this.editBankDetail) {
                 await this.investorApiClient.updateInvestorBankDetail([this.editBankDetail.toJSObject()]);
                 if (this.investor) {
                     this.investor.primaryBankDetails = this.editBankDetail;
                 }
-                this.investorService.clearFicaStatuses();
+                this.appInvestorData.clearFicaStatuses();
                 this.editBankDetail = null;
                 this.notifications.addSuccess("Bank details", "Your bank details have been updated.", NotificationDuration.Standard);
             }
@@ -151,13 +154,13 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     }
 
     public save3rdPartyBankDetail() {
-        this.globalTaskRunner().run(async () => {
+        AppLayout.globalTaskRunner!.run(async () => {
             if (this.edit3rdPartyBankDetail) {
                 await this.investorApiClient.updateInvestorBankDetail([this.edit3rdPartyBankDetail.toJSObject()]);
                 if (this.investor) {
                     this.investor.thirdPartyBankDetails = this.editBankDetail;
                 }
-                this.investorService.clearFicaStatuses();
+                this.appInvestorData.clearFicaStatuses();
                 this.edit3rdPartyBankDetail = null;
                 this.notifications.addSuccess("3rd Party Bank Account", "Your bank details have been updated.", NotificationDuration.Standard);
             }
@@ -174,7 +177,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     }
 
     public saveTaxDetails() {
-        this.globalTaskRunner().run(async () => {
+        AppLayout.globalTaskRunner!.run(async () => {
             if (this.editTaxDetails) {
                 this.editTaxDetails.beforeSave();
                 
@@ -183,7 +186,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
                     this.investor.investorTaxDetail = this.editTaxDetails;
                     this.investor.investorFICAStatusTaxNumber = FicaStatus.Pending;
                 }
-                this.investorService.clearFicaStatuses();
+                this.appInvestorData.clearFicaStatuses();
                 this.editTaxDetails = null;
                 this.notifications.addSuccess("Tax details", "Your tax details have been updated.", NotificationDuration.Standard);
             }

@@ -7,7 +7,7 @@ import { injectable } from 'inversify';
 import OtpInput from 'react-otp-input';
 import { NotificationDuration } from '../../../Models/Enums/NotificationDuration';
 import { OtpType } from '../../../Models/Registration/Enums/OtpType';
-import Home from '../../Home';
+import Home from '../../Dashboard';
 import OTPRegistrationVerification from '../../../Models/Security/OTPRegistrationVerification';
 import Registration from '../../../Models/Registration/Registration';
 

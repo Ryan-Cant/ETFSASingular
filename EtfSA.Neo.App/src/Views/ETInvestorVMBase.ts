@@ -5,11 +5,15 @@ export default abstract class ETInvestorVMBase extends Views.ViewModelBase {
 
     constructor(
         taskRunner = AppService.get(Types.Neo.TaskRunner),
-        public currentInvestorService = AppService.get(Types.Services.CurrentInvestorService)) {
+        public investorService = AppService.get(Types.Services.CurrentInvestorService)) {
         super(taskRunner);
     }
 
     public get investorInfo () {
-        return this.currentInvestorService.investor!;
+        return this.investorService.investorData!.investor;
+    }
+
+    public get portfolioBalance() {
+        return this.investorService.portfolioData?.portfolioBalance ?? null;
     }
 }

@@ -31,7 +31,7 @@ export default class PopoverButton extends React.Component<IPopoverButtonProps> 
                 {this.show && this.anchorRef.current && 
                     <Popover anchorElement={this.anchorRef.current} alignment="center" onHide={() => this.show = false} yOffset={10}>
                         {this.props.menuItems.map(menuItem => (
-                            <div className="popover-item">
+                            <div className="popover-item" onClick={menuItem.onClick}>
                                 {menuItem.text}
                                 {menuItem.subText && <small>{menuItem.subText}</small>}
                             </div>

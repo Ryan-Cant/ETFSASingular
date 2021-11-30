@@ -32,7 +32,7 @@ export default class Sidebar extends React.Component {
     private renderMenuItem(menuItem: IAppMenuItem) {
         const isSelected = this.routingState.observableRoute?.path === menuItem.path;
         
-        if (menuItem.requiresReadyInvestor && !this.investorService.readyToInvest) {
+        if (menuItem.requiresReadyInvestor && !this.investorService.investorData?.readyToInvest) {
             return null;
         }
 

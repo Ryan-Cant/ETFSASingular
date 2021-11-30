@@ -39,6 +39,10 @@ export class PortfolioBalance extends ApiModelBase {
 
     // Client only properties / methods
 
+    public get hasInvestments() {
+        return this.cashAvailable > 0 || this.instruments.length > 0;
+    }
+
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
     }
