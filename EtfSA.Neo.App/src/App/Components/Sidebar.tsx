@@ -10,7 +10,7 @@ import { contactUsRoute, dashboardRoute, faqRoute, IAppMenuItem, investorProfile
 @observer
 export default class Sidebar extends React.Component {
 
-    private profileService = AppService.get(Types.Services.UserProfileService);
+    private investorService = AppService.get(Types.Services.CurrentInvestorService);
     private routingState = AppService.get(Types.Neo.Routing.GlobalRoutingState);
 
     public render() {
@@ -32,7 +32,7 @@ export default class Sidebar extends React.Component {
     private renderMenuItem(menuItem: IAppMenuItem) {
         const isSelected = this.routingState.observableRoute?.path === menuItem.path;
         
-        if (menuItem.requiresReadyInvestor && !this.profileService.readyToInvest) {
+        if (menuItem.requiresReadyInvestor && !this.investorService.readyToInvest) {
             return null;
         }
 

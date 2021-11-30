@@ -45,7 +45,7 @@ export default class AccountCreatedComponent extends React.Component<IAccountCre
 
                         <h3>Account Created</h3>
 
-                        <Neo.Button className="mt-4" onClick={this.navigateToDashboard.bind(this)}>TAKE ME TO MY DASHBOARD</Neo.Button>
+                        <Neo.Button className="mt-4" onClick={() => this.navigateToDashboard()}>TAKE ME TO MY DASHBOARD</Neo.Button>
                     </div>
                 </section >
             </div >

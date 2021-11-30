@@ -9,7 +9,13 @@ h4 {
 .form-control {
     border-radius: 3px;
     border: $form-border solid 1px;
+
+    &[readonly] {
+        color: #bfc7e0;
+        background: #fff;
+    }
 }
+
 
 .btn {
     min-width: 128px;
@@ -19,8 +25,9 @@ h4 {
 
 .btn-link-inline {
     padding: 0;
-    vertical-align: inherit;
+    box-shadow: none;
 }
+
 .btn.form-btn {
     margin-top: 31px;
     width: 100%;
@@ -67,6 +74,23 @@ div.form-group {
     padding: 1rem 1.5rem;
     border-radius: 10px;
 }
+
+.status-image {
+    img {
+        height: 53px;
+    }
+}
+
+.upload-section {
+    label {
+        font-weight: 600;
+    }
+    .custom-control.custom-radio {
+        padding-bottom: 0.5rem;
+        color: $text-light;
+    }
+}
+
 
 // Alerts and toasts
 @each $color, $value in $theme-colors {

@@ -15,7 +15,7 @@ export default class LoginVM extends Views.ViewModelBase {
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         private securityApiClient = AppService.get(Types.ApiClients.SecurityApiClient),
         private authenticationService = AppService.get(Types.Services.AppAuthenticationService),
-        private userProfileService = AppService.get(Types.Services.UserProfileService),
+        private investorService = AppService.get(Types.Services.CurrentInvestorService),
         private investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
         private navigation = AppService.get(Types.Neo.Routing.NavigationHelper),
     ) {
@@ -33,7 +33,7 @@ export default class LoginVM extends Views.ViewModelBase {
 
                 const appUser = this.authenticationService.storeUser(LoginResult.fromJSObject<LoginResult>(response.data));
 
-                this.userProfileService.setInvestor(appUser.userInfo.investor);
+                this.investorService.setInvestor(appUser.userInfo.investor);
     
                 this.notifications.addSuccess("Login Successful", null, NotificationDuration.Standard);
     

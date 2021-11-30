@@ -13,13 +13,13 @@ export default class Popover extends React.Component<IPopoverProps> {
     constructor(props: IPopoverProps) {
         super(props);
 
-        this.hide = this.hide.bind(this);
+        this.onMouseDown = this.onMouseDown.bind(this);
     }
 
     private popoverRef = React.createRef<HTMLDivElement>();
 
     componentDidMount() {
-        window.addEventListener("mousedown", this.hide);
+        window.addEventListener("mousedown", this.onMouseDown);
 
         const anchor = this.props.anchorElement;
 
@@ -29,21 +29,21 @@ export default class Popover extends React.Component<IPopoverProps> {
             const thisRect = this.popoverRef.current.getBoundingClientRect();
 
             const left = this.props.alignment === "center" ? 
-                anchorRect.left + (anchorRect.width / 2) - (thisRect.width / 2) :
-                anchorRect.right - thisRect.width;
+                anchor.offsetLeft + (anchorRect.width / 2) - (thisRect.width / 2) :
+                anchor.offsetLeft + anchorRect.width - thisRect.width;
             this.popoverRef.current.style.left = left + "px";
             
-            const top = anchorRect.bottom + this.props.yOffset + 10; // Add arrow height
+            const top = anchor.offsetTop + anchorRect.height + this.props.yOffset + 10; // Add arrow height
             this.popoverRef.current.style.top = top + "px";
         }
         
     }
 
     componentWillUnmount() {
-        window.removeEventListener("mousedown", this.hide);
+        window.removeEventListener("mousedown", this.onMouseDown);
     }
 
-    private hide(e: MouseEvent) {
+    private onMouseDown(e: MouseEvent) {
         let target = e.target as HTMLElement | null;
         let level = 0;
         do {

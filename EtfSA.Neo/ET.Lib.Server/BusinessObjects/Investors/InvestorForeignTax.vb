@@ -76,6 +76,11 @@ Namespace Investors
 
 #Region " Methods "
 
+    Public Sub UpdateFromApiModel(ApiModel As ET.Api.Models.InvestorForeignTax)
+      Me.CountryID = ApiModel.CountryID
+      Me.TaxNumber = ApiModel.TaxNumber
+    End Sub
+
     Protected Overrides Function GetIdValue() As Object
 
       Return GetProperty(InvestorForeignTaxIDProperty)
@@ -100,6 +105,12 @@ Namespace Investors
         Return Me.TaxNumber
       End If
 
+    End Function
+
+    Public Function ConvertToApiModel() As ET.Api.Models.InvestorForeignTax
+      Return New ET.Api.Models.InvestorForeignTax() With {
+        .CountryID = CountryID,
+        .TaxNumber = TaxNumber}
     End Function
 
 #End Region

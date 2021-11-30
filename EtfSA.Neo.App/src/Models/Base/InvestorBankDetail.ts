@@ -1,10 +1,15 @@
 import { NeoModel, Rules, Validation } from '@singularsystems/neo-core';
+import { FicaStatus } from '../Enums/FicaStatus';
 import APIModelBase from '../Library/APIModelBase';
+import Bank from './Bank';
 
 @NeoModel
 export default class InvestorBankDetail extends APIModelBase {
 
-    public bankID: number = 0;
+    public investorID: number = 0;
+
+    @Rules.Required()
+    public bankID: number | null = null;
     
     @Rules.Required()
     public accountNo: string = "";
@@ -15,25 +20,29 @@ export default class InvestorBankDetail extends APIModelBase {
     @Rules.Required()
     public branchCode: string = "";
 
-    public thirdPartyFirstName: string = "";
+    public accountName: string = "";
     
-    public thirdPartySurname: string = "";
-
     public thirdPartyIDNo: string = "";
 
-    public documentID: number = 0;
+    public documentID: number | null = null;
+
+    public ficaStatus: number = FicaStatus.Pending;
+
+    public rejectedReason: string = "";
+
+    public isThirdParty: boolean = false;
 
     // Client only properties / methods
 
-    public isThirdParty: boolean = false;
+    public setBranchCode(bank?: Bank | null) {  
+        this.branchCode = bank?.defaultBranchCode ?? "";
+    }
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
 
-        rules.failWhen(ibd => ibd.bankID === 0, "A bank is required");
-        rules.failWhen(ibd => ibd.thirdPartyFirstName.trim() === '' && ibd.isThirdParty , "Account holder first name(s) are required")
-        rules.failWhen(ibd => ibd.thirdPartySurname.trim() === '' && ibd.isThirdParty, "Account holder surname is required")
-        rules.failWhen(ibd => ibd.thirdPartyIDNo.trim() === '' && ibd.isThirdParty, "ID number is required")
+        rules.failWhen(ibd => !ibd.accountName?.trim() && ibd.isThirdParty , "Account holder name is required").onProperties(c => c.accountName);
+        rules.failWhen(ibd => !ibd.thirdPartyIDNo?.trim() && ibd.isThirdParty, "ID number is required").onProperties(c => c.thirdPartyIDNo);
     }
 
     public toString(): string {

@@ -382,6 +382,7 @@
     <Compile Include="Library\InMemoryMultipartFormDataStreamProvider.cs" />
     <Compile Include="Library\ResponseMediaFormatter.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\DocumentCombiningService.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Areas\HelpPage\HelpPage.css" />

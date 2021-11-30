@@ -71,6 +71,8 @@ Namespace Investors
       Public UserID As Integer
       Public Property IDNo As String
 
+      Public Property FetchChildren As Boolean = True
+
       Public Sub New()
 
 
@@ -108,9 +110,9 @@ Namespace Investors
 
     End Function
 
-    Public Shared Function GetInvestorList(InvestorID As Integer?) As InvestorList
+    Public Shared Function GetInvestorList(InvestorID As Integer?, Optional FetchChildren As Boolean = True) As InvestorList
 
-      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.InvestorID = InvestorID})
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.InvestorID = InvestorID, .FetchChildren = FetchChildren})
 
     End Function
 
@@ -179,13 +181,6 @@ Namespace Investors
         End While
       End If
 
-      For Each child As Investor In Me
-        child.CheckRules()
-        For Each InvestorBankDetail As InvestorBankDetail In child.InvestorBankDetailList
-          InvestorBankDetail.CheckRules()
-        Next
-      Next
-
       parent = Nothing
       If sdr.NextResult() Then
         While sdr.Read
@@ -236,20 +231,12 @@ Namespace Investors
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getInvestorList"
 
-            'If Singular.Misc.IsNullNothing(crit.InvestorID, True) AndAlso crit.FetchAll = False Then
-            '  cm.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
-            'Else
-            'TODO: Remove the below once forms authentication has been implemented in Neo
             cm.Parameters.AddWithValue("@InvestorID", Singular.Misc.ZeroDBNull(crit.InvestorID))
             cm.Parameters.AddWithValue("@UserID", Singular.Misc.ZeroDBNull(crit.UserID))
-            'End If
-            'If Singular.Misc.IsNullNothing(crit.IDNo, False) Then
-            '    cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
-            'End If
-
             cm.Parameters.AddWithValue("@FetchAll", crit.FetchAll)
             cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
             cm.Parameters.AddWithValue("@LatestAuthInd", crit.LatestAuthInd)
+            cm.Parameters.AddWithValue("@FetchChildren", crit.FetchChildren)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

@@ -6,6 +6,8 @@
 
   public class InvestorFicaStatusLookup
   {
+    public int InvestorID { get; set; }
+
     public int IdentityStatus { get; set; }
 
     public int AddressStatus { get; set; }

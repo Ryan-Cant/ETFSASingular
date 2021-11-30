@@ -546,6 +546,17 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared TaxDocumentIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.TaxDocumentID)
+
+    Public Property TaxDocumentID() As Integer?
+      Get
+        Return GetProperty(TaxDocumentIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(TaxDocumentIDProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Child Lists "
@@ -719,9 +730,9 @@ Namespace Investors
 
 #Region " Data Access & Factory Methods "
 
-    Public Shared Function GetInvestor(InvestorID As Integer) As Investor
+    Public Shared Function GetInvestor(InvestorID As Integer, Optional FetchChildren As Boolean = True) As Investor
 
-      Dim list As InvestorList = InvestorList.GetInvestorList(InvestorID)
+      Dim list As InvestorList = InvestorList.GetInvestorList(InvestorID, FetchChildren)
       If list.Count = 1 Then
         Return list(0)
       Else
@@ -733,6 +744,12 @@ Namespace Investors
     Public Shared Function GetInvestor() As Investor
 
       Return GetInvestor(Security.ETWebSecurity.CurrentIdentity.InvestorID)
+
+    End Function
+
+    Public Shared Function GetInvestorNoChildren() As Investor
+
+      Return GetInvestor(Security.ETWebSecurity.CurrentIdentity.InvestorID, FetchChildren:=False)
 
     End Function
 
@@ -750,8 +767,6 @@ Namespace Investors
     End Function
 
     Public Sub New()
-
-      MarkAsChild()
 
     End Sub
 
@@ -813,10 +828,10 @@ Namespace Investors
           LoadProperty(AddressLine3Property, .GetString(34))
           LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(35))
           LoadProperty(ForeignInvestorProperty, .GetBoolean(36))
+          LoadProperty(TaxDocumentIDProperty, .GetValue(37))
         End With
       End Using
 
-      MarkAsChild()
       MarkOld()
       BusinessRules.CheckRules()
 
@@ -901,6 +916,8 @@ Namespace Investors
       If Me.InvestorForeignTaxList IsNot Nothing AndAlso Me.InvestorForeignTaxList.IsDirty Then
         UpdateChild(GetProperty(InvestorForeignTaxListProperty))
       End If
+
+      UpdateChild(InvestorDocumentList)
 
     End Sub
 

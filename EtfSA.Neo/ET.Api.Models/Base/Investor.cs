@@ -56,52 +56,6 @@
     public int InvestorTypeID { get; set; }
 
     /// <summary>
-    /// SARS Tax Number
-    /// </summary>
-    public string TaxNumber { get; set; }
-
-    /// <summary>
-    /// Unique identifier defining the Country of Residence of the investor.
-    /// Currently only allowing South African investors. (CountryID = 1)
-    /// </summary>
-    public int CountryID { get; set; }
-
-    /// <summary>
-    /// Unique identifier that identify a Province from the province table
-    /// </summary>
-    public int ProvinceID { get; set; }
-
-    /// <summary>
-    /// Complex or building address line
-    /// </summary>
-    public string AddressLine1 { get; set; }
-
-    /// <summary>
-    /// First Address Line.
-    /// </summary>
-    public string AddressLine2 { get; set; }
-    
-    /// <summary>
-    /// Second Address Line.
-    /// </summary>
-    public string AddressLine3 { get; set; }
-
-    /// <summary>
-    /// City of Residence.
-    /// </summary>
-    public string City { get; set; }
-
-    /// <summary>
-    /// Suburb of Residence.
-    /// </summary>
-    public string Suburb { get; set; }
-
-    /// <summary>
-    /// Postal Code
-    /// </summary>
-    public string PostalCode { get; set; }
-
-    /// <summary>
     /// Current Sign on Status of the investor.
     /// Used to identify what steps the Investor still needs to complete before they are ready to invest.
     /// </summary>
@@ -128,41 +82,6 @@
     public string AddressStatusReason { get; set; }
 
     /// <summary>
-    /// Current Status of Bank Detail approval.
-    /// </summary>
-    public int InvestorBankDetailStatus { get; set; }
-
-    /// <summary>
-    /// Reason bank details were rejected if applicable.
-    /// </summary>
-    public string BankDetailStatusReason { get; set; }
-
-    /// <summary>
-    /// Related Bank ID from the Banks Object.
-    /// </summary>
-    public int BankID { get; set; }
-
-    /// <summary>
-    /// Investors Bank Account NUmber.
-    /// </summary>
-    public string AccountNo { get; set; }
-
-    /// <summary>
-    /// Bank Account Type from the BankAccountTypes object.
-    /// </summary>
-    public int BankAccountTypeID { get; set; }
-
-    /// <summary>
-    /// Bank Branch Code.
-    /// </summary>
-    public string BranchCode { get; set; }
-
-    /// <summary>
-    /// Date and Time the Bank details were authorised by Hyphen. (If this is populated the bank details are valid.)
-    /// </summary>
-    public DateTime? BankDetailAuthorisedDate { get; set; }
-
-    /// <summary>
     /// Hides the "Take a Tour" info if this is selected.
     /// </summary>
     public bool HideTour { get; set; }
@@ -184,5 +103,25 @@
 
     // Comment: AccountName not required in the front end API, only needed by Global so will just use the Investor's name
     // public string AccountName { get; set; }
+
+    /// <summary>
+    /// Gets or sets the investor address details.
+    /// </summary>
+    public InvestorAddressDetail AddressDetails { get; } = new InvestorAddressDetail();
+
+    /// <summary>
+    /// The first active non third party bank detail linked to the investor.
+    /// </summary>
+    public InvestorBankDetail PrimaryBankDetails { get; set; }
+
+    /// <summary>
+    /// First active third party bank detail linked to the investor.
+    /// </summary>
+    public InvestorBankDetail ThirdPartyBankDetails { get; set; }
+
+    /// <summary>
+    /// Investors tax details
+    /// </summary>
+    public InvestorTaxDetail InvestorTaxDetail { get; } = new InvestorTaxDetail();
   }
 }

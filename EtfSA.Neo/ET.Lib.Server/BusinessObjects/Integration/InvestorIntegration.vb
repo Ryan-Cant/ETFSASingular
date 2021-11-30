@@ -100,7 +100,7 @@ Namespace Integration
       Dim TIMFiles As New List(Of ThisIsMeAPI.ThisIsMeFile)
       With TIMFiles
         For Each Doc In FICADocs
-          Dim Document = Documents.Document.GetDocument(Doc.DocumentID)
+          Dim Document = Singular.Documents.Document.GetDocument(Doc.DocumentID)
           Select Case Doc.DocumentTypeID
             Case CommonData.Enums.DocumentType.Identity
               .Add(New ThisIsMeAPI.ThisIsMeFile(ThisIsMeAPI.module.identity, Document.Document, Document.DocumentName))

@@ -53,7 +53,7 @@ Namespace Maintenance
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
-      'Public Property MaintenanceDocTypeID As Integer
+      Public Property MaintenanceDocTypeID As Integer?
 
       Public Sub New()
 
@@ -105,11 +105,11 @@ Namespace Maintenance
 
     End Function
 
-    'Public Shared Function GetMaintenanceDocumentList(MaintenanceDocumentTypeID As Integer) As MaintenanceDocumentList
+    Public Shared Function GetMaintenanceDocumentList(MaintenanceDocumentTypeID As Integer) As MaintenanceDocumentList
 
-    '	Return DataPortal.Fetch(Of MaintenanceDocumentList)(New Criteria() With {.MaintenanceDocTypeID = MaintenanceDocumentTypeID})
+      Return DataPortal.Fetch(Of MaintenanceDocumentList)(New Criteria() With {.MaintenanceDocTypeID = MaintenanceDocumentTypeID})
 
-    'End Function
+    End Function
 
     Private Sub Fetch(sdr As SafeDataReader)
 
@@ -130,7 +130,7 @@ Namespace Maintenance
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getMaintenanceDocumentList"
-            '	cm.Parameters.AddWithValue("@MaintenanceDocTypeID", Singular.Misc.ZeroNothingDBNull(crit.MaintenanceDocTypeID))
+            cm.Parameters.AddWithValue("@MaintenanceDocTypeID", crit.MaintenanceDocTypeID)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

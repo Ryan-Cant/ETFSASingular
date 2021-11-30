@@ -31,7 +31,7 @@ export default class RegisterView extends ETViewBase<RegisterVM> {
         return (
             <div className="row">
                 <div className="d-none d-md-block col-md-4 col-lg-3">
-                    {this.renderSidebar()}
+                    {!!this.viewModel.registrationState && this.renderSidebar()}
                 </div>
                 <div className="col-12 col-md-8 col-lg-9">
                     <div className="register-main-container" >
@@ -48,6 +48,7 @@ export default class RegisterView extends ETViewBase<RegisterVM> {
                         {this.viewModel.registrationState === RegistrationState.Identification &&
                             <div>
                                 <IdentificationComponent
+                                    investor={this.viewModel.investor}
                                     taskRunner={this.taskRunner}
                                     onRegisterStateChange={state => this.viewModel.registrationState = state} />
                             </div>
@@ -62,6 +63,7 @@ export default class RegisterView extends ETViewBase<RegisterVM> {
                         {this.viewModel.registrationState === RegistrationState.ProofOfResidence &&
                             <div>
                                 <ProofOfResidenceComponent
+                                    investor={this.viewModel.investor}
                                     taskRunner={this.taskRunner}
                                     onRegisterStateChange={state => this.viewModel.registrationState = state} />
                             </div>
@@ -69,6 +71,7 @@ export default class RegisterView extends ETViewBase<RegisterVM> {
                         {this.viewModel.registrationState === RegistrationState.BankDetails &&
                             <div>
                                 <BankDetailsComponent
+                                    investor={this.viewModel.investor}
                                     taskRunner={this.taskRunner}
                                     onRegisterStateChange={state => this.viewModel.registrationState = state} />
                             </div>
@@ -76,6 +79,7 @@ export default class RegisterView extends ETViewBase<RegisterVM> {
                         {this.viewModel.registrationState === RegistrationState.TaxDetails &&
                             <div>
                                 <TaxDetailsComponent
+                                    investor={this.viewModel.investor}
                                     taskRunner={this.taskRunner}
                                     onRegisterStateChange={state => this.viewModel.registrationState = state} />
                             </div>

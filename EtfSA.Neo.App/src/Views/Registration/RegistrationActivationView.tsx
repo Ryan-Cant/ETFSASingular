@@ -39,7 +39,7 @@ export default class RegistrationActivationView extends ETViewBase<RegistrationA
                                 <Neo.Button onClick={() => this.navigation.navigateToView(Login)}>Login Now</Neo.Button>
                             </div>
                         }
-                        {!this.viewModel.registrationSuccessful &&
+                        {this.viewModel.registrationSuccessful === false &&
                             <div>
                                 <h4 className="mb-4">Registration Failed</h4>
                                 

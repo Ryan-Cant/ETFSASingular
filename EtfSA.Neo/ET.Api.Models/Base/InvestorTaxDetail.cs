@@ -11,7 +11,8 @@ namespace ET.Api.Models
     /// </summary>
     public string TaxNumber { get; set; }
 
-    public ICollection<InvestorForeignTax> InvestorForeignTaxes { get; set; } = new List<InvestorForeignTax>();
+    public int? DocumentId { get; set; }
 
+    public List<InvestorForeignTax> InvestorForeignTaxes { get; set; } = new List<InvestorForeignTax>();
   }
 }

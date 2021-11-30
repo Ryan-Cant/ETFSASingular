@@ -18,6 +18,34 @@ Namespace Investors
 
 #Region " Business Methods "
 
+    Public Function ConvertToApiList() As List(Of ET.Api.Models.InvestorForeignTax)
+      Return Me.Select(Function(c) New ET.Api.Models.InvestorForeignTax() With {
+        .InvestorForeignTaxID = c.InvestorForeignTaxID,
+        .CountryID = c.CountryID,
+        .TaxNumber = c.TaxNumber}).ToList()
+    End Function
+
+    Public Sub UpdateFromApi(ApiList As List(Of ET.Api.Models.InvestorForeignTax))
+
+      For Each ApiModel In ApiList
+
+        If ApiModel.TrackingState = ET.Api.Models.Enums.TrackingState.Deleted Then
+          Me.Remove(Me.GetItem(ApiModel.InvestorForeignTaxID))
+        Else
+          Dim Model As InvestorForeignTax
+
+          If ApiModel.TrackingState = ET.Api.Models.Enums.TrackingState.Added Then
+            Model = AddNew()
+          Else
+            Model = Me.GetItem(ApiModel.InvestorForeignTaxID)
+          End If
+
+          Model.UpdateFromApiModel(ApiModel)
+        End If
+      Next
+
+    End Sub
+
     Public Function GetItem(InvestorForeignTaxID As Integer) As InvestorForeignTax
 
       For Each child As InvestorForeignTax In Me
