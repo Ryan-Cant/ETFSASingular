@@ -99,6 +99,12 @@ export class PortfolioInstrumentBalance extends ApiModelBase {
 
     public hasTradeCosts: boolean = false;
 
+    @Attributes.Nullable()
+    public assetClassId: number | null = null;
+
+    @Attributes.Nullable()
+    public regionId: number | null = null;
+
     // Client only properties / methods
 
     protected addBusinessRules(rules: Validation.Rules<this>) {

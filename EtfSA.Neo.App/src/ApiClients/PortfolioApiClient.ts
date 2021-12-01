@@ -98,6 +98,6 @@ export default class PortfolioApiClient extends Data.ApiClientBase implements IP
     }
 
     public signPortfolio(RequiresInvestmentAdvice: boolean): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}/sign-portfolio`, RequiresInvestmentAdvice);
+        return this.axios.post(`${this.apiPath}/sign-portfolio?RequiresInvestmentAdvice=${RequiresInvestmentAdvice}`)
     }
 }

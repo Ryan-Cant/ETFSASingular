@@ -7,6 +7,27 @@
     }
 }
 
+.dashboard-value-summary {
+    .content-box {
+        height: 100%;
+        
+        .header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+
+            small {
+                color: $text-lighter;
+                font-size: initial;
+            }
+        }
+        .value {
+            font-size: 26px;
+            font-weight: 900;
+        }
+    }
+}
+
 @include media-breakpoint-up(md) {
     .dashboard-invest-now {
         padding-top: calc(30vh - 100px);

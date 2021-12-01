@@ -2,6 +2,7 @@
 {
   using System;
   using System.Collections.Generic;
+  using System.Linq;
   using System.Net;
   using System.Web.Http;
 
@@ -218,18 +219,20 @@
         PortfolioBalance.PortfolioID = Portfolio.PortfolioID;
         PortfolioBalance.PortfolioTypeID = (int)Portfolio.PortfolioTypeID;
 
-        foreach (var Instrument in InvestorPortfolioBalance.Instruments)
-        {
-          var InstrumentBalance = new Models.PortfolioBalance.PortfolioInstrumentBalance();
-          APIHelpers.BuildModelFromObject(InstrumentBalance, Instrument);
-          var currInstrument = ET.Lib.CommonData.Lists.InstrumentList.GetItemByInstrumentCode(Instrument.InstrumentCode);
+        var instrumentIndex = Lib.CommonData.Lists.InstrumentList.ToDictionary(c => c.InstrumentCode);
 
-          if (currInstrument != null)
+        foreach (var instrumentBalance in InvestorPortfolioBalance.Instruments)
+        {
+          var balanceModel = new Models.PortfolioBalance.PortfolioInstrumentBalance();
+          APIHelpers.BuildModelFromObject(balanceModel, instrumentBalance);
+          if (instrumentIndex.TryGetValue(instrumentBalance.InstrumentCode, out var instrument))
           {
-            InstrumentBalance.HasTradeCosts = currInstrument.HasTradeCosts;
+            balanceModel.HasTradeCosts = instrument.HasTradeCosts;
+            balanceModel.AssetClassId = instrument.AssetClassID;
+            balanceModel.RegionId = instrument.RegionID;
           }
 
-          PortfolioBalance.Instruments.Add(InstrumentBalance);
+          PortfolioBalance.Instruments.Add(balanceModel);
         }
       }
 

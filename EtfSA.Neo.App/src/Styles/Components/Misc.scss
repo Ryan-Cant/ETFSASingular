@@ -73,6 +73,12 @@ div.form-group {
     background: #fff;
     padding: 1rem 1.5rem;
     border-radius: 10px;
+
+    &.grey {
+        background: #efefef;
+        border-color: #e9e9e9;
+        box-shadow: none;
+    }
 }
 
 .status-image {

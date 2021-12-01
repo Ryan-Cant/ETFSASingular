@@ -16,7 +16,7 @@ export default class DashboardVM extends ETInvestorVMBase {
     public hasLoaded = false;
 
     public async initialise() {
-        await this.taskRunner.waitFor(this.investorService.getPortfolioAsync());
+        //await this.taskRunner.waitFor(this.investorService.getPortfolioAsync());
         this.hasLoaded = true;
     }
 }
