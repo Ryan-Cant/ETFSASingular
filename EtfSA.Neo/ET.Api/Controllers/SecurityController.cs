@@ -49,6 +49,12 @@
         if (loginResult.InvestorID != null)
         {
           loginResult.Investor = InvestorQueryService.GetInvestorLookup(loginResult.InvestorID.Value);
+
+          if (loginResult.Investor.InvestorStatusID == (int)Lib.CommonData.Enums.InvestorStatus.ReadyToInvest)
+          {
+            // Map the investors portfolios to global api contract ids for use in future api calls.
+            Lib.API.GlobalAPI.Contract.CreateContractMapping(identity);
+          }
         }
 
         return loginResult;

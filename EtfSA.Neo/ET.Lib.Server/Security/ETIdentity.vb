@@ -1,5 +1,6 @@
 Imports Csla
 Imports Csla.Serialization
+Imports ET.Lib.API.GlobalAPI.Contract
 Imports System.Linq.Expressions
 
 Namespace Security
@@ -11,6 +12,7 @@ Namespace Security
     Private mEmailAddress As String
     Private mFirstTimeLogin As Boolean
     Private mInvestorID As Integer?
+    Private mInvestorIDNo As String
 
     Public ReadOnly Property EmailAddress As String
       Get
@@ -29,6 +31,17 @@ Namespace Security
         Return mInvestorID
       End Get
     End Property
+
+    Public ReadOnly Property InvestorIDNo As String
+      Get
+        Return mInvestorIDNo
+      End Get
+    End Property
+
+    ''' <summary>
+    ''' Mapping from PortfolioTypeId to Global Api ContractId
+    ''' </summary>
+    Public Property ContractIdMapping As Dictionary(Of Integer, ContractSummary)
 
     ''' <summary>
     ''' Marks the user as not first time login. This should be called after the user has gone to any page / or whatever process needs to run for first time users.
@@ -52,6 +65,7 @@ Namespace Security
       mEmailAddress = sdr.GetString(StartIndex)
       mFirstTimeLogin = sdr.GetBoolean(StartIndex + 1)
       mInvestorID = sdr.GetValue(StartIndex + 2)
+      mInvestorIDNo = sdr.GetValue(StartIndex + 3)
 
     End Sub
 

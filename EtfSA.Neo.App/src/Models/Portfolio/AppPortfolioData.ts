@@ -1,6 +1,8 @@
 import { Attributes, ModelBase, NeoModel } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../Services/AppService';
 import PortfolioCatalogue from '../Catalogue/PortfolioCatalogue';
+import { GraphData } from './GraphData';
+import GraphDataCriteria from './GraphDataCriteria';
 import { PortfolioBalance } from './PortfolioBalance';
 import { IValueByClass } from './ValueByClass';
 
@@ -53,6 +55,7 @@ export default class AppPortfolioData extends ModelBase {
 
     private async initialise() {
         this.portfolioCatalogue = await this.appCache.getPortfolioCatalogue();
+        this.fetchGraphData();
     }
 
     public get assetAllocationByClass(): IValueByClass[] | null {
@@ -77,5 +80,18 @@ export default class AppPortfolioData extends ModelBase {
             return allocations.sortBy(c => c.value, "desc");
         }
         return null;
+    }
+
+    // Graph data
+
+    public graphCriteria = new GraphDataCriteria();
+    public graphData: GraphData | null = null;
+
+    public graphTask = AppService.get(Types.Neo.TaskRunner);
+
+    public async fetchGraphData() {
+        const result = await this.graphTask.waitFor(this.porfolioApiClient.getGraphData(this.portfolioTypeId, this.graphCriteria.toQueryObject()));
+
+        this.graphData = GraphData.fromJSObject<GraphData>(result.data);
     }
 }

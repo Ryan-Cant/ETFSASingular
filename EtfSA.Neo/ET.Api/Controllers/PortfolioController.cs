@@ -5,6 +5,7 @@
   using System.Linq;
   using System.Net;
   using System.Web.Http;
+  using ET.Api.Models;
 
   [RoutePrefix("api/portfolio")]
   public class PortfolioController : APIControllerBase<ET.Lib.Investors.Portfolio, ET.Lib.Investors.PortfolioList, Models.Portfolio>
@@ -208,18 +209,20 @@
     [Route("balance/{portfolioTypeId}")]
     public Models.PortfolioBalance GetPortfolioBalance([FromUri] int portfolioTypeId)
     {
-      var Investor = ET.Lib.Investors.Investor.GetInvestor();
-      var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(portfolioTypeId);
-      var InvestorPortfolioBalance = ET.Lib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(Investor, Portfolio.PortfolioID);
+      var investorId = Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID;
+      var portfolioLookup = Lib.Investors.InvestorPortfolioLookup.Fetch(investorId.Value, portfolioTypeId);
+      var contract = Lib.API.GlobalAPI.Contract.GetContractSummary(portfolioTypeId);
+
+      var InvestorPortfolioBalance = ET.Lib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(portfolioLookup, contract);
       var PortfolioBalance = new Models.PortfolioBalance();
       APIHelpers.BuildModelFromObject(PortfolioBalance, InvestorPortfolioBalance);
 
       if (PortfolioBalance != null)
       {
-        PortfolioBalance.PortfolioID = Portfolio.PortfolioID;
-        PortfolioBalance.PortfolioTypeID = (int)Portfolio.PortfolioTypeID;
+        PortfolioBalance.PortfolioID = portfolioLookup.PortfolioID;
+        PortfolioBalance.PortfolioTypeID = portfolioLookup.PortfolioTypeID;
 
-        var instrumentIndex = Lib.CommonData.Lists.InstrumentList.ToDictionary(c => c.InstrumentCode);
+        var instrumentIndex = Lib.CommonData.Lists.InstrumentList.IndexByInstrumentCode;
 
         foreach (var instrumentBalance in InvestorPortfolioBalance.Instruments)
         {
@@ -230,6 +233,7 @@
             balanceModel.HasTradeCosts = instrument.HasTradeCosts;
             balanceModel.AssetClassId = instrument.AssetClassID;
             balanceModel.RegionId = instrument.RegionID;
+            balanceModel.InstrumentProviderId = instrument.InstrumentProviderID;
           }
 
           PortfolioBalance.Instruments.Add(balanceModel);
@@ -237,6 +241,15 @@
       }
 
       return PortfolioBalance;
+    }
+
+    [HttpGet]
+    [Route("graph-data/{portfolioTypeId}")]
+    public GraphData GetGraphData([FromUri] GraphDataCriteria criteria, [FromUri] int portfolioTypeId)
+    {
+      var contract = Lib.API.GlobalAPI.Contract.GetContractSummary(portfolioTypeId);
+
+      return Lib.Integration.InvestorIntegration.GetGraphData(criteria, contract.id);
     }
 
     /// <summary>

@@ -72,11 +72,12 @@ div.container-xl {
 
 div.bread-crumb {
     display: inline;
+    color: $text-light;
 
     div.bread-crumb-level {
         display: inline;
 
-        span.bread-crumb-seperator {
+        span.bread-crumb-separator {
             padding: 0 10px;
         }
     }

@@ -32,9 +32,6 @@ export class PortfolioBalance extends ApiModelBase {
     @Attributes.Float()
     public netContributions: number = 0.0;
 
-    @Attributes.Float()
-    public dividends: number = 0.0;
-
     public instruments = new List(PortfolioInstrumentBalance);
 
     // Client only properties / methods
@@ -104,6 +101,8 @@ export class PortfolioInstrumentBalance extends ApiModelBase {
 
     @Attributes.Nullable()
     public regionId: number | null = null;
+
+    public instrumentProviderId: number | null = null;
 
     // Client only properties / methods
 

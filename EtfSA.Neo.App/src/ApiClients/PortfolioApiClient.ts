@@ -1,4 +1,4 @@
-import { Data, Model } from '@singularsystems/neo-core';
+import { Data, Model, Utils } from '@singularsystems/neo-core';
 import { AxiosPromise } from 'axios';
 import { injectable } from 'inversify';
 import Types from '../AppTypes';
@@ -6,6 +6,8 @@ import { AppService } from '../Services/AppService';
 import APIResponse from '../Models/APIResponse';
 import { Portfolio, PortfolioReinvestDividends, PortfolioSign, PostPortfolio } from '../Models/Registration/Portfolio';
 import { PortfolioBalance } from '../Models/Portfolio/PortfolioBalance';
+import GraphDataCriteria from '../Models/Portfolio/GraphDataCriteria';
+import { GraphData } from '../Models/Portfolio/GraphData';
 
 export interface IPortfolioApiClient {
 
@@ -52,6 +54,8 @@ export interface IPortfolioApiClient {
      */
     getPortfolioBalance(portfolioTypeId: number): AxiosPromise<Model.PlainTrackedObject<PortfolioBalance>>;
 
+    getGraphData(portfolioTypeId: number, criteria: Model.PartialPlainNonTrackedObject<GraphDataCriteria>): AxiosPromise<Model.PlainTrackedObject<GraphData>>;
+
     /** 
      * Creates a new Portfolio of the Portfolio Type specified in the request.
      */
@@ -95,6 +99,10 @@ export default class PortfolioApiClient extends Data.ApiClientBase implements IP
 
     public getPortfolioBalance(portfolioTypeId: number): AxiosPromise<Model.PlainTrackedObject<PortfolioBalance>> {
         return this.axios.get(`${this.apiPath}/balance/${portfolioTypeId}`);
+    }
+
+    public getGraphData(portfolioTypeId: number, criteria: Model.PartialPlainNonTrackedObject<GraphDataCriteria>): AxiosPromise<Model.PlainTrackedObject<GraphData>> {
+        return this.axios.get(`${this.apiPath}/graph-data/${portfolioTypeId}?${Utils.getQueryString(criteria)}`);
     }
 
     public signPortfolio(RequiresInvestmentAdvice: boolean): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {

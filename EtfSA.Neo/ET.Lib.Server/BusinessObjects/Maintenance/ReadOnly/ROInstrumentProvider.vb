@@ -43,6 +43,8 @@ Namespace Maintenance
       End Get
     End Property
 
+    Public Property ImageID As Integer?
+
 #End Region
 
 #Region " Methods "
@@ -78,6 +80,7 @@ Namespace Maintenance
       With sdr
         LoadProperty(InstrumentProviderIDProperty, .GetInt32(0))
         LoadProperty(InstrumentProviderNameProperty, .GetString(1))
+        ImageID = .GetValue(2)
       End With
 
     End Sub
