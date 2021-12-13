@@ -4,6 +4,10 @@
     position: fixed;
     top: 128px;
 
+    .sidebar-overlay {
+        display: none;
+    }
+
     .sidebar-menu {
         color: $bs-primary;
 
@@ -20,6 +24,10 @@
                 text-align: center;
             }
 
+            .sidebar-menu-name {
+                display: none;
+            }
+
             &:hover {
                 background: rgba(255, 255, 255, 0.75);
             }
@@ -28,6 +36,43 @@
                 background: #fff;
                 border-color: $bs-primary;
                 color: $bs-primary;
+            }
+        }
+    }
+}
+
+@include media-breakpoint-down(sm) {
+    .sidebar {
+        display: none;
+
+        &.show {
+            display: block;
+            width: 100%;
+            z-index: 1;
+        }
+
+        .sidebar-overlay {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .sidebar-menu {
+            position: relative;
+            background: #fff;
+            z-index: 1;
+
+            .sidebar-menu-item {
+                display: flex;
+                align-items: baseline;
+
+                .sidebar-menu-name {
+                    margin-left: 1rem;
+                }
             }
         }
     }

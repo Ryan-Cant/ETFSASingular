@@ -5,12 +5,14 @@ import Popover from './Popover';
 
 interface IPopoverButtonProps {
     menuItems: IPopoverMenuItem[];
+    dropDownClassName?: string;
 }
 
-interface IPopoverMenuItem {
+export interface IPopoverMenuItem {
     text: string;
     subText?: string;
     onClick: () => void;
+    isDivider?: boolean;
 }
 
 @observer
@@ -29,12 +31,15 @@ export default class PopoverButton extends React.Component<IPopoverButtonProps> 
                     <i className="fa fa-angle-down"></i>
                 </div>
                 {this.show && this.anchorRef.current && 
-                    <Popover anchorElement={this.anchorRef.current} alignment="center" onHide={() => this.show = false} yOffset={10}>
+                    <Popover anchorElement={this.anchorRef.current} alignment="center" onHide={() => this.show = false} yOffset={10} className={this.props.dropDownClassName}>
                         {this.props.menuItems.map(menuItem => (
-                            <div className="popover-item" onClick={menuItem.onClick}>
-                                {menuItem.text}
-                                {menuItem.subText && <small>{menuItem.subText}</small>}
-                            </div>
+                            <>
+                                {menuItem.isDivider && <div className="popover-item-divider" />}
+                                <div className="popover-item" onClick={menuItem.onClick}>
+                                    {menuItem.text}
+                                    {menuItem.subText && <small>{menuItem.subText}</small>}
+                                </div>
+                            </>
                         ))}
                     </Popover>}
             </>

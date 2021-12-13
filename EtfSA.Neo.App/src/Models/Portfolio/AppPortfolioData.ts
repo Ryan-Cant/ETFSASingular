@@ -1,8 +1,9 @@
 import { Attributes, ModelBase, NeoModel } from '@singularsystems/neo-core';
+import { IPopoverMenuItem } from '../../App/Components/PopoverButton';
 import { AppService, Types } from '../../Services/AppService';
 import PortfolioCatalogue from '../Catalogue/PortfolioCatalogue';
-import { GraphData } from './GraphData';
-import GraphDataCriteria from './GraphDataCriteria';
+import { GraphData, IGraphData, IGraphSeries, TimeValue } from './GraphData';
+import GraphDataCriteria, { TimeRange } from './GraphDataCriteria';
 import { PortfolioBalance } from './PortfolioBalance';
 import { IValueByClass } from './ValueByClass';
 
@@ -58,6 +59,8 @@ export default class AppPortfolioData extends ModelBase {
         this.fetchGraphData();
     }
 
+    // Pie chart
+
     public get assetAllocationByClass(): IValueByClass[] | null {
         const balance = this.portfolioBalance;
         if (balance && this.portfolioCatalogue) {
@@ -82,7 +85,7 @@ export default class AppPortfolioData extends ModelBase {
         return null;
     }
 
-    // Graph data
+    // Line chart
 
     public graphCriteria = new GraphDataCriteria();
     public graphData: GraphData | null = null;
@@ -93,5 +96,78 @@ export default class AppPortfolioData extends ModelBase {
         const result = await this.graphTask.waitFor(this.porfolioApiClient.getGraphData(this.portfolioTypeId, this.graphCriteria.toQueryObject()));
 
         this.graphData = GraphData.fromJSObject<GraphData>(result.data);
+    }
+
+    public setLineGraphTimeRange(timeRange: TimeRange) {
+        if (timeRange !== this.graphCriteria.timeRange) {
+            this.graphCriteria.timeRange = timeRange;
+            this.fetchGraphData()
+        }
+    }
+
+    public get graphSeriesOptions(): IPopoverMenuItem[] {
+        const menuItems: IPopoverMenuItem[] = [];
+        menuItems.push({ text: "Summary", onClick: () => this.graphCriteria.seriesId = "" });
+        menuItems.push({ text: "By Asset Class", onClick: () => this.graphCriteria.seriesId = "ByClass" });
+
+        if (this.graphData) {
+            for (let instrument of this.graphData.instruments) {
+                menuItems.push({ text: instrument.instrumentName, onClick: () => this.graphCriteria.seriesId = instrument.instrumentCode });
+            }
+        }
+
+        if (menuItems.length > 2) {
+            menuItems[2].isDivider = true;
+        }
+
+        return menuItems;
+    }
+
+    public getGraphData(seriesId: string): IGraphData | null {
+        if (this.graphData) {
+            if (seriesId && this.graphData) {
+                if (seriesId === "ByClass") {
+                    return this.lineChartByClass;
+                }
+                const instrument = this.graphData.instruments.find(c => c.instrumentCode === seriesId);
+                if (instrument) {
+                    return { title: instrument.instrumentName, seriesData: [{ values: instrument.values }] };
+                } else {
+                    return null;
+                }
+            }
+            return { title: "Summary", seriesData: [{ values: this.graphData.totals }] };
+        }
+        return null;
+    }
+
+    private get lineChartByClass(): IGraphData {
+        const data = this.graphData!;
+
+        const byClass = data.instruments.groupBy(c => `${c.assetClassId ?? 0} ${c.regionId ?? 0}`, (k, i, d) => {
+            
+            const assetClass = this.portfolioCatalogue!.assetClasses.find(c => c.assetClassID === i.assetClassId) ?? "";
+            const region = this.portfolioCatalogue!.regions.find(c => c.regionID === i.regionId) ?? "";
+            
+            const allValues = new Map<number, TimeValue>();
+
+            for (let instrument of d) {
+                for (let point of instrument.values) {
+                    const timeValue = allValues.getOrAdd(point.valueDate.getTime(), k => {
+                        const timeValue = new TimeValue();
+                        timeValue.valueDate = new Date(k);
+                        return timeValue;
+                    });
+                    timeValue.value += point.value;
+                }
+            }
+
+            return { 
+                seriesName: (assetClass && region) ? `${region} ${assetClass}` : "Uncategorised",
+                values: Array.from(allValues.values()).sortBy(c => c.valueDate.getTime())
+            } as IGraphSeries;
+        });
+
+        return { title: "By Asset Class", seriesData: byClass.sortBy(c => c.values[c.values.length - 1].value, "desc") };
     }
 }

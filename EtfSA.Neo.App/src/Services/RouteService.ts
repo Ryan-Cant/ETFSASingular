@@ -9,7 +9,7 @@ import NotFound from '../App/Components/404NotFound';
 import LoggedOut from '../Views/Security/LoggedOut';
 import RegisterView from '../Views/Registration/RegisterView';
 import RegistrationActivation from '../Views/Registration/RegistrationActivationView';
-import Dashboard from '../Views/Dashboard';
+import Dashboard from '../Views/Dashboard/Dashboard';
 import ForgotPasswordView from '../Views/Security/ForgotPasswordView';
 import InvestorProfileView from '../Views/Investor/InvestorProfileView';
 import FAQView from '../Views/FAQView';

@@ -34,7 +34,12 @@ div.container-xl {
     z-index: 1;
     margin-bottom: 2rem;
     display: flex;
-    justify-content: space-between;
+   
+    > .container {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+    }
 
     .app-header-logo {
         position: absolute;
@@ -49,14 +54,8 @@ div.container-xl {
         text-align: right;  
     }
 
-    .app-hamburger-container {
+    .app-hamburger {
         display: none;
-        margin-right: 15px;
-        font-size: 24px;
-        align-items: center;
-        justify-content: center;
-        background: $darkCoal;
-        color: #fff;
         cursor: pointer;
     }
 
@@ -144,9 +143,14 @@ div.toast-container {
     }
 }
 @include media-breakpoint-down(sm) {
+    .app-header-panel {
+        .app-hamburger {
+            display: block;
+        }
+    }
     .app-footer {
         font-size: 12px;
-    }
+    }    
 }
 @include media-breakpoint-down(xs) {
 
