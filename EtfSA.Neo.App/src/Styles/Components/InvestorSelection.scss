@@ -11,9 +11,6 @@
                 line-height: 1;
             }
         }
-        .investor-name {
-            color: $text-light;
-        }
     }
     
     .investment-type-heading {
@@ -24,6 +21,10 @@
             font-weight: bold;
             line-height: 1;
         }
+    }
+
+    .sub-text {
+        color: $text-light;
     }
 }
 

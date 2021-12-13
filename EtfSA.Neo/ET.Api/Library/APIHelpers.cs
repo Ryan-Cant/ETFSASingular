@@ -55,6 +55,18 @@
       }
     }
 
+    public static IEnumerable<TModel> BuildList<TModel>(IEnumerable<object> cslaList)
+      where TModel: Models.APIModelBase, new()
+    {
+      return cslaList.Select(c =>
+      {
+        var model = new TModel();
+        BuildModelFromObject(model, c);
+        return model;
+      });
+    }
+
+
     public static void BuildReadOnlyModelFromObject(Models.APIModelBase Model, Singular.ISingularReadOnlyBase BusinessObject)
     {
       foreach (System.Reflection.PropertyInfo ModelProperty in Model.GetType().GetProperties())

@@ -112,21 +112,29 @@
       return result;
     }
 
-    [System.Web.Http.HttpGet]
+    [HttpGet]
+    [Route("instrument-provider-image")]
     [AllowAnonymous]
-    public HttpResponseMessage GetImage(int DocumentID)
+    public HttpResponseMessage GetInstrumentProviderImage([FromUri] int instrumentProviderId)
     {
-      var Image = Singular.Documents.Document.GetDocument(DocumentID);
-      var ImageStream = new MemoryStream(Image.Document);
-      var result = new HttpResponseMessage(HttpStatusCode.OK);
+      if (Lib.CommonData.Lists.InstrumentProviderList.Index.TryGetValue(instrumentProviderId, out var instrumentProvider)) 
+      {
+        var image = DocumentHelper.GetDocumentUnchecked(instrumentProvider.ImageID.Value);
+        var imageStream = new MemoryStream(image.Document);
+        var result = new HttpResponseMessage(HttpStatusCode.OK);
 
-      result.Content = new StreamContent(ImageStream);
-      result.Content.Headers.ContentType = new MediaTypeHeaderValue(Singular.Web.WebServices.FileDownloadHandler.GetMimeType(Image.DocumentName));
-      result.Headers.CacheControl = new CacheControlHeaderValue();
-      result.Headers.CacheControl.Public = true;
-      result.Headers.CacheControl.MaxAge = TimeSpan.FromDays(180d);
+        result.Content = new StreamContent(imageStream);
+        result.Content.Headers.ContentType = new MediaTypeHeaderValue(Singular.Web.WebServices.FileDownloadHandler.GetMimeType(image.DocumentName));
+        result.Headers.CacheControl = new CacheControlHeaderValue();
+        result.Headers.CacheControl.Public = true;
+        result.Headers.CacheControl.MaxAge = TimeSpan.FromDays(180d);
 
-      return result;
+        return result;
+      } 
+      else
+      {
+        return Request.CreateResponse(HttpStatusCode.BadRequest, "Instrument provider not found.");
+      }
     }
 
     /// <summary>

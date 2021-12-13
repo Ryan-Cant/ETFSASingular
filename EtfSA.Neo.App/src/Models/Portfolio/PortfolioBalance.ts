@@ -32,12 +32,13 @@ export class PortfolioBalance extends ApiModelBase {
     @Attributes.Float()
     public netContributions: number = 0.0;
 
-    @Attributes.Float()
-    public dividends: number = 0.0;
-
     public instruments = new List(PortfolioInstrumentBalance);
 
     // Client only properties / methods
+
+    public get hasInvestments() {
+        return this.cashAvailable > 0 || this.instruments.length > 0;
+    }
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
@@ -94,6 +95,14 @@ export class PortfolioInstrumentBalance extends ApiModelBase {
     public valuePending: number = 0.0;
 
     public hasTradeCosts: boolean = false;
+
+    @Attributes.Nullable()
+    public assetClassId: number | null = null;
+
+    @Attributes.Nullable()
+    public regionId: number | null = null;
+
+    public instrumentProviderId: number | null = null;
 
     // Client only properties / methods
 

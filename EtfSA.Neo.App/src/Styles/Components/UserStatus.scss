@@ -38,10 +38,6 @@
 
 @include media-breakpoint-down(lg) {
 
-    .app-user-name {
-        max-width: 100px;
-        max-width: fit-content;
-    }
 }
 @include media-breakpoint-down(sm) {
 

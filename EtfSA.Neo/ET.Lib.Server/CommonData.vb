@@ -246,11 +246,11 @@ Public Class CommonData
       End Get
     End Property
 
-    Public ReadOnly Property InstrumentProviderList As Maintenance.InstrumentProviderList
+    Public ReadOnly Property InstrumentProviderList As Maintenance.ROInstrumentProviderList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.InstrumentProviderList,
                             Function()
-                              Return Maintenance.InstrumentProviderList.GetInstrumentProviderList
+                              Return Maintenance.ROInstrumentProviderList.GetROInstrumentProviderList
                             End Function)
       End Get
     End Property

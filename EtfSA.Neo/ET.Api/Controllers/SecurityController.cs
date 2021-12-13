@@ -7,6 +7,7 @@
   using System.Web.Http;
   using ET.Api.Models.Investors;
   using ET.Api.Models.Security;
+  using ET.Api.Services;
   using ET.Lib.Investors;
   using ET.Lib.Security;
 
@@ -47,7 +48,13 @@
 
         if (loginResult.InvestorID != null)
         {
-          loginResult.Investor = InvestorLookup.Fetch(loginResult.InvestorID.Value);
+          loginResult.Investor = InvestorQueryService.GetInvestorLookup(loginResult.InvestorID.Value);
+
+          if (loginResult.Investor.InvestorStatusID == (int)Lib.CommonData.Enums.InvestorStatus.ReadyToInvest)
+          {
+            // Map the investors portfolios to global api contract ids for use in future api calls.
+            Lib.API.GlobalAPI.Contract.CreateContractMapping(identity);
+          }
         }
 
         return loginResult;

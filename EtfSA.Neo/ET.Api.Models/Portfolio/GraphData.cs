@@ -1,0 +1,35 @@
+﻿namespace ET.Api.Models
+{
+  using System;
+  using System.Collections.Generic;
+  using System.Text;
+  using ET.Api.Models.Enums;
+
+  public class GraphData
+  {
+    /// <summary>
+    /// Gets or sets the criteria used to fetch this data.
+    /// </summary>
+    public GraphDataCriteria Criteria { get; set; }
+
+    public List<TimeValue> Totals { get; set; } = new List<TimeValue>();
+
+    public IEnumerable<InstrumentSeries> Instruments { get; set; }
+  }
+
+  public class TimeValue
+  {
+    public DateTime ValueDate { get; set; }
+
+    public decimal Price { get; set; }
+
+    public decimal Value { get; set; }
+  }
+
+  public class InstrumentSeries
+  {
+    public string InstrumentCode { get; set; }
+
+    public List<TimeValue> Values { get; set; } = new List<TimeValue>();
+  }
+}

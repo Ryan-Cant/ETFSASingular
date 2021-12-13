@@ -190,18 +190,20 @@ Namespace API.GlobalAPI
 
     End Function
 
-    'Issue here with the new product name
-    'Friend Shared Function GetProductName(TaxFreeInd As Boolean) As String
+    Friend Shared Function GetPortfolioTypeIdFromProductName(ProductName As String) As CommonData.Enums.PortfolioTypeID
+      Dim ApiSettings = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings)
 
-    '  Dim product_name As String = ""
-    '  If TaxFreeInd Then
-    '    product_name = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).TaxFreeSavingsPlanName
-    '  Else
-    '    product_name = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).NormalInvestmentPlanName
-    '  End If
-    '  Return product_name
+      If String.Equals(ProductName, ApiSettings.NormalInvestmentPlanName, StringComparison.OrdinalIgnoreCase) Then
+        Return CommonData.Enums.PortfolioTypeID.Normal
+      ElseIf String.Equals(ProductName, ApiSettings.TaxFreeSavingsPlanName, StringComparison.OrdinalIgnoreCase) Then
+        Return CommonData.Enums.PortfolioTypeID.TaxFree
+      ElseIf String.Equals(ProductName, ApiSettings.RetirementAnnuityPlanName, StringComparison.OrdinalIgnoreCase) Then
+        Return CommonData.Enums.PortfolioTypeID.RetirementAnnuity
+      End If
 
-    'End Function
+      Return -1
+
+    End Function
 
     Friend Shared Function GetProductName(PortfolioTypeID As Integer) As String
 

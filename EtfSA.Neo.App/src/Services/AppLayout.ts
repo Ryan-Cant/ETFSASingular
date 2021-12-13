@@ -20,6 +20,10 @@ export enum ScreenSize {
 @injectable()
 export default class AppLayout {
 
+    public static get globalTaskRunner() {
+        return Views.ViewBase.currentView?.taskRunner;
+    }
+
     @observable.ref
     public currentScreenSize = ScreenSize.Medium;
 
@@ -84,7 +88,7 @@ export default class AppLayout {
             if (this.header) {
                 headerHeight = this.header.clientHeight + parseInt(window.getComputedStyle(this.header).marginBottom);
             }
-            this.contentPanel.style.minHeight = (window.innerHeight - headerHeight - this.footer!.clientHeight) + "px";
+            this.contentPanel.style.minHeight = (window.innerHeight - headerHeight - this.footer!.clientHeight - 1) + "px";
         }
     }
 

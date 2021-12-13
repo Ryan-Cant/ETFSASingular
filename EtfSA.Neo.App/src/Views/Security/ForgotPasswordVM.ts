@@ -1,7 +1,7 @@
 import { NeoModel, NotifyUtils } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import { AppService, Types } from '../../Services/AppService';
-import Home from '../Home';
+import Home from '../Dashboard';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import ForgotPassword from '../../Models/Security/ForgotPassword';
 import UpdatePassword from '../../Models/Security/UpdatePassword';

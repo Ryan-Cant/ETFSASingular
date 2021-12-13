@@ -6,6 +6,7 @@
   using System.Web;
   using System.Web.Http;
   using ET.Api.Models.Investors;
+  using ET.Api.Services;
 
   [RoutePrefix("api/investor-query")]
   public class InvestorQueryController : ApiController
@@ -20,7 +21,7 @@
     {
       var investorId = ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID ?? throw new InvalidOperationException("No investor selected");
 
-      return InvestorLookup.Fetch(investorId);
+      return InvestorQueryService.GetInvestorLookup(investorId);
     }
 
     /// <summary>

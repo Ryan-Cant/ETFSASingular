@@ -5,7 +5,7 @@ import { NotificationDuration } from '../../Models/Enums/NotificationDuration'
 import LoginDetails from '../../Models/Security/LoginDetails';
 import RegisterView from '../Registration/RegisterView';
 import LoginResult from '../../Models/Security/LoginResult';
-import Home from '../Home';
+import Home from '../Dashboard';
 
 @NeoModel
 export default class LoginVM extends Views.ViewModelBase {
@@ -16,7 +16,6 @@ export default class LoginVM extends Views.ViewModelBase {
         private securityApiClient = AppService.get(Types.ApiClients.SecurityApiClient),
         private authenticationService = AppService.get(Types.Services.AppAuthenticationService),
         private investorService = AppService.get(Types.Services.CurrentInvestorService),
-        private investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
         private navigation = AppService.get(Types.Neo.Routing.NavigationHelper),
     ) {
 
@@ -33,8 +32,10 @@ export default class LoginVM extends Views.ViewModelBase {
 
                 const appUser = this.authenticationService.storeUser(LoginResult.fromJSObject<LoginResult>(response.data));
 
-                this.investorService.setInvestor(appUser.userInfo.investor);
-    
+                if (this.investorService.investorData) {
+                    this.investorService.investorData.investor = appUser.userInfo.investor;
+                }
+                
                 this.notifications.addSuccess("Login Successful", null, NotificationDuration.Standard);
     
                 // The RouteView app component will redirect to the correct location if the user is in the wrong state.

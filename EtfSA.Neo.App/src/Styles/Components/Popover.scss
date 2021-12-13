@@ -56,3 +56,22 @@
         }
     }
 }
+
+.dropdown-menu {
+    border: 1px solid #eaedf7;
+    box-shadow: 0 4px 8px 0 rgba(28, 41, 90, 0.04);
+    border-radius: 10px;
+
+    .dropdown-item {
+        font-size: 15px;
+        border: 1px solid transparent;
+        border-left: none;
+        border-right: none;
+        color: $bs-primary;
+
+        &:hover {
+            border-color: #eaedf7;
+            background: #f4faff;
+        }
+    }
+}

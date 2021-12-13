@@ -22,6 +22,8 @@ export interface IDocumentApiClient {
      */
     fetchMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer>;
 
+    getInstrumentProviderImageUrl(instrumentProviderId: number): string;
+
     // Client only
 
     readonly allowedInvestorDocumentExtensions: string[];
@@ -44,6 +46,10 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
 
     public getInvestorDocument(documentType: DocumentType): AxiosPromise<Blob> {
         return this.axios.get(`${this.apiPath}/investor-document?documentType=${documentType}`, { responseType: "blob" });
+    }
+
+    public getInstrumentProviderImageUrl(instrumentProviderId: number) {
+        return `${this.apiPath}/instrument-provider-image?instrumentProviderId=${instrumentProviderId}`;
     }
 
     // Client only

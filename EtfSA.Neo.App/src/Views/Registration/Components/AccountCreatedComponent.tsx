@@ -4,7 +4,7 @@ import { observer } from 'mobx-react';
 import { ITaskRunner, NeoModel } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../../Services/AppService';
 import { injectable } from 'inversify';
-import Home from '../../Home';
+import Home from '../../Dashboard';
 
 export interface IAccountCreatedComponentProps {
     taskRunner: ITaskRunner;

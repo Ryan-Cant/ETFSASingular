@@ -16,6 +16,7 @@ import { IBankApiClient } from './ApiClients/BankApiClient';
 import { IBankAccountTypeApiClient } from './ApiClients/BankAccountTypeApiClient';
 import { ICountryApiClient } from './ApiClients/CountryApiClient';
 import CurrentInvestorService from './Services/CurrentInvestorService';
+import { ICatalogueApiClient } from './ApiClients/CatalogueApiClient';
 
 const Types = {
     ApiClients: {
@@ -29,6 +30,7 @@ const Types = {
         BankApiClient: new AppServices.ServiceIdentifier<IBankApiClient>("BankApiClient"),
         BankAccountTypeApiClient: new AppServices.ServiceIdentifier<IBankAccountTypeApiClient>("BankAccountTypeApiClient"),
         CountryApiClient: new AppServices.ServiceIdentifier<ICountryApiClient>("CountryApiClient"),
+        CatalogueApiClient: new AppServices.ServiceIdentifier<ICatalogueApiClient>("CatalogueApiClient"),
     },
     Services: {
         AppAuthenticationService: AppServices.NeoTypes.Security.AuthenticationService.asType<HeaderTokenAuthService>(),

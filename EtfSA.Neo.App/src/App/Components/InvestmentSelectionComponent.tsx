@@ -2,6 +2,8 @@ import { observer } from 'mobx-react';
 import React from 'react';
 import PopoverButton from './PopoverButton';
 import { AppService, Types } from "../../Services/AppService";
+import InvestorLinkedPortfolioLookup from '../../Models/Investors/InvestorLinkedPortfolioLookup';
+import AppLayout from '../../Services/AppLayout';
 
 interface IInvestmentSelectionComponentProps {
     hideInvestmentType?: boolean;
@@ -12,8 +14,14 @@ export default class InvestmentSelectionComponent extends React.Component<IInves
 
     private investorService = AppService.get(Types.Services.CurrentInvestorService);
 
+    private onPortfolioClick(portfolio: InvestorLinkedPortfolioLookup) {
+        this.investorService.investorData!.selectedPortfolio = portfolio;
+        AppLayout.globalTaskRunner!.waitFor(this.investorService.getPortfolioAsync());
+    }
+
     public render() {
-        const investorInfo = this.investorService.investor;
+        const investorData = this.investorService.investorData,
+            investorInfo = investorData?.investor;
 
         return investorInfo && (
             <div className="investor-selection-component">
@@ -22,13 +30,18 @@ export default class InvestmentSelectionComponent extends React.Component<IInves
                         <span>{investorInfo.investorType} Account</span>
                         <PopoverButton menuItems={[{ text: "No other linked accounts found.", onClick: () => {} }]} />
                     </div>
-                    <div className="investor-name">
+                    <div className="sub-text">
                         {investorInfo.fullName}
                     </div>
                 </div>
                 {!this.props.hideInvestmentType && <div className="investment-type-heading">
-                    <span>Investment Type</span>
-                    <PopoverButton menuItems={[{ text: "Coming soon...", onClick: () => {} }]} />
+                    <div>
+                        <span>Investment Type</span>
+                        <PopoverButton menuItems={ investorInfo.portfolioList.map(p => ({ text: p.portfolioType, onClick: () => this.onPortfolioClick(p) }))} />
+                    </div>
+                    <div className="sub-text">
+                        {investorData!.selectedPortfolio?.portfolioType ?? ""}
+                    </div>
                 </div>}
             </div>
         )

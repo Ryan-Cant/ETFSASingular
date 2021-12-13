@@ -34,6 +34,12 @@
       public decimal UnitsPending { get; set; } = 0m;
       public decimal ValuePending { get; set; } = 0m;
       public bool HasTradeCosts { get; set; }
+
+      public int? AssetClassId { get; set; }
+
+      public int? RegionId { get; set; }
+
+      public int? InstrumentProviderId { get; set; }
     }
   }
 }

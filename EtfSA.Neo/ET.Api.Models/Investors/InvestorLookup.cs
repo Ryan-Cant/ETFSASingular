@@ -16,9 +16,6 @@
 
     public string LastName { get; set; }
 
-    public static InvestorLookup Fetch(int investorId)
-    {
-      return Singular.CommandProc.GetObject<InvestorLookup>("GetProcs.getInvestorLookup", new { InvestorID = investorId });
-    }
+    public List<InvestorLinkedPortfolioLookup> PortfolioList { get; } = new List<InvestorLinkedPortfolioLookup>();
   }
 }

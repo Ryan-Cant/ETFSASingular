@@ -1,5 +1,8 @@
 ﻿Imports System.Math
+Imports ET.Api.Models
 Imports ET.Lib.API
+Imports ET.Lib.API.GlobalAPI.Contract
+Imports ET.Lib.Investors
 
 Namespace Integration
 
@@ -494,18 +497,27 @@ Namespace Integration
     Public Shared Function GetGlobalInstrumentBalance(PortfolioID As Integer, InstrumentID As Integer) As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
 
       Dim Investor = Investors.Investor.GetInvestor()
-      If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then Return Nothing
 
-      Dim Instrument = Maintenance.InstrumentList.GetInstrumentList(InstrumentID).FirstOrDefault
-      Dim GlobalBalance = GetInvestorPortfolioBalance(Investor, PortfolioID)
-      Dim GlobalInstrumentBalance As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance = Nothing
+      Dim PortfolioList As Investors.PortfolioList = PortfolioList.GetPortfolioList(Investor.InvestorID)
+      Dim Portfolio As Investors.Portfolio = PortfolioList.FirstOrDefault(Function(f) f.PortfolioID = PortfolioID)
+      Dim PortfolioLookup = New InvestorPortfolioLookup() With {.InvestorID = Investor.InvestorID, .IDNo = Investor.IDNo, .PortfolioID = Portfolio.PortfolioID, .PortfolioTypeID = Portfolio.PortfolioTypeID}
 
-      If GlobalBalance IsNot Nothing AndAlso GlobalBalance.Instruments.Count > 0 Then
-        GlobalInstrumentBalance = GlobalBalance.Instruments.Where(Function(f) If(Instrument.InvestableTypeID = CommonData.Enums.InvestableType.Instrument, f.InstrumentCode = Instrument.InstrumentCode, f.Instrument = Instrument.InstrumentName)).FirstOrDefault
-        If GlobalInstrumentBalance Is Nothing Then Singular.Web.WebError.LogError(New Exception("Unable to find GlobalInstrumentBalance for InstrumentID: " & InstrumentID & " for PortfolioID: " & PortfolioID))
+      Dim Contract = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
+
+      If Contract IsNot Nothing Then
+        Dim Instrument = Maintenance.InstrumentList.GetInstrumentList(InstrumentID).FirstOrDefault
+        Dim GlobalBalance = GetInvestorPortfolioBalance(PortfolioLookup, Contract)
+        Dim GlobalInstrumentBalance As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance = Nothing
+
+        If GlobalBalance IsNot Nothing AndAlso GlobalBalance.Instruments.Count > 0 Then
+          GlobalInstrumentBalance = GlobalBalance.Instruments.Where(Function(f) If(Instrument.InvestableTypeID = CommonData.Enums.InvestableType.Instrument, f.InstrumentCode = Instrument.InstrumentCode, f.Instrument = Instrument.InstrumentName)).FirstOrDefault
+          If GlobalInstrumentBalance Is Nothing Then Singular.Web.WebError.LogError(New Exception("Unable to find GlobalInstrumentBalance for InstrumentID: " & InstrumentID & " for PortfolioID: " & PortfolioID))
+        End If
+
+        Return GlobalInstrumentBalance
       End If
 
-      Return GlobalInstrumentBalance
+      Return Nothing
 
     End Function
 
@@ -520,95 +532,54 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CheckAvailableBalance_OLD(Investor As Investors.Investor, PortfolioID As Integer, InstrumentID As Integer, Amount As Decimal, NoOfUnits As Decimal) As Boolean
-
-      ' NB!!!! This currently only applies to a sale, if this changes,then we will need to include the Trade type in this function.
-
-      If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then Return False
-
-      Dim PendingInstrumentTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, True).Where(Function(f) f.InstrumentID = InstrumentID)
-      Dim PendingAmount As Decimal = 0.0
-      'Dim PendingUnits As Decimal = 0
-
-      For Each tr In PendingInstrumentTrades
-        If tr.Amount < 0 Then
-          PendingAmount += tr.Amount
-          ' PendingUnits += tr.NoOfUnits
-        End If
-      Next
-
-      Dim Instrument = Maintenance.InstrumentList.GetInstrumentList(InstrumentID).FirstOrDefault
-
-      Dim GlobalBalance = GetInvestorPortfolioBalance(Investor, PortfolioID)
-
-      Dim GlobalInstrumentBalance As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
-
-      If GlobalBalance IsNot Nothing AndAlso GlobalBalance.Instruments.Count > 0 Then
-
-        GlobalInstrumentBalance = GlobalBalance.Instruments.Where(Function(f) f.InstrumentCode = Instrument.InstrumentCode).FirstOrDefault
-
-        ' Check the balance is less than the trade threshold before allowing the trade to be processed.
-        If GlobalInstrumentBalance IsNot Nothing AndAlso Abs(Amount) <= (GlobalInstrumentBalance.ValueAvailable + PendingAmount) Then
-          Return True
-        Else
-          Return False
-        End If
-
-      End If
-
-      Return False
-
-    End Function
-
 #End Region
 
 #Region " Portfolio "
 
-    Public Shared Function GetInvestorPortfolioBalance(Investor As Investors.Investor, PortfolioID As Integer) As GlobalAPI.Contract.PortfolioBalance
+    Public Shared Function GetInvestorPortfolioBalance(portfolioData As InvestorPortfolioLookup, contract As ContractSummary) As GlobalAPI.Contract.PortfolioBalance
 
       Dim ContractBalances As GlobalAPI.Contract.PortfolioBalance
 
-      Dim PortfolioList = Investors.PortfolioList.GetPortfolioList(Investor.InvestorID)
-      Dim Portfolio = PortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).First
-
-      Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, True)
+      Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(portfolioData.PortfolioID, True)
 
       Dim Instruments = Maintenance.ROInstrumentList.GetROInstrumentList()
 
       Dim IRR As Decimal = 0
 
-      IRR = GlobalAPI.Contract.GetIRRCalculation(Investor.IDNo, Portfolio.PortfolioTypeID)
+      If Contract IsNot Nothing Then
+        IRR = GlobalAPI.Contract.GetIRRCalculation(Contract)
+      End If
+
       Dim ROTranSummary As Investors.ROTransactionSummaryList
 
       '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
       Dim NetContributions As Decimal = 0
       Try
-        ROTranSummary = Investors.ROTransactionSummaryList.GetROTransactionSummaryList(Investor.IDNo, Portfolio.PortfolioTypeID)
+        ROTranSummary = Investors.ROTransactionSummaryList.GetROTransactionSummaryList(portfolioData.IDNo, portfolioData.PortfolioTypeID)
         NetContributions = ROTranSummary.GetNetAmount()
       Catch ex As Exception
-        Singular.Web.WebError.LogError(ex, "GetROTransactionSummaryList", "Failed to get Net Contributions Value for Investor ID: " & Investor.IDNo)
+        Singular.Web.WebError.LogError(ex, "GetROTransactionSummaryList", "Failed to get Net Contributions Value for Investor ID: " & portfolioData.IDNo)
         NetContributions = 0.0
       End Try
 
-      '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
-      Dim Dividends As Decimal = 0
-      Try
-        Dividends = Investors.ROPortfolioDistributionList.GetROPortfolioDistributionList(Investor.IDNo, Portfolio.PortfolioTypeID).GetNetAmount()
-      Catch ex As Exception
-        Singular.Web.WebError.LogError(ex, "GetROPortfolioDistributionList", "Failed to get Dividend value for Investor ID: " & Investor.IDNo)
-        Dividends = 0.0
-      End Try
+      ' TODO: load dividends in a separate call
+      'Dim Dividends As Decimal = 0
+      'Try
+      '  Dividends = Investors.ROPortfolioDistributionList.GetROPortfolioDistributionList(Investor.IDNo, Portfolio.PortfolioTypeID).GetNetAmount()
+      'Catch ex As Exception
+      '  Singular.Web.WebError.LogError(ex, "GetROPortfolioDistributionList", "Failed to get Dividend value for Investor ID: " & Investor.IDNo)
+      '  Dividends = 0.0
+      'End Try
 
-      If Not API.GlobalAPI.Contract.CheckContract(Investor, PortfolioID, False) Then
+      If Contract Is Nothing Then
         ContractBalances = New GlobalAPI.Contract.PortfolioBalance
       Else
         ' Get available Balance from Global Take Global's pending trades into account as well.
-        ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Investor.IDNo, Portfolio.PortfolioTypeID, Instruments)
+        ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Instruments, Contract.id)
       End If
 
       ContractBalances.IRR = IRR
       ContractBalances.NetContributions = NetContributions
-      ContractBalances.Dividends = Dividends
       'Dim links = (From pt In PendingTrades
       '            Where Not String.IsNullOrEmpty(pt.self_link)
       '            Group By pt.self_link Into Group
@@ -663,8 +634,10 @@ Namespace Integration
       End If
 
       With ContractBalances
+        Dim MoneyMarketInstrument = Instruments.FirstOrDefault(Function(c) c.MoneyMarketInd)
+
         For Each i In ContractBalances.Instruments
-          If i.InstrumentCode = Maintenance.InstrumentList.GetInstrumentList(, True, , ).FirstOrDefault.InstrumentCode Then
+          If i.InstrumentCode = MoneyMarketInstrument.InstrumentCode Then
             .AvailableBalance += -i.ValueAvailable
             .CashAvailable += i.ValueTotal
           End If
@@ -673,6 +646,39 @@ Namespace Integration
       End With
 
       Return ContractBalances
+
+    End Function
+
+    Public Shared Function GetGraphData(criteria As GraphDataCriteria, contractId As String) As GraphData
+
+      Dim RawData = GlobalAPI.Contract.GetValueHistory(criteria, contractId)
+
+      Dim GraphData As New GraphData
+      Dim Instruments As New Dictionary(Of String, InstrumentSeries)
+
+      For Each ValueDate In RawData.Elements
+        GraphData.Totals.Add(New TimeValue With {.ValueDate = ValueDate.ValuationDate, .Value = ValueDate.Total.Number})
+
+        Dim InstrumentData = ValueDate.PortfolioValues.Elements.SelectMany(Function(c) c.Instruments.Elements)
+        For Each Instrument In InstrumentData
+
+          If Instrument.Price IsNot Nothing Then
+
+            Dim Series As InstrumentSeries = Nothing
+            If Not Instruments.TryGetValue(Instrument.Instrument.Code, Series) Then
+              Series = New InstrumentSeries With {.InstrumentCode = Instrument.Instrument.Code}
+              Instruments.Add(Instrument.Instrument.Code, Series)
+            End If
+
+            Series.Values.Add(New TimeValue() With {.ValueDate = ValueDate.ValuationDate, .Price = Instrument.Price.Number, .Value = Instrument.Value.Number})
+
+          End If
+        Next
+      Next
+
+      GraphData.Instruments = Instruments.Values
+
+      Return GraphData
 
     End Function
 

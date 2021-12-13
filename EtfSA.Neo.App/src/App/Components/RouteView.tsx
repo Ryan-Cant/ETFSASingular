@@ -27,18 +27,21 @@ class RouteView extends Routing.RouteView {
 
         if (!route.allowAnonymous) {
 
-            if (this.investorService.investor === null) {
-                return <div>Restoring profile...</div>
-            }
-            if (this.investorService.mustCompleteRegistration) {
-                return <Redirect to={this.navigation.getPathForView(RegisterView)} />
-            }
-            if (!this.investorService.readyToInvest && route.path !== investorProfileRoute.path) {
-                return <Redirect to={investorProfileRoute.path!} />
+            const investorData = this.investorService.investorData;
+            if (investorData) {
+                if (investorData.investor === null) {
+                    return <div>Restoring profile...</div>
+                }
+                if (investorData.mustCompleteRegistration) {
+                    return <Redirect to={this.navigation.getPathForView(RegisterView)} />
+                }
+                if (!investorData.readyToInvest && route.path !== investorProfileRoute.path) {
+                    return <Redirect to={investorProfileRoute.path!} />
+                }
             }
         }
 
-        return <route.component />;
+        return super.getAuthorisedComponent(route, path);
     }
 
     

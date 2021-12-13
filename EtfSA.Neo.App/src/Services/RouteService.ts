@@ -9,7 +9,7 @@ import NotFound from '../App/Components/404NotFound';
 import LoggedOut from '../Views/Security/LoggedOut';
 import RegisterView from '../Views/Registration/RegisterView';
 import RegistrationActivation from '../Views/Registration/RegistrationActivationView';
-import Home from '../Views/Home';
+import Dashboard from '../Views/Dashboard';
 import ForgotPasswordView from '../Views/Security/ForgotPasswordView';
 import InvestorProfileView from '../Views/Investor/InvestorProfileView';
 import FAQView from '../Views/FAQView';
@@ -27,7 +27,7 @@ export interface IAppMenuItem extends NeoRouting.IMenuRoute, IRouteExtensions {
     requiresReadyInvestor?: boolean;
 }
 
-export const dashboardRoute: IAppMenuItem = { name: "Home", path: "/", component: Home, icon: "chart-line", requiresReadyInvestor: true };
+export const dashboardRoute: IAppMenuItem = { name: "Dashboard", path: "/", component: Dashboard, icon: "chart-line", requiresReadyInvestor: true };
 export const investorProfileRoute: IAppMenuItem = { name: "Profile", path: "/investor/profile", component: InvestorProfileView, icon: "file-alt" };
 export const faqRoute: IAppMenuItem = { name: "Frequently asked questions", path: "/faq", component: FAQView, icon: "question", allowAnonymous: true };
 export const contactUsRoute: IAppMenuItem = { name: "Contact Us", path: "/contact-us", component: ContactUsView, icon: "phone", allowAnonymous: true };
