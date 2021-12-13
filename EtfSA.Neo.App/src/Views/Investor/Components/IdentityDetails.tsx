@@ -24,13 +24,17 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
 
                     <Neo.FormGroupInline bind={command.meta.idType} className="mt-4" suppressLabel radioList={{ enumType: IDType }} />
                     {command.idType !== null && 
-                        <Neo.FormGroup bind={command.meta.idNo} label={command.idType === IDType.Passport ? "Passport Number" : "ID Number"} />}
+                        <Neo.FormGroup bind={command.meta.idNo} label={command.idType === IDType.Passport ? "Passport Number" : "ID Number"} />
+                    }
+                    {command.idType === IDType.IDCard &&
+                        <Neo.FormGroup bind={command.meta.idCardCombined} label={"Document contains both sides of ID Card"} /> 
+                    }
                     
                 </Neo.Form>
 
                 {command.idType !== null &&
                     <div className="mt-4">
-                        <label>{command.idType === IDType.IDBook ? "ID Book" : (command.idType === IDType.IDCard ? "Front of your Card" : "Passport")}</label>
+                        <label>{command.idType === IDType.IDBook ? "ID Book" : (command.idType === IDType.IDCard ? command.idCardCombined ? "ID Card" :  "Front of your Card" : "Passport")}</label>
                         <Neo.FileContext
                             uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl()}
                             afterUpload={docId => command.documentId = docId}
@@ -48,7 +52,7 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
                         </Neo.FileContext>
                     </div>}
 
-                {command.idType !== null && command.idType === IDType.IDCard &&
+                {command.idType !== null && command.idType === IDType.IDCard && !command.idCardCombined &&
                     <div className="mt-4">
                         <label>Back of your Card</label>
                         <Neo.FileContext
