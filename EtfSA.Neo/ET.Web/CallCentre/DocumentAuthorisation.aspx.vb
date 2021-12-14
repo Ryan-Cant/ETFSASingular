@@ -94,6 +94,7 @@ Public Class DocumentAuthorisationVM
           .UserIDChanged = Singular.Security.CurrentIdentity.UserID
           .CreateDateTime = DateTime.Now
           .ChangeStatus = InvestorChangeStatus.OriginalRecord
+          .RequiresInvestmentAdvice = investor.RequiresInvestmentAdvice
         End With
 
         InvHistoryList.Save()
@@ -156,6 +157,7 @@ Public Class DocumentAuthorisationVM
           .UserIDChanged = Singular.Security.CurrentIdentity.UserID
           .CreateDateTime = DateTime.Now
           .ChangeStatus = InvestorChangeStatus.Pending
+          .RequiresInvestmentAdvice = investor.RequiresInvestmentAdvice
         End With
 
         InvHistoryList.Save()
