@@ -53,7 +53,7 @@ Public Class TAUSynchronisationScheduleProgram
       End If
 
     Catch ex As Exception
-      WriteProgress("Error synchronisating Prices data. " & Singular.Debug.RecurseExceptionMessage(ex))
+      WriteProgress("Error synchronising Prices data. " & Singular.Debug.RecurseExceptionMessage(ex))
     End Try
 
   End Sub
@@ -77,7 +77,7 @@ Public Class TAUSynchronisationScheduleProgram
       End If
 
     Catch ex As Exception
-      WriteProgress("Error synchronisating Investor Details data. " & Singular.Debug.RecurseExceptionMessage(ex))
+      WriteProgress("Error synchronising Investor Details data. " & Singular.Debug.RecurseExceptionMessage(ex))
     End Try
 
   End Sub
