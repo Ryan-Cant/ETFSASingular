@@ -110,6 +110,8 @@
     <Compile Include="BusinessObjects\API\GlobalAPI\JSON\LumpSumContribution.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\AggregatePortfolioValueAvailableModel.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\ContractModel.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\FeeModel.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\IFAFixedRate.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\ModelPortfolioModel.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\PortfolioHistory.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Person.vb" />

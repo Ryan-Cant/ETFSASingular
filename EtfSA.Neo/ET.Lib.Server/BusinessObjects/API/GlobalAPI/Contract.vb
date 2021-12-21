@@ -24,9 +24,8 @@ Namespace API.GlobalAPI
     ''' <param name="IDNo">SA ID number of the person</param>
     ''' <param name="investor_oid">Leave blank if unknown</param>
     ''' <param name="PortfolioTypeID"></param>
-    ''' <returns></returns>
     ''' <remarks></remarks>
-    Public Shared Function PostContract(IDNo As String, PortfolioTypeID As Integer, Optional investor_oid As String = "")
+    Public Shared Sub PostContract(IDNo As String, PortfolioTypeID As Integer, Optional investor_oid As String = "")
 
       Dim product_name As String = GlobalAPI.GetProductName(PortfolioTypeID)
 
@@ -38,14 +37,26 @@ Namespace API.GlobalAPI
       Dim fee_split As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).FeeSplitOID
       Dim fee_structure_name As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).FeeStructureName
       Dim brand_name As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).BrandName
-      Dim contract As New Contract.Post_Contract(Now.Date, agency_name, ifa_name, investor_oid, fee_split, fee_structure_name, product_name, brand_name)
+      Dim contract As New Post_Contract(Now.Date, agency_name, ifa_name, investor_oid, fee_split, fee_structure_name, product_name, brand_name)
 
-      Dim InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(contract, , False)
-      Dim result As String = GlobalAPI.GetResponseStreamResult(contract.GetMethod, HttpWebRequestType.POST, InputJson)
+      Dim InputJson As String = String.Empty
+      Dim result As String = String.Empty
+
+      InputJson = Web.Data.JSonWriter.SerialiseObject(contract, , False)
+      result = GlobalAPI.GetResponseStreamResult(contract.GetMethod, HttpWebRequestType.POST, InputJson)
 
       If Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).AutoApproveContract Then GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+      InputJson = result = String.Empty
 
-    End Function
+      Dim finacial_advice_fee As Decimal = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).FinancialAdviseFeePercentage
+      Dim ifa_fixed_rate As New FeeModel.IFAFixedFeeModel() With {.fee_event = "Ongoing Asset-based", .fee_name = "advisor_ongoing_fee", .fee_bases = "Annual Fee"}
+      Dim fees As New FeeModel(contract, "S Senke", DateTime.Now, ifa_fixed_rate, finacial_advice_fee)
+
+      InputJson = Web.Data.JSonWriter.SerialiseObject(fees, , False)
+      result = GlobalAPI.GetResponseStreamResult(fees.GetMethod, HttpWebRequestType.POST, InputJson)
+      GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+
+    End Sub
 
     Private Shared Function GetContractSummaries(IDNo As String) As List(Of ContractSummary)
 
