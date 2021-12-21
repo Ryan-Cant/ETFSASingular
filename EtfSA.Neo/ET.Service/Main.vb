@@ -22,7 +22,7 @@
     Me.AddProgram(New SMSScheduledProgram)
     Me.AddProgram(New HyphenScheduleProgram)
     Me.AddProgram(New StatementScheduleProgram)
-    Me.AddProgram(New GlobalInstrumentScheduleProgram)
+    Me.AddProgram(New TAUSynchronisationScheduleProgram)
     Me.AddProgram(New TradeRequestScheduleProgram)
     Me.AddProgram(New CheckQueryScheduleProgram)
 
