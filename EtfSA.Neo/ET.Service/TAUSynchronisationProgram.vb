@@ -12,12 +12,12 @@ Public Class TAUSynchronisationScheduleProgram
   End Sub
 
   Protected Overrides Function StartSchedule() As Boolean
-    WriteProgress("TAU Synchronisation Program")
+    WriteProgress("TAU Synchronisation Program Started")
     Return True
   End Function
 
   Protected Overrides Function StopSchedule() As Boolean
-    WriteProgress("TAU Synchronisation Program")
+    WriteProgress("TAU Synchronisation Program Stopped")
     Return True
   End Function
 
@@ -35,15 +35,15 @@ Public Class TAUSynchronisationScheduleProgram
     Try
 
       Dim IL = ET.Lib.Maintenance.InstrumentList.GetInstrumentList
-      Dim GlogalInstrumentList = Instrument.GetInstruments(Nothing, IL)
+      Dim GlobalInstrumentList = Instrument.GetInstruments(Nothing, IL)
 
       WriteProgress("Updating prices from TAU...")
 
-      For Each GlogalInstrument In GlogalInstrumentList
-        Dim i = IL.Where(Function(f) f.InstrumentCode.Trim.ToLower = GlogalInstrument.instrument.Trim.ToLower).FirstOrDefault
+      For Each GlobalInstrument In GlobalInstrumentList
+        Dim i = IL.Where(Function(f) f.InstrumentCode.Trim.ToLower = GlobalInstrument.instrument.Trim.ToLower).FirstOrDefault
         If i IsNot Nothing Then
-          i.SellPrice = GlogalInstrument.sell_price
-          i.BuyPrice = GlogalInstrument.buy_price
+          i.SellPrice = GlobalInstrument.sell_price
+          i.BuyPrice = GlobalInstrument.buy_price
         End If
       Next
 
@@ -53,7 +53,7 @@ Public Class TAUSynchronisationScheduleProgram
       End If
 
     Catch ex As Exception
-      WriteProgress("Error synchronising Prices data. " & Singular.Debug.RecurseExceptionMessage(ex))
+      WriteProgress("Error synchronising prices data. " & Singular.Debug.RecurseExceptionMessage(ex))
     End Try
 
   End Sub
