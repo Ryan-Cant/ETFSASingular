@@ -156,6 +156,10 @@ div.toast-container {
     border-radius: 8px;
 }
 
+.neo-file-drop-uploaded {
+    border: 2px solid #00c056;
+}
+
 .upload-icon {
     background-image: url("../assets/img/icon-upload.png");
     background-repeat: no-repeat;
@@ -185,6 +189,35 @@ div.toast-container {
     border: none;
 }
 
+.upload-completed-icon {
+    background-image: url("../assets/img/complete.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 100%;
+    height: 43px;
+    background-color: transparent;
+    border: none;
+    margin-top: 10px;
+    transition: none;
+}
+
+.upload-completed-icon:hover {
+    background-image: url("../assets/img/complete.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    border: none;
+}
+
+.upload-completed-icon:focus {
+    background-image: url("../assets/img/complete.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    border-color: transparent;
+    border: none;
+}
+
 .btn-primary.disabled,
 .btn-primary:disabled {
     background: #dce9f7;
@@ -193,10 +226,11 @@ div.toast-container {
 
 
 .upload-text {
-    color: #0080ff;
+    color: #636e95;
     text-align: center;
     margin-top: 15px;
     font-size: 14px;
+    font-weight: bold;
 }
 
 .file-type-text {
