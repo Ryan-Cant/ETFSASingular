@@ -38,8 +38,7 @@ export class ProofOfResidenceComponentVM extends Views.ViewModelBase {
 
     updateInvestorAddress() {
         this.taskRunner.run("Updating address details", async () => {
-            await this.investorApiClient.updateInvestorAddressDetail(this.command!.toJSObject());
-            
+            await this.investorApiClient.updateInvestorAddressDetail(this.command!.toJSObject());            
             this.notifications.addSuccess("Address Details", "Your address details have been successfully updated", NotificationDuration.Standard);
         });
     }
@@ -60,8 +59,6 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
 
     async updateInvestorAddress() {
         await this.viewModel.updateInvestorAddress();
-
-        this.viewModel.notifications.addSuccess("Address Details", "Your address details have been successfully updated", NotificationDuration.Standard);
         this.props.onRegisterStateChange(RegistrationState.BankDetails);
     }
 
