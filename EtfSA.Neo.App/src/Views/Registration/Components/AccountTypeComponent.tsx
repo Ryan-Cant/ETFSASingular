@@ -31,7 +31,6 @@ export class AccountTypeComponentVM extends Views.ViewModelBase {
     }
 
     public individualType: boolean = false;
-    public minorType: boolean = false;
     public companyType: boolean = false;
     public trustType: boolean = false;
     public clubType: boolean = false;
@@ -111,7 +110,6 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
                     <Neo.Card title="Choose your account type" >
                         <Neo.GridLayout md={1} lg={1}  >
                             <Neo.Input bind={this.props.viewModel.meta.individualType} label={"Individual"} />
-                            <Neo.Input bind={this.props.viewModel.meta.minorType} label={"Minor (coming soon)"} disabled={true} />
                             <Neo.Input bind={this.props.viewModel.meta.companyType} label={"Company (coming soon)"} disabled={true} />
                             <Neo.Input bind={this.props.viewModel.meta.trustType} label={"Trust (coming soon)"} disabled={true} />
                             <Neo.Input bind={this.props.viewModel.meta.clubType} label={"Club/Association/Stokvel (coming soon)"} disabled={true} />
