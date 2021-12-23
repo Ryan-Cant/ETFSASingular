@@ -69,8 +69,11 @@ export class ThirdPartyBankAccountDetails extends React.Component<IBankAccountDe
                                     afterUpload={docId => bankAccount.documentID = docId}
                                     allowedExtensions={this.documentApiClient.allowedInvestorDocumentExtensions}
                                     taskRunnerLoadingText={"Uploading Proof of Address"}>
-                                    <Neo.FileDropArea>
-                                        <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
+                                    <Neo.FileDropArea className={!bankAccount.documentID ? "neo-file-drop" : "neo-file-drop-uploaded"}>
+                                        <Neo.FileUploadButton className={!bankAccount.documentID ? "upload-icon" : "upload-completed-icon"}></Neo.FileUploadButton>
+                                        {bankAccount.documentID &&
+                                        <p className="upload-text">Upload complete</p>
+                                    }
                                         <p className="upload-text">Drag your file here or browse to {!bankAccount.documentID ? "upload" : "update"}.</p>
                                         <p className="file-type-text">Jpeg or pdf</p>
                                         <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
