@@ -29,7 +29,7 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
                         <div>
                             <Neo.FormGroup bind={taxDetail.meta.taxNumber} />
 
-                            {!readOnly && 
+                            {!readOnly &&
                                 <div className="upload-section mt-3">
                                     <label>SARS issued document</label>
                                     <Neo.FileContext
@@ -37,8 +37,11 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
                                         afterUpload={docId => taxDetail.documentId = docId}
                                         allowedExtensions={this.documentApiClient.allowedInvestorDocumentExtensions}
                                         taskRunnerLoadingText={"Uploading Tax Document"}>
-                                        <Neo.FileDropArea>
-                                            <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
+                                        <Neo.FileDropArea className={!taxDetail.documentId ? "neo-file-drop" : "neo-file-drop-uploaded"}>
+                                            <Neo.FileUploadButton className={!taxDetail.documentId ? "upload-icon" : "upload-completed-icon"}></Neo.FileUploadButton>
+                                            {taxDetail.documentId &&
+                                                <p className="upload-text">Upload complete</p>
+                                            }
                                             <p className="upload-text">Drag your file here or browse to {!taxDetail.documentId ? "upload" : "update"}.</p>
                                             <p className="file-type-text">Jpeg or pdf</p>
                                             <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
@@ -48,12 +51,12 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
                         </div>}
 
                     <hr className="my-4" />
-                    
+
                     <Neo.FormGroup bind={taxDetail.meta.hasForeignTaxDetails} label="Are you a resident for tax purposes anywhere other than South Africa?" radioList={{ items: YesNoList }} />
 
                     {taxDetail.hasForeignTaxDetails &&
                         <div className="additional-tax-countries mt-3">
-                            
+
                             {taxDetail.investorForeignTaxes.map(taxInfo => (
                                 <div key={taxInfo.entityIdentifier}>
                                     <Neo.FormGroup bind={taxInfo.meta.countryID} select={{ itemSource: this.appDataCache.countries }} />
@@ -67,14 +70,14 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
                                 </div>
                             ))}
 
-                            {!readOnly && 
+                            {!readOnly &&
                                 <div className="my-3 text-right">
                                     <ClickLink onClick={e => taxDetail.investorForeignTaxes.addNew()}>
                                         ADD ANOTHER COUNTRY
                                     </ClickLink>
                                 </div>}
                         </div>}
-                    </Neo.FormContext>
+                </Neo.FormContext>
             </div>
         )
     }
