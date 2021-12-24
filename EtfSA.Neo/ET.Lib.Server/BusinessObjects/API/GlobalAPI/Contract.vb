@@ -1,5 +1,6 @@
 ﻿Imports ET.Api.Models
 Imports ET.Lib.API.GlobalAPI.Models.AggregatePortfolio
+Imports ET.Lib.API.GlobalAPI.Models.Fees
 Imports Newtonsoft.Json
 Imports Newtonsoft.Json.Serialization
 
@@ -39,23 +40,35 @@ Namespace API.GlobalAPI
       Dim brand_name As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).BrandName
       Dim contract As New Post_Contract(Now.Date, agency_name, ifa_name, investor_oid, fee_split, fee_structure_name, product_name, brand_name)
 
-      Dim InputJson As String = String.Empty
-      Dim result As String = String.Empty
-
-      InputJson = Web.Data.JSonWriter.SerialiseObject(contract, , False)
-      result = GlobalAPI.GetResponseStreamResult(contract.GetMethod, HttpWebRequestType.POST, InputJson)
+      Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(contract, , False)
+      Dim result = GlobalAPI.GetResponseStreamResult(contract.GetMethod, HttpWebRequestType.POST, InputJson)
 
       If Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).AutoApproveContract Then GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
-      InputJson = result = String.Empty
 
+    End Sub
+
+    Public Shared Sub PostFees(contractNumber As String, description As String)
+
+      Dim currentFee = Fee.GetFeeModel(contractNumber)
       Dim finacial_advice_fee As Decimal = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).FinancialAdviseFeePercentage
-      Dim ifa_fixed_rate As New FeeModel.IFAFixedFeeModel() With {.fee_event = "Ongoing Asset-based", .fee_name = "advisor_ongoing_fee", .fee_bases = "Annual Fee"}
-      Dim fees As New FeeModel(contract, "S Senke", DateTime.Now, ifa_fixed_rate, finacial_advice_fee)
+      Dim feeBasisId As String = currentFee.ifa_fixed_fee_rules.elements.First.fee_basis.id
+      Dim feeEventId As String = currentFee.ifa_fixed_fee_rules.elements.First.fee_event.id
+      Dim feeNameId As String = currentFee.ifa_fixed_fee_rules.elements.First.fee_name.id
 
-      InputJson = Web.Data.JSonWriter.SerialiseObject(fees, , False)
-      result = GlobalAPI.GetResponseStreamResult(fees.GetMethod, HttpWebRequestType.POST, InputJson)
-      GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+      If currentFee.ifa_fixed_fee_rules.elements.First.fixed_rate.number <> finacial_advice_fee Then
 
+        Dim ifa_fixed_fee_rules As New IFAFixedFeeRule(finacial_advice_fee, feeBasisId, feeEventId, feeNameId)
+        Dim newFee As New Fee(contractNumber, description, Now, ifa_fixed_fee_rules)
+
+        Dim InputJson = Web.Data.JSonWriter.SerialiseObject(newFee, , False)
+        Dim result = GlobalAPI.GetResponseStreamResult(newFee.GetMethod, HttpWebRequestType.POST, InputJson)
+
+        If Not String.IsNullOrEmpty(result) Then
+          Dim submitResponse = GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
+          GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(submitResponse).links, "approve")
+        End If
+
+      End If
     End Sub
 
     Private Shared Function GetContractSummaries(IDNo As String) As List(Of ContractSummary)
@@ -140,11 +153,17 @@ Namespace API.GlobalAPI
             Person.PostPerson(Investor, Portfolio)
           Else
             'create the contract
-            Contract.PostContract(Investor.IDNo, Portfolio.PortfolioTypeID)
+            PostContract(Investor.IDNo, Portfolio.PortfolioTypeID)
+
+            If Investor.RequiresInvestmentAdvice Then
+              Dim description = Investor.FirstName.Substring(0, 1) + " " + Investor.Surname
+              PostFees(contractSummary.number, description)
+            End If
+
           End If
           'check again if the contractSummary has been created
           System.Threading.Thread.Sleep(1000)
-          contractSummary = Contract.GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
+          contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
           If contractSummary IsNot Nothing Then
             ' Set this to true if the contractSummary did not exist and we added it.
             WasAdded = True
