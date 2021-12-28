@@ -78,7 +78,7 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
                     <Neo.GridLayout md={2} lg={2}  >
                         <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.jurisdiction} />
                         <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.duration} />
-                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.year} />
+                        <Neo.NumberInput bind={viewModel.politicalSensitivity.meta.year} style={{textAlign: 'left'}} max={9999} min={1900} />
                         <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.position} />
                     </Neo.GridLayout>
                 </Neo.Card>

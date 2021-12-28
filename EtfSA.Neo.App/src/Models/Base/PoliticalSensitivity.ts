@@ -14,8 +14,8 @@ export default class PoliticalSensitivity extends APIModelBase {
 
     public duration: string = "";
 
-    @Attributes.Integer()
-    public year: number = 0;
+    @Attributes.Nullable()
+    public year: number | null = null;
 
     public position: string = "";
 
@@ -23,6 +23,11 @@ export default class PoliticalSensitivity extends APIModelBase {
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
+
+        rules.failWhen(ps => ps.jurisdiction.trim().length === 0 && ps.associatedInd, "Jurisdiction is required")  
+        rules.failWhen(ps => ps.duration.trim().length === 0 && ps.associatedInd, "Duration is required")  
+        rules.failWhen(ps => ps.year === null && ps.associatedInd, "Year is required")  
+        rules.failWhen(ps => ps.position.trim().length === 0 && ps.associatedInd, "Position is required")  
     }
 
     public toString(): string {
