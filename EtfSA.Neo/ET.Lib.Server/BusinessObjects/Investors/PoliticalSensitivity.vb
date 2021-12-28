@@ -92,16 +92,16 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared YearProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.Year, "Year", 0)
+    Public Shared YearProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Year, "Year", "")
     ''' <summary>
     ''' Gets and sets the Year value
     ''' </summary>
     <Display(Name:="Year", Description:="")>
-    Public Property Year() As Integer
+    Public Property Year() As String
       Get
         Return GetProperty(YearProperty)
       End Get
-      Set(ByVal Value As Integer)
+      Set(ByVal Value As String)
         SetProperty(YearProperty, Value)
       End Set
     End Property
@@ -230,7 +230,7 @@ Namespace Investors
           LoadProperty(AssociatedIndProperty, .GetBoolean(2))
           LoadProperty(JurisdictionProperty, .GetString(3))
           LoadProperty(DurationProperty, .GetString(4))
-          LoadProperty(YearProperty, .GetInt32(5))
+          LoadProperty(YearProperty, .GetString(5))
           LoadProperty(PositionProperty, .GetString(6))
           LoadProperty(CreatedByProperty, .GetInt32(7))
           LoadProperty(CreatedDateTimeProperty, .GetSmartDate(8))

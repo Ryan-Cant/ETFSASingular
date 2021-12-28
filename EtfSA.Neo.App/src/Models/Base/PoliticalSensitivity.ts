@@ -14,8 +14,7 @@ export default class PoliticalSensitivity extends APIModelBase {
 
     public duration: string = "";
 
-    @Attributes.Nullable()
-    public year: number | null = null;
+    public year: string= "";
 
     public position: string = "";
 
@@ -26,7 +25,7 @@ export default class PoliticalSensitivity extends APIModelBase {
 
         rules.failWhen(ps => ps.jurisdiction.trim().length === 0 && ps.associatedInd, "Jurisdiction is required")  
         rules.failWhen(ps => ps.duration.trim().length === 0 && ps.associatedInd, "Duration is required")  
-        rules.failWhen(ps => ps.year === null && ps.associatedInd, "Year is required")  
+        rules.failWhen(ps => ps.year.trim().length === 0 && ps.associatedInd, "Year is required")  
         rules.failWhen(ps => ps.position.trim().length === 0 && ps.associatedInd, "Position is required")  
     }
 
