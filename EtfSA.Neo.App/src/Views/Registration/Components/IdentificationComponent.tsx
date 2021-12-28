@@ -33,6 +33,7 @@ export class IdentificationComponentVM extends Views.ViewModelBase {
         super(taskRunner);
 
         this.command = new UpdateIdentityCommand(investor.investorID);
+        this.command.idNo = investor.idNo;
     }
 
     
