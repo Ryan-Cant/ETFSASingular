@@ -64,8 +64,7 @@ Namespace API.GlobalAPI
         Dim result = GlobalAPI.GetResponseStreamResult(newFee.GetMethod, HttpWebRequestType.POST, InputJson)
 
         If Not String.IsNullOrEmpty(result) Then
-          Dim submitResponse = GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
-          GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(submitResponse).links, "approve")
+          GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
         End If
 
       End If
