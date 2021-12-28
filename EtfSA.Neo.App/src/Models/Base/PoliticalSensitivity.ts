@@ -1,4 +1,4 @@
-import { Attributes, NeoModel, Validation } from '@singularsystems/neo-core';
+import { NeoModel, Validation } from '@singularsystems/neo-core';
 import APIModelBase from '../Library/APIModelBase';
 
 @NeoModel

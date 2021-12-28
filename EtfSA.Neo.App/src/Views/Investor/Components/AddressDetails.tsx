@@ -30,15 +30,18 @@ export class UpdatableAddressDetails extends React.Component<IUpdatableAddressDe
                         afterUpload={docId => command.documentId = docId}
                         allowedExtensions={this.documentApiClient.allowedInvestorDocumentExtensions}
                         taskRunnerLoadingText={"Uploading Proof of Address"}>
-                        <Neo.FileDropArea>
-                            <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
+                        <Neo.FileDropArea className={!command.documentId ? "neo-file-drop" : "neo-file-drop-uploaded"}>
+                            <Neo.FileUploadButton className={!command.documentId ? "upload-icon" : "upload-completed-icon"}></Neo.FileUploadButton>
+                            {command.documentId &&
+                                <p className="upload-text">Upload complete</p>
+                            }
                             <p className="upload-text">Drag your file here or browse to {!command.documentId ? "upload" : "update"}.</p>
                             <p className="file-type-text">Jpeg or pdf</p>
                             <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
                         </Neo.FileDropArea>
                     </Neo.FileContext>
                 </div>
-            </div> 
+            </div>
         )
     }
 }
@@ -57,13 +60,13 @@ export class AddressDetails extends React.Component<IAddressDetailsProps> {
         const { addressDetail, maxColumns, readOnly } = this.props;
 
         return (
-            <Neo.FormContext allReadOnly={readOnly}> 
+            <Neo.FormContext allReadOnly={readOnly}>
                 <Neo.FormGroup bind={addressDetail.meta.addressLine1} label={"Building or complex"} />
                 <Neo.FormGroup bind={addressDetail.meta.addressLine2} label={"Street address 1"} />
                 <Neo.FormGroup bind={addressDetail.meta.addressLine3} label={"Street address 2"} />
                 <Neo.FormGroup bind={addressDetail.meta.suburb} />
                 <Neo.FormGroup bind={addressDetail.meta.city} />
-                
+
                 <Neo.GridLayout md={maxColumns} >
                     <Neo.FormGroup bind={addressDetail.meta.provinceID} select={{ itemSource: this.appDataCache.provinces }} />
                     <Neo.FormGroup bind={addressDetail.meta.postalCode} maxLength={10} />
