@@ -214,16 +214,21 @@
     public APIResponse ForgotPassword([FromBody] Models.ForgotPassword ForgotPasswordModel)
     {
       var Response = new APIResponse();
-      Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(ForgotPasswordModel.EmailAddress);
 
-      if (!Response.Success)
+      var cProc = new Singular.CommandProc("cmdFetchUserEmailAddress");
+      cProc.Parameters.AddWithValue("@Username", ForgotPasswordModel.Username);
+      cProc.CommandType = CommandType.StoredProcedure;
+      cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
+      cProc = cProc.Execute();
+
+      var EmailAddress = cProc.DataRowValue != null ? cProc.DataRowValue.ToString() : "";
+
+      // Force response.success to always be true so that the username used is always seen to be correct.
+      if (EmailAddress.Length != 0) {
+        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(EmailAddress);
+      } else
       {
-        var ae = new APIValidationMessage();
-        ae.Detail = "Forgot Password Email not sent";
-        ae.PrimaryProperty = "ForgotPassword";
-        var ApiErrorList = new List<Api.APIValidationMessage>();
-        ApiErrorList.Add(ae);
-        Response.APIValidationMessageList = ApiErrorList;
+        Response.Success = true;
       }
 
       return Response;
