@@ -862,7 +862,7 @@ Namespace Integration
 
     Public Shared Function GenerateForgotPasswordEmail(EmailAddress As String) As Boolean
 
-      Dim Success As Boolean = False
+      Dim Success As Boolean = True
       Try
         Dim Salt As String = GenerateVerificationEmailSalt(EmailAddress, CommonData.Enums.EmailVerificationType.ForgotPassword)
         Dim ForgotPasswordLink As String
@@ -877,8 +877,6 @@ Namespace Integration
                                                                                  CommonData.Enums.CommunicationPreferenceType.Email, {"ResetPasswordLink"}, {ForgotPasswordLink})
           .SendAndSave()
         End With
-
-        Success = True
 
       Catch ex As Exception
         Throw ex

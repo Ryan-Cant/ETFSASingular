@@ -39,10 +39,10 @@ export default class ForgotPasswordView extends ETViewBase<ForgotPasswordVM, For
                         <Neo.Form onSubmit={() => this.viewModel.resetPassword()}>
                             <Neo.GridLayout md={1} lg={1}  >
                                 <div className="mb-5">
-                                    <p>Please enter the e-mail address you used to register to retrieve your password</p>
+                                    <p>Please enter the username you used to register to retrieve your password</p>
                                 </div>
                                 
-                                <Neo.FormGroup label="Your Email Address" bind={viewModel.forgotPassword.meta.emailAddress} />
+                                <Neo.FormGroup label="Your Username" bind={viewModel.forgotPassword.meta.username} />
 
                                 <div className="text-right">
                                     <Neo.Button disabled={!viewModel.forgotPassword.isValid} isSubmit>Submit</Neo.Button>
