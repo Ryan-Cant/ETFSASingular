@@ -32,13 +32,10 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Investor", Description:=""),
     Required(ErrorMessage:="Investor required")>
-    Public Property InvestorID() As Integer?
+    Public ReadOnly Property InvestorID() As Integer?
       Get
-        Return GetProperty(InvestorIDProperty)
+        Return GetParent.InvestorID
       End Get
-      Set(ByVal Value As Integer?)
-        SetProperty(InvestorIDProperty, Value)
-      End Set
     End Property
 
     Public Shared AssociatedIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.AssociatedInd, "Associated", False)
@@ -86,16 +83,16 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared YearProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.Year, "Year", 0)
+    Public Shared YearProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Year, "Year", "")
     ''' <summary>
     ''' Gets and sets the Year value
     ''' </summary>
     <Display(Name:="Year", Description:="")>
-    Public Property Year() As Integer
+    Public Property Year() As String
       Get
         Return GetProperty(YearProperty)
       End Get
-      Set(ByVal Value As Integer)
+      Set(ByVal Value As String)
         SetProperty(YearProperty, Value)
       End Set
     End Property
@@ -197,13 +194,17 @@ Namespace Investors
     Public Sub New()
 
       MarkAsChild()
+    End Sub
 
+    Public Sub New(dr As SafeDataReader)
+
+      MarkAsChild()
+      Fetch(dr)
     End Sub
 
     Friend Shared Function GetPoliticalSensitivity(dr As SafeDataReader) As PoliticalSensitivity
 
-      Dim p As New PoliticalSensitivity()
-      p.Fetch(dr)
+      Dim p As New PoliticalSensitivity(dr)
       Return p
 
     End Function
@@ -228,7 +229,7 @@ Namespace Investors
           LoadProperty(AssociatedIndProperty, .GetBoolean(2))
           LoadProperty(JurisdictionProperty, .GetString(3))
           LoadProperty(DurationProperty, .GetString(4))
-          LoadProperty(YearProperty, .GetInt32(5))
+          LoadProperty(YearProperty, .GetString(5))
           LoadProperty(PositionProperty, .GetString(6))
           LoadProperty(CreatedByProperty, .GetInt32(7))
           LoadProperty(CreatedDateTimeProperty, .GetSmartDate(8))
@@ -242,14 +243,14 @@ Namespace Investors
     End Sub
 
     Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
-      Dim investorID As Integer = GetParent.InvestorID OrElse Security.ETWebSecurity.CurrentIdentity.InvestorID
+
       If Me.IsNew Then
         LoadProperty(CreatedByProperty, Settings.CurrentUser.UserID)
       End If
 
       AddPrimaryKeyParam(cm, PoliticalSensitivityIDProperty)
 
-      cm.Parameters.AddWithValue("@InvestorID", investorID)
+      cm.Parameters.AddWithValue("@InvestorID", GetParent.InvestorID)
       cm.Parameters.AddWithValue("@AssociatedInd", GetProperty(AssociatedIndProperty))
       cm.Parameters.AddWithValue("@Jurisdiction", GetProperty(JurisdictionProperty))
       cm.Parameters.AddWithValue("@Duration", GetProperty(DurationProperty))
