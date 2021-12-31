@@ -46,7 +46,7 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
             var response = await this.viewModel.politicalSensitivityApiClient.saveInvestorPoliticalSensitivity(this.viewModel.politicalSensitivity.toJSObject());
             if (response.data) {
                 if (response.data.success) {
-                    this.viewModel.notifications.addSuccess("Political Sensitivity", "You have been successfully updated your political sensitivity", NotificationDuration.Standard);
+                    this.viewModel.notifications.addSuccess("Political Sensitivity", "You have successfully updated your political sensitivity", NotificationDuration.Standard);
                     this.props.onRegisterStateChange(RegistrationState.ProofOfResidence);
                 }
             } else {
@@ -87,7 +87,7 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
                     <Neo.Input bind={viewModel.meta.agree} label={"I undertake to notify etfSA in writing if these circumstances change"} disabled={viewModel.yesNoSelection === null} />
                     
                     <div className="my-4">
-                        <Neo.Button onClick={this.putPoliticalSensitivity.bind(this)} disabled={!viewModel.agree}>NEXT STEP</Neo.Button>
+                        <Neo.Button onClick={this.putPoliticalSensitivity.bind(this)} disabled={!viewModel.agree || !viewModel.politicalSensitivity.isValid}>NEXT STEP</Neo.Button>
                     </div>
                 </Neo.Card>
             </div>

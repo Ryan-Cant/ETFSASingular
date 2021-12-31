@@ -23,23 +23,30 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
                 <Neo.Form>
 
                     <Neo.FormGroupInline bind={command.meta.idType} className="mt-4" suppressLabel radioList={{ enumType: IDType }} />
-                    {command.idType !== null && 
-                        <Neo.FormGroup bind={command.meta.idNo} label={command.idType === IDType.Passport ? "Passport Number" : "ID Number"} />}
-                    
+                    {command.idType !== null &&
+                        <Neo.FormGroup bind={command.meta.idNo} label={command.idType === IDType.Passport ? "Passport Number" : "ID Number"} />
+                    }
+                    {command.idType === IDType.IDCard &&
+                        <Neo.FormGroup bind={command.meta.idCardCombined} label={"Document contains both sides of ID Card"} />
+                    }
+
                 </Neo.Form>
 
                 {command.idType !== null &&
                     <div className="mt-4">
-                        <label>{command.idType === IDType.IDBook ? "ID Book" : (command.idType === IDType.IDCard ? "Front of your Card" : "Passport")}</label>
+                        <label>{command.idType === IDType.IDBook ? "ID Book" : (command.idType === IDType.IDCard ? command.idCardCombined ? "ID Card" : "Front of your Card" : "Passport")}</label>
                         <Neo.FileContext
                             uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl()}
                             afterUpload={docId => command.documentId = docId}
                             allowedExtensions={this.documentApiClient.allowedInvestorDocumentExtensions}
                             taskRunnerLoadingText={"Uploading ID"}>
 
-                            <Neo.FileDropArea className="test">
-                                <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
+                            <Neo.FileDropArea className={!command.documentId && !command.additionalDocumentId ? "neo-file-drop" : "neo-file-drop-uploaded"}>
+                                <Neo.FileUploadButton className={!command.documentId ? "upload-icon" : "upload-completed-icon"}></Neo.FileUploadButton>
                                 <p className="upload-text">
+                                    {command.documentId &&
+                                        <p className="upload-text">Upload complete</p>
+                                    }
                                     Drag {command.idType === IDType.IDCard ? "the front of your card" : "your file"} here or browse to {!command.documentId ? "upload" : "update"}.
                                 </p>
                                 <p className="file-type-text">Jpeg or pdf</p>
@@ -48,15 +55,18 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
                         </Neo.FileContext>
                     </div>}
 
-                {command.idType !== null && command.idType === IDType.IDCard &&
+                {command.idType !== null && command.idType === IDType.IDCard && !command.idCardCombined &&
                     <div className="mt-4">
                         <label>Back of your Card</label>
                         <Neo.FileContext
                             uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl()}
                             afterUpload={docId => command.additionalDocumentId = docId}
                             allowedExtensions={this.documentApiClient.allowedInvestorDocumentExtensions}>
-                            <Neo.FileDropArea>
-                                <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
+                            <Neo.FileDropArea className={!command.additionalDocumentId ? "neo-file-drop" : "neo-file-drop-uploaded"}>
+                                <Neo.FileUploadButton className={!command.additionalDocumentId ? "upload-icon" : "upload-completed-icon"}></Neo.FileUploadButton>
+                                {command.additionalDocumentId &&
+                                <p className="upload-text">Upload complete</p>
+                            }
                                 <p className="upload-text">Drag the back of your card here or browse to {!command.additionalDocumentId ? "upload" : "update"}.</p>
                                 <p className="file-type-text">Jpeg or pdf</p>
                                 <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
