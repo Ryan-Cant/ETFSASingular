@@ -89,7 +89,9 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
                     <div className="register-bank-details">
 
                         <h4 className="mb-4">Your bank details</h4>
-                        
+
+                        {/* <p> <span style={{ color: "red" }}>*</span> indicates a required field</p> */}
+
                         <BankAccountDetails bankAccount={viewModel.investorBankDetail} />
 
                         <Neo.Checkbox bind={viewModel.meta.addThirdPartyDetails} label={"Would you like to add a 3rd party bank account for debit orders?"} />
@@ -98,7 +100,7 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
                             <div>
                                 <h4 className="my-4">Adding a 3rd party bank account for debit orders</h4>
 
-                                <ThirdPartyBankAccountDetails bankAccount={viewModel.investorThirdPartyBankDetail} />
+                                <ThirdPartyBankAccountDetails bankAccount={viewModel.investorThirdPartyBankDetail} hideRequiredStatement={true} />
                             </div>}
 
                         <div className="my-4">

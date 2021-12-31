@@ -23,11 +23,11 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
         return (
             <div>
                 <Neo.FormContext allReadOnly={readOnly}>
-
+                <p> <span style={{ color: "red" }}>*</span> indicates a required field</p>
                     <Neo.FormGroup bind={taxDetail.meta.isRegisteredForLocalTax} label="Are you registered for tax" radioList={{ items: YesNoList }} />
                     {taxDetail.isRegisteredForLocalTax &&
                         <div>
-                            <Neo.FormGroup bind={taxDetail.meta.taxNumber} />
+                            <Neo.FormGroup bind={taxDetail.meta.taxNumber} label={<p><span style={{ color: "red" }}>*</span> Tax Number</p>} />
 
                             {!readOnly &&
                                 <div className="upload-section mt-3">
@@ -59,8 +59,8 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
 
                             {taxDetail.investorForeignTaxes.map(taxInfo => (
                                 <div key={taxInfo.entityIdentifier}>
-                                    <Neo.FormGroup bind={taxInfo.meta.countryID} select={{ itemSource: this.appDataCache.countries }} />
-                                    <Neo.FormGroup bind={taxInfo.meta.taxNumber} />
+                                    <Neo.FormGroup bind={taxInfo.meta.countryID} select={{ itemSource: this.appDataCache.countries }} label={<p><span style={{ color: "red" }}>*</span> Country</p>} />
+                                    <Neo.FormGroup bind={taxInfo.meta.taxNumber} label={<p><span style={{ color: "red" }}>*</span> Tax Number</p>} />
                                     {taxDetail.investorForeignTaxes.length > 1 && !readOnly &&
                                         <div className="mb-3">
                                             <ClickLink onClick={e => taxDetail.removeForeignTaxItem(taxInfo)}>

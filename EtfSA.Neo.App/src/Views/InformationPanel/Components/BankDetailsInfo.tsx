@@ -101,7 +101,7 @@ export class ThirdPartyBankDetailsEditModal extends React.Component<IAccountIden
 
                 {(bankDetails: InvestorBankDetail) => (
                     <div>
-                        <ThirdPartyBankAccountDetails bankAccount={bankDetails} />
+                        <ThirdPartyBankAccountDetails bankAccount={bankDetails} hideRequiredStatement={true} />
                     </div>
                 )}
             </Neo.Modal>

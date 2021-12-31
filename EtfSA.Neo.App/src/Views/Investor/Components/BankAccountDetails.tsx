@@ -9,6 +9,7 @@ import DocumentHandler from '../../../Services/DocumentHandler';
 interface IBankAccountDetailsProps {
     bankAccount: InvestorBankDetail;
     readOnly?: boolean;
+    hideRequiredStatement?: boolean;
 }
 
 export default class BankAccountDetails extends React.Component<IBankAccountDetailsProps> {
@@ -16,17 +17,18 @@ export default class BankAccountDetails extends React.Component<IBankAccountDeta
     private appDataCache = AppService.get(Types.Services.AppDataCache);
 
     public render() {
-        const { bankAccount, readOnly } = this.props;
+        const { bankAccount, readOnly, hideRequiredStatement } = this.props;
 
         return (
             <div>
-                <Neo.FormGroup 
-                    bind={bankAccount.meta.bankID} 
+                <p hidden={readOnly || hideRequiredStatement}> <span style={{ color: "red" }}>*</span> indicates a required field</p>
+                <Neo.FormGroup
+                    bind={bankAccount.meta.bankID}
                     readOnly={readOnly}
-                    select={{ itemSource: this.appDataCache.banks, onItemSelected: bank => bankAccount.setBranchCode(bank) }} />
-                <Neo.FormGroup bind={bankAccount.meta.bankAccountTypeID} readOnly={readOnly} select={{ itemSource: this.appDataCache.bankAccountTypes }} />
-                <Neo.FormGroup bind={bankAccount.meta.accountNo} readOnly={readOnly} label={"Account Number"} />
-                <Neo.FormGroup display={bankAccount.meta.branchCode} label={"Branch code"} />
+                    select={{ itemSource: this.appDataCache.banks, onItemSelected: bank => bankAccount.setBranchCode(bank) }} label={<p><span hidden={readOnly} style={{ color: "red" }}>* </span>Bank</p>} />
+                <Neo.FormGroup bind={bankAccount.meta.bankAccountTypeID} readOnly={readOnly} select={{ itemSource: this.appDataCache.bankAccountTypes }} label={<p><span hidden={readOnly} style={{ color: "red" }}>* </span>Bank account type</p>} />
+                <Neo.FormGroup bind={bankAccount.meta.accountNo} readOnly={readOnly} label={<p><span hidden={readOnly} style={{ color: "red" }}>* </span>Account Number</p>} />
+                <Neo.FormGroup display={bankAccount.meta.branchCode} label={<p><span hidden={readOnly} style={{ color: "red" }}>* </span>Branch code</p>} />
             </div>
         )
     }
@@ -44,42 +46,44 @@ export class ThirdPartyBankAccountDetails extends React.Component<IBankAccountDe
     }
 
     public render() {
-        const { bankAccount, readOnly } = this.props;
+        const { bankAccount, readOnly, hideRequiredStatement } = this.props;
 
         return (
             <div>
-                <Neo.FormGroup bind={bankAccount.meta.accountName} readOnly={readOnly} label={"Account holder name"} />
+                <p hidden={readOnly || hideRequiredStatement}> <span style={{ color: "red" }}>*</span> indicates a required field</p>
 
-                <BankAccountDetails bankAccount={bankAccount} readOnly={readOnly} />
-                
-                <Neo.FormGroup bind={bankAccount.meta.thirdPartyIDNo} readOnly={readOnly} label={"ID Number"} />
+                <Neo.FormGroup bind={bankAccount.meta.accountName} readOnly={readOnly} label={<p><span hidden={readOnly} style={{ color: "red" }}>*</span>Account holder name</p>} />
 
-                {!readOnly && 
+                <BankAccountDetails bankAccount={bankAccount} readOnly={readOnly} hideRequiredStatement={true} />
+
+                <Neo.FormGroup bind={bankAccount.meta.thirdPartyIDNo} readOnly={readOnly} label={<p><span hidden={readOnly} style={{ color: "red" }}>* </span>ID Number</p>} />
+
+                {!readOnly &&
                     <div className="debit-order-authority">
                         <h4 className="mt-4">Debit order authority</h4>
-                        
-                            <p>You will need to download, complete and upload the form below</p>
-                            
-                            <Neo.Button task={this.downloadTask} variant="link" className="btn-link-inline" onClick={() => this.downloadDebitOrderAuthorityForm()}>DOWNLOAD DEBIT ORDER AUTHORITY FORM</Neo.Button>
-                            
-                            <div className="upload-section mt-3">
-                                <label>Upload completed debit order authority form</label>
-                                <Neo.FileContext
-                                    uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl()}
-                                    afterUpload={docId => bankAccount.documentID = docId}
-                                    allowedExtensions={this.documentApiClient.allowedInvestorDocumentExtensions}
-                                    taskRunnerLoadingText={"Uploading Proof of Address"}>
-                                    <Neo.FileDropArea className={!bankAccount.documentID ? "neo-file-drop" : "neo-file-drop-uploaded"}>
-                                        <Neo.FileUploadButton className={!bankAccount.documentID ? "upload-icon" : "upload-completed-icon"}></Neo.FileUploadButton>
-                                        {bankAccount.documentID &&
+
+                        <p>You will need to download, complete and upload the form below</p>
+
+                        <Neo.Button task={this.downloadTask} variant="link" className="btn-link-inline" onClick={() => this.downloadDebitOrderAuthorityForm()}>DOWNLOAD DEBIT ORDER AUTHORITY FORM</Neo.Button>
+
+                        <div className="upload-section mt-3">
+                            <label>Upload completed debit order authority form</label>
+                            <Neo.FileContext
+                                uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl()}
+                                afterUpload={docId => bankAccount.documentID = docId}
+                                allowedExtensions={this.documentApiClient.allowedInvestorDocumentExtensions}
+                                taskRunnerLoadingText={"Uploading Proof of Address"}>
+                                <Neo.FileDropArea className={!bankAccount.documentID ? "neo-file-drop" : "neo-file-drop-uploaded"}>
+                                    <Neo.FileUploadButton className={!bankAccount.documentID ? "upload-icon" : "upload-completed-icon"}></Neo.FileUploadButton>
+                                    {bankAccount.documentID &&
                                         <p className="upload-text">Upload complete</p>
                                     }
-                                        <p className="upload-text">Drag your file here or browse to {!bankAccount.documentID ? "upload" : "update"}.</p>
-                                        <p className="file-type-text">Jpeg or pdf</p>
-                                        <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
-                                    </Neo.FileDropArea>
-                                </Neo.FileContext>
-                            </div>
+                                    <p className="upload-text">Drag your file here or browse to {!bankAccount.documentID ? "upload" : "update"}.</p>
+                                    <p className="file-type-text">Jpeg or pdf</p>
+                                    <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
+                                </Neo.FileDropArea>
+                            </Neo.FileContext>
+                        </div>
                     </div>}
             </div>
         )
