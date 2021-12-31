@@ -62,7 +62,7 @@ textarea
         End With
         With .Helpers.Button(Singular.Web.DefinedButtonType.Save)
           .AddBinding(Singular.Web.KnockoutBindingString.click, "Save()")
-          .Enable = Function(c) c.SelectedInvestor IsNot Nothing AndAlso c.SelectedInvestor.IsDirty
+          .Enable = Function(c) c.SelectedInvestor IsNot Nothing AndAlso c.SelectedInvestor.IsDirty AndAlso c.SelectedInvestor.IsValid
         End With
       End With
 
@@ -142,7 +142,7 @@ textarea
                 .FirstRow.AddColumn(Function(c) c.Duration)
                 .FirstRow.AddColumn(Function(c) c.Year)
                 .FirstRow.AddColumn(Function(c) c.Position)
-                .FirstRow.AddColumn(Function(c) c.InvestorID)
+                .FirstRow.AddColumn(Function(c) c.Jurisdiction)
               End With
 
             End With
@@ -154,9 +154,8 @@ textarea
 
   <script type="text/javascript">
     function Save() {
-      ViewModel.CallServerMethod('Save', ViewModel.SelectedInvestor.Serialise(), function(data) {
-
-      })
+      Singular.SendCommand('Save', ViewModel.SelectedInvestor.Serialise(), function (result) {
+      });
     }
 
     function Find() {

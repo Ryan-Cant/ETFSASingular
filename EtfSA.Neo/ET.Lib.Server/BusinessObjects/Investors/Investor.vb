@@ -31,8 +31,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the User value
     ''' </summary>
-    <Display(Name:="User", Description:=""),
-    Required(ErrorMessage:="Userd required")>
+    <Display(Name:="User", Description:="")>
     Public ReadOnly Property UserID() As Integer?
       Get
         Return GetProperty(UserIDProperty)

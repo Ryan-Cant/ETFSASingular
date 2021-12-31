@@ -65,9 +65,8 @@ Namespace Investors
 
     Public Sub New()
 
-      ' must have parameter-less constructor
-
     End Sub
+
 
     Public Shared Function GetPoliticalSensitivityList() As PoliticalSensitivityList
 

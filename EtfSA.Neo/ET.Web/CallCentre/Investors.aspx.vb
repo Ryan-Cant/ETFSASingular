@@ -25,7 +25,7 @@
         Case "Find"
           InvestorList = [Lib].Investors.InvestorList.GetInvestorList(IDNo:=CommandArgs.ClientArgs)
         Case "Save"
-          SelectedInvestor.TrySave()
+          SelectedInvestor.TrySave(GetType([Lib].Investors.InvestorList))
       End Select
     End Sub
   End Class

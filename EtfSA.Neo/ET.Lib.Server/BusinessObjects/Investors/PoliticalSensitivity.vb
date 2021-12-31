@@ -30,8 +30,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Investor value
     ''' </summary>
-    <Display(Name:="Investor", Description:=""),
-    Required(ErrorMessage:="Investor required")>
+    <Display(Name:="Investor", Description:="")>
     Public ReadOnly Property InvestorID() As Integer?
       Get
         Return GetParent.InvestorID
