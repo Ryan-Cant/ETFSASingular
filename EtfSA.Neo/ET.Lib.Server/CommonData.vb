@@ -371,6 +371,11 @@ Public Class CommonData
       OriginalRecord = 3
     End Enum
 
+    Public Enum InvestorType As Integer
+      Individual = 1
+      Other = 2
+    End Enum
+
   End Class
 
   Shared Sub New()

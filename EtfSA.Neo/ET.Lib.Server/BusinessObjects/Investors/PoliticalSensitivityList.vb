@@ -32,7 +32,7 @@ Namespace Investors
 
     Public Overrides Function ToString() As String
 
-      Return "Political Sensitivitys"
+      Return "Political Sensitivities"
 
     End Function
 
@@ -44,9 +44,15 @@ Namespace Investors
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
+      Public Property InvestorID As Integer
+
       Public Sub New()
 
 
+      End Sub
+
+      Public Sub New(InvestorID As Integer)
+        Me.InvestorID = InvestorID
       End Sub
 
     End Class
@@ -69,6 +75,12 @@ Namespace Investors
 
     End Function
 
+    Public Shared Function GetPoliticalSensitivityList(InvestorID As Integer) As PoliticalSensitivityList
+
+      Return DataPortal.Fetch(Of PoliticalSensitivityList)(New Criteria() With {.InvestorID = InvestorID})
+
+    End Function
+
     Protected Sub Fetch(sdr As SafeDataReader)
 
       Me.RaiseListChangedEvents = False
@@ -88,7 +100,7 @@ Namespace Investors
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getPoliticalSensitivityList"
-            cm.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
+            cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

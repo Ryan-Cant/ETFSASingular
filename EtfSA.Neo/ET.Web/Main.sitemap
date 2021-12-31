@@ -10,7 +10,8 @@
     <siteMapNode title="Call Centre Admin">
       <siteMapNode title="Operator Comments" roles="Call Centre Admin.Operator Comments" url="~/CallCentre/OperatorComments.aspx" loggedin ="true"></siteMapNode>
       <siteMapNode title="Document Authorisation" roles="Call Centre Admin.Document Authorisation" url="~/CallCentre/DocumentAuthorisation.aspx" loggedin ="true"></siteMapNode>
-      <siteMapNode title="Investor Details" roles="Call Centre Admin.Access Investor Details" url="~/CallCentre/InvestorDetails.aspx" loggedin ="true"></siteMapNode>
+      <siteMapNode title="Investor Requests" roles="Call Centre Admin.Access Investor Details" url="~/CallCentre/InvestorDetails.aspx" loggedin ="true"></siteMapNode>
+      <siteMapNode title="Investors" roles="Call Centre Admin.Access Investor Details" url="~/CallCentre/Investors.aspx" loggedin ="true"></siteMapNode>
       <siteMapNode title="Banking Details Authorisation" roles ="Call Centre Admin.Banking Details Authorisation" url="~/CallCentre/BankingDetailsAuthorisation.aspx" loggedin="true"></siteMapNode>
     </siteMapNode>
 

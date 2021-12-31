@@ -182,7 +182,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Investor Type value
     ''' </summary>
-    <Display(Name:="Investor Type", Description:="")>
+    <Display(Name:="Investor Type", Description:=""), Singular.DataAnnotations.DropDownWeb(GetType(CommonData.Enums.InvestorType))>
     Public Property InvestorTypeID() As Integer?
       Get
         Return GetProperty(InvestorTypeIDProperty)
@@ -605,6 +605,19 @@ Namespace Investors
         Return GetProperty(InvestorForeignTaxListProperty)
       End Get
     End Property
+
+    Public Shared PoliticalSensitivityListProperty As PropertyInfo(Of PoliticalSensitivityList) = RegisterProperty(Of PoliticalSensitivityList)(Function(c) c.PoliticalSensitivityList, "Political Sensitivity List")
+    Public ReadOnly Property PoliticalSensitivityList() As PoliticalSensitivityList
+      Get
+        If GetProperty(PoliticalSensitivityListProperty) Is Nothing Then
+          LoadProperty(PoliticalSensitivityListProperty, PoliticalSensitivityList.NewPoliticalSensitivityList())
+        End If
+        Return GetProperty(PoliticalSensitivityListProperty)
+      End Get
+    End Property
+
+    Public Property Username As String
+
 #End Region
 
 #Region " Methods "
@@ -828,6 +841,7 @@ Namespace Investors
           LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(35))
           LoadProperty(ForeignInvestorProperty, .GetBoolean(36))
           LoadProperty(TaxDocumentIDProperty, .GetValue(37))
+          Username = .GetString(38)
         End With
       End Using
 
@@ -916,7 +930,12 @@ Namespace Investors
         UpdateChild(GetProperty(InvestorForeignTaxListProperty))
       End If
 
+
       UpdateChild(InvestorDocumentList)
+
+      If Me.PoliticalSensitivityList IsNot Nothing AndAlso Me.PoliticalSensitivityList.IsDirty Then
+        UpdateChild(GetProperty(PoliticalSensitivityListProperty))
+      End If
 
     End Sub
 
