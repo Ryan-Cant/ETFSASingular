@@ -100,7 +100,7 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
                             <div>
                                 <h4 className="my-4">Adding a 3rd party bank account for debit orders</h4>
 
-                                <ThirdPartyBankAccountDetails bankAccount={viewModel.investorThirdPartyBankDetail} hideRequiredStatement={true} />
+                                <ThirdPartyBankAccountDetails bankAccount={viewModel.investorThirdPartyBankDetail} registration={true}  />
                             </div>}
 
                         <div className="my-4">

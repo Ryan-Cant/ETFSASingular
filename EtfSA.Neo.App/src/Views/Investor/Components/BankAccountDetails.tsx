@@ -9,6 +9,7 @@ import DocumentHandler from '../../../Services/DocumentHandler';
 interface IBankAccountDetailsProps {
     bankAccount: InvestorBankDetail;
     readOnly?: boolean;
+    registration?: boolean;
     hideRequiredStatement?: boolean;
 }
 
@@ -46,11 +47,11 @@ export class ThirdPartyBankAccountDetails extends React.Component<IBankAccountDe
     }
 
     public render() {
-        const { bankAccount, readOnly, hideRequiredStatement } = this.props;
+        const { bankAccount, readOnly, registration } = this.props;
 
         return (
             <div>
-                <p hidden={readOnly || hideRequiredStatement}> <span style={{ color: "red" }}>*</span> indicates a required field</p>
+                <p hidden={readOnly || registration}> <span style={{ color: "red" }}>*</span> indicates a required field</p>
 
                 <Neo.FormGroup bind={bankAccount.meta.accountName} readOnly={readOnly} label={<p><span hidden={readOnly} style={{ color: "red" }}>*</span>Account holder name</p>} />
 
