@@ -215,17 +215,11 @@
     {
       var Response = new APIResponse();
 
-      var cProc = new Singular.CommandProc("cmdFetchUserEmailAddress");
-      cProc.Parameters.AddWithValue("@Username", ForgotPasswordModel.Username);
-      cProc.CommandType = CommandType.StoredProcedure;
-      cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
-      cProc = cProc.Execute();
-
-      var EmailAddress = cProc.DataRowValue != null ? cProc.DataRowValue.ToString() : "";
+      var emailAddress = Singular.CommandProc.GetDataValue("cmdProcs.cmdFetchUserEmailAddress", new String[] { "@Username"}, new Object[] { ForgotPasswordModel.Username});
 
       // Force response.success to always be true so that the username used is always seen to be correct.
-      if (EmailAddress.Length != 0) {
-        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(EmailAddress);
+      if (emailAddress != null && emailAddress.ToString().Length != 0) {
+        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(emailAddress.ToString());
       } else
       {
         Response.Success = true;
