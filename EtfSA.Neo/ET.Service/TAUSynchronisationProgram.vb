@@ -25,7 +25,7 @@ Public Class TAUSynchronisationScheduleProgram
 
     SyncPrices()
     SyncInvestorDetails()
-
+    UpdateFeeOverrides()
   End Sub
 
   Private Sub SyncPrices()
@@ -78,6 +78,40 @@ Public Class TAUSynchronisationScheduleProgram
 
     Catch ex As Exception
       WriteProgress("Error synchronising Investor Details data. " & Singular.Debug.RecurseExceptionMessage(ex))
+    End Try
+
+  End Sub
+
+  Private Sub UpdateFeeOverrides()
+
+    Dim LastRunDate As Date = JobManager.GetLastRunTime(TAUSyncJob.Daily).JobDate.Date
+
+    Try
+
+      If LastRunDate = Date.MinValue Then
+        LastRunDate = New Date(1900, 1, 1)
+      End If
+
+      If Now.Date > LastRunDate Then
+        WriteProgress("Updating TAU contract fee configuration...")
+        Dim investorList = [Lib].Investors.ReadOnly.ROReadyToInvestInvestorList.GetROReadyToInvestInvestorList(LastRunDate)
+        Dim investorPortfolioList = [Lib].Investors.PortfolioList.GetPortfolioList().Where(Function(c) investorList.Any(Function(i) i.InvestorID = c.InvestorID))
+
+        For Each i In investorList
+          Dim description = i.FirstName.Substring(0, 1) + " " + i.Surname
+
+          For Each p In investorPortfolioList
+            Dim contractSummary = Contract.GetContractSummary(i.IDNo, p.PortfolioTypeID)
+            Contract.PostFees(contractSummary.number, description)
+          Next
+        Next
+
+        JobManager.MarkJobComplete(TAUSyncJob.Daily, Now)
+        WriteProgress("Contract fee configurations were updated successfully.")
+      End If
+
+    Catch ex As Exception
+      WriteProgress("Error updating contract fee configurations. " & Singular.Debug.RecurseExceptionMessage(ex))
     End Try
 
   End Sub
