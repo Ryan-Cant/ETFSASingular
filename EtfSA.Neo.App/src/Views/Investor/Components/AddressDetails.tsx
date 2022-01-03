@@ -61,16 +61,16 @@ export class AddressDetails extends React.Component<IAddressDetailsProps> {
 
         return (
             <Neo.FormContext allReadOnly={readOnly}>
-                <p hidden={readOnly}> <span style={{ color: "red" }}>* </span>indicates a required field</p>
+                <p hidden={readOnly}> <span className="required-indicator">* </span>indicates a required field</p>
                 <Neo.FormGroup bind={addressDetail.meta.addressLine1} label={"Building or complex"} />
-                <Neo.FormGroup bind={addressDetail.meta.addressLine2} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Street address 1</div>} />
+                <Neo.FormGroup bind={addressDetail.meta.addressLine2} label={<><span hidden={readOnly} className="required-indicator">* </span>Street address 1</>} />
                 <Neo.FormGroup bind={addressDetail.meta.addressLine3} label={"Street address 2"} />
-                <Neo.FormGroup bind={addressDetail.meta.suburb} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Suburb</div>} />
-                <Neo.FormGroup bind={addressDetail.meta.city} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>City</div>} />
+                <Neo.FormGroup bind={addressDetail.meta.suburb} label={<><span hidden={readOnly} className="required-indicator">* </span>Suburb</>} />
+                <Neo.FormGroup bind={addressDetail.meta.city} label={<><span hidden={readOnly} className="required-indicator">* </span>City</>} />
 
                 <Neo.GridLayout md={maxColumns} >
-                    <Neo.FormGroup bind={addressDetail.meta.provinceID} select={{ itemSource: this.appDataCache.provinces }} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Province</div>} />
-                    <Neo.FormGroup bind={addressDetail.meta.postalCode} maxLength={10} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Postal code</div>} />
+                    <Neo.FormGroup bind={addressDetail.meta.provinceID} select={{ itemSource: this.appDataCache.provinces }} label={<><span hidden={readOnly} className="required-indicator">* </span>Province</>} />
+                    <Neo.FormGroup bind={addressDetail.meta.postalCode} maxLength={10} label={<><span hidden={readOnly} className="required-indicator">* </span>Postal code</>} />
                 </Neo.GridLayout>
             </Neo.FormContext>
         )

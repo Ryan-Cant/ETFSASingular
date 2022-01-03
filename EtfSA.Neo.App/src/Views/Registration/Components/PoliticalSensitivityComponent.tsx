@@ -81,21 +81,21 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
                 <p> <span style={{ color: "red" }}>* </span>indicates a required field</p>
 
                 <Neo.FormGroup bind={viewModel.meta.yesNoSelection}
-                    label={<div><span style={{color: "red"}}>* </span>I consider myself to be, or to be associated with a DPIP or FPPO?</div>}
+                    label={<><span className="required-indicator">* </span>I consider myself to be, or to be associated with a DPIP or FPPO?</>}
                     radioList={{ enumType: YesNo }}
                     onChange={this.setAssociation.bind(this)} />
 
                 <Neo.Card className="political-sensitivities-info" hidden={viewModel.yesNoSelection === YesNo.No || viewModel.yesNoSelection === null}>
                     <Neo.GridLayout md={2} lg={2}  >
-                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.jurisdiction} label={<div><span style={{color: "red"}}>* </span>Jurisdiction</div>} />
-                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.duration} label={<div><span style={{color: "red"}}>* </span>Duration</div>} />
-                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.year} label={<div><span style={{color: "red"}}>* </span>Year</div>} />
-                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.position} label={<div><span style={{color: "red"}}>* </span>Position</div>} />
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.jurisdiction} label={<><span className="required-indicator">* </span>Jurisdiction</>} />
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.duration} label={<><span className="required-indicator">* </span>Duration</>} />
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.year} label={<><span className="required-indicator">* </span>Year</>} />
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.position} label={<><span className="required-indicator">* </span>Position</>} />
                     </Neo.GridLayout>
                 </Neo.Card>
 
                 <Neo.Card className="notify-etfsa-checkbox">                
-                    <Neo.FormGroup bind={viewModel.meta.agree} label={<div><span style={{color: "red"}}>* </span>I undertake to notify etfSA in writing if these circumstances change</div>} style={{ color: this.tcTextColor() }} disabled={viewModel.yesNoSelection === null} />
+                    <Neo.FormGroup bind={viewModel.meta.agree} label={<><span className="required-indicator">* </span>I undertake to notify etfSA in writing if these circumstances change</>} style={{ color: this.tcTextColor() }} disabled={viewModel.yesNoSelection === null} />
 
                     <div className="my-4">
                         <Neo.Button onClick={this.putPoliticalSensitivity.bind(this)} disabled={!viewModel.agree || !viewModel.politicalSensitivity.isValid}>NEXT STEP</Neo.Button>

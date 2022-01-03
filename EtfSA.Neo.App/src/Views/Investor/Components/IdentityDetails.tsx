@@ -21,10 +21,10 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
             <div className="upload-section">
 
                 <Neo.Form>
-                <p> <span style={{color: "red"}}>* </span>indicates a required field</p>
+                <p> <span className="required-indicator">* </span>indicates a required field</p>
                     <Neo.FormGroupInline bind={command.meta.idType} className="mt-4" suppressLabel radioList={{ enumType: IDType }} />
                     {command.idType !== null &&
-                        <Neo.FormGroup bind={command.meta.idNo} label={<div><span style={{color: "red"}}>* </span> {command.idType === IDType.Passport ? "Passport Number" : "ID Number"} </div>} />
+                        <Neo.FormGroup bind={command.meta.idNo} label={<><span className="required-indicator">* </span> {command.idType === IDType.Passport ? "Passport Number" : "ID Number"} </>} />
                     }
                     {command.idType === IDType.IDCard &&
                         <Neo.FormGroup bind={command.meta.idCardCombined} label={"Document contains both sides of ID Card"} />

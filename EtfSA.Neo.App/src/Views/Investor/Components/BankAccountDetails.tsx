@@ -22,14 +22,14 @@ export default class BankAccountDetails extends React.Component<IBankAccountDeta
 
         return (
             <div>
-                <p hidden={readOnly || hideRequiredStatement}> <span style={{ color: "red" }}>* </span>indicates a required field</p>
+                <p hidden={readOnly || hideRequiredStatement}> <span className="required-indicator">* </span>indicates a required field</p>
                 <Neo.FormGroup
                     bind={bankAccount.meta.bankID}
                     readOnly={readOnly}
-                    select={{ itemSource: this.appDataCache.banks, onItemSelected: bank => bankAccount.setBranchCode(bank) }} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Bank</div>} />
-                <Neo.FormGroup bind={bankAccount.meta.bankAccountTypeID} readOnly={readOnly} select={{ itemSource: this.appDataCache.bankAccountTypes }} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Bank account type</div>} />
-                <Neo.FormGroup bind={bankAccount.meta.accountNo} readOnly={readOnly} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Account Number</div>} />
-                <Neo.FormGroup display={bankAccount.meta.branchCode} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Branch code</div>} />
+                    select={{ itemSource: this.appDataCache.banks, onItemSelected: bank => bankAccount.setBranchCode(bank) }} label={<><span hidden={readOnly} className="required-indicator">* </span>Bank</>} />
+                <Neo.FormGroup bind={bankAccount.meta.bankAccountTypeID} readOnly={readOnly} select={{ itemSource: this.appDataCache.bankAccountTypes }} label={<><span hidden={readOnly} className="required-indicator">* </span>Bank account type</>} />
+                <Neo.FormGroup bind={bankAccount.meta.accountNo} readOnly={readOnly} label={<><span hidden={readOnly} className="required-indicator">* </span>Account Number</>} />
+                <Neo.FormGroup display={bankAccount.meta.branchCode} label={<><span hidden={readOnly} className="required-indicator">* </span>Branch code</>} />
             </div>
         )
     }
@@ -53,11 +53,11 @@ export class ThirdPartyBankAccountDetails extends React.Component<IBankAccountDe
             <div>
                 <p hidden={readOnly || registration}> <span style={{ color: "red" }}>* </span>indicates a required field</p>
 
-                <Neo.FormGroup bind={bankAccount.meta.accountName} readOnly={readOnly} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Account holder name</div>} />
+                <Neo.FormGroup bind={bankAccount.meta.accountName} readOnly={readOnly} label={<><span hidden={readOnly} className="required-indicator">* </span>Account holder name</>} />
 
                 <BankAccountDetails bankAccount={bankAccount} readOnly={readOnly} hideRequiredStatement={true} />
 
-                <Neo.FormGroup bind={bankAccount.meta.thirdPartyIDNo} readOnly={readOnly} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>ID Number</div>} />
+                <Neo.FormGroup bind={bankAccount.meta.thirdPartyIDNo} readOnly={readOnly} label={<><span hidden={readOnly} className="required-indicator">* </span>ID Number</>} />
 
                 {!readOnly &&
                     <div className="debit-order-authority">

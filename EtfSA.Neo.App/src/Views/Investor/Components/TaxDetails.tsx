@@ -24,10 +24,10 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
             <div>
                 <Neo.FormContext allReadOnly={readOnly}>
                 <p><span hidden={readOnly} style={{ color: "red" }}>* </span>indicates a required field</p>
-                    <Neo.FormGroup bind={taxDetail.meta.isRegisteredForLocalTax} label={<div><span style={{ color: "red" }}>* </span>Are you registered for tax</div>} radioList={{ items: YesNoList }} />
+                    <Neo.FormGroup bind={taxDetail.meta.isRegisteredForLocalTax} label={<><span className="required-indicator">* </span>Are you registered for tax</>} radioList={{ items: YesNoList }} />
                     {taxDetail.isRegisteredForLocalTax &&
                         <div>
-                            <Neo.FormGroup bind={taxDetail.meta.taxNumber} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Tax Number</div>} />
+                            <Neo.FormGroup bind={taxDetail.meta.taxNumber} label={<><span hidden={readOnly} className="required-indicator">* </span>Tax Number</>} />
 
                             {!readOnly &&
                                 <div className="upload-section mt-3">
@@ -52,15 +52,15 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
 
                     <hr className="my-4" />
 
-                    <Neo.FormGroup bind={taxDetail.meta.hasForeignTaxDetails} label={<div><span style={{ color: "red" }}>* </span>Are you a resident for tax purposes anywhere other than South Africa?</div>} radioList={{ items: YesNoList }} />
+                    <Neo.FormGroup bind={taxDetail.meta.hasForeignTaxDetails} label={<><span className="required-indicator">* </span>Are you a resident for tax purposes anywhere other than South Africa?</>} radioList={{ items: YesNoList }} />
 
                     {taxDetail.hasForeignTaxDetails &&
                         <div className="additional-tax-countries mt-3">
 
                             {taxDetail.investorForeignTaxes.map(taxInfo => (
                                 <div key={taxInfo.entityIdentifier}>
-                                    <Neo.FormGroup bind={taxInfo.meta.countryID} select={{ itemSource: this.appDataCache.countries }} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Country</div>} />
-                                    <Neo.FormGroup bind={taxInfo.meta.taxNumber} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Tax Number</div>} />
+                                    <Neo.FormGroup bind={taxInfo.meta.countryID} select={{ itemSource: this.appDataCache.countries }} label={<><span hidden={readOnly} className="required-indicator">* </span>Country</>} />
+                                    <Neo.FormGroup bind={taxInfo.meta.taxNumber} label={<><span hidden={readOnly} className="required-indicator">* </span>Tax Number</>} />
                                     {taxDetail.investorForeignTaxes.length > 1 && !readOnly &&
                                         <div className="mb-3">
                                             <ClickLink onClick={e => taxDetail.removeForeignTaxItem(taxInfo)}>

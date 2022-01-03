@@ -91,7 +91,7 @@ export default class MandateComponent extends React.Component<IMandataComponentP
                     <p> <span style={{ color: "red" }}>* </span>indicates a required field</p>
                     <p>Please sign and read the mandate below to proceed</p>
 
-                    <Neo.FormGroup className="mb-1" bind={viewModel.meta.agreeToTerms} label={<div><span style={{ color: "red" }}>* </span>I agree to the terms</div>} style={{ color: this.tcTextColor() }} ></Neo.FormGroup>
+                    <Neo.FormGroup className="mb-1" bind={viewModel.meta.agreeToTerms} label={<><span className="required-indicator">* </span>I agree to the terms</>} style={{ color: this.tcTextColor() }} ></Neo.FormGroup>
                     <a href="/" onClick={e => { this.downloadMaintenanceDocument(MaintenanceDocumentType.TermsAndConditions); e.preventDefault() }}>
                         Download terms and conditions
                     </a>
