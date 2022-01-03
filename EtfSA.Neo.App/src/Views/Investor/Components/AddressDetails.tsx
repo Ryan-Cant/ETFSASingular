@@ -23,7 +23,7 @@ export class UpdatableAddressDetails extends React.Component<IUpdatableAddressDe
                 <AddressDetails addressDetail={addressDetail} maxColumns={2} />
 
                 <div className="upload-section mt-3">
-                    <label>Proof of address</label>
+                    <label><span style={{ color: "red" }}>* </span>Proof of address</label>
 
                     <Neo.FileContext
                         uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl()}
@@ -63,14 +63,14 @@ export class AddressDetails extends React.Component<IAddressDetailsProps> {
             <Neo.FormContext allReadOnly={readOnly}>
                 <p hidden={readOnly}> <span style={{ color: "red" }}>*</span> indicates a required field</p>
                 <Neo.FormGroup bind={addressDetail.meta.addressLine1} label={"Building or complex"} />
-                <Neo.FormGroup bind={addressDetail.meta.addressLine2} label={<p><span hidden={readOnly} style={{ color: "red" }}>*</span> Street address 1</p>} />
+                <Neo.FormGroup bind={addressDetail.meta.addressLine2} label={<div><span hidden={readOnly} style={{ color: "red" }}>*</span> Street address 1</div>} />
                 <Neo.FormGroup bind={addressDetail.meta.addressLine3} label={"Street address 2"} />
-                <Neo.FormGroup bind={addressDetail.meta.suburb} label={<p><span hidden={readOnly} style={{ color: "red" }}>*</span> Suburb</p>} />
-                <Neo.FormGroup bind={addressDetail.meta.city} label={<p><span hidden={readOnly} style={{ color: "red" }}>*</span> City</p>} />
+                <Neo.FormGroup bind={addressDetail.meta.suburb} label={<div><span hidden={readOnly} style={{ color: "red" }}>*</span> Suburb</div>} />
+                <Neo.FormGroup bind={addressDetail.meta.city} label={<div><span hidden={readOnly} style={{ color: "red" }}>*</span> City</div>} />
 
                 <Neo.GridLayout md={maxColumns} >
-                    <Neo.FormGroup bind={addressDetail.meta.provinceID} select={{ itemSource: this.appDataCache.provinces }} label={<p><span hidden={readOnly} style={{ color: "red" }}>*</span> Province</p>} />
-                    <Neo.FormGroup bind={addressDetail.meta.postalCode} maxLength={10} label={<p><span hidden={readOnly} style={{ color: "red" }}>*</span> Postal code</p>} />
+                    <Neo.FormGroup bind={addressDetail.meta.provinceID} select={{ itemSource: this.appDataCache.provinces }} label={<div><span hidden={readOnly} style={{ color: "red" }}>*</span> Province</div>} />
+                    <Neo.FormGroup bind={addressDetail.meta.postalCode} maxLength={10} label={<div><span hidden={readOnly} style={{ color: "red" }}>*</span> Postal code</div>} />
                 </Neo.GridLayout>
             </Neo.FormContext>
         )

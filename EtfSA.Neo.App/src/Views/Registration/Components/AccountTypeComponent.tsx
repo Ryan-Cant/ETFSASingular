@@ -106,8 +106,9 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
 
         return (
             <div>
+                <p> <span style={{ color: "red" }}>*</span> indicates a required field</p>
                 <div className="register-account-type">
-                    <Neo.Card title="Choose your account type" >
+                    <Neo.Card title={<p> <span style={{ color: "red"}}>* </span>Choose your account type</p>}>
                         <Neo.GridLayout md={1} lg={1}  >
                             <Neo.Input bind={this.props.viewModel.meta.individualType} label={"Individual"} />
                             <Neo.Input bind={this.props.viewModel.meta.companyType} label={"Company (coming soon)"} disabled={true} />
@@ -116,7 +117,7 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
                         </Neo.GridLayout>
                     </Neo.Card>
 
-                    <Neo.Card title="Your investment type" >
+                    <Neo.Card title={<p> <span style={{ color: "red"}}>* </span>Your investment type</p>}>
                         <Neo.GridLayout md={1} lg={1}  >
                             <Neo.Input bind={this.props.viewModel.meta.discretionaryInvestment} label={"Discretionary"} />
                             <Neo.Input bind={this.props.viewModel.meta.taxFreeInvestment} label={"Tax Free"} />

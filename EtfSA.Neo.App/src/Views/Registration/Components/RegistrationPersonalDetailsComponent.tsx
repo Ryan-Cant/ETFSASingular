@@ -74,20 +74,20 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
                             <h4>Personal Information</h4>
                             <p> <span style={{color: "red"}}>*</span> indicates a required field</p>
                             <Neo.GridLayout lg={2}  >
-                                <Neo.FormGroup bind={viewModel.registration.meta.firstName} label={<p><span style={{color: "red"}}>*</span> Name</p>} />
-                                <Neo.FormGroup bind={viewModel.registration.meta.surname} label={<p><span style={{color: "red"}}>*</span> Surname</p>} />
+                                <Neo.FormGroup bind={viewModel.registration.meta.firstName} label={<div><span style={{color: "red"}}>*</span> Name</div>} />
+                                <Neo.FormGroup bind={viewModel.registration.meta.surname} label={<div><span style={{color: "red"}}>*</span> Surname</div>} />
                             </Neo.GridLayout>
 
                             <h4 className="mt-3">Contact Information</h4>
                             <Neo.GridLayout lg={2}>
-                                <Neo.FormGroup bind={viewModel.registration.meta.emailAddress} label={<p><span style={{color: "red"}}>*</span> E-mail address</p>} />
-                                <Neo.FormGroup bind={viewModel.registration.meta.cellNo} label={<p><span style={{color: "red"}}>*</span> Cellphone</p>} />
+                                <Neo.FormGroup bind={viewModel.registration.meta.emailAddress} label={<div><span style={{color: "red"}}>*</span> E-mail address</div>} />
+                                <Neo.FormGroup bind={viewModel.registration.meta.cellNo} label={<div><span style={{color: "red"}}>*</span> Cellphone</div>} />
                             </Neo.GridLayout>
 
                             <h4 className="mt-3">Security</h4>
                             <Neo.GridLayout lg={2}>
-                                <Neo.FormGroup bind={viewModel.registration.meta.password} input={{ type: "password" }} label={<p><span style={{color: "red"}}>*</span> Password</p>} />
-                                <Neo.FormGroup bind={viewModel.registration.meta.renterPassword} input={{ type: "password" }} label={<p><span style={{color: "red"}}>*</span> Re-enter password</p>} />
+                                <Neo.FormGroup bind={viewModel.registration.meta.password} input={{ type: "password" }} label={<div><span style={{color: "red"}}>*</span> Password</div>} />
+                                <Neo.FormGroup bind={viewModel.registration.meta.renterPassword} input={{ type: "password" }} label={<div><span style={{color: "red"}}>*</span> Re-enter password</div>} />
                             </Neo.GridLayout>
 
                             <h4 className="mt-3"><span style={{color: "red"}}>*</span> Where would you like to receive your OTP?</h4>

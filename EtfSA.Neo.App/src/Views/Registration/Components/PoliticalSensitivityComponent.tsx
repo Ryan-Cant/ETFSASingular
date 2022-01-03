@@ -77,10 +77,10 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
                 <Neo.Card className="political-sensitivities-info" hidden={viewModel.yesNoSelection === YesNo.No || viewModel.yesNoSelection === null}>
                     <p> <span style={{ color: "red" }}>*</span> indicates a required field</p>
                     <Neo.GridLayout md={2} lg={2}  >
-                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.jurisdiction} label={<p><span style={{color: "red"}}>*</span> Jurisdiction</p>} />
-                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.duration} label={<p><span style={{color: "red"}}>*</span> Duration</p>} />
-                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.year} label={<p><span style={{color: "red"}}>*</span> Year</p>} />
-                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.position} label={<p><span style={{color: "red"}}>*</span> Position</p>} />
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.jurisdiction} label={<div><span style={{color: "red"}}>*</span> Jurisdiction</div>} />
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.duration} label={<div><span style={{color: "red"}}>*</span> Duration</div>} />
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.year} label={<div><span style={{color: "red"}}>*</span> Year</div>} />
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.position} label={<div><span style={{color: "red"}}>*</span> Position</div>} />
                     </Neo.GridLayout>
                 </Neo.Card>
 

@@ -26,10 +26,10 @@ export default class BankAccountDetails extends React.Component<IBankAccountDeta
                 <Neo.FormGroup
                     bind={bankAccount.meta.bankID}
                     readOnly={readOnly}
-                    select={{ itemSource: this.appDataCache.banks, onItemSelected: bank => bankAccount.setBranchCode(bank) }} label={<p><span hidden={readOnly} style={{ color: "red" }}>* </span>Bank</p>} />
-                <Neo.FormGroup bind={bankAccount.meta.bankAccountTypeID} readOnly={readOnly} select={{ itemSource: this.appDataCache.bankAccountTypes }} label={<p><span hidden={readOnly} style={{ color: "red" }}>* </span>Bank account type</p>} />
-                <Neo.FormGroup bind={bankAccount.meta.accountNo} readOnly={readOnly} label={<p><span hidden={readOnly} style={{ color: "red" }}>* </span>Account Number</p>} />
-                <Neo.FormGroup display={bankAccount.meta.branchCode} label={<p><span hidden={readOnly} style={{ color: "red" }}>* </span>Branch code</p>} />
+                    select={{ itemSource: this.appDataCache.banks, onItemSelected: bank => bankAccount.setBranchCode(bank) }} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Bank</div>} />
+                <Neo.FormGroup bind={bankAccount.meta.bankAccountTypeID} readOnly={readOnly} select={{ itemSource: this.appDataCache.bankAccountTypes }} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Bank account type</div>} />
+                <Neo.FormGroup bind={bankAccount.meta.accountNo} readOnly={readOnly} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Account Number</div>} />
+                <Neo.FormGroup display={bankAccount.meta.branchCode} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Branch code</div>} />
             </div>
         )
     }
@@ -53,11 +53,11 @@ export class ThirdPartyBankAccountDetails extends React.Component<IBankAccountDe
             <div>
                 <p hidden={readOnly || registration}> <span style={{ color: "red" }}>*</span> indicates a required field</p>
 
-                <Neo.FormGroup bind={bankAccount.meta.accountName} readOnly={readOnly} label={<p><span hidden={readOnly} style={{ color: "red" }}>*</span>Account holder name</p>} />
+                <Neo.FormGroup bind={bankAccount.meta.accountName} readOnly={readOnly} label={<div><span hidden={readOnly} style={{ color: "red" }}>*</span>Account holder name</div>} />
 
                 <BankAccountDetails bankAccount={bankAccount} readOnly={readOnly} hideRequiredStatement={true} />
 
-                <Neo.FormGroup bind={bankAccount.meta.thirdPartyIDNo} readOnly={readOnly} label={<p><span hidden={readOnly} style={{ color: "red" }}>* </span>ID Number</p>} />
+                <Neo.FormGroup bind={bankAccount.meta.thirdPartyIDNo} readOnly={readOnly} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>ID Number</div>} />
 
                 {!readOnly &&
                     <div className="debit-order-authority">
@@ -68,7 +68,7 @@ export class ThirdPartyBankAccountDetails extends React.Component<IBankAccountDe
                         <Neo.Button task={this.downloadTask} variant="link" className="btn-link-inline" onClick={() => this.downloadDebitOrderAuthorityForm()}>DOWNLOAD DEBIT ORDER AUTHORITY FORM</Neo.Button>
 
                         <div className="upload-section mt-3">
-                            <label>Upload completed debit order authority form</label>
+                            <label><span style={{ color: "red" }}>* </span>Upload completed debit order authority form</label>
                             <Neo.FileContext
                                 uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl()}
                                 afterUpload={docId => bankAccount.documentID = docId}
