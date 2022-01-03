@@ -21,10 +21,10 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
             <div className="upload-section">
 
                 <Neo.Form>
-
+                <p> <span className="required-indicator">* </span>indicates a required field</p>
                     <Neo.FormGroupInline bind={command.meta.idType} className="mt-4" suppressLabel radioList={{ enumType: IDType }} />
                     {command.idType !== null &&
-                        <Neo.FormGroup bind={command.meta.idNo} label={command.idType === IDType.Passport ? "Passport Number" : "ID Number"} />
+                        <Neo.FormGroup bind={command.meta.idNo} label={<><span className="required-indicator">* </span> {command.idType === IDType.Passport ? "Passport Number" : "ID Number"} </>} />
                     }
                     {command.idType === IDType.IDCard &&
                         <Neo.FormGroup bind={command.meta.idCardCombined} label={"Document contains both sides of ID Card"} />
@@ -34,7 +34,7 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
 
                 {command.idType !== null &&
                     <div className="mt-4">
-                        <label>{command.idType === IDType.IDBook ? "ID Book" : (command.idType === IDType.IDCard ? command.idCardCombined ? "ID Card" : "Front of your Card" : "Passport")}</label>
+                        <label><span className="required-indicator">* </span>{command.idType === IDType.IDBook ? "ID Book" : (command.idType === IDType.IDCard ? command.idCardCombined ? "ID Card" : "Front of your Card" : "Passport")}</label>
                         <Neo.FileContext
                             uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl()}
                             afterUpload={docId => command.documentId = docId}
@@ -57,7 +57,7 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
 
                 {command.idType !== null && command.idType === IDType.IDCard && !command.idCardCombined &&
                     <div className="mt-4">
-                        <label>Back of your Card</label>
+                        <label><span className="required-indicator">* </span>Back of your Card</label>
                         <Neo.FileContext
                             uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl()}
                             afterUpload={docId => command.additionalDocumentId = docId}

@@ -68,7 +68,6 @@ export default class ProofOfResidenceComponent extends React.Component<IProofOfR
         return (
             <div className="register-card">
                 <h4 className="mb-4">Your proof of residence</h4>
-                
                 {viewModel.command &&
                     <div>
                         <UpdatableAddressDetails command={viewModel.command} />
