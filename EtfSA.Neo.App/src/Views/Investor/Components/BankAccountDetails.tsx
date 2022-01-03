@@ -51,7 +51,7 @@ export class ThirdPartyBankAccountDetails extends React.Component<IBankAccountDe
 
         return (
             <div>
-                <p hidden={readOnly || registration}> <span style={{ color: "red" }}>* </span>indicates a required field</p>
+                <p hidden={readOnly || registration}> <span className="required-indicator">* </span>indicates a required field</p>
 
                 <Neo.FormGroup bind={bankAccount.meta.accountName} readOnly={readOnly} label={<><span hidden={readOnly} className="required-indicator">* </span>Account holder name</>} />
 
@@ -68,7 +68,7 @@ export class ThirdPartyBankAccountDetails extends React.Component<IBankAccountDe
                         <Neo.Button task={this.downloadTask} variant="link" className="btn-link-inline" onClick={() => this.downloadDebitOrderAuthorityForm()}>DOWNLOAD DEBIT ORDER AUTHORITY FORM</Neo.Button>
 
                         <div className="upload-section mt-3">
-                            <label><span style={{ color: "red" }}>* </span>Upload completed debit order authority form</label>
+                            <label><span className="required-indicator">* </span>Upload completed debit order authority form</label>
                             <Neo.FileContext
                                 uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl()}
                                 afterUpload={docId => bankAccount.documentID = docId}

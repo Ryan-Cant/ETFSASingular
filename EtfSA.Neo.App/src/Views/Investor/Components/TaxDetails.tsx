@@ -23,7 +23,7 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
         return (
             <div>
                 <Neo.FormContext allReadOnly={readOnly}>
-                <p><span hidden={readOnly} style={{ color: "red" }}>* </span>indicates a required field</p>
+                <p><span hidden={readOnly} className="required-indicator">* </span>indicates a required field</p>
                     <Neo.FormGroup bind={taxDetail.meta.isRegisteredForLocalTax} label={<><span className="required-indicator">* </span>Are you registered for tax</>} radioList={{ items: YesNoList }} />
                     {taxDetail.isRegisteredForLocalTax &&
                         <div>
@@ -31,7 +31,7 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
 
                             {!readOnly &&
                                 <div className="upload-section mt-3">
-                                    <label><span style={{ color: "red" }}>* </span>SARS issued document</label>
+                                    <label><span className="required-indicator">* </span>SARS issued document</label>
                                     <Neo.FileContext
                                         uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl()}
                                         afterUpload={docId => taxDetail.documentId = docId}

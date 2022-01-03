@@ -78,7 +78,7 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
 
                 <p className="my-4">Domestic Prominent Influential Person (DPIP) or Foreign Prominent Public Official (FPPO) A DPIP is an individual who holds, including in an acting position for a period exceeding 6 (six) months or has held at any time in the preceding 12 (twelve) months, in the Republic of South Africa a prominent public function. </p>
                 <p className="my-4">A FPPO is an individual who currently holds or has held at any time in the preceding 12 (twelve) months, in any foreign country a prominent public function.</p>
-                <p> <span style={{ color: "red" }}>* </span>indicates a required field</p>
+                <p> <span className="required-indicator">* </span>indicates a required field</p>
 
                 <Neo.FormGroup bind={viewModel.meta.yesNoSelection}
                     label={<><span className="required-indicator">* </span>I consider myself to be, or to be associated with a DPIP or FPPO?</>}

@@ -23,7 +23,7 @@ export class UpdatableAddressDetails extends React.Component<IUpdatableAddressDe
                 <AddressDetails addressDetail={addressDetail} maxColumns={2} />
 
                 <div className="upload-section mt-3">
-                    <label><span style={{ color: "red" }}>* </span>Proof of address</label>
+                    <label><span className="required-indicator">* </span>Proof of address</label>
 
                     <Neo.FileContext
                         uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl()}
