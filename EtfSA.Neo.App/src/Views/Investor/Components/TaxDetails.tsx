@@ -23,11 +23,11 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
         return (
             <div>
                 <Neo.FormContext allReadOnly={readOnly}>
-                <p><span hidden={readOnly} style={{ color: "red" }}>*</span> indicates a required field</p>
+                <p><span hidden={readOnly} style={{ color: "red" }}>* </span>indicates a required field</p>
                     <Neo.FormGroup bind={taxDetail.meta.isRegisteredForLocalTax} label={<div><span style={{ color: "red" }}>* </span>Are you registered for tax</div>} radioList={{ items: YesNoList }} />
                     {taxDetail.isRegisteredForLocalTax &&
                         <div>
-                            <Neo.FormGroup bind={taxDetail.meta.taxNumber} label={<div><span hidden={readOnly} style={{ color: "red" }}>*</span> Tax Number</div>} />
+                            <Neo.FormGroup bind={taxDetail.meta.taxNumber} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Tax Number</div>} />
 
                             {!readOnly &&
                                 <div className="upload-section mt-3">
@@ -59,8 +59,8 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
 
                             {taxDetail.investorForeignTaxes.map(taxInfo => (
                                 <div key={taxInfo.entityIdentifier}>
-                                    <Neo.FormGroup bind={taxInfo.meta.countryID} select={{ itemSource: this.appDataCache.countries }} label={<div><span hidden={readOnly} style={{ color: "red" }}>*</span> Country</div>} />
-                                    <Neo.FormGroup bind={taxInfo.meta.taxNumber} label={<div><span hidden={readOnly} style={{ color: "red" }}>*</span> Tax Number</div>} />
+                                    <Neo.FormGroup bind={taxInfo.meta.countryID} select={{ itemSource: this.appDataCache.countries }} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Country</div>} />
+                                    <Neo.FormGroup bind={taxInfo.meta.taxNumber} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Tax Number</div>} />
                                     {taxDetail.investorForeignTaxes.length > 1 && !readOnly &&
                                         <div className="mb-3">
                                             <ClickLink onClick={e => taxDetail.removeForeignTaxItem(taxInfo)}>

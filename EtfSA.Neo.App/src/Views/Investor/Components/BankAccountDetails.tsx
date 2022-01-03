@@ -22,7 +22,7 @@ export default class BankAccountDetails extends React.Component<IBankAccountDeta
 
         return (
             <div>
-                <p hidden={readOnly || hideRequiredStatement}> <span style={{ color: "red" }}>*</span> indicates a required field</p>
+                <p hidden={readOnly || hideRequiredStatement}> <span style={{ color: "red" }}>* </span>indicates a required field</p>
                 <Neo.FormGroup
                     bind={bankAccount.meta.bankID}
                     readOnly={readOnly}
@@ -51,9 +51,9 @@ export class ThirdPartyBankAccountDetails extends React.Component<IBankAccountDe
 
         return (
             <div>
-                <p hidden={readOnly || registration}> <span style={{ color: "red" }}>*</span> indicates a required field</p>
+                <p hidden={readOnly || registration}> <span style={{ color: "red" }}>* </span>indicates a required field</p>
 
-                <Neo.FormGroup bind={bankAccount.meta.accountName} readOnly={readOnly} label={<div><span hidden={readOnly} style={{ color: "red" }}>*</span>Account holder name</div>} />
+                <Neo.FormGroup bind={bankAccount.meta.accountName} readOnly={readOnly} label={<div><span hidden={readOnly} style={{ color: "red" }}>* </span>Account holder name</div>} />
 
                 <BankAccountDetails bankAccount={bankAccount} readOnly={readOnly} hideRequiredStatement={true} />
 

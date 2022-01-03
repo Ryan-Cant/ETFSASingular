@@ -57,6 +57,16 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
 
     public setAssociation() {
         this.viewModel.politicalSensitivity.associatedInd = this.viewModel.yesNoSelection === YesNo.Yes;
+        if (!this.viewModel.politicalSensitivity.associatedInd){
+            this.viewModel.politicalSensitivity.duration = "";
+            this.viewModel.politicalSensitivity.jurisdiction = "";
+            this.viewModel.politicalSensitivity.position = "";
+            this.viewModel.politicalSensitivity.year = "";
+        }
+    }
+
+    private tcTextColor() {
+        return this.viewModel.agree ? "#369afe" : "#636e95";
     }
 
     public render() {
@@ -68,24 +78,24 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
 
                 <p className="my-4">Domestic Prominent Influential Person (DPIP) or Foreign Prominent Public Official (FPPO) A DPIP is an individual who holds, including in an acting position for a period exceeding 6 (six) months or has held at any time in the preceding 12 (twelve) months, in the Republic of South Africa a prominent public function. </p>
                 <p className="my-4">A FPPO is an individual who currently holds or has held at any time in the preceding 12 (twelve) months, in any foreign country a prominent public function.</p>
+                <p> <span style={{ color: "red" }}>* </span>indicates a required field</p>
 
                 <Neo.FormGroup bind={viewModel.meta.yesNoSelection}
-                    label="I consider myself to be, or to be associated with a DPIP or FPPO?"
+                    label={<div><span style={{color: "red"}}>* </span>I consider myself to be, or to be associated with a DPIP or FPPO?</div>}
                     radioList={{ enumType: YesNo }}
                     onChange={this.setAssociation.bind(this)} />
 
                 <Neo.Card className="political-sensitivities-info" hidden={viewModel.yesNoSelection === YesNo.No || viewModel.yesNoSelection === null}>
-                    <p> <span style={{ color: "red" }}>*</span> indicates a required field</p>
                     <Neo.GridLayout md={2} lg={2}  >
-                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.jurisdiction} label={<div><span style={{color: "red"}}>*</span> Jurisdiction</div>} />
-                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.duration} label={<div><span style={{color: "red"}}>*</span> Duration</div>} />
-                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.year} label={<div><span style={{color: "red"}}>*</span> Year</div>} />
-                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.position} label={<div><span style={{color: "red"}}>*</span> Position</div>} />
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.jurisdiction} label={<div><span style={{color: "red"}}>* </span>Jurisdiction</div>} />
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.duration} label={<div><span style={{color: "red"}}>* </span>Duration</div>} />
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.year} label={<div><span style={{color: "red"}}>* </span>Year</div>} />
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.position} label={<div><span style={{color: "red"}}>* </span>Position</div>} />
                     </Neo.GridLayout>
                 </Neo.Card>
 
-                <Neo.Card className="notify-etfsa-checkbox">
-                    <Neo.Input bind={viewModel.meta.agree} label={"I undertake to notify etfSA in writing if these circumstances change"} disabled={viewModel.yesNoSelection === null} />
+                <Neo.Card className="notify-etfsa-checkbox">                
+                    <Neo.FormGroup bind={viewModel.meta.agree} label={<div><span style={{color: "red"}}>* </span>I undertake to notify etfSA in writing if these circumstances change</div>} style={{ color: this.tcTextColor() }} disabled={viewModel.yesNoSelection === null} />
 
                     <div className="my-4">
                         <Neo.Button onClick={this.putPoliticalSensitivity.bind(this)} disabled={!viewModel.agree || !viewModel.politicalSensitivity.isValid}>NEXT STEP</Neo.Button>
