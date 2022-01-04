@@ -147,6 +147,8 @@
           ApiErrorList.Add(ae);
           Response.APIValidationMessageList = ApiErrorList;
         }
+
+        Response.AdditionalData = NewReg.RegistrationID.ToString();
         return Response;
       }
       catch (Csla.DataPortalException DataPortalEx)
