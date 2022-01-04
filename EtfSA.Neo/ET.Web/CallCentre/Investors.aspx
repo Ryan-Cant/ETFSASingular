@@ -3,45 +3,78 @@
   <%= Singular.Web.Scripts.RenderScriptGroup(Singular.Web.Scripts.ScriptGroupType.SGrid.ToString)%>
   <%= Singular.Web.CSSFile.IncludeSGridStyles()%>
   <style type="text/css">
-   fieldset.legend {
-     margin-left: 5px;
-   }
-.container {
-    display: flex;
-}
-.ticker {
-  background-color: #162230;
-  height: 0px;
-}
-fieldset, .block
-{
-  margin: 15px 0;
-  padding: 15px;
-  border: 1px solid #ddd;
-  background: #F5F5F5;
-}
-fieldset.left {
-  margin-left: -15px;
-}
-fieldset legend 
-{
-  font-weight: 600;
-}
 
-select, input[type='text'], input[type='password'], input[type='checkbox'], input[type='file'], textarea
-{
-  box-shadow: inset 0px 1px 1px rgba(0, 0, 0, 0.075);
-  border: 1px solid #ccc;
-  padding: 4px 6px;
-  font: inherit;
-  border-radius: 2px;
-  color: #222;
-  width: 180px;
-}
-textarea 
-{
-  vertical-align: middle;
-}
+     div.row span.display {
+        border: 1px solid #e5e5e5;
+        border-radius: 2px;
+        padding: 3px;
+        width: 150px;
+        margin-right:14px;
+      }
+
+      div.row span.display:empty:before {
+        content: '-';
+      }
+
+      div.row span.label, div.row label {
+        display: inline-block;
+        text-align: left;
+        width: 150px;
+        padding-right: 10px;
+        color: #444;
+      }
+      
+      div.row {
+        overflow: hidden;
+        padding: 3px 0;
+        display: block;
+      }
+      
+      .align-ind-rows {
+        height: 33px;
+      }
+
+      fieldset, .block {
+        margin: 15px 0;
+        padding: 15px;
+        border: 1px solid #ddd;
+        background: #F5F5F5;
+      }
+
+      fieldset.left {
+        margin-left: -15px;
+      }
+
+      fieldset legend {
+        font-weight: 600;
+      }
+
+      input[type='checkbox'] {
+        position: relative;
+        top: 2px;
+        width: auto;
+      }
+
+      .Grid .Grid-ChildCell.order-contact {
+        padding: 15px 10px !important;
+      }
+
+      .container {
+        display: flex;
+        padding: 10px 0;
+      }
+      
+      .gap {
+        margin: 30px 0;
+        border-top: 1px solid #ddd;
+      }
+
+      div.row input[type=text] {
+        position : relative;
+        width: 157px;
+        margin-right:14px;
+      }
+
   </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
@@ -56,7 +89,9 @@ textarea
       h.MessageHolder()
 
       With h.FieldSet("Find")
-        .Helpers.EditorRowFor(Function(c) c.FindIDNo)
+        .Helpers.LabelFor(Function(c) c.FindIDNo)
+        .Helpers.EditorFor(Function(c) c.FindIDNo).Style.MarginVH(0, 8)
+
         With .Helpers.Button(Singular.Web.DefinedButtonType.Find)
           .AddBinding(Singular.Web.KnockoutBindingString.click, "Find()")
         End With
@@ -76,33 +111,38 @@ textarea
             .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
           End With
         End With
-        .IsVisible = Function(c) c.InvestorList IsNot Nothing
+        .IsVisible = Function(c) c.InvestorList IsNot Nothing AndAlso c.SelectedInvestor Is Nothing
       End With
 
-      With h.TableFor(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor, False, False)
+      h.DivC("gap").IsVisible = Function(c) c.SelectedInvestor IsNot Nothing
+
+      With h.With(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor)
         .IsVisible = Function(c) c.SelectedInvestor IsNot Nothing
         With .Helpers.DivC("container")
-          With .Helpers.DivC("col2")
+          With .Helpers.Div()
             .Helpers.ReadOnlyRow("Name", Function(c) c.FirstName + " " + c.Surname)
             .Helpers.ReadOnlyRow("Regitration Number", Function(c) c.IDNo)
-            .Helpers.ReadOnlyRow("Investor Type", Function(c) c.InvestorTypeID)
+            .Helpers.EditorRowFor(Function(c) c.InvestorTypeID).Editor.AddBinding(Singular.Web.KnockoutBindingString.disable, "true")
           End With
-          With .Helpers.DivC("col2")
-            .Helpers.ReadOnlyRowFor(Function(c) c.InvestorStatusID)
-            .Helpers.ReadOnlyRowFor(Function(c) c.ReadyToInvest)
+
+          With .Helpers.Div()
+            .Helpers.EditorRowFor(Function(c) c.InvestorStatusID).Editor.AddBinding(Singular.Web.KnockoutBindingString.disable, "true")
+            .Helpers.ReadOnlyRowFor(Function(c) c.ReadyToInvest).AddClass("align-ind-rows")
           End With
-          With .Helpers.DivC("col2")
+          With .Helpers.Div()
             .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
             .Helpers.ReadOnlyRowFor(Function(c) c.CellNo)
           End With
         End With
+
+        h.DivC("gap").IsVisible = Function(c) c.SelectedInvestor IsNot Nothing
 
         With h.TabControl(Function(c) ViewModel.TabIndex)
           .IsVisible = Function(c) c.SelectedInvestor IsNot Nothing
           With .AddTab("Personal Details", "Personal Details")
             With .Helpers.With(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor)
               With .Helpers.DivC("container")
-                With .Helpers.DivC("col2")
+                With .Helpers.Div()
                   .Helpers.ReadOnlyRowFor(Function(c) c.Title)
                   .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
                   .Helpers.ReadOnlyRowFor(Function(c) c.Surname)
@@ -110,24 +150,24 @@ textarea
                   .Helpers.ReadOnlyRowFor(Function(c) c.BirthDate)
                   .Helpers.ReadOnlyRowFor(Function(c) c.Gender)
                   .Helpers.ReadOnlyRowFor(Function(c) c.CountryID)
-                  .Helpers.ReadOnlyRowFor(Function(c) c.RequiresInvestmentAdvice)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.RequiresInvestmentAdvice).AddClass("align-ind-rows")
                 End With
-                With .Helpers.DivC("col2")
+                With .Helpers.Div()
                   .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine1)
                   .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine2)
                   .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine3)
                   .Helpers.ReadOnlyRowFor(Function(c) c.City)
                   .Helpers.ReadOnlyRowFor(Function(c) c.Suburb)
                   .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
-                  .Helpers.ReadOnlyRowFor(Function(c) c.InvestorFICAStatusIDAddress)
+                  .Helpers.EditorRowFor(Function(c) c.InvestorFICAStatusIDAddress).Editor.AddBinding(Singular.Web.KnockoutBindingString.disable, "true")
                 End With
               End With
             End With
           End With
 
-          With .AddTab("Users", "Users")
+          With .AddTab("Users")
             With .Helpers.With(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor)
-              With .Helpers.DivC("col2")
+              With .Helpers.Div()
                 .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
                 .Helpers.ReadOnlyRowFor(Function(c) c.Username)
                 .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
@@ -135,7 +175,7 @@ textarea
             End With
           End With
 
-          With .AddTab("Polically Exposed", "PolicallyExposed")
+          With .AddTab("Politically Exposed")
             With .Helpers.TableFor(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor, False, False)
               With .AddChildTable(Of ET.Lib.Investors.PoliticalSensitivity)(Function(c) c.PoliticalSensitivityList, True, True)
                 .FirstRow.AddColumn(Function(c) c.AssociatedInd)
@@ -144,7 +184,15 @@ textarea
                 .FirstRow.AddColumn(Function(c) c.Position)
                 .FirstRow.AddColumn(Function(c) c.Jurisdiction)
               End With
+            End With
+          End With
 
+          With .AddTab("Foreign Tax Details")
+            With .Helpers.TableFor(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor, False, False)
+              With .AddChildTable(Of ET.Lib.Investors.InvestorForeignTax)(Function(c) c.InvestorForeignTaxList, True, True)
+                .FirstRow.AddColumn(Function(c) c.CountryID)
+                .FirstRow.AddColumn(Function(c) c.TaxNumber)
+              End With
             End With
           End With
         End With
@@ -153,14 +201,30 @@ textarea
     %>
 
   <script type="text/javascript">
-    function Save() {
-      Singular.SendCommand('Save', ViewModel.SelectedInvestor.Serialise(), function (result) {
+
+    function Find() {
+      if(ViewModel.FindIDNo()) { 
+        ViewModel.SelectedInvestor.Set(null)
+      }
+
+      ViewModel.CallServerMethod('FindInvestor', { IDNo: ViewModel.FindIDNo(), ShowLoadingBar: true}, function (result) {
+        if (result.Success) {
+          ViewModel.InvestorList.Set(result.Data)
+        } else {
+          Singular.AddMessage(1, 'Find Investor', result.Error).Fade(2000);
+        }
       });
     }
 
-    function Find() {
-      Singular.SendROCommand('Find', ViewModel.FindIDNo(), function () {});
-    };
+    function Save() {
+      ViewModel.CallServerMethod('SaveInvestor', { SelectedInvestor: ViewModel.SelectedInvestor.Serialise(), ShowLoadingBar: true}, function (result) {
+        if (result.Success) { 
+          Singular.AddMessage(3, 'Save', 'Saved Successfully.').Fade(2000);
+        } else {
+          Singular.AddMessage(1, 'Error Saving', result.Error).Fade(2000);
+        }
+      });
+    }
 
   </script>
 </asp:Content>

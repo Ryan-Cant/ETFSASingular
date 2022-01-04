@@ -255,6 +255,15 @@ Public Class CommonData
       End Get
     End Property
 
+    Public ReadOnly Property ROCountryList As Maintenance.ROCountryList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROCountryList,
+                            Function()
+                              Return Maintenance.ROCountryList.GetROCountryList
+                            End Function)
+      End Get
+    End Property
+
   End Class
 
   Public Shadows Class Enums
@@ -369,11 +378,6 @@ Public Class CommonData
       Authorised = 1
       Rejected = 2
       OriginalRecord = 3
-    End Enum
-
-    Public Enum InvestorType As Integer
-      Individual = 1
-      Other = 2
     End Enum
 
   End Class

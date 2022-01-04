@@ -181,7 +181,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Investor Type value
     ''' </summary>
-    <Display(Name:="Investor Type", Description:=""), Singular.DataAnnotations.DropDownWeb(GetType(CommonData.Enums.InvestorType))>
+    <Display(Name:="Investor Type", Description:=""), DataAnnotations.DropDownWeb(GetType(Maintenance.InvestorTypeList))>
     Public Property InvestorTypeID() As Integer?
       Get
         Return GetProperty(InvestorTypeIDProperty)
@@ -211,7 +211,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Country ID value
     ''' </summary>
-    <Display(Name:="Country", Description:="")>
+    <Display(Name:="Country", Description:=""), DataAnnotations.DropDownWeb(GetType(Maintenance.ROCountryList))>
     Public Property CountryID() As Integer?
       Get
         Return GetProperty(CountryIDProperty)
@@ -225,7 +225,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Province value
     ''' </summary>
-    <Display(Name:="Province", Description:="South african Province from the Provinces table."), Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROProvinceList))>
+    <Display(Name:="Province", Description:="South African Province from the Provinces table."), Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROProvinceList))>
     Public Property ProvinceID() As Integer?
       Get
         Return GetProperty(ProvinceIDProperty)
@@ -345,7 +345,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Investor Status ID value
     ''' </summary>
-    <Display(Name:="FICA Status Identity", Description:="FICA Status Identity")>
+    <Display(Name:="FICA Status Identity", Description:="FICA Status Identity"), DataAnnotations.DropDownWeb(GetType(Maintenance.ROInvestorFICAStatusList))>
     Public ReadOnly Property InvestorFICAStatusIDIdentity() As Integer
       Get
         Return GetProperty(InvestorFICAStatusIDIdentityProperty)
@@ -368,7 +368,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Investor Status ID value
     ''' </summary>
-    <Display(Name:="FICA Status Address", Description:="FICA Status Address")>
+    <Display(Name:="FICA Status Address", Description:="FICA Status Address"), DataAnnotations.DropDownWeb(GetType(CommonData.Enums.InvestorFICAStatus))>
     Public ReadOnly Property InvestorFICAStatusIDAddress() As Integer
       Get
         Return GetProperty(InvestorFICAStatusIDAddressProperty)
@@ -422,7 +422,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Investor Status ID value
     ''' </summary>
-    <Display(Name:="Investor Status", Description:="Investor Status")>
+    <Display(Name:="Investor Status", Description:="Investor Status"), DataAnnotations.DropDownWeb(GetType(ROInvestorStatusList))>
     Public ReadOnly Property InvestorStatusID() As Integer?
       Get
         Return GetProperty(InvestorStatusIDProperty)
