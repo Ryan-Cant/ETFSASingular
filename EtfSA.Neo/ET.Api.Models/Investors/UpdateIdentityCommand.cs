@@ -17,6 +17,8 @@
 
     public bool IdCardCombined { get; set; }
 
+    public int? CountryId { get; set; }
+
     /// <summary>
     /// Gets or sets the id of the main identity document.
     /// </summary>

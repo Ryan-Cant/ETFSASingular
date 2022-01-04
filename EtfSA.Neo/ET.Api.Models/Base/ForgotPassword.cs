@@ -3,8 +3,8 @@
   public class ForgotPassword : APIModelBase
   {
     /// <summary>
-    /// Email address that the Reset password request should be sent to.
+    /// Username of the investor whose password will be reset.
     /// </summary>
-    public string EmailAddress { get; set; }
+    public string Username { get; set; }
   }
 }

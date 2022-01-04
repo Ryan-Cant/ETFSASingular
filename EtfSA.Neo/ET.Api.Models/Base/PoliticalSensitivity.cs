@@ -30,7 +30,7 @@
     /// <summary>
     /// The year the investor became associated
     /// </summary>
-    public int Year { get; set; }
+    public string Year { get; set; }
 
     /// <summary>
     /// The position of the investor

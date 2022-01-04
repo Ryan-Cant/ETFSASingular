@@ -34,7 +34,7 @@ Namespace Maintenance
     ''' Gets the Maintenance Doc Type value
     ''' </summary>
     <Display(Name:="Maintenance Doc Type", Description:="")>
-  Public ReadOnly Property MaintenanceDocType() As String
+    Public ReadOnly Property MaintenanceDocType() As String
       Get
         Return GetProperty(MaintenanceDocTypeProperty)
       End Get

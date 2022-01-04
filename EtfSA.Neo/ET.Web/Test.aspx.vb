@@ -18,7 +18,7 @@ Public Class TestVM
 
     If Debugger.IsAttached Then
 
-      Dim x As New ET.Service.GlobalInstrumentScheduleProgram()
+      Dim x As New ET.Service.TAUSynchronisationScheduleProgram()
       'x.TestStartSchedule()
       x.TestTimeUp()
 
