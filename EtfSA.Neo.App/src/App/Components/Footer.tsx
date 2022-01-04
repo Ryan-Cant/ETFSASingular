@@ -6,11 +6,25 @@ import investorHubLogo from "../../assets/img/etf-sa-investor-hub-logo.png";
 import investorHubLogo2x from "../../assets/img/etf-sa-investor-hub-logo@2x.png";
 import investorHubLogo3x from "../../assets/img/etf-sa-investor-hub-logo@3x.png";
 import { AppService, Types } from '../../Services/AppService';
+import DcoumentHandler from '../../Services/DocumentHandler';
+import { MaintenanceDocumentType } from '../../Models/Base/Enums/MaintenanceDocumentType';
+import { Neo } from '@singularsystems/neo-react';
 
 @observer
 export default class Footer extends React.Component {
 
     private appLayout = AppService.get(Types.Services.AppLayout);
+    private taskRunner = AppService.get(Types.Neo.TaskRunner);
+    private documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient);
+
+    private downloadMaintenanceDocument(maintenanceDocumentType: MaintenanceDocumentType) {
+        this.taskRunner.run("Fetching Document", async () => {
+            var response = await this.documentApiClient.fetchPublicMaintenanceDocument(maintenanceDocumentType);
+            if (response) {
+                DcoumentHandler.convertAndDownloadDocument(response, true)
+            }
+        });
+    };    
 
     public render() {
 
@@ -32,7 +46,9 @@ export default class Footer extends React.Component {
                                 alt="etfSA Investor Hub logo" className="footer-logo" />
                         </div>
                         <div className="col-6 col-md-4 order-3 text-right col-footer-content">
-                            <span>Disclaimer | Privacy Policy</span>
+                            <Neo.Button variant="link" className="btn-link-inline maintenance-doc-links" onClick={() => this.downloadMaintenanceDocument(MaintenanceDocumentType.TermsAndConditions)}>T&Cs</Neo.Button>
+                            <>|</>
+                            <Neo.Button variant="link" className="btn-link-inline maintenance-doc-links" onClick={() => this.downloadMaintenanceDocument(MaintenanceDocumentType.PrivacyPolicy)}>Privacy Policy</Neo.Button>
                         </div>
                     </div>
                 </div>

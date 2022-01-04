@@ -139,7 +139,7 @@
 
     /// <summary>
     /// Returns Maintenance Document of a specific Type ID
-    /// Inserts the supplied document and creates an Investor Document of Type Tax Document
+    /// This is used for maintenance documents that only investors/ admins can access
     /// </summary>
     [HttpGet]
     [Route("maintenance-document")]
@@ -147,6 +147,33 @@
     {
       _ = MaintenanceDocTypeID == 0 ? throw new Exception("Missing maintenane doc type") : "";
 
+      return GetValidMaintenanceDocument(MaintenanceDocTypeID);
+    }
+
+    /// <summary>
+    /// Returns Maintenance Document of a specific Type ID
+    /// Checks to see if the document requested in valid for public consumption
+    /// </summary>
+    [HttpGet]
+    [Route("public-maintenance-document")]
+    [AllowAnonymous]
+    public HttpResponseMessage GetPublicMaintenanceDocument([FromUri] int MaintenanceDocTypeID)
+    {
+      _ = MaintenanceDocTypeID == 0 ? throw new Exception("Missing maintenane doc type") : "";
+
+      List<int> ValidDocumentTypesList = new List<int>() { (int)ET.Lib.CommonData.Enums.MaintenanceDocumentType.PrivacyPolicy, (int)ET.Lib.CommonData.Enums.MaintenanceDocumentType.TermsAndConditions};
+
+      _ = !ValidDocumentTypesList.Contains(MaintenanceDocTypeID) ? throw new Exception("Invalid maintenance document type") : "";
+
+      return GetValidMaintenanceDocument(MaintenanceDocTypeID);
+    }
+
+    /// <summary>
+    /// Fetches the valid maintenance document based on the maintenance document type id supplied
+    /// </summary>
+
+    private HttpResponseMessage GetValidMaintenanceDocument(int MaintenanceDocTypeID)
+    {
       var maintenanceDocumentList = ET.Lib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList(MaintenanceDocTypeID);
       var maintDoc = maintenanceDocumentList.Single();
 
@@ -155,5 +182,6 @@
 
       return Request.CreateResponse(HttpStatusCode.OK, doc, new FileMediaFormatter());
     }
+
   }
 }

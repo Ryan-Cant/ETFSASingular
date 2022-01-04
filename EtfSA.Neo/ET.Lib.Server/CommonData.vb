@@ -319,6 +319,16 @@ Public Class CommonData
       InvestmentAdviceMandate = 9
     End Enum
 
+    Public Enum MaintenanceDocumentType As Integer
+      NormalMandate = 1
+      TaxFreeMandate = 2
+      TermsAndConditions = 3
+      PrivacyPolicy = 4
+      RetirementAnnuityMandate = 5
+      DebitOrderAuthority = 6
+      InvestmentAdviceMandate = 7
+    End Enum
+
     Public Enum TradeType As Integer
       Purchase = 1
       Withdrawal = 2
