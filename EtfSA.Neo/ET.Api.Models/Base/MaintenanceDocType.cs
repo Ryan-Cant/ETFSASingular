@@ -12,5 +12,6 @@
     /// </summary>
     public object MaintenanceID { get; set; }
     public string MaintenanceDocumentType { get; set; }
+    public bool PublicInd { get; set; }
   }
 }

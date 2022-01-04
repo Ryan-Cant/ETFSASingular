@@ -44,7 +44,7 @@
       var investorId = ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID ?? throw new InvalidDomainOperationException("Investor linked user requred.");
 
       var file = Models.Investors.InvestorFile.FetchLatest(investorId, documentType);
-     
+
       return this.ConvertDocumentToResponse(file.Document, file.DocumentName, isAttachment: true);
     }
 
@@ -117,7 +117,7 @@
     [AllowAnonymous]
     public HttpResponseMessage GetInstrumentProviderImage([FromUri] int instrumentProviderId)
     {
-      if (Lib.CommonData.Lists.InstrumentProviderList.Index.TryGetValue(instrumentProviderId, out var instrumentProvider)) 
+      if (Lib.CommonData.Lists.InstrumentProviderList.Index.TryGetValue(instrumentProviderId, out var instrumentProvider))
       {
         var image = DocumentHelper.GetDocumentUnchecked(instrumentProvider.ImageID.Value);
         var imageStream = new MemoryStream(image.Document);
@@ -130,7 +130,7 @@
         result.Headers.CacheControl.MaxAge = TimeSpan.FromDays(180d);
 
         return result;
-      } 
+      }
       else
       {
         return Request.CreateResponse(HttpStatusCode.BadRequest, "Instrument provider not found.");
@@ -161,9 +161,14 @@
     {
       _ = MaintenanceDocTypeID == 0 ? throw new Exception("Missing maintenane doc type") : "";
 
-      List<int> ValidDocumentTypesList = new List<int>() { (int)ET.Lib.CommonData.Enums.MaintenanceDocumentType.PrivacyPolicy, (int)ET.Lib.CommonData.Enums.MaintenanceDocumentType.TermsAndConditions};
+      List<int> validDocumentTypesList = new List<int>();
 
-      _ = !ValidDocumentTypesList.Contains(MaintenanceDocTypeID) ? throw new Exception("Invalid maintenance document type") : "";
+      foreach (ET.Lib.Maintenance.ROMaintenanceDocType document in ET.Lib.CommonData.Lists.ROMaintenanceDocTypeList.Where(c => c.PublicInd))
+      {
+        validDocumentTypesList.Add(document.MaintenanceDocTypeID);
+      }
+
+      _ = !validDocumentTypesList.Contains(MaintenanceDocTypeID) ? throw new Exception("Invalid maintenance document type") : "";
 
       return GetValidMaintenanceDocument(MaintenanceDocTypeID);
     }
