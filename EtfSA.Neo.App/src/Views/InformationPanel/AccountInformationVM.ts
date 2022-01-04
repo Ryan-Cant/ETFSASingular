@@ -75,6 +75,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
 
     public beginEditIdentity() {
         this.editIdentity = new UpdateIdentityCommand(this.investorId);
+        this.editIdentity.idNo = this.investor!.idNo;
         this.beginHideInfoPanel();
     }
 

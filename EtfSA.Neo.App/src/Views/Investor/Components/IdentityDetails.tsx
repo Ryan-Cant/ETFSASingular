@@ -13,6 +13,7 @@ interface IIdentityDetailsProps {
 export default class IdentityDetails extends React.Component<IIdentityDetailsProps> {
 
     private documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient);
+    private appDataCache = AppService.get(Types.Services.AppDataCache);
 
     public render() {
         const { command } = this.props;
@@ -25,6 +26,9 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
                     <Neo.FormGroupInline bind={command.meta.idType} className="mt-4" suppressLabel radioList={{ enumType: IDType }} />
                     {command.idType !== null &&
                         <Neo.FormGroup bind={command.meta.idNo} label={<><span className="required-indicator">* </span> {command.idType === IDType.Passport ? "Passport Number" : "ID Number"} </>} />
+                    }
+                    {command.idType !== null && command.idType === IDType.Passport &&
+                        <Neo.FormGroup bind={command.meta.countryId} select={{ itemSource: this.appDataCache.countries }} label={<><span className="required-indicator">* </span> Country </>} />
                     }
                     {command.idType === IDType.IDCard &&
                         <Neo.FormGroup bind={command.meta.idCardCombined} label={"Document contains both sides of ID Card"} />
