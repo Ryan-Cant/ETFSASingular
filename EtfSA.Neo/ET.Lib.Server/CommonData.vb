@@ -371,6 +371,10 @@ Public Class CommonData
       OriginalRecord = 3
     End Enum
 
+    Public Enum Country As Integer
+      SouthAfrica = 1
+    End Enum
+
   End Class
 
   Shared Sub New()
