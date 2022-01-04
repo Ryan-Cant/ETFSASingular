@@ -147,7 +147,7 @@
     {
       _ = MaintenanceDocTypeID == 0 ? throw new Exception("Missing maintenane doc type") : "";
 
-      return GetValidMaintenanceDocument(MaintenanceDocTypeID);
+      return GetValidatedMaintenanceDocument(MaintenanceDocTypeID);
     }
 
     /// <summary>
@@ -161,23 +161,16 @@
     {
       _ = MaintenanceDocTypeID == 0 ? throw new Exception("Missing maintenane doc type") : "";
 
-      List<int> validDocumentTypesList = new List<int>();
+      _ = ET.Lib.CommonData.Lists.ROMaintenanceDocTypeList.FirstOrDefault(c => c.MaintenanceDocTypeID == MaintenanceDocTypeID && c.PublicInd) ?? throw new Exception("Invalid maintenance document type");
 
-      foreach (ET.Lib.Maintenance.ROMaintenanceDocType document in ET.Lib.CommonData.Lists.ROMaintenanceDocTypeList.Where(c => c.PublicInd))
-      {
-        validDocumentTypesList.Add(document.MaintenanceDocTypeID);
-      }
-
-      _ = !validDocumentTypesList.Contains(MaintenanceDocTypeID) ? throw new Exception("Invalid maintenance document type") : "";
-
-      return GetValidMaintenanceDocument(MaintenanceDocTypeID);
+      return GetValidatedMaintenanceDocument(MaintenanceDocTypeID);
     }
 
     /// <summary>
     /// Fetches the valid maintenance document based on the maintenance document type id supplied
     /// </summary>
 
-    private HttpResponseMessage GetValidMaintenanceDocument(int MaintenanceDocTypeID)
+    private HttpResponseMessage GetValidatedMaintenanceDocument(int MaintenanceDocTypeID)
     {
       var maintenanceDocumentList = ET.Lib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList(MaintenanceDocTypeID);
       var maintDoc = maintenanceDocumentList.Single();
