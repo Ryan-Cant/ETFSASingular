@@ -24,6 +24,7 @@ import CountryApiClient from './ApiClients/CountryApiClient';
 import CurrentInvestorService from './Services/CurrentInvestorService';
 import InvestorQueryApiClient from './ApiClients/InvestorQueryApiClient';
 import CatalogueApiClient from './ApiClients/CatalogueApiClient';
+import OldSiteIntegration from './Services/OldSiteIntegration';
 
 const appModule = new AppServices.Module("App", container => {
 
@@ -54,6 +55,7 @@ const appModule = new AppServices.Module("App", container => {
     container.bind(Types.Services.AppLayout).to(AppLayout).inSingletonScope();
     container.bind(Types.Services.RouteService).to(RouteService).inSingletonScope();
     container.bind(Types.Services.CurrentInvestorService).to(CurrentInvestorService).inSingletonScope();
+    container.bind(Types.Services.OldSiteIntegration).to(OldSiteIntegration).inSingletonScope();
 
     // Components
     container.bind(Types.Neo.Components.Slider).toConstantValue(Slider);

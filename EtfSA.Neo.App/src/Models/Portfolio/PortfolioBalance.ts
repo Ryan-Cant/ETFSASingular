@@ -106,6 +106,10 @@ export class PortfolioInstrumentBalance extends ApiModelBase {
 
     // Client only properties / methods
 
+    public get valueInclPending() {
+        return this.valueTotal + this.valuePending;
+    }
+
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
     }

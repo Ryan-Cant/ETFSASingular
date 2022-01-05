@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Neo, NeoGrid, Views } from '@singularsystems/neo-react';
+import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
 import InvestmentSelectionComponent from '../../App/Components/InvestmentSelectionComponent';
 import DashboardVM, { DashboardViewType } from './DashboardVM';
@@ -18,8 +18,8 @@ import ETLoader from '../../App/Components/ETLoader';
 import ClickLink from '../../App/Components/ClickLink';
 import BreadCrumb from '../../App/Components/BreadCrumb';
 import LineChart from './Components/LineChart';
-import { IGraphData } from '../../Models/Portfolio/GraphData';
 import { chartColors } from './Components/ChartColors';
+import ETPGrid from './Components/ETPGrid';
 
 class DashboardParams {
     viewType = {}
@@ -84,7 +84,8 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
 
                                     {portfolioBalance &&
                                         <>
-                                            {viewModel.viewType === DashboardViewType.ETPs && this.renderETPGrid(portfolioData, portfolioBalance)}
+                                            {viewModel.viewType === DashboardViewType.ETPs && 
+                                                <ETPGrid viewModel={viewModel} data={portfolioData} balance={portfolioBalance} />}
                                         </>}
                                 </>}
                                 
@@ -151,51 +152,6 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
             </div>
         )
     }
-
-    private renderETPGrid(data: AppPortfolioData, balance: PortfolioBalance) {
-
-        return (
-            <div>
-                <div className="grid-container">
-                    <NeoGrid.Grid items={balance.instruments}>
-                        {(item, meta) => (
-                            <NeoGrid.Row>
-                                <NeoGrid.Column width={48} hideBelow="md">
-                                    <img src={this.viewModel.documentApiClient.getInstrumentProviderImageUrl(item.instrumentProviderId!)} alt="logo" style={{ width: 32 }} />
-                                </NeoGrid.Column>
-                                <NeoGrid.Column label="ETP Name" display={meta.instrument} className="color-highlight" />
-                                <NeoGrid.Column label="Units" display={meta.unitsTotal} numProps={{ formatString: "#,##0.##"}} />
-                                <NeoGrid.Column label="Share Price" display={meta.price} numProps={{currencySymbol: "R"}} hideBelow="md" />
-                                <NeoGrid.Column label="Value (R)" display={meta.valueTotal} numProps={{currencySymbol: "R"}} className="color-alt" />
-                                <NeoGrid.Column alignment="center" hideBelow="lg">
-                                    <div className={"available-box" + (item.unitsPending > 0 ? " pending" : "")}>{item.unitsPending ? "Pending" : "Available"}</div>
-                                </NeoGrid.Column>
-                                <NeoGrid.Column alignment="center" hideBelow="lg">
-                                    <Neo.Button isOutline onClick={() => this.viewModel.showInstrumentGraphData(data, item.instrumentCode)}>View Graph</Neo.Button>
-                                </NeoGrid.Column>
-                                <NeoGrid.ButtonColumn>
-                                    <Neo.Button isOutline menuItems={[{text: "Withdraw"}, {text: "Switch"}]}>Transact</Neo.Button>
-                                </NeoGrid.ButtonColumn>
-                            </NeoGrid.Row>
-                        )}
-                    </NeoGrid.Grid>
-                </div>
-
-                <Neo.Modal 
-                    title={this.viewModel.instrumentGraphData?.title ?? ""} 
-                    bindModel={this.viewModel.meta.instrumentGraphData}
-                    closeButton={false}
-                    size="lg">
-                    {(graphData: IGraphData) => (
-                        <div>
-                            <LineChart data={data} graphData={graphData} suppressSeriesOptions />
-                        </div>
-                    )}
-                </Neo.Modal>
-            </div>
-        )
-    }
-
     private hasAnimated = false;
 
     private getPieChartOptions(data: IValueByClass[]) {
