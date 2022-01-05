@@ -44,6 +44,9 @@ Public Class MaintenanceVM
       With .AddMaintenancePage(Of ET.Lib.Maintenance.DocumentTypeList)("Document Types")
         .AddRefreshType(Of ET.Lib.Maintenance.DocumentTypeList)()
       End With
+      With .AddMaintenancePage(Of ET.Lib.Maintenance.MaintenanceDocTypeList)("Maintenance Document Types")
+        .AddRefreshType(Of ET.Lib.Maintenance.MaintenanceDocTypeList)()
+      End With
       With .AddMaintenancePage(Of ET.Lib.Maintenance.InstrumentRiskRatingList)("Instrument Risk Ratings")
         .AddRefreshType(Of ET.Lib.Maintenance.ROInstrumentRiskRatingList)()
         .AddRefreshType(Of ET.Lib.Maintenance.InstrumentRiskRatingList)()
