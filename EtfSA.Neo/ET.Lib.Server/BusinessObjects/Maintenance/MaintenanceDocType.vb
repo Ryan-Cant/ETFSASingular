@@ -44,6 +44,20 @@ Namespace Maintenance
       End Set
     End Property
 
+    Public Shared PublicIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.PublicInd, "Public")
+    ''' <summary>
+    ''' Gets and sets the Maintenance Document Type value
+    ''' </summary>
+    <Display(Name:="Public Document?", Description:="Indicates whether this document is visible without being logged in")>
+    Public Property PublicInd() As Boolean
+      Get
+        Return GetProperty(PublicIndProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(PublicIndProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -135,6 +149,7 @@ Namespace Maintenance
         With sdr
           LoadProperty(MaintenanceDocTypeIDProperty, .GetInt32(0))
           LoadProperty(MaintenanceDocumentTypeProperty, .GetString(1))
+          LoadProperty(PublicIndProperty, .GetBoolean(2))
         End With
       End Using
 
@@ -179,6 +194,7 @@ Namespace Maintenance
             paramMaintenanceDocTypeID.Direction = ParameterDirection.Output
           End If
           .Parameters.AddWithValue("@MaintenanceDocType", GetProperty(MaintenanceDocumentTypeProperty))
+          .Parameters.AddWithValue("@PublicInd", GetProperty(PublicIndProperty))
 
           .ExecuteNonQuery()
 

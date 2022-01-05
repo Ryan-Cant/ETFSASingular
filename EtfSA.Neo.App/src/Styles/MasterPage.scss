@@ -51,7 +51,7 @@ div.container-xl {
 
     .app-header-end {
         flex-grow: 1;
-        text-align: right;  
+        text-align: right;
     }
 
     .app-hamburger {
@@ -91,7 +91,7 @@ div.bread-crumb {
     padding-bottom: 0.5rem;
 
     .app-footer-divider {
-        border-bottom: 1px solid #D2D5E1;
+        border-bottom: 1px solid #d2d5e1;
         text-align: center;
 
         img {
@@ -124,9 +124,7 @@ div.toast-container {
 }
 
 @media (max-width: 1360.98px) {
-
     .app-header-panel {
-        
         .app-content-area .app-hamburger-container {
             display: flex;
             float: left;
@@ -153,11 +151,14 @@ div.toast-container {
     }    
 }
 @include media-breakpoint-down(xs) {
-
 }
 
 .neo-file-drop {
     border-radius: 8px;
+}
+
+.neo-file-drop-uploaded {
+    border: 2px solid #00c056;
 }
 
 .upload-icon {
@@ -189,18 +190,47 @@ div.toast-container {
     border: none;
 }
 
+.upload-completed-icon {
+    background-image: url("../assets/img/complete.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 100%;
+    height: 43px;
+    background-color: transparent;
+    border: none;
+    margin-top: 10px;
+    transition: none;
+}
+
+.upload-completed-icon:hover {
+    background-image: url("../assets/img/complete.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    border: none;
+}
+
+.upload-completed-icon:focus {
+    background-image: url("../assets/img/complete.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    border-color: transparent;
+    border: none;
+}
+
 .btn-primary.disabled,
 .btn-primary:disabled {
     background: #dce9f7;
     border: solid 1px #dce9f7;
 }
 
-
 .upload-text {
-    color: #0080ff;
+    color: #636e95;
     text-align: center;
     margin-top: 15px;
     font-size: 14px;
+    font-weight: bold;
 }
 
 .file-type-text {
@@ -209,4 +239,14 @@ div.toast-container {
     text-align: center;
     font-size: 14px;
     margin-bottom: 0px;
+}
+
+.required-indicator {
+    color: red;
+}
+
+.maintenance-doc-links {
+    min-width: auto;
+    color: #636e95;
+    text-transform: none;
 }

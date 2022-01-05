@@ -15,6 +15,10 @@
 
     public IDType IDType { get; set; }
 
+    public bool IdCardCombined { get; set; }
+
+    public int? CountryId { get; set; }
+
     /// <summary>
     /// Gets or sets the id of the main identity document.
     /// </summary>
@@ -28,7 +32,7 @@
 
     public void AssertValid()
     {
-      if (this.IDType == IDType.IDCard != (AdditionalDocumentId != null))
+      if (this.IDType == IDType.IDCard != (AdditionalDocumentId != null) && !this.IdCardCombined)
       {
         throw new InvalidDomainOperationException("Additional document required when id type is 'Id Card'.");
       }

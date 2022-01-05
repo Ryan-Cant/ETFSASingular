@@ -19,16 +19,22 @@ export default class UpdateIdentityCommand extends ValueObject {
     @Rules.Required()
     public documentId: number | null = null;
 
+    public idCardCombined: boolean = false;
+
     @Attributes.Nullable()
     public additionalDocumentId: number | null = null;
+
+    @Attributes.Nullable()
+    public countryId: number | null = null
 
     // Client only properties / methods
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
 
-        rules.failWhen(c => c.idType === IDType.IDCard && c.additionalDocumentId === null, "Back side of Id card must be provided.").onModel();
+        rules.failWhen(c => c.idType === IDType.IDCard && !c.idCardCombined && c.additionalDocumentId === null, "Back side of Id card must be provided.").onModel();
         rules.add(this.checkIDNo).onProperties(c => c.idNo);
+        rules.failWhen(c => c.countryId === null && c.idType === IDType.Passport, "Country is required")
     }
 
     private checkIDNo(context: Validation.IRuleContext) {

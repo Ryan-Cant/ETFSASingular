@@ -22,6 +22,11 @@ export interface IDocumentApiClient {
      */
     fetchMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer>;
 
+    /**
+     * Method used to fetch public maintenance document from the DB
+     */
+    fetchPublicMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer>;
+
     getInstrumentProviderImageUrl(instrumentProviderId: number): string;
 
     // Client only
@@ -38,6 +43,10 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
 
     public fetchMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer> {
         return this.axios.get(`${this.apiPath}/maintenance-document?MaintenanceDocTypeID=${MaintenanceDocTypeID}`, { responseType: "arraybuffer" })
+    }
+
+    public fetchPublicMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer> {
+        return this.axios.get(`${this.apiPath}/public-maintenance-document?MaintenanceDocTypeID=${MaintenanceDocTypeID}`, { responseType: "arraybuffer" })
     }
 
     public getInvestorDocumentUploadUrl(): string {

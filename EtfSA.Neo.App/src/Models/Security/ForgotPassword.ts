@@ -5,8 +5,7 @@ import APIModelBase from '../ApiModelBase';
 export default class ForgotPassword extends APIModelBase {
 
     @Rules.Required()
-    @Rules.EmailAddress()
-    public emailAddress: string = "";
+    public username: string = "";
 
     // Client only properties / methods
 
@@ -15,10 +14,10 @@ export default class ForgotPassword extends APIModelBase {
     }
 
     public toString(): string {
-        if (this.isNew || !this.emailAddress) {
+        if (this.isNew || !this.username) {
             return "New forgot password";
         } else {
-            return this.emailAddress;
+            return this.username;
         }
     }
 }
