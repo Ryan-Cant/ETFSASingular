@@ -44,8 +44,6 @@ Namespace Investors
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
-      Public Property InvestorID As Integer
-
       Public Sub New()
 
 
@@ -62,7 +60,6 @@ Namespace Investors
     Public Sub New()
 
     End Sub
-
 
     Public Shared Function GetPoliticalSensitivityList() As PoliticalSensitivityList
 
