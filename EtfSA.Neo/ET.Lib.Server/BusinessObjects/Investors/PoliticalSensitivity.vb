@@ -33,7 +33,7 @@ Namespace Investors
     <Display(Name:="Investor", Description:="")>
     Public ReadOnly Property InvestorID() As Integer?
       Get
-        Return GetParent.InvestorID
+        Return GetParent().InvestorID
       End Get
     End Property
 
@@ -245,11 +245,18 @@ Namespace Investors
 
       If Me.IsNew Then
         LoadProperty(CreatedByProperty, Settings.CurrentUser.UserID)
+        If GetParent() Is Nothing Then
+          LoadProperty(InvestorIDProperty, Security.ETWebSecurity.CurrentIdentity.InvestorID)
+        Else
+          LoadProperty(InvestorIDProperty, GetParent().InvestorID)
+        End If
+      Else
+        LoadProperty(InvestorIDProperty, GetParent().InvestorID)
       End If
 
       AddPrimaryKeyParam(cm, PoliticalSensitivityIDProperty)
 
-      cm.Parameters.AddWithValue("@InvestorID", GetParent.InvestorID)
+      cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
       cm.Parameters.AddWithValue("@AssociatedInd", GetProperty(AssociatedIndProperty))
       cm.Parameters.AddWithValue("@Jurisdiction", GetProperty(JurisdictionProperty))
       cm.Parameters.AddWithValue("@Duration", GetProperty(DurationProperty))
