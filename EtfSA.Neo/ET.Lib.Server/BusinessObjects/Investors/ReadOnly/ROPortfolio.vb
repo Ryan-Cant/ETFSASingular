@@ -54,7 +54,7 @@ Namespace Investors.ReadOnly
 
     Public Shared PrimaryIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.PrimaryInd, "Primary", False)
     ''' <summary>
-    ''' Gets and sets the Primary value
+    ''' Gets the Primary value
     ''' </summary>
     <Display(Name:="Primary", Description:=""),
     Required(ErrorMessage:="Primary required")>

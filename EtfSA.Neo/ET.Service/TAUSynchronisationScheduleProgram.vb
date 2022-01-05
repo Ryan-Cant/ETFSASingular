@@ -25,7 +25,7 @@ Public Class TAUSynchronisationScheduleProgram
 
     SyncPrices()
     SyncInvestorDetails()
-    UpdateFeeOverrides()
+    UpdateFeeConfigurations()
   End Sub
 
   Private Sub SyncPrices()
@@ -82,7 +82,7 @@ Public Class TAUSynchronisationScheduleProgram
 
   End Sub
 
-  Private Sub UpdateFeeOverrides()
+  Private Sub UpdateFeeConfigurations()
 
     Dim LastRunDate As Date = JobManager.GetLastRunTime(TAUSyncJob.Daily).JobDate.Date
 
