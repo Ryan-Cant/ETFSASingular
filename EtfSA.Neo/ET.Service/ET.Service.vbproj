@@ -95,7 +95,7 @@
   <ItemGroup>
     <Compile Include="CheckQueryScheduleProgram.vb" />
     <Compile Include="TradeRequestScheduleProgram.vb" />
-    <Compile Include="TAUSynchronisationProgram.vb" />
+    <Compile Include="TAUSynchronisationScheduleProgram.vb" />
     <Compile Include="StatementScheduleProgram.vb" />
     <Compile Include="GlobalScheduleProgram.vb" />
     <Compile Include="HyphenScheduleProgram.vb" />

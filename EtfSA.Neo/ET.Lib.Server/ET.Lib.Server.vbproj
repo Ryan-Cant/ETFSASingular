@@ -154,6 +154,8 @@
     <Compile Include="BusinessObjects\Investors\PoliticalSensitivity.vb" />
     <Compile Include="BusinessObjects\Investors\PoliticalSensitivityList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\InvestorPortfolioLookup.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROPortfolio.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROPortfolioList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocument.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROReadyToInvestInvestor.vb" />

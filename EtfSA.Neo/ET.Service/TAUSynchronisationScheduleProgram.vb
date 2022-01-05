@@ -8,16 +8,16 @@ Public Class TAUSynchronisationScheduleProgram
   End Enum
 
   Public Sub New()
-    MyBase.New(7, "TAU Synchronisation Program")
+    MyBase.New(7, "TAU Synchronisation Schedule Program")
   End Sub
 
   Protected Overrides Function StartSchedule() As Boolean
-    WriteProgress("TAU Synchronisation Program Started")
+    WriteProgress("TAU Synchronisation Schedule Program Started")
     Return True
   End Function
 
   Protected Overrides Function StopSchedule() As Boolean
-    WriteProgress("TAU Synchronisation Program Stopped")
+    WriteProgress("TAU Synchronisation Schedule Program Stopped")
     Return True
   End Function
 
@@ -95,15 +95,20 @@ Public Class TAUSynchronisationScheduleProgram
       If Now.Date > LastRunDate Then
         WriteProgress("Updating TAU contract fee configuration...")
         Dim investorList = [Lib].Investors.ReadOnly.ROReadyToInvestInvestorList.GetROReadyToInvestInvestorList(LastRunDate)
-        Dim investorPortfolioList = [Lib].Investors.PortfolioList.GetPortfolioList().Where(Function(c) investorList.Any(Function(i) i.InvestorID = c.InvestorID))
+        Dim investorPortfolioList = [Lib].Investors.ReadOnly.ROPortfolioList.GetROPortfolioList()
 
         For Each i In investorList
-          Dim description = i.FirstName.Substring(0, 1) + " " + i.Surname
+          If i.RequiresInvestmentAdvice Then
+            Dim description = i.FirstName.Substring(0, 1) + " " + i.Surname
 
-          For Each p In investorPortfolioList
-            Dim contractSummary = Contract.GetContractSummary(i.IDNo, p.PortfolioTypeID)
-            Contract.PostFees(contractSummary.number, description)
-          Next
+            For Each p In investorPortfolioList.FilterList("InvestorID", i.InvestorID)
+              Dim contractSummary = Contract.GetContractSummary(i.IDNo, p.PortfolioTypeID)
+
+              If contractSummary IsNot Nothing Then
+                Contract.PostFees(contractSummary.number, description)
+              End If
+            Next
+          End If
         Next
 
         JobManager.MarkJobComplete(TAUSyncJob.Daily, Now)
