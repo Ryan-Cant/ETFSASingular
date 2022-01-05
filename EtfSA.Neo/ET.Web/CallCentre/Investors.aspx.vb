@@ -6,7 +6,6 @@
 
     <System.ComponentModel.DisplayName("ID No")>
     Public Property FindIDNo As String
-
     Public Property InvestorList As [Lib].Investors.InvestorList
     Public Property SelectedInvestor As [Lib].Investors.Investor
 
