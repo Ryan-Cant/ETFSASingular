@@ -7,7 +7,7 @@ Namespace API.GlobalAPI.Models.Fees
     Inherits GlobalAPIModelBase
 
     Public Sub New(contractNumber As String, description As String, effective_date As Date, ifa_fixed_fee_rules As IFAFixedFeeRule)
-      Dim id = String.Format($"urn:tau:natural:contract:{contractNumber}", contractNumber)
+      Dim id = $"urn:tau:natural:contract:{contractNumber}"
 
       Me.contract = New ContractReference(id)
       Me.description = description

@@ -8,6 +8,7 @@ Namespace API.GlobalAPI.Models.Fees
     Public Sub New(number As Decimal)
       Me.number = number
     End Sub
+
     Public Property number As Decimal
     Public Property unit As New Unit
 
