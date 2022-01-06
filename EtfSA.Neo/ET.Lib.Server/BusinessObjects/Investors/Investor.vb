@@ -27,19 +27,16 @@ Namespace Investors
       End Get
     End Property
 
-    Public Shared UserIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.UserID, "User", Nothing)
+    Public Shared UserIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.UserID, "User", 0)
     ''' <summary>
-    ''' Gets and sets the User value
+    ''' Gets the User value
     ''' </summary>
-    <Display(Name:="User", Description:=""),
-    Required(ErrorMessage:="Userd required")>
-    Public ReadOnly Property UserID() As Integer?
+    <Display(Name:="User", Description:="")>
+    Public ReadOnly Property UserID() As Integer
       Get
         Return GetProperty(UserIDProperty)
       End Get
-      'Set(value As Integer?)
-      '  SetProperty(UserIDProperty, value)
-      'End Set
+
     End Property
 
     Public Shared FirstNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.FirstName, "First Name", "")
@@ -182,7 +179,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Investor Type value
     ''' </summary>
-    <Display(Name:="Investor Type", Description:="")>
+    <Display(Name:="Investor Type", Description:=""), DataAnnotations.DropDownWeb(GetType(Maintenance.InvestorTypeList))>
     Public Property InvestorTypeID() As Integer?
       Get
         Return GetProperty(InvestorTypeIDProperty)
@@ -212,7 +209,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Country ID value
     ''' </summary>
-    <Display(Name:="Country", Description:="")>
+    <Display(Name:="Country", Description:=""), DataAnnotations.DropDownWeb(GetType(Maintenance.ROCountryList))>
     Public Property CountryID() As Integer?
       Get
         Return GetProperty(CountryIDProperty)
@@ -226,7 +223,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Province value
     ''' </summary>
-    <Display(Name:="Province", Description:="South african Province from the Provinces table."), Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROProvinceList))>
+    <Display(Name:="Province", Description:="South African Province from the Provinces table."), Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROProvinceList))>
     Public Property ProvinceID() As Integer?
       Get
         Return GetProperty(ProvinceIDProperty)
@@ -346,7 +343,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Investor Status ID value
     ''' </summary>
-    <Display(Name:="FICA Status Identity", Description:="FICA Status Identity")>
+    <Display(Name:="FICA Status Identity", Description:="FICA Status Identity"), DataAnnotations.DropDownWeb(GetType(Maintenance.ROInvestorFICAStatusList))>
     Public ReadOnly Property InvestorFICAStatusIDIdentity() As Integer
       Get
         Return GetProperty(InvestorFICAStatusIDIdentityProperty)
@@ -369,7 +366,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Investor Status ID value
     ''' </summary>
-    <Display(Name:="FICA Status Address", Description:="FICA Status Address")>
+    <Display(Name:="FICA Status Address", Description:="FICA Status Address"), DataAnnotations.DropDownWeb(GetType(CommonData.Enums.InvestorFICAStatus))>
     Public ReadOnly Property InvestorFICAStatusIDAddress() As Integer
       Get
         Return GetProperty(InvestorFICAStatusIDAddressProperty)
@@ -423,7 +420,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Investor Status ID value
     ''' </summary>
-    <Display(Name:="Investor Status", Description:="Investor Status")>
+    <Display(Name:="Investor Status", Description:="Investor Status"), DataAnnotations.DropDownWeb(GetType(ROInvestorStatusList))>
     Public ReadOnly Property InvestorStatusID() As Integer?
       Get
         Return GetProperty(InvestorStatusIDProperty)
@@ -557,6 +554,13 @@ Namespace Investors
       End Set
     End Property
 
+    Private _Username As String
+    Public ReadOnly Property Username As String
+      Get
+        Return _Username
+      End Get
+    End Property
+
 #End Region
 
 #Region " Child Lists "
@@ -605,6 +609,17 @@ Namespace Investors
         Return GetProperty(InvestorForeignTaxListProperty)
       End Get
     End Property
+
+    Public Shared PoliticalSensitivityListProperty As PropertyInfo(Of PoliticalSensitivityList) = RegisterProperty(Of PoliticalSensitivityList)(Function(c) c.PoliticalSensitivityList, "Political Sensitivity List")
+    Public ReadOnly Property PoliticalSensitivityList() As PoliticalSensitivityList
+      Get
+        If GetProperty(PoliticalSensitivityListProperty) Is Nothing Then
+          LoadProperty(PoliticalSensitivityListProperty, PoliticalSensitivityList.NewPoliticalSensitivityList())
+        End If
+        Return GetProperty(PoliticalSensitivityListProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -828,6 +843,7 @@ Namespace Investors
           LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(35))
           LoadProperty(ForeignInvestorProperty, .GetBoolean(36))
           LoadProperty(TaxDocumentIDProperty, .GetValue(37))
+          _Username = .GetString(38)
         End With
       End Using
 
@@ -916,7 +932,12 @@ Namespace Investors
         UpdateChild(GetProperty(InvestorForeignTaxListProperty))
       End If
 
+
       UpdateChild(InvestorDocumentList)
+
+      If Me.PoliticalSensitivityList IsNot Nothing AndAlso Me.PoliticalSensitivityList.IsDirty Then
+        UpdateChild(GetProperty(PoliticalSensitivityListProperty))
+      End If
 
     End Sub
 
