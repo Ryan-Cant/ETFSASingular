@@ -385,6 +385,12 @@ Public Class CommonData
       SouthAfrica = 1
     End Enum
 
+    Public Enum IDType As Integer
+      IDBook = 1
+      Passport = 2
+      IDCard = 3
+    End Enum
+
   End Class
 
   Shared Sub New()
