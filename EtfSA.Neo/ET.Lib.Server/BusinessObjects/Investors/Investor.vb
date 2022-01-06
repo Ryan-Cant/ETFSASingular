@@ -27,18 +27,16 @@ Namespace Investors
       End Get
     End Property
 
-    Public Shared UserIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.UserID, "User", Nothing)
+    Public Shared UserIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.UserID, "User", 0)
     ''' <summary>
-    ''' Gets and sets the User value
+    ''' Gets the User value
     ''' </summary>
     <Display(Name:="User", Description:="")>
-    Public ReadOnly Property UserID() As Integer?
+    Public ReadOnly Property UserID() As Integer
       Get
         Return GetProperty(UserIDProperty)
       End Get
-      'Set(value As Integer?)
-      '  SetProperty(UserIDProperty, value)
-      'End Set
+
     End Property
 
     Public Shared FirstNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.FirstName, "First Name", "")
@@ -556,6 +554,13 @@ Namespace Investors
       End Set
     End Property
 
+    Private _Username As String
+    Public ReadOnly Property Username As String
+      Get
+        Return _Username
+      End Get
+    End Property
+
 #End Region
 
 #Region " Child Lists "
@@ -614,8 +619,6 @@ Namespace Investors
         Return GetProperty(PoliticalSensitivityListProperty)
       End Get
     End Property
-
-    Public Property Username As String
 
 #End Region
 
@@ -840,7 +843,7 @@ Namespace Investors
           LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(35))
           LoadProperty(ForeignInvestorProperty, .GetBoolean(36))
           LoadProperty(TaxDocumentIDProperty, .GetValue(37))
-          Username = .GetString(38)
+          _Username = .GetString(38)
         End With
       End Using
 

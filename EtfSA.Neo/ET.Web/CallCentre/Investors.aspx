@@ -221,7 +221,7 @@
         if (result.Success) { 
           Singular.AddMessage(3, 'Save', 'Saved Successfully.').Fade(2000);
         } else {
-          Singular.AddMessage(1, 'Error Saving', result.Error).Fade(2000);
+          Singular.AddMessage(1, 'Error Saving', result.ErrorText).Fade(2000);
         }
       });
     }
