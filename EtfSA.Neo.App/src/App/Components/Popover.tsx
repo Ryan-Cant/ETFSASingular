@@ -1,3 +1,4 @@
+import { Utils } from '@singularsystems/neo-core';
 import React from 'react';
 import PopoutArrow from "../../assets/img/popout-arrow.png";
 
@@ -6,6 +7,7 @@ export interface IPopoverProps {
     alignment: "center" | "right";
     onHide: () => void;
     yOffset: number;
+    className?: string;
 }
 
 export default class Popover extends React.Component<IPopoverProps> {
@@ -59,7 +61,7 @@ export default class Popover extends React.Component<IPopoverProps> {
     public render() {
 
         return (
-            <div ref={this.popoverRef} className={"popover-container"} onClick={(e) => this.props.onHide()}>
+            <div ref={this.popoverRef} className={Utils.joinWithSpaces("popover-container", this.props.className)} onClick={(e) => this.props.onHide()}>
                 <img alt="" src={PopoutArrow} className={"popover-arrow arrow-" + this.props.alignment} />
                 <div className="popover-body">
                     {this.props.children}

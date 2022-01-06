@@ -1,25 +1,25 @@
 import * as React from 'react';
-import { Neo, NeoGrid, Views } from '@singularsystems/neo-react';
+import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
-import InvestmentSelectionComponent from '../App/Components/InvestmentSelectionComponent';
+import InvestmentSelectionComponent from '../../App/Components/InvestmentSelectionComponent';
 import DashboardVM, { DashboardViewType } from './DashboardVM';
-import openBox from '../assets/img/opened-white-box.svg';
-import etpIcon from '../assets/img/et-ps-icon.svg';
-import calendarIcon from '../assets/img/calendar-icon.svg';
-import cashIcon from '../assets/img/cash-icon.svg';
-import valueIcon from '../assets/img/total-value-icon.svg';
+import openBox from '../../assets/img/opened-white-box.svg';
+import etpIcon from '../../assets/img/et-ps-icon.svg';
+import calendarIcon from '../../assets/img/calendar-icon.svg';
+import cashIcon from '../../assets/img/cash-icon.svg';
+import valueIcon from '../../assets/img/total-value-icon.svg';
 import { EnumHelper, Misc, NumberUtils } from '@singularsystems/neo-core';
 import HighchartsReact from 'highcharts-react-official';
 import Highcharts from 'highcharts';
-import AppPortfolioData from '../Models/Portfolio/AppPortfolioData';
-import { PortfolioBalance } from '../Models/Portfolio/PortfolioBalance';
-import { IValueByClass } from '../Models/Portfolio/ValueByClass';
-import ETLoader from '../App/Components/ETLoader';
-import ClickLink from '../App/Components/ClickLink';
-import BreadCrumb from '../App/Components/BreadCrumb';
-import { GraphData } from '../Models/Portfolio/GraphData';
-import PopoverButton from '../App/Components/PopoverButton';
-import { TimeRange } from '../Models/Portfolio/GraphDataCriteria';
+import AppPortfolioData from '../../Models/Portfolio/AppPortfolioData';
+import { PortfolioBalance } from '../../Models/Portfolio/PortfolioBalance';
+import { IValueByClass } from '../../Models/Portfolio/ValueByClass';
+import ETLoader from '../../App/Components/ETLoader';
+import ClickLink from '../../App/Components/ClickLink';
+import BreadCrumb from '../../App/Components/BreadCrumb';
+import LineChart from './Components/LineChart';
+import { chartColors } from './Components/ChartColors';
+import ETPGrid from './Components/ETPGrid';
 
 class DashboardParams {
     viewType = {}
@@ -84,7 +84,8 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
 
                                     {portfolioBalance &&
                                         <>
-                                            {viewModel.viewType === DashboardViewType.ETPs && this.renderETPGrid(portfolioData, portfolioBalance)}
+                                            {viewModel.viewType === DashboardViewType.ETPs && 
+                                                <ETPGrid viewModel={viewModel} data={portfolioData} balance={portfolioBalance} />}
                                         </>}
                                 </>}
                                 
@@ -114,27 +115,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                 {balance &&
                     <div className="row mt-5">
                         <div className="col-md-6 col-xl-9">
-                            <div className="dashboard-main-graph-header">
-                                <div className="graph-title">
-                                    <h4>Performance</h4>
-                                    <small>Your Investment over a period of time</small>
-                                </div>
-                                {data.graphData && !data.graphTask.isBusy &&
-                                    <div className="graph-criteria content-box grey">
-                                        <div className="popover-drop-down">
-                                            <small>{EnumHelper.getItemMetadata(TimeRange, data.graphCriteria.timeRange).display}</small>
-                                            <PopoverButton menuItems={EnumHelper.asList(TimeRange).map(c => ({ text: c.name, onClick: () => this.viewModel.setLineGraphTimeRange(c.id as TimeRange) }))} />
-                                        </div>
-                                        <div className="popover-drop-down ml-3">
-                                            <small>Summary</small>
-                                            <PopoverButton menuItems={[]} />
-                                        </div>
-                                    </div>}
-                                    {data.graphTask.isBusy && <ETLoader palette="blue" />}
-                            </div>
-                            {data.graphData && <HighchartsReact
-                                highcharts={Highcharts}
-                                options={this.getLineChartOptions(data.graphData)} />}
+                            <LineChart data={data} />
                         </div>
                         <div className="col-md-6 col-xl-3">
                             {allocationByClass && 
@@ -171,37 +152,6 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
             </div>
         )
     }
-
-    private renderETPGrid(data: AppPortfolioData, balance: PortfolioBalance) {
-
-        return (
-            <div className="grid-container">
-                <NeoGrid.Grid items={balance.instruments}>
-                    {(item, meta) => (
-                        <NeoGrid.Row>
-                            <NeoGrid.Column width={48} hideBelow="md">
-                                <img src={this.viewModel.documentApiClient.getInstrumentProviderImageUrl(item.instrumentProviderId!)} alt="logo" style={{ width: 32 }} />
-                            </NeoGrid.Column>
-                            <NeoGrid.Column label="ETP Name" display={meta.instrument} className="color-highlight" />
-                            <NeoGrid.Column label="Units" display={meta.unitsTotal} numProps={{ formatString: "#,##0.##"}} />
-                            <NeoGrid.Column label="Share Price" display={meta.price} numProps={{currencySymbol: "R"}} hideBelow="md" />
-                            <NeoGrid.Column label="Value (R)" display={meta.valueTotal} numProps={{currencySymbol: "R"}} className="color-alt" />
-                            <NeoGrid.Column alignment="center" hideBelow="lg">
-                                <div className={"available-box" + (item.unitsPending > 0 ? " pending" : "")}>{item.unitsPending ? "Pending" : "Available"}</div>
-                            </NeoGrid.Column>
-                            <NeoGrid.Column alignment="center" hideBelow="lg">
-                                <Neo.Button isOutline>View Graph</Neo.Button>
-                            </NeoGrid.Column>
-                            <NeoGrid.ButtonColumn>
-                                <Neo.Button isOutline menuItems={[{text: "Withdraw"}, {text: "Switch"}]}>Transact</Neo.Button>
-                            </NeoGrid.ButtonColumn>
-                        </NeoGrid.Row>
-                    )}
-                </NeoGrid.Grid>
-            </div>
-        )
-    }
-
     private hasAnimated = false;
 
     private getPieChartOptions(data: IValueByClass[]) {
@@ -220,47 +170,10 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                 type: "pie",
                 name: "Value",
                 data: data.map(c => [c.assetClass, c.value]),
-                colors: ["#fa6464", "#fb996d", "#2e3643", "#FFC800", "#1FD0A3", "#369AFE", "#6863FB"],
+                colors: chartColors,
                 showInLegend: true,
                 dataLabels: [{ enabled: true, format: symbol + "{y:,.0f}", style: { fontSize: "10px", textOutline: false } },]
             }]
-        } as Highcharts.Options;
-    }
-
-    private getLineChartOptions(graphData: GraphData) {
-        
-        const symbol = "R";
-
-        return {
-            chart: { type: "area", backgroundColor: "transparent" },
-            title: { text: undefined },
-            xAxis: {
-                type: "datetime",
-                labels: { format: "{value:%d %b %y}" },                
-            },
-            yAxis: {
-                labels: { format: "R{value:,.0f}" },
-                title: { text: undefined },
-            },
-            series: [{
-                marker: { enabled: false },
-                tooltip: { valueDecimals: 0, headerFormat: "{point.x:%d %b %Y}<br>", pointFormat: "<b>" + symbol + "{point.y}</b>" },
-                name: "Value",
-                type: "area",
-                data: graphData.totals.map(c => [c.valueDate!.getTime(), c.value]),
-                dataLabels: [{ enabled: false, format: symbol + "{y:,.0f}", style: { fontSize: "10px", textOutline: false } },],
-                color: "#369afe",
-                lineWidth: 3,
-                fillColor: {
-                    linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
-                    stops: [
-                        [0, 'rgba(54, 154, 254, 0.2)'],
-                        [0.5, 'rgba(54, 154, 254, 0.05)'],
-                        [1, 'rgba(54, 154, 254, 0)']
-                    ]
-                },
-            }],
-            legend: { enabled: false },
         } as Highcharts.Options;
     }
 }

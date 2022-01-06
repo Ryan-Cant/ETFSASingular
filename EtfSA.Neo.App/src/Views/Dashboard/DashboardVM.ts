@@ -1,7 +1,8 @@
 import { EnumHelper, NeoModel } from '@singularsystems/neo-core';
-import { TimeRange } from '../Models/Portfolio/GraphDataCriteria';
-import { AppService, Types } from '../Services/AppService';
-import ETInvestorVMBase from './ETInvestorVMBase';
+import AppPortfolioData from '../../Models/Portfolio/AppPortfolioData';
+import { IGraphData } from '../../Models/Portfolio/GraphData';
+import { AppService, Types } from '../../Services/AppService';
+import ETInvestorVMBase from '../ETInvestorVMBase';
 
 export enum DashboardViewType {
     ETPs = "etps"
@@ -25,15 +26,16 @@ export default class DashboardVM extends ETInvestorVMBase {
 
     public viewType: DashboardViewType | null = null;
 
-    public async initialise() {
-        //await this.investorService.getPortfolioAsync();
+    public instrumentGraphData: IGraphData | null = null;
+
+    public showInstrumentGraphData(data: AppPortfolioData, instrumentCode: string) {
+        this.instrumentGraphData = data.getGraphData(instrumentCode);
+        if (!this.instrumentGraphData) {
+            this.notifications.showMessage("Graph", "Graph data not available for this instrument.");
+        }
     }
 
-    public setLineGraphTimeRange(timeRange: TimeRange) {
-        const data = this.investorService.portfolioData!;
-        if (timeRange !== data.graphCriteria.timeRange) {
-            data.graphCriteria.timeRange = timeRange;
-            data.fetchGraphData()
-        }
+    public async initialise() {
+
     }
 }

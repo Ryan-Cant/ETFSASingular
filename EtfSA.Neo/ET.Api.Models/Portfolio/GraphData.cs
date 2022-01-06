@@ -30,6 +30,12 @@
   {
     public string InstrumentCode { get; set; }
 
+    public string InstrumentName { get; set; }
+
+    public int? AssetClassId { get; set; }
+
+    public int? RegionId { get; set; }
+
     public List<TimeValue> Values { get; set; } = new List<TimeValue>();
   }
 }

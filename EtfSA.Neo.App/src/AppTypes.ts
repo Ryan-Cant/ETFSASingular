@@ -17,6 +17,7 @@ import { IBankAccountTypeApiClient } from './ApiClients/BankAccountTypeApiClient
 import { ICountryApiClient } from './ApiClients/CountryApiClient';
 import CurrentInvestorService from './Services/CurrentInvestorService';
 import { ICatalogueApiClient } from './ApiClients/CatalogueApiClient';
+import OldSiteIntegration from './Services/OldSiteIntegration';
 
 const Types = {
     ApiClients: {
@@ -37,7 +38,8 @@ const Types = {
         AppDataCache: new AppServices.ServiceIdentifier<AppDataService>("Services.AppDataCache"),
         AppLayout: new AppServices.ServiceIdentifier<AppLayout>("Services.AppLayout"),
         RouteService: new AppServices.ServiceIdentifier<RouteService>("Services.RouteService"),
-        CurrentInvestorService: new AppServices.ServiceIdentifier<CurrentInvestorService>("Services.CurrentInvestorService")
+        CurrentInvestorService: new AppServices.ServiceIdentifier<CurrentInvestorService>("Services.CurrentInvestorService"),
+        OldSiteIntegration: new AppServices.ServiceIdentifier<OldSiteIntegration>("Services.OldSiteIntegration")
     },
     Config: AppServices.NeoTypes.Config.ConfigModel.asType<AppConfig>(),
     Neo: NeoReactTypes,

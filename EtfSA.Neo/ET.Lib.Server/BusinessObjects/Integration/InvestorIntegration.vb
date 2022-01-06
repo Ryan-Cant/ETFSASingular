@@ -660,23 +660,33 @@ Namespace Integration
         GraphData.Totals.Add(New TimeValue With {.ValueDate = ValueDate.ValuationDate, .Value = ValueDate.Total.Number})
 
         Dim InstrumentData = ValueDate.PortfolioValues.Elements.SelectMany(Function(c) c.Instruments.Elements)
+        Dim InstrumentIndex = CommonData.Lists.InstrumentList.IndexByInstrumentCode
+
         For Each Instrument In InstrumentData
 
           If Instrument.Price IsNot Nothing Then
 
             Dim Series As InstrumentSeries = Nothing
             If Not Instruments.TryGetValue(Instrument.Instrument.Code, Series) Then
-              Series = New InstrumentSeries With {.InstrumentCode = Instrument.Instrument.Code}
-              Instruments.Add(Instrument.Instrument.Code, Series)
-            End If
+              Series = New InstrumentSeries With {.InstrumentCode = Instrument.Instrument.Code, .InstrumentName = Instrument.Instrument.Name}
 
-            Series.Values.Add(New TimeValue() With {.ValueDate = ValueDate.ValuationDate, .Price = Instrument.Price.Number, .Value = Instrument.Value.Number})
+              Dim InstrumentInfo As Maintenance.Instrument = Nothing
+              If InstrumentIndex.TryGetValue(Series.InstrumentCode, InstrumentInfo) Then
+                Series.InstrumentName = InstrumentInfo.InstrumentName
+                Series.AssetClassId = InstrumentInfo.AssetClassID
+                Series.RegionId = InstrumentInfo.RegionID
+              End If
+
+              Instruments.Add(Instrument.Instrument.Code, Series)
+              End If
+
+              Series.Values.Add(New TimeValue() With {.ValueDate = ValueDate.ValuationDate, .Price = Instrument.Price.Number, .Value = Instrument.Value.Number})
 
           End If
         Next
       Next
 
-      GraphData.Instruments = Instruments.Values
+      GraphData.Instruments = Instruments.Values.Where(Function(i) i.Values.Any(Function(v) v.Value > 0))
 
       Return GraphData
 

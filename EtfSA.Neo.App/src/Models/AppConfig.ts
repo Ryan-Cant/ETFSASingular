@@ -5,6 +5,8 @@ import { injectable } from 'inversify';
 export class AppConfig extends AppServices.ConfigModel {
 
     public apiPath: string = "";
+
+    public oldSitePath: string = "";
     
     /**
      * Transforms property values loaded from config.json
