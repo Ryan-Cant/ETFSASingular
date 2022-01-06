@@ -492,7 +492,8 @@
       investor.IDTypeID = (int)command.IDType;
       investor.ForeignInvestor = command.IDType == IDType.Passport;
       investor.IDNo = command.IdNo;
-
+      investor.CountryID = command.CountryId != null ? command.CountryId : (int)ET.Lib.CommonData.Enums.Country.SouthAfrica;
+      
       Singular.Documents.Document file;
 
       if (command.AdditionalDocumentId is null)

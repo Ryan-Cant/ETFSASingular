@@ -255,6 +255,15 @@ Public Class CommonData
       End Get
     End Property
 
+    Public ReadOnly Property ROCountryList As Maintenance.ROCountryList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROCountryList,
+                            Function()
+                              Return Maintenance.ROCountryList.GetROCountryList
+                            End Function)
+      End Get
+    End Property
+
   End Class
 
   Public Shadows Class Enums
@@ -319,6 +328,16 @@ Public Class CommonData
       InvestmentAdviceMandate = 9
     End Enum
 
+    Public Enum MaintenanceDocumentType As Integer
+      NormalMandate = 1
+      TaxFreeMandate = 2
+      TermsAndConditions = 3
+      PrivacyPolicy = 4
+      RetirementAnnuityMandate = 5
+      DebitOrderAuthority = 6
+      InvestmentAdviceMandate = 7
+    End Enum
+
     Public Enum TradeType As Integer
       Purchase = 1
       Withdrawal = 2
@@ -369,6 +388,10 @@ Public Class CommonData
       Authorised = 1
       Rejected = 2
       OriginalRecord = 3
+    End Enum
+
+    Public Enum Country As Integer
+      SouthAfrica = 1
     End Enum
 
   End Class

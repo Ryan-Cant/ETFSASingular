@@ -34,9 +34,20 @@ Namespace Maintenance
     ''' Gets the Maintenance Doc Type value
     ''' </summary>
     <Display(Name:="Maintenance Doc Type", Description:="")>
-  Public ReadOnly Property MaintenanceDocType() As String
+    Public ReadOnly Property MaintenanceDocType() As String
       Get
         Return GetProperty(MaintenanceDocTypeProperty)
+      End Get
+    End Property
+
+    Public Shared PublicIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.PublicInd, "Public")
+    ''' <summary>
+    ''' Gets the Maintenance Doc Type value
+    ''' </summary>
+    <Display(Name:="Public", Description:="Indicates whether this document is visible without being logged in")>
+    Public ReadOnly Property PublicInd() As Boolean
+      Get
+        Return GetProperty(PublicIndProperty)
       End Get
     End Property
 
@@ -89,6 +100,7 @@ Namespace Maintenance
       With sdr
         LoadProperty(MaintenanceDocTypeIDProperty, .GetInt32(0))
         LoadProperty(MaintenanceDocTypeProperty, .GetString(1))
+        LoadProperty(PublicIndProperty, .GetBoolean(2))
       End With
 
     End Sub

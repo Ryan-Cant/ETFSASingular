@@ -219,6 +219,20 @@ Namespace Investors
         Next
       Next
 
+      parent = Nothing
+      If sdr.NextResult() Then
+        While sdr.Read
+          If parent Is Nothing OrElse parent.InvestorID <> sdr.GetInt32(1) Then
+            parent = Me.GetItem(sdr.GetInt32(1))
+          End If
+          If parent IsNot Nothing Then
+            parent.PoliticalSensitivityList.RaiseListChangedEvents = False
+            parent.PoliticalSensitivityList.Add(PoliticalSensitivity.GetPoliticalSensitivity(sdr))
+            parent.PoliticalSensitivityList.RaiseListChangedEvents = True
+          End If
+        End While
+      End If
+
     End Sub
 
     Protected Overrides Sub DataPortal_Fetch(criteria As Object)

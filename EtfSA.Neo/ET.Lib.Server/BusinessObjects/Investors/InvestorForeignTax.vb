@@ -62,7 +62,7 @@ Namespace Investors
     ''' Gets and sets the Country value
     ''' </summary>
     <Display(Name:="Country", Description:=""),
-    Required(ErrorMessage:="Country required")>
+    Required(ErrorMessage:="Country required"), DropDownWeb(GetType(Maintenance.ROCountryList))>
     Public Property CountryID() As Integer?
       Get
         Return GetProperty(CountryIDProperty)
@@ -148,9 +148,15 @@ Namespace Investors
 
     End Sub
 
+    Public Sub New(dr As SafeDataReader)
+
+      MarkAsChild()
+      Fetch(dr)
+    End Sub
+
     Friend Shared Function GetInvestorForeignTax(dr As SafeDataReader) As InvestorForeignTax
 
-      Dim i As New InvestorForeignTax()
+      Dim i As New InvestorForeignTax(dr)
       i.Fetch(dr)
       Return i
 
