@@ -1,0 +1,170 @@
+﻿' Generated 17 Dec 2015 12:21 - Singular Systems Object Generator Version 2.2.677
+Imports Csla
+Imports Csla.Serialization
+Imports Csla.Data
+Imports System.ComponentModel.DataAnnotations
+
+#If SILVERLIGHT = False Then
+Imports System.Data.SqlClient
+#End If
+
+Namespace Investors.ReadOnly
+
+  <Serializable()>
+  Public Class ROPortfolio
+    Inherits ETReadOnlyBase(Of ROPortfolio)
+
+#Region " Properties and Methods "
+
+#Region " Properties "
+
+    Public Shared PortfolioIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.PortfolioID, "ID", 0)
+    ''' <summary>
+    ''' Gets the ID value
+    ''' </summary>
+    <Display(AutoGenerateField:=False), Key>
+    Public ReadOnly Property PortfolioID() As Integer
+      Get
+        Return GetProperty(PortfolioIDProperty)
+      End Get
+    End Property
+
+    Public Shared InvestorIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InvestorID, "Investor", Nothing)
+    ''' <summary>
+    ''' Gets the Investor value
+    ''' </summary>
+    <Display(Name:="Investor", Description:="")>
+    Public ReadOnly Property InvestorID() As Integer?
+      Get
+        Return GetProperty(InvestorIDProperty)
+      End Get
+    End Property
+
+    Public Shared PortfolioTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.PortfolioTypeID, "Portfolio Type", Nothing)
+    ''' <summary>
+    ''' Gets the Portfolio Type value
+    ''' </summary>
+    <Display(Name:="Portfolio Type", Description:=""),
+    Required(ErrorMessage:="Portfolio Type required")>
+    Public ReadOnly Property PortfolioTypeID() As Integer?
+      Get
+        Return GetProperty(PortfolioTypeIDProperty)
+      End Get
+    End Property
+
+    Public Shared PrimaryIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.PrimaryInd, "Primary", False)
+    ''' <summary>
+    ''' Gets the Primary value
+    ''' </summary>
+    <Display(Name:="Primary", Description:=""),
+    Required(ErrorMessage:="Primary required")>
+    Public ReadOnly Property PrimaryInd() As Boolean
+      Get
+        Return GetProperty(PrimaryIndProperty)
+      End Get
+    End Property
+
+    Public Shared TermsAcceptedDateProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.TermsAcceptedDate, "Terms Accepted Date")
+    ''' <summary>
+    ''' Gets the Terms Accepted Date value
+    ''' </summary>
+    <Display(Name:="Terms Accepted Date", Description:="Date and Time the user accepted the terms and conditions for the portfolio.")>
+    Public ReadOnly Property TermsAcceptedDate As DateTime?
+      Get
+        Return GetProperty(TermsAcceptedDateProperty)
+      End Get
+    End Property
+
+    Public Shared ClosedDateProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.ClosedDate, "Closed Date")
+    ''' <summary>
+    ''' Gets the Closed Date value
+    ''' </summary>
+    <Display(Name:="Closed Date", Description:="Date the portfolio was closed, when closing a portfolio, all instruments will be sold.")>
+    Public ReadOnly Property ClosedDate As DateTime?
+      Get
+        Return GetProperty(ClosedDateProperty)
+      End Get
+    End Property
+
+    Public Shared ReinvestDividendsProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ReinvestDividends, "Closed Date")
+    ''' <summary>
+    ''' Gets the reinvest dividends indicator
+    ''' </summary>
+    <Display(Name:="Closed Date", Description:="Date the portfolio was closed, when closing a portfolio, all instruments will be sold.")>
+    Public ReadOnly Property ReinvestDividends As Boolean
+      Get
+        Return GetProperty(ReinvestDividendsProperty)
+      End Get
+
+    End Property
+
+#End Region
+
+#Region " Methods "
+
+    Protected Overrides Function GetIdValue() As Object
+
+      Return GetProperty(PortfolioIDProperty)
+
+    End Function
+
+    Public Overrides Function ToString() As String
+
+      Return Me.PortfolioTypeID.ToString()
+
+    End Function
+
+#End Region
+
+#End Region
+
+#Region " Validation Rules "
+
+    Protected Overrides Sub AddBusinessRules()
+
+      MyBase.AddBusinessRules()
+
+    End Sub
+
+#End Region
+
+#Region " Data Access & Factory Methods "
+
+    Public Shared Function NewPortfolio() As Portfolio
+
+      Return DataPortal.CreateChild(Of Portfolio)()
+
+    End Function
+
+    Public Sub New()
+
+    End Sub
+
+    Friend Shared Function GetROPortfolio(dr As SafeDataReader) As ROPortfolio
+
+      Dim p As New ROPortfolio()
+      p.Fetch(dr)
+      Return p
+
+    End Function
+
+    Protected Sub Fetch(sdr As SafeDataReader)
+
+      With sdr
+        LoadProperty(PortfolioIDProperty, .GetInt32(0))
+        LoadProperty(GuidProperty, .GetGuid(1))
+        LoadProperty(InvestorIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
+        LoadProperty(PortfolioTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(3)))
+        LoadProperty(PrimaryIndProperty, .GetBoolean(4))
+        LoadProperty(TermsAcceptedDateProperty, .GetValue(5))
+        LoadProperty(ClosedDateProperty, .GetValue(6))
+        LoadProperty(ReinvestDividendsProperty, .GetValue(7))
+      End With
+
+    End Sub
+
+#End Region
+
+  End Class
+
+End Namespace

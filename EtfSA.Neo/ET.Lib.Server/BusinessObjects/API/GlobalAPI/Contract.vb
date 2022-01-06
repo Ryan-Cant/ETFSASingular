@@ -1,5 +1,6 @@
 ﻿Imports ET.Api.Models
 Imports ET.Lib.API.GlobalAPI.Models.AggregatePortfolio
+Imports ET.Lib.API.GlobalAPI.Models.Fees
 Imports Newtonsoft.Json
 Imports Newtonsoft.Json.Serialization
 
@@ -24,9 +25,8 @@ Namespace API.GlobalAPI
     ''' <param name="IDNo">SA ID number of the person</param>
     ''' <param name="investor_oid">Leave blank if unknown</param>
     ''' <param name="PortfolioTypeID"></param>
-    ''' <returns></returns>
     ''' <remarks></remarks>
-    Public Shared Function PostContract(IDNo As String, PortfolioTypeID As Integer, Optional investor_oid As String = "")
+    Public Shared Sub PostContract(IDNo As String, PortfolioTypeID As Integer, Optional investor_oid As String = "")
 
       Dim product_name As String = GlobalAPI.GetProductName(PortfolioTypeID)
 
@@ -38,14 +38,37 @@ Namespace API.GlobalAPI
       Dim fee_split As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).FeeSplitOID
       Dim fee_structure_name As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).FeeStructureName
       Dim brand_name As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).BrandName
-      Dim contract As New Contract.Post_Contract(Now.Date, agency_name, ifa_name, investor_oid, fee_split, fee_structure_name, product_name, brand_name)
+      Dim contract As New Post_Contract(Now.Date, agency_name, ifa_name, investor_oid, fee_split, fee_structure_name, product_name, brand_name)
 
-      Dim InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(contract, , False)
-      Dim result As String = GlobalAPI.GetResponseStreamResult(contract.GetMethod, HttpWebRequestType.POST, InputJson)
+      Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(contract, , False)
+      Dim result = GlobalAPI.GetResponseStreamResult(contract.GetMethod, HttpWebRequestType.POST, InputJson)
 
       If Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).AutoApproveContract Then GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
 
-    End Function
+    End Sub
+
+    Public Shared Sub PostFees(contractNumber As String, description As String)
+
+      Dim currentFee = Fee.GetFeeModel(contractNumber)
+      Dim finacial_advice_fee As Decimal = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).FinancialAdviseFeePercentage
+      Dim feeBasisId As String = currentFee.ifa_fixed_fee_rules.elements.First.fee_basis.id
+      Dim feeEventId As String = currentFee.ifa_fixed_fee_rules.elements.First.fee_event.id
+      Dim feeNameId As String = currentFee.ifa_fixed_fee_rules.elements.First.fee_name.id
+
+      If currentFee.ifa_fixed_fee_rules.elements.First.fixed_rate.number <> finacial_advice_fee Then
+
+        Dim ifa_fixed_fee_rules As New IFAFixedFeeRule(finacial_advice_fee, feeBasisId, feeEventId, feeNameId)
+        Dim newFee As New Fee(contractNumber, description, Now, ifa_fixed_fee_rules)
+
+        Dim InputJson = Web.Data.JSonWriter.SerialiseObject(newFee, , False)
+        Dim result = GlobalAPI.GetResponseStreamResult(newFee.GetMethod, HttpWebRequestType.POST, InputJson)
+
+        If Not String.IsNullOrEmpty(result) Then
+          GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
+        End If
+
+      End If
+    End Sub
 
     Private Shared Function GetContractSummaries(IDNo As String) As List(Of ContractSummary)
 
@@ -129,11 +152,17 @@ Namespace API.GlobalAPI
             Person.PostPerson(Investor, Portfolio)
           Else
             'create the contract
-            Contract.PostContract(Investor.IDNo, Portfolio.PortfolioTypeID)
+            PostContract(Investor.IDNo, Portfolio.PortfolioTypeID)
+
+            If Investor.RequiresInvestmentAdvice Then
+              Dim description = Investor.FirstName.Substring(0, 1) + " " + Investor.Surname
+              PostFees(contractSummary.number, description)
+            End If
+
           End If
           'check again if the contractSummary has been created
           System.Threading.Thread.Sleep(1000)
-          contractSummary = Contract.GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
+          contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
           If contractSummary IsNot Nothing Then
             ' Set this to true if the contractSummary did not exist and we added it.
             WasAdded = True
