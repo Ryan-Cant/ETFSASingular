@@ -39,7 +39,6 @@ export class MandateComponentVM extends Views.ViewModelBase {
     public hasDebitOrderInstruction: boolean = this.investorService.investorData?.investor?.hasRecurringTradeRequest ?? false;
 
     initialise() {
-
     }
 
     public async acceptMandates() {
@@ -101,35 +100,35 @@ export default class MandateComponent extends React.Component<IMandataComponentP
         return (
             <div>
                 <section>
-                        <div className="register-mandate">
-                            <h4>Sign your mandate</h4>
-                            <p> <span className="required-indicator">* </span>indicates a required field</p>
-                            <p>Please sign and read the mandate below to proceed</p>
+                    <div className="register-mandate">
+                        <h4>Sign your mandate</h4>
+                        <p> <span className="required-indicator">* </span>indicates a required field</p>
+                        <p>Please sign and read the mandate below to proceed</p>
 
-                            <Neo.FormGroup className="mb-1" bind={viewModel.meta.agreeToTerms} label={<><span className="required-indicator">* </span>I agree to the terms</>} style={{ color: this.tcTextColor() }} ></Neo.FormGroup>
-                            <a href="/" onClick={e => { this.downloadMaintenanceDocument(MaintenanceDocumentType.TermsAndConditions); e.preventDefault() }}>
-                                Download terms and conditions
-                            </a>
+                        <Neo.FormGroup className="mb-1" bind={viewModel.meta.agreeToTerms} label={<><span className="required-indicator">* </span>I agree to the terms</>} style={{ color: this.tcTextColor() }} ></Neo.FormGroup>
+                        <a href="/" onClick={e => { this.downloadMaintenanceDocument(MaintenanceDocumentType.TermsAndConditions); e.preventDefault() }}>
+                            Download terms and conditions
+                        </a>
 
-                            {viewModel.hasDebitOrderInstruction &&
-                                <Neo.Loader>
-                                    <Neo.FormGroup className="mt-3 mb-1" bind={viewModel.meta.agreeDebitOrderInstruction} label={<><span className="required-indicator">* </span>I have read and accepted the debit order authority</>} style={{ color: this.debitOrderTextColor() }} ></Neo.FormGroup>
-                                    <a href="/" onClick={e => { this.downloadMaintenanceDocument(MaintenanceDocumentType.DebitOrderAuthority); e.preventDefault() }}>
-                                        Download debit order authority
-                                    </a>
-                                </Neo.Loader>
-                            }
+                        {viewModel.hasDebitOrderInstruction &&
+                            <>
+                                <Neo.FormGroup className="mt-3 mb-1" bind={viewModel.meta.agreeDebitOrderInstruction} label={<><span className="required-indicator">* </span>I have read and accepted the debit order authority</>} style={{ color: this.debitOrderTextColor() }} ></Neo.FormGroup>
+                                <a href="/" onClick={e => { this.downloadMaintenanceDocument(MaintenanceDocumentType.DebitOrderAuthority); e.preventDefault() }}>
+                                    Download debit order authority
+                                </a>
+                            </>
+                        }
 
-                            <Neo.FormGroup className="mt-3 mb-1" bind={viewModel.meta.requireInvestmentAdvice} label={"Do you need investment advice?"} style={{ color: this.adviceTextColor() }} ></Neo.FormGroup>
-                            <a href="/" onClick={e => { this.downloadMaintenanceDocument(MaintenanceDocumentType.InvestmentAdviceMandate); e.preventDefault() }}>
-                                Download advice mandate
-                            </a>
-                            <p className="mt-3 financial-advisor-text">etfSA can act as your financial advisor. Annual fee 50BPS per annum.</p>
+                        <Neo.FormGroup className="mt-3 mb-1" bind={viewModel.meta.requireInvestmentAdvice} label={"Do you need investment advice?"} style={{ color: this.adviceTextColor() }} ></Neo.FormGroup>
+                        <a href="/" onClick={e => { this.downloadMaintenanceDocument(MaintenanceDocumentType.InvestmentAdviceMandate); e.preventDefault() }}>
+                            Download advice mandate
+                        </a>
+                        <p className="mt-3 financial-advisor-text">etfSA can act as your financial advisor. Annual fee 50BPS per annum.</p>
 
-                            <div className="my-4">
-                                <Neo.Button className="next-step" onClick={() => this.acceptMandates()} disabled={!this.checkValidSignatures()} >NEXT STEP</Neo.Button>
-                            </div>
+                        <div className="my-4">
+                            <Neo.Button className="next-step" onClick={() => this.acceptMandates()} disabled={!this.checkValidSignatures()} >NEXT STEP</Neo.Button>
                         </div>
+                    </div>
                 </section >
             </div >
         );
