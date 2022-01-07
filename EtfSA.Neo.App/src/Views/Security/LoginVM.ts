@@ -5,7 +5,7 @@ import { NotificationDuration } from '../../Models/Enums/NotificationDuration'
 import LoginDetails from '../../Models/Security/LoginDetails';
 import RegisterView from '../Registration/RegisterView';
 import LoginResult from '../../Models/Security/LoginResult';
-import Home from '../Dashboard';
+import Home from '../Dashboard/Dashboard';
 
 @NeoModel
 export default class LoginVM extends Views.ViewModelBase {

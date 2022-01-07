@@ -179,6 +179,17 @@ Namespace Investors.ReadOnly
       End Get
     End Property
 
+    Public Shared RequiresInvestmentAdviceProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.RequiresInvestmentAdvice)
+    ''' <summary>
+    ''' Gets the Requires Investment Advice value
+    ''' </summary>
+    <Display(Name:="Requires investment advice", Description:="Determines if the investor requires investment advice")>
+    Public ReadOnly Property RequiresInvestmentAdvice() As Boolean
+      Get
+        Return GetProperty(RequiresInvestmentAdviceProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -227,6 +238,7 @@ Namespace Investors.ReadOnly
         LoadProperty(CityProperty, .GetString(12))
         LoadProperty(SuburbProperty, .GetString(13))
         LoadProperty(PostalCodeProperty, .GetString(14))
+        LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(15))
       End With
 
     End Sub

@@ -3,6 +3,7 @@ import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
 import { AppService, Types } from '../../Services/AppService';
 import logo from "../../assets/img/logo.png";
+import hamburger from "../../assets/img/hamburger-icon.svg";
 import { IETViewBase } from '../../Views/ETViewBase';
 import UserStatus from './UserStatus';
 import AccountInformationPanel from '../../Views/InformationPanel/AccountInformationPanel';
@@ -43,6 +44,10 @@ export default class HeaderPanel extends React.Component {
                     <div id="header-panel" className={headerClassName}>
 
                         <div className="container">
+                            <div className="app-hamburger" onClick={() => this.appLayout.showMobileMenu = !this.appLayout.showMobileMenu}>
+                                <img src={hamburger} alt="" />
+                            </div>
+
                             <div className="app-header-logo">
                                 <img className="header-logo" src={logo} alt="etfSA logo" />
                             </div>

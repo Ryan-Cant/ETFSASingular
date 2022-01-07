@@ -77,6 +77,10 @@ export default class HeaderTokenAuthService implements IAuthenticationService {
         return this.appUser;
     }
 
+    public getUserJson() {
+        return sessionStorage.getItem(storageKey)!;
+    }
+
     private onUserChanged() {
         if (this.appUser) {
             axios.defaults.headers.common['AuthToken'] = this.appUser ? this.appUser.accessToken : undefined;

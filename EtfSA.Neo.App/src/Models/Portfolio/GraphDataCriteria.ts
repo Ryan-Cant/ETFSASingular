@@ -29,7 +29,11 @@ export default class GraphDataCriteria extends ValueObject {
     // Client only properties / methods
 
     @Attributes.OnChanged<GraphDataCriteria>(c => c.onTimeRangeChanged)
+    @Attributes.NoTracking()
     public timeRange: TimeRange = TimeRange.Year;
+
+    @Attributes.NoTracking()
+    public seriesId: string = "";
 
     private onTimeRangeChanged() {
         if (this.timeRange === TimeRange.Month) {

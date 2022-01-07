@@ -32,7 +32,7 @@ Namespace Investors
 
     Public Overrides Function ToString() As String
 
-      Return "Political Sensitivitys"
+      Return "Political Sensitivities"
 
     End Function
 
@@ -58,8 +58,6 @@ Namespace Investors
     End Function
 
     Public Sub New()
-
-      ' must have parameter-less constructor
 
     End Sub
 

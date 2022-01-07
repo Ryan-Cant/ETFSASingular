@@ -110,8 +110,14 @@
     <Compile Include="BusinessObjects\API\GlobalAPI\JSON\LumpSumContribution.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\AggregatePortfolioValueAvailableModel.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\ContractModel.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\Fee.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\FeeOption.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\GenericReference.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\IFAFixedRate.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\IFAFixedFeeRule.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\ModelPortfolioModel.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\PortfolioHistory.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\Unit.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Person.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Statement.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Switch.vb" />
@@ -148,6 +154,8 @@
     <Compile Include="BusinessObjects\Investors\PoliticalSensitivity.vb" />
     <Compile Include="BusinessObjects\Investors\PoliticalSensitivityList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\InvestorPortfolioLookup.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROPortfolio.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROPortfolioList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocument.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROReadyToInvestInvestor.vb" />

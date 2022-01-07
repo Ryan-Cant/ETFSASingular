@@ -30,6 +30,9 @@ export default class AppLayout {
     @observable.ref
     public isScrollTop = true;
 
+    @observable.ref
+    public showMobileMenu = false;
+
     public get sidebarType() {
         return (Views.ViewBase.currentView as unknown as IETViewBase)?.sidebarType ?? "menu";
     }

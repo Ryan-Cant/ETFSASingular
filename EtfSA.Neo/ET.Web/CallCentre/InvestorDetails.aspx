@@ -9,7 +9,7 @@
     Using h = Helpers
 
       With h.Toolbar()
-        .Helpers.HTML.Heading2("Investor Details")
+        .Helpers.HTML.Heading2("Investor Change Requests")
 
       End With
 

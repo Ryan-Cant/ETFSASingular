@@ -12,11 +12,13 @@ export default class Sidebar extends React.Component {
 
     private investorService = AppService.get(Types.Services.CurrentInvestorService);
     private routingState = AppService.get(Types.Neo.Routing.GlobalRoutingState);
+    private appLayout = AppService.get(Types.Services.AppLayout);
 
     public render() {
 
         return (
-            <div className="sidebar">
+            <div className={Utils.joinWithSpaces("sidebar", this.appLayout.showMobileMenu ? "show" : "")} onClick={() => this.appLayout.showMobileMenu = false}>
+                <div className="sidebar-overlay" />
                 <div className="sidebar-menu">
 
                     {this.renderMenuItem(dashboardRoute)}
@@ -24,6 +26,7 @@ export default class Sidebar extends React.Component {
                     {this.renderMenuItem(faqRoute)}
                     {this.renderMenuItem(contactUsRoute)}
                 </div>
+                
             </div>
             
         );
@@ -42,6 +45,9 @@ export default class Sidebar extends React.Component {
                     <div className={"sidebar-menu-item" + (isSelected ? " active" : "")}>
                         <div className="sidebar-menu-icon">
                             <i className={Utils.getFontAwesomeClass(menuItem.icon!)} /> 
+                        </div>
+                        <div className="sidebar-menu-name">
+                            {menuItem.name}
                         </div>
                     </div>
                 </Link>
