@@ -85,6 +85,7 @@ Public Class InvestorDetailsVM
       .CellNo = InvestorHistory.CellNo
       .EmailAddress = InvestorHistory.EmailAddress
       .RequiresInvestmentAdvice = InvestorHistory.RequiresInvestmentAdvice
+      .IDTypeID = InvestorHistory.IDTypeID
     End With
     Dim SaveHelper = Investor.TrySave(GetType(InvestorList))
     If SaveHelper.Success Then

@@ -158,6 +158,7 @@
           .Helpers.EditorRowFor(Function(c) c.FirstName)
           .Helpers.EditorRowFor(Function(c) c.Surname)
           .Helpers.EditorRowFor(Function(c) c.IDNo)
+          .Helpers.EditorRowFor(Function(c) c.IDTypeID)
           .Helpers.EditorRowFor(Function(c) c.Title)
           .Helpers.EditorRowFor(Function(c) c.TaxNumber)
           .Helpers.EditorRowFor(Function(c) c.ProvinceID)
@@ -186,6 +187,7 @@
 
           .Helpers.ReadOnlyRowFor(Function(c) c.InvestorName)
           .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
+          .Helpers.ReadOnlyRowFor(Function(c) c.IDTypeID)
           .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
           .Helpers.ReadOnlyRowFor(Function(c) c.CellPhone)
           .Helpers.ReadOnlyRowFor(Function(c) c.ResidentialAddress)

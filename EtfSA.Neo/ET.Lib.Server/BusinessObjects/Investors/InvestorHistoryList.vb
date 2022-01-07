@@ -102,7 +102,7 @@ Namespace Investors
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getInvestorHistoryList"
-            cm.Parameters.AddWithValue("@IDNo", Singular.Misc.ZeroNothingDBNull(crit.IDNo))
+            cm.Parameters.AddWithValue("@IDNo", Singular.Misc.ValueDBNull(crit.IDNo, ""))
             cm.Parameters.AddWithValue("@InvestorID", Singular.Misc.ZeroNothingDBNull(crit.InvestorID))
             If Singular.Misc.IsNullNothing(crit.ChangeStatus, False) = False Then
               cm.Parameters.AddWithValue("@ChangeStatus", NothingDBNull(crit.ChangeStatus))
