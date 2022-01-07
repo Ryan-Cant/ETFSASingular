@@ -62,7 +62,7 @@ Namespace CallCentre.Documents
     ''' <summary>
     ''' Gets the ID Type ID value
     ''' </summary>
-    <Display(Name:="ID Type", Description:="Determines what type of ID the investor has"), DropDownWeb(GetType(CommonData.Enums.IDType))>
+    <Display(Name:="ID Type", Description:="Determines what type of ID the investor has"), DropDownWeb(GetType(ET.Api.Models.Enums.IDType))>
     Public ReadOnly Property IDTypeID() As Integer
       Get
         Return GetProperty(IDTypeIDProperty)

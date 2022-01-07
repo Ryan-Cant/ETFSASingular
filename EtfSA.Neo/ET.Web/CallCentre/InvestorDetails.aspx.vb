@@ -25,6 +25,7 @@ Public Class InvestorDetailsVM
     InvestorHistoryList = InvestorHistoryList.NewInvestorHistoryList()
 
     ClientDataProvider.AddDataSource("BankList", ET.Lib.CommonData.Lists.BankList, False)
+    ClientDataProvider.AddDataSource(Of Api.Models.Enums.IDType)(Singular.DataAnnotations.DropDownWeb.SourceType.None)
 
   End Sub
 
