@@ -1,7 +1,7 @@
 Public Class CommonData
   Inherits Singular.CommonData.CommonDataBase(Of ETCachedLists)
 
-  Public Const VersionNo As String = "2.0.0.2"
+  Public Const VersionNo As String = "2.0.0.3"
 
   <Serializable()>
   Public Class ETCachedLists
