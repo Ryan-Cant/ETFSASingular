@@ -6,7 +6,7 @@ import { AppService, Types } from '../../../Services/AppService';
 import { injectable } from 'inversify';
 import { RegistrationState } from '../../../Models/Registration/Enums/RegistrationState';
 import PoliticalSensitivity from '../../../Models/Base/PoliticalSensitivity';
-import { YesNo } from '../../../Models/Registration/Enums/YesNo';
+import { YesNo } from '../../../Models/Enums/YesNo';
 import { NotificationDuration } from '../../../Models/Enums/NotificationDuration';
 
 export interface IPoliticalSensitivityComponentProps {
@@ -39,14 +39,14 @@ export class PoliticalSensitivityComponentVM extends Views.ViewModelBase {
 @observer
 export default class PoliticalSensitivityComponent extends React.Component<IPoliticalSensitivityComponentProps> {
 
-    private viewModel = new PoliticalSensitivityComponentVM();
+    private viewModel = new PoliticalSensitivityComponentVM(this.props.taskRunner);
 
     public putPoliticalSensitivity() {
         this.viewModel.taskRunner.run("Saving Political Sensitivity", async () => {
             var response = await this.viewModel.politicalSensitivityApiClient.saveInvestorPoliticalSensitivity(this.viewModel.politicalSensitivity.toJSObject());
             if (response.data) {
                 if (response.data.success) {
-                    this.viewModel.notifications.addSuccess("Political Sensitivity", "You have been successfully updated your political sensitivity", NotificationDuration.Standard);
+                    this.viewModel.notifications.addSuccess("Political Sensitivity", "You have successfully updated your political sensitivity", NotificationDuration.Standard);
                     this.props.onRegisterStateChange(RegistrationState.ProofOfResidence);
                 }
             } else {
@@ -57,6 +57,16 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
 
     public setAssociation() {
         this.viewModel.politicalSensitivity.associatedInd = this.viewModel.yesNoSelection === YesNo.Yes;
+        if (!this.viewModel.politicalSensitivity.associatedInd){
+            this.viewModel.politicalSensitivity.duration = "";
+            this.viewModel.politicalSensitivity.jurisdiction = "";
+            this.viewModel.politicalSensitivity.position = "";
+            this.viewModel.politicalSensitivity.year = "";
+        }
+    }
+
+    private tcTextColor() {
+        return this.viewModel.agree ? "#369afe" : "#636e95";
     }
 
     public render() {
@@ -64,29 +74,31 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
         const viewModel = this.viewModel;
         return (
             <div className="register-card">
-                <Neo.Card title="Politically sensitive persons details as follows" className={"politicalsensitivityLabels"} >
-                    <Neo.GridLayout md={1} lg={1}  >
-                        <p>Domestic Prominent Influential Person (DPIP) or Foreign Prominent Public Official (FPPO) A DPIP is an individual who holds, including in an acting position for a period exceeding 6 (six) months or has held at any time in the preceding 12 (twelve) months, in the Republic of South Africa a prominent public function. </p>
-                        <p>A FPPO is an individual who currently holds or has held at any time in the preceding 12 (twelve) months, in any foreign country a prominent public function.</p>
-                        <p className="associated-label"> I consider myself to be, or to be associated with a DPIP or FPPO </p>
-                        <Neo.FormGroup bind={viewModel.meta.yesNoSelection} suppressLabel={true} radioList={{ enumType: YesNo }} onChange={this.setAssociation.bind(this)} />
-                    </Neo.GridLayout>
-                </Neo.Card>
+                <h4>Politically sensitive persons details as follows </h4>
+
+                <p className="my-4">Domestic Prominent Influential Person (DPIP) or Foreign Prominent Public Official (FPPO) A DPIP is an individual who holds, including in an acting position for a period exceeding 6 (six) months or has held at any time in the preceding 12 (twelve) months, in the Republic of South Africa a prominent public function. </p>
+                <p className="my-4">A FPPO is an individual who currently holds or has held at any time in the preceding 12 (twelve) months, in any foreign country a prominent public function.</p>
+                <p> <span className="required-indicator">* </span>indicates a required field</p>
+
+                <Neo.FormGroup bind={viewModel.meta.yesNoSelection}
+                    label={<><span className="required-indicator">* </span>I consider myself to be, or to be associated with a DPIP or FPPO?</>}
+                    radioList={{ enumType: YesNo }}
+                    onChange={this.setAssociation.bind(this)} />
 
                 <Neo.Card className="political-sensitivities-info" hidden={viewModel.yesNoSelection === YesNo.No || viewModel.yesNoSelection === null}>
                     <Neo.GridLayout md={2} lg={2}  >
-                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.jurisdiction} />
-                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.duration} />
-                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.year} />
-                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.position} />
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.jurisdiction} label={<><span className="required-indicator">* </span>Jurisdiction</>} />
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.duration} label={<><span className="required-indicator">* </span>Duration</>} />
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.year} label={<><span className="required-indicator">* </span>Year</>} />
+                        <Neo.FormGroup bind={viewModel.politicalSensitivity.meta.position} label={<><span className="required-indicator">* </span>Position</>} />
                     </Neo.GridLayout>
                 </Neo.Card>
 
-                <Neo.Card className="notify-etfsa-checkbox">
-                    <Neo.Input bind={viewModel.meta.agree} label={"I undertake to notify etfSA in writing if these circumstances change"} disabled={viewModel.yesNoSelection === null} />
-                    
+                <Neo.Card className="notify-etfsa-checkbox">                
+                    <Neo.FormGroup bind={viewModel.meta.agree} label={<><span className="required-indicator">* </span>I undertake to notify etfSA in writing if these circumstances change</>} style={{ color: this.tcTextColor() }} disabled={viewModel.yesNoSelection === null} />
+
                     <div className="my-4">
-                        <Neo.Button onClick={this.putPoliticalSensitivity.bind(this)} disabled={!viewModel.agree}>NEXT STEP</Neo.Button>
+                        <Neo.Button onClick={this.putPoliticalSensitivity.bind(this)} disabled={!viewModel.agree || !viewModel.politicalSensitivity.isValid}>NEXT STEP</Neo.Button>
                     </div>
                 </Neo.Card>
             </div>

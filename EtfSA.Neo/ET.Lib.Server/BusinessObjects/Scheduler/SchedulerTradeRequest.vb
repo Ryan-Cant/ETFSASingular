@@ -41,9 +41,9 @@ Namespace Scheduler
       ProcessBankAccountChanges(WriteProgress)
 
       SubmitPurchases(WriteProgress)
-      SubmitRecurringContributions(WriteProgress)
       SubmitSales(WriteProgress)
       SubmitSwitches(WriteProgress)
+      SubmitRecurringContributions(WriteProgress)
 
     End Sub
 
@@ -87,7 +87,7 @@ Namespace Scheduler
           Dim portfolio = Investors.Portfolio.GetPortfolio(purchase.InvestorID, purchase.PortfolioID)
           Dim investor = Investors.Investor.GetInvestor(portfolio.InvestorID)
           Dim WasAdded = False
-          Dim contract As Contract.Get_ContractSummary = Nothing
+          Dim contract As Contract.ContractSummary = Nothing
           If Not API.GlobalAPI.Contract.CheckContract(investor, portfolio, True, WasAdded, contract) Then
 
             'this will check if the person exists and then if the contract exists. If either do not exist they will be added
@@ -191,7 +191,7 @@ Namespace Scheduler
             Dim bank = i.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
 
             Dim WasAdded = False
-            Dim contract As Contract.Get_ContractSummary = Nothing
+            Dim contract As Contract.ContractSummary = Nothing
             If Not API.GlobalAPI.Contract.CheckContract(i, p, True, WasAdded, contract) Then
               'this will check if the person exists and then if the contract exists. If either do not exist they will be added
               rtr.CancelSubmittedDateTime = Now
@@ -258,13 +258,13 @@ Namespace Scheduler
           Dim portfoliotype = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
           Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
 
-          Dim contract As Contract.Get_ContractSummary = API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, portfolio.PortfolioTypeID)
+          Dim contract As Contract.ContractSummary = API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, portfolio.PortfolioTypeID)
           Dim bank_oid As String = Banks.GetBankAccountOID(contract, bank, investor, True)
 
           If InvestableType = CommonData.Enums.InvestableType.ModelPortfolio Then
             For Each tr In sale.TradeRequestList
               Dim modelPortfolioInstrument = CommonData.Lists.InstrumentList.GetItem(tr.InstrumentID)
-              Dim apva = API.GlobalAPI.Models.AggregatePortfolio.AggregatePortfolioValueAvailableModel.GetAggregatePortfolioValueAvailableModel(investor.IDNo, portfolio.PortfolioTypeID, contract)
+              Dim apva = AggregatePortfolioValueAvailableModel.GetAggregatePortfolioValueAvailableModel(contract.id)
               'sale amounts are negative so we need to turn in to a positive
               Dim dict = apva.CalculateSaleSplits(modelPortfolioInstrument.InstrumentName, -tr.Amount)
 
@@ -347,8 +347,8 @@ Namespace Scheduler
           If InvestableType_Sale = CommonData.Enums.InvestableType.ModelPortfolio Then
             Dim tr = switch.TradeRequestList.Single(Function(f) f.Amount < 0)
             modelPortfolioInstrument = CommonData.Lists.InstrumentList.GetItem(tr.InstrumentID)
-            Dim contract As Contract.Get_ContractSummary = API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, portfolio.PortfolioTypeID)
-            Dim apva = AggregatePortfolioValueAvailableModel.GetAggregatePortfolioValueAvailableModel(investor.IDNo, portfolio.PortfolioTypeID, contract)
+            Dim contract As Contract.ContractSummary = API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, portfolio.PortfolioTypeID)
+            Dim apva = AggregatePortfolioValueAvailableModel.GetAggregatePortfolioValueAvailableModel(contract.id)
             'sale amounts are negative so we need to turn in to a positive
             InstrumentAmountSell = apva.CalculateSaleSplits(modelPortfolioInstrument.InstrumentName, -tr.Amount)
           Else

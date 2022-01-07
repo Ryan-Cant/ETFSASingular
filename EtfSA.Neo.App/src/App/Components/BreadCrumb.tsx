@@ -39,7 +39,7 @@ export default class BreadCrumb extends React.Component<IBreadCrumbProps> {
                 
                 {items.filter(b => b.label).map((item, index) => (
                     <div key={index} className="bread-crumb-level">
-                        <span className="bread-crumb-seperator">/</span>
+                        <span className="bread-crumb-separator"><i className="fa fa-angle-right" /></span>
                         <BreadCrumbItem item={item} />
                     </div>
                 ))}

@@ -9,7 +9,7 @@
     Using h = Helpers
 
       With h.Toolbar()
-        .Helpers.HTML.Heading2("Investor Details")
+        .Helpers.HTML.Heading2("Investor Change Requests")
 
       End With
 
@@ -71,6 +71,7 @@
           .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
           .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
           .Helpers.ReadOnlyRowFor(Function(c) c.CellNo)
+          .Helpers.ReadOnlyRowFor(Function(c) c.RequiresInvestmentAdvice)
 
         End With
 

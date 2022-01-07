@@ -15,7 +15,7 @@ export default class RegisterVM extends Views.ViewModelBase {
         taskRunner = AppService.get(Types.Neo.TaskRunner),
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         private investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
-        private userProfileService = AppService.get(Types.Services.UserProfileService),
+        private investorService = AppService.get(Types.Services.CurrentInvestorService),
         private navigation = AppService.get(Types.Neo.Routing.NavigationHelper)) {
 
         super(taskRunner);
@@ -24,16 +24,16 @@ export default class RegisterVM extends Views.ViewModelBase {
     public registration = new Registration();
     public investor = new Investor()
 
-    public registrationState: number = RegistrationState.PersonalDetails;
+    public registrationState: number = 0;
 
     // components
     public registrationPersonalDetailsComponentVM = new RegistrationPersonalDetailsComponentVM(this);
     public accountTypeComponentVM = new AccountTypeComponentVM(this.taskRunner);
 
     public async initialise() {
-        const investorInfo = await this.userProfileService.getInvestorAsync();
-        if (investorInfo) {
-            this.registrationState = investorInfo.investorStatusID + 1;
+        const investorData = this.investorService.investorData;
+        if (investorData) {
+            const investorInfo = await this.taskRunner.waitFor(investorData.getInvestorAsync());
 
             const response = await this.taskRunner.waitFor(this.investorApiClient.getInvestor());
             if (response.data !== null) {
@@ -41,6 +41,8 @@ export default class RegisterVM extends Views.ViewModelBase {
             } else {
                 this.notifications.addDanger("Investor", "Failed to fetch investor", NotificationDuration.Standard);
             }
+
+            this.registrationState = investorInfo.investorStatusID + 1;
         } else {
             this.registrationState = RegistrationState.PersonalDetails;
         }

@@ -21,8 +21,10 @@ import ProvinceApiClient from './ApiClients/ProvinceApiClient';
 import BankApiClient from './ApiClients/BankApiClient';
 import BankAccountTypeApiClient from './ApiClients/BankAccountTypeApiClient';
 import CountryApiClient from './ApiClients/CountryApiClient';
-import UserProfileService from './Services/UserProfileService';
+import CurrentInvestorService from './Services/CurrentInvestorService';
 import InvestorQueryApiClient from './ApiClients/InvestorQueryApiClient';
+import CatalogueApiClient from './ApiClients/CatalogueApiClient';
+import OldSiteIntegration from './Services/OldSiteIntegration';
 
 const appModule = new AppServices.Module("App", container => {
 
@@ -46,12 +48,14 @@ const appModule = new AppServices.Module("App", container => {
     container.bind(Types.ApiClients.BankApiClient).to(BankApiClient).inSingletonScope();
     container.bind(Types.ApiClients.BankAccountTypeApiClient).to(BankAccountTypeApiClient).inSingletonScope();
     container.bind(Types.ApiClients.CountryApiClient).to(CountryApiClient).inSingletonScope();
+    container.bind(Types.ApiClients.CatalogueApiClient).to(CatalogueApiClient).inSingletonScope();
 
     // Services
     container.bind(Types.Services.AppDataCache).to(AppDataService).inSingletonScope();
     container.bind(Types.Services.AppLayout).to(AppLayout).inSingletonScope();
     container.bind(Types.Services.RouteService).to(RouteService).inSingletonScope();
-    container.bind(Types.Services.UserProfileService).to(UserProfileService).inSingletonScope();
+    container.bind(Types.Services.CurrentInvestorService).to(CurrentInvestorService).inSingletonScope();
+    container.bind(Types.Services.OldSiteIntegration).to(OldSiteIntegration).inSingletonScope();
 
     // Components
     container.bind(Types.Neo.Components.Slider).toConstantValue(Slider);

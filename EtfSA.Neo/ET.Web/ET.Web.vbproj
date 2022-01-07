@@ -129,6 +129,7 @@
     <Content Include="CallCentre\BankingDetailsAuthorisation.aspx" />
     <Content Include="CallCentre\DocumentAuthorisation.aspx" />
     <Content Include="CallCentre\InvestorDetails.aspx" />
+    <Content Include="CallCentre\Investors.aspx" />
     <Content Include="CallCentre\OperatorComments.aspx" />
     <Content Include="Images\et-fsa-logo.png" />
     <Content Include="Images\JQuery\ui-bg_flat_0_aaaaaa_40x100.png" />
@@ -227,6 +228,13 @@
     </Compile>
     <Compile Include="CallCentre\InvestorDetails.aspx.vb">
       <DependentUpon>InvestorDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CallCentre\Investors.aspx.designer.vb">
+      <DependentUpon>Investors.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CallCentre\Investors.aspx.vb">
+      <DependentUpon>Investors.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="CallCentre\OperatorComments.aspx.designer.vb">

@@ -9,6 +9,7 @@ Imports Singular
 Imports Singular.Misc
 Imports Singular.DataAnnotations
 Imports System.Data.SqlClient
+Imports System.Linq
 
 
 Namespace Maintenance
@@ -16,6 +17,8 @@ Namespace Maintenance
   <Serializable()>
   Public Class ROInstrumentProviderList
     Inherits SingularReadOnlyListBase(Of ROInstrumentProviderList, ROInstrumentProvider)
+
+    Public Index As Dictionary(Of Integer, ROInstrumentProvider)
 
 #Region " Business Methods "
 
@@ -78,6 +81,8 @@ Namespace Maintenance
       End While
       Me.IsReadOnly = True
       Me.RaiseListChangedEvents = True
+
+      Me.Index = Me.ToDictionary(Function(c) c.InstrumentProviderID)
 
     End Sub
 

@@ -7,6 +7,7 @@
   using System.Web.Http;
   using ET.Api.Models.Investors;
   using ET.Api.Models.Security;
+  using ET.Api.Services;
   using ET.Lib.Investors;
   using ET.Lib.Security;
 
@@ -47,7 +48,13 @@
 
         if (loginResult.InvestorID != null)
         {
-          loginResult.Investor = InvestorLookup.Fetch(loginResult.InvestorID.Value);
+          loginResult.Investor = InvestorQueryService.GetInvestorLookup(loginResult.InvestorID.Value);
+
+          if (loginResult.Investor.InvestorStatusID == (int)Lib.CommonData.Enums.InvestorStatus.ReadyToInvest)
+          {
+            // Map the investors portfolios to global api contract ids for use in future api calls.
+            Lib.API.GlobalAPI.Contract.CreateContractMapping(identity);
+          }
         }
 
         return loginResult;
@@ -106,7 +113,7 @@
         Response.ObjectType = "Registration";
         Registration NewReg = (Registration)Save.SavedObject;
 
-        if (Save.Success)
+        if (Save.Success && Reg.OTPTypeId == (int)ET.Lib.CommonData.Enums.CommunicationPreferenceType.SMS)
         {
           Response.AdditionalData = NewReg.RegistrationID.ToString();
           Singular.SmsSending.Sms Sms = Singular.SmsSending.Sms.NewSms();
@@ -140,6 +147,8 @@
           ApiErrorList.Add(ae);
           Response.APIValidationMessageList = ApiErrorList;
         }
+
+        Response.AdditionalData = NewReg.RegistrationID.ToString();
         return Response;
       }
       catch (Csla.DataPortalException DataPortalEx)
@@ -207,16 +216,15 @@
     public APIResponse ForgotPassword([FromBody] Models.ForgotPassword ForgotPasswordModel)
     {
       var Response = new APIResponse();
-      Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(ForgotPasswordModel.EmailAddress);
 
-      if (!Response.Success)
+      var emailAddress = Singular.CommandProc.GetDataValue("cmdProcs.cmdFetchUserEmailAddress", new String[] { "@Username"}, new Object[] { ForgotPasswordModel.Username});
+
+      // Force response.success to always be true so that the username used is always seen to be correct.
+      if (emailAddress != null && emailAddress.ToString().Length != 0) {
+        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(emailAddress.ToString());
+      } else
       {
-        var ae = new APIValidationMessage();
-        ae.Detail = "Forgot Password Email not sent";
-        ae.PrimaryProperty = "ForgotPassword";
-        var ApiErrorList = new List<Api.APIValidationMessage>();
-        ApiErrorList.Add(ae);
-        Response.APIValidationMessageList = ApiErrorList;
+        Response.Success = true;
       }
 
       return Response;

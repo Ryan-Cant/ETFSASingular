@@ -1,0 +1,15 @@
+﻿namespace ET.Api.Models.Investors
+{
+  public class InvestorLinkedPortfolioLookup
+  {
+    public int PortfolioID { get; set; }
+
+    public int PortfolioTypeID { get; set; }
+
+    public string PortfolioType { get; set; }
+
+    public bool IsTaxFree { get; set; }
+
+    public bool IsPrimary { get; set; }
+  }
+}

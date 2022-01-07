@@ -4,11 +4,14 @@ import DownArrow from "../../assets/img/down-arrow-icon.svg";
 import { observable } from "mobx";
 import { observer } from "mobx-react";
 import Popover from './Popover';
+import ContactUsView from "../../Views/ContactUsView";
 
 @observer
 export default class UserStatus extends React.Component {
 
     private authService = AppService.get(Types.Neo.Security.AuthenticationService);
+    private navigation = AppService.get(Types.Neo.Routing.NavigationHelper);
+    private investorService = AppService.get(Types.Services.CurrentInvestorService);
 
     @observable
     private showPopover = false;
@@ -23,9 +26,6 @@ export default class UserStatus extends React.Component {
     }
 
     private logoutClicked(e: React.MouseEvent) {
-        e.preventDefault();
-        this.showPopover = false;
-
         this.authService.beginSignOut();
     }
 
@@ -38,11 +38,15 @@ export default class UserStatus extends React.Component {
 
     public render() {
         const user = this.authService.user;
+        const isRegistered = !this.investorService.investorData?.mustCompleteRegistration;
 
         return (
             user && 
             <div>
                 <div className="app-user-container" ref={this.containerRef}>
+
+                    {isRegistered &&
+                        <i className="fa fa-cog user-settings-icon" onClick={() => this.investorService.toggleAccountInformationPanel()} />}
                     
                     <div className="app-user-header" onClick={e => { this.showPopover = !this.showPopover; }}>
                         <span className="app-user-icon">
@@ -57,8 +61,14 @@ export default class UserStatus extends React.Component {
 
                 {this.showPopover && this.containerRef.current && 
                     <Popover anchorElement={this.containerRef.current} alignment="right" yOffset={30} onHide={() => this.showPopover = false}>
+                        {isRegistered && <div className="popover-item" onClick={() => this.investorService.beginShowAccountInformationPanel()}>
+                            Personal Details
+                        </div>}
+                        <div className="popover-item" onClick={() => this.navigation.navigateToView(ContactUsView)}>
+                            Need Help?
+                        </div>
                         <div className="popover-item" onClick={this.logoutClicked}>
-                            Logout
+                            Sign Out
                         </div>
                     </Popover>}
             </div>

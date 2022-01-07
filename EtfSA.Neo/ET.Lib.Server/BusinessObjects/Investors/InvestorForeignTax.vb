@@ -62,7 +62,7 @@ Namespace Investors
     ''' Gets and sets the Country value
     ''' </summary>
     <Display(Name:="Country", Description:=""),
-    Required(ErrorMessage:="Country required")>
+    Required(ErrorMessage:="Country required"), DropDownWeb(GetType(Maintenance.ROCountryList))>
     Public Property CountryID() As Integer?
       Get
         Return GetProperty(CountryIDProperty)
@@ -75,6 +75,11 @@ Namespace Investors
 #End Region
 
 #Region " Methods "
+
+    Public Sub UpdateFromApiModel(ApiModel As ET.Api.Models.InvestorForeignTax)
+      Me.CountryID = ApiModel.CountryID
+      Me.TaxNumber = ApiModel.TaxNumber
+    End Sub
 
     Protected Overrides Function GetIdValue() As Object
 
@@ -100,6 +105,12 @@ Namespace Investors
         Return Me.TaxNumber
       End If
 
+    End Function
+
+    Public Function ConvertToApiModel() As ET.Api.Models.InvestorForeignTax
+      Return New ET.Api.Models.InvestorForeignTax() With {
+        .CountryID = CountryID,
+        .TaxNumber = TaxNumber}
     End Function
 
 #End Region
@@ -137,9 +148,15 @@ Namespace Investors
 
     End Sub
 
+    Public Sub New(dr As SafeDataReader)
+
+      MarkAsChild()
+      Fetch(dr)
+    End Sub
+
     Friend Shared Function GetInvestorForeignTax(dr As SafeDataReader) As InvestorForeignTax
 
-      Dim i As New InvestorForeignTax()
+      Dim i As New InvestorForeignTax(dr)
       i.Fetch(dr)
       Return i
 

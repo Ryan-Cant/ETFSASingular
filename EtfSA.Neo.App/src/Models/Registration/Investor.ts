@@ -1,4 +1,7 @@
 import { Attributes, NeoModel, Utils, Validation } from '@singularsystems/neo-core';
+import InvestorAddressDetail from '../Base/InvestorAddressDetail';
+import InvestorBankDetail from '../Base/InvestorBankDetail';
+import InvestorTaxDetail from '../Base/InvestorTaxDetail';
 import APIModelBase from '../Library/APIModelBase';
 
 @NeoModel
@@ -26,24 +29,6 @@ export default class Investor extends APIModelBase {
 
     public investorTypeID: number = 0;
 
-    public taxNumber: string = "";
-
-    public countryID: number = 0;
-
-    public provinceID: number = 0;
-
-    public addressLine1: string = "";
-
-    public addressLine2: string = "";
-
-    public addressLine3: string = "";
-
-    public city: string = "";
-
-    public suburb: string = "";
-
-    public postalCode: string = "";
-
     public investorStatusID: number = 0;
 
     @Attributes.Integer()
@@ -56,22 +41,6 @@ export default class Investor extends APIModelBase {
 
     public addressStatusReason: string = "";
 
-    @Attributes.Integer()
-    public investorBankDetailStatus: number = 0;
-
-    public bankDetailStatusReason: string = "";
-
-    public bankID: number = 0;
-
-    public accountNo: string = "";
-
-    public bankAccountTypeID: number = 0;
-
-    public branchCode: string = "";
-
-    @Attributes.Date()
-    public bankDetailAuthorisedDate: Date | null = null;
-
     public hideTour: boolean = false;
 
     @Attributes.Integer()
@@ -80,6 +49,18 @@ export default class Investor extends APIModelBase {
     public taxStatusReason: string = "";
 
     public requiresInvestmentAdvice: boolean = false;
+
+    @Attributes.ChildObject(InvestorAddressDetail)
+    public addressDetails = new InvestorAddressDetail();
+
+    @Attributes.ChildObject(InvestorBankDetail)
+    public primaryBankDetails: InvestorBankDetail | null = null;
+
+    @Attributes.ChildObject(InvestorBankDetail)
+    public thirdPartyBankDetails: InvestorBankDetail | null = null;
+
+    @Attributes.ChildObject(InvestorTaxDetail)
+    public investorTaxDetail = new InvestorTaxDetail();
 
     // Client only properties / methods
 

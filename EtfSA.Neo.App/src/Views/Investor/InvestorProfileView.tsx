@@ -3,12 +3,10 @@ import { Neo } from '@singularsystems/neo-react';
 import InvestorProfileVM from './InvestorProfileVM';
 import { observer } from 'mobx-react';
 import ETViewBase from '../ETViewBase';
-import verified from '../../assets/img/verified.png';
-import verified2x from '../../assets/img/verified@2x.png';
-import declined from '../../assets/img/declined.png';
-import declined2x from '../../assets/img/declined@2x.png';
 import InvestmentSelectionComponent from '../../App/Components/InvestmentSelectionComponent';
-import { FicaStatus } from '../../Models/Enums/FicaStatus';
+import StatusImage from '../../App/Components/StatusImage';
+import { InfoPanelView } from '../InformationPanel/AccountInformationVM';
+import ClickLink from '../../App/Components/ClickLink';
 
 @observer
 export default class InvestorProfileView extends ETViewBase<InvestorProfileVM> {
@@ -19,7 +17,9 @@ export default class InvestorProfileView extends ETViewBase<InvestorProfileVM> {
 
     public render() {
         const viewModel = this.viewModel,
-            ficaStatuses = viewModel.ficaStatuses;
+            investorService = viewModel.investorService,
+            investorData = investorService.investorData!,
+            ficaStatuses = investorData.ficaStatuses;
 
         return (
             <div>
@@ -33,35 +33,39 @@ export default class InvestorProfileView extends ETViewBase<InvestorProfileVM> {
                             {this.getSection(ficaStatuses.identityStatus,
                                 <div>
                                     <span>Identification Document</span>
-                                    <a href="/">VIEW ID</a>
+                                    <ClickLink onClick={() => investorService.beginShowAccountInformationPanel(InfoPanelView.Identity)}>VIEW ID</ClickLink>
                                 </div>)}
 
                             {this.getSection(ficaStatuses.addressStatus,
                                 <div>
                                     <span>Proof of residence</span>
-                                    <a href="/">VIEW PROOF</a>
+                                    <ClickLink onClick={() => investorService.beginShowAccountInformationPanel(InfoPanelView.Address)}>VIEW PROOF</ClickLink>
                                     <small>Please note your name change has been submitted. Once verified by the etfSA team you’ll be able to trade on this account again</small>
                                     <div className="mt-3">
-                                        <Neo.Button isOutline>UPLOAD NEW</Neo.Button>
+                                        <Neo.Button isOutline onClick={() => investorData.accountInformationVM.beginEditAddress(this.taskRunner)}>UPLOAD NEW</Neo.Button>
                                     </div>
                                 </div>)}
 
                             {this.getSection(ficaStatuses.bankDetailsStatus,
                                 <div>
                                     <span>Bank Details</span>
-                                    <a href="/">VIEW DETAILS</a>
+                                    <ClickLink onClick={() => investorService.beginShowAccountInformationPanel(InfoPanelView.BankDetails)}>VIEW DETAILS</ClickLink>
                                 </div>)}
 
                             {this.getSection(ficaStatuses.taxStatus,
                                 <div>
                                     <span>Tax Details</span>
-                                    <a href="/">VIEW DETAILS</a>
+                                    <ClickLink onClick={() => investorService.beginShowAccountInformationPanel(InfoPanelView.TaxDetails)}>VIEW DETAILS</ClickLink>
                                 </div>)}
 
                             {this.getSection(ficaStatuses.bankDetailsThirdPartyStatus,
                                 <div>
-                                    <span>Additional Bank Account</span>
-                                    {ficaStatuses.thirdPartyBankDetailsCount === 0 ? <p className="mt-2">None linked</p> : <a href="/">VIEW DETAILS</a>}
+                                    <span>3rd Party Bank Account</span>
+                                    {ficaStatuses.thirdPartyBankDetailsCount === 0 ? 
+                                    <div className="mt-2">
+                                        <ClickLink onClick={() => investorData.accountInformationVM.beginEdit3rdPartyBankDetails()}><i className="fa fa-plus" /> Add 3rd Party Bank Details</ClickLink>
+                                    </div> : 
+                                    <ClickLink onClick={() => investorService.beginShowAccountInformationPanel(InfoPanelView.AdditionalBankDetails)}>VIEW DETAILS</ClickLink>}
                                 </div>)}
 
                         </Neo.GridLayout>}
@@ -79,24 +83,10 @@ export default class InvestorProfileView extends ETViewBase<InvestorProfileVM> {
                         {content}
                     </div>
                     <div>
-                        {this.getImage(statusId)}
+                        <StatusImage status={statusId} />
                     </div>
                 </div>
             </div>
         )
-    }
-
-    private getImage(statusId: FicaStatus | null) {
-        if (statusId) {
-            if (statusId === FicaStatus.Approved) {
-                return <img src={verified} srcSet={verified2x} alt="Verified" />
-            } else if (statusId === FicaStatus.Rejected) {
-                return <img src={declined} srcSet={declined2x} alt="Declined" />
-            } else {
-                return <span>Pending</span>
-            }
-        } else {
-            return null;
-        }   
     }
 }

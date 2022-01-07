@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { BrowserRouter } from 'react-router-dom';
 import { NotifyUtils } from '@singularsystems/neo-core';
-import { Neo, Routing, Views } from '@singularsystems/neo-react';
+import { Neo, Routing } from '@singularsystems/neo-react';
 import { observer, Observer } from 'mobx-react';
 import './Styles/App.scss';
 import LeftPanel from './App/Components/LeftPanel';
@@ -9,6 +9,7 @@ import HeaderPanel from './App/Components/HeaderPanel';
 import RouteView from './App/Components/RouteView';
 import Footer from './App/Components/Footer';
 import { AppService, Types } from './Services/AppService';
+import AppLayout from './Services/AppLayout';
 
 @observer
 export default class App extends React.Component {
@@ -42,7 +43,7 @@ export default class App extends React.Component {
 
                                 <Observer>
                                     {() => (
-                                        <Neo.Loader task={Views.ViewBase.currentView ? Views.ViewBase.currentView.taskRunner : undefined} className="page-loader" showSpinner={false} />
+                                        <Neo.Loader task={AppLayout.globalTaskRunner} className="page-loader" showSpinner={false} />
                                     )}
                                 </Observer>
 

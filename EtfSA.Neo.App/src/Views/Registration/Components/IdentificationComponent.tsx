@@ -1,18 +1,19 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
-import { ITaskRunner, NeoModel, NotifyUtils, Rules } from '@singularsystems/neo-core';
+import { EnumHelper, ITaskRunner, NeoModel, NotifyUtils } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../../Services/AppService';
 import { injectable } from 'inversify';
 import { NotificationDuration } from '../../../Models/Enums/NotificationDuration';
-// eslint-disable-next-line
-import APIResponse from '../../../Models/APIResponse';
 import { RegistrationState } from '../../../Models/Registration/Enums/RegistrationState';
 import { IDType } from '../../../Models/Registration/Enums/IDType';
-import { ValidationDisplayMode } from '@singularsystems/neo-core/dist/Validation/Misc';
+import UpdateIdentityCommand from '../../../Models/Investors/UpdateIdentityCommand';
+import IdentityDetails from '../../Investor/Components/IdentityDetails';
+import Investor from '../../../Models/Registration/Investor';
 
 interface IIdentificationComponentProps {
     taskRunner: ITaskRunner;
+    investor: Investor;
     onRegisterStateChange: (state: RegistrationState) => void;
 }
 
@@ -21,6 +22,7 @@ interface IIdentificationComponentProps {
 export class IdentificationComponentVM extends Views.ViewModelBase {
 
     constructor(
+        investor: Investor,
         taskRunner = AppService.get(Types.Neo.TaskRunner),
         public notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         public securityApiClient = AppService.get(Types.ApiClients.SecurityApiClient),
@@ -29,36 +31,17 @@ export class IdentificationComponentVM extends Views.ViewModelBase {
         public navigation = AppService.get(Types.Neo.Routing.NavigationHelper)) {
 
         super(taskRunner);
+
+        this.command = new UpdateIdentityCommand(investor.investorID);
+        this.command.idNo = investor.idNo;
     }
 
-    public selectedIDType: IDType | null = null;
+    
+    public command: UpdateIdentityCommand;
 
-    public allowedExtensions: string[] = [".jpg", ".jpeg", ".pdf",];
-
-    public documentIDUploaded: boolean = false;
-
-    public documentID: number = 0;
-
-    public documentCardFrontUploaded: boolean = false;
-
-    public documentCardFrontUploadedID: number = 0;
-
-    public documentCardBackUploaded: boolean = false;
-
-    public documentCardBackUploadedID: number = 0;
-
-    @Rules.Required("Identity required")
-    public idNo: string = "";
-
-    public idType: number = 0;
-
-    public setIDType() {
-        if (this.selectedIDType === IDType.IDBook) {
-            this.idType = IDType.IDBook;
-        } else if (this.selectedIDType === IDType.IDCard) {
-            this.idType = IDType.IDCard;
-        } else if (this.selectedIDType === IDType.Passport) {
-            this.idType = IDType.Passport;
+    public async saveIdentity() {
+        if (this.command.isValid) {
+            await this.taskRunner.run(() => this.investorApiClient.updateInvestorIdentity(this.command.toJSObject()));
         }
     }
 }
@@ -66,49 +49,14 @@ export class IdentificationComponentVM extends Views.ViewModelBase {
 @observer
 export default class IdentificationComponent extends React.Component<IIdentificationComponentProps> {
 
-    private viewModel = new IdentificationComponentVM();
+    private viewModel = new IdentificationComponentVM(this.props.investor, this.props.taskRunner);
 
-    private afterUpload(APIResponse: APIResponse) {
-        if (APIResponse.success && this.viewModel.selectedIDType !== IDType.IDCard) {
-            this.viewModel.documentIDUploaded = true;
-            this.viewModel.documentID = parseInt(APIResponse.additionalData);
-        }
-    };
+    private async saveIdentity() {
+        await this.viewModel.saveIdentity();
 
-    private afterUploadFrontCard(APIResponse: APIResponse) {
-        if (APIResponse.success && this.viewModel.selectedIDType === IDType.IDCard) {
-            this.viewModel.documentCardFrontUploaded = true;
-            this.viewModel.documentCardFrontUploadedID = parseInt(APIResponse.additionalData);
-        }
-    }
-
-    private afterUploadBackCard(APIResponse: APIResponse) {
-        if (APIResponse.success && this.viewModel.selectedIDType === IDType.IDCard) {
-            this.viewModel.documentCardBackUploaded = true;
-            this.viewModel.documentCardBackUploadedID = parseInt(APIResponse.additionalData)
-        }
-    }
-
-    private async combineIDCards() {
-        this.viewModel.taskRunner.run("Combining ID Cards", async () => {
-            var response = await this.viewModel.documentApiClient.combineIDCardDocuments(this.viewModel.documentCardFrontUploadedID, this.viewModel.documentCardBackUploadedID)
-            if (response.data.success) {
-                NotifyUtils.addSuccess("Success", "You have successfully uploaded and combined your ID cards", NotificationDuration.Standard)
-                this.props.onRegisterStateChange(RegistrationState.PoliticalSensitivity);
-            };
-        });
-    }
-
-    private uploadDocuments() {
-        if (this.viewModel.selectedIDType === IDType.IDCard) {
-            if (this.viewModel.documentCardFrontUploaded && this.viewModel.documentCardBackUploaded) {
-                this.combineIDCards()
-            }
-        } else {
-            var Msg = "You have successfully uploaded your " + (this.viewModel.selectedIDType === IDType.IDBook ? "ID Book" : "Passport");
-            NotifyUtils.addSuccess("Success", Msg, NotificationDuration.Standard);
-            this.props.onRegisterStateChange(RegistrationState.PoliticalSensitivity);
-        }
+        const msg = "You have successfully uploaded your " + EnumHelper.getItemMetadata(IDType, this.viewModel.command.idType!).display;
+        NotifyUtils.addSuccess("Success", msg, NotificationDuration.Standard);
+        this.props.onRegisterStateChange(RegistrationState.PoliticalSensitivity);
     }
 
     public render() {
@@ -117,82 +65,15 @@ export default class IdentificationComponent extends React.Component<IIdentifica
 
         return (
             <div>
-                <section>
-                    <div className="upload-id">
-                        <Neo.Card title="Upload your ID" >
-                            <Neo.Form validationDisplayMode={ValidationDisplayMode.Always}>
-                                <Neo.GridLayout md={1} lg={1}  >
-                                    <Neo.FormGroupInline bind={viewModel.meta.selectedIDType} suppressLabel={true} onChange={viewModel.setIDType.bind(this)} radioList={{ enumType: IDType }} />
-                                    <Neo.FormGroup hidden={viewModel.selectedIDType === null} bind={viewModel.meta.idNo} label={viewModel.selectedIDType === IDType.Passport ? "Passport Number" : "ID Number"} />
-                                </Neo.GridLayout>
-                            </Neo.Form>
+                <h4>Upload your ID</h4>
 
-                            {viewModel.selectedIDType && viewModel.selectedIDType !== IDType.IDCard &&
-                                <Neo.Card title={viewModel.selectedIDType === IDType.IDBook ? "ID Book" : "Passport"}  >
-                                    <Neo.FileContext
-                                        uploadEndpoint={viewModel.documentApiClient.getDocumentUploadUrl()}
-                                        additionalData={{
-                                            "IDNo": viewModel.idNo,
-                                            "IDType": viewModel.selectedIDType === IDType.IDBook ? IDType.IDBook : IDType.Passport
-                                        }}
-                                        afterUpload={this.afterUpload.bind(this)}
-                                        allowedExtensions={viewModel.allowedExtensions}
-                                        taskRunnerLoadingText={"Uploading ID"}
-                                    >
-                                        <Neo.FileDropArea>
-                                            <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
-                                            <p className="upload-text">Drag your file here or browse to {!viewModel.documentIDUploaded ? "upload" : "update"}.</p>
-                                            <p className="file-type-text">Jpeg or pdf</p>
-                                            <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
-
-                                        </Neo.FileDropArea>
-                                    </Neo.FileContext>
-                                </Neo.Card>}
-
-                            {viewModel.selectedIDType && viewModel.selectedIDType === IDType.IDCard &&
-                                <Neo.Card title="Front of your Card">
-                                    <Neo.FileContext
-                                        uploadEndpoint={viewModel.documentApiClient.getDocumentUploadUrl()}
-                                        afterUpload={this.afterUploadFrontCard.bind(this)}
-                                        additionalData={{
-                                            "IDNo": viewModel.idNo,
-                                            "IDType": IDType.IDCard
-                                        }}
-                                        allowedExtensions={viewModel.allowedExtensions}>
-                                        <Neo.FileDropArea>
-                                            <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
-                                            <p className="upload-text">Drag the front of your card here or browse to {!viewModel.documentCardFrontUploaded ? "upload" : "update"}.</p>
-                                            <p className="file-type-text">Jpeg or pdf</p>
-                                            <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
-                                        </Neo.FileDropArea>
-                                    </Neo.FileContext>
-                                </Neo.Card>
-                            }
-                            {viewModel.selectedIDType && viewModel.selectedIDType === IDType.IDCard &&
-                                <Neo.Card title="Back of your Card" >
-                                    <Neo.FileContext
-                                        uploadEndpoint={viewModel.documentApiClient.getDocumentUploadUrl()}
-                                        afterUpload={this.afterUploadBackCard.bind(this)}
-                                        additionalData={{
-                                            "IDNo": viewModel.idNo,
-                                            "IDType": IDType.IDCard
-                                        }}
-                                        allowedExtensions={viewModel.allowedExtensions}>
-                                        <Neo.FileDropArea>
-                                            <Neo.FileUploadButton className="upload-icon"></Neo.FileUploadButton>
-                                            <p className="upload-text">Drag the back of your card here or browse to {!viewModel.documentCardBackUploaded ? "upload" : "update"}.</p>
-                                            <p className="file-type-text">Jpeg or pdf</p>
-                                            <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
-                                        </Neo.FileDropArea>
-                                    </Neo.FileContext>
-                                </Neo.Card>
-                            }
-                            <div className="my-4">
-                                <Neo.Button onClick={this.uploadDocuments.bind(this)} disabled={viewModel.idNo.length === 0 || (viewModel.selectedIDType !== IDType.IDCard && !viewModel.documentIDUploaded) || (viewModel.selectedIDType === IDType.IDCard && (!viewModel.documentCardBackUploaded || !viewModel.documentCardFrontUploaded))} >Next Step</Neo.Button>
-                            </div>
-                        </Neo.Card>
-                    </div>
-                </section>
+                <IdentityDetails command={this.viewModel.command} />
+                
+                <div className="my-4">
+                    <Neo.Button 
+                        onClick={() => this.saveIdentity()} 
+                        disabled={!viewModel.command.isValid}>Next Step</Neo.Button>
+                </div>
             </div>
         );
     }

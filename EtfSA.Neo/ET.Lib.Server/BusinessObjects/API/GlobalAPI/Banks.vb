@@ -15,7 +15,7 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Public Shared Function GetBankAccountOID(c As Contract.Get_ContractSummary, InvestorBankDetail As Investors.InvestorBankDetail, Investor As Investors.Investor, AutoAdd As Boolean) As String
+    Public Shared Function GetBankAccountOID(c As Contract.ContractSummary, InvestorBankDetail As Investors.InvestorBankDetail, Investor As Investors.Investor, AutoAdd As Boolean) As String
 
       Dim result = Contract.GetContractOptions(c.id)
       Dim obj = System.Web.Helpers.Json.Decode(result)

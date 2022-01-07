@@ -2,8 +2,10 @@
 {
   using System;
   using System.Collections.Generic;
+  using System.Linq;
   using System.Net;
   using System.Web.Http;
+  using ET.Api.Models;
 
   [RoutePrefix("api/portfolio")]
   public class PortfolioController : APIControllerBase<ET.Lib.Investors.Portfolio, ET.Lib.Investors.PortfolioList, Models.Portfolio>
@@ -204,35 +206,50 @@
     /// Returns the specified Portfolio's balance from Global based on the PortfolioTypeID supplied.
     /// </summary>
     [HttpGet]
-    public Models.PortfolioBalance GetPortfolioBalance(int PortfolioTypeID)
+    [Route("balance/{portfolioTypeId}")]
+    public Models.PortfolioBalance GetPortfolioBalance([FromUri] int portfolioTypeId)
     {
-      var Investor = ET.Lib.Investors.Investor.GetInvestor();
-      var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID);
-      var InvestorPortfolioBalance = ET.Lib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(Investor, Portfolio.PortfolioID);
+      var investorId = Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID;
+      var portfolioLookup = Lib.Investors.InvestorPortfolioLookup.Fetch(investorId.Value, portfolioTypeId);
+      var contract = Lib.API.GlobalAPI.Contract.GetContractSummary(portfolioTypeId);
+
+      var InvestorPortfolioBalance = ET.Lib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(portfolioLookup, contract);
       var PortfolioBalance = new Models.PortfolioBalance();
       APIHelpers.BuildModelFromObject(PortfolioBalance, InvestorPortfolioBalance);
 
       if (PortfolioBalance != null)
       {
-        PortfolioBalance.PortfolioID = Portfolio.PortfolioID;
-        PortfolioBalance.PortfolioTypeID = (int)Portfolio.PortfolioTypeID;
+        PortfolioBalance.PortfolioID = portfolioLookup.PortfolioID;
+        PortfolioBalance.PortfolioTypeID = portfolioLookup.PortfolioTypeID;
 
-        foreach (var Instrument in InvestorPortfolioBalance.Instruments)
+        var instrumentIndex = Lib.CommonData.Lists.InstrumentList.IndexByInstrumentCode;
+
+        foreach (var instrumentBalance in InvestorPortfolioBalance.Instruments)
         {
-          var InstrumentBalance = new Models.PortfolioBalance.PortfolioInstrumentBalance();
-          APIHelpers.BuildModelFromObject(InstrumentBalance, Instrument);
-          var currInstrument = ET.Lib.CommonData.Lists.InstrumentList.GetItemByInstrumentCode(Instrument.InstrumentCode);
-
-          if (currInstrument != null)
+          var balanceModel = new Models.PortfolioBalance.PortfolioInstrumentBalance();
+          APIHelpers.BuildModelFromObject(balanceModel, instrumentBalance);
+          if (instrumentIndex.TryGetValue(instrumentBalance.InstrumentCode, out var instrument))
           {
-            InstrumentBalance.HasTradeCosts = currInstrument.HasTradeCosts;
+            balanceModel.HasTradeCosts = instrument.HasTradeCosts;
+            balanceModel.AssetClassId = instrument.AssetClassID;
+            balanceModel.RegionId = instrument.RegionID;
+            balanceModel.InstrumentProviderId = instrument.InstrumentProviderID;
           }
 
-          PortfolioBalance.Instruments.Add(InstrumentBalance);
+          PortfolioBalance.Instruments.Add(balanceModel);
         }
       }
 
       return PortfolioBalance;
+    }
+
+    [HttpGet]
+    [Route("graph-data/{portfolioTypeId}")]
+    public GraphData GetGraphData([FromUri] GraphDataCriteria criteria, [FromUri] int portfolioTypeId)
+    {
+      var contract = Lib.API.GlobalAPI.Contract.GetContractSummary(portfolioTypeId);
+
+      return Lib.Integration.InvestorIntegration.GetGraphData(criteria, contract.id);
     }
 
     /// <summary>

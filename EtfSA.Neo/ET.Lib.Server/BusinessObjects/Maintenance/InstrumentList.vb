@@ -16,6 +16,8 @@ Namespace Maintenance
 
 #Region " Business Methods "
 
+    Public IndexByInstrumentCode As Dictionary(Of String, Instrument)
+
     Public Function GetItem(InstrumentID As Integer) As Instrument
 
       For Each child As Instrument In Me
@@ -97,6 +99,8 @@ Namespace Maintenance
         Me.Add(Instrument.GetInstrument(sdr))
       End While
       Me.RaiseListChangedEvents = True
+
+      IndexByInstrumentCode = Me.ToDictionary(Function(c) c.InstrumentCode)
 
     End Sub
 

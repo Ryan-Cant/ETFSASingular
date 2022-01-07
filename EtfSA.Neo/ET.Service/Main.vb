@@ -1,7 +1,7 @@
 ﻿Public Class Main
   Inherits Singular.Service.ServiceBase
 
-  Public Const SchedulerVersionNo = "2.0.0.0"
+  Public Const SchedulerVersionNo = "2.0.0.1"
 
   Protected Overrides Sub AddServerPrograms()
 
@@ -22,7 +22,7 @@
     Me.AddProgram(New SMSScheduledProgram)
     Me.AddProgram(New HyphenScheduleProgram)
     Me.AddProgram(New StatementScheduleProgram)
-    Me.AddProgram(New GlobalInstrumentScheduleProgram)
+    Me.AddProgram(New TAUSynchronisationScheduleProgram)
     Me.AddProgram(New TradeRequestScheduleProgram)
     Me.AddProgram(New CheckQueryScheduleProgram)
 

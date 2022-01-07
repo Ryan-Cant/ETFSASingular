@@ -4,7 +4,7 @@ import { observer } from 'mobx-react';
 import { ITaskRunner, NeoModel } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../../Services/AppService';
 import { injectable } from 'inversify';
-import Home from '../../Home';
+import Home from '../../Dashboard/Dashboard';
 
 export interface IAccountCreatedComponentProps {
     taskRunner: ITaskRunner;
@@ -45,7 +45,7 @@ export default class AccountCreatedComponent extends React.Component<IAccountCre
 
                         <h3>Account Created</h3>
 
-                        <Neo.Button className="mt-4" onClick={this.navigateToDashboard.bind(this)}>TAKE ME TO MY DASHBOARD</Neo.Button>
+                        <Neo.Button className="mt-4" onClick={() => this.navigateToDashboard()}>TAKE ME TO MY DASHBOARD</Neo.Button>
                     </div>
                 </section >
             </div >

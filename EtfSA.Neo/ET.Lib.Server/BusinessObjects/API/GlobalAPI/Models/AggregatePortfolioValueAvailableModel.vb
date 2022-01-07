@@ -6,11 +6,8 @@ Namespace API.GlobalAPI.Models.AggregatePortfolio
   Public Class AggregatePortfolioValueAvailableModel
     Inherits GlobalAPIModelBase
 
-    Public Shared Function GetAggregatePortfolioValueAvailableModel(IDNo As String, PortfolioTypeID As Integer, Optional ByRef c As Get_ContractSummary = Nothing) As AggregatePortfolioValueAvailableModel
-      If c Is Nothing Then c = GetContractSummary(IDNo, PortfolioTypeID)
-      If c Is Nothing Then Return Nothing
+    Public Shared Function GetAggregatePortfolioValueAvailableModel(contract_oid As String) As AggregatePortfolioValueAvailableModel
 
-      Dim contract_oid As String = c.id
       Dim result As String = GlobalAPI.GetResponseStreamResult(String.Format(GetMethod, contract_oid, Now.ToString("yyyy-MM-dd")), HttpWebRequestType.GET)
       Return Newtonsoft.Json.JsonConvert.DeserializeObject(Of AggregatePortfolioValueAvailableModel)(result)
     End Function

@@ -9,7 +9,7 @@ import { investorProfileRoute } from '../../Services/RouteService';
 class RouteView extends Routing.RouteView {
 
     private routeService = AppService.get(Types.Services.RouteService);
-    private userProfileService = AppService.get(Types.Services.UserProfileService);
+    private investorService = AppService.get(Types.Services.CurrentInvestorService);
     private navigation = AppService.get(Types.Neo.Routing.NavigationHelper);
 
     constructor(props: any) {
@@ -27,18 +27,21 @@ class RouteView extends Routing.RouteView {
 
         if (!route.allowAnonymous) {
 
-            if (this.userProfileService.investor === null) {
-                return <div>Restoring profile...</div>
-            }
-            if (this.userProfileService.mustCompleteRegistration) {
-                return <Redirect to={this.navigation.getPathForView(RegisterView)} />
-            }
-            if (!this.userProfileService.readyToInvest && route.path !== investorProfileRoute.path) {
-                return <Redirect to={investorProfileRoute.path!} />
+            const investorData = this.investorService.investorData;
+            if (investorData) {
+                if (investorData.investor === null) {
+                    return <div>Restoring profile...</div>
+                }
+                if (investorData.mustCompleteRegistration) {
+                    return <Redirect to={this.navigation.getPathForView(RegisterView)} />
+                }
+                if (!investorData.readyToInvest && route.path !== investorProfileRoute.path) {
+                    return <Redirect to={investorProfileRoute.path!} />
+                }
             }
         }
 
-        return <route.component />;
+        return super.getAuthorisedComponent(route, path);
     }
 
     

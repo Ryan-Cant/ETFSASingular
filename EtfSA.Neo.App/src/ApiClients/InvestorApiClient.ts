@@ -8,6 +8,9 @@ import Investor from '../Models/Registration/Investor';
 import InvestorAddressDetail from '../Models/Base/InvestorAddressDetail';
 import InvestorBankDetail from '../Models/Base/InvestorBankDetail';
 import InvestorTaxDetail from '../Models/Base/InvestorTaxDetail';
+import UpdateIdentityCommand from '../Models/Investors/UpdateIdentityCommand';
+import UpdateAddressCommand from '../Models/Investors/UpdateAddressCommand';
+import { IDCheckResult } from '../Models/Enums/IDCheckResult';
 
 export interface IInvestorApiClient {
 
@@ -35,6 +38,8 @@ export interface IInvestorApiClient {
      */
     verifyCellNo(OTP: string): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 
+    checkIDNumber(investorId: number, idNo: string): AxiosPromise<IDCheckResult>;
+
     /**
      * Updates the Investor Status to "Ready to Invest", provided the user has been FICA verified.
      */
@@ -54,17 +59,22 @@ export interface IInvestorApiClient {
     /**
      * Method used to update the investor's address information.
      */
-    updateInvestorAddressDetail(InvestorAddressDetail: Model.PlainObject<InvestorAddressDetail>): AxiosPromise<Model.PlainObject<APIResponse>>;
+    updateInvestorAddressDetail(InvestorAddressDetail: Model.PlainObject<UpdateAddressCommand>): AxiosPromise<void>;
 
     /**
      * Updates investor address details only.
      */
-    putInvestorBankDetail(InvestorBankDetailModel: Model.PartialPlainObject<InvestorBankDetail>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
+    updateInvestorBankDetail(InvestorBankDetailModel: Model.PartialPlainObject<InvestorBankDetail>[]): AxiosPromise<void>;
 
     /**
      * Method used to update the investor's tax detail information.
      */
-    updateInvestorTaxDetail(InvestorTaxDetail: Model.PlainObject<InvestorTaxDetail>): AxiosPromise<Model.PlainObject<APIResponse>>;
+    updateInvestorTaxDetail(taxDetail: Model.PlainObject<InvestorTaxDetail>): AxiosPromise<void>;
+
+    /**
+     * Updates the current investors id number and links the identity documents to the investor.
+     */
+    updateInvestorIdentity(command: Model.PartialPlainObject<UpdateIdentityCommand>): AxiosPromise<void>;
 }
 
 @injectable()
@@ -90,6 +100,10 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
         return this.axios.post(`${this.apiPath}/VerifyCellNo`, OTP);
     }
 
+    public checkIDNumber(investorId: number, idNo: string): AxiosPromise<IDCheckResult> {
+        return this.axios.post(`${this.apiPath}/verify-idno?investorId=${investorId}&idNo=${idNo}`);
+    }
+
     public putReadyToInvest(): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
         return this.axios.post(`${this.apiPath}/PutReadyToInvest`);
     }
@@ -102,15 +116,19 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
         return this.axios.get(`${this.apiPath}/get-investor-address-details`);
     }
 
-    public updateInvestorAddressDetail(InvestorAddressDetail: Model.PlainObject<InvestorAddressDetail>): AxiosPromise<Model.PlainObject<APIResponse>> {
-        return this.axios.put(`${this.apiPath}/update-investor-address-details`, InvestorAddressDetail)
+    public updateInvestorAddressDetail(InvestorAddressDetail: Model.PlainObject<UpdateAddressCommand>): AxiosPromise<void> {
+        return this.axios.put(`${this.apiPath}/address-details`, InvestorAddressDetail)
     }
 
-    public putInvestorBankDetail(InvestorBankDetailModel: Model.PartialPlainObject<InvestorBankDetail>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.put(`${this.apiPath}/put-investor-bank-details`, InvestorBankDetailModel);
+    public updateInvestorBankDetail(bankDetails: Model.PartialPlainObject<InvestorBankDetail>[]): AxiosPromise<void> {
+        return this.axios.put(`${this.apiPath}/bank-details`, bankDetails);
     }
 
-    public updateInvestorTaxDetail(InvestorTaxDetail: Model.PlainObject<InvestorTaxDetail>): AxiosPromise<Model.PlainObject<APIResponse>> {
-        return this.axios.put(`${this.apiPath}/investor-tax-details`, InvestorTaxDetail)
+    public updateInvestorTaxDetail(taxDetail: Model.PlainObject<InvestorTaxDetail>): AxiosPromise<void> {
+        return this.axios.put(`${this.apiPath}/tax-details`, taxDetail)
+    }
+
+    public updateInvestorIdentity(command: Model.PartialPlainObject<UpdateIdentityCommand>): AxiosPromise<void> {
+        return this.axios.post(`${this.apiPath}/investor-identity`, command);
     }
 }

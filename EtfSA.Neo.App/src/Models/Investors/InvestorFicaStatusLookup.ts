@@ -4,6 +4,8 @@ import { FicaStatus } from '../Enums/FicaStatus';
 @NeoModel
 export default class InvestorFicaStatusLookup extends LookupBase {
 
+    public investorID: number = 0;
+
     @Attributes.Integer()
     public identityStatus: number = 0;
 

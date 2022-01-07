@@ -394,21 +394,6 @@ Namespace Maintenance
       End Get
     End Property
 
-    Public Shared InstrumentProviderImageIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InstrumentProviderImageID, "Instrument Provider Image ID", 0)
-    ''' <summary>
-    ''' Instrument Provider ImageID 
-    ''' </summary>
-    <Browsable(False)>
-    Public ReadOnly Property InstrumentProviderImageID As Integer?
-      Get
-        If InstrumentProviderImageID <> 0 AndAlso CommonData.Lists.InstrumentProviderList.GetItem(InstrumentProviderID).ImageID IsNot Nothing Then
-          Return CommonData.Lists.InstrumentProviderList.GetItem(InstrumentProviderID).ImageID
-        Else
-          Return 0
-        End If
-      End Get
-    End Property
-
     Public Function GetAPINode() As String
 
       Return CommonData.Lists.InvestableTypeList.GetItem(InvestableTypeID).InvestableType.ToLower()

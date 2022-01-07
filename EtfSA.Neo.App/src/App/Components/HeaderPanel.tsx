@@ -3,12 +3,16 @@ import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
 import { AppService, Types } from '../../Services/AppService';
 import logo from "../../assets/img/logo.png";
+import hamburger from "../../assets/img/hamburger-icon.svg";
 import { IETViewBase } from '../../Views/ETViewBase';
 import UserStatus from './UserStatus';
+import AccountInformationPanel from '../../Views/InformationPanel/AccountInformationPanel';
+
 @observer
 export default class HeaderPanel extends React.Component {
 
     private appLayout = AppService.get(Types.Services.AppLayout);
+    private investorService = AppService.get(Types.Services.CurrentInvestorService);
 
     componentDidMount() {
         this.appLayout.setup();
@@ -39,14 +43,21 @@ export default class HeaderPanel extends React.Component {
                 {showHeader && 
                     <div id="header-panel" className={headerClassName}>
 
-                        <div className="app-header-logo">
-                            <img className="header-logo" src={logo} alt="etfSA logo" />
-                        </div>
-
                         <div className="container">
+                            <div className="app-hamburger" onClick={() => this.appLayout.showMobileMenu = !this.appLayout.showMobileMenu}>
+                                <img src={hamburger} alt="" />
+                            </div>
+
+                            <div className="app-header-logo">
+                                <img className="header-logo" src={logo} alt="etfSA logo" />
+                            </div>
+
                             <div className="app-header-end">
                                 <UserStatus />
                             </div>
+
+                            {this.investorService.investorData &&
+                                <AccountInformationPanel viewModel={this.investorService.investorData.accountInformationVM} />}
                         </div>
                     </div>}
             </div>

@@ -4,11 +4,13 @@ import APIModelBase from '../Library/APIModelBase';
 @NeoModel
 export default class InvestorForeignTax extends APIModelBase {
 
+    public investorForeignTaxID: number = 0;
+
     @Rules.Required()
     public taxNumber: string = "";
 
     @Rules.Required()
-    public countryID: number = 0;
+    public countryID: number | null = null;
 
     // Client only properties / methods
 

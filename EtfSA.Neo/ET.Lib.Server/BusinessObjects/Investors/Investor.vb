@@ -27,19 +27,16 @@ Namespace Investors
       End Get
     End Property
 
-    Public Shared UserIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.UserID, "User", Nothing)
+    Public Shared UserIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.UserID, "User", 0)
     ''' <summary>
-    ''' Gets and sets the User value
+    ''' Gets the User value
     ''' </summary>
-    <Display(Name:="User", Description:=""),
-    Required(ErrorMessage:="Userd required")>
-    Public ReadOnly Property UserID() As Integer?
+    <Display(Name:="User", Description:="")>
+    Public ReadOnly Property UserID() As Integer
       Get
         Return GetProperty(UserIDProperty)
       End Get
-      'Set(value As Integer?)
-      '  SetProperty(UserIDProperty, value)
-      'End Set
+
     End Property
 
     Public Shared FirstNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.FirstName, "First Name", "")
@@ -182,7 +179,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Investor Type value
     ''' </summary>
-    <Display(Name:="Investor Type", Description:="")>
+    <Display(Name:="Investor Type", Description:=""), DataAnnotations.DropDownWeb(GetType(Maintenance.InvestorTypeList))>
     Public Property InvestorTypeID() As Integer?
       Get
         Return GetProperty(InvestorTypeIDProperty)
@@ -212,7 +209,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Country ID value
     ''' </summary>
-    <Display(Name:="Country", Description:="")>
+    <Display(Name:="Country", Description:=""), DataAnnotations.DropDownWeb(GetType(Maintenance.ROCountryList))>
     Public Property CountryID() As Integer?
       Get
         Return GetProperty(CountryIDProperty)
@@ -226,7 +223,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Province value
     ''' </summary>
-    <Display(Name:="Province", Description:="South african Province from the Provinces table."), Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROProvinceList))>
+    <Display(Name:="Province", Description:="South African Province from the Provinces table."), Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROProvinceList))>
     Public Property ProvinceID() As Integer?
       Get
         Return GetProperty(ProvinceIDProperty)
@@ -346,7 +343,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Investor Status ID value
     ''' </summary>
-    <Display(Name:="FICA Status Identity", Description:="FICA Status Identity")>
+    <Display(Name:="FICA Status Identity", Description:="FICA Status Identity"), DataAnnotations.DropDownWeb(GetType(Maintenance.ROInvestorFICAStatusList))>
     Public ReadOnly Property InvestorFICAStatusIDIdentity() As Integer
       Get
         Return GetProperty(InvestorFICAStatusIDIdentityProperty)
@@ -369,7 +366,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Investor Status ID value
     ''' </summary>
-    <Display(Name:="FICA Status Address", Description:="FICA Status Address")>
+    <Display(Name:="FICA Status Address", Description:="FICA Status Address"), DataAnnotations.DropDownWeb(GetType(CommonData.Enums.InvestorFICAStatus))>
     Public ReadOnly Property InvestorFICAStatusIDAddress() As Integer
       Get
         Return GetProperty(InvestorFICAStatusIDAddressProperty)
@@ -423,7 +420,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Investor Status ID value
     ''' </summary>
-    <Display(Name:="Investor Status", Description:="Investor Status")>
+    <Display(Name:="Investor Status", Description:="Investor Status"), DataAnnotations.DropDownWeb(GetType(ROInvestorStatusList))>
     Public ReadOnly Property InvestorStatusID() As Integer?
       Get
         Return GetProperty(InvestorStatusIDProperty)
@@ -546,6 +543,24 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared TaxDocumentIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.TaxDocumentID)
+
+    Public Property TaxDocumentID() As Integer?
+      Get
+        Return GetProperty(TaxDocumentIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(TaxDocumentIDProperty, Value)
+      End Set
+    End Property
+
+    Private _Username As String
+    Public ReadOnly Property Username As String
+      Get
+        Return _Username
+      End Get
+    End Property
+
 #End Region
 
 #Region " Child Lists "
@@ -594,6 +609,17 @@ Namespace Investors
         Return GetProperty(InvestorForeignTaxListProperty)
       End Get
     End Property
+
+    Public Shared PoliticalSensitivityListProperty As PropertyInfo(Of PoliticalSensitivityList) = RegisterProperty(Of PoliticalSensitivityList)(Function(c) c.PoliticalSensitivityList, "Political Sensitivity List")
+    Public ReadOnly Property PoliticalSensitivityList() As PoliticalSensitivityList
+      Get
+        If GetProperty(PoliticalSensitivityListProperty) Is Nothing Then
+          LoadProperty(PoliticalSensitivityListProperty, PoliticalSensitivityList.NewPoliticalSensitivityList())
+        End If
+        Return GetProperty(PoliticalSensitivityListProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -616,13 +642,15 @@ Namespace Investors
       ' Run proc to check if Status has changed. If status has changed this proc will insert a new status history record
       Try
 
-        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
-        'TODO: Remove the below once forms authentication has been implemented in Neo
-        cProc.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
-        'cProc.FetchType = CommandProc.FetchTypes.DataRow
-        cProc = cProc.Execute()
+        If Security.ETWebSecurity.CurrentIdentity.InvestorID IsNot Nothing Then
+          Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
+          'TODO: Remove the below once forms authentication has been implemented in Neo
+          cProc.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
+          'cProc.FetchType = CommandProc.FetchTypes.DataRow
+          cProc = cProc.Execute()
 
-        'LoadProperty(InvestorStatusIDProperty, cProc.DataRowValue)
+          'LoadProperty(InvestorStatusIDProperty, cProc.DataRowValue)
+        End If
 
       Catch ex As Exception
         Throw ex
@@ -716,9 +744,9 @@ Namespace Investors
 
 #Region " Data Access & Factory Methods "
 
-    Public Shared Function GetInvestor(InvestorID As Integer) As Investor
+    Public Shared Function GetInvestor(InvestorID As Integer, Optional FetchChildren As Boolean = True) As Investor
 
-      Dim list As InvestorList = InvestorList.GetInvestorList(InvestorID)
+      Dim list As InvestorList = InvestorList.GetInvestorList(InvestorID, FetchChildren)
       If list.Count = 1 Then
         Return list(0)
       Else
@@ -730,6 +758,12 @@ Namespace Investors
     Public Shared Function GetInvestor() As Investor
 
       Return GetInvestor(Security.ETWebSecurity.CurrentIdentity.InvestorID)
+
+    End Function
+
+    Public Shared Function GetInvestorNoChildren() As Investor
+
+      Return GetInvestor(Security.ETWebSecurity.CurrentIdentity.InvestorID, FetchChildren:=False)
 
     End Function
 
@@ -747,8 +781,6 @@ Namespace Investors
     End Function
 
     Public Sub New()
-
-      MarkAsChild()
 
     End Sub
 
@@ -810,10 +842,11 @@ Namespace Investors
           LoadProperty(AddressLine3Property, .GetString(34))
           LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(35))
           LoadProperty(ForeignInvestorProperty, .GetBoolean(36))
+          LoadProperty(TaxDocumentIDProperty, .GetValue(37))
+          _Username = .GetString(38)
         End With
       End Using
 
-      MarkAsChild()
       MarkOld()
       BusinessRules.CheckRules()
 
@@ -897,6 +930,13 @@ Namespace Investors
 
       If Me.InvestorForeignTaxList IsNot Nothing AndAlso Me.InvestorForeignTaxList.IsDirty Then
         UpdateChild(GetProperty(InvestorForeignTaxListProperty))
+      End If
+
+
+      UpdateChild(InvestorDocumentList)
+
+      If Me.PoliticalSensitivityList IsNot Nothing AndAlso Me.PoliticalSensitivityList.IsDirty Then
+        UpdateChild(GetProperty(PoliticalSensitivityListProperty))
       End If
 
     End Sub

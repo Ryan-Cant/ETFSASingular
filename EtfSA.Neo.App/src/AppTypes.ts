@@ -15,7 +15,9 @@ import { IProvinceApiClient } from './ApiClients/ProvinceApiClient';
 import { IBankApiClient } from './ApiClients/BankApiClient';
 import { IBankAccountTypeApiClient } from './ApiClients/BankAccountTypeApiClient';
 import { ICountryApiClient } from './ApiClients/CountryApiClient';
-import UserProfileService from './Services/UserProfileService';
+import CurrentInvestorService from './Services/CurrentInvestorService';
+import { ICatalogueApiClient } from './ApiClients/CatalogueApiClient';
+import OldSiteIntegration from './Services/OldSiteIntegration';
 
 const Types = {
     ApiClients: {
@@ -29,13 +31,15 @@ const Types = {
         BankApiClient: new AppServices.ServiceIdentifier<IBankApiClient>("BankApiClient"),
         BankAccountTypeApiClient: new AppServices.ServiceIdentifier<IBankAccountTypeApiClient>("BankAccountTypeApiClient"),
         CountryApiClient: new AppServices.ServiceIdentifier<ICountryApiClient>("CountryApiClient"),
+        CatalogueApiClient: new AppServices.ServiceIdentifier<ICatalogueApiClient>("CatalogueApiClient"),
     },
     Services: {
         AppAuthenticationService: AppServices.NeoTypes.Security.AuthenticationService.asType<HeaderTokenAuthService>(),
         AppDataCache: new AppServices.ServiceIdentifier<AppDataService>("Services.AppDataCache"),
         AppLayout: new AppServices.ServiceIdentifier<AppLayout>("Services.AppLayout"),
         RouteService: new AppServices.ServiceIdentifier<RouteService>("Services.RouteService"),
-        UserProfileService: new AppServices.ServiceIdentifier<UserProfileService>("Services.UserProfileService")
+        CurrentInvestorService: new AppServices.ServiceIdentifier<CurrentInvestorService>("Services.CurrentInvestorService"),
+        OldSiteIntegration: new AppServices.ServiceIdentifier<OldSiteIntegration>("Services.OldSiteIntegration")
     },
     Config: AppServices.NeoTypes.Config.ConfigModel.asType<AppConfig>(),
     Neo: NeoReactTypes,

@@ -110,7 +110,14 @@
     <Compile Include="BusinessObjects\API\GlobalAPI\JSON\LumpSumContribution.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\AggregatePortfolioValueAvailableModel.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\ContractModel.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\Fee.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\FeeOption.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\GenericReference.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\IFAFixedRate.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\IFAFixedFeeRule.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\ModelPortfolioModel.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\PortfolioHistory.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\Unit.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Person.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Statement.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Switch.vb" />
@@ -130,14 +137,14 @@
     <Compile Include="BusinessObjects\CallCentre\ROInvestorList.vb" />
     <Compile Include="BusinessObjects\CallCentre\UserComment.vb" />
     <Compile Include="BusinessObjects\CallCentre\UserCommentList.vb" />
+    <Compile Include="BusinessObjects\Documents\DocumentInfo.vb" />
     <Compile Include="BusinessObjects\HyphenVerification\HyphenRESTClient.vb" />
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerification.vb" />
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerificationList.vb" />
     <Compile Include="BusinessObjects\Integration\InvestorIntegration.vb" />
-    <Compile Include="BusinessObjects\Investors\Document.vb" />
-    <Compile Include="BusinessObjects\Investors\DocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailDocument.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailDocumentList.vb" />
+    <Compile Include="BusinessObjects\Documents\InvestorDocumentFile.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorForeignTax.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorForeignTaxList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorHistory.vb" />
@@ -146,8 +153,13 @@
     <Compile Include="BusinessObjects\Investors\InvestorStatusList.vb" />
     <Compile Include="BusinessObjects\Investors\PoliticalSensitivity.vb" />
     <Compile Include="BusinessObjects\Investors\PoliticalSensitivityList.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\InvestorPortfolioLookup.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROPortfolio.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROPortfolioList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocument.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROReadyToInvestInvestor.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROReadyToInvestInvestorList.vb" />
     <Compile Include="BusinessObjects\Maintenance\AssetClass.vb" />
     <Compile Include="BusinessObjects\Maintenance\AssetClassList.vb" />
     <Compile Include="BusinessObjects\Maintenance\IncomeTreatment.vb" />
@@ -285,8 +297,11 @@
     <Compile Include="BusinessObjects\Trades\TradeRequest.vb" />
     <Compile Include="BusinessObjects\Trades\TradeRequestList.vb" />
     <Compile Include="CommonData.vb" />
+    <Compile Include="BusinessObjects\Documents\DocumentHelper.vb" />
+    <Compile Include="Helpers\IDChecker.vb" />
     <Compile Include="Helpers\MimeTypeHandler.vb" />
     <Compile Include="Helpers\MySqlEmbeddedResource.vb" />
+    <Compile Include="Helpers\TransactionHelper.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>
@@ -375,6 +390,10 @@
     <ProjectReference Include="..\..\Singular.Web\Singular.Web.472.vbproj">
       <Project>{5f74ab00-b5e2-47a3-8dbe-f726cb3d03cd}</Project>
       <Name>Singular.Web.472</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ET.Api.Models\ET.Api.Models.csproj">
+      <Project>{8b0c0e60-c13d-41b8-b947-f36f08edb3fb}</Project>
+      <Name>ET.Api.Models</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
