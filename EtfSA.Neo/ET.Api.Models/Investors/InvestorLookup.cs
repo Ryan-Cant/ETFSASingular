@@ -16,6 +16,8 @@
 
     public string LastName { get; set; }
 
+    public bool HasRecurringTradeRequest { get; set; }
+
     public List<InvestorLinkedPortfolioLookup> PortfolioList { get; } = new List<InvestorLinkedPortfolioLookup>();
   }
 }
