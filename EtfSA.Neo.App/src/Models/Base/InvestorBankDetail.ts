@@ -43,6 +43,7 @@ export default class InvestorBankDetail extends APIModelBase {
 
         rules.failWhen(ibd => !ibd.accountName?.trim() && ibd.isThirdParty , "Account holder name is required").onProperties(c => c.accountName);
         rules.failWhen(ibd => !ibd.thirdPartyIDNo?.trim() && ibd.isThirdParty, "ID number is required").onProperties(c => c.thirdPartyIDNo);
+        rules.failWhen(ibd => !ibd.documentID && ibd.isThirdParty, "Document is required").onProperties(c => c.documentID);
     }
 
     public toString(): string {

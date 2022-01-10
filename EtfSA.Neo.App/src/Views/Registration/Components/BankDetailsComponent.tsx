@@ -82,7 +82,7 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
 
     private checkBankDetailsValid() {
         if (this.viewModel.investorThirdPartyBankDetail) {
-            return this.viewModel.investorBankDetail.isValid && this.viewModel.investorThirdPartyBankDetail.isValid && this.viewModel.investorThirdPartyBankDetail.documentID;
+            return this.viewModel.investorBankDetail.isValid && this.viewModel.investorThirdPartyBankDetail.isValid;
         } else {
             return this.viewModel.investorBankDetail.isValid;
         }
