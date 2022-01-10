@@ -336,6 +336,7 @@ Public Class CommonData
       RetirementAnnuityMandate = 5
       DebitOrderAuthority = 6
       InvestmentAdviceMandate = 7
+      ThirdPartyDebitOrderAuthority = 8
     End Enum
 
     Public Enum TradeType As Integer
