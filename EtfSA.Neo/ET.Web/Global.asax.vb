@@ -52,7 +52,7 @@ Public Class Global_asax
     Singular.SystemSettings.RegisterSettingsClass(Of ET.Lib.SystemSettings.CorrespondenceSettings)()
     Singular.SystemSettings.RegisterSettingsClass(Of ET.Lib.SystemSettings.CodeFuncAPISettings)()
     Singular.Documents.Settings.DocumentHashesEnabled = True
-
+    ET.Lib.Documents.DocumentHelper.Setup()
 
     'Set Default mail credentials for email sending
     Singular.Emails.MailSettings.DefaultCredential = New Singular.Emails.SingularMailSettings.MailCredential() With {.FromServer = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).OutgoingMailServer,
