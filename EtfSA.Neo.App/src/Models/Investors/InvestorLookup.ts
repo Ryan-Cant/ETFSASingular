@@ -16,6 +16,8 @@ export default class InvestorLookup extends LookupBase {
 
     public lastName: string = "";
 
+    public hasRecurringTradeRequest: boolean = false;
+
     public portfolioList = new List(InvestorLinkedPortfolioLookup);
 
     // Client only properties / methods
