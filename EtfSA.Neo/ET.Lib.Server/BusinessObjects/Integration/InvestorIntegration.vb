@@ -655,35 +655,49 @@ Namespace Integration
 
       Dim GraphData As New GraphData
       Dim Instruments As New Dictionary(Of String, InstrumentSeries)
+      Dim InstrumentIndex = CommonData.Lists.InstrumentList.IndexByInstrumentCode
 
       For Each ValueDate In RawData.Elements
         GraphData.Totals.Add(New TimeValue With {.ValueDate = ValueDate.ValuationDate, .Value = ValueDate.Total.Number})
 
-        Dim InstrumentData = ValueDate.PortfolioValues.Elements.SelectMany(Function(c) c.Instruments.Elements)
-        Dim InstrumentIndex = CommonData.Lists.InstrumentList.IndexByInstrumentCode
+        For Each Portfolio In ValueDate.PortfolioValues.Elements
 
-        For Each Instrument In InstrumentData
+          Dim InstrumentData = Portfolio.Instruments.Elements
 
-          If Instrument.Price IsNot Nothing Then
+          For Each Instrument In InstrumentData
 
-            Dim Series As InstrumentSeries = Nothing
-            If Not Instruments.TryGetValue(Instrument.Instrument.Code, Series) Then
-              Series = New InstrumentSeries With {.InstrumentCode = Instrument.Instrument.Code, .InstrumentName = Instrument.Instrument.Name}
+            If Instrument.Price IsNot Nothing Then
 
-              Dim InstrumentInfo As Maintenance.Instrument = Nothing
-              If InstrumentIndex.TryGetValue(Series.InstrumentCode, InstrumentInfo) Then
-                Series.InstrumentName = InstrumentInfo.InstrumentName
-                Series.AssetClassId = InstrumentInfo.AssetClassID
-                Series.RegionId = InstrumentInfo.RegionID
+              Dim InstrumentCode As String
+              Dim InstrumentName As String
+              If Portfolio.PortfolioName = "Instruments" Then
+                InstrumentCode = Instrument.Instrument.Code
+                InstrumentName = Instrument.Instrument.Name
+              Else
+                InstrumentCode = Portfolio.PortfolioName
+                InstrumentName = Portfolio.PortfolioName
               End If
 
-              Instruments.Add(Instrument.Instrument.Code, Series)
+              Dim Series As InstrumentSeries = Nothing
+              If Not Instruments.TryGetValue(InstrumentCode, Series) Then
+                Series = New InstrumentSeries With {.InstrumentCode = InstrumentCode, .InstrumentName = InstrumentName}
+
+                Dim InstrumentInfo As Maintenance.Instrument = Nothing
+                If InstrumentIndex.TryGetValue(Series.InstrumentCode, InstrumentInfo) Then
+                  Series.InstrumentName = InstrumentInfo.InstrumentName
+                  Series.AssetClassId = InstrumentInfo.AssetClassID
+                  Series.RegionId = InstrumentInfo.RegionID
+                End If
+
+                Instruments.Add(InstrumentCode, Series)
               End If
 
-              Series.Values.Add(New TimeValue() With {.ValueDate = ValueDate.ValuationDate, .Price = Instrument.Price.Number, .Value = Instrument.Value.Number})
+              Series.AddValue(ValueDate.ValuationDate, Instrument.Price.Number, Instrument.Value.Number)
 
-          End If
+            End If
+          Next
         Next
+
       Next
 
       GraphData.Instruments = Instruments.Values.Where(Function(i) i.Values.Any(Function(v) v.Value > 0))

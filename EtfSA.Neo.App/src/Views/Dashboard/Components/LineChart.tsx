@@ -61,6 +61,7 @@ export default class LineChart extends React.Component<ILineChartProps> {
         const symbol = "R";
         const seriesData = graphData.seriesData;
         const chartType = seriesData.length === 1 ? "area" : "line";
+        const tooltipHeader = seriesData.length === 1 ? "{point.x:%d %b %Y}<br>" : "{point.series.name}<br>{point.x:%d %b %Y}<br>"
 
         const chartOptions = {
             chart: { type: chartType, backgroundColor: "transparent" },
@@ -76,11 +77,11 @@ export default class LineChart extends React.Component<ILineChartProps> {
             series: seriesData.map((s, index) => ({
                 animation: true,
                 marker: { enabled: false },
-                tooltip: { valueDecimals: 0, headerFormat: "{point.x:%d %b %Y}<br>", pointFormat: "<b>" + symbol + "{point.y}</b>" },
+                tooltip: { valueDecimals: 0, headerFormat: tooltipHeader, pointFormat: "<b>" + symbol + "{point.y}</b>" },
                 name: s.seriesName,
                 type: chartType,
                 data: s.values.map(c => [c.valueDate!.getTime(), c.value]),
-                dataLabels: [{ enabled: false, format: symbol + "{y:,.0f}", style: { fontSize: "10px", textOutline: false } },],  
+                dataLabels: [{ enabled: false }],  
                 lineWidth: 3,
                 color: chartColors[index % chartColors.length]
             })),
