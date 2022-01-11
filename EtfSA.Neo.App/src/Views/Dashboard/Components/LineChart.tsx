@@ -23,7 +23,7 @@ export default class LineChart extends React.Component<ILineChartProps> {
         const data = this.props.data,
             showSeriesOptions = !this.props.suppressSeriesOptions,
             graphData = this.props.graphData ?? data.getGraphData(data.graphCriteria.seriesId);
-            console.log("render: " + (graphData ? "1" : "0"));
+            
         return (
             <div>
                 <div className="dashboard-main-graph-header">
@@ -85,6 +85,7 @@ export default class LineChart extends React.Component<ILineChartProps> {
                 color: chartColors[index % chartColors.length]
             })),
             legend: { enabled: seriesData.length > 1 },
+            credits: { enabled: false }
         } as Highcharts.Options;
 
         if (chartOptions.series!.length === 1) {
