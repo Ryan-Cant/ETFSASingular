@@ -158,6 +158,7 @@ Public Class DocumentAuthorisationVM
           .CreateDateTime = DateTime.Now
           .ChangeStatus = InvestorChangeStatus.Pending
           .RequiresInvestmentAdvice = investor.RequiresInvestmentAdvice
+          .IDTypeID = investor.IDTypeID
         End With
 
         InvHistoryList.Save()

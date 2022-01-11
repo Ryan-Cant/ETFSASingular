@@ -42,7 +42,7 @@ export class ThirdPartyBankAccountDetails extends React.Component<IBankAccountDe
     private documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient);
 
     private async downloadDebitOrderAuthorityForm() {
-        const response = await this.downloadTask.waitFor(this.documentApiClient.fetchMaintenanceDocument(MaintenanceDocumentType.DebitOrderAuthority))
+        const response = await this.downloadTask.waitFor(this.documentApiClient.fetchMaintenanceDocument(MaintenanceDocumentType.ThirdPartyDebitOrderAuthority))
         DocumentHandler.convertAndDownloadDocument(response, true);
     }
 

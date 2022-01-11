@@ -94,6 +94,20 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared IDTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.IDTypeID, 0)
+    ''' <summary>
+    ''' Gets and sets the ID Type ID value
+    ''' </summary>
+    <Display(Name:="ID Type", Description:="Determines what type of ID the investor has"), DropDownWeb(GetType(ET.Api.Models.Enums.IDType))>
+    Public Property IDTypeID() As Integer
+      Get
+        Return GetProperty(IDTypeIDProperty)
+      End Get
+      Set(value As Integer)
+        LoadProperty(IDTypeIDProperty, value)
+      End Set
+    End Property
+
     Public Shared TitleProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Title, "Title", "")
     ''' <summary>
     ''' Gets and sets the Title value
@@ -449,6 +463,7 @@ Namespace Investors
           LoadProperty(CellNoProperty, .GetString(19))
           LoadProperty(AddressLine3Property, .GetString(20))
           LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(21))
+          LoadProperty(IDTypeIDProperty, .GetInt32(22))
         End With
       End Using
 
@@ -483,6 +498,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))
       cm.Parameters.AddWithValue("@CellNo", GetProperty(CellNoProperty))
       cm.Parameters.AddWithValue("@RequiresInvestmentAdvice", GetProperty(RequiresInvestmentAdviceProperty))
+      cm.Parameters.AddWithValue("@IDTypeID", GetProperty(IDTypeIDProperty))
 
       Return Sub(scm)
                ' Post Save

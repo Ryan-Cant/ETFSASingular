@@ -1,7 +1,7 @@
 Public Class CommonData
   Inherits Singular.CommonData.CommonDataBase(Of ETCachedLists)
 
-  Public Const VersionNo As String = "2.0.0.2"
+  Public Const VersionNo As String = "2.0.0.3"
 
   <Serializable()>
   Public Class ETCachedLists
@@ -255,6 +255,15 @@ Public Class CommonData
       End Get
     End Property
 
+    Public ReadOnly Property ROCountryList As Maintenance.ROCountryList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROCountryList,
+                            Function()
+                              Return Maintenance.ROCountryList.GetROCountryList
+                            End Function)
+      End Get
+    End Property
+
   End Class
 
   Public Shadows Class Enums
@@ -327,6 +336,7 @@ Public Class CommonData
       RetirementAnnuityMandate = 5
       DebitOrderAuthority = 6
       InvestmentAdviceMandate = 7
+      ThirdPartyDebitOrderAuthority = 8
     End Enum
 
     Public Enum TradeType As Integer

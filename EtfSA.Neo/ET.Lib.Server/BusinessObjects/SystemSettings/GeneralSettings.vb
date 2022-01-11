@@ -64,6 +64,9 @@ Namespace SystemSettings
     <Category("Trade Cost"), Display(Description:="Limit of annual contributions to tax free account")>
     Public Property AnnualContributionLimit As Decimal
 
+    <Category("Trade Cost"), Display(Description:="Financial Advise Fee Percentage")>
+    Public Property FinancialAdviseFeePercentage As Decimal
+
 #End Region
 
 #Region " Tau Database settings "
