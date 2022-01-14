@@ -2,7 +2,7 @@
   "name": "etfsa-react",
   "version": "0.1.0",
   "private": true,
-  "homepage": "/etfsa_neo_app",
+  "homepage": ".",
   "dependencies": {
     "@singularsystems/neo-core": "^0.10.29",
     "@singularsystems/neo-react": "^0.10.22",
@@ -11,6 +11,7 @@
     "axios": "^0.21.1",
     "bootstrap": "^4.3.1",
     "core-js": "3.2.1",
+    "env-cmd": "^10.1.0",
     "highcharts": "^9.1.2",
     "highcharts-react-official": "^3.0.0",
     "history": "4.10.1",
@@ -33,7 +34,8 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "tslint": "tslint -p tsconfig.json"
+    "tslint": "tslint -p tsconfig.json",
+    "build:uat": "env-cmd -f .env.uat npm run build"
   },
   "devDependencies": {
     "@svgr/webpack": "4.3.3",
