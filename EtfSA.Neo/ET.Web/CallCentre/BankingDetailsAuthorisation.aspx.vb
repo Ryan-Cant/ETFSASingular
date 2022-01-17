@@ -22,7 +22,7 @@ Public Class BankingDetailsAuthorisationVM
   Public Property InvestorList As InvestorList
   Public Property ViewInd As Boolean
   Public Property EditInd As Boolean
-  Public Property ViewColumnInd As Boolean
+  Public Property ViewColumnInd As Boolean = True
   Public Property ViewUnauthMsgInd As Boolean
   Public Property EnableAddBtnInd As Boolean
 
@@ -48,7 +48,6 @@ Public Class BankingDetailsAuthorisationVM
     End Get
   End Property
 
-
   Public Property FetchInvestor As Integer
   Public Property TempDocument As Singular.Documents.TemporaryDocumentNotRequired = New Singular.Documents.TemporaryDocumentNotRequired
 
@@ -56,18 +55,8 @@ Public Class BankingDetailsAuthorisationVM
     MyBase.Setup()
     FilteredInvestorList = New InvestorList
 
-    'InvestorList = InvestorList.GetInvestorListAll()
-    'For Each item As Investor In InvestorList
-    '    Dim length As Integer = item.InvestorBankDetailList.Count
-    '    If (length <> 0) Then
-    '        If (IsNothing(item.InvestorBankDetailList.Last().BankDetailAuthorisedDate)) Then
-    '            FilteredInvestorList.Add(item)
-    '        End If
-    '    End If
-    'Next
-
     ClientDataProvider.AddDataSource("BankList", ET.Lib.CommonData.Lists.BankList, False)
-
+    IDNo = "9103115386081"
   End Sub
 
   Protected Overrides Sub HandleCommand(Command As String, CommandArgs As Singular.Web.CommandArgs)
@@ -139,41 +128,26 @@ Public Class BankingDetailsAuthorisationVM
   End Function
 
   <Singular.Web.WebCallable>
-  Public Shared Function SaveInvestor(ByVal mROInvestor As ROInvestor) As Singular.Web.Result
-    Return New Singular.Web.Result(Function()
+  Public Shared Function SaveInvestorBankDetailDocument(ByVal InvestorBankDetailDocument As InvestorBankDetailDocument, ByVal Investor As ROInvestor) As Result
+    Try
+      Dim result = New Singular.Web.Result
 
-                                     Try
+      Dim cmd = New Singular.CommandProc("InsProcs.insInvestorBankDetailDocument", {
+                                         "@InvestorBankDetailDocumentID", "@InvestorID", "@InvestorBankDetailID", "@DocumentID", "@DocumentTypeID", "@CreatedBy"
+                                         },
+                                         {0, Investor.InvestorID, Investor.InvestorBankDetailID, InvestorBankDetailDocument.DocumentID,
+                                         InvestorBankDetailDocument.DocumentTypeID, Singular.Security.CurrentIdentity.UserID})
+      cmd.FetchType = Singular.CommandProc.FetchTypes.None
+      cmd.Execute()
 
+      Dim mROInvestorList = ET.Lib.CallCentre.Documents.ROInvestorList.GetROInvestorList(Investor.IDNo, -1)
+      result.Data = mROInvestorList
+      result.Success = True
+      Return result
+    Catch ex As Exception
 
-                                       Dim InvestorBankDetailDocument As InvestorBankDetailDocument = mROInvestor.InvestorBankDetailDocumentList.FirstOrDefault
-
-                                       Dim cmd = New Singular.CommandProc("CmdProcs.cmdinsInvestorBankDetailDocument", {"@investorID", "@DocumentID", "@DocumentTypeID", "@CreatedBy"}, {mROInvestor.InvestorID, InvestorBankDetailDocument.DocumentID, InvestorBankDetailDocument.DocumentTypeID, Singular.Security.CurrentIdentity.UserID})
-                                       cmd.FetchType = Singular.CommandProc.FetchTypes.None
-                                       cmd.Execute()
-
-                                       Dim mROInvestorList = ET.Lib.CallCentre.Documents.ROInvestorList.GetROInvestorList(mROInvestor.IDNo, -1)
-
-                                       Return mROInvestorList
-
-
-
-                                       '    Dim CProc As New Singular.CommandProc(
-                                       '"InsProcs.insInvestorBankDetailDocument",
-                                       '{"@investorID", "@DocumentID", "@DocumentTypeID", "@CreatedBy"},
-                                       '{Investor.InvestorID, InvestorBankDetailDocument.DocumentID, InvestorBankDetailDocument.DocumentTypeID, Singular.Security.CurrentIdentity.UserID})
-                                       '    CProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
-
-                                       '    CProc = CProc.Execute
-
-                                       '  Return New Singular.Web.Result(True)
-
-                                     Catch ex As Exception
-                                       Return New Singular.Web.Result(False, "errorid: " & Singular.Web.WebError.LogError(ex))
-                                     End Try
-
-                                   End Function)
-
-
+      Return New Singular.Web.Result(False, "errorid: " & Singular.Web.WebError.LogError(ex))
+    End Try
 
   End Function
 
@@ -184,15 +158,7 @@ Public Class BankingDetailsAuthorisationVM
   Function()
 
     Try
-      'Dim RejectReason As String = ""
-      'If AuthType = Documents.AuthTypes.Rejected Then
-      '  For Each rejReason In ET.Lib.CommonData.Lists.RODocumentRejectionReasonList
-      '    If rejReason.DocumentRejectionReasonID = DocumentRejectionReasonID Then
-      '      RejectReason = rejReason.DocumentRejectionReason
-      '      Exit For
-      '    End If
-      '  Next
-      'End If
+
       If AuthType = Documents.AuthTypes.Rejected AndAlso Singular.Misc.IsNullNothingOrEmpty(RejectReason) Then
         Return New Singular.Web.Result(False, "Missing reject reason")
       Else

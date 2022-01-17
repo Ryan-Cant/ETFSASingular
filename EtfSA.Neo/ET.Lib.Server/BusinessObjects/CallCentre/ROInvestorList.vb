@@ -27,6 +27,17 @@ Namespace CallCentre.Documents
 
     End Function
 
+    Public Function GetItem(InvestorID As Integer, InvestorBankDetailID As Integer) As ROInvestor
+
+      For Each child As ROInvestor In Me
+        If child.InvestorID = InvestorID AndAlso child.InvestorBankDetailID = InvestorBankDetailID Then
+          Return child
+        End If
+      Next
+      Return Nothing
+
+    End Function
+
     Public Overrides Function ToString() As String
 
       Return "s"
@@ -122,6 +133,7 @@ Namespace CallCentre.Documents
             parent.RODocumentList.Add(RODocument.GetRODocument(sdr))
             parent.RODocumentList.RaiseListChangedEvents = True
           Else
+            parent = Me.GetItem(sdr.GetInt32(1), sdr.GetInt32(2))
             parent.InvestorBankDetailDocumentList.RaiseListChangedEvents = False
             parent.InvestorBankDetailDocumentList.Add(Investors.InvestorBankDetailDocument.GetInvestorBankDetailDocument(sdr))
             parent.InvestorBankDetailDocumentList.RaiseListChangedEvents = True

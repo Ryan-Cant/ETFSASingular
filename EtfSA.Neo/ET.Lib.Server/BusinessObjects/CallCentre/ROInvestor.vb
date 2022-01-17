@@ -33,11 +33,25 @@ Namespace CallCentre.Documents
       End Set
     End Property
 
+    Public Shared InvestorBankDetailIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorBankDetailID, "ID")
+    ''' <summary>
+    ''' Gets the ID value
+    ''' </summary>
+    <Display(AutoGenerateField:=False), Browsable(True)>
+    Public Property InvestorBankDetailID() As Integer?
+      Get
+        Return GetProperty(InvestorBankDetailIDProperty)
+      End Get
+      Set(value As Integer?)
+
+      End Set
+    End Property
+
     Public Shared InvestorNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.InvestorName, "Investor Name")
     ''' <summary>
     ''' Gets the Investor Name value
     ''' </summary>
-    <Display(Name:="Investor Name", Description:="")>
+    <Display(Name:="Primary Investor Name", Description:="")>
     Public ReadOnly Property InvestorName() As String
       Get
         Return GetProperty(InvestorNameProperty)
@@ -48,7 +62,7 @@ Namespace CallCentre.Documents
     ''' <summary>
     ''' Gets the ID No value
     ''' </summary>
-    <Display(Name:="ID No", Description:="")>
+    <Display(Name:="Primary ID No", Description:="")>
     Public Property IDNo() As String
       Get
         Return GetProperty(IDNoProperty)
@@ -211,6 +225,40 @@ Namespace CallCentre.Documents
       End Get
     End Property
 
+
+    Public Shared ThirdPartyIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ThirdPartyInd, "Third Party", False)
+    ''' <summary>
+    ''' Indicates whether the bank details are for the primary or third party account
+    ''' </summary>
+    <Display(Name:="Third Party", Description:="")>
+    Public ReadOnly Property ThirdPartyInd() As Boolean
+      Get
+        Return GetProperty(ThirdPartyIndProperty)
+      End Get
+    End Property
+
+    Public Shared ThirdPartyIDNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ThirdPartyIDNo, "Third Party ID No", "")
+    ''' <summary>
+    ''' Shows the third party's account name
+    ''' </summary>
+    <Display(Name:="Third Party ID No", Description:="")>
+    Public ReadOnly Property ThirdPartyIDNo() As String
+      Get
+        Return GetProperty(ThirdPartyIDNoProperty)
+      End Get
+    End Property
+
+    Public Shared AccountNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AccountName, "Account Name", "")
+    ''' <summary>
+    ''' Shows the third party's account name
+    ''' </summary>
+    <Display(Name:="Account Name", Description:="")>
+    Public ReadOnly Property AccountName() As String
+      Get
+        Return GetProperty(AccountNameProperty)
+      End Get
+    End Property
+
     <AlwaysClean>
     Public Property IsExpanded As Boolean = True
 
@@ -321,22 +369,26 @@ Namespace CallCentre.Documents
 
       With sdr
         LoadProperty(InvestorIDProperty, .GetInt32(0))
-        LoadProperty(InvestorNameProperty, .GetString(1))
-        LoadProperty(IDNoProperty, .GetString(2))
-        LoadProperty(CellPhoneProperty, .GetString(3))
-        LoadProperty(EmailAddressProperty, .GetString(4))
-        LoadProperty(TaxNumberProperty, .GetString(5))
-        LoadProperty(ResidentialAddressProperty, .GetString(6))
-        LoadProperty(PostalCodeProperty, .GetString(7))
-        LoadProperty(BankNameProperty, .GetString(8))
-        LoadProperty(BranchCodeProperty, .GetString(9))
-        LoadProperty(AccountNoProperty, .GetString(10))
-        BankID = .GetInt32(11)
-        LoadProperty(ChildListIndentifierIndProperty, .GetBoolean(12))
-        LoadProperty(FailedMessageProperty, .GetString(13))
-        LoadProperty(CanCreateTAUProfileIndProperty, .GetBoolean(14))
-        LoadProperty(OldIndProperty, .GetBoolean(15))
-        LoadProperty(IDTypeIDProperty, .GetInt32(16))
+        LoadProperty(InvestorBankDetailIDProperty, .GetInt32(1))
+        LoadProperty(InvestorNameProperty, .GetString(2))
+        LoadProperty(IDNoProperty, .GetString(3))
+        LoadProperty(CellPhoneProperty, .GetString(4))
+        LoadProperty(EmailAddressProperty, .GetString(5))
+        LoadProperty(TaxNumberProperty, .GetString(6))
+        LoadProperty(ResidentialAddressProperty, .GetString(7))
+        LoadProperty(PostalCodeProperty, .GetString(8))
+        LoadProperty(BankNameProperty, .GetString(9))
+        LoadProperty(BranchCodeProperty, .GetString(10))
+        LoadProperty(AccountNoProperty, .GetString(11))
+        BankID = .GetInt32(12)
+        LoadProperty(ChildListIndentifierIndProperty, .GetBoolean(13))
+        LoadProperty(FailedMessageProperty, .GetString(14))
+        LoadProperty(CanCreateTAUProfileIndProperty, .GetBoolean(15))
+        LoadProperty(OldIndProperty, .GetBoolean(16))
+        LoadProperty(IDTypeIDProperty, .GetInt32(17))
+        LoadProperty(ThirdPartyIndProperty, .GetBoolean(18))
+        LoadProperty(ThirdPartyIDNoProperty, .GetString(19))
+        LoadProperty(AccountNameProperty, .GetString(20))
       End With
 
       MarkAsChild()

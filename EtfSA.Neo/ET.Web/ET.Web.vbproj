@@ -160,6 +160,7 @@
     <Content Include="Reports\Reports.aspx" />
     <Content Include="Silverlight.js" />
     <Content Include="Styles\jquery-ui-1.8.19.custom.css" />
+    <Content Include="Styles\Pages\BankDetailsAuthorisation.css" />
     <Content Include="Styles\Site.css" />
     <Content Include="Default.aspx" />
     <Content Include="Global.asax" />
