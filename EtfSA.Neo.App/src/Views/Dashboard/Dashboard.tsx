@@ -173,7 +173,8 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                 colors: chartColors,
                 showInLegend: true,
                 dataLabels: [{ enabled: true, format: symbol + "{y:,.0f}", style: { fontSize: "10px", textOutline: false } },]
-            }]
+            }],
+            credits: { enabled: false }
         } as Highcharts.Options;
     }
 }

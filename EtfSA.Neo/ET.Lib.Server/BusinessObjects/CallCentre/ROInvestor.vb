@@ -58,6 +58,17 @@ Namespace CallCentre.Documents
       End Set
     End Property
 
+    Public Shared IDTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.IDTypeID, 0)
+    ''' <summary>
+    ''' Gets the ID Type ID value
+    ''' </summary>
+    <Display(Name:="ID Type", Description:="Determines what type of ID the investor has"), DropDownWeb(GetType(ET.Api.Models.Enums.IDType))>
+    Public ReadOnly Property IDTypeID() As Integer
+      Get
+        Return GetProperty(IDTypeIDProperty)
+      End Get
+    End Property
+
     Public Shared CellPhoneProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.CellPhone, "Cell Phone")
     ''' <summary>
     ''' Gets the Cell Phone value
@@ -325,6 +336,7 @@ Namespace CallCentre.Documents
         LoadProperty(FailedMessageProperty, .GetString(13))
         LoadProperty(CanCreateTAUProfileIndProperty, .GetBoolean(14))
         LoadProperty(OldIndProperty, .GetBoolean(15))
+        LoadProperty(IDTypeIDProperty, .GetInt32(16))
       End With
 
       MarkAsChild()

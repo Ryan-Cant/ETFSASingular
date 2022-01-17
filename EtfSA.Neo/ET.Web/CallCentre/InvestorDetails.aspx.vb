@@ -25,6 +25,7 @@ Public Class InvestorDetailsVM
     InvestorHistoryList = InvestorHistoryList.NewInvestorHistoryList()
 
     ClientDataProvider.AddDataSource("BankList", ET.Lib.CommonData.Lists.BankList, False)
+    ClientDataProvider.AddDataSource(Of Api.Models.Enums.IDType)(Singular.DataAnnotations.DropDownWeb.SourceType.None)
 
   End Sub
 
@@ -85,6 +86,7 @@ Public Class InvestorDetailsVM
       .CellNo = InvestorHistory.CellNo
       .EmailAddress = InvestorHistory.EmailAddress
       .RequiresInvestmentAdvice = InvestorHistory.RequiresInvestmentAdvice
+      .IDTypeID = InvestorHistory.IDTypeID
     End With
     Dim SaveHelper = Investor.TrySave(GetType(InvestorList))
     If SaveHelper.Success Then

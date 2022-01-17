@@ -60,6 +60,7 @@
           .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
           .Helpers.ReadOnlyRowFor(Function(c) c.Surname)
           .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
+          .Helpers.ReadOnlyRowFor(Function(c) c.IDTypeID)
           .Helpers.ReadOnlyRowFor(Function(c) c.Title)
           .Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber)
           .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)

@@ -519,7 +519,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the ID Type ID value
     ''' </summary>
-    <Display(Name:="ID Type", Description:="Determines what type of ID the investor has")>
+    <Display(Name:="ID Type", Description:="Determines what type of ID the investor has"), DataAnnotations.DropDownWeb(GetType(ET.Api.Models.Enums.IDType))>
     Public Property IDTypeID() As Integer
       Get
         Return GetProperty(IDTypeIDProperty)

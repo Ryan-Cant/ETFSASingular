@@ -16,6 +16,11 @@ Namespace PortfolioHistory
     Public Property PortfolioValues As New ElementList(Of Portfolio)
 
     Public Property Total As ValueHolder
+
+    Public Overrides Function ToString() As String
+      Return ValuationDate.ToString("dd MMM yyyy")
+    End Function
+
   End Class
 
   Public Class Portfolio
@@ -25,6 +30,11 @@ Namespace PortfolioHistory
 
     <JsonProperty(PropertyName:="unit_values")>
     Public Property Instruments As New ElementList(Of InstrumentBalance)
+
+    Public Overrides Function ToString() As String
+      Return PortfolioName
+    End Function
+
   End Class
 
   Public Class InstrumentBalance
@@ -35,6 +45,10 @@ Namespace PortfolioHistory
 
     <JsonProperty(PropertyName:="value_available")>
     Public Property Value As ValueHolder
+
+    Public Overrides Function ToString() As String
+      Return Instrument.Name & " " & If(Value, -1).ToString()
+    End Function
 
   End Class
 
@@ -55,6 +69,10 @@ Namespace PortfolioHistory
     Public Property Number As Decimal
 
     Public Property Unit As UnitInfo
+
+    Public Overrides Function ToString() As String
+      Return Number.ToString("#,##0.00")
+    End Function
   End Class
 
   Public Class UnitInfo

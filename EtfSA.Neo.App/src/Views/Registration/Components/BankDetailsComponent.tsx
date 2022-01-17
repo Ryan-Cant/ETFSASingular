@@ -80,6 +80,14 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
         this.props.onRegisterStateChange(RegistrationState.TaxDetails);
     }
 
+    private checkBankDetailsValid() {
+        if (this.viewModel.investorThirdPartyBankDetail) {
+            return this.viewModel.investorBankDetail.isValid && this.viewModel.investorThirdPartyBankDetail.isValid;
+        } else {
+            return this.viewModel.investorBankDetail.isValid;
+        }
+    }
+
     public render() {
         const viewModel = this.viewModel;
 
@@ -102,7 +110,7 @@ export default class BankDetailsComponent extends React.Component<IBankDetailsCo
                             </div>}
 
                         <div className="my-4">
-                            <Neo.Button onClick={() => this.updateBankDetails()} disabled={!viewModel.isValid}>Next Step</Neo.Button>
+                            <Neo.Button onClick={() => this.updateBankDetails()} disabled={!this.checkBankDetailsValid()} >Next Step</Neo.Button>
                         </div>
                     </div>
                 </section>
