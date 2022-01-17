@@ -160,6 +160,7 @@
                   .Helpers.ReadOnlyRowFor(Function(c) c.Suburb)
                   .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
                   .Helpers.EditorRowFor(Function(c) c.InvestorFICAStatusIDAddress).Editor.AddBinding(Singular.Web.KnockoutBindingString.disable, "true")
+                  .Helpers.ReadOnlyRowFor(Function(c) c.ImportName)
                 End With
               End With
             End With

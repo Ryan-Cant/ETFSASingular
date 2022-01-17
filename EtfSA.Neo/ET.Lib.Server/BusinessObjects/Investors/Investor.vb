@@ -554,6 +554,16 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared ImportNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ImportName, "Import name", "")
+    ''' <summary>
+    ''' Gets the Import Name
+    ''' </summary>
+    Public ReadOnly Property ImportName() As String
+      Get
+        Return GetProperty(ImportNameProperty)
+      End Get
+    End Property
+
     Private _Username As String
     Public ReadOnly Property Username As String
       Get
@@ -844,6 +854,7 @@ Namespace Investors
           LoadProperty(ForeignInvestorProperty, .GetBoolean(36))
           LoadProperty(TaxDocumentIDProperty, .GetValue(37))
           _Username = .GetString(38)
+          LoadProperty(ImportNameProperty, .GetValue(39))
         End With
       End Using
 
