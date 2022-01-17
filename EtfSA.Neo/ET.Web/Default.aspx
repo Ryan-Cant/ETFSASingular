@@ -7,5 +7,4 @@
     <h2>
         Welcome to EtfSA
     </h2>
-
 </asp:Content>
