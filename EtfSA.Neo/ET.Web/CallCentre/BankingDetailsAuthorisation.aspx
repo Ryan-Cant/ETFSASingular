@@ -2,7 +2,6 @@
   CodeBehind="BankingDetailsAuthorisation.aspx.vb" Inherits="ET.Web.BankingDetailsAuthorisation" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
-  <link rel="Stylesheet" href="../Styles/Pages/BankDetailsAuthorisation.css" />
   <link rel="text/javascript" href="../Scripts/Pages/BankDetailsAuthorisation.js" />
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
@@ -59,7 +58,7 @@
             .AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.CreatedBy Is Nothing)
           End With
           With .FirstRow.AddColumn(Function(c) c.AuthType, 100)
-            .Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done <> 2 AndAlso c.CreatedBy <> ViewModel.currentUserID)
+            .Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.IsNew AndAlso c.Done <> 2 AndAlso c.CreatedBy <> ViewModel.currentUserID)
             .HeaderBindings.Add(Singular.Web.KnockoutBindingString.visible, "NotAllDone($data)")
             .Editor.AddBinding(Singular.Web.KnockoutBindingString.disable, Function(c) c.Done = 2)
           End With
@@ -127,10 +126,10 @@
         With .Helpers.With(Of ET.Lib.CallCentre.Documents.ROInvestor)(Function(c) c.SelectedInvestor)
           .AddClass("view-investor-details")
           With .Helpers.ReadOnlyRowFor(Function(c) c.InvestorName)
-            .Style.Width = "300px"
+            .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
           End With
           .Helpers.ReadOnlyRowFor(Function(c) c.AccountName).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.ThirdPartyInd)
-          .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
+          .Helpers.ReadOnlyRowFor(Function(c) c.IDNo).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
           .Helpers.ReadOnlyRowFor(Function(c) c.ThirdPartyIDNo).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.ThirdPartyInd)
           .Helpers.ReadOnlyRowFor(Function(c) c.BankName)
           .Helpers.ReadOnlyRowFor(Function(c) c.AccountNo)
@@ -152,18 +151,12 @@
 
     var DisAddBtn = function (ibd) {
       var authorisedCount = 0;
-      var parent = ibd.GetParent();
-      for (var i = 0; i < parent.InvestorBankDetailDocumentList().length; i++) {
-        if (parent.InvestorBankDetailDocumentList()[i].AuthType() == 1) {
+      for (var i = 0; i < ibd.InvestorBankDetailDocumentList().length; i++) {
+        if (ibd.InvestorBankDetailDocumentList()[i].AuthType() != 2) {
           authorisedCount += 1
         }
       }
-
-      if (authorisedCount == 2) {
-        return true;
-      } else {
-        return false;
-      }
+      return authorisedCount == 2
     }
 
     var NotAllDone = function (inv) {
@@ -255,11 +248,9 @@
           if (result.Success) {
             ViewModel.ROInvestorList.Set(result.Data);
             Singular.ShowMessage("Saved", "Investor saved Successfully");
+          } else {
+            Singular.ShowMessage("Error", result.ErrorText);
           }
-          //if (result = true)
-          //  alert("It has successfully saved");
-
-
         });
       }, true);
     }

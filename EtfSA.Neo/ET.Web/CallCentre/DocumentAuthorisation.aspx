@@ -1,5 +1,6 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master"
   CodeBehind="DocumentAuthorisation.aspx.vb" Inherits="ET.Web.DocumentAuthorisation" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
@@ -25,6 +26,7 @@
         .FirstRow.AddReadOnlyColumn(Function(c) c.InvestorName, 250)
         .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo, 250)
         .FirstRow.AddReadOnlyColumn(Function(c) c.Done, 60)
+        .FirstRow.AddReadOnlyColumn(Function(c) c.ThirdPartyInd, 60)
 
         With .FirstRow.AddColumn("")
           With .Helpers.Button("View")
@@ -34,11 +36,13 @@
           With .Helpers.Button("Edit")
             .AddBinding(Singular.Web.KnockoutBindingString.click, "CheckInvestor($data)")
             .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
+            .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
           End With
           With .Helpers.Button("CreateTAUProfile", "Create TAU Profile")
             .AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.CanCreateTAUProfileInd = True)
             .AddBinding(Singular.Web.KnockoutBindingString.click, "CreateTAUProfile($data)")
             .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
+            .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
           End With
         End With
 
@@ -73,7 +77,7 @@
               .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ET.Lib.CommonData.Enums.DocumentUploadStage.Busy)
             End With
             With .Helpers.Image
-              .AddBinding(Singular.Web.KnockoutBindingString.src, "'../Singular/Images/' + (AuthType == 1 ? 'IconAuth.png' : 'IconError.png')")
+              .AddBinding(Singular.Web.KnockoutBindingString.src, "'../Singular/Images/' + (AuthType() == 2 ? 'IconAuth.png' : 'IconError.png')")
               .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ET.Lib.CommonData.Enums.DocumentUploadStage.Done)
             End With
           End With
@@ -184,18 +188,27 @@
         .Style.Width = 500
 
         With .Helpers.With(Of ET.Lib.CallCentre.Documents.ROInvestor)(Function(c) c.SelectedInvestor)
-
-          .Helpers.ReadOnlyRowFor(Function(c) c.InvestorName)
-          .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
-          .Helpers.ReadOnlyRowFor(Function(c) c.IDTypeID)
-          .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
-          .Helpers.ReadOnlyRowFor(Function(c) c.CellPhone)
-          .Helpers.ReadOnlyRowFor(Function(c) c.ResidentialAddress)
-          .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
-          .Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber)
+          .AddClass("view-investor-details")
+          .Helpers.ReadOnlyRowFor(Function(c) c.InvestorName).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
+          .Helpers.ReadOnlyRowFor(Function(c) c.AccountName).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.ThirdPartyInd)
+          .Helpers.ReadOnlyRowFor(Function(c) c.ThirdPartyIDNo).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.ThirdPartyInd)
+          .Helpers.ReadOnlyRowFor(Function(c) c.IDNo).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
+          .Helpers.ReadOnlyRowFor(Function(c) c.IDTypeID).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
+          .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
+          .Helpers.ReadOnlyRowFor(Function(c) c.CellPhone).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
+          .Helpers.ReadOnlyRowFor(Function(c) c.ResidentialAddress).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
+          .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
+          .Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
           .Helpers.ReadOnlyRowFor(Function(c) c.BankName)
           .Helpers.ReadOnlyRowFor(Function(c) c.BranchCode)
           .Helpers.ReadOnlyRowFor(Function(c) c.AccountNo)
+
+
+
+
+
+
+
 
         End With
 
@@ -220,6 +233,15 @@
         Update(doc)
       }, true);
     }
+
+    var investorModalName = function (investor) {
+      if (investor.ThirdPartyInd() == true) {
+        return "Investor's Third Party Details"
+      } else {
+        return "Investor Details"
+      }
+    }
+
 
     var Update = function (doc) {
       if (!doc.Done()) {

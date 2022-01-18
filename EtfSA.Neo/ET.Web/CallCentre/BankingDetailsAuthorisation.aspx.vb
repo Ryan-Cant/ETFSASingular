@@ -132,6 +132,14 @@ Public Class BankingDetailsAuthorisationVM
     Try
       Dim result = New Singular.Web.Result
 
+      Dim ValidDocuments As New List(Of Integer)({CommonData.Enums.DocumentType.DebitOrderAuthority, CommonData.Enums.DocumentType.ProofOfBankingDetail})
+
+      If Not ValidDocuments.Contains(InvestorBankDetailDocument.DocumentTypeID) Then
+        result.ErrorText = "Only proof of banking and debit order authority documents can be uploaded"
+        result.Success = False
+        Return result
+      End If
+
       Dim cmd = New Singular.CommandProc("InsProcs.insInvestorBankDetailDocument", {
                                          "@InvestorBankDetailDocumentID", "@InvestorID", "@InvestorBankDetailID", "@DocumentID", "@DocumentTypeID", "@CreatedBy"
                                          },

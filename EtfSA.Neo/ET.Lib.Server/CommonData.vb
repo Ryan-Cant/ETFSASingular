@@ -323,6 +323,7 @@ Public Class CommonData
       Identity = 1
       ProofOfAddress = 2
       BankStatement = 3
+      ProofOfBankingDetail = 4
       TaxDocument = 5
       DebitOrderAuthority = 8
       InvestmentAdviceMandate = 9
