@@ -326,7 +326,7 @@ Public Class CommonData
       ProofOfBankingDetail = 4
       TaxDocument = 5
       DebitOrderAuthority = 8
-      InvestmentAdviceMandate = 9
+      ThirdPartyDebitOrderAuthority = 9
     End Enum
 
     Public Enum MaintenanceDocumentType As Integer

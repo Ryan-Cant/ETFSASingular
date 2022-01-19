@@ -55,7 +55,6 @@ Public Class BankingDetailsAuthorisationVM
     FilteredInvestorList = New InvestorList
 
     ClientDataProvider.AddDataSource("BankList", ET.Lib.CommonData.Lists.BankList, False)
-    IDNo = "9103115386081"
   End Sub
 
   Protected Overrides Sub HandleCommand(Command As String, CommandArgs As Singular.Web.CommandArgs)
@@ -131,10 +130,10 @@ Public Class BankingDetailsAuthorisationVM
     Try
       Dim result = New Singular.Web.Result
 
-      Dim ValidDocuments As New List(Of Integer)({CommonData.Enums.DocumentType.DebitOrderAuthority, CommonData.Enums.DocumentType.ProofOfBankingDetail})
+      Dim ValidDocuments As New List(Of Integer)({CommonData.Enums.DocumentType.ThirdPartyDebitOrderAuthority, CommonData.Enums.DocumentType.ProofOfBankingDetail})
 
       If Not ValidDocuments.Contains(InvestorBankDetailDocument.DocumentTypeID) Then
-        result.ErrorText = "Only proof of banking and debit order authority documents can be uploaded"
+        result.ErrorText = "Only proof of banking and 3rd party debit order authority documents can be uploaded"
         result.Success = False
         Return result
       End If
@@ -177,7 +176,7 @@ Public Class BankingDetailsAuthorisationVM
           cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
           cProc = cProc.Execute
 
-        ElseIf DocumentTypeID = CommonData.Enums.DocumentType.DebitOrderAuthority Then
+        ElseIf DocumentTypeID = CommonData.Enums.DocumentType.ThirdPartyDebitOrderAuthority Then
           'Update the document.
           Dim cProc As New Singular.CommandProc("CmdProcs.cmdUpdThirdPartyDebitOrderDocument", {"@InvestorBankDetailDocumentID", "@AuthType", "@RejectReason", "@UserID"},
         {InvestorBankDetailDocumentID, AuthType, RejectReason, Singular.Security.CurrentIdentity.UserID})
