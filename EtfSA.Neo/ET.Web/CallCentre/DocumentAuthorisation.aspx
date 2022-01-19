@@ -77,7 +77,7 @@
               .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ET.Lib.CommonData.Enums.DocumentUploadStage.Busy)
             End With
             With .Helpers.Image
-              .AddBinding(Singular.Web.KnockoutBindingString.src, "'../Singular/Images/' + (AuthType() == 1 ? 'IconAuth.png' : 'IconError.png')")
+              .AddBinding(Singular.Web.KnockoutBindingString.src, "AuthorisationIcon($data)")
               .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ET.Lib.CommonData.Enums.DocumentUploadStage.Done)
             End With
           End With
@@ -202,14 +202,6 @@
           .Helpers.ReadOnlyRowFor(Function(c) c.BankName)
           .Helpers.ReadOnlyRowFor(Function(c) c.BranchCode)
           .Helpers.ReadOnlyRowFor(Function(c) c.AccountNo)
-
-
-
-
-
-
-
-
         End With
 
       End With
@@ -219,6 +211,15 @@
   %>
 
   <script type="text/javascript">
+
+    var AuthorisationIcon = function (doc) {
+
+      if (doc.AuthType._latestValue == 1) {
+        return '../Singular/Images/IconAuth.png'
+      } else {
+        return '../Singular/Images/IconError.png'
+      }
+    }
 
     var RejectOrAuthorise = function (doc, authtype) {
       var Action
@@ -241,7 +242,6 @@
         return "Investor Details"
       }
     }
-
 
     var Update = function (doc) {
       if (!doc.Done()) {
