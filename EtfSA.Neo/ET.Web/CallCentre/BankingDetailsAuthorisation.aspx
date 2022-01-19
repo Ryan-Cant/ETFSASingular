@@ -215,7 +215,11 @@
             doc.Done(1);
             ViewModel.CallServerMethod('Update',
               {
-                InvestorBankDetailDocumentID: doc.InvestorBankDetailDocumentID(), AuthType: doc.AuthType(), RejectReason: doc.RejectReason(), IDNo: Parent.IDNo()
+                InvestorBankDetailDocumentID: doc.InvestorBankDetailDocumentID(),
+                AuthType: doc.AuthType(),
+                RejectReason: doc.RejectReason(),
+                IDNo: Parent.IDNo(),
+                DocumentTypeID: doc.DocumentTypeID()
               },
               function (result) {
                 if (result.Success) {
