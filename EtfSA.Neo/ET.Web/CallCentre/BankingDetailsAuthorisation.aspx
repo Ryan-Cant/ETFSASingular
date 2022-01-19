@@ -1,6 +1,5 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master"
   CodeBehind="BankingDetailsAuthorisation.aspx.vb" Inherits="ET.Web.BankingDetailsAuthorisation" %>
-
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
   <link rel="text/javascript" href="../Scripts/Pages/BankDetailsAuthorisation.js" />
 </asp:Content>
@@ -22,7 +21,6 @@
 
         With .Helpers.Button(Singular.Web.DefinedButtonType.Find)
           .AddBinding(Singular.Web.KnockoutBindingString.click, "Refetch()")
-          .Attributes.Add("type", "submit")
           .Style.MarginVH(5, 0)
         End With
       End With
@@ -160,11 +158,7 @@
     }
 
     var NotAllDone = function (inv) {
-      if (AllDone(inv) == true) {
-        return false;
-      } else {
-        return true
-      }
+      return !AllDone(inv);
     }
 
     var DeleteInvestorBankDetailDocument = function (InvestorBankDetailDocument) {

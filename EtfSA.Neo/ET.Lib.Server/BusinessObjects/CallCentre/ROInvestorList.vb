@@ -27,7 +27,7 @@ Namespace CallCentre.Documents
 
     End Function
 
-    Public Function GetItem(InvestorID As Integer, InvestorBankDetailID As Integer) As ROInvestor
+    Public Function GetItemByInvestorBankDetailID(InvestorID As Integer, InvestorBankDetailID As Integer) As ROInvestor
 
       For Each child As ROInvestor In Me
         If child.InvestorID = InvestorID AndAlso child.InvestorBankDetailID = InvestorBankDetailID Then
@@ -38,7 +38,7 @@ Namespace CallCentre.Documents
 
     End Function
 
-    Public Function GetItem(InvestorID As Integer, ThirdPartyInd As Boolean) As ROInvestor
+    Public Function GetItemByThirdParty(InvestorID As Integer, ThirdPartyInd As Boolean) As ROInvestor
 
       For Each child As ROInvestor In Me
         If child.InvestorID = InvestorID AndAlso child.ThirdPartyInd = ThirdPartyInd Then
@@ -140,12 +140,12 @@ Namespace CallCentre.Documents
             parent = Me.GetItem(sdr.GetInt32(1))
           End If
           If parent.ChildListIndentifierInd = False Then
-            parent = Me.GetItem(sdr.GetInt32(1), sdr.GetBoolean(11))
+            parent = Me.GetItemByThirdParty(sdr.GetInt32(1), sdr.GetBoolean(11))
             parent.RODocumentList.RaiseListChangedEvents = False
             parent.RODocumentList.Add(RODocument.GetRODocument(sdr))
             parent.RODocumentList.RaiseListChangedEvents = True
           Else
-            parent = Me.GetItem(sdr.GetInt32(1), sdr.GetInt32(2))
+            parent = Me.GetItemByInvestorBankDetailID(sdr.GetInt32(1), sdr.GetInt32(2))
             parent.InvestorBankDetailDocumentList.RaiseListChangedEvents = False
             parent.InvestorBankDetailDocumentList.Add(Investors.InvestorBankDetailDocument.GetInvestorBankDetailDocument(sdr))
             parent.InvestorBankDetailDocumentList.RaiseListChangedEvents = True

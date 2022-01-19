@@ -43,7 +43,7 @@ Namespace CallCentre.Documents
         Return GetProperty(InvestorBankDetailIDProperty)
       End Get
       Set(value As Integer?)
-
+        'only editable on client
       End Set
     End Property
 

@@ -11,8 +11,6 @@ Imports Singular.DataAnnotations
 Imports System.Data.SqlClient
 Imports ET.Lib.CallCentre.Documents
 
-
-
 Namespace Investors
 
   <Serializable()>
@@ -83,7 +81,7 @@ Namespace Investors
     ''' Gets and sets the Document Type value
     ''' </summary>
     <Display(Name:="Document Type", Description:=""), Required(ErrorMessage:="Document Type required"),
-      Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.RODocumentTypeList))>
+     Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.RODocumentTypeList))>
     Public Property DocumentTypeID() As Integer?
       Get
         Return GetProperty(DocumentTypeIDProperty)
