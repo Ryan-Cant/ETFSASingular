@@ -22,7 +22,6 @@ Public Class BankingDetailsAuthorisationVM
   Public Property InvestorList As InvestorList
   Public Property ViewInd As Boolean
   Public Property EditInd As Boolean
-  Public Property ViewColumnInd As Boolean = True
   Public Property ViewUnauthMsgInd As Boolean
   Public Property EnableAddBtnInd As Boolean
 

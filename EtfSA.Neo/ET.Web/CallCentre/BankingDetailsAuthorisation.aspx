@@ -176,27 +176,6 @@
       }, true);
     }
 
-    var showColumn = function (obj) {
-
-      if (ViewModel.ROInvestorList().length == 1) {
-        DisAddBtn();
-        if (ViewModel.ROInvestorList()[0].InvestorBankDetailDocumentList().length == 1) {
-
-          if (ViewModel.ROInvestorList()[0].InvestorBankDetailDocumentList()[0].CreatedBy() != null && ViewModel.ROInvestorList()[0].InvestorBankDetailDocumentList()[0].CreatedBy() != ViewModel.currentUserID()) {
-            ViewModel.ViewColumnInd(true);
-            return true;
-          } else {
-            ViewModel.ViewColumnInd(false);
-            return false;
-          }
-
-
-        }
-      }
-    }
-
-
-
     var Update = function (doc) {
       if (!doc.Done()) {
         if (doc.AuthType()) {
@@ -251,16 +230,6 @@
       }, true);
     }
 
-    //var SaveDocuments = function () {
-    //    ViewModel.CallServerMethod('SaveInvestor', { CurrentInvestor: ViewModel.CurrentInvestor.Serialise() }, function (result) {
-    //        ViewModel.FilteredInvestorList(result.Data);
-    //        ViewModel.SelectedHistory.Set(null);
-
-    //    });
-    //}         
-
-    //RejectReason: doc.RejectReason(),
-
     var Refetch = function () {
       var id = arguments.length == 0 ? ViewModel.FindIDNo() : ViewModel.IDNo();
 
@@ -270,29 +239,6 @@
         }
       });
     };
-
-    var saveClient = function () {
-      Singular.SendCommand('Save');
-    }
-
-    var CheckInvestor = function (ROInvestor) {
-      var x = 1;
-      ViewModel.CallServerMethod('CheckPending', { InvestorID: ROInvestor.InvestorID() }, function (result) {
-        if (result.Success) {
-          GetInvestor(ROInvestor);
-        } else {
-          Singular.ShowMessage('Edit Investor', result.ErrorText);
-        }
-      })
-    }
-
-    var GetInvestor = function (ROInvestor) {
-      ViewModel.CallServerMethod('GetInvestor', { InvestorID: ROInvestor.InvestorID() }, function (result) {
-        ViewModel.SelectedHistory.Set(result.Data);
-
-      });
-    }
-
 
     var AllDone = function (emp) {
       for (var i = 0; i < emp.InvestorBankDetailDocumentList().length; i++) {
