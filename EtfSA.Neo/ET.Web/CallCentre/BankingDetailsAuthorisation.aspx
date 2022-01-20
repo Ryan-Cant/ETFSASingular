@@ -1,5 +1,6 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master"
   CodeBehind="BankingDetailsAuthorisation.aspx.vb" Inherits="ET.Web.BankingDetailsAuthorisation" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
   <link rel="text/javascript" href="../Scripts/Pages/BankDetailsAuthorisation.js" />
 </asp:Content>
@@ -189,8 +190,7 @@
                 InvestorBankDetailDocumentID: doc.InvestorBankDetailDocumentID(),
                 AuthType: doc.AuthType(),
                 RejectReason: doc.RejectReason(),
-                IDNo: Parent.IDNo(),
-                DocumentTypeID: doc.DocumentTypeID()
+                IDNo: Parent.IDNo()
               },
               function (result) {
                 if (result.Success) {

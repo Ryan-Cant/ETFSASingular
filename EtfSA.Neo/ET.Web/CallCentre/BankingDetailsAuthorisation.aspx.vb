@@ -151,7 +151,7 @@ Public Class BankingDetailsAuthorisationVM
   End Function
 
   <Singular.Web.WebCallable>
-  Public Shared Function Update(ByVal InvestorBankDetailDocumentID As Integer, AuthType As Integer, RejectReason As String, ByVal IDNo As String, ByVal DocumentTypeID As Integer) As Singular.Web.Result
+  Public Shared Function Update(ByVal InvestorBankDetailDocumentID As Integer, AuthType As Integer, RejectReason As String, ByVal IDNo As String) As Singular.Web.Result
 
     Return New Singular.Web.Result(
   Function()
@@ -163,14 +163,14 @@ Public Class BankingDetailsAuthorisationVM
       Else
 
         'Update the document.
-        Dim cProc As New Singular.CommandProc("CmdProcs.cmdUpdThirdPartyDebitOrderDocument", {"@InvestorBankDetailDocumentID", "@AuthType", "@RejectReason", "@UserID"},
+        Dim cProc As New Singular.CommandProc("CmdProcs.cmdUpdBankingDetailDocument", {"@InvestorBankDetailDocumentID", "@AuthType", "@RejectReason", "@UserID"},
         {InvestorBankDetailDocumentID, AuthType, RejectReason, Singular.Security.CurrentIdentity.UserID})
-          cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
-          cProc = cProc.Execute
+        cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+        cProc = cProc.Execute
 
         Dim mROInvestorList = ET.Lib.CallCentre.Documents.ROInvestorList.GetROInvestorList(IDNo, -1)
-          Return mROInvestorList
-        End If
+        Return mROInvestorList
+      End If
     Catch ex As Exception
       Return New Singular.Web.Result(False, "ErrorID: " & Singular.Web.WebError.LogError(ex))
     End Try
