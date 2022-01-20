@@ -163,9 +163,9 @@ Public Class BankingDetailsAuthorisationVM
       Else
 
         'Update the document.
-        Dim cProc As New Singular.CommandProc("CmdProcs.cmdUpdThirdPartyDebitOrderDocument", {"@InvestorBankDetailDocumentID", "@AuthType", "@RejectReason", "@UserID"},
+        Dim cProc As New Singular.CommandProc("CmdProcs.cmdUpdBankingDetailDocument", {"@InvestorBankDetailDocumentID", "@AuthType", "@RejectReason", "@UserID"},
         {InvestorBankDetailDocumentID, AuthType, RejectReason, Singular.Security.CurrentIdentity.UserID})
-          cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+        cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
           cProc = cProc.Execute
 
         Dim mROInvestorList = ET.Lib.CallCentre.Documents.ROInvestorList.GetROInvestorList(IDNo, -1)
