@@ -10,6 +10,7 @@ import Investor from "../../Models/Registration/Investor";
 import { AppService, Types } from "../../Services/AppService";
 import AppInvestorData from "../../Models/Investors/AppInvestorData";
 import AppLayout from "../../Services/AppLayout";
+import { InfoPanelController } from "../../App/Components/InfoPanel";
 
 export enum InfoPanelView {
     Identity = 1,
@@ -32,18 +33,12 @@ export default class AccountInformationVM extends Views.ViewModelBase {
 
     public selectedView: InfoPanelView | null = null;
 
-    public showAccountInformationPanel = false;
-    public hidingInformationPanel = false;
-    
+    public panelController = new InfoPanelController();
+
     public async showInfoPanel(view: InfoPanelView | null) {
-        this.endHideInfoPanel();
-        
-        setTimeout(() => {
-            // When clicking outside of the account info view, it will begin hiding.
-            // This timeout ensures the control is unmounted before being rendered again so that it stops hiding.
-            this.selectedView = view;
-            this.showAccountInformationPanel = true;
-        }, 0);
+
+        this.selectedView = view;
+        this.panelController.showInfoPanel();
 
         await this.ensureInvestor(this.taskRunner);
     
@@ -57,14 +52,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     }
 
     public beginHideInfoPanel() {
-        if (this.showAccountInformationPanel) {
-            this.hidingInformationPanel = true;
-        }
-    }
-
-    public endHideInfoPanel() {
-        this.showAccountInformationPanel = false;
-        this.hidingInformationPanel = false;
+        this.panelController.beginHideInfoPanel();
     }
 
     public investor: Investor | null = null;

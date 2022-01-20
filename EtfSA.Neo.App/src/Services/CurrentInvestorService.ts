@@ -40,8 +40,8 @@ export default class CurrentInvestorService extends ModelBase {
     }
 
     public toggleAccountInformationPanel() {
-        if (this.investorData?.accountInformationVM.showAccountInformationPanel) {
-            this.investorData.accountInformationVM.showAccountInformationPanel = false;
+        if (this.investorData?.accountInformationVM.panelController.isVisible) {
+            this.investorData.accountInformationVM.panelController.beginHideInfoPanel();
         } else {
             this.beginShowAccountInformationPanel();
         }

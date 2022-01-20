@@ -36,28 +36,26 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
 
         return (
             <>  
-                {viewModel.showAccountInformationPanel && 
-                    <InfoPanel onHide={() => viewModel.endHideInfoPanel()} beginHide={viewModel.hidingInformationPanel} arrowAnchorSelector=".user-settings-icon">
+                <InfoPanel controller={viewModel.panelController} arrowAnchorSelector=".user-settings-icon">
+                    <div className="account-information-panel">
+                        {this.renderHomeView(viewModel.selectedView === null || this.hidingSelectedView)}
                         
-                            <div className="account-information-panel">
-                                {this.renderHomeView(viewModel.selectedView === null || this.hidingSelectedView)}
-                                
-                                <div className={"animation-slide-x account-information-details " +  (viewModel.selectedView !== null && !this.hidingSelectedView ? "show" : "hide")}>
-                                    <a className="back" href="/" onClick={e => {this.hideSelectedView(); e.preventDefault();}}><i className="fa fa-angle-left"/> Back to Settings</a>
+                        <div className={"animation-slide-x account-information-details " +  (viewModel.selectedView !== null && !this.hidingSelectedView ? "show" : "hide")}>
+                            <a className="back" href="/" onClick={e => {this.hideSelectedView(); e.preventDefault();}}><i className="fa fa-angle-left"/> Back to Settings</a>
 
-                                    <Neo.Loader task={this.props.viewModel.taskRunner}>
-                                        {viewModel.investor && 
-                                            <>
-                                                {viewModel.selectedView === InfoPanelView.Identity && <AccountIdentityInfo viewModel={viewModel} />}
-                                                {viewModel.selectedView === InfoPanelView.Address && <AccountAddressInfo viewModel={viewModel} />}
-                                                {viewModel.selectedView === InfoPanelView.BankDetails && <BankDetailsInfo viewModel={viewModel} />}
-                                                {viewModel.selectedView === InfoPanelView.AdditionalBankDetails && <ThirdPartyBankDetailsInfo viewModel={viewModel} />}
-                                                {viewModel.selectedView === InfoPanelView.TaxDetails && <TaxInfo viewModel={viewModel} />}
-                                            </>}
-                                    </Neo.Loader>
-                                </div>
-                            </div>
-                    </InfoPanel>}
+                            <Neo.Loader task={this.props.viewModel.taskRunner}>
+                                {viewModel.investor && 
+                                    <>
+                                        {viewModel.selectedView === InfoPanelView.Identity && <AccountIdentityInfo viewModel={viewModel} />}
+                                        {viewModel.selectedView === InfoPanelView.Address && <AccountAddressInfo viewModel={viewModel} />}
+                                        {viewModel.selectedView === InfoPanelView.BankDetails && <BankDetailsInfo viewModel={viewModel} />}
+                                        {viewModel.selectedView === InfoPanelView.AdditionalBankDetails && <ThirdPartyBankDetailsInfo viewModel={viewModel} />}
+                                        {viewModel.selectedView === InfoPanelView.TaxDetails && <TaxInfo viewModel={viewModel} />}
+                                    </>}
+                            </Neo.Loader>
+                        </div>
+                    </div>
+                </InfoPanel>
 
                 <AccountIdentityEditModal viewModel={viewModel} />
                 <AccountAddressEditModal viewModel={viewModel} />
@@ -72,7 +70,7 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
         return (
             <div className={"animation-slide-x account-information-home " + (visible ? "show" : "hide")}>
                 <Neo.Loader task={this.props.viewModel.taskRunner}>
-                    <h4>Authorised Individual</h4>
+                    <h4>Investor Details</h4>
 
                     {this.renderMainLink("ID", InfoPanelView.Identity)}
                     {this.renderMainLink("Proof of Residence", InfoPanelView.Address)}

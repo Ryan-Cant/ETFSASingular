@@ -5,13 +5,17 @@ import { observable } from "mobx";
 import { observer } from "mobx-react";
 import Popover from './Popover';
 import ContactUsView from "../../Views/ContactUsView";
+import InfoPanel, { InfoPanelController } from "./InfoPanel";
+import { Neo } from "@singularsystems/neo-react";
 
 @observer
 export default class UserStatus extends React.Component {
 
-    private authService = AppService.get(Types.Neo.Security.AuthenticationService);
+    private authService = AppService.get(Types.Services.AppAuthenticationService);
     private navigation = AppService.get(Types.Neo.Routing.NavigationHelper);
     private investorService = AppService.get(Types.Services.CurrentInvestorService);
+
+    private userInfoPanelController = new InfoPanelController();
 
     @observable
     private showPopover = false;
@@ -37,18 +41,19 @@ export default class UserStatus extends React.Component {
     }
 
     public render() {
-        const user = this.authService.user;
+        const user = this.authService.user,
+            userInfo = user?.userInfo;
         const isRegistered = !this.investorService.investorData?.mustCompleteRegistration;
 
         return (
             user && 
             <div>
-                <div className="app-user-container" ref={this.containerRef}>
+                <div className="app-user-container">
 
                     {isRegistered &&
                         <i className="fa fa-cog user-settings-icon" onClick={() => this.investorService.toggleAccountInformationPanel()} />}
                     
-                    <div className="app-user-header" onClick={e => { this.showPopover = !this.showPopover; }}>
+                    <div className="app-user-header" onClick={e => { this.showPopover = !this.showPopover; }} ref={this.containerRef}>
                         <span className="app-user-icon">
                             <i className="fa fa-user" />
                         </span>
@@ -61,7 +66,7 @@ export default class UserStatus extends React.Component {
 
                 {this.showPopover && this.containerRef.current && 
                     <Popover anchorElement={this.containerRef.current} alignment="right" yOffset={30} onHide={() => this.showPopover = false}>
-                        {isRegistered && <div className="popover-item" onClick={() => this.investorService.beginShowAccountInformationPanel()}>
+                        {isRegistered && <div className="popover-item" onClick={() => this.userInfoPanelController.showInfoPanel()}>
                             Personal Details
                         </div>}
                         <div className="popover-item" onClick={() => this.navigation.navigateToView(ContactUsView)}>
@@ -71,6 +76,19 @@ export default class UserStatus extends React.Component {
                             Sign Out
                         </div>
                     </Popover>}
+
+                <InfoPanel controller={this.userInfoPanelController} arrowAnchorSelector=".app-user-icon">
+                    <div className="info-panel-content">
+                        <h4>Personal Details</h4>
+                        
+                        {userInfo &&
+                            <div>
+                                <Neo.FormGroup display={userInfo.meta.userName} />
+                                <Neo.FormGroup display={userInfo.meta.fullName} />
+                                <Neo.FormGroup display={userInfo.meta.emailAddress} />
+                            </div>}  
+                    </div>
+                </InfoPanel>
             </div>
         )
     }

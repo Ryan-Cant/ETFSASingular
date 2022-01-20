@@ -19,7 +19,11 @@
         position: absolute;
         width: 24px;
         top: 0;
-        right: 225px;
+    }
+
+    .info-panel-content {
+        padding: 2rem;
+        text-align: left;
     }
 }
 
@@ -44,7 +48,6 @@
         top: 0;
         transition: all ease 0.3s;
         
-
         &.show {
             transform: none;
             transition-delay: 0.1s;

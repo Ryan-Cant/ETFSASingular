@@ -1,16 +1,61 @@
+import { ModelBase, NeoModel } from '@singularsystems/neo-core';
 import { observer } from 'mobx-react';
 import React from 'react';
 import InfoPanelBump from '../../assets/img/info-panel-bump.png';
 
 interface IInfoPanelProps {
-    onHide: () => void;
-    beginHide?: boolean;
+    controller: InfoPanelController;
     arrowAnchorSelector: string;
+}
+
+@NeoModel
+export class InfoPanelController extends ModelBase {
+
+    public _show = false;
+    public _isHiding = false;
+
+    public get isVisible() {
+        return this._show;
+    }
+
+    public showInfoPanel() {
+        this.endHideInfoPanel();
+        this._show = true;
+    }
+
+    public beginHideInfoPanel() {
+        if (this._show) {
+            this._isHiding = true;
+        }
+    }
+
+    public endHideInfoPanel() {
+        this._show = false;
+        this._isHiding = false;
+    }
+
+    public toggle() {
+        if (this._show) {
+            this._show = false;
+        } else {
+            this.showInfoPanel();
+        }
+    }
 }
 
 @observer
 export default class InfoPanel extends React.Component<IInfoPanelProps> {
 
+    public render() {
+        return this.props.controller._show &&
+            <InfoPanelContent {...this.props} />
+    }
+    
+}
+
+@observer
+class InfoPanelContent extends React.Component<IInfoPanelProps> {
+    
     constructor(props: IInfoPanelProps) {
         super(props);
 
@@ -20,6 +65,7 @@ export default class InfoPanel extends React.Component<IInfoPanelProps> {
     private panelRef = React.createRef<HTMLDivElement>();
     private arrowRef = React.createRef<HTMLImageElement>();
     private timerHandle: any;
+    private isHiding = false;
 
     componentDidMount() {
         window.addEventListener("mousedown", this.onMouseDown);
@@ -36,7 +82,7 @@ export default class InfoPanel extends React.Component<IInfoPanelProps> {
                     const pointerRect = anchor.getBoundingClientRect();
                     const panelLeft = panelRect.left;
                     
-                    this.arrowRef.current.style.left = Math.max(0, pointerRect.left - panelLeft - (pointerRect.width / 2) + 2) + "px";
+                    this.arrowRef.current.style.left = Math.max(0, (pointerRect.left - panelLeft) + (pointerRect.width / 2) - 12) + "px";
                 }
             }
         }
@@ -44,7 +90,7 @@ export default class InfoPanel extends React.Component<IInfoPanelProps> {
     }
 
     componentDidUpdate() {
-        if (this.props.beginHide) {
+        if (this.isHiding) {
             this.beginHide();
         }
     }
@@ -72,11 +118,16 @@ export default class InfoPanel extends React.Component<IInfoPanelProps> {
     private beginHide() {
         if (this.panelRef.current) {
             this.panelRef.current.classList.remove("show");
-            this.timerHandle = setTimeout(() => this.props.onHide(), 300);
+            if (!this.timerHandle) {
+                this.timerHandle = setTimeout(() => this.props.controller.endHideInfoPanel(), 300);
+            }
         }
     }
 
     public render() {
+        const controller = this.props.controller;
+        this.isHiding = controller._isHiding;
+
         return (
             <div ref={this.panelRef} className="app-info-panel">
                 <img ref={this.arrowRef} src={InfoPanelBump} alt="" className="info-panel-bump" />
