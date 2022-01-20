@@ -63,14 +63,17 @@
             With .Helpers.Button("Reject")
               .Image.SrcDefined = Singular.Web.DefinedImageType.Disk
               .AddBinding(Singular.Web.KnockoutBindingString.click, "RejectOrAuthorise($data, 2)")
-              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ET.Lib.CommonData.Enums.DocumentUploadStage.NotBusy)
+              .AddBinding(Singular.Web.KnockoutBindingString.visible, "CanAuthoriseDocumentType($data)")
             End With
 
             With .Helpers.Button("Authorise")
               .Image.SrcDefined = Singular.Web.DefinedImageType.Right
               .AddBinding(Singular.Web.KnockoutBindingString.click, "RejectOrAuthorise($data, 1)")
-              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ET.Lib.CommonData.Enums.DocumentUploadStage.NotBusy)
+              .AddBinding(Singular.Web.KnockoutBindingString.visible, "CanAuthoriseDocumentType($data)")
+            End With
 
+            With .Helpers.HTMLTag("span", "Please navigate to <a href=./BankingDetailsAuthorisation.aspx>Banking Detail Authorisation screen<a/> to update these details.")
+              .AddBinding(Singular.Web.KnockoutBindingString.visible, "CantAuthoriseDocumentType($data)")
             End With
 
             With .Helpers.HTMLTag("span", "Updating...")
@@ -92,32 +95,26 @@
 
           '"$data.IsSelfDirty()"
           With .AddRow
+            .AddBinding(Singular.Web.KnockoutBindingString.visible, "HideRejectionReason($data)")
             'Rejected Reason
             .IncludeInHeader = False
             .AddBinding(Singular.Web.KnockoutBindingString.if, Function(c) Not c.IsNew AndAlso Not c.Done)
 
             With .AddColumn(Function(c) c.DocumentRejectionReasonID)
-              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.InlineLabel, "'Rejected Reason'")
-              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
-              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = ET.Lib.CallCentre.Documents.AuthTypes.Rejected AndAlso "$data.IsDirty()")
-              '.AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.ROInvestorList.IsDirty = False")
-              .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
-              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = ET.Lib.CallCentre.Documents.AuthTypes.Rejected AndAlso Not c.Done)
+              .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = ET.Lib.CommonData.Enums.DocumentUploadStage.NotBusy)
               .ColSpan = 4
             End With
           End With
 
           With .AddRow
+            .AddBinding(Singular.Web.KnockoutBindingString.visible, "HideRejectionReason($data)")
+
             'Rejected Reason
             .IncludeInHeader = False
             .AddBinding(Singular.Web.KnockoutBindingString.if, Function(c) Not c.IsNew AndAlso c.Done)
 
             With .AddColumn(Function(c) c.RejectReason)
-              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.InlineLabel, "'Rejected Reason'")
-              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
-              ' .Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = ET.Lib.CallCentre.Documents.AuthTypes.Rejected AndAlso "!$data.IsDirty()")
-              .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
-              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = ET.Lib.CallCentre.Documents.AuthTypes.Rejected AndAlso c.Done)
+              .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = ET.Lib.CommonData.Enums.DocumentUploadStage.NotBusy)
               .ColSpan = 4
             End With
           End With
@@ -212,12 +209,39 @@
 
   <script type="text/javascript">
 
+    const ValidDocumentTypes = [1, 2, 5];
+
     var AuthorisationIcon = function (doc) {
 
-      if (doc.AuthType._latestValue == 1) {
-        return '../Singular/Images/IconAuth.png'
+      if (doc.AuthType._latestValue && doc.AuthType._latestValue === 1) {
+        return '../Singular/Images/IconAuth.png';
+      } else if (doc.AuthType._latestValue && doc.AuthType._latestValue !== 1) {
+        return '../Singular/Images/IconError.png';
+      } else if (doc.AuthType && doc.AuthType === 1) {
+        return '../Singular/Images/IconAuth.png';
       } else {
-        return '../Singular/Images/IconError.png'
+        return '../Singular/Images/IconError.png';
+      }
+    }
+
+    var HideRejectionReason = function (doc) {
+      if (doc.AuthType && doc.AuthType === 1) {
+        return false;
+      } else if (doc.AuthType() && doc.AuthType === 1) {
+        return false;
+      }
+      return ValidDocumentTypes.indexOf(doc.DocumentTypeID()) !== -1 || doc.AuthType() === 1;
+    }
+
+    var CantAuthoriseDocumentType = function (doc) {
+      return ValidDocumentTypes.indexOf(doc.DocumentTypeID()) === -1;
+    }
+
+    var CanAuthoriseDocumentType = function (doc) {
+      if (doc) {
+        return doc.Done() === 0 && ValidDocumentTypes.indexOf(doc.DocumentTypeID()) !== -1;
+      } else {
+        return false
       }
     }
 

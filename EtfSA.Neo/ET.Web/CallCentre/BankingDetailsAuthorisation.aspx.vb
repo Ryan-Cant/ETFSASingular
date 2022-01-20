@@ -113,27 +113,20 @@ Public Class BankingDetailsAuthorisationVM
   End Function
 
   <Singular.Web.WebCallable>
-  Public Shared Function CheckPending(InvestorID As Integer) As Singular.Web.Result
-    Try
-      Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorChangeStatus.Pending, InvestorID).FirstOrDefault
-      If Singular.Misc.IsNullNothing(ih) Then
-        Return New Singular.Web.Result(True)
-      End If
-      Return New Singular.Web.Result(False, "There is already a change pending approval for this record")
-    Catch ex As Exception
-      Return New Singular.Web.Result(False, "ErrorID: " & Singular.Web.WebError.LogError(ex))
-    End Try
-  End Function
-
-  <Singular.Web.WebCallable>
   Public Shared Function SaveInvestorBankDetailDocument(ByVal InvestorBankDetailDocument As InvestorBankDetailDocument, ByVal Investor As ROInvestor) As Result
     Try
       Dim result = New Singular.Web.Result
 
-      Dim ValidDocuments As New List(Of Integer)({CommonData.Enums.DocumentType.ThirdPartyDebitOrderAuthority, CommonData.Enums.DocumentType.ProofOfBankingDetail})
+      Dim ValidInvestorDocuments As New List(Of Integer)({CommonData.Enums.DocumentType.BankStatement, CommonData.Enums.DocumentType.DebitOrderAuthority, CommonData.Enums.DocumentType.ProofOfBankingDetail})
 
-      If Not ValidDocuments.Contains(InvestorBankDetailDocument.DocumentTypeID) Then
-        result.ErrorText = "Only proof of banking and 3rd party debit order authority documents can be uploaded"
+      If Investor.ThirdPartyInd AndAlso Not InvestorBankDetailDocument.DocumentTypeID = CommonData.Enums.DocumentType.ThirdPartyDebitOrderAuthority Then
+        result.ErrorText = "Only 3rd party debit order authority documents can be uploaded for third parties"
+        result.Success = False
+        Return result
+      End If
+
+      If Not Investor.ThirdPartyInd AndAlso Not ValidInvestorDocuments.Contains(InvestorBankDetailDocument.DocumentTypeID) Then
+        result.ErrorText = "Only bank statements, proof of banking details or debit order authority can be uploaded for investors"
         result.Success = False
         Return result
       End If
@@ -169,22 +162,11 @@ Public Class BankingDetailsAuthorisationVM
         Return New Singular.Web.Result(False, "Missing reject reason")
       Else
 
-        If DocumentTypeID = CommonData.Enums.DocumentType.ProofOfBankingDetail Then
-          'Update the document.
-          Dim cProc As New Singular.CommandProc("CmdProcs.cmdUpdBankingDetailDocument", {"@InvestorBankDetailDocumentID", "@AuthType", "@RejectReason", "@UserID"},
+        'Update the document.
+        Dim cProc As New Singular.CommandProc("CmdProcs.cmdUpdThirdPartyDebitOrderDocument", {"@InvestorBankDetailDocumentID", "@AuthType", "@RejectReason", "@UserID"},
         {InvestorBankDetailDocumentID, AuthType, RejectReason, Singular.Security.CurrentIdentity.UserID})
           cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
           cProc = cProc.Execute
-
-        ElseIf DocumentTypeID = CommonData.Enums.DocumentType.ThirdPartyDebitOrderAuthority Then
-          'Update the document.
-          Dim cProc As New Singular.CommandProc("CmdProcs.cmdUpdThirdPartyDebitOrderDocument", {"@InvestorBankDetailDocumentID", "@AuthType", "@RejectReason", "@UserID"},
-        {InvestorBankDetailDocumentID, AuthType, RejectReason, Singular.Security.CurrentIdentity.UserID})
-          cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
-          cProc = cProc.Execute
-        Else
-          Throw New Exception("Document type invalid")
-        End If
 
         Dim mROInvestorList = ET.Lib.CallCentre.Documents.ROInvestorList.GetROInvestorList(IDNo, -1)
           Return mROInvestorList

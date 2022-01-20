@@ -152,7 +152,7 @@
           authorisedCount += 1
         }
       }
-      return authorisedCount == 2
+      return (!ibd.ThirdPartyInd() && authorisedCount == 3) || (ibd.ThirdPartyInd() && authorisedCount >= 1)
     }
 
     var NotAllDone = function (inv) {

@@ -572,6 +572,5 @@ input.ComboBox
 }
 
 .view-investor-details > div.row span.label, div.row label, div.row span.display {
-  width: auto;
-  min-width: 150px;
+  min-width: 160px;
 }
