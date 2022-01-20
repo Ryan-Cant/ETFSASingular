@@ -854,7 +854,7 @@ Namespace Investors
           LoadProperty(ForeignInvestorProperty, .GetBoolean(36))
           LoadProperty(TaxDocumentIDProperty, .GetValue(37))
           _Username = .GetString(38)
-          LoadProperty(ImportNameProperty, .GetValue(39))
+          LoadProperty(ImportNameProperty, .GetString(39))
         End With
       End Using
 
