@@ -166,11 +166,11 @@ Public Class BankingDetailsAuthorisationVM
         Dim cProc As New Singular.CommandProc("CmdProcs.cmdUpdBankingDetailDocument", {"@InvestorBankDetailDocumentID", "@AuthType", "@RejectReason", "@UserID"},
         {InvestorBankDetailDocumentID, AuthType, RejectReason, Singular.Security.CurrentIdentity.UserID})
         cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
-          cProc = cProc.Execute
+        cProc = cProc.Execute
 
         Dim mROInvestorList = ET.Lib.CallCentre.Documents.ROInvestorList.GetROInvestorList(IDNo, -1)
-          Return mROInvestorList
-        End If
+        Return mROInvestorList
+      End If
     Catch ex As Exception
       Return New Singular.Web.Result(False, "ErrorID: " & Singular.Web.WebError.LogError(ex))
     End Try
