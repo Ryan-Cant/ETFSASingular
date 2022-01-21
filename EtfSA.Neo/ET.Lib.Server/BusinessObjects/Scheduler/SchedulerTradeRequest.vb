@@ -202,7 +202,8 @@ Namespace Scheduler
             Dim p = Me.Portfolio(rtr.InvestorID, rtr.PortfolioID)
             Dim i = Me.Investor(p.InvestorID)
             Dim pt = CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID)
-            Dim bank = i.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
+            Dim banklist = i.InvestorBankDetailList.Where(Function(f) Not f.OldInd)
+            Dim bank = banklist.OrderByDescending(Function(c) c.ThirdPartyInd).FirstOrDefault
 
             Dim WasAdded = False
             Dim contract As Contract.ContractSummary = Nothing
@@ -224,7 +225,20 @@ Namespace Scheduler
                   InstrumentAmounts(max) += (100 - TotalAmountSplit)
                 End If
 
-                Dim bank_oid As String = Banks.GetBankAccountOID(contract, bank, i, True)
+                Dim bank_oid As String = Banks.GetBankAccountOID(contract, bank, i, If(bank.ThirdPartyInd, False, True))
+
+                If bank.ThirdPartyInd AndAlso bank_oid = "" Then
+
+                  Dim Email As New Emails.Email With {
+                .ToEmailAddress = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).AlertEmailAddresses,
+                .Subject = "3rd party banking details don't exist at TAU/WP",
+                .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ThirdPartyBankDetailDontExistTAU, CommonData.Enums.CommunicationPreferenceType.Email, {"InvestorName"}, {i.FirstName + " " + i.Surname})
+                }
+                  Email.TrySave(GetType(Emails.EmailList))
+
+                  Continue For
+                End If
+
 
                 Dim StartDate As Date = New Date(rtr.StartDate.Value.Year, rtr.StartDate.Value.Month, rtr.DebitOrderDay)
                 While StartDate < Now
