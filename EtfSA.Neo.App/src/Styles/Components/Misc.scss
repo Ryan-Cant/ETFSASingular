@@ -5,6 +5,20 @@ h4 {
     font-size: 22px;
     font-weight: 900;
 }
+
+pre {
+    font: inherit;
+    margin: 0;
+}
+
+.text-negative {
+    color: $text-negative;
+}
+
+.text-positive {
+    color: $text-positive;
+}
+
 // Input override
 .form-control {
     border-radius: 3px;
@@ -21,6 +35,10 @@ h4 {
     min-width: 128px;
     text-transform: uppercase;
     border-radius: 8px;
+}
+
+.input-group-append .btn {
+    min-width: auto;
 }
 
 .btn-link-inline {
@@ -81,10 +99,29 @@ div.form-group {
     }
 }
 
+.page-container {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 10px;
+
+    .page-container-center {
+        margin: 0 auto;
+        max-width: 800px;
+    }
+}
+
 .status-image {
     img {
         height: 53px;
     }
+}
+
+.info-icon {
+    background-color: #8fc6fe;
+    color: #fff;
+    font-size: 10px;
+    padding: 4px 4px 2px 5px;
+    border-radius: 50%;
 }
 
 .upload-section {
@@ -156,5 +193,14 @@ div.form-group {
         .card-body {
             padding: 15px 0;
         }
+    }
+}
+
+.neo-tooltip {
+    background-color: $text-color;
+    border-radius: 10px;
+
+    &.horizontal {
+        border-radius: 5px;
     }
 }

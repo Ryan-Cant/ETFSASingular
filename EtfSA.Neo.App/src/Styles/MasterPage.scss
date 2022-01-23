@@ -37,7 +37,7 @@ div.container-xl {
    
     > .container {
         display: flex;
-        align-items: baseline;
+        align-items: center;
         justify-content: space-between;
     }
 
@@ -124,15 +124,13 @@ div.toast-container {
 }
 
 @media (max-width: 1360.98px) {
-    .app-header-panel {
-        .app-content-area .app-hamburger-container {
-            display: flex;
-            float: left;
-        }
-    }
-
     .investor-hub-logo {
         width: 105px;
+    }
+}
+@include media-breakpoint-up(xxl) {
+    .app-right-panel {
+        padding-top: 1rem;
     }
 }
 @include media-breakpoint-down(lg) {

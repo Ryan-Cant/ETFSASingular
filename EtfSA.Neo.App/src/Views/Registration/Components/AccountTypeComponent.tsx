@@ -8,7 +8,7 @@ import { injectable } from 'inversify';
 import RegisterVM from '../RegisterVM';
 import { InvestorTypes } from '../../../Models/Registration/Enums/InvestorTypes';
 import { PortfolioSign } from '../../../Models/Registration/Portfolio';
-import { PortfolioType } from '../../../Models/Registration/Enums/PortfolioType';
+import { PortfolioType } from '../../../Models/Portfolio/PortfolioType';
 import { RegistrationState } from '../../../Models/Registration/Enums/RegistrationState';
 
 export interface IAccountTypeComponentProps {

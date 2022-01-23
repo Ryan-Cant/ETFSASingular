@@ -11,20 +11,22 @@ import { AppService, Types } from "../../Services/AppService";
 import AppInvestorData from "../../Models/Investors/AppInvestorData";
 import AppLayout from "../../Services/AppLayout";
 import { InfoPanelController } from "../../App/Components/InfoPanel";
+import InvestorLinkedPortfolioLookup from "../../Models/Investors/InvestorLinkedPortfolioLookup";
+import InvestmentInfoVM from "./Components/InvestmentInfoVM";
 
 export enum InfoPanelView {
     Identity = 1,
     Address = 2,
     BankDetails = 3,
     AdditionalBankDetails = 4,
-    TaxDetails = 5,
+    TaxDetails = 5
 }
 
 @NeoModel
 export default class AccountInformationVM extends Views.ViewModelBase {
 
     constructor(public readonly investorId: number,
-        private appInvestorData: AppInvestorData,
+        public appInvestorData: AppInvestorData,
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         private routingState = AppService.get(Types.Neo.Routing.GlobalRoutingState)) {
@@ -38,10 +40,9 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     public async showInfoPanel(view: InfoPanelView | null) {
 
         this.selectedView = view;
-        this.panelController.showInfoPanel();
+        this.panelController.showInfoPanel(view ? "InvestorDetails" : "Home");
 
         await this.ensureInvestor(this.taskRunner);
-    
     }
 
     private async ensureInvestor(taskRunner: ITaskRunner) {
@@ -180,5 +181,14 @@ export default class AccountInformationVM extends Views.ViewModelBase {
                 this.notifications.addSuccess("Tax details", "Your tax details have been updated.", NotificationDuration.Standard);
             }
         });
+    }
+
+    // Investment
+
+    public investmentVM: InvestmentInfoVM | null = null;
+
+    public selectPortfolio(portfolio: InvestorLinkedPortfolioLookup) {
+        this.investmentVM = new InvestmentInfoVM(portfolio, this.panelController);
+        this.panelController.forward("InvestmentDetails");
     }
 }

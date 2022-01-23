@@ -21,14 +21,6 @@
         top: 0;
     }
 
-    .info-panel-content {
-        padding: 2rem;
-        text-align: left;
-    }
-}
-
-.account-information-panel {
-
     a.link-with-arrow {
         display: inline-flex;
         justify-content: space-between;
@@ -41,32 +33,25 @@
         font-size: 12px;
     }
 
-    .animation-slide-x {
+    .info-panel-column {
         padding: 2rem;
         width: 100%;
         position: absolute;
         top: 0;
         transition: all ease 0.3s;
-        
-        &.show {
-            transform: none;
-            transition-delay: 0.1s;
-        }
+        transform: none;
     }
 
-    .account-information-home {
-        &.hide {
-            
-            transform: translateX(-500px);
-        }
+    .offset-left {
+        transform: translateX(-500px);
     }
 
-    .account-information-details {
-        &.hide {
-            transform: translateX(500px);
-        }
+    .offset-right {
+        transform: translateX(500px);
     }
+}
 
+.account-information-panel {
     .info-panel-status-header {
         display: flex;
         justify-content: space-between;
@@ -84,7 +69,7 @@
 
 @include media-breakpoint-down(lg) {
     .app-info-panel {
-        .account-information-panel .animation-slide-x {
+        .info-panel-column {
             padding-top: 3rem;
         }
     }

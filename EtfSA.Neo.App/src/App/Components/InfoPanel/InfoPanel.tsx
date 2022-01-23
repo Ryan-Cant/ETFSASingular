@@ -1,46 +1,11 @@
-import { ModelBase, NeoModel } from '@singularsystems/neo-core';
 import { observer } from 'mobx-react';
 import React from 'react';
-import InfoPanelBump from '../../assets/img/info-panel-bump.png';
+import InfoPanelBump from '../../../assets/img/info-panel-bump.png';
+import InfoPanelController from './InfoPanelController';
 
 interface IInfoPanelProps {
     controller: InfoPanelController;
     arrowAnchorSelector: string;
-}
-
-@NeoModel
-export class InfoPanelController extends ModelBase {
-
-    public _show = false;
-    public _isHiding = false;
-
-    public get isVisible() {
-        return this._show;
-    }
-
-    public showInfoPanel() {
-        this.endHideInfoPanel();
-        this._show = true;
-    }
-
-    public beginHideInfoPanel() {
-        if (this._show) {
-            this._isHiding = true;
-        }
-    }
-
-    public endHideInfoPanel() {
-        this._show = false;
-        this._isHiding = false;
-    }
-
-    public toggle() {
-        if (this._show) {
-            this._show = false;
-        } else {
-            this.showInfoPanel();
-        }
-    }
 }
 
 @observer
@@ -52,6 +17,14 @@ export default class InfoPanel extends React.Component<IInfoPanelProps> {
     }
     
 }
+
+class InfoPanelContextProps {
+    constructor(public readonly controller?: InfoPanelController) {
+
+    }
+}
+
+export const InfoPanelContext = React.createContext<InfoPanelContextProps>(new InfoPanelContextProps());
 
 @observer
 class InfoPanelContent extends React.Component<IInfoPanelProps> {
@@ -106,7 +79,7 @@ class InfoPanelContent extends React.Component<IInfoPanelProps> {
         let target = e.target as HTMLElement | null;
         let level = 0;
         do {
-            if (target === this.panelRef.current) {
+            if (target === this.panelRef.current || target?.className.indexOf("modal ") === 0) {
                 return;
             }
             target = target!.parentElement;
@@ -129,11 +102,13 @@ class InfoPanelContent extends React.Component<IInfoPanelProps> {
         this.isHiding = controller._isHiding;
 
         return (
-            <div ref={this.panelRef} className="app-info-panel">
-                <img ref={this.arrowRef} src={InfoPanelBump} alt="" className="info-panel-bump" />
+            <InfoPanelContext.Provider value={new InfoPanelContextProps(this.props.controller)}>
+                <div ref={this.panelRef} className="app-info-panel">
+                    <img ref={this.arrowRef} src={InfoPanelBump} alt="" className="info-panel-bump" />
 
-                {this.props.children}
-            </div>
+                    {this.props.children}
+                </div>
+            </InfoPanelContext.Provider>
         )
     }
 }

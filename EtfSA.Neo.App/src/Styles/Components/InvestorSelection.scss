@@ -1,26 +1,21 @@
 .investor-selection-component {
     display: flex;
-
-    .investor-type-heading {
-        margin-right: 1rem;
-        
-        .investor-type {
-            span {
-                font-size: 26px;
-                font-weight: bold;
-                line-height: 1;
-            }
-        }
-    }
     
     .investment-type-heading {
-        margin-top: 1px;
+        margin-top: 3px;
+        margin-left: 1rem;
 
-        span {
-            font-size: 24px;
-            font-weight: bold;
-            line-height: 1;
+        h4 {
+            font-size: 20px;
         }
+    }
+
+    h4 {
+        display: inline;
+        font-size: 24px;
+        font-weight: bold;
+        line-height: 1;
+        margin: 0;   
     }
 
     .sub-text {
@@ -45,5 +40,28 @@
     }
     .btn {
         min-width: 140px;
+    }
+}
+
+@include media-breakpoint-down(sm) {
+    .investor-selection-component {
+        margin-bottom: 1rem;
+    }
+}
+@include media-breakpoint-down(xs) {
+    .investor-selection-component {
+
+        h4 {
+            font-size: 18px;
+        }
+
+        .investment-type-heading {
+            margin-top: 2px;
+            margin-left: 2rem;
+    
+            h4 {
+                font-size: 16px;
+            }
+        }
     }
 }

@@ -13,6 +13,8 @@ Namespace Security
     Private mFirstTimeLogin As Boolean
     Private mInvestorID As Integer?
     Private mInvestorIDNo As String
+    Private mInvestorCellNo As String
+    Private mOTPType As Integer?
 
     Public ReadOnly Property EmailAddress As String
       Get
@@ -35,6 +37,18 @@ Namespace Security
     Public ReadOnly Property InvestorIDNo As String
       Get
         Return mInvestorIDNo
+      End Get
+    End Property
+
+    Public ReadOnly Property InvestorCellNo As String
+      Get
+        Return mInvestorCellNo
+      End Get
+    End Property
+
+    Public ReadOnly Property OTPType As Integer?
+      Get
+        Return mOTPType
       End Get
     End Property
 
@@ -66,6 +80,8 @@ Namespace Security
       mFirstTimeLogin = sdr.GetBoolean(StartIndex + 1)
       mInvestorID = sdr.GetValue(StartIndex + 2)
       mInvestorIDNo = sdr.GetValue(StartIndex + 3)
+      mInvestorCellNo = sdr.GetValue(StartIndex + 4)
+      mOTPType = sdr.GetValue(StartIndex + 5)
 
     End Sub
 

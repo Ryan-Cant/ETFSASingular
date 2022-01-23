@@ -44,10 +44,13 @@
           Administrator = identity.IsAdministrator,
           FullName = identity.UserNameReadable,
           InvestorID = identity.InvestorID,
+          EmailAddress = identity.EmailAddress,
+          CellNo = identity.InvestorCellNo
         };
 
         if (loginResult.InvestorID != null)
         {
+          // This must always be the investor linked to the user.
           loginResult.Investor = InvestorQueryService.GetInvestorLookup(loginResult.InvestorID.Value);
 
           if (loginResult.Investor.InvestorStatusID == (int)Lib.CommonData.Enums.InvestorStatus.ReadyToInvest)
@@ -280,6 +283,17 @@
       }
 
       return Response;
+    }
+
+    [HttpPost]
+    [Route("change-password")]
+    public string ChangePassword ([FromBody] Models.ChangePassword passwordDetails)
+    {
+      var passwordChanger = new ET.Lib.Security.ChangePassword();
+      passwordChanger.OldPassword = passwordDetails.OldPassword;
+      passwordChanger.NewPassword = passwordDetails.NewPassword;
+
+      return passwordChanger.SaveNewPassword();
     }
 
     /// <summary>

@@ -47,6 +47,14 @@ export default class CurrentInvestorService extends ModelBase {
         }
     }
 
+    public toggleDocumentPanel() {
+        if (this.investorData?.documentsVM.panelController.isVisible) {
+            this.investorData.documentsVM.panelController.beginHideInfoPanel();
+        } else {
+            this.investorData?.documentsVM.panelController.showInfoPanel();
+        }
+    }
+
     public get portfolioData() {
         const selectedPortfolio = this.investorData?.selectedPortfolio;
         if (selectedPortfolio) {

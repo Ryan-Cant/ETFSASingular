@@ -1,5 +1,6 @@
 import { Attributes, DateUtils, LookupBase, Misc, ModelBase, NeoModel, Rules } from '@singularsystems/neo-core';
 import InvestorLookup from '../Investors/InvestorLookup';
+import { OtpType } from '../Registration/Enums/OtpType';
 
 @NeoModel
 export class TokenInfo extends LookupBase {
@@ -43,6 +44,10 @@ export default class LoginResult extends ModelBase {
 
     public emailAddress: string = "";
 
+    public investorCellNo: string = "";
+
+    public otpType: OtpType = OtpType.Email;
+
     public firstTimeLogin: boolean = false;
 
     @Attributes.Nullable()
@@ -54,4 +59,6 @@ export default class LoginResult extends ModelBase {
     public investor: InvestorLookup | null = null;
 
     // Client only properties / methods
+
+    public displayOtpType: OtpType = OtpType.Email;
 }

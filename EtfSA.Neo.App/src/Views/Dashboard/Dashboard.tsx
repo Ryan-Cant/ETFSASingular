@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
-import InvestmentSelectionComponent from '../../App/Components/InvestmentSelectionComponent';
+import InvestmentSelectionComponent from './Components/InvestmentSelectionComponent';
 import DashboardVM, { DashboardViewType } from './DashboardVM';
 import openBox from '../../assets/img/opened-white-box.svg';
 import etpIcon from '../../assets/img/et-ps-icon.svg';
@@ -20,6 +20,7 @@ import BreadCrumb from '../../App/Components/BreadCrumb';
 import LineChart from './Components/LineChart';
 import { chartColors } from './Components/ChartColors';
 import ETPGrid from './Components/ETPGrid';
+import InfoIcon from '../../App/Components/InfoIcon';
 
 class DashboardParams {
     viewType = {}
@@ -46,16 +47,19 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
             
         return (
             <div>
-                <div className="row">
-                    <div className="col-12 col-md-9">
-                        <InvestmentSelectionComponent />
-                    </div>
-                    <div className="col-12 col-md-3 text-right">
-                        {portfolioBalance && 
-                            <div>
-                                <h4>{NumberUtils.format(portfolioBalance.irr, Misc.NumberFormat.PercentDecimals)}</h4>
-                            </div>}
-                    </div>
+                <div className="dashboard-header">
+                    <InvestmentSelectionComponent />
+                
+                    {portfolioBalance && 
+                        <div className="dashboard-top-right">
+                            <InfoIcon className="mr-2" toolTip="IRR value" />
+                            <span className={"mr-2 fa " + (portfolioBalance.irr < 0 ? "fa-arrow-down text-negative" : "fa-arrow-up text-positive")} />
+                            <span className="irr-value mr-3">
+                                {NumberUtils.format(Math.abs(portfolioBalance.irr), Misc.NumberFormat.PercentDecimals)}
+                            </span>
+                            <Neo.Button variant="info" onClick={() => viewModel.beginInvest()}>Invest</Neo.Button>
+                        </div>}
+                    
                 </div>
                 
                
@@ -68,7 +72,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                                         <img src={openBox} alt="Invest Now" />
                                     </div>
                                     
-                                    <Neo.Button className="mt-3">Invest Now</Neo.Button>
+                                    <Neo.Button className="mt-3" onClick={() => viewModel.beginInvest()}>Invest Now</Neo.Button>
                                 </div>}
 
                             {hasInvestments && 

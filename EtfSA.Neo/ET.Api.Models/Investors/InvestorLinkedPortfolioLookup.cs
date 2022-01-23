@@ -8,8 +8,10 @@
 
     public string PortfolioType { get; set; }
 
-    public bool IsTaxFree { get; set; }
-
     public bool IsPrimary { get; set; }
+
+    public bool ReinvestDividends { get; set; }
+
+    public decimal? DebitOrderAmount { get; set; }
   }
 }

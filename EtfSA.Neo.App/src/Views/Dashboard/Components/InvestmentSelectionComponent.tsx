@@ -1,9 +1,9 @@
 import { observer } from 'mobx-react';
 import React from 'react';
-import PopoverButton from './PopoverButton';
-import { AppService, Types } from "../../Services/AppService";
-import InvestorLinkedPortfolioLookup from '../../Models/Investors/InvestorLinkedPortfolioLookup';
-import AppLayout from '../../Services/AppLayout';
+import PopoverButton from '../../../App/Components/PopoverButton';
+import { AppService, Types } from "../../../Services/AppService";
+import InvestorLinkedPortfolioLookup from '../../../Models/Investors/InvestorLinkedPortfolioLookup';
+import AppLayout from '../../../Services/AppLayout';
 
 interface IInvestmentSelectionComponentProps {
     hideInvestmentType?: boolean;
@@ -27,7 +27,7 @@ export default class InvestmentSelectionComponent extends React.Component<IInves
             <div className="investor-selection-component">
                 <div className="investor-type-heading">
                     <div className="investor-type">
-                        <span>{investorInfo.investorType} Account</span>
+                        <h4>{investorInfo.investorType} Account</h4>
                         <PopoverButton menuItems={[{ text: "No other linked accounts found.", onClick: () => {} }]} />
                     </div>
                     <div className="sub-text">
@@ -36,7 +36,7 @@ export default class InvestmentSelectionComponent extends React.Component<IInves
                 </div>
                 {!this.props.hideInvestmentType && <div className="investment-type-heading">
                     <div>
-                        <span>Investment Type</span>
+                        <h4>Investment Type</h4>
                         <PopoverButton menuItems={ investorInfo.portfolioList.map(p => ({ text: p.portfolioType, onClick: () => this.onPortfolioClick(p) }))} />
                     </div>
                     <div className="sub-text">

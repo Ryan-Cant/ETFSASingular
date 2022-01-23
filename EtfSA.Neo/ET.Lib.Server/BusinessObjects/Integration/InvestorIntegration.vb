@@ -546,8 +546,8 @@ Namespace Integration
 
       Dim IRR As Decimal = 0
 
-      If Contract IsNot Nothing Then
-        IRR = GlobalAPI.Contract.GetIRRCalculation(Contract)
+      If contract IsNot Nothing Then
+        IRR = GlobalAPI.Contract.GetIRRCalculation(contract)
       End If
 
       Dim ROTranSummary As Investors.ROTransactionSummaryList
@@ -571,11 +571,11 @@ Namespace Integration
       '  Dividends = 0.0
       'End Try
 
-      If Contract Is Nothing Then
+      If contract Is Nothing Then
         ContractBalances = New GlobalAPI.Contract.PortfolioBalance
       Else
         ' Get available Balance from Global Take Global's pending trades into account as well.
-        ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Instruments, Contract.id)
+        ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Instruments, contract.id)
       End If
 
       ContractBalances.IRR = IRR
@@ -1171,35 +1171,29 @@ Namespace Integration
     End Function
 
 
-    Public Shared Function GetDetailedStatementFromGlobal(Investor As Investors.Investor, PortfolioTypeID As Integer, StartDate As Date, EndDate As Date) As Singular.Documents.Document
+    Public Shared Function GetDetailedStatementFromGlobal(PortfolioTypeID As Integer, StartDate As Date, EndDate As Date) As Singular.Documents.Document
 
+      Dim Contract = GetContractSummary(PortfolioTypeID)
+
+      Return GetDetailedStatementFromGlobal(Contract.id, PortfolioTypeID, StartDate, EndDate)
+
+    End Function
+
+    Public Shared Function GetDetailedStatementFromGlobal(ContractId As String, PortfolioTypeID As Integer, StartDate As Date, EndDate As Date) As Singular.Documents.Document
 
       Dim DetailedStatement = Singular.Documents.Document.NewDocument
-      'DetailedStatement = Singular.Documents.Document.GetDocument(17)
 
-      'If DetailedStatement Is Nothing Then
-      Try
-        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID, Investor.InvestorID)
-
-        With Portfolio
-          Dim GlobalDoc As Object = GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, PortfolioTypeID, StartDate, EndDate)
-          Select Case Portfolio.PortfolioTypeID
-            Case CommonData.Enums.PortfolioTypeID.Normal
-              DetailedStatement.DocumentName = "Normal_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
-            Case CommonData.Enums.PortfolioTypeID.TaxFree
-              DetailedStatement.DocumentName = "TaxFree_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
-            Case CommonData.Enums.PortfolioTypeID.RetirementAnnuity
-              DetailedStatement.DocumentName = "RetirementAnnuity_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
-          End Select
-          If IsNothing(GlobalDoc) Then Return Nothing
-          DetailedStatement.Document = GlobalDoc
-
-        End With
-
-      Catch ex As Exception
-        Throw ex
-      End Try
-      'End If
+      Dim GlobalDoc As Object = GlobalAPI.Statement.GetDetailedStatement(PortfolioTypeID, StartDate, EndDate)
+      Select Case PortfolioTypeID
+        Case CommonData.Enums.PortfolioTypeID.Normal
+          DetailedStatement.DocumentName = "Normal_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
+        Case CommonData.Enums.PortfolioTypeID.TaxFree
+          DetailedStatement.DocumentName = "TaxFree_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
+        Case CommonData.Enums.PortfolioTypeID.RetirementAnnuity
+          DetailedStatement.DocumentName = "RetirementAnnuity_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
+      End Select
+      If IsNothing(GlobalDoc) Then Return Nothing
+      DetailedStatement.Document = GlobalDoc
 
       Return DetailedStatement
 
@@ -1220,7 +1214,9 @@ Namespace Integration
           For Each Portfolio In PortfolioList
             Dim DetailedStatement As Singular.Documents.Document
 
-            DetailedStatement = Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Inv, Portfolio.PortfolioTypeID, StartDate, EndDate)
+            Dim Contract = GetContractSummary(Inv.IDNo, Portfolio.PortfolioTypeID)
+
+            DetailedStatement = Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Contract.id, Portfolio.PortfolioTypeID, StartDate, EndDate)
             If Not IsNothing(DetailedStatement) Then
               Dim Email = Singular.Emails.Email.NewEmail
               Dim EmailAttactment = Singular.Emails.EmailAttachment.NewEmailAttachment(DetailedStatement.DocumentName, DetailedStatement.Document)
