@@ -49,6 +49,10 @@
     .offset-right {
         transform: translateX(500px);
     }
+
+    .custom-control label {
+        font-weight: normal;
+    }
 }
 
 .account-information-panel {
@@ -64,6 +68,12 @@
         .status-image {
             margin: -5px 0;
         }
+    }
+}
+
+.downloads-info-panel {
+    a.link-with-arrow {
+        min-width: 270px;
     }
 }
 

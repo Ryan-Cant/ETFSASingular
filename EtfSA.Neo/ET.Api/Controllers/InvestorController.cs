@@ -176,13 +176,13 @@
     /// Method used to Change the Investor's Default OTP Communication Preference.
     /// An OTP will be generated and sent to the investor's Current Cell Number.
     /// </summary>
-    /// <param name="CommunicationPreferenceTypeID"></param>
+    /// <param name="communicationPreferenceTypeID"></param>
     [HttpPost]
-    [Route("ChangeOTPMethod")]
-    public APIResponse ChangeOTPMethod(int CommunicationPreferenceTypeID)
+    [Route("begin-change-otp-method/{communicationPreferenceTypeID}")]
+    public APIResponse BeginChangeOTPMethod([FromUri] int communicationPreferenceTypeID)
     {
-      var Investor = ET.Lib.Investors.Investor.GetInvestor();
-      string result = ET.Lib.Integration.InvestorIntegration.SendOTPChangeOTPMethod(Investor, CommunicationPreferenceTypeID);
+      var investor = ET.Lib.Investors.Investor.GetInvestor();
+      string result = ET.Lib.Integration.InvestorIntegration.SendOTPChangeOTPMethod(investor, communicationPreferenceTypeID);
       var Response = new APIResponse();
       Response.ObjectType = "ChangeOTPMethod";
 
@@ -202,6 +202,19 @@
       }
 
       return Response;
+    }
+
+    /// <summary>
+    /// Changes the otp preference once the opt has been entered by the user.
+    /// </summary>
+    /// <param name="otp">One time pin.</param>
+    [HttpPost]
+    [Route("end-change-otp-method")]
+    public string EndChangeOTPMethod([FromBody] string otp)
+    {
+      var investor = Investor.GetInvestor();
+
+      return Lib.Integration.InvestorIntegration.VerifyOTPMethod(investor, otp);
     }
 
     /// <summary>

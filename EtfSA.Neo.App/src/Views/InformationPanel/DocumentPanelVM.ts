@@ -12,6 +12,7 @@ export default class DocumentPanelVM extends Views.ViewModelBase {
         public readonly appInvestorData: AppInvestorData,
         taskRunner = AppService.get(Types.Neo.TaskRunner),
         private statementApiClient = AppService.get(Types.ApiClients.StatementApiClient),
+        public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications)) {
 
         super(taskRunner);
@@ -25,6 +26,10 @@ export default class DocumentPanelVM extends Views.ViewModelBase {
 
     public async initialise() {
 
+    }
+
+    public viewTaxCertificate() {
+        this.panelController.forward("TaxCertificate");
     }
 
     public beginViewStatement() {

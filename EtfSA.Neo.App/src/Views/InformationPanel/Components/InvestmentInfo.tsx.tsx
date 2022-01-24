@@ -2,6 +2,7 @@ import React from 'react';
 import { observer } from 'mobx-react';
 import InvestmentInfoVM from './InvestmentInfoVM';
 import { Neo } from '@singularsystems/neo-react';
+import ClickLink from '../../../App/Components/ClickLink';
 import { ModalUtils } from '@singularsystems/neo-core';
 
 interface IInvestmentInfoProps {
@@ -16,15 +17,30 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
 
         return (
             <div>
-                <h4>{viewModel.portfolio.portfolioType}</h4>
+                <h4>{viewModel.portfolio.portfolioType} Investment</h4>
 
-                <Neo.FormGroup display={viewModel.portfolio.meta.reinvestDividends} />
+                <div className="my-4">
+                    <strong>Dividends</strong>
+                    <Neo.FormGroup 
+                        className="mt-1" 
+                        bind={viewModel.portfolio.meta.reinvestDividends} 
+                        label="I would like to have my dividends reinvested."
+                        onChange={() => ModalUtils.showYesNoDismissible("Change", "Are you sure?")} />
+                </div>
+                
 
-                <h5>Debit Orders</h5>
+                <div className="mt-4">
+                    <strong>Debit Orders</strong>
 
-                <Neo.FormGroup display={viewModel.portfolio.meta.debitOrderAmount} />
+                    <div className="mt-1">
+                        <div>You have no debit orders on your {viewModel.portfolio.portfolioType.toLowerCase()} investment.</div>
+                        <ClickLink className="mt-2" onClick={() => {}}>Manage debit orders</ClickLink>
+                    </div>
+                    
+                </div>
+                
 
-                <Neo.Button onClick={() => ModalUtils.showYesNoDismissible("Really?", "Are you sure?")}>Test</Neo.Button>
+                {/* <Neo.Button onClick={() => ModalUtils.showYesNoDismissible("Really?", "Are you sure?")}>Test</Neo.Button> */}
             </div>
         );
     }

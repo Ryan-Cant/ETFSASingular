@@ -36,6 +36,9 @@ pre {
     text-transform: uppercase;
     border-radius: 8px;
 }
+.btn.btn-sm {
+    min-width: 64px;
+}
 
 .input-group-append .btn {
     min-width: auto;

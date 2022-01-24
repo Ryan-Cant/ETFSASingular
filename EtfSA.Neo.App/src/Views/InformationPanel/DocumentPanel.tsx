@@ -3,6 +3,9 @@ import DocumentPanelVM from './DocumentPanelVM';
 import { observer } from 'mobx-react';
 import { InfoPanel, InfoPanelColumn } from '../../App/Components/InfoPanel';
 import { Neo } from '@singularsystems/neo-react';
+import { MaintenanceDocumentType } from '../../Models/Base/Enums/MaintenanceDocumentType';
+import { AppService, Types } from '../../Services/AppService';
+import { PortfolioType } from '../../Models/Portfolio/PortfolioType';
 
 interface IDocumentPanelProps {
     viewModel: DocumentPanelVM;
@@ -11,25 +14,44 @@ interface IDocumentPanelProps {
 @observer
 export default class DocumentPanel extends React.Component<IDocumentPanelProps> {
 
+    private downloadTask = AppService.get(Types.Neo.TaskRunner);
+
     public render() {
-        const viewModel = this.props.viewModel;
+        const viewModel = this.props.viewModel,
+            portfolioList = viewModel.appInvestorData.investor?.portfolioList ?? [];
 
         return (
             <div>
                 <InfoPanel controller={viewModel.panelController} arrowAnchorSelector=".user-documents-icon">
-                    <InfoPanelColumn name="Home" backToText="Downloads">
-                        <h4>Downloads</h4>
+                    <div className="downloads-info-panel">
+                        <InfoPanelColumn name="Home" backToText="Downloads">
+                            <h4>Downloads</h4>
 
-                        {this.renderMainLink("Tax Certificate", () => {}, "fa fa-download")}
-                        {this.renderMainLink("Statement", () => viewModel.beginViewStatement())}
+                            <Neo.Loader task={this.downloadTask}>
+                                {this.renderMainLink("Tax Certificate", () => viewModel.viewTaxCertificate())}
+                                {this.renderMainLink("Statement", () => viewModel.beginViewStatement())}
 
-                        {this.renderMainLink("Investment Mandate", () => {})}
-                    </InfoPanelColumn>
+                                {this.renderMainLink("Advice Mandate", () => this.downloadDocument(MaintenanceDocumentType.InvestmentAdviceMandate), "fa fa-download")}
 
-                    <InfoPanelColumn name="Statement" renderBackLink>
-                        {this.renderStatementCriteria()}
-                    </InfoPanelColumn>
-                    
+                                {portfolioList.find(c => c.portfolioTypeID === PortfolioType.Discretionary) &&
+                                    this.renderMainLink("Discretionary Investment Mandate", () => this.downloadDocument(MaintenanceDocumentType.NormalMandate), "fa fa-download")}
+
+                                {portfolioList.find(c => c.portfolioTypeID === PortfolioType.TaxFree) &&
+                                    this.renderMainLink("Tax Free Investment Mandate", () => this.downloadDocument(MaintenanceDocumentType.TaxFreeMandate), "fa fa-download")}
+                            </Neo.Loader>
+                        </InfoPanelColumn>
+
+                        <InfoPanelColumn name="Statement" renderBackLink>
+                            {this.renderStatementCriteria()}
+                        </InfoPanelColumn>
+
+                        <InfoPanelColumn name="TaxCertificate" renderBackLink>
+                            <h4>Tax Certificate</h4>
+                            <p>
+                                Please contact us to request a tax certificate.
+                            </p>
+                        </InfoPanelColumn>
+                    </div>
                 </InfoPanel>
             </div>
         );
@@ -41,6 +63,10 @@ export default class DocumentPanel extends React.Component<IDocumentPanelProps> 
                 {text} <i className={"fa fa-fw " + (icon ?? "fa-angle-right")} />
             </a>
         )
+    }
+
+    private downloadDocument(documentType: MaintenanceDocumentType) {
+        this.props.viewModel.documentApiClient.downloadMaintenanceDocument(documentType, this.downloadTask);
     }
 
     private renderStatementCriteria() {

@@ -76,13 +76,12 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
                 {this.renderViewLink("ID", InfoPanelView.Identity)}
                 {this.renderViewLink("Proof of Residence", InfoPanelView.Address)}
 
-                <h4 className="mt-5">Investments</h4>
-
-                {viewModel.appInvestorData.investor &&
-                <>
-                    {this.renderInvestmentLink(viewModel.appInvestorData.investor, PortfolioType.Discretionary)}
-                    {this.renderInvestmentLink(viewModel.appInvestorData.investor, PortfolioType.TaxFree)}
-                </>}
+                <h4 className="mt-5">Investments & Debit Orders</h4>
+                    {viewModel.appInvestorData.investor &&
+                    <>
+                        {this.renderInvestmentLink(viewModel.appInvestorData.investor, PortfolioType.Discretionary)}
+                        {this.renderInvestmentLink(viewModel.appInvestorData.investor, PortfolioType.TaxFree)}
+                    </>}
 
                 <h4 className="mt-5">Other</h4>
 

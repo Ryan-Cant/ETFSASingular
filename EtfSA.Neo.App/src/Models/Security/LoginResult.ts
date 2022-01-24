@@ -60,5 +60,16 @@ export default class LoginResult extends ModelBase {
 
     // Client only properties / methods
 
-    public displayOtpType: OtpType = OtpType.Email;
+    public pendingOtpType: OtpType | null = null;
+
+    public get displayOtpType() {
+        return this.otpType;
+    }
+    public set displayOtpType(value: OtpType) {
+        this.pendingOtpType = value;
+    }
+
+    public get canChangeOtpType() {
+        return !!this.emailAddress && !!this.investorCellNo;
+    }
 }
