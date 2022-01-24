@@ -10,11 +10,12 @@ Namespace API.GlobalAPI
 
       Try
 
-        Dim country As String = "South Africa"
-        Dim countryOID As String = GlobalAPI.GetCountryOID("South Africa")
+        Dim countryList = Maintenance.ROCountryList.GetROCountryList()
+        Dim country As String = countryList.GetItem(I.CountryID).CountryName
+        Dim countryOID As String = GlobalAPI.GetCountryOID(country)
 
         Dim person As New c_person_post(I.FirstName, I.Surname, I.IDNo, I.FirstName(0), I.BirthDate, I.Gender, "English", "Single", I.Title,
-                                        I.CellNo, I.EmailAddress, "", "", I.AddressLine1, I.AddressLine2, I.AddressLine3, I.Suburb, I.City, "", I.PostalCode, country, countryOID)
+                                        I.CellNo, I.EmailAddress, "", "", I.AddressLine1, I.AddressLine2, I.AddressLine3, I.Suburb, I.City, "", I.PostalCode, country, countryOID, I.IDTypeID)
         Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(person, , False)
 
         Dim person_oid As String = ""
@@ -118,14 +119,15 @@ Namespace API.GlobalAPI
     Public Shared Sub PutPersons(LastUpdatedDate As Date?)
 
       Dim investorList = Investors.ReadOnly.ROReadyToInvestInvestorList.GetROReadyToInvestInvestorList(LastUpdatedDate)
-      Dim country As String = "South Africa"
+      Dim countryList = Maintenance.ROCountryList.GetROCountryList()
 
       For Each i In investorList
-        Dim countryOID = GlobalAPI.GetCountryOID(country)
+        Dim country As String = countryList.GetItem(i.CountryID).CountryName
+        Dim countryOID As String = GlobalAPI.GetCountryOID(country)
 
         If PersonExists(i.IDNo, "") Then
           Dim Person As New c_person_post(i.FirstName, i.Surname, i.IDNo, i.FirstName(0), i.BirthDate, i.Gender, "English", "Single", i.Title,
-                                          i.CellNo, i.EmailAddress, "", "", i.AddressLine1, i.AddressLine2, "", i.Suburb, i.City, "", i.PostalCode, country, countryOID)
+                                          i.CellNo, i.EmailAddress, "", "", i.AddressLine1, i.AddressLine2, "", i.Suburb, i.City, "", i.PostalCode, country, countryOID, i.IDTypeID)
 
           Dim result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "contact_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.contact_details, , False))
           If Not String.IsNullOrEmpty(result) Then
@@ -157,9 +159,9 @@ Namespace API.GlobalAPI
                    gender As String, language As String, marital_status As String, title As String,
                    cell As String, email_address As String, home_phone As String, work_phone As String,
                    line1 As String, line2 As String, line3 As String, suburb As String, city As String, region As String, code As String,
-                   country As String, countryOID As String)
+                   country As String, countryOID As String, IdType As ET.Api.Models.Enums.IDType)
 
-      Me.personal_detail = New c_personal_detail(first_names, surname, id_number, initials, date_of_birth, gender, language, marital_status, title)
+      Me.personal_detail = New c_personal_detail(first_names, surname, id_number, initials, date_of_birth, gender, language, marital_status, title, country, IdType)
       Me.contact_details = New c_contact_details(id_number, String.Format("{0} {1}", first_names, surname), cell, email_address, "", "", home_phone, work_phone)
       Me.physical_address = New c_address(id_number, String.Format("{0} {1}", first_names, surname), line1, line2, line3, suburb, city, region, code, country, countryOID)
 
@@ -184,7 +186,7 @@ Namespace API.GlobalAPI
     Inherits Base.GlobalAPIModelBase
 
     Public Sub New(first_names As String, surname As String, id_number As String, initials As String, date_of_birth As Date,
-                   gender As String, language As String, marital_status As String, title As String)
+                   gender As String, language As String, marital_status As String, title As String, country As String, IdType As ET.Api.Models.Enums.IDType)
 
 
       Me.first_names = first_names
@@ -196,7 +198,10 @@ Namespace API.GlobalAPI
       Me.language = New c_language(language, language)
       Me.marital_status = New c_marital_status(marital_status, marital_status)
       Me.title = New c_title(title, title)
-
+      If IdType = ET.Api.Models.Enums.IDType.Passport Then
+        Me.passport_number = id_number
+        Me.passport_country_of_issue = country
+      End If
     End Sub
 
     Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.party.person.PersonalDetail+json"
@@ -209,6 +214,8 @@ Namespace API.GlobalAPI
     Public Property language As c_language
     Public Property marital_status As c_marital_status
     Public Property title As c_title
+    Public Property passport_number As String
+    Public Property passport_country_of_issue As String
 
   End Class
 

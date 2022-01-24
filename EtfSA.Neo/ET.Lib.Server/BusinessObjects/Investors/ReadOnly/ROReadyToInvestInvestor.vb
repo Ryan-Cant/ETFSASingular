@@ -190,6 +190,28 @@ Namespace Investors.ReadOnly
       End Get
     End Property
 
+    Public Shared CountryIDProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.CountryID, "CountryID", "")
+    ''' <summary>
+    ''' Gets the country
+    ''' </summary>
+    <Display(Name:="Country ID", Description:="The investor countryID.")>
+    Public ReadOnly Property CountryID() As String
+      Get
+        Return GetProperty(CountryIDProperty)
+      End Get
+    End Property
+
+    Public Shared IDTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.IDTypeID)
+    ''' <summary>
+    ''' Gets the ID Type
+    ''' </summary>
+    <Display(Name:="ID Type ID", Description:="The type of ID provided by the investor.")>
+    Public ReadOnly Property IDTypeID() As Integer
+      Get
+        Return GetProperty(IDTypeIDProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -239,6 +261,8 @@ Namespace Investors.ReadOnly
         LoadProperty(SuburbProperty, .GetString(13))
         LoadProperty(PostalCodeProperty, .GetString(14))
         LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(15))
+        LoadProperty(CountryIDProperty, .GetString(16))
+        LoadProperty(IDTypeIDProperty, .GetInt16(17))
       End With
 
     End Sub
