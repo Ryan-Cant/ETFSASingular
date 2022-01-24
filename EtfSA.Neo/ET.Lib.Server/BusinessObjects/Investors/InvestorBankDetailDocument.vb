@@ -16,8 +16,6 @@ Namespace Investors
   <Serializable()>
   Public Class InvestorBankDetailDocument
     Inherits ETBusinessBase(Of InvestorBankDetailDocument)
-    'Implements Singular.Documents.IDocumentProvider
-
 
 #Region " Properties and Methods "
 
