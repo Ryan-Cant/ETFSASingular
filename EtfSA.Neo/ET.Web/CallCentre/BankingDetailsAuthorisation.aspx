@@ -147,9 +147,14 @@
   <script type="text/javascript">
 
     var DisAddBtn = function (ibd) {
+      var validBankingDocumentTypes = [3,4,8];
       var authorisedCount = 0;
       for (var i = 0; i < ibd.InvestorBankDetailDocumentList().length; i++) {
-        if (ibd.InvestorBankDetailDocumentList()[i].AuthType() != 2) {
+        if (ibd.InvestorBankDetailDocumentList()[i].AuthType() != 2 && validBankingDocumentTypes.indexOf(ibd.InvestorBankDetailDocumentList()[i].DocumentTypeID()) !== -1) {
+          validBankingDocumentTypes = validBankingDocumentTypes.filter(function (value, index, arr) {
+            return value !== ibd.InvestorBankDetailDocumentList()[i].DocumentTypeID();
+          });
+
           authorisedCount += 1
         }
       }
