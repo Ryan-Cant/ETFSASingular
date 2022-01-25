@@ -185,7 +185,7 @@ Namespace Integration
 
 #Region " Trades "
 
-    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, InstrumentID As Integer, Amount As Decimal) As Trades.RecurringTradeRequest
+    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, InstrumentID As Integer?, Amount As Decimal) As Trades.RecurringTradeRequest
       Try
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
@@ -229,24 +229,21 @@ Namespace Integration
             .DebitOrderFrequencyID = CommonData.Enums.DebitOrderFrequency.Monthly
 
 
-            ' Create Purchase Trade Request
-            With rtr.RecurringTradeRequestDetailList
-              If .Count > 0 AndAlso Not .Where(Function(f) f.InstrumentID = InstrumentID).FirstOrDefault Is Nothing Then
-                ' Update
-                Dim Detail = .Where(Function(f) f.InstrumentID = InstrumentID).First
-                Detail.Amount = Abs(Amount)
+            ' Create / Update Purchase Trade Request
+            If InstrumentID IsNot Nothing Then
 
+              Dim ExistingDetail = rtr.RecurringTradeRequestDetailList.FirstOrDefault(Function(c) c.InstrumentID = InstrumentID)
+
+              If ExistingDetail IsNot Nothing Then
+                ' Update
+                ExistingDetail.Amount = Abs(Amount)
               Else
                 ' Add new
-                Dim rtrd As Trades.RecurringTradeRequestDetail = .AddNew()
-                With rtrd
-                  .InstrumentID = InstrumentID
-                  .Amount = Abs(Amount)
-                End With
-                .Add(rtrd)
+                Dim NewDetail = rtr.RecurringTradeRequestDetailList.AddNew()
+                NewDetail.InstrumentID = InstrumentID
+                NewDetail.Amount = Abs(Amount)
               End If
-            End With
-
+            End If
           End With
 
           Return rtr

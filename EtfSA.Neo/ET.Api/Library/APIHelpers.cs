@@ -4,6 +4,9 @@
   using System.Collections.Generic;
   using System.Data;
   using System.Linq;
+  using System.Net;
+  using System.Web;
+  using Singular;
 
   public class APIHelpers
   {
@@ -21,6 +24,25 @@
       {
         foreach (Singular.ISingularBusinessBase Child in (Singular.ISingularBusinessListBase)ChildList.GetValue(BusinessObject))
           BuildErrorLists(APIErrorList, Child);
+      }
+    }
+
+    public static void AssertSaveResult(SaveHelper saveHelper)
+    {
+      if (!saveHelper.Success)
+      {
+        if (saveHelper.Result == SaveHelper.ResultType.ObjectNotValid)
+        {
+          throw new HttpException((int)HttpStatusCode.BadRequest, saveHelper.ErrorText);
+        }
+        else if (saveHelper.Error != null)
+        {
+          throw saveHelper.Error;
+        }
+        else
+        {
+          throw new Exception(saveHelper.ErrorText);
+        }
       }
     }
 

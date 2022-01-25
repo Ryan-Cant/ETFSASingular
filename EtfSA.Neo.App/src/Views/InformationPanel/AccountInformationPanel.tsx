@@ -48,11 +48,11 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
                             </Neo.Loader>
                         </InfoPanelColumn>
 
-                        <InfoPanelColumn name="InvestmentDetails" renderBackLink>
-                            <Neo.Loader task={this.props.viewModel.taskRunner}>
-                                {viewModel.investmentVM &&
-                                    <InvestmentInfo viewModel={viewModel.investmentVM} />}
-                            </Neo.Loader>
+                        {viewModel.investmentVM &&
+                            <InvestmentInfo viewModel={viewModel.investmentVM} />}
+
+                        <InfoPanelColumn name="StartInvestment" renderBackLink>
+
                         </InfoPanelColumn>
                     </div>
                 </InfoPanel>
@@ -90,6 +90,10 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
                 {this.renderViewLink("3rd Party Bank Account", InfoPanelView.AdditionalBankDetails)}
             </Neo.Loader>
         )
+    }
+
+    private renderStartInvestment() {
+
     }
 
     private renderInvestmentLink(investor: InvestorLookup, portfolioType: PortfolioType) {

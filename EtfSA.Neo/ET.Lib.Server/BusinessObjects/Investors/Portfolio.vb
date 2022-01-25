@@ -188,8 +188,6 @@ Namespace Investors
 
     Public Sub New()
 
-      MarkAsChild()
-
     End Sub
 
     Friend Shared Function GetPortfolio(dr As SafeDataReader) As Portfolio
@@ -226,7 +224,6 @@ Namespace Investors
         End With
       End Using
 
-      MarkAsChild()
       MarkOld()
       BusinessRules.CheckRules()
 

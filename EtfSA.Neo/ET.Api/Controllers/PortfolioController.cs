@@ -85,38 +85,22 @@
     /// This method will set the Reinvest dividends indicator
     /// </summary>
     /// <param name="Model"></param>
-    [HttpPost]
-    public APIResponse PutReinvestDividends([System.Web.Http.FromBody()] Models.PortfolioReinvestDividends Model)
+    [HttpPut]
+    [Route("reinvest")]
+    public void ReinvestDividends([FromBody()] Models.PortfolioReinvestDividends Model)
     {
-      var Response = new APIResponse();
-      var ApiErrorList = new List<APIValidationMessage>();
       var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID);
 
       if (Portfolio != null)
       {
         Portfolio.ReinvestDividends = Model.ReinvestDividends;
 
-        var save = Portfolio.TrySave(typeof(ET.Lib.Investors.PortfolioList));
-        Response.Success = save.Success;
-        Response.GUID = Portfolio.Guid;
-
-        if (!save.Success)
-        {
-          if (save.Error != null)
-          {
-            throw save.Error;
-          }
-
-          APIHelpers.BuildErrorLists(ApiErrorList, Portfolio);
-          Response.APIValidationMessageList = ApiErrorList;
-        }
+        Portfolio.Save();
       }
       else
       {
         throw new System.Web.HttpException((int)HttpStatusCode.NotFound, "Not Found");
       }
-
-      return Response;
     }
 
     /// <summary>

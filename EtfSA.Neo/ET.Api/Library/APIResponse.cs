@@ -2,6 +2,9 @@
 {
   using System;
   using System.Collections.Generic;
+  using System.Linq;
+  using System.Net;
+  using System.Web;
 
   public class APIResponse
   {
@@ -10,5 +13,15 @@
     public string ObjectType { get; set; }
     public List<APIValidationMessage> APIValidationMessageList { get; set; }
     public string AdditionalData { get; set; }
+
+    public void Assert()
+    {
+      if (!Success)
+      {
+        var details = APIValidationMessageList.FirstOrDefault()?.Detail;
+
+        throw new HttpException((int)HttpStatusCode.BadRequest, details ?? String.Empty);
+      }
+    }
   }
 }

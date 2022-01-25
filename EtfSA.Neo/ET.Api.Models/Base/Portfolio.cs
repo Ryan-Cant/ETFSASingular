@@ -38,31 +38,12 @@
     public int PortfolioTypeID { get; set; }
   }
 
-  //public class PortfolioSign : APIModelBase
-  //{
-  //  ///  <summary>
-  //  ///  GUID relating to the Portfolio that the user is accepting the terms for. 
-  //  ///  </summary>
-  //  public Guid Guid { get; set; }
-
-  //  ///<summary>
-  //  ///User's password, required to verify the user when accepting terms.
-  //  ///</summary>
-  //  public string Password { get; set; }
-
-  //}
-
   public class PortfolioSign : APIModelBase
   {
     /// <summary>
     /// Unique Portfolio Type Identifier from the Portfolio Types list.
     /// </summary>
     public int PortfolioTypeID { get; set; }
-
-    /// <summary>
-    /// Investor ID 
-    /// </summary>
-    public int InvestorID { get; set; }
   }
 
   public class PortfolioReinvestDividends : APIModelBase
@@ -77,12 +58,4 @@
     /// </summary>
     public bool ReinvestDividends { get; set; }
   }
-
-  //public class PortfolioClose : APIModelBase 
-  //{ 
-  //  public Guid Guid { get; set; }
-  //  public int PortfolioTypeID { get; set; }
-  //  public string Password { get; set; }
-  //  public string OTP { get; set; }
-  //}
 }

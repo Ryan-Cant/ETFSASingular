@@ -11,22 +11,22 @@ import { GraphData } from '../Models/Portfolio/GraphData';
 
 export interface IPortfolioApiClient {
 
-    /** 
+    /**
      * Returns a single Portfolio based on the PortfolioTypeID supplied.
      */
     getPortfolio(PortfolioTypeID: number): AxiosPromise<Model.PlainTrackedObject<Portfolio>>;
 
-    /** 
+    /**
      * Returns all Portfolios for the Logged in Investor.
      */
     getPortfolioList(): AxiosPromise<Array<Model.PlainTrackedObject<Portfolio>>>;
 
-    /** 
+    /**
      * Creates a new Portfolio of the Portfolio Type specified in the request.
      */
     postPortfolio(Model: Model.PartialPlainObject<PostPortfolio>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 
-    /** 
+    /**
      * This method will populate the specified portfolio's Terms Accepted Date,
      * provided a valid user password is supplied.
      */
@@ -35,9 +35,9 @@ export interface IPortfolioApiClient {
     /** 
      * This method will set the Reinvest dividends indicator
      */
-    putReinvestDividends(Model: Model.PartialPlainObject<PortfolioReinvestDividends>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
+    reinvestDividends(Model: Model.PartialPlainObject<PortfolioReinvestDividends>): AxiosPromise<void>;
 
-    /** 
+    /**
      * Creates a new Portfolio of the Portfolio Type specified in the request.
      * And then populates the portfolio's Terms Accepted Date,
      * provided a valid user password is supplied.
@@ -49,14 +49,14 @@ export interface IPortfolioApiClient {
     */
     portfolioOpen(PortfolioSign: Model.PlainObject<PortfolioSign>): AxiosPromise<Model.PlainObject<APIResponse>>;
 
-    /** 
+    /**
      * Returns the specified Portfolio's balance from Global based on the PortfolioTypeID supplied.
      */
     getPortfolioBalance(portfolioTypeId: number): AxiosPromise<Model.PlainTrackedObject<PortfolioBalance>>;
 
     getGraphData(portfolioTypeId: number, criteria: Model.PartialPlainNonTrackedObject<GraphDataCriteria>): AxiosPromise<Model.PlainTrackedObject<GraphData>>;
 
-    /** 
+    /**
      * Creates a new Portfolio of the Portfolio Type specified in the request.
      */
     signPortfolio(RequiresInvestmentAdvice: boolean): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
@@ -81,8 +81,8 @@ export default class PortfolioApiClient extends Data.ApiClientBase implements IP
         return this.axios.post(`${this.apiPath}`, Model);
     }
 
-    public putReinvestDividends(Model: Model.PartialPlainObject<PortfolioReinvestDividends>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}`, Model);
+    public reinvestDividends(Model: Model.PartialPlainObject<PortfolioReinvestDividends>): AxiosPromise<void> {
+        return this.axios.put(`${this.apiPath}/reinvest`, Model);
     }
 
     public portfolioOpenAndSign(Model: Model.PartialPlainObject<PortfolioSign>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {

@@ -21,7 +21,11 @@
     /// </summary>
     public int PortfolioTypeID { get; set; }
     public int DebitOrderDay { get; set; }
-    public int InstrumentID { get; set; }
+
+    /// <summary>
+    /// Instrument Id being added / edited. If this is null, then only the debit order day is being changed.
+    /// </summary>
+    public int? InstrumentID { get; set; }
     public decimal Amount { get; set; }
     public string OTP { get; set; }
   }

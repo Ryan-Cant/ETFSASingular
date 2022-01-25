@@ -14,8 +14,19 @@ export default class InvestorLinkedPortfolioLookup extends LookupBase {
     public reinvestDividends: boolean = false;
 
     @Attributes.Nullable()
+    @Attributes.Integer()
+    public debitOrderDay: number | null = null;
+
+    @Attributes.Nullable()
     @Attributes.Float()
     public debitOrderAmount: number | null = null;
 
     // Client only properties / methods
+
+    @Attributes.Observable()
+    public pendingReinvestDividends: boolean = false;
+
+    protected onDeserialiseCompleted(wasCreated: boolean): void {
+        this.pendingReinvestDividends = this.reinvestDividends;
+    }
 }
