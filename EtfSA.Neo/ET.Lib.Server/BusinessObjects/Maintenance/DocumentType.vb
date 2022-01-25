@@ -47,7 +47,7 @@ Namespace Maintenance
 
     Public Shared BankingDocumentIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.BankingDocumentInd, "Banking Document")
     ''' <summary>
-    ''' Gets and sets the Document Type Name value
+    ''' Gets and sets the Banking Document Ind value
     ''' </summary>
     <Display(Name:="Banking Document?", Description:="Indicates whether this is a banking document")>
     Public Property BankingDocumentInd() As Boolean
