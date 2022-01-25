@@ -23,9 +23,9 @@ Public Class TAUSynchronisationScheduleProgram
 
   Protected Overrides Sub TimeUp()
 
-    SyncPrices()
+    'SyncPrices()
     SyncInvestorDetails()
-    UpdateFeeConfigurations()
+    'UpdateFeeConfigurations()
   End Sub
 
   Private Sub SyncPrices()
