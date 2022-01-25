@@ -79,7 +79,7 @@ Namespace Investors
     ''' Gets and sets the Document Type value
     ''' </summary>
     <Display(Name:="Document Type", Description:=""), Required(ErrorMessage:="Document Type required"),
-     Singular.DataAnnotations.DropDownWeb(GetType(CommonData.Enums.BankingDocuments))>
+     Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.RODocumentTypeList))>
     Public Property DocumentTypeID() As Integer?
       Get
         Return GetProperty(DocumentTypeIDProperty)
@@ -336,14 +336,9 @@ Namespace Investors
 
       AddPrimaryKeyParam(cm, InvestorBankDetailDocumentIDProperty)
 
-      'When saving this object from the DocumentAuthorisationsScreen, we do not have access to the Parent, as such we pass through Investor and InvestorBankDetailID
-      'Therefore we must declare member variables that are then set accordingly and then save based on this.
-      Dim InvestorID As Integer = If(GetProperty(InvestorIDProperty) IsNot Nothing, GetProperty(InvestorIDProperty), GetParent().GetParent().InvestorID)
-      Dim InvestorBankDetailID As Integer = If(GetProperty(InvestorBankDetailIDProperty) IsNot Nothing, GetProperty(InvestorBankDetailIDProperty), Me.GetParent().InvestorBankDetailID)
-
       With cm
-        .Parameters.AddWithValue("@InvestorID", InvestorID)
-        .Parameters.AddWithValue("@InvestorBankDetailID", InvestorBankDetailID)
+        .Parameters.AddWithValue("@InvestorID", GetParent().GetParent().InvestorID)
+        .Parameters.AddWithValue("@InvestorBankDetailID", Me.GetParent().InvestorBankDetailID)
         .Parameters.AddWithValue("@DocumentID", DocumentID)
         .Parameters.AddWithValue("@DocumentTypeID", GetProperty(DocumentTypeIDProperty))
         .Parameters.AddWithValue("@ApprovedBy", Singular.Misc.NothingDBNull(GetProperty(ApprovedByProperty)))

@@ -414,10 +414,6 @@ Namespace CallCentre.Documents
         UpdateChild(GetProperty(RODocumentListProperty))
       End If
 
-      If Me.InvestorBankDetailDocumentList IsNot Nothing AndAlso Me.InvestorBankDetailDocumentList.IsDirty Then
-        UpdateChild(GetProperty(InvestorBankDetailDocumentListProperty))
-      End If
-
     End Sub
 
 #End If

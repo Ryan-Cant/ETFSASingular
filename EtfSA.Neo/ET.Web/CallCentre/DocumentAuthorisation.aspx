@@ -359,7 +359,7 @@
           Singular.AddMessage(3, 'Save', 'Saved Successfully.').Fade(2000);
           setTimeout(Refetch(data.InvestorID), 2000)
         } else {
-          Singular.AddMessage(2, 'Warning', 'Please make sure the document type is selected and that the document is loaded before saving.').Fade(5000);
+          Singular.ShowMessage('Save Failed', result.ErrorText);
         }
       });
     }

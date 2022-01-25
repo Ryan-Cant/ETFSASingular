@@ -55,6 +55,7 @@ Public Class BankingDetailsAuthorisationVM
     FilteredInvestorList = New InvestorList
 
     ClientDataProvider.AddDataSource("BankList", ET.Lib.CommonData.Lists.BankList, False)
+    ClientDataProvider.AddDataSource("RODocumentTypeList", ET.Lib.CommonData.Lists.RODocumentTypeBankingList, False)
   End Sub
 
   Protected Overrides Sub HandleCommand(Command As String, CommandArgs As Singular.Web.CommandArgs)

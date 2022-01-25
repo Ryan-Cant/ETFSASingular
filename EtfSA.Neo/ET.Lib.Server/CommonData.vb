@@ -183,6 +183,15 @@ Public Class CommonData
       End Get
     End Property
 
+    Public ReadOnly Property RODocumentTypeBankingList As Maintenance.RODocumentTypeList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.RODocumentTypeList,
+                            Function()
+                              Return Maintenance.RODocumentTypeList.GetRODocumentTypeBankingList
+                            End Function)
+      End Get
+    End Property
+
     Public ReadOnly Property ROInstrumentProviderList As Maintenance.ROInstrumentProviderList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentProviderList,

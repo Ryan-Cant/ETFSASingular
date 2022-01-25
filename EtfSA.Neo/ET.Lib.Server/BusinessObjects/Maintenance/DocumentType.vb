@@ -45,6 +45,20 @@ Namespace Maintenance
       End Set
     End Property
 
+    Public Shared BankingDocumentIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.BankingDocumentInd, "Banking Document")
+    ''' <summary>
+    ''' Gets and sets the Document Type Name value
+    ''' </summary>
+    <Display(Name:="Banking Document?", Description:="Indicates whether this is a banking document")>
+    Public Property BankingDocumentInd() As Boolean
+      Get
+        Return GetProperty(BankingDocumentIndProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(BankingDocumentIndProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -129,6 +143,7 @@ Namespace Maintenance
         With sdr
           LoadProperty(DocumentTypeIDProperty, .GetInt32(0))
           LoadProperty(DocumentTypeNameProperty, .GetString(1))
+          LoadProperty(BankingDocumentIndProperty, .GetBoolean(2))
         End With
       End Using
 
@@ -143,6 +158,7 @@ Namespace Maintenance
       AddPrimaryKeyParam(cm, DocumentTypeIDProperty)
 
       cm.Parameters.AddWithValue("@DocumentType", GetProperty(DocumentTypeNameProperty))
+      cm.Parameters.AddWithValue("@BankingDocumentInd", GetProperty(BankingDocumentIndProperty))
 
       Return Sub()
                'Post Save
