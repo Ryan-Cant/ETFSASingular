@@ -82,6 +82,7 @@ Namespace Investors.ReadOnly
       Me.RaiseListChangedEvents = True
 
       Dim parent As ROReadyToInvestInvestor = Nothing
+
       If sdr.NextResult() Then
         While sdr.Read
           If parent Is Nothing OrElse parent.InvestorID <> sdr.GetInt32(1) Then
@@ -94,6 +95,7 @@ Namespace Investors.ReadOnly
           End If
         End While
       End If
+
     End Sub
 
     Protected Overrides Sub DataPortal_Fetch(criteria As Object)
