@@ -319,16 +319,6 @@ Public Class CommonData
 
     End Enum
 
-    Public Enum DocumentType As Integer
-      Identity = 1
-      ProofOfAddress = 2
-      BankStatement = 3
-      ProofOfBankingDetail = 4
-      TaxDocument = 5
-      DebitOrderAuthority = 8
-      ThirdPartyDebitOrderAuthority = 9
-    End Enum
-
     Public Enum MaintenanceDocumentType As Integer
       NormalMandate = 1
       TaxFreeMandate = 2

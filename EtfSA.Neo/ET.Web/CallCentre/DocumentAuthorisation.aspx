@@ -215,9 +215,13 @@
 
       if (doc.AuthType._latestValue && doc.AuthType._latestValue === 1) {
         return '../Singular/Images/IconAuth.png';
-      } else if (doc.AuthType._latestValue && doc.AuthType._latestValue !== 1) {
+      } else if (doc.AuthType._latestValue && doc.AuthType._latestValue === 2) {
         return '../Singular/Images/IconError.png';
       } else if (doc.AuthType && doc.AuthType === 1) {
+        return '../Singular/Images/IconAuth.png';
+      } else if (doc.AuthType && doc.AuthType === 2) {
+        return '../Singular/Images/IconError.png';
+      } else if (doc.AuthType() && doc.AuthType() === 1) {
         return '../Singular/Images/IconAuth.png';
       } else {
         return '../Singular/Images/IconError.png';
@@ -227,6 +231,8 @@
     var HideRejectionReason = function (doc) {
       if (doc.AuthType && doc.AuthType === 1) {
         return false;
+      } else if (doc.AuthType && doc.AuthType === 2) {
+        return true
       } else if (doc.AuthType() && doc.AuthType === 1) {
         return false;
       }
@@ -234,7 +240,7 @@
     }
 
     var CantAuthoriseDocumentType = function (doc) {
-      return ValidDocumentTypes.indexOf(doc.DocumentTypeID()) === -1;
+      return ValidDocumentTypes.indexOf(doc.DocumentTypeID()) === -1 && doc.Done() !== 2 && doc.IsNew() === false;
     }
 
     var CanAuthoriseDocumentType = function (doc) {

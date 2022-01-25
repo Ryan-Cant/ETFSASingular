@@ -195,9 +195,30 @@ Public Class DocumentAuthorisationVM
   Public Shared Function SaveInvestorDocumentList(ROInvestorList As ROInvestorList) As Singular.Web.SaveResult
     Dim NewRecordInd = False
 
+    Dim BankDocumentTypes As New List(Of Integer)
+
+    For Each doc In [Enum].GetValues(GetType(ET.Lib.CommonData.Enums.BankingDocuments))
+      BankDocumentTypes.Add(doc)
+    Next
+
+    'If an administrator adds a banking Document, this will be added to the RODocumentList initially. This would prevent the administrators from authorising the document.
+    'As such, we add the document to the InvestorBankDetailDocumentList and then remove the document from the RODocumentList.
+    'When this is saved, it will save the document to the correct table in the database.
     For Each investor As ROInvestor In ROInvestorList
-      For Each document As RODocument In investor.RODocumentList
-        If document.IsNew AndAlso document.DocumentTypeID <> 0 Then
+      For i As Integer = investor.RODocumentList.Count - 1 To 0 Step -1
+        If investor.RODocumentList(i).IsNew AndAlso investor.RODocumentList(i).DocumentTypeID <> 0 Then
+          If BankDocumentTypes.Contains(investor.RODocumentList(i).DocumentTypeID) Then
+            investor.InvestorBankDetailDocumentList.Add(New InvestorBankDetailDocument With {
+                                                            .DocumentTypeID = investor.RODocumentList(i).DocumentTypeID,
+                                                            .Document = investor.RODocumentList(i).Document,
+                                                            .CreatedBy = investor.RODocumentList(i).CreatedBy,
+                                                            .InvestorID = investor.RODocumentList(i).InvestorID,
+                                                            .DocumentID = investor.RODocumentList(i).Document.DocumentID,
+                                                            .InvestorBankDetailID = investor.InvestorBankDetailID}
+                                                           )
+
+            investor.RODocumentList.RemoveAt(i)
+          End If
           NewRecordInd = True
         End If
       Next
