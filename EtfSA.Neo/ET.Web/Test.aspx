@@ -9,8 +9,8 @@
 
       h.HTML.Heading2("test")
 
-      With h.Button("Test Price Import", Singular.Web.ButtonMainStyle.Primary, Singular.Web.ButtonSize.Normal, Singular.Web.FontAwesomeIcon.blank)
-        .AddBinding(Singular.Web.KnockoutBindingString.click, "TestPriceImport()")
+      With h.Button("Test TAU Sync Schedule Program", Singular.Web.ButtonMainStyle.Primary, Singular.Web.ButtonSize.Normal, Singular.Web.FontAwesomeIcon.blank)
+        .AddBinding(Singular.Web.KnockoutBindingString.click, "TestTAUSyncSchedule()")
       End With
 
       With h.Button("Test Global Schedule Program", Singular.Web.ButtonMainStyle.Primary, Singular.Web.ButtonSize.Normal, Singular.Web.FontAwesomeIcon.blank)
@@ -34,8 +34,8 @@
 
   <script type="text/javascript">
 
-    function TestPriceImport() {
-      ViewModel.CallServerMethod('TestPriceImport', {}, function (result) {
+    function TestTAUSyncSchedule() {
+      ViewModel.CallServerMethod('TestTAUSyncSchedule', {}, function (result) {
         Singular.ShowMessage('Execute', 'Complete');
       });
     }

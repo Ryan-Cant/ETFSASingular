@@ -14,7 +14,7 @@ Public Class TestVM
   End Sub
 
   <Singular.Web.WebCallable>
-  Public Sub TestPriceImport()
+  Public Sub TestTAUSyncSchedule()
 
     If Debugger.IsAttached Then
 

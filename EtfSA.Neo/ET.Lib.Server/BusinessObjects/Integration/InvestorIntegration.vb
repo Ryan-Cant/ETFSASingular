@@ -732,7 +732,7 @@ Namespace Integration
           Dim WasAdded = False
           If GlobalAPI.Contract.CheckContract(Investor, portfolio, True, WasAdded) Then
             If WasAdded Then
-              Message += String.Format("{0} portfolio was succesfully added. <br/>", portfolioType)
+              Message += String.Format("{0} portfolio was successfully added. <br/>", portfolioType)
             Else
               Message += String.Format("{0} portfolio already exists. <br/>", portfolioType)
             End If

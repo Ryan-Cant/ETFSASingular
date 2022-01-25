@@ -49,14 +49,10 @@ Namespace API.GlobalAPI
           Dim aeoi = New Models.AutomaticExchangeOfInformation(True, Now.Date.ToString("yyyy-MM-dd"))
 
           InputJson = JSonWriter.SerialiseObject(aeoi, , False)
-          result = GlobalAPI.GetResponseStreamResult(aeoi.PostMethod(investor_oid), HttpWebRequestType.POST, InputJson)
+          result = GlobalAPI.GetResponseStreamResult(aeoi.PostMethod($"urn:tau:persistent:{investor_oid}:0"), HttpWebRequestType.POST, InputJson)
 
           If Not String.IsNullOrEmpty(result) Then
-            result = GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
-
-            If Not String.IsNullOrEmpty(result) Then
-              GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "approve")
-            End If
+            GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
           End If
         End If
 
@@ -144,36 +140,29 @@ Namespace API.GlobalAPI
                                           i.CellNo, i.EmailAddress, "", "", i.AddressLine1, i.AddressLine2, "", i.Suburb, i.City, "", i.PostalCode, country, countryOID)
 
           Dim result = GlobalAPI.GetResponseStreamResult(Person.PutMethod(i.IDNo, "contact_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(Person.contact_details, , False))
-          'If Not String.IsNullOrEmpty(result) Then
-          '  GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
-          'End If
+          If Not String.IsNullOrEmpty(result) Then
+            GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+          End If
 
-          'result = GlobalAPI.GetResponseStreamResult(Person.PutMethod(i.IDNo, "personal_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(Person.personal_detail, , False))
-          'If Not String.IsNullOrEmpty(result) Then
-          '  GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
-          'End If
+          result = GlobalAPI.GetResponseStreamResult(Person.PutMethod(i.IDNo, "personal_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(Person.personal_detail, , False))
+          If Not String.IsNullOrEmpty(result) Then
+            GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+          End If
 
-          'result = GlobalAPI.GetResponseStreamResult(Person.PutMethod(i.IDNo, "physical_address"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(Person.physical_address, , False))
-          'If Not String.IsNullOrEmpty(result) Then
-          '  GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
-          'End If
+          result = GlobalAPI.GetResponseStreamResult(Person.PutMethod(i.IDNo, "physical_address"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(Person.physical_address, , False))
+          If Not String.IsNullOrEmpty(result) Then
+            GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+          End If
 
           If i.InvestorForeignTaxList.Count > 0 Then
             Dim roles = GetRoles(i.IDNo)
+            Dim aeoi = New Models.AutomaticExchangeOfInformation(True, Now.Date.ToString("yyyy-MM-dd"))
+            Dim inputJson = JSonWriter.SerialiseObject(aeoi, , False)
 
-            If roles.elements(0).name = "PersonInvestor" Then
-              Dim aeoi = New Models.AutomaticExchangeOfInformation(True, Now.Date.ToString("yyyy-MM-dd"))
-              Dim inputJson = JSonWriter.SerialiseObject(aeoi, , False)
+            result = GlobalAPI.GetResponseStreamResult(aeoi.PostMethod(roles.elements(0).id), HttpWebRequestType.POST, inputJson)
 
-              result = GlobalAPI.GetResponseStreamResult(aeoi.PostMethod(roles.elements(0).id), HttpWebRequestType.POST, inputJson)
-
-              If Not String.IsNullOrEmpty(result) Then
-                result = GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
-
-                If Not String.IsNullOrEmpty(result) Then
-                  GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "approve")
-                End If
-              End If
+            If Not String.IsNullOrEmpty(result) Then
+              GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
             End If
           End If
         End If
