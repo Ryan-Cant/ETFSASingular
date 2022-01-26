@@ -26,7 +26,6 @@
         .FirstRow.AddReadOnlyColumn(Function(c) c.InvestorName, 250)
         .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo, 250)
         .FirstRow.AddReadOnlyColumn(Function(c) c.Done, 60)
-        .FirstRow.AddReadOnlyColumn(Function(c) c.ThirdPartyInd, 60)
 
         With .FirstRow.AddColumn("")
           With .Helpers.Button("View")
@@ -70,10 +69,6 @@
               .Image.SrcDefined = Singular.Web.DefinedImageType.Right
               .AddBinding(Singular.Web.KnockoutBindingString.click, "RejectOrAuthorise($data, 1)")
               .AddBinding(Singular.Web.KnockoutBindingString.visible, "CanAuthoriseDocumentType($data)")
-            End With
-
-            With .Helpers.HTMLTag("span", "Please navigate to <a href=./BankingDetailsAuthorisation.aspx>Banking Detail Authorisation screen<a/> to update these details.")
-              .AddBinding(Singular.Web.KnockoutBindingString.visible, "CantAuthoriseDocumentType($data)")
             End With
 
             With .Helpers.HTMLTag("span", "Updating...")
@@ -186,16 +181,16 @@
 
         With .Helpers.With(Of ET.Lib.CallCentre.Documents.ROInvestor)(Function(c) c.SelectedInvestor)
           .AddClass("view-investor-details")
-          .Helpers.ReadOnlyRowFor(Function(c) c.InvestorName).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
-          .Helpers.ReadOnlyRowFor(Function(c) c.AccountName).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.ThirdPartyInd)
-          .Helpers.ReadOnlyRowFor(Function(c) c.ThirdPartyIDNo).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.ThirdPartyInd)
-          .Helpers.ReadOnlyRowFor(Function(c) c.IDNo).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
-          .Helpers.ReadOnlyRowFor(Function(c) c.IDTypeID).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
-          .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
-          .Helpers.ReadOnlyRowFor(Function(c) c.CellPhone).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
-          .Helpers.ReadOnlyRowFor(Function(c) c.ResidentialAddress).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
-          .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
-          .Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber).AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
+          .Helpers.ReadOnlyRowFor(Function(c) c.InvestorName)
+          .Helpers.ReadOnlyRowFor(Function(c) c.AccountName)
+          .Helpers.ReadOnlyRowFor(Function(c) c.ThirdPartyIDNo)
+          .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
+          .Helpers.ReadOnlyRowFor(Function(c) c.IDTypeID)
+          .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
+          .Helpers.ReadOnlyRowFor(Function(c) c.CellPhone)
+          .Helpers.ReadOnlyRowFor(Function(c) c.ResidentialAddress)
+          .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
+          .Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber)
           .Helpers.ReadOnlyRowFor(Function(c) c.BankName)
           .Helpers.ReadOnlyRowFor(Function(c) c.BranchCode)
           .Helpers.ReadOnlyRowFor(Function(c) c.AccountNo)
@@ -215,9 +210,13 @@
 
       if (doc.AuthType._latestValue && doc.AuthType._latestValue === 1) {
         return '../Singular/Images/IconAuth.png';
-      } else if (doc.AuthType._latestValue && doc.AuthType._latestValue !== 1) {
+      } else if (doc.AuthType._latestValue && doc.AuthType._latestValue === 2) {
         return '../Singular/Images/IconError.png';
       } else if (doc.AuthType && doc.AuthType === 1) {
+        return '../Singular/Images/IconAuth.png';
+      } else if (doc.AuthType && doc.AuthType === 2) {
+        return '../Singular/Images/IconError.png';
+      } else if (doc.AuthType() && doc.AuthType() === 1) {
         return '../Singular/Images/IconAuth.png';
       } else {
         return '../Singular/Images/IconError.png';
@@ -227,14 +226,12 @@
     var HideRejectionReason = function (doc) {
       if (doc.AuthType && doc.AuthType === 1) {
         return false;
+      } else if (doc.AuthType && doc.AuthType === 2) {
+        return true
       } else if (doc.AuthType() && doc.AuthType === 1) {
         return false;
       }
       return ValidDocumentTypes.indexOf(doc.DocumentTypeID()) !== -1 || doc.AuthType() === 1;
-    }
-
-    var CantAuthoriseDocumentType = function (doc) {
-      return ValidDocumentTypes.indexOf(doc.DocumentTypeID()) === -1;
     }
 
     var CanAuthoriseDocumentType = function (doc) {
@@ -353,7 +350,7 @@
           Singular.AddMessage(3, 'Save', 'Saved Successfully.').Fade(2000);
           setTimeout(Refetch(data.InvestorID), 2000)
         } else {
-          Singular.AddMessage(2, 'Warning', 'Please make sure the document type is selected and that the document is loaded before saving.').Fade(5000);
+          Singular.ShowMessage('Save Failed', result.ErrorText);
         }
       });
     }

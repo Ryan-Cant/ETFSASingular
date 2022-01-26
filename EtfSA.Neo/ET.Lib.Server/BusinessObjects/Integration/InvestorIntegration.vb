@@ -105,11 +105,11 @@ Namespace Integration
         For Each Doc In FICADocs
           Dim Document = Singular.Documents.Document.GetDocument(Doc.DocumentID)
           Select Case Doc.DocumentTypeID
-            Case CommonData.Enums.DocumentType.Identity
+            Case Enums.DocumentType.Identity
               .Add(New ThisIsMeAPI.ThisIsMeFile(ThisIsMeAPI.module.identity, Document.Document, Document.DocumentName))
-            Case CommonData.Enums.DocumentType.ProofOfAddress
+            Case Enums.DocumentType.ProofOfAddress
               .Add(New ThisIsMeAPI.ThisIsMeFile(ThisIsMeAPI.module.address, Document.Document, Document.DocumentName))
-            Case CommonData.Enums.DocumentType.BankStatement
+            Case Enums.DocumentType.BankStatement
               .Add(New ThisIsMeAPI.ThisIsMeFile(ThisIsMeAPI.module.bank_account, Document.Document, Document.DocumentName))
           End Select
 
@@ -147,9 +147,9 @@ Namespace Integration
 
           Dim TIMResponseError As Boolean = False
 
-          If DocumentTypeID = CommonData.Enums.DocumentType.Identity Then
+          If DocumentTypeID = Enums.DocumentType.Identity Then
             'ThisIsMeAPI.AppendIdentityModule()
-          ElseIf DocumentTypeID = CommonData.Enums.DocumentType.ProofOfAddress Then
+          ElseIf DocumentTypeID = Enums.DocumentType.ProofOfAddress Then
             'ThisIsMeAPI.AppendAddressModule()
           Else
             Return False

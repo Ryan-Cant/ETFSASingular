@@ -1,7 +1,7 @@
 Public Class CommonData
   Inherits Singular.CommonData.CommonDataBase(Of ETCachedLists)
 
-  Public Const VersionNo As String = "2.0.0.3"
+  Public Const VersionNo As String = "2.0.0.4"
 
   <Serializable()>
   Public Class ETCachedLists
@@ -183,6 +183,15 @@ Public Class CommonData
       End Get
     End Property
 
+    Public ReadOnly Property RODocumentTypeBankingList As Maintenance.RODocumentTypeList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.RODocumentTypeList,
+                            Function()
+                              Return Maintenance.RODocumentTypeList.GetRODocumentTypeBankingList
+                            End Function)
+      End Get
+    End Property
+
     Public ReadOnly Property ROInstrumentProviderList As Maintenance.ROInstrumentProviderList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentProviderList,
@@ -320,16 +329,6 @@ Public Class CommonData
 
     End Enum
 
-    Public Enum DocumentType As Integer
-      Identity = 1
-      ProofOfAddress = 2
-      BankStatement = 3
-      ProofOfBankingDetail = 4
-      TaxDocument = 5
-      DebitOrderAuthority = 8
-      ThirdPartyDebitOrderAuthority = 9
-    End Enum
-
     Public Enum MaintenanceDocumentType As Integer
       NormalMandate = 1
       TaxFreeMandate = 2
@@ -395,19 +394,6 @@ Public Class CommonData
 
     Public Enum Country As Integer
       SouthAfrica = 1
-    End Enum
-
-    Public Enum BankingDocuments As Integer
-      BankStatement = 3
-      ProofOfBankingDetails = 4
-      DebitOrderAuthority = 8
-      ThirdPartyDebitOrderAuthority = 9
-    End Enum
-
-    Public Enum NonBankingDocuments As Integer
-      ID = 1
-      ProofOfAddress = 2
-      TaxDocument = 5
     End Enum
 
   End Class

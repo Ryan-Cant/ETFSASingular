@@ -94,17 +94,6 @@ Namespace CallCentre.Documents
       End Get
     End Property
 
-    Public Shared ThirdPartyIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ThirdPartyInd, "Third Party", False)
-    ''' <summary>
-    ''' Gets the Document Type value
-    ''' </summary>
-    <Display(Name:="Third Party", Description:="")>
-    Public ReadOnly Property ThirdPartyInd() As Boolean
-      Get
-        Return GetProperty(ThirdPartyIndProperty)
-      End Get
-    End Property
-
     <Singular.DataAnnotations.DropDownWeb(GetType(AuthTypes))>
     Public Property AuthType As Integer
 
@@ -212,7 +201,6 @@ Namespace CallCentre.Documents
         'End If
         mIsIDDocument = .GetBoolean(9)
         LoadProperty(CreatedByProperty, Singular.Misc.ZeroNothing(.GetInt32(10)))
-        LoadProperty(ThirdPartyIndProperty, .GetBoolean(11))
       End With
 
       MarkAsChild()

@@ -16,8 +16,6 @@ Namespace Investors
   <Serializable()>
   Public Class InvestorBankDetailDocument
     Inherits ETBusinessBase(Of InvestorBankDetailDocument)
-    'Implements Singular.Documents.IDocumentProvider
-
 
 #Region " Properties and Methods "
 
@@ -81,7 +79,7 @@ Namespace Investors
     ''' Gets and sets the Document Type value
     ''' </summary>
     <Display(Name:="Document Type", Description:=""), Required(ErrorMessage:="Document Type required"),
-     Singular.DataAnnotations.DropDownWeb(GetType(CommonData.Enums.BankingDocuments))>
+     Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.RODocumentTypeList))>
     Public Property DocumentTypeID() As Integer?
       Get
         Return GetProperty(DocumentTypeIDProperty)

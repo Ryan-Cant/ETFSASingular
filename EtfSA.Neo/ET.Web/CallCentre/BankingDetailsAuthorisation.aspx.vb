@@ -55,6 +55,7 @@ Public Class BankingDetailsAuthorisationVM
     FilteredInvestorList = New InvestorList
 
     ClientDataProvider.AddDataSource("BankList", ET.Lib.CommonData.Lists.BankList, False)
+    ClientDataProvider.AddDataSource("RODocumentTypeList", ET.Lib.CommonData.Lists.RODocumentTypeBankingList, False)
   End Sub
 
   Protected Overrides Sub HandleCommand(Command As String, CommandArgs As Singular.Web.CommandArgs)
@@ -117,9 +118,9 @@ Public Class BankingDetailsAuthorisationVM
     Try
       Dim result = New Singular.Web.Result
 
-      Dim ValidInvestorDocuments As New List(Of Integer)({CommonData.Enums.DocumentType.BankStatement, CommonData.Enums.DocumentType.DebitOrderAuthority, CommonData.Enums.DocumentType.ProofOfBankingDetail})
+      Dim ValidInvestorDocuments As New List(Of Integer)({Api.Models.Enums.DocumentType.BankStatement, Api.Models.Enums.DocumentType.DebitOrderAuthority, Api.Models.Enums.DocumentType.ProofOfBankingDetail})
 
-      If Investor.ThirdPartyInd AndAlso Not InvestorBankDetailDocument.DocumentTypeID = CommonData.Enums.DocumentType.ThirdPartyDebitOrderAuthority Then
+      If Investor.ThirdPartyInd AndAlso Not InvestorBankDetailDocument.DocumentTypeID = Api.Models.Enums.DocumentType.ThirdPartyDebitOrderAuthority Then
         result.ErrorText = "Only 3rd party debit order authority documents can be uploaded for third parties"
         result.Success = False
         Return result
@@ -151,7 +152,7 @@ Public Class BankingDetailsAuthorisationVM
   End Function
 
   <Singular.Web.WebCallable>
-  Public Shared Function Update(ByVal InvestorBankDetailDocumentID As Integer, AuthType As Integer, RejectReason As String, ByVal IDNo As String, ByVal DocumentTypeID As Integer) As Singular.Web.Result
+  Public Shared Function Update(ByVal InvestorBankDetailDocumentID As Integer, AuthType As Integer, RejectReason As String, ByVal IDNo As String) As Singular.Web.Result
 
     Return New Singular.Web.Result(
   Function()

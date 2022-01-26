@@ -195,9 +195,18 @@ Public Class DocumentAuthorisationVM
   Public Shared Function SaveInvestorDocumentList(ROInvestorList As ROInvestorList) As Singular.Web.SaveResult
     Dim NewRecordInd = False
 
+    Dim InvalidDocumentTypes As New List(Of Integer)
+
+    For Each docType In ET.Lib.CommonData.Lists.RODocumentTypeBankingList
+      InvalidDocumentTypes.Add(docType.DocumentTypeID)
+    Next
+
     For Each investor As ROInvestor In ROInvestorList
       For Each document As RODocument In investor.RODocumentList
         If document.IsNew AndAlso document.DocumentTypeID <> 0 Then
+          If InvalidDocumentTypes.Contains(document.DocumentTypeID) Then
+            Return New Singular.Web.SaveResult(False) With {.ErrorText = "You cannot upload banking documents on this page. </br> To upload banking documents, please navigate to the <a href=./BankingDetailsAuthorisation.aspx>Banking Detail Authorisation</a> screen"}
+          End If
           NewRecordInd = True
         End If
       Next

@@ -38,17 +38,6 @@ Namespace CallCentre.Documents
 
     End Function
 
-    Public Function GetItemByThirdParty(InvestorID As Integer, ThirdPartyInd As Boolean) As ROInvestor
-
-      For Each child As ROInvestor In Me
-        If child.InvestorID = InvestorID AndAlso child.ThirdPartyInd = ThirdPartyInd Then
-          Return child
-        End If
-      Next
-      Return Nothing
-
-    End Function
-
     Public Overrides Function ToString() As String
 
       Return "s"
@@ -140,7 +129,6 @@ Namespace CallCentre.Documents
             parent = Me.GetItem(sdr.GetInt32(1))
           End If
           If parent.ChildListIndentifierInd = False Then
-            parent = Me.GetItemByThirdParty(sdr.GetInt32(1), sdr.GetBoolean(11))
             parent.RODocumentList.RaiseListChangedEvents = False
             parent.RODocumentList.Add(RODocument.GetRODocument(sdr))
             parent.RODocumentList.RaiseListChangedEvents = True

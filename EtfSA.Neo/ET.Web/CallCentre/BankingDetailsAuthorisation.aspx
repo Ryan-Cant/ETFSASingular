@@ -1,5 +1,6 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master"
   CodeBehind="BankingDetailsAuthorisation.aspx.vb" Inherits="ET.Web.BankingDetailsAuthorisation" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
   <link rel="text/javascript" href="../Scripts/Pages/BankDetailsAuthorisation.js" />
 </asp:Content>
@@ -146,9 +147,14 @@
   <script type="text/javascript">
 
     var DisAddBtn = function (ibd) {
+      var validBankingDocumentTypes = [3,4,8];
       var authorisedCount = 0;
       for (var i = 0; i < ibd.InvestorBankDetailDocumentList().length; i++) {
-        if (ibd.InvestorBankDetailDocumentList()[i].AuthType() != 2) {
+        if (ibd.InvestorBankDetailDocumentList()[i].AuthType() != 2 && validBankingDocumentTypes.indexOf(ibd.InvestorBankDetailDocumentList()[i].DocumentTypeID()) !== -1) {
+          validBankingDocumentTypes = validBankingDocumentTypes.filter(function (value, index, arr) {
+            return value !== ibd.InvestorBankDetailDocumentList()[i].DocumentTypeID();
+          });
+
           authorisedCount += 1
         }
       }
@@ -189,8 +195,7 @@
                 InvestorBankDetailDocumentID: doc.InvestorBankDetailDocumentID(),
                 AuthType: doc.AuthType(),
                 RejectReason: doc.RejectReason(),
-                IDNo: Parent.IDNo(),
-                DocumentTypeID: doc.DocumentTypeID()
+                IDNo: Parent.IDNo()
               },
               function (result) {
                 if (result.Success) {
