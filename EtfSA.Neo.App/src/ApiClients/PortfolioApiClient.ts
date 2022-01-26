@@ -27,8 +27,7 @@ export interface IPortfolioApiClient {
     postPortfolio(Model: Model.PartialPlainObject<PostPortfolio>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 
     /**
-     * This method will populate the specified portfolio's Terms Accepted Date,
-     * provided a valid user password is supplied.
+     * Sets the terms and conditions date on an existing portfolio.
      */
     putPortfolioSign(Model: Model.PartialPlainObject<PortfolioSign>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 
@@ -39,10 +38,9 @@ export interface IPortfolioApiClient {
 
     /**
      * Creates a new Portfolio of the Portfolio Type specified in the request.
-     * And then populates the portfolio's Terms Accepted Date,
-     * provided a valid user password is supplied.
+     * And then populates the portfolio's Terms Accepted Date.
      */
-    portfolioOpenAndSign(Model: Model.PartialPlainObject<PortfolioSign>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
+    portfolioOpenAndSign(model: Model.PartialPlainObject<PortfolioSign>): AxiosPromise<void>;
 
     /**
     * Method used to create new portfolio for an investor.
@@ -65,6 +63,10 @@ export interface IPortfolioApiClient {
 @injectable()
 export default class PortfolioApiClient extends Data.ApiClientBase implements IPortfolioApiClient {
 
+    constructor(config = AppService.get(Types.Config)) {
+        super(`${config.apiPath}/portfolio`);
+    }
+
     public getPortfolio(PortfolioTypeID: number): AxiosPromise<Model.PlainTrackedObject<Portfolio>> {
         return this.axios.get(`${this.apiPath}?PortfolioTypeID=${PortfolioTypeID}`);
     }
@@ -78,19 +80,15 @@ export default class PortfolioApiClient extends Data.ApiClientBase implements IP
     }
 
     public putPortfolioSign(Model: Model.PartialPlainObject<PortfolioSign>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}`, Model);
+        return this.axios.post(`${this.apiPath}/sign`, Model);
     }
 
     public reinvestDividends(Model: Model.PartialPlainObject<PortfolioReinvestDividends>): AxiosPromise<void> {
         return this.axios.put(`${this.apiPath}/reinvest`, Model);
     }
 
-    public portfolioOpenAndSign(Model: Model.PartialPlainObject<PortfolioSign>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}`, Model);
-    }
-
-    constructor(config = AppService.get(Types.Config)) {
-        super(`${config.apiPath}/portfolio`);
+    public portfolioOpenAndSign(model: Model.PartialPlainObject<PortfolioSign>): AxiosPromise<void> {
+        return this.axios.post(`${this.apiPath}/open-signed`, model);
     }
 
     public portfolioOpen(PortfolioSign: Model.PlainObject<PortfolioSign>): AxiosPromise<Model.PlainObject<APIResponse>> {

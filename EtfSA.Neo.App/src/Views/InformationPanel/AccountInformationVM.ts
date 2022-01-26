@@ -1,4 +1,4 @@
-import {  ITaskRunner, NeoModel } from "@singularsystems/neo-core";
+import {  EnumHelper, ITaskRunner, NeoModel } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
 import InvestorBankDetail from "../../Models/Base/InvestorBankDetail";
 import InvestorTaxDetail from "../../Models/Base/InvestorTaxDetail";
@@ -13,6 +13,9 @@ import AppLayout from "../../Services/AppLayout";
 import { InfoPanelController } from "../../App/Components/InfoPanel";
 import InvestorLinkedPortfolioLookup from "../../Models/Investors/InvestorLinkedPortfolioLookup";
 import InvestmentInfoVM from "./Components/InvestmentInfoVM";
+import { PortfolioSign } from "../../Models/Registration/Portfolio";
+import { PortfolioType } from "../../Models/Portfolio/PortfolioType";
+import { MaintenanceDocumentType } from "../../Models/Base/Enums/MaintenanceDocumentType";
 
 export enum InfoPanelView {
     Identity = 1,
@@ -29,7 +32,8 @@ export default class AccountInformationVM extends Views.ViewModelBase {
         public appInvestorData: AppInvestorData,
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
-        private routingState = AppService.get(Types.Neo.Routing.GlobalRoutingState)) {
+        public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
+        public portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient)) {
         super();
     }
 
@@ -194,5 +198,39 @@ export default class AccountInformationVM extends Views.ViewModelBase {
 
     // New Investment
 
+    public newInvestmentCommand: PortfolioSign | null = null;
+
+    public beginNewInvestment(portfolioTypeId: number) {
+        this.newInvestmentCommand = new PortfolioSign();
+        this.newInvestmentCommand.portfolioTypeID = portfolioTypeId;
+        // TODO: need portfolio type to document type mapping.
+        this.newInvestmentCommand.maintenanceDocumentType = portfolioTypeId === PortfolioType.Discretionary ? 
+            MaintenanceDocumentType.NormalMandate : 
+            MaintenanceDocumentType.TaxFreeMandate;
+
+        this.panelController.forward("StartInvestment");
+    }
+
+    public createInvestment() {
+
+        this.taskRunner.run(async () => {
+            if (this.newInvestmentCommand) {
+                const accountName = EnumHelper.getItemMetadata(PortfolioType, this.newInvestmentCommand.portfolioTypeID).display;
+
+                await this.portfolioApiClient.portfolioOpenAndSign(this.newInvestmentCommand.toJSObject());
+                this.notifications.addSuccess("Open account", `Your ${accountName} account has been opened.`, NotificationDuration.Standard);
+
+                if (this.appInvestorData?.investor) {
+                    // Add the new portfolio to the cached local data, and select the account.
+                    const lookup = new InvestorLinkedPortfolioLookup();
+                    lookup.portfolioTypeID = this.newInvestmentCommand.portfolioTypeID;
+                    lookup.portfolioType = accountName;
     
+                    this.appInvestorData!.investor.portfolioList.push(lookup);
+                    this.panelController.beginHideInfoPanel();
+                    this.appInvestorData.selectedPortfolio = lookup;
+                }
+            }
+        });
+    }
 }

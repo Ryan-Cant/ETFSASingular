@@ -57,6 +57,14 @@ Namespace Security
     ''' </summary>
     Public Property ContractIdMapping As Dictionary(Of Integer, ContractSummary)
 
+    Public Function AssertInvestorID() As Integer
+      If Me.InvestorID Is Nothing Then
+        Throw New UnauthorizedAccessException("Investor is required for this operation.")
+      End If
+
+      Return Me.InvestorID
+    End Function
+
     ''' <summary>
     ''' Marks the user as not first time login. This should be called after the user has gone to any page / or whatever process needs to run for first time users.
     ''' </summary>

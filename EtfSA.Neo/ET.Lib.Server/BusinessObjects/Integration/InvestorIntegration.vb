@@ -748,30 +748,20 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreateAndSignPortfolio(Investor As Investors.Investor, PortfolioTypeID As Integer) As Guid
+    Public Shared Function CreateAndSignPortfolio(InvestorID As Integer, PortfolioTypeID As Integer) As Guid
 
-      Dim OTP = Security.Crypto.GenerateOTP()
+      Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdCreateAndSignPortfolio]")
+      cProc.Parameters.AddWithValue("@InvestorID", InvestorID)
+      cProc.Parameters.AddWithValue("@PortfolioTypeID", PortfolioTypeID)
+      cProc.CommandType = CommandType.StoredProcedure
+      cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+      cProc = cProc.Execute()
 
-      If Not IsNothing(Investor) Then
-
-        Dim cProc2 As Singular.CommandProc = Nothing
-        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdCreateAndSignPortfolio]")
-        cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
-        cProc.Parameters.AddWithValue("@PortfolioTypeID", PortfolioTypeID)
-        cProc.CommandType = CommandType.StoredProcedure
-        cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
-        cProc2 = cProc.Execute()
-
-        If IsNothing(cProc2) OrElse cProc2.DataRow(0) = "" Then
-
-          Return Guid.Empty
-        Else
-          Return Guid.Parse(cProc2.DataRow(0))
-        End If
-      Else
+      If IsNothing(cProc) OrElse cProc.DataRow(0) = "" Then
 
         Return Guid.Empty
-
+      Else
+        Return Guid.Parse(cProc.DataRow(0))
       End If
 
     End Function

@@ -33,7 +33,7 @@ export interface IRecurringTradeRequestApiClient extends Data.IReadApiClient<Rec
 export default class RecurringTradeRequestApiClient extends Data.ReadApiClient<RecurringTradeRequest, string> implements IRecurringTradeRequestApiClient {
 
     constructor (config = AppService.get(Types.Config)) {
-        super(`${config.apiPath}/RecurringTradeRequest`);
+        super(`${config.apiPath}/debit-orders`);
     }
 
     public getRecurringTradeRequestList(portfolioTypeID: number): AxiosPromise<Array<Model.PlainTrackedObject<RecurringTradeRequest>>> {

@@ -3,14 +3,20 @@
   public class RecurringTradeRequest : APIModelBase
   {
     public int RecurringTradeRequestID { get; set; }
+
     public int PortfolioID { get; set; }
 
     /// <summary>
     /// Unique Portfolio Type Identifier from the Portfolio Types list.
     /// </summary>
     public int PortfolioTypeID { get; set; }
+
     public int DebitOrderDay { get; set; }
+
     public int InstrumentID { get; set; }
+
+    public string InstrumentName { get; set; }
+
     public decimal Amount { get; set; }
   }
 

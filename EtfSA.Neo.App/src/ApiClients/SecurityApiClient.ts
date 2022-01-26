@@ -49,14 +49,19 @@ export interface ISecurityApiClient {
     changePassword(passwordDetails: Model.PartialPlainObject<ChangePassword>): AxiosPromise<string>;
 
     /**
+     * Sends an otp to the logged in investor.
+     */
+    sendOtp(): AxiosPromise<void>;
+
+    /**
      * Method to verify OTP.
      * This method requires the OTP and the Registration ID.
      */
     checkRegistrationOTPVerification(OTPRegistrationVerification: Model.PartialPlainObject<OTPRegistrationVerification>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 
     /**
-     * Method to verify OTP.
-     * This method requires the OTP and the Registration ID.
+     * Sends an otp to a user who is busy registering.
+     * This differs from 'send-otp' in that there is no investor record at this point.
      */
     resendOtp(OTPRegistrationVerification: Model.PartialPlainObject<OTPRegistrationVerification>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 
@@ -96,6 +101,10 @@ export default class SecurityApiClient extends Data.ApiClientBase implements ISe
 
     public changePassword(passwordDetails: Model.PartialPlainObject<ChangePassword>): AxiosPromise<string> {
         return this.axios.post(`${this.apiPath}/change-password`, passwordDetails);
+    }
+
+    sendOtp(): AxiosPromise<void> {
+        return this.axios.post(`${this.apiPath}/send-otp`);
     }
 
     public checkRegistrationOTPVerification(OTPRegistrationVerification: Model.PartialPlainObject<OTPRegistrationVerification>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {

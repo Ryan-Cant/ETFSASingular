@@ -11,6 +11,8 @@ import { PortfolioType } from '../../Models/Portfolio/PortfolioType';
 import InvestorLookup from '../../Models/Investors/InvestorLookup';
 import { EnumHelper } from '@singularsystems/neo-core';
 import InvestmentInfo from './Components/InvestmentInfo.tsx';
+import { PortfolioSign } from '../../Models/Registration/Portfolio';
+import ClickLink from '../../App/Components/ClickLink';
 
 interface IAccountInformationProps {
    viewModel: AccountInformationVM;
@@ -52,7 +54,9 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
                             <InvestmentInfo viewModel={viewModel.investmentVM} />}
 
                         <InfoPanelColumn name="StartInvestment" renderBackLink>
-
+                            <Neo.Loader task={this.props.viewModel.taskRunner}>
+                                {viewModel.newInvestmentCommand && this.renderStartInvestment(viewModel.newInvestmentCommand)}
+                            </Neo.Loader>
                         </InfoPanelColumn>
                     </div>
                 </InfoPanel>
@@ -92,18 +96,39 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
         )
     }
 
-    private renderStartInvestment() {
+    private renderStartInvestment(newInvestment: PortfolioSign) {
+        const viewModel = this.props.viewModel,
+            portfolioTypeName = EnumHelper.getItemMetadata(PortfolioType, newInvestment.portfolioTypeID).display;
 
+        return (
+            <div>
+                <h4>Open {portfolioTypeName} Account</h4>
+
+                <p>Please read and accept the investment mandate to open your {portfolioTypeName.toLowerCase()} investment account.</p>
+
+                <ClickLink onClick={() => this.props.viewModel.documentApiClient.downloadMaintenanceDocument(newInvestment.maintenanceDocumentType, viewModel.taskRunner)}>
+                    View full mandate
+                </ClickLink>
+
+                <Neo.Form model={newInvestment} onSubmit={() => viewModel.createInvestment()}>
+                    <Neo.FormGroup className="mt-3" bind={newInvestment.meta.acceptTerms} label="I have read and agree to the investment mandate" />
+
+                    <Neo.Button className="mt-1" isSubmit>Start Investing</Neo.Button>
+                </Neo.Form>
+            </div>
+            
+        )
     }
 
     private renderInvestmentLink(investor: InvestorLookup, portfolioType: PortfolioType) {
-        const portfolio = investor.portfolioList.find(c => c.portfolioTypeID === portfolioType);
+        const viewModel = this.props.viewModel, 
+            portfolio = investor.portfolioList.find(c => c.portfolioTypeID === portfolioType);
 
         const portfolioTypeName = EnumHelper.getItemMetadata(PortfolioType, portfolioType).display;
 
         return this.renderMainLink(
             portfolioTypeName, 
-            () => portfolio ? this.props.viewModel.selectPortfolio(portfolio) : undefined, 
+            () => portfolio ? viewModel.selectPortfolio(portfolio) : viewModel.beginNewInvestment(portfolioType), 
             portfolio ? undefined : "fa-plus",
             portfolio ? undefined : `Open ${portfolioTypeName} account`);
     }

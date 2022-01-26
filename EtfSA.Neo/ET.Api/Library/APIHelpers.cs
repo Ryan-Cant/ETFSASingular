@@ -27,6 +27,10 @@
       }
     }
 
+    /// <summary>
+    /// Ensures the result is successfull. 
+    /// A bad request http exception is thrown if the object being saved was not valid. A normal exception is thrown otherwise which will result in a 500 http response.
+    /// </summary>
     public static void AssertSaveResult(SaveHelper saveHelper)
     {
       if (!saveHelper.Success)

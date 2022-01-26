@@ -21,6 +21,8 @@ import OldSiteIntegration from './Services/OldSiteIntegration';
 import UserInformationVM from './Views/InformationPanel/UserInformationVM';
 import { IFAQApiClient } from './ApiClients/FAQApiClient';
 import { IStatementApiClient } from './ApiClients/StatementApiClient';
+import { IRecurringTradeRequestApiClient } from './ApiClients/RecurringTradeRequestApiClient';
+import OtpService from './Services/OtpService';
 
 const Types = {
     ApiClients: {
@@ -36,7 +38,8 @@ const Types = {
         CountryApiClient: new AppServices.ServiceIdentifier<ICountryApiClient>("CountryApiClient"),
         CatalogueApiClient: new AppServices.ServiceIdentifier<ICatalogueApiClient>("CatalogueApiClient"),
         FAQApiClient: new AppServices.ServiceIdentifier<IFAQApiClient>("FAQApiClient"),
-        StatementApiClient: new AppServices.ServiceIdentifier<IStatementApiClient>("StatementApiClient")
+        StatementApiClient: new AppServices.ServiceIdentifier<IStatementApiClient>("StatementApiClient"),
+        RecurringTradeRequestApiClient: new AppServices.ServiceIdentifier<IRecurringTradeRequestApiClient>("RecurringTradeRequestApiClient")
     },
     Services: {
         AppAuthenticationService: AppServices.NeoTypes.Security.AuthenticationService.asType<HeaderTokenAuthService>(),
@@ -45,6 +48,7 @@ const Types = {
         RouteService: new AppServices.ServiceIdentifier<RouteService>("Services.RouteService"),
         CurrentInvestorService: new AppServices.ServiceIdentifier<CurrentInvestorService>("Services.CurrentInvestorService"),
         OldSiteIntegration: new AppServices.ServiceIdentifier<OldSiteIntegration>("Services.OldSiteIntegration"),
+        OtpService: new AppServices.ServiceIdentifier<OtpService>("Services.OtpService"),
         UserInformationVM: new AppServices.ServiceIdentifier<UserInformationVM>("Services.UserInformationVM")
     },
     Config: AppServices.NeoTypes.Config.ConfigModel.asType<AppConfig>(),

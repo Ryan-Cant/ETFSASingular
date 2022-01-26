@@ -14,6 +14,10 @@
     public List<APIValidationMessage> APIValidationMessageList { get; set; }
     public string AdditionalData { get; set; }
 
+    /// <summary>
+    /// Ensures the result is successfull.
+    /// Throws a bad request http exception if not.
+    /// </summary>
     public void Assert()
     {
       if (!Success)

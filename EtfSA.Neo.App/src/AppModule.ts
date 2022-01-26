@@ -28,6 +28,8 @@ import OldSiteIntegration from './Services/OldSiteIntegration';
 import UserInformationVM from './Views/InformationPanel/UserInformationVM';
 import FAQApiClient from './ApiClients/FAQApiClient';
 import StatementApiClient from './ApiClients/StatementApiClient';
+import RecurringTradeRequestApiClient from './ApiClients/RecurringTradeRequestApiClient';
+import OtpService from './Services/OtpService';
 
 const appModule = new AppServices.Module("App", container => {
 
@@ -54,6 +56,7 @@ const appModule = new AppServices.Module("App", container => {
     container.bind(Types.ApiClients.CatalogueApiClient).to(CatalogueApiClient).inSingletonScope();
     container.bind(Types.ApiClients.FAQApiClient).to(FAQApiClient).inSingletonScope();
     container.bind(Types.ApiClients.StatementApiClient).to(StatementApiClient).inSingletonScope();
+    container.bind(Types.ApiClients.RecurringTradeRequestApiClient).to(RecurringTradeRequestApiClient).inSingletonScope();
 
     // Services
     container.bind(Types.Services.AppDataCache).to(AppDataService).inSingletonScope();
@@ -61,6 +64,7 @@ const appModule = new AppServices.Module("App", container => {
     container.bind(Types.Services.RouteService).to(RouteService).inSingletonScope();
     container.bind(Types.Services.CurrentInvestorService).to(CurrentInvestorService).inSingletonScope();
     container.bind(Types.Services.OldSiteIntegration).to(OldSiteIntegration).inSingletonScope();
+    container.bind(Types.Services.OtpService).to(OtpService).inSingletonScope();
     container.bind(Types.Services.UserInformationVM).to(UserInformationVM).inSingletonScope();
 
     // Components

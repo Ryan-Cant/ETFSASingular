@@ -297,6 +297,16 @@
     }
 
     /// <summary>
+    /// Sends an otp to the logged in investor.
+    /// </summary>
+    [HttpPost]
+    [Route("send-otp")]
+    public void SendOTP()
+    {
+
+    }
+
+    /// <summary>
     /// Method to verify OTP.
     /// This method requires the OTP and the Registration ID.
     /// </summary>
@@ -332,10 +342,9 @@
     }
 
     /// <summary>
-    /// Method to verify OTP.
-    /// This method requires the OTP and the Registration ID.
-    /// </summary>
-    /// <param name="Registration"></param>   
+    /// Sends an otp to a user who is busy registering.
+    /// This differs from 'send-otp' in that there is no investor record at this point.
+    /// </summary>  
     [AllowAnonymous]
     [HttpPost]
     [Route("resend-otp")]

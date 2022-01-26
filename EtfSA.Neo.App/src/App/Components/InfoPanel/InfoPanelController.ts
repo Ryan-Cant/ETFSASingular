@@ -102,6 +102,10 @@ export default class InfoPanelController extends ModelBase {
         });
     }
 
+    public removeCurrentHistory() {
+        this.history.pop();
+    }
+
     private beginSlide() {
         this._slideAnimationActive = true;
         if (this._slideAnimationTimer) {

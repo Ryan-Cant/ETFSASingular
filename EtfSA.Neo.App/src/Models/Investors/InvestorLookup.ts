@@ -18,6 +18,7 @@ export default class InvestorLookup extends LookupBase {
 
     public hasRecurringTradeRequest: boolean = false;
 
+    @Attributes.Observable()
     public portfolioList = new List(InvestorLinkedPortfolioLookup);
 
     // Client only properties / methods

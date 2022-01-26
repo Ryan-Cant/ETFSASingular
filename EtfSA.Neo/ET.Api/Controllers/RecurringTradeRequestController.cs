@@ -54,6 +54,7 @@
             RecurringTradeRequest.PortfolioID = (int)Detail.GetParent().PortfolioID;
             RecurringTradeRequest.DebitOrderDay = Detail.GetParent().DebitOrderDay;
             RecurringTradeRequest.InstrumentID = (int)Detail.InstrumentID;
+            RecurringTradeRequest.InstrumentName = Detail.InstrumentName;
             RecurringTradeRequest.Amount = Detail.Amount;
             RecurringTradeRequest.PortfolioTypeID = portfolioTypeID;
             RecurringTradeRequestList.Add(RecurringTradeRequest);
@@ -72,10 +73,12 @@
     [Route("create")]
     public void PostRecurringTradeRequest([FromBody] Models.RecurringTradeRequestPost model)
     {
-      // First Check OTP
-      var OTPCheck = APIHelpers.VerifyOTP(model.OTP);
-
-      OTPCheck.Assert();
+      if (model.InstrumentID != null)
+      {
+        // OTP is only required when changing the amount on an instrument.
+        var OTPCheck = APIHelpers.VerifyOTP(model.OTP);
+        OTPCheck.Assert();
+      }
 
       var rtr = ET.Lib.Integration.InvestorIntegration.CreateRecurringTradeRequest(model.PortfolioTypeID, model.DebitOrderDay, model.InstrumentID, model.Amount);
 

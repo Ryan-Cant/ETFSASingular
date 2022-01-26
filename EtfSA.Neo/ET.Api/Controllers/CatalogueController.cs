@@ -24,5 +24,29 @@
         Regions = APIHelpers.BuildList<Region>(Lib.CommonData.Lists.RORegionList),
       };
     }
+
+    /// <summary>
+    /// Returns all Trade Costs and Rates
+    /// </summary>
+    [HttpGet]
+    [Route("trade-costs")]
+    public TradeCost GetTradeCosts()
+    {
+      var Model = new TradeCost();
+      var obj = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.GeneralSettings>();
+
+      Model.StrateCostPercentage = obj.StrateCostPercentage;
+      Model.StrateCostMin = obj.StrateCostMin;
+      Model.StrateCostMax = obj.StrateCostMax;
+      Model.InvestorProtectionLevy = obj.InvestorProtectionLevy;
+      Model.Vat = obj.Vat;
+      Model.STT = obj.STT;
+      Model.CSDPCost = obj.CSDPCost;
+      Model.Brokerage = obj.Brokerage;
+      Model.MoneyMarkedRate = obj.MoneyMarkedRate;
+      Model.MinLumpSumAmount = obj.MinLumpSumAmount;
+      Model.AnnualContributionLimit = obj.AnnualContributionLimit;
+      return Model;
+    }
   }
 }

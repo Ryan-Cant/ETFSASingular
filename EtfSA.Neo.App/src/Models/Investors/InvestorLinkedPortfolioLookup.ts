@@ -1,4 +1,5 @@
-import { Attributes, LookupBase, NeoModel } from '@singularsystems/neo-core';
+import { Attributes, List, LookupBase, NeoModel } from '@singularsystems/neo-core';
+import { RecurringTradeRequest } from '../Base/RecurringTradeRequest';
 
 @NeoModel
 export default class InvestorLinkedPortfolioLookup extends LookupBase {
@@ -13,10 +14,11 @@ export default class InvestorLinkedPortfolioLookup extends LookupBase {
 
     public reinvestDividends: boolean = false;
 
-    @Attributes.Nullable()
+    @Attributes.Observable()
     @Attributes.Integer()
     public debitOrderDay: number | null = null;
 
+    @Attributes.Observable()
     @Attributes.Nullable()
     @Attributes.Float()
     public debitOrderAmount: number | null = null;
@@ -29,4 +31,12 @@ export default class InvestorLinkedPortfolioLookup extends LookupBase {
     protected onDeserialiseCompleted(wasCreated: boolean): void {
         this.pendingReinvestDividends = this.reinvestDividends;
     }
+
+    public get totalDebitOrderAmount() {
+        return this.debitOrderList.sum(c => c.amount);
+    }
+
+    // This is populated when managing debit orders.
+    public hasFetchedDebitOrders = false;
+    public debitOrderList = new List(RecurringTradeRequest);
 }

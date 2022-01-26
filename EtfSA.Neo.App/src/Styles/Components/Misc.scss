@@ -30,6 +30,10 @@ pre {
     }
 }
 
+.space-between {
+    display: flex;
+    justify-content: space-between;
+}
 
 .btn {
     min-width: 128px;

@@ -364,7 +364,6 @@
     <Compile Include="Controllers\SecurityController.cs" />
     <Compile Include="Controllers\StatementController.cs" />
     <Compile Include="Controllers\StrategyController.cs" />
-    <Compile Include="Controllers\TradeCostsController.cs" />
     <Compile Include="Controllers\TradeRequestController.cs" />
     <Compile Include="Controllers\TradeTypeController.cs" />
     <Compile Include="ExceptionFilter.cs" />
