@@ -72,10 +72,6 @@
               .AddBinding(Singular.Web.KnockoutBindingString.visible, "CanAuthoriseDocumentType($data)")
             End With
 
-            With .Helpers.HTMLTag("span", "Please navigate to <a href=./BankingDetailsAuthorisation.aspx>Banking Detail Authorisation screen<a/> to update these details.")
-              .AddBinding(Singular.Web.KnockoutBindingString.visible, "CantAuthoriseDocumentType($data)")
-            End With
-
             With .Helpers.HTMLTag("span", "Updating...")
               .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ET.Lib.CommonData.Enums.DocumentUploadStage.Busy)
             End With
@@ -237,10 +233,6 @@
         return false;
       }
       return ValidDocumentTypes.indexOf(doc.DocumentTypeID()) !== -1 || doc.AuthType() === 1;
-    }
-
-    var CantAuthoriseDocumentType = function (doc) {
-      return ValidDocumentTypes.indexOf(doc.DocumentTypeID()) === -1 && doc.Done() !== 2 && doc.IsNew() === false;
     }
 
     var CanAuthoriseDocumentType = function (doc) {
