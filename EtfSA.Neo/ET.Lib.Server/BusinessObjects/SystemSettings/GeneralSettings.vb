@@ -19,6 +19,13 @@ Namespace SystemSettings
       End Get
     End Property
 
+#Region "3rd Party Banking Settings"
+
+    <Category("3rd Party Banking Settings"), Display(Description:="Alert Email Addresses")>
+    Public Property AlertEmailAddresses As String = ""
+
+#End Region
+
 #Region " Hyphen Settings "
 
     <Category("Hyphen Settings"), Display(Description:="User Profile")>
