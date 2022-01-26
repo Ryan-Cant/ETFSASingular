@@ -395,19 +395,6 @@ Public Class CommonData
       SouthAfrica = 1
     End Enum
 
-    Public Enum BankingDocuments As Integer
-      BankStatement = 3
-      ProofOfBankingDetails = 4
-      DebitOrderAuthority = 8
-      ThirdPartyDebitOrderAuthority = 9
-    End Enum
-
-    Public Enum NonBankingDocuments As Integer
-      ID = 1
-      ProofOfAddress = 2
-      TaxDocument = 5
-    End Enum
-
   End Class
 
   Shared Sub New()
