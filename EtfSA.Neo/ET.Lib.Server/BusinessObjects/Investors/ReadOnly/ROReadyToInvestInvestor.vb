@@ -190,12 +190,12 @@ Namespace Investors.ReadOnly
       End Get
     End Property
 
-    Public Shared CountryIDProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.CountryID, "CountryID", "")
+    Public Shared CountryIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.CountryID)
     ''' <summary>
     ''' Gets the country
     ''' </summary>
     <Display(Name:="Country ID", Description:="The investor countryID.")>
-    Public ReadOnly Property CountryID() As String
+    Public ReadOnly Property CountryID() As Integer
       Get
         Return GetProperty(CountryIDProperty)
       End Get
@@ -261,8 +261,8 @@ Namespace Investors.ReadOnly
         LoadProperty(SuburbProperty, .GetString(13))
         LoadProperty(PostalCodeProperty, .GetString(14))
         LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(15))
-        LoadProperty(CountryIDProperty, .GetString(16))
-        LoadProperty(IDTypeIDProperty, .GetInt16(17))
+        LoadProperty(CountryIDProperty, .GetInt32(16))
+        LoadProperty(IDTypeIDProperty, .GetInt32(17))
       End With
 
     End Sub
