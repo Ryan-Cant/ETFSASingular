@@ -284,7 +284,7 @@ Namespace Scheduler
           Dim portfolio = Investors.Portfolio.GetPortfolio(sale.InvestorID, sale.PortfolioID)
           Dim investor = Investors.Investor.GetInvestor(portfolio.InvestorID)
           Dim portfoliotype = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
-          Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
+          Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd AndAlso Not f.ThirdPartyInd).FirstOrDefault
 
           Dim contract As Contract.ContractSummary = API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, portfolio.PortfolioTypeID)
           Dim bank_oid As String = Banks.GetBankAccountOID(contract, bank, investor, True)
