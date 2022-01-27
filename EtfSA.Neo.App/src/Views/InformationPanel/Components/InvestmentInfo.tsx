@@ -77,7 +77,7 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
                                 <NeoGrid.Column display={meta.instrumentName} />
                                 <NeoGrid.Column display={meta.amount} numProps={{ currencySymbol: "R" }} />
                                 <NeoGrid.ButtonColumn
-                                    editButton={{ size: "sm", variant: "light", onClick: () => viewModel.editDebitOrder(item) }}
+                                    editButton={{ size: "sm", variant: "primary", onClick: () => viewModel.editDebitOrder(item) }}
                                     deleteButton={{ size: "sm", onClick: () => this.beginCancelDebitOrder(item) }}>
                                     
                                 </NeoGrid.ButtonColumn>

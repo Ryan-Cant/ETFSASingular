@@ -19,7 +19,8 @@
     [Route("")]
     public Models.RecurringTradeRequest GetRecurringTradeRequestDetails(int portfolioTypeID)
     {
-      var Investor = ET.Lib.Investors.Investor.GetInvestor();
+      var investorId = Lib.Security.ETWebSecurity.CurrentIdentity().AssertInvestorID();
+
       var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(portfolioTypeID);
       int? PortfolioID = default;
       ET.Lib.Trades.RecurringTradeRequestList rtrl;
@@ -35,10 +36,10 @@
       }
       else
       {
-        rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(null, Investor.InvestorID);
+        rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(null, investorId);
         if (Singular.Misc.IsNullNothingOrEmpty(rtrl) || rtrl.Count == 0)
         {
-          rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(null, true, Investor.InvestorID);
+          rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(null, true, investorId);
         }
       }
 

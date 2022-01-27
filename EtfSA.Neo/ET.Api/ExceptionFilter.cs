@@ -1,4 +1,5 @@
-﻿using System.Net;
+﻿using System.Diagnostics;
+using System.Net;
 using System.Net.Http;
 using System.Web;
 using System.Web.Http;
@@ -29,17 +30,19 @@ namespace ET.Api
         {
           actionExecutedContext.Exception = new HttpResponseException(new HttpResponseMessage((HttpStatusCode)((HttpException)actionExecutedContext.Exception).GetHttpCode())
           {
-            Content = new StringContent(Models.Helpers.Serialize(Singular.Debug.RecurseExceptionMessage(actionExecutedContext.Exception) + " ErrorID: " + ErrorID))
+            Content = new StringContent(Singular.Debug.RecurseExceptionMessage(actionExecutedContext.Exception) + " ErrorID: " + ErrorID)
           });
         }
 
       }
       else
       {
+        var errorDetail = $"{(Debugger.IsAttached ? $"{Singular.Debug.RecurseExceptionMessage(actionExecutedContext.Exception)}\n" : string.Empty)}ErrorID: {ErrorID}";
+
         actionExecutedContext.Exception = new HttpResponseException(new HttpResponseMessage((HttpStatusCode)500)
-                                                    {
-                                                      Content = new StringContent("An unhandled error occurred. ErrorID: (" + ErrorID + ") : " + Singular.Debug.RecurseExceptionMessage(actionExecutedContext.Exception))
-                                                    });
+        {
+          Content = new StringContent(errorDetail)
+        });
       }
     }
   }

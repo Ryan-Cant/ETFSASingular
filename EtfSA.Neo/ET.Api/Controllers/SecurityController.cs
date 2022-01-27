@@ -303,7 +303,9 @@
     [Route("send-otp")]
     public void SendOTP()
     {
+      var investor = Investor.GetInvestor();
 
+      Lib.Integration.InvestorIntegration.SendOTP(investor);
     }
 
     /// <summary>

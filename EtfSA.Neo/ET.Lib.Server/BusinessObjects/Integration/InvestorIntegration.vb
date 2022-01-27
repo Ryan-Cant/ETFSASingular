@@ -533,18 +533,18 @@ Namespace Integration
 
 #Region " Portfolio "
 
-    Public Shared Function GetInvestorPortfolioBalance(portfolioData As InvestorPortfolioLookup, contract As ContractSummary) As GlobalAPI.Contract.PortfolioBalance
+    Public Shared Function GetInvestorPortfolioBalance(PortfolioData As InvestorPortfolioLookup, Contract As ContractSummary) As GlobalAPI.Contract.PortfolioBalance
 
       Dim ContractBalances As GlobalAPI.Contract.PortfolioBalance
 
-      Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(portfolioData.PortfolioID, True)
+      Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioData.PortfolioID, True)
 
       Dim Instruments = Maintenance.ROInstrumentList.GetROInstrumentList()
 
       Dim IRR As Decimal = 0
 
-      If contract IsNot Nothing Then
-        IRR = GlobalAPI.Contract.GetIRRCalculation(contract)
+      If Contract IsNot Nothing Then
+        IRR = GlobalAPI.Contract.GetIRRCalculation(Contract)
       End If
 
       Dim ROTranSummary As Investors.ROTransactionSummaryList
@@ -552,10 +552,10 @@ Namespace Integration
       '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
       Dim NetContributions As Decimal = 0
       Try
-        ROTranSummary = Investors.ROTransactionSummaryList.GetROTransactionSummaryList(portfolioData.IDNo, portfolioData.PortfolioTypeID)
+        ROTranSummary = Investors.ROTransactionSummaryList.GetROTransactionSummaryList(PortfolioData.IDNo, PortfolioData.PortfolioTypeID)
         NetContributions = ROTranSummary.GetNetAmount()
       Catch ex As Exception
-        Singular.Web.WebError.LogError(ex, "GetROTransactionSummaryList", "Failed to get Net Contributions Value for Investor ID: " & portfolioData.IDNo)
+        Singular.Web.WebError.LogError(ex, "GetROTransactionSummaryList", "Failed to get Net Contributions Value for Investor ID: " & PortfolioData.IDNo)
         NetContributions = 0.0
       End Try
 
@@ -568,11 +568,11 @@ Namespace Integration
       '  Dividends = 0.0
       'End Try
 
-      If contract Is Nothing Then
+      If Contract Is Nothing Then
         ContractBalances = New GlobalAPI.Contract.PortfolioBalance
       Else
         ' Get available Balance from Global Take Global's pending trades into account as well.
-        ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Instruments, contract.id)
+        ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Instruments, Contract.id)
       End If
 
       ContractBalances.IRR = IRR
@@ -906,7 +906,7 @@ Namespace Integration
     ''' <param name="CellNo">If Update is Required</param>
     ''' <returns></returns>
     ''' <remarks></remarks>
-    Public Shared Function SendOTP(Investor As Investors.Investor, Optional CommunicationPreferenceTypeID As Integer = 0, Optional CellNo As String = "") As Boolean
+    Public Shared Function SendOTP(Investor As Investors.Investor, Optional CommunicationPreferenceTypeID As Integer? = Nothing, Optional CellNo As String = "") As Boolean
 
       Dim OTP = Security.Crypto.GenerateOTP()
 
@@ -916,46 +916,49 @@ Namespace Integration
         cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
         cProc.Parameters.AddWithValue("@OTP", OTP)
         cProc.Parameters.AddWithValue("@MinutesToExpire", 5) ' Hour to Expire
-        cProc.Parameters.AddWithValue("@CommunicationPreferenceTypeID", Singular.Misc.ZeroNothingDBNull(CommunicationPreferenceTypeID))
+        cProc.Parameters.AddWithValue("@CommunicationPreferenceTypeID", Misc.NothingDBNull(CommunicationPreferenceTypeID))
         cProc.Parameters.AddWithValue("@CellNo", CellNo)
         cProc.CommandType = CommandType.StoredProcedure
         cProc = cProc.Execute()
 
-        If Singular.Misc.IsNullNothing(CommunicationPreferenceTypeID, True) Then
-          Dim OTPPreference As Investors.InvestorCommunicationPreference = Investor.InvestorCommunicationPreferenceList.GetItemByType(CommonData.Enums.CommunicationTypes.OTP)
-          If OTPPreference Is Nothing Then Return False
-          CommunicationPreferenceTypeID = OTPPreference.CommunicationPreferenceTypeID
+        If CommunicationPreferenceTypeID Is Nothing Then
+          Dim OTPPreference As InvestorCommunicationPreference = Investor.InvestorCommunicationPreferenceList.GetItemByType(CommonData.Enums.CommunicationTypes.OTP)
+          If OTPPreference IsNot Nothing Then
+            CommunicationPreferenceTypeID = OTPPreference.CommunicationPreferenceTypeID
+          ElseIf Not String.IsNullOrEmpty(Investor.EmailAddress) Then
+            CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email
+          Else
+            CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS
+          End If
         End If
 
-        If Not Singular.Misc.IsNullNothing(CommunicationPreferenceTypeID, True) Then
-          ' Send OTP
+        ' Send OTP
+        If CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email Then
 
-          If CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email Then
-            'If Investor.OTPMethod = CommonData.Enums.OTPMethod.Email Then
-            'Generate Email OTP
-            Dim Email = Singular.Emails.Email.NewEmail
-            With Email
-              .ToEmailAddress = Investor.EmailAddress
-              .Subject = "OTP"
-              .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
-                                                                                             CommonData.Enums.CommunicationPreferenceType.Email, {"OTP"}, {OTP})
-              .SendAndSave()
-            End With
+          'Generate Email OTP
+          Dim Email = Singular.Emails.Email.NewEmail
+          With Email
+            .ToEmailAddress = Investor.EmailAddress
+            .Subject = "OTP"
+            .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
+                                                                                           CommonData.Enums.CommunicationPreferenceType.Email, {"OTP"}, {OTP})
+            .SendAndSave()
+          End With
 
-            Return True
-          ElseIf CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS Then
-            'ElseIf Investor.OTPMethod = CommonData.Enums.OTPMethod.SMS Then
-            'Generate SMS OTP
+          Return True
+        ElseIf CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS Then
 
-            Dim Sms = Singular.SmsSending.Sms.NewSms()
-            Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
-                                                                                             CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP", "DateTime"}, {OTP, Now.ToString("dd-MM-yyy hh:mm:ss tt")})
-            Sms.AddRecipient(Investor.CellNo, Investor.FirstName & " " & Investor.Surname)
-            Sms.SendAndSave()
+          'Generate SMS OTP
+          Dim Sms = Singular.SmsSending.Sms.NewSms()
+          Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
+                                                                                           CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP", "DateTime"}, {OTP, Now.ToString("dd-MM-yyy hh:mm:ss tt")})
+          Sms.AddRecipient(Investor.CellNo, Investor.FirstName & " " & Investor.Surname)
+          Sms.SendAndSave()
 
-            Return True
-          End If
+          Return True
 
+        Else
+          Throw New Exception($"Invalid OTP Communication Preference: {CommunicationPreferenceTypeID}")
         End If
 
       End If

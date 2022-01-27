@@ -43,7 +43,9 @@ export default class AccountIdentityInfo extends React.Component<IAccountIdentit
                     <ClickLink onClick={e => this.downloadProofOfAddress()}>Download proof <i className="fa fa-download" /></ClickLink>
                 </div>
 
-                {/* <Neo.Button className="mt-3" onClick={() => { viewModel.beginEditIdentity(); }}>Change</Neo.Button> */}
+                {/* 
+                    Id number cannot be changed for now.
+                    <Neo.Button className="mt-3" onClick={() => { viewModel.beginEditIdentity(); }}>Change</Neo.Button> */}
             </div>
         )
     }
