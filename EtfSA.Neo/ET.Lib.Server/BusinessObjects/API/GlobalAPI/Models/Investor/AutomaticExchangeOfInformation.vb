@@ -14,6 +14,7 @@ Namespace API.GlobalAPI.Models
     Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.contract.AEOIStatus+json"
 
     Public Property is_self_certified As Boolean
+
     Public Property self_certification_received_date As String
 
 
