@@ -2,6 +2,7 @@
 {
   using System;
   using System.Collections.Generic;
+  using System.Linq;
   using System.Net;
   using System.Web;
   using System.Web.Http;
@@ -16,7 +17,7 @@
     /// <param name="PortfolioTypeID"></param>
     [HttpGet]
     [Route("")]
-    public List<Models.RecurringTradeRequest> GetRecurringTradeRequestList(int portfolioTypeID)
+    public Models.RecurringTradeRequest GetRecurringTradeRequestDetails(int portfolioTypeID)
     {
       var Investor = ET.Lib.Investors.Investor.GetInvestor();
       var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(portfolioTypeID);
@@ -41,28 +42,23 @@
         }
       }
 
-      var RecurringTradeRequestList = new List<Models.RecurringTradeRequest>();
-      
-      if (!Singular.Misc.IsNullNothingOrEmpty(rtrl) && rtrl.Count >= 1)
+      var tradeRequest = rtrl.Select(c => new Models.RecurringTradeRequest()
       {
-        foreach (var rtr in rtrl)
+        PortfolioTypeID = portfolioTypeID,
+        DebitOrderDay = c.DebitOrderDay
+      }).FirstOrDefault();
+
+      if (tradeRequest != null)
+      {
+        tradeRequest.Instruments = rtrl.SelectMany(c => c.RecurringTradeRequestDetailList).Select(c => new Models.RecurringTradeRequestDetail()
         {
-          foreach (var Detail in rtr.RecurringTradeRequestDetailList)
-          {
-            var RecurringTradeRequest = new Models.RecurringTradeRequest();
-            RecurringTradeRequest.RecurringTradeRequestID = Detail.GetParent().RecurringTradeRequestID;
-            RecurringTradeRequest.PortfolioID = (int)Detail.GetParent().PortfolioID;
-            RecurringTradeRequest.DebitOrderDay = Detail.GetParent().DebitOrderDay;
-            RecurringTradeRequest.InstrumentID = (int)Detail.InstrumentID;
-            RecurringTradeRequest.InstrumentName = Detail.InstrumentName;
-            RecurringTradeRequest.Amount = Detail.Amount;
-            RecurringTradeRequest.PortfolioTypeID = portfolioTypeID;
-            RecurringTradeRequestList.Add(RecurringTradeRequest);
-          }
-        }
+          InstrumentID = c.InstrumentID.Value,
+          InstrumentName = c.InstrumentName,
+          Amount = c.Amount
+        });
       }
 
-      return RecurringTradeRequestList;
+      return tradeRequest;
     }
 
     /// <summary>

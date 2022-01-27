@@ -9,7 +9,7 @@ export interface IRecurringTradeRequestApiClient extends Data.IReadApiClient<Rec
     /** 
      * Returns a list of all recurring trade requests for the specified PortfolioTypeID.
      */
-    getRecurringTradeRequestList(portfolioTypeID: number): AxiosPromise<Array<Model.PlainTrackedObject<RecurringTradeRequest>>>;
+     getRecurringTradeRequestDetails(portfolioTypeID: number): AxiosPromise<Model.PlainTrackedObject<RecurringTradeRequest>>;
 
     /** 
      * Inserts or Updates the recurring trade request.
@@ -36,7 +36,7 @@ export default class RecurringTradeRequestApiClient extends Data.ReadApiClient<R
         super(`${config.apiPath}/debit-orders`);
     }
 
-    public getRecurringTradeRequestList(portfolioTypeID: number): AxiosPromise<Array<Model.PlainTrackedObject<RecurringTradeRequest>>> {
+    public getRecurringTradeRequestDetails(portfolioTypeID: number): AxiosPromise<Model.PlainTrackedObject<RecurringTradeRequest>> {
         return this.axios.get(`${this.apiPath}?portfolioTypeID=${portfolioTypeID}`);
     }
 

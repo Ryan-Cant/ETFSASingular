@@ -10,7 +10,7 @@ import TaxInfo, { TaxDetailsEditModal } from './Components/TaxInfo';
 import { PortfolioType } from '../../Models/Portfolio/PortfolioType';
 import InvestorLookup from '../../Models/Investors/InvestorLookup';
 import { EnumHelper } from '@singularsystems/neo-core';
-import InvestmentInfo from './Components/InvestmentInfo.tsx';
+import InvestmentInfo from './Components/InvestmentInfo';
 import { PortfolioSign } from '../../Models/Registration/Portfolio';
 import ClickLink from '../../App/Components/ClickLink';
 

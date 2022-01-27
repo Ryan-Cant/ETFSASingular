@@ -1,7 +1,7 @@
 import { NeoModel } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
 import { InfoPanelController } from "../../../App/Components/InfoPanel";
-import { RecurringTradeRequest, RecurringTradeRequestPost } from "../../../Models/Base/RecurringTradeRequest";
+import { RecurringTradeRequest, RecurringTradeRequestDetail, RecurringTradeRequestPost } from "../../../Models/Base/RecurringTradeRequest";
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
 import InvestorLinkedPortfolioLookup from "../../../Models/Investors/InvestorLinkedPortfolioLookup";
 import { AppService, Types } from "../../../Services/AppService";
@@ -32,19 +32,15 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
 
     // Debit orders.
 
-    public debitOrderDetails: InvestorLinkedPortfolioLookup | null = null;
+    public debitOrderDetails: RecurringTradeRequest | null = null;
     public editingDebitOrder: RecurringTradeRequestPost | null = null;
 
-    public async manageDebitOrders() {
-        this.panelController.forward("DebitOrders");
+    public async initialise() {
 
-        const debitOrderDetails = this.portfolio.clone();
-        if (this.portfolio.debitOrderAmount !== null) {
-            const result = await this.taskRunner.waitFor(this.debitOrderApiClient.getRecurringTradeRequestList(this.portfolio.portfolioTypeID));
-
-            debitOrderDetails.debitOrderList.set(result.data);
+        const result = await this.taskRunner.waitFor(this.debitOrderApiClient.getRecurringTradeRequestDetails(this.portfolio.portfolioTypeID));
+        if (result) {
+            this.debitOrderDetails = RecurringTradeRequest.fromJSObject<RecurringTradeRequest>(result.data);
         }
-        this.debitOrderDetails = debitOrderDetails;
     }
 
     public changeDebitOrderDay(day: number) {
@@ -53,12 +49,12 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
             await this.debitOrderApiClient.postRecurringTradeRequest({ portfolioTypeID: this.portfolio.portfolioTypeID, debitOrderDay: day});
 
             // Update previously loaded data.
-            this.portfolio.debitOrderDay = day;
+            this.debitOrderDetails!.debitOrderDay = day;
             this.notificationService.addSuccess(this.portfolio.portfolioType + " investment", "Debit order date updated successfully.", NotificationDuration.Standard);
         })
     }
 
-    public async editDebitOrder(debitOrder: RecurringTradeRequest) {
+    public async editDebitOrder(debitOrder: RecurringTradeRequestDetail) {
         this.editingDebitOrder = RecurringTradeRequestPost.mapFrom<RecurringTradeRequestPost>(debitOrder);
         this.editingDebitOrder.tradeCosts = await this.appDataCache.tradeCosts.fetchInitial();
 
@@ -80,13 +76,16 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
     public submitChangeDebitOrder() {
         this.taskRunner.run(async () => {
             if (this.editingDebitOrder) {
-                await this.debitOrderApiClient.postRecurringTradeRequest(this.editingDebitOrder.toJSObject());
+                await this.debitOrderApiClient.postRecurringTradeRequest({
+                    ...this.editingDebitOrder.toJSObject(),
+                    portfolioTypeID: this.debitOrderDetails!.portfolioTypeID,
+                    debitOrderDay: this.debitOrderDetails!.debitOrderDay,
+                });
                 this.otpService.storeValidOtp(this.editingDebitOrder.otp);
     
                 // Update previously loaded data.
-                const debitOrder = this.debitOrderDetails!.debitOrderList.find(c => c.instrumentID === this.editingDebitOrder!.instrumentID)!;
+                const debitOrder = this.debitOrderDetails!.instruments.find(c => c.instrumentID === this.editingDebitOrder!.instrumentID)!;
                 debitOrder.amount = this.editingDebitOrder!.amount;
-                this.portfolio.debitOrderAmount = this.debitOrderDetails!.totalDebitOrderAmount;
     
                 this.notificationService.addSuccess(this.portfolio.portfolioType + " investment", "Debit order updated successfully.", NotificationDuration.Standard);
                 this.panelController.back();
@@ -94,13 +93,12 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
         });
     }
 
-    public cancelDebitOrder(debitOrder: RecurringTradeRequest) {
+    public cancelDebitOrder(debitOrder: RecurringTradeRequestDetail) {
 
         this.taskRunner.run(async () => {
 
-            await this.debitOrderApiClient.cancelRecurringTradeRequest({ portfolioTypeID: debitOrder.portfolioTypeID, instrumentID: debitOrder.instrumentID });
-            this.debitOrderDetails!.debitOrderList.remove(debitOrder);
-            this.portfolio.debitOrderAmount = this.debitOrderDetails!.totalDebitOrderAmount;
+            await this.debitOrderApiClient.cancelRecurringTradeRequest({ portfolioTypeID: this.portfolio.portfolioTypeID, instrumentID: debitOrder.instrumentID });
+            this.debitOrderDetails!.instruments.remove(debitOrder);
 
             this.notificationService.addSuccess(this.portfolio.portfolioType + " investment", "Debit order cancelled successfully.", NotificationDuration.Standard);
         });

@@ -11,9 +11,5 @@
     public bool IsPrimary { get; set; }
 
     public bool ReinvestDividends { get; set; }
-
-    public int? DebitOrderDay { get; set; }
-
-    public decimal? DebitOrderAmount { get; set; }
   }
 }

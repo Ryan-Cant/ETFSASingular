@@ -193,6 +193,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
 
     public selectPortfolio(portfolio: InvestorLinkedPortfolioLookup) {
         this.investmentVM = new InvestmentInfoVM(portfolio, this.panelController);
+        this.investmentVM.initialise();
         this.panelController.forward("InvestmentDetails");
     }
 

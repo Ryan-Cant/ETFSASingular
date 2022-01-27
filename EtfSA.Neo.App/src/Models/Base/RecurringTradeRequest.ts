@@ -1,31 +1,31 @@
-import { Attributes, NeoModel, Rules, Validation } from '@singularsystems/neo-core';
+import { Attributes, List, LookupBase, NeoModel, Validation } from '@singularsystems/neo-core';
 import ApiModelBase from '../ApiModelBase';
 import TradeCost, { TradeFees } from './TradeCost';
 
 @NeoModel
 export class RecurringTradeRequest extends ApiModelBase {
 
-    public recurringTradeRequestID: number = 0;
-
-    public portfolioID: number = 0;
-
     public portfolioTypeID: number = 0;
 
     @Attributes.Integer()
     public debitOrderDay: number = 0;
 
-    public instrumentID: number = 0;
-
-    public instrumentName: string = "";
-
-    @Attributes.Float()
-    public amount: number = 0;
+    public instruments = new List(RecurringTradeRequestDetail);
 
     // Client only properties / methods
 
+    public pendingDebitOrderDay: number = 0;
+
+    public get totalDebitOrderAmount() {
+        return this.instruments.sum(c => c.amount);
+    }
+
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
+    }
 
+    protected onDeserialiseCompleted(wasCreated: boolean): void {
+        this.pendingDebitOrderDay = this.debitOrderDay;
     }
 
     public toString(): string {
@@ -35,6 +35,20 @@ export class RecurringTradeRequest extends ApiModelBase {
             return "Recurring Trade Request";
         }
     }
+}
+
+@NeoModel
+export class RecurringTradeRequestDetail extends LookupBase {
+
+    public instrumentID: number = 0;
+
+    public instrumentName: string = "";
+
+    @Attributes.Observable()
+    @Attributes.Float()
+    public amount: number = 0;
+
+    // Client only properties / methods
 }
 
 @NeoModel

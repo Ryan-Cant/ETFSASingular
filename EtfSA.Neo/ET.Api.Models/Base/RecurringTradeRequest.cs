@@ -1,11 +1,9 @@
 ﻿namespace ET.Api.Models
 {
+  using System.Collections.Generic;
+
   public class RecurringTradeRequest : APIModelBase
   {
-    public int RecurringTradeRequestID { get; set; }
-
-    public int PortfolioID { get; set; }
-
     /// <summary>
     /// Unique Portfolio Type Identifier from the Portfolio Types list.
     /// </summary>
@@ -13,6 +11,11 @@
 
     public int DebitOrderDay { get; set; }
 
+    public IEnumerable<RecurringTradeRequestDetail> Instruments { get; set; }
+  }
+
+  public class RecurringTradeRequestDetail
+  {
     public int InstrumentID { get; set; }
 
     public string InstrumentName { get; set; }

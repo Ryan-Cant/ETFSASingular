@@ -53,6 +53,39 @@
     .custom-control label {
         font-weight: normal;
     }
+
+    .panel-grid-container {
+        margin: 0 -2rem;
+
+        table.table {
+            th, td {
+                &:first-child {
+                    padding-left: 2rem;
+                }
+                &:last-child {
+                    padding-right: 2rem;
+                }
+            }
+        }
+    }
+
+    .brokerage-section {
+        .form-group {
+            margin-bottom: 0;
+
+            .form-control {
+                border: none;
+                color: inherit;
+                padding-top: 0;
+                padding-bottom: 0;
+                height: auto;
+            }
+            label {
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+        }
+    }
 }
 
 .account-information-panel {

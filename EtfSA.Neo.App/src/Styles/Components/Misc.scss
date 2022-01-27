@@ -5,6 +5,10 @@ h4 {
     font-size: 22px;
     font-weight: 900;
 }
+h5 {
+    font-size: 20px;
+    font-weight: 900;  
+}
 
 pre {
     font: inherit;
@@ -29,6 +33,9 @@ pre {
         background: #fff;
     }
 }
+.form-group.row .col-form-label {
+    font-weight: normal;
+}
 
 .space-between {
     display: flex;
@@ -42,6 +49,10 @@ pre {
 }
 .btn.btn-sm {
     min-width: 64px;
+}
+
+.neo-grid-button-column .btn-sm {
+    min-width: auto;
 }
 
 .input-group-append .btn {
