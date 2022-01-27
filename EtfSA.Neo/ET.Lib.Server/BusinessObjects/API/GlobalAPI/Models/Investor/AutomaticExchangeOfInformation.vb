@@ -17,7 +17,6 @@ Namespace API.GlobalAPI.Models
 
     Public Property self_certification_received_date As String
 
-
     Public Overloads Function PostMethod(id As String) As String
       Return $"/rest/role/investors/{id}/change_aeoi_status"
     End Function
