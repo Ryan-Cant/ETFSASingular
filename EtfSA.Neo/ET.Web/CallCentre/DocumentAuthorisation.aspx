@@ -1,5 +1,6 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master"
   CodeBehind="DocumentAuthorisation.aspx.vb" Inherits="ET.Web.DocumentAuthorisation" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
@@ -34,11 +35,13 @@
           With .Helpers.Button("Edit")
             .AddBinding(Singular.Web.KnockoutBindingString.click, "CheckInvestor($data)")
             .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
+            .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
           End With
           With .Helpers.Button("CreateTAUProfile", "Create TAU Profile")
             .AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.CanCreateTAUProfileInd = True)
             .AddBinding(Singular.Web.KnockoutBindingString.click, "CreateTAUProfile($data)")
             .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
+            .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.ThirdPartyInd)
           End With
         End With
 
@@ -59,21 +62,20 @@
             With .Helpers.Button("Reject")
               .Image.SrcDefined = Singular.Web.DefinedImageType.Disk
               .AddBinding(Singular.Web.KnockoutBindingString.click, "RejectOrAuthorise($data, 2)")
-              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ET.Lib.CommonData.Enums.DocumentUploadStage.NotBusy)
+              .AddBinding(Singular.Web.KnockoutBindingString.visible, "CanAuthoriseDocumentType($data)")
             End With
 
             With .Helpers.Button("Authorise")
               .Image.SrcDefined = Singular.Web.DefinedImageType.Right
               .AddBinding(Singular.Web.KnockoutBindingString.click, "RejectOrAuthorise($data, 1)")
-              .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ET.Lib.CommonData.Enums.DocumentUploadStage.NotBusy)
-
+              .AddBinding(Singular.Web.KnockoutBindingString.visible, "CanAuthoriseDocumentType($data)")
             End With
 
             With .Helpers.HTMLTag("span", "Updating...")
               .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ET.Lib.CommonData.Enums.DocumentUploadStage.Busy)
             End With
             With .Helpers.Image
-              .AddBinding(Singular.Web.KnockoutBindingString.src, "'../Singular/Images/' + (AuthType == 1 ? 'IconAuth.png' : 'IconError.png')")
+              .AddBinding(Singular.Web.KnockoutBindingString.src, "AuthorisationIcon($data)")
               .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.Done = ET.Lib.CommonData.Enums.DocumentUploadStage.Done)
             End With
           End With
@@ -88,32 +90,26 @@
 
           '"$data.IsSelfDirty()"
           With .AddRow
+            .AddBinding(Singular.Web.KnockoutBindingString.visible, "HideRejectionReason($data)")
             'Rejected Reason
             .IncludeInHeader = False
             .AddBinding(Singular.Web.KnockoutBindingString.if, Function(c) Not c.IsNew AndAlso Not c.Done)
 
             With .AddColumn(Function(c) c.DocumentRejectionReasonID)
-              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.InlineLabel, "'Rejected Reason'")
-              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
-              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = ET.Lib.CallCentre.Documents.AuthTypes.Rejected AndAlso "$data.IsDirty()")
-              '.AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.ROInvestorList.IsDirty = False")
-              .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) Not c.Done)
-              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = ET.Lib.CallCentre.Documents.AuthTypes.Rejected AndAlso Not c.Done)
+              .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = ET.Lib.CommonData.Enums.DocumentUploadStage.NotBusy)
               .ColSpan = 4
             End With
           End With
 
           With .AddRow
+            .AddBinding(Singular.Web.KnockoutBindingString.visible, "HideRejectionReason($data)")
+
             'Rejected Reason
             .IncludeInHeader = False
             .AddBinding(Singular.Web.KnockoutBindingString.if, Function(c) Not c.IsNew AndAlso c.Done)
 
             With .AddColumn(Function(c) c.RejectReason)
-              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.InlineLabel, "'Rejected Reason'")
-              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
-              ' .Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = ET.Lib.CallCentre.Documents.AuthTypes.Rejected AndAlso "!$data.IsDirty()")
-              .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = 0)
-              '.Editor.AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) c.AuthType = ET.Lib.CallCentre.Documents.AuthTypes.Rejected AndAlso c.Done)
+              .Editor.AddBinding(Singular.Web.KnockoutBindingString.enable, Function(c) c.Done = ET.Lib.CommonData.Enums.DocumentUploadStage.NotBusy)
               .ColSpan = 4
             End With
           End With
@@ -184,8 +180,10 @@
         .Style.Width = 500
 
         With .Helpers.With(Of ET.Lib.CallCentre.Documents.ROInvestor)(Function(c) c.SelectedInvestor)
-
+          .AddClass("view-investor-details")
           .Helpers.ReadOnlyRowFor(Function(c) c.InvestorName)
+          .Helpers.ReadOnlyRowFor(Function(c) c.AccountName)
+          .Helpers.ReadOnlyRowFor(Function(c) c.ThirdPartyIDNo)
           .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
           .Helpers.ReadOnlyRowFor(Function(c) c.IDTypeID)
           .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
@@ -196,7 +194,6 @@
           .Helpers.ReadOnlyRowFor(Function(c) c.BankName)
           .Helpers.ReadOnlyRowFor(Function(c) c.BranchCode)
           .Helpers.ReadOnlyRowFor(Function(c) c.AccountNo)
-
         End With
 
       End With
@@ -206,6 +203,44 @@
   %>
 
   <script type="text/javascript">
+
+    const ValidDocumentTypes = [1, 2, 5];
+
+    var AuthorisationIcon = function (doc) {
+
+      if (doc.AuthType._latestValue && doc.AuthType._latestValue === 1) {
+        return '../Singular/Images/IconAuth.png';
+      } else if (doc.AuthType._latestValue && doc.AuthType._latestValue === 2) {
+        return '../Singular/Images/IconError.png';
+      } else if (doc.AuthType && doc.AuthType === 1) {
+        return '../Singular/Images/IconAuth.png';
+      } else if (doc.AuthType && doc.AuthType === 2) {
+        return '../Singular/Images/IconError.png';
+      } else if (doc.AuthType() && doc.AuthType() === 1) {
+        return '../Singular/Images/IconAuth.png';
+      } else {
+        return '../Singular/Images/IconError.png';
+      }
+    }
+
+    var HideRejectionReason = function (doc) {
+      if (doc.AuthType && doc.AuthType === 1) {
+        return false;
+      } else if (doc.AuthType && doc.AuthType === 2) {
+        return true
+      } else if (doc.AuthType() && doc.AuthType === 1) {
+        return false;
+      }
+      return ValidDocumentTypes.indexOf(doc.DocumentTypeID()) !== -1 || doc.AuthType() === 1;
+    }
+
+    var CanAuthoriseDocumentType = function (doc) {
+      if (doc) {
+        return doc.Done() === 0 && ValidDocumentTypes.indexOf(doc.DocumentTypeID()) !== -1;
+      } else {
+        return false
+      }
+    }
 
     var RejectOrAuthorise = function (doc, authtype) {
       var Action
@@ -219,6 +254,14 @@
       Singular.ShowMessageQuestion(Action, 'Are you sure you want to ' + Action.toLowerCase() + ' this document?', function () {
         Update(doc)
       }, true);
+    }
+
+    var investorModalName = function (investor) {
+      if (investor.ThirdPartyInd() == true) {
+        return "Investor's Third Party Details"
+      } else {
+        return "Investor Details"
+      }
     }
 
     var Update = function (doc) {
@@ -307,7 +350,7 @@
           Singular.AddMessage(3, 'Save', 'Saved Successfully.').Fade(2000);
           setTimeout(Refetch(data.InvestorID), 2000)
         } else {
-          Singular.AddMessage(2, 'Warning', 'Please make sure the document type is selected and that the document is loaded before saving.').Fade(5000);
+          Singular.ShowMessage('Save Failed', result.ErrorText);
         }
       });
     }

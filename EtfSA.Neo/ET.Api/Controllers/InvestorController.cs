@@ -392,11 +392,11 @@
 
       var investorDocument = investor.InvestorDocumentList.AddNew();
       investorDocument.DocumentID = file.DocumentID;
-      investorDocument.DocumentTypeID = (int)Lib.CommonData.Enums.DocumentType.ProofOfAddress;
+      investorDocument.DocumentTypeID = (int)DocumentType.ProofOfAddress;
 
       investor = investor.Save();
 
-      this.VerifyFicaDocument(file, Lib.CommonData.Enums.DocumentType.Identity);
+      this.VerifyFicaDocument(file, DocumentType.Identity);
     }
 
     /// <summary>
@@ -432,7 +432,7 @@
 
           var bankDocument = investorBankDetail.InvestorBankDetailDocumentList.AddNew();
           bankDocument.DocumentID = bankDetail.DocumentID.Value;
-          bankDocument.DocumentTypeID = (int)Lib.CommonData.Enums.DocumentType.DebitOrderAuthority;
+          bankDocument.DocumentTypeID = (int)DocumentType.DebitOrderAuthority;
         }
 
         investor.InvestorBankDetailList.Add(investorBankDetail);
@@ -462,7 +462,7 @@
         taxDoc = Lib.Documents.DocumentHelper.GetInvestorDocument(taxDetail.DocumentId.Value);
 
         var investorDocument = investor.InvestorDocumentList.AddNew();
-        investorDocument.DocumentTypeID = (int)ET.Lib.CommonData.Enums.DocumentType.TaxDocument;
+        investorDocument.DocumentTypeID = (int)DocumentType.TaxDocument;
         investorDocument.DocumentID = taxDoc.DocumentID;
       }
 
@@ -470,7 +470,7 @@
 
       if (taxDoc != null)
       {
-        this.VerifyFicaDocument(taxDoc, Lib.CommonData.Enums.DocumentType.TaxDocument);
+        this.VerifyFicaDocument(taxDoc, DocumentType.TaxDocument);
       }
     }
 
@@ -508,14 +508,14 @@
 
       var investorDocument = investor.InvestorDocumentList.AddNew();
       investorDocument.DocumentID = file.DocumentID;
-      investorDocument.DocumentTypeID = (int)Lib.CommonData.Enums.DocumentType.Identity;
+      investorDocument.DocumentTypeID = (int)DocumentType.Identity;
 
       investor = investor.Save();
 
-      this.VerifyFicaDocument(file, Lib.CommonData.Enums.DocumentType.Identity);
+      this.VerifyFicaDocument(file, DocumentType.Identity);
     }
 
-    private void VerifyFicaDocument(Singular.Documents.Document document, Lib.CommonData.Enums.DocumentType documentType)
+    private void VerifyFicaDocument(Singular.Documents.Document document, DocumentType documentType)
     {
       if (!Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CodeFuncAPISettings>().BypassFicaSubmit)
       {

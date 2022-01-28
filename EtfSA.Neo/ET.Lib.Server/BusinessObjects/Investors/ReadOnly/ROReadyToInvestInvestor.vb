@@ -232,6 +232,21 @@ Namespace Investors.ReadOnly
 
 #End Region
 
+#Region "Child lists"
+
+    Public Shared InvestorForeignTaxListProperty As PropertyInfo(Of InvestorForeignTaxList) = RegisterProperty(Of InvestorForeignTaxList)(Function(c) c.InvestorForeignTaxList, "Investor Foreign Tax List")
+
+    Public ReadOnly Property InvestorForeignTaxList() As InvestorForeignTaxList
+      Get
+        If GetProperty(InvestorForeignTaxListProperty) Is Nothing Then
+          LoadProperty(InvestorForeignTaxListProperty, InvestorForeignTaxList.NewInvestorForeignTaxList())
+        End If
+        Return GetProperty(InvestorForeignTaxListProperty)
+      End Get
+    End Property
+
+#End Region
+
 #Region " Data Access & Factory Methods "
 
     Friend Shared Function GetROReadyToInvestInvestor(dr As SafeDataReader) As ROReadyToInvestInvestor
