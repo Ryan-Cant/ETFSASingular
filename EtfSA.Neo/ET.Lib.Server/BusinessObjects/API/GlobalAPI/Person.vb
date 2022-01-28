@@ -10,8 +10,7 @@ Namespace API.GlobalAPI
 
       Try
 
-        Dim countryList = Maintenance.ROCountryList.GetROCountryList()
-        Dim country As String = countryList.GetItem(I.CountryID).CountryName
+        Dim country = CommonData.Lists.ROCountryList.GetItem(I.CountryID).CountryName
         Dim countryOID As String = GlobalAPI.GetCountryOID(country)
 
         Dim person As New c_person_post(I.FirstName, I.Surname, I.IDNo, I.FirstName(0), I.BirthDate, I.Gender, "English", "Single", I.Title,
@@ -131,10 +130,9 @@ Namespace API.GlobalAPI
     Public Shared Sub PutPersons(LastUpdatedDate As Date?)
 
       Dim investorList = Investors.ReadOnly.ROReadyToInvestInvestorList.GetROReadyToInvestInvestorList(LastUpdatedDate)
-      Dim countryList = Maintenance.ROCountryList.GetROCountryList()
 
       For Each i In investorList
-        Dim country As String = countryList.GetItem(i.CountryID).CountryName
+        Dim country = CommonData.Lists.ROCountryList.GetItem(i.CountryID).CountryName
         Dim countryOID As String = GlobalAPI.GetCountryOID(country)
 
         If PersonExists(i.IDNo, "") Then

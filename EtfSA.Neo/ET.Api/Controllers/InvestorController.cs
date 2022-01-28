@@ -386,7 +386,6 @@
       investor.Suburb = addressDetail.Suburb;
       investor.PostalCode = addressDetail.PostalCode;
       investor.ProvinceID = addressDetail.ProvinceID;
-      investor.CountryID = addressDetail.CountryID;
 
       var file = Lib.Documents.DocumentHelper.GetInvestorDocument(command.DocumentId);
 
