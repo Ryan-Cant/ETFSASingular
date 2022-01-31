@@ -1,16 +1,16 @@
 .app-user-container {
-    margin-top: 22px;
-    position: relative;
+    margin-top: 8px;
     z-index: 2;
+    display: inline-flex;
+
+    .user-documents-icon {
+        margin-right: 0.5rem;
+        cursor: pointer; 
+    }
 
     .user-settings-icon {
         margin-right: 1rem;
         cursor: pointer;
-        color: rgba(255, 255, 255, 0.9);
-
-        &:hover {
-            color: #fff;
-        }
     }
 
     .app-user-header {

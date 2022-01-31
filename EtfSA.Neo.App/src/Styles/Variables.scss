@@ -43,13 +43,16 @@ $text-color: #242f57;
 $text-light: #636e95;
 $text-lighter: #97a0c3;
 
+$text-positive: #04b78a;
+$text-negative: #fa5087;
+
 // override bootstrap 4 variables
 $bs-primary: #369afe;
 $bs-secondary: #58595b;
 $bs-success: #109110;
 $bs-danger: #D90000;
 $bs-warning: #ffc107;
-$bs-info: #00B0F0;
+$bs-info: #0080ff;
 $bs-light: #ECF0F4;
 $bs-dark: #343a40;
 
@@ -92,7 +95,7 @@ $validation-border-info: $validation-color-info;
 $validation-shadow-info: 0 0 0 0.2rem rgba(17, 122, 139, .25);
 
 // Gradients on buttons
-$enable-gradients: true;
+$enable-gradients: false;
 
 // Shadows on buttons / modals
 $enable-shadows: false;

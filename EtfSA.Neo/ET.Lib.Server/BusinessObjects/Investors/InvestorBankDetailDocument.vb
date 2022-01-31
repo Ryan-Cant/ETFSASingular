@@ -11,14 +11,11 @@ Imports Singular.DataAnnotations
 Imports System.Data.SqlClient
 Imports ET.Lib.CallCentre.Documents
 
-
-
 Namespace Investors
 
   <Serializable()>
   Public Class InvestorBankDetailDocument
     Inherits ETBusinessBase(Of InvestorBankDetailDocument)
-
 
 #Region " Properties and Methods "
 
@@ -81,7 +78,8 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Document Type value
     ''' </summary>
-    <Display(Name:="Document Type", Description:=""), Required(ErrorMessage:="Document Type required"), Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.RODocumentTypeList))>
+    <Display(Name:="Document Type", Description:=""), Required(ErrorMessage:="Document Type required"),
+     Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.RODocumentTypeList))>
     Public Property DocumentTypeID() As Integer?
       Get
         Return GetProperty(DocumentTypeIDProperty)
@@ -226,35 +224,38 @@ Namespace Investors
       End Set
     End Property
 
+    <Singular.DataAnnotations.ObjectProperty(True)>
+    Public Property Document As New Singular.Documents.TemporaryDocument()
+
 #End Region
 
 #Region " Methods "
 
-        Public Function GetParent() As InvestorBankDetail
+    Public Function GetParent() As InvestorBankDetail
 
-            Return CType(CType(Me.Parent, InvestorBankDetailDocumentList).Parent, InvestorBankDetail)
+      Return CType(CType(Me.Parent, InvestorBankDetailDocumentList).Parent, InvestorBankDetail)
 
-        End Function
+    End Function
 
-        Protected Overrides Function GetIdValue() As Object
+    Protected Overrides Function GetIdValue() As Object
 
-            Return GetProperty(InvestorBankDetailDocumentIDProperty)
+      Return GetProperty(InvestorBankDetailDocumentIDProperty)
 
-        End Function
+    End Function
 
-        Public Overrides Function ToString() As String
+    Public Overrides Function ToString() As String
 
-            If Me.RejectedReason.Length = 0 Then
-                If Me.IsNew Then
-                    Return String.Format("New {0}", "Investor Bank Detail Document")
-                Else
-                    Return String.Format("Blank {0}", "Investor Bank Detail Document")
-                End If
-            Else
-                Return Me.RejectedReason
-            End If
+      If Me.RejectedReason.Length = 0 Then
+        If Me.IsNew Then
+          Return String.Format("New {0}", "Investor Bank Detail Document")
+        Else
+          Return String.Format("Blank {0}", "Investor Bank Detail Document")
+        End If
+      Else
+        Return Me.RejectedReason
+      End If
 
-        End Function
+    End Function
 
 #End Region
 
@@ -262,11 +263,11 @@ Namespace Investors
 
 #Region " Validation Rules "
 
-        Protected Overrides Sub AddBusinessRules()
+    Protected Overrides Sub AddBusinessRules()
 
-            MyBase.AddBusinessRules()
+      MyBase.AddBusinessRules()
 
-        End Sub
+    End Sub
 
 #End Region
 
@@ -308,8 +309,7 @@ Namespace Investors
           LoadProperty(InvestorIDProperty, .GetValue(1))
           LoadProperty(InvestorBankDetailIDProperty, .GetValue(2))
           LoadProperty(DocumentIDProperty, .GetValue(3))
-          'Document = New Singular.Documents.TemporaryDocument()
-          ' Document.SetDocument(sdr.GetInt32(3))
+          Me.Document.SetDocument(sdr.GetInt32(3), sdr.GetString(11))
           LoadProperty(DocumentTypeIDProperty, .GetValue(4))
           LoadProperty(CreatedDateProperty, .GetValue(5))
           LoadProperty(ApprovedByProperty, .GetValue(6))
@@ -360,7 +360,6 @@ Namespace Investors
              End Sub
 
     End Function
-
 #End Region
 
   End Class

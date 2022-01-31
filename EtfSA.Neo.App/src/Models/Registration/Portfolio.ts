@@ -1,4 +1,5 @@
 import { Attributes, ModelBase, NeoModel, Utils, Validation } from '@singularsystems/neo-core';
+import { MaintenanceDocumentType } from '../Base/Enums/MaintenanceDocumentType';
 
 @NeoModel
 export class Portfolio extends ModelBase {
@@ -41,20 +42,22 @@ export class PortfolioSign extends ModelBase {
 
     public portfolioTypeID: number = 0;
 
-    public investorID: number = 0;
-
     // Client only properties / methods
+
+    @Attributes.NoTracking()
+    public acceptTerms: boolean = false;
+
+    @Attributes.NoTracking()
+    public maintenanceDocumentType: MaintenanceDocumentType = MaintenanceDocumentType.TermsAndConditions;
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
+
+        rules.failWhen(c => !c.acceptTerms, "You must accept the investment mandate.")
     }
 
     public toString(): string {
-        if (this.isNew || !this.investorID) {
-            return "New portfolio sign";
-        } else {
-            return this.investorID.toString();
-        }
+        return "Open investment account";
     }
 }
 

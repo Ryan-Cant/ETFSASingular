@@ -1,16 +1,34 @@
 import { observer } from 'mobx-react';
 import React from 'react';
-import InfoPanelBump from '../../assets/img/info-panel-bump.png';
+import InfoPanelBump from '../../../assets/img/info-panel-bump.png';
+import InfoPanelController from './InfoPanelController';
 
 interface IInfoPanelProps {
-    onHide: () => void;
-    beginHide?: boolean;
+    controller: InfoPanelController;
     arrowAnchorSelector: string;
 }
 
 @observer
 export default class InfoPanel extends React.Component<IInfoPanelProps> {
 
+    public render() {
+        return this.props.controller._show &&
+            <InfoPanelContent {...this.props} />
+    }
+    
+}
+
+class InfoPanelContextProps {
+    constructor(public readonly controller?: InfoPanelController) {
+
+    }
+}
+
+export const InfoPanelContext = React.createContext<InfoPanelContextProps>(new InfoPanelContextProps());
+
+@observer
+class InfoPanelContent extends React.Component<IInfoPanelProps> {
+    
     constructor(props: IInfoPanelProps) {
         super(props);
 
@@ -20,6 +38,7 @@ export default class InfoPanel extends React.Component<IInfoPanelProps> {
     private panelRef = React.createRef<HTMLDivElement>();
     private arrowRef = React.createRef<HTMLImageElement>();
     private timerHandle: any;
+    private isHiding = false;
 
     componentDidMount() {
         window.addEventListener("mousedown", this.onMouseDown);
@@ -36,7 +55,7 @@ export default class InfoPanel extends React.Component<IInfoPanelProps> {
                     const pointerRect = anchor.getBoundingClientRect();
                     const panelLeft = panelRect.left;
                     
-                    this.arrowRef.current.style.left = Math.max(0, pointerRect.left - panelLeft - (pointerRect.width / 2) + 2) + "px";
+                    this.arrowRef.current.style.left = Math.max(0, (pointerRect.left - panelLeft) + (pointerRect.width / 2) - 12) + "px";
                 }
             }
         }
@@ -44,7 +63,7 @@ export default class InfoPanel extends React.Component<IInfoPanelProps> {
     }
 
     componentDidUpdate() {
-        if (this.props.beginHide) {
+        if (this.isHiding) {
             this.beginHide();
         }
     }
@@ -60,7 +79,7 @@ export default class InfoPanel extends React.Component<IInfoPanelProps> {
         let target = e.target as HTMLElement | null;
         let level = 0;
         do {
-            if (target === this.panelRef.current) {
+            if (target === this.panelRef.current || target?.className.indexOf("modal ") === 0) {
                 return;
             }
             target = target!.parentElement;
@@ -72,17 +91,24 @@ export default class InfoPanel extends React.Component<IInfoPanelProps> {
     private beginHide() {
         if (this.panelRef.current) {
             this.panelRef.current.classList.remove("show");
-            this.timerHandle = setTimeout(() => this.props.onHide(), 300);
+            if (!this.timerHandle) {
+                this.timerHandle = setTimeout(() => this.props.controller.endHideInfoPanel(), 300);
+            }
         }
     }
 
     public render() {
-        return (
-            <div ref={this.panelRef} className="app-info-panel">
-                <img ref={this.arrowRef} src={InfoPanelBump} alt="" className="info-panel-bump" />
+        const controller = this.props.controller;
+        this.isHiding = controller._isHiding;
 
-                {this.props.children}
-            </div>
+        return (
+            <InfoPanelContext.Provider value={new InfoPanelContextProps(this.props.controller)}>
+                <div ref={this.panelRef} className="app-info-panel">
+                    <img ref={this.arrowRef} src={InfoPanelBump} alt="" className="info-panel-bump" />
+
+                    {this.props.children}
+                </div>
+            </InfoPanelContext.Provider>
         )
     }
 }

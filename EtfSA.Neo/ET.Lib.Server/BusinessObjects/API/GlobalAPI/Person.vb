@@ -44,6 +44,18 @@ Namespace API.GlobalAPI
         'now create the contract
         Threading.Thread.Sleep(1000)
         Contract.PostContract(person.personal_detail.id_number, P.PortfolioTypeID, investor_oid)
+
+        If I.InvestorForeignTaxList.Count > 0 Then
+          Dim aeoi = New Models.AutomaticExchangeOfInformation(True, Now.Date.ToString("yyyy-MM-dd"))
+
+          InputJson = JSonWriter.SerialiseObject(aeoi, , False)
+          result = GlobalAPI.GetResponseStreamResult(aeoi.PostMethod($"urn:tau:persistent:{investor_oid}:0"), HttpWebRequestType.POST, InputJson)
+
+          If Not String.IsNullOrEmpty(result) Then
+            GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
+          End If
+        End If
+
       Catch ex As Net.WebException
         Dim err As String = ""
         Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
@@ -124,7 +136,7 @@ Namespace API.GlobalAPI
         Dim countryOID = GlobalAPI.GetCountryOID(country)
 
         If PersonExists(i.IDNo, "") Then
-          Dim Person As New c_person_post(i.FirstName, i.Surname, i.IDNo, i.FirstName(0), i.BirthDate, i.Gender, "English", "Single", i.Title,
+          Dim person As New c_person_post(i.FirstName, i.Surname, i.IDNo, i.FirstName(0), i.BirthDate, i.Gender, "English", "Single", i.Title,
                                           i.CellNo, i.EmailAddress, "", "", i.AddressLine1, i.AddressLine2, "", i.Suburb, i.City, "", i.PostalCode, country, countryOID)
 
           Dim result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "contact_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.contact_details, , False))
@@ -140,6 +152,18 @@ Namespace API.GlobalAPI
           result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "physical_address"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.physical_address, , False))
           If Not String.IsNullOrEmpty(result) Then
             GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+          End If
+
+          If i.InvestorForeignTaxList.Count > 0 Then
+            Dim roles = GetRoles(i.IDNo)
+            Dim aeoi = New Models.AutomaticExchangeOfInformation(True, Now.Date.ToString("yyyy-MM-dd"))
+            Dim inputJson = JSonWriter.SerialiseObject(aeoi, , False)
+
+            result = GlobalAPI.GetResponseStreamResult(aeoi.PostMethod(roles.elements(0).id), HttpWebRequestType.POST, inputJson)
+
+            If Not String.IsNullOrEmpty(result) Then
+              GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
+            End If
           End If
         End If
       Next

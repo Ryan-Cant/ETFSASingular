@@ -7,6 +7,31 @@
     }
 }
 
+.dashboard-header {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-top: -1rem;
+
+    > div {
+        margin-top: 1rem;
+    }
+
+    .dashboard-top-right {
+        flex-grow: 1;
+        justify-content: flex-end;
+        align-items: center;
+        display: flex;
+        margin-right: 1px;
+
+        .irr-value {
+            font-weight: 600;
+            font-size: 20px;
+        }
+    }
+}
+
+
 .dashboard-value-summary {
     .content-box {
         height: 100%;

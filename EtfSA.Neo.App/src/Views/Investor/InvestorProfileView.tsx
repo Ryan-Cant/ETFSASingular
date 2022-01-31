@@ -3,7 +3,7 @@ import { Neo } from '@singularsystems/neo-react';
 import InvestorProfileVM from './InvestorProfileVM';
 import { observer } from 'mobx-react';
 import ETViewBase from '../ETViewBase';
-import InvestmentSelectionComponent from '../../App/Components/InvestmentSelectionComponent';
+import InvestmentSelectionComponent from '../Dashboard/Components/InvestmentSelectionComponent';
 import StatusImage from '../../App/Components/StatusImage';
 import { InfoPanelView } from '../InformationPanel/AccountInformationVM';
 import ClickLink from '../../App/Components/ClickLink';
@@ -79,7 +79,7 @@ export default class InvestorProfileView extends ETViewBase<InvestorProfileVM> {
         return (
             <div className="content-box">
                 <div className="dashboard-status-box">
-                    <div>
+                    <div className="pr-2">
                         {content}
                     </div>
                     <div>

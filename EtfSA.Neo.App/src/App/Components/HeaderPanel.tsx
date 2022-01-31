@@ -7,6 +7,8 @@ import hamburger from "../../assets/img/hamburger-icon.svg";
 import { IETViewBase } from '../../Views/ETViewBase';
 import UserStatus from './UserStatus';
 import AccountInformationPanel from '../../Views/InformationPanel/AccountInformationPanel';
+import UserInformationPanel from '../../Views/InformationPanel/UserInformationPanel';
+import DocumentPanel from '../../Views/InformationPanel/DocumentPanel';
 
 @observer
 export default class HeaderPanel extends React.Component {
@@ -48,16 +50,20 @@ export default class HeaderPanel extends React.Component {
                                 <img src={hamburger} alt="" />
                             </div>
 
-                            <div className="app-header-logo">
-                                <img className="header-logo" src={logo} alt="etfSA logo" />
-                            </div>
-
                             <div className="app-header-end">
                                 <UserStatus />
                             </div>
 
                             {this.investorService.investorData &&
-                                <AccountInformationPanel viewModel={this.investorService.investorData.accountInformationVM} />}
+                                <>
+                                    <AccountInformationPanel viewModel={this.investorService.investorData.accountInformationVM} />
+                                    <DocumentPanel viewModel={this.investorService.investorData.documentsVM} />
+                                </>}
+                            <UserInformationPanel />
+                        </div>
+
+                        <div className="app-header-logo">
+                            <img className="header-logo" src={logo} alt="etfSA logo" />
                         </div>
                     </div>}
             </div>

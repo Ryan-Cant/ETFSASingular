@@ -5,13 +5,16 @@ import { observable } from "mobx";
 import { observer } from "mobx-react";
 import Popover from './Popover';
 import ContactUsView from "../../Views/ContactUsView";
+import settingsIcon from "../../assets/img/settings-icon.svg";
+import documentsIcon from "../../assets/img/documents-icon.svg";
 
 @observer
 export default class UserStatus extends React.Component {
 
-    private authService = AppService.get(Types.Neo.Security.AuthenticationService);
+    private authService = AppService.get(Types.Services.AppAuthenticationService);
     private navigation = AppService.get(Types.Neo.Routing.NavigationHelper);
     private investorService = AppService.get(Types.Services.CurrentInvestorService);
+    private userInfomationVM = AppService.get(Types.Services.UserInformationVM);
 
     @observable
     private showPopover = false;
@@ -43,12 +46,15 @@ export default class UserStatus extends React.Component {
         return (
             user && 
             <div>
-                <div className="app-user-container" ref={this.containerRef}>
+                <div className="app-user-container">
 
                     {isRegistered &&
-                        <i className="fa fa-cog user-settings-icon" onClick={() => this.investorService.toggleAccountInformationPanel()} />}
+                        <>
+                            <img src={documentsIcon} alt="Documents" className="user-documents-icon" onClick={() => this.investorService.toggleDocumentPanel()} />
+                            <img src={settingsIcon} alt="Settings" className="user-settings-icon" onClick={() => this.investorService.toggleAccountInformationPanel()} />
+                        </>}
                     
-                    <div className="app-user-header" onClick={e => { this.showPopover = !this.showPopover; }}>
+                    <div className="app-user-header" onClick={e => { this.showPopover = !this.showPopover; }} ref={this.containerRef}>
                         <span className="app-user-icon">
                             <i className="fa fa-user" />
                         </span>
@@ -61,7 +67,7 @@ export default class UserStatus extends React.Component {
 
                 {this.showPopover && this.containerRef.current && 
                     <Popover anchorElement={this.containerRef.current} alignment="right" yOffset={30} onHide={() => this.showPopover = false}>
-                        {isRegistered && <div className="popover-item" onClick={() => this.investorService.beginShowAccountInformationPanel()}>
+                        {isRegistered && <div className="popover-item" onClick={() => this.userInfomationVM.userInfoPanelController.showInfoPanel()}>
                             Personal Details
                         </div>}
                         <div className="popover-item" onClick={() => this.navigation.navigateToView(ContactUsView)}>
@@ -70,7 +76,7 @@ export default class UserStatus extends React.Component {
                         <div className="popover-item" onClick={this.logoutClicked}>
                             Sign Out
                         </div>
-                    </Popover>}
+                    </Popover>}                
             </div>
         )
     }

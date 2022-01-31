@@ -5,6 +5,7 @@ import { RegistrationState } from '../Registration/Enums/RegistrationState';
 import AccountInformationVM from "../../Views/InformationPanel/AccountInformationVM";
 import InvestorLinkedPortfolioLookup from "./InvestorLinkedPortfolioLookup";
 import InvestorFicaStatusLookup from "./InvestorFicaStatusLookup";
+import DocumentPanelVM from "../../Views/InformationPanel/DocumentPanelVM";
 
 @NeoModel
 export default class AppInvestorData extends ModelBase {
@@ -16,6 +17,7 @@ export default class AppInvestorData extends ModelBase {
         super();
 
         this.accountInformationVM = new AccountInformationVM(investorId, this);
+        this.documentsVM = new DocumentPanelVM(this);
     }
 
     private _investor: InvestorLookup | null = null;
@@ -25,6 +27,8 @@ export default class AppInvestorData extends ModelBase {
     private _ficaStatuses: InvestorFicaStatusLookup | null = null;
 
     public readonly accountInformationVM: AccountInformationVM;
+
+    public readonly documentsVM: DocumentPanelVM;
 
     /**
      * Returns the current investor. May return null, and fetch the investor.

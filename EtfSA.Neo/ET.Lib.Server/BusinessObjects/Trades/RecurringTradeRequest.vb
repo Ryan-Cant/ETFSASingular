@@ -317,8 +317,6 @@ Namespace Trades
 
 		Public Sub New()
 
-      MarkAsChild()
-
     End Sub
 
     Friend Shared Function GetRecurringTradeRequest(dr As SafeDataReader) As RecurringTradeRequest
@@ -348,7 +346,6 @@ Namespace Trades
         End With
       End Using
 
-      MarkAsChild()
       MarkOld()
       BusinessRules.CheckRules()
 

@@ -33,6 +33,20 @@ Namespace CallCentre.Documents
       End Set
     End Property
 
+    Public Shared InvestorBankDetailIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorBankDetailID, "ID")
+    ''' <summary>
+    ''' Gets the ID value
+    ''' </summary>
+    <Display(AutoGenerateField:=False), Browsable(True)>
+    Public Property InvestorBankDetailID() As Integer?
+      Get
+        Return GetProperty(InvestorBankDetailIDProperty)
+      End Get
+      Set(value As Integer?)
+        'only editable on client
+      End Set
+    End Property
+
     Public Shared InvestorNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.InvestorName, "Investor Name")
     ''' <summary>
     ''' Gets the Investor Name value
@@ -211,6 +225,46 @@ Namespace CallCentre.Documents
       End Get
     End Property
 
+
+    Public Shared ThirdPartyIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ThirdPartyInd, "Third Party", False)
+    ''' <summary>
+    ''' Indicates whether the bank details are for the primary or third party account
+    ''' </summary>
+    <Display(Name:="Third Party", Description:="")>
+    Public Property ThirdPartyInd() As Boolean
+      Get
+        Return GetProperty(ThirdPartyIndProperty)
+      End Get
+      Set(value As Boolean)
+        'only editable on client
+      End Set
+    End Property
+
+    Public Shared ThirdPartyIDNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ThirdPartyIDNo, "Third Party ID No", "")
+    ''' <summary>
+    ''' Shows the third party's account name
+    ''' </summary>
+    <Display(Name:="Third Party ID No", Description:="")>
+    Public Property ThirdPartyIDNo() As String
+      Get
+        Return GetProperty(ThirdPartyIDNoProperty)
+      End Get
+      Set(value As String)
+        'only editable on client
+      End Set
+    End Property
+
+    Public Shared AccountNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AccountName, "Account Name", "")
+    ''' <summary>
+    ''' Shows the third party's account name
+    ''' </summary>
+    <Display(Name:="Third Party Account Name", Description:="")>
+    Public ReadOnly Property AccountName() As String
+      Get
+        Return GetProperty(AccountNameProperty)
+      End Get
+    End Property
+
     <AlwaysClean>
     Public Property IsExpanded As Boolean = True
 
@@ -337,6 +391,11 @@ Namespace CallCentre.Documents
         LoadProperty(CanCreateTAUProfileIndProperty, .GetBoolean(14))
         LoadProperty(OldIndProperty, .GetBoolean(15))
         LoadProperty(IDTypeIDProperty, .GetInt32(16))
+        LoadProperty(ThirdPartyIndProperty, .GetBoolean(17))
+        LoadProperty(ThirdPartyIDNoProperty, .GetString(18))
+        LoadProperty(AccountNameProperty, .GetString(19))
+        LoadProperty(InvestorBankDetailIDProperty, .GetInt32(20))
+
       End With
 
       MarkAsChild()

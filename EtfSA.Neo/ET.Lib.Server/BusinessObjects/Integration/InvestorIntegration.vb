@@ -105,11 +105,11 @@ Namespace Integration
         For Each Doc In FICADocs
           Dim Document = Singular.Documents.Document.GetDocument(Doc.DocumentID)
           Select Case Doc.DocumentTypeID
-            Case CommonData.Enums.DocumentType.Identity
+            Case Enums.DocumentType.Identity
               .Add(New ThisIsMeAPI.ThisIsMeFile(ThisIsMeAPI.module.identity, Document.Document, Document.DocumentName))
-            Case CommonData.Enums.DocumentType.ProofOfAddress
+            Case Enums.DocumentType.ProofOfAddress
               .Add(New ThisIsMeAPI.ThisIsMeFile(ThisIsMeAPI.module.address, Document.Document, Document.DocumentName))
-            Case CommonData.Enums.DocumentType.BankStatement
+            Case Enums.DocumentType.BankStatement
               .Add(New ThisIsMeAPI.ThisIsMeFile(ThisIsMeAPI.module.bank_account, Document.Document, Document.DocumentName))
           End Select
 
@@ -147,9 +147,9 @@ Namespace Integration
 
           Dim TIMResponseError As Boolean = False
 
-          If DocumentTypeID = CommonData.Enums.DocumentType.Identity Then
+          If DocumentTypeID = Enums.DocumentType.Identity Then
             'ThisIsMeAPI.AppendIdentityModule()
-          ElseIf DocumentTypeID = CommonData.Enums.DocumentType.ProofOfAddress Then
+          ElseIf DocumentTypeID = Enums.DocumentType.ProofOfAddress Then
             'ThisIsMeAPI.AppendAddressModule()
           Else
             Return False
@@ -185,7 +185,7 @@ Namespace Integration
 
 #Region " Trades "
 
-    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, InstrumentID As Integer, Amount As Decimal) As Trades.RecurringTradeRequest
+    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, InstrumentID As Integer?, Amount As Decimal) As Trades.RecurringTradeRequest
       Try
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
@@ -229,24 +229,21 @@ Namespace Integration
             .DebitOrderFrequencyID = CommonData.Enums.DebitOrderFrequency.Monthly
 
 
-            ' Create Purchase Trade Request
-            With rtr.RecurringTradeRequestDetailList
-              If .Count > 0 AndAlso Not .Where(Function(f) f.InstrumentID = InstrumentID).FirstOrDefault Is Nothing Then
-                ' Update
-                Dim Detail = .Where(Function(f) f.InstrumentID = InstrumentID).First
-                Detail.Amount = Abs(Amount)
+            ' Create / Update Purchase Trade Request
+            If InstrumentID IsNot Nothing Then
 
+              Dim ExistingDetail = rtr.RecurringTradeRequestDetailList.FirstOrDefault(Function(c) c.InstrumentID = InstrumentID)
+
+              If ExistingDetail IsNot Nothing Then
+                ' Update
+                ExistingDetail.Amount = Abs(Amount)
               Else
                 ' Add new
-                Dim rtrd As Trades.RecurringTradeRequestDetail = .AddNew()
-                With rtrd
-                  .InstrumentID = InstrumentID
-                  .Amount = Abs(Amount)
-                End With
-                .Add(rtrd)
+                Dim NewDetail = rtr.RecurringTradeRequestDetailList.AddNew()
+                NewDetail.InstrumentID = InstrumentID
+                NewDetail.Amount = Abs(Amount)
               End If
-            End With
-
+            End If
           End With
 
           Return rtr
@@ -536,11 +533,11 @@ Namespace Integration
 
 #Region " Portfolio "
 
-    Public Shared Function GetInvestorPortfolioBalance(portfolioData As InvestorPortfolioLookup, contract As ContractSummary) As GlobalAPI.Contract.PortfolioBalance
+    Public Shared Function GetInvestorPortfolioBalance(PortfolioData As InvestorPortfolioLookup, Contract As ContractSummary) As GlobalAPI.Contract.PortfolioBalance
 
       Dim ContractBalances As GlobalAPI.Contract.PortfolioBalance
 
-      Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(portfolioData.PortfolioID, True)
+      Dim PendingTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioData.PortfolioID, True)
 
       Dim Instruments = Maintenance.ROInstrumentList.GetROInstrumentList()
 
@@ -555,10 +552,10 @@ Namespace Integration
       '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
       Dim NetContributions As Decimal = 0
       Try
-        ROTranSummary = Investors.ROTransactionSummaryList.GetROTransactionSummaryList(portfolioData.IDNo, portfolioData.PortfolioTypeID)
+        ROTranSummary = Investors.ROTransactionSummaryList.GetROTransactionSummaryList(PortfolioData.IDNo, PortfolioData.PortfolioTypeID)
         NetContributions = ROTranSummary.GetNetAmount()
       Catch ex As Exception
-        Singular.Web.WebError.LogError(ex, "GetROTransactionSummaryList", "Failed to get Net Contributions Value for Investor ID: " & portfolioData.IDNo)
+        Singular.Web.WebError.LogError(ex, "GetROTransactionSummaryList", "Failed to get Net Contributions Value for Investor ID: " & PortfolioData.IDNo)
         NetContributions = 0.0
       End Try
 
@@ -732,7 +729,7 @@ Namespace Integration
           Dim WasAdded = False
           If GlobalAPI.Contract.CheckContract(Investor, portfolio, True, WasAdded) Then
             If WasAdded Then
-              Message += String.Format("{0} portfolio was succesfully added. <br/>", portfolioType)
+              Message += String.Format("{0} portfolio was successfully added. <br/>", portfolioType)
             Else
               Message += String.Format("{0} portfolio already exists. <br/>", portfolioType)
             End If
@@ -751,30 +748,20 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreateAndSignPortfolio(Investor As Investors.Investor, PortfolioTypeID As Integer) As Guid
+    Public Shared Function CreateAndSignPortfolio(InvestorID As Integer, PortfolioTypeID As Integer) As Guid
 
-      Dim OTP = Security.Crypto.GenerateOTP()
+      Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdCreateAndSignPortfolio]")
+      cProc.Parameters.AddWithValue("@InvestorID", InvestorID)
+      cProc.Parameters.AddWithValue("@PortfolioTypeID", PortfolioTypeID)
+      cProc.CommandType = CommandType.StoredProcedure
+      cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+      cProc = cProc.Execute()
 
-      If Not IsNothing(Investor) Then
-
-        Dim cProc2 As Singular.CommandProc = Nothing
-        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdCreateAndSignPortfolio]")
-        cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
-        cProc.Parameters.AddWithValue("@PortfolioTypeID", PortfolioTypeID)
-        cProc.CommandType = CommandType.StoredProcedure
-        cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
-        cProc2 = cProc.Execute()
-
-        If IsNothing(cProc2) OrElse cProc2.DataRow(0) = "" Then
-
-          Return Guid.Empty
-        Else
-          Return Guid.Parse(cProc2.DataRow(0))
-        End If
-      Else
+      If IsNothing(cProc) OrElse cProc.DataRow(0) = "" Then
 
         Return Guid.Empty
-
+      Else
+        Return Guid.Parse(cProc.DataRow(0))
       End If
 
     End Function
@@ -919,7 +906,7 @@ Namespace Integration
     ''' <param name="CellNo">If Update is Required</param>
     ''' <returns></returns>
     ''' <remarks></remarks>
-    Public Shared Function SendOTP(Investor As Investors.Investor, Optional CommunicationPreferenceTypeID As Integer = 0, Optional CellNo As String = "") As Boolean
+    Public Shared Function SendOTP(Investor As Investors.Investor, Optional CommunicationPreferenceTypeID As Integer? = Nothing, Optional CellNo As String = "") As Boolean
 
       Dim OTP = Security.Crypto.GenerateOTP()
 
@@ -929,46 +916,49 @@ Namespace Integration
         cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
         cProc.Parameters.AddWithValue("@OTP", OTP)
         cProc.Parameters.AddWithValue("@MinutesToExpire", 5) ' Hour to Expire
-        cProc.Parameters.AddWithValue("@CommunicationPreferenceTypeID", Singular.Misc.ZeroNothingDBNull(CommunicationPreferenceTypeID))
+        cProc.Parameters.AddWithValue("@CommunicationPreferenceTypeID", Misc.NothingDBNull(CommunicationPreferenceTypeID))
         cProc.Parameters.AddWithValue("@CellNo", CellNo)
         cProc.CommandType = CommandType.StoredProcedure
         cProc = cProc.Execute()
 
-        If Singular.Misc.IsNullNothing(CommunicationPreferenceTypeID, True) Then
-          Dim OTPPreference As Investors.InvestorCommunicationPreference = Investor.InvestorCommunicationPreferenceList.GetItemByType(CommonData.Enums.CommunicationTypes.OTP)
-          If OTPPreference Is Nothing Then Return False
-          CommunicationPreferenceTypeID = OTPPreference.CommunicationPreferenceTypeID
+        If CommunicationPreferenceTypeID Is Nothing Then
+          Dim OTPPreference As InvestorCommunicationPreference = Investor.InvestorCommunicationPreferenceList.GetItemByType(CommonData.Enums.CommunicationTypes.OTP)
+          If OTPPreference IsNot Nothing Then
+            CommunicationPreferenceTypeID = OTPPreference.CommunicationPreferenceTypeID
+          ElseIf Not String.IsNullOrEmpty(Investor.EmailAddress) Then
+            CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email
+          Else
+            CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS
+          End If
         End If
 
-        If Not Singular.Misc.IsNullNothing(CommunicationPreferenceTypeID, True) Then
-          ' Send OTP
+        ' Send OTP
+        If CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email Then
 
-          If CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email Then
-            'If Investor.OTPMethod = CommonData.Enums.OTPMethod.Email Then
-            'Generate Email OTP
-            Dim Email = Singular.Emails.Email.NewEmail
-            With Email
-              .ToEmailAddress = Investor.EmailAddress
-              .Subject = "OTP"
-              .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
-                                                                                             CommonData.Enums.CommunicationPreferenceType.Email, {"OTP"}, {OTP})
-              .SendAndSave()
-            End With
+          'Generate Email OTP
+          Dim Email = Singular.Emails.Email.NewEmail
+          With Email
+            .ToEmailAddress = Investor.EmailAddress
+            .Subject = "OTP"
+            .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
+                                                                                           CommonData.Enums.CommunicationPreferenceType.Email, {"OTP"}, {OTP})
+            .SendAndSave()
+          End With
 
-            Return True
-          ElseIf CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS Then
-            'ElseIf Investor.OTPMethod = CommonData.Enums.OTPMethod.SMS Then
-            'Generate SMS OTP
+          Return True
+        ElseIf CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS Then
 
-            Dim Sms = Singular.SmsSending.Sms.NewSms()
-            Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
-                                                                                             CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP", "DateTime"}, {OTP, Now.ToString("dd-MM-yyy hh:mm:ss tt")})
-            Sms.AddRecipient(Investor.CellNo, Investor.FirstName & " " & Investor.Surname)
-            Sms.SendAndSave()
+          'Generate SMS OTP
+          Dim Sms = Singular.SmsSending.Sms.NewSms()
+          Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
+                                                                                           CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP", "DateTime"}, {OTP, Now.ToString("dd-MM-yyy hh:mm:ss tt")})
+          Sms.AddRecipient(Investor.CellNo, Investor.FirstName & " " & Investor.Surname)
+          Sms.SendAndSave()
 
-            Return True
-          End If
+          Return True
 
+        Else
+          Throw New Exception($"Invalid OTP Communication Preference: {CommunicationPreferenceTypeID}")
         End If
 
       End If
@@ -1171,35 +1161,29 @@ Namespace Integration
     End Function
 
 
-    Public Shared Function GetDetailedStatementFromGlobal(Investor As Investors.Investor, PortfolioTypeID As Integer, StartDate As Date, EndDate As Date) As Singular.Documents.Document
+    Public Shared Function GetDetailedStatementFromGlobal(PortfolioTypeID As Integer, StartDate As Date, EndDate As Date) As Singular.Documents.Document
 
+      Dim Contract = GetContractSummary(PortfolioTypeID)
+
+      Return GetDetailedStatementFromGlobal(Contract.id, PortfolioTypeID, StartDate, EndDate)
+
+    End Function
+
+    Public Shared Function GetDetailedStatementFromGlobal(ContractId As String, PortfolioTypeID As Integer, StartDate As Date, EndDate As Date) As Singular.Documents.Document
 
       Dim DetailedStatement = Singular.Documents.Document.NewDocument
-      'DetailedStatement = Singular.Documents.Document.GetDocument(17)
 
-      'If DetailedStatement Is Nothing Then
-      Try
-        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID, Investor.InvestorID)
-
-        With Portfolio
-          Dim GlobalDoc As Object = GlobalAPI.Statement.GetDetailedStatement(Investor.IDNo, PortfolioTypeID, StartDate, EndDate)
-          Select Case Portfolio.PortfolioTypeID
-            Case CommonData.Enums.PortfolioTypeID.Normal
-              DetailedStatement.DocumentName = "Normal_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
-            Case CommonData.Enums.PortfolioTypeID.TaxFree
-              DetailedStatement.DocumentName = "TaxFree_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
-            Case CommonData.Enums.PortfolioTypeID.RetirementAnnuity
-              DetailedStatement.DocumentName = "RetirementAnnuity_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
-          End Select
-          If IsNothing(GlobalDoc) Then Return Nothing
-          DetailedStatement.Document = GlobalDoc
-
-        End With
-
-      Catch ex As Exception
-        Throw ex
-      End Try
-      'End If
+      Dim GlobalDoc As Object = GlobalAPI.Statement.GetDetailedStatement(PortfolioTypeID, StartDate, EndDate)
+      Select Case PortfolioTypeID
+        Case CommonData.Enums.PortfolioTypeID.Normal
+          DetailedStatement.DocumentName = "Normal_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
+        Case CommonData.Enums.PortfolioTypeID.TaxFree
+          DetailedStatement.DocumentName = "TaxFree_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
+        Case CommonData.Enums.PortfolioTypeID.RetirementAnnuity
+          DetailedStatement.DocumentName = "RetirementAnnuity_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
+      End Select
+      If IsNothing(GlobalDoc) Then Return Nothing
+      DetailedStatement.Document = GlobalDoc
 
       Return DetailedStatement
 
@@ -1220,7 +1204,9 @@ Namespace Integration
           For Each Portfolio In PortfolioList
             Dim DetailedStatement As Singular.Documents.Document
 
-            DetailedStatement = Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Inv, Portfolio.PortfolioTypeID, StartDate, EndDate)
+            Dim Contract = GetContractSummary(Inv.IDNo, Portfolio.PortfolioTypeID)
+
+            DetailedStatement = Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Contract.id, Portfolio.PortfolioTypeID, StartDate, EndDate)
             If Not IsNothing(DetailedStatement) Then
               Dim Email = Singular.Emails.Email.NewEmail
               Dim EmailAttactment = Singular.Emails.EmailAttachment.NewEmailAttachment(DetailedStatement.DocumentName, DetailedStatement.Document)

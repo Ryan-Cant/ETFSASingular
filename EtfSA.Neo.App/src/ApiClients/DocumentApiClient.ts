@@ -1,10 +1,12 @@
-import { Data } from '@singularsystems/neo-core';
+import { Data, ITaskRunner } from '@singularsystems/neo-core';
 import { AxiosPromise } from 'axios';
 import { injectable } from 'inversify';
 import Types from '../AppTypes';
 import { AppService } from '../Services/AppService';
 
 import { DocumentType } from '../Models/Enums/DocumentType';
+import { MaintenanceDocumentType } from '../Models/Base/Enums/MaintenanceDocumentType';
+import DcoumentHandler from '../Services/DocumentHandler';
 
 export interface IDocumentApiClient {
 
@@ -32,6 +34,8 @@ export interface IDocumentApiClient {
     // Client only
 
     readonly allowedInvestorDocumentExtensions: string[];
+
+    downloadMaintenanceDocument(maintenanceDocumentType: MaintenanceDocumentType, taskRunner: ITaskRunner): Promise<void>;
 }
 
 @injectable()
@@ -65,5 +69,10 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
 
     public get allowedInvestorDocumentExtensions() {
         return [".jpg", ".jpeg", ".pdf"];
+    }
+
+    public async downloadMaintenanceDocument(maintenanceDocumentType: MaintenanceDocumentType, taskRunner: ITaskRunner) {
+        const result = await taskRunner.waitFor(this.fetchMaintenanceDocument(maintenanceDocumentType));
+        DcoumentHandler.convertAndDownloadDocument(result, true);
     }
 }

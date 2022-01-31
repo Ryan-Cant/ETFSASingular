@@ -1,6 +1,6 @@
 import { Utils } from '@singularsystems/neo-core';
 import React from 'react';
-import PopoutArrow from "../../assets/img/popout-arrow.png";
+import PopoutArrow from "../../assets/img/arrow.svg";
 
 export interface IPopoverProps {
     anchorElement: HTMLElement;

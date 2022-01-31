@@ -570,3 +570,7 @@ input.ComboBox
   border-right-style: solid;
   border-right-width: 4px;
 }
+
+.view-investor-details > div.row span.label, div.row label, div.row span.display {
+  min-width: 160px;
+}

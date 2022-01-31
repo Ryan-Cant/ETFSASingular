@@ -1,7 +1,7 @@
 Public Class CommonData
   Inherits Singular.CommonData.CommonDataBase(Of ETCachedLists)
 
-  Public Const VersionNo As String = "2.0.0.3"
+  Public Const VersionNo As String = "2.0.0.4"
 
   <Serializable()>
   Public Class ETCachedLists
@@ -183,6 +183,15 @@ Public Class CommonData
       End Get
     End Property
 
+    Public ReadOnly Property RODocumentTypeBankingList As Maintenance.RODocumentTypeList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.RODocumentTypeList,
+                            Function()
+                              Return Maintenance.RODocumentTypeList.GetRODocumentTypeBankingList
+                            End Function)
+      End Get
+    End Property
+
     Public ReadOnly Property ROInstrumentProviderList As Maintenance.ROInstrumentProviderList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentProviderList,
@@ -304,6 +313,7 @@ Public Class CommonData
       BankDetailFailed = 20
       TradeOrderFailed = 21
       MonthlyStatement = 24
+      ThirdPartyBankDetailDontExistTAU = 28
     End Enum
 
     Public Enum InvestorStatus
@@ -317,15 +327,6 @@ Public Class CommonData
       FICAVerified = 8
       ReadyToInvest = 9
 
-    End Enum
-
-    Public Enum DocumentType As Integer
-      Identity = 1
-      ProofOfAddress = 2
-      BankStatement = 3
-      TaxDocument = 5
-      DebitOrderAuthority = 8
-      InvestmentAdviceMandate = 9
     End Enum
 
     Public Enum MaintenanceDocumentType As Integer
