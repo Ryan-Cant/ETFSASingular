@@ -95,7 +95,9 @@ export default class AppPortfolioData extends ModelBase {
     public async fetchGraphData() {
         const result = await this.graphTask.waitFor(this.porfolioApiClient.getGraphData(this.portfolioTypeId, this.graphCriteria.toQueryObject()));
 
-        this.graphData = GraphData.fromJSObject<GraphData>(result.data);
+        if (result.data) {
+            this.graphData = GraphData.fromJSObject<GraphData>(result.data);
+        }
     }
 
     public setLineGraphTimeRange(timeRange: TimeRange) {

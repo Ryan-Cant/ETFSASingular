@@ -1,4 +1,4 @@
-import { LookupBase, NeoModel } from '@singularsystems/neo-core';
+import { Attributes, LookupBase, NeoModel } from '@singularsystems/neo-core';
 
 @NeoModel
 export default class InvestorLinkedPortfolioLookup extends LookupBase {
@@ -9,9 +9,16 @@ export default class InvestorLinkedPortfolioLookup extends LookupBase {
 
     public portfolioType: string = "";
 
-    public isTaxFree: boolean = false;
-
     public isPrimary: boolean = false;
 
+    public reinvestDividends: boolean = false;
+
     // Client only properties / methods
+
+    @Attributes.Observable()
+    public pendingReinvestDividends: boolean = false;
+
+    protected onDeserialiseCompleted(wasCreated: boolean): void {
+        this.pendingReinvestDividends = this.reinvestDividends;
+    }
 }

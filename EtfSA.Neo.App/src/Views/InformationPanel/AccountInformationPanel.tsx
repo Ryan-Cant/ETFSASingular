@@ -1,5 +1,5 @@
 import React from 'react';
-import InfoPanel from '../../App/Components/InfoPanel';
+import { InfoPanel, InfoPanelColumn } from '../../App/Components/InfoPanel';
 import { observer } from 'mobx-react';
 import { Neo } from '@singularsystems/neo-react';
 import AccountInformationVM, { InfoPanelView } from './AccountInformationVM';
@@ -7,7 +7,12 @@ import AccountIdentityInfo, { AccountIdentityEditModal } from './Components/Acco
 import AccountAddressInfo, { AccountAddressEditModal } from './Components/AccountAddressInfo';
 import { BankDetailsInfo, ThirdPartyBankDetailsInfo, BankDetailsEditModal, ThirdPartyBankDetailsEditModal } from './Components/BankDetailsInfo';
 import TaxInfo, { TaxDetailsEditModal } from './Components/TaxInfo';
-import { observable } from 'mobx';
+import { PortfolioType } from '../../Models/Portfolio/PortfolioType';
+import InvestorLookup from '../../Models/Investors/InvestorLookup';
+import { EnumHelper } from '@singularsystems/neo-core';
+import InvestmentInfo from './Components/InvestmentInfo';
+import { PortfolioSign } from '../../Models/Registration/Portfolio';
+import ClickLink from '../../App/Components/ClickLink';
 
 interface IAccountInformationProps {
    viewModel: AccountInformationVM;
@@ -16,19 +21,9 @@ interface IAccountInformationProps {
 @observer
 export default class AccountInformationPanel extends React.Component<IAccountInformationProps> {
 
-    @observable
-    private hidingSelectedView = false;
-
     private selectView(view: InfoPanelView) {
         this.props.viewModel.selectedView = view;
-    }
-
-    private hideSelectedView() {
-        this.hidingSelectedView = true;
-        setTimeout(() => {
-            this.props.viewModel.selectedView = null;
-            this.hidingSelectedView = false;
-        }, 400);
+        this.props.viewModel.panelController.forward("InvestorDetails");
     }
 
     public render() {
@@ -36,28 +31,35 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
 
         return (
             <>  
-                {viewModel.showAccountInformationPanel && 
-                    <InfoPanel onHide={() => viewModel.endHideInfoPanel()} beginHide={viewModel.hidingInformationPanel} arrowAnchorSelector=".user-settings-icon">
-                        
-                            <div className="account-information-panel">
-                                {this.renderHomeView(viewModel.selectedView === null || this.hidingSelectedView)}
-                                
-                                <div className={"animation-slide-x account-information-details " +  (viewModel.selectedView !== null && !this.hidingSelectedView ? "show" : "hide")}>
-                                    <a className="back" href="/" onClick={e => {this.hideSelectedView(); e.preventDefault();}}><i className="fa fa-angle-left"/> Back to Settings</a>
+                <InfoPanel controller={viewModel.panelController} arrowAnchorSelector=".user-settings-icon">
+                    <div className="account-information-panel">
+                        <InfoPanelColumn name="Home" backToText="Settings">
+                            {this.renderHomeView()}
+                        </InfoPanelColumn>
 
-                                    <Neo.Loader task={this.props.viewModel.taskRunner}>
-                                        {viewModel.investor && 
-                                            <>
-                                                {viewModel.selectedView === InfoPanelView.Identity && <AccountIdentityInfo viewModel={viewModel} />}
-                                                {viewModel.selectedView === InfoPanelView.Address && <AccountAddressInfo viewModel={viewModel} />}
-                                                {viewModel.selectedView === InfoPanelView.BankDetails && <BankDetailsInfo viewModel={viewModel} />}
-                                                {viewModel.selectedView === InfoPanelView.AdditionalBankDetails && <ThirdPartyBankDetailsInfo viewModel={viewModel} />}
-                                                {viewModel.selectedView === InfoPanelView.TaxDetails && <TaxInfo viewModel={viewModel} />}
-                                            </>}
-                                    </Neo.Loader>
-                                </div>
-                            </div>
-                    </InfoPanel>}
+                        <InfoPanelColumn name="InvestorDetails" renderBackLink>
+                            <Neo.Loader task={this.props.viewModel.taskRunner}>
+                                {viewModel.investor && 
+                                    <>
+                                        {viewModel.selectedView === InfoPanelView.Identity && <AccountIdentityInfo viewModel={viewModel} />}
+                                        {viewModel.selectedView === InfoPanelView.Address && <AccountAddressInfo viewModel={viewModel} />}
+                                        {viewModel.selectedView === InfoPanelView.BankDetails && <BankDetailsInfo viewModel={viewModel} />}
+                                        {viewModel.selectedView === InfoPanelView.AdditionalBankDetails && <ThirdPartyBankDetailsInfo viewModel={viewModel} />}
+                                        {viewModel.selectedView === InfoPanelView.TaxDetails && <TaxInfo viewModel={viewModel} />}
+                                    </>}
+                            </Neo.Loader>
+                        </InfoPanelColumn>
+
+                        {viewModel.investmentVM &&
+                            <InvestmentInfo viewModel={viewModel.investmentVM} />}
+
+                        <InfoPanelColumn name="StartInvestment" renderBackLink>
+                            <Neo.Loader task={this.props.viewModel.taskRunner}>
+                                {viewModel.newInvestmentCommand && this.renderStartInvestment(viewModel.newInvestmentCommand)}
+                            </Neo.Loader>
+                        </InfoPanelColumn>
+                    </div>
+                </InfoPanel>
 
                 <AccountIdentityEditModal viewModel={viewModel} />
                 <AccountAddressEditModal viewModel={viewModel} />
@@ -68,29 +70,77 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
         )
     }
 
-    private renderHomeView(visible: boolean) {
+    private renderHomeView() {
+        const viewModel = this.props.viewModel;
+
         return (
-            <div className={"animation-slide-x account-information-home " + (visible ? "show" : "hide")}>
-                <Neo.Loader task={this.props.viewModel.taskRunner}>
-                    <h4>Authorised Individual</h4>
+            <Neo.Loader task={viewModel.taskRunner}>
+                <h4>Investor Details</h4>
 
-                    {this.renderMainLink("ID", InfoPanelView.Identity)}
-                    {this.renderMainLink("Proof of Residence", InfoPanelView.Address)}
+                {this.renderViewLink("ID", InfoPanelView.Identity)}
+                {this.renderViewLink("Proof of Residence", InfoPanelView.Address)}
 
-                    <h4 className="mt-5">Other</h4>
+                <h4 className="mt-5">Investments & Debit Orders</h4>
+                    {viewModel.appInvestorData.investor &&
+                    <>
+                        {this.renderInvestmentLink(viewModel.appInvestorData.investor, PortfolioType.Discretionary)}
+                        {this.renderInvestmentLink(viewModel.appInvestorData.investor, PortfolioType.TaxFree)}
+                    </>}
 
-                    {this.renderMainLink("Bank Details", InfoPanelView.BankDetails)}
-                    {this.renderMainLink("Tax Details", InfoPanelView.TaxDetails)}
-                    {this.renderMainLink("3rd Party Bank Account", InfoPanelView.AdditionalBankDetails)}
-                </Neo.Loader>
-            </div>
+                <h4 className="mt-5">Other</h4>
+
+                {this.renderViewLink("Bank Details", InfoPanelView.BankDetails)}
+                {this.renderViewLink("Tax Details", InfoPanelView.TaxDetails)}
+                {this.renderViewLink("3rd Party Bank Account", InfoPanelView.AdditionalBankDetails)}
+            </Neo.Loader>
         )
     }
 
-    private renderMainLink(text: string, view: InfoPanelView) {
+    private renderStartInvestment(newInvestment: PortfolioSign) {
+        const viewModel = this.props.viewModel,
+            portfolioTypeName = EnumHelper.getItemMetadata(PortfolioType, newInvestment.portfolioTypeID).display;
+
         return (
-            <a className="link-with-arrow" href="/" onClick={e => {this.selectView(view); e.preventDefault()}}>
-                {text} <i className="fa fa-angle-right" />
+            <div>
+                <h4>Open {portfolioTypeName} Account</h4>
+
+                <p>Please read and accept the investment mandate to open your {portfolioTypeName.toLowerCase()} investment account.</p>
+
+                <ClickLink onClick={() => this.props.viewModel.documentApiClient.downloadMaintenanceDocument(newInvestment.maintenanceDocumentType, viewModel.taskRunner)}>
+                    View full mandate
+                </ClickLink>
+
+                <Neo.Form model={newInvestment} onSubmit={() => viewModel.createInvestment()}>
+                    <Neo.FormGroup className="mt-3" bind={newInvestment.meta.acceptTerms} label="I have read and agree to the investment mandate" />
+
+                    <Neo.Button className="mt-1" isSubmit>Start Investing</Neo.Button>
+                </Neo.Form>
+            </div>
+            
+        )
+    }
+
+    private renderInvestmentLink(investor: InvestorLookup, portfolioType: PortfolioType) {
+        const viewModel = this.props.viewModel, 
+            portfolio = investor.portfolioList.find(c => c.portfolioTypeID === portfolioType);
+
+        const portfolioTypeName = EnumHelper.getItemMetadata(PortfolioType, portfolioType).display;
+
+        return this.renderMainLink(
+            portfolioTypeName, 
+            () => portfolio ? viewModel.selectPortfolio(portfolio) : viewModel.beginNewInvestment(portfolioType), 
+            portfolio ? undefined : "fa-plus",
+            portfolio ? undefined : `Open ${portfolioTypeName} account`);
+    }
+
+    private renderViewLink(text: string, view: InfoPanelView, icon?: string, tooltip?: string) {
+        return this.renderMainLink(text, () => this.selectView(view), icon, tooltip);
+    }
+
+    private renderMainLink(text: string, onClick: () => void, icon?: string, tooltip?: string) {
+        return (
+            <a className="link-with-arrow" href="/" data-tip={tooltip} data-tip-align="end" onClick={e => {e.preventDefault(); onClick()}}>
+                {text} <i className={"fa fa-fw " + (icon ?? "fa-angle-right")} />
             </a>
         )
     }

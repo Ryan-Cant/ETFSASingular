@@ -8,6 +8,8 @@ import Region from '../Models/Catalogue/Region';
 import AssetClass from '../Models/Catalogue/AssetClass';
 import PortfolioCatalogue from '../Models/Catalogue/PortfolioCatalogue';
 import { AppService, Types } from './AppService';
+import { DebitOrderDays } from '../Models/Base/RecurringTradeRequest';
+import TradeCost from '../Models/Base/TradeCost';
 
 export enum LifeTime {
     Short = 30,
@@ -24,7 +26,8 @@ export class AppDataService extends Data.CachedDataService {
         private provinceApiClient = AppService.get(Types.ApiClients.ProvinceApiClient),
         private bankApiClient = AppService.get(Types.ApiClients.BankApiClient),
         private bankAccountTypeApiClient = AppService.get(Types.ApiClients.BankAccountTypeApiClient),
-        private catalogueApiClient = AppService.get(Types.ApiClients.CatalogueApiClient)) {
+        private catalogueApiClient = AppService.get(Types.ApiClients.CatalogueApiClient),
+        private debitOrderApiClient = AppService.get(Types.ApiClients.RecurringTradeRequestApiClient)) {
         super();
     }
 
@@ -47,4 +50,8 @@ export class AppDataService extends Data.CachedDataService {
     public assetClasses = new Data.CallbackDataSource(async () => (await this.getPortfolioCatalogue()).assetClasses, [] as AssetClass[]);
 
     public regions = new Data.CallbackDataSource(async () => (await this.getPortfolioCatalogue()).regions, [] as Region[]);
+
+    public debitOrderDays = this.registerList(DebitOrderDays, this.debitOrderApiClient.getDebitOrderDaysList, LifeTime.Long);
+
+    public tradeCosts = new Data.CallbackDataSource(this.catalogueApiClient.getTradeCosts, new TradeCost());
 }

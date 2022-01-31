@@ -46,7 +46,7 @@ Namespace Trades
     ''' </summary>
     <Display(Name:="Instrument", Description:="Instrument to be included for the debit order"),
     Required(ErrorMessage:="Instrument required")>
-  Public Property InstrumentID() As Integer?
+    Public Property InstrumentID() As Integer?
       Get
         Return GetProperty(InstrumentIDProperty)
       End Get
@@ -54,6 +54,8 @@ Namespace Trades
         SetProperty(InstrumentIDProperty, Value)
       End Set
     End Property
+
+    Public Property InstrumentName As String
 
     Public Shared AmountProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.Amount, "Amount", 0D)
     ''' <summary>
@@ -157,6 +159,7 @@ Namespace Trades
           LoadProperty(RecurringTradeRequestIDProperty, Singular.Misc.ZeroNothing(.GetInt32(1)))
           LoadProperty(InstrumentIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
           LoadProperty(AmountProperty, .GetDecimal(3))
+          InstrumentName = .GetString(4)
         End With
       End Using
 

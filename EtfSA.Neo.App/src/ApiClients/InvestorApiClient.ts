@@ -26,11 +26,17 @@ export interface IInvestorApiClient {
      */
     changeCellNo(CellNo: string): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 
-    /**
+    /** 
      * Method used to Change the Investor's Default OTP Communication Preference.
      * An OTP will be generated and sent to the investor's Current Cell Number.
      */
-    changeOTPMethod(CommunicationPreferenceTypeID: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
+    beginChangeOTPMethod(communicationPreferenceTypeID: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
+
+    /** 
+     * Changes the otp preference once the opt has been entered by the user.
+     * @param otp One time pin.
+     */
+    endChangeOTPMethod(otp: string): AxiosPromise<string>;
 
     /**
      * This method is used to verify the Investor's new Cell Number.
@@ -92,8 +98,12 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
         return this.axios.post(`${this.apiPath}/ChangeCellNo`, CellNo);
     }
 
-    public changeOTPMethod(CommunicationPreferenceTypeID: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}/ChangeOTPMethod`, CommunicationPreferenceTypeID);
+    public beginChangeOTPMethod(communicationPreferenceTypeID: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
+        return this.axios.post(`${this.apiPath}/begin-change-otp-method/${communicationPreferenceTypeID}`);
+    }
+
+    public endChangeOTPMethod(otp: string): AxiosPromise<string> {
+        return this.axios.post(`${this.apiPath}/end-change-otp-method`, otp, { headers: { 'Content-Type': 'application/json' }});
     }
 
     public verifyCellNo(OTP: string): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {

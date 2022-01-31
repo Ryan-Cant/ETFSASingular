@@ -117,6 +117,15 @@ Namespace API.GlobalAPI
 
     End Function
 
+    ''' <summary>
+    ''' Resets the contract id to portfolio mapping for the current investor of the logged in user.
+    ''' Call this when portfolios are added.
+    ''' </summary>
+    Public Shared Sub ResetContractMapping()
+      Dim Identity = Security.ETWebSecurity.CurrentIdentity
+      Identity.ContractIdMapping = Nothing
+    End Sub
+
     Public Shared Sub CreateContractMapping(Identity As Security.ETIdentity)
 
       Dim Mapping = New Dictionary(Of Integer, ContractSummary)

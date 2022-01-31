@@ -43,107 +43,69 @@
     }
 
     /// <summary>
-    /// This method will populate the specified portfolio's Terms Accepted Date,
-    /// provided a valid user password is supplied.
+    /// Sets the terms and conditions date on an existing portfolio.
     /// </summary>
     /// <param name="Model"></param>
     [HttpPost]
-    public APIResponse PutPortfolioSign([System.Web.Http.FromBody()] Models.PortfolioSign Model)
+    [Route("sign")]
+    public void PutPortfolioSign([FromBody] PortfolioSign Model)
     {
-      var Response = new APIResponse();
-      var ApiErrorList = new List<APIValidationMessage>();
-
       var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID);
       if (Portfolio != null)
       {
         Portfolio.TermsAcceptedDate = DateTime.Now;
 
         var save = Portfolio.TrySave(typeof(ET.Lib.Investors.PortfolioList));
-        Response.Success = save.Success;
-        Response.GUID = Portfolio.Guid;
+        APIHelpers.AssertSaveResult(save);
 
-        if (!save.Success)
-        {
-          if (save.Error != null)
-          {
-            throw save.Error;
-          }
-
-          APIHelpers.BuildErrorLists(ApiErrorList, Portfolio);
-          Response.APIValidationMessageList = ApiErrorList;
-        }
+        Lib.API.GlobalAPI.Contract.ResetContractMapping();
       }
       else
       {
         throw new System.Web.HttpException((int)HttpStatusCode.NotFound, "Not Found");
       }
-
-      return Response;
     }
 
     /// <summary>
     /// This method will set the Reinvest dividends indicator
     /// </summary>
     /// <param name="Model"></param>
-    [HttpPost]
-    public APIResponse PutReinvestDividends([System.Web.Http.FromBody()] Models.PortfolioReinvestDividends Model)
+    [HttpPut]
+    [Route("reinvest")]
+    public void ReinvestDividends([FromBody()] Models.PortfolioReinvestDividends Model)
     {
-      var Response = new APIResponse();
-      var ApiErrorList = new List<APIValidationMessage>();
       var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID);
 
       if (Portfolio != null)
       {
         Portfolio.ReinvestDividends = Model.ReinvestDividends;
 
-        var save = Portfolio.TrySave(typeof(ET.Lib.Investors.PortfolioList));
-        Response.Success = save.Success;
-        Response.GUID = Portfolio.Guid;
-
-        if (!save.Success)
-        {
-          if (save.Error != null)
-          {
-            throw save.Error;
-          }
-
-          APIHelpers.BuildErrorLists(ApiErrorList, Portfolio);
-          Response.APIValidationMessageList = ApiErrorList;
-        }
+        Portfolio.Save();
       }
       else
       {
         throw new System.Web.HttpException((int)HttpStatusCode.NotFound, "Not Found");
       }
-
-      return Response;
     }
 
     /// <summary>
     /// Creates a new Portfolio of the Portfolio Type specified in the request.
-    /// And then populates the portfolio's Terms Accepted Date,
-    /// provided a valid user password is supplied.
+    /// And then populates the portfolio's Terms Accepted Date.
     /// </summary>
     /// <param name="Model"></param>
     [HttpPost]
-    public Api.APIResponse PortfolioOpenAndSign([System.Web.Http.FromBody()] Models.PortfolioSign Model)
+    [Route("open-signed")]
+    public void PortfolioOpenAndSign([FromBody] PortfolioSign model)
     {
-      var Response = new Api.APIResponse();
-      var ApiErrorList = new List<APIValidationMessage>();
+      var investorId = Lib.Security.ETWebSecurity.CurrentIdentity().AssertInvestorID();
+      var newPortfolioGuid = ET.Lib.Integration.InvestorIntegration.CreateAndSignPortfolio(investorId, model.PortfolioTypeID);
 
-      var Investor = ET.Lib.Investors.Investor.GetInvestor();
-      var NewPortfolioGuid = ET.Lib.Integration.InvestorIntegration.CreateAndSignPortfolio(Investor, Model.PortfolioTypeID);
-
-      if (NewPortfolioGuid != Guid.Empty)
-      {
-        Response.Success = true;
-        Response.GUID = NewPortfolioGuid;
-      }
-      else
+      if (newPortfolioGuid == Guid.Empty)
       {
         throw new System.Web.HttpException((int)HttpStatusCode.Conflict, "Portfolio already exists");
       }
-      return Response;
+
+      Lib.API.GlobalAPI.Contract.ResetContractMapping();
     }
 
     /// <summary>
@@ -180,6 +142,8 @@
           APIHelpers.BuildErrorLists(apiErrorList, investor);
           response.APIValidationMessageList = apiErrorList;
         }
+
+        Lib.API.GlobalAPI.Contract.ResetContractMapping();
 
         return response;
       }
@@ -249,7 +213,14 @@
     {
       var contract = Lib.API.GlobalAPI.Contract.GetContractSummary(portfolioTypeId);
 
-      return Lib.Integration.InvestorIntegration.GetGraphData(criteria, contract.id);
+      if (contract != null)
+      {
+        return Lib.Integration.InvestorIntegration.GetGraphData(criteria, contract.id);
+      }
+      else
+      {
+        return null;
+      }
     }
 
     /// <summary>
@@ -298,10 +269,6 @@
         {
           throw;
         }
-      }
-      catch (Exception)
-      {
-        throw;
       }
     }
   }

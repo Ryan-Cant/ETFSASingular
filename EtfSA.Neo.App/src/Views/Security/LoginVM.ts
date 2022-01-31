@@ -35,8 +35,6 @@ export default class LoginVM extends Views.ViewModelBase {
                 if (this.investorService.investorData) {
                     this.investorService.investorData.investor = appUser.userInfo.investor;
                 }
-                
-                this.notifications.addSuccess("Login Successful", null, NotificationDuration.Standard);
     
                 // The RouteView app component will redirect to the correct location if the user is in the wrong state.
                 this.navigation.navigateToView(Home);

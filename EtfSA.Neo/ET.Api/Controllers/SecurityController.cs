@@ -44,10 +44,13 @@
           Administrator = identity.IsAdministrator,
           FullName = identity.UserNameReadable,
           InvestorID = identity.InvestorID,
+          EmailAddress = identity.EmailAddress,
+          CellNo = identity.InvestorCellNo
         };
 
         if (loginResult.InvestorID != null)
         {
+          // This must always be the investor linked to the user.
           loginResult.Investor = InvestorQueryService.GetInvestorLookup(loginResult.InvestorID.Value);
 
           if (loginResult.Investor.InvestorStatusID == (int)Lib.CommonData.Enums.InvestorStatus.ReadyToInvest)
@@ -282,6 +285,29 @@
       return Response;
     }
 
+    [HttpPost]
+    [Route("change-password")]
+    public string ChangePassword ([FromBody] Models.ChangePassword passwordDetails)
+    {
+      var passwordChanger = new ET.Lib.Security.ChangePassword();
+      passwordChanger.OldPassword = passwordDetails.OldPassword;
+      passwordChanger.NewPassword = passwordDetails.NewPassword;
+
+      return passwordChanger.SaveNewPassword();
+    }
+
+    /// <summary>
+    /// Sends an otp to the logged in investor.
+    /// </summary>
+    [HttpPost]
+    [Route("send-otp")]
+    public void SendOTP()
+    {
+      var investor = Investor.GetInvestor();
+
+      Lib.Integration.InvestorIntegration.SendOTP(investor);
+    }
+
     /// <summary>
     /// Method to verify OTP.
     /// This method requires the OTP and the Registration ID.
@@ -318,10 +344,9 @@
     }
 
     /// <summary>
-    /// Method to verify OTP.
-    /// This method requires the OTP and the Registration ID.
-    /// </summary>
-    /// <param name="Registration"></param>   
+    /// Sends an otp to a user who is busy registering.
+    /// This differs from 'send-otp' in that there is no investor record at this point.
+    /// </summary>  
     [AllowAnonymous]
     [HttpPost]
     [Route("resend-otp")]

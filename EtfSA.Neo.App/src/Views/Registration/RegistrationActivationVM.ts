@@ -26,7 +26,7 @@ export default class RegistrationActivationVM extends Views.ViewModelBase {
     public activateRegistration() {
         this.taskRunner.run(async (opt) => {
             opt.errorHandling = Components.ErrorDisplayType.ThrowError;
-            var response = await this.securityApiClient.activateRegistationEmail(this.token);
+            var response = await this.securityApiClient.activateRegistrationEmail(this.token);
             if (response.data) {
                 if(response.data.success){
                     this.notifications.addSuccess("Registration Successful", null, NotificationDuration.Standard);

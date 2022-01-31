@@ -9,6 +9,7 @@ import ForgotPassword from '../Models/Security/ForgotPassword';
 import UpdatePassword from '../Models/Security/UpdatePassword';
 import OTPRegistrationVerification from '../Models/Security/OTPRegistrationVerification';
 import APIResponse from '../Models/APIResponse';
+import ChangePassword from '../Models/Security/ChangePassword';
 
 export interface ISecurityApiClient {
 
@@ -26,12 +27,12 @@ export interface ISecurityApiClient {
      */
     register(RegisterModel: Model.PartialPlainObject<Registration>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 
-    /**
+    /** 
      * This method accepts the query string that is included in the URL that is emailed to the user.
      * If the Query String is valid and matches a Registration request that is pending Verification, the request will be Verified.
      * Once this step is complete, the Investor can log in.
      */
-    activateRegistationEmail(QueryString: string): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
+    activateRegistrationEmail(QueryString: string): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 
     /**
      * Generates a Forgot password email to the specified email address.
@@ -45,6 +46,13 @@ export interface ISecurityApiClient {
      */
     updatePassword(UpdatePasswordModel: Model.PartialPlainObject<UpdatePassword>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 
+    changePassword(passwordDetails: Model.PartialPlainObject<ChangePassword>): AxiosPromise<string>;
+
+    /**
+     * Sends an otp to the logged in investor.
+     */
+    sendOtp(): AxiosPromise<void>;
+
     /**
      * Method to verify OTP.
      * This method requires the OTP and the Registration ID.
@@ -52,8 +60,8 @@ export interface ISecurityApiClient {
     checkRegistrationOTPVerification(OTPRegistrationVerification: Model.PartialPlainObject<OTPRegistrationVerification>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 
     /**
-     * Method to verify OTP.
-     * This method requires the OTP and the Registration ID.
+     * Sends an otp to a user who is busy registering.
+     * This differs from 'send-otp' in that there is no investor record at this point.
      */
     resendOtp(OTPRegistrationVerification: Model.PartialPlainObject<OTPRegistrationVerification>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 
@@ -79,8 +87,8 @@ export default class SecurityApiClient extends Data.ApiClientBase implements ISe
         return this.axios.post(`${this.apiPath}/register`, RegisterModel);
     }
 
-    public activateRegistationEmail(QueryString: string): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}/register/activate-registration-email/${QueryString}`);
+    public activateRegistrationEmail(QueryString: string): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
+        return this.axios.post(`${this.apiPath}/register/activate-registration-email/${encodeURIComponent(QueryString)}`);
     }
 
     public forgotPassword(ForgotPasswordModel: Model.PartialPlainObject<ForgotPassword>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
@@ -89,6 +97,14 @@ export default class SecurityApiClient extends Data.ApiClientBase implements ISe
 
     public updatePassword(UpdatePasswordModel: Model.PartialPlainObject<UpdatePassword>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
         return this.axios.post(`${this.apiPath}/update-password`, UpdatePasswordModel);
+    }
+
+    public changePassword(passwordDetails: Model.PartialPlainObject<ChangePassword>): AxiosPromise<string> {
+        return this.axios.post(`${this.apiPath}/change-password`, passwordDetails);
+    }
+
+    sendOtp(): AxiosPromise<void> {
+        return this.axios.post(`${this.apiPath}/send-otp`);
     }
 
     public checkRegistrationOTPVerification(OTPRegistrationVerification: Model.PartialPlainObject<OTPRegistrationVerification>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {

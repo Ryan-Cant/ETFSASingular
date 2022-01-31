@@ -21,12 +21,12 @@
 
     .popover-arrow {
         position: absolute;
-        top: -11px;
+        top: -14px;
         right: 19px;
         z-index: 1;
 
         &.arrow-center {
-            right: calc(50% - 12px);
+            right: calc(50% - 15px);
         }
     }
 

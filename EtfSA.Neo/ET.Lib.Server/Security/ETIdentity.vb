@@ -13,6 +13,8 @@ Namespace Security
     Private mFirstTimeLogin As Boolean
     Private mInvestorID As Integer?
     Private mInvestorIDNo As String
+    Private mInvestorCellNo As String
+    Private mOTPType As Integer?
 
     Public ReadOnly Property EmailAddress As String
       Get
@@ -38,10 +40,30 @@ Namespace Security
       End Get
     End Property
 
+    Public ReadOnly Property InvestorCellNo As String
+      Get
+        Return mInvestorCellNo
+      End Get
+    End Property
+
+    Public ReadOnly Property OTPType As Integer?
+      Get
+        Return mOTPType
+      End Get
+    End Property
+
     ''' <summary>
     ''' Mapping from PortfolioTypeId to Global Api ContractId
     ''' </summary>
     Public Property ContractIdMapping As Dictionary(Of Integer, ContractSummary)
+
+    Public Function AssertInvestorID() As Integer
+      If Me.InvestorID Is Nothing Then
+        Throw New UnauthorizedAccessException("Investor is required for this operation.")
+      End If
+
+      Return Me.InvestorID
+    End Function
 
     ''' <summary>
     ''' Marks the user as not first time login. This should be called after the user has gone to any page / or whatever process needs to run for first time users.
@@ -66,6 +88,8 @@ Namespace Security
       mFirstTimeLogin = sdr.GetBoolean(StartIndex + 1)
       mInvestorID = sdr.GetValue(StartIndex + 2)
       mInvestorIDNo = sdr.GetValue(StartIndex + 3)
+      mInvestorCellNo = sdr.GetValue(StartIndex + 4)
+      mOTPType = sdr.GetValue(StartIndex + 5)
 
     End Sub
 

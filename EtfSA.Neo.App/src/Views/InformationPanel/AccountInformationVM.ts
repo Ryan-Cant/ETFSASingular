@@ -1,4 +1,4 @@
-import {  ITaskRunner, NeoModel } from "@singularsystems/neo-core";
+import {  EnumHelper, ITaskRunner, NeoModel } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
 import InvestorBankDetail from "../../Models/Base/InvestorBankDetail";
 import InvestorTaxDetail from "../../Models/Base/InvestorTaxDetail";
@@ -10,43 +10,43 @@ import Investor from "../../Models/Registration/Investor";
 import { AppService, Types } from "../../Services/AppService";
 import AppInvestorData from "../../Models/Investors/AppInvestorData";
 import AppLayout from "../../Services/AppLayout";
+import { InfoPanelController } from "../../App/Components/InfoPanel";
+import InvestorLinkedPortfolioLookup from "../../Models/Investors/InvestorLinkedPortfolioLookup";
+import InvestmentInfoVM from "./Components/InvestmentInfoVM";
+import { PortfolioSign } from "../../Models/Registration/Portfolio";
+import { PortfolioType } from "../../Models/Portfolio/PortfolioType";
+import { MaintenanceDocumentType } from "../../Models/Base/Enums/MaintenanceDocumentType";
 
 export enum InfoPanelView {
     Identity = 1,
     Address = 2,
     BankDetails = 3,
     AdditionalBankDetails = 4,
-    TaxDetails = 5,
+    TaxDetails = 5
 }
 
 @NeoModel
 export default class AccountInformationVM extends Views.ViewModelBase {
 
     constructor(public readonly investorId: number,
-        private appInvestorData: AppInvestorData,
+        public appInvestorData: AppInvestorData,
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
-        private routingState = AppService.get(Types.Neo.Routing.GlobalRoutingState)) {
+        public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
+        public portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient)) {
         super();
     }
 
     public selectedView: InfoPanelView | null = null;
 
-    public showAccountInformationPanel = false;
-    public hidingInformationPanel = false;
-    
+    public panelController = new InfoPanelController();
+
     public async showInfoPanel(view: InfoPanelView | null) {
-        this.endHideInfoPanel();
-        
-        setTimeout(() => {
-            // When clicking outside of the account info view, it will begin hiding.
-            // This timeout ensures the control is unmounted before being rendered again so that it stops hiding.
-            this.selectedView = view;
-            this.showAccountInformationPanel = true;
-        }, 0);
+
+        this.selectedView = view;
+        this.panelController.showInfoPanel(view ? "InvestorDetails" : "Home");
 
         await this.ensureInvestor(this.taskRunner);
-    
     }
 
     private async ensureInvestor(taskRunner: ITaskRunner) {
@@ -57,14 +57,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     }
 
     public beginHideInfoPanel() {
-        if (this.showAccountInformationPanel) {
-            this.hidingInformationPanel = true;
-        }
-    }
-
-    public endHideInfoPanel() {
-        this.showAccountInformationPanel = false;
-        this.hidingInformationPanel = false;
+        this.panelController.beginHideInfoPanel();
     }
 
     public investor: Investor | null = null;
@@ -190,6 +183,54 @@ export default class AccountInformationVM extends Views.ViewModelBase {
                 this.appInvestorData.clearFicaStatuses();
                 this.editTaxDetails = null;
                 this.notifications.addSuccess("Tax details", "Your tax details have been updated.", NotificationDuration.Standard);
+            }
+        });
+    }
+
+    // Investment
+
+    public investmentVM: InvestmentInfoVM | null = null;
+
+    public selectPortfolio(portfolio: InvestorLinkedPortfolioLookup) {
+        this.investmentVM = new InvestmentInfoVM(portfolio, this.panelController);
+        this.investmentVM.initialise();
+        this.panelController.forward("InvestmentDetails");
+    }
+
+    // New Investment
+
+    public newInvestmentCommand: PortfolioSign | null = null;
+
+    public beginNewInvestment(portfolioTypeId: number) {
+        this.newInvestmentCommand = new PortfolioSign();
+        this.newInvestmentCommand.portfolioTypeID = portfolioTypeId;
+        // TODO: need portfolio type to document type mapping.
+        this.newInvestmentCommand.maintenanceDocumentType = portfolioTypeId === PortfolioType.Discretionary ? 
+            MaintenanceDocumentType.NormalMandate : 
+            MaintenanceDocumentType.TaxFreeMandate;
+
+        this.panelController.forward("StartInvestment");
+    }
+
+    public createInvestment() {
+
+        this.taskRunner.run(async () => {
+            if (this.newInvestmentCommand) {
+                const accountName = EnumHelper.getItemMetadata(PortfolioType, this.newInvestmentCommand.portfolioTypeID).display;
+
+                await this.portfolioApiClient.portfolioOpenAndSign(this.newInvestmentCommand.toJSObject());
+                this.notifications.addSuccess("Open account", `Your ${accountName} account has been opened.`, NotificationDuration.Standard);
+
+                if (this.appInvestorData?.investor) {
+                    // Add the new portfolio to the cached local data, and select the account.
+                    const lookup = new InvestorLinkedPortfolioLookup();
+                    lookup.portfolioTypeID = this.newInvestmentCommand.portfolioTypeID;
+                    lookup.portfolioType = accountName;
+    
+                    this.appInvestorData!.investor.portfolioList.push(lookup);
+                    this.panelController.beginHideInfoPanel();
+                    this.appInvestorData.selectedPortfolio = lookup;
+                }
             }
         });
     }

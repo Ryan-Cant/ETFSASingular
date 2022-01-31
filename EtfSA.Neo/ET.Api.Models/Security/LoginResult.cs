@@ -21,6 +21,8 @@
 
     public string EmailAddress { get; set; }
 
+    public string CellNo { get; set; }
+
     public bool FirstTimeLogin { get; set; }
 
     public int? InvestorID { get; set; }

@@ -19,11 +19,7 @@
         position: absolute;
         width: 24px;
         top: 0;
-        right: 225px;
     }
-}
-
-.account-information-panel {
 
     a.link-with-arrow {
         display: inline-flex;
@@ -37,33 +33,62 @@
         font-size: 12px;
     }
 
-    .animation-slide-x {
+    .info-panel-column {
         padding: 2rem;
         width: 100%;
         position: absolute;
         top: 0;
         transition: all ease 0.3s;
-        
+        transform: none;
+    }
 
-        &.show {
-            transform: none;
-            transition-delay: 0.1s;
+    .offset-left {
+        transform: translateX(-500px);
+    }
+
+    .offset-right {
+        transform: translateX(500px);
+    }
+
+    .custom-control label {
+        font-weight: normal;
+    }
+
+    .panel-grid-container {
+        margin: 0 -2rem;
+
+        table.table {
+            th, td {
+                &:first-child {
+                    padding-left: 2rem;
+                }
+                &:last-child {
+                    padding-right: 2rem;
+                }
+            }
         }
     }
 
-    .account-information-home {
-        &.hide {
-            
-            transform: translateX(-500px);
+    .brokerage-section {
+        .form-group {
+            margin-bottom: 0;
+
+            .form-control {
+                border: none;
+                color: inherit;
+                padding-top: 0;
+                padding-bottom: 0;
+                height: auto;
+            }
+            label {
+                padding-top: 0;
+                padding-bottom: 0;
+            }
         }
     }
+}
 
-    .account-information-details {
-        &.hide {
-            transform: translateX(500px);
-        }
-    }
-
+.account-information-panel {
     .info-panel-status-header {
         display: flex;
         justify-content: space-between;
@@ -79,9 +104,15 @@
     }
 }
 
+.downloads-info-panel {
+    a.link-with-arrow {
+        min-width: 270px;
+    }
+}
+
 @include media-breakpoint-down(lg) {
     .app-info-panel {
-        .account-information-panel .animation-slide-x {
+        .info-panel-column {
             padding-top: 3rem;
         }
     }

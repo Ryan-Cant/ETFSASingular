@@ -54,36 +54,28 @@ Namespace Security
 
     Public Function SaveNewPassword() As String
 
+      Dim ErrorMessage As String = String.Empty
 
-      ' Returns an emptry string on Success
+      If Singular.Security.Security.PasswordPolicy.ValidatePassword(NewPassword, ErrorMessage) Then
 
-      ' Dim pc As New Singular.Misc.Password.PasswordChecker(8, 1, 1, 1, 0, 1)
-      Dim pc As New Singular.Misc.Password.PasswordChecker(1, 0, 0, 0, 0, 0)
-      If pc.CheckPassword(NewPassword) Then
-
-        Dim cProc2 As Singular.CommandProc = Nothing
-        Dim cProc As New Singular.CommandProc("CmdProcs.cmdChangePassword",
+        Dim cProc As New CommandProc("CmdProcs.cmdChangePassword",
                                            New String() {"@UserID", "@OldPassword", "@NewPassword"},
                                            New Object() {Security.ETWebSecurity.CurrentIdentity.UserID,
                                                          OldPassword,
                                                          NewPassword})
         cProc.CommandType = CommandType.StoredProcedure
         cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
-        cProc2 = cProc.Execute()
+        cProc = cProc.Execute()
 
-        If cProc2.DataRow(0) = 0 Then
+        If cProc.DataRow(0) = 0 Then
           Return "The password you entered doesn't match your current password."
         Else
           ' Success
           Return ""
         End If
-
-      Else
-        Return pc.ErrorMessage
       End If
 
-      Return "Validation failed"
-
+      Return ErrorMessage
 
     End Function
 

@@ -2,9 +2,13 @@
 {
   using System;
   using System.Collections.Generic;
+  using System.Linq;
+  using System.Net;
+  using System.Web;
   using System.Web.Http;
   using Microsoft.VisualBasic;
 
+  [RoutePrefix("api/debit-orders")]
   public class RecurringTradeRequestController : APIControllerBase<ET.Lib.Trades.RecurringTradeRequest, ET.Lib.Trades.RecurringTradeRequestList, Models.RecurringTradeRequest>
   {
     /// <summary>
@@ -12,10 +16,12 @@
     /// </summary>
     /// <param name="PortfolioTypeID"></param>
     [HttpGet]
-    public List<Models.RecurringTradeRequest> GetRecurringTradeRequestList(int PortfolioTypeID)
+    [Route("")]
+    public Models.RecurringTradeRequest GetRecurringTradeRequestDetails(int portfolioTypeID)
     {
-      var Investor = ET.Lib.Investors.Investor.GetInvestor();
-      var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID);
+      var investorId = Lib.Security.ETWebSecurity.CurrentIdentity().AssertInvestorID();
+
+      var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(portfolioTypeID);
       int? PortfolioID = default;
       ET.Lib.Trades.RecurringTradeRequestList rtrl;
 
@@ -30,35 +36,30 @@
       }
       else
       {
-        PortfolioID = (int?)Singular.Misc.ZeroNothing(PortfolioID);
-        rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(null, Investor.InvestorID);
+        rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(null, investorId);
         if (Singular.Misc.IsNullNothingOrEmpty(rtrl) || rtrl.Count == 0)
         {
-          rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(null, true, Investor.InvestorID);
+          rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(null, true, investorId);
         }
       }
 
-      var RecurringTradeRequestList = new List<Models.RecurringTradeRequest>();
-      
-      if (!Singular.Misc.IsNullNothingOrEmpty(rtrl) && rtrl.Count >= 1)
+      var tradeRequest = rtrl.Select(c => new Models.RecurringTradeRequest()
       {
-        foreach (var rtr in rtrl)
+        PortfolioTypeID = portfolioTypeID,
+        DebitOrderDay = c.DebitOrderDay
+      }).FirstOrDefault();
+
+      if (tradeRequest != null)
+      {
+        tradeRequest.Instruments = rtrl.SelectMany(c => c.RecurringTradeRequestDetailList).Select(c => new Models.RecurringTradeRequestDetail()
         {
-          foreach (var Detail in rtr.RecurringTradeRequestDetailList)
-          {
-            var RecurringTradeRequest = new Models.RecurringTradeRequest();
-            RecurringTradeRequest.RecurringTradeRequestID = Detail.GetParent().RecurringTradeRequestID;
-            RecurringTradeRequest.PortfolioID = (int)Detail.GetParent().PortfolioID;
-            RecurringTradeRequest.DebitOrderDay = Detail.GetParent().DebitOrderDay;
-            RecurringTradeRequest.InstrumentID = (int)Detail.InstrumentID;
-            RecurringTradeRequest.Amount = Detail.Amount;
-            RecurringTradeRequest.PortfolioTypeID = PortfolioTypeID;
-            RecurringTradeRequestList.Add(RecurringTradeRequest);
-          }
-        }
+          InstrumentID = c.InstrumentID.Value,
+          InstrumentName = c.InstrumentName,
+          Amount = c.Amount
+        });
       }
 
-      return RecurringTradeRequestList;
+      return tradeRequest;
     }
 
     /// <summary>
@@ -66,72 +67,46 @@
     /// </summary>
     /// <param name="Model"></param>
     [HttpPost]
-    public APIResponse PostRecurringTradeRequest([System.Web.Http.FromBody] Models.RecurringTradeRequestPost Model)
+    [Route("create")]
+    public void PostRecurringTradeRequest([FromBody] Models.RecurringTradeRequestPost model)
     {
-      // First Check OTP
-      var OTPCheck = APIHelpers.VerifyOTP(Model.OTP);
-      
-      if (!OTPCheck.Success)
-      { 
-        return OTPCheck; 
-      }
-      
-      var rtr = ET.Lib.Integration.InvestorIntegration.CreateRecurringTradeRequest(Model.PortfolioTypeID, Model.DebitOrderDay, Model.InstrumentID, Model.Amount);
-      var Response = new APIResponse();
-      var save = rtr.TrySave(typeof(ET.Lib.Trades.RecurringTradeRequestList));
-      Response.Success = save.Success;
-      Response.GUID = rtr.Guid;
-        
-      if (!save.Success)
+      if (model.InstrumentID != null)
       {
-        if (save.Error is object)
-        {
-          throw save.Error;
-        }
-
-        var ApiErrorList = new List<APIValidationMessage>();
-        APIHelpers.BuildErrorLists(ApiErrorList, rtr);
-        Response.APIValidationMessageList = ApiErrorList;
+        // OTP is only required when changing the amount on an instrument.
+        var OTPCheck = APIHelpers.VerifyOTP(model.OTP);
+        OTPCheck.Assert();
       }
 
-      return Response;
+      var rtr = ET.Lib.Integration.InvestorIntegration.CreateRecurringTradeRequest(model.PortfolioTypeID, model.DebitOrderDay, model.InstrumentID, model.Amount);
+
+      var save = rtr.TrySave(typeof(ET.Lib.Trades.RecurringTradeRequestList));
+
+      APIHelpers.AssertSaveResult(save);
     }
 
     /// <summary>
     /// This method cancels the recurring Trade requests
     /// </summary>
     [HttpPost]
-    public APIResponse CancelRecurringTradeRequest([System.Web.Http.FromBody] Models.RecurringTradeRequestCancel Model)
+    [Route("cancel")]
+    public void CancelRecurringTradeRequest([FromBody] Models.RecurringTradeRequestCancel model)
     {
-      var rtr = ET.Lib.Integration.InvestorIntegration.CancelRecurringTradeRequest(Model.PortfolioTypeID, Model.InstrumentID);
-      var Response = new APIResponse();
-
+      var rtr = ET.Lib.Integration.InvestorIntegration.CancelRecurringTradeRequest(model.PortfolioTypeID, model.InstrumentID);
       if (rtr is null)
       {
-        var ApiErrorList = new List<APIValidationMessage>();
-        var ApiMessage = new APIValidationMessage();
-        ApiMessage.Detail = "Recurring Trade Request not found";
-        ApiErrorList.Add(ApiMessage);
-        Response.APIValidationMessageList = ApiErrorList;
-        return Response;
+        throw new HttpException((int)HttpStatusCode.Gone, "Recurring Trade Request not found");
       }
       
       var save = rtr.TrySave(typeof(ET.Lib.Trades.RecurringTradeRequestList));
-      Response.Success = save.Success;
-      Response.GUID = rtr.Guid;
 
-      if (!save.Success && save.Error != null)
-      {
-        throw save.Error;
-      }
-
-      return Response;
+      APIHelpers.AssertSaveResult(save);
     }
 
     /// <summary>
     /// Returns all Debit Order Days
     /// </summary>
     [HttpGet]
+    [Route("allowed-days")]
     public List<Models.DebitOrderDays> GetDebitOrderDaysList()
     {
       // Return Enum to the API

@@ -1,27 +1,31 @@
-import { Attributes, NeoModel, Validation } from '@singularsystems/neo-core';
+import { Attributes, List, LookupBase, NeoModel, Validation } from '@singularsystems/neo-core';
 import ApiModelBase from '../ApiModelBase';
+import TradeCost, { TradeFees } from './TradeCost';
 
 @NeoModel
 export class RecurringTradeRequest extends ApiModelBase {
-
-    public recurringTradeRequestID: number = 0;
-
-    public portfolioID: number = 0;
 
     public portfolioTypeID: number = 0;
 
     @Attributes.Integer()
     public debitOrderDay: number = 0;
 
-    public instrumentID: number = 0;
-
-    @Attributes.Float()
-    public amount: number = 0;
+    public instruments = new List(RecurringTradeRequestDetail);
 
     // Client only properties / methods
 
+    public pendingDebitOrderDay: number = 0;
+
+    public get totalDebitOrderAmount() {
+        return this.instruments.sum(c => c.amount);
+    }
+
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
+    }
+
+    protected onDeserialiseCompleted(wasCreated: boolean): void {
+        this.pendingDebitOrderDay = this.debitOrderDay;
     }
 
     public toString(): string {
@@ -34,6 +38,20 @@ export class RecurringTradeRequest extends ApiModelBase {
 }
 
 @NeoModel
+export class RecurringTradeRequestDetail extends LookupBase {
+
+    public instrumentID: number = 0;
+
+    public instrumentName: string = "";
+
+    @Attributes.Observable()
+    @Attributes.Float()
+    public amount: number = 0;
+
+    // Client only properties / methods
+}
+
+@NeoModel
 export class RecurringTradeRequestPost extends ApiModelBase {
 
     public portfolioTypeID: number = 0;
@@ -41,7 +59,8 @@ export class RecurringTradeRequestPost extends ApiModelBase {
     @Attributes.Integer()
     public debitOrderDay: number = 0;
 
-    public instrumentID: number = 0;
+    @Attributes.Nullable()
+    public instrumentID: number | null = 0;
 
     @Attributes.Float()
     public amount: number = 0;
@@ -50,8 +69,24 @@ export class RecurringTradeRequestPost extends ApiModelBase {
 
     // Client only properties / methods
 
+    @Attributes.NoTracking()
+    public tradeCosts: TradeCost | null = null;
+
+    @Attributes.NoTracking()
+    public instrumentName: string = "";
+
+    @Attributes.NoTracking()
+    public hasSentOtp = false;
+
+    public get fees() {
+        return this.tradeCosts?.getFees(this.amount) ?? new TradeFees();
+    }
+
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
+
+        rules.failWhen(c => c.amount <= 0, "Please enter an amount above zero.");
+        rules.failWhen(c => c.hasSentOtp && !c.otp, "Please enter a one time pin.").onProperties(c => c.otp);
     }
 
     public toString(): string {
@@ -94,6 +129,10 @@ export class DebitOrderDays extends ApiModelBase {
     public description: string = "";
 
     // Client only properties / methods
+
+    public get display() {
+        return `${this.description.readable()} (${this.dayOfMonth})`;
+    }
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
