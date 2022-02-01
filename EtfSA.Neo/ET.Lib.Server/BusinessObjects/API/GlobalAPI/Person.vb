@@ -137,20 +137,20 @@ Namespace API.GlobalAPI
         Dim countryOID As String = GlobalAPI.GetCountryOID(country)
 
         If PersonExists(i.IDNo, "") Then
-          Dim Person As New c_person_post(i.FirstName, i.Surname, i.IDNo, i.FirstName(0), i.BirthDate, i.Gender, "English", "Single", i.Title,
+          Dim person As New c_person_post(i.FirstName, i.Surname, i.IDNo, i.FirstName(0), i.BirthDate, i.Gender, "English", "Single", i.Title,
                                           i.CellNo, i.EmailAddress, "", "", i.AddressLine1, i.AddressLine2, "", i.Suburb, i.City, "", i.PostalCode, country, countryOID, i.IDTypeID)
 
-          Dim result = GlobalAPI.GetResponseStreamResult(Person.PutMethod(i.IDNo, "contact_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(Person.contact_details, , False))
+          Dim result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "contact_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.contact_details, , False))
           If Not String.IsNullOrEmpty(result) Then
             GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
           End If
 
-          result = GlobalAPI.GetResponseStreamResult(Person.PutMethod(i.IDNo, "personal_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(Person.personal_detail, , False))
+          result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "personal_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.personal_detail, , False))
           If Not String.IsNullOrEmpty(result) Then
             GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
           End If
 
-          result = GlobalAPI.GetResponseStreamResult(Person.PutMethod(i.IDNo, "physical_address"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(Person.physical_address, , False))
+          result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "physical_address"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.physical_address, , False))
           If Not String.IsNullOrEmpty(result) Then
             GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
           End If

@@ -28,15 +28,15 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
                     {command.idType !== null &&
                         <Neo.FormGroup bind={command.meta.idNo} label={<><span className="required-indicator">* </span> {command.idType === IDType.Passport ? "Passport Number" : "ID Number"} </>} />
                     }
-                    {command.idType !== null && command.idType === IDType.Passport && 
-                        <Neo.FormGroup bind={command.meta.gender} radioList={{ enumType: Gender }} label={<><span className="required-indicator">* </span> Gender </>} />
-                    }
-                    {command.idType !== null && command.idType === IDType.Passport &&
-                        <Neo.FormGroup bind={command.meta.birthDate} dateProps={{formatString: "yyyy-MM-dd"}} label={<><span className="required-indicator">* </span> Date of birth </>}/>
-                    }
                     {command.idType !== null && command.idType === IDType.Passport &&
                         <Neo.FormGroup bind={command.meta.countryId} select={{ itemSource: this.appDataCache.countries }} label={<><span className="required-indicator">* </span> Country </>} />
                     }
+                    {command.idType !== null && command.idType === IDType.Passport &&
+                        <Neo.FormGroup bind={command.meta.birthDate} dateProps={{formatString: "yyyy-MM-dd"}} label={<><span className="required-indicator">* </span> Date of birth </>}/>
+                    } 
+                    {command.idType !== null && command.idType === IDType.Passport && 
+                        <Neo.FormGroup bind={command.meta.gender} radioList={{ enumType: Gender }} label={<><span className="required-indicator">* </span> Gender </>} />
+                    }                 
                     {command.idType === IDType.IDCard &&
                         <Neo.FormGroup bind={command.meta.idCardCombined} label={"Document contains both sides of ID Card"} />
                     }
