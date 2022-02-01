@@ -178,14 +178,12 @@
 
           With .AddTab("Portfolios")
             With .Helpers.TableFor(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor, False, False)
-              With .Helpers.With(Of ET.Lib.Investors.Portfolio)(Function(c) c.PortfolioList)
-                With .Helpers.Div()
-                  .Helpers.ReadOnlyRowFor(Function(c) c.PortfolioTypeID)
-                  .Helpers.ReadOnlyRowFor(Function(c) c.PrimaryInd)
-                  .Helpers.ReadOnlyRowFor(Function(c) c.TermsAcceptedDate)
-                  .Helpers.ReadOnlyRowFor(Function(c) c.ClosedDate)
-                  .Helpers.ReadOnlyRowFor(Function(c) c.ReinvestDividends)
-                End With
+              With .AddChildTable(Of ET.Lib.Investors.ReadOnly.ROPortfolio)(Function(c) c.ROPortfolioList, False, False)
+                .FirstRow.AddReadOnlyColumn(Function(c) c.PortfolioTypeID, 150)
+                .FirstRow.AddReadOnlyColumn(Function(c) c.PrimaryInd, 150).AddClass("align-ind-rows")
+                .FirstRow.AddReadOnlyColumn(Function(c) c.TermsAcceptedDate, 150)
+                .FirstRow.AddReadOnlyColumn(Function(c) c.ClosedDate, 150)
+                .FirstRow.AddReadOnlyColumn(Function(c) c.ReinvestDividends, 150).AddClass("align-ind-rows")
               End With
             End With
           End With

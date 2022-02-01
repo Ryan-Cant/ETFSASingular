@@ -240,9 +240,9 @@ Namespace Investors
             parent = Me.GetItem(sdr.GetInt32(2))
           End If
           If parent IsNot Nothing Then
-            parent.PortfolioList.RaiseListChangedEvents = False
-            parent.PortfolioList.Add(Portfolio.GetPortfolio(sdr))
-            parent.PortfolioList.RaiseListChangedEvents = True
+            parent.ROPortfolioList.RaiseListChangedEvents = False
+            parent.ROPortfolioList.Add([ReadOnly].ROPortfolio.GetROPortfolio(sdr))
+            parent.ROPortfolioList.RaiseListChangedEvents = True
           End If
         End While
       End If
