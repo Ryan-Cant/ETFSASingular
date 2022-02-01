@@ -639,7 +639,7 @@ Namespace Investors
 
 
     Private Sub SetGenderTitle()
-      If Gender = "" Then
+      If String.IsNullOrEmpty(Gender) Then
         Gender = Singular.Misc.IDNumber.GetGenderFromIDNumber(IDNo, "Male", "Female")
       End If
       If Gender = "Male" Then
