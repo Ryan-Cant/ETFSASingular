@@ -1,4 +1,5 @@
-﻿Imports Singular.Web.Data
+﻿Imports PassportCountry = ET.Lib.API.GlobalAPI.Models.GenericReference
+Imports Singular.Web.Data
 
 Namespace API.GlobalAPI
 
@@ -183,7 +184,7 @@ Namespace API.GlobalAPI
                    line1 As String, line2 As String, line3 As String, suburb As String, city As String, region As String, code As String,
                    country As String, countryOID As String, IdType As ET.Api.Models.Enums.IDType)
 
-      Me.personal_detail = New c_personal_detail(first_names, surname, id_number, initials, date_of_birth, gender, language, marital_status, title, country, IdType)
+      Me.personal_detail = New c_personal_detail(first_names, surname, id_number, initials, date_of_birth, gender, language, marital_status, title, countryOID, IdType)
       Me.contact_details = New c_contact_details(id_number, String.Format("{0} {1}", first_names, surname), cell, email_address, "", "", home_phone, work_phone)
       Me.physical_address = New c_address(id_number, String.Format("{0} {1}", first_names, surname), line1, line2, line3, suburb, city, region, code, country, countryOID)
 
@@ -208,7 +209,7 @@ Namespace API.GlobalAPI
     Inherits Base.GlobalAPIModelBase
 
     Public Sub New(first_names As String, surname As String, id_number As String, initials As String, date_of_birth As Date,
-                   gender As String, language As String, marital_status As String, title As String, country As String, IdType As ET.Api.Models.Enums.IDType)
+                   gender As String, language As String, marital_status As String, title As String, countryOID As String, IdType As ET.Api.Models.Enums.IDType)
 
 
       Me.first_names = first_names
@@ -222,7 +223,7 @@ Namespace API.GlobalAPI
       Me.title = New c_title(title, title)
       If IdType = ET.Api.Models.Enums.IDType.Passport Then
         Me.passport_number = id_number
-        Me.passport_country_of_issue = country
+        Me.passport_country_of_issue = New PassportCountry($"urn:tau:persistent:{countryOID}:0")
       End If
     End Sub
 
@@ -237,7 +238,7 @@ Namespace API.GlobalAPI
     Public Property marital_status As c_marital_status
     Public Property title As c_title
     Public Property passport_number As String
-    Public Property passport_country_of_issue As String
+    Public Property passport_country_of_issue As PassportCountry
 
   End Class
 

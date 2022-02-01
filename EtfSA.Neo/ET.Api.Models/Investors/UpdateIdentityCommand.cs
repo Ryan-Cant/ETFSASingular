@@ -13,6 +13,10 @@
     [Required(AllowEmptyStrings = false)]
     public string IdNo { get; set; }
 
+    public Gender Gender { get; set; }
+
+    public DateTime BirthDate { get; set; } = new DateTime(1980, 01, 01);
+
     public IDType IDType { get; set; }
 
     public bool IdCardCombined { get; set; }

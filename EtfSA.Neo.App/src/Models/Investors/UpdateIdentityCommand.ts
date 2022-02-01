@@ -1,7 +1,8 @@
-import { Attributes, NeoModel, Rules, Validation, ValueObject } from '@singularsystems/neo-core';
+import { Attributes, Misc, NeoModel, Rules, Validation, ValueObject } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../Services/AppService';
 import { IDCheckResult } from '../Enums/IDCheckResult';
 import { IDType } from '../Registration/Enums/IDType';
+import { Gender } from '../Registration/Enums/Gender';
 
 @NeoModel
 export default class UpdateIdentityCommand extends ValueObject {
@@ -12,6 +13,13 @@ export default class UpdateIdentityCommand extends ValueObject {
 
     @Rules.Required("Identity required")
     public idNo: string = "";
+
+    @Rules.Required("Gender required")
+    public gender: Gender | null = Gender.Male;
+    
+    @Rules.Required("Date of birth required")
+    @Attributes.Date(Misc.TimeZoneFormat.None)
+    public birthDate: Date | null = new Date('1980-01-01');
 
     @Rules.Required()
     public idType: IDType | null = null;
