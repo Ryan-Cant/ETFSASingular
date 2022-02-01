@@ -233,6 +233,20 @@ Namespace Investors
         End While
       End If
 
+      parent = Nothing
+      If sdr.NextResult() Then
+        While sdr.Read
+          If parent Is Nothing OrElse parent.InvestorID <> sdr.GetInt32(2) Then
+            parent = Me.GetItem(sdr.GetInt32(2))
+          End If
+          If parent IsNot Nothing Then
+            parent.PortfolioList.RaiseListChangedEvents = False
+            parent.PortfolioList.Add(Portfolio.GetPortfolio(sdr))
+            parent.PortfolioList.RaiseListChangedEvents = True
+          End If
+        End While
+      End If
+
     End Sub
 
     Protected Overrides Sub DataPortal_Fetch(criteria As Object)

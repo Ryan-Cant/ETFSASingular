@@ -630,6 +630,16 @@ Namespace Investors
       End Get
     End Property
 
+    Public Shared PortfolioListProperty As PropertyInfo(Of PortfolioList) = RegisterProperty(Of PortfolioList)(Function(c) c.PortfolioList, "Portfolio List")
+    Public ReadOnly Property PortfolioList() As PortfolioList
+      Get
+        If GetProperty(PortfolioListProperty) Is Nothing Then
+          LoadProperty(PortfolioListProperty, PortfolioList.NewPortfolioList())
+        End If
+        Return GetProperty(PortfolioListProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
