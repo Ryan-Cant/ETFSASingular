@@ -466,7 +466,7 @@
 
       Singular.Documents.Document taxDoc = null;
 
-      investor.TaxNumber = taxDetail.TaxNumber;
+      investor.TaxNumber = string.IsNullOrWhiteSpace(taxDetail.TaxNumber) ? "0000000000" : taxDetail.TaxNumber;
 
       investor.InvestorForeignTaxList.UpdateFromApi(taxDetail.InvestorForeignTaxes);
 
