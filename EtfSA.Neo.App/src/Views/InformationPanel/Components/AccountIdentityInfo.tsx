@@ -19,7 +19,7 @@ export default class AccountIdentityInfo extends React.Component<IAccountIdentit
 
     private downloadTask = AppService.get(Types.Neo.TaskRunner);
 
-    private async downloadProofOfAddress() {
+    private async downloadIDDocument() {
         const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocument(DocumentType.Identity));
         FileUtils.showSaveFile(response);
     }
@@ -40,7 +40,7 @@ export default class AccountIdentityInfo extends React.Component<IAccountIdentit
                 </div>
 
                 <div>
-                    <ClickLink onClick={e => this.downloadProofOfAddress()}>Download proof <i className="fa fa-download" /></ClickLink>
+                    <ClickLink onClick={e => this.downloadIDDocument()}>Download ID <i className="fa fa-download" /></ClickLink>
                 </div>
 
                 {/* 
