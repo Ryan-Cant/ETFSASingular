@@ -2,6 +2,7 @@ import { Neo } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
 import React from 'react';
 import UpdateIdentityCommand from '../../../Models/Investors/UpdateIdentityCommand';
+import { Gender } from '../../../Models/Registration/Enums/Gender';
 import { IDType } from '../../../Models/Registration/Enums/IDType';
 import { AppService, Types } from '../../../Services/AppService';
 
@@ -30,6 +31,12 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
                     {command.idType !== null && command.idType === IDType.Passport &&
                         <Neo.FormGroup bind={command.meta.countryId} select={{ itemSource: this.appDataCache.countries }} label={<><span className="required-indicator">* </span> Country </>} />
                     }
+                    {command.idType !== null && command.idType === IDType.Passport &&
+                        <Neo.FormGroup bind={command.meta.birthDate} dateProps={{formatString: "yyyy-MM-dd"}} label={<><span className="required-indicator">* </span> Date of birth </>}/>
+                    } 
+                    {command.idType !== null && command.idType === IDType.Passport && 
+                        <Neo.FormGroup bind={command.meta.gender} radioList={{ enumType: Gender }} label={<><span className="required-indicator">* </span> Gender </>} />
+                    }                 
                     {command.idType === IDType.IDCard &&
                         <Neo.FormGroup bind={command.meta.idCardCombined} label={"Document contains both sides of ID Card"} />
                     }

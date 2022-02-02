@@ -13,6 +13,10 @@
     [Required(AllowEmptyStrings = false)]
     public string IdNo { get; set; }
 
+    public Gender? Gender { get; set; }
+
+    public DateTime BirthDate { get; set; } = new DateTime(1980, 01, 01);
+
     public IDType IDType { get; set; }
 
     public bool IdCardCombined { get; set; }
@@ -35,6 +39,14 @@
       if (this.IDType == IDType.IDCard != (AdditionalDocumentId != null) && !this.IdCardCombined)
       {
         throw new InvalidDomainOperationException("Additional document required when id type is 'Id Card'.");
+      }
+      if (this.IDType == IDType.Passport && this.Gender == null)
+      {
+        throw new InvalidDomainOperationException("Gender is required.");
+      }
+      if (this.IDType == IDType.Passport && this.BirthDate == null)
+      {
+        throw new InvalidDomainOperationException("Birth Date is required.");
       }
     }
   }

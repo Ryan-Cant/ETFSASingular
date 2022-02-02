@@ -399,7 +399,6 @@
       investor.Suburb = addressDetail.Suburb;
       investor.PostalCode = addressDetail.PostalCode;
       investor.ProvinceID = addressDetail.ProvinceID;
-      investor.CountryID = addressDetail.CountryID;
 
       var file = Lib.Documents.DocumentHelper.GetInvestorDocument(command.DocumentId);
 
@@ -504,6 +503,8 @@
 
       investor.IDTypeID = (int)command.IDType;
       investor.ForeignInvestor = command.IDType == IDType.Passport;
+      investor.Gender = command.Gender != null ? command.Gender.ToString() : string.Empty;
+      investor.BirthDate = command.BirthDate;
       investor.IDNo = command.IdNo;
       investor.CountryID = command.CountryId != null ? command.CountryId : (int)ET.Lib.CommonData.Enums.Country.SouthAfrica;
       
