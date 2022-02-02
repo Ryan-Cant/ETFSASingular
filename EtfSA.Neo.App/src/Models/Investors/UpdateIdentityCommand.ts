@@ -1,7 +1,8 @@
-import { Attributes, NeoModel, Rules, Validation, ValueObject } from '@singularsystems/neo-core';
+import { Attributes, Misc, NeoModel, Rules, Validation, ValueObject } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../Services/AppService';
 import { IDCheckResult } from '../Enums/IDCheckResult';
 import { IDType } from '../Registration/Enums/IDType';
+import { Gender } from '../Registration/Enums/Gender';
 
 @NeoModel
 export default class UpdateIdentityCommand extends ValueObject {
@@ -12,6 +13,11 @@ export default class UpdateIdentityCommand extends ValueObject {
 
     @Rules.Required("Identity required")
     public idNo: string = "";
+
+    public gender: Gender | null = Gender.Male;
+    
+    @Attributes.Date(Misc.TimeZoneFormat.None)
+    public birthDate: Date | null = new Date('1980-01-01');
 
     @Rules.Required()
     public idType: IDType | null = null;
@@ -35,6 +41,8 @@ export default class UpdateIdentityCommand extends ValueObject {
         rules.failWhen(c => c.idType === IDType.IDCard && !c.idCardCombined && c.additionalDocumentId === null, "Back side of Id card must be provided.").onModel();
         rules.add(this.checkIDNo).onProperties(c => c.idNo);
         rules.failWhen(c => c.countryId === null && c.idType === IDType.Passport, "Country is required")
+        rules.failWhen(c => c.idType === IDType.Passport && c.gender === null, "Gender can not be nothing when a passport is selected.");
+        rules.failWhen(c => c.idType === IDType.Passport && c.birthDate === null, "Birth Date can not be nothing when a passport is selected.");
     }
 
     private checkIDNo(context: Validation.IRuleContext) {
