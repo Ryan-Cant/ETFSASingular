@@ -42,11 +42,11 @@
       }
       if (this.IDType == IDType.Passport && this.Gender == null)
       {
-        throw new InvalidDomainOperationException("Gender can not be nothing when a passport is selected.");
+        throw new InvalidDomainOperationException("Gender is required.");
       }
       if (this.IDType == IDType.Passport && this.BirthDate == null)
       {
-        throw new InvalidDomainOperationException("Birth Date can not be nothing when a passport is selected.");
+        throw new InvalidDomainOperationException("Birth Date is required.");
       }
     }
   }
