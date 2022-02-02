@@ -26,9 +26,14 @@
     public string BranchCode { get; set; }
 
     /// <summary>
-    /// Account holder name
+    /// Account first name
     /// </summary>
-    public string AccountName { get; set; }
+    public string FirstName { get; set; }
+
+    /// <summary>
+    /// Account holder surname
+    /// </summary>
+    public string Surname { get; set; }
 
     public bool IsThirdParty { get; set; }
 

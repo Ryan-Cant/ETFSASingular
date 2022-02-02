@@ -29,7 +29,7 @@ Namespace API.GlobalAPI
         If AutoAdd Then
           Dim bat = CommonData.Lists.BankAccountTypeList.GetItem(InvestorBankDetail.BankAccountTypeID)
           Dim b = CommonData.Lists.BankList.GetItem(InvestorBankDetail.BankID)
-          result = Banks.PostBankAccount(InvestorBankDetail.AccountName, InvestorBankDetail.AccountNo, bat.BankAccountTypeName, b.BankName, InvestorBankDetail.BranchCode, InvestorBankDetail.AccountName, Investor.IDNo)
+          result = Banks.PostBankAccount(InvestorBankDetail.FirstName + " " + InvestorBankDetail.Surname, InvestorBankDetail.AccountNo, bat.BankAccountTypeName, b.BankName, InvestorBankDetail.BranchCode, InvestorBankDetail.FirstName + " " + InvestorBankDetail.Surname, Investor.IDNo)
           Dim obj1 = System.Web.Helpers.Json.Decode(result)
 
           Return obj1.subject.id.ToString.Split(":")(3)

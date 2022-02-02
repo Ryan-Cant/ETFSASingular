@@ -431,12 +431,12 @@
         var investorBankDetail = new InvestorBankDetail()
         {
           BankID = bankDetail.BankID,
-          AccountName = bankDetail.IsThirdParty ? bankDetail.AccountName : investor.FirstName + " " + investor.Surname,
+          FirstName = bankDetail.IsThirdParty ? bankDetail.FirstName : investor.FirstName,
+          Surname = bankDetail.IsThirdParty ? bankDetail.Surname : investor.Surname,
           BankAccountTypeID = bankDetail.BankAccountTypeID,
           BranchCode = bankDetail.BranchCode,
           AccountNo = bankDetail.AccountNo,
           ThirdPartyIDNo = bankDetail.ThirdPartyIDNo,
-          ThirdPartyInd = bankDetail.IsThirdParty,
         };
 
         if (bankDetail.DocumentID != null)
