@@ -1,5 +1,6 @@
-﻿Imports PassportCountry = ET.Lib.API.GlobalAPI.Models.GenericReference
-Imports Singular.Web.Data
+﻿Imports Singular.Web.Data
+Imports ET.Api.Models
+Imports ET.Lib.API.GlobalAPI.CommonModels
 
 Namespace API.GlobalAPI
 
@@ -12,10 +13,14 @@ Namespace API.GlobalAPI
       Try
 
         Dim country = CommonData.Lists.ROCountryList.GetItem(I.CountryID).CountryName
+        If String.IsNullOrEmpty(country) Then
+          Throw New InvalidDomainOperationException($"Country not found for investor.")
+        End If
         Dim countryOID As String = GlobalAPI.GetCountryOID(country)
 
         Dim person As New c_person_post(I.FirstName, I.Surname, I.IDNo, I.FirstName(0), I.BirthDate, I.Gender, "English", "Single", I.Title,
-                                        I.CellNo, I.EmailAddress, "", "", I.AddressLine1, I.AddressLine2, I.AddressLine3, I.Suburb, I.City, "", I.PostalCode, country, countryOID, I.IDTypeID)
+                                        I.CellNo, I.EmailAddress, "", "", I.AddressLine1, I.AddressLine2, I.AddressLine3, I.Suburb, I.City, "",
+                                        I.PostalCode, country, countryOID, passport_number:=IIf(I.IDTypeID = Enums.IDType.Passport, I.IDNo, String.Empty))
         Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(person, , False)
 
         Dim person_oid As String = ""
@@ -134,11 +139,15 @@ Namespace API.GlobalAPI
 
       For Each i In investorList
         Dim country = CommonData.Lists.ROCountryList.GetItem(i.CountryID).CountryName
+        If String.IsNullOrEmpty(country) Then
+          Throw New InvalidDomainOperationException($"Country not found for investor.")
+        End If
         Dim countryOID As String = GlobalAPI.GetCountryOID(country)
 
         If PersonExists(i.IDNo, "") Then
           Dim person As New c_person_post(i.FirstName, i.Surname, i.IDNo, i.FirstName(0), i.BirthDate, i.Gender, "English", "Single", i.Title,
-                                          i.CellNo, i.EmailAddress, "", "", i.AddressLine1, i.AddressLine2, "", i.Suburb, i.City, "", i.PostalCode, country, countryOID, i.IDTypeID)
+                                          i.CellNo, i.EmailAddress, "", "", i.AddressLine1, i.AddressLine2, "", i.Suburb, i.City, "", i.PostalCode,
+                                          country, countryOID, passport_number:=IIf(i.IDTypeID = Enums.IDType.Passport, i.IDNo, String.Empty))
 
           Dim result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "contact_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.contact_details, , False))
           If Not String.IsNullOrEmpty(result) Then
@@ -182,11 +191,11 @@ Namespace API.GlobalAPI
                    gender As String, language As String, marital_status As String, title As String,
                    cell As String, email_address As String, home_phone As String, work_phone As String,
                    line1 As String, line2 As String, line3 As String, suburb As String, city As String, region As String, code As String,
-                   country As String, countryOID As String, IdType As ET.Api.Models.Enums.IDType)
+                   country As String, country_oid As String, passport_number As String)
 
-      Me.personal_detail = New c_personal_detail(first_names, surname, id_number, initials, date_of_birth, gender, language, marital_status, title, countryOID, IdType)
+      Me.personal_detail = New c_personal_detail(first_names, surname, id_number, initials, date_of_birth, gender, language, marital_status, title, country_oid, passport_number)
       Me.contact_details = New c_contact_details(id_number, String.Format("{0} {1}", first_names, surname), cell, email_address, "", "", home_phone, work_phone)
-      Me.physical_address = New c_address(id_number, String.Format("{0} {1}", first_names, surname), line1, line2, line3, suburb, city, region, code, country, countryOID)
+      Me.physical_address = New c_address(id_number, String.Format("{0} {1}", first_names, surname), line1, line2, line3, suburb, city, region, code, country, country_oid)
 
     End Sub
 
@@ -209,7 +218,7 @@ Namespace API.GlobalAPI
     Inherits Base.GlobalAPIModelBase
 
     Public Sub New(first_names As String, surname As String, id_number As String, initials As String, date_of_birth As Date,
-                   gender As String, language As String, marital_status As String, title As String, countryOID As String, IdType As ET.Api.Models.Enums.IDType)
+                   gender As String, language As String, marital_status As String, title As String, country_oid As String, passport_number As String)
 
 
       Me.first_names = first_names
@@ -221,9 +230,9 @@ Namespace API.GlobalAPI
       Me.language = New c_language(language, language)
       Me.marital_status = New c_marital_status(marital_status, marital_status)
       Me.title = New c_title(title, title)
-      If IdType = ET.Api.Models.Enums.IDType.Passport Then
-        Me.passport_number = id_number
-        Me.passport_country_of_issue = New PassportCountry($"urn:tau:persistent:{countryOID}:0")
+      If Not String.IsNullOrEmpty(passport_number) Then
+        Me.passport_number = passport_number
+        Me.passport_country_of_issue = New c_generic_with_id(country_oid)
       End If
     End Sub
 
@@ -238,7 +247,7 @@ Namespace API.GlobalAPI
     Public Property marital_status As c_marital_status
     Public Property title As c_title
     Public Property passport_number As String
-    Public Property passport_country_of_issue As PassportCountry
+    Public Property passport_country_of_issue As c_generic_with_id
 
   End Class
 

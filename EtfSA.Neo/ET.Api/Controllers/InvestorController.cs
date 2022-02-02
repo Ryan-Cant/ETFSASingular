@@ -490,7 +490,7 @@
 
       investor.IDTypeID = (int)command.IDType;
       investor.ForeignInvestor = command.IDType == IDType.Passport;
-      investor.Gender = investor.ForeignInvestor ? command.Gender.ToString() : string.Empty;
+      investor.Gender = command.Gender != null ? command.Gender.ToString() : string.Empty;
       investor.BirthDate = command.BirthDate;
       investor.IDNo = command.IdNo;
       investor.CountryID = command.CountryId != null ? command.CountryId : (int)ET.Lib.CommonData.Enums.Country.SouthAfrica;

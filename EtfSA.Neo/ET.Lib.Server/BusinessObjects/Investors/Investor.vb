@@ -876,8 +876,9 @@ Namespace Investors
         cm.Parameters.AddWithValue("@RecordUID", Guid)
       End If
 
-      If Not Singular.Misc.IDNumber.GetBirthDateFromIDNumber(IDNo).IsEmpty Then
-        BirthDate = Singular.Misc.IDNumber.GetBirthDateFromIDNumber(IDNo).Date
+      Dim birthDateFromIDNumber = Singular.Misc.IDNumber.GetBirthDateFromIDNumber(IDNo)
+      If Not birthDateFromIDNumber.IsEmpty Then
+        BirthDate = birthDateFromIDNumber.Date
       End If
 
       cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))

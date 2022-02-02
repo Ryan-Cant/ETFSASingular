@@ -194,7 +194,6 @@ Namespace Investors.ReadOnly
     ''' <summary>
     ''' Gets the country
     ''' </summary>
-    <Display(Name:="Country ID", Description:="The investor countryID.")>
     Public ReadOnly Property CountryID() As Integer
       Get
         Return GetProperty(CountryIDProperty)
@@ -205,7 +204,6 @@ Namespace Investors.ReadOnly
     ''' <summary>
     ''' Gets the ID Type
     ''' </summary>
-    <Display(Name:="ID Type ID", Description:="The type of ID provided by the investor.")>
     Public ReadOnly Property IDTypeID() As Integer
       Get
         Return GetProperty(IDTypeIDProperty)
