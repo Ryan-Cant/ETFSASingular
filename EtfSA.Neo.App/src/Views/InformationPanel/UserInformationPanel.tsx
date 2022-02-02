@@ -33,7 +33,7 @@ export default class UserInformationPanel extends React.Component<IUserInformati
                                 <Neo.FormGroup display={userInfo.meta.userName} />
                                 <Neo.FormGroup display={userInfo.meta.fullName} />
                                 <Neo.FormGroup display={userInfo.meta.emailAddress} />
-                                <Neo.FormGroup display={userInfo.meta.investorCellNo} />
+                                <Neo.FormGroup display={userInfo.meta.cellNo} />
 
                                 <Neo.FormGroup label="Send all OTP verifications via:" 
                                     bind={userInfo.meta.displayOtpType} 

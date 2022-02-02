@@ -44,7 +44,7 @@ export default class LoginResult extends ModelBase {
 
     public emailAddress: string = "";
 
-    public investorCellNo: string = "";
+    public cellNo: string = "";
 
     public otpType: OtpType = OtpType.Email;
 
@@ -70,6 +70,6 @@ export default class LoginResult extends ModelBase {
     }
 
     public get canChangeOtpType() {
-        return !!this.emailAddress && !!this.investorCellNo;
+        return !!this.emailAddress && !!this.cellNo;
     }
 }

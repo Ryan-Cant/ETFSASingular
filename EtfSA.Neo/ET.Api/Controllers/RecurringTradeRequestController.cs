@@ -2,6 +2,7 @@
 {
   using System;
   using System.Collections.Generic;
+  using System.ComponentModel.DataAnnotations;
   using System.Linq;
   using System.Net;
   using System.Web;
@@ -112,12 +113,12 @@
       // Return Enum to the API
       var Dod = Enum.GetValues(typeof(ET.Lib.CommonData.Enums.DebitOrderDays));
       var DebitOrderDaysList = new List<Models.DebitOrderDays>();
-
+      
       foreach (var Detail in Dod)
       {
         var DebitOrderDay = new Models.DebitOrderDays();
-        DebitOrderDay.DayOfMonth = Detail.GetHashCode();
-        DebitOrderDay.Description = Detail.ToString();
+        DebitOrderDay.DayOfMonth = (int)Detail;
+        DebitOrderDay.Description = Singular.Reflection.GetEnumDisplayName(Detail) ?? Detail.ToString();
         DebitOrderDaysList.Add(DebitOrderDay);
       }
 

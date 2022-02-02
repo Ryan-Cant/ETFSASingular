@@ -1,3 +1,5 @@
+Imports System.ComponentModel.DataAnnotations
+
 Public Class CommonData
   Inherits Singular.CommonData.CommonDataBase(Of ETCachedLists)
 
@@ -362,7 +364,11 @@ Public Class CommonData
     End Enum
 
     Public Enum DebitOrderDays As Integer
+      <Display(Name:="Month Start (3rd)")>
       MonthStart = 3
+      <Display(Name:="Mid Month (15th)")>
+      MidMonth = 15
+      <Display(Name:="Month End (27th)")>
       MonthEnd = 27
     End Enum
 
