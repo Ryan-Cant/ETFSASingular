@@ -12,15 +12,15 @@ Namespace API.GlobalAPI
 
       Try
 
-        Dim country = CommonData.Lists.ROCountryList.GetItem(I.CountryID).CountryName
-        If String.IsNullOrEmpty(country) Then
-          Throw New InvalidDomainOperationException($"Country not found for investor.")
+        Dim country = CommonData.Lists.ROCountryList.GetItem(I.CountryID)
+        If country Is Nothing Then
+          Throw New NullReferenceException($"Country not found for ID {I.CountryID}.")
         End If
-        Dim countryOID As String = GlobalAPI.GetCountryOID(country)
+        Dim countryOID As String = GlobalAPI.GetCountryOID(country.CountryName)
 
         Dim person As New c_person_post(I.FirstName, I.Surname, I.IDNo, I.FirstName(0), I.BirthDate, I.Gender, "English", "Single", I.Title,
                                         I.CellNo, I.EmailAddress, "", "", I.AddressLine1, I.AddressLine2, I.AddressLine3, I.Suburb, I.City, "",
-                                        I.PostalCode, country, countryOID, passport_number:=IIf(I.IDTypeID = Enums.IDType.Passport, I.IDNo, String.Empty))
+                                        I.PostalCode, country.CountryName, countryOID, passport_number:=IIf(I.IDTypeID = Enums.IDType.Passport, I.IDNo, String.Empty))
         Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(person, , False)
 
         Dim person_oid As String = ""
@@ -138,16 +138,16 @@ Namespace API.GlobalAPI
       Dim investorList = Investors.ReadOnly.ROReadyToInvestInvestorList.GetROReadyToInvestInvestorList(LastUpdatedDate)
 
       For Each i In investorList
-        Dim country = CommonData.Lists.ROCountryList.GetItem(i.CountryID).CountryName
-        If String.IsNullOrEmpty(country) Then
-          Throw New InvalidDomainOperationException($"Country not found for investor.")
+        Dim country = CommonData.Lists.ROCountryList.GetItem(i.CountryID)
+        If country Is Nothing Then
+          Throw New NullReferenceException($"Country not found for ID {i.CountryID}.")
         End If
-        Dim countryOID As String = GlobalAPI.GetCountryOID(country)
+        Dim countryOID As String = GlobalAPI.GetCountryOID(country.CountryName)
 
         If PersonExists(i.IDNo, "") Then
           Dim person As New c_person_post(i.FirstName, i.Surname, i.IDNo, i.FirstName(0), i.BirthDate, i.Gender, "English", "Single", i.Title,
                                           i.CellNo, i.EmailAddress, "", "", i.AddressLine1, i.AddressLine2, "", i.Suburb, i.City, "", i.PostalCode,
-                                          country, countryOID, passport_number:=IIf(i.IDTypeID = Enums.IDType.Passport, i.IDNo, String.Empty))
+                                          country.CountryName, countryOID, passport_number:=IIf(i.IDTypeID = Enums.IDType.Passport, i.IDNo, String.Empty))
 
           Dim result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "contact_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.contact_details, , False))
           If Not String.IsNullOrEmpty(result) Then
@@ -232,7 +232,7 @@ Namespace API.GlobalAPI
       Me.title = New c_title(title, title)
       If Not String.IsNullOrEmpty(passport_number) Then
         Me.passport_number = passport_number
-        Me.passport_country_of_issue = New c_generic_with_id(country_oid)
+        Me.passport_country_of_issue = New c_passport_country_of_issue(country_oid)
       End If
     End Sub
 
@@ -247,7 +247,18 @@ Namespace API.GlobalAPI
     Public Property marital_status As c_marital_status
     Public Property title As c_title
     Public Property passport_number As String
-    Public Property passport_country_of_issue As c_generic_with_id
+    Public Property passport_country_of_issue As c_passport_country_of_issue
+
+  End Class
+
+  Public Class c_passport_country_of_issue
+    Inherits Base.GlobalAPIModelBase_WithID
+
+    Public Sub New(id As String)
+      MyBase.New(id)
+    End Sub
+
+    Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
 
   End Class
 
