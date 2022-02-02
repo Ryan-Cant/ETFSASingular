@@ -26,7 +26,7 @@
     public string BranchCode { get; set; }
 
     /// <summary>
-    /// Account first name
+    /// Account holder first name
     /// </summary>
     public string FirstName { get; set; }
 

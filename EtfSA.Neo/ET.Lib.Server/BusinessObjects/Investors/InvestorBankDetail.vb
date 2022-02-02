@@ -133,7 +133,7 @@ Namespace Investors
 
     Public Shared FirstNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.FirstName, "First Name", "")
     ''' <summary>
-    ''' Gets the First Name value
+    ''' Gets and sets the First Name value
     ''' </summary>
     <Display(Name:="First Name", Description:="")>
     Public Property FirstName() As String
@@ -148,7 +148,7 @@ Namespace Investors
 
     Public Shared SurnameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Surname, "Surname", "")
     ''' <summary>
-    ''' Gets the Surname value
+    ''' Gets and sets the Surname value
     ''' </summary>
     <Display(Name:="Surname", Description:="")>
     Public Property Surname() As String
