@@ -145,7 +145,6 @@ Namespace Investors
       End Set
     End Property
 
-
     Public Shared SurnameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Surname, "Surname", "")
     ''' <summary>
     ''' Gets and sets the Surname value
@@ -159,7 +158,6 @@ Namespace Investors
         SetProperty(SurnameProperty, Value)
       End Set
     End Property
-
 
     Public Shared BankDetailAuthorisedDateProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.BankDetailAuthorisedDate, "Bank Detail Authorised Date")
     ''' <summary>
@@ -372,8 +370,7 @@ Namespace Investors
           LoadProperty(BankDetailAuthorisedDateProperty, .GetValue(8))
           LoadProperty(OldIndProperty, .GetBoolean(9))
           LoadProperty(FailedMessageProperty, .GetString(10))
-          LoadProperty(ThirdPartyIndProperty, .GetBoolean(11))
-          LoadProperty(ThirdPartyIDNoProperty, .GetString(12))
+          LoadProperty(ThirdPartyIDNoProperty, .GetString(11))
         End With
       End Using
 
