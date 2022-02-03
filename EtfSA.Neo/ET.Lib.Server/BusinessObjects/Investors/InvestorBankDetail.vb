@@ -131,6 +131,34 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared FirstNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.FirstName, "First Name", "")
+    ''' <summary>
+    ''' Gets and sets the First Name value
+    ''' </summary>
+    <Display(Name:="First Name", Description:="")>
+    Public Property FirstName() As String
+      Get
+        Return GetProperty(FirstNameProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(FirstNameProperty, Value)
+      End Set
+    End Property
+
+    Public Shared SurnameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Surname, "Surname", "")
+    ''' <summary>
+    ''' Gets and sets the Surname value
+    ''' </summary>
+    <Display(Name:="Surname", Description:="")>
+    Public Property Surname() As String
+      Get
+        Return GetProperty(SurnameProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(SurnameProperty, Value)
+      End Set
+    End Property
+
     Public Shared BankDetailAuthorisedDateProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.BankDetailAuthorisedDate, "Bank Detail Authorised Date")
     ''' <summary>
     ''' Gets and sets the Bank Detail Authorised Date value
@@ -179,13 +207,10 @@ Namespace Investors
     ''' Gets the Failed Message value
     ''' </summary>
     <Display(Name:="Third Party?", Description:="")>
-    Public Property ThirdPartyInd() As Boolean
+    Public ReadOnly Property ThirdPartyInd() As Boolean
       Get
-        Return GetProperty(ThirdPartyIndProperty)
+        Return Not String.IsNullOrEmpty(ThirdPartyIDNo)
       End Get
-      Set(ByVal Value As Boolean)
-        SetProperty(ThirdPartyIndProperty, Value)
-      End Set
     End Property
 
     Public Shared ThirdPartyIDNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ThirdPartyIDNo, "Third Party ID No", "")
@@ -250,7 +275,8 @@ Namespace Investors
       apiModel.BankAccountTypeID = Me.BankAccountTypeID.Value
       apiModel.BranchCode = Me.BranchCode
       apiModel.RejectedReason = Me.FailedMessage
-      apiModel.AccountName = Me.AccountName
+      apiModel.FirstName = Me.FirstName
+      apiModel.Surname = Me.Surname
       apiModel.ThirdPartyIDNo = Me.ThirdPartyIDNo
       apiModel.IsThirdParty = Me.ThirdPartyInd
 
@@ -339,11 +365,11 @@ Namespace Investors
           LoadProperty(AccountNoProperty, .GetString(3))
           LoadProperty(BankAccountTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
           LoadProperty(BranchCodeProperty, .GetString(5))
-          LoadProperty(AccountNameProperty, .GetString(6))
-          LoadProperty(BankDetailAuthorisedDateProperty, .GetValue(7))
-          LoadProperty(OldIndProperty, .GetBoolean(8))
-          LoadProperty(FailedMessageProperty, .GetString(9))
-          LoadProperty(ThirdPartyIndProperty, .GetBoolean(10))
+          LoadProperty(FirstNameProperty, .GetString(6))
+          LoadProperty(SurnameProperty, .GetString(7))
+          LoadProperty(BankDetailAuthorisedDateProperty, .GetValue(8))
+          LoadProperty(OldIndProperty, .GetBoolean(9))
+          LoadProperty(FailedMessageProperty, .GetString(10))
           LoadProperty(ThirdPartyIDNoProperty, .GetString(11))
         End With
       End Using
@@ -365,7 +391,8 @@ Namespace Investors
       cm.Parameters.AddWithValue("@BankAccountTypeID", GetProperty(BankAccountTypeIDProperty))
       cm.Parameters.AddWithValue("@BranchCode", GetProperty(BranchCodeProperty))
       cm.Parameters.AddWithValue("@ThirdPartyIDNo", GetProperty(ThirdPartyIDNoProperty))
-      cm.Parameters.AddWithValue("@AccountName", GetProperty(AccountNameProperty))
+      cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
+      cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))
 
       'cm.Parameters.AddWithValue("@BankDetailAuthorisedDate", Singular.Misc.NothingDBNull(BankDetailAuthorisedDate))
 

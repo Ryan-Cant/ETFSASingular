@@ -231,13 +231,10 @@ Namespace CallCentre.Documents
     ''' Indicates whether the bank details are for the primary or third party account
     ''' </summary>
     <Display(Name:="Third Party", Description:="")>
-    Public Property ThirdPartyInd() As Boolean
+    Public ReadOnly Property ThirdPartyInd() As Boolean
       Get
-        Return GetProperty(ThirdPartyIndProperty)
+        Return Not String.IsNullOrEmpty(ThirdPartyIDNo)
       End Get
-      Set(value As Boolean)
-        'only editable on client
-      End Set
     End Property
 
     Public Shared ThirdPartyIDNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ThirdPartyIDNo, "Third Party ID No", "")

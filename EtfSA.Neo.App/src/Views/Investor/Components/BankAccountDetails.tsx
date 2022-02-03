@@ -53,7 +53,9 @@ export class ThirdPartyBankAccountDetails extends React.Component<IBankAccountDe
             <div>
                 <p hidden={readOnly || registration}> <span className="required-indicator">* </span>indicates a required field</p>
 
-                <Neo.FormGroup bind={bankAccount.meta.accountName} readOnly={readOnly} label={<><span hidden={readOnly} className="required-indicator">* </span>Account holder name</>} />
+                <Neo.FormGroup bind={bankAccount.meta.firstName} readOnly={readOnly} label={<><span hidden={readOnly} className="required-indicator">* </span>First name</>} />
+
+                <Neo.FormGroup bind={bankAccount.meta.surname} readOnly={readOnly} label={<><span hidden={readOnly} className="required-indicator">* </span>Surname</>} />
 
                 <BankAccountDetails bankAccount={bankAccount} readOnly={readOnly} hideRequiredStatement={true} />
 
