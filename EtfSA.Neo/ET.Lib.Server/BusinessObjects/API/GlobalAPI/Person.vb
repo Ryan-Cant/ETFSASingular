@@ -164,7 +164,7 @@ Namespace API.GlobalAPI
             GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
           End If
 
-          If i.InvestorForeignTaxList.Count > 0 Then
+          If i.HasForeignTaxDetails Then
             Dim roles = GetRoles(i.IDNo)
             Dim aeoi = New Models.AutomaticExchangeOfInformation(True, Now.Date.ToString("yyyy-MM-dd"))
             Dim inputJson = JSonWriter.SerialiseObject(aeoi, , False)
