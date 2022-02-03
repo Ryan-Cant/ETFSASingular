@@ -105,10 +105,9 @@
       // TODO: change to X_FILENAME once supported in neo.
       result.Content.Headers.Add("Access-Control-Expose-Headers", "Content-Disposition");
 
-      result.Headers.CacheControl = new CacheControlHeaderValue();
-      result.Headers.CacheControl.Public = true;
-
       if (isCached) { 
+        result.Headers.CacheControl = new CacheControlHeaderValue();
+        result.Headers.CacheControl.Public = true;
         result.Headers.CacheControl.MaxAge = TimeSpan.FromDays(180d); 
       }
 
