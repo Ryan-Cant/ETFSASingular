@@ -4,6 +4,8 @@ Imports Csla.Serialization
 Imports Csla.Data
 Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
+Imports ET.Lib.Investors.ReadOnly
+
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
 #End If
@@ -229,6 +231,20 @@ Namespace Investors
             parent.PoliticalSensitivityList.RaiseListChangedEvents = False
             parent.PoliticalSensitivityList.Add(PoliticalSensitivity.GetPoliticalSensitivity(sdr))
             parent.PoliticalSensitivityList.RaiseListChangedEvents = True
+          End If
+        End While
+      End If
+
+      parent = Nothing
+      If sdr.NextResult() Then
+        While sdr.Read
+          If parent Is Nothing OrElse parent.InvestorID <> sdr.GetInt32(2) Then
+            parent = Me.GetItem(sdr.GetInt32(2))
+          End If
+          If parent IsNot Nothing Then
+            parent.ROPortfolioList.RaiseListChangedEvents = False
+            parent.ROPortfolioList.Add(ROPortfolio.GetROPortfolio(sdr))
+            parent.ROPortfolioList.RaiseListChangedEvents = True
           End If
         End While
       End If

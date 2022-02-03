@@ -45,7 +45,7 @@ Namespace Investors.ReadOnly
     ''' Gets the Portfolio Type value
     ''' </summary>
     <Display(Name:="Portfolio Type", Description:=""),
-    Required(ErrorMessage:="Portfolio Type required")>
+    Required(ErrorMessage:="Portfolio Type required"), DataAnnotations.DropDownWeb(GetType(Maintenance.PortfolioTypeList))>
     Public ReadOnly Property PortfolioTypeID() As Integer?
       Get
         Return GetProperty(PortfolioTypeIDProperty)
