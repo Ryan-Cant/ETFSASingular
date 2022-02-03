@@ -138,7 +138,7 @@
 
           if (Save.ErrorText.Contains("User already registered"))
           {
-            ae.Detail = "Please view your email for further instructions";
+            ae.Detail = "Please check your email for further instructions";
             ET.Lib.Integration.InvestorIntegration.SendUserAlreadyRegisteredEmail(RegisterModel.EmailAddress);
           }
         }
