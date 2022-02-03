@@ -45,7 +45,7 @@
 
       var file = Models.Investors.InvestorFile.FetchLatest(investorId, documentType);
 
-      return this.ConvertDocumentToResponse(file.Document, file.DocumentName, isAttachment: true);
+      return this.ConvertDocumentToResponse(file.Document, file.DocumentName, isAttachment: true, false);
     }
 
     private async Task<TDocument> ConvertUploadedFileToSingularDocument<TDocument>()
@@ -89,7 +89,7 @@
       return this.ConvertDocumentToResponse(document.Document, document.DocumentName, isAttachment);
     }
 
-    private HttpResponseMessage ConvertDocumentToResponse(byte[] documentData, string documentName, bool isAttachment)
+    private HttpResponseMessage ConvertDocumentToResponse(byte[] documentData, string documentName, bool isAttachment, bool isCached = true)
     {
       var documentStream = new MemoryStream(documentData);
       var result = new HttpResponseMessage(HttpStatusCode.OK);
@@ -105,9 +105,11 @@
       // TODO: change to X_FILENAME once supported in neo.
       result.Content.Headers.Add("Access-Control-Expose-Headers", "Content-Disposition");
 
-      result.Headers.CacheControl = new CacheControlHeaderValue();
-      result.Headers.CacheControl.Public = true;
-      result.Headers.CacheControl.MaxAge = TimeSpan.FromDays(180d);
+      if (isCached) { 
+        result.Headers.CacheControl = new CacheControlHeaderValue();
+        result.Headers.CacheControl.Public = true;
+        result.Headers.CacheControl.MaxAge = TimeSpan.FromDays(180d); 
+      }
 
       return result;
     }

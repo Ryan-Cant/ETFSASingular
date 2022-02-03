@@ -155,7 +155,7 @@ export default class AppPortfolioData extends ModelBase {
 
             for (let instrument of d) {
                 for (let point of instrument.values) {
-                    const timeValue = allValues.getOrAdd(point.valueDate.getTime(), k => {
+                    const timeValue = allValues.getOrAdd!(point.valueDate.getTime(), k => {
                         const timeValue = new TimeValue();
                         timeValue.valueDate = new Date(k);
                         return timeValue;
