@@ -138,6 +138,7 @@
 
           if (Save.ErrorText.Contains("User already registered"))
           {
+            ae.Detail = "Please view your email for further instructions";
             ET.Lib.Integration.InvestorIntegration.SendUserAlreadyRegisteredEmail(RegisterModel.EmailAddress);
           }
         }
@@ -150,8 +151,10 @@
           ApiErrorList.Add(ae);
           Response.APIValidationMessageList = ApiErrorList;
         }
-
-        Response.AdditionalData = NewReg.RegistrationID.ToString();
+        if (NewReg != null)
+        {
+          Response.AdditionalData = NewReg.RegistrationID.ToString();
+        }
         return Response;
       }
       catch (Csla.DataPortalException DataPortalEx)
