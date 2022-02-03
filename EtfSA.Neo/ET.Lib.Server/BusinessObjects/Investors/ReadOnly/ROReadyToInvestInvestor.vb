@@ -210,6 +210,16 @@ Namespace Investors.ReadOnly
       End Get
     End Property
 
+    Public Shared HasForeignTaxDetailsProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.HasForeignTaxDetails)
+    ''' <summary>
+    ''' Gets the Has Foreign Tax Details value
+    ''' </summary>
+    Public ReadOnly Property HasForeignTaxDetails() As Boolean
+      Get
+        Return GetProperty(HasForeignTaxDetailsProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -227,21 +237,6 @@ Namespace Investors.ReadOnly
     End Function
 
 #End Region
-
-#End Region
-
-#Region "Child lists"
-
-    Public Shared InvestorForeignTaxListProperty As PropertyInfo(Of InvestorForeignTaxList) = RegisterProperty(Of InvestorForeignTaxList)(Function(c) c.InvestorForeignTaxList, "Investor Foreign Tax List")
-
-    Public ReadOnly Property InvestorForeignTaxList() As InvestorForeignTaxList
-      Get
-        If GetProperty(InvestorForeignTaxListProperty) Is Nothing Then
-          LoadProperty(InvestorForeignTaxListProperty, InvestorForeignTaxList.NewInvestorForeignTaxList())
-        End If
-        Return GetProperty(InvestorForeignTaxListProperty)
-      End Get
-    End Property
 
 #End Region
 
@@ -276,6 +271,7 @@ Namespace Investors.ReadOnly
         LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(15))
         LoadProperty(CountryIDProperty, .GetInt32(16))
         LoadProperty(IDTypeIDProperty, .GetInt32(17))
+        LoadProperty(HasForeignTaxDetailsProperty, .GetBoolean(18))
       End With
 
     End Sub
