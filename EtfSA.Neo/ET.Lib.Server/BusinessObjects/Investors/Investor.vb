@@ -1,6 +1,7 @@
 ﻿' Generated 07 Sep 2015 11:15 - Singular Systems Object Generator Version 2.2.677
 Imports Csla.Data
 Imports System.ComponentModel.DataAnnotations
+Imports ET.Lib.Investors.ReadOnly
 
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
@@ -630,11 +631,11 @@ Namespace Investors
       End Get
     End Property
 
-    Public Shared ROPortfolioListProperty As PropertyInfo(Of [ReadOnly].ROPortfolioList) = RegisterProperty(Of [ReadOnly].ROPortfolioList)(Function(c) c.ROPortfolioList, "RO Portfolio List")
-    Public ReadOnly Property ROPortfolioList() As [ReadOnly].ROPortfolioList
+    Public Shared ROPortfolioListProperty As PropertyInfo(Of ROPortfolioList) = RegisterProperty(Of ROPortfolioList)(Function(c) c.ROPortfolioList, "RO Portfolio List")
+    Public ReadOnly Property ROPortfolioList() As ROPortfolioList
       Get
         If GetProperty(ROPortfolioListProperty) Is Nothing Then
-          LoadProperty(ROPortfolioListProperty, [ReadOnly].ROPortfolioList.NewROPortfolioList())
+          LoadProperty(ROPortfolioListProperty, ROPortfolioList.NewROPortfolioList())
         End If
         Return GetProperty(ROPortfolioListProperty)
       End Get

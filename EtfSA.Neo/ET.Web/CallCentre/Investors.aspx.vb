@@ -15,9 +15,10 @@
     Protected Overrides Sub Setup()
       MyBase.Setup()
 
-      ClientDataProvider.AddDataSource(Of [Lib].Maintenance.PortfolioTypeList)(Singular.DataAnnotations.DropDownWeb.SourceType.CommonData)
+      ClientDataProvider.AddDataSource(Of ET.Lib.Maintenance.PortfolioTypeList)(Singular.DataAnnotations.DropDownWeb.SourceType.CommonData)
 
     End Sub
+
     <Singular.Web.WebCallable()>
     Public Shared Function FindInvestor(IDNo As String)
       Return [Lib].Investors.InvestorList.GetInvestorList(IDNo)

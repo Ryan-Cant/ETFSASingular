@@ -4,6 +4,8 @@ Imports Csla.Serialization
 Imports Csla.Data
 Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
+Imports ET.Lib.Investors.ReadOnly
+
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
 #End If
@@ -241,7 +243,7 @@ Namespace Investors
           End If
           If parent IsNot Nothing Then
             parent.ROPortfolioList.RaiseListChangedEvents = False
-            parent.ROPortfolioList.Add([ReadOnly].ROPortfolio.GetROPortfolio(sdr))
+            parent.ROPortfolioList.Add(ROPortfolio.GetROPortfolio(sdr))
             parent.ROPortfolioList.RaiseListChangedEvents = True
           End If
         End While
