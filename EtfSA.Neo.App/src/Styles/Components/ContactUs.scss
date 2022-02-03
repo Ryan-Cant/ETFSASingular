@@ -1,0 +1,41 @@
+.contact-us-view {
+
+    .contact-details-container {
+        height: 100%;
+    }
+    .contact-details {
+        height: 100%;
+
+        > div {
+            display: flex;
+            align-self: center;
+            justify-content: center;
+        }
+    }
+
+    .contact-method {
+        text-align: center;
+        padding: 2rem 1rem;
+
+        .contact-method-name {
+            font-size: 16px;
+        }
+        .contact-method-value {
+            color: $bs-info;
+            font-size: 18px;
+        }
+    }
+}
+
+@include media-breakpoint-down(md) {
+    .contact-us-view {
+        .contact-details-container {
+            height: auto;
+            margin-bottom: 2rem;
+        }
+
+        .contact-method {
+            padding: 3rem 1rem;
+        }
+    }
+}

@@ -8,13 +8,16 @@ export default class OldSiteIntegration {
 
     constructor(
         private config = AppService.get(Types.Config),
-        private authService = AppService.get(Types.Services.AppAuthenticationService)) {
+        private authService = AppService.get(Types.Services.AppAuthenticationService),
+        private investorService = AppService.get(Types.Services.CurrentInvestorService)) {
 
     }
 
     public redirect(path: string): void {
 
-        let url = this.config.oldSitePath + '/#/landing-redirect?to=' + encodeURIComponent(path);
+        let portfolioTypeId = this.investorService.investorData?.selectedPortfolio?.portfolioTypeID ?? 0;
+
+        let url = `${this.config.oldSitePath}/#/landing-redirect?to=${encodeURIComponent(path)}&portfolioTypeId=${portfolioTypeId}`;
 
         if (this.config.isDevelopment) {
 
