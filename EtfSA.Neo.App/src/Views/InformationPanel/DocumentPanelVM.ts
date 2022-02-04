@@ -42,6 +42,6 @@ export default class DocumentPanelVM extends Views.ViewModelBase {
     public async downloadStatement() {
         const response = await this.statementTask.waitFor(this.statementApiClient.getStatementDocument(this.statementCriteria.toQueryObject()));
 
-        FileUtils.showSaveFile(response);
+        FileUtils.showSaveFile(response.data, response.headers['x_filename']);
     }
 }

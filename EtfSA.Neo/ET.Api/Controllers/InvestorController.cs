@@ -399,7 +399,6 @@
       investor.Suburb = addressDetail.Suburb;
       investor.PostalCode = addressDetail.PostalCode;
       investor.ProvinceID = addressDetail.ProvinceID;
-      investor.CountryID = addressDetail.CountryID;
 
       var file = Lib.Documents.DocumentHelper.GetInvestorDocument(command.DocumentId);
 
@@ -431,12 +430,12 @@
         var investorBankDetail = new InvestorBankDetail()
         {
           BankID = bankDetail.BankID,
-          AccountName = bankDetail.IsThirdParty ? bankDetail.AccountName : investor.FirstName + " " + investor.Surname,
+          FirstName = bankDetail.IsThirdParty ? bankDetail.FirstName : investor.FirstName,
+          Surname = bankDetail.IsThirdParty ? bankDetail.Surname : investor.Surname,
           BankAccountTypeID = bankDetail.BankAccountTypeID,
           BranchCode = bankDetail.BranchCode,
           AccountNo = bankDetail.AccountNo,
           ThirdPartyIDNo = bankDetail.ThirdPartyIDNo,
-          ThirdPartyInd = bankDetail.IsThirdParty,
         };
 
         if (bankDetail.DocumentID != null)
@@ -466,7 +465,7 @@
 
       Singular.Documents.Document taxDoc = null;
 
-      investor.TaxNumber = taxDetail.TaxNumber;
+      investor.TaxNumber = string.IsNullOrWhiteSpace(taxDetail.TaxNumber) ? "0000000000" : taxDetail.TaxNumber;
 
       investor.InvestorForeignTaxList.UpdateFromApi(taxDetail.InvestorForeignTaxes);
 
@@ -504,6 +503,8 @@
 
       investor.IDTypeID = (int)command.IDType;
       investor.ForeignInvestor = command.IDType == IDType.Passport;
+      investor.Gender = command.Gender != null ? command.Gender.ToString() : string.Empty;
+      investor.BirthDate = command.BirthDate;
       investor.IDNo = command.IdNo;
       investor.CountryID = command.CountryId != null ? command.CountryId : (int)ET.Lib.CommonData.Enums.Country.SouthAfrica;
       

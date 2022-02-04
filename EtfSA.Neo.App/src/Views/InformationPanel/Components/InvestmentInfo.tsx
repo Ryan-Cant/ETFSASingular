@@ -68,7 +68,7 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
                     <Neo.FormGroupInline 
                         label="Debit order day"
                         bind={debitOrderDetails.meta.pendingDebitOrderDay} 
-                        select={{ itemSource: viewModel.appDataCache.debitOrderDays, displayMember: "display", onItemSelected: day => this.beginChangeDebitOrderDay(debitOrderDetails, day) }} />
+                        select={{ itemSource: viewModel.appDataCache.debitOrderDays, onItemSelected: day => this.beginChangeDebitOrderDay(debitOrderDetails, day) }} />
                 </div>
                 <div className="panel-grid-container">
                     <NeoGrid.Grid items={debitOrderDetails.instruments}>
@@ -153,7 +153,7 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
 
             const result = await ModalUtils.showYesNoDismissible(
                 portfolio.portfolioType + " Investment",
-                `Change debit order date to ${day.display}?`);
+                `Change debit order date to ${day.description}?`);
 
             if (result === Misc.ModalResult.Yes) {
                 viewModel.changeDebitOrderDay(day.dayOfMonth);

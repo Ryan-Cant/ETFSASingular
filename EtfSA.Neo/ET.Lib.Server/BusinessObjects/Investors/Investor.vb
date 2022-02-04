@@ -1,6 +1,7 @@
 ﻿' Generated 07 Sep 2015 11:15 - Singular Systems Object Generator Version 2.2.677
 Imports Csla.Data
 Imports System.ComponentModel.DataAnnotations
+Imports ET.Lib.Investors.ReadOnly
 
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
@@ -168,10 +169,13 @@ Namespace Investors
     ''' Gets and sets the Birth Date value
     ''' </summary>
     <Display(Name:="Birth Date", Description:="")>
-    Public ReadOnly Property BirthDate As DateTime?
+    Public Property BirthDate As DateTime?
       Get
         Return GetProperty(BirthDateProperty)
       End Get
+      Set(ByVal Value As DateTime?)
+        SetProperty(BirthDateProperty, Value)
+      End Set
     End Property
 
 
@@ -630,13 +634,25 @@ Namespace Investors
       End Get
     End Property
 
+    Public Shared ROPortfolioListProperty As PropertyInfo(Of ROPortfolioList) = RegisterProperty(Of ROPortfolioList)(Function(c) c.ROPortfolioList, "RO Portfolio List")
+    Public ReadOnly Property ROPortfolioList() As ROPortfolioList
+      Get
+        If GetProperty(ROPortfolioListProperty) Is Nothing Then
+          LoadProperty(ROPortfolioListProperty, ROPortfolioList.NewROPortfolioList())
+        End If
+        Return GetProperty(ROPortfolioListProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
 
 
     Private Sub SetGenderTitle()
-      Gender = Singular.Misc.IDNumber.GetGenderFromIDNumber(IDNo, "Male", "Female")
+      If String.IsNullOrEmpty(Gender) Then
+        Gender = Singular.Misc.IDNumber.GetGenderFromIDNumber(IDNo, "Male", "Female")
+      End If
       If Gender = "Male" Then
         Title = "Mr"
       Else
@@ -871,9 +887,9 @@ Namespace Investors
         cm.Parameters.AddWithValue("@RecordUID", Guid)
       End If
 
-      Dim BirthdateFromIDNumber As Date? = Nothing
-      If Not Singular.Misc.IDNumber.GetBirthDateFromIDNumber(IDNo).IsEmpty Then
-        BirthdateFromIDNumber = Singular.Misc.IDNumber.GetBirthDateFromIDNumber(IDNo).Date
+      Dim birthDateFromIDNumber = Singular.Misc.IDNumber.GetBirthDateFromIDNumber(IDNo)
+      If Not birthDateFromIDNumber.IsEmpty Then
+        BirthDate = birthDateFromIDNumber.Date
       End If
 
       cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
@@ -884,7 +900,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@IDNo", GetProperty(IDNoProperty))
       cm.Parameters.AddWithValue("@Title", GetProperty(TitleProperty))
       cm.Parameters.AddWithValue("@Gender", GetProperty(GenderProperty))
-      cm.Parameters.AddWithValue("@BirthDate", Singular.Misc.NothingDBNull(BirthdateFromIDNumber))
+      cm.Parameters.AddWithValue("@BirthDate", Singular.Misc.NothingDBNull(BirthDate))
       cm.Parameters.AddWithValue("@InvestorTypeID", Singular.Misc.ZeroNothingDBNull(InvestorTypeID))
       cm.Parameters.AddWithValue("@TaxNumber", GetProperty(TaxNumberProperty))
       cm.Parameters.AddWithValue("@CountryID", Singular.Misc.ZeroNothingDBNull(CountryID))

@@ -190,6 +190,36 @@ Namespace Investors.ReadOnly
       End Get
     End Property
 
+    Public Shared CountryIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.CountryID)
+    ''' <summary>
+    ''' Gets the country
+    ''' </summary>
+    Public ReadOnly Property CountryID() As Integer
+      Get
+        Return GetProperty(CountryIDProperty)
+      End Get
+    End Property
+
+    Public Shared IDTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.IDTypeID)
+    ''' <summary>
+    ''' Gets the ID Type
+    ''' </summary>
+    Public ReadOnly Property IDTypeID() As Integer
+      Get
+        Return GetProperty(IDTypeIDProperty)
+      End Get
+    End Property
+
+    Public Shared HasForeignTaxDetailsProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.HasForeignTaxDetails)
+    ''' <summary>
+    ''' Gets the Has Foreign Tax Details value
+    ''' </summary>
+    Public ReadOnly Property HasForeignTaxDetails() As Boolean
+      Get
+        Return GetProperty(HasForeignTaxDetailsProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -207,21 +237,6 @@ Namespace Investors.ReadOnly
     End Function
 
 #End Region
-
-#End Region
-
-#Region "Child lists"
-
-    Public Shared InvestorForeignTaxListProperty As PropertyInfo(Of InvestorForeignTaxList) = RegisterProperty(Of InvestorForeignTaxList)(Function(c) c.InvestorForeignTaxList, "Investor Foreign Tax List")
-
-    Public ReadOnly Property InvestorForeignTaxList() As InvestorForeignTaxList
-      Get
-        If GetProperty(InvestorForeignTaxListProperty) Is Nothing Then
-          LoadProperty(InvestorForeignTaxListProperty, InvestorForeignTaxList.NewInvestorForeignTaxList())
-        End If
-        Return GetProperty(InvestorForeignTaxListProperty)
-      End Get
-    End Property
 
 #End Region
 
@@ -254,6 +269,9 @@ Namespace Investors.ReadOnly
         LoadProperty(SuburbProperty, .GetString(13))
         LoadProperty(PostalCodeProperty, .GetString(14))
         LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(15))
+        LoadProperty(CountryIDProperty, .GetInt32(16))
+        LoadProperty(IDTypeIDProperty, .GetInt32(17))
+        LoadProperty(HasForeignTaxDetailsProperty, .GetBoolean(18))
       End With
 
     End Sub

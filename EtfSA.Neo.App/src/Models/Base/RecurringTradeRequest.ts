@@ -130,10 +130,6 @@ export class DebitOrderDays extends ApiModelBase {
 
     // Client only properties / methods
 
-    public get display() {
-        return `${this.description.readable()} (${this.dayOfMonth})`;
-    }
-
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
     }

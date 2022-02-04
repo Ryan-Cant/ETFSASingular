@@ -49,7 +49,7 @@ export default class Login extends ETViewBase<LoginVM> {
 
                             <div className="login-password-container">
                                 <Neo.FormGroup bind={loginDetails.meta.password} input={{ type: "password" }} />
-                                <a href="/" onClick={this.forgotPassword}>Forgot Password?</a>
+                                <a href="/" tabIndex={-1} onClick={this.forgotPassword}>Forgot Password?</a>
                             </div>
 
                             <div className="text-right">

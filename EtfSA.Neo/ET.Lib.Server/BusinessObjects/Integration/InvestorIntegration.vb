@@ -1173,7 +1173,7 @@ Namespace Integration
 
       Dim DetailedStatement = Singular.Documents.Document.NewDocument
 
-      Dim GlobalDoc As Object = GlobalAPI.Statement.GetDetailedStatement(PortfolioTypeID, StartDate, EndDate)
+      Dim GlobalDoc As Object = GlobalAPI.Statement.GetDetailedStatement(ContractId, StartDate, EndDate)
       Select Case PortfolioTypeID
         Case CommonData.Enums.PortfolioTypeID.Normal
           DetailedStatement.DocumentName = "Normal_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
