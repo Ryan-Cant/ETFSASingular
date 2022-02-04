@@ -58,7 +58,7 @@ export default class InvestorProfileView extends ETViewBase<InvestorProfileVM> {
                                     <ClickLink onClick={() => investorService.beginShowAccountInformationPanel(InfoPanelView.TaxDetails)}>VIEW DETAILS</ClickLink>
                                 </div>)}
 
-                            {this.getSection(ficaStatuses.thirdPartyBankDetailsStatus,
+                            {this.getSection(ficaStatuses.checkBankDetailsThirdPartyStatus,
                                 <div>
                                     <span>3rd Party Bank Account</span>
                                     {ficaStatuses.thirdPartyBankDetailsCount === 0 ? 
