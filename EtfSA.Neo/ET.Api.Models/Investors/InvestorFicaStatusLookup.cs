@@ -14,11 +14,9 @@
 
     public int TaxStatus { get; set; }
 
-    public int PendingBankDetails { get; set; }
+    public int? BankDetailsStatus { get; set; }
 
-    public int ThirdPartyBankDetailsCount { get; set; }
-
-    public int PendingThirdPartyBankDetails { get; set; }
+    public int? ThirdPartyBankDetailsStatus { get; set; }
 
     public static InvestorFicaStatusLookup Fetch(int investorId)
     {
