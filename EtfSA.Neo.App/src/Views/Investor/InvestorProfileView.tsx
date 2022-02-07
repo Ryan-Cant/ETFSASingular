@@ -21,6 +21,7 @@ export default class InvestorProfileView extends ETViewBase<InvestorProfileVM> {
             investorService = viewModel.investorService,
             investorData = investorService.investorData!,
             ficaStatuses = investorData.ficaStatuses;
+
         return (
             <div>
                 <InvestmentSelectionComponent hideInvestmentType />
@@ -45,10 +46,10 @@ export default class InvestorProfileView extends ETViewBase<InvestorProfileVM> {
                                     {ficaStatuses.addressStatus === FicaStatus.Rejected &&
                                         <div>
                                             <small>{ficaStatuses.addressFailedReason}</small>
-                                            <div className="mt-3">                                         
+                                            <div className="mt-3">
                                                 <Neo.Button isOutline onClick={() => investorData.accountInformationVM.beginEditAddress(this.taskRunner)}>UPLOAD NEW</Neo.Button>
                                             </div>
-                                        </div>}        
+                                        </div>}
                                 </div>)}
 
                             {this.getSection(ficaStatuses.bankDetailsStatus,
