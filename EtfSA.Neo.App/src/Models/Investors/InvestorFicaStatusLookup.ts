@@ -16,34 +16,17 @@ export default class InvestorFicaStatusLookup extends LookupBase {
     public taxStatus: number = 0;
 
     @Attributes.Integer()
-    public pendingBankDetails: number = 0;
+    public bankDetailsStatus: number = 0;
 
     @Attributes.Integer()
-    public thirdPartyBankDetailsCount: number = 0;
-
-    @Attributes.Integer()
-    public pendingThirdPartyBankDetails: number = 0;
+    public thirdPartyBankDetailsStatus: number = 0;
 
     // Client only properties / methods
 
-    public get bankDetailsStatus() {
-        // TODO: if there is a rejected document, should this return rejected?
-        if (this.pendingBankDetails > 0) {
-            return FicaStatus.Pending;
-        } else {
-            return FicaStatus.Approved;
-        }
-    }
-
-    public get bankDetailsThirdPartyStatus() {
-        if (this.thirdPartyBankDetailsCount === 0) {
+    public get checkBankDetailsThirdPartyStatus() {
+        if (this.thirdPartyBankDetailsStatus === 0) {
             return null;
-        } else {
-            if (this.pendingThirdPartyBankDetails > 0) {
-                return FicaStatus.Pending;
-            } else {
-                return FicaStatus.Approved;
-            }
         }
+        return this.thirdPartyBankDetailsStatus
     }
 }

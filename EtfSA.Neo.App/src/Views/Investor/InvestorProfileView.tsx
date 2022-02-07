@@ -67,10 +67,10 @@ export default class InvestorProfileView extends ETViewBase<InvestorProfileVM> {
                                     <small>{taxFailedMessage}</small>)}
                                 </div>)}
 
-                            {this.getSection(ficaStatuses.bankDetailsThirdPartyStatus,
+                            {this.getSection(ficaStatuses.checkBankDetailsThirdPartyStatus,
                                 <div>
                                     <span>3rd Party Bank Account</span>
-                                    {ficaStatuses.thirdPartyBankDetailsCount === 0 ? 
+                                    {ficaStatuses.thirdPartyBankDetailsStatus === 0 ? 
                                     <div className="mt-2">
                                         <ClickLink onClick={() => investorData.accountInformationVM.beginEdit3rdPartyBankDetails()}><i className="fa fa-plus" /> Add 3rd Party Bank Details</ClickLink>
                                     </div> : 
