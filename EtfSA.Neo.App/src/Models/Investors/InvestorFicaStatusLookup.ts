@@ -1,5 +1,4 @@
 import { Attributes, LookupBase, NeoModel } from '@singularsystems/neo-core';
-import { FicaStatus } from '../Enums/FicaStatus';
 
 @NeoModel
 export default class InvestorFicaStatusLookup extends LookupBase {
@@ -20,6 +19,12 @@ export default class InvestorFicaStatusLookup extends LookupBase {
 
     @Attributes.Integer()
     public thirdPartyBankDetailsStatus: number = 0;
+
+    public identityFailedReason: string = "";
+
+    public addressFailedReason: string = "";
+
+    public taxFailedReason: string = "";
 
     // Client only properties / methods
 

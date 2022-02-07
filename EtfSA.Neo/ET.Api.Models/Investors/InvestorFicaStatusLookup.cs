@@ -18,6 +18,12 @@
 
     public int ThirdPartyBankDetailsStatus { get; set; }
 
+    public string IdentityFailedReason { get; set; }
+
+    public string AddressFailedReason { get; set; }
+
+    public string TaxFailedReason { get; set; }
+
     public static InvestorFicaStatusLookup Fetch(int investorId)
     {
       return Singular.CommandProc.GetObject<InvestorFicaStatusLookup>("GetProcs.getInvestorFicaStatusLookup", new { InvestorID = investorId });

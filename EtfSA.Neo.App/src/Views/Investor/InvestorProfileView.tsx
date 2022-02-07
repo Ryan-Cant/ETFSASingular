@@ -20,11 +20,7 @@ export default class InvestorProfileView extends ETViewBase<InvestorProfileVM> {
         const viewModel = this.viewModel,
             investorService = viewModel.investorService,
             investorData = investorService.investorData!,
-            ficaStatuses = investorData.ficaStatuses,
-            identityFailedMessage = investorData.accountInformationVM.investor?.identityStatusReason,
-            addressFailedMessage = investorData.accountInformationVM.investor?.addressStatusReason,
-            taxFailedMessage = investorData.accountInformationVM.investor?.taxStatusReason;
-
+            ficaStatuses = investorData.ficaStatuses;
         return (
             <div>
                 <InvestmentSelectionComponent hideInvestmentType />
@@ -39,18 +35,20 @@ export default class InvestorProfileView extends ETViewBase<InvestorProfileVM> {
                                     <span>Identification Document</span>
                                     <ClickLink onClick={() => investorService.beginShowAccountInformationPanel(InfoPanelView.Identity)}>VIEW ID</ClickLink>
                                     {(ficaStatuses.identityStatus = 3,
-                                    <small>{identityFailedMessage}</small>)}
+                                        <small>{ficaStatuses.identityFailedReason}</small>)}
                                 </div>)}
 
                             {this.getSection(ficaStatuses.addressStatus,
                                 <div>
                                     <span>Proof of residence</span>
-                                    <ClickLink onClick={() => investorService.beginShowAccountInformationPanel(InfoPanelView.Address)}>VIEW PROOF</ClickLink>
-                                    {(ficaStatuses.addressStatus = 3,
-                                    <small>{addressFailedMessage}</small>)}
-                                    <div className="mt-3">
-                                        <Neo.Button isOutline onClick={() => investorData.accountInformationVM.beginEditAddress(this.taskRunner)}>UPLOAD NEW</Neo.Button>
-                                    </div>
+                                    {ficaStatuses.addressStatus === 3 ?
+                                        <div>
+                                            <small>{ficaStatuses.addressFailedReason}</small>
+                                            <div className="mt-3">                                         
+                                                <Neo.Button isOutline onClick={() => investorData.accountInformationVM.beginEditAddress(this.taskRunner)}>UPLOAD NEW</Neo.Button>
+                                            </div>
+                                        </div> :
+                                        <ClickLink onClick={() => investorService.beginShowAccountInformationPanel(InfoPanelView.Address)}>VIEW PROOF</ClickLink>}              
                                 </div>)}
 
                             {this.getSection(ficaStatuses.bankDetailsStatus,
@@ -62,9 +60,14 @@ export default class InvestorProfileView extends ETViewBase<InvestorProfileVM> {
                             {this.getSection(ficaStatuses.taxStatus,
                                 <div>
                                     <span>Tax Details</span>
-                                    <ClickLink onClick={() => investorService.beginShowAccountInformationPanel(InfoPanelView.TaxDetails)}>VIEW DETAILS</ClickLink>
-                                    {(ficaStatuses.taxStatus = 3,
-                                    <small>{taxFailedMessage}</small>)}
+                                    {ficaStatuses.taxStatus === 3 ?
+                                        <div>
+                                            <small>{ficaStatuses.taxFailedReason}</small>
+                                            <div className="mt-3">                                         
+                                                <Neo.Button isOutline onClick={() => investorData.accountInformationVM.beginEditTaxDetails()}>UPLOAD NEW</Neo.Button>
+                                            </div>
+                                        </div> :
+                                        <ClickLink onClick={() => investorService.beginShowAccountInformationPanel(InfoPanelView.TaxDetails)}>VIEW DETAILS</ClickLink>}
                                 </div>)}
 
                             {this.getSection(ficaStatuses.checkBankDetailsThirdPartyStatus,
