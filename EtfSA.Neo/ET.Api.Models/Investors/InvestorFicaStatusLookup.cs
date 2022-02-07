@@ -16,8 +16,6 @@
 
     public int BankDetailsStatus { get; set; }
 
-    public int ThirdPartyBankDetailsCount { get; set; }
-
     public int ThirdPartyBankDetailsStatus { get; set; }
 
     public static InvestorFicaStatusLookup Fetch(int investorId)

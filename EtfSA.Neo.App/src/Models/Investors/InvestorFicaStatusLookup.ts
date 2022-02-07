@@ -19,17 +19,14 @@ export default class InvestorFicaStatusLookup extends LookupBase {
     public bankDetailsStatus: number = 0;
 
     @Attributes.Integer()
-    public thirdPartyBankDetailsCount: number = 0;
-
-    @Attributes.Integer()
     public thirdPartyBankDetailsStatus: number = 0;
 
     // Client only properties / methods
 
     public get checkBankDetailsThirdPartyStatus() {
-        if (this.thirdPartyBankDetailsCount === 0) {
+        if (this.thirdPartyBankDetailsStatus === 0) {
             return null;
         }
-        return this.thirdPartyBankDetailsCount
+        return this.thirdPartyBankDetailsStatus
     }
 }
