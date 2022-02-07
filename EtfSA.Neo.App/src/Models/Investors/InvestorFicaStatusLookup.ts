@@ -19,4 +19,10 @@ export default class InvestorFicaStatusLookup extends LookupBase {
 
     @Attributes.Integer()
     public thirdPartyBankDetailsStatus: number | null = null;
+
+    public identityFailedReason: string = "";
+
+    public addressFailedReason: string = "";
+
+    public taxFailedReason: string = "";
 }
