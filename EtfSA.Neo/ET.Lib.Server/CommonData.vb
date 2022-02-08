@@ -275,15 +275,6 @@ Public Class CommonData
       End Get
     End Property
 
-    Public ReadOnly Property ROInvestorFICAStatusList As Maintenance.ROInvestorFICAStatusList
-      Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInvestorFICAStatusList,
-                            Function()
-                              Return Maintenance.ROInvestorFICAStatusList.GetROInvestorFICAStatusList
-                            End Function)
-      End Get
-    End Property
-
   End Class
 
   Public Shadows Class Enums
