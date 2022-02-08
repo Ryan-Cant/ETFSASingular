@@ -6,6 +6,7 @@ import AccountInformationVM from "../../Views/InformationPanel/AccountInformatio
 import InvestorLinkedPortfolioLookup from "./InvestorLinkedPortfolioLookup";
 import InvestorFicaStatusLookup from "./InvestorFicaStatusLookup";
 import DocumentPanelVM from "../../Views/InformationPanel/DocumentPanelVM";
+import LoginResult from "../Security/LoginResult";
 
 @NeoModel
 export default class AppInvestorData extends ModelBase {
@@ -39,14 +40,30 @@ export default class AppInvestorData extends ModelBase {
         }
         return this._investor;
     }
+
     public set investor(investor: InvestorLookup | null) {
+        const storageKey = 'user-header-token'
         this._investor = investor;
+
         if (investor) {
-            this.selectedPortfolio = investor.portfolioList.find(c => c.isPrimary) ?? investor.portfolioList[0] ?? null;
+            const userJson = sessionStorage.getItem(storageKey);
+    
+            if (userJson) {
+                const userInfo = LoginResult.fromJSObject<LoginResult>(JSON.parse(userJson));
+                
+                if (userInfo.selectedPortfolioTypeID) {
+                    this.selectedPortfolio = investor.portfolioList.find(c => c.portfolioTypeID === userInfo.selectedPortfolioTypeID) ?? null;
+                    userInfo.selectedPortfolioTypeID = null
+                    sessionStorage.setItem(storageKey, JSON.stringify(userInfo.toJSObject({suppressTrackingState: true})))
+                } else {
+                    this.selectedPortfolio = investor.portfolioList.find(c => c.isPrimary) ?? investor.portfolioList[0] ?? null;
+                }
+            } else {
+                this.selectedPortfolio = investor.portfolioList.find(c => c.isPrimary) ?? investor.portfolioList[0] ?? null;
+            }
         } else {
             this.selectedPortfolio = null;
         }
-
     }
 
     public get ficaStatuses() {
