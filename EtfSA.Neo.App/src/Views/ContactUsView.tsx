@@ -1,6 +1,10 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
+import mobileIcon from '../assets/img/mobile.svg';
+import wwwIcon from '../assets/img/worldwide-icon.svg';
+import whatsAppIcon from '../assets/img/whatsapp-icon.svg';
+import mailIcon from '../assets/img/mail-icon.svg';
 
 @observer
 export default class ContactUsView extends Views.ViewBase {
@@ -18,10 +22,10 @@ export default class ContactUsView extends Views.ViewBase {
                     <Neo.GridLayout lg={2}>
                         <div className="contact-details-container">
                             <Neo.GridLayout className="contact-details">
-                                {this.renderContactMethod("Telephone", "010 446 0378")}
-                                {this.renderContactMethod("WhatsApp Messages", "083 637 7276")}
-                                {this.renderContactMethod("E-mail", <a href="mailto:hub@etfsa.co.za">hub@etfsa.co.za</a>)}
-                                {this.renderContactMethod("Web", <a href="https://www.etfsa.co.za">www.etfsa.co.za</a>)}
+                                {this.renderContactMethod("Telephone", "010 446 0378", mobileIcon)}
+                                {this.renderContactMethod("WhatsApp Messages", "083 637 7276", whatsAppIcon)}
+                                {this.renderContactMethod("E-mail", <a href="mailto:hub@etfsa.co.za">hub@etfsa.co.za</a>, mailIcon)}
+                                {this.renderContactMethod("Web", <a href="https://www.etfsa.co.za">www.etfsa.co.za</a>, wwwIcon)}
                             </Neo.GridLayout>
                         </div>
                         <div>
@@ -40,8 +44,9 @@ export default class ContactUsView extends Views.ViewBase {
         );
     }
 
-    private renderContactMethod(description: string, detail: any) {
+    private renderContactMethod(description: string, detail: any, image: string) {
         return <div className="contact-method">
+            <img src={image} alt={description} />
             <div className="contact-method-name">{description}</div>
             <div className="contact-method-value">{detail}</div>
         </div>

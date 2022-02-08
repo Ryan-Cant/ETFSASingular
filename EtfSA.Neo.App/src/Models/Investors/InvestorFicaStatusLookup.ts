@@ -1,5 +1,4 @@
 import { Attributes, LookupBase, NeoModel } from '@singularsystems/neo-core';
-import { FicaStatus } from '../Enums/FicaStatus';
 
 @NeoModel
 export default class InvestorFicaStatusLookup extends LookupBase {
@@ -16,34 +15,14 @@ export default class InvestorFicaStatusLookup extends LookupBase {
     public taxStatus: number = 0;
 
     @Attributes.Integer()
-    public pendingBankDetails: number = 0;
+    public bankDetailsStatus: number | null = null;
 
     @Attributes.Integer()
-    public thirdPartyBankDetailsCount: number = 0;
+    public thirdPartyBankDetailsStatus: number | null = null;
 
-    @Attributes.Integer()
-    public pendingThirdPartyBankDetails: number = 0;
+    public identityFailedReason: string = "";
 
-    // Client only properties / methods
+    public addressFailedReason: string = "";
 
-    public get bankDetailsStatus() {
-        // TODO: if there is a rejected document, should this return rejected?
-        if (this.pendingBankDetails > 0) {
-            return FicaStatus.Pending;
-        } else {
-            return FicaStatus.Approved;
-        }
-    }
-
-    public get bankDetailsThirdPartyStatus() {
-        if (this.thirdPartyBankDetailsCount === 0) {
-            return null;
-        } else {
-            if (this.pendingThirdPartyBankDetails > 0) {
-                return FicaStatus.Pending;
-            } else {
-                return FicaStatus.Approved;
-            }
-        }
-    }
+    public taxFailedReason: string = "";
 }
