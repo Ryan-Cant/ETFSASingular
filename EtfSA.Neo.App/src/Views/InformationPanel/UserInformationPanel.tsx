@@ -27,6 +27,7 @@ export default class UserInformationPanel extends React.Component<IUserInformati
                 <InfoPanel controller={viewModel.userInfoPanelController} arrowAnchorSelector=".app-user-icon">
                     <InfoPanelColumn name="Home" backToText="Personal Details">
                         <h4>Personal Details</h4>
+                        
                         {userInfo &&
                             <div className="mt-3">
                                 <Neo.FormGroup display={userInfo.meta.userName} />
