@@ -17,10 +17,10 @@
 
       ClientDataProvider.AddDataSource(Of ET.Lib.Maintenance.PortfolioTypeList)(Singular.DataAnnotations.DropDownWeb.SourceType.CommonData)
       ClientDataProvider.AddDataSource(Of ET.Lib.Maintenance.InvestorTypeList)(Singular.DataAnnotations.DropDownWeb.SourceType.CommonData)
-      ClientDataProvider.AddDataSource(Of ET.Lib.CommonData.Enums.InvestorFICAStatus)(Singular.DataAnnotations.DropDownWeb.SourceType.CommonData)
+      ClientDataProvider.AddDataSource(Of ET.Lib.CommonData.Enums.InvestorFICAStatus)(Singular.DataAnnotations.DropDownWeb.SourceType.None)
       ClientDataProvider.AddDataSource(Of ET.Lib.Maintenance.ROProvinceList)(Singular.DataAnnotations.DropDownWeb.SourceType.CommonData)
       ClientDataProvider.AddDataSource(Of ET.Lib.CommonData.Enums.InvestorStatus)(Singular.DataAnnotations.DropDownWeb.SourceType.CommonData)
-      ClientDataProvider.AddDataSource(Of ET.Api.Models.Enums.IDType)(Singular.DataAnnotations.DropDownWeb.SourceType.CommonData)
+      ClientDataProvider.AddDataSource(Of ET.Api.Models.Enums.IDType)(Singular.DataAnnotations.DropDownWeb.SourceType.None)
 
     End Sub
 
