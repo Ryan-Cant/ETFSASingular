@@ -26,22 +26,23 @@ export default class UserInformationPanel extends React.Component<IUserInformati
             <div>
                 <InfoPanel controller={viewModel.userInfoPanelController} arrowAnchorSelector=".app-user-icon">
                     <InfoPanelColumn name="Home" backToText="Personal Details">
-                        <h4>Personal Details</h4>
-                            
+                        <h4>Personal Details</h4>                    
+                        
                         {userInfo &&
                             <div className="mt-3">
                                 <Neo.FormGroup display={userInfo.meta.userName} />
                                 <Neo.FormGroup display={userInfo.meta.fullName} />
                                 <Neo.FormGroup display={userInfo.meta.emailAddress} />
                                 <Neo.FormGroup display={userInfo.meta.cellNo} />
-
+                                
+                                <p style={{fontSize: 14}}>To update any of the details above, please contact <a href="mailto:hub@etfsa.co.za">hub@etfsa.co.za</a></p>
                                 <Neo.FormGroup label="Send all OTP verifications via:" 
                                     bind={userInfo.meta.displayOtpType} 
                                     radioList={{ enumType: OtpType, inline: true }}
                                     onChange={() => viewModel.beginChangeOTPPreference()} />
 
                                 <Neo.Button className="mt-3" onClick={() => viewModel.beginChangePassword() }>Change Password</Neo.Button>
-                            </div>}  
+                            </div>}
                     </InfoPanelColumn>
 
                     <InfoPanelColumn name="PasswordDetails" renderBackLink>
@@ -51,10 +52,6 @@ export default class UserInformationPanel extends React.Component<IUserInformati
                     <InfoPanelColumn name="ChangeOTPPreference" renderBackLink>
                         {viewModel.otpChangeDetails && userInfo && this.renderChangeOTP(viewModel, userInfo, viewModel.otpChangeDetails)}
                     </InfoPanelColumn>
-         
-                    <div className='info-panel-footer'>
-                        <p>To update any of your details please contact <a href="mailto:hub@etfsa.co.za">hub@etfsa.co.za</a></p>
-                    </div>
                 </InfoPanel>
             </div>
         );
