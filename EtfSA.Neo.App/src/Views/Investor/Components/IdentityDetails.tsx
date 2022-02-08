@@ -26,7 +26,7 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
                 <p> <span className="required-indicator">* </span>indicates a required field</p>
                     <Neo.FormGroupInline bind={command.meta.idType} className="mt-4" suppressLabel radioList={{ enumType: IDType }} />
                     {command.idType !== null &&
-                        <Neo.FormGroup bind={command.meta.idNo} label={<><span className="required-indicator">* </span> {command.idType === IDType.Passport ? "Passport Number" : "ID Number"} </>} />
+                        <Neo.FormGroup bind={command.meta.idNo} label={<><span className="required-indicator">* </span> {command.idType === IDType.Passport ? "Passport Number" : "ID Number / Birth Certificate in case of minor"} </>} />
                     }
                     {command.idType !== null && command.idType === IDType.Passport &&
                         <Neo.FormGroup bind={command.meta.countryId} select={{ itemSource: this.appDataCache.countries }} label={<><span className="required-indicator">* </span> Country </>} />
