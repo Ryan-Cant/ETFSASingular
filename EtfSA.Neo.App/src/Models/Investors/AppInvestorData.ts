@@ -44,12 +44,14 @@ export default class AppInvestorData extends ModelBase {
         this._investor = investor;
 
         if (investor) {
-            const selectedPortfolioTypeJSON = sessionStorage.getItem('selectedPortfolioTypeID')
-            
+            const selectedPortfolioTypeJSON = sessionStorage.getItem('selectedPortfolioTypeID');
+
             if (selectedPortfolioTypeJSON) {
-                this.selectedPortfolio = investor.portfolioList.find(c => c.portfolioTypeID === Number(selectedPortfolioTypeJSON))!
-                sessionStorage.setItem('selectedPortfolioTypeID', '')
-            } else  {
+                this.selectedPortfolio = investor.portfolioList.find(c => c.portfolioTypeID === Number(selectedPortfolioTypeJSON))!;
+                sessionStorage.removeItem('selectedPortfolioTypeID');
+            }
+            
+            if (!this.selectedPortfolio)  {
                 this.selectedPortfolio = investor.portfolioList.find(c => c.isPrimary) ?? investor.portfolioList[0] ?? null;
             }
         } else {
