@@ -65,10 +65,10 @@ export default class LoginResult extends ModelBase {
     public get displayOtpType() {
         return this.otpType;
     }
-
     public set displayOtpType(value: OtpType) {
         this.pendingOtpType = value;
     }
+
     public get canChangeOtpType() {
         return !!this.emailAddress && !!this.cellNo;
     }
