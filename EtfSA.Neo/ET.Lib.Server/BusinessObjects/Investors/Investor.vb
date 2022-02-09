@@ -341,13 +341,11 @@ Namespace Investors
       End Set
     End Property
 
-
-
     Public Shared InvestorFICAStatusIDIdentityProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorFICAStatusIDIdentity, "FICA Status Identity", 1)
     ''' <summary>
     ''' Gets and sets the Investor Status ID value
     ''' </summary>
-    <Display(Name:="FICA Status Identity", Description:="FICA Status Identity"), DataAnnotations.DropDownWeb(GetType(Maintenance.ROInvestorFICAStatusList))>
+    <Display(Name:="FICA Status Identity", Description:="FICA Status Identity"), DataAnnotations.DropDownWeb(GetType(CommonData.Enums.InvestorFICAStatus))>
     Public ReadOnly Property InvestorFICAStatusIDIdentity() As Integer
       Get
         Return GetProperty(InvestorFICAStatusIDIdentityProperty)
@@ -424,7 +422,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Investor Status ID value
     ''' </summary>
-    <Display(Name:="Investor Status", Description:="Investor Status"), DataAnnotations.DropDownWeb(GetType(ROInvestorStatusList))>
+    <Display(Name:="Investor Status", Description:="Investor Status"), DataAnnotations.DropDownWeb(GetType(CommonData.Enums.InvestorStatus))>
     Public ReadOnly Property InvestorStatusID() As Integer?
       Get
         Return GetProperty(InvestorStatusIDProperty)
@@ -479,7 +477,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the InvestorFICAStatusIDTaxNumber value
     ''' </summary>
-    <Display(Name:="Hides the ""Investor FICA Status Tax Number"" info if this is selected.", Description:="")>
+    <Display(Name:="FICA Status Tax Number", Description:="Hides the Investor FICA Status Tax Number info if this is selected."), DataAnnotations.DropDownWeb(GetType(CommonData.Enums.InvestorFICAStatus))>
     Public Property InvestorFICAStatusIDTaxNumber() As Integer
       Get
         Return GetProperty(InvestorFICAStatusIDTaxNumberProperty)
