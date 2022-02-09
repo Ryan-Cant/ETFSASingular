@@ -58,8 +58,6 @@ export default class LoginResult extends ModelBase {
     @Attributes.ChildObject(InvestorLookup)
     public investor: InvestorLookup | null = null;
 
-    public selectedPortfolioTypeID: number | null = null
-
     // Client only properties / methods
 
     public pendingOtpType: OtpType | null = null;
@@ -71,7 +69,6 @@ export default class LoginResult extends ModelBase {
     public set displayOtpType(value: OtpType) {
         this.pendingOtpType = value;
     }
-
     public get canChangeOtpType() {
         return !!this.emailAddress && !!this.cellNo;
     }
