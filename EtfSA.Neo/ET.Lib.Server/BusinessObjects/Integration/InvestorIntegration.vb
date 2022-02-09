@@ -1356,7 +1356,7 @@ Namespace Integration
 
       Try
         If Investor.InvestorStatusID = 8 Then
-          Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdReadyToInvest]")
+          Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
           cProc.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
           'cProc.FetchType = CommandProc.FetchTypes.DataRow
           cProc = cProc.Execute()
