@@ -86,11 +86,11 @@ Namespace Investors.ReadOnly
       End Get
     End Property
 
-    Public Shared ReinvestDividendsProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ReinvestDividends, "Closed Date")
+    Public Shared ReinvestDividendsProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ReinvestDividends, "Reinvest Dividends")
     ''' <summary>
     ''' Gets the reinvest dividends indicator
     ''' </summary>
-    <Display(Name:="Closed Date", Description:="Date the portfolio was closed, when closing a portfolio, all instruments will be sold.")>
+    <Display(Name:="Reinvest Dividends", Description:="Indicates whether or not an investor has elected to reinvest dividends.")>
     Public ReadOnly Property ReinvestDividends As Boolean
       Get
         Return GetProperty(ReinvestDividendsProperty)
