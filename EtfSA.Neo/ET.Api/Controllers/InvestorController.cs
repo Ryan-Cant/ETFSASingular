@@ -406,7 +406,11 @@
       investorDocument.DocumentID = file.DocumentID;
       investorDocument.DocumentTypeID = (int)DocumentType.ProofOfAddress;
 
-      investor = investor.Save();
+      var save = investor.TrySave();
+      if (!save.Success)
+      {
+        Singular.Web.WebError.LogError("UpdateInvestorAddressDetail", "", Environment.StackTrace, $"Error saving investor: {save.ErrorText}", $"InvestorID: {investor.InvestorID}");
+      }
 
       this.VerifyFicaDocument(file, DocumentType.Identity);
     }
@@ -450,7 +454,11 @@
         investor.InvestorBankDetailList.Add(investorBankDetail);
       }
 
-      investor = investor.Save();
+      var save = investor.TrySave();
+      if (!save.Success)
+      {
+        Singular.Web.WebError.LogError("UpdateInvestorBankDetail", "", Environment.StackTrace, $"Error saving investor: {save.ErrorText}", $"InvestorID: {investor.InvestorID}");
+      }
     }
 
     /// <summary>
@@ -478,7 +486,11 @@
         investorDocument.DocumentID = taxDoc.DocumentID;
       }
 
-      investor = investor.Save();
+      var save = investor.TrySave();
+      if (!save.Success)
+      {
+        Singular.Web.WebError.LogError("UpdateInvestorTaxDetail", "", Environment.StackTrace, $"Error saving investor: {save.ErrorText}", $"InvestorID: {investor.InvestorID}");
+      }
 
       if (taxDoc != null)
       {
@@ -524,7 +536,11 @@
       investorDocument.DocumentID = file.DocumentID;
       investorDocument.DocumentTypeID = (int)DocumentType.Identity;
 
-      investor = investor.Save();
+      var save = investor.TrySave();
+      if (!save.Success)
+      {
+        Singular.Web.WebError.LogError("UpdateInvestorIdentity", "", Environment.StackTrace, $"Error saving investor: {save.ErrorText}", $"InvestorID: {investor.InvestorID}");
+      }
 
       this.VerifyFicaDocument(file, DocumentType.Identity);
     }
