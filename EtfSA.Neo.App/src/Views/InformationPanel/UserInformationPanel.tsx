@@ -52,12 +52,6 @@ export default class UserInformationPanel extends React.Component<IUserInformati
                     <InfoPanelColumn name="ChangeOTPPreference" renderBackLink>
                         {viewModel.otpChangeDetails && userInfo && this.renderChangeOTP(viewModel, userInfo, viewModel.otpChangeDetails)}
                     </InfoPanelColumn>
-
-                    <div className='info-panel-footer'>
-
-                        <p>To update any of your details please contact <a href="mailto:hub@etfsa.co.za">hub@etfsa.co.za</a></p>
-
-                    </div>
                 </InfoPanel>
             </div>
         );

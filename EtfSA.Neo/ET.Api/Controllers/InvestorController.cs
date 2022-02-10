@@ -479,7 +479,8 @@
         investorDocument.DocumentID = taxDoc.DocumentID;
       }
 
-      investor = investor.Save();
+      var result = investor.TrySave();
+      APIHelpers.AssertSaveResult(result);
 
       if (taxDoc != null)
       {
