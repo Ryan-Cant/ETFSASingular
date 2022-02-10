@@ -10,6 +10,7 @@
     /// Returns all Frequently asked questions
     /// </summary>
     [HttpGet]
+    [AllowAnonymous]
     [Route("")]
     public List<Models.FAQ> GetFAQList()
     {

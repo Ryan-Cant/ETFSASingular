@@ -56,7 +56,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
 
     public async editDebitOrder(debitOrder: RecurringTradeRequestDetail) {
         this.editingDebitOrder = RecurringTradeRequestPost.mapFrom<RecurringTradeRequestPost>(debitOrder);
-        this.editingDebitOrder.tradeCosts = await this.appDataCache.tradeCosts.fetchInitial();
+        this.editingDebitOrder.tradeCosts = await this.appDataCache.tradeCosts.getDataAsync();
 
         this.panelController.forward("EditDebitOrder");
     }

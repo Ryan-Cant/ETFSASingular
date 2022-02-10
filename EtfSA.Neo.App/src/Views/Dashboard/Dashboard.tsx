@@ -9,18 +9,15 @@ import calendarIcon from '../../assets/img/calendar-icon.svg';
 import cashIcon from '../../assets/img/cash-icon.svg';
 import valueIcon from '../../assets/img/total-value-icon.svg';
 import { EnumHelper, Misc, NumberUtils } from '@singularsystems/neo-core';
-import HighchartsReact from 'highcharts-react-official';
-import Highcharts from 'highcharts';
 import AppPortfolioData from '../../Models/Portfolio/AppPortfolioData';
 import { PortfolioBalance } from '../../Models/Portfolio/PortfolioBalance';
-import { IValueByClass } from '../../Models/Portfolio/ValueByClass';
 import ETLoader from '../../App/Components/ETLoader';
 import ClickLink from '../../App/Components/ClickLink';
 import BreadCrumb from '../../App/Components/BreadCrumb';
 import LineChart from './Components/LineChart';
-import { chartColors } from './Components/ChartColors';
 import ETPGrid from './Components/ETPGrid';
 import InfoIcon from '../../App/Components/InfoIcon';
+import PieChart from './Components/PieChart';
 
 class DashboardParams {
     viewType = {}
@@ -59,23 +56,21 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                             </span>
                             <Neo.Button variant="info" onClick={() => viewModel.beginInvest()}>Invest</Neo.Button>
                         </div>}
-                    
                 </div>
                 
                
                 {portfolioData &&
                     <div>
-                        
-                            {!hasInvestments && 
-                                <div className="dashboard-invest-now">
-                                    <div>
-                                        <img src={openBox} alt="Invest Now" />
-                                    </div>
-                                    
-                                    <Neo.Button className="mt-3" onClick={() => viewModel.beginInvest()}>Invest Now</Neo.Button>
-                                </div>}
+                        {!hasInvestments && 
+                            <div className="dashboard-invest-now">
+                                <div>
+                                    <img src={openBox} alt="Invest Now" />
+                                </div>
+                                
+                                <Neo.Button className="mt-3" onClick={() => viewModel.beginInvest()}>Invest Now</Neo.Button>
+                            </div>}
 
-                            {hasInvestments && 
+                        {hasInvestments && 
                             <>
                                 {!viewModel.viewType && this.renderPortfolioSummary(portfolioData, portfolioBalance)}
                                 {viewModel.viewType &&
@@ -92,9 +87,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                                                 <ETPGrid viewModel={viewModel} data={portfolioData} balance={portfolioBalance} />}
                                         </>}
                                 </>}
-                                
                             </>}
-                        
                     </div>}
             </div>
         )
@@ -125,9 +118,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                             {allocationByClass && 
                                 <div className="content-box grey">
                                     <h4>Asset Allocation</h4>
-                                    <HighchartsReact
-                                        highcharts={Highcharts}
-                                        options={this.getPieChartOptions(allocationByClass)} />
+                                    <PieChart graphData={allocationByClass} animate />
                                 </div>}
                         </div>
                     </div>}
@@ -155,30 +146,5 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                     </div>}
             </div>
         )
-    }
-    private hasAnimated = false;
-
-    private getPieChartOptions(data: IValueByClass[]) {
-        const symbol = "R";
-
-        const canAnimate = !this.hasAnimated;
-        this.hasAnimated = true;
-
-        return {
-            chart: { type: "pie", backgroundColor: "#efefef" },
-            plotOptions: { pie: { innerSize: "70%", borderWidth: 0 }},
-            title: { text: undefined },
-            series: [{
-                animation: canAnimate,
-                tooltip: { valueDecimals: 0, pointFormat: "<b>" + symbol + "{point.y}</b>" },
-                type: "pie",
-                name: "Value",
-                data: data.map(c => [c.assetClass, c.value]),
-                colors: chartColors,
-                showInLegend: true,
-                dataLabels: [{ enabled: true, format: symbol + "{y:,.0f}", style: { fontSize: "10px", textOutline: false } },]
-            }],
-            credits: { enabled: false }
-        } as Highcharts.Options;
     }
 }

@@ -2,14 +2,23 @@
 
     .contact-details-container {
         height: 100%;
+        padding: 2rem;
     }
-    .contact-details {
+    table.contact-details {
+        width: 100%;
         height: 100%;
 
-        > div {
-            display: flex;
-            align-self: center;
-            justify-content: center;
+        td {
+            width: 50%;
+        }
+
+        tr:first-child {
+            td {
+                border-bottom: 1px solid $form-border;
+            }
+        }
+        tr td:first-child {
+            border-right: 1px solid $form-border
         }
     }
 
@@ -28,11 +37,18 @@
         }
     }
 }
-
+@include media-breakpoint-down(lg) {
+    .contact-us-view {
+        .contact-details-container {
+            padding: 2rem 0;
+        }
+    }
+}
 @include media-breakpoint-down(md) {
     .contact-us-view {
         .contact-details-container {
             height: auto;
+            padding: 1rem;
             margin-bottom: 2rem;
         }
 
