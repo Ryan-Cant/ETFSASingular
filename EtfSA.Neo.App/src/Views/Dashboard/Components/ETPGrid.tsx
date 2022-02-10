@@ -6,11 +6,12 @@ import { PortfolioBalance, PortfolioInstrumentBalance } from '../../../Models/Po
 import { IGraphData } from '../../../Models/Portfolio/GraphData';
 import LineChart from './LineChart';
 import { observer } from 'mobx-react';
+import StringConstants from '../../../Services/StringConstants';
 
 interface IETPGridComponentProps {
     viewModel: DashboardVM;
     data: AppPortfolioData;
-    balance: PortfolioBalance
+    balance: PortfolioBalance;
 }
 
 @observer
@@ -18,6 +19,7 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
 
     public render() {
         const { viewModel, data, balance } = this.props;
+        const isFicad = viewModel.investorInfo?.ficaVerified;
 
         return (
             <div>
@@ -39,7 +41,7 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                                     <Neo.Button isOutline onClick={() => viewModel.showInstrumentGraphData(data, item.instrumentCode)}>View Graph</Neo.Button>
                                 </NeoGrid.Column>
                                 <NeoGrid.ButtonColumn>
-                                    <Neo.Button isOutline menuItems={[
+                                    <Neo.Button isOutline disabled={!isFicad} tooltip={isFicad ? "" : StringConstants.notFicadTooltip} menuItems={[
                                         {text: "Withdraw", onClick: () => this.withdraw(item)}, 
                                         {text: "Switch", onClick: () => this.switch(item)}]}>Transact</Neo.Button>
                                 </NeoGrid.ButtonColumn>

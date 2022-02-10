@@ -18,6 +18,7 @@ import LineChart from './Components/LineChart';
 import ETPGrid from './Components/ETPGrid';
 import InfoIcon from '../../App/Components/InfoIcon';
 import PieChart from './Components/PieChart';
+import StringConstants from '../../Services/StringConstants';
 
 class DashboardParams {
     viewType = {}
@@ -40,7 +41,8 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
         const viewModel = this.viewModel,
             portfolioData = viewModel.investorService.portfolioData,
             portfolioBalance = viewModel.portfolioBalance,
-            hasInvestments = !portfolioBalance || portfolioBalance.hasInvestments;
+            hasInvestments = !portfolioBalance || portfolioBalance.hasInvestments,
+            isFicad = viewModel.investorInfo?.ficaVerified;
             
         return (
             <div>
@@ -54,7 +56,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                             <span className="irr-value mr-3">
                                 {NumberUtils.format(Math.abs(portfolioBalance.irr/100), Misc.NumberFormat.PercentDecimals)}
                             </span>
-                            <Neo.Button variant="info" onClick={() => viewModel.beginInvest()}>Invest</Neo.Button>
+                            <Neo.Button disabled={!isFicad} tooltip={isFicad ? "" : StringConstants.notFicadTooltip} variant="info" onClick={() => viewModel.beginInvest()}>Invest</Neo.Button>
                         </div>}
                 </div>
                 
@@ -67,7 +69,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                                     <img src={openBox} alt="Invest Now" />
                                 </div>
                                 
-                                <Neo.Button className="mt-3" onClick={() => viewModel.beginInvest()}>Invest Now</Neo.Button>
+                                <Neo.Button disabled={!isFicad} tooltip={isFicad ? "" : StringConstants.notFicadTooltip} className="mt-3" onClick={() => viewModel.beginInvest()}>Invest Now</Neo.Button>
                             </div>}
 
                         {hasInvestments && 

@@ -18,6 +18,8 @@ export default class InvestorLookup extends LookupBase {
 
     public hasRecurringTradeRequest: boolean = false;
 
+    public ficaVerified: boolean = false;
+
     @Attributes.Observable()
     public portfolioList = new List(InvestorLinkedPortfolioLookup);
 
