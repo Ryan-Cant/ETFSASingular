@@ -556,6 +556,17 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared AddressDocumentIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.AddressDocumentID)
+
+    Public Property AddressDocumentID() As Integer?
+      Get
+        Return GetProperty(AddressDocumentIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(AddressDocumentIDProperty, Value)
+      End Set
+    End Property
+
     Public Shared ImportNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ImportName, "Import name", "")
     ''' <summary>
     ''' Gets the Import Name
@@ -869,6 +880,7 @@ Namespace Investors
           LoadProperty(TaxDocumentIDProperty, .GetValue(37))
           _Username = .GetString(38)
           LoadProperty(ImportNameProperty, .GetString(39))
+          LoadProperty(AddressDocumentIDProperty, Singular.Misc.ZeroNothing(.GetInt32(40)))
         End With
       End Using
 

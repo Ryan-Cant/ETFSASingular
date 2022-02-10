@@ -30,8 +30,9 @@ export class ProofOfResidenceComponentVM extends Views.ViewModelBase {
         public authenticationService = AppService.get(Types.Services.AppAuthenticationService)) {
 
         super(taskRunner);
-
+        
         this.command = new UpdateAddressCommand(investor.investorID!, investor.addressDetails);
+        this.command.documentId = investor.addressDetails.documentId
     }
 
     public command: UpdateAddressCommand | null = null;
