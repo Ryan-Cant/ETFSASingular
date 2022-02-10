@@ -75,7 +75,7 @@ export default class InvestorTaxDetail extends APIModelBase {
     }
 
     onDeserialiseCompleted() {
-        this.isRegisteredForLocalTax = this.taxNumber !== "";
+        this.isRegisteredForLocalTax = this.taxNumber !== "0000000000";
         this.hasForeignTaxDetails = this.investorForeignTaxes.length > 0;
     }
 }

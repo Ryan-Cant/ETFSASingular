@@ -12,6 +12,18 @@
     Public Shared TabIndexProperty As Csla.PropertyInfo(Of Integer) = RegisterSProperty(Of Integer)(Function(c) c.TabIndex)
     Public Property TabIndex As Integer
 
+    Protected Overrides Sub Setup()
+      MyBase.Setup()
+
+      ClientDataProvider.AddDataSource(Of ET.Lib.Maintenance.PortfolioTypeList)(Singular.DataAnnotations.DropDownWeb.SourceType.CommonData)
+      ClientDataProvider.AddDataSource(Of ET.Lib.Maintenance.InvestorTypeList)(Singular.DataAnnotations.DropDownWeb.SourceType.CommonData)
+      ClientDataProvider.AddDataSource(Of ET.Lib.CommonData.Enums.InvestorFICAStatus)(Singular.DataAnnotations.DropDownWeb.SourceType.None)
+      ClientDataProvider.AddDataSource(Of ET.Lib.Maintenance.ROProvinceList)(Singular.DataAnnotations.DropDownWeb.SourceType.CommonData)
+      ClientDataProvider.AddDataSource(Of ET.Lib.CommonData.Enums.InvestorStatus)(Singular.DataAnnotations.DropDownWeb.SourceType.None)
+      ClientDataProvider.AddDataSource(Of ET.Api.Models.Enums.IDType)(Singular.DataAnnotations.DropDownWeb.SourceType.None)
+
+    End Sub
+
     <Singular.Web.WebCallable()>
     Public Shared Function FindInvestor(IDNo As String)
       Return [Lib].Investors.InvestorList.GetInvestorList(IDNo)

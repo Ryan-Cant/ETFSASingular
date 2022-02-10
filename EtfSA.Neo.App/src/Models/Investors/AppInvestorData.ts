@@ -39,14 +39,24 @@ export default class AppInvestorData extends ModelBase {
         }
         return this._investor;
     }
+
     public set investor(investor: InvestorLookup | null) {
         this._investor = investor;
+
         if (investor) {
-            this.selectedPortfolio = investor.portfolioList.find(c => c.isPrimary) ?? investor.portfolioList[0] ?? null;
+            const selectedPortfolioTypeJSON = sessionStorage.getItem('selectedPortfolioTypeID');
+
+            if (selectedPortfolioTypeJSON) {
+                this.selectedPortfolio = investor.portfolioList.find(c => c.portfolioTypeID === Number(selectedPortfolioTypeJSON))!;
+                sessionStorage.removeItem('selectedPortfolioTypeID');
+            }
+            
+            if (!this.selectedPortfolio)  {
+                this.selectedPortfolio = investor.portfolioList.find(c => c.isPrimary) ?? investor.portfolioList[0] ?? null;
+            }
         } else {
             this.selectedPortfolio = null;
         }
-
     }
 
     public get ficaStatuses() {

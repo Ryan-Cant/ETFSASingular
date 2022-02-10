@@ -105,11 +105,11 @@ Namespace Integration
         For Each Doc In FICADocs
           Dim Document = Singular.Documents.Document.GetDocument(Doc.DocumentID)
           Select Case Doc.DocumentTypeID
-            Case CommonData.Enums.DocumentType.Identity
+            Case Enums.DocumentType.Identity
               .Add(New ThisIsMeAPI.ThisIsMeFile(ThisIsMeAPI.module.identity, Document.Document, Document.DocumentName))
-            Case CommonData.Enums.DocumentType.ProofOfAddress
+            Case Enums.DocumentType.ProofOfAddress
               .Add(New ThisIsMeAPI.ThisIsMeFile(ThisIsMeAPI.module.address, Document.Document, Document.DocumentName))
-            Case CommonData.Enums.DocumentType.BankStatement
+            Case Enums.DocumentType.BankStatement
               .Add(New ThisIsMeAPI.ThisIsMeFile(ThisIsMeAPI.module.bank_account, Document.Document, Document.DocumentName))
           End Select
 
@@ -147,9 +147,9 @@ Namespace Integration
 
           Dim TIMResponseError As Boolean = False
 
-          If DocumentTypeID = CommonData.Enums.DocumentType.Identity Then
+          If DocumentTypeID = Enums.DocumentType.Identity Then
             'ThisIsMeAPI.AppendIdentityModule()
-          ElseIf DocumentTypeID = CommonData.Enums.DocumentType.ProofOfAddress Then
+          ElseIf DocumentTypeID = Enums.DocumentType.ProofOfAddress Then
             'ThisIsMeAPI.AppendAddressModule()
           Else
             Return False
@@ -729,7 +729,7 @@ Namespace Integration
           Dim WasAdded = False
           If GlobalAPI.Contract.CheckContract(Investor, portfolio, True, WasAdded) Then
             If WasAdded Then
-              Message += String.Format("{0} portfolio was succesfully added. <br/>", portfolioType)
+              Message += String.Format("{0} portfolio was successfully added. <br/>", portfolioType)
             Else
               Message += String.Format("{0} portfolio already exists. <br/>", portfolioType)
             End If
@@ -1173,7 +1173,7 @@ Namespace Integration
 
       Dim DetailedStatement = Singular.Documents.Document.NewDocument
 
-      Dim GlobalDoc As Object = GlobalAPI.Statement.GetDetailedStatement(PortfolioTypeID, StartDate, EndDate)
+      Dim GlobalDoc As Object = GlobalAPI.Statement.GetDetailedStatement(ContractId, StartDate, EndDate)
       Select Case PortfolioTypeID
         Case CommonData.Enums.PortfolioTypeID.Normal
           DetailedStatement.DocumentName = "Normal_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
@@ -1356,7 +1356,7 @@ Namespace Integration
 
       Try
         If Investor.InvestorStatusID = 8 Then
-          Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdUpdReadyToInvest]")
+          Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
           cProc.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
           'cProc.FetchType = CommandProc.FetchTypes.DataRow
           cProc = cProc.Execute()

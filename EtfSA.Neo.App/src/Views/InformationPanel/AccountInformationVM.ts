@@ -165,7 +165,9 @@ export default class AccountInformationVM extends Views.ViewModelBase {
 
     public editTaxDetails: InvestorTaxDetail | null = null;
 
-    public beginEditTaxDetails() {
+    public async beginEditTaxDetails() {
+        await this.ensureInvestor(this.taskRunner);
+
         this.editTaxDetails = this.investor!.investorTaxDetail.clone(); 
         this.beginHideInfoPanel();
     }

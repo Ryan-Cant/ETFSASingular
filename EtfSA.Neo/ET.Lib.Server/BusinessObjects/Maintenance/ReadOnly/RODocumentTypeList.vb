@@ -43,6 +43,8 @@ Namespace Maintenance
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
+      Public BankingDocumentInd As Boolean
+
       Public Sub New()
 
 
@@ -68,6 +70,12 @@ Namespace Maintenance
 
     End Function
 
+    Public Shared Function GetRODocumentTypeBankingList() As RODocumentTypeList
+
+      Return DataPortal.Fetch(Of RODocumentTypeList)(New Criteria() With {.BankingDocumentInd = True})
+
+    End Function
+
     Private Sub Fetch(sdr As SafeDataReader)
 
       Me.RaiseListChangedEvents = False
@@ -89,6 +97,7 @@ Namespace Maintenance
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getRODocumentTypeList"
+            cm.Parameters.AddWithValue("@BankingDocumentInd", crit.BankingDocumentInd)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

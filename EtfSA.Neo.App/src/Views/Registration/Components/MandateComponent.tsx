@@ -120,11 +120,11 @@ export default class MandateComponent extends React.Component<IMandataComponentP
                         }
 
                         <Neo.FormGroup className="mt-3 mb-1" bind={viewModel.meta.requireInvestmentAdvice} label={"Do you need investment advice?"} style={{ color: this.adviceTextColor() }} ></Neo.FormGroup>
+                        <p>etfSA can act as your financial advisor at an annual fee of 50bps per annum. 
+                        To opt in, please complete the etfSA Financial Advisor Authorisation form and return to <a href="mailto:hub@etfsa.co.za">hub@etfsa.co.za.</a></p>
                         <a href="/" onClick={e => { this.downloadMaintenanceDocument(MaintenanceDocumentType.InvestmentAdviceMandate); e.preventDefault() }}>
-                            Download advice mandate
+                            Download Financial Advisor Authorisation Form
                         </a>
-                        <p className="mt-3 financial-advisor-text">etfSA can act as your financial advisor. Annual fee 50BPS per annum.</p>
-
                         <div className="my-4">
                             <Neo.Button className="next-step" onClick={() => this.acceptMandates()} disabled={!this.checkValidSignatures()} >NEXT STEP</Neo.Button>
                         </div>

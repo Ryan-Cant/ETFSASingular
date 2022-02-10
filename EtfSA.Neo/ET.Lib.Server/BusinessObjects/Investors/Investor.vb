@@ -1,6 +1,7 @@
 ﻿' Generated 07 Sep 2015 11:15 - Singular Systems Object Generator Version 2.2.677
 Imports Csla.Data
 Imports System.ComponentModel.DataAnnotations
+Imports ET.Lib.Investors.ReadOnly
 
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
@@ -168,10 +169,13 @@ Namespace Investors
     ''' Gets and sets the Birth Date value
     ''' </summary>
     <Display(Name:="Birth Date", Description:="")>
-    Public ReadOnly Property BirthDate As DateTime?
+    Public Property BirthDate As DateTime?
       Get
         Return GetProperty(BirthDateProperty)
       End Get
+      Set(ByVal Value As DateTime?)
+        SetProperty(BirthDateProperty, Value)
+      End Set
     End Property
 
 
@@ -337,13 +341,11 @@ Namespace Investors
       End Set
     End Property
 
-
-
     Public Shared InvestorFICAStatusIDIdentityProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorFICAStatusIDIdentity, "FICA Status Identity", 1)
     ''' <summary>
     ''' Gets and sets the Investor Status ID value
     ''' </summary>
-    <Display(Name:="FICA Status Identity", Description:="FICA Status Identity"), DataAnnotations.DropDownWeb(GetType(Maintenance.ROInvestorFICAStatusList))>
+    <Display(Name:="FICA Status Identity", Description:="FICA Status Identity"), DataAnnotations.DropDownWeb(GetType(CommonData.Enums.InvestorFICAStatus))>
     Public ReadOnly Property InvestorFICAStatusIDIdentity() As Integer
       Get
         Return GetProperty(InvestorFICAStatusIDIdentityProperty)
@@ -420,7 +422,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Investor Status ID value
     ''' </summary>
-    <Display(Name:="Investor Status", Description:="Investor Status"), DataAnnotations.DropDownWeb(GetType(ROInvestorStatusList))>
+    <Display(Name:="Investor Status", Description:="Investor Status"), DataAnnotations.DropDownWeb(GetType(CommonData.Enums.InvestorStatus))>
     Public ReadOnly Property InvestorStatusID() As Integer?
       Get
         Return GetProperty(InvestorStatusIDProperty)
@@ -475,7 +477,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the InvestorFICAStatusIDTaxNumber value
     ''' </summary>
-    <Display(Name:="Hides the ""Investor FICA Status Tax Number"" info if this is selected.", Description:="")>
+    <Display(Name:="FICA Status Tax Number", Description:="Hides the Investor FICA Status Tax Number info if this is selected."), DataAnnotations.DropDownWeb(GetType(CommonData.Enums.InvestorFICAStatus))>
     Public Property InvestorFICAStatusIDTaxNumber() As Integer
       Get
         Return GetProperty(InvestorFICAStatusIDTaxNumberProperty)
@@ -554,6 +556,26 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared AddressDocumentIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.AddressDocumentID)
+    ''' <summary>
+    ''' Gets the Address Document ID
+    ''' </summary>
+    Public ReadOnly Property AddressDocumentID() As Integer?
+      Get
+        Return GetProperty(AddressDocumentIDProperty)
+      End Get
+    End Property
+
+    Public Shared ImportNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ImportName, "Import name", "")
+    ''' <summary>
+    ''' Gets the Import Name
+    ''' </summary>
+    Public ReadOnly Property ImportName() As String
+      Get
+        Return GetProperty(ImportNameProperty)
+      End Get
+    End Property
+
     Private _Username As String
     Public ReadOnly Property Username As String
       Get
@@ -620,13 +642,25 @@ Namespace Investors
       End Get
     End Property
 
+    Public Shared ROPortfolioListProperty As PropertyInfo(Of ROPortfolioList) = RegisterProperty(Of ROPortfolioList)(Function(c) c.ROPortfolioList, "RO Portfolio List")
+    Public ReadOnly Property ROPortfolioList() As ROPortfolioList
+      Get
+        If GetProperty(ROPortfolioListProperty) Is Nothing Then
+          LoadProperty(ROPortfolioListProperty, ROPortfolioList.NewROPortfolioList())
+        End If
+        Return GetProperty(ROPortfolioListProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
 
 
     Private Sub SetGenderTitle()
-      Gender = Singular.Misc.IDNumber.GetGenderFromIDNumber(IDNo, "Male", "Female")
+      If String.IsNullOrEmpty(Gender) Then
+        Gender = Singular.Misc.IDNumber.GetGenderFromIDNumber(IDNo, "Male", "Female")
+      End If
       If Gender = "Male" Then
         Title = "Mr"
       Else
@@ -844,6 +878,8 @@ Namespace Investors
           LoadProperty(ForeignInvestorProperty, .GetBoolean(36))
           LoadProperty(TaxDocumentIDProperty, .GetValue(37))
           _Username = .GetString(38)
+          LoadProperty(ImportNameProperty, .GetString(39))
+          LoadProperty(AddressDocumentIDProperty, .GetValue(40))
         End With
       End Using
 
@@ -860,9 +896,9 @@ Namespace Investors
         cm.Parameters.AddWithValue("@RecordUID", Guid)
       End If
 
-      Dim BirthdateFromIDNumber As Date? = Nothing
-      If Not Singular.Misc.IDNumber.GetBirthDateFromIDNumber(IDNo).IsEmpty Then
-        BirthdateFromIDNumber = Singular.Misc.IDNumber.GetBirthDateFromIDNumber(IDNo).Date
+      Dim birthDateFromIDNumber = Singular.Misc.IDNumber.GetBirthDateFromIDNumber(IDNo)
+      If Not birthDateFromIDNumber.IsEmpty Then
+        BirthDate = birthDateFromIDNumber.Date
       End If
 
       cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
@@ -873,7 +909,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@IDNo", GetProperty(IDNoProperty))
       cm.Parameters.AddWithValue("@Title", GetProperty(TitleProperty))
       cm.Parameters.AddWithValue("@Gender", GetProperty(GenderProperty))
-      cm.Parameters.AddWithValue("@BirthDate", Singular.Misc.NothingDBNull(BirthdateFromIDNumber))
+      cm.Parameters.AddWithValue("@BirthDate", Singular.Misc.NothingDBNull(BirthDate))
       cm.Parameters.AddWithValue("@InvestorTypeID", Singular.Misc.ZeroNothingDBNull(InvestorTypeID))
       cm.Parameters.AddWithValue("@TaxNumber", GetProperty(TaxNumberProperty))
       cm.Parameters.AddWithValue("@CountryID", Singular.Misc.ZeroNothingDBNull(CountryID))

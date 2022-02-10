@@ -122,17 +122,26 @@
           With .Helpers.Div()
             .Helpers.ReadOnlyRow("Name", Function(c) c.FirstName + " " + c.Surname)
             .Helpers.ReadOnlyRow("Regitration Number", Function(c) c.IDNo)
-            .Helpers.EditorRowFor(Function(c) c.InvestorTypeID).Editor.AddBinding(Singular.Web.KnockoutBindingString.disable, "true")
+            .Helpers.ReadOnlyRowFor(Function(c) c.InvestorTypeID)
           End With
 
           With .Helpers.Div()
-            .Helpers.EditorRowFor(Function(c) c.InvestorStatusID).Editor.AddBinding(Singular.Web.KnockoutBindingString.disable, "true")
+            .Helpers.ReadOnlyRowFor(Function(c) c.InvestorStatusID)
             .Helpers.ReadOnlyRowFor(Function(c) c.ReadyToInvest).AddClass("align-ind-rows")
+            .Helpers.ReadOnlyRowFor(Function(c) c.FicaVerified)
           End With
+
           With .Helpers.Div()
             .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
             .Helpers.ReadOnlyRowFor(Function(c) c.CellNo)
           End With
+
+          With .Helpers.Div()
+            .Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber)
+            .Helpers.ReadOnlyRowFor(Function(c) c.InvestorFICAStatusIDTaxNumber)
+            .Helpers.ReadOnlyRowFor(Function(c) c.TaxFailedReason)
+          End With
+
         End With
 
         h.DivC("gap").IsVisible = Function(c) c.SelectedInvestor IsNot Nothing
@@ -147,6 +156,9 @@
                   .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
                   .Helpers.ReadOnlyRowFor(Function(c) c.Surname)
                   .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.IDTypeID)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.InvestorFICAStatusIDIdentity)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.IdentityFailedReason)
                   .Helpers.ReadOnlyRowFor(Function(c) c.BirthDate)
                   .Helpers.ReadOnlyRowFor(Function(c) c.Gender)
                   .Helpers.ReadOnlyRowFor(Function(c) c.CountryID)
@@ -159,7 +171,10 @@
                   .Helpers.ReadOnlyRowFor(Function(c) c.City)
                   .Helpers.ReadOnlyRowFor(Function(c) c.Suburb)
                   .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
-                  .Helpers.EditorRowFor(Function(c) c.InvestorFICAStatusIDAddress).Editor.AddBinding(Singular.Web.KnockoutBindingString.disable, "true")
+                  .Helpers.ReadOnlyRowFor(Function(c) c.ProvinceID)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.InvestorFICAStatusIDAddress)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.AddressFailedReason)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.ImportName)
                 End With
               End With
             End With
@@ -171,6 +186,18 @@
                 .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
                 .Helpers.ReadOnlyRowFor(Function(c) c.Username)
                 .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
+              End With
+            End With
+          End With
+
+          With .AddTab("Portfolios")
+            With .Helpers.TableFor(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor, False, False)
+              With .AddChildTable(Of ET.Lib.Investors.ReadOnly.ROPortfolio)(Function(c) c.ROPortfolioList, False, False)
+                .FirstRow.AddReadOnlyColumn(Function(c) c.PortfolioTypeID, 150)
+                .FirstRow.AddReadOnlyColumn(Function(c) c.PrimaryInd, 150).AddClass("align-ind-rows")
+                .FirstRow.AddReadOnlyColumn(Function(c) c.TermsAcceptedDate, 150)
+                .FirstRow.AddReadOnlyColumn(Function(c) c.ClosedDate, 150)
+                .FirstRow.AddReadOnlyColumn(Function(c) c.ReinvestDividends, 150).AddClass("align-ind-rows")
               End With
             End With
           End With
