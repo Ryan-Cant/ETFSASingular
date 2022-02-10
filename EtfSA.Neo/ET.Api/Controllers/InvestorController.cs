@@ -113,6 +113,7 @@
           City = Investor.City,
           Suburb = Investor.Suburb,
           PostalCode = Investor.PostalCode,
+          DocumentId = Investor.AddressDocumentID
         },
         InvestorTaxDetail =
         {
