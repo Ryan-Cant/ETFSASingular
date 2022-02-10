@@ -879,7 +879,7 @@ Namespace Investors
           LoadProperty(TaxDocumentIDProperty, .GetValue(37))
           _Username = .GetString(38)
           LoadProperty(ImportNameProperty, .GetString(39))
-          LoadProperty(AddressDocumentIDProperty, Singular.Misc.ZeroNothing(.GetInt32(40)))
+          LoadProperty(AddressDocumentIDProperty, .GetValue(40))
         End With
       End Using
 
