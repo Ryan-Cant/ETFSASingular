@@ -130,7 +130,7 @@ Namespace API.GlobalAPI
 
       Dim Mapping = New Dictionary(Of Integer, ContractSummary)
 
-      Dim Contracts = GetContractSummaries(Identity.InvestorIDNo)
+      Dim Contracts = GetContractSummaries(Identity.InvestorIDNo).OrderByDescending(Function(c) c.commencement_date)
       For Each Contract In Contracts
         Dim PortfolioType = GlobalAPI.GetPortfolioTypeIdFromProductName(Contract.product)
         If PortfolioType <> -1 AndAlso Not Mapping.ContainsKey(PortfolioType) Then
