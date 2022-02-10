@@ -116,37 +116,37 @@ Public Class BankingDetailsAuthorisationVM
   <Singular.Web.WebCallable>
   Public Shared Function SaveInvestorBankDetailDocument(ByVal InvestorBankDetailDocument As InvestorBankDetailDocument, ByVal Investor As ROInvestor) As Result
     Try
-      Dim result = New Singular.Web.Result
 
+      Dim result = New Result
       Dim ValidInvestorDocuments As New List(Of Integer)({Api.Models.Enums.DocumentType.BankStatement, Api.Models.Enums.DocumentType.DebitOrderAuthority, Api.Models.Enums.DocumentType.ProofOfBankingDetail})
 
-      If Investor.ThirdPartyInd AndAlso Not InvestorBankDetailDocument.DocumentTypeID = Api.Models.Enums.DocumentType.ThirdPartyDebitOrderAuthority Then
-        result.ErrorText = "Only 3rd party debit order authority documents can be uploaded for third parties"
-        result.Success = False
-        Return result
-      End If
-
-      If Not Investor.ThirdPartyInd AndAlso Not ValidInvestorDocuments.Contains(InvestorBankDetailDocument.DocumentTypeID) Then
+      If Investor.ThirdPartyInd Then
+        If InvestorBankDetailDocument.DocumentTypeID <> Api.Models.Enums.DocumentType.ThirdPartyDebitOrderAuthority Then
+          result.ErrorText = "Only 3rd party debit order authority documents can be uploaded for third parties"
+          result.Success = False
+          Return result
+        End If
+      ElseIf Not ValidInvestorDocuments.Contains(InvestorBankDetailDocument.DocumentTypeID) Then
         result.ErrorText = "Only bank statements, proof of banking details or debit order authority can be uploaded for investors"
         result.Success = False
         Return result
       End If
 
-      Dim cmd = New Singular.CommandProc("InsProcs.insInvestorBankDetailDocument", {
-                                         "@InvestorBankDetailDocumentID", "@InvestorID", "@InvestorBankDetailID", "@DocumentID", "@DocumentTypeID", "@CreatedBy"
-                                         },
-                                         {0, Investor.InvestorID, Investor.InvestorBankDetailID, InvestorBankDetailDocument.DocumentID,
-                                         InvestorBankDetailDocument.DocumentTypeID, Singular.Security.CurrentIdentity.UserID})
+      Dim cmd = New Singular.CommandProc(
+        "InsProcs.insInvestorBankDetailDocument",
+        {"@InvestorBankDetailDocumentID", "@InvestorID", "@InvestorBankDetailID", "@DocumentID", "@DocumentTypeID", "@CreatedBy", "@ThirdPartyIDNo"},
+        {0, Investor.InvestorID, Investor.InvestorBankDetailID, InvestorBankDetailDocument.DocumentID, InvestorBankDetailDocument.DocumentTypeID, Singular.Security.CurrentIdentity.UserID, Investor.ThirdPartyIDNo})
+
       cmd.FetchType = Singular.CommandProc.FetchTypes.None
       cmd.Execute()
 
-      Dim mROInvestorList = ET.Lib.CallCentre.Documents.ROInvestorList.GetROInvestorList(Investor.IDNo, -1)
+      Dim mROInvestorList = ROInvestorList.GetROInvestorList(Investor.IDNo, -1)
       result.Data = mROInvestorList
       result.Success = True
       Return result
-    Catch ex As Exception
 
-      Return New Singular.Web.Result(False, "errorid: " & Singular.Web.WebError.LogError(ex))
+    Catch ex As Exception
+      Return New Result(False, "errorid: " & WebError.LogError(ex))
     End Try
 
   End Function

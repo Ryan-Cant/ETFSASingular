@@ -346,6 +346,7 @@ Namespace Investors
         .Parameters.AddWithValue("@RejectedBy", Singular.Misc.NothingDBNull(GetProperty(RejectedByProperty)))
         .Parameters.AddWithValue("@RejectedDateTime", Singular.Misc.NothingDBNull(RejectedDateTime))
         .Parameters.AddWithValue("@RejectedReason", Singular.Misc.NothingDBNull(GetProperty(RejectedReasonProperty)))
+        .Parameters.AddWithValue("@ThirdPartyIDNo", Me.GetParent().ThirdPartyIDNo)
 
         If IsNew Then
           .Parameters.AddWithValue("@CreatedBy", Settings.CurrentUserID)
