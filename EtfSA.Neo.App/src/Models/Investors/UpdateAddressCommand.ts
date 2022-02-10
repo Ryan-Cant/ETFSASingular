@@ -8,6 +8,8 @@ export default class UpdateAddressCommand extends ValueObject {
         public investorId: number, 
         public addressDetail: InvestorAddressDetail) {
             super();
+            
+            this.documentId = addressDetail.documentId;
     }
 
     @Rules.Required()
