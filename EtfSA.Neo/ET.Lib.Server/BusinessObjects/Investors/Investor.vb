@@ -557,14 +557,13 @@ Namespace Investors
     End Property
 
     Public Shared AddressDocumentIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.AddressDocumentID)
-
-    Public Property AddressDocumentID() As Integer?
+    ''' <summary>
+    ''' Gets the Address Document ID
+    ''' </summary>
+    Public ReadOnly Property AddressDocumentID() As Integer?
       Get
         Return GetProperty(AddressDocumentIDProperty)
       End Get
-      Set(ByVal Value As Integer?)
-        SetProperty(AddressDocumentIDProperty, Value)
-      End Set
     End Property
 
     Public Shared ImportNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ImportName, "Import name", "")
