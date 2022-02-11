@@ -18,6 +18,8 @@
 
     public bool HasRecurringTradeRequest { get; set; }
 
+    public bool FicaVerified { get; set; }
+
     public List<InvestorLinkedPortfolioLookup> PortfolioList { get; } = new List<InvestorLinkedPortfolioLookup>();
   }
 }

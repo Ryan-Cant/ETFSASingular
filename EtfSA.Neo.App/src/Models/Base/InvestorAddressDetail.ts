@@ -26,6 +26,8 @@ export default class InvestorAddressDetail extends APIModelBase {
     @Rules.Required()
     public postalCode: string = "";
 
+    public documentId: number | null = null
+
     // Client only properties / methods
 
     protected addBusinessRules(rules: Validation.Rules<this>) {

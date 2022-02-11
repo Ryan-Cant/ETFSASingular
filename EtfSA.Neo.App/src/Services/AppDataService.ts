@@ -53,5 +53,5 @@ export class AppDataService extends Data.CachedDataService {
 
     public debitOrderDays = this.registerList(DebitOrderDays, this.debitOrderApiClient.getDebitOrderDaysList, LifeTime.Long);
 
-    public tradeCosts = new Data.CallbackDataSource(this.catalogueApiClient.getTradeCosts, new TradeCost());
+    public tradeCosts = this.register(new Data.CallbackDataSource(this.catalogueApiClient.getTradeCosts, new TradeCost()), LifeTime.Long);
 }

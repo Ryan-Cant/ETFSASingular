@@ -48,5 +48,10 @@ namespace ET.Api.Models
     /// </summary>
     [Required]
     public string PostalCode { get; set; }
+
+    /// <summary>
+    /// Document Id
+    /// </summary>
+    public int? DocumentId { get; set; }
   }
 }
