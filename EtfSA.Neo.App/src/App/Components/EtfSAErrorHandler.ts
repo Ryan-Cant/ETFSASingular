@@ -33,7 +33,7 @@ export class EtfSAErrorHandler extends Components.ErrorHandler {
 
             if (rawErrorData) {
                 if (typeof rawErrorData === "string") {
-                    errorDisplay.body = rawErrorData;
+                    errorDisplay.body = this.HTMLtoText(rawErrorData);
                 } else {
                     const errorData = { errors: [], properties: [] } as IErrorData;
                     errorDisplay.data = errorData;

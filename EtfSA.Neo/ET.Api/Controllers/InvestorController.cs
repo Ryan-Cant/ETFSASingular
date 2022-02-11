@@ -407,9 +407,9 @@
       investorDocument.DocumentID = file.DocumentID;
       investorDocument.DocumentTypeID = (int)DocumentType.ProofOfAddress;
 
-      investor = investor.Save();
+      APIHelpers.AssertSaveResult(investor.TrySave());
 
-      this.VerifyFicaDocument(file, DocumentType.Identity);
+      this.VerifyFicaDocument(file, DocumentType.ProofOfAddress);
     }
 
     /// <summary>
@@ -450,8 +450,8 @@
 
         investor.InvestorBankDetailList.Add(investorBankDetail);
       }
-
-      investor = investor.Save();
+      
+      APIHelpers.AssertSaveResult(investor.TrySave());
     }
 
     /// <summary>
@@ -479,7 +479,7 @@
         investorDocument.DocumentID = taxDoc.DocumentID;
       }
 
-      investor = investor.Save();
+      APIHelpers.AssertSaveResult(investor.TrySave());
 
       if (taxDoc != null)
       {
@@ -525,7 +525,7 @@
       investorDocument.DocumentID = file.DocumentID;
       investorDocument.DocumentTypeID = (int)DocumentType.Identity;
 
-      investor = investor.Save();
+      APIHelpers.AssertSaveResult(investor.TrySave());
 
       this.VerifyFicaDocument(file, DocumentType.Identity);
     }
