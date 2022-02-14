@@ -26,7 +26,7 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
                 <p> <span className="required-indicator">* </span>indicates a required field</p>
                     <Neo.FormGroupInline bind={command.meta.idType} className="mt-4" suppressLabel radioList={{ enumType: IDType }} />
                     {command.idType !== null &&
-                        <Neo.FormGroup bind={command.meta.idNo} label={<><span className="required-indicator">* </span> {command.idType === IDType.Passport ? "Passport Number" : "ID Number / Birth Certificate in case of minor"} </>} />
+                        <Neo.FormGroup bind={command.meta.idNo} label={<><span className="required-indicator">* </span> {command.idType === IDType.Passport ? "Passport Number" : "ID Number"} </>} />
                     }
                     {command.idType !== null && command.idType === IDType.Passport &&
                         <Neo.FormGroup bind={command.meta.countryId} select={{ itemSource: this.appDataCache.countries }} label={<><span className="required-indicator">* </span> Country </>} />
@@ -45,7 +45,7 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
 
                 {command.idType !== null &&
                     <div className="mt-4">
-                        <label><span className="required-indicator">* </span>{command.idType === IDType.IDBook ? "ID Book" : (command.idType === IDType.IDCard ? command.idCardCombined ? "ID Card" : "Front of your Card" : "Passport")}</label>
+                        <label><span className="required-indicator">* </span>{command.idType === IDType.IDBook ? "ID Book / Birth Certificate" : (command.idType === IDType.IDCard ? command.idCardCombined ? "ID Card" : "Front of your Card" : "Passport")}</label>
                         <Neo.FileContext
                             uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl()}
                             afterUpload={docId => command.documentId = docId}
