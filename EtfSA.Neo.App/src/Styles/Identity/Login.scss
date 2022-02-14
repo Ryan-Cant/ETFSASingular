@@ -1,0 +1,20 @@
+$etfSA-red-primary: #af3c30;
+$menu-width: 441px;
+
+.account-sign-up {
+    text-align: right;
+}
+
+.login-details-entry {
+
+    .login-password-container {
+        position: relative;
+
+        a {
+            position: absolute;
+            top: 0;
+            right: 0;
+            font-size: 14px;
+        }
+    }
+}

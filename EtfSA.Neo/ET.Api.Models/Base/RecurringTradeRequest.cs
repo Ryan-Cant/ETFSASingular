@@ -1,0 +1,56 @@
+﻿namespace ET.Api.Models
+{
+  using System.Collections.Generic;
+
+  public class RecurringTradeRequest : APIModelBase
+  {
+    /// <summary>
+    /// Unique Portfolio Type Identifier from the Portfolio Types list.
+    /// </summary>
+    public int PortfolioTypeID { get; set; }
+
+    public int DebitOrderDay { get; set; }
+
+    public IEnumerable<RecurringTradeRequestDetail> Instruments { get; set; }
+  }
+
+  public class RecurringTradeRequestDetail
+  {
+    public int InstrumentID { get; set; }
+
+    public string InstrumentName { get; set; }
+
+    public decimal Amount { get; set; }
+  }
+
+  public class RecurringTradeRequestPost : APIModelBase
+  {
+    /// <summary>
+    /// Unique Portfolio Type Identifier from the Portfolio Types list.
+    /// </summary>
+    public int PortfolioTypeID { get; set; }
+    public int DebitOrderDay { get; set; }
+
+    /// <summary>
+    /// Instrument Id being added / edited. If this is null, then only the debit order day is being changed.
+    /// </summary>
+    public int? InstrumentID { get; set; }
+    public decimal Amount { get; set; }
+    public string OTP { get; set; }
+  }
+
+  public class RecurringTradeRequestCancel : APIModelBase
+  {
+    /// <summary>
+    /// Unique Portfolio Type Identifier from the Portfolio Types list.
+    /// </summary>
+    public int PortfolioTypeID { get; set; }
+    public int InstrumentID { get; set; }
+  }
+
+  public class DebitOrderDays : APIModelBase
+  {
+    public int DayOfMonth { get; set; }
+    public string Description { get; set; }
+  }
+}

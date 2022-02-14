@@ -1,0 +1,250 @@
+@font-face {
+    font-family: "Avenir-Roman";
+    src: url(../assets/fonts/avenir-roman.ttf) format("truetype");
+}
+
+body {
+    font-family: Avenir-Roman;
+    font-size: 15px;
+    color: $text-color;
+}
+
+div.container-xl {
+    max-width: 1160px;
+    padding: 0px 15px;
+    margin: 0px -15px;
+}
+
+.page-progress-bar {
+    position: fixed;
+    top: 0px;
+    border-radius: 0;
+    height: 8px;
+    width: 100%;
+}
+
+.app-container.has-side-menu {
+    background: #f5f5f5;
+}
+
+.app-header-panel {
+    background-color: $etfSA-red-primary;
+    color: #fff;
+    height: 80px;
+    z-index: 1;
+    margin-bottom: 2rem;
+    display: flex;
+   
+    > .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .app-header-logo {
+        position: absolute;
+        text-align: center;
+        top: 35px;
+        z-index: 2;
+        left: calc(50% - 48px);
+    }
+
+    .app-header-end {
+        flex-grow: 1;
+        text-align: right;
+    }
+
+    .app-hamburger {
+        display: none;
+        cursor: pointer;
+    }
+
+    .app-breadcrumb {
+        float: left;
+        padding: 12px 0px;
+    }
+
+    .container {
+        position: relative;
+    }
+}
+
+div.bread-crumb {
+    display: inline;
+    color: $text-light;
+
+    div.bread-crumb-level {
+        display: inline;
+
+        span.bread-crumb-separator {
+            padding: 0 10px;
+        }
+    }
+}
+
+.app-right-panel {
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+}
+
+.app-footer {
+    padding-bottom: 0.5rem;
+
+    .app-footer-divider {
+        border-bottom: 1px solid #d2d5e1;
+        text-align: center;
+
+        img {
+            position: relative;
+            top: 1px;
+        }
+    }
+
+    .app-footer-content {
+        img.footer-logo {
+            max-width: 136px;
+        }
+
+        .col-footer-content {
+            padding-top: 0.75rem;
+        }
+    }
+}
+
+div.toast-container {
+    position: fixed;
+    right: 15px;
+    top: 100px;
+    backdrop-filter: blur(3px);
+    border-radius: 5px;
+}
+
+.neo-card.card {
+    border: none;
+}
+
+@media (max-width: 1360.98px) {
+    .investor-hub-logo {
+        width: 105px;
+    }
+}
+@include media-breakpoint-up(xxl) {
+    .app-right-panel {
+        padding-top: 1rem;
+    }
+}
+@include media-breakpoint-down(lg) {
+    .app-footer {
+        font-size: 13px;
+    }
+}
+@include media-breakpoint-down(sm) {
+    .app-header-panel {
+        .app-hamburger {
+            display: block;
+        }
+    }
+    .app-footer {
+        font-size: 12px;
+    }    
+}
+@include media-breakpoint-down(xs) {
+}
+
+.neo-file-drop {
+    border-radius: 8px;
+}
+
+.neo-file-drop-uploaded {
+    border: 2px solid #00c056;
+}
+
+.upload-icon {
+    background-image: url("../assets/img/icon-upload.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 100%;
+    height: 43px;
+    background-color: transparent;
+    border: none;
+    margin-top: 10px;
+    transition: none;
+}
+
+.upload-icon:hover {
+    background-image: url("../assets/img/icon-upload.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    border: none;
+}
+
+.upload-icon:focus {
+    background-image: url("../assets/img/icon-upload.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    border-color: transparent;
+    border: none;
+}
+
+.upload-completed-icon {
+    background-image: url("../assets/img/complete.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 100%;
+    height: 43px;
+    background-color: transparent;
+    border: none;
+    margin-top: 10px;
+    transition: none;
+}
+
+.upload-completed-icon:hover {
+    background-image: url("../assets/img/complete.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    border: none;
+}
+
+.upload-completed-icon:focus {
+    background-image: url("../assets/img/complete.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    border-color: transparent;
+    border: none;
+}
+
+.btn-primary.disabled,
+.btn-primary:disabled {
+    background: #dce9f7;
+    border: solid 1px #dce9f7;
+}
+
+.upload-text {
+    color: #636e95;
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.file-type-text {
+    color: #636e95;
+    font-size: 20px;
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 0px;
+}
+
+.required-indicator {
+    color: red;
+}
+
+.maintenance-doc-links {
+    min-width: auto;
+    color: #636e95;
+    text-transform: none;
+}

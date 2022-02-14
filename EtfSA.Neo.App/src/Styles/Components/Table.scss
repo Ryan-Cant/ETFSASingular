@@ -1,0 +1,66 @@
+.grid-container {
+    background: #fff;
+    padding: 10px 0;
+    border-radius: 10px;
+}
+
+table.table {
+    width: 100%;
+    margin-bottom: 0px;
+    border: none;
+    color: inherit;
+
+    .form-control {
+        border-radius: 1px; 
+    }
+    > thead th {
+        border: none;
+        padding: 20px 7px;
+        vertical-align: middle;
+        background: #fff;
+        color: $text-lighter;
+        font-weight: normal;
+        font-size: 13px;
+        text-transform: uppercase;
+    }
+    > tfoot th {
+        font-weight: 500;
+        padding: 7px;
+    }
+    > tfoot th.editable-column {
+        font-weight: 500;
+        padding: 7px 15px;
+    }
+    .table-bordered thead td, .table-bordered thead th {
+         border-bottom-width: 1px; 
+    }
+
+    tr:nth-child(odd) {
+        background: #f4faff;
+    }
+    td {
+        padding: 7px;
+        vertical-align: middle;
+        border: none;
+
+        &.color-alt {
+            color: #636e95;
+        }
+        &.color-highlight {
+            color: #0080ff
+        }
+    } 
+
+    th, td {
+        &:first-child {
+            padding-left: 1.5rem;
+        }
+        &:last-child {
+            padding-right: 1.5rem;
+        }
+    }
+
+    .btn {
+        font-size: 13px;
+    }
+}

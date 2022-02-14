@@ -1,0 +1,257 @@
+﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="Investors.aspx.vb" Inherits="ET.Web.InvestorEdit" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
+  <%= Singular.Web.Scripts.RenderScriptGroup(Singular.Web.Scripts.ScriptGroupType.SGrid.ToString)%>
+  <%= Singular.Web.CSSFile.IncludeSGridStyles()%>
+  <style type="text/css">
+
+     div.row span.display {
+        border: 1px solid #e5e5e5;
+        border-radius: 2px;
+        padding: 3px;
+        width: 150px;
+        margin-right:14px;
+      }
+
+      div.row span.display:empty:before {
+        content: '-';
+      }
+
+      div.row span.label, div.row label {
+        display: inline-block;
+        text-align: left;
+        width: 150px;
+        padding-right: 10px;
+        color: #444;
+      }
+      
+      div.row {
+        overflow: hidden;
+        padding: 3px 0;
+        display: block;
+      }
+      
+      .align-ind-rows {
+        height: 33px;
+      }
+
+      fieldset, .block {
+        margin: 15px 0;
+        padding: 15px;
+        border: 1px solid #ddd;
+        background: #F5F5F5;
+      }
+
+      fieldset.left {
+        margin-left: -15px;
+      }
+
+      fieldset legend {
+        font-weight: 600;
+      }
+
+      input[type='checkbox'] {
+        position: relative;
+        top: 2px;
+        width: auto;
+      }
+
+      .Grid .Grid-ChildCell.order-contact {
+        padding: 15px 10px !important;
+      }
+
+      .container {
+        display: flex;
+        padding: 10px 0;
+      }
+      
+      .gap {
+        margin: 30px 0;
+        border-top: 1px solid #ddd;
+      }
+
+      div.row input[type=text] {
+        position : relative;
+        width: 157px;
+        margin-right:14px;
+      }
+
+  </style>
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
+  <%
+    Using h = Helpers
+
+      With h.Toolbar()
+        .Helpers.HTML.Heading2("Investor Details")
+
+      End With
+
+      h.MessageHolder()
+
+      With h.FieldSet("Find")
+        .Helpers.LabelFor(Function(c) c.FindIDNo)
+        .Helpers.EditorFor(Function(c) c.FindIDNo).Style.MarginVH(0, 8)
+
+        With .Helpers.Button(Singular.Web.DefinedButtonType.Find)
+          .AddBinding(Singular.Web.KnockoutBindingString.click, "Find()")
+        End With
+        With .Helpers.Button(Singular.Web.DefinedButtonType.Save)
+          .AddBinding(Singular.Web.KnockoutBindingString.click, "Save()")
+          .Enable = Function(c) c.SelectedInvestor IsNot Nothing AndAlso c.SelectedInvestor.IsDirty AndAlso c.SelectedInvestor.IsValid
+        End With
+      End With
+
+      With h.TableFor(Of ET.Lib.Investors.Investor)(Function(c) c.InvestorList, False, False)
+        .FirstRow.AddReadOnlyColumn(Function(c) c.FirstName, 250)
+        .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo, 250)
+
+        With .FirstRow.AddColumn("")
+          With .Helpers.Button("View")
+            .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedInvestor($data)")
+            .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
+          End With
+        End With
+        .IsVisible = Function(c) c.InvestorList IsNot Nothing AndAlso c.SelectedInvestor Is Nothing
+      End With
+
+      h.DivC("gap").IsVisible = Function(c) c.SelectedInvestor IsNot Nothing
+
+      With h.With(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor)
+        .IsVisible = Function(c) c.SelectedInvestor IsNot Nothing
+        With .Helpers.DivC("container")
+          With .Helpers.Div()
+            .Helpers.ReadOnlyRow("Name", Function(c) c.FirstName + " " + c.Surname)
+            .Helpers.ReadOnlyRow("Regitration Number", Function(c) c.IDNo)
+            .Helpers.ReadOnlyRowFor(Function(c) c.InvestorTypeID)
+          End With
+
+          With .Helpers.Div()
+            .Helpers.ReadOnlyRowFor(Function(c) c.InvestorStatusID)
+            .Helpers.ReadOnlyRowFor(Function(c) c.ReadyToInvest).AddClass("align-ind-rows")
+            .Helpers.ReadOnlyRowFor(Function(c) c.FicaVerified)
+          End With
+
+          With .Helpers.Div()
+            .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
+            .Helpers.ReadOnlyRowFor(Function(c) c.CellNo)
+          End With
+
+          With .Helpers.Div()
+            .Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber)
+            .Helpers.ReadOnlyRowFor(Function(c) c.InvestorFICAStatusIDTaxNumber)
+            .Helpers.ReadOnlyRowFor(Function(c) c.TaxFailedReason)
+          End With
+
+        End With
+
+        h.DivC("gap").IsVisible = Function(c) c.SelectedInvestor IsNot Nothing
+
+        With h.TabControl(Function(c) ViewModel.TabIndex)
+          .IsVisible = Function(c) c.SelectedInvestor IsNot Nothing
+          With .AddTab("Personal Details", "Personal Details")
+            With .Helpers.With(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor)
+              With .Helpers.DivC("container")
+                With .Helpers.Div()
+                  .Helpers.ReadOnlyRowFor(Function(c) c.Title)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.Surname)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.IDTypeID)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.InvestorFICAStatusIDIdentity)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.IdentityFailedReason)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.BirthDate)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.Gender)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.CountryID)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.RequiresInvestmentAdvice).AddClass("align-ind-rows")
+                End With
+                With .Helpers.Div()
+                  .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine1)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine2)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine3)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.City)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.Suburb)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.ProvinceID)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.InvestorFICAStatusIDAddress)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.AddressFailedReason)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.ImportName)
+                End With
+              End With
+            End With
+          End With
+
+          With .AddTab("Users")
+            With .Helpers.With(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor)
+              With .Helpers.Div()
+                .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
+                .Helpers.ReadOnlyRowFor(Function(c) c.Username)
+                .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
+              End With
+            End With
+          End With
+
+          With .AddTab("Portfolios")
+            With .Helpers.TableFor(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor, False, False)
+              With .AddChildTable(Of ET.Lib.Investors.ReadOnly.ROPortfolio)(Function(c) c.ROPortfolioList, False, False)
+                .FirstRow.AddReadOnlyColumn(Function(c) c.PortfolioTypeID, 150)
+                .FirstRow.AddReadOnlyColumn(Function(c) c.PrimaryInd, 150).AddClass("align-ind-rows")
+                .FirstRow.AddReadOnlyColumn(Function(c) c.TermsAcceptedDate, 150)
+                .FirstRow.AddReadOnlyColumn(Function(c) c.ClosedDate, 150)
+                .FirstRow.AddReadOnlyColumn(Function(c) c.ReinvestDividends, 150).AddClass("align-ind-rows")
+              End With
+            End With
+          End With
+
+          With .AddTab("Politically Exposed")
+            With .Helpers.TableFor(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor, False, False)
+              With .AddChildTable(Of ET.Lib.Investors.PoliticalSensitivity)(Function(c) c.PoliticalSensitivityList, True, True)
+                .FirstRow.AddColumn(Function(c) c.AssociatedInd)
+                .FirstRow.AddColumn(Function(c) c.Duration)
+                .FirstRow.AddColumn(Function(c) c.Year)
+                .FirstRow.AddColumn(Function(c) c.Position)
+                .FirstRow.AddColumn(Function(c) c.Jurisdiction)
+              End With
+            End With
+          End With
+
+          With .AddTab("Foreign Tax Details")
+            With .Helpers.TableFor(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor, False, False)
+              With .AddChildTable(Of ET.Lib.Investors.InvestorForeignTax)(Function(c) c.InvestorForeignTaxList, True, True)
+                .FirstRow.AddColumn(Function(c) c.CountryID)
+                .FirstRow.AddColumn(Function(c) c.TaxNumber)
+              End With
+            End With
+          End With
+        End With
+      End With
+    End Using
+    %>
+
+  <script type="text/javascript">
+
+    function Find() {
+      if(ViewModel.FindIDNo()) { 
+        ViewModel.SelectedInvestor.Set(null)
+      }
+
+      ViewModel.CallServerMethod('FindInvestor', { IDNo: ViewModel.FindIDNo(), ShowLoadingBar: true}, function (result) {
+        if (result.Success) {
+          ViewModel.InvestorList.Set(result.Data)
+        } else {
+          Singular.AddMessage(1, 'Find Investor', result.Error).Fade(2000);
+        }
+      });
+    }
+
+    function Save() {
+      ViewModel.CallServerMethod('SaveInvestor', { SelectedInvestor: ViewModel.SelectedInvestor.Serialise(), ShowLoadingBar: true}, function (result) {
+        if (result.Success) { 
+          Singular.AddMessage(3, 'Save', 'Saved Successfully.').Fade(2000);
+        } else {
+          Singular.AddMessage(1, 'Error Saving', result.ErrorText).Fade(2000);
+        }
+      });
+    }
+
+  </script>
+</asp:Content>

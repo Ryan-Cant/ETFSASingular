@@ -1,0 +1,120 @@
+//General colors
+$offWhite: #f7f7f7;
+$offGrey: #ecefef;
+$veryLightGreyBlue: #ECF0F4;
+$lightGrey: #eeeeee;
+$lightGrey: #dddddd;
+$grey: #CCCCCC;
+$skyBlue: #CFE6EE;
+$mediumBlue: #2B6094;
+$darkBlue: #25408F;
+$darkerBlue: #182969;
+$royalBlue: #0C2666;
+$greyDarkBlue: #202C36;
+$grayBlue: #2A3B4A;
+$turquoise: #04C4D1;
+$offBlue: #4F95BB;
+$lighterBlue: #00BCFF;
+$waterBlue: #4dc7e4;
+$green: #109110;
+$lightGreen: #58a058;
+$pink: #ff007a;
+$darkPink: #ff007a;
+$red: #D90000;
+$orange: #e76565;
+$lightOrange: #f6871f;
+$warningOrange: #f8881f;
+$lighterOrange: #f19d4e;
+$silver: #A7B1C2;
+$darkSilver: #7a7a7a;
+$greyBlue: #607d8b;
+$brown: #58595b;
+$darkBrown: #555555;
+$coal: #444444;
+$darkCoal: #333333;
+$lightBlack: #222222;
+$darkBlack: #111111;
+$black: #000000;
+$lightPurple: #9579ac;
+$concrete: #dee2e6;
+
+$etfSA-red-primary: #af3c30;
+$text-color: #242f57;
+$text-light: #636e95;
+$text-lighter: #97a0c3;
+
+$text-positive: #04b78a;
+$text-negative: #fa5087;
+
+// override bootstrap 4 variables
+$bs-primary: #369afe;
+$bs-secondary: #58595b;
+$bs-success: #109110;
+$bs-danger: #D90000;
+$bs-warning: #ffc107;
+$bs-info: #0080ff;
+$bs-light: #ECF0F4;
+$bs-dark: #343a40;
+
+// Theme Colours &  override bootstrap 4 variables
+$theme-colors: (
+  "primary": $bs-primary,
+  "secondary": $bs-secondary,
+  "success": $bs-success,
+  "danger": $bs-danger,
+  "warning": $bs-warning,
+  "info": $bs-info,
+  "light": $bs-light,
+  "dark": $bs-dark,
+);
+
+$alert-bg-level: -9.5;
+$alert-border-level:-8;
+$alert-color-level: 7;
+
+$form-border: #d2d5e1;
+$form-widget-color: #e9ecef;
+$form-focused-border: #369afe;
+$form-focused-shadow-color: rgba(20, 91, 146, 0.25);
+$form-focused-shadow: 0 0 0 0.2rem $form-focused-shadow-color;
+
+// Validation colours
+$validation-color-error: $bs-danger;
+$validation-color-warning: #D66500;
+$validation-color-info: #117a8b;
+
+$validation-border-error: $validation-color-error;
+$validation-shadow-error-color: rgba(220,53,69,.25);
+$validation-shadow-error: 0 0 0 0.2rem $validation-shadow-error-color;
+
+$validation-border-warning: $validation-color-warning;
+$validation-shadow-warning-color: rgba(214, 101, 0, .25);
+$validation-shadow-warning: 0 0 0 0.2rem $validation-shadow-warning-color;
+
+$validation-border-info: $validation-color-info;
+$validation-shadow-info: 0 0 0 0.2rem rgba(17, 122, 139, .25);
+
+// Gradients on buttons
+$enable-gradients: false;
+
+// Shadows on buttons / modals
+$enable-shadows: false;
+
+
+// Slightly modifies the xl breakpoint by changing the max-width from 1140 to 1160 (to cater for larger padding).
+// Adds an xxl breakpoint for full HD screens.
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1800px
+);
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1160px,
+  xxl: 1559px
+);

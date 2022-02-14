@@ -1,0 +1,4 @@
+{
+    "apiPath": "http://localhost/ET.Api.Neo/api",
+    "oldSitePath": "http://localhost:8080"
+}

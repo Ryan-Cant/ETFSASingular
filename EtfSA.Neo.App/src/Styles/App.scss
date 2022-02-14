@@ -1,0 +1,27 @@
+//Main scss
+@import "./Variables.scss";
+@import '~bootstrap/scss/bootstrap.scss';
+
+// Neo component styles
+@import "~@singularsystems/neo-react/styles/Neo.scss";
+
+// Component scss
+@import "./Components/ContactUs.scss";
+@import "./Components/FAQ.scss";
+@import "./Components/Misc.scss";
+@import "./Components/LeftPanel.scss";
+@import "./Components/Sidebar.scss";
+@import "./Components/Table.scss";
+@import "./Components/UserStatus.scss";
+@import "./Components/InvestorSelection.scss";
+@import "./Components/Popover.scss";
+@import "./Components/InfoPanel.scss";
+
+// Views
+@import "../App/Views/Demo/Demo.scss";
+@import "./MasterPage.scss";
+@import "./Dashboard.scss";
+
+// Modules
+@import "./Identity";
+@import "./Registration";

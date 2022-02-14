@@ -1,0 +1,25 @@
+﻿namespace ET.Api.Models.Investors
+{
+  using System;
+  using System.Collections.Generic;
+  using System.Text;
+
+  public class InvestorLookup
+  {
+    public int InvestorID { get; set; }
+
+    public int InvestorStatusID { get; set; }
+
+    public int InvestorTypeID { get; set; }
+
+    public string FirstName { get; set; }
+
+    public string LastName { get; set; }
+
+    public bool HasRecurringTradeRequest { get; set; }
+
+    public bool FicaVerified { get; set; }
+
+    public List<InvestorLinkedPortfolioLookup> PortfolioList { get; } = new List<InvestorLinkedPortfolioLookup>();
+  }
+}

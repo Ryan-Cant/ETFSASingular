@@ -1,9 +1,0 @@
-﻿
-
-CREATE FUNCTION HashFunction ()
-RETURNS VARCHAR(10)
-BEGIN
-	
-	RETURN 'SHA1'
-	
-END

@@ -1,8 +1,0 @@
-<?xml version="1.0" standalone="yes"?>
-<Settings>
-  <Connection>
-    <ServerName>SINGSQLJHBDEV\SQL14</ServerName>
-    <DatabaseName>EtfSA_Dev</DatabaseName>
-    <IntegratedSecurityInd>True</IntegratedSecurityInd>
-  </Connection>
-</Settings>
