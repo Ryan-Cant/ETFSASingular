@@ -7,6 +7,6 @@ export enum IDType {
 }
 
 EnumHelper.decorateEnum(IDType, decorator => {
-    decorator.describe(IDType.IDBook, "ID Book");
+    decorator.describe(IDType.IDBook, "ID Book / Birth Certificate");
     decorator.describe(IDType.IDCard, "ID Card");
 });

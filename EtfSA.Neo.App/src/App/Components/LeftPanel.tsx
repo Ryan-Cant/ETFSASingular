@@ -30,7 +30,7 @@ export default class LeftPanel extends React.Component {
                     <section className="motto">
                         <p>The home of <br />
                             Exchange <br />
-                            Traded Funds</p>
+                            Traded Funds<sup>&reg;</sup></p>
                     </section>
                 </div>
             </div>
