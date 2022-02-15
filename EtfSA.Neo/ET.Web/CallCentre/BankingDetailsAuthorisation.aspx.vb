@@ -41,6 +41,8 @@ Public Class BankingDetailsAuthorisationVM
 
   Public Property IDNo As String
 
+  Private Shared ReadOnly ValidInvestorDocuments As New List(Of Integer)({Api.Models.Enums.DocumentType.BankStatement, Api.Models.Enums.DocumentType.DebitOrderAuthority, Api.Models.Enums.DocumentType.ProofOfBankingDetail})
+
   Public ReadOnly Property currentUserID As Integer
     Get
       Return Singular.Security.CurrentIdentity.UserID
@@ -118,7 +120,6 @@ Public Class BankingDetailsAuthorisationVM
     Try
 
       Dim result = New Result
-      Dim ValidInvestorDocuments As New List(Of Integer)({Api.Models.Enums.DocumentType.BankStatement, Api.Models.Enums.DocumentType.DebitOrderAuthority, Api.Models.Enums.DocumentType.ProofOfBankingDetail})
 
       If Investor.ThirdPartyInd Then
         If InvestorBankDetailDocument.DocumentTypeID <> Api.Models.Enums.DocumentType.ThirdPartyDebitOrderAuthority Then
@@ -132,10 +133,14 @@ Public Class BankingDetailsAuthorisationVM
         Return result
       End If
 
+      If Singular.Misc.IsNullNothing(Investor.InvestorBankDetailID, True) Then
+        Throw New NullReferenceException("InvestorBankDetailID cannot be null for new investor bank detail documents")
+      End If
+
       Dim cmd = New Singular.CommandProc(
         "InsProcs.insInvestorBankDetailDocument",
-        {"@InvestorBankDetailDocumentID", "@InvestorID", "@InvestorBankDetailID", "@DocumentID", "@DocumentTypeID", "@CreatedBy", "@ThirdPartyIDNo"},
-        {0, Investor.InvestorID, Investor.InvestorBankDetailID, InvestorBankDetailDocument.DocumentID, InvestorBankDetailDocument.DocumentTypeID, Singular.Security.CurrentIdentity.UserID, Investor.ThirdPartyIDNo})
+        {"@InvestorBankDetailDocumentID", "@InvestorID", "@InvestorBankDetailID", "@DocumentID", "@DocumentTypeID", "@CreatedBy"},
+        {0, Investor.InvestorID, Investor.InvestorBankDetailID, InvestorBankDetailDocument.DocumentID, InvestorBankDetailDocument.DocumentTypeID, Singular.Security.CurrentIdentity.UserID})
 
       cmd.FetchType = Singular.CommandProc.FetchTypes.None
       cmd.Execute()

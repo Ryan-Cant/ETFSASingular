@@ -337,7 +337,7 @@ Namespace Investors
       AddPrimaryKeyParam(cm, InvestorBankDetailDocumentIDProperty)
 
       With cm
-        .Parameters.AddWithValue("@InvestorID", GetParent().GetParent().InvestorID)
+        .Parameters.AddWithValue("@InvestorID", Me.GetParent().GetParent().InvestorID)
         .Parameters.AddWithValue("@InvestorBankDetailID", Me.GetParent().InvestorBankDetailID)
         .Parameters.AddWithValue("@DocumentID", DocumentID)
         .Parameters.AddWithValue("@DocumentTypeID", GetProperty(DocumentTypeIDProperty))
@@ -346,7 +346,6 @@ Namespace Investors
         .Parameters.AddWithValue("@RejectedBy", Singular.Misc.NothingDBNull(GetProperty(RejectedByProperty)))
         .Parameters.AddWithValue("@RejectedDateTime", Singular.Misc.NothingDBNull(RejectedDateTime))
         .Parameters.AddWithValue("@RejectedReason", Singular.Misc.NothingDBNull(GetProperty(RejectedReasonProperty)))
-        .Parameters.AddWithValue("@ThirdPartyIDNo", Me.GetParent().ThirdPartyIDNo)
 
         If IsNew Then
           .Parameters.AddWithValue("@CreatedBy", Settings.CurrentUserID)
