@@ -9,6 +9,7 @@ import AppPortfolioData from '../../../Models/Portfolio/AppPortfolioData';
 import { observer } from 'mobx-react';
 import { IGraphData } from '../../../Models/Portfolio/GraphData';
 import { chartColors } from './ChartColors';
+import { observable } from 'mobx';
 
 interface ILineChartProps {
     data: AppPortfolioData;
@@ -19,7 +20,11 @@ interface ILineChartProps {
 @observer
 export default class LineChart extends React.Component<ILineChartProps> {
 
+    @observable
+    private hasMounted = false;
+
     public render() {
+        
         const data = this.props.data,
             showSeriesOptions = !this.props.suppressSeriesOptions,
             graphData = this.props.graphData ?? data.getGraphData(data.graphCriteria.seriesId);
@@ -49,11 +54,16 @@ export default class LineChart extends React.Component<ILineChartProps> {
                         </div>}
                     {data.graphTask.isBusy && <ETLoader palette="blue" />}
                 </div>
-                {graphData && <HighchartsReact
+                {graphData && this.hasMounted && <HighchartsReact
                     highcharts={Highcharts}
                     options={this.getChartOptions(graphData)} />}
             </div>
         )
+    }
+
+    componentDidMount() {
+        // Without this, the graph doesn't take up the full width of it's container.
+        this.hasMounted = true;
     }
 
     private getChartOptions(graphData: IGraphData) {

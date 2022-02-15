@@ -407,13 +407,9 @@
       investorDocument.DocumentID = file.DocumentID;
       investorDocument.DocumentTypeID = (int)DocumentType.ProofOfAddress;
 
-      var save = investor.TrySave();
-      if (!save.Success)
-      {
-        Singular.Web.WebError.LogError("UpdateInvestorAddressDetail", "", Environment.StackTrace, $"Error saving investor: {save.ErrorText}", $"InvestorID: {investor.InvestorID}");
-      }
+      APIHelpers.AssertSaveResult(investor.TrySave());
 
-      this.VerifyFicaDocument(file, DocumentType.Identity);
+      this.VerifyFicaDocument(file, DocumentType.ProofOfAddress);
     }
 
     /// <summary>
@@ -454,12 +450,8 @@
 
         investor.InvestorBankDetailList.Add(investorBankDetail);
       }
-
-      var save = investor.TrySave();
-      if (!save.Success)
-      {
-        Singular.Web.WebError.LogError("UpdateInvestorBankDetail", "", Environment.StackTrace, $"Error saving investor: {save.ErrorText}", $"InvestorID: {investor.InvestorID}");
-      }
+      
+      APIHelpers.AssertSaveResult(investor.TrySave());
     }
 
     /// <summary>
@@ -487,11 +479,7 @@
         investorDocument.DocumentID = taxDoc.DocumentID;
       }
 
-      var save = investor.TrySave();
-      if (!save.Success)
-      {
-        Singular.Web.WebError.LogError("UpdateInvestorTaxDetail", "", Environment.StackTrace, $"Error saving investor: {save.ErrorText}", $"InvestorID: {investor.InvestorID}");
-      }
+      APIHelpers.AssertSaveResult(investor.TrySave());
 
       if (taxDoc != null)
       {
@@ -537,11 +525,7 @@
       investorDocument.DocumentID = file.DocumentID;
       investorDocument.DocumentTypeID = (int)DocumentType.Identity;
 
-      var save = investor.TrySave();
-      if (!save.Success)
-      {
-        Singular.Web.WebError.LogError("UpdateInvestorIdentity", "", Environment.StackTrace, $"Error saving investor: {save.ErrorText}", $"InvestorID: {investor.InvestorID}");
-      }
+      APIHelpers.AssertSaveResult(investor.TrySave());
 
       this.VerifyFicaDocument(file, DocumentType.Identity);
     }

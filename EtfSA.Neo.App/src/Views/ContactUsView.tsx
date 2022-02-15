@@ -21,12 +21,16 @@ export default class ContactUsView extends Views.ViewBase {
                 <div className="page-container mt-4">
                     <Neo.GridLayout lg={2}>
                         <div className="contact-details-container">
-                            <Neo.GridLayout className="contact-details">
-                                {this.renderContactMethod("Telephone", "010 446 0378", mobileIcon)}
-                                {this.renderContactMethod("WhatsApp Messages", "083 637 7276", whatsAppIcon)}
-                                {this.renderContactMethod("E-mail", <a href="mailto:hub@etfsa.co.za">hub@etfsa.co.za</a>, mailIcon)}
-                                {this.renderContactMethod("Web", <a href="https://www.etfsa.co.za">www.etfsa.co.za</a>, wwwIcon)}
-                            </Neo.GridLayout>
+                            <table className="contact-details">
+                                <tr>
+                                    <td>{this.renderContactMethod("Telephone", "010 446 0378", mobileIcon)}</td>
+                                    <td>{this.renderContactMethod("WhatsApp Messages", "083 637 7276", whatsAppIcon)}</td>
+                                </tr>
+                                <tr>
+                                    <td>{this.renderContactMethod("E-mail", <a href="mailto:hub@etfsa.co.za">hub@etfsa.co.za</a>, mailIcon)}</td>
+                                    <td>{this.renderContactMethod("Web", <a href="https://www.etfsa.co.za">www.etfsa.co.za</a>, wwwIcon)}</td>
+                                </tr>
+                            </table>
                         </div>
                         <div>
                             <iframe 
