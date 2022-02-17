@@ -29,6 +29,8 @@
 
     public int? InvestorStatusID { get; set; }
 
+    public int? OTPType { get; set; }
+
     /// <summary>
     /// The current selected investor for the user.
     /// </summary>

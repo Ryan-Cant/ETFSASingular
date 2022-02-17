@@ -45,7 +45,8 @@
           FullName = identity.UserNameReadable,
           InvestorID = identity.InvestorID,
           EmailAddress = identity.EmailAddress,
-          CellNo = identity.InvestorCellNo
+          CellNo = identity.InvestorCellNo,
+          OTPType = identity.OTPType
         };
 
         if (loginResult.InvestorID != null)
