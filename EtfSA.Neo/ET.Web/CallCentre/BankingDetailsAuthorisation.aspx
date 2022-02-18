@@ -217,7 +217,6 @@
     }
 
     var Save = function (InvestorBankDetailDocument) {
-      var x = 1;
       var Parent = InvestorBankDetailDocument.GetParent();
 
       Singular.Validation.IfValid(InvestorBankDetailDocument, function () {
