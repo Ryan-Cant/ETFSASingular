@@ -9,20 +9,20 @@ Namespace API.GlobalAPI
     Public Shared Sub PostPerson(Inv As Investors.Investor, Portfolio As Investors.Portfolio)
 
       PostPerson(Inv.FirstName, Inv.Surname, Inv.IDNo, Inv.BirthDate, Inv.Gender, Inv.Title, Inv.CellNo, Inv.EmailAddress, Inv.AddressLine1, Inv.AddressLine2, Inv.AddressLine3,
-                 Inv.Suburb, Inv.City, Inv.PostalCode, Inv.CountryID, Inv.IDTypeID, Inv.TaxNumber, Portfolio, Inv.InvestorForeignTaxList)
+                 Inv.Suburb, Inv.City, Inv.PostalCode, Inv.CountryID, Inv.IDTypeID, Inv.TaxNumber, Portfolio.PortfolioTypeID, Inv.InvestorForeignTaxList)
 
     End Sub
 
-    Public Shared Sub PostPerson(Inv As Investors.ReadOnly.ROInvestor, Portfolio As Investors.Portfolio)
+    Public Shared Sub PostPerson(Inv As Investors.ReadOnly.ROInvestor, Portfolio As Investors.ReadOnly.ROPortfolio)
 
       PostPerson(Inv.FirstName, Inv.Surname, Inv.IDNo, Inv.BirthDate, Inv.Gender, Inv.Title, Inv.CellNo, Inv.EmailAddress, Inv.AddressLine1, Inv.AddressLine2, Inv.AddressLine3,
-                 Inv.Suburb, Inv.City, Inv.PostalCode, Inv.CountryID, Inv.IDTypeID, Inv.TaxNumber, Portfolio, Inv.investorForeignTaxList)
+                 Inv.Suburb, Inv.City, Inv.PostalCode, Inv.CountryID, Inv.IDTypeID, Inv.TaxNumber, Portfolio.PortfolioTypeID, Inv.InvestorForeignTaxList)
 
     End Sub
 
     Private Shared Sub PostPerson(FirstName As String, Surname As String, IDNo As String, BirthDate As DateTime, Gender As String, Title As String, CellNo As String,
                                   EmailAddress As String, AddressLine1 As String, AddressLine2 As String, AddressLine3 As String, Suburb As String, City As String,
-                                  PostalCode As String, CountryID As String, IDTypeID As Enums.IDType, TaxNumber As String, Portfolio As Investors.Portfolio,
+                                  PostalCode As String, CountryID As String, IDTypeID As Enums.IDType, TaxNumber As String, PortfolioTypeID As Integer,
                                   InvestorForeignTaxList As Investors.InvestorForeignTaxList)
 
       Dim result As String = ""
@@ -67,7 +67,7 @@ Namespace API.GlobalAPI
         End If
         'now create the contract
         Threading.Thread.Sleep(1000)
-        Contract.PostContract(person.personal_detail.id_number, Portfolio.PortfolioTypeID, investor_oid)
+        Contract.PostContract(person.personal_detail.id_number, PortfolioTypeID, investor_oid)
 
         If InvestorForeignTaxList.Count > 0 Then
           Dim aeoi = New Models.AutomaticExchangeOfInformation(True, Now.Date.ToString("yyyy-MM-dd"))
@@ -153,7 +153,7 @@ Namespace API.GlobalAPI
 
     Public Shared Sub PutPersons(LastUpdatedDate As Date?)
 
-      Dim investorList = Investors.ReadOnly.ROInvestorList.GetROInvestorList(Investors.ReadOnly.ROInvestorList.FetchType.UpdateExisting, LastUpdatedDate)
+      Dim investorList = Investors.ReadOnly.ROInvestorList.GetROInvestorListForTauUpdate(LastUpdatedDate)
 
       For Each i In investorList
         Dim country = CommonData.Lists.ROCountryList.GetItem(i.CountryID)
@@ -200,14 +200,13 @@ Namespace API.GlobalAPI
     End Sub
 
     Public Shared Sub PostInvestors()
-      Dim investorList = Investors.ReadOnly.ROInvestorList.GetROInvestorList(Investors.ReadOnly.ROInvestorList.FetchType.CreateNew, Nothing)
+      Dim investorList = Investors.ReadOnly.ROInvestorList.GetROInvestorListForTauCreate()
 
       For Each i In investorList
-        For Each p In i.PortfolioList
+        For Each p In i.ROPortfolioList
           Try
             If p.AutoCreateContract AndAlso p.ContractCreatedDate Is Nothing Then
-              PostPerson(i.FirstName, i.Surname, i.IDNo, i.BirthDate, i.Gender, i.Title, i.CellNo, i.EmailAddress, i.AddressLine1, i.AddressLine2, i.AddressLine3,
-                 i.Suburb, i.City, i.PostalCode, i.CountryID, i.IDTypeID, i.TaxNumber, p, i.InvestorForeignTaxList)
+              PostPerson(i, p)
 
               Dim cProc = New CommandProc("[CmdProcs].[cmdSetPortfolioContractCreated]")
 
@@ -218,7 +217,6 @@ Namespace API.GlobalAPI
           Catch ex As Exception
             Web.WebError.LogError("PostInvestors", "", ex.StackTrace, $"Error posting InvestorID {i.InvestorID} for portfolioID {p.PortfolioID}.", ex.Message)
           End Try
-
         Next
       Next
 

@@ -96,7 +96,7 @@ Public Class TAUSynchronisationScheduleProgram
 
       If Now.Date > LastRunDate Then
         WriteProgress("Updating TAU contract fee configuration...")
-        Dim investorList = ROInvestorList.GetROInvestorList(ROInvestorList.FetchType.UpdateExisting, LastRunDate)
+        Dim investorList = ROInvestorList.GetROInvestorListForTauUpdate(LastRunDate)
         Dim investorPortfolioList = ROPortfolioList.GetROPortfolioList()
 
         For Each i In investorList

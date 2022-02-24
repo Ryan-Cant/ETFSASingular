@@ -402,6 +402,11 @@ Public Class CommonData
       SouthAfrica = 1
     End Enum
 
+    Public Enum TauOperation As Integer
+      UpdateExisting = 1
+      CreateNew = 2
+    End Enum
+
   End Class
 
   Shared Sub New()
