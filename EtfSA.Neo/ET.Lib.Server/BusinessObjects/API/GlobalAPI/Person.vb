@@ -209,7 +209,7 @@ Namespace API.GlobalAPI
               PostPerson(i.FirstName, i.Surname, i.IDNo, i.BirthDate, i.Gender, i.Title, i.CellNo, i.EmailAddress, i.AddressLine1, i.AddressLine2, i.AddressLine3,
                  i.Suburb, i.City, i.PostalCode, i.CountryID, i.IDTypeID, i.TaxNumber, p, i.InvestorForeignTaxList)
 
-              Dim cProc = New CommandProc("[cmdProcs].[cmdSetPortfolioContractCreated]")
+              Dim cProc = New CommandProc("[CmdProcs].[cmdSetPortfolioContractCreated]")
 
               cProc.Parameters.AddWithValue("@PortfolioID", p.PortfolioID)
               cProc.CommandType = CommandType.StoredProcedure
