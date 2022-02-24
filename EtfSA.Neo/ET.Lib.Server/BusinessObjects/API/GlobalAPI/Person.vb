@@ -194,8 +194,6 @@ Namespace API.GlobalAPI
               GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
             End If
           End If
-        Else
-
         End If
       Next
 

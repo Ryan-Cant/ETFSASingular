@@ -8,7 +8,7 @@ Namespace Investors.ReadOnly
 
   <Serializable()>
   Public Class ROInvestorList
-    Inherits SingularReadOnlyListBase(Of ROInvestorList, ROInvestor)
+    Inherits ETReadOnlyListBase(Of ROInvestorList, ROInvestor)
 
 #Region " Business Methods "
 
@@ -30,10 +30,15 @@ Namespace Investors.ReadOnly
     End Function
 
 #End Region
+
+#Region "Enums"
     Public Enum FetchType As Integer
       UpdateExisting = 1
       CreateNew = 2
     End Enum
+
+#End Region
+
 #Region " Data Access "
 
     <Serializable()>
@@ -102,8 +107,6 @@ Namespace Investors.ReadOnly
           parent.PortfolioList.RaiseListChangedEvents = True
         End While
       End If
-
-
 
     End Sub
 
