@@ -207,12 +207,17 @@ Namespace API.GlobalAPI
           Try
             If p.AutoCreateContract AndAlso p.ContractCreatedDate Is Nothing Then
               PostPerson(i, p)
+              'wait 1000ms and check if the contractSummary has been created
+              Threading.Thread.Sleep(1000)
+              Dim contractSummary = Contract.GetContractSummary(i.IDNo, p.PortfolioTypeID)
 
-              Dim cProc = New CommandProc("[CmdProcs].[cmdSetPortfolioContractCreated]")
+              If contractSummary IsNot Nothing Then
+                Dim cProc = New CommandProc("[CmdProcs].[cmdSetPortfolioContractCreated]")
 
-              cProc.Parameters.AddWithValue("@PortfolioID", p.PortfolioID)
-              cProc.CommandType = CommandType.StoredProcedure
-              cProc.Execute()
+                cProc.Parameters.AddWithValue("@PortfolioID", p.PortfolioID)
+                cProc.CommandType = CommandType.StoredProcedure
+                cProc.Execute()
+              End If
             End If
           Catch ex As Exception
             Web.WebError.LogError("PostInvestors", "", ex.StackTrace, $"Error posting InvestorID {i.InvestorID} for portfolioID {p.PortfolioID}.", ex.Message)
