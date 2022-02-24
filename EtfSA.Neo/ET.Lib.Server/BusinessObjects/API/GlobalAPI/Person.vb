@@ -6,38 +6,56 @@ Namespace API.GlobalAPI
 
   Public Class Person
 
-    Public Shared Sub PostPerson(I As Investors.Investor, P As Investors.Portfolio)
+    Public Shared Sub PostPerson(Inv As Investors.Investor, Portfolio As Investors.Portfolio)
+
+      PostPerson(Inv.FirstName, Inv.Surname, Inv.IDNo, Inv.BirthDate, Inv.Gender, Inv.Title, Inv.CellNo, Inv.EmailAddress, Inv.AddressLine1, Inv.AddressLine2, Inv.AddressLine3,
+                 Inv.Suburb, Inv.City, Inv.PostalCode, Inv.CountryID, Inv.IDTypeID, Inv.TaxNumber, Portfolio, Inv.InvestorForeignTaxList)
+
+    End Sub
+
+    Public Shared Sub PostPerson(Inv As Investors.ReadOnly.ROInvestor, Portfolio As Investors.Portfolio)
+
+      PostPerson(Inv.FirstName, Inv.Surname, Inv.IDNo, Inv.BirthDate, Inv.Gender, Inv.Title, Inv.CellNo, Inv.EmailAddress, Inv.AddressLine1, Inv.AddressLine2, Inv.AddressLine3,
+                 Inv.Suburb, Inv.City, Inv.PostalCode, Inv.CountryID, Inv.IDTypeID, Inv.TaxNumber, Portfolio, Inv.investorForeignTaxList)
+
+    End Sub
+
+    Private Shared Sub PostPerson(FirstName As String, Surname As String, IDNo As String, BirthDate As DateTime, Gender As String, Title As String, CellNo As String,
+                                  EmailAddress As String, AddressLine1 As String, AddressLine2 As String, AddressLine3 As String, Suburb As String, City As String,
+                                  PostalCode As String, CountryID As String, IDTypeID As Enums.IDType, TaxNumber As String, Portfolio As Investors.Portfolio,
+                                  InvestorForeignTaxList As Investors.InvestorForeignTaxList)
 
       Dim result As String = ""
 
       Try
 
-        Dim country = CommonData.Lists.ROCountryList.GetItem(I.CountryID)
+        Dim country = CommonData.Lists.ROCountryList.GetItem(CountryID)
         If country Is Nothing Then
-          Throw New NullReferenceException($"Country not found for ID {I.CountryID}.")
+          Throw New NullReferenceException($"Country not found for ID {CountryID}.")
         End If
         Dim countryOID As String = GlobalAPI.GetCountryOID(country.CountryName)
 
-        Dim person As New c_person_post(I.FirstName, I.Surname, I.IDNo, I.FirstName(0), I.BirthDate, I.Gender, "English", "Single", I.Title,
-                                        I.CellNo, I.EmailAddress, "", "", I.AddressLine1, I.AddressLine2, I.AddressLine3, I.Suburb, I.City, "",
-                                        I.PostalCode, country.CountryName, countryOID, passport_number:=IIf(I.IDTypeID = Enums.IDType.Passport, I.IDNo, String.Empty))
+        Dim person As New c_person_post(FirstName, Surname, IDNo, FirstName(0), BirthDate, Gender, "English", "Single", Title,
+                                        CellNo, EmailAddress, "", "", AddressLine1, AddressLine2, AddressLine3, Suburb, City, "",
+                                        PostalCode, country.CountryName, countryOID, passport_number:=IIf(IDTypeID = Enums.IDType.Passport, IDNo, String.Empty))
         Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(person, , False)
 
         Dim person_oid As String = ""
         Dim o As Object
         Dim ids As System.Web.Helpers.DynamicJsonArray
         Dim investor_oid As String
-        If Not PersonExists(I.IDNo, person_oid) Then
+
+        If Not PersonExists(IDNo, person_oid) Then
           'create the party
           result = GlobalAPI.GetResponseStreamResult(person.GetMethod, HttpWebRequestType.POST, InputJson)
-          If String.IsNullOrEmpty(result) Then Throw New Exception(String.Format("Unable to post new person {0} to Global", I.IDNo))
+          If String.IsNullOrEmpty(result) Then Throw New Exception(String.Format("Unable to post new person {0} to Global", IDNo))
           o = System.Web.Helpers.Json.Decode(result)
           'confirm the create party by caling submit
           If Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).AutoApprovePerson Then result = GlobalAPI.GetAndExecuteLink(o.links, "submit_request")
           ids = o.all_ids
           person_oid = ids(0).split(":")(3)
           'create the investor using the oid from the party
-          Dim investor As New Investor(person_oid, countryOID, I.TaxNumber, person.personal_detail.id_number, "Email")
+          Dim investor As New Investor(person_oid, countryOID, TaxNumber, person.personal_detail.id_number, "Email")
           InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(investor, , False)
           result = GlobalAPI.GetResponseStreamResult(investor.GetMethod, HttpWebRequestType.POST, InputJson)
 
@@ -45,13 +63,13 @@ Namespace API.GlobalAPI
           ids = o.all_ids
           investor_oid = ids(0).split(":")(3)
         Else
-          investor_oid = GetInvestorOID(I.IDNo)
+          investor_oid = GetInvestorOID(IDNo)
         End If
         'now create the contract
         Threading.Thread.Sleep(1000)
-        Contract.PostContract(person.personal_detail.id_number, P.PortfolioTypeID, investor_oid)
+        Contract.PostContract(person.personal_detail.id_number, Portfolio.PortfolioTypeID, investor_oid)
 
-        If I.InvestorForeignTaxList.Count > 0 Then
+        If InvestorForeignTaxList.Count > 0 Then
           Dim aeoi = New Models.AutomaticExchangeOfInformation(True, Now.Date.ToString("yyyy-MM-dd"))
 
           InputJson = JSonWriter.SerialiseObject(aeoi, , False)
@@ -135,7 +153,7 @@ Namespace API.GlobalAPI
 
     Public Shared Sub PutPersons(LastUpdatedDate As Date?)
 
-      Dim investorList = Investors.ReadOnly.ROReadyToInvestInvestorList.GetROReadyToInvestInvestorList(LastUpdatedDate)
+      Dim investorList = Investors.ReadOnly.ROInvestorList.GetROInvestorList(Investors.ReadOnly.ROInvestorList.FetchType.UpdateExisting, LastUpdatedDate)
 
       For Each i In investorList
         Dim country = CommonData.Lists.ROCountryList.GetItem(i.CountryID)
@@ -144,12 +162,13 @@ Namespace API.GlobalAPI
         End If
         Dim countryOID As String = GlobalAPI.GetCountryOID(country.CountryName)
 
-        If PersonExists(i.IDNo, "") Then
-          Dim person As New c_person_post(i.FirstName, i.Surname, i.IDNo, i.FirstName(0), i.BirthDate, i.Gender, "English", "Single", i.Title,
+        Dim person As New c_person_post(i.FirstName, i.Surname, i.IDNo, i.FirstName(0), i.BirthDate, i.Gender, "English", "Single", i.Title,
                                           i.CellNo, i.EmailAddress, "", "", i.AddressLine1, i.AddressLine2, "", i.Suburb, i.City, "", i.PostalCode,
                                           country.CountryName, countryOID, passport_number:=IIf(i.IDTypeID = Enums.IDType.Passport, i.IDNo, String.Empty))
 
+        If PersonExists(i.IDNo, "") Then
           Dim result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "contact_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.contact_details, , False))
+
           If Not String.IsNullOrEmpty(result) Then
             GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
           End If
@@ -175,7 +194,34 @@ Namespace API.GlobalAPI
               GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
             End If
           End If
+        Else
+
         End If
+      Next
+
+    End Sub
+
+    Public Shared Sub PostInvestors()
+      Dim investorList = Investors.ReadOnly.ROInvestorList.GetROInvestorList(Investors.ReadOnly.ROInvestorList.FetchType.CreateNew, Nothing)
+
+      For Each i In investorList
+        For Each p In i.PortfolioList
+          Try
+            If p.AutoCreateContract AndAlso p.ContractCreatedDate Is Nothing Then
+              PostPerson(i.FirstName, i.Surname, i.IDNo, i.BirthDate, i.Gender, i.Title, i.CellNo, i.EmailAddress, i.AddressLine1, i.AddressLine2, i.AddressLine3,
+                 i.Suburb, i.City, i.PostalCode, i.CountryID, i.IDTypeID, i.TaxNumber, p, i.InvestorForeignTaxList)
+
+              Dim cProc = New CommandProc("[cmdProcs].[updSubmittedPortfolios]")
+
+              cProc.Parameters.AddWithValue("@PortfolioID", p.PortfolioID)
+              cProc.CommandType = CommandType.StoredProcedure
+              cProc.Execute()
+            End If
+          Catch ex As Exception
+            Web.WebError.LogError("PostInvestors", "", ex.StackTrace, $"Error posting InvestorID {i.InvestorID} for portfolioID {p.PortfolioID}.", ex.Message)
+          End Try
+
+        Next
       Next
 
     End Sub

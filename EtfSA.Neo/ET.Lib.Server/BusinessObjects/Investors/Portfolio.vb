@@ -132,6 +132,34 @@ Namespace Investors
       End Set
 
     End Property
+    Public Shared AutoCreateContractProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.AutoCreateContract, "Auto Create Contract")
+    ''' <summary>
+    ''' Gets and sets the Auto Create Contract value
+    ''' </summary>
+    <Display(Name:="Auto Create Contract", Description:="Indicates whether or not a contract should be created for this portfolio type ")>
+    Public Property AutoCreateContract As Boolean
+      Get
+        Return GetProperty(AutoCreateContractProperty)
+      End Get
+      Set(value As Boolean)
+        SetProperty(AutoCreateContractProperty, value)
+      End Set
+
+    End Property
+    Public Shared ContractCreatedDateProperty As PropertyInfo(Of Date?) = RegisterProperty(Of Date?)(Function(c) c.ContractCreatedDate, "Contract Created Date")
+    ''' <summary>
+    ''' Gets and sets the Contract Created Date value
+    ''' </summary>
+    <Display(Name:="Contract Created Date", Description:="Date the portfolio was closed, when closing a portfolio, all instruments will be sold.")>
+    Public Property ContractCreatedDate As Date?
+      Get
+        Return GetProperty(ContractCreatedDateProperty)
+      End Get
+      Set(value As Date?)
+        SetProperty(ContractCreatedDateProperty, value)
+      End Set
+
+    End Property
 
 #End Region
 
@@ -221,6 +249,8 @@ Namespace Investors
           LoadProperty(TermsAcceptedDateProperty, .GetValue(5))
           LoadProperty(ClosedDateProperty, .GetValue(6))
           LoadProperty(ReinvestDividendsProperty, .GetValue(7))
+          LoadProperty(AutoCreateContractProperty, .GetBoolean(8))
+          LoadProperty(ContractCreatedDateProperty, .GetValue(9))
         End With
       End Using
 

@@ -1,4 +1,5 @@
 ﻿Imports ET.Lib.API.GlobalAPI
+Imports ET.Lib.Investors.ReadOnly
 
 Public Class TAUSynchronisationScheduleProgram
   Inherits Singular.Service.ScheduleProgramBase
@@ -71,6 +72,7 @@ Public Class TAUSynchronisationScheduleProgram
       If Now.Date > LastRunDate Then
         WriteProgress("Updating TAU Investor Details...")
         Person.PutPersons(LastRunDate)
+        Person.PostInvestors()
 
         JobManager.MarkJobComplete(TAUSyncJob.Daily, Now)
         WriteProgress("Investor Details synchronisation was successful.")
@@ -94,8 +96,8 @@ Public Class TAUSynchronisationScheduleProgram
 
       If Now.Date > LastRunDate Then
         WriteProgress("Updating TAU contract fee configuration...")
-        Dim investorList = [Lib].Investors.ReadOnly.ROReadyToInvestInvestorList.GetROReadyToInvestInvestorList(LastRunDate)
-        Dim investorPortfolioList = [Lib].Investors.ReadOnly.ROPortfolioList.GetROPortfolioList()
+        Dim investorList = ROInvestorList.GetROInvestorList(ROInvestorList.FetchType.UpdateExisting, LastRunDate)
+        Dim investorPortfolioList = ROPortfolioList.GetROPortfolioList()
 
         For Each i In investorList
           If i.RequiresInvestmentAdvice Then

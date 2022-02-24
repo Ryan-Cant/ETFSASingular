@@ -159,8 +159,8 @@
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROPortfolioList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocument.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
-    <Compile Include="BusinessObjects\Investors\ReadOnly\ROReadyToInvestInvestor.vb" />
-    <Compile Include="BusinessObjects\Investors\ReadOnly\ROReadyToInvestInvestorList.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestor.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorList.vb" />
     <Compile Include="BusinessObjects\Maintenance\AssetClass.vb" />
     <Compile Include="BusinessObjects\Maintenance\AssetClassList.vb" />
     <Compile Include="BusinessObjects\Maintenance\IncomeTreatment.vb" />
