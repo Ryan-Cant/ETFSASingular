@@ -32,6 +32,7 @@ Namespace Investors.ReadOnly
 #End Region
 
 #Region "Enums"
+
     Public Enum FetchType As Integer
       UpdateExisting = 1
       CreateNew = 2

@@ -190,7 +190,7 @@ Namespace API.GlobalAPI
       Dim obj1 As AggregatePortfolioValueAvailableModel = AggregatePortfolioValueAvailableModel.GetAggregatePortfolioValueAvailableModel(contract_oid)
 
       Dim pb As New PortfolioBalance With {.CashAvailable = obj1.cash_value.total.number,
-                                             .AvailableBalance = obj1.total.number, .ValuationDate = Convert.ToDateTime(obj1.valuation_date)}
+                                           .AvailableBalance = obj1.total.number, .ValuationDate = Convert.ToDateTime(obj1.valuation_date)}
       For Each portfolio_values In obj1.portfolio_values.elements
         If portfolio_values.portfolio_name = "Instruments" Then
           For Each unit_values In portfolio_values.unit_values.elements
