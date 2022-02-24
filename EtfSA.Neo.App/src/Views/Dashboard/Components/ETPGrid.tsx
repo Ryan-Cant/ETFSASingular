@@ -35,7 +35,7 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                                 <NeoGrid.Column label="Share Price" display={meta.price} numProps={{currencySymbol: "R"}} hideBelow="md" />
                                 <NeoGrid.Column label="Value (R)" display={meta.valueInclPending} numProps={{currencySymbol: "R"}} className="color-alt" />
                                 <NeoGrid.Column alignment="center" hideBelow="lg">
-                                    <div className={"available-box" + (item.valuePending > 0 ? " pending" : "")}>{item.valuePending ? "Pending" : "Available"}</div>
+                                    <div className={"available-box" + (item.valuePending ? " pending" : "")}>{item.valuePending ? "Pending" : "Available"}</div>
                                 </NeoGrid.Column>
                                 <NeoGrid.Column alignment="center" hideBelow="lg">
                                     <Neo.Button isOutline onClick={() => viewModel.showInstrumentGraphData(data, item.instrumentCode)}>View Graph</Neo.Button>
