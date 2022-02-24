@@ -151,8 +151,8 @@ Namespace API.GlobalAPI
     Public Shared Function CheckContract(Investor As Investors.Investor, Portfolio As Investors.Portfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False,
                                                Optional ByRef contractSummary As ContractSummary = Nothing) As Boolean
 
-        If contractSummary Is Nothing Then contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
-        If contractSummary Is Nothing Then
+      If contractSummary Is Nothing Then contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
+      If contractSummary Is Nothing Then
           If AutoAdd Then
             'create it
             Dim PersonOID = Person.GetPersonOID(Investor.IDNo)
