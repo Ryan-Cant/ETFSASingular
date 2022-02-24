@@ -153,32 +153,32 @@ Namespace API.GlobalAPI
 
       If contractSummary Is Nothing Then contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
       If contractSummary Is Nothing Then
-          If AutoAdd Then
-            'create it
-            Dim PersonOID = Person.GetPersonOID(Investor.IDNo)
-            If String.IsNullOrEmpty(PersonOID) Then
-              'create person if they don't exist on Global API
-              Person.PostPerson(Investor, Portfolio)
-            Else
-              'create the contract
-              PostContract(Investor.IDNo, Portfolio.PortfolioTypeID)
+        If AutoAdd Then
+          'create it
+          Dim PersonOID = Person.GetPersonOID(Investor.IDNo)
+          If String.IsNullOrEmpty(PersonOID) Then
+            'create person if they don't exist on Global API
+            Person.PostPerson(Investor, Portfolio)
+          Else
+            'create the contract
+            PostContract(Investor.IDNo, Portfolio.PortfolioTypeID)
 
-              If Investor.RequiresInvestmentAdvice Then
-                Dim description = Investor.FirstName.Substring(0, 1) + " " + Investor.Surname
-                PostFees(contractSummary.number, description)
-              End If
+            If Investor.RequiresInvestmentAdvice Then
+              Dim description = Investor.FirstName.Substring(0, 1) + " " + Investor.Surname
+              PostFees(contractSummary.number, description)
+            End If
 
-            End If
-            'check again if the contractSummary has been created
-            System.Threading.Thread.Sleep(1000)
-            contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
-            If contractSummary IsNot Nothing Then
-              ' Set this to true if the contractSummary did not exist and we added it.
-              WasAdded = True
-              Return True
-            End If
           End If
-        Else
+          'check again if the contractSummary has been created
+          System.Threading.Thread.Sleep(1000)
+          contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
+          If contractSummary IsNot Nothing Then
+            ' Set this to true if the contractSummary did not exist and we added it.
+            WasAdded = True
+            Return True
+          End If
+        End If
+      Else
           Return True
         End If
 
