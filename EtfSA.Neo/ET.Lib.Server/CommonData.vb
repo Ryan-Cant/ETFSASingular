@@ -3,7 +3,7 @@ Imports System.ComponentModel.DataAnnotations
 Public Class CommonData
   Inherits Singular.CommonData.CommonDataBase(Of ETCachedLists)
 
-  Public Const VersionNo As String = "2.0.0.7"
+  Public Const VersionNo As String = "2.0.0.8"
 
   <Serializable()>
   Public Class ETCachedLists
@@ -400,6 +400,11 @@ Public Class CommonData
 
     Public Enum Country As Integer
       SouthAfrica = 1
+    End Enum
+
+    Public Enum TauOperation As Integer
+      UpdateExisting = 1
+      CreateNew = 2
     End Enum
 
   End Class

@@ -7,8 +7,8 @@ Imports System.ComponentModel.DataAnnotations
 Namespace Investors.ReadOnly
 
   <Serializable()>
-  Public Class ROReadyToInvestInvestor
-    Inherits SingularReadOnlyBase(Of ROReadyToInvestInvestor)
+  Public Class ROInvestor
+    Inherits ETReadOnlyBase(Of ROInvestor)
 
 #Region " Properties and Methods "
 
@@ -146,6 +146,17 @@ Namespace Investors.ReadOnly
       End Get
     End Property
 
+    Public Shared AddressLine3Property As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressLine3, "Address Line 3", "")
+    ''' <summary>
+    ''' Gets the Address Line 3 value
+    ''' </summary>
+    <Display(Name:="Address Line 3", Description:="Physical Address line 3")>
+    Public ReadOnly Property AddressLine3() As String
+      Get
+        Return GetProperty(AddressLine3Property)
+      End Get
+    End Property
+
     Public Shared CityProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.City, "City", "")
     ''' <summary>
     ''' Gets the City value
@@ -220,6 +231,16 @@ Namespace Investors.ReadOnly
       End Get
     End Property
 
+    Public Shared TaxNumberProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.TaxNumber)
+    ''' <summary>
+    ''' Gets the Tax Number value
+    ''' </summary>
+    Public ReadOnly Property TaxNumber() As String
+      Get
+        Return GetProperty(TaxNumberProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -240,11 +261,37 @@ Namespace Investors.ReadOnly
 
 #End Region
 
+#Region "Child Lists"
+
+    Public Shared InvestorForeignTaxListProperty As PropertyInfo(Of InvestorForeignTaxList) = RegisterProperty(Of InvestorForeignTaxList)(Function(c) c.InvestorForeignTaxList, "Investor Foreign Tax List")
+
+    Public ReadOnly Property InvestorForeignTaxList() As InvestorForeignTaxList
+      Get
+        If GetProperty(InvestorForeignTaxListProperty) Is Nothing Then
+          LoadProperty(InvestorForeignTaxListProperty, InvestorForeignTaxList.NewInvestorForeignTaxList())
+        End If
+        Return GetProperty(InvestorForeignTaxListProperty)
+      End Get
+    End Property
+
+    Public Shared ROPortfolioListProperty As PropertyInfo(Of ROPortfolioList) = RegisterProperty(Of ROPortfolioList)(Function(c) c.ROPortfolioList, "RO Portfolio List")
+
+    Public ReadOnly Property ROPortfolioList() As ROPortfolioList
+      Get
+        If GetProperty(ROPortfolioListProperty) Is Nothing Then
+          LoadProperty(ROPortfolioListProperty, ROPortfolioList.NewROPortfolioList())
+        End If
+        Return GetProperty(ROPortfolioListProperty)
+      End Get
+    End Property
+
+#End Region
+
 #Region " Data Access & Factory Methods "
 
-    Friend Shared Function GetROReadyToInvestInvestor(dr As SafeDataReader) As ROReadyToInvestInvestor
+    Friend Shared Function GetROInvestor(dr As SafeDataReader) As ROInvestor
 
-      Dim r As New ROReadyToInvestInvestor()
+      Dim r As New ROInvestor()
       r.Fetch(dr)
       Return r
 
@@ -265,13 +312,15 @@ Namespace Investors.ReadOnly
         LoadProperty(ProvinceIDProperty, Singular.Misc.ZeroNothing(.GetInt32(9)))
         LoadProperty(AddressLine1Property, .GetString(10))
         LoadProperty(AddressLine2Property, .GetString(11))
-        LoadProperty(CityProperty, .GetString(12))
-        LoadProperty(SuburbProperty, .GetString(13))
-        LoadProperty(PostalCodeProperty, .GetString(14))
-        LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(15))
-        LoadProperty(CountryIDProperty, .GetInt32(16))
-        LoadProperty(IDTypeIDProperty, .GetInt32(17))
-        LoadProperty(HasForeignTaxDetailsProperty, .GetBoolean(18))
+        LoadProperty(AddressLine3Property, .GetString(12))
+        LoadProperty(CityProperty, .GetString(13))
+        LoadProperty(SuburbProperty, .GetString(14))
+        LoadProperty(PostalCodeProperty, .GetString(15))
+        LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(16))
+        LoadProperty(CountryIDProperty, .GetInt32(17))
+        LoadProperty(IDTypeIDProperty, .GetInt32(18))
+        LoadProperty(HasForeignTaxDetailsProperty, .GetBoolean(19))
+        LoadProperty(TaxNumberProperty, .GetString(20))
       End With
 
     End Sub
