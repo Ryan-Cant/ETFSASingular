@@ -1,6 +1,7 @@
 ﻿Imports ET.Api.Models
 Imports ET.Lib.API.GlobalAPI.Models.AggregatePortfolio
 Imports ET.Lib.API.GlobalAPI.Models.Fees
+Imports ET.Lib.Interfaces
 Imports Newtonsoft.Json
 Imports Newtonsoft.Json.Serialization
 
@@ -148,7 +149,14 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Public Shared Function CheckContract(Investor As Investors.Investor, Portfolio As Investors.Portfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False,
+    Public Shared Function CheckContract(Investor As IInvestor, portfolio As IPortfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False,
+                                         Optional ByRef contractSummary As ContractSummary = Nothing) As Boolean
+
+      Return BeginCheckContract(Investor, portfolio, AutoAdd, WasAdded, contractSummary)
+
+    End Function
+
+    Private Shared Function BeginCheckContract(Investor As Investors.Investor, Portfolio As Investors.Portfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False,
                                                Optional ByRef contractSummary As ContractSummary = Nothing) As Boolean
 
       If contractSummary Is Nothing Then contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
