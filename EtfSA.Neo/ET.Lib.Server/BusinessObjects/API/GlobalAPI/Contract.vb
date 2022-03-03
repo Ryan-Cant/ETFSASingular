@@ -553,7 +553,7 @@ Namespace API.GlobalAPI
           Dim result As String = GlobalAPI.GetResponseStreamResult(contractsLink, HttpWebRequestType.GET, [error])
           If String.IsNullOrEmpty([error]) AndAlso Not String.IsNullOrEmpty(result) Then
             list.AddRange((From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
-                           Select New ContractSummary(e.number, e.id.split(":")(3), e.product, Singular.Dates.Parse(e.commencement_date, "yyyy-MM-dd"), e.links)))
+                           Select New ContractSummary(e.number, e.id.split(":")(3), e.product, Singular.Dates.Parse(e.commencement_date, "yyyy-MM-dd"), e.links)).Where(Function(c) c.status() <> ContractStatus.Done))
           End If
         End If
         Return list
