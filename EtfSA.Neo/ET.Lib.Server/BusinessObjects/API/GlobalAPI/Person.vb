@@ -6,17 +6,30 @@ Namespace API.GlobalAPI
 
   Public Class Person
 
-    Public Shared Sub PostPerson(Investor As IInvestor, Portfolio As IPortfolio)
+    Public Shared Sub PostPerson(Investor As Investors.Investor, Portfolio As Investors.Portfolio)
 
       BeginPostPerson(Investor, Portfolio)
 
     End Sub
 
-    Private Shared Sub BeginPostPerson(Inv As Investors.Investor, Portfolio As Investors.Portfolio)
+    Public Shared Sub PostPerson(Investor As Investors.ReadOnly.ROInvestor, Portfolio As Investors.ReadOnly.ROPortfolio)
+
+      BeginPostPerson(Investor, Portfolio)
+
+    End Sub
+
+    Private Shared Sub BeginPostPerson(Of TInvestor, TPortfolio)(i As TInvestor, p As TPortfolio)
 
       Dim result As String = ""
 
+      If GetType(TInvestor) <> GetType(Investors.Investor) AndAlso GetType(TInvestor) <> GetType(Investors.ReadOnly.ROInvestor) _
+        AndAlso GetType(TPortfolio) <> GetType(Investors.Portfolio) AndAlso GetType(TPortfolio) <> GetType(Investors.ReadOnly.ROPortfolio) Then
+        Throw New Exception("Cannot cast invalid type. Please ensure your object type is of Investor, ROInvestor, Portfolio, or ROPortfolio")
+      End If
+
       Try
+        Dim Inv = IIf(GetType(TInvestor) = GetType(Investors.Investor), TryCast(i, Investors.Investor), TryCast(i, Investors.ReadOnly.ROInvestor))
+        Dim Portfolio = IIf(GetType(TPortfolio) = GetType(Investors.Portfolio), TryCast(p, Investors.Portfolio), TryCast(p, Investors.ReadOnly.ROPortfolio))
 
         Dim country = CommonData.Lists.ROCountryList.GetItem(Inv.CountryID)
         If country Is Nothing Then
@@ -199,7 +212,7 @@ Namespace API.GlobalAPI
             If p.AutoCreateContract AndAlso p.ContractCreatedDate Is Nothing Then
               Contract.CheckContract(i, p, True, WasAdded, contractSummary)
 
-              If WasAdded Then
+              If WasAdded AndAlso contractSummary IsNot Nothing Then
                 Dim cProc = New CommandProc("[CmdProcs].[cmdSetPortfolioContractCreated]")
 
                 cProc.Parameters.AddWithValue("@PortfolioID", p.PortfolioID)
