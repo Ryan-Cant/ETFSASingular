@@ -212,7 +212,7 @@ Namespace API.GlobalAPI
             If p.AutoCreateContract AndAlso p.ContractCreatedDate Is Nothing Then
               Contract.CheckContract(i, p, True, WasAdded, contractSummary)
 
-              If WasAdded AndAlso contractSummary IsNot Nothing Then
+              If WasAdded OrElse contractSummary IsNot Nothing Then
                 Dim cProc = New CommandProc("[CmdProcs].[cmdSetPortfolioContractCreated]")
 
                 cProc.Parameters.AddWithValue("@PortfolioID", p.PortfolioID)

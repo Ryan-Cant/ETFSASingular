@@ -1,7 +1,6 @@
 ﻿Imports ET.Api.Models
 Imports ET.Lib.API.GlobalAPI.Models.AggregatePortfolio
 Imports ET.Lib.API.GlobalAPI.Models.Fees
-Imports ET.Lib.Interfaces
 Imports Newtonsoft.Json
 Imports Newtonsoft.Json.Serialization
 
