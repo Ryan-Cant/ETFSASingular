@@ -12,6 +12,7 @@ Namespace Investors
   <Serializable()>
   Public Class Investor
     Inherits ETBusinessBase(Of Investor)
+    Implements ITauInvestor
 
 #Region " Properties and Methods "
 
@@ -22,7 +23,7 @@ Namespace Investors
     ''' Gets the ID value
     ''' </summary>
     <Display(AutoGenerateField:=False), Key>
-    Public ReadOnly Property InvestorID() As Integer
+    Public ReadOnly Property InvestorID() As Integer Implements ITauInvestor.InvestorID
       Get
         Return GetProperty(InvestorIDProperty)
       End Get
@@ -47,7 +48,7 @@ Namespace Investors
     <Display(Name:="First Name", Description:=""),
     StringLength(50, ErrorMessage:="First Name cannot be more than 50 characters"),
     Required(ErrorMessage:="First Name required")>
-    Public Property FirstName() As String
+    Public Property FirstName() As String Implements ITauInvestor.FirstName
       Get
         Return GetProperty(FirstNameProperty)
       End Get
@@ -63,7 +64,7 @@ Namespace Investors
     <Display(Name:="Surname", Description:=""),
     StringLength(50, ErrorMessage:="Surname cannot be more than 50 characters"),
     Required(ErrorMessage:="Surname required")>
-    Public Property Surname() As String
+    Public Property Surname() As String Implements ITauInvestor.Surname
       Get
         Return GetProperty(SurnameProperty)
       End Get
@@ -79,7 +80,7 @@ Namespace Investors
     <Display(Name:="Email Address", Description:="The email address for this particular user"),
     Required(ErrorMessage:="Email Address required"),
     StringLength(255, ErrorMessage:="Email Address cannot be more than 255 characters")>
-    Public Property EmailAddress() As String
+    Public Property EmailAddress() As String Implements ITauInvestor.EmailAddress
       Get
         Return GetProperty(EmailAddressProperty)
       End Get
@@ -108,7 +109,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Cell No", Description:=""),
     StringLength(20, ErrorMessage:="Cell No cannot be more than 20 characters")>
-    Public Property CellNo() As String
+    Public Property CellNo() As String Implements ITauInvestor.CellNo
       Get
         Return GetProperty(CellNoProperty)
       End Get
@@ -123,7 +124,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="ID No", Description:=""),
     StringLength(13, ErrorMessage:="ID No cannot be more than 13 characters")>
-    Public Property IDNo() As String
+    Public Property IDNo() As String Implements ITauInvestor.IDNo
       Get
         Return GetProperty(IDNoProperty)
       End Get
@@ -140,7 +141,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Title", Description:=""),
     StringLength(20, ErrorMessage:="Title cannot be more than 20 characters")>
-    Public Property Title() As String
+    Public Property Title() As String Implements ITauInvestor.Title
       Get
         Return GetProperty(TitleProperty)
       End Get
@@ -155,7 +156,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Gender", Description:=""),
     StringLength(20, ErrorMessage:="Gender cannot be more than 20 characters")>
-    Public Property Gender() As String
+    Public Property Gender() As String Implements ITauInvestor.Gender
       Get
         Return GetProperty(GenderProperty)
       End Get
@@ -169,7 +170,7 @@ Namespace Investors
     ''' Gets and sets the Birth Date value
     ''' </summary>
     <Display(Name:="Birth Date", Description:="")>
-    Public Property BirthDate As DateTime?
+    Public Property BirthDate As DateTime? Implements ITauInvestor.BirthDate
       Get
         Return GetProperty(BirthDateProperty)
       End Get
@@ -200,7 +201,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Tax Number", Description:=""),
     StringLength(10, ErrorMessage:="Tax Number cannot be more than 10 characters")>
-    Public Property TaxNumber() As String
+    Public Property TaxNumber() As String Implements ITauInvestor.TaxNumber
       Get
         Return GetProperty(TaxNumberProperty)
       End Get
@@ -214,7 +215,7 @@ Namespace Investors
     ''' Gets and sets the Country ID value
     ''' </summary>
     <Display(Name:="Country", Description:=""), DataAnnotations.DropDownWeb(GetType(Maintenance.ROCountryList))>
-    Public Property CountryID() As Integer?
+    Public Property CountryID() As Integer? Implements ITauInvestor.CountryID
       Get
         Return GetProperty(CountryIDProperty)
       End Get
@@ -228,7 +229,7 @@ Namespace Investors
     ''' Gets and sets the Province value
     ''' </summary>
     <Display(Name:="Province", Description:="South African Province from the Provinces table."), Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROProvinceList))>
-    Public Property ProvinceID() As Integer?
+    Public Property ProvinceID() As Integer? Implements ITauInvestor.ProvinceID
       Get
         Return GetProperty(ProvinceIDProperty)
       End Get
@@ -243,7 +244,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Building or complex", Description:=""),
     StringLength(100, ErrorMessage:="Building or complex cannot be more than 100 characters")>
-    Public Property AddressLine1() As String
+    Public Property AddressLine1() As String Implements ITauInvestor.AddressLine1
       Get
         Return GetProperty(AddressLine1Property)
       End Get
@@ -258,7 +259,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Street address 1", Description:=""),
     StringLength(100, ErrorMessage:="Street address 1 cannot be more than 100 characters")>
-    Public Property AddressLine2() As String
+    Public Property AddressLine2() As String Implements ITauInvestor.AddressLine2
       Get
         Return GetProperty(AddressLine2Property)
       End Get
@@ -273,7 +274,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Street address 2", Description:=""),
     StringLength(100, ErrorMessage:="Street address 2 cannot be more than 100 characters")>
-    Public Property AddressLine3() As String
+    Public Property AddressLine3() As String Implements ITauInvestor.AddressLine3
       Get
         Return GetProperty(AddressLine3Property)
       End Get
@@ -288,7 +289,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="City", Description:=""),
     StringLength(100, ErrorMessage:="City cannot be more than 100 characters")>
-    Public Property City() As String
+    Public Property City() As String Implements ITauInvestor.City
       Get
         Return GetProperty(CityProperty)
       End Get
@@ -303,7 +304,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Suburb", Description:=""),
     StringLength(100, ErrorMessage:="Suburb cannot be more than 100 characters")>
-    Public Property Suburb() As String
+    Public Property Suburb() As String Implements ITauInvestor.Suburb
       Get
         Return GetProperty(SuburbProperty)
       End Get
@@ -318,7 +319,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Postal Code", Description:=""),
     StringLength(20, ErrorMessage:="Postal Code cannot be more than 20 characters")>
-    Public Property PostalCode() As String
+    Public Property PostalCode() As String Implements ITauInvestor.PostalCode
       Get
         Return GetProperty(PostalCodeProperty)
       End Get
@@ -404,8 +405,6 @@ Namespace Investors
       End Set
     End Property
 
-
-
     Public Shared ReadyToInvestProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ReadyToInvest, "Fica Verified")
     ''' <summary>
     ''' Gets and sets the Ready To Invest value
@@ -443,8 +442,6 @@ Namespace Investors
         SetProperty(tim_idProperty, Value)
       End Set
     End Property
-
-
 
     Public Shared OriginalIDNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.OriginalIDNo, "ID No", "")
     ''' <summary>
@@ -522,7 +519,7 @@ Namespace Investors
     ''' Gets and sets the ID Type ID value
     ''' </summary>
     <Display(Name:="ID Type", Description:="Determines what type of ID the investor has"), DataAnnotations.DropDownWeb(GetType(ET.Api.Models.Enums.IDType))>
-    Public Property IDTypeID() As Integer
+    Public Property IDTypeID() As Integer Implements ITauInvestor.IDTypeID
       Get
         Return GetProperty(IDTypeIDProperty)
       End Get
@@ -536,7 +533,7 @@ Namespace Investors
     ''' Gets and sets the Foreign Investor value
     ''' </summary>
     <Display(Name:="Requires investment advice", Description:="Determines if the investor requires investment advice")>
-    Public Property RequiresInvestmentAdvice() As Boolean
+    Public Property RequiresInvestmentAdvice() As Boolean Implements ITauInvestor.RequiresInvestmentAdvice
       Get
         Return GetProperty(RequiresInvestmentAdviceProperty)
       End Get
@@ -623,7 +620,7 @@ Namespace Investors
 
     Public Shared InvestorForeignTaxListProperty As PropertyInfo(Of InvestorForeignTaxList) = RegisterProperty(Of InvestorForeignTaxList)(Function(c) c.InvestorForeignTaxList, "Investor Foreign Tax List")
 
-    Public ReadOnly Property InvestorForeignTaxList() As InvestorForeignTaxList
+    Public ReadOnly Property InvestorForeignTaxList() As InvestorForeignTaxList Implements ITauInvestor.InvestorForeignTaxList
       Get
         If GetProperty(InvestorForeignTaxListProperty) Is Nothing Then
           LoadProperty(InvestorForeignTaxListProperty, InvestorForeignTaxList.NewInvestorForeignTaxList())
@@ -643,7 +640,7 @@ Namespace Investors
     End Property
 
     Public Shared ROPortfolioListProperty As PropertyInfo(Of ROPortfolioList) = RegisterProperty(Of ROPortfolioList)(Function(c) c.ROPortfolioList, "RO Portfolio List")
-    Public ReadOnly Property ROPortfolioList() As ROPortfolioList
+    Public ReadOnly Property ROPortfolioList() As ROPortfolioList Implements ITauInvestor.ROPortfolioList
       Get
         If GetProperty(ROPortfolioListProperty) Is Nothing Then
           LoadProperty(ROPortfolioListProperty, ROPortfolioList.NewROPortfolioList())

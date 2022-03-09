@@ -74,7 +74,6 @@ Public Class TAUSynchronisationScheduleProgram
         Person.PutPersons(LastRunDate)
         Person.PostInvestors()
 
-        JobManager.MarkJobComplete(TAUSyncJob.Daily, Now)
         WriteProgress("Investor Details synchronisation was successful.")
       End If
 

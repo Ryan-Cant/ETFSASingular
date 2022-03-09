@@ -148,29 +148,8 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Public Shared Function CheckContract(Investor As Investors.Investor, Portfolio As Investors.Portfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False,
-                                         Optional ByRef contractSummary As ContractSummary = Nothing) As Boolean
-
-      Return BeginCheckContract(Investor, Portfolio, AutoAdd, WasAdded, contractSummary)
-
-    End Function
-
-    Public Shared Function CheckContract(Investor As Investors.ReadOnly.ROInvestor, Portfolio As Investors.ReadOnly.ROPortfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False,
-                                         Optional ByRef contractSummary As ContractSummary = Nothing) As Boolean
-
-      Return BeginCheckContract(Investor, Portfolio, AutoAdd, WasAdded, contractSummary)
-
-    End Function
-
-    Private Shared Function BeginCheckContract(Of TInvestor, TPortfolio)(i As TInvestor, p As TPortfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False,
+    Public Shared Function CheckContract(Investor As ITauInvestor, Portfolio As ITauPortfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False,
                                                Optional ByRef contractSummary As ContractSummary = Nothing) As Boolean
-      If GetType(TInvestor) <> GetType(Investors.Investor) AndAlso GetType(TInvestor) <> GetType(Investors.ReadOnly.ROInvestor) _
-        AndAlso GetType(TPortfolio) <> GetType(Investors.Portfolio) AndAlso GetType(TPortfolio) <> GetType(Investors.ReadOnly.ROPortfolio) Then
-        Throw New Exception("Cannot cast invalid type. Please ensure your object type is of Investor, ROInvestor, Portfolio, or ROPortfolio")
-      End If
-
-      Dim Investor = IIf(GetType(TInvestor) = GetType(Investors.Investor), TryCast(i, Investors.Investor), TryCast(i, Investors.ReadOnly.ROInvestor))
-      Dim Portfolio = IIf(GetType(TPortfolio) = GetType(Investors.Portfolio), TryCast(p, Investors.Portfolio), TryCast(p, Investors.ReadOnly.ROPortfolio))
 
       If contractSummary Is Nothing Then contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
       If contractSummary Is Nothing Then
