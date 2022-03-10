@@ -81,7 +81,7 @@ Namespace API.GlobalAPI
       Try
         Dim product_name As String = GlobalAPI.GetProductName(PortfolioTypeID)
         Dim ContractSummaries As List(Of ContractSummary) = (From s As ContractSummary In GetContractSummaries(IDNo)
-                                                             Where s.product = product_name AndAlso s.status <> ContractStatus.Done
+                                                             Where s.product = product_name
                                                              Order By s.commencement_date Descending
                                                              Select s).ToList
         Dim cs As ContractSummary = ContractSummaries.FirstOrDefault
@@ -553,7 +553,8 @@ Namespace API.GlobalAPI
           Dim result As String = GlobalAPI.GetResponseStreamResult(contractsLink, HttpWebRequestType.GET, [error])
           If String.IsNullOrEmpty([error]) AndAlso Not String.IsNullOrEmpty(result) Then
             list.AddRange((From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
-                           Select New ContractSummary(e.number, e.id.split(":")(3), e.product, Singular.Dates.Parse(e.commencement_date, "yyyy-MM-dd"), e.links)))
+                           Select New ContractSummary(e.number, e.id.split(":")(3), e.product, Singular.Dates.Parse(e.commencement_date, "yyyy-MM-dd"), e.links)
+                           ).Where(Function(c) c.status() <> ContractStatus.Done))
           End If
         End If
         Return list
