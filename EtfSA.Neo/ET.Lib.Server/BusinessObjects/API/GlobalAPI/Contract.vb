@@ -522,8 +522,12 @@ Namespace API.GlobalAPI
       Public Function status() As String
 
         If String.IsNullOrEmpty(_status) Then
-          '_status = "Active" ---- FOR TESTING ----
-          _status = Get_Contract.GetContract(Me).status
+          'should we not have read access for a particular contract, mark as done so it does not appear in the investor's profile.
+          Try
+            _status = Get_Contract.GetContract(Me).status
+          Catch ex As Exception
+            _status = ContractStatus.Done
+          End Try
         End If
         Return _status
 
