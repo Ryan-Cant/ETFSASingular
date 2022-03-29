@@ -13,6 +13,7 @@ Namespace Investors
   <Serializable()> _
   Public Class Portfolio
     Inherits ETBusinessBase(Of Portfolio)
+    Implements ITauPortfolio
 
 #Region " Properties and Methods "
 
@@ -23,7 +24,7 @@ Namespace Investors
     ''' Gets the ID value
     ''' </summary>
     <Display(AutoGenerateField:=False), Key>
-    Public ReadOnly Property PortfolioID() As Integer
+    Public ReadOnly Property PortfolioID() As Integer Implements ITauPortfolio.PortfolioID
       Get
         Return GetProperty(PortfolioIDProperty)
       End Get
@@ -34,7 +35,7 @@ Namespace Investors
     ''' Gets and sets the Investor value
     ''' </summary>
     <Display(Name:="Investor", Description:="")>
-    Public ReadOnly Property InvestorID() As Integer?
+    Public ReadOnly Property InvestorID() As Integer? Implements ITauPortfolio.InvestorID
       Get
         Return GetProperty(InvestorIDProperty)
       End Get
@@ -49,7 +50,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Portfolio Type", Description:=""),
     Required(ErrorMessage:="Portfolio Type required")>
-    Public Property PortfolioTypeID() As Integer?
+    Public Property PortfolioTypeID() As Integer? Implements ITauPortfolio.PortfolioTypeID
       Get
         Return GetProperty(PortfolioTypeIDProperty)
       End Get
@@ -79,7 +80,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Primary", Description:=""),
     Required(ErrorMessage:="Primary required")>
-    Public Property PrimaryInd() As Boolean
+    Public Property PrimaryInd() As Boolean Implements ITauPortfolio.PrimaryInd
       Get
         Return GetProperty(PrimaryIndProperty)
       End Get
@@ -93,7 +94,7 @@ Namespace Investors
     ''' Gets and sets the Terms Accepted Date value
     ''' </summary>
     <Display(Name:="Terms Accepted Date", Description:="Date and Time the user accepted the terms and conditions for the portfolio.")>
-    Public Property TermsAcceptedDate As DateTime?
+    Public Property TermsAcceptedDate As DateTime? Implements ITauPortfolio.TermsAcceptedDate
       Get
         Return GetProperty(TermsAcceptedDateProperty)
       End Get
@@ -108,7 +109,7 @@ Namespace Investors
     ''' Gets and sets the Closed Date value
     ''' </summary>
     <Display(Name:="Closed Date", Description:="Date the portfolio was closed, when closing a portfolio, all instruments will be sold.")>
-    Public Property ClosedDate As DateTime?
+    Public Property ClosedDate As DateTime? Implements ITauPortfolio.ClosedDate
       Get
         Return GetProperty(ClosedDateProperty)
       End Get
@@ -123,7 +124,7 @@ Namespace Investors
     ''' Gets and sets the reinvest dividends indicator
     ''' </summary>
     <Display(Name:="Closed Date", Description:="Date the portfolio was closed, when closing a portfolio, all instruments will be sold.")>
-    Public Property ReinvestDividends As Boolean
+    Public Property ReinvestDividends As Boolean Implements ITauPortfolio.ReinvestDividends
       Get
         Return GetProperty(ReinvestDividendsProperty)
       End Get

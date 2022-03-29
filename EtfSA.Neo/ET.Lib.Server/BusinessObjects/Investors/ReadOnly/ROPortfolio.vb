@@ -13,6 +13,7 @@ Namespace Investors.ReadOnly
   <Serializable()>
   Public Class ROPortfolio
     Inherits ETReadOnlyBase(Of ROPortfolio)
+    Implements ITauPortfolio
 
 #Region " Properties and Methods "
 
@@ -23,7 +24,7 @@ Namespace Investors.ReadOnly
     ''' Gets the ID value
     ''' </summary>
     <Display(AutoGenerateField:=False), Key>
-    Public ReadOnly Property PortfolioID() As Integer
+    Public ReadOnly Property PortfolioID() As Integer Implements ITauPortfolio.PortfolioID
       Get
         Return GetProperty(PortfolioIDProperty)
       End Get
@@ -34,7 +35,7 @@ Namespace Investors.ReadOnly
     ''' Gets the Investor value
     ''' </summary>
     <Display(Name:="Investor", Description:="")>
-    Public ReadOnly Property InvestorID() As Integer?
+    Public ReadOnly Property InvestorID() As Integer? Implements ITauPortfolio.InvestorID
       Get
         Return GetProperty(InvestorIDProperty)
       End Get
@@ -46,10 +47,12 @@ Namespace Investors.ReadOnly
     ''' </summary>
     <Display(Name:="Portfolio Type", Description:=""),
     Required(ErrorMessage:="Portfolio Type required"), DataAnnotations.DropDownWeb(GetType(Maintenance.PortfolioTypeList))>
-    Public ReadOnly Property PortfolioTypeID() As Integer?
+    Public Property PortfolioTypeID() As Integer? Implements ITauPortfolio.PortfolioTypeID
       Get
         Return GetProperty(PortfolioTypeIDProperty)
       End Get
+      Set(value As Integer?)
+      End Set
     End Property
 
     Public Shared PrimaryIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.PrimaryInd, "Primary", False)
@@ -58,10 +61,12 @@ Namespace Investors.ReadOnly
     ''' </summary>
     <Display(Name:="Primary", Description:=""),
     Required(ErrorMessage:="Primary required")>
-    Public ReadOnly Property PrimaryInd() As Boolean
+    Public Property PrimaryInd() As Boolean Implements ITauPortfolio.PrimaryInd
       Get
         Return GetProperty(PrimaryIndProperty)
       End Get
+      Set(value As Boolean)
+      End Set
     End Property
 
     Public Shared TermsAcceptedDateProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.TermsAcceptedDate, "Terms Accepted Date")
@@ -69,10 +74,12 @@ Namespace Investors.ReadOnly
     ''' Gets the Terms Accepted Date value
     ''' </summary>
     <Display(Name:="Terms Accepted Date", Description:="Date and Time the user accepted the terms and conditions for the portfolio.")>
-    Public ReadOnly Property TermsAcceptedDate As DateTime?
+    Public Property TermsAcceptedDate As DateTime? Implements ITauPortfolio.TermsAcceptedDate
       Get
         Return GetProperty(TermsAcceptedDateProperty)
       End Get
+      Set(value As DateTime?)
+      End Set
     End Property
 
     Public Shared ClosedDateProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.ClosedDate, "Closed Date")
@@ -80,10 +87,12 @@ Namespace Investors.ReadOnly
     ''' Gets the Closed Date value
     ''' </summary>
     <Display(Name:="Closed Date", Description:="Date the portfolio was closed, when closing a portfolio, all instruments will be sold.")>
-    Public ReadOnly Property ClosedDate As DateTime?
+    Public Property ClosedDate As DateTime? Implements ITauPortfolio.ClosedDate
       Get
         Return GetProperty(ClosedDateProperty)
       End Get
+      Set(value As DateTime?)
+      End Set
     End Property
 
     Public Shared ReinvestDividendsProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ReinvestDividends, "Reinvest Dividends")
@@ -91,11 +100,12 @@ Namespace Investors.ReadOnly
     ''' Gets the reinvest dividends indicator
     ''' </summary>
     <Display(Name:="Reinvest Dividends", Description:="Indicates whether or not an investor has elected to reinvest dividends.")>
-    Public ReadOnly Property ReinvestDividends As Boolean
+    Public Property ReinvestDividends As Boolean Implements ITauPortfolio.ReinvestDividends
       Get
         Return GetProperty(ReinvestDividendsProperty)
       End Get
-
+      Set(value As Boolean)
+      End Set
     End Property
 
     Public Shared AutoCreateContractProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.AutoCreateContract, "Auto Create Contract")
