@@ -522,8 +522,12 @@ Namespace API.GlobalAPI
       Public Function status() As String
 
         If String.IsNullOrEmpty(_status) Then
-          '_status = "Active" ---- FOR TESTING ----
-          _status = Get_Contract.GetContract(Me).status
+          Dim contract = Get_Contract.GetContract(Me)
+          If contract Is Nothing Then
+            _status = "Done"
+          Else
+            _status = contract.status
+          End If
         End If
         Return _status
 
