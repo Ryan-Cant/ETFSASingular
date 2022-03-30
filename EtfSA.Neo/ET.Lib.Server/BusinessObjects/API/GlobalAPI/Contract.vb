@@ -518,17 +518,15 @@ Namespace API.GlobalAPI
       Public Property commencement_date As DateTime
       Public Property links As New Dictionary(Of String, String)
 
-      Private _status As String = ""
+      Private _status As String = "Done"
       Public Function status() As String
 
-        If String.IsNullOrEmpty(_status) Then
-          'should we not have read access for a particular contract, mark as done so it does not appear in the investor's profile.
-          Try
-            _status = Get_Contract.GetContract(Me).status
-          Catch ex As Exception
-            _status = ContractStatus.Done
-          End Try
+        Dim contract = Get_Contract.GetContract(Me)
+
+        If contract IsNot Nothing Then
+          _status = contract.status
         End If
+
         Return _status
 
       End Function
