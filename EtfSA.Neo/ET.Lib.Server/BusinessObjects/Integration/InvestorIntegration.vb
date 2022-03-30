@@ -1206,7 +1206,7 @@ Namespace Integration
 
             Dim ContractSummary = GetContractSummary(Inv.IDNo, Portfolio.PortfolioTypeID)
 
-            If Not IsNothing(ContractSummary) Then
+            If ContractSummary IsNot Nothing Then
               DetailedStatement = Integration.InvestorIntegration.GetDetailedStatementFromGlobal(ContractSummary.id, Portfolio.PortfolioTypeID, StartDate, EndDate)
               If Not IsNothing(DetailedStatement) Then
                 Dim Email = Singular.Emails.Email.NewEmail

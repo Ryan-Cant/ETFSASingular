@@ -518,15 +518,17 @@ Namespace API.GlobalAPI
       Public Property commencement_date As DateTime
       Public Property links As New Dictionary(Of String, String)
 
-      Private _status As String = "Done"
+      Private _status As String = ""
       Public Function status() As String
 
-        Dim contract = Get_Contract.GetContract(Me)
-
-        If contract IsNot Nothing Then
-          _status = contract.status
+        If String.IsNullOrEmpty(_status) Then
+          Dim contract = Get_Contract.GetContract(Me)
+          If contract Is Nothing Then
+            _status = "Done"
+          Else
+            _status = contract.status
+          End If
         End If
-
         Return _status
 
       End Function
