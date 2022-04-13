@@ -9,6 +9,7 @@ import HeaderTokenAuthService from './Services/AuthenticationService';
 import { IPortfolioApiClient } from './ApiClients/PortfolioApiClient';
 import { IInvestorApiClient } from './ApiClients/InvestorApiClient';
 import { IInvestorQueryApiClient } from './ApiClients/InvestorQueryApiClient';
+import { IInstrumentApiClient } from './ApiClients/InstrumentApiClient';
 import { IDocumentApiClient } from './ApiClients/DocumentApiClient';
 import { IPoliticalSensitivityApiClient } from './ApiClients/PoliticalSensitivityApiClient';
 import { IProvinceApiClient } from './ApiClients/ProvinceApiClient';
@@ -39,7 +40,8 @@ const Types = {
         CatalogueApiClient: new AppServices.ServiceIdentifier<ICatalogueApiClient>("CatalogueApiClient"),
         FAQApiClient: new AppServices.ServiceIdentifier<IFAQApiClient>("FAQApiClient"),
         StatementApiClient: new AppServices.ServiceIdentifier<IStatementApiClient>("StatementApiClient"),
-        RecurringTradeRequestApiClient: new AppServices.ServiceIdentifier<IRecurringTradeRequestApiClient>("RecurringTradeRequestApiClient")
+        RecurringTradeRequestApiClient: new AppServices.ServiceIdentifier<IRecurringTradeRequestApiClient>("RecurringTradeRequestApiClient"),
+        InstrumentApiClient: new AppServices.ServiceIdentifier<IInstrumentApiClient>("InstrumentApiClient")
     },
     Services: {
         AppAuthenticationService: AppServices.NeoTypes.Security.AuthenticationService.asType<HeaderTokenAuthService>(),

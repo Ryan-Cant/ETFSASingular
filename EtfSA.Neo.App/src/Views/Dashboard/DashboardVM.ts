@@ -1,15 +1,20 @@
 import { EnumHelper, NeoModel } from '@singularsystems/neo-core';
+import InstrumentApiClient from '../../ApiClients/InstrumentApiClient';
 import AppPortfolioData from '../../Models/Portfolio/AppPortfolioData';
 import { IGraphData } from '../../Models/Portfolio/GraphData';
+import PortfolioType from '../../Models/Registration/PortfolioType';
 import { AppService, Types } from '../../Services/AppService';
 import ETInvestorVMBase from '../ETInvestorVMBase';
+import WithdrawCashVM from '../Investor/Sales/WithdrawCashVM';
 
 export enum DashboardViewType {
-    ETPs = "etps"
+    ETPs = "etps",
+    Withdraw = "withdraw"
 }
 
 EnumHelper.decorateEnum(DashboardViewType, d => {
     d.describe(DashboardViewType.ETPs, "ETPs");
+    d.describe(DashboardViewType.Withdraw, "Withdraws")
 })
 
 @NeoModel
@@ -41,5 +46,17 @@ export default class DashboardVM extends ETInvestorVMBase {
 
     public beginInvest() {
         this.oldSiteIntegration.redirect("products");
+    }
+
+    // Withdrawals
+    public withdrawCashVM : WithdrawCashVM | null = null;
+
+    public async beginWithdraw(instrumentCode: string) {
+        this.withdrawCashVM = new WithdrawCashVM();
+        this.withdrawCashVM.instrumentCode = instrumentCode.toString();
+        var currentInstrument = this.portfolioBalance?.instruments.find(c => c.instrumentCode === instrumentCode) ?? null;
+        this.withdrawCashVM?.setPortfolioInstrumentBalance(currentInstrument);
+        await this.withdrawCashVM.initialise();
+        // this.withdrawCashVM.setInstrumentInfo(this.portfolioBalance!);
     }
 }

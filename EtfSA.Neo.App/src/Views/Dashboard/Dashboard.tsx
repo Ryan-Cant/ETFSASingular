@@ -19,9 +19,11 @@ import ETPGrid from './Components/ETPGrid';
 import InfoIcon from '../../App/Components/InfoIcon';
 import PieChart from './Components/PieChart';
 import StringConstants from '../../Services/StringConstants';
+import WithdrawCash from '../Investor/Sales/WithdrawCash';
 
 class DashboardParams {
     viewType = {}
+    instrumentCode = {}
 }
 
 @observer
@@ -35,6 +37,13 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
     viewParamsUpdated() {
         this.viewModel.viewType = this.viewParams.viewType.value as DashboardViewType;
         this.viewParams.viewType.description = this.viewModel.viewType ? EnumHelper.getItemMetadata(DashboardViewType, this.viewModel.viewType).display : "";
+
+        if (this.viewParams.viewType.value === DashboardViewType.Withdraw && this.viewParams.instrumentCode !== null) {
+            this.viewModel.beginWithdraw(this.viewParams.instrumentCode.asString());
+        } else if (this.viewModel.withdrawCashVM !== null) {
+            this.viewModel.withdrawCashVM = null;
+            this.viewParams.viewType.value = "";
+        }
     }
 
     public render() {
@@ -72,7 +81,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                                 <Neo.Button disabled={!isFicad} tooltip={isFicad ? "" : StringConstants.notFicadTooltip} className="mt-3" onClick={() => viewModel.beginInvest()}>Invest Now</Neo.Button>
                             </div>}
 
-                        {hasInvestments && 
+                        {hasInvestments &&
                             <>
                                 {!viewModel.viewType && this.renderPortfolioSummary(portfolioData, portfolioBalance)}
                                 {viewModel.viewType &&
@@ -86,7 +95,12 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                                     {portfolioBalance &&
                                         <>
                                             {viewModel.viewType === DashboardViewType.ETPs && 
-                                                <ETPGrid viewModel={viewModel} data={portfolioData} balance={portfolioBalance} />}
+                                                <ETPGrid viewModel={viewModel} data={portfolioData} balance={portfolioBalance} 
+                                                onWithdraw={instrumentCode => this.viewParams.setValues({viewType: DashboardViewType.Withdraw, instrumentCode: instrumentCode })}/>}
+
+                                            {viewModel.viewType === DashboardViewType.Withdraw && viewModel.withdrawCashVM !== null &&
+                                                <WithdrawCash viewModel={viewModel.withdrawCashVM}/>
+                                            }
                                         </>}
                                 </>}
                             </>}

@@ -12,6 +12,7 @@ interface IETPGridComponentProps {
     viewModel: DashboardVM;
     data: AppPortfolioData;
     balance: PortfolioBalance;
+    onWithdraw: (instrumentCode: string) => void;
 }
 
 @observer
@@ -20,6 +21,7 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
     public render() {
         const { viewModel, data, balance } = this.props;
         const isFicad = viewModel.investorInfo?.ficaVerified;
+        const isReadyToInvest = viewModel.investorService.investorData?.readyToInvest;
 
         return (
             <div>
@@ -33,6 +35,7 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                                 <NeoGrid.Column label="ETP Name" display={meta.instrument} className="color-highlight" />
                                 <NeoGrid.Column label="Units" display={meta.unitsTotal} numProps={{ formatString: "#,##0.##"}} />
                                 <NeoGrid.Column label="Share Price" display={meta.price} numProps={{currencySymbol: "R"}} hideBelow="md" />
+                                <NeoGrid.Column label="Value Pending (R)" display={meta.valuePending} numProps={{currencySymbol: "R"}} className="color-alt" hideBelow="md" />
                                 <NeoGrid.Column label="Value (R)" display={meta.valueInclPending} numProps={{currencySymbol: "R"}} className="color-alt" />
                                 <NeoGrid.Column alignment="center" hideBelow="lg">
                                     <div className={"available-box" + (item.valuePending ? " pending" : "")}>{item.valuePending ? "Pending" : "Available"}</div>
@@ -41,8 +44,10 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                                     <Neo.Button isOutline onClick={() => viewModel.showInstrumentGraphData(data, item.instrumentCode)}>View Graph</Neo.Button>
                                 </NeoGrid.Column>
                                 <NeoGrid.ButtonColumn>
-                                    <Neo.Button isOutline disabled={!isFicad} tooltip={isFicad ? "" : StringConstants.notFicadTooltip} menuItems={[
-                                        {text: "Withdraw", onClick: () => this.withdraw(item)}, 
+                                    <Neo.Button isOutline disabled={!isFicad || item.valuePending ? true : false || !isReadyToInvest} 
+                                                tooltip={this.addToolTip(item.valuePending ? true : false, isFicad!, isReadyToInvest!)} menuItems={[
+                                        {text: "Withdraw", onClick: () => this.props.onWithdraw(item.instrumentCode)},
+                                        {text: "Withdraw", onClick: () => this.withdraw(item)},
                                         {text: "Switch", onClick: () => this.switch(item)}]}>Transact</Neo.Button>
                                 </NeoGrid.ButtonColumn>
                             </NeoGrid.Row>
@@ -50,7 +55,7 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                     </NeoGrid.Grid>
                 </div>
 
-                <Neo.Modal 
+                <Neo.Modal
                     title={viewModel.instrumentGraphData?.title ?? ""} 
                     bindModel={viewModel.meta.instrumentGraphData}
                     closeButton={false}
@@ -65,13 +70,18 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
         )
     }
 
+    private switch(item: PortfolioInstrumentBalance) {
+
+        this.props.viewModel.oldSiteIntegration.redirect("sell/" + item.instrumentCode);
+    }
+
     private withdraw(item: PortfolioInstrumentBalance) {
 
         this.props.viewModel.oldSiteIntegration.redirect("sell/" + item.instrumentCode);
     }
 
-    private switch(item: PortfolioInstrumentBalance) {
-
-        this.props.viewModel.oldSiteIntegration.redirect("sell/" + item.instrumentCode);
+    private addToolTip(hasPending: boolean, isFicad: boolean, isReadyToInvest: boolean){
+        return hasPending ? StringConstants.pendingTradesTooltip : ( isFicad ? StringConstants.notFicadTooltip : (isReadyToInvest ? StringConstants.notReadyToInvestTooltip : ""))
     }
+
 }

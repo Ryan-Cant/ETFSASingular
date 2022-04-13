@@ -1,4 +1,5 @@
 import { Attributes, NeoModel, Validation } from '@singularsystems/neo-core';
+import { InvestableType } from '../Enums/InvestableType'
 import ApiModelBase from '../ApiModelBase';
 
 @NeoModel
@@ -50,7 +51,7 @@ export default class Instrument extends ApiModelBase {
 
     public incomeTreatmentDescription: string = "";
 
-    public investableTypeID: number = 0;
+    public investableTypeID: number = InvestableType.Instrument ;
 
     public investableType: string = "";
 
