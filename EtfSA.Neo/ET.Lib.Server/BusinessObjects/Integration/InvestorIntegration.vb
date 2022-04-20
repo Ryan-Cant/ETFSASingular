@@ -1204,20 +1204,22 @@ Namespace Integration
           For Each Portfolio In PortfolioList
             Dim DetailedStatement As Singular.Documents.Document
 
-            Dim Contract = GetContractSummary(Inv.IDNo, Portfolio.PortfolioTypeID)
+            Dim ContractSummary = GetContractSummary(Inv.IDNo, Portfolio.PortfolioTypeID)
 
-            DetailedStatement = Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Contract.id, Portfolio.PortfolioTypeID, StartDate, EndDate)
-            If Not IsNothing(DetailedStatement) Then
-              Dim Email = Singular.Emails.Email.NewEmail
-              Dim EmailAttactment = Singular.Emails.EmailAttachment.NewEmailAttachment(DetailedStatement.DocumentName, DetailedStatement.Document)
-              With Email
-                .Subject = "etfSA Monthly Statement"
-                .ToEmailAddress = Inv.EmailAddress
-                .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.MonthlyStatement, CommonData.Enums.CommunicationPreferenceType.Email, {""}, {""})
-                .EmailAttachmentList.Add(EmailAttactment)
+            If ContractSummary IsNot Nothing Then
+              DetailedStatement = Integration.InvestorIntegration.GetDetailedStatementFromGlobal(ContractSummary.id, Portfolio.PortfolioTypeID, StartDate, EndDate)
+              If Not IsNothing(DetailedStatement) Then
+                Dim Email = Singular.Emails.Email.NewEmail
+                Dim EmailAttactment = Singular.Emails.EmailAttachment.NewEmailAttachment(DetailedStatement.DocumentName, DetailedStatement.Document)
+                With Email
+                  .Subject = "etfSA Monthly Statement"
+                  .ToEmailAddress = Inv.EmailAddress
+                  .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.MonthlyStatement, CommonData.Enums.CommunicationPreferenceType.Email, {""}, {""})
+                  .EmailAttachmentList.Add(EmailAttactment)
 
-                .TrySave(GetType(Singular.Emails.EmailList))
-              End With
+                  .TrySave(GetType(Singular.Emails.EmailList))
+                End With
+              End If
             End If
           Next
         Next
