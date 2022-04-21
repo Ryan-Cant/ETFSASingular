@@ -5,7 +5,8 @@ Public Class TAUSynchronisationScheduleProgram
   Inherits Singular.Service.ScheduleProgramBase
 
   Public Enum TAUSyncJob
-    Daily = 1
+    InvestorDetails = 1
+    FeeConfiguration = 2
   End Enum
 
   Public Sub New()
@@ -61,7 +62,7 @@ Public Class TAUSynchronisationScheduleProgram
 
   Private Sub SyncInvestorDetails()
 
-    Dim LastRunDate As Date = JobManager.GetLastRunTime(TAUSyncJob.Daily).JobDate.Date
+    Dim LastRunDate As Date = JobManager.GetLastRunTime(TAUSyncJob.InvestorDetails).JobDate.Date
 
     Try
 
@@ -74,7 +75,7 @@ Public Class TAUSynchronisationScheduleProgram
         Person.PutPersons(LastRunDate)
         Person.PostInvestors()
 
-        JobManager.MarkJobComplete(TAUSyncJob.Daily, Now)
+        JobManager.MarkJobComplete(TAUSyncJob.InvestorDetails, Now)
         WriteProgress("Investor Details synchronisation was successful.")
       End If
 
@@ -86,7 +87,7 @@ Public Class TAUSynchronisationScheduleProgram
 
   Private Sub UpdateFeeConfigurations()
 
-    Dim LastRunDate As Date = JobManager.GetLastRunTime(TAUSyncJob.Daily).JobDate.Date
+    Dim LastRunDate As Date = JobManager.GetLastRunTime(TAUSyncJob.FeeConfiguration).JobDate.Date
 
     Try
 
@@ -113,7 +114,7 @@ Public Class TAUSynchronisationScheduleProgram
           End If
         Next
 
-        JobManager.MarkJobComplete(TAUSyncJob.Daily, Now)
+        JobManager.MarkJobComplete(TAUSyncJob.FeeConfiguration, Now)
         WriteProgress("Contract fee configurations were updated successfully.")
       End If
 

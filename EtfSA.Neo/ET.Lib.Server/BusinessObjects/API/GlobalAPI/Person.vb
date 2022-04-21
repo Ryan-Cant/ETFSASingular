@@ -1,43 +1,26 @@
 ﻿Imports Singular.Web.Data
 Imports ET.Api.Models
-Imports ET.Lib.API.GlobalAPI.CommonModels
+Imports ET.Lib.Interfaces
 
 Namespace API.GlobalAPI
 
   Public Class Person
 
-    Public Shared Sub PostPerson(Inv As Investors.Investor, Portfolio As Investors.Portfolio)
-
-      PostPerson(Inv.FirstName, Inv.Surname, Inv.IDNo, Inv.BirthDate, Inv.Gender, Inv.Title, Inv.CellNo, Inv.EmailAddress, Inv.AddressLine1, Inv.AddressLine2, Inv.AddressLine3,
-                 Inv.Suburb, Inv.City, Inv.PostalCode, Inv.CountryID, Inv.IDTypeID, Inv.TaxNumber, Portfolio.PortfolioTypeID, Inv.InvestorForeignTaxList)
-
-    End Sub
-
-    Public Shared Sub PostPerson(Inv As Investors.ReadOnly.ROInvestor, Portfolio As Investors.ReadOnly.ROPortfolio)
-
-      PostPerson(Inv.FirstName, Inv.Surname, Inv.IDNo, Inv.BirthDate, Inv.Gender, Inv.Title, Inv.CellNo, Inv.EmailAddress, Inv.AddressLine1, Inv.AddressLine2, Inv.AddressLine3,
-                 Inv.Suburb, Inv.City, Inv.PostalCode, Inv.CountryID, Inv.IDTypeID, Inv.TaxNumber, Portfolio.PortfolioTypeID, Inv.InvestorForeignTaxList)
-
-    End Sub
-
-    Private Shared Sub PostPerson(FirstName As String, Surname As String, IDNo As String, BirthDate As DateTime, Gender As String, Title As String, CellNo As String,
-                                  EmailAddress As String, AddressLine1 As String, AddressLine2 As String, AddressLine3 As String, Suburb As String, City As String,
-                                  PostalCode As String, CountryID As String, IDTypeID As Enums.IDType, TaxNumber As String, PortfolioTypeID As Integer,
-                                  InvestorForeignTaxList As Investors.InvestorForeignTaxList)
+    Public Shared Sub PostPerson(Inv As ITauInvestor, Portfolio As ITauPortfolio)
 
       Dim result As String = ""
 
       Try
 
-        Dim country = CommonData.Lists.ROCountryList.GetItem(CountryID)
+        Dim country = CommonData.Lists.ROCountryList.GetItem(Inv.CountryID)
         If country Is Nothing Then
-          Throw New NullReferenceException($"Country not found for ID {CountryID}.")
+          Throw New NullReferenceException($"Country not found for ID {Inv.CountryID}.")
         End If
         Dim countryOID As String = GlobalAPI.GetCountryOID(country.CountryName)
 
-        Dim person As New c_person_post(FirstName, Surname, IDNo, FirstName(0), BirthDate, Gender, "English", "Single", Title,
-                                        CellNo, EmailAddress, "", "", AddressLine1, AddressLine2, AddressLine3, Suburb, City, "",
-                                        PostalCode, country.CountryName, countryOID, passport_number:=IIf(IDTypeID = Enums.IDType.Passport, IDNo, String.Empty))
+        Dim person As New c_person_post(Inv.FirstName, Inv.Surname, Inv.IDNo, Inv.FirstName(0), Inv.BirthDate, Inv.Gender, "English", "Single", Inv.Title,
+                                        Inv.CellNo, Inv.EmailAddress, "", "", Inv.AddressLine1, Inv.AddressLine2, Inv.AddressLine3, Inv.Suburb, Inv.City, "",
+                                        Inv.PostalCode, country.CountryName, countryOID, passport_number:=IIf(Inv.IDTypeID = Enums.IDType.Passport, Inv.IDNo, String.Empty))
         Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(person, , False)
 
         Dim person_oid As String = ""
@@ -45,17 +28,17 @@ Namespace API.GlobalAPI
         Dim ids As System.Web.Helpers.DynamicJsonArray
         Dim investor_oid As String
 
-        If Not PersonExists(IDNo, person_oid) Then
+        If Not PersonExists(Inv.IDNo, person_oid) Then
           'create the party
           result = GlobalAPI.GetResponseStreamResult(person.GetMethod, HttpWebRequestType.POST, InputJson)
-          If String.IsNullOrEmpty(result) Then Throw New Exception(String.Format("Unable to post new person {0} to Global", IDNo))
+          If String.IsNullOrEmpty(result) Then Throw New Exception(String.Format("Unable to post new person {0} to Global", Inv.IDNo))
           o = System.Web.Helpers.Json.Decode(result)
           'confirm the create party by caling submit
           If Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).AutoApprovePerson Then result = GlobalAPI.GetAndExecuteLink(o.links, "submit_request")
           ids = o.all_ids
           person_oid = ids(0).split(":")(3)
           'create the investor using the oid from the party
-          Dim investor As New Investor(person_oid, countryOID, TaxNumber, person.personal_detail.id_number, "Email")
+          Dim investor As New Investor(person_oid, countryOID, Inv.TaxNumber, person.personal_detail.id_number, "Email")
           InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(investor, , False)
           result = GlobalAPI.GetResponseStreamResult(investor.GetMethod, HttpWebRequestType.POST, InputJson)
 
@@ -63,13 +46,13 @@ Namespace API.GlobalAPI
           ids = o.all_ids
           investor_oid = ids(0).split(":")(3)
         Else
-          investor_oid = GetInvestorOID(IDNo)
+          investor_oid = GetInvestorOID(Inv.IDNo)
         End If
         'now create the contract
         Threading.Thread.Sleep(1000)
-        Contract.PostContract(person.personal_detail.id_number, PortfolioTypeID, investor_oid)
+        Contract.PostContract(person.personal_detail.id_number, Portfolio.PortfolioTypeID, investor_oid)
 
-        If InvestorForeignTaxList.Count > 0 Then
+        If Inv.InvestorForeignTaxList.Count > 0 Then
           Dim aeoi = New Models.AutomaticExchangeOfInformation(True, Now.Date.ToString("yyyy-MM-dd"))
 
           InputJson = JSonWriter.SerialiseObject(aeoi, , False)
@@ -201,17 +184,16 @@ Namespace API.GlobalAPI
 
     Public Shared Sub PostInvestors()
       Dim investorList = Investors.ReadOnly.ROInvestorList.GetROInvestorListForTauCreate()
+      Dim WasAdded As Boolean
+      Dim contractSummary As Contract.ContractSummary = Nothing
 
       For Each i In investorList
         For Each p In i.ROPortfolioList
           Try
             If p.AutoCreateContract AndAlso p.ContractCreatedDate Is Nothing Then
-              PostPerson(i, p)
-              'wait 1000ms and check if the contractSummary has been created
-              Threading.Thread.Sleep(1000)
-              Dim contractSummary = Contract.GetContractSummary(i.IDNo, p.PortfolioTypeID)
+              Contract.CheckContract(i, p, True, WasAdded, contractSummary)
 
-              If contractSummary IsNot Nothing Then
+              If WasAdded OrElse contractSummary IsNot Nothing Then
                 Dim cProc = New CommandProc("[CmdProcs].[cmdSetPortfolioContractCreated]")
 
                 cProc.Parameters.AddWithValue("@PortfolioID", p.PortfolioID)
