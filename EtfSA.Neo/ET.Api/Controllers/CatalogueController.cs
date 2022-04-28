@@ -34,6 +34,7 @@
     {
       var Model = new TradeCost();
       var obj = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.GeneralSettings>();
+
       Model.StrateCostPercentage = obj.StrateCostPercentage;
       Model.StrateCostMin = obj.StrateCostMin;
       Model.StrateCostMax = obj.StrateCostMax;

@@ -50,7 +50,7 @@ export default class Instrument extends ApiModelBase {
 
     public incomeTreatmentDescription: string = "";
 
-    public investableTypeID: number = 0 ;
+    public investableTypeID: number = 0;
 
     public investableType: string = "";
 

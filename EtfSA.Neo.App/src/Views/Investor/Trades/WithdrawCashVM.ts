@@ -86,7 +86,7 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
             this.isSubmitable =  true;
         }
 
-        if (this.isSubmitable && !this.isWithdrawAll) {
+        if (this.isSubmitable) {
             if (Number(this.currentSale.amount) <= this.currentSale.valueAvailable){
                 this.isSubmitable =  true;
             } else  {
