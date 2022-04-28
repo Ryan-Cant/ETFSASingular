@@ -47,7 +47,6 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                                     <Neo.Button isOutline disabled={!isFicad || !isReadyToInvest || item.valuePending ? true : false} 
                                                 tooltip={this.addToolTip(item.valuePending ? true : false, isFicad!, isReadyToInvest!)} menuItems={[
                                         {text: "Withdraw", onClick: () => this.props.onWithdraw(item.instrumentCode)},
-                                        {text: "Withdraw", onClick: () => this.withdraw(item)},
                                         {text: "Switch", onClick: () => this.switch(item)}]}>Transact</Neo.Button>
                                 </NeoGrid.ButtonColumn>
                             </NeoGrid.Row>
@@ -71,11 +70,6 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
     }
 
     private switch(item: PortfolioInstrumentBalance) {
-
-        this.props.viewModel.oldSiteIntegration.redirect("sell/" + item.instrumentCode);
-    }
-
-    private withdraw(item: PortfolioInstrumentBalance) {
 
         this.props.viewModel.oldSiteIntegration.redirect("sell/" + item.instrumentCode);
     }

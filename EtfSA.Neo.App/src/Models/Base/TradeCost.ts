@@ -85,7 +85,6 @@ export class TradeFees extends LookupBase {
 
     @Attributes.Float()
     public get totalFees() {
-        var fees = Math.round((this.brokerage + this.strateFee + this.vat) * 100 ) / 100;
-        return fees;
+        return this.brokerage + this.strateFee + this.vat;
     }
 }

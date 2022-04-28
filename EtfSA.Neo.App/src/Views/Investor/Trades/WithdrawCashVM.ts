@@ -33,10 +33,10 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
 
     public currentSale = new Sale();
     public currentInstrument : Instrument | null = null;
-    private portfolioTypeID: number | null = 0;
-    public bankDetails = new InvestorBankDetail();
     public instrumentBalanceDetails: PortfolioInstrumentBalance | null = null;
     public investor: Investor | null = null;
+    public bankDetails = new InvestorBankDetail();
+    private portfolioTypeID: number | null = 0;
     public instrumentCode: string = "";
     public isSubmitable: boolean = false;
     public isWithdrawAll: boolean = false;
@@ -95,8 +95,8 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
         }
     }
 
-    public setTransactionFees(maxWithdraw: boolean = false) {
-        if (this.currentInstrument?.hasTradeCosts) {
+    public setTransactionFees() {
+        if (this.currentInstrument!.hasTradeCosts) {
             if (this.currentSale.amount !== 0){
                 this.currentSale.tradeFees = this.currentSale.tradeCosts.getFees(this.currentSale.amount);
                 this.checkSubmitStatus()
@@ -128,7 +128,7 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
 
     public withdrawAvailableUnits(){
         this.currentSale.amount = this.currentSale.valueAvailable;
-        this.setTransactionFees(true);
+        this.setTransactionFees();
         if (this.isWithdrawAll) {
             this.currentSale.amount = 0;
             this.setEmptyTransaction();
