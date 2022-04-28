@@ -35,7 +35,7 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                                 <NeoGrid.Column label="ETP Name" display={meta.instrument} className="color-highlight" />
                                 <NeoGrid.Column label="Units" display={meta.unitsTotal} numProps={{ formatString: "#,##0.##"}} />
                                 <NeoGrid.Column label="Share Price" display={meta.price} numProps={{currencySymbol: "R"}} hideBelow="md" />
-                                <NeoGrid.Column label="Value Pending (R)" display={meta.valuePending} numProps={{currencySymbol: "R"}} className="color-alt" hideBelow="md" />
+                                <NeoGrid.Column label="Value Pending (R)" display={meta.valuePending} numProps={{currencySymbol: "R", zeroText: "-"}} className="color-alt" hideBelow="md" />
                                 <NeoGrid.Column label="Value (R)" display={meta.valueInclPending} numProps={{currencySymbol: "R"}} className="color-alt" />
                                 <NeoGrid.Column alignment="center" hideBelow="lg">
                                     <div className={"available-box" + (item.valuePending ? " pending" : "")}>{item.valuePending ? "Pending" : "Available"}</div>
@@ -44,7 +44,7 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                                     <Neo.Button isOutline onClick={() => viewModel.showInstrumentGraphData(data, item.instrumentCode)}>View Graph</Neo.Button>
                                 </NeoGrid.Column>
                                 <NeoGrid.ButtonColumn>
-                                    <Neo.Button isOutline disabled={!isFicad || item.valuePending ? true : false || !isReadyToInvest} 
+                                    <Neo.Button isOutline disabled={!isFicad || !isReadyToInvest || item.valuePending ? true : false} 
                                                 tooltip={this.addToolTip(item.valuePending ? true : false, isFicad!, isReadyToInvest!)} menuItems={[
                                         {text: "Withdraw", onClick: () => this.props.onWithdraw(item.instrumentCode)},
                                         {text: "Withdraw", onClick: () => this.withdraw(item)},
@@ -81,7 +81,7 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
     }
 
     private addToolTip(hasPending: boolean, isFicad: boolean, isReadyToInvest: boolean){
-        return hasPending ? StringConstants.pendingTradesTooltip : ( isFicad ? StringConstants.notFicadTooltip : (isReadyToInvest ? StringConstants.notReadyToInvestTooltip : ""))
+        return hasPending ? StringConstants.pendingTradesTooltip : ( !isFicad ? StringConstants.notFicadTooltip : (!isReadyToInvest ? StringConstants.notReadyToInvestTooltip : ""))
     }
 
 }

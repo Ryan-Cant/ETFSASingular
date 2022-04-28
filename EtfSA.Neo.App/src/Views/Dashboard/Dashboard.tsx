@@ -19,7 +19,8 @@ import ETPGrid from './Components/ETPGrid';
 import InfoIcon from '../../App/Components/InfoIcon';
 import PieChart from './Components/PieChart';
 import StringConstants from '../../Services/StringConstants';
-import WithdrawCash from '../Investor/Sales/WithdrawCash';
+import WithdrawCash from '../Investor/Trades/WithdrawCash';
+import { BreadCrumbItem } from '@singularsystems/neo-react/dist/Routing/BreadCrumbItem';
 
 class DashboardParams {
     viewType = {}
@@ -42,9 +43,20 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
             this.viewModel.beginWithdraw(this.viewParams.instrumentCode.asString());
         } else if (this.viewModel.withdrawCashVM !== null) {
             this.viewModel.withdrawCashVM = null;
-            this.viewParams.viewType.value = "";
         }
     }
+
+    public getBreadCrumbList(): BreadCrumbItem[] {
+        const breadcrumbList = super.getBreadCrumbList();
+
+        if (this.viewParams.viewType.value && this.viewParams.viewType.value !== DashboardViewType.ETPs) {
+            breadcrumbList.splice(1, 0, {
+                label: EnumHelper.getItemMetadata(DashboardViewType, DashboardViewType.ETPs).display,
+                link: `/${DashboardViewType.ETPs}`
+            });
+        }
+        return breadcrumbList;
+    }    
 
     public render() {
         const viewModel = this.viewModel,

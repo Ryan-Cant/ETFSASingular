@@ -1,0 +1,44 @@
+.sell-page {
+
+    .page-header {
+        font-weight: bold;
+    }
+
+    .withdraw-amount {
+        font-weight: bold;
+        padding-top: 15px;
+    }
+
+    .withdraw-all {
+        text-align: right;
+        font-size: smaller;
+        font-weight: bold;
+        padding-bottom: 10px;
+    }
+
+    .content-box {
+        text-align: center;
+
+        label {
+            font-size: small;
+        }
+
+        div {
+            font-weight: bold;
+            font-size: x-large;
+        }
+    }
+
+    .row {
+        .col-4 {
+            text-align: right;
+        }
+    }
+}
+
+.link {
+    text-align: right;
+    font-size: smaller;
+    font-weight: bold;
+    padding-bottom: 10px; 
+}

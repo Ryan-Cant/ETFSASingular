@@ -102,11 +102,9 @@ export class SimpleBankAccountDetails extends React.Component<IBankAccountDetail
 
         return (
             <div>
-                <Neo.FormGroup display={bankAccount.meta.bankID} select={{ itemSource: this.appDataCache.banks, renderAsText: true }} suppressLabel/>
-                <Neo.FormGroup display={bankAccount.meta.bankAccountTypeID} select={{ itemSource: this.appDataCache.bankAccountTypes, renderAsText: true }} suppressLabel/>
-                {/* <Neo.FormGroup display={bankAccount.meta.accountNo} suppressLabel/> */}
+                <Neo.FormGroup style={{marginBottom: '0px'}} display={bankAccount.meta.bankID} select={{ itemSource: this.appDataCache.banks, renderAsText: true }} suppressLabel/>
+                <Neo.FormGroup style={{marginBottom: '0px'}} display={bankAccount.meta.bankAccountTypeID} select={{ itemSource: this.appDataCache.bankAccountTypes, renderAsText: true }} suppressLabel/>
                 <div>{bankAccount.meta.accountNo.value}</div>
-                {/* <Neo.FormGroup display={bankAccount.meta.branchCode} suppressLabel/> */}
                 <div>{bankAccount.meta.branchCode.value}</div>
             </div>
         )

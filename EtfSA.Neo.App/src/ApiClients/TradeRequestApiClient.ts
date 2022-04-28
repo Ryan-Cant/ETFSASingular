@@ -38,7 +38,7 @@ export default class TradeRequestApiClient extends Data.ApiClientBase implements
     }
 
     public sale(Model: Model.PartialPlainObject<Sale>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}`, Model);
+        return this.axios.post(`${this.apiPath}/Sale`, Model);
     }
 
     public switch(Model: Model.PartialPlainObject<Switch>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
