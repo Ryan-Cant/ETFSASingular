@@ -39,7 +39,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
         this.viewModel.viewType = this.viewParams.viewType.value as DashboardViewType;
         this.viewParams.viewType.description = this.viewModel.viewType ? EnumHelper.getItemMetadata(DashboardViewType, this.viewModel.viewType).display : "";
 
-        if (this.viewParams.viewType.value === DashboardViewType.Withdraw && this.viewParams.instrumentCode !== null) {
+        if (this.viewParams.viewType.value === DashboardViewType.Withdrawal && this.viewParams.instrumentCode !== null) {
             this.viewModel.beginWithdraw(this.viewParams.instrumentCode.asString());
         } else if (this.viewModel.withdrawCashVM !== null) {
             this.viewModel.withdrawCashVM = null;
@@ -108,9 +108,9 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                                         <>
                                             {viewModel.viewType === DashboardViewType.ETPs && 
                                                 <ETPGrid viewModel={viewModel} data={portfolioData} balance={portfolioBalance} 
-                                                onWithdraw={instrumentCode => this.viewParams.setValues({viewType: DashboardViewType.Withdraw, instrumentCode: instrumentCode })}/>}
+                                                onWithdraw={instrumentCode => this.viewParams.setValues({viewType: DashboardViewType.Withdrawal, instrumentCode: instrumentCode })}/>}
 
-                                            {viewModel.viewType === DashboardViewType.Withdraw && viewModel.withdrawCashVM !== null &&
+                                            {viewModel.viewType === DashboardViewType.Withdrawal && viewModel.withdrawCashVM !== null &&
                                                 <WithdrawCash viewModel={viewModel.withdrawCashVM}/>
                                             }
                                         </>}

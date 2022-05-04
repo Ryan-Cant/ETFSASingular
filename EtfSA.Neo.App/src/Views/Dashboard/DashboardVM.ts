@@ -8,12 +8,12 @@ import Dashboard from './Dashboard';
 
 export enum DashboardViewType {
     ETPs = "etps",
-    Withdraw = "withdraw"
+    Withdrawal = "withdrawal"
 }
 
 EnumHelper.decorateEnum(DashboardViewType, d => {
     d.describe(DashboardViewType.ETPs, "ETPs");
-    d.describe(DashboardViewType.Withdraw, "Withdraws");
+    d.describe(DashboardViewType.Withdrawal, "Withdrawal");
 })
 
 @NeoModel
@@ -50,8 +50,7 @@ export default class DashboardVM extends ETInvestorVMBase {
     public withdrawCashVM : WithdrawCashVM | null = null;
 
     public async beginWithdraw(instrumentCode: string) {
-        this.withdrawCashVM = new WithdrawCashVM();
-        this.withdrawCashVM.instrumentCode = instrumentCode.toString();
+        this.withdrawCashVM = this.registerViewModel(WithdrawCashVM);
         if (this.portfolioBalance !== null) {
             var currentInstrument = this.portfolioBalance?.instruments.find(c => c.instrumentCode === instrumentCode) ?? null;
             this.withdrawCashVM!.setPortfolioInstrumentBalance(currentInstrument);

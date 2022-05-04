@@ -131,4 +131,8 @@ export default class AppInvestorData extends ModelBase {
 
         return this._ficaStatuses;
     }
+
+    public refetchInvestor() {
+        this.fetchInvestor();
+    }
 }

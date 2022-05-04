@@ -9,7 +9,6 @@ import HeaderTokenAuthService from './Services/AuthenticationService';
 import { IPortfolioApiClient } from './ApiClients/PortfolioApiClient';
 import { IInvestorApiClient } from './ApiClients/InvestorApiClient';
 import { IInvestorQueryApiClient } from './ApiClients/InvestorQueryApiClient';
-import { IInstrumentApiClient } from './ApiClients/InstrumentApiClient';
 import { IDocumentApiClient } from './ApiClients/DocumentApiClient';
 import { IPoliticalSensitivityApiClient } from './ApiClients/PoliticalSensitivityApiClient';
 import { IProvinceApiClient } from './ApiClients/ProvinceApiClient';
@@ -42,7 +41,6 @@ const Types = {
         FAQApiClient: new AppServices.ServiceIdentifier<IFAQApiClient>("FAQApiClient"),
         StatementApiClient: new AppServices.ServiceIdentifier<IStatementApiClient>("StatementApiClient"),
         RecurringTradeRequestApiClient: new AppServices.ServiceIdentifier<IRecurringTradeRequestApiClient>("RecurringTradeRequestApiClient"),
-        InstrumentApiClient: new AppServices.ServiceIdentifier<IInstrumentApiClient>("InstrumentApiClient"),
         TradeRequestApiClient: new AppServices.ServiceIdentifier<ITradeRequestApiClient>("TradeRequestApiClient")
     },
     Services: {

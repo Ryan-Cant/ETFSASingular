@@ -93,7 +93,7 @@ export class ThirdPartyBankAccountDetails extends React.Component<IBankAccountDe
     }
 }
 
-export class SimpleBankAccountDetails extends React.Component<IBankAccountDetailsProps> {
+export class ReadOnlyBankAccountDetails extends React.Component<IBankAccountDetailsProps> {
 
     private appDataCache = AppService.get(Types.Services.AppDataCache);
 

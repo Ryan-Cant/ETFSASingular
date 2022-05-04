@@ -99,14 +99,12 @@ export class Sale extends APIModelBase {
     @Attributes.NoTracking()
     public valueAvailable: number = 0;
 
-    @Attributes.NoTracking()
-    public hasTradeCosts: boolean = true;
-
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
 
-        rules.failWhen(c => c.amount < c.tradeFees.totalFees, "Your withdrawal amount is lower than the total fees. Please enter a higher amount.");
-        rules.failWhen(c => c.amount > c.valueAvailable, "Your withdrawal amount exceeds the amount in this account. Please enter a lower amount.");
+        rules.failWhen(c => c.amount <= 0, "The withdrawal amount can't be 0 or less. Please enter a higher amount.");
+        rules.failWhen(c => c.amount < c.tradeFees.totalFees, "The withdrawal amount is lower than the total fees. Please enter a higher amount.");
+        rules.failWhen(c => c.amount > c.valueAvailable, "The withdrawal amount exceeds the amount in this account. Please enter a lower amount.");
     }
 
     public toString(): string {
