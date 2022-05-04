@@ -148,7 +148,7 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Public Shared Function CheckContract(Investor As Investors.Investor, Portfolio As Investors.Portfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False,
+    Public Shared Function CheckContract(Investor As ITauInvestor, Portfolio As ITauPortfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False,
                                                Optional ByRef contractSummary As ContractSummary = Nothing) As Boolean
 
       If contractSummary Is Nothing Then contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
@@ -522,8 +522,12 @@ Namespace API.GlobalAPI
       Public Function status() As String
 
         If String.IsNullOrEmpty(_status) Then
-          '_status = "Active" ---- FOR TESTING ----
-          _status = Get_Contract.GetContract(Me).status
+          Dim contract = Get_Contract.GetContract(Me)
+          If contract Is Nothing Then
+            _status = "Done"
+          Else
+            _status = contract.status
+          End If
         End If
         Return _status
 

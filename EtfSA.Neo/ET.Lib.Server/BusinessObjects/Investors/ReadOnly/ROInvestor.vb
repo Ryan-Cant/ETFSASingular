@@ -9,6 +9,7 @@ Namespace Investors.ReadOnly
   <Serializable()>
   Public Class ROInvestor
     Inherits ETReadOnlyBase(Of ROInvestor)
+    Implements ITauInvestor
 
 #Region " Properties and Methods "
 
@@ -19,7 +20,7 @@ Namespace Investors.ReadOnly
     ''' Gets the ID value
     ''' </summary>
     <Display(AutoGenerateField:=False), Key>
-    Public ReadOnly Property InvestorID() As Integer
+    Public ReadOnly Property InvestorID() As Integer Implements ITauInvestor.InvestorID
       Get
         Return GetProperty(InvestorIDProperty)
       End Get
@@ -30,10 +31,12 @@ Namespace Investors.ReadOnly
     ''' Gets the First Name value
     ''' </summary>
     <Display(Name:="First Name", Description:="Investor's First Name")>
-    Public ReadOnly Property FirstName() As String
+    Public Property FirstName() As String Implements ITauInvestor.FirstName
       Get
         Return GetProperty(FirstNameProperty)
       End Get
+      Set(value As String)
+      End Set
     End Property
 
     Public Shared SurnameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Surname, "Surname", "")
@@ -41,10 +44,12 @@ Namespace Investors.ReadOnly
     ''' Gets the Surname value
     ''' </summary>
     <Display(Name:="Surname", Description:="Investor's Surname")>
-    Public ReadOnly Property Surname() As String
+    Public Property Surname() As String Implements ITauInvestor.Surname
       Get
         Return GetProperty(SurnameProperty)
       End Get
+      Set(value As String)
+      End Set
     End Property
 
     Public Shared EmailAddressProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.EmailAddress, "Email Address", "")
@@ -52,10 +57,12 @@ Namespace Investors.ReadOnly
     ''' Gets the Email Address value
     ''' </summary>
     <Display(Name:="Email Address", Description:="The email address for this particular investor (The same address will be used as a user Login.)")>
-    Public ReadOnly Property EmailAddress() As String
+    Public Property EmailAddress() As String Implements ITauInvestor.EmailAddress
       Get
         Return GetProperty(EmailAddressProperty)
       End Get
+      Set(value As String)
+      End Set
     End Property
 
     Public Shared CellNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.CellNo, "Cell No", "")
@@ -63,10 +70,12 @@ Namespace Investors.ReadOnly
     ''' Gets the Cell No value
     ''' </summary>
     <Display(Name:="Cell No", Description:="Investor's Cellphone number")>
-    Public ReadOnly Property CellNo() As String
+    Public Property CellNo() As String Implements ITauInvestor.CellNo
       Get
         Return GetProperty(CellNoProperty)
       End Get
+      Set(value As String)
+      End Set
     End Property
 
     Public Shared IDNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.IDNo, "ID No", "")
@@ -74,10 +83,12 @@ Namespace Investors.ReadOnly
     ''' Gets the ID No value
     ''' </summary>
     <Display(Name:="ID No", Description:="Investors 13 digit South African ID number.")>
-    Public ReadOnly Property IDNo() As String
+    Public Property IDNo() As String Implements ITauInvestor.IDNo
       Get
         Return GetProperty(IDNoProperty)
       End Get
+      Set(value As String)
+      End Set
     End Property
 
     Public Shared TitleProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Title, "Title", "")
@@ -85,10 +96,12 @@ Namespace Investors.ReadOnly
     ''' Gets the Title value
     ''' </summary>
     <Display(Name:="Title", Description:="Investor Title derived from ID number")>
-    Public ReadOnly Property Title() As String
+    Public Property Title() As String Implements ITauInvestor.Title
       Get
         Return GetProperty(TitleProperty)
       End Get
+      Set(value As String)
+      End Set
     End Property
 
     Public Shared GenderProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Gender, "Gender", "")
@@ -96,10 +109,12 @@ Namespace Investors.ReadOnly
     ''' Gets the Gender value
     ''' </summary>
     <Display(Name:="Gender", Description:="Investor Gender derived from ID number")>
-    Public ReadOnly Property Gender() As String
+    Public Property Gender() As String Implements ITauInvestor.Gender
       Get
         Return GetProperty(GenderProperty)
       End Get
+      Set(value As String)
+      End Set
     End Property
 
     Public Shared BirthDateProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.BirthDate, "Birth Date")
@@ -107,10 +122,12 @@ Namespace Investors.ReadOnly
     ''' Gets the Birth Date value
     ''' </summary>
     <Display(Name:="Birth Date", Description:="Investor's date of birth (Derived from the ID Number)")>
-    Public ReadOnly Property BirthDate As DateTime?
+    Public Property BirthDate As DateTime? Implements ITauInvestor.BirthDate
       Get
         Return GetProperty(BirthDateProperty)
       End Get
+      Set(value As DateTime?)
+      End Set
     End Property
 
     Public Shared ProvinceIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.ProvinceID, "Province", Nothing)
@@ -118,10 +135,12 @@ Namespace Investors.ReadOnly
     ''' Gets the Province value
     ''' </summary>
     <Display(Name:="Province", Description:="South african Province from the Provinces table.")>
-    Public ReadOnly Property ProvinceID() As Integer?
+    Public Property ProvinceID() As Integer? Implements ITauInvestor.ProvinceID
       Get
         Return GetProperty(ProvinceIDProperty)
       End Get
+      Set(value As Integer?)
+      End Set
     End Property
 
     Public Shared AddressLine1Property As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressLine1, "Address Line 1", "")
@@ -129,10 +148,12 @@ Namespace Investors.ReadOnly
     ''' Gets the Address Line 1 value
     ''' </summary>
     <Display(Name:="Address Line 1", Description:="Physical Address line 1")>
-    Public ReadOnly Property AddressLine1() As String
+    Public Property AddressLine1() As String Implements ITauInvestor.AddressLine1
       Get
         Return GetProperty(AddressLine1Property)
       End Get
+      Set(value As String)
+      End Set
     End Property
 
     Public Shared AddressLine2Property As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressLine2, "Address Line 2", "")
@@ -140,10 +161,12 @@ Namespace Investors.ReadOnly
     ''' Gets the Address Line 2 value
     ''' </summary>
     <Display(Name:="Address Line 2", Description:="Physical Address line 2")>
-    Public ReadOnly Property AddressLine2() As String
+    Public Property AddressLine2() As String Implements ITauInvestor.AddressLine2
       Get
         Return GetProperty(AddressLine2Property)
       End Get
+      Set(value As String)
+      End Set
     End Property
 
     Public Shared AddressLine3Property As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AddressLine3, "Address Line 3", "")
@@ -151,10 +174,12 @@ Namespace Investors.ReadOnly
     ''' Gets the Address Line 3 value
     ''' </summary>
     <Display(Name:="Address Line 3", Description:="Physical Address line 3")>
-    Public ReadOnly Property AddressLine3() As String
+    Public Property AddressLine3() As String Implements ITauInvestor.AddressLine3
       Get
         Return GetProperty(AddressLine3Property)
       End Get
+      Set(value As String)
+      End Set
     End Property
 
     Public Shared CityProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.City, "City", "")
@@ -162,10 +187,12 @@ Namespace Investors.ReadOnly
     ''' Gets the City value
     ''' </summary>
     <Display(Name:="City", Description:="")>
-    Public ReadOnly Property City() As String
+    Public Property City() As String Implements ITauInvestor.City
       Get
         Return GetProperty(CityProperty)
       End Get
+      Set(value As String)
+      End Set
     End Property
 
     Public Shared SuburbProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Suburb, "Suburb", "")
@@ -173,10 +200,12 @@ Namespace Investors.ReadOnly
     ''' Gets the Suburb value
     ''' </summary>
     <Display(Name:="Suburb", Description:="")>
-    Public ReadOnly Property Suburb() As String
+    Public Property Suburb() As String Implements ITauInvestor.Suburb
       Get
         Return GetProperty(SuburbProperty)
       End Get
+      Set(value As String)
+      End Set
     End Property
 
     Public Shared PostalCodeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.PostalCode, "Postal Code", "")
@@ -184,10 +213,12 @@ Namespace Investors.ReadOnly
     ''' Gets the Postal Code value
     ''' </summary>
     <Display(Name:="Postal Code", Description:="Postal Code")>
-    Public ReadOnly Property PostalCode() As String
+    Public Property PostalCode() As String Implements ITauInvestor.PostalCode
       Get
         Return GetProperty(PostalCodeProperty)
       End Get
+      Set(value As String)
+      End Set
     End Property
 
     Public Shared RequiresInvestmentAdviceProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.RequiresInvestmentAdvice)
@@ -195,30 +226,36 @@ Namespace Investors.ReadOnly
     ''' Gets the Requires Investment Advice value
     ''' </summary>
     <Display(Name:="Requires investment advice", Description:="Determines if the investor requires investment advice")>
-    Public ReadOnly Property RequiresInvestmentAdvice() As Boolean
+    Public Property RequiresInvestmentAdvice() As Boolean Implements ITauInvestor.RequiresInvestmentAdvice
       Get
         Return GetProperty(RequiresInvestmentAdviceProperty)
       End Get
+      Set(value As Boolean)
+      End Set
     End Property
 
     Public Shared CountryIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.CountryID)
     ''' <summary>
     ''' Gets the country
     ''' </summary>
-    Public ReadOnly Property CountryID() As Integer
+    Public Property CountryID() As Integer? Implements ITauInvestor.CountryID
       Get
         Return GetProperty(CountryIDProperty)
       End Get
+      Set(value As Integer?)
+      End Set
     End Property
 
     Public Shared IDTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.IDTypeID)
     ''' <summary>
     ''' Gets the ID Type
     ''' </summary>
-    Public ReadOnly Property IDTypeID() As Integer
+    Public Property IDTypeID() As Integer Implements ITauInvestor.IDTypeID
       Get
         Return GetProperty(IDTypeIDProperty)
       End Get
+      Set(value As Integer)
+      End Set
     End Property
 
     Public Shared HasForeignTaxDetailsProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.HasForeignTaxDetails)
@@ -235,10 +272,12 @@ Namespace Investors.ReadOnly
     ''' <summary>
     ''' Gets the Tax Number value
     ''' </summary>
-    Public ReadOnly Property TaxNumber() As String
+    Public Property TaxNumber() As String Implements ITauInvestor.TaxNumber
       Get
         Return GetProperty(TaxNumberProperty)
       End Get
+      Set(value As String)
+      End Set
     End Property
 
 #End Region
@@ -265,7 +304,7 @@ Namespace Investors.ReadOnly
 
     Public Shared InvestorForeignTaxListProperty As PropertyInfo(Of InvestorForeignTaxList) = RegisterProperty(Of InvestorForeignTaxList)(Function(c) c.InvestorForeignTaxList, "Investor Foreign Tax List")
 
-    Public ReadOnly Property InvestorForeignTaxList() As InvestorForeignTaxList
+    Public ReadOnly Property InvestorForeignTaxList() As InvestorForeignTaxList Implements ITauInvestor.InvestorForeignTaxList
       Get
         If GetProperty(InvestorForeignTaxListProperty) Is Nothing Then
           LoadProperty(InvestorForeignTaxListProperty, InvestorForeignTaxList.NewInvestorForeignTaxList())
@@ -276,7 +315,7 @@ Namespace Investors.ReadOnly
 
     Public Shared ROPortfolioListProperty As PropertyInfo(Of ROPortfolioList) = RegisterProperty(Of ROPortfolioList)(Function(c) c.ROPortfolioList, "RO Portfolio List")
 
-    Public ReadOnly Property ROPortfolioList() As ROPortfolioList
+    Public ReadOnly Property ROPortfolioList() As ROPortfolioList Implements ITauInvestor.ROPortfolioList
       Get
         If GetProperty(ROPortfolioListProperty) Is Nothing Then
           LoadProperty(ROPortfolioListProperty, ROPortfolioList.NewROPortfolioList())
