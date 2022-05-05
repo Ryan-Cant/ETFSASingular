@@ -15,10 +15,10 @@ export default class OtpService extends ModelBase {
     public currentInvestor: Investor | null = null;
     private _promiseResolver: ((value: IShowOtpResult) => void) | null = null;
 
-    public showOtpModal(investor: Investor, resendOtp: boolean = false) : Promise<IShowOtpResult> {
+    public showOtpModal(investor: Investor, sendOtp: boolean = false) : Promise<IShowOtpResult> {
         this.currentInvestor = investor;
         this.currentModel = new OtpModel();
-        if (resendOtp) {
+        if (sendOtp) {
             this.sendOtp();
         }
 
