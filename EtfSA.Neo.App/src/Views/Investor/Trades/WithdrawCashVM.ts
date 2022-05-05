@@ -133,7 +133,7 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
                     });
 
                     if (!isOtpError) {
-                    this.notifications.addWarning("OTP", "An issue occurred during the submission of your OTP, please try again or contact ETFSA by email using hub@etfsa.co.za.", NotificationDuration.Long);
+                        this.notifications.addWarning("OTP", "An issue occurred during the submission of your OTP, please try again or contact ETFSA by email using hub@etfsa.co.za.", NotificationDuration.Long);
                     }
                 }
             }
