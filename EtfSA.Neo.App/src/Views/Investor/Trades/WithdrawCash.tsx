@@ -84,7 +84,7 @@ export default class WithdrawCash extends React.Component<IWithdrawCashProps> {
                                         <Neo.Link onClick={() => this.beginEditBankDetails()}>Edit Bank Details</Neo.Link>
                                     </div>
                                     <div>
-                                    <Neo.Button className="mt-3" style={{width: "40%"}} onClick={() => { this.showOtp(); }}>
+                                    <Neo.Button className="mt-3" style={{width: "40%"}} onClick={() => { viewModel.showOtp(); }}>
                                         Submit
                                     </Neo.Button>
                                     </div>
@@ -130,16 +130,5 @@ export default class WithdrawCash extends React.Component<IWithdrawCashProps> {
                 </p>
             </div>,
             () => this.props.viewModel.editBankDetails());
-    }
-
-    private async showOtp() {
-        const result = await this.props.viewModel.sendOtp(true);
-        if (result.cancelled) {
-            if ((await ModalUtils.showYesNo("Cancel Withdrawal", "Are you sure you want to cancel the withdrawal?")) === Misc.ModalResult.No) {
-                this.showOtp();
-            } else {
-                this.props.viewModel.otpService.currentModel = null;
-            }
-        }
     }
 } 

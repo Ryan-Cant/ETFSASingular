@@ -1,7 +1,9 @@
-import { NeoModel } from '@singularsystems/neo-core';
+import { List, Misc, ModalUtils, NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
+import { AxiosError } from "axios";
 import { injectable } from 'inversify';
 import APIResponse from '../../../Models/APIResponse';
+import APIValidationMessage from "../../../Models/APIValidationMessage";
 import InvestorBankDetail from '../../../Models/Base/InvestorBankDetail';
 import { TradeFees } from '../../../Models/Base/TradeCost';
 import { Sale } from '../../../Models/Base/TradeRequest';
@@ -111,8 +113,29 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
                     this.showSuccessModal = true;
                 });
             }
-            catch {
-                this.sendOtp(false);
+            catch (e) {
+                if ((e as AxiosError).isAxiosError) {
+                    const axiosError = e as AxiosError;
+                    const errors = axiosError.response!.data.apiValidationMessageList as List<APIValidationMessage>;
+                    var isOtpError: boolean = false;
+
+                    errors.forEach(error => {
+                        var errorDetail = error.detail.toLocaleLowerCase();
+                        if (errorDetail.includes("otp")) {
+                            if (errorDetail.includes("locked out")) {
+                                this.otpService.currentModel = null;
+                                this.navigateToDashboard();
+                            } else {
+                                this.showOtp(false);
+                            }
+                            isOtpError = true;
+                        }
+                    });
+
+                    if (!isOtpError) {
+                        this.notifications.addWarning("OTP", "An issue occurred during the submission of your OTP, please try again or contact ETFSA by email using hub@etfsa.co.za.", NotificationDuration.Long);
+                    }
+                }
             }
         } else {
             this.setEmptyTransaction();
@@ -120,9 +143,9 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
         }
     }
 
-    public async sendOtp(resend: boolean = false) {
+    public async sendOtp(sendOtp: boolean = true) {
         this.bankDetails = null;
-        const result = await this.otpService.showOtpModal(this.investor!, resend);
+        const result = await this.otpService.showOtpModal(this.investor!, sendOtp);
 
         if (result.otp) {
             this.currentSale.otp = result.otp;
@@ -130,7 +153,18 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
         }
         return result;
     }
-     
+
+    public async showOtp(resendOtp: boolean = true) {
+        const result = await this.sendOtp(resendOtp);
+        if (result.cancelled) {
+            if ((await ModalUtils.showYesNo("Cancel Withdrawal", "Are you sure you want to cancel the withdrawal?")) === Misc.ModalResult.No) {
+                this.showOtp(false);
+            } else {
+                this.otpService.currentModel = null;
+            }
+        }
+    }
+
     public navigateToDashboard(success: boolean = false) {
         if (success) {
             this.currentInvestorService.portfolioData!.resetPortfolioData();
