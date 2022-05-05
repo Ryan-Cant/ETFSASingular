@@ -3,13 +3,17 @@ import AppPortfolioData from '../../Models/Portfolio/AppPortfolioData';
 import { IGraphData } from '../../Models/Portfolio/GraphData';
 import { AppService, Types } from '../../Services/AppService';
 import ETInvestorVMBase from '../ETInvestorVMBase';
+import WithdrawCashVM from '../Investor/Trades/WithdrawCashVM';
+import Dashboard from './Dashboard';
 
 export enum DashboardViewType {
-    ETPs = "etps"
+    ETPs = "etps",
+    Withdrawal = "withdrawal"
 }
 
 EnumHelper.decorateEnum(DashboardViewType, d => {
     d.describe(DashboardViewType.ETPs, "ETPs");
+    d.describe(DashboardViewType.Withdrawal, "Withdrawal");
 })
 
 @NeoModel
@@ -41,5 +45,19 @@ export default class DashboardVM extends ETInvestorVMBase {
 
     public beginInvest() {
         this.oldSiteIntegration.redirect("products");
+    }
+
+    public withdrawCashVM : WithdrawCashVM | null = null;
+
+    public async beginWithdraw(instrumentCode: string) {
+        this.withdrawCashVM = this.registerViewModel(WithdrawCashVM);
+        if (this.portfolioBalance !== null) {
+            var currentInstrument = this.portfolioBalance?.instruments.find(c => c.instrumentCode === instrumentCode) ?? null;
+            this.withdrawCashVM!.setPortfolioInstrumentBalance(currentInstrument);
+            await this.withdrawCashVM.initialise();   
+        }
+        else {
+            this.navigation.navigateToView(Dashboard)
+        }
     }
 }

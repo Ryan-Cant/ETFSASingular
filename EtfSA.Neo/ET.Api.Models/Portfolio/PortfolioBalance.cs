@@ -21,6 +21,7 @@
     public class PortfolioInstrumentBalance : APIModelBase
     {
       public string Instrument { get; set; } = "";
+      public int InstrumentID { get; set; }
       public string InstrumentCode { get; set; } = "";
       public decimal Price { get; set; } = 0m;
       public decimal UnitsAvailable { get; set; } = 0m;

@@ -1102,7 +1102,7 @@ Namespace Integration
           .Parameters.AddWithValue("@OTP", OTP)
           With .Parameters.AddWithValue("@Message", "")
             .Direction = ParameterDirection.InputOutput
-            .Size = 100
+            .Size = 200
           End With
           '  .Execute()
         End With

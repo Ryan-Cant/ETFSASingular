@@ -58,6 +58,8 @@ export class PortfolioInstrumentBalance extends ApiModelBase {
 
     public instrument: string = "";
 
+    public instrumentID: number = 0;
+
     public instrumentCode: string = "";
 
     @Attributes.Float()

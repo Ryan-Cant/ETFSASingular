@@ -92,3 +92,21 @@ export class ThirdPartyBankAccountDetails extends React.Component<IBankAccountDe
         )
     }
 }
+
+export class ReadOnlyBankAccountDetails extends React.Component<IBankAccountDetailsProps> {
+
+    private appDataCache = AppService.get(Types.Services.AppDataCache);
+
+    public render() {
+        const { bankAccount } = this.props;
+
+        return (
+            <div>
+                <Neo.FormGroup style={{marginBottom: '0px'}} display={bankAccount.meta.bankID} select={{ itemSource: this.appDataCache.banks, renderAsText: true }} suppressLabel/>
+                <Neo.FormGroup style={{marginBottom: '0px'}} display={bankAccount.meta.bankAccountTypeID} select={{ itemSource: this.appDataCache.bankAccountTypes, renderAsText: true }} suppressLabel/>
+                <div>{bankAccount.meta.accountNo.value}</div>
+                <div>{bankAccount.meta.branchCode.value}</div>
+            </div>
+        )
+    }
+}
