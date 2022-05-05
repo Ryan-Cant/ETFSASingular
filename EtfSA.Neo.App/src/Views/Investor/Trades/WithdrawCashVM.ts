@@ -116,11 +116,11 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
             catch (e) {
                 if ((e as AxiosError).isAxiosError) {
                     const axiosError = e as AxiosError;
+                    const errors = axiosError.response!.data.apiValidationMessageList as List<APIValidationMessage>;
                     var isOtpError: boolean = false;
-                    var errors = axiosError.response!.data.apiValidationMessageList as List<APIValidationMessage>;
 
                     errors.forEach(error => {
-                        const errorDetail = error.detail.toLocaleLowerCase();
+                        var errorDetail = error.detail.toLocaleLowerCase();
                         if (errorDetail.includes("otp")) {
                             if (errorDetail.includes("locked out")) {
                                 this.otpService.currentModel = null;
