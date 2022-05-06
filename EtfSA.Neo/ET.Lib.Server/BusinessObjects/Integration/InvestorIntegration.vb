@@ -1214,7 +1214,7 @@ Namespace Integration
                 With Email
                   .Subject = "etfSA Monthly Statement"
                   .ToEmailAddress = Inv.EmailAddress
-                  .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.MonthlyStatement, CommonData.Enums.CommunicationPreferenceType.Email, {""}, {""})
+                  .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.MonthlyStatement, CommonData.Enums.CommunicationPreferenceType.Email, {"FirstName", "Surname"}, {Inv.FirstName, Inv.Surname})
                   .EmailAttachmentList.Add(EmailAttactment)
 
                   .TrySave(GetType(Singular.Emails.EmailList))
