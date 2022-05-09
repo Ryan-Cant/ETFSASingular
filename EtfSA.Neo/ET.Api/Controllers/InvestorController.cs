@@ -95,6 +95,7 @@
         CellNo = Investor.CellNo,
         IDNo = Investor.IDNo,
         BirthDate = Investor.BirthDate,
+        OTPMethod = (int)Investor.InvestorCommunicationPreferenceList.GetItemByType((int)ET.Lib.CommonData.Enums.CommunicationTypes.OTP).CommunicationPreferenceTypeID,
 
         InvestorFICAStatusIdentity = Investor.InvestorFICAStatusIDIdentity,
         IdentityStatusReason = Investor.IdentityFailedReason,

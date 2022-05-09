@@ -198,6 +198,7 @@
             balanceModel.AssetClassId = instrument.AssetClassID;
             balanceModel.RegionId = instrument.RegionID;
             balanceModel.InstrumentProviderId = instrument.InstrumentProviderID;
+            balanceModel.InstrumentID = instrument.InstrumentID;
           }
 
           PortfolioBalance.Instruments.Add(balanceModel);

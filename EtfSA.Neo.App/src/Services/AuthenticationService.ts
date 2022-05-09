@@ -28,6 +28,10 @@ export default class HeaderTokenAuthService implements IAuthenticationService {
     private timerHandle: any;
 
     public loadUserFromToken(): Promise<AppUser | null> {
+        return this.loadUserFromSession();
+    }
+
+    public loadUserFromSession(): Promise<AppUser | null> {
         const userJson = sessionStorage.getItem(storageKey);
         if (userJson) {
             const userInfo = LoginResult.fromJSObject<LoginResult>(JSON.parse(userJson));

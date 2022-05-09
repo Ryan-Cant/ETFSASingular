@@ -1,5 +1,6 @@
 import { Attributes, NeoModel, Rules, Utils, Validation } from '@singularsystems/neo-core';
 import APIModelBase from '../Library/APIModelBase';
+import TradeCost, { TradeFees } from './TradeCost';
 
 export class TradeRequests {
 
@@ -89,8 +90,21 @@ export class Sale extends APIModelBase {
 
     // Client only properties / methods
 
+    @Attributes.NoTracking()
+    public tradeCosts = new TradeCost();
+    
+    @Attributes.NoTracking()
+    public tradeFees = new TradeFees();
+
+    @Attributes.NoTracking()
+    public valueAvailable: number = 0;
+
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
+
+        rules.failWhen(c => c.amount <= 0, "The withdrawal amount can't be 0 or less. Please enter a higher amount.");
+        rules.failWhen(c => c.amount < c.tradeFees.totalFees, "The withdrawal amount is lower than the total fees. Please enter a higher amount.");
+        rules.failWhen(c => c.amount > c.valueAvailable, "The withdrawal amount exceeds the amount in this account. Please enter a lower amount.");
     }
 
     public toString(): string {

@@ -131,6 +131,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
                 }
                 this.appInvestorData.clearFicaStatuses();
                 this.editBankDetail = null;
+                this.appInvestorData.refetchInvestor();
                 this.notifications.addSuccess("Bank details", "Your bank details have been updated.", NotificationDuration.Standard);
             }
         });
