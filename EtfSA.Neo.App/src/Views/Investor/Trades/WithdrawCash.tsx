@@ -50,7 +50,7 @@ export default class WithdrawCash extends React.Component<IWithdrawCashProps> {
                                 <hr/>
 
                                 <div className="row" style={{paddingBottom: "Inherit"}}>
-                                    <div className="col-8">Final Amount:</div>
+                                    <div className="col-8">Estimated Final Amount:</div>
                                     <div className="col-4 text-right">{NumberUtils.format(viewModel.currentSale.amount - viewModel.currentSale.tradeFees.totalFees, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
                                 </div>
 
@@ -109,7 +109,7 @@ export default class WithdrawCash extends React.Component<IWithdrawCashProps> {
                                 <ReadOnlyBankAccountDetails bankAccount={viewModel.investor.primaryBankDetails}/>
                             </div>}
 
-                        Contact us for queries and changes.
+                        Contact us at <a href="mailto:hub@etfsa.co.za">hub@etfsa.co.za</a> for queries and changes.
                     </div>
                 </Neo.Modal>
                 
