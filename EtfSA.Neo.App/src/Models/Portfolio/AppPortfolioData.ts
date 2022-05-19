@@ -41,6 +41,10 @@ export default class AppPortfolioData extends ModelBase {
         }
     }
 
+    public resetPortfolioData() {
+        this._portfolioBalance = null;
+    }
+
     private async fetchPortfolio() {
         if (!this.portfolioBalancePromise) {
             this.portfolioBalancePromise = this.porfolioApiClient.getPortfolioBalance(this.portfolioTypeId);

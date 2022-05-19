@@ -146,7 +146,7 @@ Namespace API.GlobalAPI
         Dim countryOID As String = GlobalAPI.GetCountryOID(country.CountryName)
 
         Dim person As New c_person_post(i.FirstName, i.Surname, i.IDNo, i.FirstName(0), i.BirthDate, i.Gender, "English", "Single", i.Title,
-                                          i.CellNo, i.EmailAddress, "", "", i.AddressLine1, i.AddressLine2, "", i.Suburb, i.City, "", i.PostalCode,
+                                          i.CellNo, i.EmailAddress, "", "", i.AddressLine1, i.AddressLine2, i.AddressLine3, i.Suburb, i.City, "", i.PostalCode,
                                           country.CountryName, countryOID, passport_number:=IIf(i.IDTypeID = Enums.IDType.Passport, i.IDNo, String.Empty))
 
         If PersonExists(i.IDNo, "") Then
@@ -226,6 +226,7 @@ Namespace API.GlobalAPI
       Me.contact_details = New c_contact_details(id_number, String.Format("{0} {1}", first_names, surname), cell, email_address, "", "", home_phone, work_phone)
       Me.physical_address = New c_address(id_number, String.Format("{0} {1}", first_names, surname), line1, line2, line3, suburb, city, region, code, country, country_oid)
 
+      PrepareAddressLinesforTAU()
     End Sub
 
     Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.party.person.Person+json"
@@ -236,6 +237,31 @@ Namespace API.GlobalAPI
     Public Overrides Function GetMethod() As String
       Return "/rest/party/people"
     End Function
+
+    Public Sub PrepareAddressLinesforTAU()
+      Dim arrAddress As New List(Of String)
+      Dim newArr As New List(Of String)
+
+      arrAddress.AddRange({Me.physical_address.line1, Me.physical_address.line2, Me.physical_address.line3})
+
+      For Each line In arrAddress
+        If Not String.IsNullOrWhiteSpace(line) Then
+          newArr.Add(line)
+        End If
+      Next
+
+      Dim indexesToAdd = arrAddress.Count - newArr.Count
+      For index = 1 To indexesToAdd
+        newArr.Add("")
+      Next
+
+      With physical_address
+        .line1 = newArr.ElementAt(0)
+        .line2 = newArr.ElementAt(1)
+        .line3 = newArr.ElementAt(2)
+      End With
+
+    End Sub
 
     Public Function PutMethod(IDNo As String, pathName As String) As String
       Return $"/rest/party/people/urn:tau:natural:person:{IDNo}/{pathName}"
