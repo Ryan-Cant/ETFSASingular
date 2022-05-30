@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package>
 	<metadata>
-		<id>EtfSA.Neo.App</id>
+		<id>EtfSA.Neo.App.UAT</id>
 		<version>$version$</version>
 		<authors>Singular Systems (Pty) Ltd</authors>
 		<owners>Singular Systems (Pty) Ltd</owners>
