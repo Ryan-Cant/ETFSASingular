@@ -1,4 +1,5 @@
 ﻿Imports ET.Api.Models
+Imports ET.Lib.API.GlobalAPI.Models
 Imports ET.Lib.API.GlobalAPI.Models.AggregatePortfolio
 Imports ET.Lib.API.GlobalAPI.Models.Fees
 Imports Newtonsoft.Json
@@ -68,6 +69,24 @@ Namespace API.GlobalAPI
         End If
 
       End If
+    End Sub
+
+    Public Shared Sub PostFundRaisingStrategy(contractNumber As String)
+
+      Dim strategy As CommonData.Enums.SellFeeFundRaisingStrategies = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).SellFeeFundingStrategy
+      Dim nominatedInstument = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).SellFeeNominatedInstrument
+      Dim fundRaisingStrategy = New FundRaising.FundRaisingStrategy(contractNumber, "Ongoing Fee Payments", strategy, nominatedInstument)
+      Dim InputJson = Web.Data.JSonWriter.SerialiseObject(fundRaisingStrategy, , False)
+      Dim result = GlobalAPI.GetResponseStreamResult(fundRaisingStrategy.GetMethod, HttpWebRequestType.POST, InputJson)
+
+      If Not String.IsNullOrEmpty(result) Then
+        result = GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
+
+        If Not String.IsNullOrEmpty(result) Then
+          GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "approve")
+        End If
+      End If
+
     End Sub
 
     Private Shared Function GetContractSummaries(IDNo As String) As List(Of ContractSummary)
@@ -162,17 +181,16 @@ Namespace API.GlobalAPI
           Else
             'create the contract
             PostContract(Investor.IDNo, Portfolio.PortfolioTypeID)
-
-            If Investor.RequiresInvestmentAdvice Then
-              Dim description = Investor.FirstName.Substring(0, 1) + " " + Investor.Surname
-              PostFees(contractSummary.number, description)
-            End If
-
           End If
           'check again if the contractSummary has been created
           System.Threading.Thread.Sleep(1000)
           contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
           If contractSummary IsNot Nothing Then
+            If Investor.RequiresInvestmentAdvice Then
+              Dim description = Investor.FirstName.Substring(0, 1) + " " + Investor.Surname
+              PostFees(contractSummary.number, description)
+            End If
+            PostFundRaisingStrategy(contractSummary.number)
             ' Set this to true if the contractSummary did not exist and we added it.
             WasAdded = True
             Return True

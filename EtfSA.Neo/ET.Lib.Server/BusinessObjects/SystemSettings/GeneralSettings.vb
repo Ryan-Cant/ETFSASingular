@@ -76,10 +76,16 @@ Namespace SystemSettings
 
 #End Region
 
-#Region " Tau Database settings "
+#Region " Tau Settings "
 
-    <Category("Tau Database"), Display(Name:="Connection String")>
+    <Category("Tau"), Display(Name:="Connection String")>
     Public Property TauDatabaseConnectionString As String
+
+    <Category("Tau"), Display(Name:="Sell Fee Funding Strategy"), Singular.DataAnnotations.DropDownWeb(GetType(CommonData.Enums.SellFeeFundRaisingStrategies))>
+    Public Property SellFeeFundingStrategy As String
+
+    <Category("Tau"), Display(Name:="Sell Fee Nominated Instrument")>
+    Public Property SellFeeNominatedInstrument As String
 
 #End Region
 

@@ -407,6 +407,12 @@ Public Class CommonData
       CreateNew = 2
     End Enum
 
+    Public Enum SellFeeFundRaisingStrategies As Integer
+      SellInProportionToMarketValue = 1
+      SellEffectedInstrument = 2
+      SellNominatedInstrument = 3
+    End Enum
+
   End Class
 
   Shared Sub New()

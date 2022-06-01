@@ -1200,8 +1200,7 @@ Namespace Integration
 
         Dim InvestorList = Investors.InvestorList.GetInvestorListAll().Where(Function(f) f.InvestorStatusID >= CommonData.Enums.InvestorStatus.ReadyToInvest)
         For Each Inv In InvestorList
-          Dim PortfolioList = Investors.PortfolioList.GetPortfolioList(Inv.InvestorID)
-          For Each Portfolio In PortfolioList
+          For Each Portfolio In Inv.ROPortfolioList
             Dim DetailedStatement As Singular.Documents.Document
 
             Dim ContractSummary = GetContractSummary(Inv.IDNo, Portfolio.PortfolioTypeID)
