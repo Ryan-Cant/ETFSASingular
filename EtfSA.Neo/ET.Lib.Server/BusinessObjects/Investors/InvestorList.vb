@@ -133,9 +133,9 @@ Namespace Investors
     ''' </summary>
     ''' <returns></returns>
     ''' <remarks></remarks>
-    Public Shared Function GetInvestorListAll() As InvestorList
+    Public Shared Function GetInvestorListAll(Optional FetchChildren As Boolean = True) As InvestorList
 
-      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.FetchAll = True})
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.FetchAll = True, .FetchChildren = FetchChildren})
 
     End Function
 

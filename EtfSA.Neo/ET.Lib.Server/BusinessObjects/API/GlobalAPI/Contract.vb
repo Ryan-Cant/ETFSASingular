@@ -73,9 +73,7 @@ Namespace API.GlobalAPI
 
     Public Shared Sub PostFundRaisingStrategy(contractNumber As String)
 
-      Dim strategy As CommonData.Enums.SellFeeFundRaisingStrategies = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).SellFeeFundingStrategy
-      Dim nominatedInstument = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).SellFeeNominatedInstrument
-      Dim fundRaisingStrategy = New FundRaising.FundRaisingStrategy(contractNumber, "Ongoing Fee Payments", strategy, nominatedInstument)
+      Dim fundRaisingStrategy = New FundRaising.SellFeeFundingRaisingStrategy(contractNumber)
       Dim InputJson = Web.Data.JSonWriter.SerialiseObject(fundRaisingStrategy, , False)
       Dim result = GlobalAPI.GetResponseStreamResult(fundRaisingStrategy.GetMethod, HttpWebRequestType.POST, InputJson)
 
@@ -171,31 +169,33 @@ Namespace API.GlobalAPI
                                                Optional ByRef contractSummary As ContractSummary = Nothing) As Boolean
 
       If contractSummary Is Nothing Then contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
-      If contractSummary Is Nothing Then
-        If AutoAdd Then
-          'create it
-          Dim PersonOID = Person.GetPersonOID(Investor.IDNo)
-          If String.IsNullOrEmpty(PersonOID) Then
-            'create person if they don't exist on Global API
-            Person.PostPerson(Investor, Portfolio)
-          Else
-            'create the contract
-            PostContract(Investor.IDNo, Portfolio.PortfolioTypeID)
-          End If
-          'check again if the contractSummary has been created
-          System.Threading.Thread.Sleep(1000)
-          contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
-          If contractSummary IsNot Nothing Then
-            If Investor.RequiresInvestmentAdvice Then
-              Dim description = Investor.FirstName.Substring(0, 1) + " " + Investor.Surname
-              PostFees(contractSummary.number, description)
-            End If
-            PostFundRaisingStrategy(contractSummary.number)
-            ' Set this to true if the contractSummary did not exist and we added it.
-            WasAdded = True
-            Return True
-          End If
-        End If
+      If contractSummary IsNot Nothing Then
+        PostFundRaisingStrategy(contractSummary.number)
+
+        'If AutoAdd Then
+        '  'create it
+        '  Dim PersonOID = Person.GetPersonOID(Investor.IDNo)
+        '  If String.IsNullOrEmpty(PersonOID) Then
+        '    'create person if they don't exist on Global API
+        '    Person.PostPerson(Investor, Portfolio)
+        '  Else
+        '    'create the contract
+        '    PostContract(Investor.IDNo, Portfolio.PortfolioTypeID)
+        '  End If
+        '  'check again if the contractSummary has been created
+        '  System.Threading.Thread.Sleep(1000)
+        '  contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
+        '  If contractSummary IsNot Nothing Then
+        '    If Investor.RequiresInvestmentAdvice Then
+        '      Dim description = Investor.FirstName.Substring(0, 1) + " " + Investor.Surname
+        '      PostFees(contractSummary.number, description)
+        '    End If
+        '    PostFundRaisingStrategy(contractSummary.number)
+        '    ' Set this to true if the contractSummary did not exist and we added it.
+        '    WasAdded = True
+        '    Return True
+        '  End If
+        'End If
       Else
         Return True
       End If

@@ -81,7 +81,8 @@ Namespace SystemSettings
     <Category("Tau"), Display(Name:="Connection String")>
     Public Property TauDatabaseConnectionString As String
 
-    <Category("Tau"), Display(Name:="Sell Fee Funding Strategy"), Singular.DataAnnotations.DropDownWeb(GetType(CommonData.Enums.SellFeeFundRaisingStrategies))>
+    <Category("Tau"), Display(Name:="Sell Fee Funding Strategy", Description:="This is what Tau calls 'Ongoing Fee Payment' funding strategy and affects how fees are funded during a withdrawal/sell"),
+      Singular.DataAnnotations.DropDownWeb(GetType(CommonData.Enums.FundRaisingStrategyType))>
     Public Property SellFeeFundingStrategy As String
 
     <Category("Tau"), Display(Name:="Sell Fee Nominated Instrument")>

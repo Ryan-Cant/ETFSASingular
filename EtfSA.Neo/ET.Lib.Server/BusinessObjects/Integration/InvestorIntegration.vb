@@ -1198,7 +1198,7 @@ Namespace Integration
         Dim StartDate As Date = Singular.Misc.Dates.DateMonthStart(DateAdd(DateInterval.Month, -1, Now))
         Dim EndDate As Date = Singular.Misc.Dates.DateMonthEnd(StartDate)
 
-        Dim InvestorList = Investors.InvestorList.GetInvestorListAll().Where(Function(f) f.InvestorStatusID >= CommonData.Enums.InvestorStatus.ReadyToInvest)
+        Dim InvestorList = Investors.InvestorList.GetInvestorListAll(True).Where(Function(f) f.InvestorStatusID >= CommonData.Enums.InvestorStatus.ReadyToInvest)
         For Each Inv In InvestorList
           For Each Portfolio In Inv.ROPortfolioList
             Dim DetailedStatement As Singular.Documents.Document

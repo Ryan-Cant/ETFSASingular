@@ -1,15 +1,19 @@
 ﻿Imports ET.Lib.API.GlobalAPI.Base
-Imports ContractReference = ET.Lib.API.GlobalAPI.Models.GenericReference
-
 Namespace API.GlobalAPI.Models.Fees
 
   Public Class Fee
     Inherits GlobalAPIModelBase
 
-    Public Sub New(contractNumber As String, description As String, effective_date As Date, ifa_fixed_fee_rules As IFAFixedFeeRule)
-      Dim id = $"urn:tau:natural:contract:{contractNumber}"
+    Public Sub New()
+      Me.contract = New GlobalAPIModel()
+      Me.description = String.Empty
+      Me.effective_date = Now
+      Me.ifa_fixed_fee_rules = New IFAFixedFeeRule()
+    End Sub
 
-      Me.contract = New ContractReference(id)
+    Public Sub New(contractNumber As String, description As String, effective_date As Date, ifa_fixed_fee_rules As IFAFixedFeeRule)
+
+      Me.contract = New GlobalAPIModel("contract", contractNumber)
       Me.description = description
       Me.effective_date = effective_date.ToString("yyyy-MM-dd")
       Me.ifa_fixed_fee_rules = ifa_fixed_fee_rules
@@ -17,7 +21,7 @@ Namespace API.GlobalAPI.Models.Fees
     End Sub
 
     Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.fees.FeeChangeSet+json"
-    Public Property contract As ContractReference
+    Public Property contract As GlobalAPIModel
     Public Property description As String
     Public Property effective_date As String
     Public Property ifa_fixed_fee_rules As IFAFixedFeeRule

@@ -407,7 +407,7 @@ Public Class CommonData
       CreateNew = 2
     End Enum
 
-    Public Enum SellFeeFundRaisingStrategies As Integer
+    Public Enum FundRaisingStrategyType As Integer
       SellInProportionToMarketValue = 1
       SellEffectedInstrument = 2
       SellNominatedInstrument = 3
