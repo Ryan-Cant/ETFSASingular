@@ -5,6 +5,10 @@ Namespace API.GlobalAPI.Models.Fees
   Public Class IFAFixedFeeRule
     Inherits GlobalAPIModelBase
 
+    Public Sub New()
+
+    End Sub
+
     Public Sub New(number As Decimal, feeBasisId As String, feeEventId As String, feeNameId As String)
 
       Me.elements.Add(New FeeOption(number, feeBasisId, feeEventId, feeNameId))

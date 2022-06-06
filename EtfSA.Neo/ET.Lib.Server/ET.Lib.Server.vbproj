@@ -114,11 +114,13 @@
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\ContractModel.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\Fee.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\FeeOption.vb" />
-    <Compile Include="BusinessObjects\API\GlobalAPI\Models\GenericReference.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\FundRaisingStrategy.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\GlobalAPIModel.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\IFAFixedRate.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\IFAFixedFeeRule.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Investor\AutomaticExchangeOfInformation.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\ModelPortfolioModel.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\SellFeeFundRaisingStrategy.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\PortfolioHistory.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\Unit.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Person.vb" />
