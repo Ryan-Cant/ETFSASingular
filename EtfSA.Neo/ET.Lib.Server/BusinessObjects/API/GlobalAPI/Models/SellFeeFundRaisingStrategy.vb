@@ -1,4 +1,4 @@
-﻿Namespace API.GlobalAPI.Models.FundRaising
+﻿Namespace API.GlobalAPI.Models
 
   Public Class SellFeeFundingRaisingStrategy
     Inherits FundRaisingStrategy

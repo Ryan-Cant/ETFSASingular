@@ -5,10 +5,7 @@ Namespace API.GlobalAPI.Models.Fees
     Inherits GlobalAPIModelBase
 
     Public Sub New()
-      Me.contract = New GlobalAPIModel()
-      Me.description = String.Empty
-      Me.effective_date = Now
-      Me.ifa_fixed_fee_rules = New IFAFixedFeeRule()
+
     End Sub
 
     Public Sub New(contractNumber As String, description As String, effective_date As Date, ifa_fixed_fee_rules As IFAFixedFeeRule)

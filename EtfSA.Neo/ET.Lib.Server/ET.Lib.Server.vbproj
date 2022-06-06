@@ -120,7 +120,7 @@
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\IFAFixedFeeRule.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Investor\AutomaticExchangeOfInformation.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\ModelPortfolioModel.vb" />
-    <Compile Include="BusinessObjects\API\GlobalAPI\Models\SellFeeFundingRaisingStrategy.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\SellFeeFundRaisingStrategy.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\PortfolioHistory.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\Unit.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Person.vb" />
@@ -386,7 +386,6 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Dlls\System.Net.Http.Formatting.dll" />
-    <Content Include="Update Scripts\2.0.3\InsertFundRaisingStrategySystemSettings.sql" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Singular.Server\Singular.Server.472.vbproj">

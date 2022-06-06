@@ -73,7 +73,7 @@ Namespace API.GlobalAPI
 
     Public Shared Sub PostFundRaisingStrategy(contractNumber As String)
 
-      Dim fundRaisingStrategy = New FundRaising.SellFeeFundingRaisingStrategy(contractNumber)
+      Dim fundRaisingStrategy = New SellFeeFundingRaisingStrategy(contractNumber)
       Dim InputJson = Web.Data.JSonWriter.SerialiseObject(fundRaisingStrategy, , False)
       Dim result = GlobalAPI.GetResponseStreamResult(fundRaisingStrategy.GetMethod, HttpWebRequestType.POST, InputJson)
 

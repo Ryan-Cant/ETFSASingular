@@ -1,7 +1,7 @@
 ﻿Imports ET.Lib.API.GlobalAPI.Base
 Imports ET.Lib.CommonData.Enums
 
-Namespace API.GlobalAPI.Models.FundRaising
+Namespace API.GlobalAPI.Models
 
   Public MustInherit Class FundRaisingStrategy
     Inherits GlobalAPIModelBase
