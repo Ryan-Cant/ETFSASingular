@@ -23,6 +23,7 @@ import { IFAQApiClient } from './ApiClients/FAQApiClient';
 import { IStatementApiClient } from './ApiClients/StatementApiClient';
 import { IRecurringTradeRequestApiClient } from './ApiClients/RecurringTradeRequestApiClient';
 import { ITradeRequestApiClient } from './ApiClients/TradeRequestApiClient';
+import { IInstrumentApiClient } from './ApiClients/InstrumentApiClient';
 import OtpService from './Services/OtpService';
 
 const Types = {
@@ -41,7 +42,8 @@ const Types = {
         FAQApiClient: new AppServices.ServiceIdentifier<IFAQApiClient>("FAQApiClient"),
         StatementApiClient: new AppServices.ServiceIdentifier<IStatementApiClient>("StatementApiClient"),
         RecurringTradeRequestApiClient: new AppServices.ServiceIdentifier<IRecurringTradeRequestApiClient>("RecurringTradeRequestApiClient"),
-        TradeRequestApiClient: new AppServices.ServiceIdentifier<ITradeRequestApiClient>("TradeRequestApiClient")
+        TradeRequestApiClient: new AppServices.ServiceIdentifier<ITradeRequestApiClient>("TradeRequestApiClient"),
+        InstrumentApiClient: new AppServices.ServiceIdentifier<IInstrumentApiClient>("InstrumentApiClient")
     },
     Services: {
         AppAuthenticationService: AppServices.NeoTypes.Security.AuthenticationService.asType<HeaderTokenAuthService>(),

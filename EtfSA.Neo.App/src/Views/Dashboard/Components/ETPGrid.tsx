@@ -13,6 +13,7 @@ interface IETPGridComponentProps {
     data: AppPortfolioData;
     balance: PortfolioBalance;
     onWithdraw: (instrumentCode: string) => void;
+    onSwitch: (instrumentCode: string) => void;
 }
 
 @observer
@@ -47,7 +48,7 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                                     <Neo.Button isOutline disabled={!isFicad || !isReadyToInvest || item.valuePending ? true : false} 
                                                 tooltip={this.addToolTip(item.valuePending ? true : false, isFicad!, isReadyToInvest!)} menuItems={[
                                         {text: "Withdraw", onClick: () => this.props.onWithdraw(item.instrumentCode)},
-                                        {text: "Switch", onClick: () => this.switch(item)}]}>Transact</Neo.Button>
+                                        {text: "Switch", onClick: () => this.props.onSwitch(item.instrumentCode)}]}>Transact</Neo.Button>
                                 </NeoGrid.ButtonColumn>
                             </NeoGrid.Row>
                         )}
@@ -67,11 +68,6 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                 </Neo.Modal>
             </div>
         )
-    }
-
-    private switch(item: PortfolioInstrumentBalance) {
-
-        this.props.viewModel.oldSiteIntegration.redirect("sell/" + item.instrumentCode);
     }
 
     private addToolTip(hasPending: boolean, isFicad: boolean, isReadyToInvest: boolean){

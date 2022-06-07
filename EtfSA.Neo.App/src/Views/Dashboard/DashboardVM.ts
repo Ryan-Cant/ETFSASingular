@@ -3,17 +3,20 @@ import AppPortfolioData from '../../Models/Portfolio/AppPortfolioData';
 import { IGraphData } from '../../Models/Portfolio/GraphData';
 import { AppService, Types } from '../../Services/AppService';
 import ETInvestorVMBase from '../ETInvestorVMBase';
+import SwitchVM from "../Investor/Trades/SwitchVM";
 import WithdrawCashVM from '../Investor/Trades/WithdrawCashVM';
 import Dashboard from './Dashboard';
 
 export enum DashboardViewType {
     ETPs = "etps",
-    Withdrawal = "withdrawal"
+    Withdrawal = "withdrawal",
+    Switch = "switch"
 }
 
 EnumHelper.decorateEnum(DashboardViewType, d => {
     d.describe(DashboardViewType.ETPs, "ETPs");
     d.describe(DashboardViewType.Withdrawal, "Withdrawal");
+    d.describe(DashboardViewType.Switch, "Switch");
 })
 
 @NeoModel
@@ -48,6 +51,7 @@ export default class DashboardVM extends ETInvestorVMBase {
     }
 
     public withdrawCashVM : WithdrawCashVM | null = null;
+    public switchVM : SwitchVM | null = null;
 
     public async beginWithdraw(instrumentCode: string) {
         this.withdrawCashVM = this.registerViewModel(WithdrawCashVM);
@@ -55,6 +59,18 @@ export default class DashboardVM extends ETInvestorVMBase {
             var currentInstrument = this.portfolioBalance?.instruments.find(c => c.instrumentCode === instrumentCode) ?? null;
             this.withdrawCashVM!.setPortfolioInstrumentBalance(currentInstrument);
             await this.withdrawCashVM.initialise();   
+        }
+        else {
+            this.navigation.navigateToView(Dashboard)
+        }
+    }
+
+    public async beginSwitch(instrumentCode: string) {
+        this.switchVM = this.registerViewModel(SwitchVM);
+        if (this.portfolioBalance !== null) {
+            var currentInstrument = this.portfolioBalance?.instruments.find(c => c.instrumentCode === instrumentCode) ?? null;
+            this.switchVM!.setPortfolioInstrumentBalance(currentInstrument);
+            await this.switchVM.initialise();
         }
         else {
             this.navigation.navigateToView(Dashboard)
