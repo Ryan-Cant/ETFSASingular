@@ -118,7 +118,7 @@ export default class SwitchVM extends Views.ViewModelBase {
                         instrumentDetail.minimumRandValue = this.currentSwitch.tradeCosts.instrumentMinimumTradeValue;
                     } else {
                         instrumentDetail.minimumRandValue = this.currentSwitch.tradeCosts.modelPortfolioMinimumTradeValue;
-                        // Model portfolios won't have a buy price so don't make it a requirement
+                        // Model portfolios won't have a buy price, thus the estimated units shouldn't be validated
                         instrumentDetail.minimumEstimatedUnits = 0;
                     }
                     instrumentDetail.minimumRandValue = instrumentDetail.minimumRandValue > currentInstrument.buyPrice ? instrumentDetail.minimumRandValue : currentInstrument.buyPrice;
@@ -250,8 +250,8 @@ export default class SwitchVM extends Views.ViewModelBase {
         this.currentSwitch.InstrumentsToDetails = new List(InstrumentsToDetails);
         this.currentSwitch.tradeFees = new TradeFees(); 
         this.currentSwitch.amount = 0;
-        this.displayTradeCost = this.instrumentBalanceDetails!.hasTradeCosts;
         this.currentSwitch.InstrumentsToDetails.addNew();
+        this.displayTradeCost = this.instrumentBalanceDetails!.hasTradeCosts;
     }
 
     public navigateToDashboard(success: boolean = false) {
