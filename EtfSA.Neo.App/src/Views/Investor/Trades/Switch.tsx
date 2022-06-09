@@ -79,9 +79,8 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                 </div>
 
                                 <div className="mb-3 ml-4">
-                                    <h4>Total Costs for this Transaction</h4>
-
-                                    <div hidden={!viewModel.instrumentBalanceDetails!.hasTradeCosts}>
+                                    <div hidden={!viewModel.displayTradeCost}>
+                                        <h4>Total Costs for this Transaction</h4>
                                         <TradeCostDetails tradeFees={viewModel.currentSwitch.tradeFees}/>
                                     </div>
 

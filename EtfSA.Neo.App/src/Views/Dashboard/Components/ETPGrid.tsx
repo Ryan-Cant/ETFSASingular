@@ -2,7 +2,7 @@ import React from 'react';
 import { Neo, NeoGrid } from '@singularsystems/neo-react';
 import DashboardVM from '../DashboardVM';
 import AppPortfolioData from '../../../Models/Portfolio/AppPortfolioData';
-import { PortfolioBalance, PortfolioInstrumentBalance } from '../../../Models/Portfolio/PortfolioBalance';
+import { PortfolioBalance } from '../../../Models/Portfolio/PortfolioBalance';
 import { IGraphData } from '../../../Models/Portfolio/GraphData';
 import LineChart from './LineChart';
 import { observer } from 'mobx-react';
@@ -45,8 +45,8 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                                     <Neo.Button isOutline onClick={() => viewModel.showInstrumentGraphData(data, item.instrumentCode)}>View Graph</Neo.Button>
                                 </NeoGrid.Column>
                                 <NeoGrid.ButtonColumn>
-                                    <Neo.Button isOutline disabled={!isFicad || !isReadyToInvest || item.valuePending ? true : false} 
-                                                tooltip={this.addToolTip(item.valuePending ? true : false, isFicad!, isReadyToInvest!)} menuItems={[
+                                    <Neo.Button isOutline disabled={!isFicad || !isReadyToInvest || item.valuePending ? true : false || meta.valueAvailable.value <= 0} 
+                                                tooltip={this.addToolTip(item.valuePending ? true : false, isFicad!, isReadyToInvest!, meta.valueAvailable.value > 0)} menuItems={[
                                         {text: "Withdraw", onClick: () => this.props.onWithdraw(item.instrumentCode)},
                                         {text: "Switch", onClick: () => this.props.onSwitch(item.instrumentCode)}]}>Transact</Neo.Button>
                                 </NeoGrid.ButtonColumn>
@@ -70,8 +70,8 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
         )
     }
 
-    private addToolTip(hasPending: boolean, isFicad: boolean, isReadyToInvest: boolean){
-        return hasPending ? StringConstants.pendingTradesTooltip : ( !isFicad ? StringConstants.notFicadTooltip : (!isReadyToInvest ? StringConstants.notReadyToInvestTooltip : ""))
+    private addToolTip(hasPending: boolean, isFicad: boolean, isReadyToInvest: boolean, hasAvailableValue: boolean){
+        return hasPending ? StringConstants.pendingTradesTooltip : ( !isFicad ? StringConstants.notFicadTooltip : (!isReadyToInvest ? StringConstants.notReadyToInvestTooltip : (!hasAvailableValue ? StringConstants.noValueAvailable : "")))
     }
-
+    
 }

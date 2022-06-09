@@ -156,9 +156,9 @@ export class Switch extends APIModelBase {
             rule.addError("Please choose an instrument to switch with.");
         } else {
             if (this.amount <= 0) {
-                rule.addError("The amount entered is too low. Please enter a higher amount.");
+                rule.addError("The amounts entered is too low. Please enter a higher amounts.");
             } else if (this.amount < this.tradeFees.totalFees) {
-                rule.addError("The withdrawal amount is lower than the total fees. Please enter a higher amount.");
+                rule.addError("The withdrawal amounts is lower than the total fees. Please enter a higher amounts.");
             } else if (this.amount > this.valueAvailable) {
                 rule.addError("The total withdrawal amount exceeds the available holdings. Please enter lower amounts.");
             }
@@ -188,7 +188,7 @@ export class InstrumentsToDetails extends ModelBase {
     // Client only properties / methods
 
     @Attributes.NoTracking()
-    public percentage: number = 0.00;
+    public percentage: number = 0;
 
     @Attributes.NoTracking()
     public estimatedUnits: number = 0;
@@ -200,13 +200,16 @@ export class InstrumentsToDetails extends ModelBase {
     public minimumPercentageValue: number = 0;
 
     @Attributes.NoTracking()
+    public minimumEstimatedUnits: number = 1;
+
+    @Attributes.NoTracking()
     public tradeFees = new TradeFees();
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
 
-        rules.failWhen(c => c.amount <= 0, "The rand amount needs to be more than 0.");
-        rules.failWhen(c => c.estimatedUnits < 1, "Estimated units need to be more than 1, please increase the amount for this instrument or choose a different instrument.");
+        rules.failWhen(c => c.amount <= 0, "The amount entered is too low. Please enter a higher amount.");
+        rules.failWhen(c => c.estimatedUnits < c.minimumEstimatedUnits, `Estimated units need to be more than ${this.minimumEstimatedUnits}, please increase the amount for this instrument or choose a different instrument.`);
         rules.failWhen(c => c.amount < c.minimumRandValue, "Minimum amount not reached for this instrument. Please enter a higher amount.")
         rules.failWhen(c => c.percentage < c.minimumPercentageValue, "Minimum percentage not reached for this instrument. Please enter a higher percentage.")
         rules.failWhen(c => c.instrumentID_To === 0 || c.instrumentID_To === null, "Please choose an instrument.")
