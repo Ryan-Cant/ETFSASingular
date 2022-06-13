@@ -573,11 +573,17 @@ Namespace Investors
       End Get
     End Property
 
-    Private _Username As String
-    Public ReadOnly Property Username As String
+    Public Shared UsernameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Username, "Username", "")
+    ''' <summary>
+    ''' Gets the Import Name
+    ''' </summary>
+    Public Property Username() As String
       Get
-        Return _Username
+        Return GetProperty(UsernameProperty)
       End Get
+      Set(ByVal Value As String)
+        SetProperty(UsernameProperty, Value)
+      End Set
     End Property
 
 #End Region
@@ -874,7 +880,7 @@ Namespace Investors
           LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(35))
           LoadProperty(ForeignInvestorProperty, .GetBoolean(36))
           LoadProperty(TaxDocumentIDProperty, .GetValue(37))
-          _Username = .GetString(38)
+          LoadProperty(UsernameProperty, .GetString(38))
           LoadProperty(ImportNameProperty, .GetString(39))
           LoadProperty(AddressDocumentIDProperty, .GetValue(40))
         End With

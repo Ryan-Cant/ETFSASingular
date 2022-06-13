@@ -5,6 +5,7 @@ Imports System.Linq
 Imports Singular.Web
 Imports System.Windows.Forms
 Imports ET.Lib.CommonData.Enums
+Imports ET.Lib.Security
 
 Public Class DocumentAuthorisation
   Inherits ETPageBase(Of DocumentAuthorisationVM)
@@ -19,6 +20,7 @@ Public Class DocumentAuthorisationVM
   Public Property SelectedInvestor As Documents.ROInvestor
 
   Public Property InvestorList As InvestorList
+  Public Property UserList As UserList
 
   Public Property SelectedHistory As Investor
 
@@ -31,12 +33,15 @@ Public Class DocumentAuthorisationVM
 
   Public Property UserIsInRollInd As Boolean
 
+  Public Property Username As String
+
   Protected Overrides Sub Setup()
     MyBase.Setup()
 
     UserIsInRollInd = ET.Lib.Security.ETWebSecurity.CurrentIdentity.IsInRole("Maintenance.Document Upload")
     ROInvestorList = Documents.ROInvestorList.GetROInvestorList(Nothing)
     ClientDataProvider.AddDataSource("BankList", ET.Lib.CommonData.Lists.BankList, False)
+    'UserList = UserList.GetItem
 
   End Sub
 
@@ -74,6 +79,7 @@ Public Class DocumentAuthorisationVM
 
         Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
         Dim newInvHistory As InvestorHistory = InvHistoryList.AddNew
+
 
         With newInvHistory
           .InvestorID = investor.InvestorID
@@ -114,15 +120,23 @@ Public Class DocumentAuthorisationVM
     End If
 
     Dim cProc As New Singular.CommandProc(
-      "CmdProcs.cmdCheckEmailAddress",
-      {"@EmailAddress", "@InvestorID"},
-      {investor.EmailAddress, investor.InvestorID})
+      "CmdProcs.cmdCheckForDuplicates",
+      {"@EmailAddress", "@IDNo", "@Username", "@InvestorID"},
+      {investor.EmailAddress, investor.IDNo, investor.Username, investor.InvestorID})
     cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
 
     Dim result = cProc.Execute()
 
     If result.DataRow IsNot Nothing Then
-      Return New Singular.Web.Result(False, "This email already exists in the system. Please use a unique email address.")
+      Dim duplicateNumber = result.DataRow.Item(0).ToString
+      Select Case duplicateNumber
+        Case 1
+          Return New Singular.Web.Result(False, "This email already exists in the system. Please use a unique email address")
+        Case 2
+          Return New Singular.Web.Result(False, "This username already exists in the system. Please use a unique username")
+        Case Else
+          Return New Singular.Web.Result(False, "This ID number already exists in the system. Please use a unique ID number")
+      End Select
     Else
       Return New Singular.Web.Result(True)
     End If
@@ -159,6 +173,8 @@ Public Class DocumentAuthorisationVM
           .ChangeStatus = InvestorChangeStatus.Pending
           .RequiresInvestmentAdvice = investor.RequiresInvestmentAdvice
           .IDTypeID = investor.IDTypeID
+          'Add them to the 
+          .Username = investor.Username
         End With
 
         InvHistoryList.Save()

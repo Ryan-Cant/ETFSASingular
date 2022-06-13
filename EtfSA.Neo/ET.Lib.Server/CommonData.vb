@@ -407,6 +407,12 @@ Public Class CommonData
       CreateNew = 2
     End Enum
 
+    Public Enum duplicateTypes As Integer
+      Email = 1
+      Username = 2
+      IDNo = 3
+    End Enum
+
   End Class
 
   Shared Sub New()
