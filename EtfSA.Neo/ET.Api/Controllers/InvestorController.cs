@@ -505,9 +505,17 @@
 
       investor.IDTypeID = (int)command.IDType;
       investor.ForeignInvestor = command.IDType == IDType.Passport;
-      investor.BirthDate = command.BirthDate;
-      // Gender is set when the ID is set
       investor.IDNo = command.IdNo;
+      if (investor.Gender == string.Empty || investor.ForeignInvestor)
+      {
+        investor.Gender = command.Gender.ToString();
+        if (investor.Gender == "Male") {
+          investor.Title = "Mr";
+        } else {
+          investor.Title = "Ms";
+        }
+      }
+      investor.BirthDate = command.BirthDate;
       investor.CountryID = command.CountryId != null ? command.CountryId : (int)ET.Lib.CommonData.Enums.Country.SouthAfrica;
       
       Singular.Documents.Document file;
