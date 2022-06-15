@@ -238,27 +238,14 @@ Namespace API.GlobalAPI
       Return "/rest/party/people"
     End Function
 
-    Public Sub PrepareAddressLinesforTAU()
-      Dim arrAddress As New List(Of String)
-      Dim newArr As New List(Of String)
-
-      arrAddress.AddRange({Me.physical_address.line1, Me.physical_address.line2, Me.physical_address.line3})
-
-      For Each line In arrAddress
-        If Not String.IsNullOrWhiteSpace(line) Then
-          newArr.Add(line)
-        End If
-      Next
-
-      Dim indexesToAdd = arrAddress.Count - newArr.Count
-      For index = 1 To indexesToAdd
-        newArr.Add("")
-      Next
+    Private Sub PrepareAddressLinesforTAU()
+      Dim addressLineList As New List(Of String)({Me.physical_address.line1, Me.physical_address.line2, Me.physical_address.line3})
+      Dim arrAddressLine = addressLineList.Where(Function(c) Not String.IsNullOrWhiteSpace(c)).ToArray()
 
       With physical_address
-        .line1 = newArr.ElementAt(0)
-        .line2 = newArr.ElementAt(1)
-        .line3 = newArr.ElementAt(2)
+        .line1 = If(arrAddressLine.Count > 0, arrAddressLine(0), String.Empty)
+        .line2 = If(arrAddressLine.Count > 1, arrAddressLine(1), String.Empty)
+        .line3 = If(arrAddressLine.Count > 2, arrAddressLine(2), String.Empty)
       End With
 
     End Sub
