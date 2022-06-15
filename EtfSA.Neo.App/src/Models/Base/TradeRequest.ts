@@ -1,5 +1,6 @@
-import { Attributes, NeoModel, Rules, Utils, Validation } from '@singularsystems/neo-core';
+import { Attributes, List, NeoModel, Rules, Utils, Validation } from '@singularsystems/neo-core';
 import APIModelBase from '../Library/APIModelBase';
+import { InstrumentsToDetails } from "./InstrumentsToDetails";
 import TradeCost, { TradeFees } from './TradeCost';
 
 export class TradeRequests {
@@ -124,8 +125,7 @@ export class Switch extends APIModelBase {
     @Attributes.Integer()
     public instrumentID_From: number = 0;
 
-    @Attributes.Integer()
-    public instrumentID_To: number = 0;
+    public instrumentsToDetails = new List(InstrumentsToDetails);
 
     @Attributes.Float()
     public amount: number = 0;
@@ -134,9 +134,42 @@ export class Switch extends APIModelBase {
 
     // Client only properties / methods
 
+    @Attributes.NoTracking()
+    public tradeCosts = new TradeCost();
+    
+    @Attributes.NoTracking()
+    public tradeFees = new TradeFees();
+
+    @Attributes.NoTracking()
+    public valueAvailable: number = 0;
+
+    @Attributes.NoTracking()
+    public instrumentName: string = "";
+
+    @Attributes.NoTracking()
+    public hasTradeCosts: boolean = true;
+
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
+
+        Switch.validTradeRules = rules.add(this.validTradeRules);
     }
+
+    private validTradeRules (rule: Validation.IRuleContext) {
+        if (this.instrumentsToDetails.length < 1) {
+            rule.addError("Please choose an instrument to switch with.");
+        } else {
+            if (this.amount <= 0) {
+                rule.addError("The amounts entered are too low. Please enter higher amounts.");
+            } else if (this.amount < this.tradeFees.totalFees) {
+                rule.addError("The withdrawal amounts are lower than the total fees. Please enter higher amounts.");
+            } else if (this.amount > this.valueAvailable) {
+                rule.addError("The total withdrawal amount exceeds the available holdings. Please enter lower amounts.");
+            }
+        }
+    }
+
+    public static validTradeRules: Validation.IRule | null = null;
 
     public toString(): string {
         if (this.isNew || !this.otp) {

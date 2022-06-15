@@ -21,6 +21,7 @@ import PieChart from './Components/PieChart';
 import StringConstants from '../../Services/StringConstants';
 import WithdrawCash from '../Investor/Trades/WithdrawCash';
 import { BreadCrumbItem } from '@singularsystems/neo-react/dist/Routing/BreadCrumbItem';
+import Switch from "../Investor/Trades/Switch";
 
 class DashboardParams {
     viewType = {}
@@ -41,6 +42,8 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
 
         if (this.viewParams.viewType.value === DashboardViewType.Withdrawal && this.viewParams.instrumentCode !== null) {
             this.viewModel.beginWithdraw(this.viewParams.instrumentCode.asString());
+        } else if (this.viewParams.viewType.value === DashboardViewType.Switch && this.viewParams.instrumentCode !== null) {
+            this.viewModel.beginSwitch(this.viewParams.instrumentCode.asString());
         } else if (this.viewModel.withdrawCashVM !== null) {
             this.viewModel.withdrawCashVM = null;
         }
@@ -108,10 +111,15 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                                         <>
                                             {viewModel.viewType === DashboardViewType.ETPs && 
                                                 <ETPGrid viewModel={viewModel} data={portfolioData} balance={portfolioBalance} 
-                                                onWithdraw={instrumentCode => this.viewParams.setValues({viewType: DashboardViewType.Withdrawal, instrumentCode: instrumentCode })}/>}
+                                                onWithdraw={instrumentCode => this.viewParams.setValues({viewType: DashboardViewType.Withdrawal, instrumentCode: instrumentCode })}
+                                                onSwitch={instrumentCode => this.viewParams.setValues({viewType: DashboardViewType.Switch, instrumentCode: instrumentCode })}/>}
 
                                             {viewModel.viewType === DashboardViewType.Withdrawal && viewModel.withdrawCashVM !== null &&
                                                 <WithdrawCash viewModel={viewModel.withdrawCashVM}/>
+                                            }
+
+                                            {viewModel.viewType === DashboardViewType.Switch && viewModel.switchVM !== null &&
+                                                <Switch viewModel={viewModel.switchVM}/>
                                             }
                                         </>}
                                 </>}

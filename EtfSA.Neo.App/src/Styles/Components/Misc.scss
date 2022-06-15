@@ -225,3 +225,20 @@ div.form-group {
         border-radius: 5px;
     }
 }
+
+.react-select-bs {
+    flex-grow: 1;
+
+    .react-select-bs__control {
+        border: 1px solid $form-border;
+        border-radius: 1px;
+        min-height: calc(1.5em + .75rem + 2px);
+
+        &.react-select-bs__control--menu-is-open, &.react-select-bs__control--is-focused {
+            color: #495057;
+            border-color: $input-focus-border-color;
+            outline: 0;
+            box-shadow: $input-focus-box-shadow;
+        }
+    }
+}

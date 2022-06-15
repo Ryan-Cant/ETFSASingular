@@ -48,5 +48,15 @@
     /// Limit of annual contributions to tax free account
     /// </summary>
     public decimal AnnualContributionLimit { get; set; }
+
+    /// <summary>
+    /// The minimum value a model portfolio instrument can be traded for
+    /// </summary>
+    public int ModelPortfolioMinimumTradeValue { get; set; }
+
+    /// <summary>
+    /// The minimum value a etf instrument can be traded for
+    /// </summary>
+    public int InstrumentMinimumTradeValue { get; set; }
   }
 }

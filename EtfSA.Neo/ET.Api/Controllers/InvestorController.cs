@@ -546,5 +546,25 @@
         }
       }
     }
+
+    /// <summary>
+    /// This methods returns the current logged in Investor's details needed for the OTP.
+    /// </summary>
+    [HttpGet]
+    [Route("GetInvestorOTPDetails")]
+    public Models.InvestorOTPDetails GetInvestorOTPDetails()
+    {
+      var Investor = Lib.Investors.Investor.GetInvestor();
+
+      var InvestorModel = new Models.InvestorOTPDetails()
+      {
+        EmailAddress = Investor.EmailAddress,
+        CellNo = Investor.CellNo,
+        OTPMethod = (int)Investor.InvestorCommunicationPreferenceList.GetItemByType((int)ET.Lib.CommonData.Enums.CommunicationTypes.OTP).CommunicationPreferenceTypeID,
+      };
+
+      return InvestorModel;
+    }
+
   }
 }
