@@ -86,7 +86,7 @@ export interface IInvestorApiClient {
     /**
      * This methods returns the current logged in Investor's details needed for the OTP.
      */
-     getInvestorOTPDetails(includeBankDetail: boolean): AxiosPromise<Model.PlainTrackedObject<InvestorOTPDetails>>;
+     getInvestorOTPDetails(): AxiosPromise<Model.PlainTrackedObject<InvestorOTPDetails>>;
 }
 
 @injectable()
@@ -148,7 +148,7 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
         return this.axios.post(`${this.apiPath}/investor-identity`, command);
     }
 
-    public getInvestorOTPDetails(includeBankDetail: boolean): AxiosPromise<Model.PlainTrackedObject<InvestorOTPDetails>> {
-        return this.axios.get(`${this.apiPath}/GetInvestorOTPDetails?includeBankDetail=${includeBankDetail}`);
+    public getInvestorOTPDetails(): AxiosPromise<Model.PlainTrackedObject<InvestorOTPDetails>> {
+        return this.axios.get(`${this.apiPath}/GetInvestorOTPDetails`);
     }
 }

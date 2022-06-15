@@ -46,7 +46,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                                     bind={item.meta.instrumentID_To}      
                                                     displayMember="instrumentName"
                                                     valueMember="instrumentID"
-                                                    onItemSelected={() => viewModel.onInstrumentSelect(item)}
+                                                    onItemSelected={() => viewModel.onInstrumentSelected(item)}
                                                     items={viewModel.toInstruments}
                                                 />
                                             </NeoGrid.Column>
