@@ -22,7 +22,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
         return (
             <div className="transaction-page">
 
-                <h3 className="page-header">{"Switching from " + viewModel.instrumentBalanceDetails!.instrument + " to:"}</h3>
+                <h3 className="page-header">{"Switching from " + viewModel.currentSwitch.instrumentName + " to:"}</h3>
 
                 <div className="page-container mt-4">
 
@@ -33,7 +33,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                             <Neo.Form model={viewModel.currentSwitch} onSubmit={ () => viewModel.showOtp() } className="p-2">
 
                                 <div className="mb-3">
-                                    <NeoGrid.Grid items={viewModel.currentSwitch.InstrumentsToDetails} addButton={{text: "Add Instrument"}} className="mb-1"
+                                    <NeoGrid.Grid items={viewModel.currentSwitch.instrumentsToDetails} addButton={{text: "Add Instrument"}} className="mb-1"
                                         footerButtons={() =>
                                             <div className="link-medium pt-2">
                                                 <Neo.Link onClick={() => viewModel.switchPreferedProportions()}>{viewModel.isPercentage ? "Switch To % Value" : "Switch To Rand Value (R)"}</Neo.Link>
@@ -46,7 +46,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                                     bind={item.meta.instrumentID_To}      
                                                     displayMember="instrumentName"
                                                     valueMember="instrumentID"
-                                                    onItemSelected={() => viewModel.checkInstrument(item)}
+                                                    onItemSelected={() => viewModel.onInstrumentSelect(item)}
                                                     items={viewModel.toInstruments}
                                                 />
                                             </NeoGrid.Column>
@@ -79,7 +79,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                 </div>
 
                                 <div className="mb-3 ml-4">
-                                    <div hidden={!viewModel.displayTradeCost}>
+                                    <div hidden={!viewModel.hasTradeCosts}>
                                         <h4>Total Costs for this Transaction</h4>
                                         <TradeCostDetails tradeFees={viewModel.currentSwitch.tradeFees}/>
                                     </div>

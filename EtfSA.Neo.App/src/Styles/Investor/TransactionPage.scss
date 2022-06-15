@@ -29,8 +29,10 @@
         }
     }
 
-    .link-medium {
-        float: right;
+    .neo-grid-button-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
     }
 }
 

@@ -437,7 +437,7 @@ Namespace Integration
                 With tr_to
                   .ProcessBalanceCheck = False
                   .InstrumentID = instrument.InstrumentID_To
-                  .Amount = Abs(instrument.amount)
+                  .Amount = Abs(Math.Round(instrument.Amount, 2))
                 End With
                 .Add(tr_to)
               Next

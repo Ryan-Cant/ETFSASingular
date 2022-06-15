@@ -1,5 +1,6 @@
-import { Attributes, List, ModelBase, NeoModel, Rules, Utils, Validation } from '@singularsystems/neo-core';
+import { Attributes, List, NeoModel, Rules, Utils, Validation } from '@singularsystems/neo-core';
 import APIModelBase from '../Library/APIModelBase';
+import { InstrumentsToDetails } from "./InstrumentsToDetails";
 import TradeCost, { TradeFees } from './TradeCost';
 
 export class TradeRequests {
@@ -124,7 +125,7 @@ export class Switch extends APIModelBase {
     @Attributes.Integer()
     public instrumentID_From: number = 0;
 
-    public InstrumentsToDetails = new List(InstrumentsToDetails);
+    public instrumentsToDetails = new List(InstrumentsToDetails);
 
     @Attributes.Float()
     public amount: number = 0;
@@ -142,6 +143,12 @@ export class Switch extends APIModelBase {
     @Attributes.NoTracking()
     public valueAvailable: number = 0;
 
+    @Attributes.NoTracking()
+    public instrumentName: string = "";
+
+    @Attributes.NoTracking()
+    public hasTradeCosts: boolean = true;
+
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
 
@@ -149,7 +156,7 @@ export class Switch extends APIModelBase {
     }
 
     private validTradeRules (rule: Validation.IRuleContext) {
-        if (this.InstrumentsToDetails.length < 1) {
+        if (this.instrumentsToDetails.length < 1) {
             rule.addError("Please choose an instrument to switch with.");
         } else {
             if (this.amount <= 0) {
@@ -170,45 +177,5 @@ export class Switch extends APIModelBase {
         } else {
             return this.otp;
         }
-    }
-}
-
-@NeoModel
-export class InstrumentsToDetails extends ModelBase {
-
-    @Attributes.Integer()
-    public instrumentID_To: number = 0;
-
-    @Attributes.Float()
-    public amount: number = 0;
-
-    // Client only properties / methods
-
-    @Attributes.NoTracking()
-    public percentage: number = 0;
-
-    @Attributes.NoTracking()
-    public estimatedUnits: number = 0;
-    
-    @Attributes.NoTracking()
-    public minimumRandValue: number = 0;
-
-    @Attributes.NoTracking()
-    public minimumPercentageValue: number = 0;
-
-    @Attributes.NoTracking()
-    public minimumEstimatedUnits: number = 1;
-
-    @Attributes.NoTracking()
-    public tradeFees = new TradeFees();
-
-    protected addBusinessRules(rules: Validation.Rules<this>) {
-        super.addBusinessRules(rules);
-
-        rules.failWhen(c => c.amount <= 0, "The amount entered is too low. Please enter a higher amount.");
-        rules.failWhen(c => c.estimatedUnits < c.minimumEstimatedUnits, `Estimated units need to be more than ${this.minimumEstimatedUnits}, please increase the amount for this instrument or choose a different instrument.`);
-        rules.failWhen(c => c.amount < c.minimumRandValue, "Minimum amount has not been reached for this instrument. Please enter a higher amount.")
-        rules.failWhen(c => c.percentage < c.minimumPercentageValue, "Minimum percentage has not been reached for this instrument. Please enter a higher percentage.")
-        rules.failWhen(c => c.instrumentID_To === 0 || c.instrumentID_To === null, "Please choose an instrument.")
     }
 }

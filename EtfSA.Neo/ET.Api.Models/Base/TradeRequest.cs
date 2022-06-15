@@ -49,7 +49,7 @@
     public class InstrumentsToDetails
     {
       public int InstrumentID_To { get; set; }
-      public decimal amount { get; set; }
+      public decimal Amount { get; set; }
     }
   }
 }
