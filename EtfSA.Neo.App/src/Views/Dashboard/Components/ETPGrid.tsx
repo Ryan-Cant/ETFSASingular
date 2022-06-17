@@ -47,7 +47,7 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                                 <NeoGrid.ButtonColumn>
                                     <Neo.Button isOutline disabled={!isFicad || !isReadyToInvest || item.valuePending ? true : false || meta.valueAvailable.value <= 0} 
                                                 tooltip={this.addToolTip(item.valuePending ? true : false, isFicad!, isReadyToInvest!, meta.valueAvailable.value > 0)} menuItems={[
-                                        {text: "Buy More", onClick: () => this.purchase(item)},
+                                        {text: "Buy More", onClick: () => this.purchase(item.instrumentCode)},
                                         {text: "Withdraw", onClick: () => this.props.onWithdraw(item.instrumentCode)},
                                         {text: "Switch", onClick: () => this.props.onSwitch(item.instrumentCode)}]}>Transact</Neo.Button>
                                 </NeoGrid.ButtonColumn>
@@ -75,8 +75,8 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
         return hasPending ? StringConstants.pendingTradesTooltip : ( !isFicad ? StringConstants.notFicadTooltip : (!isReadyToInvest ? StringConstants.notReadyToInvestTooltip : (!hasAvailableValue ? StringConstants.noValueAvailable : "")))
     }
 
-    private purchase(item: PortfolioInstrumentBalance) {
-        this.props.viewModel.oldSiteIntegration.redirect("invest/" + item.instrumentCode);
+    private purchase(instrumentCode: string) {
+        this.props.viewModel.oldSiteIntegration.redirect("invest/" + instrumentCode);
     }
     
 }
