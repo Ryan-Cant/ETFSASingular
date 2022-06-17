@@ -178,4 +178,22 @@ export class Switch extends APIModelBase {
             return this.otp;
         }
     }
+    
+    public setTradeFees() {
+        var totalInstrumentToTradeFees = new TradeFees();
+
+        // Calculate fees for each instrument to
+        this.instrumentsToDetails.forEach(e => {
+            totalInstrumentToTradeFees.brokerage = totalInstrumentToTradeFees.brokerage + e.tradeFees.brokerage;
+            totalInstrumentToTradeFees.vat = totalInstrumentToTradeFees.vat + e.tradeFees.vat;
+            totalInstrumentToTradeFees.strateFee = totalInstrumentToTradeFees.strateFee + e.tradeFees.strateFee;
+        });
+
+        // Calculate fees for the instrument from
+        this.tradeFees = this.hasTradeCosts ? this.tradeCosts.getFees(this.amount) : new TradeFees();
+        this.tradeFees.brokerage = this.tradeFees.brokerage + totalInstrumentToTradeFees.brokerage;
+        this.tradeFees.vat = this.tradeFees.vat + totalInstrumentToTradeFees.vat;
+        this.tradeFees.strateFee = this.tradeFees.strateFee + totalInstrumentToTradeFees.strateFee;
+    }
+
 }
