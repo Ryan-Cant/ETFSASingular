@@ -1,6 +1,6 @@
 import { ModelBase, NeoModel } from "@singularsystems/neo-core";
 import { injectable } from "inversify";
-import Investor from "../Models/Registration/Investor";
+import InvestorOTPDetails from "../Models/Base/InvestorOTPDetails";
 import { AppService, Types } from "./AppService";
 
 @injectable()
@@ -12,10 +12,10 @@ export default class OtpService extends ModelBase {
     }
 
     public currentModel: OtpModel | null = null;
-    public currentInvestor: Investor | null = null;
+    public currentInvestor: InvestorOTPDetails | null = null;
     private _promiseResolver: ((value: IShowOtpResult) => void) | null = null;
 
-    public showOtpModal(investor: Investor, sendOtp: boolean = false) : Promise<IShowOtpResult> {
+    public showOtpModal(investor: InvestorOTPDetails, sendOtp: boolean = false) : Promise<IShowOtpResult> {
         this.currentInvestor = investor;
         this.currentModel = new OtpModel();
         if (sendOtp) {

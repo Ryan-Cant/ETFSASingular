@@ -1,5 +1,6 @@
 ﻿Imports System.Math
 Imports ET.Api.Models
+Imports ET.Api.Models.TradeRequests
 Imports ET.Lib.API
 Imports ET.Lib.API.GlobalAPI.Contract
 Imports ET.Lib.Investors
@@ -404,10 +405,9 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, InstrumentID_To As Integer, Amount As Decimal) As Trades.TradeBatch
+    Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, InstrumentsToDetails As List(Of InstrumentsToDetails), Amount As Decimal) As Trades.TradeBatch
 
       Try
-
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
@@ -432,14 +432,15 @@ Namespace Integration
               End With
               .Add(tr_from)
 
-              Dim tr_to As Trades.TradeRequest = .AddNew()
-              With tr_to
-                .ProcessBalanceCheck = False
-                .InstrumentID = InstrumentID_To
-                .Amount = Abs(Amount)
-              End With
-              .Add(tr_to)
-
+              For Each instrument In InstrumentsToDetails
+                Dim tr_to As Trades.TradeRequest = .AddNew()
+                With tr_to
+                  .ProcessBalanceCheck = False
+                  .InstrumentID = instrument.InstrumentID_To
+                  .Amount = Abs(Math.Round(instrument.Amount, 2))
+                End With
+                .Add(tr_to)
+              Next
             End With
 
           End With

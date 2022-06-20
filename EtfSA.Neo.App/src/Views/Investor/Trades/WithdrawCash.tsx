@@ -20,7 +20,7 @@ export default class WithdrawCash extends React.Component<IWithdrawCashProps> {
         const viewModel = this.props.viewModel;
 
         return (
-            <div className="sell-page">
+            <div className="transaction-page">
                 <h3 className="page-header">{"Withdraw from " + viewModel.instrumentBalanceDetails!.instrument}</h3>
 
                 <div className="page-container mt-4">

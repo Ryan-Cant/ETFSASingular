@@ -74,6 +74,12 @@ Namespace SystemSettings
     <Category("Trade Cost"), Display(Description:="Financial Advise Fee Percentage")>
     Public Property FinancialAdviseFeePercentage As Decimal
 
+    <Category("Trade Cost"), Display(Description:="The minimum value a model portfolio can be traded for.")>
+    Public Property ModelPortfolioMinimumTradeValue As Integer
+
+    <Category("Trade Cost"), Display(Description:="The minimum value a etf instrument can be traded for.")>
+    Public Property InstrumentMinimumTradeValue As Integer
+
 #End Region
 
 #Region " Tau Settings "

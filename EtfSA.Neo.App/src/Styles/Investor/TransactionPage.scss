@@ -1,4 +1,4 @@
-.sell-page {
+.transaction-page {
 
     .page-header {
         font-weight: bold;
@@ -27,6 +27,12 @@
             font-weight: bold;
             font-size: x-large;
         }
+    }
+
+    .neo-grid-button-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
     }
 }
 

@@ -42,7 +42,7 @@ export default class TradeRequestApiClient extends Data.ApiClientBase implements
     }
 
     public switch(Model: Model.PartialPlainObject<Switch>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}`, Model);
+        return this.axios.post(`${this.apiPath}/Switch`, Model);
     }
 
     // Client only properties / methods
