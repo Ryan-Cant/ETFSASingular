@@ -386,6 +386,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Dlls\System.Net.Http.Formatting.dll" />
+    <Content Include="SQL Scripts\ETR-162 20220622.sql" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Singular.Server\Singular.Server.472.vbproj">
