@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package>
+	<metadata>
+		<id>EtfSA.Neo.App.UAT</id>
+		<version>$version$</version>
+		<authors>Singular Systems (Pty) Ltd</authors>
+		<owners>Singular Systems (Pty) Ltd</owners>
+		<requireLicenseAcceptance>false</requireLicenseAcceptance>
+		<description>The React App front end for EtfSA</description>
+		<releaseNotes>UI upgrades and bug fixes</releaseNotes>
+		<copyright>Copyright 2022</copyright>
+	</metadata>
+	<files>
+		<file src=".\build\**\*.*" target="\" />				
+	</files>
+</package>

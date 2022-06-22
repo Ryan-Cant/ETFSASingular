@@ -1,9 +1,6 @@
-import { List, Misc, ModalUtils, NeoModel } from '@singularsystems/neo-core';
+import { Misc, ModalUtils, NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
-import { AxiosError } from "axios";
 import { injectable } from 'inversify';
-import APIResponse from '../../../Models/APIResponse';
-import APIValidationMessage from "../../../Models/APIValidationMessage";
 import InvestorBankDetail from '../../../Models/Base/InvestorBankDetail';
 import { TradeFees } from '../../../Models/Base/TradeCost';
 import { Sale } from '../../../Models/Base/TradeRequest';
@@ -11,6 +8,7 @@ import { NotificationDuration } from '../../../Models/Enums/NotificationDuration
 import { PortfolioInstrumentBalance } from '../../../Models/Portfolio/PortfolioBalance';
 import Investor from '../../../Models/Registration/Investor';
 import { AppService, Types } from '../../../Services/AppService';
+import StringConstants from "../../../Services/StringConstants";
 import Home from '../../Dashboard/Dashboard';
 
 @injectable()
@@ -47,7 +45,7 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
             const investorResult = await this.taskRunner.waitFor(this.investorApiClient.getInvestor());
             this.investor = Investor.fromJSObject<Investor>(investorResult.data);
             if (!this.investor) {
-                this.notifications.addDanger("Error loading investor", "An error occured when opening the withdrawal page. Please contact ETFSA by email using hub@etfsa.co.za.", NotificationDuration.Long);
+                this.notifications.addDanger("Error loading investor", StringConstants.getErrorNotificationText("opening the withdrawal page"), NotificationDuration.Long);
                 this.navigateToDashboard();
             }
         }
@@ -55,7 +53,7 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
 
     public setPortfolioInstrumentBalance(portfolioInstrumentBalance: PortfolioInstrumentBalance | null){
         if (portfolioInstrumentBalance === null) {
-            this.notifications.addDanger("Error loading portfolio", "An error occured when opening the withdrawal page. Please contact ETFSA by email using hub@etfsa.co.za.", NotificationDuration.Long);
+            this.notifications.addDanger("Error loading portfolio", StringConstants.getErrorNotificationText("opening the withdrawal page"), NotificationDuration.Long);
             this.navigateToDashboard();
         } else {
             this.instrumentBalanceDetails = portfolioInstrumentBalance;
@@ -97,30 +95,18 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
         this.isWithdrawAll = this.isWithdrawAll ? false : true;
     }
 
-    public async SubmitSale() {
+    private async SubmitSale() {
         if (this.instrumentBalanceDetails !== null && this.portfolioTypeID !== null) {
-            try {
-                // Populate sell instruction
-                this.currentSale.instrumentID = this.instrumentBalanceDetails.instrumentID;
-                this.currentSale.portfolioTypeID = this.portfolioTypeID!;
+            // Populate sell instruction
+            this.currentSale.instrumentID = this.instrumentBalanceDetails.instrumentID;
+            this.currentSale.portfolioTypeID = this.portfolioTypeID!;
 
-                // Check OTP then submit sell instruction
-                const newSellInstruction = this.currentSale.toJSObject();
-                await this.taskRunner.run(async () => {
-                    var sellRequest = await this.tradeRequestApiClient.sale(newSellInstruction);
-                    APIResponse.fromJSObject<APIResponse>(sellRequest.data);
-                    this.otpService.currentModel = null;
-                    this.showSuccessModal = true;
-                });
-            }
-            catch (e) {
-                if ((e as AxiosError).isAxiosError) {
-                    const axiosError = e as AxiosError;
-                    const errors = axiosError.response!.data.apiValidationMessageList as List<APIValidationMessage>;
-                    var isOtpError: boolean = false;
-
-                    errors.forEach(error => {
-                        var errorDetail = error.detail.toLocaleLowerCase();
+            // Check OTP then submit sell instruction
+            const newSellInstruction = this.currentSale.toJSObject();
+            await this.taskRunner.run(async (options) => {
+                options.onError = (e) => {
+                    if (!e.isServerError) {
+                        var errorDetail = e.body.toLocaleLowerCase();
                         if (errorDetail.includes("otp")) {
                             if (errorDetail.includes("locked out")) {
                                 this.otpService.currentModel = null;
@@ -128,15 +114,15 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
                             } else {
                                 this.showOtp(false);
                             }
-                            isOtpError = true;
-                        }
-                    });
-
-                    if (!isOtpError) {
-                        this.notifications.addWarning("OTP", "An issue occurred during the submission of your OTP, please try again or contact ETFSA by email using hub@etfsa.co.za.", NotificationDuration.Long);
+                        };
+                    } else {
+                        this.notifications.addWarning("OTP", StringConstants.getErrorNotificationText("during the submission of your OTP"), NotificationDuration.Long);
                     }
                 }
-            }
+                await this.tradeRequestApiClient.sale(newSellInstruction);
+                this.otpService.currentModel = null;
+                this.showSuccessModal = true;
+            })
         } else {
             this.setEmptyTransaction();
             this.notifications.addWarning("Issue during submition of sale", "Please try again", NotificationDuration.Long);

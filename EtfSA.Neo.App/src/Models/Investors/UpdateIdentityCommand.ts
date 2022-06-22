@@ -14,7 +14,7 @@ export default class UpdateIdentityCommand extends ValueObject {
     @Rules.Required("Identity required")
     public idNo: string = "";
 
-    public gender: Gender | null = Gender.Male;
+    public gender: Gender | null = null;
     
     @Attributes.Date(Misc.TimeZoneFormat.None)
     public birthDate: Date | null = new Date('1980-01-01');

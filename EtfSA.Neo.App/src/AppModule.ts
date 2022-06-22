@@ -11,6 +11,8 @@ import AppLayout from './Services/AppLayout';
 import Slider, { Range } from 'rc-slider';
 import 'rc-slider/assets/index.css';
 import { SketchPicker } from 'react-color';
+import AsyncSelect from 'react-select/async'
+import ReactSelect from 'react-select';
 import SecurityApiClient from './ApiClients/SecurityApiClient';
 import { EtfSAErrorHandler } from './App/Components/EtfSAErrorHandler';
 import InvestorApiClient from './ApiClients/InvestorApiClient';
@@ -31,6 +33,7 @@ import StatementApiClient from './ApiClients/StatementApiClient';
 import RecurringTradeRequestApiClient from './ApiClients/RecurringTradeRequestApiClient';
 import OtpService from './Services/OtpService';
 import TradeRequestApiClient from './ApiClients/TradeRequestApiClient';
+import InstrumentApiClient from "./ApiClients/InstrumentApiClient";
 
 const appModule = new AppServices.Module("App", container => {
 
@@ -59,6 +62,7 @@ const appModule = new AppServices.Module("App", container => {
     container.bind(Types.ApiClients.StatementApiClient).to(StatementApiClient).inSingletonScope();
     container.bind(Types.ApiClients.RecurringTradeRequestApiClient).to(RecurringTradeRequestApiClient).inSingletonScope();
     container.bind(Types.ApiClients.TradeRequestApiClient).to(TradeRequestApiClient).inSingletonScope();
+    container.bind(Types.ApiClients.InstrumentApiClient).to(InstrumentApiClient).inSingletonScope();
 
     // Services
     container.bind(Types.Services.AppDataCache).to(AppDataService).inSingletonScope();
@@ -73,6 +77,8 @@ const appModule = new AppServices.Module("App", container => {
     container.bind(Types.Neo.Components.Slider).toConstantValue(Slider);
     container.bind(Types.Neo.Components.Range).toConstantValue(Range);
     container.bind(Types.Neo.Components.SketchPicker).toConstantValue(SketchPicker);
+    container.bind(Types.Neo.Components.AsyncSelect).toConstantValue(AsyncSelect);
+    container.bind(Types.Neo.Components.ReactSelect).toConstantValue(ReactSelect);
     container.bind(Types.Neo.UI.ErrorHandler).to(EtfSAErrorHandler).inSingletonScope();
 });
 
