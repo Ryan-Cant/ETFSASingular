@@ -938,7 +938,6 @@ Namespace Investors
       cm.Parameters.AddWithValue("@RequiresInvestmentAdvice", GetProperty(RequiresInvestmentAdviceProperty))
       cm.Parameters.AddWithValue("@Username", GetProperty(UsernameProperty))
 
-
       Return Sub()
                'Post Save
                If Me.IsNew Then
