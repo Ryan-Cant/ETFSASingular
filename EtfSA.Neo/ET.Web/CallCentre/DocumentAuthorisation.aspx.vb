@@ -33,8 +33,6 @@ Public Class DocumentAuthorisationVM
 
   Public Property UserIsInRollInd As Boolean
 
-  Public Property Username As String
-
   Protected Overrides Sub Setup()
     MyBase.Setup()
 
@@ -101,6 +99,7 @@ Public Class DocumentAuthorisationVM
           .CreateDateTime = DateTime.Now
           .ChangeStatus = InvestorChangeStatus.OriginalRecord
           .RequiresInvestmentAdvice = investor.RequiresInvestmentAdvice
+          .Username = investor.Username
         End With
 
         InvHistoryList.Save()
@@ -130,11 +129,11 @@ Public Class DocumentAuthorisationVM
     If result.DataRow IsNot Nothing Then
       Dim duplicateNumber = result.DataRow.Item(0).ToString
       Select Case duplicateNumber
-        Case 1
+        Case duplicateTypes.Email
           Return New Singular.Web.Result(False, "This email already exists in the system. Please use a unique email address")
-        Case 2
+        Case duplicateTypes.Username
           Return New Singular.Web.Result(False, "This username already exists in the system. Please use a unique username")
-        Case Else
+        Case duplicateTypes.IDNo
           Return New Singular.Web.Result(False, "This ID number already exists in the system. Please use a unique ID number")
       End Select
     Else
@@ -173,7 +172,6 @@ Public Class DocumentAuthorisationVM
           .ChangeStatus = InvestorChangeStatus.Pending
           .RequiresInvestmentAdvice = investor.RequiresInvestmentAdvice
           .IDTypeID = investor.IDTypeID
-          'Add them to the 
           .Username = investor.Username
         End With
 
@@ -181,7 +179,7 @@ Public Class DocumentAuthorisationVM
       End If
     Catch ex As Exception
     End Try
-    Return (investor)
+    Return investor
   End Function
 
   <Singular.Web.WebCallable>
@@ -278,16 +276,6 @@ Public Class DocumentAuthorisationVM
 
       End Function)
 
-  End Function
-
-  Public Function RefreshLock() As Singular.Web.Result
-    Return New Singular.Web.Result(
-    Sub()
-
-      Dim cProc As New Singular.CommandProc("CmdProcs.cmdRefreshDocumentLocks", "@UserID", Singular.Security.CurrentIdentity.UserID)
-      cProc.Execute()
-
-    End Sub)
   End Function
 
 End Class

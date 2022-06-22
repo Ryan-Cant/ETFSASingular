@@ -477,7 +477,7 @@ Namespace Investors
           LoadProperty(AddressLine3Property, .GetString(20))
           LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(21))
           LoadProperty(IDTypeIDProperty, .GetInt32(22))
-          LoadProperty(UsernameProperty, .GetInt32(23))
+          LoadProperty(UsernameProperty, .GetString(23))
         End With
       End Using
 

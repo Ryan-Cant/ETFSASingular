@@ -188,6 +188,7 @@
           .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
           .Helpers.ReadOnlyRowFor(Function(c) c.IDTypeID)
           .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
+          .Helpers.ReadOnlyRowFor(Function(c) c.Username)
           .Helpers.ReadOnlyRowFor(Function(c) c.CellPhone)
           .Helpers.ReadOnlyRowFor(Function(c) c.ResidentialAddress)
           .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
