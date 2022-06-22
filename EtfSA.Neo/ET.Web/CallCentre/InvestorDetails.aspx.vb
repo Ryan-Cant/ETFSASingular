@@ -106,7 +106,7 @@ Public Class InvestorDetailsVM
       Return New Singular.Web.Result(True)
     End If
 
-    Return New Singular.Web.Result(False, "You do not have the necessary permission to authorise a username change.")
+    Return New Singular.Web.Result(False, "You do not have the necessary permission to authorise this change.")
   End Function
 
   Public Function RefreshLock() As Singular.Web.Result

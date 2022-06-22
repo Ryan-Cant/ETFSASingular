@@ -277,8 +277,10 @@ Public Class DocumentAuthorisationVM
   Public Function RefreshLock() As Singular.Web.Result
     Return New Singular.Web.Result(
     Sub()
+
       Dim cProc As New Singular.CommandProc("CmdProcs.cmdRefreshDocumentLocks", "@UserID", Singular.Security.CurrentIdentity.UserID)
       cProc.Execute()
+
     End Sub)
   End Function
 
