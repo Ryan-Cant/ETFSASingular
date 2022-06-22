@@ -5,7 +5,6 @@ Imports System.Linq
 Imports Singular.Web
 Imports System.Windows.Forms
 Imports ET.Lib.CommonData.Enums
-Imports ET.Lib.Security
 
 Public Class DocumentAuthorisation
   Inherits ETPageBase(Of DocumentAuthorisationVM)
@@ -20,7 +19,6 @@ Public Class DocumentAuthorisationVM
   Public Property SelectedInvestor As Documents.ROInvestor
 
   Public Property InvestorList As InvestorList
-  Public Property UserList As UserList
 
   Public Property SelectedHistory As Investor
 
@@ -39,7 +37,6 @@ Public Class DocumentAuthorisationVM
     UserIsInRollInd = ET.Lib.Security.ETWebSecurity.CurrentIdentity.IsInRole("Maintenance.Document Upload")
     ROInvestorList = Documents.ROInvestorList.GetROInvestorList(Nothing)
     ClientDataProvider.AddDataSource("BankList", ET.Lib.CommonData.Lists.BankList, False)
-    'UserList = UserList.GetItem
 
   End Sub
 
@@ -77,7 +74,6 @@ Public Class DocumentAuthorisationVM
 
         Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
         Dim newInvHistory As InvestorHistory = InvHistoryList.AddNew
-
 
         With newInvHistory
           .InvestorID = investor.InvestorID
@@ -179,7 +175,7 @@ Public Class DocumentAuthorisationVM
       End If
     Catch ex As Exception
     End Try
-    Return investor
+    Return (investor)
   End Function
 
   <Singular.Web.WebCallable>
@@ -276,6 +272,14 @@ Public Class DocumentAuthorisationVM
 
       End Function)
 
+  End Function
+
+  Public Function RefreshLock() As Singular.Web.Result
+    Return New Singular.Web.Result(
+    Sub()
+      Dim cProc As New Singular.CommandProc("CmdProcs.cmdRefreshDocumentLocks", "@UserID", Singular.Security.CurrentIdentity.UserID)
+      cProc.Execute()
+    End Sub)
   End Function
 
 End Class

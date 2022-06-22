@@ -127,10 +127,14 @@
     }
 
     var Authorise = function(InvestorHistory){
-        ViewModel.CallServerMethod('AuthoriseChange', { InvestorHistory: InvestorHistory.Serialise(), AuthoriseOrReject: 1 }, function (investorHistoryList) {
-          ViewModel.InvestorHistoryList(investorHistoryList);
-          ViewModel.SelectedHistory.Set(InvestorHistory);
-          location.reload();
+        ViewModel.CallServerMethod('AuthoriseChange', { InvestorHistory: InvestorHistory.Serialise(), AuthoriseOrReject: 1 }, function (result) {
+          if (result.Success) {
+            ViewModel.SelectedHistory.Set(null);
+            Refetch();
+            Singular.ShowMessage('Authorisation Successful', 'The change request has been authorised.');
+          } else {
+            Singular.ShowMessage('Authorisation Denied', result.ErrorText);
+          }
         });
     }
 
