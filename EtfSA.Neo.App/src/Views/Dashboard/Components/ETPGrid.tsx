@@ -77,5 +77,6 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
 
     private addToolTip(hasPending: boolean, isFicad: boolean, isReadyToInvest: boolean, hasAvailableValue: boolean){
         return hasPending ? StringConstants.pendingTradesTooltip : ( !isFicad ? StringConstants.notFicadTooltip : (!isReadyToInvest ? StringConstants.notReadyToInvestTooltip : (!hasAvailableValue ? StringConstants.noValueAvailable : "")))
-    }    
+    }
+
 }
