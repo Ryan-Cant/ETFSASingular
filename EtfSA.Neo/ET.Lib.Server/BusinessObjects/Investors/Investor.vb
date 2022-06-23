@@ -881,7 +881,7 @@ Namespace Investors
           LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(35))
           LoadProperty(ForeignInvestorProperty, .GetBoolean(36))
           LoadProperty(TaxDocumentIDProperty, .GetValue(37))
-          LoadProperty(UsernameProperty, .GetString(38))
+          LoadProperty(UserNameProperty, .GetString(38))
           LoadProperty(ImportNameProperty, .GetString(39))
           LoadProperty(AddressDocumentIDProperty, .GetValue(40))
         End With

@@ -413,7 +413,7 @@ Public Class CommonData
       SellNominatedInstrument = 3
     End Enum
 
-    Public Enum duplicateType As Integer
+    Public Enum DuplicateType As Integer
       EmailAddress = 1
       UserName = 2
       IDNo = 3

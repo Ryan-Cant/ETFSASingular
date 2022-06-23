@@ -125,11 +125,11 @@ Public Class DocumentAuthorisationVM
     If result.DataRow IsNot Nothing Then
       Dim duplicateNumber = result.DataRow.Item(0).ToString
       Select Case duplicateNumber
-        Case duplicateType.EmailAddress
+        Case DuplicateType.EmailAddress
           Return New Singular.Web.Result(False, "This email already exists in the system. Please use a unique email address")
-        Case duplicateType.UserName
+        Case DuplicateType.UserName
           Return New Singular.Web.Result(False, "This username already exists in the system. Please use a unique username")
-        Case duplicateType.IDNo
+        Case DuplicateType.IDNo
           Return New Singular.Web.Result(False, "This ID number already exists in the system. Please use a unique ID number")
         Case Else
           Return New Singular.Web.Result(False, "An issue occurred while checking for duplicate values. Please make sure the values entered is correct.")

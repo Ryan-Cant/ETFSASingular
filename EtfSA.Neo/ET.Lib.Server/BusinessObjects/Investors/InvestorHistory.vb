@@ -513,7 +513,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@CellNo", GetProperty(CellNoProperty))
       cm.Parameters.AddWithValue("@RequiresInvestmentAdvice", GetProperty(RequiresInvestmentAdviceProperty))
       cm.Parameters.AddWithValue("@IDTypeID", GetProperty(IDTypeIDProperty))
-      cm.Parameters.AddWithValue("@Username", GetProperty(UsernameProperty))
+      cm.Parameters.AddWithValue("@UserName", GetProperty(UserNameProperty))
 
       Return Sub(scm)
                ' Post Save

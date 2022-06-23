@@ -403,7 +403,7 @@ Namespace CallCentre.Documents
         LoadProperty(ThirdPartyIDNoProperty, .GetString(18))
         LoadProperty(AccountNameProperty, .GetString(19))
         LoadProperty(InvestorBankDetailIDProperty, .GetInt32(20))
-        LoadProperty(UsernameProperty, .GetString(21))
+        LoadProperty(UserNameProperty, .GetString(21))
 
       End With
 
