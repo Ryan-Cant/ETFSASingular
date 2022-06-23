@@ -95,7 +95,7 @@ Public Class DocumentAuthorisationVM
           .CreateDateTime = DateTime.Now
           .ChangeStatus = InvestorChangeStatus.OriginalRecord
           .RequiresInvestmentAdvice = investor.RequiresInvestmentAdvice
-          .Username = investor.Username
+          .UserName = investor.UserName
         End With
 
         InvHistoryList.Save()
@@ -116,8 +116,8 @@ Public Class DocumentAuthorisationVM
 
     Dim cProc As New Singular.CommandProc(
       "CmdProcs.cmdCheckForDuplicates",
-      {"@EmailAddress", "@IDNo", "@Username", "@InvestorID"},
-      {investor.EmailAddress, investor.IDNo, investor.Username, investor.InvestorID})
+      {"@EmailAddress", "@IDNo", "@UserName", "@InvestorID"},
+      {investor.EmailAddress, investor.IDNo, investor.UserName, investor.InvestorID})
     cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
 
     Dim result = cProc.Execute()
@@ -125,12 +125,14 @@ Public Class DocumentAuthorisationVM
     If result.DataRow IsNot Nothing Then
       Dim duplicateNumber = result.DataRow.Item(0).ToString
       Select Case duplicateNumber
-        Case duplicateTypes.Email
+        Case duplicateType.EmailAddress
           Return New Singular.Web.Result(False, "This email already exists in the system. Please use a unique email address")
-        Case duplicateTypes.Username
+        Case duplicateType.UserName
           Return New Singular.Web.Result(False, "This username already exists in the system. Please use a unique username")
-        Case duplicateTypes.IDNo
+        Case duplicateType.IDNo
           Return New Singular.Web.Result(False, "This ID number already exists in the system. Please use a unique ID number")
+        Case Else
+          Return New Singular.Web.Result(False, "An issue occurred while checking for duplicate values. Please make sure the values entered is correct.")
       End Select
     Else
       Return New Singular.Web.Result(True)
@@ -168,7 +170,7 @@ Public Class DocumentAuthorisationVM
           .ChangeStatus = InvestorChangeStatus.Pending
           .RequiresInvestmentAdvice = investor.RequiresInvestmentAdvice
           .IDTypeID = investor.IDTypeID
-          .Username = investor.Username
+          .UserName = investor.UserName
         End With
 
         InvHistoryList.Save()

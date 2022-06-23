@@ -573,17 +573,17 @@ Namespace Investors
       End Get
     End Property
 
-    Public Shared UsernameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Username, "Tax Failed Reason", "")
+    Public Shared UserNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.UserName, "User Name", "")
     ''' <summary>
-    ''' Gets and sets the Username
+    ''' Gets and sets the UserName
     ''' </summary>
-    <StringLength(100, ErrorMessage:="Username be more than 100 characters")>
-    Public Property Username() As String
+    <StringLength(100, ErrorMessage:="Username cannot be more than 100 characters")>
+    Public Property UserName() As String
       Get
-        Return GetProperty(UsernameProperty)
+        Return GetProperty(UserNameProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(UsernameProperty, Value)
+        SetProperty(UserNameProperty, Value)
       End Set
     End Property
 
@@ -936,7 +936,9 @@ Namespace Investors
       cm.Parameters.AddWithValue("@TaxFailedReason", GetProperty(TaxFailedReasonProperty))
       cm.Parameters.AddWithValue("@IDTypeID", GetProperty(IDTypeIDProperty))
       cm.Parameters.AddWithValue("@RequiresInvestmentAdvice", GetProperty(RequiresInvestmentAdviceProperty))
-      cm.Parameters.AddWithValue("@Username", GetProperty(UsernameProperty))
+      If (Not Me.IsNew) Then
+        cm.Parameters.AddWithValue("@UserName", GetProperty(UserNameProperty))
+      End If
 
       Return Sub()
                'Post Save

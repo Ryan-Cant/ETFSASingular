@@ -71,7 +71,7 @@ Public Class InvestorDetailsVM
     End With
     Dim Investor = ET.Lib.Investors.Investor.GetInvestor(InvestorHistory.InvestorID)
 
-    If (Investor.Username <> InvestorHistory.Username AndAlso Singular.Security.HasAccess("Maintenance.Authorise Username Changes")) OrElse (Investor.Username = InvestorHistory.Username) Then
+    If (Investor.UserName <> InvestorHistory.UserName AndAlso Singular.Security.HasAccess("Maintenance.Authorise Username Changes")) OrElse (Investor.UserName = InvestorHistory.UserName) Then
       With Investor
         .FirstName = InvestorHistory.FirstName
         .Surname = InvestorHistory.Surname
@@ -89,7 +89,7 @@ Public Class InvestorDetailsVM
         .EmailAddress = InvestorHistory.EmailAddress
         .RequiresInvestmentAdvice = InvestorHistory.RequiresInvestmentAdvice
         .IDTypeID = InvestorHistory.IDTypeID
-        .Username = InvestorHistory.Username
+        .UserName = InvestorHistory.UserName
       End With
       Dim SaveHelper = Investor.TrySave(GetType(InvestorList))
       If SaveHelper.Success Then

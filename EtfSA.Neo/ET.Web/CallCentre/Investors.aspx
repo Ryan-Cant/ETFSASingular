@@ -184,7 +184,7 @@
             With .Helpers.With(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor)
               With .Helpers.Div()
                 .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
-                .Helpers.ReadOnlyRowFor(Function(c) c.Username)
+                .Helpers.ReadOnlyRowFor(Function(c) c.UserName)
                 .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
               End With
             End With

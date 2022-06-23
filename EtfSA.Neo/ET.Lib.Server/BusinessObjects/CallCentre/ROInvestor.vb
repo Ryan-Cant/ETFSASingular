@@ -262,14 +262,14 @@ Namespace CallCentre.Documents
       End Get
     End Property
 
-    Public Shared UsernameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Username, "Username", "")
+    Public Shared UserNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.UserName, "User Name", "")
     ''' <summary>
     ''' Shows the Username
     ''' </summary>
     <Display(Name:="Username", Description:="")>
-    Public ReadOnly Property Username() As String
+    Public ReadOnly Property UserName() As String
       Get
-        Return GetProperty(UsernameProperty)
+        Return GetProperty(UserNameProperty)
       End Get
     End Property
 
