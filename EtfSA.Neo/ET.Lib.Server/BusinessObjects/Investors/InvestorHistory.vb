@@ -242,7 +242,7 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared UserNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Username, "User Name", "")
+    Public Shared UserNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.UserName, "User Name", "")
     ''' <summary>
     ''' Gets and sets the UserName value
     ''' </summary>
