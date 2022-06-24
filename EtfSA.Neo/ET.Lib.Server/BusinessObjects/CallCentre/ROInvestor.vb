@@ -262,6 +262,17 @@ Namespace CallCentre.Documents
       End Get
     End Property
 
+    Public Shared UserNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.UserName, "User Name", "")
+    ''' <summary>
+    ''' Shows the Username
+    ''' </summary>
+    <Display(Name:="Username", Description:="")>
+    Public ReadOnly Property UserName() As String
+      Get
+        Return GetProperty(UserNameProperty)
+      End Get
+    End Property
+
     <AlwaysClean>
     Public Property IsExpanded As Boolean = True
 
@@ -392,6 +403,7 @@ Namespace CallCentre.Documents
         LoadProperty(ThirdPartyIDNoProperty, .GetString(18))
         LoadProperty(AccountNameProperty, .GetString(19))
         LoadProperty(InvestorBankDetailIDProperty, .GetInt32(20))
+        LoadProperty(UserNameProperty, .GetString(21))
 
       End With
 

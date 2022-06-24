@@ -413,6 +413,12 @@ Public Class CommonData
       SellNominatedInstrument = 3
     End Enum
 
+    Public Enum DuplicateType As Integer
+      EmailAddress = 1
+      UserName = 2
+      IDNo = 3
+    End Enum
+
   End Class
 
   Shared Sub New()

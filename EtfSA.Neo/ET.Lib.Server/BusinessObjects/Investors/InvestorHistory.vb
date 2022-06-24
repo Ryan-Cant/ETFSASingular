@@ -242,6 +242,19 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared UserNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.UserName, "User Name", "")
+    ''' <summary>
+    ''' Gets and sets the UserName value
+    ''' </summary>
+    Public Property UserName() As String
+      Get
+        Return GetProperty(UserNameProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(UserNameProperty, Value)
+      End Set
+    End Property
+
     Public Shared EmailAddressProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.EmailAddress, "Email Address", "")
     ''' <summary>
     ''' Gets and sets the Email Address value
@@ -464,6 +477,7 @@ Namespace Investors
           LoadProperty(AddressLine3Property, .GetString(20))
           LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(21))
           LoadProperty(IDTypeIDProperty, .GetInt32(22))
+          LoadProperty(UserNameProperty, .GetString(23))
         End With
       End Using
 
@@ -499,6 +513,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@CellNo", GetProperty(CellNoProperty))
       cm.Parameters.AddWithValue("@RequiresInvestmentAdvice", GetProperty(RequiresInvestmentAdviceProperty))
       cm.Parameters.AddWithValue("@IDTypeID", GetProperty(IDTypeIDProperty))
+      cm.Parameters.AddWithValue("@UserName", GetProperty(UserNameProperty))
 
       Return Sub(scm)
                ' Post Save
