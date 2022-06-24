@@ -66,26 +66,8 @@ export class InstrumentsToDetails extends ModelBase {
                 this.tradeFees = currentInstrument.hasTradeCosts ? currentSwitch.tradeCosts.getFees(this.amount) : new TradeFees();
                 var estimatedUnitsCalculation = ((sellAmountMinusFees * this.amount / currentSwitch.amount) - this.tradeFees.totalFees) / currentInstrument.buyPrice;
                 this.estimatedUnits = currentInstrument.buyPrice > 0 ? Math.floor(estimatedUnitsCalculation) : 0;
-                this.setTradeFees(currentSwitch);
+                currentSwitch.setTradeFees()
             }
         }
     }
-
-    public setTradeFees(currentSwitch: Switch) {
-        var totalInstrumentToTradeFees = new TradeFees();
-
-        // Calculate fees for each instrument to
-        currentSwitch.instrumentsToDetails.forEach(e => {
-            totalInstrumentToTradeFees.brokerage = totalInstrumentToTradeFees.brokerage + e.tradeFees.brokerage;
-            totalInstrumentToTradeFees.vat = totalInstrumentToTradeFees.vat + e.tradeFees.vat;
-            totalInstrumentToTradeFees.strateFee = totalInstrumentToTradeFees.strateFee + e.tradeFees.strateFee;
-        });
-
-        // Calculate fees for the instrument from
-        currentSwitch.tradeFees = currentSwitch.hasTradeCosts ? currentSwitch.tradeCosts.getFees(currentSwitch.amount) : new TradeFees();
-        currentSwitch.tradeFees.brokerage = currentSwitch.tradeFees.brokerage + totalInstrumentToTradeFees.brokerage;
-        currentSwitch.tradeFees.vat = currentSwitch.tradeFees.vat + totalInstrumentToTradeFees.vat;
-        currentSwitch.tradeFees.strateFee = currentSwitch.tradeFees.strateFee + totalInstrumentToTradeFees.strateFee;
-    }
-
 }

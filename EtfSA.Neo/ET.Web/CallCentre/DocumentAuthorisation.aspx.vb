@@ -95,6 +95,7 @@ Public Class DocumentAuthorisationVM
           .CreateDateTime = DateTime.Now
           .ChangeStatus = InvestorChangeStatus.OriginalRecord
           .RequiresInvestmentAdvice = investor.RequiresInvestmentAdvice
+          .UserName = investor.UserName
         End With
 
         InvHistoryList.Save()
@@ -114,15 +115,25 @@ Public Class DocumentAuthorisationVM
     End If
 
     Dim cProc As New Singular.CommandProc(
-      "CmdProcs.cmdCheckEmailAddress",
-      {"@EmailAddress", "@InvestorID"},
-      {investor.EmailAddress, investor.InvestorID})
+      "CmdProcs.cmdCheckForDuplicates",
+      {"@EmailAddress", "@IDNo", "@UserName", "@InvestorID"},
+      {investor.EmailAddress, investor.IDNo, investor.UserName, investor.InvestorID})
     cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
 
     Dim result = cProc.Execute()
 
     If result.DataRow IsNot Nothing Then
-      Return New Singular.Web.Result(False, "This email already exists in the system. Please use a unique email address.")
+      Dim duplicateNumber = result.DataRow.Item(0).ToString
+      Select Case duplicateNumber
+        Case DuplicateType.EmailAddress
+          Return New Singular.Web.Result(False, "This email already exists in the system. Please use a unique email address")
+        Case DuplicateType.UserName
+          Return New Singular.Web.Result(False, "This username already exists in the system. Please use a unique username")
+        Case DuplicateType.IDNo
+          Return New Singular.Web.Result(False, "This ID number already exists in the system. Please use a unique ID number")
+        Case Else
+          Return New Singular.Web.Result(False, "An issue occurred while checking for duplicate values. Please make sure the values entered is correct.")
+      End Select
     Else
       Return New Singular.Web.Result(True)
     End If
@@ -159,6 +170,7 @@ Public Class DocumentAuthorisationVM
           .ChangeStatus = InvestorChangeStatus.Pending
           .RequiresInvestmentAdvice = investor.RequiresInvestmentAdvice
           .IDTypeID = investor.IDTypeID
+          .UserName = investor.UserName
         End With
 
         InvHistoryList.Save()
