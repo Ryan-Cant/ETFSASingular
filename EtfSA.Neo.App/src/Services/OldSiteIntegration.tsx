@@ -13,11 +13,16 @@ export default class OldSiteIntegration {
 
     }
 
-    public redirect(path: string): void {
+    public redirect(path: string, instrumentId: number | null = null): void {
 
         let portfolioTypeId = this.investorService.investorData?.selectedPortfolio?.portfolioTypeID ?? 0;
+        let url = '';
 
-        let url = `${this.config.oldSitePath}/#/landing-redirect?to=${encodeURIComponent(path)}&portfolioTypeId=${portfolioTypeId}`;
+        if (instrumentId) {
+            url = `${this.config.oldSitePath}/#/landing-redirect?to=${encodeURIComponent(path)}&portfolioTypeId=${portfolioTypeId}&instrumentId=${instrumentId}`;
+        } else {
+            url = `${this.config.oldSitePath}/#/landing-redirect?to=${encodeURIComponent(path)}&portfolioTypeId=${portfolioTypeId}`;
+        }
 
         if (this.config.isDevelopment) {
 
