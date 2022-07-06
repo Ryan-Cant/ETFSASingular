@@ -33,7 +33,7 @@ Namespace API.GlobalAPI
           result = GlobalAPI.GetResponseStreamResult(person.GetMethod, HttpWebRequestType.POST, InputJson)
           If String.IsNullOrEmpty(result) Then Throw New Exception(String.Format("Unable to post new person {0} to Global", Inv.IDNo))
           o = System.Web.Helpers.Json.Decode(result)
-          'confirm the create party by caling submit
+          'confirm the create party by calling submit
           If Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).AutoApprovePerson Then result = GlobalAPI.GetAndExecuteLink(o.links, "submit_request")
           ids = o.all_ids
           person_oid = ids(0).split(":")(3)
@@ -176,6 +176,13 @@ Namespace API.GlobalAPI
             If Not String.IsNullOrEmpty(result) Then
               GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
             End If
+          End If
+
+          Dim taxResidenceConfiguration = New Investor.c_tax_residence_configuration(i.TaxNumber, countryOID)
+          result = GlobalAPI.GetResponseStreamResult(taxResidenceConfiguration.PostMethod(GetInvestorOID(i.IDNo)), HttpWebRequestType.POST, JSonWriter.SerialiseObject(taxResidenceConfiguration, , False))
+
+          If Not String.IsNullOrEmpty(result) Then
+            GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
           End If
         End If
       Next
