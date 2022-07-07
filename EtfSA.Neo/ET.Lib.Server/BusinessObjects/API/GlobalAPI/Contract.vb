@@ -48,13 +48,17 @@ Namespace API.GlobalAPI
 
     End Sub
 
-    Public Shared Sub PostFees(contractNumber As String, description As String)
+    Public Shared Sub PostFees(contractNumber As String, description As String, requiresInvestmentAdvice As Boolean)
 
       Dim currentFee = Fee.GetFeeModel(contractNumber)
-      Dim finacial_advice_fee As Decimal = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).FinancialAdviseFeePercentage
+      Dim finacial_advice_fee As Decimal = 0
       Dim feeBasisId As String = currentFee.ifa_fixed_fee_rules.elements.First.fee_basis.id
       Dim feeEventId As String = currentFee.ifa_fixed_fee_rules.elements.First.fee_event.id
       Dim feeNameId As String = currentFee.ifa_fixed_fee_rules.elements.First.fee_name.id
+
+      If requiresInvestmentAdvice Then
+        finacial_advice_fee = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).FinancialAdviseFeePercentage
+      End If
 
       If currentFee.ifa_fixed_fee_rules.elements.First.fixed_rate.number <> finacial_advice_fee Then
 
@@ -185,10 +189,6 @@ Namespace API.GlobalAPI
           System.Threading.Thread.Sleep(1000)
           contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
           If contractSummary IsNot Nothing Then
-            If Investor.RequiresInvestmentAdvice Then
-              Dim description = Investor.FirstName.Substring(0, 1) + " " + Investor.Surname
-              PostFees(contractSummary.number, description)
-            End If
             PostFundRaisingStrategy(contractSummary.number)
             ' Set this to true if the contractSummary did not exist and we added it.
             WasAdded = True

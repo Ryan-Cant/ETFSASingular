@@ -234,6 +234,19 @@ Namespace Investors.ReadOnly
       End Set
     End Property
 
+    Public Shared IsInvestmentAdviceDocumentAuthorisedProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.IsInvestmentAdviceDocumentAuthorised)
+    ''' <summary>
+    ''' Gets the Is Investment Advice Document Authorised value
+    ''' </summary>
+    <Display(Name:=" Is Investment Advice Document Authorised?", Description:="Indicate whether or not an investment advice document has been submitted and authorised")>
+    Public Property IsInvestmentAdviceDocumentAuthorised() As Boolean Implements ITauInvestor.IsInvestmentAdviceDocumentAuthorised
+      Get
+        Return GetProperty(IsInvestmentAdviceDocumentAuthorisedProperty)
+      End Get
+      Set(value As Boolean)
+      End Set
+    End Property
+
     Public Shared CountryIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.CountryID)
     ''' <summary>
     ''' Gets the country
@@ -360,6 +373,7 @@ Namespace Investors.ReadOnly
         LoadProperty(IDTypeIDProperty, .GetInt32(18))
         LoadProperty(HasForeignTaxDetailsProperty, .GetBoolean(19))
         LoadProperty(TaxNumberProperty, .GetString(20))
+        LoadProperty(IsInvestmentAdviceDocumentAuthorisedProperty, .GetBoolean(21))
       End With
 
     End Sub

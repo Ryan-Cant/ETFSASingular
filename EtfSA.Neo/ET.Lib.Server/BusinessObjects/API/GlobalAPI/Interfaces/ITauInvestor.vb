@@ -19,6 +19,7 @@
   Property PostalCode() As String
   Property IDTypeID() As Integer
   Property RequiresInvestmentAdvice() As Boolean
+  Property IsInvestmentAdviceDocumentAuthorised As Boolean
   ReadOnly Property ROPortfolioList As Investors.ReadOnly.ROPortfolioList
   ReadOnly Property InvestorForeignTaxList As Investors.InvestorForeignTaxList
 
