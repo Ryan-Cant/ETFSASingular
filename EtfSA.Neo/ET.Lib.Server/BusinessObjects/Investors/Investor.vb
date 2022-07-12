@@ -591,6 +591,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets the Is Investment Advice Document Authorised value
     ''' </summary>
+    <ComponentModel.Browsable(False)>
     Public ReadOnly Property IsInvestmentAdviceDocumentAuthorised() As Boolean Implements ITauInvestor.IsInvestmentAdviceDocumentAuthorised
       Get
         Return GetProperty(IsInvestmentAdviceDocumentAuthorisedProperty)
@@ -894,7 +895,6 @@ Namespace Investors
           LoadProperty(UserNameProperty, .GetString(38))
           LoadProperty(ImportNameProperty, .GetString(39))
           LoadProperty(AddressDocumentIDProperty, .GetValue(40))
-          LoadProperty(IsInvestmentAdviceDocumentAuthorisedProperty, .GetValue(41))
         End With
       End Using
 

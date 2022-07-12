@@ -102,19 +102,17 @@ Public Class TAUSynchronisationScheduleProgram
 
         For Each i In investorList
 
-          If i.RequiresInvestmentAdvice AndAlso Not i.IsInvestmentAdviceDocumentAuthorised Then
-            Continue For
+          If Not i.RequiresInvestmentAdvice OrElse i.IsInvestmentAdviceDocumentAuthorised Then
+            For Each p In (From ip In investorPortfolioList
+                           Where ip.InvestorID = i.InvestorID).ToList()
+              Dim contractSummary = Contract.GetContractSummary(i.IDNo, p.PortfolioTypeID)
+
+              If contractSummary IsNot Nothing Then
+                Dim description = i.FirstName.Substring(0, 1) + " " + i.Surname
+                Contract.PostFees(contractSummary.number, description, i.RequiresInvestmentAdvice)
+              End If
+            Next
           End If
-
-          For Each p In (From ip In investorPortfolioList
-                         Where ip.InvestorID = i.InvestorID).ToList()
-            Dim contractSummary = Contract.GetContractSummary(i.IDNo, p.PortfolioTypeID)
-
-            If contractSummary IsNot Nothing Then
-              Dim description = i.FirstName.Substring(0, 1) + " " + i.Surname
-              Contract.PostFees(contractSummary.number, description, i.RequiresInvestmentAdvice)
-            End If
-          Next
         Next
 
         JobManager.MarkJobComplete(TAUSyncJob.FeeConfiguration, Now)
