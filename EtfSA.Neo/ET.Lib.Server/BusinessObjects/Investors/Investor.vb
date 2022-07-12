@@ -587,6 +587,17 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared IsInvestmentAdviceDocumentAuthorisedProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.IsInvestmentAdviceDocumentAuthorised, "Is Investment Advice Document Authorised?")
+    ''' <summary>
+    ''' Gets the Is Investment Advice Document Authorised value
+    ''' </summary>
+    <ComponentModel.Browsable(False)>
+    Public ReadOnly Property IsInvestmentAdviceDocumentAuthorised() As Boolean Implements ITauInvestor.IsInvestmentAdviceDocumentAuthorised
+      Get
+        Throw New NotImplementedException()
+      End Get
+    End Property
+
 #End Region
 
 #Region " Child Lists "
