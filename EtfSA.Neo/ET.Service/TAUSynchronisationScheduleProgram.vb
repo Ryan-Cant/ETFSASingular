@@ -101,23 +101,20 @@ Public Class TAUSynchronisationScheduleProgram
         Dim investorPortfolioList = ROPortfolioList.GetROPortfolioList()
 
         For Each i In investorList
-          Dim description = i.FirstName.Substring(0, 1) + " " + i.Surname
-
-          Dim SkipUpdate = False
 
           If i.RequiresInvestmentAdvice AndAlso Not i.IsInvestmentAdviceDocumentAuthorised Then
-            SkipUpdate = True
+            Continue For
           End If
 
-          If Not SkipUpdate Then
-            For Each p In investorPortfolioList.FilterList("InvestorID", i.InvestorID)
-              Dim contractSummary = Contract.GetContractSummary(i.IDNo, p.PortfolioTypeID)
+          For Each p In (From ip In investorPortfolioList
+                         Where ip.InvestorID = i.InvestorID).ToList()
+            Dim contractSummary = Contract.GetContractSummary(i.IDNo, p.PortfolioTypeID)
 
-              If contractSummary IsNot Nothing Then
-                Contract.PostFees(contractSummary.number, description, i.RequiresInvestmentAdvice)
-              End If
-            Next
-          End If
+            If contractSummary IsNot Nothing Then
+              Dim description = i.FirstName.Substring(0, 1) + " " + i.Surname
+              Contract.PostFees(contractSummary.number, description, i.RequiresInvestmentAdvice)
+            End If
+          Next
         Next
 
         JobManager.MarkJobComplete(TAUSyncJob.FeeConfiguration, Now)

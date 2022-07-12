@@ -589,15 +589,12 @@ Namespace Investors
 
     Public Shared IsInvestmentAdviceDocumentAuthorisedProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.IsInvestmentAdviceDocumentAuthorised, "Is Investment Advice Document Authorised?")
     ''' <summary>
-    ''' Gets and sets the Is Investment Advice Document Authorised value
+    ''' Gets the Is Investment Advice Document Authorised value
     ''' </summary>
-    Public Property IsInvestmentAdviceDocumentAuthorised() As Boolean Implements ITauInvestor.IsInvestmentAdviceDocumentAuthorised
+    Public ReadOnly Property IsInvestmentAdviceDocumentAuthorised() As Boolean Implements ITauInvestor.IsInvestmentAdviceDocumentAuthorised
       Get
         Return GetProperty(IsInvestmentAdviceDocumentAuthorisedProperty)
       End Get
-      Set(ByVal Value As Boolean)
-        SetProperty(IsInvestmentAdviceDocumentAuthorisedProperty, Value)
-      End Set
     End Property
 
 #End Region
@@ -897,6 +894,7 @@ Namespace Investors
           LoadProperty(UserNameProperty, .GetString(38))
           LoadProperty(ImportNameProperty, .GetString(39))
           LoadProperty(AddressDocumentIDProperty, .GetValue(40))
+          LoadProperty(IsInvestmentAdviceDocumentAuthorisedProperty, .GetValue(41))
         End With
       End Using
 

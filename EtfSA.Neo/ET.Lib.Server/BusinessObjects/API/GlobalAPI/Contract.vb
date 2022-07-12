@@ -51,14 +51,10 @@ Namespace API.GlobalAPI
     Public Shared Sub PostFees(contractNumber As String, description As String, requiresInvestmentAdvice As Boolean)
 
       Dim currentFee = Fee.GetFeeModel(contractNumber)
-      Dim finacial_advice_fee As Decimal = 0
+      Dim finacial_advice_fee As Decimal = If(requiresInvestmentAdvice, Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).FinancialAdviseFeePercentage, 0)
       Dim feeBasisId As String = currentFee.ifa_fixed_fee_rules.elements.First.fee_basis.id
       Dim feeEventId As String = currentFee.ifa_fixed_fee_rules.elements.First.fee_event.id
       Dim feeNameId As String = currentFee.ifa_fixed_fee_rules.elements.First.fee_name.id
-
-      If requiresInvestmentAdvice Then
-        finacial_advice_fee = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).FinancialAdviseFeePercentage
-      End If
 
       If currentFee.ifa_fixed_fee_rules.elements.First.fixed_rate.number <> finacial_advice_fee Then
 

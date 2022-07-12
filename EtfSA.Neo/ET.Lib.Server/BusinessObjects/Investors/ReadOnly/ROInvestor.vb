@@ -239,12 +239,10 @@ Namespace Investors.ReadOnly
     ''' Gets the Is Investment Advice Document Authorised value
     ''' </summary>
     <Display(Name:=" Is Investment Advice Document Authorised?", Description:="Indicate whether or not an investment advice document has been submitted and authorised")>
-    Public Property IsInvestmentAdviceDocumentAuthorised() As Boolean Implements ITauInvestor.IsInvestmentAdviceDocumentAuthorised
+    Public ReadOnly Property IsInvestmentAdviceDocumentAuthorised() As Boolean Implements ITauInvestor.IsInvestmentAdviceDocumentAuthorised
       Get
         Return GetProperty(IsInvestmentAdviceDocumentAuthorisedProperty)
       End Get
-      Set(value As Boolean)
-      End Set
     End Property
 
     Public Shared CountryIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.CountryID)
