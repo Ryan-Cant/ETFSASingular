@@ -39,7 +39,7 @@ export class InstrumentsToDetails extends ModelBase {
         rules.failWhen(c => c.amount <= 0, "The amount entered is too low. Please enter a higher amount.");
         rules.failWhen(c => c.estimatedUnits < c.minimumEstimatedUnits, `Estimated units need to be more than ${this.minimumEstimatedUnits}, please increase the amount for this instrument or choose a different instrument.`);
         rules.failWhen(c => c.amount < c.minimumRandValue, "Minimum amount has not been reached for this instrument. Please enter a higher amount.")
-        rules.failWhen(c => c.percentage < c.minimumPercentageValue, "Minimum percentage has not been reached for this instrument. Please enter a higher percentage.")
+        rules.failWhen(c => c.percentage < c.minimumPercentageValue, "Minimum amount has not been reached for this instrument. Please enter a higher percentage.")
         rules.failWhen(c => c.instrumentID_To === 0 || c.instrumentID_To === null, "Please choose an instrument.")
     }
 

@@ -325,6 +325,9 @@ Namespace API.GlobalAPI
         End Class
       End Class
 
+      Public Function PostMethod(investorOID) As String
+        Return $"/rest/role/investors/urn:tau:persistent:{investorOID}:0/tax_residences"
+      End Function
     End Class
 
     Public Overrides Function GetMethod() As String
