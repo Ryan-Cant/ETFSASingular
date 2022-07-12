@@ -594,7 +594,7 @@ Namespace Investors
     <ComponentModel.Browsable(False)>
     Public ReadOnly Property IsInvestmentAdviceDocumentAuthorised() As Boolean Implements ITauInvestor.IsInvestmentAdviceDocumentAuthorised
       Get
-        Return GetProperty(IsInvestmentAdviceDocumentAuthorisedProperty)
+        Throw New NotImplementedException()
       End Get
     End Property
 
