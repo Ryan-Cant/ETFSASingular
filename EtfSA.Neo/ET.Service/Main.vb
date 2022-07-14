@@ -1,6 +1,4 @@
-﻿Imports System.Net
-
-Public Class Main
+﻿Public Class Main
   Inherits Singular.Service.ServiceBase
 
   Public Const SchedulerVersionNo = "2.0.2.1"
