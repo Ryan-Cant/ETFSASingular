@@ -1,9 +1,7 @@
-﻿Imports System.Net
-
-Public Class Main
+﻿Public Class Main
   Inherits Singular.Service.ServiceBase
 
-  Public Const SchedulerVersionNo = "2.0.2.1"
+  Public Const SchedulerVersionNo = "2.0.2.3"
 
   Protected Overrides Sub AddServerPrograms()
 
@@ -49,8 +47,6 @@ Public Class Main
 
   Protected Overrides Sub PreSetup()
     MyBase.PreSetup()
-
-    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 Or SecurityProtocolType.Tls11
 
     Singular.Settings.OverridingPath = IO.Path.GetDirectoryName(System.Reflection.Assembly.GetEntryAssembly().Location)
 
