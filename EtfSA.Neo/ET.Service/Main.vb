@@ -50,8 +50,6 @@ Public Class Main
   Protected Overrides Sub PreSetup()
     MyBase.PreSetup()
 
-    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 Or SecurityProtocolType.Tls11
-
     Singular.Settings.OverridingPath = IO.Path.GetDirectoryName(System.Reflection.Assembly.GetEntryAssembly().Location)
 
   End Sub
