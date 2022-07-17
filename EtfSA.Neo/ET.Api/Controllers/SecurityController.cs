@@ -213,6 +213,32 @@
     }
 
     /// <summary>
+    /// Generates a Forgot Username email to the email address corresponding with the specified IDNo.
+    /// The email will contain the investor's username.
+    /// </summary>
+    /// <param name="ForgotUsernameModel"></param>
+    [AllowAnonymous]
+    [HttpPost]
+    [Route("forgot-username")]
+    public APIResponse ForgotUsername([FromBody] Models.ForgotUsername ForgotUsernameModel)
+    {
+      var Response = new APIResponse();
+
+      var user = Singular.CommandProc.GetObject<Models.ForgotUsername>("cmdProcs.cmdFetchUsername", new { IDNo = ForgotUsernameModel.IDNo });
+
+      if (user != null && user.Username != null && user.EmailAddress != null)
+      {
+        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotUsernameEmail(user.Username.ToString(), user.EmailAddress.ToString());
+      }
+      else
+      {
+        Response.Success = true;
+      }
+
+      return Response;
+    }
+
+    /// <summary>
     /// Generates a Forgot password email to the specified email address.
     /// The email will contain a URL that will redirect the user to a page where they are able to reset their password.
     /// </summary>

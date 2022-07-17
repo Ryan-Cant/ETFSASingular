@@ -316,6 +316,7 @@ Public Class CommonData
       TradeOrderFailed = 21
       MonthlyStatement = 24
       ThirdPartyBankDetailDontExistTAU = 28
+      ForgotUsername = 29
     End Enum
 
     Public Enum InvestorStatus
