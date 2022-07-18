@@ -4,7 +4,7 @@ VALUES(29, 'Forgot Username', 'Dear Investor,
 
 You are receiving this email because you clicked on the forgotten username form when signing into The etfSA Investor Hub.
 
-Your Username is:{Username}
+Your Username is: <Username>
 
 Kind regards,
 
