@@ -52,10 +52,12 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
     public getBreadCrumbList(): BreadCrumbItem[] {
         const breadcrumbList = super.getBreadCrumbList();
 
-        if (this.viewParams.viewType.value && this.viewParams.viewType.value !== DashboardViewType.ETPs) {
+        if (this.viewParams.viewType.value && this.viewParams.viewType.value !== DashboardViewType.ETPs || DashboardViewType.Distributions) {
+            let selectedViewType = this.viewParams.viewType.value === DashboardViewType.ETPs ? DashboardViewType.ETPs : DashboardViewType.Distributions
+
             breadcrumbList.splice(1, 0, {
-                label: EnumHelper.getItemMetadata(DashboardViewType, DashboardViewType.ETPs).display,
-                link: `/${DashboardViewType.ETPs}`
+                label: EnumHelper.getItemMetadata(DashboardViewType, selectedViewType).display,
+                link: `/${selectedViewType}`
             });
         }
         return breadcrumbList;
@@ -139,7 +141,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                     <Neo.GridLayout md={2} xl={4} withGaps>
                         
                         {this.getValueSummary("ETPs", etpIcon, balance?.availableBalance, <ClickLink onClick={() => this.viewParams.viewType.value = DashboardViewType.ETPs}>SEE ALL ETPs</ClickLink>)}
-                        {this.getValueSummary("Total contributions to date", calendarIcon, balance?.netContributions)}
+                        {this.getValueSummary("Total contributions to date", calendarIcon, balance?.netContributions, <ClickLink onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>SEE ALL DISTRIBUTIONS</ClickLink>)}
                         {this.getValueSummary("Cash", cashIcon, balance?.cashAvailable)}
                         {this.getValueSummary("Total value of investments", valueIcon, balance?.totalBalance)}
                     </Neo.GridLayout>

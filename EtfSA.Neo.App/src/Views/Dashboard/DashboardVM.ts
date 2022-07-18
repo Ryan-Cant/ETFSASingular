@@ -10,7 +10,8 @@ import Dashboard from './Dashboard';
 export enum DashboardViewType {
     ETPs = "etps",
     Withdrawal = "withdrawal",
-    Switch = "switch"
+    Switch = "switch",
+    Distributions = "distributions"
 }
 
 EnumHelper.decorateEnum(DashboardViewType, d => {
