@@ -22,6 +22,7 @@ import StringConstants from '../../Services/StringConstants';
 import WithdrawCash from '../Investor/Trades/WithdrawCash';
 import { BreadCrumbItem } from '@singularsystems/neo-react/dist/Routing/BreadCrumbItem';
 import Switch from "../Investor/Trades/Switch";
+import DistributionGrid from './Components/DistributionGrid';
 
 class DashboardParams {
     viewType = {}
@@ -52,11 +53,11 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
     public getBreadCrumbList(): BreadCrumbItem[] {
         const breadcrumbList = super.getBreadCrumbList();
 
-        if (this.viewParams.viewType.value && this.viewParams.viewType.value !== DashboardViewType.ETPs || DashboardViewType.Distributions) {
+        if (this.viewParams.viewType.value && (this.viewParams.viewType.value !== DashboardViewType.ETPs || DashboardViewType.Distributions)) {
             let selectedViewType = this.viewParams.viewType.value === DashboardViewType.ETPs ? DashboardViewType.ETPs : DashboardViewType.Distributions
 
             breadcrumbList.splice(1, 0, {
-                label: EnumHelper.getItemMetadata(DashboardViewType, selectedViewType).display,
+                label: EnumHelper.getItemMetadata(DashboardViewType,selectedViewType).display,
                 link: `/${selectedViewType}`
             });
         }
@@ -123,6 +124,8 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                                             {viewModel.viewType === DashboardViewType.Switch && viewModel.switchVM !== null &&
                                                 <Switch viewModel={viewModel.switchVM}/>
                                             }
+                                            {viewModel.viewType === DashboardViewType.Distributions &&
+                                            <DistributionGrid viewModel={viewModel}/>}
                                         </>}
                                 </>}
                             </>}
