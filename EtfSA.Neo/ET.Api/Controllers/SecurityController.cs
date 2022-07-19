@@ -224,7 +224,7 @@
     {
       var Response = new APIResponse();
 
-      var user = Singular.CommandProc.GetObject<Models.ForgotUsername>("cmdProcs.cmdFetchUsername", new { IDNo = ForgotUsernameModel.IDNo });
+      var user = Singular.CommandProc.GetObject<Models.ForgotUsername>("cmdProcs.cmdFetchUsername", new { ForgotUsernameModel.IDNo });
 
       if (user != null && user.Username != null && user.EmailAddress != null)
       {

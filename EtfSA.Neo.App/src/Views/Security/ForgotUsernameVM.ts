@@ -20,10 +20,6 @@ export default class ForgotUsernameVM extends Views.ViewModelBase {
 
     public forgotUsername = new ForgotUsername() 
 
-    public setToken(token: string) {
-        this.forgotUsername.queryString = token
-    }
-
     public async SendUsername() {
         this.taskRunner.run("Sending username", async (opt) => {
             var response = await this.securityApiClient.forgotUsername(this.forgotUsername.toJSObject());
