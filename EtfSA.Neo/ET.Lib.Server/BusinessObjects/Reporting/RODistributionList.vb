@@ -44,7 +44,8 @@ Namespace Reporting
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
-      Public PolicyNumber As String
+      Public IDNo As String
+      Public PortfolioType As String
 
       Public Sub New()
 
@@ -65,9 +66,9 @@ Namespace Reporting
 
     End Sub
 
-    Public Shared Function GetRODistributionList(PolicyNumber As String) As RODistributionList
+    Public Shared Function GetRODistributionList(IDNo As String, PortfolioType As String) As RODistributionList
 
-      Return DataPortal.Fetch(Of RODistributionList)(New Criteria() With {.PolicyNumber = PolicyNumber})
+      Return DataPortal.Fetch(Of RODistributionList)(New Criteria() With {.IDNo = IDNo, .PortfolioType = PortfolioType})
 
     End Function
 
@@ -92,7 +93,8 @@ Namespace Reporting
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getRODistributionList"
-            cm.Parameters.AddWithValue("@PolicyNumber", crit.PolicyNumber)
+            cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
+            cm.Parameters.AddWithValue("@Product", crit.PortfolioType)
 
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)

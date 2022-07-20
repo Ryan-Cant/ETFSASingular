@@ -9,7 +9,7 @@ export interface IReportingApiClient {
     /** 
      * Returns distributions
      */
-    getDistributionList(policyNumber: string): AxiosPromise<Array<Model.PlainTrackedObject<Distribution>>>;
+    getDistributionList(portfolioType: string): AxiosPromise<Array<Model.PlainTrackedObject<Distribution>>>;
 
     // Client only properties / methods
 }
@@ -20,9 +20,8 @@ export default class ReportingApiClient extends Data.ReadApiClient<Distribution,
     constructor (config = AppService.get(Types.Config)) {
         super(`${config.apiPath}/reporting`);
     }
-
-    public getDistributionList(policyNumber: string): AxiosPromise<Array<Model.PlainTrackedObject<Distribution>>> {
-        return this.axios.get(`${this.apiPath}/policyNumber=${policyNumber}`);
+    getDistributionList(portfolioType: string): AxiosPromise<Model.PlainTrackedObject<Distribution>[]> {
+        return this.axios.get(`${this.apiPath}/distributions/${portfolioType}`);
     }
 
     // Client only properties / methods

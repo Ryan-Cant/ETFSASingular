@@ -11,10 +11,11 @@ namespace ET.Api.Controllers
     /// Returns distributions
     /// </summary>
     [HttpGet()]
-    [Route("policyNumber")]
-    public List<Models.Reporting.Distribution> GetDistributionList([FromUri] string PolicyNumber)
+    [Route("distributions/{portfolioType}")]
+    public List<Models.Reporting.Distribution> GetDistributionList([FromUri] string portfolioType)
     {
-      return GetList(ET.Lib.Reporting.RODistributionList.GetRODistributionList(PolicyNumber));
+      var Investor = Lib.Investors.Investor.GetInvestor();
+      return GetList(ET.Lib.Reporting.RODistributionList.GetRODistributionList(Investor.IDNo, portfolioType));
     }
   }
 }

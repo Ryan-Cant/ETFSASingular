@@ -46,12 +46,7 @@ export default class DashboardVM extends ETInvestorVMBase {
         }
     }
 
-    public async initialise() {
-        const result = await this.taskRunner.waitFor(this.reportingApiClient.getDistributionList('202104300005'));
-        if (result) {
-            Distribution.fromJSObject(result.data).set(this.distributions);
-        }
-    }
+    public async initialise() { }
 
     public beginInvest() {
         this.oldSiteIntegration.redirect("products");

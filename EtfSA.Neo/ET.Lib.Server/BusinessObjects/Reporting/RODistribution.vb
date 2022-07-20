@@ -121,7 +121,7 @@ Namespace Reporting
 
       With sdr
         LoadProperty(PolicyNoProperty, .GetString(0))
-        LoadProperty(TransactionTypeProperty, .GetInt32(1))
+        LoadProperty(TransactionTypeProperty, .GetString(1))
         LoadProperty(SettlementDateProperty, .GetValue(2))
         LoadProperty(InstrumentNameProperty, .GetString(3))
         LoadProperty(InstrumentCodeProperty, .GetString(4))

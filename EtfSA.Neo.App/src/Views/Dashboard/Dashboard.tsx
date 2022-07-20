@@ -144,7 +144,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                     <Neo.GridLayout md={2} xl={4} withGaps>
                         
                         {this.getValueSummary("ETPs", etpIcon, balance?.availableBalance, <ClickLink onClick={() => this.viewParams.viewType.value = DashboardViewType.ETPs}>SEE ALL ETPs</ClickLink>)}
-                        {this.getValueSummary("Total contributions to date", calendarIcon, balance?.netContributions, <ClickLink onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>SEE ALL DISTRIBUTIONS</ClickLink>)}
+                        {this.getValueSummary("Total contributions to date", calendarIcon, balance?.netContributions, <ClickLink onClick={() => this.fetchDistributions()}>SEE ALL DISTRIBUTIONS</ClickLink>)}
                         {this.getValueSummary("Cash", cashIcon, balance?.cashAvailable)}
                         {this.getValueSummary("Total value of investments", valueIcon, balance?.totalBalance)}
                     </Neo.GridLayout>
@@ -165,6 +165,16 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                     </div>}
             </div>
         )
+    }
+
+    private async fetchDistributions() {
+        const portfolioType = this.viewModel.investorService.investorData?.selectedPortfolio?.portfolioType
+        const result = await this.taskRunner.waitFor(this.viewModel.reportingApiClient.getDistributionList(portfolioType!));
+
+        if (result) {
+            this.viewModel.distributions.set(result.data)
+        }
+        this.viewParams.viewType.value = DashboardViewType.Distributions
     }
 
     private getValueSummary(header: string, icon: string, value?: number, link?: JSX.Element) {
