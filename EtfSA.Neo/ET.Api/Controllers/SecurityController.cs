@@ -224,12 +224,19 @@
     {
       var Response = new APIResponse();
 
-     var row = Singular.CommandProc.GetDataRow("cmdProcs.cmdFetchUsername", new string[] { "@IDNo" }, new object[] { ForgotUsernameModel.IDNo });
+     var Row = Singular.CommandProc.GetDataRow("cmdProcs.cmdFetchUsername", new string[] { "@IDNo" }, new object[] { ForgotUsernameModel.IDNo });
+     var Username = string.Empty;
+     var EmailAddress = string.Empty;
 
-
-      if (row != null && row[0] != null && row[1] != null)
+      if (Row != null)
       {
-        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotUsernameEmail(row[0].ToString(), row[1].ToString());
+        Username = (string)Row[0];
+        EmailAddress = (string)Row[1];
+      }
+
+      if (Username != string.Empty && EmailAddress != string.Empty)
+      {
+        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotUsernameEmail(Username, EmailAddress);
       }
       else
       {
