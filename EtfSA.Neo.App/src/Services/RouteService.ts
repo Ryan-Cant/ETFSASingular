@@ -11,6 +11,7 @@ import RegisterView from '../Views/Registration/RegisterView';
 import RegistrationActivation from '../Views/Registration/RegistrationActivationView';
 import Dashboard from '../Views/Dashboard/Dashboard';
 import ForgotPasswordView from '../Views/Security/ForgotPasswordView';
+import ForgotUsernameView from '../Views/Security/ForgotUsernameView';
 import InvestorProfileView from '../Views/Investor/InvestorProfileView';
 import FAQView from '../Views/FAQView';
 import ContactUsView from '../Views/ContactUsView';
@@ -77,7 +78,10 @@ export class RouteService {
                 path: "/registerActivation", component: RegistrationActivation, allowAnonymous: true
             },
             {
-                path: "/forgotPassword", component: ForgotPasswordView, allowAnonymous: true
+                path: "/forgot-password", component: ForgotPasswordView, allowAnonymous: true
+            },
+            {
+                path: "/forgot-username", component: ForgotUsernameView, allowAnonymous: true
             },
             investorProfileRoute
         ]
