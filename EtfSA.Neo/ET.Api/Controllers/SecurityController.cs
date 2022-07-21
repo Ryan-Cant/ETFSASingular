@@ -224,19 +224,11 @@
     {
       var Response = new APIResponse();
 
-     var Row = Singular.CommandProc.GetDataRow("cmdProcs.cmdFetchUsername", new string[] { "@IDNo" }, new object[] { ForgotUsernameModel.IDNo });
-     var Username = string.Empty;
-     var EmailAddress = string.Empty;
+     var userInfo = Singular.CommandProc.GetObject<UserInfo>("[CmdProcs].[cmdFetchUserInfo]", new { IDNo = ForgotUsernameModel.IDNo });
 
-      if (Row != null)
+      if (userInfo != null && userInfo.EmailAddress.Trim() != string.Empty && userInfo.UserName != string.Empty)
       {
-        Username = (string)Row[0];
-        EmailAddress = (string)Row[1];
-      }
-
-      if (Username != string.Empty && EmailAddress != string.Empty)
-      {
-        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotUsernameEmail(Username, EmailAddress);
+        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotUsernameEmail(userInfo.UserName, userInfo.EmailAddress);
       }
       else
       {
@@ -258,11 +250,13 @@
     {
       var Response = new APIResponse();
 
-      var emailAddress = Singular.CommandProc.GetDataValue("cmdProcs.cmdFetchUserEmailAddress", new String[] { "@Username"}, new Object[] { ForgotPasswordModel.Username});
+      var userInfo = Singular.CommandProc.GetObject<UserInfo>("[CmdProcs].[cmdFetchUserInfo]", new { Username = ForgotPasswordModel.Username});
 
       // Force response.success to always be true so that the username used is always seen to be correct.
-      if (emailAddress != null && emailAddress.ToString().Length != 0) {
-        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(emailAddress.ToString());
+      // TODO: change this to pass email address and User ID rather than the username to GenerateForgotPasswordEmail()
+      // once the Email Verification process has been correctly updated to handle multiple investors with the same email address
+      if (userInfo != null && userInfo.UserName != string.Empty) {
+        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(userInfo.UserName);
       } else
       {
         Response.Success = true;
@@ -427,6 +421,11 @@
       return Response;
     }
 
+    private class UserInfo
+    {
+      public string EmailAddress { get; set; } = string.Empty;
+      public string UserName { get; set; } = string.Empty;
+    }
   }
 
 }
