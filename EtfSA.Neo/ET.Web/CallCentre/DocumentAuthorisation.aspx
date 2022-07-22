@@ -206,7 +206,7 @@
 
   <script type="text/javascript">
 
-    const ValidDocumentTypes = [1, 2, 5];
+    const ValidDocumentTypes = [1, 2, 5, 10];
 
     var AuthorisationIcon = function (doc) {
 
