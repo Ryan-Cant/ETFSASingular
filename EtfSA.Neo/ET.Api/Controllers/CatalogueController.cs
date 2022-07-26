@@ -46,6 +46,8 @@
       Model.MoneyMarkedRate = obj.MoneyMarkedRate;
       Model.MinLumpSumAmount = obj.MinLumpSumAmount;
       Model.AnnualContributionLimit = obj.AnnualContributionLimit;
+      Model.ModelPortfolioMinimumTradeValue = obj.ModelPortfolioMinimumTradeValue;
+      Model.InstrumentMinimumTradeValue = obj.InstrumentMinimumTradeValue;
       return Model;
     }
   }

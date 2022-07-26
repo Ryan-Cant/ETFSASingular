@@ -1,11 +1,12 @@
 import { Attributes, NeoModel, Utils, Validation } from '@singularsystems/neo-core';
 import InvestorAddressDetail from '../Base/InvestorAddressDetail';
 import InvestorBankDetail from '../Base/InvestorBankDetail';
+import InvestorOTPDetails from "../Base/InvestorOTPDetails";
 import InvestorTaxDetail from '../Base/InvestorTaxDetail';
 import APIModelBase from '../Library/APIModelBase';
 
 @NeoModel
-export default class Investor extends APIModelBase {
+export default class Investor extends APIModelBase implements InvestorOTPDetails {
 
     public investorID: number = 0;
 

@@ -63,13 +63,18 @@ Public Class InvestorDetailsVM
   End Function
 
   <Singular.Web.WebCallable>
-  Public Shared Function AuthoriseChange(InvestorHistory As InvestorHistory, AuthoriseOrReject As Integer) As InvestorHistoryList
+  Public Shared Function AuthoriseChange(InvestorHistory As InvestorHistory, AuthoriseOrReject As Integer) As Singular.Web.Result
     With InvestorHistory
       .UserIDAuthorised = Singular.Security.CurrentIdentity.UserID
       .AuthDateTime = DateTime.Now
       .ChangeStatus = AuthoriseOrReject
     End With
     Dim Investor = ET.Lib.Investors.Investor.GetInvestor(InvestorHistory.InvestorID)
+
+    If Investor.UserName <> InvestorHistory.UserName AndAlso Not Singular.Security.HasAccess("Maintenance.Authorise Username Changes") Then
+      Return New Singular.Web.Result(False, "You do not have permission to authorise a user name change.")
+    End If
+
     With Investor
       .FirstName = InvestorHistory.FirstName
       .Surname = InvestorHistory.Surname
@@ -87,21 +92,21 @@ Public Class InvestorDetailsVM
       .EmailAddress = InvestorHistory.EmailAddress
       .RequiresInvestmentAdvice = InvestorHistory.RequiresInvestmentAdvice
       .IDTypeID = InvestorHistory.IDTypeID
+      .UserName = InvestorHistory.UserName
     End With
     Dim SaveHelper = Investor.TrySave(GetType(InvestorList))
     If SaveHelper.Success Then
       Dim HistorySaveHelper = InvestorHistory.TrySave(GetType(InvestorHistoryList))
       If Not HistorySaveHelper.Success Then
         Singular.Web.WebError.LogError(IIf(HistorySaveHelper.Error Is Nothing, New Exception("Investor HistoryList Error"), HistorySaveHelper.Error), "InvestorDetails.aspx", HistorySaveHelper.ErrorText)
-        Throw New Exception(HistorySaveHelper.ErrorText)
+        Return New Singular.Web.Result(False, HistorySaveHelper.ErrorText)
       End If
     Else
       Singular.Web.WebError.LogError(IIf(SaveHelper.Error Is Nothing, New Exception("Invalid Investor"), SaveHelper.Error), "InvestorDetails.aspx", SaveHelper.ErrorText)
-      Throw New Exception(SaveHelper.ErrorText)
+      Return New Singular.Web.Result(False, SaveHelper.ErrorText)
     End If
 
-    Return InvestorHistoryList.GetInvestorHistoryList(InvestorChangeStatus.Pending)
-
+    Return New Singular.Web.Result(True)
   End Function
 
   Public Function RefreshLock() As Singular.Web.Result

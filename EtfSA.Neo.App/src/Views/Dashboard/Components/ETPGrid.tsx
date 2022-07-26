@@ -13,6 +13,7 @@ interface IETPGridComponentProps {
     data: AppPortfolioData;
     balance: PortfolioBalance;
     onWithdraw: (instrumentCode: string) => void;
+    onSwitch: (instrumentCode: string) => void;
 }
 
 @observer
@@ -33,10 +34,11 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                                     <img src={viewModel.documentApiClient.getInstrumentProviderImageUrl(item.instrumentProviderId!)} alt="logo" style={{ width: 32 }} />
                                 </NeoGrid.Column>
                                 <NeoGrid.Column label="ETP Name" display={meta.instrument} className="color-highlight" />
-                                <NeoGrid.Column label="Units" display={meta.unitsTotal} numProps={{ formatString: "#,##0.##"}} />
+                                <NeoGrid.Column label="Units" display={meta.unitsAvailable} numProps={{ formatString: "#,##0.##"}} />
                                 <NeoGrid.Column label="Share Price" display={meta.price} numProps={{currencySymbol: "R"}} hideBelow="md" />
-                                <NeoGrid.Column label="Value Pending (R)" display={meta.valuePending} numProps={{currencySymbol: "R", zeroText: "-"}} className="color-alt" hideBelow="md" />
-                                <NeoGrid.Column label="Value (R)" display={meta.valueInclPending} numProps={{currencySymbol: "R"}} className="color-alt" />
+                                <NeoGrid.Column label="Pending Trade (R)" display={meta.valuePending} numProps={{currencySymbol: "R", zeroText: "-"}} className="color-alt" hideBelow="md" />
+                                <NeoGrid.Column label="Total Value (R)" display={meta.valueInclPending} numProps={{currencySymbol: "R", zeroText: "-"}} className="color-alt" hideBelow="md" />
+                                <NeoGrid.Column label="Value Available (R)" display={meta.availableValueInclPending} numProps={{currencySymbol: "R", zeroText: "-"}} className="color-alt" />
                                 <NeoGrid.Column alignment="center" hideBelow="lg">
                                     <div className={"available-box" + (item.valuePending ? " pending" : "")}>{item.valuePending ? "Pending" : "Available"}</div>
                                 </NeoGrid.Column>
@@ -44,10 +46,11 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                                     <Neo.Button isOutline onClick={() => viewModel.showInstrumentGraphData(data, item.instrumentCode)}>View Graph</Neo.Button>
                                 </NeoGrid.Column>
                                 <NeoGrid.ButtonColumn>
-                                    <Neo.Button isOutline disabled={!isFicad || !isReadyToInvest || item.valuePending ? true : false} 
-                                                tooltip={this.addToolTip(item.valuePending ? true : false, isFicad!, isReadyToInvest!)} menuItems={[
+                                    <Neo.Button isOutline disabled={!isFicad || !isReadyToInvest || item.valuePending ? true : false || meta.valueAvailable.value <= 0} 
+                                                tooltip={this.addToolTip(item.valuePending ? true : false, isFicad!, isReadyToInvest!, meta.valueAvailable.value > 0)} menuItems={[
+                                        {text: "Buy More", onClick: () => this.purchase(item)},
                                         {text: "Withdraw", onClick: () => this.props.onWithdraw(item.instrumentCode)},
-                                        {text: "Switch", onClick: () => this.switch(item)}]}>Transact</Neo.Button>
+                                        {text: "Switch", onClick: () => this.props.onSwitch(item.instrumentCode)}]}>Transact</Neo.Button>
                                 </NeoGrid.ButtonColumn>
                             </NeoGrid.Row>
                         )}
@@ -69,13 +72,12 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
         )
     }
 
-    private switch(item: PortfolioInstrumentBalance) {
-
-        this.props.viewModel.oldSiteIntegration.redirect("sell/" + item.instrumentCode);
+    private purchase(instrument: PortfolioInstrumentBalance) {
+        this.props.viewModel.oldSiteIntegration.redirect("invest/" + instrument.instrument, instrument.instrumentID) ;
     }
 
-    private addToolTip(hasPending: boolean, isFicad: boolean, isReadyToInvest: boolean){
-        return hasPending ? StringConstants.pendingTradesTooltip : ( !isFicad ? StringConstants.notFicadTooltip : (!isReadyToInvest ? StringConstants.notReadyToInvestTooltip : ""))
+    private addToolTip(hasPending: boolean, isFicad: boolean, isReadyToInvest: boolean, hasAvailableValue: boolean){
+        return hasPending ? StringConstants.pendingTradesTooltip : ( !isFicad ? StringConstants.notFicadTooltip : (!isReadyToInvest ? StringConstants.notReadyToInvestTooltip : (!hasAvailableValue ? StringConstants.noValueAvailable : "")))
     }
-
+    
 }

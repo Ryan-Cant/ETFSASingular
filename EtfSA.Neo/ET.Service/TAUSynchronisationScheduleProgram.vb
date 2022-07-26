@@ -101,14 +101,15 @@ Public Class TAUSynchronisationScheduleProgram
         Dim investorPortfolioList = ROPortfolioList.GetROPortfolioList()
 
         For Each i In investorList
-          If i.RequiresInvestmentAdvice Then
-            Dim description = i.FirstName.Substring(0, 1) + " " + i.Surname
 
-            For Each p In investorPortfolioList.FilterList("InvestorID", i.InvestorID)
+          If Not i.RequiresInvestmentAdvice OrElse i.IsInvestmentAdviceDocumentAuthorised Then
+            For Each p In (From ip In investorPortfolioList
+                           Where ip.InvestorID = i.InvestorID).ToList()
               Dim contractSummary = Contract.GetContractSummary(i.IDNo, p.PortfolioTypeID)
 
               If contractSummary IsNot Nothing Then
-                Contract.PostFees(contractSummary.number, description)
+                Dim description = i.FirstName.Substring(0, 1) + " " + i.Surname
+                Contract.PostFees(contractSummary.number, description, i.RequiresInvestmentAdvice)
               End If
             Next
           End If
