@@ -26,6 +26,9 @@
         div {
             font-weight: bold;
             font-size: x-large;
+            label {
+                font-weight: normal;
+            }
         }
     }
 
@@ -33,6 +36,11 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+    }
+
+    .error-text {
+        color: red;
+        font-weight: bolder;
     }
 }
 

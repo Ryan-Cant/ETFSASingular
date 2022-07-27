@@ -108,11 +108,13 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                 {!viewModel.isPercentage &&
                                     <div>
                                         <label>Total Switch %</label>
-                                        <div>{NumberUtils.format(viewModel.totalPercentage ?? 0, Misc.NumberFormat.PercentDecimals, "%")}</div>
+                                        <div className={(viewModel.currentSwitch.valueAvailable < viewModel.currentSwitch.amount) ? "error-text" : ""}>
+                                            {NumberUtils.format(viewModel.totalPercentage ?? 0, Misc.NumberFormat.PercentDecimals, "%")}</div>
                                         <hr/>
                                     </div>}
                                 <label>Total Switch Amount</label>
-                                <div>{NumberUtils.format(viewModel.currentSwitch.amount ?? 0, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
+                                <div className={(viewModel.currentSwitch.valueAvailable < viewModel.currentSwitch.amount) ? "error-text" : ""}>
+                                    {NumberUtils.format(viewModel.currentSwitch.amount ?? 0, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
                             </div>
                         </div>
                     </div>
