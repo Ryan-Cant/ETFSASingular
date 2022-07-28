@@ -79,10 +79,6 @@ Namespace API.GlobalAPI
 
       If Not String.IsNullOrEmpty(result) Then
         result = GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
-
-        If Not String.IsNullOrEmpty(result) Then
-          GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "approve")
-        End If
       End If
 
     End Sub
