@@ -78,7 +78,7 @@ Namespace API.GlobalAPI
       Dim result = GlobalAPI.GetResponseStreamResult(fundRaisingStrategy.GetMethod, HttpWebRequestType.POST, InputJson)
 
       If Not String.IsNullOrEmpty(result) Then
-        result = GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
+        GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
       End If
 
     End Sub
