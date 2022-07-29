@@ -21,14 +21,12 @@
 
         label {
             font-size: small;
+            font-weight: normal;
         }
 
         div {
             font-weight: bold;
             font-size: x-large;
-            label {
-                font-weight: normal;
-            }
         }
     }
 
@@ -39,7 +37,7 @@
     }
 
     .error-text {
-        color: red;
+        color: #D90000;
         font-weight: bolder;
     }
 }
