@@ -8,7 +8,6 @@ export default class Distribution extends APIModelBase {
 
     public transactionType: string = "";
 
-    @Rules.Required()
     @Attributes.Date(Misc.TimeZoneFormat.None)
     public settlementDate: Date | null = null;
 

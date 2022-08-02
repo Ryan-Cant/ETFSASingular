@@ -77,4 +77,13 @@ export default class DashboardVM extends ETInvestorVMBase {
             this.navigation.navigateToView(Dashboard)
         }
     }
+
+    public async fetchDistributions() {
+        if (this.distributions !== null) {
+            const portfolioType = this.investorService.investorData?.selectedPortfolio?.portfolioType
+            const result = await this.taskRunner.waitFor(this.reportingApiClient.getDistributionList(portfolioType!));
+    
+            this.distributions.set(result.data)
+        }
+    }
 }

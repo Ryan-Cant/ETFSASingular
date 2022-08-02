@@ -47,18 +47,18 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
             this.viewModel.beginSwitch(this.viewParams.instrumentCode.asString());
         } else if (this.viewModel.withdrawCashVM !== null) {
             this.viewModel.withdrawCashVM = null;
+        } else if (this.viewParams.viewType.value === DashboardViewType.Distributions) {
+            this.viewModel.fetchDistributions()
         }
     }
 
     public getBreadCrumbList(): BreadCrumbItem[] {
         const breadcrumbList = super.getBreadCrumbList();
 
-        if (this.viewParams.viewType.value && (this.viewParams.viewType.value !== DashboardViewType.ETPs || DashboardViewType.Distributions)) {
-            let selectedViewType = this.viewParams.viewType.value === DashboardViewType.ETPs ? DashboardViewType.ETPs : DashboardViewType.Distributions
-
+        if (this.viewParams.viewType.value && !(this.viewParams.viewType.value === DashboardViewType.ETPs || this.viewParams.viewType.value === DashboardViewType.Distributions)) {
             breadcrumbList.splice(1, 0, {
-                label: EnumHelper.getItemMetadata(DashboardViewType,selectedViewType).display,
-                link: `/${selectedViewType}`
+                label: EnumHelper.getItemMetadata(DashboardViewType, DashboardViewType.ETPs).display,
+                link: `/${DashboardViewType.ETPs}`
             });
         }
         return breadcrumbList;
@@ -124,8 +124,8 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                                             {viewModel.viewType === DashboardViewType.Switch && viewModel.switchVM !== null &&
                                                 <Switch viewModel={viewModel.switchVM}/>
                                             }
-                                            {viewModel.viewType === DashboardViewType.Distributions &&
-                                            <DistributionGrid viewModel={viewModel}/>}
+                                            {viewModel.viewType === DashboardViewType.Distributions && 
+                                                <DistributionGrid viewModel={viewModel}/>}
                                         </>}
                                 </>}
                             </>}
@@ -144,8 +144,8 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                     <Neo.GridLayout md={2} xl={4} withGaps>
                         
                         {this.getValueSummary("ETPs", etpIcon, balance?.availableBalance, <ClickLink onClick={() => this.viewParams.viewType.value = DashboardViewType.ETPs}>SEE ALL ETPs</ClickLink>)}
-                        {this.getValueSummary("Total contributions to date", calendarIcon, balance?.netContributions, <ClickLink onClick={() => this.fetchDistributions()}>SEE ALL DISTRIBUTIONS</ClickLink>)}
-                        {this.getValueSummary("Cash", cashIcon, balance?.cashAvailable)}
+                        {this.getValueSummary("Total contributions to date", calendarIcon, balance?.netContributions)}
+                        {this.getValueSummary("Cash", cashIcon, balance?.cashAvailable, <ClickLink onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>SEE DIVIDEND AND FEE TRANSACTIONS</ClickLink>)}
                         {this.getValueSummary("Total value of investments", valueIcon, balance?.totalBalance)}
                     </Neo.GridLayout>
                 </div>
@@ -165,16 +165,6 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                     </div>}
             </div>
         )
-    }
-
-    private async fetchDistributions() {
-        const portfolioType = this.viewModel.investorService.investorData?.selectedPortfolio?.portfolioType
-        const result = await this.taskRunner.waitFor(this.viewModel.reportingApiClient.getDistributionList(portfolioType!));
-
-        if (result) {
-            this.viewModel.distributions.set(result.data)
-        }
-        this.viewParams.viewType.value = DashboardViewType.Distributions
     }
 
     private getValueSummary(header: string, icon: string, value?: number, link?: JSX.Element) {
