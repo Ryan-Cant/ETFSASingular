@@ -3,6 +3,8 @@ import AppPortfolioData from '../../Models/Portfolio/AppPortfolioData';
 import { IGraphData } from '../../Models/Portfolio/GraphData';
 import { AppService, Types } from '../../Services/AppService';
 import ETInvestorVMBase from '../ETInvestorVMBase';
+import Product from '../Investor/Trades/Product';
+import ProductsVM from '../Investor/Trades/ProductsVM';
 import SwitchVM from "../Investor/Trades/SwitchVM";
 import WithdrawCashVM from '../Investor/Trades/WithdrawCashVM';
 import Dashboard from './Dashboard';
@@ -10,13 +12,15 @@ import Dashboard from './Dashboard';
 export enum DashboardViewType {
     ETPs = "etps",
     Withdrawal = "withdrawal",
-    Switch = "switch"
+    Switch = "switch",
+    Products = "products"
 }
 
 EnumHelper.decorateEnum(DashboardViewType, d => {
     d.describe(DashboardViewType.ETPs, "ETPs");
     d.describe(DashboardViewType.Withdrawal, "Withdrawal");
     d.describe(DashboardViewType.Switch, "Switch");
+    d.describe(DashboardViewType.Products, "Products");
 })
 
 @NeoModel
@@ -46,12 +50,9 @@ export default class DashboardVM extends ETInvestorVMBase {
 
     }
 
-    public beginInvest() {
-        this.oldSiteIntegration.redirect("products");
-    }
-
     public withdrawCashVM : WithdrawCashVM | null = null;
     public switchVM : SwitchVM | null = null;
+    public productsVM : ProductsVM | null = null;
 
     public async beginWithdraw(instrumentCode: string) {
         this.withdrawCashVM = this.registerViewModel(WithdrawCashVM);
@@ -70,6 +71,16 @@ export default class DashboardVM extends ETInvestorVMBase {
         if (this.portfolioBalance !== null) {
             var currentInstrument = this.portfolioBalance.instruments.find(c => c.instrumentCode === instrumentCode) ?? null;
             await this.switchVM.load(currentInstrument);
+        }
+        else {
+            this.navigation.navigateToView(Dashboard)
+        }
+    }
+
+    public async showProducts () {
+        this.productsVM = this.registerViewModel(ProductsVM)
+        if (this.portfolioBalance !== null) {
+            await this.productsVM.initialise();
         }
         else {
             this.navigation.navigateToView(Dashboard)

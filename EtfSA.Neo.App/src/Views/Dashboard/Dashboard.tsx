@@ -22,6 +22,7 @@ import StringConstants from '../../Services/StringConstants';
 import WithdrawCash from '../Investor/Trades/WithdrawCash';
 import { BreadCrumbItem } from '@singularsystems/neo-react/dist/Routing/BreadCrumbItem';
 import Switch from "../Investor/Trades/Switch";
+import Product from "../Investor/Trades/Product";
 
 class DashboardParams {
     viewType = {}
@@ -44,6 +45,8 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
             this.viewModel.beginWithdraw(this.viewParams.instrumentCode.asString());
         } else if (this.viewParams.viewType.value === DashboardViewType.Switch && this.viewParams.instrumentCode !== null) {
             this.viewModel.beginSwitch(this.viewParams.instrumentCode.asString());
+        } else if (this.viewParams.viewType.value === DashboardViewType.Products) {
+            this.viewModel.showProducts()
         } else if (this.viewModel.withdrawCashVM !== null) {
             this.viewModel.withdrawCashVM = null;
         }
@@ -52,7 +55,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
     public getBreadCrumbList(): BreadCrumbItem[] {
         const breadcrumbList = super.getBreadCrumbList();
 
-        if (this.viewParams.viewType.value && this.viewParams.viewType.value !== DashboardViewType.ETPs) {
+        if (this.viewParams.viewType.value && !(this.viewParams.viewType.value === DashboardViewType.ETPs || this.viewParams.viewType.value === DashboardViewType.Products)) {
             breadcrumbList.splice(1, 0, {
                 label: EnumHelper.getItemMetadata(DashboardViewType, DashboardViewType.ETPs).display,
                 link: `/${DashboardViewType.ETPs}`
@@ -80,7 +83,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                             <span className="irr-value mr-3">
                                 {NumberUtils.format(Math.abs(portfolioBalance.irr/100), Misc.NumberFormat.PercentDecimals)}
                             </span>
-                            <Neo.Button disabled={!isFicad} tooltip={isFicad ? "" : StringConstants.notFicadTooltip} variant="info" onClick={() => viewModel.beginInvest()}>Invest</Neo.Button>
+                            <Neo.Button disabled={!isFicad} tooltip={isFicad ? "" : StringConstants.notFicadTooltip} variant="info" onClick={() => this.viewParams.setValues({viewType: DashboardViewType.Products })}>Invest</Neo.Button>
                         </div>}
                 </div>
                 
@@ -93,7 +96,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                                     <img src={openBox} alt="Invest Now" />
                                 </div>
                                 
-                                <Neo.Button disabled={!isFicad} tooltip={isFicad ? "" : StringConstants.notFicadTooltip} className="mt-3" onClick={() => viewModel.beginInvest()}>Invest Now</Neo.Button>
+                                <Neo.Button disabled={!isFicad} tooltip={isFicad ? "" : StringConstants.notFicadTooltip} className="mt-3" onClick={() => this.viewParams.setValues({viewType: DashboardViewType.Products })}>Invest Now</Neo.Button>
                             </div>}
 
                         {hasInvestments &&
@@ -121,6 +124,9 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                                             {viewModel.viewType === DashboardViewType.Switch && viewModel.switchVM !== null &&
                                                 <Switch viewModel={viewModel.switchVM}/>
                                             }
+                                            {viewModel.viewType === DashboardViewType.Products && viewModel.productsVM !== null &&
+                                                <Product viewModel={viewModel.productsVM} portfolioTypeId ={portfolioData.portfolioBalance?.portfolioTypeID!}/>
+                                            }
                                         </>}
                                 </>}
                             </>}
@@ -137,7 +143,6 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
             <div className="mt-4">
                 <div className="dashboard-value-summary">
                     <Neo.GridLayout md={2} xl={4} withGaps>
-                        
                         {this.getValueSummary("ETPs", etpIcon, balance?.availableBalance, <ClickLink onClick={() => this.viewParams.viewType.value = DashboardViewType.ETPs}>SEE ALL ETPs</ClickLink>)}
                         {this.getValueSummary("Total contributions to date", calendarIcon, balance?.netContributions)}
                         {this.getValueSummary("Cash", cashIcon, balance?.cashAvailable)}
