@@ -253,7 +253,7 @@
       var userInfo = Singular.CommandProc.GetObject<UserInfo>("[CmdProcs].[cmdFetchUserInfo]", new { Username = ForgotPasswordModel.Username});
       
       // Force response.success to always be true so that the username used is always seen to be correct.
-      if (userInfo != null && userInfo.EmailAddress != string.Empty && userInfo.UserID != null) {
+      if (userInfo != null && userInfo.EmailAddress != string.Empty) {
         Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(userInfo.EmailAddress, (int)userInfo.UserID);
       } else
       {
