@@ -15,6 +15,9 @@ Public Class InvestorDetailsVM
   Public Property InvestorHistoryList As InvestorHistoryList
   Public Property SelectedInvestor As Documents.ROInvestor
   Public Property SelectedHistory As InvestorHistory
+  Public Property CurrentInvestor As Investor
+
+  Public Property InvestorInfoHistory As InvestorHistoryInfo
 
   <System.ComponentModel.DisplayName("ID No")>
   Public Property FindIDNo As String
@@ -23,7 +26,8 @@ Public Class InvestorDetailsVM
     MyBase.Setup()
 
     InvestorHistoryList = InvestorHistoryList.NewInvestorHistoryList()
-
+    InvestorInfoHistory = New ET.Lib.CallCentre.InvestorHistoryInfo()
+    'Dim Investor = ET.Lib.Investors.Investor.GetInvestor(InvestorHistory.InvestorID)
     ClientDataProvider.AddDataSource("BankList", ET.Lib.CommonData.Lists.BankList, False)
     ClientDataProvider.AddDataSource(Of Api.Models.Enums.IDType)(Singular.DataAnnotations.DropDownWeb.SourceType.None)
 
@@ -119,5 +123,14 @@ Sub()
 End Sub)
   End Function
 
+  <Singular.Web.WebCallable>
+  Public Shared Function GetSelectedInvestorData(InvestorID As Integer) As Investor
+    Return ET.Lib.Investors.Investor.GetInvestor(InvestorID)
+  End Function
+
+  'Public Class InvestorInfo
+  '  Public Property SelectedHistory As InvestorHistory
+  '  Public Property CurrentInvestor As Investor
+  'End Class
 
 End Class

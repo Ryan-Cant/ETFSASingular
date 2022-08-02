@@ -30,7 +30,7 @@
 
         With .FirstRow.AddColumn("")
           With .Helpers.Button("View")
-            .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedHistory($data)")
+            .AddBinding(Singular.Web.KnockoutBindingString.click, "AssignInvestorData($data)")
             .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
           End With
         End With
@@ -51,30 +51,105 @@
       End With
 
       'Investor dialog
-      With h.Div
-        .Bindings.AddDialogBinding(Function(c) c.SelectedHistory IsNot Nothing, Function(c) "Investor Details")
-        .Style.Width = 500
+      'With h.Div
+      '  .Bindings.AddDialogBinding(Function(c) c.SelectedHistory IsNot Nothing, Function(c) "Investor Details")
+      '  .Style.Width = 500
 
-        With .Helpers.With(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedHistory)
+      '  With .Helpers.With(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedHistory)
 
-          .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
-          .Helpers.ReadOnlyRowFor(Function(c) c.Surname)
-          .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
-          .Helpers.ReadOnlyRowFor(Function(c) c.IDTypeID)
-          .Helpers.ReadOnlyRowFor(Function(c) c.Title)
-          .Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber)
-          .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
-          .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine1)
-          .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine2)
-          .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine3)
-          .Helpers.ReadOnlyRowFor(Function(c) c.City)
-          .Helpers.ReadOnlyRowFor(Function(c) c.Suburb)
-          .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
-          .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
-          .Helpers.ReadOnlyRowFor(Function(c) c.UserName)
-          .Helpers.ReadOnlyRowFor(Function(c) c.CellNo)
-          .Helpers.ReadOnlyRowFor(Function(c) c.RequiresInvestmentAdvice)
+      '    .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
+      '    .Helpers.ReadOnlyRowFor(Function(c) c.Surname)
+      '    .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
+      '    .Helpers.ReadOnlyRowFor(Function(c) c.IDTypeID)
+      '    .Helpers.ReadOnlyRowFor(Function(c) c.Title)
+      '    .Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber)
+      '    .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
+      '    .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine1)
+      '    .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine2)
+      '    .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine3)
+      '    .Helpers.ReadOnlyRowFor(Function(c) c.City)
+      '    .Helpers.ReadOnlyRowFor(Function(c) c.Suburb)
+      '    .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
+      '    .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
+      '    .Helpers.ReadOnlyRowFor(Function(c) c.UserName)
+      '    .Helpers.ReadOnlyRowFor(Function(c) c.CellNo)
+      '    .Helpers.ReadOnlyRowFor(Function(c) c.RequiresInvestmentAdvice)
 
+      '  End With
+
+      '  With h.Div()
+      '    With .Helpers.With(Of ET.Lib.Investors.Investor)(Function(c) c.CurrentInvestor)
+
+      '      .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
+      '      .Helpers.ReadOnlyRowFor(Function(c) c.Surname)
+      '      .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
+      '      .Helpers.ReadOnlyRowFor(Function(c) c.IDTypeID)
+      '      .Helpers.ReadOnlyRowFor(Function(c) c.Title)
+      '      .Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber)
+      '      .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
+      '      .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine1)
+      '      .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine2)
+      '      .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine3)
+      '      .Helpers.ReadOnlyRowFor(Function(c) c.City)
+      '      .Helpers.ReadOnlyRowFor(Function(c) c.Suburb)
+      '      .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
+      '      .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
+      '      .Helpers.ReadOnlyRowFor(Function(c) c.UserName)
+      '      .Helpers.ReadOnlyRowFor(Function(c) c.CellNo)
+      '      .Helpers.ReadOnlyRowFor(Function(c) c.RequiresInvestmentAdvice)
+      '    End With
+      '  End With
+      'End With
+
+      With h.Dialog(Function(c) c.InvestorInfoHistory.SelectedHistory IsNot Nothing, Function(c) "Investor Details", "CloseHistoryDialog")
+        .Style.Width = 600
+
+        With h.Div()
+          With .Helpers.With(Of ET.Lib.CallCentre.InvestorHistoryInfo)(Function(c) c.InvestorInfoHistory)
+
+            With .Helpers.With(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedHistory)
+
+              .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
+              .Helpers.ReadOnlyRowFor(Function(c) c.Surname)
+              .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
+              .Helpers.ReadOnlyRowFor(Function(c) c.IDTypeID)
+              .Helpers.ReadOnlyRowFor(Function(c) c.Title)
+              .Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber)
+              .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
+              .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine1)
+              .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine2)
+              .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine3)
+              .Helpers.ReadOnlyRowFor(Function(c) c.City)
+              .Helpers.ReadOnlyRowFor(Function(c) c.Suburb)
+              .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
+              .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
+              .Helpers.ReadOnlyRowFor(Function(c) c.UserName)
+              .Helpers.ReadOnlyRowFor(Function(c) c.CellNo)
+              .Helpers.ReadOnlyRowFor(Function(c) c.RequiresInvestmentAdvice)
+            End With
+
+            With .Helpers.With(Of ET.Lib.Investors.Investor)(Function(c) c.CurrentInvestor)
+
+              .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
+              .Helpers.ReadOnlyRowFor(Function(c) c.Surname)
+              .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
+              .Helpers.ReadOnlyRowFor(Function(c) c.IDTypeID)
+              .Helpers.ReadOnlyRowFor(Function(c) c.Title)
+              .Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber)
+              .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
+              .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine1)
+              .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine2)
+              .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine3)
+              .Helpers.ReadOnlyRowFor(Function(c) c.City)
+              .Helpers.ReadOnlyRowFor(Function(c) c.Suburb)
+              .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
+              .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
+              .Helpers.ReadOnlyRowFor(Function(c) c.UserName)
+              .Helpers.ReadOnlyRowFor(Function(c) c.CellNo)
+              .Helpers.ReadOnlyRowFor(Function(c) c.RequiresInvestmentAdvice)
+            End With
+
+          End With
         End With
 
       End With
@@ -179,6 +254,21 @@
       }, 5 * 60 * 1000);
 
     });
+
+    var AssignInvestorData = function (data) {
+      console.log("here")
+      ViewModel.InvestorInfoHistory.SelectedHistory.Set(data)
+      console.log(ViewModel.InvestorInfoHistory())
+      console.log(ViewModel.InvestorInfoHistory)
+
+      ViewModel.CallServerMethod('GetSelectedInvestorData', { InvestorID: data.InvestorID() }, function (investor) {
+        ViewModel.InvestorInfoHistory.CurrentInvestor.Set(investor);
+      }, true);
+    }
+
+    var CloseHistoryDialog = function (data) {
+      ViewModel.InvestorInfo.SelectedHistory.Set(null)
+    }
 
   </script>
 </asp:Content>
