@@ -872,11 +872,11 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function GenerateForgotPasswordEmail(EmailAddress As String) As Boolean
+    Public Shared Function GenerateForgotPasswordEmail(EmailAddress As String, UserID As Integer) As Boolean
 
       Dim Success As Boolean = True
       Try
-        Dim Salt As String = GenerateVerificationEmailSalt(EmailAddress, CommonData.Enums.EmailVerificationType.ForgotPassword)
+        Dim Salt As String = GenerateVerificationEmailSalt(EmailAddress, CommonData.Enums.EmailVerificationType.ForgotPassword, UserID)
         Dim ForgotPasswordLink As String
         ForgotPasswordLink = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.CodeFuncAPISettings).ForgotPasswordURL
         ForgotPasswordLink += Salt
