@@ -226,9 +226,9 @@
 
      var userInfo = Singular.CommandProc.GetObject<UserInfo>("[CmdProcs].[cmdFetchUserInfo]", new { IDNo = ForgotUsernameModel.IDNo });
 
-      if (userInfo != null && userInfo.EmailAddress.Trim() != string.Empty && userInfo.UserName != string.Empty)
+      if (userInfo != null && userInfo.EmailAddress.Trim() != string.Empty && userInfo.Username != string.Empty)
       {
-        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotUsernameEmail(userInfo.UserName, userInfo.EmailAddress);
+        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotUsernameEmail(userInfo.Username, userInfo.EmailAddress);
       }
       else
       {
@@ -253,8 +253,8 @@
       var userInfo = Singular.CommandProc.GetObject<UserInfo>("[CmdProcs].[cmdFetchUserInfo]", new { Username = ForgotPasswordModel.Username});
       
       // Force response.success to always be true so that the username used is always seen to be correct.
-      if (userInfo != null && userInfo.EmailAddress != string.Empty && userInfo.UserID != 0) {
-        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(userInfo.EmailAddress, userInfo.UserID);
+      if (userInfo != null && userInfo.EmailAddress != string.Empty && userInfo.UserID != null) {
+        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(userInfo.EmailAddress, (int)userInfo.UserID);
       } else
       {
         Response.Success = true;
@@ -422,8 +422,8 @@
     private class UserInfo
     {
       public string EmailAddress { get; set; } = string.Empty;
-      public string UserName { get; set; } = string.Empty;
-      public int UserID { get; set; }
+      public string Username { get; set; } = string.Empty;
+      public int? UserID { get; set; }
     }
   }
 
