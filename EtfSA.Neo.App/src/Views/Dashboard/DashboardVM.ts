@@ -1,6 +1,7 @@
-import { EnumHelper, NeoModel } from '@singularsystems/neo-core';
+import { EnumHelper, List, NeoModel } from '@singularsystems/neo-core';
 import AppPortfolioData from '../../Models/Portfolio/AppPortfolioData';
 import { IGraphData } from '../../Models/Portfolio/GraphData';
+import Distribution from '../../Models/Reporting/Distribution';
 import { AppService, Types } from '../../Services/AppService';
 import ETInvestorVMBase from '../ETInvestorVMBase';
 import SwitchVM from "../Investor/Trades/SwitchVM";
@@ -10,13 +11,15 @@ import Dashboard from './Dashboard';
 export enum DashboardViewType {
     ETPs = "etps",
     Withdrawal = "withdrawal",
-    Switch = "switch"
+    Switch = "switch",
+    Distributions = "distributions"
 }
 
 EnumHelper.decorateEnum(DashboardViewType, d => {
     d.describe(DashboardViewType.ETPs, "ETPs");
     d.describe(DashboardViewType.Withdrawal, "Withdrawal");
     d.describe(DashboardViewType.Switch, "Switch");
+    d.describe(DashboardViewType.Distributions, "Distribution");
 })
 
 @NeoModel
@@ -26,14 +29,15 @@ export default class DashboardVM extends ETInvestorVMBase {
         taskRunner = AppService.get(Types.Neo.TaskRunner),
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         private navigation = AppService.get(Types.Neo.Routing.NavigationHelper),
-        public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient)
+        public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
+        public reportingApiClient = AppService.get(Types.ApiClients.ReportingApiClient)
     ) {
         super(taskRunner);
     }
 
     public viewType: DashboardViewType | null = null;
-
     public instrumentGraphData: IGraphData | null = null;
+    public distributions = new List(Distribution);
 
     public showInstrumentGraphData(data: AppPortfolioData, instrumentCode: string) {
         this.instrumentGraphData = data.getGraphData(instrumentCode);
@@ -42,9 +46,7 @@ export default class DashboardVM extends ETInvestorVMBase {
         }
     }
 
-    public async initialise() {
-
-    }
+    public async initialise() { }
 
     public beginInvest() {
         this.oldSiteIntegration.redirect("products");
@@ -58,7 +60,7 @@ export default class DashboardVM extends ETInvestorVMBase {
         if (this.portfolioBalance !== null) {
             var currentInstrument = this.portfolioBalance?.instruments.find(c => c.instrumentCode === instrumentCode) ?? null;
             this.withdrawCashVM!.setPortfolioInstrumentBalance(currentInstrument);
-            await this.withdrawCashVM.initialise();   
+            await this.withdrawCashVM.initialise();
         }
         else {
             this.navigation.navigateToView(Dashboard)
@@ -73,6 +75,15 @@ export default class DashboardVM extends ETInvestorVMBase {
         }
         else {
             this.navigation.navigateToView(Dashboard)
+        }
+    }
+
+    public async fetchDistributions() {
+        if (this.distributions !== null) {
+            const portfolioType = this.investorService.investorData?.selectedPortfolio?.portfolioType
+            const result = await this.taskRunner.waitFor(this.reportingApiClient.getDistributionList(portfolioType!));
+    
+            this.distributions.set(result.data)
         }
     }
 }

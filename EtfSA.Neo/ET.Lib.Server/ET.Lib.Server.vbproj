@@ -164,6 +164,8 @@
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestor.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorList.vb" />
+    <Compile Include="BusinessObjects\Reporting\RODistribution.vb" />
+    <Compile Include="BusinessObjects\Reporting\RODistributionList.vb" />
     <Compile Include="BusinessObjects\Maintenance\AssetClass.vb" />
     <Compile Include="BusinessObjects\Maintenance\AssetClassList.vb" />
     <Compile Include="BusinessObjects\Maintenance\IncomeTreatment.vb" />
@@ -192,10 +194,8 @@
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrumentTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInvestorHistoryStatu.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInvestorHistoryStatuList.vb" />
-    <Compile Include="BusinessObjects\Investors\ROPortfolioDistribution.vb" />
-    <Compile Include="BusinessObjects\Investors\ROPortfolioDistributionList.vb" />
-    <Compile Include="BusinessObjects\Investors\ROTransactionSummary.vb" />
-    <Compile Include="BusinessObjects\Investors\ROTransactionSummaryList.vb" />
+    <Compile Include="BusinessObjects\Reporting\ROTransactionSummary.vb" />
+    <Compile Include="BusinessObjects\Reporting\ROTransactionSummaryList.vb" />
     <Compile Include="BusinessObjects\Investors\Investor.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetail.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailList.vb" />
@@ -208,8 +208,8 @@
     <Compile Include="BusinessObjects\Investors\PortfolioList.vb" />
     <Compile Include="BusinessObjects\Investors\ROInvestorStatus.vb" />
     <Compile Include="BusinessObjects\Investors\ROInvestorStatusList.vb" />
-    <Compile Include="BusinessObjects\Investors\ROTransactionSummaryReport.vb" />
-    <Compile Include="BusinessObjects\Investors\ROTransactionSummaryReportList.vb" />
+    <Compile Include="BusinessObjects\Reporting\ROTransactionSummaryReport.vb" />
+    <Compile Include="BusinessObjects\Reporting\ROTransactionSummaryReportList.vb" />
     <Compile Include="BusinessObjects\Library\ETBusinessBase.vb" />
     <Compile Include="BusinessObjects\Library\ETReadOnlyBase.vb" />
     <Compile Include="BusinessObjects\Maintenance\Bank.vb" />

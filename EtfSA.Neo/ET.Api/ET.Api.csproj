@@ -362,6 +362,7 @@
     <Compile Include="Controllers\PortfolioTypeController.cs" />
     <Compile Include="Controllers\ProvinceController.cs" />
     <Compile Include="Controllers\RecurringTradeRequestController.cs" />
+    <Compile Include="Controllers\ReportingController.cs" />
     <Compile Include="Controllers\SecurityController.cs" />
     <Compile Include="Controllers\StatementController.cs" />
     <Compile Include="Controllers\StrategyController.cs" />
