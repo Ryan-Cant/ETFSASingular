@@ -4,6 +4,7 @@ import ETViewBase from '../ETViewBase';
 import LoginVM from './LoginVM';
 import { observer } from 'mobx-react';
 import ForgotPasswordView from './ForgotPasswordView';
+import ForgotUsernameView from './ForgotUsernameView';
 
 @observer
 export default class Login extends ETViewBase<LoginVM> {
@@ -15,11 +16,17 @@ export default class Login extends ETViewBase<LoginVM> {
         this.sidebarType = "main-logo";
 
         this.forgotPassword = this.forgotPassword.bind(this);
+        this.forgotUsername = this.forgotUsername.bind(this);
     }
 
     private forgotPassword(e: React.MouseEvent<HTMLAnchorElement>) {
         e.preventDefault()
         this.navigation.navigateToView(ForgotPasswordView);
+    }
+
+    private forgotUsername(e: React.MouseEvent<HTMLAnchorElement>) {
+        e.preventDefault()
+        this.navigation.navigateToView(ForgotUsernameView);
     }
 
     public render() {
@@ -32,7 +39,6 @@ export default class Login extends ETViewBase<LoginVM> {
                         <div className="account-sign-up">
                             <span>Don't have an account?</span>
                             <Neo.Button className="ml-3" isOutline onClick={() => this.viewModel.register()}>Sign Up</Neo.Button>
-                            
                         </div>
                     </div>
                 </section>
@@ -45,7 +51,10 @@ export default class Login extends ETViewBase<LoginVM> {
                                 <p className="larger-text">Enter your details below</p>
                             </div>
 
-                            <Neo.FormGroup bind={loginDetails.meta.userName} />
+                            <div className="login-password-container">
+                                <Neo.FormGroup bind={loginDetails.meta.userName} />
+                                <a href="/" tabIndex={-1} onClick={this.forgotUsername}>Forgot Username?</a>
+                            </div>
 
                             <div className="login-password-container">
                                 <Neo.FormGroup bind={loginDetails.meta.password} input={{ type: "password" }} />

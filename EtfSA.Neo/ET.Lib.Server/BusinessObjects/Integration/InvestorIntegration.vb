@@ -898,6 +898,27 @@ Namespace Integration
 
     End Function
 
+    Public Shared Function GenerateForgotUsernameEmail(username As String, emailAddress As String) As Boolean
+
+      Dim Success As Boolean = True
+      Try
+        Dim Email = Singular.Emails.Email.NewEmail
+        With Email
+          .ToEmailAddress = emailAddress
+          .Subject = "etfSA - Forgot Username"
+          .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ForgotUsername,
+                                                                                 CommonData.Enums.CommunicationPreferenceType.Email, {"Username"}, {username})
+          .SendAndSave()
+        End With
+
+      Catch ex As Exception
+        Throw ex
+      End Try
+
+      Return Success
+
+    End Function
+
     ''' <summary>
     ''' Function used to Generate an OTP via the investor's OTP Communication Preference Type.
     ''' If a Cell phone number is supplied, then the CellNo will be updated on confirmation of the OTP.
