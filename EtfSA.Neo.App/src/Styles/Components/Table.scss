@@ -2,6 +2,11 @@
     background: #fff;
     padding: 10px 0;
     border-radius: 10px;
+    & .grid-footer-text {
+        padding: 7px 24px 0px 24px;
+        color: grey;
+        border-top: 1px solid rgba(211,211,211, 0.8);
+    }
 }
 
 table.table {

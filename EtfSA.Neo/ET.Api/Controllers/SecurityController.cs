@@ -213,6 +213,32 @@
     }
 
     /// <summary>
+    /// Generates a Forgot Username email to the email address corresponding with the specified IDNo.
+    /// The email will contain the investor's username.
+    /// </summary>
+    /// <param name="ForgotUsernameModel"></param>
+    [AllowAnonymous]
+    [HttpPost]
+    [Route("forgot-username")]
+    public APIResponse ForgotUsername([FromBody] Models.ForgotUsername ForgotUsernameModel)
+    {
+      var Response = new APIResponse();
+
+     var userInfo = Singular.CommandProc.GetObject<UserInfo>("[CmdProcs].[cmdFetchUserInfo]", new { IDNo = ForgotUsernameModel.IDNo });
+
+      if (userInfo != null && userInfo.EmailAddress.Trim() != string.Empty && userInfo.Username != string.Empty)
+      {
+        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotUsernameEmail(userInfo.Username, userInfo.EmailAddress);
+      }
+      else
+      {
+        Response.Success = true;
+      }
+
+      return Response;
+    }
+
+    /// <summary>
     /// Generates a Forgot password email to the specified email address.
     /// The email will contain a URL that will redirect the user to a page where they are able to reset their password.
     /// </summary>
@@ -224,11 +250,11 @@
     {
       var Response = new APIResponse();
 
-      var emailAddress = Singular.CommandProc.GetDataValue("cmdProcs.cmdFetchUserEmailAddress", new String[] { "@Username"}, new Object[] { ForgotPasswordModel.Username});
-
+      var userInfo = Singular.CommandProc.GetObject<UserInfo>("[CmdProcs].[cmdFetchUserInfo]", new { Username = ForgotPasswordModel.Username});
+      
       // Force response.success to always be true so that the username used is always seen to be correct.
-      if (emailAddress != null && emailAddress.ToString().Length != 0) {
-        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(emailAddress.ToString());
+      if (userInfo != null && userInfo.EmailAddress != string.Empty) {
+        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(userInfo.EmailAddress, (int)userInfo.UserID);
       } else
       {
         Response.Success = true;
@@ -393,6 +419,12 @@
       return Response;
     }
 
+    private class UserInfo
+    {
+      public string EmailAddress { get; set; } = string.Empty;
+      public string Username { get; set; } = string.Empty;
+      public int? UserID { get; set; }
+    }
   }
 
 }

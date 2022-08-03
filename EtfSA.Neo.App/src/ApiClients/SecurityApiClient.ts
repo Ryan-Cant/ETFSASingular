@@ -10,6 +10,7 @@ import UpdatePassword from '../Models/Security/UpdatePassword';
 import OTPRegistrationVerification from '../Models/Security/OTPRegistrationVerification';
 import APIResponse from '../Models/APIResponse';
 import ChangePassword from '../Models/Security/ChangePassword';
+import ForgotUsername from '../Models/Security/ForgotUsername';
 
 export interface ISecurityApiClient {
 
@@ -27,7 +28,7 @@ export interface ISecurityApiClient {
      */
     register(RegisterModel: Model.PartialPlainObject<Registration>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 
-    /** 
+    /**
      * This method accepts the query string that is included in the URL that is emailed to the user.
      * If the Query String is valid and matches a Registration request that is pending Verification, the request will be Verified.
      * Once this step is complete, the Investor can log in.
@@ -48,10 +49,10 @@ export interface ISecurityApiClient {
 
     changePassword(passwordDetails: Model.PartialPlainObject<ChangePassword>): AxiosPromise<string>;
 
-    /**
+    /** 
      * Sends an otp to the logged in investor.
      */
-    sendOtp(): AxiosPromise<void>;
+    sendOTP(): AxiosPromise;
 
     /**
      * Method to verify OTP.
@@ -64,6 +65,12 @@ export interface ISecurityApiClient {
      * This differs from 'send-otp' in that there is no investor record at this point.
      */
     resendOtp(OTPRegistrationVerification: Model.PartialPlainObject<OTPRegistrationVerification>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
+
+    /**
+    * Generates a Forgot Username email to the email address corresponding with the specified IDNo
+    * The email will contain the investor's username..
+    */
+    forgotUsername(ForgotUsernameModel: Model.PartialPlainObject<ForgotUsername>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 
     // Client only properties / methods
 }
@@ -103,7 +110,7 @@ export default class SecurityApiClient extends Data.ApiClientBase implements ISe
         return this.axios.post(`${this.apiPath}/change-password`, passwordDetails);
     }
 
-    sendOtp(): AxiosPromise<void> {
+    public sendOTP(): AxiosPromise {
         return this.axios.post(`${this.apiPath}/send-otp`);
     }
 
@@ -113,6 +120,10 @@ export default class SecurityApiClient extends Data.ApiClientBase implements ISe
 
     public resendOtp(OTPRegistrationVerification: Model.PartialPlainObject<OTPRegistrationVerification>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
         return this.axios.post(`${this.apiPath}/resend-otp`, OTPRegistrationVerification);
+    }
+
+    public forgotUsername(ForgotUsernameModel: Model.PartialPlainObject<ForgotUsername>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
+        return this.axios.post(`${this.apiPath}/forgot-username`, ForgotUsernameModel);
     }
 
     // Client only properties / methods

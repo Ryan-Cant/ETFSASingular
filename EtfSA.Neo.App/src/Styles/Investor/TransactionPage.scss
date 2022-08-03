@@ -21,6 +21,7 @@
 
         label {
             font-size: small;
+            font-weight: normal;
         }
 
         div {
@@ -33,6 +34,11 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+    }
+
+    .error-text {
+        color: #D90000;
+        font-weight: bolder;
     }
 }
 
