@@ -1,109 +1,118 @@
-.product {
-  position: relative;
-  display: inline-flex;
-  text-align: left;
-  width: 260px;
-  min-height: 100px;
-  height: auto;
-  padding: 10px 20px 10px 20px;
-  border: 1px solid #dadada;
-  border-top-left-radius: 20px;
-  border-bottom-left-radius: 20px;
-  font-size: 11px;
-  margin: 30px 20px;
-  color: #778696;
+.product-list-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 260px);
+  grid-gap: 70px;
+  gap: 30px 50px;
+  justify-content: space-evenly;
+  justify-items: center;
 
-  .information-wrapper {
+  .product-container {
     position: relative;
-  }
-
-  .description {
-    width: 190px;
-    margin-left: 19px;
-    margin-top: 39px;
-  }
-
-  .title {
-    position: relative;
-    top: 28px;
-    left: 20px;
-    flex-flow: wrap;
-    font-size: 14px;
-    font-weight: bold;
-    color: #7c8a9a;
-    cursor: pointer;
-    width: 210px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .instrumentCode {
-    position: relative;
-    right: -167px;
-    top: 27.5px;
-    background-color: #ececec;
-    padding: 8px 18px;
-    border-top-left-radius: 11px;
-    font-weight: bold;
-    width: 72px;
+    display: inline-flex;
+    text-align: left;
+    width: 288px;
+    min-height: 100px;
+    height: auto;
+    padding: 10px 20px;
     border: 1px solid #dadada;
-  }
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+    font-size: 11px;
+    margin: 30px 20px;
+    color: #778696;
 
-  .logo-wrapper {
-    position: absolute;
-    display: inline-block;
-    background-color: #fff;
-    border: 1px solid #ddd;
-    border-radius: 135px;
-    padding: 10px;
-    top: 20px;
-    left: -28px;
-
-    img {
+    .logo-container {
+      position: absolute;
+      display: inline-block;
+      background-color: #fff;
       border: 1px solid #ddd;
       border-radius: 135px;
-      width: 35px;
-      height: 35px;
+      padding: 10px;
+      top: -26px;
+
+      img {
+        border: 1px solid #ddd;
+        border-radius: 135px;
+        width: 35px;
+        height: 35px;
+      }
     }
-  }
 
-  .rating {
-    position: absolute;
-    background-color: #ececec;
-    padding: 8px 25px;
-    margin-top: -11px;
-    border-bottom-left-radius: 11px;
-    margin-left: 165px;
-    font-weight: bold;
-    width: 74px;
-    border: 1px solid #dadada;
-  }
+    .information-wrapper {
+      position: relative;
+    }
 
-  .extra-info-wrapper {
-    position: relative;
-    left: -21px;
-    border-top: 1px solid #dadada;
-    top: 16px;
-    width: 260px;
-    padding: 10px 15px 0 26px;
-    height: 120px;
-    margin-bottom: 16px;
-    font-size: 12px;
-  }
+    .description {
+      width: 190px;
+      margin-left: 19px;
+      margin-top: 39px;
+    }
 
-  .button-invest {
-    position: absolute;
-    bottom: -24px;
-    width: 110px;
-    text-align: center;
-    height: 30px;
-    font-size: 11px;
-    left: 4px;
-  }
+    .title {
+      position: relative;
+      top: 28px;
+      left: 5px;
+      flex-flow: wrap;
+      font-size: 14px;
+      font-weight: bold;
+      color: #7c8a9a;
+      cursor: pointer;
+      width: 210px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-  h4 {
-    font-size: 1.2em;
-    white-space: nowrap;
+    
+    .rating {
+      position: absolute;
+      background-color: #ececec;
+      padding: 8px 20px;
+      margin-top: -11px;
+      border-bottom-left-radius: 11px;
+      margin-left: 201px;
+      font-weight: bold;
+      width: 66px;
+      border: 1px solid #dadada;
+    }
+    
+    .instrumentCode {
+      position: absolute;
+      background-color: #ececec;
+      padding: 8px 20px;
+      margin-top: 17px;
+      border-top-left-radius: 11px;
+      margin-left: 201px;
+      font-weight: bold;
+      width: 66px;
+      border: 1px solid #dadada;
+    }
+
+    .extra-info-wrapper {
+      position: relative;
+      left: -21px;
+      border-top: 1px solid #dadada;
+      top: 16px;
+      width: 260px;
+      padding: 10px 15px 0 26px;
+      height: 120px;
+      margin-bottom: 16px;
+      font-size: 12px;
+    }
+
+    .button-invest {
+      position: absolute;
+      bottom: -24px;
+      width: 110px;
+      text-align: center;
+      height: 30px;
+      font-size: 11px;
+      left: 4px;
+    }
+
+    h4 {
+      font-size: 1.2em;
+      white-space: nowrap;
+    }
   }
 }

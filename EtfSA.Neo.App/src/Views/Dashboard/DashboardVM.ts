@@ -3,7 +3,6 @@ import AppPortfolioData from '../../Models/Portfolio/AppPortfolioData';
 import { IGraphData } from '../../Models/Portfolio/GraphData';
 import { AppService, Types } from '../../Services/AppService';
 import ETInvestorVMBase from '../ETInvestorVMBase';
-import Product from '../Investor/Trades/Product';
 import ProductsVM from '../Investor/Trades/ProductsVM';
 import SwitchVM from "../Investor/Trades/SwitchVM";
 import WithdrawCashVM from '../Investor/Trades/WithdrawCashVM';
