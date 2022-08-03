@@ -386,8 +386,8 @@
   <ItemGroup>
     <Content Include="Dlls\System.Net.Http.Formatting.dll" />
     <Content Include="SQL Scripts\2.0.5.0\ETR-162 20220623.sql" />
+    <Content Include="SQL Scripts\2.0.8.0\Create RODistributionList Proc.sql" />
     <Content Include="SQL Scripts\2.0.8.0\Insert Forgot Username Communication Type.sql" />
-    <Content Include="SQL Scripts\2.0.8.0\GetProcs.getRODistributionList.sql" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Singular.Server\Singular.Server.472.vbproj">
