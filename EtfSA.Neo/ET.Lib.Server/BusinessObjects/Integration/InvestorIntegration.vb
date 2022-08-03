@@ -799,7 +799,7 @@ Namespace Integration
 
 #Region " Correspondence "
 
-    Public Shared Function GenerateVerificationEmailSalt(EmailAddress As String, EmailVerificationTypeID As Integer, Optional PrimaryKeyID As Integer = 0) As String
+    Public Shared Function GenerateVerificationEmailSalt(EmailAddress As String, EmailVerificationTypeID As Integer, PrimaryKeyID As Integer) As String
 
       'Create Email Verification and return Salt
 
