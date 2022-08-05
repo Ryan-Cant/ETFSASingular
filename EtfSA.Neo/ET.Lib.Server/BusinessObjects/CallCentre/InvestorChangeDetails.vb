@@ -1,4 +1,5 @@
 ﻿Namespace CallCentre
+
   Public Class InvestorChangeDetails
 
     Public Property FieldName As String
