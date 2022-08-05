@@ -131,7 +131,7 @@
     <Compile Include="BusinessObjects\API\ThisIsMe\ThisIsMeAPI.vb" />
     <Compile Include="BusinessObjects\CallCentre\CallType.vb" />
     <Compile Include="BusinessObjects\CallCentre\CallTypeList.vb" />
-    <Compile Include="BusinessObjects\CallCentre\InvestorChangeDetails.vb" />
+    <Compile Include="BusinessObjects\CallCentre\InvestorChangeDetail.vb" />
     <Compile Include="BusinessObjects\CallCentre\ReadOnly\ROCallType.vb" />
     <Compile Include="BusinessObjects\CallCentre\ReadOnly\ROCallTypeList.vb" />
     <Compile Include="BusinessObjects\CallCentre\ROBankDetail.vb" />

@@ -1,6 +1,6 @@
 ﻿Namespace CallCentre
 
-  Public Class InvestorChangeDetails
+  Public Class InvestorChangeDetail
 
     Public Property FieldName As String
     Public Property OldValue As String

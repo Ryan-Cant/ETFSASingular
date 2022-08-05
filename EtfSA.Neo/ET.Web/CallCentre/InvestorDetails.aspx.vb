@@ -15,7 +15,7 @@ Public Class InvestorDetailsVM
   Public Property InvestorHistoryList As InvestorHistoryList
   Public Property SelectedInvestor As Documents.ROInvestor
   Public Property SelectedHistory As InvestorHistory
-  Public Property InvestorChangeDetailList As New List(Of InvestorChangeDetails)
+  Public Property InvestorChangeDetailList As New List(Of InvestorChangeDetail)
 
   <System.ComponentModel.DisplayName("ID No")>
   Public Property FindIDNo As String
@@ -121,8 +121,8 @@ End Sub)
   End Function
 
   <Singular.Web.WebCallable>
-  Public Shared Function GetSelectedInvestorData(SelectedHistory As InvestorHistory) As List(Of InvestorChangeDetails)
-    Dim investorChangeDetailList = New List(Of InvestorChangeDetails)
+  Public Shared Function GetSelectedInvestorData(SelectedHistory As InvestorHistory) As List(Of InvestorChangeDetail)
+    Dim investorChangeDetailList = New List(Of InvestorChangeDetail)
 
     With SelectedHistory
       investorChangeDetailList.Add(SetInvestorChangeDetails("FirstName", .CurrentFirstName, .FirstName, If(.CurrentFirstName <> .FirstName, True, False)))
@@ -147,8 +147,8 @@ End Sub)
     Return investorChangeDetailList
   End Function
 
-  Public Shared Function SetInvestorChangeDetails(fieldName As String, OldValue As String, NewValue As String, HasChanged As Boolean) As InvestorChangeDetails
-    Dim InvestorChangeDetail = New InvestorChangeDetails()
+  Public Shared Function SetInvestorChangeDetails(fieldName As String, OldValue As String, NewValue As String, HasChanged As Boolean) As InvestorChangeDetail
+    Dim InvestorChangeDetail = New InvestorChangeDetail()
 
     InvestorChangeDetail.FieldName = fieldName
     InvestorChangeDetail.OldValue = OldValue
