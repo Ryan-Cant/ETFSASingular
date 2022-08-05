@@ -383,6 +383,25 @@ Namespace Investors
       End Set
     End Property
 
+    Public Property CurrentFirstName As String
+    Public Property CurrentSurname As String
+    Public Property CurrentIDNo As String
+    Public Property CurrentTitle As String
+    Public Property CurrentTaxNumber As String
+    Public Property CurrentAddressLine1 As String
+    Public Property CurrentAddressLine2 As String
+    Public Property CurrentAddressLine3 As String
+    Public Property CurrentCity As String
+    Public Property CurrentSuburb As String
+    Public Property CurrentPostalCode As String
+    Public Property CurrentEmailAddress As String
+    Public Property CurrentCellNo As String
+    Public Property CurrentRequiresInvestmentAdvice As Boolean
+    Public Property CurrentIDTypeID As Integer
+    Public Property CurrentUserName As String
+    Public Property CurrentProvince As String
+    Public Property Province As String
+
 #End Region
 
 #Region " Methods "
@@ -478,6 +497,24 @@ Namespace Investors
           LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(21))
           LoadProperty(IDTypeIDProperty, .GetInt32(22))
           LoadProperty(UserNameProperty, .GetString(23))
+          CurrentFirstName = .GetString(24)
+          CurrentSurname = .GetString(25)
+          CurrentIDNo = .GetString(26)
+          CurrentTitle = .GetString(27)
+          CurrentTaxNumber = .GetString(28)
+          CurrentAddressLine1 = .GetString(29)
+          CurrentAddressLine2 = .GetString(30)
+          CurrentAddressLine3 = .GetString(31)
+          CurrentCity = .GetString(32)
+          CurrentSuburb = .GetString(33)
+          CurrentPostalCode = .GetString(34)
+          CurrentEmailAddress = .GetString(35)
+          CurrentCellNo = .GetString(36)
+          CurrentRequiresInvestmentAdvice = .GetBoolean(37)
+          CurrentIDTypeID = .GetInt32(38)
+          CurrentUserName = .GetString(39)
+          CurrentProvince = .GetString(40)
+          Province = .GetString(41)
         End With
       End Using
 
@@ -535,5 +572,63 @@ Namespace Investors
 #End Region
 
   End Class
+
+  'Public Class CurrentInvestorDetails
+  '  Private mCurrentFirstName As String
+  '  Private mCurrentSurname As String
+  '  Private mCurrentIDNo As String
+  '  Private mCurrentTitle As String
+  '  Private mCurrentTaxNumber As String
+  '  Private mCurrentAddressLine1 As String
+  '  Private mCurrentAddressLine2 As String
+  '  Private mCurrentAddressLine3 As String
+  '  Private mCurrentCity As String
+  '  Private mCurrentSuburb As String
+  '  Private mCurrentPostalCode As String
+  '  Private mCurrentEmailAddress As String
+  '  Private mCurrentCellNo As String
+  '  Private mCurrentRequiresInvestmentAdvice As Boolean
+  '  Private mCurrentIDTypeID As Integer
+  '  Private mCurrentUserName As String
+  '  Private mCurrentProvince As String
+
+  '  Public Sub New(
+  '                  CurrentFirstName As String,
+  '                  CurrentSurname As String,
+  '                  CurrentIDNo As String,
+  '                  CurrentTitle As String,
+  '                  CurrentTaxNumber As String,
+  '                  CurrentAddressLine1 As String,
+  '                  CurrentAddressLine2 As String,
+  '                  CurrentAddressLine3 As String,
+  '                  CurrentCity As String,
+  '                  CurrentSuburb As String,
+  '                  CurrentPostalCode As String,
+  '                  CurrentEmailAddress As String,
+  '                  CurrentCellNo As String,
+  '                  CurrentRequiresInvestmentAdvice As Boolean,
+  '                  CurrentIDTypeID As Integer,
+  '                  CurrentUserName As String,
+  '                  CurrentProvince As String
+  '                )
+  '    mCurrentFirstName = CurrentFirstName
+  '    mCurrentSurname = CurrentSurname
+  '    mCurrentIDNo = CurrentIDNo
+  '    mCurrentTitle = CurrentTitle
+  '    mCurrentTaxNumber = CurrentTaxNumber
+  '    mCurrentAddressLine1 = CurrentAddressLine1
+  '    mCurrentAddressLine2 = CurrentAddressLine2
+  '    mCurrentAddressLine3 = CurrentAddressLine3
+  '    mCurrentCity = CurrentCity
+  '    mCurrentSuburb = CurrentSuburb
+  '    mCurrentPostalCode = CurrentPostalCode
+  '    mCurrentEmailAddress = CurrentEmailAddress
+  '    mCurrentCellNo = CurrentCellNo
+  '    mCurrentRequiresInvestmentAdvice = CurrentRequiresInvestmentAdvice
+  '    mCurrentIDTypeID = CurrentIDTypeID
+  '    mCurrentUserName = CurrentUserName
+  '    mCurrentProvince = CurrentProvince
+  '  End Sub
+  'End Class
 
 End Namespace
