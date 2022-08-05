@@ -124,14 +124,8 @@ Sub()
 End Sub)
   End Function
 
-  '<Singular.Web.WebCallable>
-  'Public Shared Function GetSelectedInvestorData(InvestorID As Integer) As Investor
-  '  Return ET.Lib.Investors.Investor.GetInvestor(InvestorID)
-  'End Function
-
   <Singular.Web.WebCallable>
   Public Shared Function GetSelectedInvestorData(selectedHistory As InvestorHistory) As List(Of InvestorChangeDetails)
-    'Dim currentInvestor = Investor.GetInvestor(InvestorID)
     Dim investorChangeDetailList = New List(Of InvestorChangeDetails)
 
     With selectedHistory
@@ -157,7 +151,6 @@ End Sub)
     Return investorChangeDetailList
   End Function
 
-  <Singular.Web.WebCallable>
   Public Shared Function SetInvestorChangeDetails(fieldName As String, OldValue As String, NewValue As String, HasChanged As Boolean) As InvestorChangeDetails
     Dim InvestorChangeDetail = New InvestorChangeDetails()
 
