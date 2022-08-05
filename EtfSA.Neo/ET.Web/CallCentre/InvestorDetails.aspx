@@ -4,7 +4,7 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
   <style type="text/css">
 
-     .boldText {
+     .bold-text {
         font-weight : bold
      }
 
@@ -61,9 +61,9 @@
         .Style.Width = 600
 
         With .Helpers.TableReadOnlyFor(Of ET.Lib.CallCentre.InvestorChangeDetails)(Function(c) c.InvestorChangeDetailList, "No investor data found")
-          .FirstRow.AddReadOnlyColumn(Function(c) c.FieldName, 200).CellBindings.AddCSSClassBinding(Function(c) c.HasChanged, "boldText")
-          .FirstRow.AddReadOnlyColumn(Function(c) c.OldValue, 200).CellBindings.AddCSSClassBinding(Function(c) c.HasChanged, "boldText")
-          .FirstRow.AddReadOnlyColumn(Function(c) c.NewValue, 200).CellBindings.AddCSSClassBinding(Function(c) c.HasChanged, "boldText")
+          .FirstRow.AddReadOnlyColumn(Function(c) c.FieldName, 200).CellBindings.AddCSSClassBinding(Function(c) c.HasChanged, "bold-text")
+          .FirstRow.AddReadOnlyColumn(Function(c) c.OldValue, 200).CellBindings.AddCSSClassBinding(Function(c) c.HasChanged, "bold-text")
+          .FirstRow.AddReadOnlyColumn(Function(c) c.NewValue, 200).CellBindings.AddCSSClassBinding(Function(c) c.HasChanged, "bold-text")
         End With
 
       End With
