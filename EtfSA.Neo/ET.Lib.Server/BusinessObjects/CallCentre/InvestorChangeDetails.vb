@@ -6,10 +6,6 @@
     Public Property NewValue As String
     Public Property HasChanged As Boolean
 
-    'Public Sub New()
-
-    'End Sub
-
   End Class
 
 End Namespace
