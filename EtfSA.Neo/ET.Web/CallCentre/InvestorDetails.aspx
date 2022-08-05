@@ -171,7 +171,7 @@
 
     var AssignInvestorData = function (data) {
       ViewModel.SelectedHistory(data)
-      ViewModel.CallServerMethod('GetSelectedInvestorData', { InvestorID: data.InvestorID(), selectedHistory: ViewModel.SelectedHistory.Serialise() }, function (data) {
+      ViewModel.CallServerMethod('GetSelectedInvestorData', { SelectedHistory: ViewModel.SelectedHistory.Serialise() }, function (data) {
         ViewModel.InvestorChangeDetailList.Set(data);
       }, true);
     }

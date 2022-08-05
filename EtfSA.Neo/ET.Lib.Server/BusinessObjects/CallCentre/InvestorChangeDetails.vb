@@ -6,11 +6,9 @@
     Public Property NewValue As String
     Public Property HasChanged As Boolean
 
-    Public Sub New()
+    'Public Sub New()
 
-      ' must have parameter-less constructor
-
-    End Sub
+    'End Sub
 
   End Class
 

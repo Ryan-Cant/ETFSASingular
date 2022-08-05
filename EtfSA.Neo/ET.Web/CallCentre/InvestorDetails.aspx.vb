@@ -2,7 +2,6 @@
 Imports ET.Lib.CallCentre.Documents
 Imports ET.Lib.Investors
 Imports ET.Lib.CommonData.Enums
-Imports ET.Lib
 
 Public Class InvestorDetails
   Inherits ETPageBase(Of InvestorDetailsVM)
@@ -16,9 +15,6 @@ Public Class InvestorDetailsVM
   Public Property InvestorHistoryList As InvestorHistoryList
   Public Property SelectedInvestor As Documents.ROInvestor
   Public Property SelectedHistory As InvestorHistory
-  Public Property CurrentInvestor As Investor
-  Public Property ShowCurrentInfo As Boolean = False
-  Public Property ShowHistoryInfo As Boolean = False
   Public Property InvestorChangeDetailList As New List(Of InvestorChangeDetails)
 
   <System.ComponentModel.DisplayName("ID No")>
@@ -28,7 +24,7 @@ Public Class InvestorDetailsVM
     MyBase.Setup()
 
     InvestorHistoryList = InvestorHistoryList.NewInvestorHistoryList()
-    'Dim Investor = ET.Lib.Investors.Investor.GetInvestor(InvestorHistory.InvestorID)
+
     ClientDataProvider.AddDataSource("BankList", ET.Lib.CommonData.Lists.BankList, False)
     ClientDataProvider.AddDataSource(Of Api.Models.Enums.IDType)(Singular.DataAnnotations.DropDownWeb.SourceType.None)
 
@@ -125,10 +121,10 @@ End Sub)
   End Function
 
   <Singular.Web.WebCallable>
-  Public Shared Function GetSelectedInvestorData(selectedHistory As InvestorHistory) As List(Of InvestorChangeDetails)
+  Public Shared Function GetSelectedInvestorData(SelectedHistory As InvestorHistory) As List(Of InvestorChangeDetails)
     Dim investorChangeDetailList = New List(Of InvestorChangeDetails)
 
-    With selectedHistory
+    With SelectedHistory
       investorChangeDetailList.Add(SetInvestorChangeDetails("FirstName", .CurrentFirstName, .FirstName, If(.CurrentFirstName <> .FirstName, True, False)))
       investorChangeDetailList.Add(SetInvestorChangeDetails("Surname", .CurrentSurname, .Surname, If(.CurrentSurname <> .Surname, True, False)))
       investorChangeDetailList.Add(SetInvestorChangeDetails("IDNo", .CurrentIDNo, .IDNo, If(.CurrentIDNo <> .IDNo, True, False)))
