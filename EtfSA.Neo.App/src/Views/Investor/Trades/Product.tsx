@@ -11,9 +11,8 @@ interface IProductProps {
 
 @observer
 export default class ProductComponent extends React.Component<IProductProps> {
-
   showHideDescription = (instrument: Instrument) => {
-    instrument.isExpanded = !instrument.isExpanded
+    instrument.isExpanded = !instrument.isExpanded;
   };
 
   render() {
@@ -22,41 +21,68 @@ export default class ProductComponent extends React.Component<IProductProps> {
     return (
       <div className="page-container">
         <Neo.Form model={viewModel.instrument}>
+          <Neo.GridLayout alignItems="center" className="search-input-container" md={12}>
             <Neo.AutoCompleteDropDown
               bind={viewModel.instrument.meta.instrumentID}
               displayMember="instrumentName"
               valueMember="instrumentID"
-              onItemSelected={() => {}}
-              items={viewModel.instruments}
+              onItemSelected={() => viewModel.onItemSelected()}
+              items={viewModel.roInstruments}
             />
-          <Neo.Link
-            onClick={() =>
-              window.open(`${viewModel.researchPageUrl}`, "_blank")
-            }
-          >
-            Research Page
-          </Neo.Link>
+            <Neo.Link
+              onClick={() =>
+                window.open(`${viewModel.researchPageUrl}`, "_blank")
+              }
+              >
+              Research Page
+            </Neo.Link>
+          </Neo.GridLayout>
+          <Neo.GridLayout md={4}>
+            {/* <Neo.FormGroup select={{ items: viewModel.appDataCache.regions.fetchDataAsync() }}  />
+              <Neo.FormGroup select={{ items: viewModel.appDataCache.assetClasses.fetchDataAsync() }}  />
+              <Neo.FormGroup select={{ items: viewModel.appDataCache.providers.fetchDataAsync() }}  />
+              <Neo.FormGroup select={{ items: viewModel.appDataCache.strategies.fetchDataAsync() }}  /> */}
+          </Neo.GridLayout>
           <div className="product-list-container">
-            {viewModel.instruments !== null && viewModel.instruments.map(i => 
-              <div className="product-container" key={i.entityIdentifier}>
-                <span className="logo-container">
-                  <img src={viewModel.documentApiClient.getInstrumentProviderImageUrl(i.instrumentProviderID)} alt="logo" />
-                </span>
-                <span className="rating">{i.totalExpenseRatio}%</span>
-                <div className="information-wrapper">
-                  <p className="title" onClick={() => this.showHideDescription(i)}>{i.instrumentName}</p>
-                  <Neo.Column bind={i.meta.isExpanded} label="description" hidden={!i.isExpanded}>{i.instrumentDescription}</Neo.Column>
-                  <p className="instrumentCode">{i.instrumentCode}</p>
-                  <div className="extra-info-wrapper" hidden={!i.isExpanded}>
-                    <p><b>Type:</b> {i.investableType}</p>
-                    <p><b>ISIN:</b> {i.isin}</p>
-                    <p><b>Income Treatment:</b> {i.incomeTreatmentDescription}</p>
+            {viewModel.roInstruments !== null &&
+              viewModel.roInstruments.map((i) => (
+                <div className="product-container" key={i.entityIdentifier}>
+                  <span className="logo-container">
+                    <img
+                      src={viewModel.documentApiClient.getInstrumentProviderImageUrl(
+                        i.instrumentProviderID
+                      )}
+                      alt="logo"
+                    />
+                  </span>
+                  <span className="rating">{i.totalExpenseRatio}%</span>
+                  <div className="information-wrapper">
+                    <p
+                      className="title"
+                      onClick={() => this.showHideDescription(i)}
+                    >
+                      {i.instrumentName}
+                    </p>
+                    <p hidden={!i.isExpanded}>{i.instrumentDescription}</p>
+                    <p className="instrumentCode">{i.instrumentCode}</p>
+                    <div className="extra-info-wrapper" hidden={!i.isExpanded}>
+                      <p>
+                        <b>Type:</b> {i.investableType}
+                      </p>
+                      <p>
+                        <b>ISIN:</b> {i.isin}
+                      </p>
+                      <p>
+                        <b>Income Treatment:</b> {i.incomeTreatmentDescription}
+                      </p>
+                    </div>
+                    <Neo.Button className="button-invest" onClick={() => {}}>
+                      Invest
+                    </Neo.Button>
+                    {/*  should navigate to the invest page with the correct instrument*/}
                   </div>
-                  <Neo.Button className="button-invest" onClick={() => {}}>Invest</Neo.Button>
-                  {/*  should navigate to the invest page with the correct instrument*/}
                 </div>
-              </div>
-              )}
+              ))}
           </div>
         </Neo.Form>
       </div>

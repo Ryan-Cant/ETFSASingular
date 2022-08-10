@@ -1,3 +1,12 @@
+.search-input-container {
+  display: flex;
+  justify-content: center;
+  padding: 30px;
+  &:first-child {
+    flex: 2;
+  }
+}
+
 .product-list-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, 260px);

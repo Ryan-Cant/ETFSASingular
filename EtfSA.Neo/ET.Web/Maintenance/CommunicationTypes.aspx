@@ -3,17 +3,17 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
   <% Using h = Helpers
-      
+
       With h.Toolbar
         .Helpers.HTML.Heading1("Communication Types")
         With h.MessageHolder()
           .AddBinding(Singular.Web.KnockoutBindingString.visible, "!$root.IsDirty()")
         End With
-        
+
         With .Helpers.Button(Singular.Web.DefinedButtonType.Save)
-          
+
         End With
-        
+
         With .Helpers.Button(Singular.Web.DefinedButtonType.Undo)
           .AddBinding(Singular.Web.KnockoutBindingString.enable, "$root.IsDirty")
         End With
@@ -23,17 +23,17 @@
           .Style.Width = "100%"
           .FirstRow.AddReadOnlyColumn(Function(c) c.CommunicationType).Style.Width = "237px"
           .FirstRow.AddColumn(Function(c) c.EmailTemplate)
-          .FirstRow.AddColumn(Function(c) c.SMSTemplate)
+          .FirstRow.AddColumn(Function(c) c.SMSTemplate).AddClass("$data.hasChangedValue() ? 'classNAme' : '' ")
         End With
       End With
-      
+
       With h.HTMLTag("p")
         .Style.Height = "30px"
       End With
-    
-      
-      
-      
+
+
+
+
     End Using
     %>
 
