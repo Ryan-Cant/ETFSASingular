@@ -2,7 +2,6 @@ import React from 'react';
 import { NeoGrid } from '@singularsystems/neo-react';
 import DashboardVM from '../DashboardVM';
 import { observer } from 'mobx-react';
-import { Misc } from '@singularsystems/neo-core';
 
 interface IDistributionGridComponentProps {
     viewModel: DashboardVM;
