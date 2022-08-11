@@ -16,7 +16,7 @@ export default class DistributionGrid extends React.Component<IDistributionGridC
         return (
             <div>
                 <div className="grid-container">
-                    <NeoGrid.Grid items={viewModel.distributions}>
+                    <NeoGrid.Grid items={viewModel.investorService.portfolioData?.distributions}>
                         {(item, meta) => (
                             <NeoGrid.Row>
                                 <NeoGrid.Column label="Policy Number" display={meta.policyNo} />

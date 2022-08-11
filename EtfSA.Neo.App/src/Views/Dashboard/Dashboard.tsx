@@ -47,8 +47,6 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
             this.viewModel.beginSwitch(this.viewParams.instrumentCode.asString());
         } else if (this.viewModel.withdrawCashVM !== null) {
             this.viewModel.withdrawCashVM = null;
-        } else if (this.viewParams.viewType.value === DashboardViewType.Distributions) {
-            this.viewModel.fetchDistributions()
         }
     }
 
