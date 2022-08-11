@@ -1,7 +1,6 @@
-import { EnumHelper, List, NeoModel } from '@singularsystems/neo-core';
+import { EnumHelper, NeoModel } from '@singularsystems/neo-core';
 import AppPortfolioData from '../../Models/Portfolio/AppPortfolioData';
 import { IGraphData } from '../../Models/Portfolio/GraphData';
-import Distribution from '../../Models/Reporting/Distribution';
 import { AppService, Types } from '../../Services/AppService';
 import ETInvestorVMBase from '../ETInvestorVMBase';
 import SwitchVM from "../Investor/Trades/SwitchVM";
