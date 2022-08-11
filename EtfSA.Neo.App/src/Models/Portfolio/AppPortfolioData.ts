@@ -12,7 +12,7 @@ import { IValueByClass } from './ValueByClass';
 @NeoModel
 export default class AppPortfolioData extends ModelBase {
 
-    constructor(public selectedPorfolio: InvestorLinkedPortfolioLookup,
+    constructor(public porfolio: InvestorLinkedPortfolioLookup,
         private porfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
         private reportingApiClient = AppService.get(Types.ApiClients.ReportingApiClient),
         private appCache = AppService.get(Types.Services.AppDataCache)) {
@@ -21,7 +21,7 @@ export default class AppPortfolioData extends ModelBase {
 
     private _portfolioBalance: PortfolioBalance | null = null;
     private _distributions  = new List(Distribution);
-    private _hasDistributions: boolean = false
+    private _hasFetchedDistributions: boolean = false
 
     private portfolioCatalogue: PortfolioCatalogue | null = null;
 
@@ -48,7 +48,7 @@ export default class AppPortfolioData extends ModelBase {
     }
 
     public get distributions() {
-        if (!this._hasDistributions) {
+        if (!this._hasFetchedDistributions) {
             this.fetchDistributions();
         }
         return this._distributions;
@@ -60,7 +60,7 @@ export default class AppPortfolioData extends ModelBase {
 
     private async fetchPortfolio() {
         if (!this.portfolioBalancePromise) {
-            this.portfolioBalancePromise = this.porfolioApiClient.getPortfolioBalance(this.selectedPorfolio.portfolioTypeID);
+            this.portfolioBalancePromise = this.porfolioApiClient.getPortfolioBalance(this.porfolio.portfolioTypeID);
             this.initialise();
             const result = await this.portfolioBalancePromise;
 
@@ -73,11 +73,11 @@ export default class AppPortfolioData extends ModelBase {
 
     private async fetchDistributions() {
         if (!this.distributionPromise) {
-            this.distributionPromise = this.reportingApiClient.getDistributionList(this.selectedPorfolio.portfolioType);
+            this.distributionPromise = this.reportingApiClient.getDistributionList(this.porfolio.portfolioType);
             const result = await this.distributionPromise;
 
             this._distributions.set(result.data);
-            this._hasDistributions = this._distributions.length > 0
+            this._hasFetchedDistributions = true
             this.distributionPromise = null;
         }
 
@@ -123,7 +123,7 @@ export default class AppPortfolioData extends ModelBase {
     public graphTask = AppService.get(Types.Neo.TaskRunner);
 
     public async fetchGraphData() {
-        const result = await this.graphTask.waitFor(this.porfolioApiClient.getGraphData(this.selectedPorfolio.portfolioTypeID, this.graphCriteria.toQueryObject()));
+        const result = await this.graphTask.waitFor(this.porfolioApiClient.getGraphData(this.porfolio.portfolioTypeID, this.graphCriteria.toQueryObject()));
 
         if (result.data) {
             this.graphData = GraphData.fromJSObject<GraphData>(result.data);
