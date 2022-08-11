@@ -37,7 +37,6 @@ export default class DashboardVM extends ETInvestorVMBase {
 
     public viewType: DashboardViewType | null = null;
     public instrumentGraphData: IGraphData | null = null;
-    public distributions = new List(Distribution);
 
     public showInstrumentGraphData(data: AppPortfolioData, instrumentCode: string) {
         this.instrumentGraphData = data.getGraphData(instrumentCode);
@@ -75,15 +74,6 @@ export default class DashboardVM extends ETInvestorVMBase {
         }
         else {
             this.navigation.navigateToView(Dashboard)
-        }
-    }
-
-    public async fetchDistributions() {
-        if (this.distributions !== null) {
-            const portfolioType = this.investorService.investorData?.selectedPortfolio?.portfolioType
-            const result = await this.taskRunner.waitFor(this.reportingApiClient.getDistributionList(portfolioType!));
-    
-            this.distributions.set(result.data)
         }
     }
 }

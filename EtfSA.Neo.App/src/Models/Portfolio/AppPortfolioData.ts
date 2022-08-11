@@ -1,7 +1,8 @@
-import { Attributes, ModelBase, NeoModel } from '@singularsystems/neo-core';
+import { Attributes, List, ModelBase, NeoModel } from '@singularsystems/neo-core';
 import { IPopoverMenuItem } from '../../App/Components/PopoverButton';
 import { AppService, Types } from '../../Services/AppService';
 import PortfolioCatalogue from '../Catalogue/PortfolioCatalogue';
+import Distribution from '../Reporting/Distribution';
 import { GraphData, IGraphData, IGraphSeries, TimeValue } from './GraphData';
 import GraphDataCriteria, { TimeRange } from './GraphDataCriteria';
 import { PortfolioBalance } from './PortfolioBalance';
@@ -12,17 +13,22 @@ export default class AppPortfolioData extends ModelBase {
 
     constructor(public portfolioId: number,
         private portfolioTypeId: number,
+        private portfolioType: string,
         private porfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
+        private reportingApiClient = AppService.get(Types.ApiClients.ReportingApiClient),
         private appCache = AppService.get(Types.Services.AppDataCache)) {
         super();
     }
 
     private _portfolioBalance: PortfolioBalance | null = null;
+    private _distributions  = new List(Distribution);
 
     private portfolioCatalogue: PortfolioCatalogue | null = null;
 
     @Attributes.Observable(false)
     private portfolioBalancePromise: Promise<any> | null = null;
+    @Attributes.Observable(false)
+    private distributionPromise: Promise<any> | null = null;
 
     public get portfolioBalance() {
         if (!this._portfolioBalance) {
@@ -39,6 +45,13 @@ export default class AppPortfolioData extends ModelBase {
             await this.portfolioBalancePromise;
             return this.portfolioBalance!;
         }
+    }
+
+    public get distributions() {
+        if (!this._distributions) {
+            this.fetchDistributions();
+        }
+        return this._distributions;
     }
 
     public resetPortfolioData() {
@@ -58,9 +71,22 @@ export default class AppPortfolioData extends ModelBase {
         return this._portfolioBalance;
     }
 
+    private async fetchDistributions() {
+        if (!this.distributionPromise) {
+            this.distributionPromise = this.reportingApiClient.getDistributionList(this.portfolioType);
+            const result = await this.distributionPromise;
+
+            this._distributions.set(result.data);
+            this.distributionPromise = null;
+        }
+
+        return this._distributions;
+    }
+
     private async initialise() {
         this.portfolioCatalogue = await this.appCache.getPortfolioCatalogue();
         this.fetchGraphData();
+        this.fetchDistributions();
     }
 
     // Pie chart

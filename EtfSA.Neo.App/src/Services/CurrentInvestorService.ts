@@ -59,7 +59,7 @@ export default class CurrentInvestorService extends ModelBase {
         const selectedPortfolio = this.investorData?.selectedPortfolio;
         if (selectedPortfolio) {
             if (this._portfolioData?.portfolioId !== selectedPortfolio.portfolioID) {
-                this._portfolioData = new AppPortfolioData(selectedPortfolio.portfolioID, selectedPortfolio.portfolioTypeID);
+                this._portfolioData = new AppPortfolioData(selectedPortfolio.portfolioID, selectedPortfolio.portfolioTypeID, selectedPortfolio.portfolioType);
             }
             return this._portfolioData;
         }
