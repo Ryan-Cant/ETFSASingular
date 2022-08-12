@@ -4,8 +4,8 @@
   "private": true,
   "homepage": "",
   "dependencies": {
-    "@singularsystems/neo-core": "^0.10.50",
-    "@singularsystems/neo-react": "^0.10.45",
+    "@singularsystems/neo-core": "^0.10.51",
+    "@singularsystems/neo-react": "^0.10.48",
     "@types/rc-slider": "^8.6.5",
     "@types/react-custom-scrollbars": "^4.0.5",
     "@types/react-select": "3.1.0",

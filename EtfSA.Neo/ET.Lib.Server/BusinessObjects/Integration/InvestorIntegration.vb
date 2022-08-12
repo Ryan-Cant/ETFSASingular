@@ -799,7 +799,7 @@ Namespace Integration
 
 #Region " Correspondence "
 
-    Public Shared Function GenerateVerificationEmailSalt(EmailAddress As String, EmailVerificationTypeID As Integer, Optional PrimaryKeyID As Integer = 0) As String
+    Public Shared Function GenerateVerificationEmailSalt(EmailAddress As String, EmailVerificationTypeID As Integer, PrimaryKeyID As Integer) As String
 
       'Create Email Verification and return Salt
 
@@ -872,11 +872,11 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function GenerateForgotPasswordEmail(EmailAddress As String) As Boolean
+    Public Shared Function GenerateForgotPasswordEmail(EmailAddress As String, UserID As Integer) As Boolean
 
       Dim Success As Boolean = True
       Try
-        Dim Salt As String = GenerateVerificationEmailSalt(EmailAddress, CommonData.Enums.EmailVerificationType.ForgotPassword)
+        Dim Salt As String = GenerateVerificationEmailSalt(EmailAddress, CommonData.Enums.EmailVerificationType.ForgotPassword, UserID)
         Dim ForgotPasswordLink As String
         ForgotPasswordLink = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.CodeFuncAPISettings).ForgotPasswordURL
         ForgotPasswordLink += Salt
@@ -887,6 +887,27 @@ Namespace Integration
           .Subject = "etfSA - Forgot Password"
           .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ForgotPassword,
                                                                                  CommonData.Enums.CommunicationPreferenceType.Email, {"ResetPasswordLink"}, {ForgotPasswordLink})
+          .SendAndSave()
+        End With
+
+      Catch ex As Exception
+        Throw ex
+      End Try
+
+      Return Success
+
+    End Function
+
+    Public Shared Function GenerateForgotUsernameEmail(username As String, emailAddress As String) As Boolean
+
+      Dim Success As Boolean = True
+      Try
+        Dim Email = Singular.Emails.Email.NewEmail
+        With Email
+          .ToEmailAddress = emailAddress
+          .Subject = "etfSA - Forgot Username"
+          .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ForgotUsername,
+                                                                                 CommonData.Enums.CommunicationPreferenceType.Email, {"Username"}, {username})
           .SendAndSave()
         End With
 

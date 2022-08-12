@@ -1,10 +1,11 @@
-import { NeoModel, Validation, Rules } from '@singularsystems/neo-core';
+import { NeoModel, Validation, Rules, Attributes } from '@singularsystems/neo-core';
 import APIModelBase from '../ApiModelBase';
 
 @NeoModel
 export default class LoginDetails extends APIModelBase {
 
     @Rules.Required()
+    @Attributes.Display("Username")
     public userName: string = "";
 
     @Rules.Required()

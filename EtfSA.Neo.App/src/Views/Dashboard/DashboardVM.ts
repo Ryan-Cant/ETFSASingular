@@ -10,13 +10,15 @@ import Dashboard from './Dashboard';
 export enum DashboardViewType {
     ETPs = "etps",
     Withdrawal = "withdrawal",
-    Switch = "switch"
+    Switch = "switch",
+    Distributions = "distributions"
 }
 
 EnumHelper.decorateEnum(DashboardViewType, d => {
     d.describe(DashboardViewType.ETPs, "ETPs");
     d.describe(DashboardViewType.Withdrawal, "Withdrawal");
     d.describe(DashboardViewType.Switch, "Switch");
+    d.describe(DashboardViewType.Distributions, "Distribution");
 })
 
 @NeoModel
@@ -26,13 +28,13 @@ export default class DashboardVM extends ETInvestorVMBase {
         taskRunner = AppService.get(Types.Neo.TaskRunner),
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         private navigation = AppService.get(Types.Neo.Routing.NavigationHelper),
-        public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient)
+        public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
+        public reportingApiClient = AppService.get(Types.ApiClients.ReportingApiClient)
     ) {
         super(taskRunner);
     }
 
     public viewType: DashboardViewType | null = null;
-
     public instrumentGraphData: IGraphData | null = null;
 
     public showInstrumentGraphData(data: AppPortfolioData, instrumentCode: string) {
@@ -42,9 +44,7 @@ export default class DashboardVM extends ETInvestorVMBase {
         }
     }
 
-    public async initialise() {
-
-    }
+    public async initialise() { }
 
     public beginInvest() {
         this.oldSiteIntegration.redirect("products");
@@ -58,7 +58,7 @@ export default class DashboardVM extends ETInvestorVMBase {
         if (this.portfolioBalance !== null) {
             var currentInstrument = this.portfolioBalance?.instruments.find(c => c.instrumentCode === instrumentCode) ?? null;
             this.withdrawCashVM!.setPortfolioInstrumentBalance(currentInstrument);
-            await this.withdrawCashVM.initialise();   
+            await this.withdrawCashVM.initialise();
         }
         else {
             this.navigation.navigateToView(Dashboard)

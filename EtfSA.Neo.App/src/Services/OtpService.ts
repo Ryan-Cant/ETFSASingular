@@ -36,7 +36,7 @@ export default class OtpService extends ModelBase {
             this.currentModel.otp = "";
         }
 
-        await this.securityApiClient.sendOtp();
+        await this.securityApiClient.sendOTP();
 
         // For now the investor must always enter an otp.
         return null;
