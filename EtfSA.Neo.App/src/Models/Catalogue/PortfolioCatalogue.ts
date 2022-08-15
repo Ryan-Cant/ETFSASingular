@@ -11,7 +11,7 @@ export default class PortfolioCatalogue extends LookupBase {
 
     public regions = new List(Region);
 
-    public providers = new List(InstrumentProvider);
+    public instrumentProviders = new List(InstrumentProvider);
 
     public strategies = new List(Strategy)
 

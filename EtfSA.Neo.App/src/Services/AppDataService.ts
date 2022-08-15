@@ -34,14 +34,12 @@ export class AppDataService extends Data.CachedDataService {
     }
 
     public countries = this.registerList(Country, this.countryApiClient.getCountryList, LifeTime.Long);
-
     public provinces = this.registerList(Province, this.provinceApiClient.getProvinceList, LifeTime.Long);
-
     public banks = this.registerList(Bank, this.bankApiClient.getBankList, LifeTime.Long);
-
     public bankAccountTypes = this.registerList(BankAccountType, this.bankAccountTypeApiClient.getBankAccountTypeList, LifeTime.Long);
 
     private portfolioCataloguePromise: Promise<PortfolioCatalogue> | null = null;
+    
     public async getPortfolioCatalogue() {
         if (!this.portfolioCataloguePromise) {
             this.portfolioCataloguePromise = this.catalogueApiClient.getPortfolioCatalogue();
@@ -49,13 +47,10 @@ export class AppDataService extends Data.CachedDataService {
         return this.portfolioCataloguePromise;
     }
 
+    public debitOrderDays = this.registerList(DebitOrderDays, this.debitOrderApiClient.getDebitOrderDaysList, LifeTime.Long);
+    public tradeCosts = this.register(new Data.CallbackDataSource(this.catalogueApiClient.getTradeCosts, new TradeCost()), LifeTime.Long);
     public assetClasses = new Data.CallbackDataSource(async () => (await this.getPortfolioCatalogue()).assetClasses, [] as AssetClass[]);
-
     public regions = new Data.CallbackDataSource(async () => (await this.getPortfolioCatalogue()).regions, [] as Region[]);
     public strategies = new Data.CallbackDataSource(async () => (await this.getPortfolioCatalogue()).strategies, [] as Strategy[]);
-    public providers = new Data.CallbackDataSource(async () => (await this.getPortfolioCatalogue()).providers, [] as InstrumentProvider[]);
-
-    public debitOrderDays = this.registerList(DebitOrderDays, this.debitOrderApiClient.getDebitOrderDaysList, LifeTime.Long);
-
-    public tradeCosts = this.register(new Data.CallbackDataSource(this.catalogueApiClient.getTradeCosts, new TradeCost()), LifeTime.Long);
+    public providers = new Data.CallbackDataSource(async () => (await this.getPortfolioCatalogue()).instrumentProviders, [] as InstrumentProvider[]);
 }

@@ -1,15 +1,25 @@
 import { Views } from '@singularsystems/neo-react';
 import { AppService, Types } from '../../../Services/AppService';
-import { List, NeoModel } from '@singularsystems/neo-core';
+import { Attributes, List, ModelBase, NeoModel } from '@singularsystems/neo-core';
 import Instrument from '../../../Models/Base/Instrument';
+import PortfolioCatalogue from '../../../Models/Catalogue/PortfolioCatalogue';
+import { observable } from 'mobx';
+import Region from '../../../Models/Catalogue/Region';
+import AssetClass from '../../../Models/Catalogue/AssetClass';
+import InstrumentProvider from '../../../Models/Base/InstrumentProvider';
+import Strategy from '../../../Models/Base/Strategy';
 
-
-export class SerachParams {
-  public selectedInstrumentID: Number | null = null;
-  public regionID: Number | null = null;
-  public assetClassID: Number | null = null;
-  public instrumentProviderID: Number | null = null;
-  public strategyID: Number | null = null;
+@NeoModel
+export class SearchParams extends ModelBase{
+  public instrumentID: number | null = null
+  @Attributes.Display("Region")
+  public regionID: number | null = null
+  @Attributes.Display("Asset Classes")
+  public assetClassID: number | null = null
+  @Attributes.Display("Providers")
+  public instrumentProviderID: number | null = null
+  @Attributes.Display("Strategy")
+  public strategyID: number | null = null
 }
 
 @NeoModel
@@ -20,31 +30,40 @@ export default class ProductsVM extends Views.ViewModelBase {
     private config = AppService.get(Types.Config),
     private instrumentApiClient = AppService.get(Types.ApiClients.InstrumentApiClient),
     public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
-    public appDataCache = AppService.get(Types.Services.AppDataCache),
+    public appCache = AppService.get(Types.Services.AppDataCache)
   ) {
     super(taskRunner);
   }
 
-  public roInstruments = new List(Instrument)
-  public instruments: Instrument[] | null = null;
+  public readonlyInstruments = new List(Instrument)
+  public filteredInstuments: Instrument[] | null = null;
   public instrument = new Instrument()
   public researchPageUrl = this.config.researchPageUrl
-  private serachParams = new SerachParams()
+  public searchParams = new SearchParams()
+  public regions = new List(Region) 
+  public assetClasses = new List(AssetClass) 
+  public instrumentProviders = new List(InstrumentProvider)
+  public strategies = new List(Strategy)
 
   public async initialise() {
-    var instrumentResult = await this.taskRunner.waitFor(this.instrumentApiClient.getTradeableInstrumentList(3))
-    this.roInstruments.set(instrumentResult.data)
+    let x = await this.taskRunner.waitFor(this.instrumentApiClient.getTradeableInstrumentList(3))
+    this.readonlyInstruments.set(x.data)
+
+    let a = await this.taskRunner.waitFor(this.appCache.getPortfolioCatalogue())
+
+    this.regions = a.regions
+    this.assetClasses = a.assetClasses
+    this.instrumentProviders = a.instrumentProviders
+    this.strategies = a.strategies
   }
 
-  public onItemSelected() {
-    console.log(this.serachParams)
-    let filteredList = this.roInstruments.filter(c => 
-      (this.serachParams.selectedInstrumentID && c.instrumentID === this.serachParams.selectedInstrumentID) &&
-      (this.serachParams.regionID && c.regionID === this.serachParams.regionID) &&
-      (this.serachParams.assetClassID && c.assetClassID === this.serachParams.assetClassID) &&
-      (this.serachParams.instrumentProviderID && c.instrumentProviderID === this.serachParams.instrumentProviderID) &&
-      (this.serachParams.strategyID && c.strategyID === this.serachParams.strategyID))
-
-      this.instruments = filteredList
+  public onItemChange() {
+    console.log(this.searchParams)
+    this.filteredInstuments = this.readonlyInstruments.filter(c => 
+      c.instrumentID === this.searchParams.instrumentID || 
+      c.regionID === this.searchParams.regionID ||
+      c.assetClassID === this.searchParams.assetClassID ||
+      c.instrumentProviderID === this.searchParams.instrumentProviderID ||
+      c.strategyID === this.searchParams.strategyID)
   }
 }

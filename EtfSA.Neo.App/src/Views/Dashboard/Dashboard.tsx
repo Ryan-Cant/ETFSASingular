@@ -125,7 +125,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                                                 <Switch viewModel={viewModel.switchVM}/>
                                             }
                                             {viewModel.viewType === DashboardViewType.Products && viewModel.productsVM !== null &&
-                                                <Product viewModel={viewModel.productsVM} portfolioTypeId ={portfolioData.portfolioBalance?.portfolioTypeID!}/>
+                                                <Product viewModel={viewModel.productsVM} />
                                             }
                                         </>}
                                 </>}

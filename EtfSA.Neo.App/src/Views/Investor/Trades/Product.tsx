@@ -1,16 +1,17 @@
 import React from "react";
-import ProductsVM from "./ProductsVM";
+import ProductsVM, { SearchParams } from "./ProductsVM";
 import { observer } from "mobx-react";
 import { Neo } from "@singularsystems/neo-react";
 import Instrument from "../../../Models/Base/Instrument";
 
+
 interface IProductProps {
-  viewModel: ProductsVM;
-  portfolioTypeId: number;
+  viewModel: ProductsVM
 }
 
 @observer
 export default class ProductComponent extends React.Component<IProductProps> {
+
   showHideDescription = (instrument: Instrument) => {
     instrument.isExpanded = !instrument.isExpanded;
   };
@@ -20,14 +21,14 @@ export default class ProductComponent extends React.Component<IProductProps> {
 
     return (
       <div className="page-container">
-        <Neo.Form model={viewModel.instrument}>
-          <Neo.GridLayout alignItems="center" className="search-input-container" md={12}>
+        <div>
+          <Neo.GridLayout alignItems="center" className="search-input-container">
             <Neo.AutoCompleteDropDown
-              bind={viewModel.instrument.meta.instrumentID}
+              bind={viewModel.searchParams.meta.instrumentID}
               displayMember="instrumentName"
               valueMember="instrumentID"
-              onItemSelected={() => viewModel.onItemSelected()}
-              items={viewModel.roInstruments}
+              onItemSelected={() => viewModel.onItemChange()}
+              items={viewModel.readonlyInstruments}
             />
             <Neo.Link
               onClick={() =>
@@ -37,15 +38,15 @@ export default class ProductComponent extends React.Component<IProductProps> {
               Research Page
             </Neo.Link>
           </Neo.GridLayout>
-          <Neo.GridLayout md={4}>
-            {/* <Neo.FormGroup select={{ items: viewModel.appDataCache.regions.fetchDataAsync() }}  />
-              <Neo.FormGroup select={{ items: viewModel.appDataCache.assetClasses.fetchDataAsync() }}  />
-              <Neo.FormGroup select={{ items: viewModel.appDataCache.providers.fetchDataAsync() }}  />
-              <Neo.FormGroup select={{ items: viewModel.appDataCache.strategies.fetchDataAsync() }}  /> */}
-          </Neo.GridLayout>
+              <Neo.GridLayout md={4}>
+                <Neo.FormGroup bind={viewModel.searchParams.meta.regionID}  select={{ items: viewModel.regions, onItemSelected: () => viewModel.onItemChange()}} />
+                <Neo.FormGroup bind={viewModel.searchParams.meta.assetClassID}  select={{ items: viewModel.assetClasses, onItemSelected: () => viewModel.onItemChange()}} />
+                <Neo.FormGroup bind={viewModel.searchParams.meta.instrumentProviderID}  select={{ items: viewModel.instrumentProviders, onItemSelected: () => viewModel.onItemChange()}} />
+                <Neo.FormGroup bind={viewModel.searchParams.meta.strategyID}  select={{ items: viewModel.strategies, onItemSelected: () => viewModel.onItemChange()}} />
+              </Neo.GridLayout>
           <div className="product-list-container">
-            {viewModel.roInstruments !== null &&
-              viewModel.roInstruments.map((i) => (
+            {viewModel.filteredInstuments !== null &&
+              viewModel.filteredInstuments.map((i) => (
                 <div className="product-container" key={i.entityIdentifier}>
                   <span className="logo-container">
                     <img
@@ -84,7 +85,7 @@ export default class ProductComponent extends React.Component<IProductProps> {
                 </div>
               ))}
           </div>
-        </Neo.Form>
+        </div>
       </div>
     );
   }
