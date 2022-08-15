@@ -57,7 +57,7 @@
 
       End With
 
-      With h.Dialog(Function(c) c.InvestorChangeDetailList.Count > 0, Function(c) "Investor Details", "CloseHistoryDialog()")
+      With h.Dialog(Function(c) c.InvestorChangeDetailList.Count > 0, Function(c) "Investor Details", "ViewModel.InvestorChangeDetailList.Clear")
         .Style.Width = 600
 
         With .Helpers.TableReadOnlyFor(Of ET.Lib.CallCentre.InvestorChangeDetail)(Function(c) c.InvestorChangeDetailList, "No investor data found")
@@ -174,10 +174,6 @@
       ViewModel.CallServerMethod('GetSelectedInvestorData', { SelectedHistory: ViewModel.SelectedHistory.Serialise() }, function (data) {
         ViewModel.InvestorChangeDetailList.Set(data);
       }, true);
-    }
-
-    var CloseHistoryDialog = function () {
-      ViewModel.InvestorChangeDetailList.Clear
     }
 
   </script>
