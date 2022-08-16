@@ -57,7 +57,6 @@ export default class Instrument extends ApiModelBase {
     public instrumentProviderImageID: number = 0;
 
     // Client only properties / methods
-    @Attributes.NoTracking()
     public isExpanded: boolean = false;
 
     protected addBusinessRules(rules: Validation.Rules<this>) {

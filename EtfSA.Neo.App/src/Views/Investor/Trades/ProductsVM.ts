@@ -1,23 +1,21 @@
 import { Views } from '@singularsystems/neo-react';
 import { AppService, Types } from '../../../Services/AppService';
-import { Attributes, List, ModelBase, NeoModel } from '@singularsystems/neo-core';
+import { Attributes, List, Model, ModelBase, NeoModel } from '@singularsystems/neo-core';
 import Instrument from '../../../Models/Base/Instrument';
-import PortfolioCatalogue from '../../../Models/Catalogue/PortfolioCatalogue';
-import { observable } from 'mobx';
 import Region from '../../../Models/Catalogue/Region';
 import AssetClass from '../../../Models/Catalogue/AssetClass';
 import InstrumentProvider from '../../../Models/Base/InstrumentProvider';
 import Strategy from '../../../Models/Base/Strategy';
 
 @NeoModel
-export class SearchParams extends ModelBase{
+export class SearchParams extends ModelBase {
   public instrumentID: number | null = null
   @Attributes.Display("Region")
   public regionID: number | null = null
   @Attributes.Display("Asset Classes")
   public assetClassID: number | null = null
   @Attributes.Display("Providers")
-  public instrumentProviderID: number | null = null
+  public instrumentProviders: Model.ISelectedItem[] = []
   @Attributes.Display("Strategy")
   public strategyID: number | null = null
 }
@@ -57,13 +55,22 @@ export default class ProductsVM extends Views.ViewModelBase {
     this.strategies = a.strategies
   }
 
-  public onItemChange() {
-    console.log(this.searchParams)
+  public onFilterChange() {
+    this.searchParams.instrumentID = null
+
     this.filteredInstuments = this.readonlyInstruments.filter(c => 
-      c.instrumentID === this.searchParams.instrumentID || 
-      c.regionID === this.searchParams.regionID ||
-      c.assetClassID === this.searchParams.assetClassID ||
-      c.instrumentProviderID === this.searchParams.instrumentProviderID ||
-      c.strategyID === this.searchParams.strategyID)
+        (!this.searchParams.regionID || c.regionID === this.searchParams.regionID) &&
+        (!this.searchParams.assetClassID || c.assetClassID === this.searchParams.assetClassID) &&
+        (!Object.keys(this.searchParams.instrumentProviders) || this.searchParams.instrumentProviders.find(i => i.id === c.instrumentProviderID))
+    )
+  }
+
+  public onSeachInputSelect() {
+    this.searchParams.assetClassID = null
+    this.searchParams.regionID = null
+    this.searchParams.strategyID = null
+    this.searchParams.instrumentProviders = []
+
+    this.filteredInstuments = this.readonlyInstruments.filter(c => c.instrumentID === this.searchParams.instrumentID)
   }
 }
