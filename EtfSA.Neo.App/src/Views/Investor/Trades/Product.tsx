@@ -37,11 +37,12 @@ export default class ProductComponent extends React.Component<IProductProps> {
           <Neo.FormGroup bind={viewModel.searchParams.meta.assetClassID} select={{ items: viewModel.assetClasses, allowNulls: true, nullText: "Choose the asset class", onItemSelected: () => viewModel.onFilterChange()}} />
           <div className="form-group">
             <label htmlFor={viewModel.searchParams.meta.instrumentProviders.uniqueID}>Instrument Provider</label>
-            <Neo.AutoCompleteDropDown 
+            <Neo.AutoCompleteDropDown
               id={viewModel.searchParams.meta.instrumentProviders.uniqueID}
               items={viewModel.instrumentProviders}
               bindItems={viewModel.searchParams.meta.instrumentProviders}
               onItemSelected={() => viewModel.onFilterChange()}
+              placeholder="Choose the provider"
             />
           </div>
           <Neo.FormGroup bind={viewModel.searchParams.meta.strategyID} select={{ items: viewModel.strategies, allowNulls: true, nullText: "Choose the provider", onItemSelected: () => viewModel.onFilterChange()}} />
