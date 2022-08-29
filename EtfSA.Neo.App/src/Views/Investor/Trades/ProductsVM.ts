@@ -26,7 +26,6 @@ export default class ProductsVM extends Views.ViewModelBase {
 
   constructor(
     taskRunner = AppService.get(Types.Neo.TaskRunner),
-    private config = AppService.get(Types.Config),
     private instrumentApiClient = AppService.get(Types.ApiClients.InstrumentApiClient),
     public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
     public appCache = AppService.get(Types.Services.AppDataCache),
@@ -37,7 +36,6 @@ export default class ProductsVM extends Views.ViewModelBase {
 
   public readonlyInstruments = new List(Instrument)
   public filteredInstuments: Instrument[] | null = null;
-  public researchPageUrl = this.config.researchPageUrl
   public searchParams = new SearchParams()
   public portfolioCatalogue: PortfolioCatalogue | null = null
   public regions = new List(Region) 

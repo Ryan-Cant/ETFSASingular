@@ -26,11 +26,7 @@ export default class ProductComponent extends React.Component<IProductProps> {
             onItemSelected={() => viewModel.onSeachInputSelect()}
             items={viewModel.readonlyInstruments}
           />
-          <Neo.Link
-            className="col-md-2"
-            onClick={() => window.open(`${viewModel.researchPageUrl}`, "_blank") } > 
-            Research Page
-          </Neo.Link>
+          
         </div>
         <Neo.GridLayout md={4} className="filters-container" alignItems="center">
           <Neo.FormGroup bind={viewModel.searchParams.meta.regionID} select={{ items: viewModel.regions, allowNulls: true, nullText: "Choose the region", onItemSelected: () => viewModel.onFilterChange()}} />

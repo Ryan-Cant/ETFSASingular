@@ -29,7 +29,10 @@ export default class DashboardVM extends ETInvestorVMBase {
         taskRunner = AppService.get(Types.Neo.TaskRunner),
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         private navigation = AppService.get(Types.Neo.Routing.NavigationHelper),
-        public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient)
+        public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
+        private config = AppService.get(Types.Config),
+        public oldSiteIntegration = AppService.get(Types.Services.OldSiteIntegration)
+
     ) {
         super(taskRunner);
     }
@@ -37,6 +40,8 @@ export default class DashboardVM extends ETInvestorVMBase {
     public viewType: DashboardViewType | null = null;
 
     public instrumentGraphData: IGraphData | null = null;
+
+    public researchPageUrl = this.config.researchPageUrl
 
     public showInstrumentGraphData(data: AppPortfolioData, instrumentCode: string) {
         this.instrumentGraphData = data.getGraphData(instrumentCode);
@@ -58,7 +63,7 @@ export default class DashboardVM extends ETInvestorVMBase {
         if (this.portfolioBalance !== null) {
             var currentInstrument = this.portfolioBalance?.instruments.find(c => c.instrumentCode === instrumentCode) ?? null;
             this.withdrawCashVM!.setPortfolioInstrumentBalance(currentInstrument);
-            await this.withdrawCashVM.initialise();   
+            await this.withdrawCashVM.initialise();
         }
         else {
             this.navigation.navigateToView(Dashboard)
