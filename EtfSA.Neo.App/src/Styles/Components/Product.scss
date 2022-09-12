@@ -1,22 +1,22 @@
 
-/* controls */
-select {
-  min-height: calc(1.5em + 1.75rem + 2px);
-  border-radius: 7px !important;
-}
-
-.react-select-bs__control {
-  min-height: calc(1.5em + 1.75rem + 2px) !important;
-  border-radius: 7px !important;
-}
-
-.react-select-bs__multi-value__label {
-  background-color: #a22a24;
-  color: white !important;
-}
-/* end controls */
-
 .page-container {
+  /* controls */
+  select {
+    min-height: calc(1.5em + 1.75rem + 2px);
+    border-radius: 7px !important;
+  }
+  
+  .react-select-bs__control {
+    min-height: calc(1.5em + 1.75rem + 2px) !important;
+    border-radius: 7px !important;
+  }
+  
+  .react-select-bs__multi-value__label {
+    background-color: #a22a24;
+    color: white !important;
+  }
+  
+  /* end controls */
   >:first-child {
     display: flex;
     justify-content: center;
