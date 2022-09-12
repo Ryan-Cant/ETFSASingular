@@ -10,14 +10,22 @@ import PortfolioCatalogue from '../../../Models/Catalogue/PortfolioCatalogue';
 
 
 @NeoModel
-export class SearchParams extends ModelBase{
+export class FilterCriteria extends ModelBase{
+
   public instrumentID: number | null = null
+
   @Attributes.Display("Region")
   public regionID: number | null = null
+
   @Attributes.Display("Asset Class")
   public assetClassID: number | null = null
-  @Attributes.Display("Provider")
+
+  @Attributes.NoTracking()
   public instrumentProviders: Model.ISelectedItem[] = []
+  
+  @Attributes.Display("Provider")
+  public instrumentProviderIDs: number[] = []
+
   @Attributes.Display("Strategy")
   public strategyID: number | null = null
 }
@@ -36,7 +44,7 @@ export default class ProductsVM extends Views.ViewModelBase {
   }
 
   public readonly readonlyInstruments = new List(Instrument)
-  public searchParams = new SearchParams()
+  public filterCriteria = new FilterCriteria()
   public portfolioCatalogue: PortfolioCatalogue | null = null
   public regions = new List(Region)
   public assetClasses = new List(AssetClass)
@@ -47,18 +55,19 @@ export default class ProductsVM extends Views.ViewModelBase {
     let result = await this.taskRunner.waitForAll({instruments: this.instrumentApiClient.getTradeableInstrumentList(3), portfolioCatalogue: this.appCache.getPortfolioCatalogue()})
     
     this.readonlyInstruments.set(result.instruments.data)
-    this.addNullValueInstrument()
+    this.appendSelectAllInstrument()
 
     this.regions = result.portfolioCatalogue.regions
     this.assetClasses = result.portfolioCatalogue.assetClasses
     this.instrumentProviders = result.portfolioCatalogue.instrumentProviders
     this.strategies = result.portfolioCatalogue.strategies
 
-    this.clearFilters() // mark searchParams as old to show/hide clear filter button
+    this.clearFilterCriteria()
   }
 
-  public addNullValueInstrument() {
+  public appendSelectAllInstrument() {
     let instrument = new Instrument()
+
     instrument.instrumentID = -1
     instrument.instrumentName = "All"
     this.readonlyInstruments.unshift(instrument)
@@ -67,43 +76,50 @@ export default class ProductsVM extends Views.ViewModelBase {
   public get filteredList() {
     let searchListResult = Array.from(this.readonlyInstruments)
     
-    if (this.searchParams.regionID !== null) {
+    if (this.filterCriteria.regionID !== null) {
       searchListResult = searchListResult.filter(i => {
-        return i.regionID === this.searchParams.regionID
+        return i.regionID === this.filterCriteria.regionID
       })
     }
     
-    if (this.searchParams.assetClassID !== null) {
+    if (this.filterCriteria.assetClassID !== null) {
       searchListResult = searchListResult.filter(i => {
-        return i.assetClassID === this.searchParams.assetClassID
+        return i.assetClassID === this.filterCriteria.assetClassID
       })
     }
 
-    if (this.searchParams.strategyID !== null) {
+    if (this.filterCriteria.strategyID !== null) {
       searchListResult = searchListResult.filter(i => {
-        return i.strategyID === this.searchParams.strategyID
+        return i.strategyID === this.filterCriteria.strategyID
       })
     }
 
-    if (this.searchParams.instrumentID !== null && this.searchParams.instrumentID !== -1) {
+    if (this.filterCriteria.instrumentID !== null && this.filterCriteria.instrumentID !== -1) {
         searchListResult = searchListResult.filter(i => {
-          return i.instrumentID === this.searchParams.instrumentID
+          return i.instrumentID === this.filterCriteria.instrumentID
         })
     }
-    
-    if (this.searchParams.instrumentProviders.length > 0) {
-      console.log(this.searchParams.instrumentProviders)
+
+    if (this.filterCriteria.instrumentProviders.length > 0) {
       searchListResult = searchListResult.filter(c => {
-        return this.searchParams.instrumentProviders.find(i => i.id === c.instrumentProviderID)
+        return this.filterCriteria.instrumentProviders.find(i => i.id === c.instrumentProviderID)
       })
     }
 
-    return searchListResult.filter(c => c.instrumentID !== -1)
+    return this.filterCriteria.isSelfDirty ? searchListResult.filter(c => c.instrumentID !== -1) : [] 
   }
 
-  public clearFilters() {
-   this.searchParams = new SearchParams()
-   this.searchParams.markOld(true)
+  public clearFilterCriteria() {
+    this.filterCriteria = new FilterCriteria()
+    this.filterCriteria.markOld(true)
   }
 
+  public onItemSelect () {
+    this.filterCriteria.instrumentID = null
+    this.filterCriteria.isSelfDirty = true
+
+    if (!this.filterCriteria.regionID && !this.filterCriteria.assetClassID && !this.filterCriteria.strategyID && this.filterCriteria.instrumentProviders.length === 0) {
+      this.filterCriteria.isSelfDirty = false
+    }
+}
 }
