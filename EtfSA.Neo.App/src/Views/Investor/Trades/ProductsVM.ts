@@ -37,8 +37,9 @@ export default class ProductsVM extends Views.ViewModelBase {
     taskRunner = AppService.get(Types.Neo.TaskRunner),
     private instrumentApiClient = AppService.get(Types.ApiClients.InstrumentApiClient),
     public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
-    public appCache = AppService.get(Types.Services.AppDataCache),
-    public oldSiteIntegration = AppService.get(Types.Services.OldSiteIntegration)
+    public appDataCache = AppService.get(Types.Services.AppDataCache),
+    public oldSiteIntegration = AppService.get(Types.Services.OldSiteIntegration),
+    public investorService = AppService.get(Types.Services.CurrentInvestorService),
   ) {
     super(taskRunner);
   }
@@ -52,7 +53,8 @@ export default class ProductsVM extends Views.ViewModelBase {
   public strategies = new List(Strategy)
 
   public async initialise() {
-    let result = await this.taskRunner.waitForAll({instruments: this.instrumentApiClient.getTradeableInstrumentList(3), portfolioCatalogue: this.appCache.getPortfolioCatalogue()})
+    const portfolioTypeID = this.investorService.investorData?.selectedPortfolio?.portfolioTypeID
+    let result = await this.taskRunner.waitForAll({instruments: this.instrumentApiClient.getTradeableInstrumentList(portfolioTypeID!), portfolioCatalogue: this.appDataCache.getPortfolioCatalogue()})
     
     this.readonlyInstruments.set(result.instruments.data)
     this.appendSelectAllInstrument()
