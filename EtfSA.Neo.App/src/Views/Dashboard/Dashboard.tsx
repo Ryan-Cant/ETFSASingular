@@ -47,7 +47,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
         } else if (this.viewParams.viewType.value === DashboardViewType.Switch && this.viewParams.instrumentCode !== null) {
             this.viewModel.beginSwitch(this.viewParams.instrumentCode.asString());
         } else if (this.viewParams.viewType.value === DashboardViewType.Products) {
-            this.viewModel.showProducts()
+            this.viewModel.fetchProducts()
         } else if (this.viewModel.withdrawCashVM !== null) {
             this.viewModel.withdrawCashVM = null;
         } else if (this.viewParams.viewType.value === DashboardViewType.Distributions) {
@@ -58,11 +58,11 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
     public getBreadCrumbList(): BreadCrumbItem[] {
         const breadcrumbList = super.getBreadCrumbList();
 
-      if (this.viewParams.viewType.value && !(this.viewParams.viewType.value === DashboardViewType.ETPs || this.viewParams.viewType.value === DashboardViewType.Distributions || this.viewParams.viewType.value === DashboardViewType.Products)) {
-            breadcrumbList.splice(1, 0, {
-                label: EnumHelper.getItemMetadata(DashboardViewType, DashboardViewType.ETPs).display,
-                link: `/${DashboardViewType.ETPs}`
-            });
+        if (this.viewParams.viewType.value && !(this.viewParams.viewType.value === DashboardViewType.ETPs || this.viewParams.viewType.value === DashboardViewType.Distributions || this.viewParams.viewType.value === DashboardViewType.Products)) {
+                breadcrumbList.splice(1, 0, {
+                    label: EnumHelper.getItemMetadata(DashboardViewType, DashboardViewType.ETPs).display,
+                    link: `/${DashboardViewType.ETPs}`
+                });
         }
         return breadcrumbList;
     }    

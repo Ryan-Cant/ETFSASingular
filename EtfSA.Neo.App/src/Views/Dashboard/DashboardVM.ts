@@ -92,7 +92,7 @@ export default class DashboardVM extends ETInvestorVMBase {
         }
     }
 
-    public async showProducts () {
+    public async fetchProducts () {
         this.productsVM = this.registerViewModel(ProductsVM)
 
         if (this.portfolioBalance !== null) {
