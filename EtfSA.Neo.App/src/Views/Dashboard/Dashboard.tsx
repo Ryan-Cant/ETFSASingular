@@ -22,6 +22,7 @@ import StringConstants from '../../Services/StringConstants';
 import WithdrawCash from '../Investor/Trades/WithdrawCash';
 import { BreadCrumbItem } from '@singularsystems/neo-react/dist/Routing/BreadCrumbItem';
 import Switch from "../Investor/Trades/Switch";
+import DistributionGrid from './Components/DistributionGrid';
 import Product from "../Investor/Trades/Product";
 
 class DashboardParams {
@@ -49,13 +50,15 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
             this.viewModel.showProducts()
         } else if (this.viewModel.withdrawCashVM !== null) {
             this.viewModel.withdrawCashVM = null;
+        } else if (this.viewParams.viewType.value === DashboardViewType.Distributions) {
+            this.viewModel.fetchDistributions()
         }
     }
 
     public getBreadCrumbList(): BreadCrumbItem[] {
         const breadcrumbList = super.getBreadCrumbList();
 
-        if (this.viewParams.viewType.value && !(this.viewParams.viewType.value === DashboardViewType.ETPs || this.viewParams.viewType.value === DashboardViewType.Products)) {
+      if (this.viewParams.viewType.value && !(this.viewParams.viewType.value === DashboardViewType.ETPs || this.viewParams.viewType.value === DashboardViewType.Distributions || this.viewParams.viewType.value === DashboardViewType.Products)) {
             breadcrumbList.splice(1, 0, {
                 label: EnumHelper.getItemMetadata(DashboardViewType, DashboardViewType.ETPs).display,
                 link: `/${DashboardViewType.ETPs}`
@@ -130,6 +133,8 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                                             {viewModel.viewType === DashboardViewType.Switch && viewModel.switchVM !== null &&
                                                 <Switch viewModel={viewModel.switchVM}/>
                                             }
+                                            {viewModel.viewType === DashboardViewType.Distributions && 
+                                                <DistributionGrid viewModel={viewModel}/>}
                                             {viewModel.viewType === DashboardViewType.Products && viewModel.productsVM !== null &&
                                                 <Product viewModel={viewModel.productsVM} />
                                             }
@@ -151,7 +156,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                     <Neo.GridLayout md={2} xl={4} withGaps>
                         {this.getValueSummary("ETPs", etpIcon, balance?.availableBalance, <ClickLink onClick={() => this.viewParams.viewType.value = DashboardViewType.ETPs}>SEE ALL ETPs</ClickLink>)}
                         {this.getValueSummary("Total contributions to date", calendarIcon, balance?.netContributions)}
-                        {this.getValueSummary("Cash", cashIcon, balance?.cashAvailable)}
+                        {this.getValueSummary("Cash", cashIcon, balance?.cashAvailable, <ClickLink onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>SEE DIVIDEND AND FEE TRANSACTIONS</ClickLink>)}
                         {this.getValueSummary("Total value of investments", valueIcon, balance?.totalBalance)}
                     </Neo.GridLayout>
                 </div>

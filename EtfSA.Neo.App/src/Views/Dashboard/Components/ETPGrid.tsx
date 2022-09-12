@@ -34,11 +34,11 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                                     <img src={viewModel.documentApiClient.getInstrumentProviderImageUrl(item.instrumentProviderId!)} alt="logo" style={{ width: 32 }} />
                                 </NeoGrid.Column>
                                 <NeoGrid.Column label="ETP Name" display={meta.instrument} className="color-highlight" />
-                                <NeoGrid.Column label="Units" display={meta.unitsTotal} numProps={{ formatString: "#,##0.##"}} />
+                                <NeoGrid.Column label="Units" display={meta.unitsAvailable} numProps={{ formatString: "#,##0.##"}} />
                                 <NeoGrid.Column label="Share Price" display={meta.price} numProps={{currencySymbol: "R"}} hideBelow="md" />
-                                <NeoGrid.Column label="Pending Trade (R)" display={meta.valuePending} numProps={{formatString: "R#,##0;(R#,##0)", zeroText: "-"}} className="color-alt" hideBelow="md" />
+                                <NeoGrid.Column label="Pending Trade (R)" display={meta.valuePending} numProps={{currencySymbol: "R", zeroText: "-"}} className="color-alt" hideBelow="md" />
                                 <NeoGrid.Column label="Total Value (R)" display={meta.valueInclPending} numProps={{currencySymbol: "R", zeroText: "-"}} className="color-alt" hideBelow="md" />
-                                <NeoGrid.Column label="Value Available (R)" display={meta.valueAvailable} numProps={{ formatString: "R#,##0", zeroText: "-" }} className="color-alt" />
+                                <NeoGrid.Column label="Value Available (R)" display={meta.availableValueInclPending} numProps={{currencySymbol: "R", zeroText: "-"}} className="color-alt" />
                                 <NeoGrid.Column alignment="center" hideBelow="lg">
                                     <div className={"available-box" + (item.valuePending ? " pending" : "")}>{item.valuePending ? "Pending" : "Available"}</div>
                                 </NeoGrid.Column>
