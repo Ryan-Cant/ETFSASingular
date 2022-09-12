@@ -133,8 +133,10 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                                             {viewModel.viewType === DashboardViewType.Switch && viewModel.switchVM !== null &&
                                                 <Switch viewModel={viewModel.switchVM}/>
                                             }
+
                                             {viewModel.viewType === DashboardViewType.Distributions && 
                                                 <DistributionGrid viewModel={viewModel}/>}
+
                                             {viewModel.viewType === DashboardViewType.Products && viewModel.productsVM !== null &&
                                                 <Product viewModel={viewModel.productsVM} />
                                             }

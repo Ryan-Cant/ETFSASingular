@@ -13,7 +13,7 @@ export enum DashboardViewType {
     ETPs = "etps",
     Withdrawal = "withdrawal",
     Switch = "switch",
-    Distributions = "distributions"
+    Distributions = "distributions",
     Products = "products"
 }
 
@@ -33,7 +33,7 @@ export default class DashboardVM extends ETInvestorVMBase {
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         private navigation = AppService.get(Types.Neo.Routing.NavigationHelper),
         public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
-        public reportingApiClient = AppService.get(Types.ApiClients.ReportingApiClient)
+        public reportingApiClient = AppService.get(Types.ApiClients.ReportingApiClient),
         private config = AppService.get(Types.Config),
         public oldSiteIntegration = AppService.get(Types.Services.OldSiteIntegration)
 
