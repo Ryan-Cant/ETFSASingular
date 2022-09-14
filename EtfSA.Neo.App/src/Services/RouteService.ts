@@ -15,6 +15,7 @@ import ForgotUsernameView from '../Views/Security/ForgotUsernameView';
 import InvestorProfileView from '../Views/Investor/InvestorProfileView';
 import FAQView from '../Views/FAQView';
 import ContactUsView from '../Views/ContactUsView';
+import ProductView from '../Views/Investor/Trades/Product';
 
 interface IRouteExtensions {
     
@@ -32,6 +33,7 @@ export const dashboardRoute: IAppMenuItem = { name: "Dashboard", path: "/", comp
 export const investorProfileRoute: IAppMenuItem = { name: "Profile", path: "/investor/profile", component: InvestorProfileView, icon: "file-alt" };
 export const faqRoute: IAppMenuItem = { name: "Frequently asked questions", path: "/faq", component: FAQView, icon: "question", allowAnonymous: true };
 export const contactUsRoute: IAppMenuItem = { name: "Contact Us", path: "/contact-us", component: ContactUsView, icon: "phone", allowAnonymous: true };
+export const productRoute: IAppMenuItem = { name: "Products", path: "/products", component: ProductView, icon: "phone", requiresReadyInvestor: true };
 
 @injectable()
 export class RouteService {
@@ -82,6 +84,9 @@ export class RouteService {
             },
             {
                 path: "/forgot-username", component: ForgotUsernameView, allowAnonymous: true
+            },
+            {
+                path: "/product", component: ProductView
             },
             investorProfileRoute
         ]

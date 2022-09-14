@@ -22,6 +22,8 @@
       {
         AssetClasses = APIHelpers.BuildList<AssetClass>(Lib.CommonData.Lists.ROAssetClassList),
         Regions = APIHelpers.BuildList<Region>(Lib.CommonData.Lists.RORegionList),
+        InstrumentProviders = APIHelpers.BuildList<InstrumentProvider>(Lib.CommonData.Lists.ROInstrumentProviderList),
+        Strategies = APIHelpers.BuildList<Strategy>(Lib.CommonData.Lists.ROStrategyList),
       };
     }
 

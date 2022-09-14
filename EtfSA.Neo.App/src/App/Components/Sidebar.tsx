@@ -5,7 +5,7 @@ import { Neo } from '@singularsystems/neo-react';
 import { Link } from 'react-router-dom';
 import { observer } from 'mobx-react';
 import { AppService, Types } from '../../Services/AppService';
-import { contactUsRoute, dashboardRoute, faqRoute, IAppMenuItem, investorProfileRoute } from '../../Services/RouteService';
+import { contactUsRoute, dashboardRoute, faqRoute, IAppMenuItem, investorProfileRoute, productRoute } from '../../Services/RouteService';
 
 @observer
 export default class Sidebar extends React.Component {
