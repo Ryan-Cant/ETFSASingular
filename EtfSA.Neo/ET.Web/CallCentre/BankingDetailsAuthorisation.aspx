@@ -74,7 +74,7 @@
             End With
 
 
-            With .Helpers.HTMLTag("span", "You cannot authorised to reject/authorise this Document")
+            With .Helpers.HTMLTag("span", "You are not authorised to reject/authorise this Document")
               .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.CreatedBy Is Nothing AndAlso c.CreatedBy = ViewModel.currentUserID AndAlso c.Done <> 2)
             End With
 
