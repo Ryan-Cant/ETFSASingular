@@ -23,7 +23,7 @@ import WithdrawCash from '../Investor/Trades/WithdrawCash';
 import { BreadCrumbItem } from '@singularsystems/neo-react/dist/Routing/BreadCrumbItem';
 import Switch from "../Investor/Trades/Switch";
 import DistributionGrid from './Components/DistributionGrid';
-import Product from "../Investor/Trades/Product";
+import ProductView from '../Investor/Trades/Product';
 
 class DashboardParams {
     viewType = {}
@@ -46,8 +46,6 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
             this.viewModel.beginWithdraw(this.viewParams.instrumentCode.asString());
         } else if (this.viewParams.viewType.value === DashboardViewType.Switch && this.viewParams.instrumentCode !== null) {
             this.viewModel.beginSwitch(this.viewParams.instrumentCode.asString());
-        } else if (this.viewParams.viewType.value === DashboardViewType.Products) {
-            this.viewModel.fetchProducts()
         } else if (this.viewModel.withdrawCashVM !== null) {
             this.viewModel.withdrawCashVM = null;
         } else if (this.viewParams.viewType.value === DashboardViewType.Distributions) {
@@ -58,7 +56,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
     public getBreadCrumbList(): BreadCrumbItem[] {
         const breadcrumbList = super.getBreadCrumbList();
 
-        if (this.viewParams.viewType.value && !(this.viewParams.viewType.value === DashboardViewType.ETPs || this.viewParams.viewType.value === DashboardViewType.Distributions || this.viewParams.viewType.value === DashboardViewType.Products)) {
+        if (this.viewParams.viewType.value && !(this.viewParams.viewType.value === DashboardViewType.ETPs || this.viewParams.viewType.value === DashboardViewType.Distributions)) {
                 breadcrumbList.splice(1, 0, {
                     label: EnumHelper.getItemMetadata(DashboardViewType, DashboardViewType.ETPs).display,
                     link: `/${DashboardViewType.ETPs}`
@@ -77,22 +75,18 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
         return (
             <div>
                 <div className="dashboard-header">
-                    {this.viewModel.viewType !== DashboardViewType.Products && <InvestmentSelectionComponent />}
+                    <InvestmentSelectionComponent />
                 
                     {portfolioBalance && 
                         (
-                            this.viewModel.viewType !== DashboardViewType.Products 
-                            ?   <div className="dashboard-top-right">
-                                    <InfoIcon className="mr-2" toolTip={"Internal Rate of Return (IRR).\nPlease see FAQs for more details."} />
-                                    <span className={"mr-2 fa " + (portfolioBalance.irr < 0 ? "fa-arrow-down text-negative" : "fa-arrow-up text-positive")} />
-                                    <span className="irr-value mr-3">
-                                        {NumberUtils.format(Math.abs(portfolioBalance.irr/100), Misc.NumberFormat.PercentDecimals)}
-                                    </span>
-                                    <Neo.Button disabled={!isFicad} tooltip={isFicad ? "" : StringConstants.notFicadTooltip} variant="info" onClick={() => this.viewParams.setValues({viewType: DashboardViewType.Products })}>Invest</Neo.Button>
-                                </div>
-                            :  <div className="dashboard-top-right">
-                                    <Neo.Button variant="info" onClick={() => window.open(`${viewModel.researchPageUrl}`, "_blank") }>Research Page</Neo.Button>
-                                </div>
+                            <div className="dashboard-top-right">
+                                <InfoIcon className="mr-2" toolTip={"Internal Rate of Return (IRR).\nPlease see FAQs for more details."} />
+                                <span className={"mr-2 fa " + (portfolioBalance.irr < 0 ? "fa-arrow-down text-negative" : "fa-arrow-up text-positive")} />
+                                <span className="irr-value mr-3">
+                                    {NumberUtils.format(Math.abs(portfolioBalance.irr/100), Misc.NumberFormat.PercentDecimals)}
+                                </span>
+                                <Neo.Button disabled={!isFicad} tooltip={isFicad ? "" : StringConstants.notFicadTooltip} variant="info" onClick={() => this.navigation.navigateToView(ProductView)}>Invest</Neo.Button>
+                            </div>
                         )
                     }
                 </div>
@@ -105,7 +99,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                                     <img src={openBox} alt="Invest Now" />
                                 </div>
                                 
-                                <Neo.Button disabled={!isFicad} tooltip={isFicad ? "" : StringConstants.notFicadTooltip} className="mt-3" onClick={() => this.viewParams.setValues({viewType: DashboardViewType.Products })}>Invest Now</Neo.Button>
+                                <Neo.Button disabled={!isFicad} tooltip={isFicad ? "" : StringConstants.notFicadTooltip} className="mt-3" onClick={() => this.navigation.navigateToView(ProductView)}>Invest Now</Neo.Button>
                             </div>}
 
                         {hasInvestments &&
@@ -135,10 +129,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                                             }
 
                                             {viewModel.viewType === DashboardViewType.Distributions && 
-                                                <DistributionGrid viewModel={viewModel}/>}
-
-                                            {viewModel.viewType === DashboardViewType.Products && viewModel.productsVM !== null &&
-                                                <Product viewModel={viewModel.productsVM} />
+                                                <DistributionGrid viewModel={viewModel}/>
                                             }
                                         </>}
                                 </>}

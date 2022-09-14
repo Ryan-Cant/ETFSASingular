@@ -1,16 +1,12 @@
 import { Views } from '@singularsystems/neo-react';
 import { AppService, Types } from '../../../Services/AppService';
-import { Attributes, List, Model, ModelBase, NeoModel } from '@singularsystems/neo-core';
+import { Attributes, EnumHelper, List, Model, ModelBase, NeoModel } from '@singularsystems/neo-core';
 import Instrument from '../../../Models/Base/Instrument';
-import Region from '../../../Models/Catalogue/Region';
-import AssetClass from '../../../Models/Catalogue/AssetClass';
-import InstrumentProvider from '../../../Models/Base/InstrumentProvider';
-import Strategy from '../../../Models/Base/Strategy';
 import PortfolioCatalogue from '../../../Models/Catalogue/PortfolioCatalogue';
 
 
 @NeoModel
-export class FilterCriteria extends ModelBase{
+export class FilterCriteria extends ModelBase {
 
   public instrumentID: number | null = null
 
@@ -30,6 +26,15 @@ export class FilterCriteria extends ModelBase{
   public strategyID: number | null = null
 }
 
+
+export enum ProductViewType {
+  Product = "prouct",
+}
+
+EnumHelper.decorateEnum(ProductViewType, d => {
+  d.describe(ProductViewType.Product, "Product")
+})
+
 @NeoModel
 export default class ProductsVM extends Views.ViewModelBase {
 
@@ -40,6 +45,8 @@ export default class ProductsVM extends Views.ViewModelBase {
     public appDataCache = AppService.get(Types.Services.AppDataCache),
     public oldSiteIntegration = AppService.get(Types.Services.OldSiteIntegration),
     public investorService = AppService.get(Types.Services.CurrentInvestorService),
+    private config = AppService.get(Types.Config),
+
   ) {
     super(taskRunner);
   }
@@ -47,22 +54,15 @@ export default class ProductsVM extends Views.ViewModelBase {
   public readonly readonlyInstruments = new List(Instrument)
   public filterCriteria = new FilterCriteria()
   public portfolioCatalogue: PortfolioCatalogue | null = null
-  public regions = new List(Region)
-  public assetClasses = new List(AssetClass)
-  public instrumentProviders = new List(InstrumentProvider)
-  public strategies = new List(Strategy)
+  public researchPageUrl = this.config.researchPageUrl
+  public viewType: ProductViewType | null = null;
 
   public async initialise() {
     const portfolioTypeID = this.investorService.investorData?.selectedPortfolio?.portfolioTypeID
-    let result = await this.taskRunner.waitForAll({instruments: this.instrumentApiClient.getTradeableInstrumentList(portfolioTypeID!), portfolioCatalogue: this.appDataCache.getPortfolioCatalogue()})
+    let result = await this.taskRunner.waitFor(this.instrumentApiClient.getTradeableInstrumentList(portfolioTypeID!))
     
-    this.readonlyInstruments.set(result.instruments.data)
+    this.readonlyInstruments.set(result.data)
     this.appendSelectAllInstrument()
-
-    this.regions = result.portfolioCatalogue.regions
-    this.assetClasses = result.portfolioCatalogue.assetClasses
-    this.instrumentProviders = result.portfolioCatalogue.instrumentProviders
-    this.strategies = result.portfolioCatalogue.strategies
 
     this.clearFilterCriteria()
   }
@@ -77,36 +77,14 @@ export default class ProductsVM extends Views.ViewModelBase {
 
   public get filteredList() {
     let searchListResult = Array.from(this.readonlyInstruments)
-    
-    if (this.filterCriteria.regionID !== null) {
-      searchListResult = searchListResult.filter(i => {
-        return i.regionID === this.filterCriteria.regionID
-      })
-    }
-    
-    if (this.filterCriteria.assetClassID !== null) {
-      searchListResult = searchListResult.filter(i => {
-        return i.assetClassID === this.filterCriteria.assetClassID
-      })
-    }
 
-    if (this.filterCriteria.strategyID !== null) {
-      searchListResult = searchListResult.filter(i => {
-        return i.strategyID === this.filterCriteria.strategyID
-      })
-    }
-
-    if (this.filterCriteria.instrumentID !== null && this.filterCriteria.instrumentID !== -1) {
-        searchListResult = searchListResult.filter(i => {
-          return i.instrumentID === this.filterCriteria.instrumentID
-        })
-    }
-
-    if (this.filterCriteria.instrumentProviders.length > 0) {
-      searchListResult = searchListResult.filter(c => {
-        return this.filterCriteria.instrumentProviders.find(i => i.id === c.instrumentProviderID)
-      })
-    }
+    searchListResult = searchListResult.filter(i => 
+      (!this.filterCriteria.instrumentID || (i.instrumentID === this.filterCriteria.instrumentID || this.filterCriteria.instrumentID === -1)) && 
+      (!this.filterCriteria.regionID || i.regionID === this.filterCriteria.regionID) && 
+      (!this.filterCriteria.assetClassID || i.assetClassID === this.filterCriteria.assetClassID) &&
+      (!this.filterCriteria.strategyID || i.strategyID === this.filterCriteria.strategyID) &&
+      (this.filterCriteria.instrumentProviders.length === 0 || this.filterCriteria.instrumentProviders.find(c => c.id === i.instrumentProviderID))
+      )
 
     return this.filterCriteria.isSelfDirty ? searchListResult.filter(c => c.instrumentID !== -1) : [] 
   }
@@ -116,12 +94,14 @@ export default class ProductsVM extends Views.ViewModelBase {
     this.filterCriteria.markOld(true)
   }
 
-  public onItemSelect () {
-    this.filterCriteria.instrumentID = null
+  public onItemSelect (test: boolean = false) {
+    if (!test) {
+      this.filterCriteria.instrumentID = null
+    }
     this.filterCriteria.isSelfDirty = true
 
     if (!this.filterCriteria.regionID && !this.filterCriteria.assetClassID && !this.filterCriteria.strategyID && this.filterCriteria.instrumentProviders.length === 0) {
       this.filterCriteria.isSelfDirty = false
     }
-}
+  }
 }
