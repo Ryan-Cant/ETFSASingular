@@ -1,7 +1,6 @@
-import { EnumHelper, List, NeoModel } from '@singularsystems/neo-core';
+import { EnumHelper, NeoModel } from '@singularsystems/neo-core';
 import AppPortfolioData from '../../Models/Portfolio/AppPortfolioData';
 import { IGraphData } from '../../Models/Portfolio/GraphData';
-import Distribution from '../../Models/Reporting/Distribution';
 import { AppService, Types } from '../../Services/AppService';
 import ETInvestorVMBase from '../ETInvestorVMBase';
 import SwitchVM from "../Investor/Trades/SwitchVM";
@@ -37,7 +36,6 @@ export default class DashboardVM extends ETInvestorVMBase {
 
     public viewType: DashboardViewType | null = null;
     public instrumentGraphData: IGraphData | null = null;
-    public distributions = new List(Distribution);
 
     public showInstrumentGraphData(data: AppPortfolioData, instrumentCode: string) {
         this.instrumentGraphData = data.getGraphData(instrumentCode);
@@ -75,15 +73,6 @@ export default class DashboardVM extends ETInvestorVMBase {
         }
         else {
             this.navigation.navigateToView(Dashboard)
-        }
-    }
-
-    public async fetchDistributions() {
-        if (this.distributions !== null) {
-            const portfolioType = this.investorService.investorData?.selectedPortfolio?.portfolioType
-            const result = await this.taskRunner.waitFor(this.reportingApiClient.getDistributionList(portfolioType!));
-    
-            this.distributions.set(result.data)
         }
     }
 }

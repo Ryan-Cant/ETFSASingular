@@ -1,7 +1,9 @@
-import { Attributes, ModelBase, NeoModel } from '@singularsystems/neo-core';
+import { Attributes, List, ModelBase, NeoModel } from '@singularsystems/neo-core';
 import { IPopoverMenuItem } from '../../App/Components/PopoverButton';
 import { AppService, Types } from '../../Services/AppService';
 import PortfolioCatalogue from '../Catalogue/PortfolioCatalogue';
+import InvestorLinkedPortfolioLookup from '../Investors/InvestorLinkedPortfolioLookup';
+import Distribution from '../Reporting/Distribution';
 import { GraphData, IGraphData, IGraphSeries, TimeValue } from './GraphData';
 import GraphDataCriteria, { TimeRange } from './GraphDataCriteria';
 import { PortfolioBalance } from './PortfolioBalance';
@@ -10,19 +12,23 @@ import { IValueByClass } from './ValueByClass';
 @NeoModel
 export default class AppPortfolioData extends ModelBase {
 
-    constructor(public portfolioId: number,
-        private portfolioTypeId: number,
+    constructor(public porfolio: InvestorLinkedPortfolioLookup,
         private porfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
+        private reportingApiClient = AppService.get(Types.ApiClients.ReportingApiClient),
         private appCache = AppService.get(Types.Services.AppDataCache)) {
         super();
     }
 
     private _portfolioBalance: PortfolioBalance | null = null;
+    private _distributions  = new List(Distribution);
+    private _hasFetchedDistributions: boolean = false
 
     private portfolioCatalogue: PortfolioCatalogue | null = null;
 
     @Attributes.Observable(false)
     private portfolioBalancePromise: Promise<any> | null = null;
+    @Attributes.Observable(false)
+    private distributionPromise: Promise<any> | null = null;
 
     public get portfolioBalance() {
         if (!this._portfolioBalance) {
@@ -41,13 +47,20 @@ export default class AppPortfolioData extends ModelBase {
         }
     }
 
+    public get distributions() {
+        if (!this._hasFetchedDistributions) {
+            this.fetchDistributions();
+        }
+        return this._distributions;
+    }
+
     public resetPortfolioData() {
         this._portfolioBalance = null;
     }
 
     private async fetchPortfolio() {
         if (!this.portfolioBalancePromise) {
-            this.portfolioBalancePromise = this.porfolioApiClient.getPortfolioBalance(this.portfolioTypeId);
+            this.portfolioBalancePromise = this.porfolioApiClient.getPortfolioBalance(this.porfolio.portfolioTypeID);
             this.initialise();
             const result = await this.portfolioBalancePromise;
 
@@ -56,6 +69,19 @@ export default class AppPortfolioData extends ModelBase {
         }
 
         return this._portfolioBalance;
+    }
+
+    private async fetchDistributions() {
+        if (!this.distributionPromise) {
+            this.distributionPromise = this.reportingApiClient.getDistributionList(this.porfolio.portfolioType);
+            const result = await this.distributionPromise;
+
+            this._distributions.set(result.data);
+            this._hasFetchedDistributions = true
+            this.distributionPromise = null;
+        }
+
+        return this._distributions;
     }
 
     private async initialise() {
@@ -97,7 +123,7 @@ export default class AppPortfolioData extends ModelBase {
     public graphTask = AppService.get(Types.Neo.TaskRunner);
 
     public async fetchGraphData() {
-        const result = await this.graphTask.waitFor(this.porfolioApiClient.getGraphData(this.portfolioTypeId, this.graphCriteria.toQueryObject()));
+        const result = await this.graphTask.waitFor(this.porfolioApiClient.getGraphData(this.porfolio.portfolioTypeID, this.graphCriteria.toQueryObject()));
 
         if (result.data) {
             this.graphData = GraphData.fromJSObject<GraphData>(result.data);

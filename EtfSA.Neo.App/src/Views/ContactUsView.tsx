@@ -23,8 +23,8 @@ export default class ContactUsView extends Views.ViewBase {
                         <div className="contact-details-container">
                             <table className="contact-details">
                                 <tr>
-                                    <td>{this.renderContactMethod("Telephone", "010 446 0378", mobileIcon)}</td>
-                                    <td>{this.renderContactMethod("WhatsApp Messages", "083 637 7276", whatsAppIcon)}</td>
+                                    <td>{this.renderContactMethod("Telephone", "010 446 7892", mobileIcon)}</td>
+                                    <td>{this.renderContactMethod("WhatsApp Messages", "063 984 6347", whatsAppIcon)}</td>
                                 </tr>
                                 <tr>
                                     <td>{this.renderContactMethod("E-mail", <a href="mailto:hub@etfsa.co.za">hub@etfsa.co.za</a>, mailIcon)}</td>
