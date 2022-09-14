@@ -38,7 +38,7 @@ Namespace Scheduler
     Public Sub SubmitTradesToGlobal(Optional WriteProgress As Action(Of String) = Nothing)
 
       'If there have been any bank detail changes today then update any affected recurring contributions
-      ProcessBankAccountChanges(WriteProgress)
+      'ProcessBankAccountChanges(WriteProgress)
 
       SubmitPurchases(WriteProgress)
       SubmitSales(WriteProgress)
