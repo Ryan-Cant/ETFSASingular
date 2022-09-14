@@ -57,10 +57,10 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
         const breadcrumbList = super.getBreadCrumbList();
 
         if (this.viewParams.viewType.value && !(this.viewParams.viewType.value === DashboardViewType.ETPs || this.viewParams.viewType.value === DashboardViewType.Distributions)) {
-                breadcrumbList.splice(1, 0, {
-                    label: EnumHelper.getItemMetadata(DashboardViewType, DashboardViewType.ETPs).display,
-                    link: `/${DashboardViewType.ETPs}`
-                });
+            breadcrumbList.splice(1, 0, {
+                label: EnumHelper.getItemMetadata(DashboardViewType, DashboardViewType.ETPs).display,
+                link: `/${DashboardViewType.ETPs}`
+            });
         }
         return breadcrumbList;
     }    
