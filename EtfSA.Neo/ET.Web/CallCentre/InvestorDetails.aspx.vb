@@ -15,6 +15,7 @@ Public Class InvestorDetailsVM
   Public Property InvestorHistoryList As InvestorHistoryList
   Public Property SelectedInvestor As Documents.ROInvestor
   Public Property SelectedHistory As InvestorHistory
+  Public Property InvestorChangeDetailList As New List(Of InvestorChangeDetail)
 
   <System.ComponentModel.DisplayName("ID No")>
   Public Property FindIDNo As String
@@ -119,5 +120,42 @@ Sub()
 End Sub)
   End Function
 
+  <Singular.Web.WebCallable>
+  Public Shared Function GetSelectedInvestorData(SelectedHistory As InvestorHistory) As List(Of InvestorChangeDetail)
+    Dim investorChangeDetailList = New List(Of InvestorChangeDetail)
+
+    With SelectedHistory
+      investorChangeDetailList.Add(SetInvestorChangeDetails("FirstName", .CurrentFirstName, .FirstName, If(.CurrentFirstName <> .FirstName, True, False)))
+      investorChangeDetailList.Add(SetInvestorChangeDetails("Surname", .CurrentSurname, .Surname, If(.CurrentSurname <> .Surname, True, False)))
+      investorChangeDetailList.Add(SetInvestorChangeDetails("IDNo", .CurrentIDNo, .IDNo, If(.CurrentIDNo <> .IDNo, True, False)))
+      investorChangeDetailList.Add(SetInvestorChangeDetails("Title", .CurrentTitle, .Title, If(.CurrentTitle <> .Title, True, False)))
+      investorChangeDetailList.Add(SetInvestorChangeDetails("TaxNumber", .CurrentTaxNumber, .TaxNumber, If(.CurrentTaxNumber <> .TaxNumber, True, False)))
+      investorChangeDetailList.Add(SetInvestorChangeDetails("ProvinceID", .CurrentProvince, .Province, If(.CurrentProvince <> .Province, True, False)))
+      investorChangeDetailList.Add(SetInvestorChangeDetails("AddressLine1", .CurrentAddressLine1, .AddressLine1, If(.CurrentAddressLine1 <> .AddressLine1, True, False)))
+      investorChangeDetailList.Add(SetInvestorChangeDetails("AddressLine2", .CurrentAddressLine2, .AddressLine2, If(.CurrentAddressLine2 <> .AddressLine2, True, False)))
+      investorChangeDetailList.Add(SetInvestorChangeDetails("AddressLine3", .CurrentAddressLine3, .AddressLine3, If(.CurrentAddressLine3 <> .AddressLine3, True, False)))
+      investorChangeDetailList.Add(SetInvestorChangeDetails("City", .CurrentCity, .City, If(.CurrentCity <> .City, True, False)))
+      investorChangeDetailList.Add(SetInvestorChangeDetails("Suburb", .CurrentSuburb, .Suburb, If(.CurrentSuburb <> .Suburb, True, False)))
+      investorChangeDetailList.Add(SetInvestorChangeDetails("PostalCode", .CurrentPostalCode, .PostalCode, If(.CurrentPostalCode <> .PostalCode, True, False)))
+      investorChangeDetailList.Add(SetInvestorChangeDetails("CellNo", .CurrentCellNo, .CellNo, If(.CurrentCellNo <> .CellNo, True, False)))
+      investorChangeDetailList.Add(SetInvestorChangeDetails("EmailAddress", .CurrentEmailAddress, .EmailAddress, If(.CurrentEmailAddress <> .EmailAddress, True, False)))
+      investorChangeDetailList.Add(SetInvestorChangeDetails("RequiresInvestmentAdvice", .CurrentRequiresInvestmentAdvice.ToString(), .RequiresInvestmentAdvice.ToString(), If(.CurrentRequiresInvestmentAdvice <> .RequiresInvestmentAdvice, True, False)))
+      investorChangeDetailList.Add(SetInvestorChangeDetails("IDTypeID", [Enum].GetName(GetType(ET.Api.Models.Enums.IDType), .CurrentIDTypeID), [Enum].GetName(GetType(ET.Api.Models.Enums.IDType), .IDTypeID), If(.CurrentIDTypeID <> .IDTypeID, True, False)))
+      investorChangeDetailList.Add(SetInvestorChangeDetails("UserName", .CurrentUserName, .UserName, If(.CurrentUserName <> .UserName, True, False)))
+    End With
+
+    Return investorChangeDetailList
+  End Function
+
+  Public Shared Function SetInvestorChangeDetails(fieldName As String, OldValue As String, NewValue As String, HasChanged As Boolean) As InvestorChangeDetail
+    Dim InvestorChangeDetail = New InvestorChangeDetail()
+
+    InvestorChangeDetail.FieldName = fieldName
+    InvestorChangeDetail.OldValue = OldValue
+    InvestorChangeDetail.NewValue = NewValue
+    InvestorChangeDetail.HasChanged = HasChanged
+
+    Return InvestorChangeDetail
+  End Function
 
 End Class
