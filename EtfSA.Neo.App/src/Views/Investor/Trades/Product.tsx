@@ -5,28 +5,16 @@ import { Neo, Views } from "@singularsystems/neo-react";
 import Funnel from "../../../assets/img/funnel.svg";
 import ProductAccordion from "../Components/ProductAccordion";
 import closeIcon from "../../../assets/img/close-icon.svg";
-import { BreadCrumbItem } from "@singularsystems/neo-react/dist/Routing/BreadCrumbItem";
 import BreadCrumb from "../../../App/Components/BreadCrumb";
 
-class ProductParams {
-  viewType = {}
-}
+
 
 @observer
-export default class ProductView extends Views.ViewBase<ProductsVM, ProductParams> {
-  static params = new ProductParams();
+export default class ProductView extends Views.ViewBase<ProductsVM> {
 
   constructor(props: unknown) {
-    super("", ProductsVM, props);
+    super("Products", ProductsVM, props);
   }
-
-  public getBreadCrumbList(): BreadCrumbItem[] {
-    const breadcrumbList = super.getBreadCrumbList()
-    breadcrumbList.push(new BreadCrumbItem("Product"))
-
-    return breadcrumbList
-  }
-
 
   render() {
     const viewModel = this.viewModel;
@@ -126,6 +114,6 @@ export default class ProductView extends Views.ViewBase<ProductsVM, ProductParam
             </div>
           </div>
         </div>
-    );
+    )
   }
 }
