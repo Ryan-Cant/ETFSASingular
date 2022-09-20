@@ -1,6 +1,6 @@
 import { Views } from '@singularsystems/neo-react';
 import { AppService, Types } from '../../../Services/AppService';
-import { Attributes, EnumHelper, List, Model, ModelBase, NeoModel } from '@singularsystems/neo-core';
+import { Attributes, List, Model, ModelBase, NeoModel } from '@singularsystems/neo-core';
 import Instrument from '../../../Models/Base/Instrument';
 import PortfolioCatalogue from '../../../Models/Catalogue/PortfolioCatalogue';
 
@@ -26,15 +26,6 @@ export class FilterCriteria extends ModelBase {
   public strategyID: number | null = null
 }
 
-
-export enum ProductViewType {
-  Product = "prouct",
-}
-
-EnumHelper.decorateEnum(ProductViewType, d => {
-  d.describe(ProductViewType.Product, "Product")
-})
-
 @NeoModel
 export default class ProductsVM extends Views.ViewModelBase {
 
@@ -55,7 +46,6 @@ export default class ProductsVM extends Views.ViewModelBase {
   public filterCriteria = new FilterCriteria()
   public portfolioCatalogue: PortfolioCatalogue | null = null
   public researchPageUrl = this.config.researchPageUrl
-  public viewType: ProductViewType | null = null;
 
   public async initialise() {
     const portfolioTypeID = this.investorService.investorData?.selectedPortfolio?.portfolioTypeID

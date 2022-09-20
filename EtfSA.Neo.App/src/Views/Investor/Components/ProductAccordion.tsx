@@ -23,10 +23,10 @@ export default class ProductAccordion extends Component<IProductAccordionProps> 
           />
         </span>
         <span className="rating">{instrument.totalExpenseRatio}%</span>
-        <div className="information-wrapper">
+        <div className={"information-wrapper"}>
           <p className="title" onClick={() => instrument.isExpanded = !instrument.isExpanded}>{instrument.instrumentName}</p>
           <p className="description" hidden={!instrument.isExpanded}>{instrument.instrumentDescription}</p>
-          <span className="instrumentCode">{instrument.instrumentCode}</span>
+          <span className={`instrument-code ${instrument.isExpanded ? "is-extended" : ""}`}>{instrument.instrumentCode}</span>
           <div className="extra-info-wrapper" hidden={!instrument.isExpanded}>
             <p>
               <b>Type:</b> {instrument.investableType}

@@ -6,8 +6,8 @@ import Funnel from "../../../assets/img/funnel.svg";
 import ProductAccordion from "../Components/ProductAccordion";
 import closeIcon from "../../../assets/img/close-icon.svg";
 import BreadCrumb from "../../../App/Components/BreadCrumb";
-
-
+import { BreadCrumbItem } from "@singularsystems/neo-react/dist/Routing";
+import {Link} from "react-router-dom";
 
 @observer
 export default class ProductView extends Views.ViewBase<ProductsVM> {
@@ -16,21 +16,24 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
     super("Products", ProductsVM, props);
   }
 
+  public getBreadCrumbList(): BreadCrumbItem[] {
+    const breadcrumbList = super.getBreadCrumbList();
+
+    breadcrumbList.splice(0, 0, {
+      label: this.viewModel.investorService.investorData?.selectedPortfolio?.portfolioType!
+    })
+
+    return breadcrumbList;
+  }
+
   render() {
     const viewModel = this.viewModel;
 
     return (
       <div className="product-container">
         <div className="header">
-          <BreadCrumb rootItem={{label: "Home", link: "/"}} />
-          <Neo.Button
-            variant="info"
-            onClick={() =>
-              window.open(`${viewModel.researchPageUrl}`, "_blank")
-            }
-          >
-            Research Page
-          </Neo.Button>
+          <BreadCrumb rootItem={{label: "Home", link: "/"}}/>
+          <Link to={{ pathname: viewModel.researchPageUrl, }} className="btn btn-primary" target="_blank">Research Page</Link>
         </div>
         <div className="title">Products</div>
         <div className="components-container">
@@ -76,7 +79,6 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
                 select={{
                   items: viewModel.appDataCache.providers.fetchInitial(),
                 }}
-                placeholder="Choose the provider"
               >
                 <Neo.AutoCompleteDropDown
                   items={viewModel.appDataCache.providers.fetchInitial()}
@@ -90,7 +92,7 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
                 select={{
                   items: viewModel.appDataCache.strategies.fetchInitial(),
                   allowNulls: true,
-                  nullText: "Choose the provider",
+                  nullText: "Choose the Strategy",
                   onItemSelected: () => viewModel.onItemSelect(),
                 }}
               />
