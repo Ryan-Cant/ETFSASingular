@@ -6,7 +6,6 @@ import Funnel from "../../../assets/img/funnel.svg";
 import ProductAccordion from "../Components/ProductAccordion";
 import closeIcon from "../../../assets/img/close-icon.svg";
 import BreadCrumb from "../../../App/Components/BreadCrumb";
-import {Link} from "react-router-dom";
 
 @observer
 export default class ProductView extends Views.ViewBase<ProductsVM> {
@@ -32,7 +31,14 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
       <div className="product-container">
         <div className="header">
           <BreadCrumb rootItem={{label: "Home", link: "/"}}/>
-          <Link to={{ pathname: viewModel.researchPageUrl }} className="btn btn-primary" target="_blank">Research Page</Link>
+          <Neo.Button
+            variant="info"
+            onClick={() =>
+              window.open(`${viewModel.researchPageUrl}`, "_blank")
+            }
+          >
+            Research Page
+          </Neo.Button>
         </div>
         <div className="title">Products</div>
         <div className="components-container">
