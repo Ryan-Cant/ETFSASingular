@@ -3,6 +3,7 @@ import { observer } from "mobx-react";
 import React, { Component } from "react";
 import Instrument from "../../../Models/Base/Instrument";
 import ProductsVM from "../Trades/ProductsVM";
+import caret from '../../../assets/img/caret.png'
 
 interface IProductAccordionProps {
   instrument: Instrument;
@@ -24,7 +25,10 @@ export default class ProductAccordion extends Component<IProductAccordionProps> 
         </span>
         <span className="rating">{instrument.totalExpenseRatio}%</span>
         <div className={"information-wrapper"}>
-          <p className="title" onClick={() => instrument.isExpanded = !instrument.isExpanded}>{instrument.instrumentName}</p>
+          <div className="title-wrapper" onClick={() => instrument.isExpanded = !instrument.isExpanded}>
+            <p className="title">{instrument.instrumentName}</p>
+            <img src={caret} className={instrument.isExpanded ? "invert-caret" : ""} alt="caret" />
+          </div>
           <p className="description" hidden={!instrument.isExpanded}>{instrument.instrumentDescription}</p>
           <span className={`instrument-code ${instrument.isExpanded ? "is-extended" : ""}`}>{instrument.instrumentCode}</span>
           <div className="extra-info-wrapper" hidden={!instrument.isExpanded}>
