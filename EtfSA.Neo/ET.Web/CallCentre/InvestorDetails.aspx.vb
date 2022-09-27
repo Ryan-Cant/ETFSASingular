@@ -70,41 +70,50 @@ Public Class InvestorDetailsVM
       .AuthDateTime = DateTime.Now
       .ChangeStatus = AuthoriseOrReject
     End With
-    Dim Investor = ET.Lib.Investors.Investor.GetInvestor(InvestorHistory.InvestorID)
 
-    If Investor.UserName <> InvestorHistory.UserName AndAlso Not Singular.Security.HasAccess("Maintenance.Authorise Username Changes") Then
-      Return New Singular.Web.Result(False, "You do not have permission to authorise a user name change.")
-    End If
-
-    With Investor
-      .FirstName = InvestorHistory.FirstName
-      .Surname = InvestorHistory.Surname
-      .IDNo = InvestorHistory.IDNo
-      .Title = InvestorHistory.Title
-      .TaxNumber = InvestorHistory.TaxNumber
-      .ProvinceID = InvestorHistory.ProvinceID
-      .AddressLine1 = InvestorHistory.AddressLine1
-      .AddressLine2 = InvestorHistory.AddressLine2
-      .AddressLine3 = InvestorHistory.AddressLine3
-      .City = InvestorHistory.City
-      .Suburb = InvestorHistory.Suburb
-      .PostalCode = InvestorHistory.PostalCode
-      .CellNo = InvestorHistory.CellNo
-      .EmailAddress = InvestorHistory.EmailAddress
-      .RequiresInvestmentAdvice = InvestorHistory.RequiresInvestmentAdvice
-      .IDTypeID = InvestorHistory.IDTypeID
-      .UserName = InvestorHistory.UserName
-    End With
-    Dim SaveHelper = Investor.TrySave(GetType(InvestorList))
-    If SaveHelper.Success Then
+    If AuthoriseOrReject = 2 Then
       Dim HistorySaveHelper = InvestorHistory.TrySave(GetType(InvestorHistoryList))
       If Not HistorySaveHelper.Success Then
         Singular.Web.WebError.LogError(IIf(HistorySaveHelper.Error Is Nothing, New Exception("Investor HistoryList Error"), HistorySaveHelper.Error), "InvestorDetails.aspx", HistorySaveHelper.ErrorText)
         Return New Singular.Web.Result(False, HistorySaveHelper.ErrorText)
       End If
     Else
-      Singular.Web.WebError.LogError(IIf(SaveHelper.Error Is Nothing, New Exception("Invalid Investor"), SaveHelper.Error), "InvestorDetails.aspx", SaveHelper.ErrorText)
-      Return New Singular.Web.Result(False, SaveHelper.ErrorText)
+      Dim Investor = ET.Lib.Investors.Investor.GetInvestor(InvestorHistory.InvestorID)
+
+      If Investor.UserName <> InvestorHistory.UserName AndAlso Not Singular.Security.HasAccess("Maintenance.Authorise Username Changes") Then
+        Return New Singular.Web.Result(False, "You do not have permission to authorise a user name change.")
+      End If
+
+      With Investor
+        .FirstName = InvestorHistory.FirstName
+        .Surname = InvestorHistory.Surname
+        .IDNo = InvestorHistory.IDNo
+        .Title = InvestorHistory.Title
+        .TaxNumber = InvestorHistory.TaxNumber
+        .ProvinceID = InvestorHistory.ProvinceID
+        .AddressLine1 = InvestorHistory.AddressLine1
+        .AddressLine2 = InvestorHistory.AddressLine2
+        .AddressLine3 = InvestorHistory.AddressLine3
+        .City = InvestorHistory.City
+        .Suburb = InvestorHistory.Suburb
+        .PostalCode = InvestorHistory.PostalCode
+        .CellNo = InvestorHistory.CellNo
+        .EmailAddress = InvestorHistory.EmailAddress
+        .RequiresInvestmentAdvice = InvestorHistory.RequiresInvestmentAdvice
+        .IDTypeID = InvestorHistory.IDTypeID
+        .UserName = InvestorHistory.UserName
+      End With
+      Dim SaveHelper = Investor.TrySave(GetType(InvestorList))
+      If SaveHelper.Success Then
+        Dim HistorySaveHelper = InvestorHistory.TrySave(GetType(InvestorHistoryList))
+        If Not HistorySaveHelper.Success Then
+          Singular.Web.WebError.LogError(IIf(HistorySaveHelper.Error Is Nothing, New Exception("Investor HistoryList Error"), HistorySaveHelper.Error), "InvestorDetails.aspx", HistorySaveHelper.ErrorText)
+          Return New Singular.Web.Result(False, HistorySaveHelper.ErrorText)
+        End If
+      Else
+        Singular.Web.WebError.LogError(IIf(SaveHelper.Error Is Nothing, New Exception("Invalid Investor"), SaveHelper.Error), "InvestorDetails.aspx", SaveHelper.ErrorText)
+        Return New Singular.Web.Result(False, SaveHelper.ErrorText)
+      End If
     End If
 
     Return New Singular.Web.Result(True)
