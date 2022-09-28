@@ -46,10 +46,6 @@ export default class DashboardVM extends ETInvestorVMBase {
 
     public async initialise() { }
 
-    public beginInvest() {
-        this.oldSiteIntegration.redirect("products");
-    }
-
     public withdrawCashVM : WithdrawCashVM | null = null;
     public switchVM : SwitchVM | null = null;
 

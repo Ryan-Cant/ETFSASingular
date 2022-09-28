@@ -32,14 +32,14 @@ Namespace Maintenance
       End Get
     End Property
 
-    Public Shared StrategyProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Strategy, "Strategy", "")
+    Public Shared StrategyNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.StrategyName, "Strategy", "")
     ''' <summary>
     ''' Gets the Strategy value
     ''' </summary>
     <Display(Name:="Strategy", Description:="Strategy name")>
-    Public ReadOnly Property Strategy() As String
+    Public ReadOnly Property StrategyName() As String
       Get
-        Return GetProperty(StrategyProperty)
+        Return GetProperty(StrategyNameProperty)
       End Get
     End Property
 
@@ -55,7 +55,7 @@ Namespace Maintenance
 
     Public Overrides Function ToString() As String
 
-      Return Me.Strategy
+      Return Me.StrategyName
 
     End Function
 
@@ -77,7 +77,7 @@ Namespace Maintenance
 
       With sdr
         LoadProperty(StrategyIDProperty, .GetInt32(0))
-        LoadProperty(StrategyProperty, .GetString(1))
+        LoadProperty(StrategyNameProperty, .GetString(1))
       End With
 
     End Sub
