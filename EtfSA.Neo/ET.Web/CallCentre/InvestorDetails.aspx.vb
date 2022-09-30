@@ -71,13 +71,7 @@ Public Class InvestorDetailsVM
       .ChangeStatus = AuthoriseOrReject
     End With
 
-    If AuthoriseOrReject = 2 Then
-      Dim HistorySaveHelper = InvestorHistory.TrySave(GetType(InvestorHistoryList))
-      If Not HistorySaveHelper.Success Then
-        Singular.Web.WebError.LogError(IIf(HistorySaveHelper.Error Is Nothing, New Exception("Investor HistoryList Error"), HistorySaveHelper.Error), "InvestorDetails.aspx", HistorySaveHelper.ErrorText)
-        Return New Singular.Web.Result(False, HistorySaveHelper.ErrorText)
-      End If
-    Else
+    If AuthoriseOrReject = 1 Then
       Dim Investor = ET.Lib.Investors.Investor.GetInvestor(InvestorHistory.InvestorID)
 
       If Investor.UserName <> InvestorHistory.UserName AndAlso Not Singular.Security.HasAccess("Maintenance.Authorise Username Changes") Then
@@ -104,16 +98,16 @@ Public Class InvestorDetailsVM
         .UserName = InvestorHistory.UserName
       End With
       Dim SaveHelper = Investor.TrySave(GetType(InvestorList))
-      If SaveHelper.Success Then
-        Dim HistorySaveHelper = InvestorHistory.TrySave(GetType(InvestorHistoryList))
-        If Not HistorySaveHelper.Success Then
-          Singular.Web.WebError.LogError(IIf(HistorySaveHelper.Error Is Nothing, New Exception("Investor HistoryList Error"), HistorySaveHelper.Error), "InvestorDetails.aspx", HistorySaveHelper.ErrorText)
-          Return New Singular.Web.Result(False, HistorySaveHelper.ErrorText)
-        End If
-      Else
+      If Not SaveHelper.Success Then
         Singular.Web.WebError.LogError(IIf(SaveHelper.Error Is Nothing, New Exception("Invalid Investor"), SaveHelper.Error), "InvestorDetails.aspx", SaveHelper.ErrorText)
         Return New Singular.Web.Result(False, SaveHelper.ErrorText)
       End If
+    End If
+
+    Dim HistorySaveHelper = InvestorHistory.TrySave(GetType(InvestorHistoryList))
+    If Not HistorySaveHelper.Success Then
+      Singular.Web.WebError.LogError(IIf(HistorySaveHelper.Error Is Nothing, New Exception("Investor HistoryList Error"), HistorySaveHelper.Error), "InvestorDetails.aspx", HistorySaveHelper.ErrorText)
+      Return New Singular.Web.Result(False, HistorySaveHelper.ErrorText)
     End If
 
     Return New Singular.Web.Result(True)
