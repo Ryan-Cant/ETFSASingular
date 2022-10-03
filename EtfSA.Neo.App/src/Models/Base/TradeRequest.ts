@@ -1,11 +1,45 @@
-import { Attributes, List, NeoModel, Rules, Utils, Validation } from '@singularsystems/neo-core';
+import { Attributes, List, Misc, NeoModel, NumberUtils, Rules, Utils, Validation } from '@singularsystems/neo-core';
+import { observable } from 'mobx';
 import APIModelBase from '../Library/APIModelBase';
+import { ContributionType } from '../Registration/Enums/ContributionType';
+import { DebitOrderDates } from '../Registration/Enums/DebitOrderDate';
+import { PaymentType } from '../Registration/Enums/PaymentType';
 import { InstrumentsToDetails } from "./InstrumentsToDetails";
 import TradeCost, { TradeFees } from './TradeCost';
 
-export class TradeRequests {
+
+abstract class TradeRequestBase extends APIModelBase {
+
+    public portfolioTypeID: number = 0;
+
+    public otp: string = "";
+
+    @Attributes.Float()
+    public amount: number = 0;
 
     // Client only properties / methods
+    @Attributes.NoTracking()
+    public tradeCosts = new TradeCost();
+
+    @Attributes.NoTracking()
+    public tradeFees = new TradeFees();
+
+    @Attributes.NoTracking()
+    public valueAvailable: number = 0;
+
+    @Attributes.NoTracking()
+    public instrumentName: string = "";
+
+    @Attributes.NoTracking()
+    public hasTradeCosts: boolean = true;
+
+    abstract validTradeRules(rule: Validation.IRuleContext): void
+
+    static validTradeRules: Validation.IRule | null = null;
+
+    abstract toString(): string
+
+    abstract calcTradeFees(): void
 }
 
 @NeoModel
@@ -17,6 +51,7 @@ export class TradeRequest extends APIModelBase {
 
     public portfolioTypeID: number = 0;
 
+    @Rules.Required()
     public instrumentID: number = 0;
 
     public tradeTypeID: number = 0;
@@ -26,7 +61,7 @@ export class TradeRequest extends APIModelBase {
     @Rules.Required()
     @Attributes.Date()
     public requestDateTime: Date | null = null;
-
+    @Rules.Required()
     @Attributes.Float()
     public amount: number = 0;
 
@@ -34,10 +69,6 @@ export class TradeRequest extends APIModelBase {
     public noOfUnits: number = 0;
 
     // Client only properties / methods
-
-    protected addBusinessRules(rules: Validation.Rules<this>) {
-        super.addBusinessRules(rules);
-    }
 
     public toString(): string {
         if (this.isNew || !this.guid) {
@@ -49,33 +80,53 @@ export class TradeRequest extends APIModelBase {
 }
 
 @NeoModel
-export class Purchase extends APIModelBase {
+export class Purchase extends TradeRequestBase {
+    public contributionType: ContributionType = ContributionType.OnceOffInvestment
 
-    public portfolioTypeID: number = 0;
+    public paymentType: PaymentType = PaymentType.OnceoffCollection
 
-    public instrumentID: number = 0;
+    public debitOrderDate: DebitOrderDates = DebitOrderDates.three
 
-    public paymentMethodID: number = 0;
-
-    @Attributes.Float()
-    public amount: number = 0;
-
-    public otp: string = "";
+    public selectedInstruments = new List(InstrumentsToDetails)
 
     // Client only properties / methods
+    public get totalPurchaseAmount() {
+        let amount = this.selectedInstruments.sum((instrument) => instrument.amount)
+
+        return amount + this.tradeFees.totalFees
+    }
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
+
+        Purchase.validTradeRules = rules.add(this.validTradeRules);
     }
 
-    public toString(): string {
-        if (this.isNew || !this.otp) {
-            return "New purchase";
+    calcTradeFees() {
+        this.tradeFees = this.selectedInstruments.length > 0 
+            ? this.tradeCosts.getFees(this.totalPurchaseAmount)
+            : new TradeFees()
+    }
+
+    validTradeRules(rule: Validation.IRuleContext): void {
+        if (this.selectedInstruments.length < 1) {
+            rule.addError("Please select an instrument to purchase.");
         } else {
-            return this.otp;
+            if (this.amount <= 0) {
+                rule.addError("The amounts entered are too low. Please enter higher amounts.");
+            } else if (this.amount < this.tradeFees.totalFees) {
+                rule.addError("The withdrawal amounts are lower than the total fees. Please enter higher amounts.");
+            } else if (this.amount > this.valueAvailable) {
+                rule.addError("The total withdrawal amount exceeds the available holdings. Please enter lower amounts.");
+            }
         }
     }
+
+    toString(): string {
+        throw new Error('Method not implemented.');
+    }
 }
+
 
 @NeoModel
 export class Sale extends APIModelBase {
@@ -93,7 +144,7 @@ export class Sale extends APIModelBase {
 
     @Attributes.NoTracking()
     public tradeCosts = new TradeCost();
-    
+
     @Attributes.NoTracking()
     public tradeFees = new TradeFees();
 
@@ -136,7 +187,7 @@ export class Switch extends APIModelBase {
 
     @Attributes.NoTracking()
     public tradeCosts = new TradeCost();
-    
+
     @Attributes.NoTracking()
     public tradeFees = new TradeFees();
 
@@ -155,7 +206,7 @@ export class Switch extends APIModelBase {
         Switch.validTradeRules = rules.add(this.validTradeRules);
     }
 
-    private validTradeRules (rule: Validation.IRuleContext) {
+    private validTradeRules(rule: Validation.IRuleContext) {
         if (this.instrumentsToDetails.length < 1) {
             rule.addError("Please choose an instrument to switch with.");
         } else {
@@ -178,7 +229,7 @@ export class Switch extends APIModelBase {
             return this.otp;
         }
     }
-    
+
     public setTradeFees() {
         var totalInstrumentToTradeFees = new TradeFees();
 

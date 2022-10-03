@@ -8,13 +8,15 @@ import caret from '../../../assets/img/caret.png'
 interface IProductAccordionProps {
   instrument: Instrument;
   viewModel: ProductsVM;
+  onSelect(instrumentCode: string): void
 }
 
 @observer
 export default class ProductAccordion extends Component<IProductAccordionProps> {
 
   render() {
-    const { instrument, viewModel } = this.props;
+    const { instrument, viewModel, onSelect } = this.props;
+
     return (
       <div className="product" >
         <span className="provider-logo">
@@ -42,7 +44,7 @@ export default class ProductAccordion extends Component<IProductAccordionProps> 
               <b>Income Treatment:</b> {instrument.incomeTreatmentDescription}
             </p>
           </div>
-          <Neo.Button className="button-invest" onClick={() => viewModel.oldSiteIntegration.redirect("invest/" + instrument.instrumentCode, instrument.instrumentID)}>
+          <Neo.Button className="button-invest" onClick={() => onSelect(instrument.instrumentCode)}>
             Invest
           </Neo.Button>
         </div>

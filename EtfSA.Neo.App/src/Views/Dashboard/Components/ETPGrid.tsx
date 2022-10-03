@@ -73,7 +73,7 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
     }
 
     private purchase(instrument: PortfolioInstrumentBalance) {
-        this.props.viewModel.oldSiteIntegration.redirect("invest/" + instrument.instrument, instrument.instrumentID) ;
+        this.props.viewModel.oldSiteIntegration.redirect("invest/" + instrument.instrument, instrument.instrumentID);
     }
 
     private addToolTip(hasPending: boolean, isFicad: boolean, isReadyToInvest: boolean, hasAvailableValue: boolean){

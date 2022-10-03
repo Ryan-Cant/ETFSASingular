@@ -1,5 +1,6 @@
 import { Misc } from '@singularsystems/neo-core';
 import NumberUtils from '@singularsystems/neo-core/dist/NumberUtils';
+import { observer } from 'mobx-react';
 import React from 'react';
 import { TradeFees } from '../../../Models/Base/TradeCost';
 
