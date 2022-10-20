@@ -6,7 +6,7 @@ import { AppService } from '../Services/AppService';
 
 import { DocumentType } from '../Models/Enums/DocumentType';
 import { MaintenanceDocumentType } from '../Models/Base/Enums/MaintenanceDocumentType';
-import DcoumentHandler from '../Services/DocumentHandler';
+import DocumentHandler from '../Services/DocumentHandler';
 
 export interface IDocumentApiClient {
 
@@ -73,6 +73,6 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
 
     public async downloadMaintenanceDocument(maintenanceDocumentType: MaintenanceDocumentType, taskRunner: ITaskRunner) {
         const result = await taskRunner.waitFor(this.fetchMaintenanceDocument(maintenanceDocumentType));
-        DcoumentHandler.convertAndDownloadDocument(result, true);
+        DocumentHandler.convertAndDownloadDocument(result, true);
     }
 }

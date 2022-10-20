@@ -3,6 +3,7 @@ import AppPortfolioData from '../../Models/Portfolio/AppPortfolioData';
 import { IGraphData } from '../../Models/Portfolio/GraphData';
 import { AppService, Types } from '../../Services/AppService';
 import ETInvestorVMBase from '../ETInvestorVMBase';
+import PurchaseVM from '../Investor/Trades/PurchaseVM';
 import SwitchVM from "../Investor/Trades/SwitchVM";
 import WithdrawCashVM from '../Investor/Trades/WithdrawCashVM';
 import Dashboard from './Dashboard';
@@ -36,6 +37,13 @@ export default class DashboardVM extends ETInvestorVMBase {
 
     public viewType: DashboardViewType | null = null;
     public instrumentGraphData: IGraphData | null = null;
+    public withdrawCashVM : WithdrawCashVM | null = null;
+    public switchVM : SwitchVM | null = null;
+    public purchaseVM: PurchaseVM | null = null
+
+    public async initialise() { 
+        this.purchaseVM = this.registerViewModel(PurchaseVM);
+    }
 
     public showInstrumentGraphData(data: AppPortfolioData, instrumentCode: string) {
         this.instrumentGraphData = data.getGraphData(instrumentCode);
@@ -43,11 +51,6 @@ export default class DashboardVM extends ETInvestorVMBase {
             this.notifications.showMessage("Graph", "Graph data not available for this instrument.");
         }
     }
-
-    public async initialise() { }
-
-    public withdrawCashVM : WithdrawCashVM | null = null;
-    public switchVM : SwitchVM | null = null;
 
     public async beginWithdraw(instrumentCode: string) {
         this.withdrawCashVM = this.registerViewModel(WithdrawCashVM);

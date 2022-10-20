@@ -12,8 +12,8 @@ import { IValueByClass } from './ValueByClass';
 @NeoModel
 export default class AppPortfolioData extends ModelBase {
 
-    constructor(public porfolio: InvestorLinkedPortfolioLookup,
-        private porfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
+    constructor(public portfolio: InvestorLinkedPortfolioLookup,
+        private portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
         private reportingApiClient = AppService.get(Types.ApiClients.ReportingApiClient),
         private appCache = AppService.get(Types.Services.AppDataCache)) {
         super();
@@ -60,7 +60,7 @@ export default class AppPortfolioData extends ModelBase {
 
     private async fetchPortfolio() {
         if (!this.portfolioBalancePromise) {
-            this.portfolioBalancePromise = this.porfolioApiClient.getPortfolioBalance(this.porfolio.portfolioTypeID);
+            this.portfolioBalancePromise = this.portfolioApiClient.getPortfolioBalance(this.portfolio.portfolioTypeID);
             this.initialise();
             const result = await this.portfolioBalancePromise;
 
@@ -73,7 +73,7 @@ export default class AppPortfolioData extends ModelBase {
 
     private async fetchDistributions() {
         if (!this.distributionPromise) {
-            this.distributionPromise = this.reportingApiClient.getDistributionList(this.porfolio.portfolioType);
+            this.distributionPromise = this.reportingApiClient.getDistributionList(this.portfolio.portfolioType);
             const result = await this.distributionPromise;
 
             this._distributions.set(result.data);
@@ -123,7 +123,7 @@ export default class AppPortfolioData extends ModelBase {
     public graphTask = AppService.get(Types.Neo.TaskRunner);
 
     public async fetchGraphData() {
-        const result = await this.graphTask.waitFor(this.porfolioApiClient.getGraphData(this.porfolio.portfolioTypeID, this.graphCriteria.toQueryObject()));
+        const result = await this.graphTask.waitFor(this.portfolioApiClient.getGraphData(this.portfolio.portfolioTypeID, this.graphCriteria.toQueryObject()));
 
         if (result.data) {
             this.graphData = GraphData.fromJSObject<GraphData>(result.data);

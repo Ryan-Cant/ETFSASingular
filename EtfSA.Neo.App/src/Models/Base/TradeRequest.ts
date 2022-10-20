@@ -1,21 +1,37 @@
-import { Attributes, List, Misc, NeoModel, NumberUtils, Rules, Utils, Validation } from '@singularsystems/neo-core';
-import { observable } from 'mobx';
+import { Attributes, List, ModelBase, NeoModel, Rules, Validation } from '@singularsystems/neo-core';
 import APIModelBase from '../Library/APIModelBase';
-import { ContributionType } from '../Registration/Enums/ContributionType';
+import { InvestmentType } from '../Registration/Enums/InvestmentType';
 import { DebitOrderDates } from '../Registration/Enums/DebitOrderDate';
 import { PaymentType } from '../Registration/Enums/PaymentType';
 import { InstrumentsToDetails } from "./InstrumentsToDetails";
 import TradeCost, { TradeFees } from './TradeCost';
+import { SelectedInstrument } from './Instrument';
+import { RecurringTradeRequest } from './RecurringTradeRequest';
 
-
-abstract class TradeRequestBase extends APIModelBase {
+@NeoModel
+export class TradeRequest extends ModelBase {
 
     public portfolioTypeID: number = 0;
 
+    public investmentTypeID: InvestmentType = InvestmentType.OnceOffInvestment;
+
+    public paymentMethodID: PaymentType = PaymentType.EFT;
+
+    public debitOrderDate: DebitOrderDates = DebitOrderDates.Three;
+
     public otp: string = "";
 
-    @Attributes.Float()
-    public amount: number = 0;
+    public selectedInstruments = new List(SelectedInstrument);
+
+    public get totalPurchaseAmount() {
+        return this.selectedInstruments.sum(c => c.amount)
+    }
+
+    public get estimatedFinalAmount() {
+        return this.totalPurchaseAmount - this.tradeFees.totalFees
+    }
+
+    public static validTradeRules: Validation.IRule | null = null;
 
     // Client only properties / methods
     @Attributes.NoTracking()
@@ -31,100 +47,68 @@ abstract class TradeRequestBase extends APIModelBase {
     public instrumentName: string = "";
 
     @Attributes.NoTracking()
-    public hasTradeCosts: boolean = true;
+    public hasAcceptedTermsAndConditions: boolean = false;
+    
+    @Attributes.NoTracking()
+    public hasAcceptedDebitOrderAuthority: boolean = false;
 
-    abstract validTradeRules(rule: Validation.IRuleContext): void
-
-    static validTradeRules: Validation.IRule | null = null;
-
-    abstract toString(): string
-
-    abstract calcTradeFees(): void
-}
-
-@NeoModel
-export class TradeRequest extends APIModelBase {
-
-    public guid: string = Utils.emptyGuid();
-
-    public portfolioID: number = 0;
-
-    public portfolioTypeID: number = 0;
-
-    @Rules.Required()
-    public instrumentID: number = 0;
-
-    public tradeTypeID: number = 0;
-
-    public paymentMothodID: number = 0;
-
-    @Rules.Required()
-    @Attributes.Date()
-    public requestDateTime: Date | null = null;
-    @Rules.Required()
-    @Attributes.Float()
-    public amount: number = 0;
-
-    @Attributes.Float()
-    public noOfUnits: number = 0;
-
-    // Client only properties / methods
-
-    public toString(): string {
-        if (this.isNew || !this.guid) {
-            return "New trade request";
-        } else {
-            return this.guid;
-        }
+    public toPurchase(): Purchase {
+        return Purchase.mapFrom(this);
     }
-}
 
-@NeoModel
-export class Purchase extends TradeRequestBase {
-    public contributionType: ContributionType = ContributionType.OnceOffInvestment
+    public toRecurringTradeRequest(): RecurringTradeRequest {
+        return RecurringTradeRequest.mapFrom(this);
+    }
 
-    public paymentType: PaymentType = PaymentType.OnceoffCollection
-
-    public debitOrderDate: DebitOrderDates = DebitOrderDates.three
-
-    public selectedInstruments = new List(InstrumentsToDetails)
-
-    // Client only properties / methods
-    public get totalPurchaseAmount() {
-        let amount = this.selectedInstruments.sum((instrument) => instrument.amount)
-
-        return amount + this.tradeFees.totalFees
+    public initSelectedInstrumentsDropdown() {
+        if (this.selectedInstruments.length === 0) {
+            this.selectedInstruments.addNew();
+            this.calculateFees();
+        }
     }
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
 
-        Purchase.validTradeRules = rules.add(this.validTradeRules);
-    }
-
-    calcTradeFees() {
-        this.tradeFees = this.selectedInstruments.length > 0 
-            ? this.tradeCosts.getFees(this.totalPurchaseAmount)
-            : new TradeFees()
+        TradeRequest.validTradeRules = rules.add(this.validTradeRules)
     }
 
     validTradeRules(rule: Validation.IRuleContext): void {
-        if (this.selectedInstruments.length < 1) {
-            rule.addError("Please select an instrument to purchase.");
+        if (this.selectedInstruments.length === 0) {
+            rule.addError("Please choose an instrument to purchase.");
         } else {
-            if (this.amount <= 0) {
+            if (this.selectedInstruments.some(c => c.amount <= 0)) {
                 rule.addError("The amounts entered are too low. Please enter higher amounts.");
-            } else if (this.amount < this.tradeFees.totalFees) {
-                rule.addError("The withdrawal amounts are lower than the total fees. Please enter higher amounts.");
-            } else if (this.amount > this.valueAvailable) {
-                rule.addError("The total withdrawal amount exceeds the available holdings. Please enter lower amounts.");
             }
         }
-    }
+     }
 
-    toString(): string {
-        throw new Error('Method not implemented.');
+    calculateFees() {
+        let tradeFees = new TradeFees();
+
+        this.selectedInstruments.forEach(e => {
+            let fees = this.tradeCosts.getFees(e.amount);
+
+            tradeFees.brokerage += fees.brokerage;
+            tradeFees.vat += fees.vat;
+            tradeFees.strateFee += fees.strateFee;
+        });
+        this.tradeFees = tradeFees;
     }
+}
+
+@NeoModel
+export class Purchase extends APIModelBase {
+
+    public portfolioTypeID: number = 0;
+
+    public paymentMethodID: PaymentType = PaymentType.EFT
+
+    public otp: string = "";
+
+    public selectedInstruments = new List(SelectedInstrument)
+
+    // Client only properties / methods
 }
 
 

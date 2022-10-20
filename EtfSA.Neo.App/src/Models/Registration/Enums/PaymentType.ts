@@ -1,4 +1,4 @@
 export enum PaymentType {
-  OnceoffCollection = 1,
-  EFT = 2
+  EFT = 1,
+  OnceOffCollection = 2
 }

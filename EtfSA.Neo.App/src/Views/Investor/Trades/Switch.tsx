@@ -41,7 +41,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                                 className="mb-1"
                                         footerButtons={() =>
                                             <div className="link-medium pt-2">
-                                                <Neo.Link onClick={() => viewModel.switchPreferedProportions()}>{viewModel.isPercentage ? "Switch To % Value" : "Switch To Rand Value (R)"}</Neo.Link>
+                                                <Neo.Link onClick={() => viewModel.switchPreferredProportions()}>{viewModel.isPercentage ? "Switch To % Value" : "Switch To Rand Value (R)"}</Neo.Link>
                                             </div>
                                         }>
                                     {(item, meta) => (

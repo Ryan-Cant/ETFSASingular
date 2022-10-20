@@ -1,19 +1,19 @@
 import React from "react";
+import { Neo, Views } from "@singularsystems/neo-react";
+import { BreadCrumbItem } from "@singularsystems/neo-react/dist/Routing";
+import { EnumHelper } from "@singularsystems/neo-core";
 import ProductsVM, { ProductViewType } from "./ProductsVM";
 import { observer } from "mobx-react";
-import { Neo, Views } from "@singularsystems/neo-react";
 import Funnel from "../../../assets/img/funnel.svg";
 import ProductAccordion from "../Components/ProductAccordion";
 import closeIcon from "../../../assets/img/close-icon.svg";
 import BreadCrumb from "../../../App/Components/BreadCrumb";
-import { BreadCrumbItem } from "@singularsystems/neo-react/dist/Routing";
 import { Link } from "react-router-dom";
-import { EnumHelper } from "@singularsystems/neo-core";
 import Purchase from "./Purchase";
 
 class ProductParams {
   viewType = {};
-  // instrumentCode = {};
+  instrumentCode = {};
 }
 
 @observer
@@ -27,14 +27,10 @@ export default class ProductView extends Views.ViewBase<
     super("Products", ProductsVM, props);
   }
 
-  // viewParamsUpdated() {
-  //   this.viewModel.viewType = this.viewParams.viewType.value as ProductViewType;
-  //   this.viewParams.viewType.description = this.viewModel.viewType ? EnumHelper.getItemMetadata(ProductViewType, this.viewModel.viewType).display : "";
-
-  //   if (this.viewParams.viewType.value === ProductViewType.Buys && this.viewParams.instrumentCode !== null) {
-  //       this.viewModel.beginBuy(this.viewParams.instrumentCode.asString());
-  //   }
-  // }
+  viewParamsUpdated() {
+    this.viewModel.viewType = this.viewParams.viewType.value as ProductViewType;
+    this.viewParams.viewType.description = this.viewModel.viewType ? EnumHelper.getItemMetadata(ProductViewType, this.viewModel.viewType).display : "";
+  }
 
   public getBreadCrumbList(): BreadCrumbItem[] {
     const breadcrumbList = super.getBreadCrumbList();
@@ -148,7 +144,7 @@ export default class ProductView extends Views.ViewBase<
                       instrument={i}
                       viewModel={viewModel}
                       onSelect={(code) => {
-                        this.viewParams.setValues({viewType: ProductViewType.Buys})
+                        this.viewParams.setValues({viewType: ProductViewType.Buys, instrumentCode: code})
                         this.viewModel.beginBuy(code);
                       }}
                     />

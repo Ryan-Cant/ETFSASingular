@@ -1,11 +1,10 @@
 import { Views } from '@singularsystems/neo-react';
-import { AppService, Types } from '../../../Services/AppService';
 import { Attributes, EnumHelper, List, Model, ModelBase, NeoModel } from '@singularsystems/neo-core';
+import { AppService, Types } from '../../../Services/AppService';
 import Instrument from '../../../Models/Base/Instrument';
 import PortfolioCatalogue from '../../../Models/Catalogue/PortfolioCatalogue';
 import PurchaseVM from './PurchaseVM';
 import ProductView from './Product';
-import { PortfolioInstrumentBalance } from '../../../Models/Portfolio/PortfolioBalance';
 
 export enum ProductViewType {
   Buys = "buys",
@@ -48,7 +47,6 @@ export default class ProductsVM extends Views.ViewModelBase {
     public investorService = AppService.get(Types.Services.CurrentInvestorService),
     private navigation = AppService.get(Types.Neo.Routing.NavigationHelper),
     private config = AppService.get(Types.Config),
-
   ) {
     super(taskRunner);
   }
@@ -67,6 +65,13 @@ export default class ProductsVM extends Views.ViewModelBase {
     this.readonlyInstruments.set(result.data)
     this.appendSelectAllInstrument()
     this.clearFilterCriteria()
+
+    this.purchaseVM = this.registerViewModel(PurchaseVM)
+    const params = this.navigation.currentRouteProps.match.params
+
+    if(params['instrumentCode']) {
+      this.beginBuy(params['instrumentCode'])
+    }
   }
 
   public appendSelectAllInstrument() {
@@ -108,15 +113,11 @@ export default class ProductsVM extends Views.ViewModelBase {
   }
 
   public async beginBuy(instrumentCode: string) {
-
-    this.purchaseVM = this.registerViewModel(PurchaseVM);
-    
-    if (instrumentCode !== null) {
-      var currentInstrument = this.readonlyInstruments.find(c => c.instrumentCode === instrumentCode);
-
-      this.purchaseVM.instruments = this.readonlyInstruments
+    if (instrumentCode) {
+      this.purchaseVM!.instruments = this.readonlyInstruments
       this.viewType = ProductViewType.Buys
-      await this.purchaseVM.load(currentInstrument!);
+
+      await this.purchaseVM!.load(instrumentCode);
     }
     else {
       this.navigation.navigateToView(ProductView)

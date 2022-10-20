@@ -1,5 +1,5 @@
 export enum DebitOrderDates {
-  three = 3,
-  fifteenth = 5,
-  twentySeven = 27
+  Three = 3,
+  Fifteen = 15,
+  TwentySeven = 27
 }

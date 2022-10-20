@@ -1,56 +1,155 @@
-import { List, Misc, ModalUtils } from "@singularsystems/neo-core";
+import { EnumHelper, List, Misc, ModalUtils } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
-import Instrument from "../../../Models/Base/Instrument";
-import { InstrumentsToDetails } from "../../../Models/Base/InstrumentsToDetails";
+import Instrument, { SelectedInstrument } from "../../../Models/Base/Instrument";
 import InvestorOTPDetails from "../../../Models/Base/InvestorOTPDetails";
-import { Purchase } from "../../../Models/Base/TradeRequest";
+import { TradeRequest } from "../../../Models/Base/TradeRequest";
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
 import Investor from "../../../Models/Registration/Investor";
 import { AppService, Types } from '../../../Services/AppService';
 import StringConstants from "../../../Services/StringConstants";
 import ProductView from "./Product";
 import Dashboard from '../../Dashboard/Dashboard';
+import { RecurringTradeRequest } from "../../../Models/Base/RecurringTradeRequest";
+import { InfoPanelController } from "../../../App/Components/InfoPanel";
+import InvestmentInfoVM from "../../InformationPanel/Components/InvestmentInfoVM";
+import InvestorLinkedPortfolioLookup from "../../../Models/Investors/InvestorLinkedPortfolioLookup";
+import { TradeConfirmationVM } from "../../Registration/Components/TradeConfirmationComponent";
+import AccountInformationVM from "../../InformationPanel/AccountInformationVM";
+import { InvestmentType } from "../../../Models/Registration/Enums/InvestmentType";
+import { DebitOrderDates } from "../../../Models/Registration/Enums/DebitOrderDate";
+import { PaymentType } from "../../../Models/Registration/Enums/PaymentType";
 
+EnumHelper.decorateEnum(DebitOrderDates, (d) => {
+  d.describe(DebitOrderDates.Three, "3");
+  d.describe(DebitOrderDates.Fifteen, "15");
+  d.describe(DebitOrderDates.TwentySeven, "27");
+})
 
 export default class PurchaseVM extends Views.ViewModelBase {
 
   constructor(
     taskRunner = AppService.get(Types.Neo.TaskRunner),
     private navigation = AppService.get(Types.Neo.Routing.NavigationHelper),
-    private otpService = AppService.get(Types.Services.OtpService),
     private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
     private currentInvestorService = AppService.get(Types.Services.CurrentInvestorService),
     private appDataCache = AppService.get(Types.Services.AppDataCache),
-    // private tradeRequestApiClient = AppService.get(Types.ApiClients.TradeRequestApiClient),
-
+    private investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
+    private recurringTradeRequestApiClient = AppService.get(Types.ApiClients.RecurringTradeRequestApiClient),
+    private otpService = AppService.get(Types.Services.OtpService),
+    private tradeRequestApiClient = AppService.get(Types.ApiClients.TradeRequestApiClient),
   ) {
     super(taskRunner);
   }
 
-  public purchase = new Purchase();
+  public tradeRequest = new TradeRequest();
   public investorOTPDetails: InvestorOTPDetails | null = null;
   public investor: Investor | null = null;
   public instruments = new List(Instrument);
-  public showSuccessModal: boolean = false; 
+  public hasTradeCosts: boolean = true;
+  public recurringTradeRequest: RecurringTradeRequest | null = null;
+  public panelController = new InfoPanelController();
+  public investmentVM: InvestmentInfoVM | null = null;
+  public portfolio: InvestorLinkedPortfolioLookup | null = null;
+  public accountInformation: AccountInformationVM | null = null;
+  public tradeConfirmation = new TradeConfirmationVM();
 
-  public get availableInstruments() {
-    return this.instruments//.filter(i => i.instrumentID !== -1 && !this.purchase.selectedInstruments.find(c => c.instrumentID_To === i.instrumentID))
+  get availableInstruments() {
+    return this.instruments.filter(i => i.instrumentID !== -1 && !this.tradeRequest.selectedInstruments.find(c => c.instrumentID === i.instrumentID))
   }
 
-  public async load(instrument: Instrument) {
-    this.purchase.portfolioTypeID = this.currentInvestorService.investorData!.selectedPortfolio!.portfolioTypeID;
-    let preloadedInstrument = new InstrumentsToDetails()
-    preloadedInstrument.instrumentID_To = instrument.instrumentID
+  public async load(instrumentCode: string) {
+    this.portfolio = this.currentInvestorService.investorData!.selectedPortfolio
+    this.tradeRequest.portfolioTypeID = this.portfolio!.portfolioTypeID;
+    this.accountInformation = this.currentInvestorService.investorData?.accountInformationVM!
 
-    this.purchase.selectedInstruments.push(preloadedInstrument)
-    this.purchase.tradeCosts = await this.taskRunner.waitFor(this.appDataCache.tradeCosts.getDataAsync());
+    this.preloadInstrument(instrumentCode)
+
+    let results = await this.taskRunner.waitForAll({
+      tc: this.appDataCache.tradeCosts.getDataAsync(),
+      rtr: this.recurringTradeRequestApiClient.getRecurringTradeRequestDetails(this.portfolio?.portfolioTypeID!)
+    })
+
+    this.recurringTradeRequest = RecurringTradeRequest.fromJSObject<RecurringTradeRequest>(results.rtr.data);
+    this.tradeRequest.tradeCosts = results.tc
+
+    switch (this.recurringTradeRequest.debitOrderDay) {
+      case 3:
+        this.tradeRequest.debitOrderDate = DebitOrderDates.Three
+        break;
+      case 15:
+        this.tradeRequest.debitOrderDate = DebitOrderDates.Fifteen
+        break;
+      default:
+        this.tradeRequest.debitOrderDate = DebitOrderDates.TwentySeven
+        break;
+    }
+
+    if (!this.investor) {
+      //TODO: clean up
+      const results = await this.taskRunner.waitForAll({ otpDetails: this.investorApiClient.getInvestorOTPDetails(), investor: this.investorApiClient.getInvestor() });
+
+      this.investorOTPDetails = InvestorOTPDetails.fromJSObject<InvestorOTPDetails>(results.otpDetails.data);
+      this.accountInformation.investor = Investor.fromJSObject<Investor>(results.investor.data)
+
+      if (!this.investorOTPDetails && !this.investor) {
+        this.notifications.addDanger("Error loading investor", StringConstants.getErrorNotificationText("while opening the switch page"), NotificationDuration.Long);
+        this.navigateToDashboard();
+      }
+    }
   }
 
+  public calculateTradeFees() {
+    if (this.tradeRequest.selectedInstruments.length > 0) {
+      this.tradeRequest.selectedInstruments.forEach(si => this.instruments.find(i => i.instrumentID === si.instrumentID && si.setTradeValues(this.tradeRequest, i)))
+    } else {
+      this.tradeRequest = new TradeRequest()
+    }
+  }
+
+  public editBankDetails() {
+    this.currentInvestorService!.investorData!.accountInformationVM.investor!.primaryBankDetails = null
+    this.currentInvestorService!.investorData!.accountInformationVM.beginEditBankDetails();
+    this.tradeRequest = new TradeRequest()
+    this.navigateToDashboard();
+  }
+
+  public navigateToDashboard(success: boolean = false) {
+    if (success) {
+      this.currentInvestorService.portfolioData!.resetPortfolioData();
+      this.navigation.navigateToView(Dashboard);
+    } else {
+      this.navigation.navigateToView(ProductView);
+    }
+  }
+
+  public preloadInstrument(selectedInstrumentCode: string) {
+    let foundInstrument = this.instruments.find(c => c.instrumentCode === selectedInstrumentCode);
+
+    if (foundInstrument) {
+      if (!this.tradeRequest.selectedInstruments.find(c => c.instrumentID === foundInstrument?.instrumentID)) {
+        let instrument = new SelectedInstrument()
+
+        instrument.instrumentID = foundInstrument.instrumentID
+        instrument.instrument = foundInstrument.instrumentName
+
+        this.tradeRequest.selectedInstruments.push(instrument)
+      }
+    } else {
+      this.notifications.addDanger("Error Loading Instrument", "The supplied instrument code does not exist", NotificationDuration.Standard)
+      this.navigation.navigateToView(ProductView)
+    }
+  }
+
+  public beginTradeConfirmation() {
+    if (this.tradeRequest.investmentTypeID === InvestmentType.RecurringInvestment) {
+      this.tradeRequest.paymentMethodID = 3
+    }
+    this.tradeConfirmation.showHideConfirmationModal()
+  }
   public async showOtp(resendOtp: boolean = true) {
     const result = await this.sendOtp(resendOtp);
-
     if (result.cancelled) {
-      if ((await ModalUtils.showYesNo("Cancel Purchase", "Are you sure you want to cancel this transaction?")) === Misc.ModalResult.No) {
+      if ((await ModalUtils.showYesNo("Cancel Trade Request", "Are you sure you want to cancel the trade request?")) === Misc.ModalResult.No) {
         this.showOtp(false);
       } else {
         this.otpService.currentModel = null;
@@ -58,27 +157,19 @@ export default class PurchaseVM extends Views.ViewModelBase {
     }
   }
 
-  public async sendOtp(sendOtp: boolean = true) {
+  private async sendOtp(sendOtp: boolean = true) {
     const result = await this.otpService.showOtpModal(this.investorOTPDetails!, sendOtp);
 
     if (result.otp) {
-      this.purchase.otp = result.otp;
-      // await this.SubmitSwitch();
+      this.tradeRequest.otp = result.otp
+      this.submitInstruction()
     }
+
     return result;
   }
 
-  private navigateToDashboard(success: boolean = false) {
-    if (success) {
-      this.currentInvestorService.portfolioData!.resetPortfolioData();
-       this.navigation.navigateToView(Dashboard);
-    } else {
-      this.navigation.navigateToView(ProductView);
-    }
-  }
-
-  public async submitInstruction() {
-    if (this.purchase.portfolioTypeID !== null) {
+  private async submitInstruction() {
+    if (this.tradeRequest.portfolioTypeID !== null) {
       await this.taskRunner.run(async (options) => {
         options.onError = (e) => {
           if (!e.isServerError) {
@@ -95,13 +186,25 @@ export default class PurchaseVM extends Views.ViewModelBase {
             this.notifications.addWarning("OTP", StringConstants.getErrorNotificationText("during the submission of your OTP"), NotificationDuration.Long);
           }
         }
-        // await this.tradeRequestApiClient.switch(this.purchase.toJSObject());
+
+        if (this.tradeRequest.investmentTypeID === InvestmentType.OnceOffInvestment) {
+          await this.tradeRequestApiClient.purchase(this.tradeRequest.toPurchase().toJSObject());
+        } else {
+          await this.recurringTradeRequestApiClient.postRecurringTradeRequest(this.tradeRequest.toRecurringTradeRequest().toJSObject());
+        }
+
         this.otpService.currentModel = null;
-        this.showSuccessModal = true;
+        this.tradeConfirmation.showBankDetails = true
+        this.tradeRequest = new TradeRequest()
+        this.tradeConfirmation = new TradeConfirmationVM()
       })
     } else {
-      this.set({}); // new purchase
-      this.notifications.addWarning("Issue during submition of switch", "Please try again", NotificationDuration.Long);
+      this.notifications.addWarning("Issue during submission of purchase", "Please try again", NotificationDuration.Long);
     }
+  }
+
+  public showAccountInformationPanel() {
+    this.currentInvestorService.toggleAccountInformationPanel()
+    this.accountInformation!.selectPortfolio(this.portfolio!)
   }
 }
