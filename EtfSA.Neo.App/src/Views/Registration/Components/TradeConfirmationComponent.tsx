@@ -62,7 +62,6 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
                 {viewModel.tradeRequest.paymentMethodID === PaymentType.EFT
                     ? this.renderETFModal()
                     : this.renderOnceOffCollectionModal()}
-                {this.renderSuccessModal()}
                 {this.renderWealthportBankDetails()}
             </div>
         );
@@ -82,10 +81,15 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
             () => this.props.viewModel.editBankDetails());
     }
 
-    private dismissModal() {
-        this.props.tradeConfirmationVM.showTradeConfirmationModal = false
-        this.props.viewModel.tradeRequest.hasAcceptedDebitOrderAuthority = false
-        this.props.viewModel.tradeRequest.hasAcceptedTermsAndConditions = false
+    private dismissModal(isTradeComplete: boolean = false) {
+        if (!isTradeComplete) {
+            this.props.tradeConfirmationVM.showTradeConfirmationModal = false
+            this.props.viewModel.tradeRequest.hasAcceptedDebitOrderAuthority = false
+            this.props.viewModel.tradeRequest.hasAcceptedTermsAndConditions = false
+        } else {
+            this.props.tradeConfirmationVM.showBankDetails = false
+            this.props.viewModel.navigateToDashboard();
+        }
     }
 
     private onSubmit(viewModel: PurchaseVM) {
@@ -153,7 +157,7 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
                 title="Deposit Account Details"
                 show={this.props.tradeConfirmationVM.showBankDetails}
                 size="lg"
-                onClose={() => this.props.tradeConfirmationVM.showBankDetails = false}>
+                onClose={() => this.dismissModal(true)}>
                 <div className="row">
                     <div className="col-8 offset-md-4">
                         <div>
@@ -196,28 +200,6 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
                     </Neo.GridLayout>
                 </Neo.Form>
             </Neo.Modal>
-        )
-    }
-
-    private renderSuccessModal() {
-
-        const { viewModel } = this.props
-        return (
-            // viewModel.showSuccessModal &&
-            // <Neo.Modal
-            //     title={"Purchase Submitted"}
-            //     show={viewModel.showSuccessModal}
-            //     size="lg"
-            //     onClose={() => this.props.tradeConfirmationVM.navigation.navigateToView(Dashboard)}
-            //     closeButton={false}
-            //     acceptButton={{ text: "GO TO MY DASHBOARD", onClick: () => this.props.tradeConfirmationVM.navigation.navigateToView(Dashboard) }}>
-            //     <div>
-            //         Please note purchase can take 5-7 days.
-            //         <br />
-            //         Contact us at <a href="mailto:hub@etfsa.co.za">hub@etfsa.co.za</a> for any queries.
-            //     </div>
-            // </Neo.Modal>
-            <></>
         )
     }
 }

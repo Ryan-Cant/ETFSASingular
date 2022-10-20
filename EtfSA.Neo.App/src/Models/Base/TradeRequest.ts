@@ -1,4 +1,4 @@
-import { Attributes, List, ModelBase, NeoModel, Rules, Validation } from '@singularsystems/neo-core';
+import { Attributes, EnumHelper, List, ModelBase, NeoModel, Validation } from '@singularsystems/neo-core';
 import APIModelBase from '../Library/APIModelBase';
 import { InvestmentType } from '../Registration/Enums/InvestmentType';
 import { DebitOrderDates } from '../Registration/Enums/DebitOrderDate';
@@ -6,7 +6,7 @@ import { PaymentType } from '../Registration/Enums/PaymentType';
 import { InstrumentsToDetails } from "./InstrumentsToDetails";
 import TradeCost, { TradeFees } from './TradeCost';
 import { SelectedInstrument } from './Instrument';
-import { RecurringTradeRequest } from './RecurringTradeRequest';
+import { RecurringTradeRequestPost } from './RecurringTradeRequest';
 
 @NeoModel
 export class TradeRequest extends ModelBase {
@@ -17,7 +17,9 @@ export class TradeRequest extends ModelBase {
 
     public paymentMethodID: PaymentType = PaymentType.EFT;
 
-    public debitOrderDate: DebitOrderDates = DebitOrderDates.Three;
+    public debitOrderDay: DebitOrderDates = DebitOrderDates.Three;
+
+    public pendingDebitOrderDate: DebitOrderDates = DebitOrderDates.Three;
 
     public otp: string = "";
 
@@ -53,11 +55,25 @@ export class TradeRequest extends ModelBase {
     public hasAcceptedDebitOrderAuthority: boolean = false;
 
     public toPurchase(): Purchase {
-        return Purchase.mapFrom(this);
+        return Purchase.mapFrom(this)
     }
 
-    public toRecurringTradeRequest(): RecurringTradeRequest {
-        return RecurringTradeRequest.mapFrom(this);
+    public toRecurringTradeRequest(): RecurringTradeRequestPost {
+         let recurringTradeRequest = new RecurringTradeRequestPost()
+
+         recurringTradeRequest.portfolioTypeID = this.portfolioTypeID;
+         recurringTradeRequest.debitOrderDay = this.debitOrderDay;
+         recurringTradeRequest.otp = this.otp;
+
+         this.selectedInstruments.forEach(c => {
+            let instrument = new SelectedInstrument()
+            
+            instrument.instrumentID = c.instrumentID
+            instrument.amount = c.amount
+            recurringTradeRequest.selectedInstruments.push(instrument)
+         })
+
+        return recurringTradeRequest
     }
 
     public initSelectedInstrumentsDropdown() {

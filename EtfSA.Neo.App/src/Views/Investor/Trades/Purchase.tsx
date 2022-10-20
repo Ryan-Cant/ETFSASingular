@@ -58,7 +58,7 @@ export default class PurchaseComponent extends React.Component<IPurchaseProps> {
                       />
                     ) : (
                       <Neo.RadioList
-                        bind={viewModel.tradeRequest.meta.debitOrderDate}
+                        bind={viewModel.tradeRequest.meta.debitOrderDay}
                         radioList={{ enumType: DebitOrderDates }}
                       />
                     )}

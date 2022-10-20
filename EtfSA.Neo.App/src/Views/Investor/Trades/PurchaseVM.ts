@@ -17,7 +17,6 @@ import { TradeConfirmationVM } from "../../Registration/Components/TradeConfirma
 import AccountInformationVM from "../../InformationPanel/AccountInformationVM";
 import { InvestmentType } from "../../../Models/Registration/Enums/InvestmentType";
 import { DebitOrderDates } from "../../../Models/Registration/Enums/DebitOrderDate";
-import { PaymentType } from "../../../Models/Registration/Enums/PaymentType";
 
 EnumHelper.decorateEnum(DebitOrderDates, (d) => {
   d.describe(DebitOrderDates.Three, "3");
@@ -74,18 +73,17 @@ export default class PurchaseVM extends Views.ViewModelBase {
 
     switch (this.recurringTradeRequest.debitOrderDay) {
       case 3:
-        this.tradeRequest.debitOrderDate = DebitOrderDates.Three
+        this.tradeRequest.debitOrderDay = DebitOrderDates.Three
         break;
       case 15:
-        this.tradeRequest.debitOrderDate = DebitOrderDates.Fifteen
+        this.tradeRequest.debitOrderDay = DebitOrderDates.Fifteen
         break;
       default:
-        this.tradeRequest.debitOrderDate = DebitOrderDates.TwentySeven
+        this.tradeRequest.debitOrderDay = DebitOrderDates.TwentySeven
         break;
     }
 
     if (!this.investor) {
-      //TODO: clean up
       const results = await this.taskRunner.waitForAll({ otpDetails: this.investorApiClient.getInvestorOTPDetails(), investor: this.investorApiClient.getInvestor() });
 
       this.investorOTPDetails = InvestorOTPDetails.fromJSObject<InvestorOTPDetails>(results.otpDetails.data);
@@ -146,6 +144,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
     }
     this.tradeConfirmation.showHideConfirmationModal()
   }
+
   public async showOtp(resendOtp: boolean = true) {
     const result = await this.sendOtp(resendOtp);
     if (result.cancelled) {
