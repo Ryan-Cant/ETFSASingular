@@ -35,7 +35,7 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
 
     public render() {
         const { viewModel, data, balance } = this.props;
-            const isFicad = viewModel.investorInfo?.ficaVerified;
+        const isFicad = viewModel.investorInfo?.ficaVerified;
         const isReadyToInvest = viewModel.investorService.investorData?.readyToInvest;
 
         return (

@@ -3,7 +3,6 @@ import AppPortfolioData from '../../Models/Portfolio/AppPortfolioData';
 import { IGraphData } from '../../Models/Portfolio/GraphData';
 import { AppService, Types } from '../../Services/AppService';
 import ETInvestorVMBase from '../ETInvestorVMBase';
-import PurchaseVM from '../Investor/Trades/PurchaseVM';
 import SwitchVM from "../Investor/Trades/SwitchVM";
 import WithdrawCashVM from '../Investor/Trades/WithdrawCashVM';
 import Dashboard from './Dashboard';
@@ -39,11 +38,8 @@ export default class DashboardVM extends ETInvestorVMBase {
     public instrumentGraphData: IGraphData | null = null;
     public withdrawCashVM : WithdrawCashVM | null = null;
     public switchVM : SwitchVM | null = null;
-    public purchaseVM: PurchaseVM | null = null
 
-    public async initialise() { 
-        this.purchaseVM = this.registerViewModel(PurchaseVM);
-    }
+    public async initialise() {}
 
     public showInstrumentGraphData(data: AppPortfolioData, instrumentCode: string) {
         this.instrumentGraphData = data.getGraphData(instrumentCode);

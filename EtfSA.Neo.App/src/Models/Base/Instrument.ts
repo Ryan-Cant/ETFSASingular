@@ -78,13 +78,13 @@ export default class Instrument extends ApiModelBase {
 
  @NeoModel
  export class SelectedInstrument extends ModelBase {
-    public instrumentID: number | null = null
+    public instrumentID: number | null = null;
 
     @Attributes.NoTracking()
-    public instrument: string | null = null
+    public instrument: string | null = null;
     
     @Attributes.Float()
-    public amount: number = 0
+    public amount: number = 0;
 
     @Attributes.NoTracking()
     public estimatedUnits: number = 0;
@@ -107,34 +107,33 @@ export default class Instrument extends ApiModelBase {
     @Attributes.NoTracking()
     public minimumTradePercentage: number = 0;
 
-    
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
 
-        rules.failWhen(c => c.amount < c.minimumRandValue, "The investment amount you have entered is insufficient to purchase 1 unit of the selected fund. Please enter an amount greater than yesterday’s closing price plus estimated fees in order to proceed")
-        rules.failWhen(c => c.amount < c.minimumTradeValue, c => `Make sure the entered amount has reached R${c.instrumentMinimumTradeValue} for ETFs and R${c.modelPortfolioMinimumTradeValue} for Model Portfolios.`)
-        rules.failWhen(c => c.instrumentID === null, "Please choose an instrument.")
+        rules.failWhen(c => c.amount < c.minimumRandValue, "The investment amount you have entered is insufficient to purchase 1 unit of the selected fund. Please enter an amount greater than yesterday’s closing price plus estimated fees in order to proceed");
+        rules.failWhen(c => c.amount < c.minimumTradeValue, c => `Make sure the entered amount has reached R${c.instrumentMinimumTradeValue} for ETFs and R${c.modelPortfolioMinimumTradeValue} for Model Portfolios.`);
+        rules.failWhen(c => c.instrumentID === null, "Please choose an instrument.");
     }
 
     public setTradeValues(tradeRequest: TradeRequest, instrument: Instrument) {
  
-            // Set minimum values for validations
-            this.instrumentMinimumTradeValue = tradeRequest.tradeCosts.instrumentMinimumTradeValue;
-            this.modelPortfolioMinimumTradeValue = tradeRequest.tradeCosts.modelPortfolioMinimumTradeValue;
+        // Set minimum values for validations
+        this.instrumentMinimumTradeValue = tradeRequest.tradeCosts.instrumentMinimumTradeValue;
+        this.modelPortfolioMinimumTradeValue = tradeRequest.tradeCosts.modelPortfolioMinimumTradeValue;
 
-            this.minimumRandValue = instrument.investableTypeID === InvestableType.Instrument 
-                ? tradeRequest.tradeCosts.instrumentMinimumTradeValue 
-                : tradeRequest.tradeCosts.modelPortfolioMinimumTradeValue;
-            this.minimumTradeValue = this.minimumRandValue;
-            this.minimumTradePercentage = this.minimumTradeValue / tradeRequest.valueAvailable;
-            this.minimumRandValue = this.minimumRandValue > instrument.buyPrice ? this.minimumRandValue : instrument.buyPrice;
+        this.minimumRandValue = instrument.investableTypeID === InvestableType.Instrument 
+            ? tradeRequest.tradeCosts.instrumentMinimumTradeValue 
+            : tradeRequest.tradeCosts.modelPortfolioMinimumTradeValue;
+        this.minimumTradeValue = this.minimumRandValue;
+        this.minimumTradePercentage = this.minimumTradeValue / tradeRequest.valueAvailable;
+        this.minimumRandValue = this.minimumRandValue > instrument.buyPrice ? this.minimumRandValue : instrument.buyPrice;
 
-            // Set estimated units and trade fees
-            if (this.amount > 0) {
-                this.tradeFees = instrument.hasTradeCosts ? tradeRequest.tradeCosts.getFees(this.amount) : new TradeFees();
-                var estimatedUnitsCalculation = (this.amount - this.tradeFees.totalFees) / instrument.buyPrice;
-                this.estimatedUnits = instrument.buyPrice > 0 ? Math.floor(estimatedUnitsCalculation) : 0;
-                tradeRequest.calculateFees()
-            }
+        // Set estimated units and trade fees
+        if (this.amount > 0) {
+            this.tradeFees = instrument.hasTradeCosts ? tradeRequest.tradeCosts.getFees(this.amount) : new TradeFees();
+            var estimatedUnitsCalculation = (this.amount - this.tradeFees.totalFees) / instrument.buyPrice;
+            this.estimatedUnits = instrument.buyPrice > 0 ? Math.floor(estimatedUnitsCalculation) : 0;
+            tradeRequest.calculateFees();
+        }
     }
 }

@@ -1,4 +1,4 @@
-import { Attributes, EnumHelper, List, ModelBase, NeoModel, Validation } from '@singularsystems/neo-core';
+import { Attributes, List, ModelBase, NeoModel, Validation } from '@singularsystems/neo-core';
 import APIModelBase from '../Library/APIModelBase';
 import { InvestmentType } from '../Registration/Enums/InvestmentType';
 import { DebitOrderDates } from '../Registration/Enums/DebitOrderDate';
@@ -26,11 +26,11 @@ export class TradeRequest extends ModelBase {
     public selectedInstruments = new List(SelectedInstrument);
 
     public get totalPurchaseAmount() {
-        return this.selectedInstruments.sum(c => c.amount)
+        return this.selectedInstruments.sum(c => c.amount);
     }
 
     public get estimatedFinalAmount() {
-        return this.totalPurchaseAmount - this.tradeFees.totalFees
+        return this.totalPurchaseAmount - this.tradeFees.totalFees;
     }
 
     public static validTradeRules: Validation.IRule | null = null;
@@ -68,12 +68,12 @@ export class TradeRequest extends ModelBase {
          this.selectedInstruments.forEach(c => {
             let instrument = new SelectedInstrument()
             
-            instrument.instrumentID = c.instrumentID
-            instrument.amount = c.amount
-            recurringTradeRequest.selectedInstruments.push(instrument)
+            instrument.instrumentID = c.instrumentID;
+            instrument.amount = c.amount;
+            recurringTradeRequest.selectedInstruments.push(instrument);
          })
 
-        return recurringTradeRequest
+        return recurringTradeRequest;
     }
 
     public initSelectedInstrumentsDropdown() {
@@ -86,7 +86,7 @@ export class TradeRequest extends ModelBase {
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
 
-        TradeRequest.validTradeRules = rules.add(this.validTradeRules)
+        TradeRequest.validTradeRules = rules.add(this.validTradeRules);
     }
 
     validTradeRules(rule: Validation.IRuleContext): void {
@@ -118,15 +118,14 @@ export class Purchase extends APIModelBase {
 
     public portfolioTypeID: number = 0;
 
-    public paymentMethodID: PaymentType = PaymentType.EFT
+    public paymentMethodID: PaymentType = PaymentType.EFT;
 
     public otp: string = "";
 
-    public selectedInstruments = new List(SelectedInstrument)
+    public selectedInstruments = new List(SelectedInstrument);
 
     // Client only properties / methods
 }
-
 
 @NeoModel
 export class Sale extends APIModelBase {

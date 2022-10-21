@@ -83,23 +83,23 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
 
     private dismissModal(isTradeComplete: boolean = false) {
         if (!isTradeComplete) {
-            this.props.tradeConfirmationVM.showTradeConfirmationModal = false
-            this.props.viewModel.tradeRequest.hasAcceptedDebitOrderAuthority = false
-            this.props.viewModel.tradeRequest.hasAcceptedTermsAndConditions = false
+            this.props.tradeConfirmationVM.showTradeConfirmationModal = false;
+            this.props.viewModel.tradeRequest.hasAcceptedDebitOrderAuthority = false;
+            this.props.viewModel.tradeRequest.hasAcceptedTermsAndConditions = false;
         } else {
-            this.props.tradeConfirmationVM.showBankDetails = false
+            this.props.tradeConfirmationVM.showBankDetails = false;
             this.props.viewModel.navigateToDashboard();
         }
     }
 
     private onSubmit(viewModel: PurchaseVM) {
-        this.dismissModal()
-        viewModel.showOtp()
+        this.dismissModal();
+        viewModel.showOtp();
     }
 
     private renderOnceOffCollectionModal() {
-        const { viewModel } = this.props
-        const investorBankDetails = viewModel.accountInformation?.appInvestorData.accountInformationVM.investor?.primaryBankDetails
+        const { viewModel } = this.props;
+        const investorBankDetails = viewModel.accountInformation?.appInvestorData.accountInformationVM.investor?.primaryBankDetails;
         const message = {
             debitFrequency: viewModel.tradeRequest.investmentTypeID === InvestmentType.RecurringInvestment ? "per month" : "",
             amountInRands: NumberUtils.format(viewModel.tradeRequest.totalPurchaseAmount, Misc.NumberFormat.CurrencyDecimals, "R")
@@ -173,7 +173,7 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
     }
 
     private renderETFModal() {
-        const { viewModel } = this.props
+        const { viewModel } = this.props;
 
         return (
             <Neo.Modal

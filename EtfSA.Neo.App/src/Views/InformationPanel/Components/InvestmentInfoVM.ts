@@ -56,14 +56,14 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
     }
 
     public async editDebitOrder(debitOrder: RecurringTradeRequestDetail) {
-        let selectedInstrument = new SelectedInstrument()
+        let selectedInstrument = new SelectedInstrument();
 
         this.editingDebitOrder = RecurringTradeRequestPost.mapFrom<RecurringTradeRequestPost>(debitOrder);
         // adding this manually since mapFrom() won't because of the property name mismatch
-        selectedInstrument.instrumentID = debitOrder.instrumentID
-        selectedInstrument.amount = debitOrder.amount
+        selectedInstrument.instrumentID = debitOrder.instrumentID;
+        selectedInstrument.amount = debitOrder.amount;
 
-        this.editingDebitOrder.selectedInstruments.push(selectedInstrument)
+        this.editingDebitOrder.selectedInstruments.push(selectedInstrument);
         this.editingDebitOrder.tradeCosts = await this.appDataCache.tradeCosts.getDataAsync();
 
         this.panelController.forward("EditDebitOrder");
@@ -74,7 +74,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
             const prevOtp = await this.taskRunner.waitFor(this.otpService.sendOtp());
             if (prevOtp) {
                 this.editingDebitOrder.otp = prevOtp;
-                 this.submitChangeDebitOrder();
+                this.submitChangeDebitOrder();
             } else {
                 this.editingDebitOrder.hasSentOtp = true;
             }
@@ -84,7 +84,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
     public submitChangeDebitOrder() {
         this.taskRunner.run(async () => {
             if (this.editingDebitOrder) {
-                this.editingDebitOrder!.selectedInstruments[0]!.amount = this.editingDebitOrder?.amount
+                this.editingDebitOrder!.selectedInstruments[0]!.amount = this.editingDebitOrder?.amount;
                 
                 await this.debitOrderApiClient.postRecurringTradeRequest({
                     ...this.editingDebitOrder.toJSObject(),
