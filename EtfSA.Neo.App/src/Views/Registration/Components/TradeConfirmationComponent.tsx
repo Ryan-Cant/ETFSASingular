@@ -63,7 +63,7 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
                 {viewModel.tradeRequest.paymentMethodID === PaymentType.EFT
                     ? this.renderETFModal()
                     : this.renderOnceOffCollectionModal()}
-                {this.renderWealthportBankDetails()}
+                {this.renderBrokerBankDetails()}
             </div>
         );
     }
@@ -143,7 +143,7 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
         )
     }
 
-    private renderWealthportBankDetails() {
+    private renderBrokerBankDetails() {
         
         return (
             <Neo.Modal
@@ -154,10 +154,10 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
                 <div className="row">
                     <div className="col-8 offset-md-4">
                         <div>
-                            <div>{this.config.wealthportBankDetails.accountName}</div>
-                            <div>{this.config.wealthportBankDetails.accountType}</div>
-                            <div>{this.config.wealthportBankDetails.accountNumber}</div>
-                            <div>{this.config.wealthportBankDetails.branchCode}</div>
+                            <div>{this.config.brokerBankDetails.accountName}</div>
+                            <div>{this.config.brokerBankDetails.accountType}</div>
+                            <div>{this.config.brokerBankDetails.accountNumber}</div>
+                            <div>{this.config.brokerBankDetails.branchCode}</div>
                         </div>
                     </div>
                 </div>

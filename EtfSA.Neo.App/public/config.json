@@ -2,7 +2,7 @@
     "apiPath": "http://localhost/ET.Api.Neo/api",
     "oldSitePath": "http://localhost:8080",
     "researchPageUrl": "https://www.etfsa.co.za/research.htm",
-    "wealthportBankDetails": {
+    "brokerBankDetails": {
         "accountName": "Wealthport (Pty) Ltd",
         "bank": "First National Bank",
         "branch": "Bryanston",

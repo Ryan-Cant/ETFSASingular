@@ -10,7 +10,7 @@ export class AppConfig extends AppServices.ConfigModel {
 
     public researchPageUrl: string = ""
     
-    public wealthportBankDetails = {
+    public brokerBankDetails = {
         accountName: "",
         bank: "",
         branch: "",
