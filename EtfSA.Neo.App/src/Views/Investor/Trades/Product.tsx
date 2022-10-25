@@ -1,47 +1,24 @@
 import React from "react";
 import { Neo, Views } from "@singularsystems/neo-react";
 import { BreadCrumbItem } from "@singularsystems/neo-react/dist/Routing";
-import { EnumHelper } from "@singularsystems/neo-core";
-import ProductsVM, { ProductViewType } from "./ProductsVM";
+import ProductsVM from "./ProductsVM";
 import { observer } from "mobx-react";
 import Funnel from "../../../assets/img/funnel.svg";
 import ProductAccordion from "../Components/ProductAccordion";
 import closeIcon from "../../../assets/img/close-icon.svg";
 import BreadCrumb from "../../../App/Components/BreadCrumb";
 import { Link } from "react-router-dom";
-import Purchase from "./Purchase";
-
-class ProductParams {
-  viewType = {};
-  instrumentCode = {};
-}
+import PurchaseView from "./Purchase";
 
 @observer
-export default class ProductView extends Views.ViewBase<
-  ProductsVM,
-  ProductParams
-> {
-  static params = new ProductParams();
+export default class ProductView extends Views.ViewBase<ProductsVM> {
   
   constructor(props: unknown) {
     super("Products", ProductsVM, props);
   }
 
-  viewParamsUpdated() {
-    this.viewModel.viewType = this.viewParams.viewType.value as ProductViewType;
-    this.viewParams.viewType.description = this.viewModel.viewType ? EnumHelper.getItemMetadata(ProductViewType, this.viewModel.viewType).display : "";
-  }
-
   public getBreadCrumbList(): BreadCrumbItem[] {
-    const breadcrumbList = super.getBreadCrumbList();
-
-    breadcrumbList.splice(0, 0, {
-      label:
-        this.viewModel.investorService.investorData?.selectedPortfolio
-          ?.portfolioType!,
-    });
-
-    return breadcrumbList;
+        return super.getBreadCrumbList();
   }
 
   render() {
@@ -60,13 +37,8 @@ export default class ProductView extends Views.ViewBase<
           </Link>
         </div>
 
-        <div className="title">
-          {viewModel.viewType === ProductViewType.Buys
-            ? "Investment Instruction:"
-            : "Products"}
-        </div>
+        <div className="title">Products</div>
         <div className="components-container">
-          {viewModel.viewType !== ProductViewType.Buys ? (
             <div className="filters">
               <div>
                 <Neo.AutoCompleteDropDown
@@ -75,7 +47,7 @@ export default class ProductView extends Views.ViewBase<
                   bind={viewModel.filterCriteria.meta.instrumentID}
                   displayMember="instrumentName"
                   valueMember="instrumentID"
-                  items={viewModel.readonlyInstruments}
+                  items={viewModel.instruments}
                 />
                 {viewModel.filterCriteria.isSelfDirty && (
                   <img
@@ -132,21 +104,14 @@ export default class ProductView extends Views.ViewBase<
                   }}
                 />
               </Neo.GridLayout>
-              <div
-                className={`product-list ${
-                  viewModel.filteredList.length === 0 ? "no-results" : ""
-                }`}
-              >
+              <div className={`product-list ${viewModel.filteredList.length === 0 ? "no-results" : ""}`}>
                 {viewModel.filteredList.length > 0 ? (
                   viewModel.filteredList.map((i) => (
                     <ProductAccordion
                       key={i.entityIdentifier}
                       instrument={i}
                       viewModel={viewModel}
-                      onSelect={(code) => {
-                        this.viewParams.setValues({viewType: ProductViewType.Buys, instrumentCode: code})
-                        this.viewModel.beginBuy(code);
-                      }}
+                      onSelect={ic => this.navigation.navigateToView(PurchaseView, { instrumentCode: ic })}
                     />
                   ))
                 ) : (
@@ -157,9 +122,6 @@ export default class ProductView extends Views.ViewBase<
                 )}
               </div>
             </div>
-          ) : (
-            <Purchase viewModel={viewModel.purchaseVM!}/>
-          )}
         </div>
       </div>
     );

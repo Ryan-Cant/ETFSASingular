@@ -1,6 +1,7 @@
 import { Attributes, List, ModelBase, NeoModel } from '@singularsystems/neo-core';
 import { IPopoverMenuItem } from '../../App/Components/PopoverButton';
 import { AppService, Types } from '../../Services/AppService';
+import Instrument from '../Base/Instrument';
 import PortfolioCatalogue from '../Catalogue/PortfolioCatalogue';
 import InvestorLinkedPortfolioLookup from '../Investors/InvestorLinkedPortfolioLookup';
 import Distribution from '../Reporting/Distribution';
@@ -15,6 +16,7 @@ export default class AppPortfolioData extends ModelBase {
     constructor(public portfolio: InvestorLinkedPortfolioLookup,
         private portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
         private reportingApiClient = AppService.get(Types.ApiClients.ReportingApiClient),
+        private instrumentApiClient = AppService.get(Types.ApiClients.InstrumentApiClient),
         private appCache = AppService.get(Types.Services.AppDataCache)) {
         super();
     }
@@ -22,6 +24,8 @@ export default class AppPortfolioData extends ModelBase {
     private _portfolioBalance: PortfolioBalance | null = null;
     private _distributions  = new List(Distribution);
     private _hasFetchedDistributions: boolean = false
+    private _hasFetchedInstruments: boolean = false
+    private _instruments = new List(Instrument)
 
     private portfolioCatalogue: PortfolioCatalogue | null = null;
 
@@ -87,6 +91,7 @@ export default class AppPortfolioData extends ModelBase {
     private async initialise() {
         this.portfolioCatalogue = await this.appCache.getPortfolioCatalogue();
         this.fetchGraphData();
+        this.fetchInstruments()
     }
 
     // Pie chart
@@ -201,5 +206,16 @@ export default class AppPortfolioData extends ModelBase {
         });
 
         return { title: "By Asset Class", seriesData: byClass.sortBy(c => c.values[c.values.length - 1].value, "desc") };
+    }
+
+    public async fetchInstruments() {
+        if (!this._hasFetchedInstruments) {
+            const results = await this.instrumentApiClient.getTradeableInstrumentList(this.portfolio.portfolioTypeID)
+    
+            this._instruments.set(results.data)
+            this._hasFetchedInstruments = true
+        }
+
+        return this._instruments
     }
 }

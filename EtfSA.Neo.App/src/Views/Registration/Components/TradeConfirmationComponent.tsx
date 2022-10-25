@@ -53,6 +53,7 @@ export class TradeConfirmationVM extends Views.ViewModelBase {
 
 @observer
 export default class TradeConfirmationComponent extends React.Component<ITradeConfirmationComponentProps> {
+    private config = AppService.get(Types.Config)
 
     public render() {
         const { viewModel } = this.props;
@@ -143,15 +144,7 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
     }
 
     private renderWealthportBankDetails() {
-        const BANK_DETAILS = {
-            ACCOUNT_NAME: 'Wealthport (Pty) Ltd',
-            BANK: 'First National Bank',
-            BRANCH: 'Bryanston',
-            BRANCH_CODE: '250017',
-            ACCOUNT_NUMBER: '62355062656',
-            ACCOUNT_TYPE: 'Current'
-        }
-
+        
         return (
             <Neo.Modal
                 title="Deposit Account Details"
@@ -161,10 +154,10 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
                 <div className="row">
                     <div className="col-8 offset-md-4">
                         <div>
-                            <div>{BANK_DETAILS.ACCOUNT_NAME}</div>
-                            <div>{BANK_DETAILS.ACCOUNT_TYPE}</div>
-                            <div>{BANK_DETAILS.ACCOUNT_NUMBER}</div>
-                            <div>{BANK_DETAILS.BRANCH_CODE}</div>
+                            <div>{this.config.wealthportBankDetails.accountName}</div>
+                            <div>{this.config.wealthportBankDetails.accountType}</div>
+                            <div>{this.config.wealthportBankDetails.accountNumber}</div>
+                            <div>{this.config.wealthportBankDetails.branchCode}</div>
                         </div>
                     </div>
                 </div>

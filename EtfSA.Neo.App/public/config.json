@@ -1,5 +1,13 @@
 {
     "apiPath": "http://localhost/ET.Api.Neo/api",
     "oldSitePath": "http://localhost:8080",
-    "researchPageUrl": "https://www.etfsa.co.za/research.htm"
+    "researchPageUrl": "https://www.etfsa.co.za/research.htm",
+    "wealthportBankDetails": {
+        "accountName": "Wealthport (Pty) Ltd",
+        "bank": "First National Bank",
+        "branch": "Bryanston",
+        "branchCode": "250017",
+        "accountNumber": "62355062656",
+        "accountType": "Current"
+    }
 }

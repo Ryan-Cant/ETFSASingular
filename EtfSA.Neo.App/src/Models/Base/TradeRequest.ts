@@ -1,7 +1,6 @@
 import { Attributes, List, ModelBase, NeoModel, Validation } from '@singularsystems/neo-core';
 import APIModelBase from '../Library/APIModelBase';
 import { InvestmentType } from '../Registration/Enums/InvestmentType';
-import { DebitOrderDates } from '../Registration/Enums/DebitOrderDate';
 import { PaymentType } from '../Registration/Enums/PaymentType';
 import { InstrumentsToDetails } from "./InstrumentsToDetails";
 import TradeCost, { TradeFees } from './TradeCost';
@@ -17,9 +16,7 @@ export class TradeRequest extends ModelBase {
 
     public paymentMethodID: PaymentType = PaymentType.EFT;
 
-    public debitOrderDay: DebitOrderDates = DebitOrderDates.Three;
-
-    public pendingDebitOrderDate: DebitOrderDates = DebitOrderDates.Three;
+    public debitOrderDay: number = 0;
 
     public otp: string = "";
 
@@ -76,7 +73,7 @@ export class TradeRequest extends ModelBase {
         return recurringTradeRequest;
     }
 
-    public initSelectedInstrumentsDropdown() {
+    public ensureAtLeastOneInstrument() {
         if (this.selectedInstruments.length === 0) {
             this.selectedInstruments.addNew();
             this.calculateFees();

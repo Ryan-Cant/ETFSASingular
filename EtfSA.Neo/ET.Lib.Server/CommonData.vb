@@ -420,11 +420,6 @@ Public Class CommonData
       IDNo = 3
     End Enum
 
-    Public Enum InvestmentType As Integer
-      OnceOff = 1
-      Recurring = 2
-    End Enum
-
   End Class
 
   Shared Sub New()
