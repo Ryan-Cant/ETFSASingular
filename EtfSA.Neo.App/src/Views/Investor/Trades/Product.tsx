@@ -1,13 +1,11 @@
 import React from "react";
 import { Neo, Views } from "@singularsystems/neo-react";
-import { BreadCrumbItem } from "@singularsystems/neo-react/dist/Routing";
 import ProductsVM from "./ProductsVM";
 import { observer } from "mobx-react";
 import Funnel from "../../../assets/img/funnel.svg";
 import ProductAccordion from "../Components/ProductAccordion";
 import closeIcon from "../../../assets/img/close-icon.svg";
 import BreadCrumb from "../../../App/Components/BreadCrumb";
-import { Link } from "react-router-dom";
 import PurchaseView from "./Purchase";
 
 @observer
@@ -17,7 +15,7 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
     super("Products", ProductsVM, props);
   }
 
-  public getBreadCrumbList(): BreadCrumbItem[] {
+  public getBreadCrumbList() {
         return super.getBreadCrumbList();
   }
 
@@ -27,14 +25,14 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
     return (
       <div className="product-container">
         <div className="header">
-          <BreadCrumb rootItem={{ label: "Home", link: "/" }} />
-          <Link
-            to={{ pathname: viewModel.researchPageUrl }}
-            className="btn btn-primary"
-            target="_blank"
-          >
+          <BreadCrumb rootItem={{label: "Home", link: "/"}}/>
+          <Neo.Button
+            variant="info"
+            onClick={() =>
+              window.open(`${viewModel.researchPageUrl}`, "_blank")
+            }>
             Research Page
-          </Link>
+          </Neo.Button>
         </div>
 
         <div className="title">Products</div>
