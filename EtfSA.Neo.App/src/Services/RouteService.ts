@@ -16,6 +16,7 @@ import InvestorProfileView from '../Views/Investor/InvestorProfileView';
 import FAQView from '../Views/FAQView';
 import ContactUsView from '../Views/ContactUsView';
 import ProductView from '../Views/Investor/Trades/Product';
+import PurchaseView from '../Views/Investor/Trades/Purchase';
 
 interface IRouteExtensions {
     
@@ -86,7 +87,9 @@ export class RouteService {
                 path: "/forgot-username", component: ForgotUsernameView, allowAnonymous: true
             },
             {
-                path: "/product", component: ProductView
+                path: "/product", component: ProductView, routeChildren: [{
+                    path: "/purchase", component: PurchaseView
+                }]
             },
             investorProfileRoute
         ]

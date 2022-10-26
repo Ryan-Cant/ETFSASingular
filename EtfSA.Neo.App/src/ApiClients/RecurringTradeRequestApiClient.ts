@@ -6,22 +6,22 @@ import { DebitOrderDays, RecurringTradeRequest, RecurringTradeRequestCancel, Rec
 
 export interface IRecurringTradeRequestApiClient extends Data.IReadApiClient<RecurringTradeRequest, string> {
 
-    /** 
+    /**
      * Returns a list of all recurring trade requests for the specified PortfolioTypeID.
      */
      getRecurringTradeRequestDetails(portfolioTypeID: number): AxiosPromise<Model.PlainTrackedObject<RecurringTradeRequest>>;
 
-    /** 
+    /**
      * Inserts or Updates the recurring trade request.
      */
     postRecurringTradeRequest(model: Model.PartialPlainObject<RecurringTradeRequestPost>): AxiosPromise;
 
-    /** 
+    /**
      * This method cancels the recurring Trade requests
      */
     cancelRecurringTradeRequest(model: Model.PartialPlainObject<RecurringTradeRequestCancel>): AxiosPromise;
 
-    /** 
+    /**
      * Returns all Debit Order Days
      */
     getDebitOrderDaysList(): AxiosPromise<Array<Model.PlainTrackedObject<DebitOrderDays>>>;

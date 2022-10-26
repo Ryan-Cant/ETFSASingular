@@ -128,7 +128,7 @@ export default class SwitchVM extends Views.ViewModelBase {
         return isDisabled || (currentInstrumentDetail.instrumentID_To === undefined || currentInstrumentDetail.instrumentID_To === 0);
     }
 
-    public switchPreferedProportions() {
+    public switchPreferredProportions() {
         this.isPercentage = this.isPercentage ? false : true;
     }
 
@@ -178,7 +178,7 @@ export default class SwitchVM extends Views.ViewModelBase {
             })
         } else {
             this.setEmptySwitch();
-            this.notifications.addWarning("Issue during submition of switch", "Please try again", NotificationDuration.Long);
+            this.notifications.addWarning("Encountered an issue during submission", "Please try again", NotificationDuration.Long);
         }
     }
 

@@ -1,6 +1,7 @@
 import { NeoModel } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
 import { InfoPanelController } from "../../../App/Components/InfoPanel";
+import { SelectedInstrument } from "../../../Models/Base/Instrument";
 import { RecurringTradeRequest, RecurringTradeRequestDetail, RecurringTradeRequestPost } from "../../../Models/Base/RecurringTradeRequest";
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
 import InvestorLinkedPortfolioLookup from "../../../Models/Investors/InvestorLinkedPortfolioLookup";
@@ -55,7 +56,14 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
     }
 
     public async editDebitOrder(debitOrder: RecurringTradeRequestDetail) {
+        let selectedInstrument = new SelectedInstrument();
+
         this.editingDebitOrder = RecurringTradeRequestPost.mapFrom<RecurringTradeRequestPost>(debitOrder);
+        // adding this manually since mapFrom() won't because of the property name mismatch
+        selectedInstrument.instrumentID = debitOrder.instrumentID;
+        selectedInstrument.amount = debitOrder.amount;
+
+        this.editingDebitOrder.selectedInstruments.push(selectedInstrument);
         this.editingDebitOrder.tradeCosts = await this.appDataCache.tradeCosts.getDataAsync();
 
         this.panelController.forward("EditDebitOrder");
@@ -76,15 +84,17 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
     public submitChangeDebitOrder() {
         this.taskRunner.run(async () => {
             if (this.editingDebitOrder) {
+                this.editingDebitOrder!.selectedInstruments[0]!.amount = this.editingDebitOrder?.amount;
+                
                 await this.debitOrderApiClient.postRecurringTradeRequest({
                     ...this.editingDebitOrder.toJSObject(),
                     portfolioTypeID: this.debitOrderDetails!.portfolioTypeID,
                     debitOrderDay: this.debitOrderDetails!.debitOrderDay,
                 });
                 this.otpService.storeValidOtp(this.editingDebitOrder.otp);
-    
+                
                 // Update previously loaded data.
-                const debitOrder = this.debitOrderDetails!.instruments.find(c => c.instrumentID === this.editingDebitOrder!.instrumentID)!;
+                const debitOrder = this.debitOrderDetails!.instruments.find(c => c.instrumentID === this.editingDebitOrder!.selectedInstruments[0].instrumentID)!;
                 debitOrder.amount = this.editingDebitOrder!.amount;
     
                 this.notificationService.addSuccess(this.portfolio.portfolioType + " investment", "Debit order updated successfully.", NotificationDuration.Standard);

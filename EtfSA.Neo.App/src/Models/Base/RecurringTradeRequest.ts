@@ -1,5 +1,6 @@
 import { Attributes, List, LookupBase, NeoModel, Validation } from '@singularsystems/neo-core';
 import ApiModelBase from '../ApiModelBase';
+import { SelectedInstrument } from './Instrument';
 import TradeCost, { TradeFees } from './TradeCost';
 
 @NeoModel
@@ -60,7 +61,7 @@ export class RecurringTradeRequestPost extends ApiModelBase {
     public debitOrderDay: number = 0;
 
     @Attributes.Nullable()
-    public instrumentID: number | null = 0;
+    public selectedInstruments = new List(SelectedInstrument)
 
     @Attributes.Float()
     public amount: number = 0;

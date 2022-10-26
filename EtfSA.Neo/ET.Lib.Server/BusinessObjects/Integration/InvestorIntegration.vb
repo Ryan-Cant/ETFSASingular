@@ -186,7 +186,7 @@ Namespace Integration
 
 #Region " Trades "
 
-    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, InstrumentID As Integer?, Amount As Decimal) As Trades.RecurringTradeRequest
+    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, SelectedInstruments As List(Of SelectedInstrument)) As Trades.RecurringTradeRequest
       Try
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
@@ -229,22 +229,22 @@ Namespace Integration
             .DebitOrderDay = DebitOrderDay
             .DebitOrderFrequencyID = CommonData.Enums.DebitOrderFrequency.Monthly
 
-
             ' Create / Update Purchase Trade Request
-            If InstrumentID IsNot Nothing Then
+            For Each i In SelectedInstruments
+              If i.InstrumentID <> 0 Then
+                Dim ExistingDetail = rtr.RecurringTradeRequestDetailList.FirstOrDefault(Function(c) c.InstrumentID = i.InstrumentID)
 
-              Dim ExistingDetail = rtr.RecurringTradeRequestDetailList.FirstOrDefault(Function(c) c.InstrumentID = InstrumentID)
-
-              If ExistingDetail IsNot Nothing Then
-                ' Update
-                ExistingDetail.Amount = Abs(Amount)
-              Else
-                ' Add new
-                Dim NewDetail = rtr.RecurringTradeRequestDetailList.AddNew()
-                NewDetail.InstrumentID = InstrumentID
-                NewDetail.Amount = Abs(Amount)
+                If ExistingDetail IsNot Nothing Then
+                  ' Update
+                  ExistingDetail.Amount = Abs(i.Amount)
+                Else
+                  ' Add new
+                  Dim NewDetail = rtr.RecurringTradeRequestDetailList.AddNew()
+                  NewDetail.InstrumentID = i.InstrumentID
+                  NewDetail.Amount = Abs(i.Amount)
+                End If
               End If
-            End If
+            Next
           End With
 
           Return rtr
@@ -320,33 +320,31 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreatePurchaseTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, PaymentMethodID As Integer, Amount As Decimal) As Trades.TradeBatch
+    Public Shared Function CreatePurchaseTradeRequest(Purchase As Purchase) As Trades.TradeBatch
 
       Try
-
-        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
+        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(Purchase.PortfolioTypeID)
 
         If Portfolio IsNot Nothing Then
           ' First Create/find batch
           Dim tb = Trades.TradeBatch.NewTradeBatch
           With tb
-
             .PortfolioID = Portfolio.PortfolioID
-            .PaymentMethodID = PaymentMethodID
+            .PaymentMethodID = Purchase.PaymentMethodID
             .TradeTypeID = CommonData.Enums.TradeType.Purchase
 
-
-            ' Create Purchase Trade Request
-            With tb.TradeRequestList
-              Dim tr As Trades.TradeRequest = .AddNew()
-              With tr
-                .ProcessBalanceCheck = False
-                .InstrumentID = InstrumentID
-                .Amount = Abs(Amount)
+            'Create a once-off Trade Request
+            For Each i In Purchase.SelectedInstruments
+              With tb.TradeRequestList
+                Dim tr As Trades.TradeRequest = .AddNew()
+                With tr
+                  .ProcessBalanceCheck = False
+                  .InstrumentID = i.InstrumentID
+                  .Amount = Abs(i.Amount)
+                End With
+                .Add(tr)
               End With
-              .Add(tr)
-            End With
-
+            Next
           End With
 
           Return tb
