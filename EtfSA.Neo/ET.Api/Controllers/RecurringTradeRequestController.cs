@@ -71,14 +71,14 @@
     [Route("create")]
     public void PostRecurringTradeRequest([FromBody] Models.RecurringTradeRequestPost model)
     {
-      if (model.InstrumentID != null)
+      if (model.SelectedInstruments.Any())
       {
         // OTP is only required when changing the amount on an instrument.
         var OTPCheck = APIHelpers.VerifyOTP(model.OTP);
         OTPCheck.Assert();
       }
 
-      var rtr = ET.Lib.Integration.InvestorIntegration.CreateRecurringTradeRequest(model.PortfolioTypeID, model.DebitOrderDay, model.InstrumentID, model.Amount);
+      var rtr = ET.Lib.Integration.InvestorIntegration.CreateRecurringTradeRequest(model.PortfolioTypeID, model.DebitOrderDay, model.SelectedInstruments);
 
       var save = rtr.TrySave(typeof(ET.Lib.Trades.RecurringTradeRequestList));
 

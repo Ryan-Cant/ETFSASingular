@@ -18,8 +18,8 @@
       { 
         return OTPCheck; 
       }
-      
-      var tb = ET.Lib.Integration.InvestorIntegration.CreatePurchaseTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.PaymentMethodID, Model.Amount);
+
+      var tb = ET.Lib.Integration.InvestorIntegration.CreatePurchaseTradeRequest(Model);
       var Response = new APIResponse();
       var save = tb.TrySave(typeof(ET.Lib.Trades.TradeBatchList));
       Response.Success = save.Success;

@@ -10,6 +10,14 @@ export class AppConfig extends AppServices.ConfigModel {
 
     public researchPageUrl: string = ""
     
+    public brokerBankDetails = {
+        accountName: "",
+        bank: "",
+        branch: "",
+        branchCode: 0,
+        accountNumber: 0,
+        accountType: ""
+    }
     /**
      * Transforms property values loaded from config.json
      */

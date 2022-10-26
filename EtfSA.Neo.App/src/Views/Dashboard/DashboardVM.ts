@@ -36,6 +36,10 @@ export default class DashboardVM extends ETInvestorVMBase {
 
     public viewType: DashboardViewType | null = null;
     public instrumentGraphData: IGraphData | null = null;
+    public withdrawCashVM : WithdrawCashVM | null = null;
+    public switchVM : SwitchVM | null = null;
+
+    public async initialise() {}
 
     public showInstrumentGraphData(data: AppPortfolioData, instrumentCode: string) {
         this.instrumentGraphData = data.getGraphData(instrumentCode);
@@ -43,11 +47,6 @@ export default class DashboardVM extends ETInvestorVMBase {
             this.notifications.showMessage("Graph", "Graph data not available for this instrument.");
         }
     }
-
-    public async initialise() { }
-
-    public withdrawCashVM : WithdrawCashVM | null = null;
-    public switchVM : SwitchVM | null = null;
 
     public async beginWithdraw(instrumentCode: string) {
         this.withdrawCashVM = this.registerViewModel(WithdrawCashVM);
