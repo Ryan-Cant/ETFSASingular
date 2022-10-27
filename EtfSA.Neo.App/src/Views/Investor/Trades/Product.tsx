@@ -1,4 +1,5 @@
 import React from "react";
+import { Neo, Views } from "@singularsystems/neo-react";
 import ProductsVM from "./ProductsVM";
 import { observer } from "mobx-react";
 import { Neo, Views } from "@singularsystems/neo-react";
@@ -25,13 +26,12 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
     return (
       <div className="product-container">
         <div className="header">
-          <BreadCrumb rootItem={{ label: "Home", link: "/" }} />
+          <BreadCrumb rootItem={{label: "Home", link: "/"}}/>
           <Neo.Button
             variant="info"
             onClick={() =>
               window.open(`${viewModel.researchPageUrl}`, "_blank")
-            }
-          >
+            }>
             Research Page
           </Neo.Button>
         </div>
