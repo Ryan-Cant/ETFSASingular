@@ -138,6 +138,7 @@ export default class Instrument extends ApiModelBase {
             // Model portfolios won't have a buy price, thus the estimated units shouldn't be validated
             this.minimumEstimatedUnits = 0;
         }
+        
         // Set estimated units and trade fees
         if (this.amount > 0) {
             this.minimumRandValue = this.minimumRandValue > instrument.buyPrice ? this.minimumRandValue : instrument.buyPrice;
