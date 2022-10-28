@@ -2,7 +2,6 @@ import React from "react";
 import { Neo, Views } from "@singularsystems/neo-react";
 import ProductsVM from "./ProductsVM";
 import { observer } from "mobx-react";
-import { Neo, Views } from "@singularsystems/neo-react";
 import Funnel from "../../../assets/img/funnel.svg";
 import ProductAccordion from "../Components/ProductAccordion";
 import closeIcon from "../../../assets/img/close-icon.svg";

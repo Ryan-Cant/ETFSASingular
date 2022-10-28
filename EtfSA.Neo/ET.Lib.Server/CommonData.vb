@@ -366,11 +366,11 @@ Public Class CommonData
     End Enum
 
     Public Enum DebitOrderDays As Integer
-      <Display(Name:="Month Start (3rd)")>
+      <Display(Name:="3rd of the Month")>
       MonthStart = 3
-      <Display(Name:="Mid Month (15th)")>
+      <Display(Name:="15th of the Month")>
       MidMonth = 15
-      <Display(Name:="Month End (27th)")>
+      <Display(Name:="27th of the Month")>
       MonthEnd = 27
     End Enum
 

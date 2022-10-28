@@ -93,6 +93,9 @@ export default class Instrument extends ApiModelBase {
     public minimumRandValue: number = 0;
 
     @Attributes.NoTracking()
+    public minimumEstimatedUnits: number = 1;
+
+    @Attributes.NoTracking()
     public tradeFees = new TradeFees();
 
     @Attributes.NoTracking()
@@ -110,7 +113,8 @@ export default class Instrument extends ApiModelBase {
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
 
-        rules.failWhen(c => c.amount < c.minimumRandValue, "The investment amount you have entered is insufficient to purchase 1 unit of the selected fund. Please enter an amount greater than yesterday’s closing price plus estimated fees in order to proceed");
+        rules.failWhen(c => c.amount < c.minimumRandValue, "Minimum amount has not been reached for this instrument. Please enter a higher amount.")
+        rules.failWhen(c => c.estimatedUnits < c.minimumEstimatedUnits, `Estimated units need to be more than ${this.minimumEstimatedUnits}, please increase the amount for this instrument or choose a different instrument.`).onProperties(c => c.amount);
         rules.failWhen(c => c.amount < c.minimumTradeValue, c => `Make sure the entered amount has reached R${c.instrumentMinimumTradeValue} for ETFs and R${c.modelPortfolioMinimumTradeValue} for Model Portfolios.`);
         rules.failWhen(c => c.instrumentID === null, "Please choose an instrument.");
     }
@@ -126,13 +130,24 @@ export default class Instrument extends ApiModelBase {
             : tradeRequest.tradeCosts.modelPortfolioMinimumTradeValue;
         this.minimumTradeValue = this.minimumRandValue;
         this.minimumTradePercentage = this.minimumTradeValue / tradeRequest.valueAvailable;
-        this.minimumRandValue = this.minimumRandValue > instrument.buyPrice ? this.minimumRandValue : instrument.buyPrice;
-
+        
+        if (instrument.investableTypeID === InvestableType.Instrument) {
+            this.minimumRandValue = tradeRequest.tradeCosts.instrumentMinimumTradeValue;
+        } else {
+            this.minimumRandValue = tradeRequest.tradeCosts.modelPortfolioMinimumTradeValue;
+            // Model portfolios won't have a buy price, thus the estimated units shouldn't be validated
+            this.minimumEstimatedUnits = 0;
+        }
         // Set estimated units and trade fees
         if (this.amount > 0) {
+            this.minimumRandValue = this.minimumRandValue > instrument.buyPrice ? this.minimumRandValue : instrument.buyPrice;
             this.tradeFees = instrument.hasTradeCosts ? tradeRequest.tradeCosts.getFees(this.amount) : new TradeFees();
-            var estimatedUnitsCalculation = (this.amount - this.tradeFees.totalFees) / instrument.buyPrice;
-            this.estimatedUnits = instrument.buyPrice > 0 ? Math.floor(estimatedUnitsCalculation) : 0;
+
+            if (instrument.investableTypeID === InvestableType.Instrument) {
+                var estimatedUnitsCalculation = (this.amount - this.tradeFees.totalFees) / instrument.buyPrice;
+                this.estimatedUnits = instrument.buyPrice > 0 ? Math.floor(estimatedUnitsCalculation) : 0;
+            } else this.estimatedUnits = 0
+            
             tradeRequest.calculateFees();
         }
     }
