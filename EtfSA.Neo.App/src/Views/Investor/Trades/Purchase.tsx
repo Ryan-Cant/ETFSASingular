@@ -100,6 +100,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                                     bind={item.meta.instrumentID}
                                                     bindDisplay={item.meta.instrument}
                                                     displayMember="instrumentName"
+                                                    onItemSelected={() => viewModel.calculateTradeFees()}
                                                     valueMember="instrumentID"
                                                 />
                                             </NeoGrid.Column>
@@ -112,9 +113,10 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                             />
                                             <NeoGrid.Column
                                                 display={meta.estimatedUnits}
-                                                numProps={{ format: Misc.NumberFormat.CurrencyDecimals, currencySymbol: "R" }}
                                                 width={"15%"}
-                                                label="Est. Units" />
+                                                label="Est. Units"
+                                                numProps={{ format: Misc.NumberFormat.NoDecimals, zeroText: "-" }}
+                                            />
                                             <NeoGrid.ButtonColumn
                                                 showDelete
                                                 onClick={() => viewModel.tradeRequest.ensureAtLeastOneInstrument()}
@@ -127,7 +129,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                     {(viewModel.tradeRequest.investmentTypeID === InvestmentType.RecurringInvestment && viewModel.recurringTradeRequest) &&
                                         <div className="row">
                                             <div className="content-box col-md-11 ml-4 mb-3 mt-2">
-                                                <label>You have existing recurring investments, this instruction will be added to that list. Click <ClickLink onClick={() => viewModel.showAccountInformationPanel()}>here</ClickLink> to manage your existing recurring trade requests</label>
+                                                <label className="font-medium">You have existing recurring investments, this instruction will be added to that list. Click <ClickLink onClick={() => viewModel.showAccountInformationPanel()}>here</ClickLink> to manage your existing recurring trade requests</label>
                                             </div>
                                         </div>
                                     }

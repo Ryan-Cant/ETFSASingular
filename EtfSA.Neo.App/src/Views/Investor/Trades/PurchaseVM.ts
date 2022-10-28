@@ -9,7 +9,7 @@ import { AppService, Types } from '../../../Services/AppService';
 import StringConstants from "../../../Services/StringConstants";
 import ProductView from "./Product";
 import Dashboard from '../../Dashboard/Dashboard';
-import { DebitOrderDays, RecurringTradeRequest } from "../../../Models/Base/RecurringTradeRequest";
+import { RecurringTradeRequest } from "../../../Models/Base/RecurringTradeRequest";
 import { InfoPanelController } from "../../../App/Components/InfoPanel";
 import InvestmentInfoVM from "../../InformationPanel/Components/InvestmentInfoVM";
 import InvestorLinkedPortfolioLookup from "../../../Models/Investors/InvestorLinkedPortfolioLookup";
