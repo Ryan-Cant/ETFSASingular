@@ -146,7 +146,9 @@ export default class Instrument extends ApiModelBase {
             if (instrument.investableTypeID === InvestableType.Instrument) {
                 var estimatedUnitsCalculation = (this.amount - this.tradeFees.totalFees) / instrument.buyPrice;
                 this.estimatedUnits = instrument.buyPrice > 0 ? Math.floor(estimatedUnitsCalculation) : 0;
-            } else this.estimatedUnits = 0
+            } else {
+                this.estimatedUnits = 0;
+            }
             
             tradeRequest.calculateFees();
         }
