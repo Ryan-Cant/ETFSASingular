@@ -64,6 +64,7 @@ export class RecurringTradeRequestPost extends ApiModelBase {
     public selectedInstruments = new List(SelectedInstrument)
 
     @Attributes.Float()
+    @Attributes.NoTracking()
     public amount: number = 0;
 
     public otp: string = "";

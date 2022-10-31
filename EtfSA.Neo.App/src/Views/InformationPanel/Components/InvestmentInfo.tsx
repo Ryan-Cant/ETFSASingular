@@ -95,7 +95,7 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
         return (
             <div>
                 {!debitOrder.hasSentOtp &&
-                    <Neo.Form model={debitOrder} onSubmit={() => viewModel.confirmChangeDebitOrder()}>
+                    <Neo.Form model={debitOrder}>
                         <h4 className="mb-0">{debitOrder.instrumentName}</h4> 
                         <span className="text-muted">{viewModel.portfolio.portfolioType} investment</span>
 
@@ -112,18 +112,18 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
                         
                         <div className="text-right mt-3">
                             <Neo.Button variant="light" onClick={() => viewModel.panelController.back()}>Cancel</Neo.Button>
-                            <Neo.Button isSubmit className="ml-2" disabled={!debitOrder.isDirty}>Submit</Neo.Button>
+                            <Neo.Button className="ml-2" disabled={!debitOrder.isDirty} onClick={ () => viewModel.confirmChangeDebitOrder()}>Submit</Neo.Button>
                         </div>
                     </Neo.Form>}
 
                 {debitOrder.hasSentOtp &&
-                    <Neo.Form model={debitOrder} onSubmit={() => viewModel.submitChangeDebitOrder()}>
+                    <Neo.Form model={debitOrder}>
                         <p>
                             You have been sent a one time pin. Please enter it below in order to change your debit order.
                         </p>
                         <Neo.FormGroup bind={debitOrder.meta.otp} label="One time pin" />
 
-                        <Neo.Button isSubmit>Submit</Neo.Button>
+                        <Neo.Button onClick={() => viewModel.submitChangeDebitOrder()}>Submit</Neo.Button>
                     </Neo.Form>}
             </div>
         )

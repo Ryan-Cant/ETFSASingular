@@ -57,7 +57,6 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
 
     public async editDebitOrder(debitOrder: RecurringTradeRequestDetail) {
         let selectedInstrument = new SelectedInstrument();
-
         this.editingDebitOrder = RecurringTradeRequestPost.mapFrom<RecurringTradeRequestPost>(debitOrder);
         // adding this manually since mapFrom() won't because of the property name mismatch
         selectedInstrument.instrumentID = debitOrder.instrumentID;
@@ -82,6 +81,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
     }
 
     public submitChangeDebitOrder() {
+
         this.taskRunner.run(async () => {
             if (this.editingDebitOrder) {
                 this.editingDebitOrder!.selectedInstruments[0]!.amount = this.editingDebitOrder?.amount;

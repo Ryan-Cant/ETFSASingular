@@ -35,7 +35,6 @@
     /// Instrument Id being added / edited. If this is null, then only the debit order day is being changed.
     /// </summary>
     public List<TradeRequests.SelectedInstrument> SelectedInstruments { get; set; } = new List<TradeRequests.SelectedInstrument>();
-    public decimal Amount { get; set; }
     public string OTP { get; set; }
   }
 

@@ -48,7 +48,6 @@ export default class ProductsVM extends Views.ViewModelBase {
         this.instruments = await this.investorService.portfolioData?.fetchInstruments()!
         this.appendSelectAllInstrument();
         this.clearFilterCriteria();
-        this.appDataCache.debitOrderDays.get()
     }
 
     public appendSelectAllInstrument() {
