@@ -1,6 +1,6 @@
 import { Attributes, ModelBase, NeoModel, Validation } from "@singularsystems/neo-core";
 import { InvestableType } from "./Enums/InvestableType";
-import Instrument from "./Instrument";
+import Instrument from "../instrument/Instrument";
 import { TradeFees } from "./TradeCost";
 import { Switch } from "./TradeRequest";
 

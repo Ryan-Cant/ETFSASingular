@@ -1,8 +1,8 @@
 import { Attributes, ModelBase, NeoModel, Validation } from '@singularsystems/neo-core';
 import ApiModelBase from '../ApiModelBase';
-import { InvestableType } from './Enums/InvestableType';
-import { TradeFees } from './TradeCost';
-import { TradeRequest } from './TradeRequest';
+import { InvestableType } from '../Base/Enums/InvestableType';
+import { TradeFees } from '../Base/TradeCost';
+import { TradeRequest } from '../Base/TradeRequest';
 
 @NeoModel
 export default class Instrument extends ApiModelBase {

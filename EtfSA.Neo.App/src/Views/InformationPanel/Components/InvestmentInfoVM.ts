@@ -1,7 +1,7 @@
 import { NeoModel } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
 import { InfoPanelController } from "../../../App/Components/InfoPanel";
-import { SelectedInstrument } from "../../../Models/Base/Instrument";
+import { SelectedInstrument } from "../../../Models/instrument/Instrument";
 import { RecurringTradeRequest, RecurringTradeRequestDetail, RecurringTradeRequestPost } from "../../../Models/Base/RecurringTradeRequest";
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
 import InvestorLinkedPortfolioLookup from "../../../Models/Investors/InvestorLinkedPortfolioLookup";

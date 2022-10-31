@@ -4,7 +4,7 @@ import { InvestmentType } from '../Registration/Enums/InvestmentType';
 import { PaymentType } from '../Registration/Enums/PaymentType';
 import { InstrumentsToDetails } from "./InstrumentsToDetails";
 import TradeCost, { TradeFees } from './TradeCost';
-import { SelectedInstrument } from './Instrument';
+import { SelectedInstrument } from '../instrument/Instrument';
 import { RecurringTradeRequestPost } from './RecurringTradeRequest';
 
 @NeoModel

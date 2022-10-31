@@ -1,6 +1,6 @@
 import { List, Misc, ModalUtils, NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
-import Instrument from "../../../Models/Base/Instrument";
+import Instrument from "../../../Models/instrument/Instrument";
 import { InstrumentsToDetails } from "../../../Models/Base/InstrumentsToDetails";
 import InvestorOTPDetails from "../../../Models/Base/InvestorOTPDetails";
 import TradeCost, { TradeFees } from "../../../Models/Base/TradeCost";

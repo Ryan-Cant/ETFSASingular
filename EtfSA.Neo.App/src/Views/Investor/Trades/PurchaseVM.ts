@@ -1,6 +1,6 @@
 import { List, Misc, ModalUtils } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
-import Instrument, { SelectedInstrument } from "../../../Models/Base/Instrument";
+import Instrument, { SelectedInstrument } from "../../../Models/instrument/Instrument";
 import InvestorOTPDetails from "../../../Models/Base/InvestorOTPDetails";
 import { TradeRequest } from "../../../Models/Base/TradeRequest";
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";

@@ -1,8 +1,8 @@
 import { List, LookupBase, NeoModel } from '@singularsystems/neo-core';
-import Strategy from '../Base/Strategy';
+import Strategy from './Strategy';
 import AssetClass from './AssetClass';
 import Region from './Region';
-import InstrumentProvider from '../Base/InstrumentProvider'
+import InstrumentProvider from '../instrument/InstrumentProvider'
 
 @NeoModel
 export default class PortfolioCatalogue extends LookupBase {
