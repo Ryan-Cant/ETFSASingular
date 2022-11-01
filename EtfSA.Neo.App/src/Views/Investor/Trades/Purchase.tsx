@@ -38,6 +38,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
 
         return breadcrumbs
     }
+
     protected async viewParamsUpdated() {
         if (this.viewParams.instrumentCode.value) {
             await this.viewModel.load(this.viewParams.instrumentCode.asString());
@@ -47,7 +48,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
     render() {
         const viewModel = this.viewModel;
         const validation = viewModel.tradeRequest.validator.getRuleResult(TradeRequest.validTradeRules);
-        const debitOrderDay = viewModel.appDataCache.debitOrderDays.currentData
+        const debitOrderDays = viewModel.appDataCache.debitOrderDays.currentData
 
         return (
             <div className="transaction-page">
@@ -83,7 +84,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                             <Neo.RadioList
                                                 key={viewModel.tradeRequest.meta.debitOrderDay.uniqueID} 
                                                 bind={viewModel.tradeRequest.meta.debitOrderDay}
-                                                radioList={{ items: debitOrderDay, valueMember: "dayOfMonth", displayMember: "description" }}
+                                                radioList={{ items: debitOrderDays, valueMember: "dayOfMonth", displayMember: "description" }}
                                             />
                                         </fieldset>
                                     }

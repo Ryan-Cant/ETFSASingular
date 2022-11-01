@@ -64,6 +64,7 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
                     ? this.renderETFModal()
                     : this.renderOnceOffCollectionModal()}
                 {this.renderBrokerBankDetails()}
+                {this.renderSuccessModal()}
             </div>
         );
     }
@@ -180,7 +181,7 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
                 closeButton={false}
                 onClose={() => this.dismissModal()}
                 className="trade-confirmation"
-                buttons={[{ text: "Submit", variant: "info", disabled: !viewModel.tradeRequest.hasAcceptedTermsAndConditions, onClick: () => this.onSubmit(viewModel) }]}>
+                buttons={[{ text: "Submit", variant: "info", disabled: !viewModel.tradeRequest.hasAcceptedTermsAndConditions, onClick: () => this.onSubmit(viewModel)}]}>
                 <Neo.Form model={viewModel.tradeRequest}>
                     <h5>You are investing in:</h5>
                     <NeoGrid.Grid items={viewModel.tradeRequest.selectedInstruments}>
@@ -198,5 +199,23 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
                 </Neo.Form>
             </Neo.Modal>
         );
+    }
+
+    private renderSuccessModal () {
+        const { viewModel } = this.props;
+
+        return (
+            <Neo.Modal
+                    title={"Purchase Submitted"}
+                    show={this.props.tradeConfirmationVM.showSuccessModal}
+                    size="lg"
+                    onClose={() => viewModel.navigateToDashboard(true)}
+                    closeButton={false}
+                    acceptButton={{ text: "GO TO MY DASHBOARD", onClick: () => viewModel.navigateToDashboard(true)}}>
+                    <p>
+                        Please note your purchase request has been submitted. Contact us at <a href="mailto:hub@etfsa.co.za">hub@etfsa.co.za</a> for any queries.
+                    </p>
+                </Neo.Modal>
+        )
     }
 }

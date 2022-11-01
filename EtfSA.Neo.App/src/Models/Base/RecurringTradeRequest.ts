@@ -63,13 +63,14 @@ export class RecurringTradeRequestPost extends ApiModelBase {
     @Attributes.Nullable()
     public selectedInstruments = new List(SelectedInstrument)
 
-    @Attributes.Float()
-    public amount: number = 0;
-
     public otp: string = "";
 
     // Client only properties / methods
 
+    @Attributes.Float()
+    @Attributes.NoTracking()
+    public amount: number = 0;
+    
     @Attributes.NoTracking()
     public tradeCosts: TradeCost | null = null;
 
