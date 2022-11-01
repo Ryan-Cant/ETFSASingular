@@ -6,6 +6,7 @@ import { InstrumentsToDetails } from "./InstrumentsToDetails";
 import TradeCost, { TradeFees } from './TradeCost';
 import { SelectedInstrument } from '../instrument/Instrument';
 import { RecurringTradeRequestPost } from './RecurringTradeRequest';
+import { InstrumentDetail } from '../instrument/InstrumentDetail';
 
 @NeoModel
 export class TradeRequest extends ModelBase {
@@ -20,7 +21,7 @@ export class TradeRequest extends ModelBase {
 
     public otp: string = "";
 
-    public selectedInstruments = new List(SelectedInstrument);
+    public selectedInstruments = new List(InstrumentDetail);
 
     public get totalPurchaseAmount() {
         return this.selectedInstruments.sum(c => c.amount);

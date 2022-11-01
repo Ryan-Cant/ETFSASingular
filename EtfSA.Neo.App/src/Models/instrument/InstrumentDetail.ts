@@ -11,6 +11,8 @@ import Instrument from "./Instrument";
     @Attributes.Float()
     public amount: number = 0;
 
+    // Client only properties / methods
+    
     @Attributes.NoTracking()
     public instrument: string | null = null;
 
@@ -52,10 +54,6 @@ import Instrument from "./Instrument";
     @Attributes.NoTracking()
     public allowsPercentageInput : boolean = false
 
-    @Attributes.NoTracking()
-    get sellFees () {
-        return
-    }
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
@@ -68,16 +66,8 @@ import Instrument from "./Instrument";
         rules.failWhen(c => c.allowsPercentageInput && c.percentage < c.minimumTradePercentage, c => `Make sure the entered percentage equates to a trade amount of at least R${c.instrumentMinimumTradeValue} for ETFs and R${c.modelPortfolioMinimumTradeValue} for Model Portfolios.`)
     }
 
-    public setSwitchTradeValues(tradeRequest: TradeRequest, instrument: Instrument) {
-        this.allowsPercentageInput = true
-        this.setTradeValues(tradeRequest, instrument)
-    }
-
-    public setPurchaseTradeValues(tradeRequest: TradeRequest, instrument: Instrument) {
-        this.setTradeValues(tradeRequest, instrument)
-    }
-
-    public setTradeValues(tradeRequest: TradeRequest, instrument: Instrument) {
+    public setTradeValues(tradeRequest: TradeRequest, instrument: Instrument, includesSellFees: boolean = false) {
+        this.allowsPercentageInput = includesSellFees
         this.amount = Math.round(this.amount * 100) / 100;
 
         // Set minimum values for validations
@@ -85,14 +75,13 @@ import Instrument from "./Instrument";
         this.modelPortfolioMinimumTradeValue = tradeRequest.tradeCosts.modelPortfolioMinimumTradeValue;
 
         if (instrument.investableTypeID === InvestableType.Instrument) {
-            this.minimumRandValue = tradeRequest.tradeCosts.instrumentMinimumTradeValue;
+            this.minimumRandValue = this.minimumTradeValue = tradeRequest.tradeCosts.instrumentMinimumTradeValue;
         } else {
-            this.minimumRandValue = tradeRequest.tradeCosts.modelPortfolioMinimumTradeValue;
+            this.minimumRandValue = this.minimumTradeValue = tradeRequest.tradeCosts.modelPortfolioMinimumTradeValue;
             this.minimumEstimatedUnits = 0; // model portfolios won't have a buy price, thus the estimated units shouldn't be validated
         }
 
-        this.minimumTradeValue = this.minimumRandValue;
-        this.minimumTradePercentage = this.minimumTradeValue / tradeRequest.valueAvailable;
+        this.minimumTradePercentage = this.minimumPercentageValue = this.minimumTradeValue / tradeRequest.valueAvailable;
 
         // Set estimated units and trade fees
         if (this.amount > 0) {
@@ -100,46 +89,21 @@ import Instrument from "./Instrument";
             this.tradeFees = instrument.hasTradeCosts ? tradeRequest.tradeCosts.getFees(this.amount) : new TradeFees();
 
             if (instrument.investableTypeID === InvestableType.Instrument) {
-                var estimatedUnitsCalculation = (this.amount - this.tradeFees.totalFees) / instrument.buyPrice;
+                var estimatedUnitsCalculation = 0
+                if (includesSellFees) {
+                    var sellAmountFees = tradeRequest.tradeCosts.getFees(this.amount).totalFees;
+                    var sellAmountMinusFees = this.amount - sellAmountFees;
+                    estimatedUnitsCalculation = ((sellAmountMinusFees * this.amount / this.amount) - this.tradeFees.totalFees) / instrument.buyPrice;
+
+                } else {
+                    estimatedUnitsCalculation = (this.amount - this.tradeFees.totalFees) / instrument.buyPrice;
+                }
                 this.estimatedUnits = instrument.buyPrice > 0 ? Math.floor(estimatedUnitsCalculation) : 0;
             } else {
                 this.estimatedUnits = 0;
             }
-
-            tradeRequest.calculateFees();
         }
-    }
 
-    public recalculateSwitchInfo(currentSwitch: any, currentInstrument: Instrument) {
-        // if (currentInstrument.instrumentID !== 0) {
-        //     this.amount = Math.round(this.amount * 100) / 100;
-
-            var sellAmountFees = currentSwitch.tradeCosts.getFees(currentSwitch.amount).totalFees;
-            var sellAmountMinusFees = currentSwitch.amount - sellAmountFees;
-
-            // // Set minimum values for validations
-            // this.instrumentMinimumTradeValue = currentSwitch.tradeCosts.instrumentMinimumTradeValue;
-            // this.modelPortfolioMinimumTradeValue = currentSwitch.tradeCosts.modelPortfolioMinimumTradeValue;
-
-            // if (currentInstrument.investableTypeID === InvestableType.Instrument) {
-            //     this.minimumRandValue = currentSwitch.tradeCosts.instrumentMinimumTradeValue;
-            // } else {
-            //     this.minimumRandValue = currentSwitch.tradeCosts.modelPortfolioMinimumTradeValue;
-            //     // Model portfolios won't have a buy price, thus the estimated units shouldn't be validated
-            //     this.minimumEstimatedUnits = 0;
-            // }
-            // this.minimumTradeValue = this.minimumRandValue;
-            // this.minimumTradePercentage = this.minimumTradeValue / currentSwitch.valueAvailable;
-            // this.minimumRandValue = this.minimumRandValue > currentInstrument.buyPrice ? this.minimumRandValue : currentInstrument.buyPrice;
-            // this.minimumPercentageValue = this.minimumRandValue / currentSwitch.valueAvailable;
-
-            // Set estimated units and trade fees
-            if (this.amount > 0) {
-                // this.tradeFees = currentInstrument.hasTradeCosts ? currentSwitch.tradeCosts.getFees(this.amount) : new TradeFees();
-                var estimatedUnitsCalculation = ((sellAmountMinusFees * this.amount / currentSwitch.amount) - this.tradeFees.totalFees) / currentInstrument.buyPrice;
-                // this.estimatedUnits = currentInstrument.buyPrice > 0 ? Math.floor(estimatedUnitsCalculation) : 0;
-                currentSwitch.setTradeFees()
-            }
-        // }
+        tradeRequest.calculateFees();
     }
 }

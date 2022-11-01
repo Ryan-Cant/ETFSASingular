@@ -16,6 +16,7 @@ import InvestorLinkedPortfolioLookup from "../../../Models/Investors/InvestorLin
 import { TradeConfirmationVM } from "../../Registration/Components/TradeConfirmationComponent";
 import AccountInformationVM from "../../InformationPanel/AccountInformationVM";
 import { InvestmentType } from "../../../Models/Registration/Enums/InvestmentType";
+import { InstrumentDetail } from "../../../Models/instrument/InstrumentDetail";
 
 export default class PurchaseVM extends Views.ViewModelBase {
 
@@ -102,7 +103,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
 
         if (foundInstrument) {
             if (!this.tradeRequest.selectedInstruments.find(c => c.instrumentID === foundInstrument?.instrumentID)) {
-                let instrument = new SelectedInstrument();
+                let instrument = new InstrumentDetail();
 
                 instrument.instrumentID = foundInstrument.instrumentID;
                 instrument.instrument = foundInstrument.instrumentName;
