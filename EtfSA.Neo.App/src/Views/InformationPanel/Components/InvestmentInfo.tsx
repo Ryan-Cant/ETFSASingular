@@ -95,12 +95,13 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
         return (
             <div>
                 {!debitOrder.hasSentOtp &&
-                    <Neo.Form model={debitOrder}>
+                    <Neo.Form model={debitOrder} onSubmit={ () => viewModel.confirmChangeDebitOrder()}>
                         <h4 className="mb-0">{debitOrder.instrumentName}</h4> 
                         <span className="text-muted">{viewModel.portfolio.portfolioType} investment</span>
 
                         <div className="my-3">
-                            <Neo.FormGroupInline xs={6} label="Monthly Investment" bind={debitOrder.meta.amount} prependText="R" />
+                            <Neo.FormGroupInline xs={6} label="Monthly Investment" bind={debitOrder.meta.amount} prependText="R" 
+                                onChange={() => viewModel.debitOrderEstimatedUnits()}/>
                         </div>
                         
                         <div className="brokerage-section">
@@ -112,7 +113,7 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
                         
                         <div className="text-right mt-3">
                             <Neo.Button variant="light" onClick={() => viewModel.panelController.back()}>Cancel</Neo.Button>
-                            <Neo.Button className="ml-2" disabled={!debitOrder.isDirty} onClick={ () => viewModel.confirmChangeDebitOrder()}>Submit</Neo.Button>
+                            <Neo.Button isSubmit className="ml-2" disabled={!(debitOrder.isDirty && debitOrder.isValid)}>Submit</Neo.Button>
                         </div>
                     </Neo.Form>}
 
