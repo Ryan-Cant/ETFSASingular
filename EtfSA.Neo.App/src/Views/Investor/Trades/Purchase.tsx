@@ -16,7 +16,7 @@ class PurchaseParams {
 }
 
 EnumHelper.decorateEnum(PaymentType, (d) => {
-    d.describe(PaymentType.EFT, "ETF");
+    d.describe(PaymentType.EFT, "EFT");
     d.describe(PaymentType.OnceOffCollection, "Once Off Collection");
 });
 

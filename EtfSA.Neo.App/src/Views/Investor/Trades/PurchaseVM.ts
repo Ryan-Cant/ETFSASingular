@@ -55,17 +55,20 @@ export default class PurchaseVM extends Views.ViewModelBase {
         this.instruments = await this.currentInvestorService.portfolioData?.fetchInstruments()!;
 
         this.preloadInstrument(instrumentCode);
-        this.appDataCache.debitOrderDays.get()
+        this.appDataCache.debitOrderDays.get();
 
         let results = await this.taskRunner.waitForAll({
             tc: this.appDataCache.tradeCosts.getDataAsync(),
             rtr: this.recurringTradeRequestApiClient.getRecurringTradeRequestDetails(this.portfolio?.portfolioTypeID!)
         });
 
-        this.recurringTradeRequest = RecurringTradeRequest.fromJSObject<RecurringTradeRequest>(results.rtr.data);
-        this.tradeRequest.debitOrderDay = this.recurringTradeRequest.debitOrderDay;
-        this.tradeRequest.tradeCosts = results.tc;
         this.tradeRequest.portfolioTypeID = this.portfolio!.portfolioTypeID;
+        this.tradeRequest.tradeCosts = results.tc;
+
+        if (results.rtr.data) {
+            this.recurringTradeRequest = RecurringTradeRequest.fromJSObject<RecurringTradeRequest>(results.rtr.data);
+            this.tradeRequest.debitOrderDay = this.recurringTradeRequest.debitOrderDay;
+        }
 
         if (!this.investorOTPDetails || !this.accountInformation.investor) {
             const results = await this.taskRunner.waitForAll({ otpDetails: this.investorApiClient.getInvestorOTPDetails(), investor: this.investorApiClient.getInvestor() });
@@ -73,7 +76,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
             this.investorOTPDetails = InvestorOTPDetails.fromJSObject<InvestorOTPDetails>(results.otpDetails.data);
             this.accountInformation.investor = Investor.fromJSObject<Investor>(results.investor.data);
         } else {
-            ModalUtils.showMessage('Error loading investor details','Please try again.')
+            ModalUtils.showMessage('Error loading investor details','Please try again.');
         }
     }
 
