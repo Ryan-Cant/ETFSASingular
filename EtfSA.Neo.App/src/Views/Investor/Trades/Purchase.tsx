@@ -1,0 +1,170 @@
+import { EnumHelper, Misc, NumberUtils } from "@singularsystems/neo-core";
+import { Neo, NeoGrid, Views } from "@singularsystems/neo-react";
+import { observer } from "mobx-react";
+import React from "react";
+import { TradeRequest } from "../../../Models/Base/TradeRequest";
+import { InvestmentType } from "../../../Models/Registration/Enums/InvestmentType";
+import { PaymentType } from "../../../Models/Registration/Enums/PaymentType";
+import TradeCostDetails from "../Components/TradeCostDetails";
+import PurchaseVM from "./PurchaseVM";
+import ClickLink from "../../../App/Components/ClickLink";
+import TradeConfirmationComponent from "../../Registration/Components/TradeConfirmationComponent";
+import BreadCrumb from "../../../App/Components/BreadCrumb";
+
+class PurchaseParams {
+    instrumentCode = {};
+}
+
+EnumHelper.decorateEnum(PaymentType, (d) => {
+    d.describe(PaymentType.EFT, "EFT");
+    d.describe(PaymentType.OnceOffCollection, "Once Off Collection");
+});
+
+@observer
+export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchaseParams> {
+    static params = new PurchaseParams();
+
+    constructor(props: any) {
+        super("Buys", PurchaseVM, props);
+    }
+
+    public getBreadCrumbList() {
+        const breadcrumbs = super.getBreadCrumbList();
+        
+        breadcrumbs.splice(0, 0, {
+            label: 'Product',
+            link: '/product'
+        })
+
+        return breadcrumbs
+    }
+
+    protected async viewParamsUpdated() {
+        if (this.viewParams.instrumentCode.value) {
+            await this.viewModel.load(this.viewParams.instrumentCode.asString());
+        }
+    }
+
+    render() {
+        const viewModel = this.viewModel;
+        const validation = viewModel.tradeRequest.validator.getRuleResult(TradeRequest.validTradeRules);
+        const debitOrderDays = viewModel.appDataCache.debitOrderDays.currentData
+
+        return (
+            <div className="transaction-page">
+                <BreadCrumb rootItem={{ label: "Home", link: "/" }} />
+                <div className="title">You are investing in:</div>
+                <div className="page-container">
+                    <div className="row">
+                        <div className="col-md-9">
+                            <div className="row">
+                                <div className="fieldset-content-box ml-3 col-5" key={viewModel.tradeRequest.meta.investmentTypeID.uniqueID}>
+                                    <label>{"Investment Type"}</label>
+                                    <fieldset>
+                                        <Neo.RadioList
+                                            key={viewModel.tradeRequest.meta.investmentTypeID.uniqueID}
+                                            bind={viewModel.tradeRequest.meta.investmentTypeID}
+                                            radioList={{ enumType: InvestmentType }}
+                                        />
+                                    </fieldset>
+                                </div>
+                                <div className="fieldset-content-box ml-4 col-5">
+                                    <label>{viewModel.tradeRequest.investmentTypeID === InvestmentType.OnceOffInvestment ? "Payment Type" : "Debit Order Date"}</label>
+                                    {viewModel.tradeRequest.investmentTypeID === InvestmentType.OnceOffInvestment
+                                        ?
+                                        <fieldset>
+                                            <Neo.RadioList
+                                                key={viewModel.tradeRequest.meta.paymentMethodID.uniqueID}
+                                                bind={viewModel.tradeRequest.meta.paymentMethodID}
+                                                radioList={{ enumType: PaymentType }}
+                                            />
+                                        </fieldset>
+                                        :
+                                        <fieldset>
+                                            <Neo.RadioList
+                                                key={viewModel.tradeRequest.meta.debitOrderDay.uniqueID} 
+                                                bind={viewModel.tradeRequest.meta.debitOrderDay}
+                                                radioList={{ items: debitOrderDays, valueMember: "dayOfMonth", displayMember: "description" }}
+                                            />
+                                        </fieldset>
+                                    }
+                                </div>
+                            </div>
+                            <hr />
+                            <Neo.Form model={viewModel.tradeRequest} onSubmit={() => viewModel.beginTradeConfirmation()}>
+                                <NeoGrid.Grid items={viewModel.tradeRequest.selectedInstruments} addButton={{ text: "Add Instrument", variant: "info" }} className="mb-1">
+                                    {(item, meta) => (
+                                        <NeoGrid.Row>
+                                            <NeoGrid.Column bindContext={item.meta.instrumentID} className="column-width-30" label={"Instrument"} alignment={"left"}>
+                                                <Neo.AutoCompleteDropDown
+                                                    items={viewModel.availableInstruments}
+                                                    bind={item.meta.instrumentID}
+                                                    bindDisplay={item.meta.instrument}
+                                                    displayMember="instrumentName"
+                                                    onItemSelected={() => viewModel.calculateTradeFees()}
+                                                    valueMember="instrumentID"
+                                                />
+                                            </NeoGrid.Column>
+                                            <NeoGrid.Column
+                                                bind={meta.amount} numProps={{ format: Misc.NumberFormat.CurrencyDecimals, currencySymbol: "R" }}
+                                                width={"20%"}
+                                                label="Amount"
+                                                disabled={item.instrumentID === null}
+                                                onChange={() => viewModel.calculateTradeFees()}
+                                            />
+                                            <NeoGrid.Column
+                                                display={meta.estimatedUnits}
+                                                width={"15%"}
+                                                label="Est. Units"
+                                                numProps={{ format: Misc.NumberFormat.NoDecimals, zeroText: "-" }}
+                                            />
+                                            <NeoGrid.ButtonColumn
+                                                showDelete
+                                                onClick={() => viewModel.tradeRequest.ensureAtLeastOneInstrument()}
+                                                buttonSize="sm"
+                                            />
+                                        </NeoGrid.Row>
+                                    )}
+                                </NeoGrid.Grid>
+                                <div className="mb-3 ml-4">
+                                    {(viewModel.tradeRequest.investmentTypeID === InvestmentType.RecurringInvestment && viewModel.recurringTradeRequest) &&
+                                        <div className="row">
+                                            <div className="content-box col-md-11 ml-4 mb-3 mt-2">
+                                                <label className="font-medium">You have existing recurring investments, this instruction will be added to that list. Click <ClickLink onClick={() => viewModel.showAccountInformationPanel()}>here</ClickLink> to manage your existing recurring trade requests</label>
+                                            </div>
+                                        </div>
+                                    }
+                                    <div hidden={!viewModel.hasTradeCosts}>
+                                        <h4>Total Costs for this Transaction</h4>
+                                        <TradeCostDetails tradeFees={viewModel.tradeRequest.tradeFees} />
+                                    </div>
+                                    <hr />
+                                    <div className="row" style={{ paddingBottom: "Inherit" }}>
+                                        <div className="col-8">Estimated Final Amount:</div>
+                                        <div className="col-4 text-right">{NumberUtils.format(viewModel.tradeRequest.estimatedFinalAmount, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
+                                    </div>
+                                </div>
+                                <div className="text-right">
+                                    <Neo.Button
+                                        variant="primary"
+                                        isSubmit
+                                        disabled={!viewModel.tradeRequest.isValid}
+                                        tooltip={validation?.getDisplayInfo(true).displayText}>
+                                        Confirm
+                                    </Neo.Button>
+                                </div>
+                            </Neo.Form>
+                        </div>
+                        <div className="col-md-3 mb-3">
+                            <div className="content-box">
+                                <label>Total Purchase Amount</label>
+                                <div>{NumberUtils.format(viewModel.tradeRequest.totalPurchaseAmount, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <TradeConfirmationComponent viewModel={viewModel} tradeConfirmationVM={viewModel.tradeConfirmation} />
+            </div>
+        );
+    }
+}

@@ -24,6 +24,7 @@ import { BreadCrumbItem } from '@singularsystems/neo-react/dist/Routing/BreadCru
 import Switch from "../Investor/Trades/Switch";
 import DistributionGrid from './Components/DistributionGrid';
 import ProductView from '../Investor/Trades/Product';
+import PurchaseView from '../Investor/Trades/Purchase';
 
 class DashboardParams {
     viewType = {}
@@ -116,7 +117,9 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                                             {viewModel.viewType === DashboardViewType.ETPs && 
                                                 <ETPGrid viewModel={viewModel} data={portfolioData} balance={portfolioBalance} 
                                                 onWithdraw={instrumentCode => this.viewParams.setValues({viewType: DashboardViewType.Withdrawal, instrumentCode: instrumentCode })}
-                                                onSwitch={instrumentCode => this.viewParams.setValues({viewType: DashboardViewType.Switch, instrumentCode: instrumentCode })}/>}
+                                                onSwitch={instrumentCode => this.viewParams.setValues({viewType: DashboardViewType.Switch, instrumentCode: instrumentCode })}
+                                                onPurchase={instrumentCode => this.navigation.navigateToView(PurchaseView, { instrumentCode: instrumentCode })} />
+                                            }
 
                                             {viewModel.viewType === DashboardViewType.Withdrawal && viewModel.withdrawCashVM !== null &&
                                                 <WithdrawCash viewModel={viewModel.withdrawCashVM}/>

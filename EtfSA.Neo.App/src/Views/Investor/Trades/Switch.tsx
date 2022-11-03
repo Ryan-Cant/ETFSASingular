@@ -11,7 +11,6 @@ interface ISwitchProps {
     viewModel: SwitchVM;
 }
 
-
 @observer
 export default class SwitchComponent extends React.Component<ISwitchProps> {
 
@@ -42,14 +41,14 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                                 className="mb-1"
                                         footerButtons={() =>
                                             <div className="link-medium pt-2">
-                                                <Neo.Link onClick={() => viewModel.switchPreferedProportions()}>{viewModel.isPercentage ? "Switch To % Value" : "Switch To Rand Value (R)"}</Neo.Link>
+                                                <Neo.Link onClick={() => viewModel.switchPreferredProportions()}>{viewModel.isPercentage ? "Switch To % Value" : "Switch To Rand Value (R)"}</Neo.Link>
                                             </div>
                                         }>
                                     {(item, meta) => (
                                         <NeoGrid.Row>
                                             <NeoGrid.Column bindContext={item.meta.instrumentID_To} className = "column-width-30" label={"Instrument To"} alignment={"left"}>
                                                 <Neo.AutoCompleteDropDown 
-                                                    bind={item.meta.instrumentID_To}      
+                                                    bind={item.meta.instrumentID_To}
                                                     displayMember="instrumentName"
                                                     valueMember="instrumentID"
                                                     onItemSelected={() => viewModel.onInstrumentSelected(item)}

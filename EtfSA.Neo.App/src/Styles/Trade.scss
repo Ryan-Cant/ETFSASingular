@@ -22,6 +22,11 @@
         label {
             font-size: small;
             font-weight: normal;
+        
+            &.font-medium {
+                font-size: 15px;
+                text-align: start;
+            }
         }
 
         div {
@@ -39,6 +44,12 @@
     .error-text {
         color: #D90000;
         font-weight: bolder;
+    }
+
+    .title {
+        font-size: 28px;
+        font-weight: bold;
+        padding: 15px 0;
     }
 }
 

@@ -6,7 +6,7 @@ import investorHubLogo from "../../assets/img/etf-sa-investor-hub-logo.png";
 import investorHubLogo2x from "../../assets/img/etf-sa-investor-hub-logo@2x.png";
 import investorHubLogo3x from "../../assets/img/etf-sa-investor-hub-logo@3x.png";
 import { AppService, Types } from '../../Services/AppService';
-import DcoumentHandler from '../../Services/DocumentHandler';
+import DocumentHandler from '../../Services/DocumentHandler';
 import { MaintenanceDocumentType } from '../../Models/Base/Enums/MaintenanceDocumentType';
 import { Neo } from '@singularsystems/neo-react';
 
@@ -21,7 +21,7 @@ export default class Footer extends React.Component {
         this.taskRunner.run("Fetching Document", async () => {
             var response = await this.documentApiClient.fetchPublicMaintenanceDocument(maintenanceDocumentType);
             if (response) {
-                DcoumentHandler.convertAndDownloadDocument(response, true)
+                DocumentHandler.convertAndDownloadDocument(response, true)
             }
         });
     };    
