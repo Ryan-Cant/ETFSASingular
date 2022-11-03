@@ -1,16 +1,16 @@
 import { List, Misc, ModalUtils, NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
-import Instrument from "../../../Models/Base/Instrument";
-import { InstrumentsToDetails } from "../../../Models/Base/InstrumentsToDetails";
+import Instrument from "../../../Models/instrument/Instrument";
 import InvestorOTPDetails from "../../../Models/Base/InvestorOTPDetails";
-import TradeCost, { TradeFees } from "../../../Models/Base/TradeCost";
-import { Switch } from "../../../Models/Base/TradeRequest";
+import { TradeFees } from "../../../Models/Base/TradeCost";
+import { TradeRequest } from "../../../Models/Base/TradeRequest";
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
 import { PortfolioInstrumentBalance } from "../../../Models/Portfolio/PortfolioBalance";
 import Investor from "../../../Models/Registration/Investor";
 import { AppService, Types } from '../../../Services/AppService';
 import StringConstants from "../../../Services/StringConstants";
 import Home from '../../Dashboard/Dashboard';
+import { InstrumentDetail } from '../../../Models/instrument/InstrumentDetail';
 
 @NeoModel
 export default class SwitchVM extends Views.ViewModelBase {
@@ -29,114 +29,57 @@ export default class SwitchVM extends Views.ViewModelBase {
         super(taskRunner);
     }
 
-    public currentSwitch = new Switch();
+    public tradeRequest = new TradeRequest();
     public investor: Investor | null = null;
     public investorOTPDetails: InvestorOTPDetails | null = null;
     public showSuccessModal: boolean = false;
     public isPercentage: boolean = true;
-    public toInstruments = new List(Instrument);
-    public totalPercentage: number = 0;
+    public instruments = new List(Instrument);
     public hasTradeCosts: boolean = true;
     public hasTradeCostsList: boolean[] = [];
 
+    get availableInstruments() {
+        return this.instruments.filter(i => i.instrumentID !== this.tradeRequest.switchFromInstrumentID && !this.tradeRequest.selectedInstruments.find(c => c.instrumentID === i.instrumentID));
+    }
+
     public async load(portfolioInstrumentBalance: PortfolioInstrumentBalance | null) {
         if (portfolioInstrumentBalance !== null) {
-            this.setCurrentSwitch(await this.taskRunner.waitFor(this.appDataCache.tradeCosts.getDataAsync()), portfolioInstrumentBalance)
-            var instrumentResult = await this.taskRunner.waitFor(this.instrumentApiClient.getTradeableInstrumentList(this.currentSwitch.portfolioTypeID));
-            this.toInstruments.set(instrumentResult.data);
-            var switchInstrument = this.toInstruments.find(c => c.instrumentID === this.currentSwitch.instrumentID_From)
-            this.hasTradeCosts = portfolioInstrumentBalance.hasTradeCosts;
-
-            // Remove Instrument_From from the available switch instruments
-            if (switchInstrument) {
-                this.toInstruments.remove(switchInstrument)
-            } else {
-                this.notifications.addDanger("Error loading instrument", StringConstants.getErrorNotificationText("while loading this instrument"), NotificationDuration.Long);
-                this.navigateToDashboard();
-            }
+            this.initialiseTradeRequest(portfolioInstrumentBalance)
+            var instrumentResult = await this.taskRunner.waitFor(this.instrumentApiClient.getTradeableInstrumentList(this.tradeRequest.portfolioTypeID));
+            this.instruments.set(instrumentResult.data);
 
             if (!this.investor) {
                 const investorResult = await this.taskRunner.waitFor(this.investorApiClient.getInvestorOTPDetails());
                 this.investorOTPDetails = InvestorOTPDetails.fromJSObject<InvestorOTPDetails>(investorResult.data);
+                
                 if (!this.investorOTPDetails) {
                     this.notifications.addDanger("Error loading investor", StringConstants.getErrorNotificationText("while opening the switch page"), NotificationDuration.Long);
                     this.navigateToDashboard();
                 }
             }
-
         } else {
             this.notifications.addDanger("Error loading portfolio", StringConstants.getErrorNotificationText("while opening the switch page"), NotificationDuration.Long);
             this.navigateToDashboard();
         }
     }
 
-    public recalculateSwitch(currentInstrumentDetail: InstrumentsToDetails) {
-
-        // Setting the rand amount before starting on the calculations
-        if (!this.isPercentage) {
-            currentInstrumentDetail.amount = this.currentSwitch.valueAvailable * currentInstrumentDetail.percentage;
+    public calculateTradeFees() {
+        if (this.tradeRequest.selectedInstruments.length > 0) {
+            this.tradeRequest.selectedInstruments.forEach(si => this.instruments.find(i => i.instrumentID === si.instrumentID && si.setTradeValues(this.tradeRequest, i, true)));
         } else {
-            currentInstrumentDetail.percentage = currentInstrumentDetail.amount / this.currentSwitch.valueAvailable;
-        }
-
-        // Setting the switch totals before doing the calculations
-        this.currentSwitch.amount = this.currentSwitch.instrumentsToDetails.sum(c => c.amount)
-        this.totalPercentage = this.currentSwitch.instrumentsToDetails.sum(c => c.percentage)
-        this.currentSwitch.amount = Math.trunc(this.currentSwitch.amount * 100) / 100
-        this.hasTradeCostsList = [];
-
-        if (this.currentSwitch.instrumentsToDetails.length > 0) {
-            
-            this.currentSwitch.instrumentsToDetails.forEach(instrumentDetail => {
-                var currentInstrument = new Instrument();
-                currentInstrument = this.toInstruments.find(i => i.instrumentID === instrumentDetail.instrumentID_To) ?? new Instrument();
-                this.hasTradeCostsList.push(currentInstrument.hasTradeCosts);
-                instrumentDetail.recalculateSwitchInfo(this.currentSwitch, currentInstrument);
-            });
-
-            if (!this.hasTradeCostsList.find(c => c === true) && !this.currentSwitch.hasTradeCosts) {
-                this.hasTradeCosts = false;
-            } else {
-                this.hasTradeCosts = true;
-            }
-
-        } else {
-            this.setEmptySwitch();
+            this.tradeRequest = new TradeRequest();
         }
     }
-
-    public onInstrumentSelected(currentInstrumentDetail: InstrumentsToDetails) {
-        
-        // Checking if the instrument added is not already in the list of switch instruments
-        if (currentInstrumentDetail.instrumentID_To !== null && currentInstrumentDetail.instrumentID_To !== 0) {
-            var duplicateCount = this.currentSwitch.instrumentsToDetails.filter(c => c.instrumentID_To === currentInstrumentDetail.instrumentID_To).length
-            if (duplicateCount > 1) {
-                this.notifications.addDanger("Error loading instrument", "This instrument has already been chosen. Please choose another instrument.", NotificationDuration.Long);
-                this.currentSwitch.instrumentsToDetails.remove(currentInstrumentDetail);
-            }
-            this.recalculateSwitch(currentInstrumentDetail);
-        } else {
-            currentInstrumentDetail.estimatedUnits = 0;
-            currentInstrumentDetail.amount = 0;
-            currentInstrumentDetail.percentage = 0;
-            currentInstrumentDetail.tradeFees = new TradeFees();
-            this.recalculateSwitch(currentInstrumentDetail);
-        }
-    }
-
-    public checkInstrumentInd(currentInstrumentDetail: InstrumentsToDetails, isDisabled: boolean) {
-        return isDisabled || (currentInstrumentDetail.instrumentID_To === undefined || currentInstrumentDetail.instrumentID_To === 0);
-    }
-
+    
     public switchPreferredProportions() {
-        this.isPercentage = this.isPercentage ? false : true;
+        this.isPercentage = !this.isPercentage;
     }
 
     public async sendOtp(sendOtp: boolean = true) {
         const result = await this.otpService.showOtpModal(this.investorOTPDetails!, sendOtp);
 
         if (result.otp) {
-            this.currentSwitch.otp = result.otp;
+            this.tradeRequest.otp = result.otp;
             await this.SubmitSwitch();
         }
         return result;
@@ -154,8 +97,8 @@ export default class SwitchVM extends Views.ViewModelBase {
     }
 
     private async SubmitSwitch() {
-        if (this.currentSwitch.portfolioTypeID !== null) {
-            const newSwitchInstruction = this.currentSwitch.toJSObject();
+        if (this.tradeRequest.portfolioTypeID !== null) {
+            const newSwitchInstruction = this.tradeRequest.toJSObject();
             await this.taskRunner.run(async (options) => {
                 options.onError = (e) => {
                     if (!e.isServerError) {
@@ -177,27 +120,23 @@ export default class SwitchVM extends Views.ViewModelBase {
                 this.showSuccessModal = true;
             })
         } else {
-            this.setEmptySwitch();
+            this.tradeRequest = new TradeRequest()
             this.notifications.addWarning("Encountered an issue during submission", "Please try again", NotificationDuration.Long);
         }
     }
 
-    private setEmptySwitch() {
-        this.currentSwitch.instrumentsToDetails = new List(InstrumentsToDetails);
-        this.currentSwitch.tradeFees = new TradeFees(); 
-        this.currentSwitch.amount = 0;
-        this.currentSwitch.instrumentsToDetails.addNew();
-        this.hasTradeCosts = this.currentSwitch.hasTradeCosts;
+    private async initialiseTradeRequest( portfolioInstrumentBalance: PortfolioInstrumentBalance) {
+        this.tradeRequest.tradeCosts = await this.taskRunner.waitFor(this.appDataCache.tradeCosts.getDataAsync())
+        this.tradeRequest.valueAvailable = portfolioInstrumentBalance.valueAvailable;
+        this.tradeRequest.switchFromInstrumentID = portfolioInstrumentBalance.instrumentID;
+        this.tradeRequest.instrumentName = portfolioInstrumentBalance.instrument;
+        this.tradeRequest.portfolioTypeID = this.currentInvestorService.investorData!.selectedPortfolio!.portfolioTypeID;
+        this.hasTradeCosts = portfolioInstrumentBalance.hasTradeCosts;
+        this.tradeRequest.selectedInstruments.addNew();
     }
 
-    private setCurrentSwitch(tradeCost: TradeCost, portfolioInstrumentBalance: PortfolioInstrumentBalance) {
-        this.currentSwitch.tradeCosts = tradeCost;
-        this.currentSwitch.valueAvailable = portfolioInstrumentBalance.valueAvailable;
-        this.currentSwitch.instrumentID_From = portfolioInstrumentBalance.instrumentID;
-        this.currentSwitch.instrumentName = portfolioInstrumentBalance.instrument;
-        this.currentSwitch.portfolioTypeID = this.currentInvestorService.investorData!.selectedPortfolio!.portfolioTypeID;
-        this.currentSwitch.hasTradeCosts = portfolioInstrumentBalance.hasTradeCosts;
-        this.currentSwitch.instrumentsToDetails.addNew();
+    public checkInstrumentInd(currentInstrumentDetail: InstrumentDetail, isDisabled: boolean) {
+        return isDisabled || (currentInstrumentDetail.instrumentID === null);
     }
 
     public navigateToDashboard(success: boolean = false) {

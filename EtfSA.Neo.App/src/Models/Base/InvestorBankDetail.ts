@@ -1,7 +1,7 @@
 import { NeoModel, Rules, Validation } from '@singularsystems/neo-core';
 import { FicaStatus } from '../Enums/FicaStatus';
 import APIModelBase from '../Library/APIModelBase';
-import Bank from './Bank';
+import Bank from '../Catalogue/Bank';
 
 @NeoModel
 export default class InvestorBankDetail extends APIModelBase {

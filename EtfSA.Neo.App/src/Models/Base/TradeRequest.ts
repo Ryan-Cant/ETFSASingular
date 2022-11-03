@@ -2,9 +2,8 @@ import { Attributes, List, ModelBase, NeoModel, Validation } from '@singularsyst
 import APIModelBase from '../Library/APIModelBase';
 import { InvestmentType } from '../Registration/Enums/InvestmentType';
 import { PaymentType } from '../Registration/Enums/PaymentType';
-import { InstrumentsToDetails } from "./InstrumentsToDetails";
 import TradeCost, { TradeFees } from './TradeCost';
-import { SelectedInstrument } from './Instrument';
+import { InstrumentDetail } from '../instrument/InstrumentDetail';
 import { RecurringTradeRequestPost } from './RecurringTradeRequest';
 
 @NeoModel
@@ -20,10 +19,17 @@ export class TradeRequest extends ModelBase {
 
     public otp: string = "";
 
-    public selectedInstruments = new List(SelectedInstrument);
+    @Attributes.Integer()
+    public switchFromInstrumentID: number = 0;
+
+    public selectedInstruments = new List(InstrumentDetail);
 
     public get totalPurchaseAmount() {
         return this.selectedInstruments.sum(c => c.amount);
+    }
+
+    public get totalPercentage() {
+        return this.selectedInstruments.sum(c => c.percentage)
     }
 
     public get estimatedFinalAmount() {
@@ -62,13 +68,7 @@ export class TradeRequest extends ModelBase {
          recurringTradeRequest.debitOrderDay = this.debitOrderDay;
          recurringTradeRequest.otp = this.otp;
 
-         this.selectedInstruments.forEach(c => {
-            let instrument = new SelectedInstrument()
-            
-            instrument.instrumentID = c.instrumentID;
-            instrument.amount = c.amount;
-            recurringTradeRequest.selectedInstruments.push(instrument);
-         })
+         this.selectedInstruments.forEach(c => recurringTradeRequest.selectedInstruments.push({instrumentID: c.instrument,amount: c.amount} as InstrumentDetail));
 
         return recurringTradeRequest;
     }
@@ -106,6 +106,7 @@ export class TradeRequest extends ModelBase {
             tradeFees.vat += fees.vat;
             tradeFees.strateFee += fees.strateFee;
         });
+        console.log(tradeFees)
         this.tradeFees = tradeFees;
     }
 }
@@ -119,7 +120,7 @@ export class Purchase extends APIModelBase {
 
     public otp: string = "";
 
-    public selectedInstruments = new List(SelectedInstrument);
+    public selectedInstruments = new List(InstrumentDetail);
 
     // Client only properties / methods
 }
@@ -172,7 +173,7 @@ export class Switch extends APIModelBase {
     @Attributes.Integer()
     public instrumentID_From: number = 0;
 
-    public instrumentsToDetails = new List(InstrumentsToDetails);
+    public selectedInstruments = new List(InstrumentDetail);
 
     @Attributes.Float()
     public amount: number = 0;
@@ -203,7 +204,7 @@ export class Switch extends APIModelBase {
     }
 
     private validTradeRules(rule: Validation.IRuleContext) {
-        if (this.instrumentsToDetails.length < 1) {
+        if (this.selectedInstruments.length < 1) {
             rule.addError("Please choose an instrument to switch with.");
         } else {
             if (this.amount <= 0) {
@@ -230,7 +231,7 @@ export class Switch extends APIModelBase {
         var totalInstrumentToTradeFees = new TradeFees();
 
         // Calculate fees for each instrument to
-        this.instrumentsToDetails.forEach(e => {
+        this.selectedInstruments.forEach(e => {
             totalInstrumentToTradeFees.brokerage = totalInstrumentToTradeFees.brokerage + e.tradeFees.brokerage;
             totalInstrumentToTradeFees.vat = totalInstrumentToTradeFees.vat + e.tradeFees.vat;
             totalInstrumentToTradeFees.strateFee = totalInstrumentToTradeFees.strateFee + e.tradeFees.strateFee;

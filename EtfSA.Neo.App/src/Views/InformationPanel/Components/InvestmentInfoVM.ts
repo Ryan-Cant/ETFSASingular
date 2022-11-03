@@ -1,8 +1,7 @@
 import { NeoModel } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
 import { InfoPanelController } from "../../../App/Components/InfoPanel";
-import { InvestableType } from "../../../Models/Base/Enums/InvestableType";
-import Instrument, { SelectedInstrument } from "../../../Models/Base/Instrument";
+import { InstrumentDetail } from "../../../Models/instrument/InstrumentDetail";
 import { RecurringTradeRequest, RecurringTradeRequestDetail, RecurringTradeRequestPost } from "../../../Models/Base/RecurringTradeRequest";
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
 import InvestorLinkedPortfolioLookup from "../../../Models/Investors/InvestorLinkedPortfolioLookup";
@@ -59,14 +58,14 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
     }
 
     public async editDebitOrder(debitOrder: RecurringTradeRequestDetail) {
-        let selectedInstrument = new SelectedInstrument();
-        
+        let instrumentDetail = new InstrumentDetail();
+
         this.editingDebitOrder = RecurringTradeRequestPost.mapFrom<RecurringTradeRequestPost>(debitOrder);
         // adding this manually since mapFrom() won't because of the property name mismatch
-        selectedInstrument.instrumentID = debitOrder.instrumentID;
-        selectedInstrument.amount = debitOrder.amount;
+        instrumentDetail.instrumentID = debitOrder.instrumentID;
+        instrumentDetail.amount = debitOrder.amount;
 
-        this.editingDebitOrder.selectedInstruments.push(selectedInstrument);
+        this.editingDebitOrder.selectedInstruments.push(instrumentDetail);
         this.editingDebitOrder.tradeCosts = await this.appDataCache.tradeCosts.getDataAsync();
         
         this.instrument = (await this.investorService.portfolioData?.fetchInstruments()!).find(c => c.instrumentID === debitOrder.instrumentID)!;
