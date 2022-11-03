@@ -54,6 +54,8 @@ import Instrument from "./Instrument";
     @Attributes.NoTracking()
     public allowsPercentageInput : boolean = false
 
+    @Attributes.NoTracking()
+    public isPercentage : boolean = false
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
@@ -82,6 +84,15 @@ import Instrument from "./Instrument";
         }
 
         this.minimumTradePercentage = this.minimumPercentageValue = this.minimumTradeValue / tradeRequest.valueAvailable;
+
+        // Setting the rand amount before starting on the calculations
+        if (this.allowsPercentageInput) {
+            if (!this.isPercentage) {
+                this.amount = tradeRequest.valueAvailable * this.percentage;
+            } else {
+                this.percentage = this.amount / tradeRequest.valueAvailable;
+            }
+        }
 
         // Set estimated units and trade fees
         if (this.amount > 0) {

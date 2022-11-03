@@ -95,7 +95,7 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
         return (
             <div>
                 {!debitOrder.hasSentOtp &&
-                    <Neo.Form model={debitOrder} onSubmit={() => viewModel.confirmChangeDebitOrder()}>
+                    <Neo.Form model={debitOrder} onSubmit={() => viewModel.confirmChangeDebitOrder()} showSummaryModal>
                         <h4 className="mb-0">{debitOrder.instrumentName}</h4> 
                         <span className="text-muted">{viewModel.portfolio.portfolioType} investment</span>
 
