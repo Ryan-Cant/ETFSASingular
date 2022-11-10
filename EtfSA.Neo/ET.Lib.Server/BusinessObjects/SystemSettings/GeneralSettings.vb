@@ -80,6 +80,9 @@ Namespace SystemSettings
     <Category("Trade Cost"), Display(Description:="The minimum value a etf instrument can be traded for.")>
     Public Property InstrumentMinimumTradeValue As Integer
 
+    <Category("Trade Cost"), Display(Description:="The maximum value a etf instrument can be traded for.")>
+    Public Property InstrumentMaximumTradeValue As Integer
+
 #End Region
 
 #Region " Tau Settings "

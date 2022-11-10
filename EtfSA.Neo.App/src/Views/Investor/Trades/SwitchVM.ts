@@ -2,8 +2,7 @@ import { List, Misc, ModalUtils, NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import Instrument from "../../../Models/instrument/Instrument";
 import InvestorOTPDetails from "../../../Models/Base/InvestorOTPDetails";
-import { TradeFees } from "../../../Models/Base/TradeCost";
-import { TradeRequest } from "../../../Models/Base/TradeRequest";
+import { Switch, TradeRequest } from "../../../Models/Base/TradeRequest";
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
 import { PortfolioInstrumentBalance } from "../../../Models/Portfolio/PortfolioBalance";
 import Investor from "../../../Models/Registration/Investor";
@@ -25,33 +24,37 @@ export default class SwitchVM extends Views.ViewModelBase {
         private currentInvestorService = AppService.get(Types.Services.CurrentInvestorService),
         private investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
         private instrumentApiClient = AppService.get(Types.ApiClients.InstrumentApiClient)
-        ) {
+    ) {
         super(taskRunner);
     }
 
-    public tradeRequest = new TradeRequest();
+    public tradeRequest = new TradeRequest(Switch);
     public investor: Investor | null = null;
     public investorOTPDetails: InvestorOTPDetails | null = null;
     public showSuccessModal: boolean = false;
     public isPercentage: boolean = true;
     public instruments = new List(Instrument);
-    public hasTradeCosts: boolean = true;
-    public hasTradeCostsList: boolean[] = [];
+
+    get hasTradeCosts(): boolean {
+        return this.instruments.some(i =>
+            (i.instrumentID === this.tradeRequest.fromInstrumentID || this.tradeRequest.selectedInstruments.some(c => c.instrumentID === i.instrumentID)) && i.hasTradeCosts
+        );
+    }
 
     get availableInstruments() {
-        return this.instruments.filter(i => i.instrumentID !== this.tradeRequest.switchFromInstrumentID && !this.tradeRequest.selectedInstruments.find(c => c.instrumentID === i.instrumentID));
+        return this.instruments.filter(i => i.instrumentID !== this.tradeRequest.fromInstrumentID && !this.tradeRequest.selectedInstruments.find(c => c.instrumentID === i.instrumentID));
     }
 
     public async load(portfolioInstrumentBalance: PortfolioInstrumentBalance | null) {
         if (portfolioInstrumentBalance !== null) {
-            this.initialiseTradeRequest(portfolioInstrumentBalance)
+            this.initialiseTradeRequest(portfolioInstrumentBalance);
             var instrumentResult = await this.taskRunner.waitFor(this.instrumentApiClient.getTradeableInstrumentList(this.tradeRequest.portfolioTypeID));
             this.instruments.set(instrumentResult.data);
 
             if (!this.investor) {
                 const investorResult = await this.taskRunner.waitFor(this.investorApiClient.getInvestorOTPDetails());
                 this.investorOTPDetails = InvestorOTPDetails.fromJSObject<InvestorOTPDetails>(investorResult.data);
-                
+
                 if (!this.investorOTPDetails) {
                     this.notifications.addDanger("Error loading investor", StringConstants.getErrorNotificationText("while opening the switch page"), NotificationDuration.Long);
                     this.navigateToDashboard();
@@ -65,14 +68,14 @@ export default class SwitchVM extends Views.ViewModelBase {
 
     public calculateTradeFees() {
         if (this.tradeRequest.selectedInstruments.length > 0) {
-            this.tradeRequest.selectedInstruments.forEach(si => this.instruments.find(i => i.instrumentID === si.instrumentID && si.setTradeValues(this.tradeRequest, i, true)));
+            this.tradeRequest.selectedInstruments.forEach(si => this.instruments.some(i => si.setSwitchValues(this.tradeRequest, i, this.isPercentage)));
         } else {
-            this.tradeRequest = new TradeRequest();
+            this.tradeRequest = new TradeRequest(Switch);
         }
     }
-    
+
     public switchPreferredProportions() {
-        this.isPercentage = !this.isPercentage;
+        this.isPercentage = this.isPercentage ? false : true;
     }
 
     public async sendOtp(sendOtp: boolean = true) {
@@ -114,24 +117,23 @@ export default class SwitchVM extends Views.ViewModelBase {
                     } else {
                         this.notifications.addWarning("OTP", StringConstants.getErrorNotificationText("during the submission of your OTP"), NotificationDuration.Long);
                     }
-                }
+                };
                 await this.tradeRequestApiClient.switch(newSwitchInstruction);
                 this.otpService.currentModel = null;
                 this.showSuccessModal = true;
-            })
+            });
         } else {
-            this.tradeRequest = new TradeRequest()
+            this.tradeRequest = new TradeRequest(Switch);
             this.notifications.addWarning("Encountered an issue during submission", "Please try again", NotificationDuration.Long);
         }
     }
 
-    private async initialiseTradeRequest( portfolioInstrumentBalance: PortfolioInstrumentBalance) {
-        this.tradeRequest.tradeCosts = await this.taskRunner.waitFor(this.appDataCache.tradeCosts.getDataAsync())
+    private async initialiseTradeRequest(portfolioInstrumentBalance: PortfolioInstrumentBalance) {
+        this.tradeRequest.tradeCosts = await this.taskRunner.waitFor(this.appDataCache.tradeCosts.getDataAsync());
         this.tradeRequest.valueAvailable = portfolioInstrumentBalance.valueAvailable;
-        this.tradeRequest.switchFromInstrumentID = portfolioInstrumentBalance.instrumentID;
+        this.tradeRequest.fromInstrumentID = portfolioInstrumentBalance.instrumentID;
         this.tradeRequest.instrumentName = portfolioInstrumentBalance.instrument;
         this.tradeRequest.portfolioTypeID = this.currentInvestorService.investorData!.selectedPortfolio!.portfolioTypeID;
-        this.hasTradeCosts = portfolioInstrumentBalance.hasTradeCosts;
         this.tradeRequest.selectedInstruments.addNew();
     }
 
@@ -142,9 +144,7 @@ export default class SwitchVM extends Views.ViewModelBase {
     public navigateToDashboard(success: boolean = false) {
         if (success) {
             this.currentInvestorService.portfolioData!.resetPortfolioData();
-            this.navigation.navigateToView(Home);
-        } else {
-            this.navigation.navigateToView(Home);
         }
+        this.navigation.navigateToView(Home);
     }
 }

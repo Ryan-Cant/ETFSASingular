@@ -23,9 +23,8 @@
     public class Purchase : APIModelBase
     {
       public int PortfolioTypeID { get; set; }
-      public List<SelectedInstrument> SelectedInstruments { get; set; }
+      public List<InstrumentDetail> SelectedInstruments { get; set; }
       public int PaymentMethodID { get; set; }
-      public decimal Amount => this.SelectedInstruments.Sum(c => c.Amount);
       public string OTP { get; set; }
     }
 
@@ -41,19 +40,13 @@
     public class Switch : APIModelBase
     {
       public int PortfolioTypeID { get; set; }
-      public int InstrumentID_From { get; set; }
-      public List<InstrumentsToDetails> InstrumentsToDetails { get; set; }
+      public int FromInstrumentID { get; set; }
+      public List<InstrumentDetail> SelectedInstruments { get; set; }
       public decimal Amount { get; set; }
       public string OTP { get; set; }
     }
 
-    public class InstrumentsToDetails
-    {
-      public int InstrumentID_To { get; set; }
-      public decimal Amount { get; set; }
-    }
-
-    public class SelectedInstrument
+    public class InstrumentDetail
     {
       public int InstrumentID { get; set; }
       public decimal Amount { get; set; }

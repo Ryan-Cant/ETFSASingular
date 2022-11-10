@@ -1,18 +1,18 @@
-import { NeoModel, ModelBase, Attributes, Validation } from "@singularsystems/neo-core";
+import { NeoModel, ModelBase, Attributes, Validation, NumberUtils, Misc } from "@singularsystems/neo-core";
 import { InvestableType } from "../Base/Enums/InvestableType";
 import TradeCost, { TradeFees } from "../Base/TradeCost";
 import { TradeRequest } from '../Base/TradeRequest';
 import Instrument from "./Instrument";
 
 @NeoModel
- export class InstrumentDetail extends ModelBase {
+export class InstrumentDetail extends ModelBase {
     public instrumentID: number | null = null;
 
     @Attributes.Float()
     public amount: number = 0;
 
     // Client only properties / methods
-    
+
     @Attributes.NoTracking()
     public instrument: string | null = null;
 
@@ -38,8 +38,6 @@ import Instrument from "./Instrument";
     public minimumRandValue: number = 0;
 
     @Attributes.NoTracking()
-
-    @Attributes.NoTracking()
     public minimumTradeValue: number = 0;
 
     @Attributes.NoTracking()
@@ -52,24 +50,35 @@ import Instrument from "./Instrument";
     public minimumEstimatedUnits: number = 1;
 
     @Attributes.NoTracking()
-    public allowsPercentageInput : boolean = false
+    public allowsPercentageInput: boolean = false;
 
     @Attributes.NoTracking()
-    public isPercentage : boolean = false
+    public includeSellFees: boolean = false;
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
 
-        rules.failWhen(c => c.instrumentID === null, "Please choose an instrument.")
-        rules.failWhen(c => c.amount < c.minimumRandValue, "Minimum amount has not been reached for this instrument. Please enter a higher amount.")
+        rules.failWhen(c => c.instrumentID === null, "Please choose an instrument.");
+        rules.failWhen(c => c.amount < c.minimumRandValue, "Minimum amount has not been reached for this instrument. Please enter a higher amount.");
         rules.failWhen(c => c.amount < c.minimumTradeValue, c => `Make sure the entered amount has reached R${c.instrumentMinimumTradeValue} for ETFs and R${c.modelPortfolioMinimumTradeValue} for Model Portfolios.`);
         rules.failWhen(c => c.estimatedUnits < c.minimumEstimatedUnits, `Estimated units need to be more than ${this.minimumEstimatedUnits}, please increase the amount for this instrument or choose a different instrument.`);
-        rules.failWhen(c => c.allowsPercentageInput && c.percentage < c.minimumPercentageValue, "Minimum amount has not been reached for this instrument. Please enter a higher percentage.")
-        rules.failWhen(c => c.allowsPercentageInput && c.percentage < c.minimumTradePercentage, c => `Make sure the entered percentage equates to a trade amount of at least R${c.instrumentMinimumTradeValue} for ETFs and R${c.modelPortfolioMinimumTradeValue} for Model Portfolios.`)
+        rules.failWhen(c => c.allowsPercentageInput && c.percentage < c.minimumPercentageValue, "Minimum amount has not been reached for this instrument. Please enter a higher percentage.").onProperties(c => c.percentage);
+        rules.failWhen(c => c.allowsPercentageInput && c.percentage < c.minimumTradePercentage, c => `Make sure the entered percentage equates to a trade amount of at least R${c.instrumentMinimumTradeValue} for ETFs and R${c.modelPortfolioMinimumTradeValue} for Model Portfolios.`).onProperties(c => c.percentage);
     }
 
-    public setTradeValues(tradeRequest: TradeRequest, instrument: Instrument, includesSellFees: boolean = false) {
-        this.allowsPercentageInput = includesSellFees
+    public setSwitchValues(tradeRequest: TradeRequest, instrument: Instrument, isPercentage: boolean) {
+        this.includeSellFees = this.allowsPercentageInput = true;
+
+        !isPercentage ? this.amount = tradeRequest.valueAvailable * this.percentage : this.percentage = this.amount / tradeRequest.valueAvailable;
+        this.setTradeValues(tradeRequest, instrument);
+    }
+
+    public setPurchaseValues(tradeRequest: TradeRequest, instrument: Instrument) {
+        this.includeSellFees = this.allowsPercentageInput = false;
+        this.setTradeValues(tradeRequest, instrument);
+    }
+
+    private setTradeValues(tradeRequest: TradeRequest, instrument: Instrument) {
         this.amount = Math.round(this.amount * 100) / 100;
 
         // Set minimum values for validations
@@ -83,29 +92,21 @@ import Instrument from "./Instrument";
             this.minimumEstimatedUnits = 0; // model portfolios won't have a buy price, thus the estimated units shouldn't be validated
         }
 
-        this.minimumTradePercentage = this.minimumPercentageValue = this.minimumTradeValue / tradeRequest.valueAvailable;
-
-        // Setting the rand amount before starting on the calculations
-        if (this.allowsPercentageInput) {
-            if (!this.isPercentage) {
-                this.amount = tradeRequest.valueAvailable * this.percentage;
-            } else {
-                this.percentage = this.amount / tradeRequest.valueAvailable;
-            }
-        }
-
+        this.minimumTradePercentage = this.minimumTradeValue / tradeRequest.valueAvailable;
+        this.minimumRandValue = this.minimumRandValue > instrument.buyPrice ? this.minimumRandValue : instrument.buyPrice;
+        this.minimumPercentageValue = this.minimumRandValue / tradeRequest.valueAvailable;
+        
         // Set estimated units and trade fees
         if (this.amount > 0) {
-            this.minimumRandValue = this.minimumRandValue > instrument.buyPrice ? this.minimumRandValue : instrument.buyPrice;
             this.tradeFees = instrument.hasTradeCosts ? tradeRequest.tradeCosts.getFees(this.amount) : new TradeFees();
 
             if (instrument.investableTypeID === InvestableType.Instrument) {
-                var estimatedUnitsCalculation = 0
-                if (includesSellFees) {
+                var estimatedUnitsCalculation = 0;
+
+                if (this.includeSellFees) {
                     var sellAmountFees = tradeRequest.tradeCosts.getFees(this.amount).totalFees;
                     var sellAmountMinusFees = this.amount - sellAmountFees;
                     estimatedUnitsCalculation = ((sellAmountMinusFees * this.amount / this.amount) - this.tradeFees.totalFees) / instrument.buyPrice;
-
                 } else {
                     estimatedUnitsCalculation = (this.amount - this.tradeFees.totalFees) / instrument.buyPrice;
                 }

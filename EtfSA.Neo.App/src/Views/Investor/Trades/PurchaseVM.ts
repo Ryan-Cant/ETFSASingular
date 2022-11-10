@@ -2,7 +2,7 @@ import { List, Misc, ModalUtils } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
 import Instrument from "../../../Models/instrument/Instrument";
 import InvestorOTPDetails from "../../../Models/Base/InvestorOTPDetails";
-import { TradeRequest } from "../../../Models/Base/TradeRequest";
+import { Purchase, TradeRequest } from "../../../Models/Base/TradeRequest";
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
 import Investor from "../../../Models/Registration/Investor";
 import { AppService, Types } from '../../../Services/AppService';
@@ -17,6 +17,7 @@ import { TradeConfirmationVM } from "../../Registration/Components/TradeConfirma
 import AccountInformationVM from "../../InformationPanel/AccountInformationVM";
 import { InvestmentType } from "../../../Models/Registration/Enums/InvestmentType";
 import { InstrumentDetail } from "../../../Models/instrument/InstrumentDetail";
+import { PaymentType } from "../../../Models/Registration/Enums/PaymentType";
 
 export default class PurchaseVM extends Views.ViewModelBase {
 
@@ -34,7 +35,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
         super(taskRunner);
     }
 
-    public tradeRequest = new TradeRequest();
+    public tradeRequest = new TradeRequest(Purchase);
     public investorOTPDetails: InvestorOTPDetails | null = null;
     public instruments = new List(Instrument);
     public hasTradeCosts: boolean = true;
@@ -76,22 +77,27 @@ export default class PurchaseVM extends Views.ViewModelBase {
             this.investorOTPDetails = InvestorOTPDetails.fromJSObject<InvestorOTPDetails>(results.otpDetails.data);
             this.accountInformation.investor = Investor.fromJSObject<Investor>(results.investor.data);
         } else {
-            ModalUtils.showMessage('Error loading investor details','Please try again.');
+            ModalUtils.showMessage('Error loading investor details', 'Please try again.');
         }
     }
 
     public calculateTradeFees() {
         if (this.tradeRequest.selectedInstruments.length > 0) {
-            this.tradeRequest.selectedInstruments.forEach(si => this.instruments.find(i => i.instrumentID === si.instrumentID && si.setTradeValues(this.tradeRequest, i)));
+            this.tradeRequest.selectedInstruments.forEach(si =>
+                this.instruments.forEach(i => {
+                    i.instrumentID === si.instrumentID && si.setPurchaseValues(this.tradeRequest, i);
+                    this.hasTradeCosts = i.hasTradeCosts;
+                })
+            );
         } else {
-            this.tradeRequest = new TradeRequest();
+            this.tradeRequest = new TradeRequest(Purchase);
         }
     }
 
     public editBankDetails() {
         this.currentInvestorService!.investorData!.accountInformationVM.investor!.primaryBankDetails = null;
         this.currentInvestorService!.investorData!.accountInformationVM.beginEditBankDetails();
-        this.tradeRequest = new TradeRequest();
+        this.tradeRequest = new TradeRequest(Purchase);
         this.navigateToDashboard();
     }
 
@@ -173,17 +179,17 @@ export default class PurchaseVM extends Views.ViewModelBase {
                 if (this.tradeRequest.investmentTypeID === InvestmentType.OnceOffInvestment) {
                     await this.tradeRequestApiClient.purchase(this.tradeRequest.toPurchase().toJSObject());
                 } else {
-                    this.tradeRequest.paymentMethodID = PaymentType.OnceOffCollection
+                    this.tradeRequest.paymentMethodID = PaymentType.OnceOffCollection;
                     await this.recurringTradeRequestApiClient.postRecurringTradeRequest(this.tradeRequest.toRecurringTradeRequest().toJSObject());
                 }
 
                 this.otpService.currentModel = null;
-                
-                this.tradeRequest.paymentMethodID === PaymentType.OnceOffCollection 
-                ? this.tradeConfirmation.showSuccessModal = true
-                : this.tradeConfirmation.showBankDetails = true;
 
-                this.tradeRequest = new TradeRequest();
+                this.tradeRequest.paymentMethodID === PaymentType.OnceOffCollection
+                    ? this.tradeConfirmation.showSuccessModal = true
+                    : this.tradeConfirmation.showBankDetails = true;
+
+                this.tradeRequest = new TradeRequest(Purchase);
                 this.tradeConfirmation = new TradeConfirmationVM();
             });
         } else {

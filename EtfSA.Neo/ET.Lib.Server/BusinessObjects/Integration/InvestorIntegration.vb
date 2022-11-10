@@ -1,4 +1,5 @@
 ﻿Imports System.Math
+Imports System.Web
 Imports ET.Api.Models
 Imports ET.Api.Models.TradeRequests
 Imports ET.Lib.API
@@ -186,8 +187,12 @@ Namespace Integration
 
 #Region " Trades "
 
-    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, SelectedInstruments As List(Of SelectedInstrument)) As Trades.RecurringTradeRequest
+    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, SelectedInstruments As List(Of InstrumentDetail)) As Trades.RecurringTradeRequest
       Try
+
+        If (SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).InstrumentMaximumTradeValue)) Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Amount entered is greater than ")
+        End If
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
@@ -403,7 +408,7 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, InstrumentsToDetails As List(Of InstrumentsToDetails), Amount As Decimal) As Trades.TradeBatch
+    Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, InstrumentsToDetails As List(Of InstrumentDetail)) As Trades.TradeBatch
 
       Try
 
@@ -426,7 +431,7 @@ Namespace Integration
                 Singular.SystemSettings.ResetSettings(Of SystemSettings.CodeFuncAPISettings)()
                 .ProcessBalanceCheck = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.CodeFuncAPISettings).ProcessBalanceCheck
                 .InstrumentID = InstrumentID_From
-                .Amount = -Abs(Amount)
+                .Amount = -Abs(InstrumentsToDetails.Sum(Function(c) c.Amount))
               End With
               .Add(tr_from)
 
@@ -434,7 +439,7 @@ Namespace Integration
                 Dim tr_to As Trades.TradeRequest = .AddNew()
                 With tr_to
                   .ProcessBalanceCheck = False
-                  .InstrumentID = instrument.InstrumentID_To
+                  .InstrumentID = instrument.InstrumentID
                   .Amount = Abs(Math.Round(instrument.Amount, 2))
                 End With
                 .Add(tr_to)

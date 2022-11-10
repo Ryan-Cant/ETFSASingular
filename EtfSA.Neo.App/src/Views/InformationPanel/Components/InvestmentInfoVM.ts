@@ -6,6 +6,8 @@ import { RecurringTradeRequest, RecurringTradeRequestDetail, RecurringTradeReque
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
 import InvestorLinkedPortfolioLookup from "../../../Models/Investors/InvestorLinkedPortfolioLookup";
 import { AppService, Types } from "../../../Services/AppService";
+import Instrument from "../../../Models/instrument/Instrument";
+import { InvestableType } from "../../../Models/Base/Enums/InvestableType";
 
 @NeoModel
 export default class InvestmentInfoVM extends Views.ViewModelBase {
