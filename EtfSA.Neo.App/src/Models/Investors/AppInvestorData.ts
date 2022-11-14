@@ -13,12 +13,14 @@ export default class AppInvestorData extends ModelBase {
     constructor(
         public investorId: number,
         private investorQueryApiClient = AppService.get(Types.ApiClients.InvestorQueryApiClient)) {
-        
+
         super();
 
         this.accountInformationVM = new AccountInformationVM(investorId, this);
         this.documentsVM = new DocumentPanelVM(this);
     }
+
+    // initialise the cart here
 
     private _investor: InvestorLookup | null = null;
 
@@ -33,7 +35,7 @@ export default class AppInvestorData extends ModelBase {
     /**
      * Returns the current investor. May return null, and fetch the investor.
      */
-     public get investor(): InvestorLookup | null {
+    public get investor(): InvestorLookup | null {
         if (!this._investor) {
             this.fetchInvestor();
         }
@@ -50,8 +52,8 @@ export default class AppInvestorData extends ModelBase {
                 this.selectedPortfolio = investor.portfolioList.find(c => c.portfolioTypeID === Number(selectedPortfolioTypeJSON))!;
                 sessionStorage.removeItem('selectedPortfolioTypeID');
             }
-            
-            if (!this.selectedPortfolio)  {
+
+            if (!this.selectedPortfolio) {
                 this.selectedPortfolio = investor.portfolioList.find(c => c.isPrimary) ?? investor.portfolioList[0] ?? null;
             }
         } else {
