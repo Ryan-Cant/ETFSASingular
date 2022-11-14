@@ -58,5 +58,10 @@
     /// The minimum value a etf instrument can be traded for
     /// </summary>
     public int InstrumentMinimumTradeValue { get; set; }
+
+    /// <summary>
+    /// The maximum value a etf instrument/model portfolio can be traded for
+    /// </summary>
+    public decimal maximumTradeValue { get; set; }
   }
 }

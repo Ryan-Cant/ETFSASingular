@@ -1,7 +1,7 @@
 import { Neo } from "@singularsystems/neo-react";
 import { observer } from "mobx-react";
 import React, { Component } from "react";
-import Instrument from "../../../Models/instrument/Instrument";
+import Instrument from "../../../Models/Instruments/Instrument";
 import ProductsVM from "../Trades/ProductsVM";
 import caret from '../../../assets/img/caret.png'
 

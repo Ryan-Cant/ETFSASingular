@@ -1,7 +1,7 @@
 import { Data } from '@singularsystems/neo-core';
 import { injectable } from 'inversify';
 import Bank from '../Models/Catalogue/Bank';
-import BankAccountType from '../Models/Base/BankAccountType';
+import BankAccountType from '../Models/Catalogue/BankAccountType';
 import Country from '../Models/Catalogue/Country';
 import Province from '../Models/Catalogue/Province';
 import Region from '../Models/Catalogue/Region';
@@ -11,7 +11,7 @@ import { AppService, Types } from './AppService';
 import { DebitOrderDays } from '../Models/Base/RecurringTradeRequest';
 import TradeCost from '../Models/Base/TradeCost';
 import Strategy from '../Models/Catalogue/Strategy';
-import InstrumentProvider from '../Models/instrument/InstrumentProvider';
+import InstrumentProvider from '../Models/Instruments/InstrumentProvider';
 
 export enum LifeTime {
     Short = 30,

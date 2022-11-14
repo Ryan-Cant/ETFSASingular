@@ -1,7 +1,7 @@
 import { Neo } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
 import React from 'react';
-import UpdateIdentityCommand from '../../../Models/Investors/UpdateIdentityCommand';
+import UpdateIdentityCommand from '../../../Models/Investor/UpdateIdentityCommand';
 import { Gender } from '../../../Models/Registration/Enums/Gender';
 import { IDType } from '../../../Models/Registration/Enums/IDType';
 import { AppService, Types } from '../../../Services/AppService';

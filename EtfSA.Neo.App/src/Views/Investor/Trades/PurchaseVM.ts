@@ -1,8 +1,8 @@
 import { List, Misc, ModalUtils } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
-import Instrument from "../../../Models/instrument/Instrument";
-import InvestorOTPDetails from "../../../Models/Base/InvestorOTPDetails";
-import { Purchase, TradeRequest } from "../../../Models/Base/TradeRequest";
+import Instrument from "../../../Models/Instruments/Instrument";
+import InvestorOTPDetails from "../../../Models/Investor/InvestorOTPDetails";
+import { TradeRequest } from "../../../Models/Base/TradeRequest";
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
 import Investor from "../../../Models/Registration/Investor";
 import { AppService, Types } from '../../../Services/AppService';
@@ -12,12 +12,12 @@ import Dashboard from '../../Dashboard/Dashboard';
 import { RecurringTradeRequest } from "../../../Models/Base/RecurringTradeRequest";
 import { InfoPanelController } from "../../../App/Components/InfoPanel";
 import InvestmentInfoVM from "../../InformationPanel/Components/InvestmentInfoVM";
-import InvestorLinkedPortfolioLookup from "../../../Models/Investors/InvestorLinkedPortfolioLookup";
+import InvestorLinkedPortfolioLookup from "../../../Models/Investor/InvestorLinkedPortfolioLookup";
 import { TradeConfirmationVM } from "../../Registration/Components/TradeConfirmationComponent";
 import AccountInformationVM from "../../InformationPanel/AccountInformationVM";
 import { InvestmentType } from "../../../Models/Registration/Enums/InvestmentType";
-import { InstrumentDetail } from "../../../Models/instrument/InstrumentDetail";
 import { PaymentType } from "../../../Models/Registration/Enums/PaymentType";
+import { PurchaseInstrumentDetail } from "../../../Models/Instruments/InstrumentDetail";
 
 export default class PurchaseVM extends Views.ViewModelBase {
 
@@ -35,7 +35,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
         super(taskRunner);
     }
 
-    public tradeRequest = new TradeRequest(Purchase);
+    public tradeRequest = new TradeRequest();
     public investorOTPDetails: InvestorOTPDetails | null = null;
     public instruments = new List(Instrument);
     public hasTradeCosts: boolean = true;
@@ -85,19 +85,21 @@ export default class PurchaseVM extends Views.ViewModelBase {
         if (this.tradeRequest.selectedInstruments.length > 0) {
             this.tradeRequest.selectedInstruments.forEach(si =>
                 this.instruments.forEach(i => {
-                    i.instrumentID === si.instrumentID && si.setPurchaseValues(this.tradeRequest, i);
-                    this.hasTradeCosts = i.hasTradeCosts;
+                    if (i.instrumentID === si.instrumentID) {
+                        si.setPurchaseTradeValues(this.tradeRequest, i);
+                        this.hasTradeCosts = i.hasTradeCosts;
+                    } 
                 })
             );
         } else {
-            this.tradeRequest = new TradeRequest(Purchase);
+            this.tradeRequest = new TradeRequest();
         }
     }
 
     public editBankDetails() {
         this.currentInvestorService!.investorData!.accountInformationVM.investor!.primaryBankDetails = null;
         this.currentInvestorService!.investorData!.accountInformationVM.beginEditBankDetails();
-        this.tradeRequest = new TradeRequest(Purchase);
+        this.tradeRequest = new TradeRequest();
         this.navigateToDashboard();
     }
 
@@ -115,7 +117,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
 
         if (foundInstrument) {
             if (!this.tradeRequest.selectedInstruments.find(c => c.instrumentID === foundInstrument?.instrumentID)) {
-                let instrument = new InstrumentDetail();
+                let instrument = new PurchaseInstrumentDetail();
 
                 instrument.instrumentID = foundInstrument.instrumentID;
                 instrument.instrument = foundInstrument.instrumentName;
@@ -189,7 +191,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
                     ? this.tradeConfirmation.showSuccessModal = true
                     : this.tradeConfirmation.showBankDetails = true;
 
-                this.tradeRequest = new TradeRequest(Purchase);
+                this.tradeRequest = new TradeRequest();
                 this.tradeConfirmation = new TradeConfirmationVM();
             });
         } else {

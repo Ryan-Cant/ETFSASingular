@@ -2,7 +2,7 @@ import { Neo } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
 import React from 'react';
 import ClickLink from '../../../App/Components/ClickLink';
-import InvestorTaxDetail from '../../../Models/Base/InvestorTaxDetail';
+import InvestorTaxDetail from '../../../Models/Investor/InvestorTaxDetail';
 import { YesNoList } from '../../../Models/Enums/YesNo';
 import { AppService, Types } from '../../../Services/AppService';
 

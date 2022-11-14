@@ -2,7 +2,7 @@ import { Attributes, ModelBase, NeoModel } from '@singularsystems/neo-core';
 import { injectable } from 'inversify';
 import { AppService, Types } from './AppService';
 import { InfoPanelView } from '../Views/InformationPanel/AccountInformationVM';
-import AppInvestorData from '../Models/Investors/AppInvestorData';
+import AppInvestorData from '../Models/Investor/AppInvestorData';
 import AppPortfolioData from '../Models/Portfolio/AppPortfolioData';
 
 @injectable()

@@ -2,8 +2,8 @@ import { Data, Model } from '@singularsystems/neo-core';
 import { AxiosPromise } from 'axios';
 import { injectable } from 'inversify';
 import { AppService, Types } from '../Services/AppService';
-import InvestorLookup from '../Models/Investors/InvestorLookup';
-import InvestorFicaStatusLookup from '../Models/Investors/InvestorFicaStatusLookup';
+import InvestorLookup from '../Models/Investor/InvestorLookup';
+import InvestorFicaStatusLookup from '../Models/Investor/InvestorFicaStatusLookup';
 
 export interface IInvestorQueryApiClient {
 

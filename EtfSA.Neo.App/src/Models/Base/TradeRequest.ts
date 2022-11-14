@@ -3,19 +3,15 @@ import APIModelBase from '../Library/APIModelBase';
 import { InvestmentType } from '../Registration/Enums/InvestmentType';
 import { PaymentType } from '../Registration/Enums/PaymentType';
 import TradeCost, { TradeFees } from './TradeCost';
-import { InstrumentDetail } from '../instrument/InstrumentDetail';
+import { PurchaseInstrumentDetail, SwitchInstrumentDetail } from '../Instruments/InstrumentDetail';
 import { RecurringTradeRequestPost } from './RecurringTradeRequest';
 
 @NeoModel
 export class TradeRequest extends ModelBase {
 
-    constructor(public tradeType: typeof Purchase | typeof Switch) {
-        super();
-    }
-
     public portfolioTypeID: number = 0;
-    
-    @Attributes.OnChanged<TradeRequest>(t => t.investmentTypeChange, false)
+
+    @Attributes.OnChanged<TradeRequest>(c => c.investmentTypeChange, false)
     public investmentTypeID: InvestmentType = InvestmentType.OnceOffInvestment;
 
     public paymentMethodID: PaymentType = PaymentType.EFT;
@@ -24,17 +20,12 @@ export class TradeRequest extends ModelBase {
 
     public otp: string = "";
 
-    @Attributes.Integer()
-    public fromInstrumentID: number = 0;
+    public selectedInstruments = new List(PurchaseInstrumentDetail);
 
-    public selectedInstruments = new List(InstrumentDetail);
+    // Client only properties / methods
 
     public get totalPurchaseAmount() {
         return this.selectedInstruments.sum(c => c.amount);
-    }
-
-    public get totalPercentage() {
-        return this.selectedInstruments.sum(c => c.percentage);
     }
 
     public get estimatedFinalAmount() {
@@ -43,7 +34,6 @@ export class TradeRequest extends ModelBase {
 
     public static validTradeRules: Validation.IRule | null = null;
 
-    // Client only properties / methods
     @Attributes.NoTracking()
     public tradeCosts = new TradeCost();
 
@@ -62,29 +52,15 @@ export class TradeRequest extends ModelBase {
     @Attributes.NoTracking()
     public hasAcceptedDebitOrderAuthority: boolean = false;
 
-    @Attributes.NoTracking()
-    public maximumInstrumentTradeValue: number = 150000;
-    
+
     private investmentTypeChange() {
         if (this.investmentTypeID === InvestmentType.RecurringInvestment) {
             this.paymentMethodID = PaymentType.OnceOffCollection;
         }
     }
 
-    public amountExceedsAvailable() {
-        if (this.valueAvailable < (this.selectedInstruments.sum(c => c.amount) || this.selectedInstruments.sum(c => c.percentage))) {
-            return true;
-        }
-
-        return false;
-    }
-
     public toPurchase(): Purchase {
         return Purchase.mapFrom(this);
-    }
-
-    public toSwitch(): Purchase {
-        return Switch.mapFrom(this);
     }
 
     public toRecurringTradeRequest(): RecurringTradeRequestPost {
@@ -94,7 +70,13 @@ export class TradeRequest extends ModelBase {
         recurringTradeRequest.debitOrderDay = this.debitOrderDay;
         recurringTradeRequest.otp = this.otp;
 
-        this.selectedInstruments.forEach(c => recurringTradeRequest.selectedInstruments.push({ instrumentID: c.instrument, amount: c.amount } as InstrumentDetail));
+        this.selectedInstruments.forEach(c => {
+            let instrument = new PurchaseInstrumentDetail();
+
+            instrument.instrumentID = c.instrumentID;
+            instrument.amount = c.amount;
+            recurringTradeRequest.selectedInstruments.push(instrument);
+        });
 
         return recurringTradeRequest;
     }
@@ -113,22 +95,17 @@ export class TradeRequest extends ModelBase {
     }
 
     validTradeRules(rule: Validation.IRuleContext): void {
-
-        if (this.tradeType === Switch) {
-            if (this.fromInstrumentID == 0) {
-                rule.addError("Please choose an instrument to switch from");
-            }
-
-            if (this.selectedInstruments.sum(c => c.amount) > this.valueAvailable) {
-                rule.addError("The total withdrawal amount exceeds the available holdings. Please enter lower amounts");
-            }
+        if (this.selectedInstruments.length === 0) {
+            rule.addError("Please choose an instrument to purchase.");
         } else {
-            if (this.investmentTypeID === InvestmentType.RecurringInvestment && this.debitOrderDay === 0) {
-                rule.addError("Please select debit order day");
+            if (this.selectedInstruments.some(c => c.amount <= 0)) {
+                rule.addError("The amounts entered are too low. Please enter higher amounts.");
             }
-
-            if (this.paymentMethodID === PaymentType.OnceOffCollection && this.selectedInstruments.some(c => c.amount > this.maximumInstrumentTradeValue)) {
-                rule.addError(`Please ensure the amount for each instrument has a maximum of ${NumberUtils.format(150000, Misc.NumberFormat.CurrencyDecimals)}`);
+            if (this.paymentMethodID === PaymentType.OnceOffCollection && this.selectedInstruments.some(c => c.amount > this.tradeCosts.maximumTradeValue)) {
+                rule.addError(`The entered amount is above the ${NumberUtils.format(this.tradeCosts.maximumTradeValue, Misc.NumberFormat.CurrencyDecimals)} limit.`);
+            }
+            if (this.investmentTypeID === InvestmentType.RecurringInvestment && this.debitOrderDay === 0) {
+                rule.addError("The debit order day is required.");
             }
         }
     }
@@ -159,7 +136,7 @@ export class Purchase extends APIModelBase {
 
     public otp: string = "";
 
-    public selectedInstruments = new List(InstrumentDetail);
+    public selectedInstruments = new List(PurchaseInstrumentDetail);
 
     // Client only properties / methods
 }
@@ -212,7 +189,7 @@ export class Switch extends APIModelBase {
     @Attributes.Integer()
     public instrumentID_From: number = 0;
 
-    public selectedInstruments = new List(InstrumentDetail);
+    public selectedInstruments = new List(SwitchInstrumentDetail);
 
     @Attributes.Float()
     public amount: number = 0;
@@ -266,20 +243,20 @@ export class Switch extends APIModelBase {
         }
     }
 
-    // public setTradeFees() {
-    //     var totalInstrumentToTradeFees = new TradeFees();
+    public setTradeFees() {
+        var totalInstrumentToTradeFees = new TradeFees();
 
-    //     // Calculate fees for each instrument to
-    //     this.selectedInstruments.forEach(e => {
-    //         totalInstrumentToTradeFees.brokerage = totalInstrumentToTradeFees.brokerage + e.tradeFees.brokerage;
-    //         totalInstrumentToTradeFees.vat = totalInstrumentToTradeFees.vat + e.tradeFees.vat;
-    //         totalInstrumentToTradeFees.strateFee = totalInstrumentToTradeFees.strateFee + e.tradeFees.strateFee;
-    //     });
+        // Calculate fees for each instrument to
+        this.selectedInstruments.forEach(e => {
+            totalInstrumentToTradeFees.brokerage = totalInstrumentToTradeFees.brokerage + e.tradeFees.brokerage;
+            totalInstrumentToTradeFees.vat = totalInstrumentToTradeFees.vat + e.tradeFees.vat;
+            totalInstrumentToTradeFees.strateFee = totalInstrumentToTradeFees.strateFee + e.tradeFees.strateFee;
+        });
 
-    //     // Calculate fees for the instrument from
-    //     this.tradeFees = this.hasTradeCosts ? this.tradeCosts.getFees(this.amount) : new TradeFees();
-    //     this.tradeFees.brokerage = this.tradeFees.brokerage + totalInstrumentToTradeFees.brokerage;
-    //     this.tradeFees.vat = this.tradeFees.vat + totalInstrumentToTradeFees.vat;
-    //     this.tradeFees.strateFee = this.tradeFees.strateFee + totalInstrumentToTradeFees.strateFee;
-    // }
+        // Calculate fees for the instrument from
+        this.tradeFees = this.hasTradeCosts ? this.tradeCosts.getFees(this.amount) : new TradeFees();
+        this.tradeFees.brokerage = this.tradeFees.brokerage + totalInstrumentToTradeFees.brokerage;
+        this.tradeFees.vat = this.tradeFees.vat + totalInstrumentToTradeFees.vat;
+        this.tradeFees.strateFee = this.tradeFees.strateFee + totalInstrumentToTradeFees.strateFee;
+    }
 }

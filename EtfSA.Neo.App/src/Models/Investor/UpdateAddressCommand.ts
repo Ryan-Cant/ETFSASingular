@@ -1,5 +1,5 @@
 import { NeoModel, Validation, ValueObject, Rules } from '@singularsystems/neo-core';
-import InvestorAddressDetail from '../Base/InvestorAddressDetail';
+import InvestorAddressDetail from './InvestorAddressDetail';
 
 @NeoModel
 export default class UpdateAddressCommand extends ValueObject {

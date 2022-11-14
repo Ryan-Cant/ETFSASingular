@@ -1,12 +1,12 @@
 import { NeoModel } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
 import { InfoPanelController } from "../../../App/Components/InfoPanel";
-import { InstrumentDetail } from "../../../Models/instrument/InstrumentDetail";
+import { PurchaseInstrumentDetail } from "../../../Models/Instruments/InstrumentDetail";
 import { RecurringTradeRequest, RecurringTradeRequestDetail, RecurringTradeRequestPost } from "../../../Models/Base/RecurringTradeRequest";
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
-import InvestorLinkedPortfolioLookup from "../../../Models/Investors/InvestorLinkedPortfolioLookup";
+import InvestorLinkedPortfolioLookup from "../../../Models/Investor/InvestorLinkedPortfolioLookup";
 import { AppService, Types } from "../../../Services/AppService";
-import Instrument from "../../../Models/instrument/Instrument";
+import Instrument from "../../../Models/Instruments/Instrument";
 import { InvestableType } from "../../../Models/Base/Enums/InvestableType";
 
 @NeoModel
@@ -60,7 +60,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
     }
 
     public async editDebitOrder(debitOrder: RecurringTradeRequestDetail) {
-        let instrumentDetail = new InstrumentDetail();
+        let instrumentDetail = new PurchaseInstrumentDetail();
 
         this.editingDebitOrder = RecurringTradeRequestPost.mapFrom<RecurringTradeRequestPost>(debitOrder);
         // adding this manually since mapFrom() won't because of the property name mismatch

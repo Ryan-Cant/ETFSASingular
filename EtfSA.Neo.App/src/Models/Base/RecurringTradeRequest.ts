@@ -1,6 +1,6 @@
 import { Attributes, List, LookupBase, NeoModel, Validation } from '@singularsystems/neo-core';
 import ApiModelBase from '../ApiModelBase';
-import { InstrumentDetail } from '../instrument/InstrumentDetail';
+import { PurchaseInstrumentDetail } from '../Instruments/InstrumentDetail';
 import TradeCost, { TradeFees } from './TradeCost';
 
 @NeoModel
@@ -61,7 +61,7 @@ export class RecurringTradeRequestPost extends ApiModelBase {
     public debitOrderDay: number = 0;
 
     @Attributes.Nullable()
-    public selectedInstruments = new List(InstrumentDetail)
+    public selectedInstruments = new List(PurchaseInstrumentDetail)
 
     public otp: string = "";
 

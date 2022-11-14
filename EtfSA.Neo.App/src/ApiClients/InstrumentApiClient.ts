@@ -2,7 +2,7 @@ import { Data, Model } from '@singularsystems/neo-core';
 import { AxiosPromise } from 'axios';
 import { injectable } from 'inversify';
 import { AppService, Types } from '../Services/AppService';
-import Instrument from '../Models/instrument/Instrument';
+import Instrument from '../Models/Instruments/Instrument';
 
 export interface IInstrumentApiClient extends Data.IReadApiClient<Instrument, string> {
 

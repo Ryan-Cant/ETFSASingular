@@ -1,7 +1,7 @@
 import { Neo } from '@singularsystems/neo-react';
 import React from 'react';
 import StatusImage from '../../../App/Components/StatusImage';
-import InvestorTaxDetail from '../../../Models/Base/InvestorTaxDetail';
+import InvestorTaxDetail from '../../../Models/Investor/InvestorTaxDetail';
 import TaxDetails from '../../Investor/Components/TaxDetails';
 import AccountInformationVM from '../AccountInformationVM';
 

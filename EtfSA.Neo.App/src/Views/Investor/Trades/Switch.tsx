@@ -5,7 +5,7 @@ import { Neo, NeoGrid } from "@singularsystems/neo-react";
 import NumberUtils from "@singularsystems/neo-core/dist/NumberUtils";
 import { Misc } from "@singularsystems/neo-core";
 import TradeCostDetails from "../Components/TradeCostDetails";
-import { TradeRequest } from "../../../Models/Base/TradeRequest";
+import { Switch } from "../../../Models/Base/TradeRequest";
 
 interface ISwitchProps {
     viewModel: SwitchVM;
@@ -16,12 +16,13 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
 
     public render() {
         const viewModel = this.props.viewModel;
-        const validation = viewModel.tradeRequest.validator.getRuleResult(TradeRequest.validTradeRules);
+        const validation = viewModel.currentSwitch.validator.getRuleResult(Switch.validTradeRules);
+        const amountExceedAvailable = viewModel.currentSwitch.valueAvailable < viewModel.currentSwitch.amount;
 
         return (
             <div className="transaction-page">
 
-                <h3 className="page-header">{"Switching from " + viewModel.tradeRequest.instrumentName + " to:"}</h3>
+                <h3 className="page-header">{"Switching from " + viewModel.currentSwitch.instrumentName + " to:"}</h3>
 
                 <div className="page-container mt-4">
 
@@ -29,13 +30,14 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
 
                         <div className="col-md-9">
 
-                            <Neo.Form model={viewModel.tradeRequest} onSubmit={() => viewModel.showOtp()} className="p-2">
+                            <Neo.Form model={viewModel.currentSwitch} onSubmit={() => viewModel.showOtp()} className="p-2">
+
                                 <div className="mb-3">
-                                    <NeoGrid.Grid items={viewModel.tradeRequest.selectedInstruments}
+                                    <NeoGrid.Grid items={viewModel.currentSwitch.selectedInstruments}
                                         addButton={{
                                             text: "Add Instrument",
-                                            disabled: viewModel.tradeRequest.amountExceedsAvailable(),
-                                            tooltip: viewModel.tradeRequest.amountExceedsAvailable() ? "The total withdrawal amount exceeds the available holdings. Please enter lower amounts." : ""
+                                            disabled: amountExceedAvailable,
+                                            tooltip: amountExceedAvailable ? "The total withdrawal amount exceeds the available holdings. Please enter lower amounts." : ""
                                         }}
                                         className="mb-1"
                                         footerButtons={() =>
@@ -48,10 +50,10 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                                 <NeoGrid.Column bindContext={item.meta.instrumentID} className="column-width-30" label={"Instrument To"} alignment={"left"}>
                                                     <Neo.AutoCompleteDropDown
                                                         bind={item.meta.instrumentID}
-                                                        bindDisplay={item.meta.instrument}
                                                         displayMember="instrumentName"
-                                                        onItemSelected={() => viewModel.calculateTradeFees()}
-                                                        items={viewModel.availableInstruments}
+                                                        valueMember="instrumentID"
+                                                        onItemSelected={() => viewModel.onInstrumentSelected(item)}
+                                                        items={viewModel.toInstruments}
                                                     />
                                                 </NeoGrid.Column>
                                                 <NeoGrid.Column
@@ -61,7 +63,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                                     label="%"
                                                     hidden={viewModel.isPercentage}
                                                     disabled={viewModel.checkInstrumentInd(item, viewModel.isPercentage)}
-                                                    onChange={() => viewModel.calculateTradeFees()}
+                                                    onChange={() => viewModel.recalculateSwitch(item)}
                                                 />
                                                 <NeoGrid.Column
                                                     bind={meta.amount}
@@ -69,14 +71,14 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                                     width={"20%"}
                                                     label="Amount"
                                                     disabled={viewModel.checkInstrumentInd(item, !viewModel.isPercentage)}
-                                                    onChange={() => viewModel.calculateTradeFees()}
+                                                    onChange={() => viewModel.recalculateSwitch(item)}
                                                 />
                                                 <NeoGrid.Column
                                                     display={meta.estimatedUnits}
                                                     numProps={{ format: Misc.NumberFormat.NoDecimals, zeroText: "-" }}
                                                     width={"15%"}
                                                     label="Est. Units" />
-                                                <NeoGrid.ButtonColumn showDelete onClick={() => viewModel.tradeRequest.ensureAtLeastOneInstrument()} buttonSize="sm" />
+                                                <NeoGrid.ButtonColumn showDelete onClick={() => viewModel.recalculateSwitch(item)} buttonSize="sm" />
                                             </NeoGrid.Row>
                                         )}
                                     </NeoGrid.Grid>
@@ -85,39 +87,40 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                 <div className="mb-3 ml-4">
                                     <div hidden={!viewModel.hasTradeCosts}>
                                         <h4>Total Costs for this Transaction</h4>
-                                        <TradeCostDetails tradeFees={viewModel.tradeRequest.tradeFees} />
+                                        <TradeCostDetails tradeFees={viewModel.currentSwitch.tradeFees} />
                                     </div>
 
                                     <hr />
 
                                     <div className="row" style={{ paddingBottom: "Inherit" }}>
                                         <div className="col-8">Estimated Final Amount:</div>
-                                        <div className="col-4 text-right">{NumberUtils.format(viewModel.tradeRequest.selectedInstruments.sum(c => c.amount) - viewModel.tradeRequest.tradeFees.totalFees, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
+                                        <div className="col-4 text-right">{NumberUtils.format(viewModel.currentSwitch.amount - viewModel.currentSwitch.tradeFees.totalFees, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
                                     </div>
                                 </div>
 
                                 <div className="text-right">
-                                    <Neo.Button variant="primary" isSubmit disabled={!viewModel.tradeRequest.isValid}
+                                    <Neo.Button variant="primary" isSubmit disabled={!viewModel.currentSwitch.isValid}
                                         tooltip={validation?.getDisplayInfo(true).displayText}>Confirm</Neo.Button>
                                 </div>
+
                             </Neo.Form>
                         </div>
 
                         <div className="order-first order-md-2 col-md-3 mb-3">
                             <div className="content-box">
                                 <label>Available Holdings</label>
-                                <div>{NumberUtils.format(viewModel.tradeRequest.valueAvailable ?? 0, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
+                                <div>{NumberUtils.format(viewModel.currentSwitch.valueAvailable ?? 0, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
                                 <hr />
                                 {!viewModel.isPercentage &&
                                     <div>
                                         <label>Total Switch %</label>
-                                        <div className={viewModel.tradeRequest.amountExceedsAvailable() ? "error-text" : ""}>
-                                            {NumberUtils.format(viewModel.tradeRequest.totalPercentage, Misc.NumberFormat.PercentDecimals, "%")}</div>
+                                        <div className={amountExceedAvailable ? "error-text" : ""}>
+                                            {NumberUtils.format(viewModel.totalPercentage ?? 0, Misc.NumberFormat.PercentDecimals, "%")}</div>
                                         <hr />
                                     </div>}
                                 <label>Total Switch Amount</label>
-                                <div className={viewModel.tradeRequest.amountExceedsAvailable() ? "error-text" : ""}>
-                                    {NumberUtils.format(viewModel.tradeRequest.totalPurchaseAmount ?? 0, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
+                                <div className={amountExceedAvailable ? "error-text" : ""}>
+                                    {NumberUtils.format(viewModel.currentSwitch.amount ?? 0, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
                             </div>
                         </div>
                     </div>
