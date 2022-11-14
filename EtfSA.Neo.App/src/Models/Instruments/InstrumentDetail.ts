@@ -4,7 +4,6 @@ import TradeCost, { TradeFees } from "../Base/TradeCost";
 import { Switch, TradeRequest } from '../Base/TradeRequest';
 import Instrument from "./Instrument";
 
-
 class InstrumentDetail extends ModelBase {
     public instrumentID: number | null = null;
 
@@ -55,7 +54,6 @@ class InstrumentDetail extends ModelBase {
         rules.failWhen(c => c.estimatedUnits < c.minimumEstimatedUnits, `Estimated units need to be more than ${this.minimumEstimatedUnits}, please increase the amount for this instrument or choose a different instrument.`)
     }
 }
-
 
 @NeoModel
 export class SwitchInstrumentDetail extends InstrumentDetail {

@@ -40,7 +40,7 @@
     public class Switch : APIModelBase
     {
       public int PortfolioTypeID { get; set; }
-      public int FromInstrumentID { get; set; }
+      public int InstrumentID_From { get; set; }
       public List<InstrumentDetail> SelectedInstruments { get; set; }
       public decimal Amount { get; set; }
       public string OTP { get; set; }
