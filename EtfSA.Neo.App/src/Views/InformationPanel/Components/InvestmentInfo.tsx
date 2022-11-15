@@ -95,12 +95,13 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
         return (
             <div>
                 {!debitOrder.hasSentOtp &&
-                    <Neo.Form model={debitOrder} onSubmit={() => viewModel.confirmChangeDebitOrder()}>
+                    <Neo.Form model={debitOrder} onSubmit={ () => viewModel.confirmChangeDebitOrder()}>
                         <h4 className="mb-0">{debitOrder.instrumentName}</h4> 
                         <span className="text-muted">{viewModel.portfolio.portfolioType} investment</span>
 
                         <div className="my-3">
-                            <Neo.FormGroupInline xs={6} label="Monthly Investment" bind={debitOrder.meta.amount} prependText="R" />
+                            <Neo.FormGroupInline xs={6} label="Monthly Investment" bind={debitOrder.meta.amount} prependText="R" 
+                                onChange={() => viewModel.debitOrderEstimatedUnits()}/>
                         </div>
                         
                         <div className="brokerage-section">
@@ -112,18 +113,18 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
                         
                         <div className="text-right mt-3">
                             <Neo.Button variant="light" onClick={() => viewModel.panelController.back()}>Cancel</Neo.Button>
-                            <Neo.Button isSubmit className="ml-2" disabled={!debitOrder.isDirty}>Submit</Neo.Button>
+                            <Neo.Button isSubmit className="ml-2" disabled={!(debitOrder.isDirty && debitOrder.isValid)}>Submit</Neo.Button>
                         </div>
                     </Neo.Form>}
 
                 {debitOrder.hasSentOtp &&
-                    <Neo.Form model={debitOrder} onSubmit={() => viewModel.submitChangeDebitOrder()}>
+                    <Neo.Form model={debitOrder}>
                         <p>
                             You have been sent a one time pin. Please enter it below in order to change your debit order.
                         </p>
                         <Neo.FormGroup bind={debitOrder.meta.otp} label="One time pin" />
 
-                        <Neo.Button isSubmit>Submit</Neo.Button>
+                        <Neo.Button onClick={() => viewModel.submitChangeDebitOrder()}>Submit</Neo.Button>
                     </Neo.Form>}
             </div>
         )

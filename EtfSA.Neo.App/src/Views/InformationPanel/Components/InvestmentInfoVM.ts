@@ -1,7 +1,8 @@
 import { NeoModel } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
 import { InfoPanelController } from "../../../App/Components/InfoPanel";
-import { SelectedInstrument } from "../../../Models/Base/Instrument";
+import { InvestableType } from "../../../Models/Base/Enums/InvestableType";
+import Instrument, { SelectedInstrument } from "../../../Models/Base/Instrument";
 import { RecurringTradeRequest, RecurringTradeRequestDetail, RecurringTradeRequestPost } from "../../../Models/Base/RecurringTradeRequest";
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
 import InvestorLinkedPortfolioLookup from "../../../Models/Investors/InvestorLinkedPortfolioLookup";
@@ -16,6 +17,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
         private apiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
         private notificationService = AppService.get(Types.Neo.UI.GlobalNotifications),
         private debitOrderApiClient = AppService.get(Types.ApiClients.RecurringTradeRequestApiClient),
+        private investorService = AppService.get(Types.Services.CurrentInvestorService),
         public appDataCache = AppService.get(Types.Services.AppDataCache),
         private otpService = AppService.get(Types.Services.OtpService)) {
         super();
@@ -35,6 +37,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
 
     public debitOrderDetails: RecurringTradeRequest | null = null;
     public editingDebitOrder: RecurringTradeRequestPost | null = null;
+    public instrument: Instrument | null = null
 
     public async initialise() {
 
@@ -57,7 +60,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
 
     public async editDebitOrder(debitOrder: RecurringTradeRequestDetail) {
         let selectedInstrument = new SelectedInstrument();
-
+        
         this.editingDebitOrder = RecurringTradeRequestPost.mapFrom<RecurringTradeRequestPost>(debitOrder);
         // adding this manually since mapFrom() won't because of the property name mismatch
         selectedInstrument.instrumentID = debitOrder.instrumentID;
@@ -65,8 +68,20 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
 
         this.editingDebitOrder.selectedInstruments.push(selectedInstrument);
         this.editingDebitOrder.tradeCosts = await this.appDataCache.tradeCosts.getDataAsync();
-
+        
+        this.instrument = (await this.investorService.portfolioData?.fetchInstruments()!).find(c => c.instrumentID === debitOrder.instrumentID)!;
         this.panelController.forward("EditDebitOrder");
+    }
+
+    public debitOrderEstimatedUnits() {
+        let currentInstrument = this.editingDebitOrder!.selectedInstruments[0]
+        let estimatedUnitsCalculation = (this.editingDebitOrder!.amount - this.editingDebitOrder!.fees.totalFees) / this.instrument!.buyPrice;
+        
+        if (this.instrument?.investableTypeID === InvestableType.Instrument) {
+          currentInstrument.estimatedUnits = this.instrument.buyPrice > 0 ? Math.floor(estimatedUnitsCalculation) : 0;
+        } else {
+            currentInstrument.estimatedUnits = 0;
+        }
     }
 
     public async confirmChangeDebitOrder() {
@@ -82,6 +97,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
     }
 
     public submitChangeDebitOrder() {
+
         this.taskRunner.run(async () => {
             if (this.editingDebitOrder) {
                 this.editingDebitOrder!.selectedInstruments[0]!.amount = this.editingDebitOrder?.amount;

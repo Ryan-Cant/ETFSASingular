@@ -9,13 +9,14 @@ import { AppService, Types } from '../../../Services/AppService';
 import StringConstants from "../../../Services/StringConstants";
 import ProductView from "./Product";
 import Dashboard from '../../Dashboard/Dashboard';
-import { DebitOrderDays, RecurringTradeRequest } from "../../../Models/Base/RecurringTradeRequest";
+import { RecurringTradeRequest } from "../../../Models/Base/RecurringTradeRequest";
 import { InfoPanelController } from "../../../App/Components/InfoPanel";
 import InvestmentInfoVM from "../../InformationPanel/Components/InvestmentInfoVM";
 import InvestorLinkedPortfolioLookup from "../../../Models/Investors/InvestorLinkedPortfolioLookup";
 import { TradeConfirmationVM } from "../../Registration/Components/TradeConfirmationComponent";
 import AccountInformationVM from "../../InformationPanel/AccountInformationVM";
 import { InvestmentType } from "../../../Models/Registration/Enums/InvestmentType";
+import { PaymentType } from "../../../Models/Registration/Enums/PaymentType";
 
 export default class PurchaseVM extends Views.ViewModelBase {
 
@@ -50,26 +51,32 @@ export default class PurchaseVM extends Views.ViewModelBase {
 
     public async load(instrumentCode: string) {
         this.portfolio = this.currentInvestorService.investorData!.selectedPortfolio;
-        this.tradeRequest.portfolioTypeID = this.portfolio!.portfolioTypeID;
         this.accountInformation = this.currentInvestorService.investorData?.accountInformationVM!;
         this.instruments = await this.currentInvestorService.portfolioData?.fetchInstruments()!;
 
         this.preloadInstrument(instrumentCode);
+        this.appDataCache.debitOrderDays.get();
 
         let results = await this.taskRunner.waitForAll({
             tc: this.appDataCache.tradeCosts.getDataAsync(),
             rtr: this.recurringTradeRequestApiClient.getRecurringTradeRequestDetails(this.portfolio?.portfolioTypeID!)
         });
 
-        this.recurringTradeRequest = RecurringTradeRequest.fromJSObject<RecurringTradeRequest>(results.rtr.data);
-        this.tradeRequest.debitOrderDay = this.recurringTradeRequest.debitOrderDay;
+        this.tradeRequest.portfolioTypeID = this.portfolio!.portfolioTypeID;
         this.tradeRequest.tradeCosts = results.tc;
 
-        if (!this.investorOTPDetails && !this.accountInformation.investor) {
+        if (results.rtr.data) {
+            this.recurringTradeRequest = RecurringTradeRequest.fromJSObject<RecurringTradeRequest>(results.rtr.data);
+            this.tradeRequest.debitOrderDay = this.recurringTradeRequest.debitOrderDay;
+        }
+
+        if (!this.investorOTPDetails || !this.accountInformation.investor) {
             const results = await this.taskRunner.waitForAll({ otpDetails: this.investorApiClient.getInvestorOTPDetails(), investor: this.investorApiClient.getInvestor() });
 
             this.investorOTPDetails = InvestorOTPDetails.fromJSObject<InvestorOTPDetails>(results.otpDetails.data);
             this.accountInformation.investor = Investor.fromJSObject<Investor>(results.investor.data);
+        } else {
+            ModalUtils.showMessage('Error loading investor details','Please try again.');
         }
     }
 
@@ -166,11 +173,16 @@ export default class PurchaseVM extends Views.ViewModelBase {
                 if (this.tradeRequest.investmentTypeID === InvestmentType.OnceOffInvestment) {
                     await this.tradeRequestApiClient.purchase(this.tradeRequest.toPurchase().toJSObject());
                 } else {
+                    this.tradeRequest.paymentMethodID = PaymentType.OnceOffCollection
                     await this.recurringTradeRequestApiClient.postRecurringTradeRequest(this.tradeRequest.toRecurringTradeRequest().toJSObject());
                 }
 
                 this.otpService.currentModel = null;
-                this.tradeConfirmation.showBankDetails = true;
+                
+                this.tradeRequest.paymentMethodID === PaymentType.OnceOffCollection 
+                ? this.tradeConfirmation.showSuccessModal = true
+                : this.tradeConfirmation.showBankDetails = true;
+
                 this.tradeRequest = new TradeRequest();
                 this.tradeConfirmation = new TradeConfirmationVM();
             });
