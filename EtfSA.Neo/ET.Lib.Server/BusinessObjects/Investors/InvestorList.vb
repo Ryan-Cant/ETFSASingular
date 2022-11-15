@@ -71,22 +71,11 @@ Namespace Investors
       Public FetchAll As Boolean = False
       Public LatestAuthInd As Boolean = False
       Public UserID As Integer
-
-      <System.ComponentModel.DisplayName("ID No")>
       Public Property IDNo As String = String.Empty
-
-      <System.ComponentModel.DisplayName("First Name")>
       Public Property FirstName As String = String.Empty
-      
-      <System.ComponentModel.DisplayName("Surname")>
       Public Property Surname As String = String.Empty
-
-      <System.ComponentModel.DisplayName("Cell No")>
       Public Property CellNo As String = String.Empty
-
-      <System.ComponentModel.DisplayName("Email Address")>
       Public Property EmailAddress As String = String.Empty
-
       Public Property FetchChildren As Boolean = True
 
       Public Sub New()
