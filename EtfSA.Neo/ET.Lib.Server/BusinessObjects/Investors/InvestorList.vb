@@ -71,7 +71,21 @@ Namespace Investors
       Public FetchAll As Boolean = False
       Public LatestAuthInd As Boolean = False
       Public UserID As Integer
-      Public Property IDNo As String
+
+      <System.ComponentModel.DisplayName("ID No")>
+      Public Property IDNo As String = String.Empty
+
+      <System.ComponentModel.DisplayName("First Name")>
+      Public Property FirstName As String = String.Empty
+      
+      <System.ComponentModel.DisplayName("Surname")>
+      Public Property Surname As String = String.Empty
+
+      <System.ComponentModel.DisplayName("Cell No")>
+      Public Property CellNo As String = String.Empty
+
+      <System.ComponentModel.DisplayName("Email Address")>
+      Public Property EmailAddress As String = String.Empty
 
       Public Property FetchChildren As Boolean = True
 
@@ -124,8 +138,8 @@ Namespace Investors
 
     End Function
 
-    Public Shared Function GetInvestorList(IDNo As String) As InvestorList
-      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.IDNo = IDNo})
+    Public Shared Function GetInvestorList(IDNo As String, FirstName As String, Surname As String, CellNo As String, Email As String) As InvestorList
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.IDNo = IDNo, .FirstName = FirstName, .Surname = Surname, .CellNo = CellNo, .EmailAddress = Email})
     End Function
 
     ''' <summary>
@@ -265,6 +279,10 @@ Namespace Investors
             cm.Parameters.AddWithValue("@UserID", Singular.Misc.ZeroDBNull(crit.UserID))
             cm.Parameters.AddWithValue("@FetchAll", crit.FetchAll)
             cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
+            cm.Parameters.AddWithValue("@FirstName", crit.FirstName)
+            cm.Parameters.AddWithValue("@Surname", crit.Surname)
+            cm.Parameters.AddWithValue("@CellNo", crit.CellNo)
+            cm.Parameters.AddWithValue("@Email", crit.EmailAddress)
             cm.Parameters.AddWithValue("@LatestAuthInd", crit.LatestAuthInd)
             cm.Parameters.AddWithValue("@FetchChildren", crit.FetchChildren)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
