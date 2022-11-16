@@ -114,7 +114,7 @@
 
       With h.TableFor(Of ET.Lib.Investors.Investor)(Function(c) c.InvestorList, False, False)
         .FirstRow.AddReadOnlyColumn(Function(c) c.FirstName + " " + c.Surname, 250, "Investor Name")
-        .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo, 250, "Regitration Number")
+        .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo, 250, "Registration Number")
         .FirstRow.AddReadOnlyColumn(Function(c) c.InvestorTypeID, 250)
         .FirstRow.AddReadOnlyColumn(Function(c) c.CellNo, 250)
         .FirstRow.AddReadOnlyColumn(Function(c) c.EmailAddress, 250)
@@ -244,12 +244,18 @@
   <script type="text/javascript">
 
     function Find() {
-      if (CheckCriteria()) {
+      if (HasCriteria()) {
         ViewModel.SelectedInvestor.Set(null);
-        Singular.AddMessage(2, 'None of the search criteria have been completed', 'Please enter at least one set of criteria in order to search for the relevant investor.').Fade(8000);
+        Singular.AddMessage(2, 'Investor Search', 'Please populate at least one of the search criteria...').Fade(8000);
       }
       else {
-        ViewModel.CallServerMethod('FindInvestor', { IDNo: ViewModel.InvestorCriteria().IDNo().trim(), FirstName: ViewModel.InvestorCriteria().FirstName().trim(), Surname: ViewModel.InvestorCriteria().Surname().trim(), CellNo: ViewModel.InvestorCriteria().CellNo().trim(), Email: ViewModel.InvestorCriteria().EmailAddress().trim(), ShowLoadingBar: true }, function (result) {
+        ViewModel.CallServerMethod('FindInvestor', {
+          IDNo: ViewModel.InvestorCriteria().IDNo().trim(),
+          FirstName: ViewModel.InvestorCriteria().FirstName().trim(),
+          Surname: ViewModel.InvestorCriteria().Surname().trim(),
+          CellNo: ViewModel.InvestorCriteria().CellNo().trim(),
+          Email: ViewModel.InvestorCriteria().EmailAddress().trim(), ShowLoadingBar: true
+        }, function (result) {
           if (result.Success) {
             ViewModel.InvestorList.Set(result.Data)
           } else {
@@ -269,7 +275,7 @@
       });
     }
 
-    function CheckCriteria() {
+    function HasCriteria() {
       if(ViewModel.InvestorCriteria().Serialise()) {
         if (ViewModel.InvestorCriteria().FirstName().trim() == ""
             && ViewModel.InvestorCriteria().Surname().trim() == ""
