@@ -8,7 +8,7 @@ import AccountAddressInfo, { AccountAddressEditModal } from './Components/Accoun
 import { BankDetailsInfo, ThirdPartyBankDetailsInfo, BankDetailsEditModal, ThirdPartyBankDetailsEditModal } from './Components/BankDetailsInfo';
 import TaxInfo, { TaxDetailsEditModal } from './Components/TaxInfo';
 import { PortfolioType } from '../../Models/Portfolio/PortfolioType';
-import InvestorLookup from '../../Models/Investor/InvestorLookup';
+import InvestorLookup from '../../Models/Investors/InvestorLookup';
 import { EnumHelper } from '@singularsystems/neo-core';
 import InvestmentInfo from './Components/InvestmentInfo';
 import { PortfolioSign } from '../../Models/Registration/Portfolio';

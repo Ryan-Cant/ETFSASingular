@@ -1,7 +1,7 @@
 import { List, Misc, ModalUtils } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
 import Instrument from "../../../Models/Instruments/Instrument";
-import InvestorOTPDetails from "../../../Models/Investor/InvestorOTPDetails";
+import InvestorOTPDetails from "../../../Models/Investors/InvestorOTPDetails";
 import { TradeRequest } from "../../../Models/Base/TradeRequest";
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
 import Investor from "../../../Models/Registration/Investor";
@@ -12,7 +12,7 @@ import Dashboard from '../../Dashboard/Dashboard';
 import { RecurringTradeRequest } from "../../../Models/Base/RecurringTradeRequest";
 import { InfoPanelController } from "../../../App/Components/InfoPanel";
 import InvestmentInfoVM from "../../InformationPanel/Components/InvestmentInfoVM";
-import InvestorLinkedPortfolioLookup from "../../../Models/Investor/InvestorLinkedPortfolioLookup";
+import InvestorLinkedPortfolioLookup from "../../../Models/Investors/InvestorLinkedPortfolioLookup";
 import { TradeConfirmationVM } from "../../Registration/Components/TradeConfirmationComponent";
 import AccountInformationVM from "../../InformationPanel/AccountInformationVM";
 import { InvestmentType } from "../../../Models/Registration/Enums/InvestmentType";
@@ -38,7 +38,6 @@ export default class PurchaseVM extends Views.ViewModelBase {
     public tradeRequest = new TradeRequest();
     public investorOTPDetails: InvestorOTPDetails | null = null;
     public instruments = new List(Instrument);
-    public hasTradeCosts: boolean = true;
     public recurringTradeRequest: RecurringTradeRequest | null = null;
     public panelController = new InfoPanelController();
     public investmentVM: InvestmentInfoVM | null = null;
@@ -82,18 +81,13 @@ export default class PurchaseVM extends Views.ViewModelBase {
     }
 
     public calculateTradeFees() {
-        if (this.tradeRequest.selectedInstruments.length > 0) {
-            this.tradeRequest.selectedInstruments.forEach(si =>
-                this.instruments.forEach(i => {
-                    if (i.instrumentID === si.instrumentID) {
-                        si.setPurchaseTradeValues(this.tradeRequest, i);
-                        this.hasTradeCosts = i.hasTradeCosts;
-                    } 
-                })
-            );
-        } else {
-            this.tradeRequest = new TradeRequest();
-        }
+        this.tradeRequest.selectedInstruments.forEach(si => {
+            const instrument = this.instruments.find(i => i.instrumentID === si.instrumentID);
+
+            if (instrument) {
+                si.setPurchaseTradeValues(this.tradeRequest, instrument);
+            }
+        });
     }
 
     public editBankDetails() {

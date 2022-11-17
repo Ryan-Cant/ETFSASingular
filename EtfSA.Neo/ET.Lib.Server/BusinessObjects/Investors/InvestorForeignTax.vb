@@ -76,7 +76,7 @@ Namespace Investors
 
 #Region " Methods "
 
-    Public Sub UpdateFromApiModel(ApiModel As ET.Api.Models.InvestorForeignTax)
+    Public Sub UpdateFromApiModel(ApiModel As ET.Api.Models.Investors.InvestorForeignTax)
       Me.CountryID = ApiModel.CountryID
       Me.TaxNumber = ApiModel.TaxNumber
     End Sub
@@ -107,8 +107,8 @@ Namespace Investors
 
     End Function
 
-    Public Function ConvertToApiModel() As ET.Api.Models.InvestorForeignTax
-      Return New ET.Api.Models.InvestorForeignTax() With {
+    Public Function ConvertToApiModel() As ET.Api.Models.Investors.InvestorForeignTax
+      Return New ET.Api.Models.Investors.InvestorForeignTax() With {
         .CountryID = CountryID,
         .TaxNumber = TaxNumber}
     End Function

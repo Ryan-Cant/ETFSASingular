@@ -8,7 +8,7 @@ import { RegistrationState } from '../../../Models/Registration/Enums/Registrati
 // eslint-disable-next-line
 import { NotificationDuration } from '../../../Models/Enums/NotificationDuration';
 import { UpdatableAddressDetails } from '../../Investor/Components/AddressDetails';
-import UpdateAddressCommand from '../../../Models/Investor/UpdateAddressCommand';
+import UpdateAddressCommand from '../../../Models/Investors/UpdateAddressCommand';
 import Investor from '../../../Models/Registration/Investor';
 
 export interface IProofOfResidenceComponentProps {

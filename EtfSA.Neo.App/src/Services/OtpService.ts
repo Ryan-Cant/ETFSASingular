@@ -1,6 +1,6 @@
 import { ModelBase, NeoModel } from "@singularsystems/neo-core";
 import { injectable } from "inversify";
-import InvestorOTPDetails from "../Models/Investor/InvestorOTPDetails";
+import InvestorOTPDetails from "../Models/Investors/InvestorOTPDetails";
 import { AppService, Types } from "./AppService";
 
 @injectable()

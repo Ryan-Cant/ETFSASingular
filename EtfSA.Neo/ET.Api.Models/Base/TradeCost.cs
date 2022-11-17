@@ -60,8 +60,8 @@
     public int InstrumentMinimumTradeValue { get; set; }
 
     /// <summary>
-    /// The maximum value a etf instrument/model portfolio can be traded for
+    /// The maximum value a etf instrument/model portfolio can be traded for, via debit order/once off collection
     /// </summary>
-    public decimal maximumTradeValue { get; set; }
+    public decimal MaximumTradeValue { get; set; }
   }
 }

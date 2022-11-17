@@ -4,7 +4,7 @@ import { InfoPanelController } from "../../../App/Components/InfoPanel";
 import { PurchaseInstrumentDetail } from "../../../Models/Instruments/InstrumentDetail";
 import { RecurringTradeRequest, RecurringTradeRequestDetail, RecurringTradeRequestPost } from "../../../Models/Base/RecurringTradeRequest";
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
-import InvestorLinkedPortfolioLookup from "../../../Models/Investor/InvestorLinkedPortfolioLookup";
+import InvestorLinkedPortfolioLookup from "../../../Models/Investors/InvestorLinkedPortfolioLookup";
 import { AppService, Types } from "../../../Services/AppService";
 import Instrument from "../../../Models/Instruments/Instrument";
 import { InvestableType } from "../../../Models/Base/Enums/InvestableType";

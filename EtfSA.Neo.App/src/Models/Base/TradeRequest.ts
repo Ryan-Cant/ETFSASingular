@@ -35,6 +35,11 @@ export class TradeRequest extends ModelBase {
     public static validTradeRules: Validation.IRule | null = null;
 
     @Attributes.NoTracking()
+    public get hasTradeCosts() {
+        return this.selectedInstruments.sum(c => c.tradeFees.totalFees) > 0
+    }
+
+    @Attributes.NoTracking()
     public tradeCosts = new TradeCost();
 
     @Attributes.NoTracking()
@@ -51,7 +56,6 @@ export class TradeRequest extends ModelBase {
 
     @Attributes.NoTracking()
     public hasAcceptedDebitOrderAuthority: boolean = false;
-
 
     private investmentTypeChange() {
         if (this.investmentTypeID === InvestmentType.RecurringInvestment) {
@@ -84,8 +88,8 @@ export class TradeRequest extends ModelBase {
     public ensureAtLeastOneInstrument() {
         if (this.selectedInstruments.length === 0) {
             this.selectedInstruments.addNew();
-            this.calculateFees();
         }
+        this.calculateFees();
     }
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
@@ -101,7 +105,7 @@ export class TradeRequest extends ModelBase {
             if (this.selectedInstruments.some(c => c.amount <= 0)) {
                 rule.addError("The amounts entered are too low. Please enter higher amounts.");
             }
-            if (this.paymentMethodID === PaymentType.OnceOffCollection && this.selectedInstruments.some(c => c.amount > this.tradeCosts.maximumTradeValue)) {
+            if ((this.investmentTypeID === InvestmentType.RecurringInvestment || this.paymentMethodID === PaymentType.OnceOffCollection) && this.selectedInstruments.some(c => c.amount > this.tradeCosts.maximumTradeValue)) {
                 rule.addError(`The entered amount is above the ${NumberUtils.format(this.tradeCosts.maximumTradeValue, Misc.NumberFormat.CurrencyDecimals)} limit.`);
             }
             if (this.investmentTypeID === InvestmentType.RecurringInvestment && this.debitOrderDay === 0) {
@@ -115,11 +119,10 @@ export class TradeRequest extends ModelBase {
 
         this.selectedInstruments.forEach(e => {
             if (e.instrumentID !== null) {
-                let fees = this.tradeCosts.getFees(e.amount);
-
-                tradeFees.brokerage += fees.brokerage;
-                tradeFees.vat += fees.vat;
-                tradeFees.strateFee += fees.strateFee;
+                
+            tradeFees.brokerage += e.tradeFees.brokerage
+            tradeFees.strateFee += e.tradeFees.strateFee
+            tradeFees.vat += e.tradeFees.vat
             }
         });
 
@@ -189,7 +192,7 @@ export class Switch extends APIModelBase {
     @Attributes.Integer()
     public instrumentID_From: number = 0;
 
-    public selectedInstruments = new List(SwitchInstrumentDetail);
+    public switchToInstrumentDetails = new List(SwitchInstrumentDetail);
 
     @Attributes.Float()
     public amount: number = 0;
@@ -220,7 +223,7 @@ export class Switch extends APIModelBase {
     }
 
     private validTradeRules(rule: Validation.IRuleContext) {
-        if (this.selectedInstruments.length < 1) {
+        if (this.switchToInstrumentDetails.length < 1) {
             rule.addError("Please choose an instrument to switch with.");
         } else {
             if (this.amount <= 0) {
@@ -247,7 +250,7 @@ export class Switch extends APIModelBase {
         var totalInstrumentToTradeFees = new TradeFees();
 
         // Calculate fees for each instrument to
-        this.selectedInstruments.forEach(e => {
+        this.switchToInstrumentDetails.forEach(e => {
             totalInstrumentToTradeFees.brokerage = totalInstrumentToTradeFees.brokerage + e.tradeFees.brokerage;
             totalInstrumentToTradeFees.vat = totalInstrumentToTradeFees.vat + e.tradeFees.vat;
             totalInstrumentToTradeFees.strateFee = totalInstrumentToTradeFees.strateFee + e.tradeFees.strateFee;

@@ -25,10 +25,10 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
     getButtonOptions(item: PortfolioInstrumentBalance, meta: TransformMetaType<PortfolioInstrumentBalance>) {
         let options: IButtonDropDownItem[] = [{text: "Buy More", onClick: () => this.props.onPurchase(item.instrumentCode)}];
 
-        if (!item.valuePending) {
+        // if (!item.valuePending) {
             options.push({text: "Withdraw", onClick: () => this.props.onWithdraw(item.instrumentCode)});
             meta.valueAvailable.value > 0 && options.push({text: "Switch", onClick: () => this.props.onSwitch(item.instrumentCode)});
-        }
+        // }
         
         return options
     }
@@ -60,7 +60,7 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                                     <Neo.Button isOutline onClick={() => viewModel.showInstrumentGraphData(data, item.instrumentCode)}>View Graph</Neo.Button>
                                 </NeoGrid.Column>
                                 <NeoGrid.ButtonColumn>
-                                    <Neo.Button isOutline disabled={!isFicad || !isReadyToInvest} 
+                                    <Neo.Button isOutline //disabled={!isFicad || !isReadyToInvest} 
                                                 tooltip={this.addToolTip(item.valuePending ? true : false, isFicad!, isReadyToInvest!, meta.valueAvailable.value > 0)} menuItems={this.getButtonOptions(item, meta)}>Transact</Neo.Button>
                                 </NeoGrid.ButtonColumn>
                             </NeoGrid.Row>

@@ -1,7 +1,7 @@
 import { FileUtils, NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import { InfoPanelController } from '../../App/Components/InfoPanel';
-import AppInvestorData from '../../Models/Investor/AppInvestorData';
+import AppInvestorData from '../../Models/Investors/AppInvestorData';
 import StatementCriteria from '../../Models/Portfolio/StatementCriteria';
 import { AppService, Types } from '../../Services/AppService';
 

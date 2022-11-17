@@ -4,7 +4,7 @@ import React from 'react';
 import ClickLink from '../../../App/Components/ClickLink';
 import StatusImage from '../../../App/Components/StatusImage';
 import { DocumentType } from '../../../Models/Enums/DocumentType';
-import UpdateIdentityCommand from '../../../Models/Investor/UpdateIdentityCommand';
+import UpdateIdentityCommand from '../../../Models/Investors/UpdateIdentityCommand';
 import { AppService, Types } from '../../../Services/AppService';
 import AccountInformationVM from '../../InformationPanel/AccountInformationVM';
 import IdentityDetails from '../../Investor/Components/IdentityDetails';

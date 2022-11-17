@@ -134,7 +134,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                             </div>
                                         </div>
                                     }
-                                    <div hidden={!viewModel.hasTradeCosts}>
+                                    <div hidden={!viewModel.tradeRequest.hasTradeCosts}>
                                         <h4>Total Costs for this Transaction</h4>
                                         <TradeCostDetails tradeFees={viewModel.tradeRequest.tradeFees} />
                                     </div>

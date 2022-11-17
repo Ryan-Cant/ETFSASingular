@@ -1,5 +1,6 @@
 ﻿namespace ET.Api.Models
 {
+  using ET.Api.Models.Instruments;
   using System.Collections.Generic;
   using static ET.Api.Models.TradeRequests;
 

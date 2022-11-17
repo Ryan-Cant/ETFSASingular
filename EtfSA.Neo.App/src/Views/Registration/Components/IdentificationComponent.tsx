@@ -7,7 +7,7 @@ import { injectable } from 'inversify';
 import { NotificationDuration } from '../../../Models/Enums/NotificationDuration';
 import { RegistrationState } from '../../../Models/Registration/Enums/RegistrationState';
 import { IDType } from '../../../Models/Registration/Enums/IDType';
-import UpdateIdentityCommand from '../../../Models/Investor/UpdateIdentityCommand';
+import UpdateIdentityCommand from '../../../Models/Investors/UpdateIdentityCommand';
 import IdentityDetails from '../../Investor/Components/IdentityDetails';
 import Investor from '../../../Models/Registration/Investor';
 

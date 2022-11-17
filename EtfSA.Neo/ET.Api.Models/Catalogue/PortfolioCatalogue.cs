@@ -1,8 +1,9 @@
 ﻿namespace ET.Api.Models.Catalogue
 {
-  using System.Collections.Generic;
+    using System.Collections.Generic;
+    using ET.Api.Models.Instruments;
 
-  public class PortfolioCatalogue
+    public class PortfolioCatalogue
   {
     public IEnumerable<AssetClass> AssetClasses { get; set; }
 

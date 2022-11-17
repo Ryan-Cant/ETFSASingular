@@ -1,8 +1,8 @@
 ﻿namespace ET.Api.Models
 {
+  using ET.Api.Models.Instruments;
   using System;
   using System.Collections.Generic;
-  using System.Linq;
 
   public class TradeRequests
   {
@@ -41,15 +41,9 @@
     {
       public int PortfolioTypeID { get; set; }
       public int InstrumentID_From { get; set; }
-      public List<InstrumentDetail> SelectedInstruments { get; set; }
+      public List<InstrumentDetail> SwitchToInstrumentDetails { get; set; }
       public decimal Amount { get; set; }
       public string OTP { get; set; }
-    }
-
-    public class InstrumentDetail
-    {
-      public int InstrumentID { get; set; }
-      public decimal Amount { get; set; }
     }
   }
 }

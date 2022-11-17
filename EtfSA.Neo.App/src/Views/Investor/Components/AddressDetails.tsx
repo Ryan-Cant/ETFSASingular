@@ -1,8 +1,8 @@
 import { Neo } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
 import React from 'react';
-import InvestorAddressDetail from '../../../Models/Investor/InvestorAddressDetail';
-import UpdateAddressCommand from '../../../Models/Investor/UpdateAddressCommand';
+import InvestorAddressDetail from '../../../Models/Investors/InvestorAddressDetail';
+import UpdateAddressCommand from '../../../Models/Investors/UpdateAddressCommand';
 import { AppService, Types } from '../../../Services/AppService';
 
 interface IUpdatableAddressDetailsProps {

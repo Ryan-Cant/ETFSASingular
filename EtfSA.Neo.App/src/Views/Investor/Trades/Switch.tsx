@@ -17,7 +17,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
     public render() {
         const viewModel = this.props.viewModel;
         const validation = viewModel.currentSwitch.validator.getRuleResult(Switch.validTradeRules);
-        const amountExceedAvailable = viewModel.currentSwitch.valueAvailable < viewModel.currentSwitch.amount;
+        const amountExceedsAvailable = viewModel.currentSwitch.valueAvailable < viewModel.currentSwitch.amount;
 
         return (
             <div className="transaction-page">
@@ -33,11 +33,11 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                             <Neo.Form model={viewModel.currentSwitch} onSubmit={() => viewModel.showOtp()} className="p-2">
 
                                 <div className="mb-3">
-                                    <NeoGrid.Grid items={viewModel.currentSwitch.selectedInstruments}
+                                    <NeoGrid.Grid items={viewModel.currentSwitch.switchToInstrumentDetails}
                                         addButton={{
                                             text: "Add Instrument",
-                                            disabled: amountExceedAvailable,
-                                            tooltip: amountExceedAvailable ? "The total withdrawal amount exceeds the available holdings. Please enter lower amounts." : ""
+                                            disabled: amountExceedsAvailable,
+                                            tooltip: amountExceedsAvailable ? "The total withdrawal amount exceeds the available holdings. Please enter lower amounts." : ""
                                         }}
                                         className="mb-1"
                                         footerButtons={() =>
@@ -114,12 +114,12 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                 {!viewModel.isPercentage &&
                                     <div>
                                         <label>Total Switch %</label>
-                                        <div className={amountExceedAvailable ? "error-text" : ""}>
+                                        <div className={amountExceedsAvailable ? "error-text" : ""}>
                                             {NumberUtils.format(viewModel.totalPercentage ?? 0, Misc.NumberFormat.PercentDecimals, "%")}</div>
                                         <hr />
                                     </div>}
                                 <label>Total Switch Amount</label>
-                                <div className={amountExceedAvailable ? "error-text" : ""}>
+                                <div className={amountExceedsAvailable ? "error-text" : ""}>
                                     {NumberUtils.format(viewModel.currentSwitch.amount ?? 0, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
                             </div>
                         </div>

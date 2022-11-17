@@ -2,7 +2,7 @@ import { observer } from 'mobx-react';
 import React from 'react';
 import PopoverButton from '../../../App/Components/PopoverButton';
 import { AppService, Types } from "../../../Services/AppService";
-import InvestorLinkedPortfolioLookup from '../../../Models/Investor/InvestorLinkedPortfolioLookup';
+import InvestorLinkedPortfolioLookup from '../../../Models/Investors/InvestorLinkedPortfolioLookup';
 import AppLayout from '../../../Services/AppLayout';
 
 interface IInvestmentSelectionComponentProps {

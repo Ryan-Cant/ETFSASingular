@@ -1,5 +1,5 @@
 import { Attributes, DateUtils, LookupBase, Misc, ModelBase, NeoModel, Rules } from '@singularsystems/neo-core';
-import InvestorLookup from '../Investor/InvestorLookup';
+import InvestorLookup from '../Investors/InvestorLookup';
 import { OtpType } from '../Registration/Enums/OtpType';
 
 @NeoModel

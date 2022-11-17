@@ -3,7 +3,7 @@ import { IPopoverMenuItem } from '../../App/Components/PopoverButton';
 import { AppService, Types } from '../../Services/AppService';
 import Instrument from '../Instruments/Instrument';
 import PortfolioCatalogue from '../Catalogue/PortfolioCatalogue';
-import InvestorLinkedPortfolioLookup from '../Investor/InvestorLinkedPortfolioLookup';
+import InvestorLinkedPortfolioLookup from '../Investors/InvestorLinkedPortfolioLookup';
 import Distribution from '../Reporting/Distribution';
 import { GraphData, IGraphData, IGraphSeries, TimeValue } from './GraphData';
 import GraphDataCriteria, { TimeRange } from './GraphDataCriteria';

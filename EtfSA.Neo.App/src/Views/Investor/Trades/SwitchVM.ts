@@ -1,6 +1,6 @@
 import { List, Misc, ModalUtils, NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
-import InvestorOTPDetails from "../../../Models/Investor/InvestorOTPDetails";
+import InvestorOTPDetails from "../../../Models/Investors/InvestorOTPDetails";
 import TradeCost, { TradeFees } from "../../../Models/Base/TradeCost";
 import { Switch } from "../../../Models/Base/TradeRequest";
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
@@ -46,6 +46,7 @@ export default class SwitchVM extends Views.ViewModelBase {
             this.toInstruments.set(instrumentResult.data);
             var switchInstrument = this.toInstruments.find(c => c.instrumentID === this.currentSwitch.instrumentID_From);
             this.hasTradeCosts = portfolioInstrumentBalance.hasTradeCosts;
+            portfolioInstrumentBalance.valueAvailable = 1000000
 
             // Remove Instrument_From from the available switch instruments
             if (switchInstrument) {
@@ -80,18 +81,18 @@ export default class SwitchVM extends Views.ViewModelBase {
         }
 
         // Setting the switch totals before doing the calculations
-        this.currentSwitch.amount = this.currentSwitch.selectedInstruments.sum(c => c.amount);
-        this.totalPercentage = this.currentSwitch.selectedInstruments.sum(c => c.percentage);
+        this.currentSwitch.amount = this.currentSwitch.switchToInstrumentDetails.sum(c => c.amount);
+        this.totalPercentage = this.currentSwitch.switchToInstrumentDetails.sum(c => c.percentage);
         this.currentSwitch.amount = Math.trunc(this.currentSwitch.amount * 100) / 100;
         this.hasTradeCostsList = [];
 
-        if (this.currentSwitch.selectedInstruments.length > 0) {
+        if (this.currentSwitch.switchToInstrumentDetails.length > 0) {
 
-            this.currentSwitch.selectedInstruments.forEach(instrumentDetail => {
+            this.currentSwitch.switchToInstrumentDetails.forEach(instrumentDetail => {
                 var currentInstrument = new Instrument();
                 currentInstrument = this.toInstruments.find(i => i.instrumentID === instrumentDetail.instrumentID) ?? new Instrument();
                 this.hasTradeCostsList.push(currentInstrument.hasTradeCosts);
-                instrumentDetail.setSwitchTradeValues(this.currentSwitch, currentInstrument, this.isPercentage);
+                instrumentDetail.setSwitchTradeValues(this.currentSwitch, currentInstrument);
             });
 
             if (!this.hasTradeCostsList.find(c => c === true) && !this.currentSwitch.hasTradeCosts) {
@@ -108,11 +109,11 @@ export default class SwitchVM extends Views.ViewModelBase {
     public onInstrumentSelected(currentInstrumentDetail: SwitchInstrumentDetail) {
 
         // Checking if the instrument added is not already in the list of switch instruments
-        if (currentInstrumentDetail.instrumentID !== null) {
-            var duplicateCount = this.currentSwitch.selectedInstruments.filter(c => c.instrumentID === currentInstrumentDetail.instrumentID).length;
+        if (currentInstrumentDetail.instrumentID !== null && currentInstrumentDetail.instrumentID !== 0) {
+            var duplicateCount = this.currentSwitch.switchToInstrumentDetails.filter(c => c.instrumentID === currentInstrumentDetail.instrumentID).length;
             if (duplicateCount > 1) {
                 this.notifications.addDanger("Error loading instrument", "This instrument has already been chosen. Please choose another instrument.", NotificationDuration.Long);
-                this.currentSwitch.selectedInstruments.remove(currentInstrumentDetail);
+                this.currentSwitch.switchToInstrumentDetails.remove(currentInstrumentDetail);
             }
             this.recalculateSwitch(currentInstrumentDetail);
         } else {
@@ -183,10 +184,10 @@ export default class SwitchVM extends Views.ViewModelBase {
     }
 
     private setEmptySwitch() {
-        this.currentSwitch.selectedInstruments = new List(SwitchInstrumentDetail);
+        this.currentSwitch.switchToInstrumentDetails = new List(SwitchInstrumentDetail);
         this.currentSwitch.tradeFees = new TradeFees();
         this.currentSwitch.amount = 0;
-        this.currentSwitch.selectedInstruments.addNew();
+        this.currentSwitch.switchToInstrumentDetails.addNew();
         this.hasTradeCosts = this.currentSwitch.hasTradeCosts;
     }
 
@@ -197,7 +198,7 @@ export default class SwitchVM extends Views.ViewModelBase {
         this.currentSwitch.instrumentName = portfolioInstrumentBalance.instrument;
         this.currentSwitch.portfolioTypeID = this.currentInvestorService.investorData!.selectedPortfolio!.portfolioTypeID;
         this.currentSwitch.hasTradeCosts = portfolioInstrumentBalance.hasTradeCosts;
-        this.currentSwitch.selectedInstruments.addNew();
+        this.currentSwitch.switchToInstrumentDetails.addNew();
     }
 
     public navigateToDashboard(success: boolean = false) {

@@ -1,8 +1,8 @@
 import { Attributes, NeoModel, Utils, Validation } from '@singularsystems/neo-core';
-import InvestorAddressDetail from '../Investor/InvestorAddressDetail';
-import InvestorBankDetail from '../Investor/InvestorBankDetail';
-import InvestorOTPDetails from "../Investor/InvestorOTPDetails";
-import InvestorTaxDetail from '../Investor/InvestorTaxDetail';
+import InvestorAddressDetail from '../Investors/InvestorAddressDetail';
+import InvestorBankDetail from '../Investors/InvestorBankDetail';
+import InvestorOTPDetails from "../Investors/InvestorOTPDetails";
+import InvestorTaxDetail from '../Investors/InvestorTaxDetail';
 import APIModelBase from '../Library/APIModelBase';
 
 @NeoModel

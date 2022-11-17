@@ -4,7 +4,7 @@ import React from 'react';
 import ClickLink from '../../../App/Components/ClickLink';
 import StatusImage from '../../../App/Components/StatusImage';
 import { DocumentType } from '../../../Models/Enums/DocumentType';
-import UpdateAddressCommand from '../../../Models/Investor/UpdateAddressCommand';
+import UpdateAddressCommand from '../../../Models/Investors/UpdateAddressCommand';
 import { AppService, Types } from '../../../Services/AppService';
 import { AddressDetails, UpdatableAddressDetails } from '../../Investor/Components/AddressDetails';
 import AccountInformationVM from '../AccountInformationVM';

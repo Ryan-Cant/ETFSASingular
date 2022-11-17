@@ -1,14 +1,15 @@
 ﻿namespace ET.Api.Controllers
 {
-  using System;
-  using System.Collections.Generic;
-  using System.Linq;
-  using System.Web;
-  using System.Web.Http;
-  using ET.Api.Models;
-  using ET.Api.Models.Catalogue;
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Web;
+    using System.Web.Http;
+    using ET.Api.Models;
+    using ET.Api.Models.Catalogue;
+    using ET.Api.Models.Instruments;
 
-  [RoutePrefix("api/catalogue")]
+    [RoutePrefix("api/catalogue")]
   public class CatalogueController: ApiController
   {
     /// <summary>
@@ -50,7 +51,7 @@
       Model.AnnualContributionLimit = obj.AnnualContributionLimit;
       Model.ModelPortfolioMinimumTradeValue = obj.ModelPortfolioMinimumTradeValue;
       Model.InstrumentMinimumTradeValue = obj.InstrumentMinimumTradeValue;
-      Model.maximumTradeValue = obj.MaximumTradeValue;
+      Model.MaximumTradeValue = obj.MaximumTradeValue;
 
       return Model;
     }

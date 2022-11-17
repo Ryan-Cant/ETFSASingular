@@ -6,7 +6,7 @@ import { ReadOnlyBankAccountDetails } from '../Components/BankAccountDetails';
 import { ModalUtils } from '@singularsystems/neo-core/dist/Components/Modal/ModalUtils';
 import { Misc, NumberUtils } from '@singularsystems/neo-core';
 import '../../../Styles/Registration/OTPComponent.scss';
-import InvestorBankDetail from '../../../Models/Investor/InvestorBankDetail';
+import InvestorBankDetail from '../../../Models/Investors/InvestorBankDetail';
 import TradeCostDetails from "../Components/TradeCostDetails";
 
 interface IWithdrawCashProps {

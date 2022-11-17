@@ -1,21 +1,22 @@
 ﻿namespace ET.Api.Controllers
 {
-  using System;
-  using System.Collections.Generic;
-  using System.Linq;
-  using System.Net;
-  using System.Web.Http;
-  using ET.Api.Models;
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Net;
+    using System.Web.Http;
+    using ET.Api.Models;
+    using ET.Api.Models.Base;
 
-  [RoutePrefix("api/portfolio")]
-  public class PortfolioController : APIControllerBase<ET.Lib.Investors.Portfolio, ET.Lib.Investors.PortfolioList, Models.Portfolio>
+    [RoutePrefix("api/portfolio")]
+  public class PortfolioController : APIControllerBase<ET.Lib.Investors.Portfolio, ET.Lib.Investors.PortfolioList, Portfolio>
   {
     /// <summary>
     /// Returns a single Portfolio based on the PortfolioTypeID supplied.
     /// </summary>
     /// <param name="PortfolioTypeID"></param>
     [HttpGet]
-    public Models.Portfolio GetPortfolio(int PortfolioTypeID)
+    public Portfolio GetPortfolio(int PortfolioTypeID)
     {
       return GetItem(ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID));
     }
@@ -25,7 +26,7 @@
     /// </summary>
     [HttpGet]
     [Route("portfolio-list")]
-    public List<Models.Portfolio> GetPortfolioList()
+    public List<Portfolio> GetPortfolioList()
     {
       return GetList(ET.Lib.Investors.PortfolioList.GetPortfolioList());
     }
@@ -35,7 +36,7 @@
     /// </summary>
     /// <param name="Model"></param>
     [HttpPost]
-    public APIResponse PostPortfolio([System.Web.Http.FromBody()] Models.PostPortfolio Model)
+    public APIResponse PostPortfolio([System.Web.Http.FromBody()] PostPortfolio Model)
     {
       var PortfolioModel = new Models.Portfolio();
       PortfolioModel.PortfolioTypeID = Model.PortfolioTypeID;
@@ -72,7 +73,7 @@
     /// <param name="Model"></param>
     [HttpPut]
     [Route("reinvest")]
-    public void ReinvestDividends([FromBody()] Models.PortfolioReinvestDividends Model)
+    public void ReinvestDividends([FromBody()] PortfolioReinvestDividends Model)
     {
       var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID);
 
@@ -114,7 +115,7 @@
     /// <param name="Model"></param>
     [HttpPost]
     [Route("open-portfolio")]
-    public Api.APIResponse PortfolioOpen([System.Web.Http.FromBody()] Models.PortfolioSign Model)
+    public Api.APIResponse PortfolioOpen([System.Web.Http.FromBody()] PortfolioSign Model)
     {
       try
       {
