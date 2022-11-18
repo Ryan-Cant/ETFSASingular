@@ -12,6 +12,7 @@ import { DebitOrderDays } from '../Models/Base/RecurringTradeRequest';
 import TradeCost from '../Models/Base/TradeCost';
 import Strategy from '../Models/Catalogue/Strategy';
 import InstrumentProvider from '../Models/Instruments/InstrumentProvider';
+import SourceOfFunds from '../Models/Catalogue/SourceOfFunds';
 
 export enum LifeTime {
     Short = 30,
@@ -53,4 +54,5 @@ export class AppDataService extends Data.CachedDataService {
     public regions = new Data.CallbackDataSource(async () => (await this.getPortfolioCatalogue()).regions, [] as Region[]);
     public strategies = new Data.CallbackDataSource(async () => (await this.getPortfolioCatalogue()).strategies, [] as Strategy[]);
     public providers = new Data.CallbackDataSource(async () => (await this.getPortfolioCatalogue()).instrumentProviders, [] as InstrumentProvider[]);
+    public sourceOfFunds = new Data.CallbackDataSource(async () => (await this.getPortfolioCatalogue()).sourceOfFunds, [] as SourceOfFunds[]);
 }

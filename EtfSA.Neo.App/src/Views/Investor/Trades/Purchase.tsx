@@ -10,6 +10,7 @@ import PurchaseVM from "./PurchaseVM";
 import ClickLink from "../../../App/Components/ClickLink";
 import TradeConfirmationComponent from "../../Registration/Components/TradeConfirmationComponent";
 import BreadCrumb from "../../../App/Components/BreadCrumb";
+import SourceOfFunds from "../../../Models/Catalogue/SourceOfFunds";
 
 class PurchaseParams {
     instrumentCode = {};
@@ -27,6 +28,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
     constructor(props: any) {
         super("Buys", PurchaseVM, props);
     }
+    public showFreeTextInput: boolean = true;
 
     public getBreadCrumbList() {
         const breadcrumbs = super.getBreadCrumbList();
@@ -45,10 +47,17 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
         }
     }
 
+    public showHideFreeTextInput(item: SourceOfFunds) {
+        this.showFreeTextInput = item.requiresFreeText;
+    }
+
     render() {
         const viewModel = this.viewModel;
         const validation = viewModel.tradeRequest.validator.getRuleResult(TradeRequest.validTradeRules);
         const debitOrderDays = viewModel.appDataCache.debitOrderDays.currentData;
+        const sourceOfFunds = viewModel.appDataCache.sourceOfFunds.data;
+        console.log(sourceOfFunds);
+        
 
         return (
             <div className="transaction-page">
@@ -58,7 +67,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                     <div className="row">
                         <div className="col-md-9">
                             <div className="row">
-                                <div className="fieldset-content-box ml-3 col-5" key={viewModel.tradeRequest.meta.investmentTypeID.uniqueID}>
+                                <div className="fieldset-content-box ml-3 col-4" key={viewModel.tradeRequest.meta.investmentTypeID.uniqueID}>
                                     <label>{"Investment Type"}</label>
                                     <fieldset>
                                         <Neo.RadioList
@@ -68,7 +77,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                         />
                                     </fieldset>
                                 </div>
-                                <div className="fieldset-content-box ml-4 col-5">
+                                <div className="fieldset-content-box ml-4 col-4">
                                     <label>{viewModel.tradeRequest.investmentTypeID === InvestmentType.OnceOffInvestment ? "Payment Type" : "Debit Order Date"}</label>
                                     {viewModel.tradeRequest.investmentTypeID === InvestmentType.OnceOffInvestment
                                         ?
@@ -88,6 +97,17 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                             />
                                         </fieldset>
                                     }
+                                </div>
+                                <div className="fieldset-content-box ml-3 col-4" key={viewModel.tradeRequest.meta.sourceOfFundsID.uniqueID}>
+                                    <label>{"Source of Funds"}</label>
+                                    <fieldset>
+                                        <Neo.FormGroup bind={viewModel.tradeRequest.meta.sourceOfFundsID}
+                                            select={{ 
+                                                items: sourceOfFunds, 
+                                                displayMember: "sourceOfFundsName", 
+                                                onItemSelected: (i) => this.showHideFreeTextInput(i!)}} />
+                                        <Neo.FormGroup bind={viewModel.tradeRequest.meta.sourceOfFundsText} hidden={this.showFreeTextInput} />
+                                    </fieldset>
                                 </div>
                             </div>
                             <hr />

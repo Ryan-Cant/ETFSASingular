@@ -12,5 +12,7 @@
     public IEnumerable<InstrumentProvider> InstrumentProviders { get; set; }
 
     public IEnumerable<Strategy> Strategies { get; set; }
+
+    public IEnumerable<SourceOfFunds> SourceOfFunds { get; set; }
   }
 }

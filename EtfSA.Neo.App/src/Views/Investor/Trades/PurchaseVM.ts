@@ -56,7 +56,9 @@ export default class PurchaseVM extends Views.ViewModelBase {
 
         this.preloadInstrument(instrumentCode);
         this.appDataCache.debitOrderDays.get();
+        await this.appDataCache.sourceOfFunds.fetchInitial();
 
+        console.log(this.appDataCache.sourceOfFunds.data)
         let results = await this.taskRunner.waitForAll({
             tc: this.appDataCache.tradeCosts.getDataAsync(),
             rtr: this.recurringTradeRequestApiClient.getRecurringTradeRequestDetails(this.portfolio?.portfolioTypeID!)

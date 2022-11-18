@@ -165,6 +165,8 @@
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestor.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\SourceOfFund.vb" />
+    <Compile Include="BusinessObjects\Maintenance\SourceOfFundList.vb" />
     <Compile Include="BusinessObjects\Reporting\RODistribution.vb" />
     <Compile Include="BusinessObjects\Reporting\RODistributionList.vb" />
     <Compile Include="BusinessObjects\Maintenance\AssetClass.vb" />

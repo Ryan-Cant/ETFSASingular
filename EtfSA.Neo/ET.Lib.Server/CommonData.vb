@@ -230,6 +230,15 @@ Public Class CommonData
       End Get
     End Property
 
+    Public ReadOnly Property SourceOfFundsList As Maintenance.SourceOfFundList
+      Get
+        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.SourceOfFundsList,
+                            Function()
+                              Return Maintenance.SourceOfFundList.GetSourceOfFundList
+                            End Function)
+      End Get
+    End Property
+
     Public ReadOnly Property ROInstrumentTypeList As Maintenance.ROInstrumentTypeList
       Get
         Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentTypeList,

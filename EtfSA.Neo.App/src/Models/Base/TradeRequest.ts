@@ -22,6 +22,10 @@ export class TradeRequest extends ModelBase {
 
     public selectedInstruments = new List(PurchaseInstrumentDetail);
 
+    public sourceOfFundsID: number | null = null
+    
+    public sourceOfFundsText: string = ""
+
     // Client only properties / methods
 
     public get totalPurchaseAmount() {
