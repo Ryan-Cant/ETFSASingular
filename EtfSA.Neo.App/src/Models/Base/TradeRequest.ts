@@ -36,7 +36,7 @@ export class TradeRequest extends ModelBase {
 
     @Attributes.NoTracking()
     public get hasTradeCosts() {
-        return this.selectedInstruments.sum(c => c.tradeFees.totalFees) > 0
+        return this.selectedInstruments.sum(c => c.tradeFees.totalFees) > 0;
     }
 
     @Attributes.NoTracking()
@@ -119,10 +119,9 @@ export class TradeRequest extends ModelBase {
 
         this.selectedInstruments.forEach(e => {
             if (e.instrumentID !== null) {
-                
-            tradeFees.brokerage += e.tradeFees.brokerage
-            tradeFees.strateFee += e.tradeFees.strateFee
-            tradeFees.vat += e.tradeFees.vat
+                tradeFees.brokerage += e.tradeFees.brokerage;
+                tradeFees.strateFee += e.tradeFees.strateFee;
+                tradeFees.vat += e.tradeFees.vat;
             }
         });
 

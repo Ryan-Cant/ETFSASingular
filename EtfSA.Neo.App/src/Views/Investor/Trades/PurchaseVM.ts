@@ -86,6 +86,9 @@ export default class PurchaseVM extends Views.ViewModelBase {
 
             if (instrument) {
                 si.setPurchaseTradeValues(this.tradeRequest, instrument);
+            } else {
+                // Instrument in the dropdown was cleared.
+                this.tradeRequest.calculateFees();
             }
         });
     }

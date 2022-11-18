@@ -50,7 +50,6 @@ class InstrumentDetail extends ModelBase {
 
     public setTradeValues(instrument: Instrument, tradeCosts: TradeCost) {
 
-        this.amount = Math.round(this.amount * 100) / 100;
         this.instrumentMinimumTradeValue = tradeCosts.instrumentMinimumTradeValue;
         this.modelPortfolioMinimumTradeValue = tradeCosts.modelPortfolioMinimumTradeValue;
 
@@ -62,6 +61,7 @@ class InstrumentDetail extends ModelBase {
         }
         
         this.minimumTradeValue = this.minimumRandValue;
+        this.minimumRandValue = this.minimumRandValue > instrument.buyPrice ? this.minimumRandValue : instrument.buyPrice;
     }
 }
 
@@ -87,9 +87,8 @@ export class SwitchInstrumentDetail extends InstrumentDetail {
     public setSwitchTradeValues(parentSwitch: Switch, instrument: Instrument) {
 
         this.setTradeValues(instrument, parentSwitch.tradeCosts);
-
+        this.amount = Math.round(this.amount * 100) / 100;
         this.minimumTradePercentage = this.minimumTradeValue / parentSwitch.valueAvailable;
-        this.minimumRandValue = this.minimumRandValue > instrument.buyPrice ? this.minimumRandValue : instrument.buyPrice;
         this.minimumPercentageValue = this.minimumRandValue / parentSwitch.valueAvailable;
 
         // Set estimated units and trade fees
@@ -123,6 +122,7 @@ export class PurchaseInstrumentDetail extends InstrumentDetail {
 
         this.setTradeValues(instrument, tradeRequest.tradeCosts);
 
+        // Set estimated units and trade fees
         if (this.amount > 0) {
             this.tradeFees = instrument.hasTradeCosts ? tradeRequest.tradeCosts.getFees(this.amount) : new TradeFees();
 

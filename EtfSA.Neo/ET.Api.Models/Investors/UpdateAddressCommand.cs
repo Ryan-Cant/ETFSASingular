@@ -1,10 +1,10 @@
 ﻿namespace ET.Api.Models.Investors
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
+  using System;
+  using System.Collections.Generic;
+  using System.Text;
 
-    public class UpdateAddressCommand
+  public class UpdateAddressCommand
   {
     public int InvestorId { get; set; }
 
