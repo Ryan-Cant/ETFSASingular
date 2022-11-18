@@ -1,10 +1,10 @@
 ﻿namespace ET.Api.Controllers
 {
-    using System.Collections.Generic;
-    using System.Web.Http;
-    using ET.Api.Models.Catalogue;
+  using System.Collections.Generic;
+  using System.Web.Http;
+  using ET.Api.Models.Catalogue;
 
-    [Route("api/country")]
+  [Route("api/country")]
   public class CountryController : APIReadOnlyControllerBase<ET.Lib.Maintenance.ROCountry, ET.Lib.Maintenance.ROCountryList, Country>
   {
     /// <summary>

@@ -1,10 +1,10 @@
 ﻿namespace ET.Api.Controllers
 {
-    using System.Collections.Generic;
-    using System.Web.Http;
-    using ET.Api.Models.Investors;
+  using System.Collections.Generic;
+  using System.Web.Http;
+  using ET.Api.Models.Investors;
 
-    [RoutePrefix("api/investor-status")]
+  [RoutePrefix("api/investor-status")]
   public class InvestorStatusController : APIReadOnlyControllerBase<ET.Lib.Investors.ROInvestorStatus, ET.Lib.Investors.ROInvestorStatusList, InvestorStatus>
   {
     /// <summary>

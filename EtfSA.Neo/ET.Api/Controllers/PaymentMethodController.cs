@@ -1,10 +1,10 @@
 ﻿namespace ET.Api
 {
-    using System.Web.Http;
-    using System.Collections.Generic;
-    using ET.Api.Models.Catalogue;
+  using System.Web.Http;
+  using System.Collections.Generic;
+  using ET.Api.Models.Catalogue;
 
-    public class PaymentMethodController : APIReadOnlyControllerBase<ET.Lib.Maintenance.ROPaymentMethod, ET.Lib.Maintenance.ROPaymentMethodList, PaymentMethod>
+  public class PaymentMethodController : APIReadOnlyControllerBase<ET.Lib.Maintenance.ROPaymentMethod, ET.Lib.Maintenance.ROPaymentMethodList, PaymentMethod>
   {
     /// <summary>
     /// Returns all Payment Methods

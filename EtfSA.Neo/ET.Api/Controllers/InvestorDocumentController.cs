@@ -1,12 +1,12 @@
 ﻿namespace ET.Api.Controllers
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Web.Http;
-    using ET.Api.Models.Investors;
+  using System;
+  using System.Collections.Generic;
+  using System.Linq;
+  using System.Web.Http;
+  using ET.Api.Models.Investors;
 
-    public class InvestorDocumentController : APIControllerBase<ET.Lib.Investors.InvestorDocument, ET.Lib.Investors.InvestorDocumentList, InvestorDocument>
+  public class InvestorDocumentController : APIControllerBase<ET.Lib.Investors.InvestorDocument, ET.Lib.Investors.InvestorDocumentList, InvestorDocument>
   {
     /// <summary>
     /// This method returns the Investor document based  on the guiString passed as a parameter

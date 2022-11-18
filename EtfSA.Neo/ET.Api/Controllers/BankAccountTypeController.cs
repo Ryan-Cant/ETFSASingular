@@ -4,7 +4,7 @@ using ET.Api.Models.Catalogue;
 
 namespace ET.Api
 {
-    [Route("api/bank-account-type")]
+  [Route("api/bank-account-type")]
   public class BankAccountTypeController : Api.APIReadOnlyControllerBase<ET.Lib.Maintenance.ROBankAccountType, ET.Lib.Maintenance.ROBankAccountTypeList, BankAccountType>
   {
 

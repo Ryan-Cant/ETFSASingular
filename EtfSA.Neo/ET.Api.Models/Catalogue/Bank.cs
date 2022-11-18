@@ -9,7 +9,7 @@
 
     /// <summary>
     /// Name of the Bank
-    ///// </summary>
+    /// </summary>
     public string BankName { get; set; }
 
     /// <summary>

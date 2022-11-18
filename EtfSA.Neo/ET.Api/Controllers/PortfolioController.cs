@@ -1,14 +1,14 @@
 ﻿namespace ET.Api.Controllers
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Net;
-    using System.Web.Http;
-    using ET.Api.Models;
-    using ET.Api.Models.Base;
+  using System;
+  using System.Collections.Generic;
+  using System.Linq;
+  using System.Net;
+  using System.Web.Http;
+  using ET.Api.Models;
+  using ET.Api.Models.Base;
 
-    [RoutePrefix("api/portfolio")]
+  [RoutePrefix("api/portfolio")]
   public class PortfolioController : APIControllerBase<ET.Lib.Investors.Portfolio, ET.Lib.Investors.PortfolioList, Portfolio>
   {
     /// <summary>

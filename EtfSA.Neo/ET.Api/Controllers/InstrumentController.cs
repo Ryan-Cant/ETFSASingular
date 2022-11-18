@@ -1,10 +1,10 @@
 ﻿namespace ET.Api.Controllers
 {
-    using System.Collections.Generic;
-    using System.Web.Mvc;
-    using ET.Api.Models.Instruments;
+  using System.Collections.Generic;
+  using System.Web.Mvc;
+  using ET.Api.Models.Instruments;
 
-    public class InstrumentController : APIControllerBase<ET.Lib.Maintenance.Instrument, ET.Lib.Maintenance.InstrumentList, Instrument>
+  public class InstrumentController : APIControllerBase<ET.Lib.Maintenance.Instrument, ET.Lib.Maintenance.InstrumentList, Instrument>
   {
     /// <summary>
     /// Returns all Instruments Including Instrument information from Global.

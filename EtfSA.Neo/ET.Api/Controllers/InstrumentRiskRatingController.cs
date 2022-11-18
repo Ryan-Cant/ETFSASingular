@@ -1,10 +1,10 @@
 ﻿namespace ET.Api.Controllers
 {
-    using System.Collections.Generic;
-    using System.Web.Http;
-    using ET.Api.Models.Instruments;
+  using System.Collections.Generic;
+  using System.Web.Http;
+  using ET.Api.Models.Instruments;
 
-    public class InstrumentRiskRatingController : APIControllerBase<ET.Lib.Maintenance.InstrumentRiskRating, ET.Lib.Maintenance.InstrumentRiskRatingList, InstrumentRiskRating>
+  public class InstrumentRiskRatingController : APIControllerBase<ET.Lib.Maintenance.InstrumentRiskRating, ET.Lib.Maintenance.InstrumentRiskRatingList, InstrumentRiskRating>
   {
     /// <summary>
     /// Returns all Instrument Risk Ratings

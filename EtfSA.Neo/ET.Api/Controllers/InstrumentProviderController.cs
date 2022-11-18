@@ -1,10 +1,10 @@
 ﻿namespace ET.Api.Controllers
 {
-    using System.Collections.Generic;
-    using System.Web.Http;
-    using ET.Api.Models.Instruments;
+  using System.Collections.Generic;
+  using System.Web.Http;
+  using ET.Api.Models.Instruments;
 
-    public class InstrumentProviderController : APIControllerBase<ET.Lib.Maintenance.InstrumentProvider, ET.Lib.Maintenance.InstrumentProviderList, InstrumentProvider>
+  public class InstrumentProviderController : APIControllerBase<ET.Lib.Maintenance.InstrumentProvider, ET.Lib.Maintenance.InstrumentProviderList, InstrumentProvider>
   {
     /// <summary>
     /// Returns all the Instrument Providers

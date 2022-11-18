@@ -1,9 +1,9 @@
 ﻿namespace ET.Api.Models
 {
-    using System;
-    using ET.Api.Models.Investors;
+  using System;
+  using ET.Api.Models.Investors;
 
-    public class Investor : APIModelBase
+  public class Investor : APIModelBase
   {
     /// <summary>
     /// Investor ID.

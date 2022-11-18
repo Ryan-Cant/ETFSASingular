@@ -1,10 +1,10 @@
 ﻿namespace ET.Api.Controllers
 {
-    using System.Collections.Generic;
-    using System.Web.Http;
-    using ET.Api.Models.Catalogue;
+  using System.Collections.Generic;
+  using System.Web.Http;
+  using ET.Api.Models.Catalogue;
 
-    public class TradeTypeController : APIControllerBase<ET.Lib.Maintenance.TradeType, ET.Lib.Maintenance.TradeTypeList, TradeType>
+  public class TradeTypeController : APIControllerBase<ET.Lib.Maintenance.TradeType, ET.Lib.Maintenance.TradeTypeList, TradeType>
   {
 
     /// <summary>
