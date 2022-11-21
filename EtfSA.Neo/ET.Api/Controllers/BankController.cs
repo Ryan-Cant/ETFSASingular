@@ -1,10 +1,10 @@
 ﻿namespace ET.Api.Controllers
 {
-    using System.Collections.Generic;
-    using System.Web.Http;
-    using ET.Api.Models.Catalogue;
+  using System.Collections.Generic;
+  using System.Web.Http;
+  using ET.Api.Models.Catalogue;
 
-    [Route("api/bank")]
+  [Route("api/bank")]
   public class BankController : APIReadOnlyControllerBase<ET.Lib.Maintenance.ROBank, ET.Lib.Maintenance.ROBankList, Bank>
   {
     /// <summary>

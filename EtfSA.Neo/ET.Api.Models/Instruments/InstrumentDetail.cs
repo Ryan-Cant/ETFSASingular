@@ -3,7 +3,7 @@
   public class InstrumentDetail
   {
     /// <summary>
-    /// Unique Identifier used to identify an Instrument Detail
+    /// The ID reference of an instrument
     /// </summary>
     public int InstrumentID { get; set; }
 
