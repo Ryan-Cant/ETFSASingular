@@ -37,7 +37,6 @@ export default class PurchaseVM extends Views.ViewModelBase {
     public tradeRequest = new TradeRequest();
     public investorOTPDetails: InvestorOTPDetails | null = null;
     public instruments = new List(Instrument);
-    public hasTradeCosts: boolean = true;
     public recurringTradeRequest: RecurringTradeRequest | null = null;
     public panelController = new InfoPanelController();
     public investmentVM: InvestmentInfoVM | null = null;
