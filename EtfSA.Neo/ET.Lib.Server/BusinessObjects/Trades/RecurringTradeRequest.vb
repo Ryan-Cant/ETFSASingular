@@ -179,6 +179,35 @@ Namespace Trades
       End Set
     End Property
 
+    Public Shared SourceOfFundsIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.SourceOfFundsID, "Source Of Funds", 0)
+    ''' <summary>
+    ''' Gets and sets the Source of Funds ID
+    ''' </summary>
+    <Display(Name:="Source of Funds", Description:="")>
+    Public Property SourceOfFundsID As Integer
+      Get
+        Return GetProperty(SourceOfFundsIDProperty)
+      End Get
+      Set(ByVal Value As Integer)
+        SetProperty(SourceOfFundsIDProperty, Value)
+      End Set
+    End Property
+
+
+    Public Shared SourceOfFundsDescriptionProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.SourceOfFundsDescription, "Source Of Funds", "")
+    ''' <summary>
+    ''' Gets and sets the Source of Funds Description
+    ''' </summary>
+    <Display(Name:="Source of Funds Description", Description:="")>
+    Public Property SourceOfFundsDescription As String
+      Get
+        Return GetProperty(SourceOfFundsDescriptionProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(SourceOfFundsDescriptionProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Child Lists "
@@ -343,6 +372,8 @@ Namespace Trades
           LoadProperty(ModifiedDateTimeProperty, .GetSmartDate(9))
           LoadProperty(InvestorIDProperty, .GetInt32(10))
           LoadProperty(CancelSubmittedDateTimeProperty, .GetValue(11))
+          LoadProperty(SourceOfFundsIDProperty, Misc.ZeroNothing(.GetInt32(12)))
+          LoadProperty(SourceOfFundsDescriptionProperty, .GetString(13))
         End With
       End Using
 
@@ -363,6 +394,8 @@ Namespace Trades
       cm.Parameters.AddWithValue("@EndDate", Singular.Misc.NothingDBNull(EndDate))
       cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
       cm.Parameters.AddWithValue("@CancelSubmittedDateTime", Singular.Misc.NothingDBNull(CancelSubmittedDateTime))
+      cm.Parameters.AddWithValue("@SourceOfFundsID", GetProperty(SourceOfFundsIDProperty))
+      cm.Parameters.AddWithValue("@SourceOfFundsDescription", GetProperty(SourceOfFundsDescriptionProperty))
 
       Return Sub()
                'Post Save

@@ -187,6 +187,35 @@ Namespace Trades
       End Set
     End Property
 
+    Public Shared SourceOfFundsIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.SourceOfFundsID, "Source Of Funds", 0)
+    ''' <summary>
+    ''' Gets and sets the Source of Funds ID
+    ''' </summary>
+    <Display(Name:="Source of Funds", Description:="")>
+    Public Property SourceOfFundsID As Integer
+      Get
+        Return GetProperty(SourceOfFundsIDProperty)
+      End Get
+      Set(ByVal Value As Integer)
+        SetProperty(SourceOfFundsIDProperty, Value)
+      End Set
+    End Property
+
+
+    Public Shared SourceOfFundsDescriptionProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.SourceOfFundsDescription, "Source Of Funds", "")
+    ''' <summary>
+    ''' Gets and sets the Source of Funds Description
+    ''' </summary>
+    <Display(Name:="Source of Funds Description", Description:="")>
+    Public Property SourceOfFundsDescription As String
+      Get
+        Return GetProperty(SourceOfFundsDescriptionProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(SourceOfFundsDescriptionProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -347,6 +376,8 @@ Namespace Trades
       cm.Parameters.AddWithValue("@CancelledDateTime", Singular.Misc.NothingDBNull(CancelledDateTime))
       cm.Parameters.AddWithValue("@CancelledReason", GetProperty(CancelledReasonProperty))
       cm.Parameters.AddWithValue("@self_link", GetProperty(self_linkProperty))
+      cm.Parameters.AddWithValue("SourceOfFundsID", GetProperty(SourceOfFundsIDProperty))
+      cm.Parameters.AddWithValue("SourceOfFundsDescription", GetProperty(SourceOfFundsDescriptionProperty))
 
       Return Sub()
                'Post Save

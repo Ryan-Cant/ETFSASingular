@@ -22,11 +22,16 @@ export class TradeRequest extends ModelBase {
 
     public selectedInstruments = new List(PurchaseInstrumentDetail);
 
-    public sourceOfFundsID: number | null = null
+    public sourceOfFundsID: number = 0
     
-    public sourceOfFundsText: string = ""
+    public sourceOfFundsDescription: string = ""
 
     // Client only properties / methods
+    @Attributes.NoTracking()
+    public initSourceOfFundsID: number = 0
+
+    @Attributes.NoTracking()
+    public initSourceOfFundsDescription: string = ""
 
     public get totalPurchaseAmount() {
         return this.selectedInstruments.sum(c => c.amount);
@@ -64,6 +69,8 @@ export class TradeRequest extends ModelBase {
     private investmentTypeChange() {
         if (this.investmentTypeID === InvestmentType.RecurringInvestment) {
             this.paymentMethodID = PaymentType.OnceOffCollection;
+            this.sourceOfFundsID = this.initSourceOfFundsID
+            this.sourceOfFundsDescription = this.initSourceOfFundsDescription
         }
     }
 
@@ -77,6 +84,8 @@ export class TradeRequest extends ModelBase {
         recurringTradeRequest.portfolioTypeID = this.portfolioTypeID;
         recurringTradeRequest.debitOrderDay = this.debitOrderDay;
         recurringTradeRequest.otp = this.otp;
+        recurringTradeRequest.sourceOfFundsID = this.sourceOfFundsID;
+        recurringTradeRequest.sourceOfFundsDescription = this.sourceOfFundsDescription;
 
         this.selectedInstruments.forEach(c => {
             let instrument = new PurchaseInstrumentDetail();
@@ -143,6 +152,10 @@ export class Purchase extends APIModelBase {
     public otp: string = "";
 
     public selectedInstruments = new List(PurchaseInstrumentDetail);
+
+    public sourceOfFundsID: number = 0
+
+    public sourceOfFundsDescription: string = ""
 
     // Client only properties / methods
 }

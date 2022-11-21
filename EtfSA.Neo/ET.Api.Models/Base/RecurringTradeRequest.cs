@@ -14,6 +14,10 @@
     public int DebitOrderDay { get; set; }
 
     public IEnumerable<RecurringTradeRequestDetail> Instruments { get; set; }
+
+    public int SourceOfFundsID { get; set; }
+
+    public string SourceOfFundsDescription { get; set; }
   }
 
   public class RecurringTradeRequestDetail
@@ -32,6 +36,8 @@
     /// </summary>
     public int PortfolioTypeID { get; set; }
     public int DebitOrderDay { get; set; }
+    public int sourceOfFundsID {get; set; } 
+    public string sourceOfFundsDescription { get; set; }
 
     /// <summary>
     /// Instrument Id being added / edited. If this is null, then only the debit order day is being changed.

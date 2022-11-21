@@ -18,6 +18,7 @@ import AccountInformationVM from "../../InformationPanel/AccountInformationVM";
 import { InvestmentType } from "../../../Models/Registration/Enums/InvestmentType";
 import { PaymentType } from "../../../Models/Registration/Enums/PaymentType";
 import { PurchaseInstrumentDetail } from "../../../Models/Instruments/InstrumentDetail";
+import SourceOfFunds from "../../../Models/Catalogue/SourceOfFunds";
 
 export default class PurchaseVM extends Views.ViewModelBase {
 
@@ -44,6 +45,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
     public portfolio: InvestorLinkedPortfolioLookup | null = null;
     public accountInformation: AccountInformationVM | null = null;
     public tradeConfirmation = new TradeConfirmationVM();
+    public showFreeTextInput: boolean = true;
 
     get availableInstruments() {
         return this.instruments.filter(i => i.instrumentID !== -1 && !this.tradeRequest.selectedInstruments.find(c => c.instrumentID === i.instrumentID));
@@ -56,9 +58,8 @@ export default class PurchaseVM extends Views.ViewModelBase {
 
         this.preloadInstrument(instrumentCode);
         this.appDataCache.debitOrderDays.get();
-        await this.appDataCache.sourceOfFunds.fetchInitial();
+        this.appDataCache.sourceOfFunds.get();
 
-        console.log(this.appDataCache.sourceOfFunds.data)
         let results = await this.taskRunner.waitForAll({
             tc: this.appDataCache.tradeCosts.getDataAsync(),
             rtr: this.recurringTradeRequestApiClient.getRecurringTradeRequestDetails(this.portfolio?.portfolioTypeID!)
@@ -70,6 +71,8 @@ export default class PurchaseVM extends Views.ViewModelBase {
         if (results.rtr.data) {
             this.recurringTradeRequest = RecurringTradeRequest.fromJSObject<RecurringTradeRequest>(results.rtr.data);
             this.tradeRequest.debitOrderDay = this.recurringTradeRequest.debitOrderDay;
+            this.tradeRequest.initSourceOfFundsID = this.recurringTradeRequest.sourceOfFundsID
+            this.tradeRequest.initSourceOfFundsDescription = this.recurringTradeRequest.sourceOfFundsDescription
         }
 
         if (!this.investorOTPDetails || !this.accountInformation.investor) {
@@ -201,5 +204,21 @@ export default class PurchaseVM extends Views.ViewModelBase {
     public showAccountInformationPanel() {
         this.currentInvestorService.toggleAccountInformationPanel();
         this.accountInformation!.selectPortfolio(this.portfolio!);
+    }
+
+    public showHideFreeTextInput(item: SourceOfFunds) {
+        this.showFreeTextInput = item.requiresFreeText;
+
+        if(!item.requiresFreeText) {
+            item.freeTextDescription = ""
+        }
+    }
+
+    public onInvestmentTypeSelect() {
+        console.log('working')
+        if (this.tradeRequest.investmentTypeID === InvestmentType.RecurringInvestment && this.recurringTradeRequest) {
+            this.tradeRequest.sourceOfFundsID = this.recurringTradeRequest?.sourceOfFundsID ?? 0
+            this.tradeRequest.sourceOfFundsDescription = this.recurringTradeRequest?.sourceOfFundsDescription ?? ""
+        }
     }
 }

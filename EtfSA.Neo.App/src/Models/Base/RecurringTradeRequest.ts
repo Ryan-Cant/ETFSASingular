@@ -12,6 +12,11 @@ export class RecurringTradeRequest extends ApiModelBase {
     public debitOrderDay: number = 0;
 
     public instruments = new List(RecurringTradeRequestDetail);
+    
+    @Attributes.Integer()
+    public sourceOfFundsID: number = 0
+
+    public sourceOfFundsDescription: string = ""
 
     // Client only properties / methods
 
@@ -64,6 +69,10 @@ export class RecurringTradeRequestPost extends ApiModelBase {
     public selectedInstruments = new List(PurchaseInstrumentDetail)
 
     public otp: string = "";
+
+    public sourceOfFundsID: number = 0
+
+    public sourceOfFundsDescription: string = ""
 
     // Client only properties / methods
 

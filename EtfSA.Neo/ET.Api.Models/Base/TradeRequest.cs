@@ -26,6 +26,8 @@
       public List<InstrumentDetail> SelectedInstruments { get; set; }
       public int PaymentMethodID { get; set; }
       public string OTP { get; set; }
+      public int SourceOfFundsID { get; set; }
+      public string SourceOfFundsDescription { get; set; }
     }
 
     public class Sale : APIModelBase

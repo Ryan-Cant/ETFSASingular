@@ -26,6 +26,7 @@ import { ITradeRequestApiClient } from './ApiClients/TradeRequestApiClient';
 import { IInstrumentApiClient } from './ApiClients/InstrumentApiClient';
 import OtpService from './Services/OtpService';
 import { IReportingApiClient } from './ApiClients/ReportingApiClient'
+import { ISourceOFFundApiClient } from './ApiClients/SourceOFFundApiClient';
 
 const Types = {
     ApiClients: {
@@ -45,7 +46,8 @@ const Types = {
         RecurringTradeRequestApiClient: new AppServices.ServiceIdentifier<IRecurringTradeRequestApiClient>("RecurringTradeRequestApiClient"),
         TradeRequestApiClient: new AppServices.ServiceIdentifier<ITradeRequestApiClient>("TradeRequestApiClient"),
         InstrumentApiClient: new AppServices.ServiceIdentifier<IInstrumentApiClient>("InstrumentApiClient"),
-        ReportingApiClient: new AppServices.ServiceIdentifier<IReportingApiClient>("ReportingApiClient")
+        ReportingApiClient: new AppServices.ServiceIdentifier<IReportingApiClient>("ReportingApiClient"),
+        SourceOfFundsApiClient: new AppServices.ServiceIdentifier<ISourceOFFundApiClient>("SourceOfFundsApiClient")
     },
     Services: {
         AppAuthenticationService: AppServices.NeoTypes.Security.AuthenticationService.asType<HeaderTokenAuthService>(),

@@ -78,7 +78,7 @@
         OTPCheck.Assert();
       }
 
-      var rtr = ET.Lib.Integration.InvestorIntegration.CreateRecurringTradeRequest(model.PortfolioTypeID, model.DebitOrderDay, model.SelectedInstruments);
+      var rtr = ET.Lib.Integration.InvestorIntegration.CreateRecurringTradeRequest(model.PortfolioTypeID, model.DebitOrderDay, model.SelectedInstruments, model.sourceOfFundsID, model.sourceOfFundsDescription);
 
       var save = rtr.TrySave(typeof(ET.Lib.Trades.RecurringTradeRequestList));
 
