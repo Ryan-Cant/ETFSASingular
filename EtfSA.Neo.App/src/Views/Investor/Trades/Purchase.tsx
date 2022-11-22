@@ -30,13 +30,13 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
 
     public getBreadCrumbList() {
         const breadcrumbs = super.getBreadCrumbList();
-        
+
         breadcrumbs.splice(0, 0, {
             label: 'Product',
             link: '/product'
-        })
+        });
 
-        return breadcrumbs
+        return breadcrumbs;
     }
 
     protected async viewParamsUpdated() {
@@ -48,7 +48,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
     render() {
         const viewModel = this.viewModel;
         const validation = viewModel.tradeRequest.validator.getRuleResult(TradeRequest.validTradeRules);
-        const debitOrderDays = viewModel.appDataCache.debitOrderDays.currentData
+        const debitOrderDays = viewModel.appDataCache.debitOrderDays.currentData;
 
         return (
             <div className="transaction-page">
@@ -82,7 +82,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                         :
                                         <fieldset>
                                             <Neo.RadioList
-                                                key={viewModel.tradeRequest.meta.debitOrderDay.uniqueID} 
+                                                key={viewModel.tradeRequest.meta.debitOrderDay.uniqueID}
                                                 bind={viewModel.tradeRequest.meta.debitOrderDay}
                                                 radioList={{ items: debitOrderDays, valueMember: "dayOfMonth", displayMember: "description" }}
                                             />
@@ -134,7 +134,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                             </div>
                                         </div>
                                     }
-                                    <div hidden={!viewModel.hasTradeCosts}>
+                                    <div hidden={!viewModel.tradeRequest.hasTradeCosts}>
                                         <h4>Total Costs for this Transaction</h4>
                                         <TradeCostDetails tradeFees={viewModel.tradeRequest.tradeFees} />
                                     </div>

@@ -1,6 +1,6 @@
-﻿namespace ET.Api.Models
+﻿namespace ET.Api.Models.Catalogue
 {
-  public class BankAccountType: APIModelBase
+  public class BankAccountType : APIModelBase
   {
     /// <summary>
     /// Unique Identifier used to identify a Bank Account Type

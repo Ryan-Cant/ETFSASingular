@@ -1,5 +1,7 @@
 ﻿Imports System.Math
+Imports System.Web
 Imports ET.Api.Models
+Imports ET.Api.Models.Instruments
 Imports ET.Api.Models.TradeRequests
 Imports ET.Lib.API
 Imports ET.Lib.API.GlobalAPI.Contract
@@ -186,8 +188,16 @@ Namespace Integration
 
 #Region " Trades "
 
-    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, SelectedInstruments As List(Of SelectedInstrument)) As Trades.RecurringTradeRequest
+    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, SelectedInstruments As List(Of InstrumentDetail)) As Trades.RecurringTradeRequest
       Try
+
+        If (SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
+        End If
+
+        If DebitOrderDay = 0 Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "The debit order day is required.")
+        End If
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
@@ -323,6 +333,11 @@ Namespace Integration
     Public Shared Function CreatePurchaseTradeRequest(Purchase As Purchase) As Trades.TradeBatch
 
       Try
+
+        If (Purchase.PaymentMethodID = CommonData.Enums.PaymentMethod.DirectDebit AndAlso Purchase.SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
+        End If
+
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(Purchase.PortfolioTypeID)
 
         If Portfolio IsNot Nothing Then
@@ -403,7 +418,7 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, InstrumentsToDetails As List(Of InstrumentsToDetails), Amount As Decimal) As Trades.TradeBatch
+    Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, SwitchToInstrumentDetails As List(Of InstrumentDetail), Amount As Decimal) As Trades.TradeBatch
 
       Try
 
@@ -430,11 +445,11 @@ Namespace Integration
               End With
               .Add(tr_from)
 
-              For Each instrument In InstrumentsToDetails
+              For Each instrument In SwitchToInstrumentDetails
                 Dim tr_to As Trades.TradeRequest = .AddNew()
                 With tr_to
                   .ProcessBalanceCheck = False
-                  .InstrumentID = instrument.InstrumentID_To
+                  .InstrumentID = instrument.InstrumentID
                   .Amount = Abs(Math.Round(instrument.Amount, 2))
                 End With
                 .Add(tr_to)

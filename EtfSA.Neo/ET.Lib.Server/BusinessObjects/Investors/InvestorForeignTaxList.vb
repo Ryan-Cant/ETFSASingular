@@ -18,14 +18,14 @@ Namespace Investors
 
 #Region " Business Methods "
 
-    Public Function ConvertToApiList() As List(Of ET.Api.Models.InvestorForeignTax)
-      Return Me.Select(Function(c) New ET.Api.Models.InvestorForeignTax() With {
+    Public Function ConvertToApiList() As List(Of ET.Api.Models.Investors.InvestorForeignTax)
+      Return Me.Select(Function(c) New ET.Api.Models.Investors.InvestorForeignTax() With {
         .InvestorForeignTaxID = c.InvestorForeignTaxID,
         .CountryID = c.CountryID,
         .TaxNumber = c.TaxNumber}).ToList()
     End Function
 
-    Public Sub UpdateFromApi(ApiList As List(Of ET.Api.Models.InvestorForeignTax))
+    Public Sub UpdateFromApi(ApiList As List(Of ET.Api.Models.Investors.InvestorForeignTax))
 
       For Each ApiModel In ApiList
 

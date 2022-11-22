@@ -1,4 +1,4 @@
-﻿namespace ET.Api.Models
+﻿namespace ET.Api.Models.Investors
 {
   using System;
 

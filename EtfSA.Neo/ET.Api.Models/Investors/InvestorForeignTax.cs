@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using ET.Api.Models.Enums;
 
-namespace ET.Api.Models
+namespace ET.Api.Models.Investors
 {
   public class InvestorForeignTax : APIModelBase
   {

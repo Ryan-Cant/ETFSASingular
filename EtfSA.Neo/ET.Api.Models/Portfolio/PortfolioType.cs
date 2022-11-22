@@ -1,4 +1,4 @@
-﻿namespace ET.Api.Models
+﻿namespace ET.Api.Models.Base.Portfolio
 {
   public class PortfolioType : APIModelBase
   {

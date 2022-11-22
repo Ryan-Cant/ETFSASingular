@@ -1,6 +1,8 @@
 ﻿namespace ET.Api.Models
 {
+  using ET.Api.Models.Instruments;
   using System.Collections.Generic;
+  using static ET.Api.Models.TradeRequests;
 
   public class RecurringTradeRequest : APIModelBase
   {
@@ -34,7 +36,7 @@
     /// <summary>
     /// Instrument Id being added / edited. If this is null, then only the debit order day is being changed.
     /// </summary>
-    public List<TradeRequests.SelectedInstrument> SelectedInstruments { get; set; } = new List<TradeRequests.SelectedInstrument>();
+    public List<InstrumentDetail> SelectedInstruments { get; set; } = new List<InstrumentDetail>();
     public string OTP { get; set; }
   }
 

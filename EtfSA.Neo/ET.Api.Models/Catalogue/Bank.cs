@@ -1,4 +1,4 @@
-﻿namespace ET.Api.Models
+﻿namespace ET.Api.Models.Catalogue
 {
   public class Bank : APIModelBase
   {

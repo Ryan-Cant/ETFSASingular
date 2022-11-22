@@ -2,7 +2,7 @@ import { Neo } from '@singularsystems/neo-react';
 import React from 'react';
 import ClickLink from '../../../App/Components/ClickLink';
 import StatusImage from '../../../App/Components/StatusImage';
-import InvestorBankDetail from '../../../Models/Base/InvestorBankDetail';
+import InvestorBankDetail from '../../../Models/Investors/InvestorBankDetail';
 import { FicaStatus } from '../../../Models/Enums/FicaStatus';
 import AccountInformationVM from '../../InformationPanel/AccountInformationVM';
 import BankAccountDetails, { ThirdPartyBankAccountDetails } from '../../Investor/Components/BankAccountDetails';

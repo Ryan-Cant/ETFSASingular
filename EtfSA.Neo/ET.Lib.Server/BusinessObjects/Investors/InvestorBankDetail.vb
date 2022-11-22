@@ -266,9 +266,9 @@ Namespace Investors
 
     End Function
 
-    Public Function ConvertToApiModel() As ET.Api.Models.InvestorBankDetail
+    Public Function ConvertToApiModel() As ET.Api.Models.Investors.InvestorBankDetail
 
-      Dim apiModel = New ET.Api.Models.InvestorBankDetail()
+      Dim apiModel = New ET.Api.Models.Investors.InvestorBankDetail()
       apiModel.InvestorID = Me.InvestorID
       apiModel.BankID = Me.BankID.Value
       apiModel.AccountNo = Me.AccountNo

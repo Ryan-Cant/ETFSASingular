@@ -1,7 +1,7 @@
 import {  EnumHelper, ITaskRunner, NeoModel } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
-import InvestorBankDetail from "../../Models/Base/InvestorBankDetail";
-import InvestorTaxDetail from "../../Models/Base/InvestorTaxDetail";
+import InvestorBankDetail from "../../Models/Investors/InvestorBankDetail";
+import InvestorTaxDetail from "../../Models/Investors/InvestorTaxDetail";
 import { FicaStatus } from "../../Models/Enums/FicaStatus";
 import { NotificationDuration } from "../../Models/Enums/NotificationDuration";
 import UpdateAddressCommand from "../../Models/Investors/UpdateAddressCommand";
