@@ -6,6 +6,7 @@
     /// Unique identifier used to identify a Province
     /// </summary>
     public int ProvinceID { get; set; }
+
     /// <summary>
     /// The name of the province
     /// </summary>
