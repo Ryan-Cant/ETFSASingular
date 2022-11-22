@@ -12,7 +12,7 @@ namespace ET.Api.Controllers
     [HttpGet]
     public List<Models.Catalogue.SourceOfFunds> GetSourceOfFundList()
     {
-      return GetList(SourceOfFundList.GetSourceOfFundList());
+      return GetList(SourceOfFundList.GetSourceOfFundList(false));
     }
   }
 }

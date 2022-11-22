@@ -45,6 +45,7 @@ Namespace Maintenance
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
+      Public IncludeOld As Boolean = True
       Public Sub New()
 
 
@@ -64,9 +65,9 @@ Namespace Maintenance
 
     End Sub
 
-    Public Shared Function GetSourceOfFundList() As SourceOfFundList
+    Public Shared Function GetSourceOfFundList(Optional IncludeOld As Boolean = True) As SourceOfFundList
 
-      Return DataPortal.Fetch(Of SourceOfFundList)(New Criteria())
+      Return DataPortal.Fetch(Of SourceOfFundList)(New Criteria() With {.IncludeOld = IncludeOld})
 
     End Function
 
@@ -89,6 +90,7 @@ Namespace Maintenance
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getSourceOfFundList"
+            cm.Parameters.AddWithValue("@IncludeOld", crit.IncludeOld)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using
