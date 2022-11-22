@@ -1,4 +1,5 @@
 ﻿Imports System.Math
+Imports System.Web
 Imports ET.Api.Models
 Imports ET.Api.Models.TradeRequests
 Imports ET.Lib.API
@@ -188,6 +189,13 @@ Namespace Integration
 
     Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, SelectedInstruments As List(Of SelectedInstrument)) As Trades.RecurringTradeRequest
       Try
+
+        If (SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
+        End If
+        If DebitOrderDay = 0 Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "The debit order day is required.")
+        End If
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
