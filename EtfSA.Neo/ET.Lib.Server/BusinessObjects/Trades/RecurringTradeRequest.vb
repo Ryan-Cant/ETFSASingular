@@ -194,17 +194,17 @@ Namespace Trades
     End Property
 
 
-    Public Shared SourceOfFundsDescriptionProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.SourceOfFundsDescription, "Source Of Funds", "")
+    Public Shared SourceOfFundsTextProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.SourceOfFundsText, "Source Of Funds", "")
     ''' <summary>
-    ''' Gets and sets the Source of Funds Description
+    ''' Gets and sets the Source of Funds Text
     ''' </summary>
-    <Display(Name:="Source of Funds Description", Description:="")>
-    Public Property SourceOfFundsDescription As String
+    <Display(Name:="Source of Funds", Description:="Text a user enters when they have selected a source of funds option that requires free text")>
+    Public Property SourceOfFundsText As String
       Get
-        Return GetProperty(SourceOfFundsDescriptionProperty)
+        Return GetProperty(SourceOfFundsTextProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(SourceOfFundsDescriptionProperty, Value)
+        SetProperty(SourceOfFundsTextProperty, Value)
       End Set
     End Property
 
@@ -214,7 +214,7 @@ Namespace Trades
 
     Public Shared RecurringTradeRequestDetailListProperty As PropertyInfo(Of RecurringTradeRequestDetailList) = RegisterProperty(Of RecurringTradeRequestDetailList)(Function(c) c.RecurringTradeRequestDetailList, "Recurring Trade Request Detail List")
 
-    <Display(AutoGenerateField:=False)> _
+    <Display(AutoGenerateField:=False)>
     Public ReadOnly Property RecurringTradeRequestDetailList() As RecurringTradeRequestDetailList
       Get
         If GetProperty(RecurringTradeRequestDetailListProperty) Is Nothing Then
@@ -309,42 +309,42 @@ Namespace Trades
 
 #Region " Data Access & Factory Methods "
 
-		Protected Overrides Sub OnCreate()
+    Protected Overrides Sub OnCreate()
 
-			'This is called when a new object is created
-			'Set any variables here, not in the constructor or NewRecurringTradeRequest() method.
+      'This is called when a new object is created
+      'Set any variables here, not in the constructor or NewRecurringTradeRequest() method.
 
-		End Sub
+    End Sub
 
-		Public Shared Function NewRecurringTradeRequest() As RecurringTradeRequest
+    Public Shared Function NewRecurringTradeRequest() As RecurringTradeRequest
 
-			Return DataPortal.CreateChild(Of RecurringTradeRequest)()
+      Return DataPortal.CreateChild(Of RecurringTradeRequest)()
 
-		End Function
+    End Function
 
-		Public Shared Function NewRecurringTradeRequest(RecurringTradeRequest As RecurringTradeRequest) As RecurringTradeRequest
+    Public Shared Function NewRecurringTradeRequest(RecurringTradeRequest As RecurringTradeRequest) As RecurringTradeRequest
 
-			Dim obj = DataPortal.CreateChild(Of RecurringTradeRequest)()
+      Dim obj = DataPortal.CreateChild(Of RecurringTradeRequest)()
 
-			With obj
-				.PortfolioID = RecurringTradeRequest.PortfolioID
-				.DebitOrderFrequencyID = RecurringTradeRequest.DebitOrderFrequencyID
-				.EscalationPercentage = RecurringTradeRequest.EscalationPercentage
-				.DebitOrderDay = RecurringTradeRequest.DebitOrderDay
-				.StartDate = Now
-			End With
-			For Each RecurringTradeRequestDetail In RecurringTradeRequest.RecurringTradeRequestDetailList
-				With obj.RecurringTradeRequestDetailList.AddNew()
-					.InstrumentID = RecurringTradeRequestDetail.InstrumentID
-					.Amount = RecurringTradeRequestDetail.Amount
-				End With
-			Next
+      With obj
+        .PortfolioID = RecurringTradeRequest.PortfolioID
+        .DebitOrderFrequencyID = RecurringTradeRequest.DebitOrderFrequencyID
+        .EscalationPercentage = RecurringTradeRequest.EscalationPercentage
+        .DebitOrderDay = RecurringTradeRequest.DebitOrderDay
+        .StartDate = Now
+      End With
+      For Each RecurringTradeRequestDetail In RecurringTradeRequest.RecurringTradeRequestDetailList
+        With obj.RecurringTradeRequestDetailList.AddNew()
+          .InstrumentID = RecurringTradeRequestDetail.InstrumentID
+          .Amount = RecurringTradeRequestDetail.Amount
+        End With
+      Next
 
-			Return obj
+      Return obj
 
-		End Function
+    End Function
 
-		Public Sub New()
+    Public Sub New()
 
     End Sub
 
@@ -373,7 +373,7 @@ Namespace Trades
           LoadProperty(InvestorIDProperty, .GetInt32(10))
           LoadProperty(CancelSubmittedDateTimeProperty, .GetValue(11))
           LoadProperty(SourceOfFundsIDProperty, Misc.ZeroNothing(.GetInt32(12)))
-          LoadProperty(SourceOfFundsDescriptionProperty, .GetString(13))
+          LoadProperty(SourceOfFundsTextProperty, .GetString(13))
         End With
       End Using
 
@@ -395,7 +395,7 @@ Namespace Trades
       cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
       cm.Parameters.AddWithValue("@CancelSubmittedDateTime", Singular.Misc.NothingDBNull(CancelSubmittedDateTime))
       cm.Parameters.AddWithValue("@SourceOfFundsID", GetProperty(SourceOfFundsIDProperty))
-      cm.Parameters.AddWithValue("@SourceOfFundsDescription", GetProperty(SourceOfFundsDescriptionProperty))
+      cm.Parameters.AddWithValue("@SourceOfFundsText", GetProperty(SourceOfFundsTextProperty))
 
       Return Sub()
                'Post Save

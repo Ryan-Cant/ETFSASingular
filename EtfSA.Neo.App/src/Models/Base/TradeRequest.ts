@@ -22,16 +22,22 @@ export class TradeRequest extends ModelBase {
 
     public selectedInstruments = new List(PurchaseInstrumentDetail);
 
-    public sourceOfFundsID: number = 0
-    
-    public sourceOfFundsDescription: string = ""
+    public sourceOfFundsID: number = 0;
+
+    public sourceOfFundsText: string = "";
 
     // Client only properties / methods
     @Attributes.NoTracking()
-    public initSourceOfFundsID: number = 0
+    public sourceOfFundsDescription: string = "";
 
     @Attributes.NoTracking()
-    public initSourceOfFundsDescription: string = ""
+    public isSourceOfFundsTextRequired: boolean = false;
+
+    @Attributes.NoTracking()
+    public initSourceOfFundsID: number = 0;
+
+    @Attributes.NoTracking()
+    public initSourceOfFundsText: string = "";
 
     public get totalPurchaseAmount() {
         return this.selectedInstruments.sum(c => c.amount);
@@ -69,8 +75,8 @@ export class TradeRequest extends ModelBase {
     private investmentTypeChange() {
         if (this.investmentTypeID === InvestmentType.RecurringInvestment) {
             this.paymentMethodID = PaymentType.OnceOffCollection;
-            this.sourceOfFundsID = this.initSourceOfFundsID
-            this.sourceOfFundsDescription = this.initSourceOfFundsDescription
+            this.sourceOfFundsID = this.initSourceOfFundsID;
+            this.sourceOfFundsText = this.initSourceOfFundsText;
         }
     }
 
@@ -85,7 +91,7 @@ export class TradeRequest extends ModelBase {
         recurringTradeRequest.debitOrderDay = this.debitOrderDay;
         recurringTradeRequest.otp = this.otp;
         recurringTradeRequest.sourceOfFundsID = this.sourceOfFundsID;
-        recurringTradeRequest.sourceOfFundsDescription = this.sourceOfFundsDescription;
+        recurringTradeRequest.sourceOfFundsText = this.sourceOfFundsText;
 
         this.selectedInstruments.forEach(c => {
             let instrument = new PurchaseInstrumentDetail();
@@ -125,6 +131,14 @@ export class TradeRequest extends ModelBase {
                 rule.addError("The debit order day is required.");
             }
         }
+
+        if (this.sourceOfFundsID === 0 || (this.isSourceOfFundsTextRequired && this.sourceOfFundsText.trim() === "")) {
+            rule.addError("Please specify the source of funds and the description if applicable.");
+        }
+
+        if (!this.isSourceOfFundsTextRequired && this.sourceOfFundsText.trim() !== "") {
+            rule.addError("Please remove the source of funds description.");
+        }
     }
 
     calculateFees() {
@@ -153,9 +167,9 @@ export class Purchase extends APIModelBase {
 
     public selectedInstruments = new List(PurchaseInstrumentDetail);
 
-    public sourceOfFundsID: number = 0
+    public sourceOfFundsID: number = 0;
 
-    public sourceOfFundsDescription: string = ""
+    public sourceOfFundsText: string = "";
 
     // Client only properties / methods
 }

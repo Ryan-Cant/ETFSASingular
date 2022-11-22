@@ -188,7 +188,7 @@ Namespace Integration
 
 #Region " Trades "
 
-    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, SelectedInstruments As List(Of InstrumentDetail), SourceOfFundsID As Integer, SourceOfFundsDescription As String) As Trades.RecurringTradeRequest
+    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, SelectedInstruments As List(Of InstrumentDetail), SourceOfFundsID As Integer, SourceOfFundsText As String) As Trades.RecurringTradeRequest
       Try
 
         If (SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
@@ -239,7 +239,7 @@ Namespace Integration
             .DebitOrderDay = DebitOrderDay
             .DebitOrderFrequencyID = CommonData.Enums.DebitOrderFrequency.Monthly
             .SourceOfFundsID = SourceOfFundsID
-            .SourceOfFundsDescription = SourceOfFundsDescription
+            .SourceOfFundsText = SourceOfFundsText
 
             ' Create / Update Purchase Trade Request
             For Each i In SelectedInstruments
@@ -360,7 +360,7 @@ Namespace Integration
                   .InstrumentID = i.InstrumentID
                   .Amount = Abs(i.Amount)
                   .SourceOfFundsID = Purchase.SourceOfFundsID
-                  .SourceOfFundsDescription = Purchase.SourceOfFundsDescription
+                  .SourceOfFundsText = Purchase.SourceOfFundsText
                 End With
                 .Add(tr)
               End With

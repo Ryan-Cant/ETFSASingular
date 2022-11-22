@@ -202,17 +202,17 @@ Namespace Trades
     End Property
 
 
-    Public Shared SourceOfFundsDescriptionProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.SourceOfFundsDescription, "Source Of Funds", "")
+    Public Shared SourceOfFundsTextProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.SourceOfFundsText, "Source Of Funds", "")
     ''' <summary>
-    ''' Gets and sets the Source of Funds Description
+    ''' Gets and sets the Source of Funds Text
     ''' </summary>
-    <Display(Name:="Source of Funds Description", Description:="")>
-    Public Property SourceOfFundsDescription As String
+    <Display(Name:="Source of Funds Text", Description:="Text a user enters when they have selected a source of funds option that requires free text")>
+    Public Property SourceOfFundsText As String
       Get
-        Return GetProperty(SourceOfFundsDescriptionProperty)
+        Return GetProperty(SourceOfFundsTextProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(SourceOfFundsDescriptionProperty, Value)
+        SetProperty(SourceOfFundsTextProperty, Value)
       End Set
     End Property
 
@@ -377,7 +377,7 @@ Namespace Trades
       cm.Parameters.AddWithValue("@CancelledReason", GetProperty(CancelledReasonProperty))
       cm.Parameters.AddWithValue("@self_link", GetProperty(self_linkProperty))
       cm.Parameters.AddWithValue("SourceOfFundsID", GetProperty(SourceOfFundsIDProperty))
-      cm.Parameters.AddWithValue("SourceOfFundsDescription", GetProperty(SourceOfFundsDescriptionProperty))
+      cm.Parameters.AddWithValue("SourceOfFundsText", GetProperty(SourceOfFundsTextProperty))
 
       Return Sub()
                'Post Save

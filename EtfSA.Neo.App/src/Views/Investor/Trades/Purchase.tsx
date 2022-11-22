@@ -65,7 +65,6 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                             key={viewModel.tradeRequest.meta.investmentTypeID.uniqueID}
                                             bind={viewModel.tradeRequest.meta.investmentTypeID}
                                             radioList={{ enumType: InvestmentType }}
-                                            onChange={() => viewModel.onInvestmentTypeSelect()}
                                         />
                                     </fieldset>
                                 </div>
@@ -94,11 +93,12 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                     <label>{"Source of Funds"}</label>
                                     <fieldset>
                                         <Neo.FormGroup bind={viewModel.tradeRequest.meta.sourceOfFundsID}
-                                            select={{ 
-                                                items: viewModel.appDataCache.sourceOfFunds.currentData, 
+                                            select={{
+                                                items: viewModel.appDataCache.sourceOfFunds.currentData,
                                                 displayMember: "sourceOfFundsName",
-                                                onItemSelected: (i) => viewModel.showHideFreeTextInput(i!)}} suppressLabel/>
-                                        <Neo.FormGroup bind={viewModel.tradeRequest.meta.sourceOfFundsDescription} hidden={!viewModel.showFreeTextInput} label="Source of Funds Description" />
+                                                onItemSelected: (i) => viewModel.setFreeTextValues(i!)
+                                            }} suppressLabel />
+                                        <Neo.FormGroup bind={viewModel.tradeRequest.meta.sourceOfFundsText} placeholder={viewModel.sourceOfFundPlaceholder} hidden={!viewModel.showFreeTextInput} label="Source of Funds Description" />
                                     </fieldset>
                                 </div>
                             </div>

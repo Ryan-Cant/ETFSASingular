@@ -45,10 +45,17 @@ export default class PurchaseVM extends Views.ViewModelBase {
     public portfolio: InvestorLinkedPortfolioLookup | null = null;
     public accountInformation: AccountInformationVM | null = null;
     public tradeConfirmation = new TradeConfirmationVM();
-    public showFreeTextInput: boolean = true;
 
     get availableInstruments() {
         return this.instruments.filter(i => i.instrumentID !== -1 && !this.tradeRequest.selectedInstruments.find(c => c.instrumentID === i.instrumentID));
+    }
+    
+    get sourceOfFundPlaceholder() {
+        return this.appDataCache.sourceOfFunds.currentData.find(c => c.sourceOfFundsID === this.tradeRequest.sourceOfFundsID)?.freeTextDescription ?? "";
+    }
+    
+    get showFreeTextInput() {
+        return this.appDataCache.sourceOfFunds.currentData.find(c => c.sourceOfFundsID === this.tradeRequest.sourceOfFundsID)?.requiresFreeText ?? false
     }
 
     public async load(instrumentCode: string) {
@@ -71,8 +78,8 @@ export default class PurchaseVM extends Views.ViewModelBase {
         if (results.rtr.data) {
             this.recurringTradeRequest = RecurringTradeRequest.fromJSObject<RecurringTradeRequest>(results.rtr.data);
             this.tradeRequest.debitOrderDay = this.recurringTradeRequest.debitOrderDay;
-            this.tradeRequest.initSourceOfFundsID = this.recurringTradeRequest.sourceOfFundsID
-            this.tradeRequest.initSourceOfFundsDescription = this.recurringTradeRequest.sourceOfFundsDescription
+            this.tradeRequest.initSourceOfFundsID = this.recurringTradeRequest.sourceOfFundsID;
+            this.tradeRequest.initSourceOfFundsText = this.recurringTradeRequest.sourceOfFundsText;
         }
 
         if (!this.investorOTPDetails || !this.accountInformation.investor) {
@@ -206,19 +213,11 @@ export default class PurchaseVM extends Views.ViewModelBase {
         this.accountInformation!.selectPortfolio(this.portfolio!);
     }
 
-    public showHideFreeTextInput(item: SourceOfFunds) {
-        this.showFreeTextInput = item.requiresFreeText;
+    public setFreeTextValues(item: SourceOfFunds) {
+        this.tradeRequest.isSourceOfFundsTextRequired = item.requiresFreeText;
 
-        if(!item.requiresFreeText) {
-            item.freeTextDescription = ""
-        }
-    }
-
-    public onInvestmentTypeSelect() {
-        console.log('working')
-        if (this.tradeRequest.investmentTypeID === InvestmentType.RecurringInvestment && this.recurringTradeRequest) {
-            this.tradeRequest.sourceOfFundsID = this.recurringTradeRequest?.sourceOfFundsID ?? 0
-            this.tradeRequest.sourceOfFundsDescription = this.recurringTradeRequest?.sourceOfFundsDescription ?? ""
+        if (!item.requiresFreeText) {
+            this.tradeRequest.sourceOfFundsText = "";
         }
     }
 }
