@@ -78,8 +78,8 @@ export default class PurchaseVM extends Views.ViewModelBase {
         if (results.rtr.data) {
             this.recurringTradeRequest = RecurringTradeRequest.fromJSObject<RecurringTradeRequest>(results.rtr.data);
             this.tradeRequest.debitOrderDay = this.recurringTradeRequest.debitOrderDay;
-            this.tradeRequest.initSourceOfFundsID = this.recurringTradeRequest.sourceOfFundsID;
-            this.tradeRequest.initSourceOfFundsText = this.recurringTradeRequest.sourceOfFundsText;
+            this.tradeRequest.initialSourceOfFundsID = this.recurringTradeRequest.sourceOfFundsID;
+            this.tradeRequest.initialSourceOfFundsText = this.recurringTradeRequest.sourceOfFundsText;
         }
 
         if (!this.investorOTPDetails || !this.accountInformation.investor) {

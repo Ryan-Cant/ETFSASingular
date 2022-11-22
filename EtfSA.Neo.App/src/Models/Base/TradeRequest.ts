@@ -27,17 +27,15 @@ export class TradeRequest extends ModelBase {
     public sourceOfFundsText: string = "";
 
     // Client only properties / methods
-    @Attributes.NoTracking()
-    public sourceOfFundsDescription: string = "";
 
     @Attributes.NoTracking()
     public isSourceOfFundsTextRequired: boolean = false;
 
     @Attributes.NoTracking()
-    public initSourceOfFundsID: number = 0;
+    public initialSourceOfFundsID: number = 0;
 
     @Attributes.NoTracking()
-    public initSourceOfFundsText: string = "";
+    public initialSourceOfFundsText: string = "";
 
     public get totalPurchaseAmount() {
         return this.selectedInstruments.sum(c => c.amount);
@@ -75,8 +73,8 @@ export class TradeRequest extends ModelBase {
     private investmentTypeChange() {
         if (this.investmentTypeID === InvestmentType.RecurringInvestment) {
             this.paymentMethodID = PaymentType.OnceOffCollection;
-            this.sourceOfFundsID = this.initSourceOfFundsID;
-            this.sourceOfFundsText = this.initSourceOfFundsText;
+            this.sourceOfFundsID = this.initialSourceOfFundsID;
+            this.sourceOfFundsText = this.initialSourceOfFundsText;
         }
     }
 
