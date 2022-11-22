@@ -1,11 +1,11 @@
 {
-	"folders": [
-		{
-			"path": "."
-		}
-	],
-	"settings": {
-		"singular-neo.modelGeneration": {
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "singular-neo.modelGeneration": {
             "src\\Identity": {
                 "serverModelPath": "..\\EtfSA.Neo\\ET.Api",
                 "serverApiPath": "..\\EtfSA.Neo\\ET.Api",
@@ -22,7 +22,7 @@
                 "serverAlternatePaths": []
             }
         },
-		"liveServer.settings.host": "localhost",
-		"liveServer.settings.port": 3001
-	}
+        "liveServer.settings.host": "localhost",
+        "liveServer.settings.port": 3001
+    }
 }
