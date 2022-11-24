@@ -394,7 +394,8 @@ Namespace Trades
       cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
       cm.Parameters.AddWithValue("@CancelSubmittedDateTime", Singular.Misc.NothingDBNull(CancelSubmittedDateTime))
       cm.Parameters.AddWithValue("@SourceOfFundsID", GetProperty(SourceOfFundsIDProperty))
-      cm.Parameters.AddWithValue("@SourceOfFundsText", GetProperty(SourceOfFundsAdditionalInfoProperty))
+      cm.Parameters.AddWithValue("@SourceOfFundsAdditionalInfo", GetProperty(SourceOfFundsAdditionalInfoProperty))
+      cm.Parameters.AddWithValue("@SourceOfFundsAdditionalInfo", GetProperty(SourceOfFundsAdditionalInfoProperty))
 
       Return Sub()
                'Post Save
