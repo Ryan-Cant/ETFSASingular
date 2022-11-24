@@ -150,19 +150,13 @@ export class TradeRequest extends PurchaseTradeRequestBase {
 }
 
 @NeoModel
-export class Purchase extends APIModelBase {
-
-    public portfolioTypeID: number = 0;
+export class Purchase extends PurchaseTradeRequestBase {
 
     public paymentMethodID: PaymentType = PaymentType.EFT;
 
     public otp: string = "";
 
     public selectedInstruments = new List(PurchaseInstrumentDetail);
-
-    public sourceOfFundsID: number = 0;
-
-    public sourceOfFundsAdditionalInfo: string = "";
 
     // Client only properties / methods
 }
