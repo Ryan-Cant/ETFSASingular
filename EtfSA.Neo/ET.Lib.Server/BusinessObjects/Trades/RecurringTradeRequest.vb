@@ -193,17 +193,17 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared SourceOfFundsTextProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.SourceOfFundsAdditionalInfo, "Source Of Funds Additional Info", "")
+    Public Shared SourceOfFundsAdditionalInfoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.SourceOfFundsAdditionalInfo, "Source Of Funds Additional Info", "")
     ''' <summary>
     ''' Gets and sets the Source of Funds Additional Info 
     ''' </summary>
     <Display(Name:="Source of Funds Additional Info", Description:="Source of Funds Additional Info when required")>
     Public Property SourceOfFundsAdditionalInfo As String
       Get
-        Return GetProperty(SourceOfFundsTextProperty)
+        Return GetProperty(SourceOfFundsAdditionalInfoProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(SourceOfFundsTextProperty, Value)
+        SetProperty(SourceOfFundsAdditionalInfoProperty, Value)
       End Set
     End Property
 
@@ -372,7 +372,7 @@ Namespace Trades
           LoadProperty(InvestorIDProperty, .GetInt32(10))
           LoadProperty(CancelSubmittedDateTimeProperty, .GetValue(11))
           LoadProperty(SourceOfFundsIDProperty, Misc.ZeroNothing(.GetInt32(12)))
-          LoadProperty(SourceOfFundsTextProperty, .GetString(13))
+          LoadProperty(SourceOfFundsAdditionalInfoProperty, .GetString(13))
         End With
       End Using
 
@@ -394,7 +394,7 @@ Namespace Trades
       cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
       cm.Parameters.AddWithValue("@CancelSubmittedDateTime", Singular.Misc.NothingDBNull(CancelSubmittedDateTime))
       cm.Parameters.AddWithValue("@SourceOfFundsID", GetProperty(SourceOfFundsIDProperty))
-      cm.Parameters.AddWithValue("@SourceOfFundsText", GetProperty(SourceOfFundsTextProperty))
+      cm.Parameters.AddWithValue("@SourceOfFundsText", GetProperty(SourceOfFundsAdditionalInfoProperty))
 
       Return Sub()
                'Post Save
