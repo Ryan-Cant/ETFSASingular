@@ -16,7 +16,7 @@ export class RecurringTradeRequest extends ApiModelBase {
     @Attributes.Integer()
     public sourceOfFundsID: number = 0
 
-    public sourceOfFundsText: string = ""
+    public sourceOfFundsAdditionalInfo: string = ""
 
     // Client only properties / methods
 
@@ -72,7 +72,7 @@ export class RecurringTradeRequestPost extends ApiModelBase {
 
     public sourceOfFundsID: number = 0
 
-    public sourceOfFundsText: string = ""
+    public sourceOfFundsAdditionalInfo: string = ""
 
     // Client only properties / methods
 

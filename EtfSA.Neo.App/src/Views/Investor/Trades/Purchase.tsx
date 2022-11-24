@@ -96,9 +96,9 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                             select={{
                                                 items: viewModel.appDataCache.sourceOfFunds.currentData,
                                                 displayMember: "sourceOfFundsName",
-                                                onItemSelected: (i) => viewModel.setFreeTextValues(i!)
+                                                onItemSelected: (i) => viewModel.setSourceOfFundsValues(i!)
                                             }} suppressLabel />
-                                        <Neo.FormGroup bind={viewModel.tradeRequest.meta.sourceOfFundsText} placeholder={viewModel.sourceOfFundPlaceholder} hidden={!viewModel.showFreeTextInput} label="Source of Funds Description" />
+                                        <Neo.FormGroup bind={viewModel.tradeRequest.meta.sourceOfFundsAdditionalInfo} placeholder={viewModel.sourceOfFundPlaceholder} hidden={!viewModel.showFreeTextInput} label="Source of Funds additional info" />
                                     </fieldset>
                                 </div>
                             </div>

@@ -8,23 +8,18 @@
     public int SourceOfFundsID { get; set; }
 
     /// <summary>
-    /// Name of the source of fund
+    /// The name of the source of funds
     /// </summary>
     public string SourceOfFundsName { get; set; }
 
     /// <summary>
-    /// indicates whether or not the record requires the free text description field
+    /// Indicates whether or not the source of funds requires additional info
     /// </summary>
-    public bool RequiresFreeText { get; set; }
+    public bool RequiresAdditionalInfo { get; set; }
 
     /// <summary>
-    /// The description of the source of funds where RequiresFreeText is true
+    /// The placeholder text to display in an input field in the front end
     /// </summary>
-    public string FreeTextDescription { get; set; }
-
-    /// <summary>
-    /// Indicates whether or not the record is old
-    /// </summary>
-    public bool IsOld { get; set; }
+    public string AdditionalInfoPrompt { get; set; }
   }
 }

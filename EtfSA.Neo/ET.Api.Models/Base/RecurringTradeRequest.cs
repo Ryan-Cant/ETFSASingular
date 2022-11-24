@@ -1,8 +1,8 @@
 ﻿namespace ET.Api.Models
 {
+  using ET.Api.Models.Base;
   using ET.Api.Models.Instruments;
   using System.Collections.Generic;
-  using static ET.Api.Models.TradeRequests;
 
   public class RecurringTradeRequest : APIModelBase
   {
@@ -17,7 +17,7 @@
 
     public int SourceOfFundsID { get; set; }
 
-    public string SourceOfFundsText { get; set; }
+    public string SourceOfFundsAdditionalInfo { get; set; }
   }
 
   public class RecurringTradeRequestDetail
@@ -37,7 +37,7 @@
     public int PortfolioTypeID { get; set; }
     public int DebitOrderDay { get; set; }
     public int SourceOfFundsID {get; set; } 
-    public string SourceOfFundsText { get; set; }
+    public string SourceOfFundsAddtionalInfo { get; set; }
 
     /// <summary>
     /// Instrument Id being added / edited. If this is null, then only the debit order day is being changed.

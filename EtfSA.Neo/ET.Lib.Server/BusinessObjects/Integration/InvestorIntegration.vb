@@ -360,7 +360,7 @@ Namespace Integration
                   .InstrumentID = i.InstrumentID
                   .Amount = Abs(i.Amount)
                   .SourceOfFundsID = Purchase.SourceOfFundsID
-                  .SourceOfFundsText = Purchase.SourceOfFundsText
+                  .SourceOfFundsAdditionInfo = Purchase.SourceOfFundsAdditionalInfo
                 End With
                 .Add(tr)
               End With

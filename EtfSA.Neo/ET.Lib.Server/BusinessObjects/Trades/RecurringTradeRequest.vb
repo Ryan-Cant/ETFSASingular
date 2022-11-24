@@ -183,7 +183,7 @@ Namespace Trades
     ''' <summary>
     ''' Gets and sets the Source of Funds ID
     ''' </summary>
-    <Display(Name:="Source of Funds", Description:="")>
+    <Display(Name:="Source of Funds", Description:="An ID reference of the selected Source of Funds")>
     Public Property SourceOfFundsID As Integer
       Get
         Return GetProperty(SourceOfFundsIDProperty)
@@ -193,13 +193,12 @@ Namespace Trades
       End Set
     End Property
 
-
-    Public Shared SourceOfFundsTextProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.SourceOfFundsText, "Source Of Funds", "")
+    Public Shared SourceOfFundsTextProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.SourceOfFundsAdditionalInfo, "Source Of Funds Additional Info", "")
     ''' <summary>
-    ''' Gets and sets the Source of Funds Text
+    ''' Gets and sets the Source of Funds Additional Info 
     ''' </summary>
-    <Display(Name:="Source of Funds", Description:="Text a user enters when they have selected a source of funds option that requires free text")>
-    Public Property SourceOfFundsText As String
+    <Display(Name:="Source of Funds Additional Info", Description:="Source of Funds Additional Info when required")>
+    Public Property SourceOfFundsAdditionalInfo As String
       Get
         Return GetProperty(SourceOfFundsTextProperty)
       End Get

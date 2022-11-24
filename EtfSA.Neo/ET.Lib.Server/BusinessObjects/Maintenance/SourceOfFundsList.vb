@@ -14,14 +14,14 @@ Imports System.Data.SqlClient
 Namespace Maintenance
 
   <Serializable()>
-  Public Class SourceOfFundList
-    Inherits ETBusinessListBase(Of SourceOfFundList, SourceOfFund)
+  Public Class SourceOfFundsList
+    Inherits ETBusinessListBase(Of SourceOfFundsList, SourceOfFunds)
 
 #Region " Business Methods "
 
-    Public Function GetItem(SourceOfFundsID As Integer) As SourceOfFund
+    Public Function GetItem(SourceOfFundsID As Integer) As SourceOfFunds
 
-      For Each child As SourceOfFund In Me
+      For Each child As SourceOfFunds In Me
         If child.SourceOfFundsID = SourceOfFundsID Then
           Return child
         End If
@@ -45,7 +45,6 @@ Namespace Maintenance
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
-      Public IncludeOld As Boolean = True
       Public Sub New()
 
 
@@ -53,9 +52,9 @@ Namespace Maintenance
 
     End Class
 
-    Public Shared Function NewSourceOfFundList() As SourceOfFundList
+    Public Shared Function NewSourceOfFundsList() As SourceOfFundsList
 
-      Return New SourceOfFundList()
+      Return New SourceOfFundsList()
 
     End Function
 
@@ -65,9 +64,9 @@ Namespace Maintenance
 
     End Sub
 
-    Public Shared Function GetSourceOfFundList(Optional IncludeOld As Boolean = True) As SourceOfFundList
+    Public Shared Function GetSourceOfFundsList() As SourceOfFundsList
 
-      Return DataPortal.Fetch(Of SourceOfFundList)(New Criteria() With {.IncludeOld = IncludeOld})
+      Return DataPortal.Fetch(Of SourceOfFundsList)(New Criteria())
 
     End Function
 
@@ -75,7 +74,7 @@ Namespace Maintenance
 
       Me.RaiseListChangedEvents = False
       While sdr.Read
-        Me.Add(SourceOfFund.GetSourceOfFund(sdr))
+        Me.Add(SourceOfFunds.GetSourceOfFunds(sdr))
       End While
       Me.RaiseListChangedEvents = True
 
@@ -89,8 +88,7 @@ Namespace Maintenance
         Try
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
-            cm.CommandText = "GetProcs.getSourceOfFundList"
-            cm.Parameters.AddWithValue("@IncludeOld", crit.IncludeOld)
+            cm.CommandText = "GetProcs.getSourceOfFundsList"
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

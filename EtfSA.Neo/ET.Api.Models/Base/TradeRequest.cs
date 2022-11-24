@@ -27,7 +27,7 @@
       public int PaymentMethodID { get; set; }
       public string OTP { get; set; }
       public int SourceOfFundsID { get; set; }
-      public string SourceOfFundsText{ get; set; }
+      public string SourceOfFundsAdditionalInfo { get; set; }
     }
 
     public class Sale : APIModelBase

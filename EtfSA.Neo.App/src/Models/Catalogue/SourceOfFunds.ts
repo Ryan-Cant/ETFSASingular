@@ -8,11 +8,9 @@ export default class SourceOfFund extends APIModelBase {
 
     public sourceOfFundsName: string = "";
 
-    public requiresFreeText: boolean = false;
+    public requiresAdditionalInfo: boolean = false;
 
-    public freeTextDescription: string = "";
-
-    public isOld: boolean = false;
+    public additionalInfoPrompt: string = "";
 
     // Client only properties / methods
 
@@ -21,10 +19,10 @@ export default class SourceOfFund extends APIModelBase {
     }
 
     public toString(): string {
-        if (this.isNew || !this.freeTextDescription) {
+        if (this.isNew || !this.additionalInfoPrompt) {
             return "New source of funds";
         } else {
-            return this.freeTextDescription;
+            return this.additionalInfoPrompt;
         }
     }
 }

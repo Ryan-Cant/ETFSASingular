@@ -49,13 +49,13 @@ export default class PurchaseVM extends Views.ViewModelBase {
     get availableInstruments() {
         return this.instruments.filter(i => i.instrumentID !== -1 && !this.tradeRequest.selectedInstruments.find(c => c.instrumentID === i.instrumentID));
     }
-    
+
     get sourceOfFundPlaceholder() {
-        return this.appDataCache.sourceOfFunds.currentData.find(c => c.sourceOfFundsID === this.tradeRequest.sourceOfFundsID)?.freeTextDescription ?? "";
+        return this.appDataCache.sourceOfFunds.currentData.find(c => c.sourceOfFundsID === this.tradeRequest.sourceOfFundsID)?.additionalInfoPrompt ?? "";
     }
-    
+
     get showFreeTextInput() {
-        return this.appDataCache.sourceOfFunds.currentData.find(c => c.sourceOfFundsID === this.tradeRequest.sourceOfFundsID)?.requiresFreeText ?? false
+        return this.appDataCache.sourceOfFunds.currentData.find(c => c.sourceOfFundsID === this.tradeRequest.sourceOfFundsID)?.requiresAdditionalInfo ?? false;
     }
 
     public async load(instrumentCode: string) {
@@ -79,7 +79,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
             this.recurringTradeRequest = RecurringTradeRequest.fromJSObject<RecurringTradeRequest>(results.rtr.data);
             this.tradeRequest.debitOrderDay = this.recurringTradeRequest.debitOrderDay;
             this.tradeRequest.initialSourceOfFundsID = this.recurringTradeRequest.sourceOfFundsID;
-            this.tradeRequest.initialSourceOfFundsText = this.recurringTradeRequest.sourceOfFundsText;
+            this.tradeRequest.initialSourceOfFundsAdditionalInfo = this.recurringTradeRequest.sourceOfFundsAdditionalInfo;
         }
 
         if (!this.investorOTPDetails || !this.accountInformation.investor) {
@@ -213,11 +213,11 @@ export default class PurchaseVM extends Views.ViewModelBase {
         this.accountInformation!.selectPortfolio(this.portfolio!);
     }
 
-    public setFreeTextValues(item: SourceOfFunds) {
-        this.tradeRequest.isSourceOfFundsTextRequired = item.requiresFreeText;
+    public setSourceOfFundsValues(item: SourceOfFunds) {
+        this.tradeRequest.isSourceOfFundsAdditionalInfoRequired = item.requiresAdditionalInfo;
 
-        if (!item.requiresFreeText) {
-            this.tradeRequest.sourceOfFundsText = "";
+        if (!item.requiresAdditionalInfo) {
+            this.tradeRequest.sourceOfFundsAdditionalInfo = "";
         }
     }
 }

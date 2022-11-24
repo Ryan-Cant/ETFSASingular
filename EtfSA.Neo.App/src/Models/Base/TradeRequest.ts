@@ -24,18 +24,18 @@ export class TradeRequest extends ModelBase {
 
     public sourceOfFundsID: number = 0;
 
-    public sourceOfFundsText: string = "";
+    public sourceOfFundsAdditionalInfo: string = "";
 
     // Client only properties / methods
 
     @Attributes.NoTracking()
-    public isSourceOfFundsTextRequired: boolean = false;
+    public isSourceOfFundsAdditionalInfoRequired: boolean = false;
 
     @Attributes.NoTracking()
     public initialSourceOfFundsID: number = 0;
 
     @Attributes.NoTracking()
-    public initialSourceOfFundsText: string = "";
+    public initialSourceOfFundsAdditionalInfo: string = "";
 
     public get totalPurchaseAmount() {
         return this.selectedInstruments.sum(c => c.amount);
@@ -74,7 +74,7 @@ export class TradeRequest extends ModelBase {
         if (this.investmentTypeID === InvestmentType.RecurringInvestment) {
             this.paymentMethodID = PaymentType.OnceOffCollection;
             this.sourceOfFundsID = this.initialSourceOfFundsID;
-            this.sourceOfFundsText = this.initialSourceOfFundsText;
+            this.sourceOfFundsAdditionalInfo = this.initialSourceOfFundsAdditionalInfo;
         }
     }
 
@@ -89,7 +89,7 @@ export class TradeRequest extends ModelBase {
         recurringTradeRequest.debitOrderDay = this.debitOrderDay;
         recurringTradeRequest.otp = this.otp;
         recurringTradeRequest.sourceOfFundsID = this.sourceOfFundsID;
-        recurringTradeRequest.sourceOfFundsText = this.sourceOfFundsText;
+        recurringTradeRequest.sourceOfFundsAdditionalInfo = this.sourceOfFundsAdditionalInfo;
 
         this.selectedInstruments.forEach(c => {
             let instrument = new PurchaseInstrumentDetail();
@@ -130,12 +130,12 @@ export class TradeRequest extends ModelBase {
             }
         }
 
-        if (this.sourceOfFundsID === 0 || (this.isSourceOfFundsTextRequired && this.sourceOfFundsText.trim() === "")) {
-            rule.addError("Please specify the source of funds and the description if applicable.");
+        if (this.sourceOfFundsID === 0 || (this.isSourceOfFundsAdditionalInfoRequired && this.sourceOfFundsAdditionalInfo.trim() === "")) {
+            rule.addError("Please specify the source of funds and the additional info if applicable.");
         }
 
-        if (!this.isSourceOfFundsTextRequired && this.sourceOfFundsText.trim() !== "") {
-            rule.addError("Please remove the source of funds description.");
+        if (!this.isSourceOfFundsAdditionalInfoRequired && this.sourceOfFundsAdditionalInfo.trim() !== "") {
+            rule.addError("Please remove the source of funds additional info.");
         }
     }
 
@@ -167,7 +167,7 @@ export class Purchase extends APIModelBase {
 
     public sourceOfFundsID: number = 0;
 
-    public sourceOfFundsText: string = "";
+    public sourceOfFundsAdditionalInfo: string = "";
 
     // Client only properties / methods
 }

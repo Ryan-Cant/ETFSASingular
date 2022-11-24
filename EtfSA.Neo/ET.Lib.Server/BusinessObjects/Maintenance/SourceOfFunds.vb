@@ -14,8 +14,8 @@ Imports System.Data.SqlClient
 Namespace Maintenance
 
 	<Serializable()>
-	Public Class SourceOfFund
-		Inherits ETBusinessBase(Of SourceOfFund)
+	Public Class SourceOfFunds
+		Inherits ETBusinessBase(Of SourceOfFunds)
 
 #Region " Properties and Methods "
 
@@ -36,7 +36,7 @@ Namespace Maintenance
 		''' <summary>
 		''' Gets and sets the Source Of Funds value
 		''' </summary>
-		<Display(Name:="Source Of Funds", Description:=""),
+		<Display(Name:="Source Of Funds", Description:="The name of the source of funds"),
 		StringLength(50, ErrorMessage:="Source Of Funds cannot be more than 50 characters")>
 		Public Property SourceOfFundsName() As String
 			Get
@@ -47,48 +47,32 @@ Namespace Maintenance
 			End Set
 		End Property
 
-		Public Shared RequiresFreeTextProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.RequiresFreeText, "Requires Free Text?", False)
+		Public Shared RequiresAdditionalInfoProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.RequiresAdditionalInfo, "Requires Additional Info?", False)
 		''' <summary>
-		''' Gets and sets the Requires Free Text value
+		''' Gets and sets the Requires Additional Info value
 		''' </summary>
-		<Display(Name:="Requires Free Text?", Description:=""),
-		Required(ErrorMessage:="Requires Free Text required")>
-		Public Property RequiresFreeText() As Boolean
+		<Display(Name:="Requires Addional Info?", Description:="Indicates whether or not the source of funds requires additional info")>
+		Public Property RequiresAdditionalInfo() As Boolean
 			Get
-				Return GetProperty(RequiresFreeTextProperty)
+				Return GetProperty(RequiresAdditionalInfoProperty)
 			End Get
 			Set(ByVal Value As Boolean)
-				SetProperty(RequiresFreeTextProperty, Value)
+				SetProperty(RequiresAdditionalInfoProperty, Value)
 			End Set
 		End Property
 
-		Public Shared FreeTextDescriptionProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.FreeTextDescription, "Free Text Description", "")
+		Public Shared AdditionalInfoPromptProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.AdditionalInfoPrompt, "Additional Info Prompt", "")
 		''' <summary>
-		''' Gets and sets the Free Text Description value
+		''' Gets and sets the Additional Info Prompt value
 		''' </summary>
-		<Display(Name:="Free Text Description", Description:=""),
-		StringLength(80, ErrorMessage:="Free Text Description cannot be more than 80 characters")>
-		Public Property FreeTextDescription() As String
+		<Display(Name:="Additional Info Prompt", Description:="The placeholder text to display in an input field in the front end"),
+		StringLength(80, ErrorMessage:="Additional Info Prompt cannot be more than 80 characters")>
+		Public Property AdditionalInfoPrompt() As String
 			Get
-				Return GetProperty(FreeTextDescriptionProperty)
+				Return GetProperty(AdditionalInfoPromptProperty)
 			End Get
 			Set(ByVal Value As String)
-				SetProperty(FreeTextDescriptionProperty, Value)
-			End Set
-		End Property
-
-		Public Shared IsOldProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.IsOld, "Is Old", False)
-		''' <summary>
-		''' Gets and sets the Is Old value
-		''' </summary>
-		<Display(Name:="Is Old", Description:=""),
-		Required(ErrorMessage:="Is Old required")>
-		Public Property IsOld() As Boolean
-			Get
-				Return GetProperty(IsOldProperty)
-			End Get
-			Set(ByVal Value As Boolean)
-				SetProperty(IsOldProperty, Value)
+				SetProperty(AdditionalInfoPromptProperty, Value)
 			End Set
 		End Property
 
@@ -125,8 +109,8 @@ Namespace Maintenance
 		Protected Overrides Sub AddBusinessRules()
 
 			MyBase.AddBusinessRules()
-			Me.AddWebRule(FreeTextDescriptionProperty, Function(c) c.RequiresFreeText = True AndAlso c.FreeTextDescription = String.Empty, Function(c) "FreeTextDescription is required when RequiredFreeText is true.")
-			Me.AddWebRule(FreeTextDescriptionProperty, Function(c) c.RequiresFreeText = False AndAlso c.FreeTextDescription <> String.Empty, Function(c) "FreeTextDescription is not required when RequiresFreeText is false. Please clear text in this field.")
+			Me.AddWebRule(AdditionalInfoPromptProperty, Function(c) c.RequiresAdditionalInfo = True AndAlso c.AdditionalInfoPrompt = String.Empty, Function(c) "additional info prompt is required when the requires additional info is true.")
+			Me.AddWebRule(AdditionalInfoPromptProperty, Function(c) c.RequiresAdditionalInfo = False AndAlso c.AdditionalInfoPrompt <> String.Empty, Function(c) "additional info prompt is not required when the requires additional info is false. Please clear text in this field.")
 		End Sub
 
 #End Region
@@ -136,13 +120,13 @@ Namespace Maintenance
 		Protected Overrides Sub OnCreate()
 
 			' This is called when a new object is created
-			' Set any variables here, not in the constructor or NewSourceOfFund() method.
+			' Set any variables here, not in the constructor or NewSourceOfFunds() method.
 
 		End Sub
 
-		Public Shared Function NewSourceOfFund() As SourceOfFund
+		Public Shared Function NewSourceOfFunds() As SourceOfFunds
 
-			Return DataPortal.CreateChild(Of SourceOfFund)()
+			Return DataPortal.CreateChild(Of SourceOfFunds)()
 
 		End Function
 
@@ -152,9 +136,9 @@ Namespace Maintenance
 
 		End Sub
 
-		Friend Shared Function GetSourceOfFund(dr As SafeDataReader) As SourceOfFund
+		Friend Shared Function GetSourceOfFunds(dr As SafeDataReader) As SourceOfFunds
 
-			Dim s As New SourceOfFund()
+			Dim s As New SourceOfFunds()
 			s.Fetch(dr)
 			Return s
 
@@ -166,9 +150,8 @@ Namespace Maintenance
 				With sdr
 					LoadProperty(SourceOfFundsIDProperty, .GetInt32(0))
 					LoadProperty(SourceOfFundsNameProperty, .GetString(1))
-					LoadProperty(RequiresFreeTextProperty, .GetBoolean(2))
-					LoadProperty(FreeTextDescriptionProperty, .GetString(3))
-					LoadProperty(IsOldProperty, .GetBoolean(4))
+					LoadProperty(RequiresAdditionalInfoProperty, .GetBoolean(2))
+					LoadProperty(AdditionalInfoPromptProperty, .GetString(3))
 				End With
 			End Using
 
@@ -183,9 +166,8 @@ Namespace Maintenance
 			AddPrimaryKeyParam(cm, SourceOfFundsIDProperty)
 
 			cm.Parameters.AddWithValue("@SourceOfFunds", GetProperty(SourceOfFundsNameProperty))
-			cm.Parameters.AddWithValue("@RequiresFreeText", GetProperty(RequiresFreeTextProperty))
-			cm.Parameters.AddWithValue("@FreeTextDescription", GetProperty(FreeTextDescriptionProperty))
-			cm.Parameters.AddWithValue("@IsOld", GetProperty(IsOldProperty))
+			cm.Parameters.AddWithValue("@RequiresAdditionalInfo", GetProperty(RequiresAdditionalInfoProperty))
+			cm.Parameters.AddWithValue("@AdditionalInfoPrompt", GetProperty(AdditionalInfoPromptProperty))
 
 			Return Sub(scm)
 							 ' Post Save
