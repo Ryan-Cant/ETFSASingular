@@ -6,28 +6,11 @@
 
   public class TradeRequests
   {
-    // TradeRequest maps to the Business object, the other Models are used purely to accept specific instructions via the API.
-    public class TradeRequest : APIModelBase
+    public class Purchase : PurchaseTradeRequestBase
     {
-      public Guid Guid { get; set; }
-      public int PortfolioID { get; set; }
-      public int PortfolioTypeID { get; set; }
-      public int InstrumentID { get; set; }
-      public int TradeTypeID { get; set; }
-      public int PaymentMothodID { get; set; }
-      public DateTime RequestDateTime { get; set; }
-      public decimal Amount { get; set; }
-      public decimal NoOfUnits { get; set; }
-    }
-
-    public class Purchase : APIModelBase
-    {
-      public int PortfolioTypeID { get; set; }
       public List<InstrumentDetail> SelectedInstruments { get; set; }
       public int PaymentMethodID { get; set; }
       public string OTP { get; set; }
-      public int SourceOfFundsID { get; set; }
-      public string SourceOfFundsAdditionalInfo { get; set; }
     }
 
     public class Sale : APIModelBase
@@ -36,7 +19,6 @@
       public int InstrumentID { get; set; }
       public decimal Amount { get; set; }
       public string OTP { get; set; }
-      // public decimal NoOfUnits { get; set; }
     }
 
     public class Switch : APIModelBase

@@ -12,7 +12,7 @@ Namespace Trades
 
   <Serializable()> _
   Public Class RecurringTradeRequest
-    Inherits SingularBusinessBase(Of RecurringTradeRequest)
+    Inherits TradeRequestBase(Of RecurringTradeRequest)
 
 #Region " Properties and Methods "
 
@@ -118,20 +118,6 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared SubmittedDateTimeProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.SubmittedDateTime, "Submitted Date Time")
-    ''' <summary>
-    ''' Gets and sets the Submitted Date Time value
-    ''' </summary>
-    <Display(Name:="Submitted Date Time", Description:="Date and time the scheduler sent the recurring debit order instruction to Global")>
-    Public Property SubmittedDateTime As DateTime?
-      Get
-        Return GetProperty(SubmittedDateTimeProperty)
-      End Get
-      Set(value As DateTime?)
-        SetProperty(SubmittedDateTimeProperty, value)
-      End Set
-    End Property
-
     Public Shared CreatedDateTimeProperty As PropertyInfo(Of SmartDate) = RegisterProperty(Of SmartDate)(Function(c) c.CreatedDateTime, "Created Date Time", New SmartDate(DateTime.Now()))
     ''' <summary>
     ''' Gets the Created Date Time value
@@ -176,34 +162,6 @@ Namespace Trades
       End Get
       Set(value As DateTime?)
         SetProperty(CancelSubmittedDateTimeProperty, value)
-      End Set
-    End Property
-
-    Public Shared SourceOfFundsIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.SourceOfFundsID, "Source Of Funds", 0)
-    ''' <summary>
-    ''' Gets and sets the Source of Funds ID
-    ''' </summary>
-    <Display(Name:="Source of Funds", Description:="An ID reference of the selected Source of Funds")>
-    Public Property SourceOfFundsID As Integer
-      Get
-        Return GetProperty(SourceOfFundsIDProperty)
-      End Get
-      Set(ByVal Value As Integer)
-        SetProperty(SourceOfFundsIDProperty, Value)
-      End Set
-    End Property
-
-    Public Shared SourceOfFundsAdditionalInfoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.SourceOfFundsAdditionalInfo, "Source Of Funds Additional Info", "")
-    ''' <summary>
-    ''' Gets and sets the Source of Funds Additional Info 
-    ''' </summary>
-    <Display(Name:="Source of Funds Additional Info", Description:="Source of Funds Additional Info when required")>
-    Public Property SourceOfFundsAdditionalInfo As String
-      Get
-        Return GetProperty(SourceOfFundsAdditionalInfoProperty)
-      End Get
-      Set(ByVal Value As String)
-        SetProperty(SourceOfFundsAdditionalInfoProperty, Value)
       End Set
     End Property
 
@@ -394,7 +352,6 @@ Namespace Trades
       cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
       cm.Parameters.AddWithValue("@CancelSubmittedDateTime", Singular.Misc.NothingDBNull(CancelSubmittedDateTime))
       cm.Parameters.AddWithValue("@SourceOfFundsID", GetProperty(SourceOfFundsIDProperty))
-      cm.Parameters.AddWithValue("@SourceOfFundsAdditionalInfo", GetProperty(SourceOfFundsAdditionalInfoProperty))
       cm.Parameters.AddWithValue("@SourceOfFundsAdditionalInfo", GetProperty(SourceOfFundsAdditionalInfoProperty))
 
       Return Sub()

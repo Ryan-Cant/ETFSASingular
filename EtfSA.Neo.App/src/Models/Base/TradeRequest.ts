@@ -1,15 +1,14 @@
-import { Attributes, List, Misc, ModelBase, NeoModel, NumberUtils, Validation } from '@singularsystems/neo-core';
+import { Attributes, List, Misc, NeoModel, NumberUtils, Validation } from '@singularsystems/neo-core';
 import APIModelBase from '../Library/APIModelBase';
 import { InvestmentType } from '../Registration/Enums/InvestmentType';
 import { PaymentType } from '../Registration/Enums/PaymentType';
 import TradeCost, { TradeFees } from './TradeCost';
 import { PurchaseInstrumentDetail, SwitchInstrumentDetail } from '../Instruments/InstrumentDetail';
 import { RecurringTradeRequestPost } from './RecurringTradeRequest';
+import { PurchaseTradeRequestBase } from '../Library/PurchaseTradeRequest';
 
 @NeoModel
-export class TradeRequest extends ModelBase {
-
-    public portfolioTypeID: number = 0;
+export class TradeRequest extends PurchaseTradeRequestBase {
 
     @Attributes.OnChanged<TradeRequest>(c => c.investmentTypeChange, false)
     public investmentTypeID: InvestmentType = InvestmentType.OnceOffInvestment;
@@ -21,10 +20,6 @@ export class TradeRequest extends ModelBase {
     public otp: string = "";
 
     public selectedInstruments = new List(PurchaseInstrumentDetail);
-
-    public sourceOfFundsID: number = 0;
-
-    public sourceOfFundsAdditionalInfo: string = "";
 
     // Client only properties / methods
 
