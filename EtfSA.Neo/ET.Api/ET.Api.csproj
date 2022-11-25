@@ -364,6 +364,7 @@
     <Compile Include="Controllers\RecurringTradeRequestController.cs" />
     <Compile Include="Controllers\ReportingController.cs" />
     <Compile Include="Controllers\SecurityController.cs" />
+    <Compile Include="Controllers\SourceOfFundsController.cs" />
     <Compile Include="Controllers\StatementController.cs" />
     <Compile Include="Controllers\StrategyController.cs" />
     <Compile Include="Controllers\TradeRequestController.cs" />

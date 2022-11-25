@@ -165,6 +165,8 @@
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestor.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\SourceOfFunds.vb" />
+    <Compile Include="BusinessObjects\Maintenance\SourceOfFundsList.vb" />
     <Compile Include="BusinessObjects\Reporting\RODistribution.vb" />
     <Compile Include="BusinessObjects\Reporting\RODistributionList.vb" />
     <Compile Include="BusinessObjects\Maintenance\AssetClass.vb" />
@@ -300,6 +302,7 @@
     <Compile Include="BusinessObjects\Trades\TradeBatch.vb" />
     <Compile Include="BusinessObjects\Trades\TradeBatchList.vb" />
     <Compile Include="BusinessObjects\Trades\TradeRequest.vb" />
+    <Compile Include="BusinessObjects\Trades\TradeRequestBase.vb" />
     <Compile Include="BusinessObjects\Trades\TradeRequestList.vb" />
     <Compile Include="CommonData.vb" />
     <Compile Include="BusinessObjects\Documents\DocumentHelper.vb" />

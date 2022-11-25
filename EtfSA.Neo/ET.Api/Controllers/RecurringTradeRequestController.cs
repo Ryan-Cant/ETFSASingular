@@ -47,7 +47,9 @@
       var tradeRequest = rtrl.Select(c => new Models.RecurringTradeRequest()
       {
         PortfolioTypeID = portfolioTypeID,
-        DebitOrderDay = c.DebitOrderDay
+        DebitOrderDay = c.DebitOrderDay,
+        SourceOfFundsID = c.SourceOfFundsID,
+        SourceOfFundsAdditionalInfo = c.SourceOfFundsAdditionalInfo
       }).FirstOrDefault();
 
       if (tradeRequest != null)
@@ -78,7 +80,7 @@
         OTPCheck.Assert();
       }
 
-      var rtr = ET.Lib.Integration.InvestorIntegration.CreateRecurringTradeRequest(model.PortfolioTypeID, model.DebitOrderDay, model.SelectedInstruments);
+      var rtr = ET.Lib.Integration.InvestorIntegration.CreateRecurringTradeRequest(model.PortfolioTypeID, model.DebitOrderDay, model.SelectedInstruments, model.SourceOfFundsID, model.SourceOfFundsAdditionalInfo);
 
       var save = rtr.TrySave(typeof(ET.Lib.Trades.RecurringTradeRequestList));
 

@@ -12,6 +12,7 @@ import { DebitOrderDays } from '../Models/Base/RecurringTradeRequest';
 import TradeCost from '../Models/Base/TradeCost';
 import Strategy from '../Models/Catalogue/Strategy';
 import InstrumentProvider from '../Models/Instruments/InstrumentProvider';
+import SourceOfFunds from '../Models/Catalogue/SourceOfFunds';
 
 export enum LifeTime {
     Short = 30,
@@ -29,7 +30,8 @@ export class AppDataService extends Data.CachedDataService {
         private bankApiClient = AppService.get(Types.ApiClients.BankApiClient),
         private bankAccountTypeApiClient = AppService.get(Types.ApiClients.BankAccountTypeApiClient),
         private catalogueApiClient = AppService.get(Types.ApiClients.CatalogueApiClient),
-        private debitOrderApiClient = AppService.get(Types.ApiClients.RecurringTradeRequestApiClient)) {
+        private debitOrderApiClient = AppService.get(Types.ApiClients.RecurringTradeRequestApiClient),
+        private sourceOfFundsApiClient = AppService.get(Types.ApiClients.SourceOfFundsApiClient)) {
         super();
     }
 
@@ -37,6 +39,7 @@ export class AppDataService extends Data.CachedDataService {
     public provinces = this.registerList(Province, this.provinceApiClient.getProvinceList, LifeTime.Long);
     public banks = this.registerList(Bank, this.bankApiClient.getBankList, LifeTime.Long);
     public bankAccountTypes = this.registerList(BankAccountType, this.bankAccountTypeApiClient.getBankAccountTypeList, LifeTime.Long);
+    public sourceOfFunds = this.registerList(SourceOfFunds, this.sourceOfFundsApiClient.getSourceOfFundsList, LifeTime.Long) 
 
     private portfolioCataloguePromise: Promise<PortfolioCatalogue> | null = null;
     

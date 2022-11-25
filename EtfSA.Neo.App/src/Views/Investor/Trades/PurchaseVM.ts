@@ -18,6 +18,7 @@ import AccountInformationVM from "../../InformationPanel/AccountInformationVM";
 import { InvestmentType } from "../../../Models/Registration/Enums/InvestmentType";
 import { PaymentType } from "../../../Models/Registration/Enums/PaymentType";
 import { PurchaseInstrumentDetail } from "../../../Models/Instruments/InstrumentDetail";
+import SourceOfFunds from "../../../Models/Catalogue/SourceOfFunds";
 
 export default class PurchaseVM extends Views.ViewModelBase {
 
@@ -49,6 +50,14 @@ export default class PurchaseVM extends Views.ViewModelBase {
         return this.instruments.filter(i => i.instrumentID !== -1 && !this.tradeRequest.selectedInstruments.find(c => c.instrumentID === i.instrumentID));
     }
 
+    get sourceOfFundPlaceholder() {
+        return this.appDataCache.sourceOfFunds.currentData.find(c => c.sourceOfFundsID === this.tradeRequest.sourceOfFundsID)?.additionalInfoPrompt ?? "";
+    }
+
+    get showFreeTextInput() {
+        return this.appDataCache.sourceOfFunds.currentData.find(c => c.sourceOfFundsID === this.tradeRequest.sourceOfFundsID)?.requiresAdditionalInfo ?? false;
+    }
+
     public async load(instrumentCode: string) {
         this.portfolio = this.currentInvestorService.investorData!.selectedPortfolio;
         this.accountInformation = this.currentInvestorService.investorData?.accountInformationVM!;
@@ -56,6 +65,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
 
         this.preloadInstrument(instrumentCode);
         this.appDataCache.debitOrderDays.get();
+        this.appDataCache.sourceOfFunds.get();
 
         let results = await this.taskRunner.waitForAll({
             tc: this.appDataCache.tradeCosts.getDataAsync(),
@@ -68,6 +78,8 @@ export default class PurchaseVM extends Views.ViewModelBase {
         if (results.rtr.data) {
             this.recurringTradeRequest = RecurringTradeRequest.fromJSObject<RecurringTradeRequest>(results.rtr.data);
             this.tradeRequest.debitOrderDay = this.recurringTradeRequest.debitOrderDay;
+            this.tradeRequest.initialSourceOfFundsID = this.recurringTradeRequest.sourceOfFundsID;
+            this.tradeRequest.initialSourceOfFundsAdditionalInfo = this.recurringTradeRequest.sourceOfFundsAdditionalInfo;
         }
 
         if (!this.investorOTPDetails || !this.accountInformation.investor) {
@@ -199,5 +211,13 @@ export default class PurchaseVM extends Views.ViewModelBase {
     public showAccountInformationPanel() {
         this.currentInvestorService.toggleAccountInformationPanel();
         this.accountInformation!.selectPortfolio(this.portfolio!);
+    }
+
+    public setSourceOfFundsValues(item: SourceOfFunds) {
+        this.tradeRequest.isSourceOfFundsAdditionalInfoRequired = item.requiresAdditionalInfo;
+
+        if (!item.requiresAdditionalInfo) {
+            this.tradeRequest.sourceOfFundsAdditionalInfo = "";
+        }
     }
 }
