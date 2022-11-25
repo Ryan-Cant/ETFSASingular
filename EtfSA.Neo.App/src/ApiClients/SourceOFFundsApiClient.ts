@@ -4,7 +4,7 @@ import { injectable } from 'inversify';
 import { AppService, Types } from '../Services/AppService';
 import SourceOfFunds from '../Models/Catalogue/SourceOfFunds';
 
-export interface ISourceOFFundsApiClient extends Data.IReadApiClient<SourceOfFunds, string> {
+export interface ISourceOfFundsApiClient extends Data.IReadApiClient<SourceOfFunds, string> {
 
     /** 
      * Returns all Source of funds
@@ -15,10 +15,10 @@ export interface ISourceOFFundsApiClient extends Data.IReadApiClient<SourceOfFun
 }
 
 @injectable()
-export default class SourceOFFundsApiClient extends Data.ReadApiClient<SourceOfFunds, string> implements ISourceOFFundsApiClient {
+export default class SourceOfFundsApiClient extends Data.ReadApiClient<SourceOfFunds, string> implements ISourceOfFundsApiClient {
 
     constructor (config = AppService.get(Types.Config)) {
-        super(`${config.apiPath}/SourceOFFunds`);
+        super(`${config.apiPath}/SourceOfFunds`);
     }
 
     public getSourceOfFundsList(): AxiosPromise<Array<Model.PlainTrackedObject<SourceOfFunds>>> {

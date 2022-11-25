@@ -4,7 +4,7 @@ using System.Web.Http;
 
 namespace ET.Api.Controllers
 {
-  public class SourceOFFundsController : APIControllerBase<SourceOfFunds, SourceOfFundsList, Models.Catalogue.SourceOfFunds>
+  public class SourceOfFundsController : APIControllerBase<SourceOfFunds, SourceOfFundsList, Models.Catalogue.SourceOfFunds>
   {
     /// <summary>
     /// Returns all Source of funds

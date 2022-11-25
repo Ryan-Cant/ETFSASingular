@@ -35,7 +35,7 @@ import OtpService from './Services/OtpService';
 import TradeRequestApiClient from './ApiClients/TradeRequestApiClient';
 import InstrumentApiClient from "./ApiClients/InstrumentApiClient";
 import ReportingApiClient from './ApiClients/ReportingApiClient';
-import SourceOFFundsApiClient from './ApiClients/SourceOFFundsApiClient';
+import SourceOfFundsApiClient from './ApiClients/SourceOfFundsApiClient';
 
 const appModule = new AppServices.Module("App", container => {
 
@@ -66,7 +66,7 @@ const appModule = new AppServices.Module("App", container => {
     container.bind(Types.ApiClients.TradeRequestApiClient).to(TradeRequestApiClient).inSingletonScope();
     container.bind(Types.ApiClients.InstrumentApiClient).to(InstrumentApiClient).inSingletonScope();
     container.bind(Types.ApiClients.ReportingApiClient).to(ReportingApiClient).inSingletonScope();
-    container.bind(Types.ApiClients.SourceOfFundsApiClient).to(SourceOFFundsApiClient).inSingletonScope();
+    container.bind(Types.ApiClients.SourceOfFundsApiClient).to(SourceOfFundsApiClient).inSingletonScope();
 
     // Services
     container.bind(Types.Services.AppDataCache).to(AppDataService).inSingletonScope();
