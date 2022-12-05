@@ -1,11 +1,11 @@
 import { List, Misc, ModalUtils, NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
-import Instrument from "../../../Models/Base/Instrument";
-import { InstrumentsToDetails } from "../../../Models/Base/InstrumentsToDetails";
-import InvestorOTPDetails from "../../../Models/Base/InvestorOTPDetails";
+import InvestorOTPDetails from "../../../Models/Investors/InvestorOTPDetails";
 import TradeCost, { TradeFees } from "../../../Models/Base/TradeCost";
 import { Switch } from "../../../Models/Base/TradeRequest";
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
+import Instrument from '../../../Models/Instruments/Instrument';
+import { SwitchInstrumentDetail } from '../../../Models/Instruments/InstrumentDetail';
 import { PortfolioInstrumentBalance } from "../../../Models/Portfolio/PortfolioBalance";
 import Investor from "../../../Models/Registration/Investor";
 import { AppService, Types } from '../../../Services/AppService';
@@ -25,7 +25,7 @@ export default class SwitchVM extends Views.ViewModelBase {
         private currentInvestorService = AppService.get(Types.Services.CurrentInvestorService),
         private investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
         private instrumentApiClient = AppService.get(Types.ApiClients.InstrumentApiClient)
-        ) {
+    ) {
         super(taskRunner);
     }
 
@@ -41,15 +41,16 @@ export default class SwitchVM extends Views.ViewModelBase {
 
     public async load(portfolioInstrumentBalance: PortfolioInstrumentBalance | null) {
         if (portfolioInstrumentBalance !== null) {
-            this.setCurrentSwitch(await this.taskRunner.waitFor(this.appDataCache.tradeCosts.getDataAsync()), portfolioInstrumentBalance)
+            this.setCurrentSwitch(await this.taskRunner.waitFor(this.appDataCache.tradeCosts.getDataAsync()), portfolioInstrumentBalance);
             var instrumentResult = await this.taskRunner.waitFor(this.instrumentApiClient.getTradeableInstrumentList(this.currentSwitch.portfolioTypeID));
             this.toInstruments.set(instrumentResult.data);
-            var switchInstrument = this.toInstruments.find(c => c.instrumentID === this.currentSwitch.instrumentID_From)
+            var switchInstrument = this.toInstruments.find(c => c.instrumentID === this.currentSwitch.instrumentID_From);
             this.hasTradeCosts = portfolioInstrumentBalance.hasTradeCosts;
+            portfolioInstrumentBalance.valueAvailable = 1000000
 
             // Remove Instrument_From from the available switch instruments
             if (switchInstrument) {
-                this.toInstruments.remove(switchInstrument)
+                this.toInstruments.remove(switchInstrument);
             } else {
                 this.notifications.addDanger("Error loading instrument", StringConstants.getErrorNotificationText("while loading this instrument"), NotificationDuration.Long);
                 this.navigateToDashboard();
@@ -70,7 +71,7 @@ export default class SwitchVM extends Views.ViewModelBase {
         }
     }
 
-    public recalculateSwitch(currentInstrumentDetail: InstrumentsToDetails) {
+    public recalculateSwitch(currentInstrumentDetail: SwitchInstrumentDetail) {
 
         // Setting the rand amount before starting on the calculations
         if (!this.isPercentage) {
@@ -80,18 +81,18 @@ export default class SwitchVM extends Views.ViewModelBase {
         }
 
         // Setting the switch totals before doing the calculations
-        this.currentSwitch.amount = this.currentSwitch.instrumentsToDetails.sum(c => c.amount)
-        this.totalPercentage = this.currentSwitch.instrumentsToDetails.sum(c => c.percentage)
-        this.currentSwitch.amount = Math.trunc(this.currentSwitch.amount * 100) / 100
+        this.currentSwitch.amount = this.currentSwitch.switchToInstrumentDetails.sum(c => c.amount);
+        this.totalPercentage = this.currentSwitch.switchToInstrumentDetails.sum(c => c.percentage);
+        this.currentSwitch.amount = Math.trunc(this.currentSwitch.amount * 100) / 100;
         this.hasTradeCostsList = [];
 
-        if (this.currentSwitch.instrumentsToDetails.length > 0) {
-            
-            this.currentSwitch.instrumentsToDetails.forEach(instrumentDetail => {
+        if (this.currentSwitch.switchToInstrumentDetails.length > 0) {
+
+            this.currentSwitch.switchToInstrumentDetails.forEach(instrumentDetail => {
                 var currentInstrument = new Instrument();
-                currentInstrument = this.toInstruments.find(i => i.instrumentID === instrumentDetail.instrumentID_To) ?? new Instrument();
+                currentInstrument = this.toInstruments.find(i => i.instrumentID === instrumentDetail.instrumentID) ?? new Instrument();
                 this.hasTradeCostsList.push(currentInstrument.hasTradeCosts);
-                instrumentDetail.recalculateSwitchInfo(this.currentSwitch, currentInstrument);
+                instrumentDetail.setSwitchTradeValues(this.currentSwitch, currentInstrument);
             });
 
             if (!this.hasTradeCostsList.find(c => c === true) && !this.currentSwitch.hasTradeCosts) {
@@ -105,14 +106,14 @@ export default class SwitchVM extends Views.ViewModelBase {
         }
     }
 
-    public onInstrumentSelected(currentInstrumentDetail: InstrumentsToDetails) {
-        
+    public onInstrumentSelected(currentInstrumentDetail: SwitchInstrumentDetail) {
+
         // Checking if the instrument added is not already in the list of switch instruments
-        if (currentInstrumentDetail.instrumentID_To !== null && currentInstrumentDetail.instrumentID_To !== 0) {
-            var duplicateCount = this.currentSwitch.instrumentsToDetails.filter(c => c.instrumentID_To === currentInstrumentDetail.instrumentID_To).length
+        if (currentInstrumentDetail.instrumentID !== null && currentInstrumentDetail.instrumentID !== 0) {
+            var duplicateCount = this.currentSwitch.switchToInstrumentDetails.filter(c => c.instrumentID === currentInstrumentDetail.instrumentID).length;
             if (duplicateCount > 1) {
                 this.notifications.addDanger("Error loading instrument", "This instrument has already been chosen. Please choose another instrument.", NotificationDuration.Long);
-                this.currentSwitch.instrumentsToDetails.remove(currentInstrumentDetail);
+                this.currentSwitch.switchToInstrumentDetails.remove(currentInstrumentDetail);
             }
             this.recalculateSwitch(currentInstrumentDetail);
         } else {
@@ -124,8 +125,8 @@ export default class SwitchVM extends Views.ViewModelBase {
         }
     }
 
-    public checkInstrumentInd(currentInstrumentDetail: InstrumentsToDetails, isDisabled: boolean) {
-        return isDisabled || (currentInstrumentDetail.instrumentID_To === undefined || currentInstrumentDetail.instrumentID_To === 0);
+    public checkInstrumentInd(currentInstrumentDetail: SwitchInstrumentDetail, isDisabled: boolean) {
+        return isDisabled || (currentInstrumentDetail.instrumentID === undefined || currentInstrumentDetail.instrumentID === 0);
     }
 
     public switchPreferredProportions() {
@@ -171,11 +172,11 @@ export default class SwitchVM extends Views.ViewModelBase {
                     } else {
                         this.notifications.addWarning("OTP", StringConstants.getErrorNotificationText("during the submission of your OTP"), NotificationDuration.Long);
                     }
-                }
+                };
                 await this.tradeRequestApiClient.switch(newSwitchInstruction);
                 this.otpService.currentModel = null;
                 this.showSuccessModal = true;
-            })
+            });
         } else {
             this.setEmptySwitch();
             this.notifications.addWarning("Encountered an issue during submission", "Please try again", NotificationDuration.Long);
@@ -183,10 +184,10 @@ export default class SwitchVM extends Views.ViewModelBase {
     }
 
     private setEmptySwitch() {
-        this.currentSwitch.instrumentsToDetails = new List(InstrumentsToDetails);
-        this.currentSwitch.tradeFees = new TradeFees(); 
+        this.currentSwitch.switchToInstrumentDetails = new List(SwitchInstrumentDetail);
+        this.currentSwitch.tradeFees = new TradeFees();
         this.currentSwitch.amount = 0;
-        this.currentSwitch.instrumentsToDetails.addNew();
+        this.currentSwitch.switchToInstrumentDetails.addNew();
         this.hasTradeCosts = this.currentSwitch.hasTradeCosts;
     }
 
@@ -197,7 +198,7 @@ export default class SwitchVM extends Views.ViewModelBase {
         this.currentSwitch.instrumentName = portfolioInstrumentBalance.instrument;
         this.currentSwitch.portfolioTypeID = this.currentInvestorService.investorData!.selectedPortfolio!.portfolioTypeID;
         this.currentSwitch.hasTradeCosts = portfolioInstrumentBalance.hasTradeCosts;
-        this.currentSwitch.instrumentsToDetails.addNew();
+        this.currentSwitch.switchToInstrumentDetails.addNew();
     }
 
     public navigateToDashboard(success: boolean = false) {

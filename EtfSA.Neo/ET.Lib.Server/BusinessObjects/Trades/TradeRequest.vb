@@ -12,7 +12,7 @@ Namespace Trades
 
   <Serializable()> _
   Public Class TradeRequest
-    Inherits ETBusinessBase(Of TradeRequest)
+    Inherits TradeRequestBase(Of TradeRequest)
 
 #Region " Properties and Methods "
 
@@ -129,20 +129,6 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared SubmittedDateTimeProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.SubmittedDateTime, "Submitted Date Time", CType(Nothing, DateTime?))
-    ''' <summary>
-    ''' Gets and sets the Submitted Date Time value
-    ''' </summary>
-    <Display(Name:="Submitted Date Time", Description:="Date the Trade request was successfully submitted to Global.")>
-    Public Property SubmittedDateTime As DateTime?
-      Get
-        Return GetProperty(SubmittedDateTimeProperty)
-      End Get
-      Set(Value As DateTime?)
-        SetProperty(SubmittedDateTimeProperty, Value)
-      End Set
-    End Property
-
     Public Shared CancelledDateTimeProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.CancelledDateTime, "Cancelled Date Time", CType(Nothing, DateTime?))
     ''' <summary>
     ''' Gets and sets the Cancelled Date Time value
@@ -186,6 +172,7 @@ Namespace Trades
         SetProperty(self_linkProperty, Value)
       End Set
     End Property
+
 
 #End Region
 
@@ -347,6 +334,8 @@ Namespace Trades
       cm.Parameters.AddWithValue("@CancelledDateTime", Singular.Misc.NothingDBNull(CancelledDateTime))
       cm.Parameters.AddWithValue("@CancelledReason", GetProperty(CancelledReasonProperty))
       cm.Parameters.AddWithValue("@self_link", GetProperty(self_linkProperty))
+      cm.Parameters.AddWithValue("SourceOfFundsID", Misc.ZeroDBNull(GetProperty(SourceOfFundsIDProperty)))
+      cm.Parameters.AddWithValue("SourceOfFundsAdditionalInfo", GetProperty(SourceOfFundsAdditionalInfoProperty))
 
       Return Sub()
                'Post Save

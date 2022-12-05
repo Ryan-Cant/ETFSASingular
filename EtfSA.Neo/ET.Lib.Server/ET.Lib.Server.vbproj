@@ -169,6 +169,8 @@
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestor.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\SourceOfFunds.vb" />
+    <Compile Include="BusinessObjects\Maintenance\SourceOfFundsList.vb" />
     <Compile Include="BusinessObjects\Reporting\RODistribution.vb" />
     <Compile Include="BusinessObjects\Reporting\RODistributionList.vb" />
     <Compile Include="BusinessObjects\Maintenance\AssetClass.vb" />
@@ -304,6 +306,7 @@
     <Compile Include="BusinessObjects\Trades\TradeBatch.vb" />
     <Compile Include="BusinessObjects\Trades\TradeBatchList.vb" />
     <Compile Include="BusinessObjects\Trades\TradeRequest.vb" />
+    <Compile Include="BusinessObjects\Trades\TradeRequestBase.vb" />
     <Compile Include="BusinessObjects\Trades\TradeRequestList.vb" />
     <Compile Include="CommonData.vb" />
     <Compile Include="BusinessObjects\Documents\DocumentHelper.vb" />
@@ -390,6 +393,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Dlls\System.Net.Http.Formatting.dll" />
+    <Content Include="SQL Scripts\2.0.10.0\Insert MaxTradeValue System Setting Value.sql" />
     <Content Include="SQL Scripts\2.0.5.0\ETR-162 20220623.sql" />
     <Content Include="SQL Scripts\2.0.8.0\Create RODistributionList Proc.sql" />
     <Content Include="SQL Scripts\2.0.8.0\Insert Forgot Username Communication Type.sql" />

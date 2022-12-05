@@ -1,7 +1,7 @@
 import { Attributes, List, ModelBase, NeoModel } from '@singularsystems/neo-core';
 import { IPopoverMenuItem } from '../../App/Components/PopoverButton';
 import { AppService, Types } from '../../Services/AppService';
-import Instrument from '../Base/Instrument';
+import Instrument from '../Instruments/Instrument';
 import PortfolioCatalogue from '../Catalogue/PortfolioCatalogue';
 import InvestorLinkedPortfolioLookup from '../Investors/InvestorLinkedPortfolioLookup';
 import Distribution from '../Reporting/Distribution';

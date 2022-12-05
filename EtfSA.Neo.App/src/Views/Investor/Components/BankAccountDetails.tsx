@@ -2,7 +2,7 @@ import { Neo } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
 import React from 'react';
 import { MaintenanceDocumentType } from '../../../Models/Base/Enums/MaintenanceDocumentType';
-import InvestorBankDetail from '../../../Models/Base/InvestorBankDetail';
+import InvestorBankDetail from '../../../Models/Investors/InvestorBankDetail';
 import { AppService, Types } from '../../../Services/AppService';
 import DocumentHandler from '../../../Services/DocumentHandler';
 

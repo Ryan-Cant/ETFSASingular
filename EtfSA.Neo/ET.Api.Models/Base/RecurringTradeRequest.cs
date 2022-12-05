@@ -1,14 +1,11 @@
 ﻿namespace ET.Api.Models
 {
+  using ET.Api.Models.Base;
+  using ET.Api.Models.Instruments;
   using System.Collections.Generic;
 
-  public class RecurringTradeRequest : APIModelBase
+  public class RecurringTradeRequest : PurchaseTradeRequestBase
   {
-    /// <summary>
-    /// Unique Portfolio Type Identifier from the Portfolio Types list.
-    /// </summary>
-    public int PortfolioTypeID { get; set; }
-
     public int DebitOrderDay { get; set; }
 
     public IEnumerable<RecurringTradeRequestDetail> Instruments { get; set; }
@@ -23,19 +20,14 @@
     public decimal Amount { get; set; }
   }
 
-  public class RecurringTradeRequestPost : APIModelBase
+  public class RecurringTradeRequestPost : PurchaseTradeRequestBase
   {
-    /// <summary>
-    /// Unique Portfolio Type Identifier from the Portfolio Types list.
-    /// </summary>
-    public int PortfolioTypeID { get; set; }
     public int DebitOrderDay { get; set; }
 
     /// <summary>
     /// Instrument Id being added / edited. If this is null, then only the debit order day is being changed.
     /// </summary>
-    public List<TradeRequests.SelectedInstrument> SelectedInstruments { get; set; }
-    public decimal Amount { get; set; }
+    public List<InstrumentDetail> SelectedInstruments { get; set; } = new List<InstrumentDetail>();
     public string OTP { get; set; }
   }
 

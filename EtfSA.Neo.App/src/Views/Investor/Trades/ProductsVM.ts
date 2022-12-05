@@ -1,7 +1,7 @@
 import { Views } from '@singularsystems/neo-react';
 import { Attributes, List, Model, ModelBase, NeoModel } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../../Services/AppService';
-import Instrument from '../../../Models/Base/Instrument';
+import Instrument from '../../../Models/Instruments/Instrument';
 import PortfolioCatalogue from '../../../Models/Catalogue/PortfolioCatalogue';
 
 @NeoModel
@@ -48,7 +48,6 @@ export default class ProductsVM extends Views.ViewModelBase {
         this.instruments = await this.investorService.portfolioData?.fetchInstruments()!
         this.appendSelectAllInstrument();
         this.clearFilterCriteria();
-        this.appDataCache.debitOrderDays.get()
     }
 
     public appendSelectAllInstrument() {

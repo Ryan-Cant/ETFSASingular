@@ -1,0 +1,55 @@
+.transaction-page {
+
+    .page-header {
+        font-weight: bold;
+    }
+
+    .withdraw-amount {
+        font-weight: bold;
+        padding-top: 15px;
+    }
+
+    .withdraw-all {
+        text-align: right;
+        font-size: smaller;
+        font-weight: bold;
+        padding-bottom: 10px;
+    }
+
+    .content-box {
+        text-align: center;
+
+        label {
+            font-size: small;
+            font-weight: normal;
+        
+            &.font-medium {
+                font-size: 15px;
+                text-align: start;
+            }
+        }
+
+        div {
+            font-weight: bold;
+            font-size: x-large;
+        }
+    }
+
+    .neo-grid-button-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .error-text {
+        color: #D90000;
+        font-weight: bolder;
+    }
+
+    .title {
+        font-size: 28px;
+        font-weight: bold;
+        padding: 15px 0;
+    }
+}
+

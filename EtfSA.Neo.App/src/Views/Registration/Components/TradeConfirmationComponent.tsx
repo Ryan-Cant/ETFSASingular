@@ -14,7 +14,7 @@ import PurchaseVM from '../../Investor/Trades/PurchaseVM';
 
 interface ITradeConfirmationComponentProps {
     viewModel: PurchaseVM,
-    tradeConfirmationVM: TradeConfirmationVM
+    tradeConfirmationVM: TradeConfirmationVM;
 }
 
 @injectable()
@@ -53,7 +53,7 @@ export class TradeConfirmationVM extends Views.ViewModelBase {
 
 @observer
 export default class TradeConfirmationComponent extends React.Component<ITradeConfirmationComponentProps> {
-    private config = AppService.get(Types.Config)
+    private config = AppService.get(Types.Config);
 
     public render() {
         const { viewModel } = this.props;
@@ -64,12 +64,13 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
                     ? this.renderETFModal()
                     : this.renderOnceOffCollectionModal()}
                 {this.renderBrokerBankDetails()}
+                {this.renderSuccessModal()}
             </div>
         );
     }
 
     private beginEditBankDetails() {
-        this.dismissModal()
+        this.dismissModal();
         ModalUtils.showYesNoDismissible(
             "Cancel Purchase",
             <div>
@@ -89,7 +90,7 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
             this.props.viewModel.tradeRequest.hasAcceptedTermsAndConditions = false;
         } else {
             this.props.tradeConfirmationVM.showBankDetails = false;
-            this.props.viewModel.navigateToDashboard();
+            this.props.viewModel.navigateToDashboard(isTradeComplete);
         }
     }
 
@@ -104,7 +105,7 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
         const message = {
             debitFrequency: viewModel.tradeRequest.investmentTypeID === InvestmentType.RecurringInvestment ? "per month" : "",
             amountInRands: NumberUtils.format(viewModel.tradeRequest.totalPurchaseAmount, Misc.NumberFormat.CurrencyDecimals, "R")
-        }
+        };
 
         return (
             <Neo.Modal
@@ -114,7 +115,7 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
                 closeButton={false}
                 onClose={() => this.dismissModal()}
                 className="trade-confirmation"
-                buttons={[{ text: "Submit", variant: "info", disabled: !(viewModel.tradeRequest.hasAcceptedDebitOrderAuthority && viewModel.tradeRequest.hasAcceptedTermsAndConditions), onClick: () => this.onSubmit(viewModel)}]}>
+                buttons={[{ text: "Submit", variant: "info", disabled: !(viewModel.tradeRequest.hasAcceptedDebitOrderAuthority && viewModel.tradeRequest.hasAcceptedTermsAndConditions), onClick: () => this.onSubmit(viewModel) }]}>
                 <Neo.Form model={viewModel.tradeRequest} >
                     <h5>You are investing in:</h5>
                     <NeoGrid.Grid items={viewModel.tradeRequest.selectedInstruments}>
@@ -125,13 +126,13 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
                             </NeoGrid.Row>
                         )}
                     </NeoGrid.Grid>
-                    <hr/>
+                    <hr />
                     <Neo.GridLayout md={1} rows={5}>
                         <p className='message'>Your account will be debited with an estimated {message.amountInRands} {message.debitFrequency}. You will be notified when your investment has been completed.</p>
                         <Neo.FormGroup bind={viewModel.tradeRequest.meta.hasAcceptedTermsAndConditions} label="I have read and understood the information application to this/these ETFs" />
                         <Neo.FormGroup bind={viewModel.tradeRequest.meta.hasAcceptedDebitOrderAuthority} label={"I have read and accepted the "}
                             append={<label className="custom-control-append-label"><ClickLink onClick={() => this.props.tradeConfirmationVM.downloadMaintenanceDocument(MaintenanceDocumentType.DebitOrderAuthority)}>debit order authority</ClickLink></label>} />
-                        <hr/>
+                        <hr />
                         <h5>Debit Order Account Details</h5>
                         <ReadOnlyBankAccountDetails bankAccount={investorBankDetails!} />
                     </Neo.GridLayout>
@@ -140,11 +141,12 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
                     </Neo.GridLayout>
                 </Neo.Form>
             </Neo.Modal>
-        )
+        );
     }
 
     private renderBrokerBankDetails() {
-        
+        const viewModel = this.props.viewModel;
+
         return (
             <Neo.Modal
                 title="Deposit Account Details"
@@ -152,17 +154,20 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
                 size="lg"
                 onClose={() => this.dismissModal(true)}>
                 <div className="row">
-                    <div className="col-8 offset-md-4">
-                        <div>
-                            <div>{this.config.brokerBankDetails.accountName}</div>
-                            <div>{this.config.brokerBankDetails.accountType}</div>
-                            <div>{this.config.brokerBankDetails.accountNumber}</div>
-                            <div>{this.config.brokerBankDetails.branchCode}</div>
-                        </div>
+                    <div className="col-12">
+                        <p>Please deposit {NumberUtils.format(viewModel.tradeRequest.totalPurchaseAmount, Misc.NumberFormat.CurrencyDecimals, "R")} into the etfSA bank account.</p>
+                        <div><strong>Account name</strong>: {this.config.brokerBankDetails.accountName}</div>
+                        <div><strong>Bank</strong>: {this.config.brokerBankDetails.bank}</div>
+                        <div><strong>Account number</strong>: {this.config.brokerBankDetails.accountNumber}</div>
+                        <div><strong>Universal branch code</strong>: {this.config.brokerBankDetails.branchCode}</div>
+                        <div><strong>Account Type</strong>: {this.config.brokerBankDetails.accountType}</div>
+                        <div><strong>Reference number</strong>: {viewModel.accountInformation?.investor?.idNo}</div>
+                        <br />
+                        <p>You will be notified when your funds have cleared and your investment has been completed.</p>
                     </div>
                 </div>
             </Neo.Modal>
-        )
+        );
     }
 
     private renderETFModal() {
@@ -176,7 +181,7 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
                 closeButton={false}
                 onClose={() => this.dismissModal()}
                 className="trade-confirmation"
-                buttons={[{ text: "Submit", variant: "info", disabled: !viewModel.tradeRequest.hasAcceptedTermsAndConditions, onClick: () => this.onSubmit(viewModel) }]}>
+                buttons={[{ text: "Submit", variant: "info", disabled: !viewModel.tradeRequest.hasAcceptedTermsAndConditions, onClick: () => this.onSubmit(viewModel)}]}>
                 <Neo.Form model={viewModel.tradeRequest}>
                     <h5>You are investing in:</h5>
                     <NeoGrid.Grid items={viewModel.tradeRequest.selectedInstruments}>
@@ -193,6 +198,24 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
                     </Neo.GridLayout>
                 </Neo.Form>
             </Neo.Modal>
+        );
+    }
+
+    private renderSuccessModal () {
+        const { viewModel } = this.props;
+
+        return (
+            <Neo.Modal
+                    title={"Purchase Submitted"}
+                    show={this.props.tradeConfirmationVM.showSuccessModal}
+                    size="lg"
+                    onClose={() => viewModel.navigateToDashboard(true)}
+                    closeButton={false}
+                    acceptButton={{ text: "GO TO MY DASHBOARD", onClick: () => viewModel.navigateToDashboard(true)}}>
+                    <p>
+                        Please note your purchase request has been submitted. Contact us at <a href="mailto:hub@etfsa.co.za">hub@etfsa.co.za</a> for any queries.
+                    </p>
+                </Neo.Modal>
         )
     }
 }

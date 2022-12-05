@@ -1,12 +1,11 @@
 import { Attributes, List, LookupBase, NeoModel, Validation } from '@singularsystems/neo-core';
 import ApiModelBase from '../ApiModelBase';
-import { SelectedInstrument } from './Instrument';
+import { PurchaseInstrumentDetail } from '../Instruments/InstrumentDetail';
+import { PurchaseTradeRequestBase } from '../Library/PurchaseTradeRequest';
 import TradeCost, { TradeFees } from './TradeCost';
 
 @NeoModel
-export class RecurringTradeRequest extends ApiModelBase {
-
-    public portfolioTypeID: number = 0;
+export class RecurringTradeRequest extends PurchaseTradeRequestBase {
 
     @Attributes.Integer()
     public debitOrderDay: number = 0;
@@ -53,23 +52,22 @@ export class RecurringTradeRequestDetail extends LookupBase {
 }
 
 @NeoModel
-export class RecurringTradeRequestPost extends ApiModelBase {
-
-    public portfolioTypeID: number = 0;
+export class RecurringTradeRequestPost extends PurchaseTradeRequestBase {
 
     @Attributes.Integer()
     public debitOrderDay: number = 0;
 
     @Attributes.Nullable()
-    public selectedInstruments = new List(SelectedInstrument)
-
-    @Attributes.Float()
-    public amount: number = 0;
+    public selectedInstruments = new List(PurchaseInstrumentDetail)
 
     public otp: string = "";
 
     // Client only properties / methods
 
+    @Attributes.Float()
+    @Attributes.NoTracking()
+    public amount: number = 0;
+    
     @Attributes.NoTracking()
     public tradeCosts: TradeCost | null = null;
 

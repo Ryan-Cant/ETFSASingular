@@ -89,11 +89,22 @@
       h.MessageHolder()
 
       With h.FieldSet("Find")
-        .Helpers.LabelFor(Function(c) c.FindIDNo)
-        .Helpers.EditorFor(Function(c) c.FindIDNo).Style.MarginVH(0, 8)
+        .Helpers.LabelFor(Function(c) c.InvestorCriteria.FirstName)
+        .Helpers.EditorFor(Function(c) c.InvestorCriteria.FirstName).Style.MarginVH(0, 8)
+        .Helpers.LabelFor(Function(c) c.InvestorCriteria.Surname)
+        .Helpers.EditorFor(Function(c) c.InvestorCriteria.Surname).Style.MarginVH(0, 8)
+        .Helpers.LabelFor(Function(c) c.InvestorCriteria.IDNo)
+        .Helpers.EditorFor(Function(c) c.InvestorCriteria.IDNo).Style.MarginVH(0, 8)
+        .Helpers.LabelFor(Function(c) c.InvestorCriteria.CellNo)
+        .Helpers.EditorFor(Function(c) c.InvestorCriteria.CellNo).Style.MarginVH(0, 8)
+        .Helpers.LabelFor(Function(c) c.InvestorCriteria.EmailAddress)
+        .Helpers.EditorFor(Function(c) c.InvestorCriteria.EmailAddress).Style.MarginVH(0, 8)
 
         With .Helpers.Button(Singular.Web.DefinedButtonType.Find)
           .AddBinding(Singular.Web.KnockoutBindingString.click, "Find()")
+        End With
+        With .Helpers.Button("Reset Criteria", Singular.Web.ButtonMainStyle.Primary, Singular.Web.ButtonSize.Normal, Singular.Web.FontAwesomeIcon.eraser)
+          .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.InvestorCriteria.Set({ IDNo: '', CellNo: '', FirstName: '', Surname: '', EmailAddress: ''})")
         End With
         With .Helpers.Button(Singular.Web.DefinedButtonType.Save)
           .AddBinding(Singular.Web.KnockoutBindingString.click, "Save()")
@@ -102,8 +113,11 @@
       End With
 
       With h.TableFor(Of ET.Lib.Investors.Investor)(Function(c) c.InvestorList, False, False)
-        .FirstRow.AddReadOnlyColumn(Function(c) c.FirstName, 250)
-        .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo, 250)
+        .FirstRow.AddReadOnlyColumn(Function(c) c.FirstName + " " + c.Surname, 250, "Investor Name")
+        .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo, 250, "Registration Number")
+        .FirstRow.AddReadOnlyColumn(Function(c) c.InvestorTypeID, 250)
+        .FirstRow.AddReadOnlyColumn(Function(c) c.CellNo, 250)
+        .FirstRow.AddReadOnlyColumn(Function(c) c.EmailAddress, 250)
 
         With .FirstRow.AddColumn("")
           With .Helpers.Button("View")
@@ -230,17 +244,25 @@
   <script type="text/javascript">
 
     function Find() {
-      if(ViewModel.FindIDNo()) { 
-        ViewModel.SelectedInvestor.Set(null)
+      if (HasCriteria()) {
+        ViewModel.SelectedInvestor.Set(null);
+        Singular.AddMessage(2, 'Investor Search', 'Please populate at least one of the search criteria...').Fade(8000);
       }
-
-      ViewModel.CallServerMethod('FindInvestor', { IDNo: ViewModel.FindIDNo(), ShowLoadingBar: true}, function (result) {
-        if (result.Success) {
-          ViewModel.InvestorList.Set(result.Data)
-        } else {
-          Singular.AddMessage(1, 'Find Investor', result.Error).Fade(2000);
-        }
-      });
+      else {
+        ViewModel.CallServerMethod('FindInvestor', {
+          IDNo: ViewModel.InvestorCriteria().IDNo().trim(),
+          FirstName: ViewModel.InvestorCriteria().FirstName().trim(),
+          Surname: ViewModel.InvestorCriteria().Surname().trim(),
+          CellNo: ViewModel.InvestorCriteria().CellNo().trim(),
+          Email: ViewModel.InvestorCriteria().EmailAddress().trim(), ShowLoadingBar: true
+        }, function (result) {
+          if (result.Success) {
+            ViewModel.InvestorList.Set(result.Data)
+          } else {
+            Singular.AddMessage(1, 'Find Investor', result.Error).Fade(2000);
+          }
+        });
+      }
     }
 
     function Save() {
@@ -251,6 +273,19 @@
           Singular.AddMessage(1, 'Error Saving', result.ErrorText).Fade(2000);
         }
       });
+    }
+
+    function HasCriteria() {
+      if(ViewModel.InvestorCriteria().Serialise()) {
+        if (ViewModel.InvestorCriteria().FirstName().trim() == ""
+            && ViewModel.InvestorCriteria().Surname().trim() == ""
+            && ViewModel.InvestorCriteria().IDNo().trim() == ""
+            && ViewModel.InvestorCriteria().CellNo().trim() == ""
+            && ViewModel.InvestorCriteria().EmailAddress().trim() == "") {
+          return true;
+        }
+      }
+      return false;
     }
 
   </script>

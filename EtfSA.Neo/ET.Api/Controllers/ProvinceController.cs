@@ -2,15 +2,16 @@
 {
   using System.Web.Http;
   using System.Collections.Generic;
+  using ET.Api.Models.Catalogue;
 
   [Route("api/province")]
-  public class ProvinceController : APIReadOnlyControllerBase<ET.Lib.Maintenance.ROProvince, ET.Lib.Maintenance.ROProvinceList, Models.Province>
+  public class ProvinceController : APIReadOnlyControllerBase<ET.Lib.Maintenance.ROProvince, ET.Lib.Maintenance.ROProvinceList, Province>
   {
     /// <summary>
     /// Returns all Provinces
     /// </summary>
     [HttpGet]
-    public List<Models.Province> GetProvinceList()
+    public List<Province> GetProvinceList()
     {
       return GetList(ET.Lib.Maintenance.ROProvinceList.GetROProvinceList());
     }
