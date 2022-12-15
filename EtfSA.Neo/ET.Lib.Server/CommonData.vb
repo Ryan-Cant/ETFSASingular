@@ -352,7 +352,6 @@ Public Class CommonData
     Public Enum PaymentMethod As Integer
       EFT = 1
       DirectDebit = 2
-      RecurringDebit = 3
     End Enum
 
     Public Enum DebitOrderFrequency As Integer

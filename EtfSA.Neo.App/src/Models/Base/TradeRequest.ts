@@ -117,6 +117,9 @@ export class TradeRequest extends PurchaseTradeRequestBase {
             if (this.selectedInstruments.some(c => c.amount <= 0)) {
                 rule.addError("The amounts entered are too low. Please enter higher amounts.");
             }
+            if (this.selectedInstruments.some(c => c.instrumentID === 0)) {
+                rule.addError("Please choose an instrument to purchase.");
+            }
             if ((this.investmentTypeID === InvestmentType.RecurringInvestment || this.paymentMethodID === PaymentType.OnceOffCollection) && this.selectedInstruments.some(c => c.amount > this.tradeCosts.maximumTradeValue)) {
                 rule.addError(`The entered amount is above the ${NumberUtils.format(this.tradeCosts.maximumTradeValue, Misc.NumberFormat.CurrencyDecimals)} limit.`);
             }

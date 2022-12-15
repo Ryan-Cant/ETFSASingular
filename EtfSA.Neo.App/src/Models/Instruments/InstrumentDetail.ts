@@ -1,10 +1,12 @@
-import { NeoModel, ModelBase, Attributes, Validation } from "@singularsystems/neo-core";
+import { NeoModel, ModelBase, Attributes, Validation, Rules } from "@singularsystems/neo-core";
 import { InvestableType } from "../Base/Enums/InvestableType";
 import TradeCost, { TradeFees } from "../Base/TradeCost";
 import { Switch, TradeRequest } from '../Base/TradeRequest';
 import Instrument from "./Instrument";
 
 class InstrumentDetail extends ModelBase {
+
+    @Rules.Required("Please choose an instrument to purchase.")
     public instrumentID: number = 0;
 
     @Attributes.Float()
@@ -59,7 +61,7 @@ class InstrumentDetail extends ModelBase {
             this.minimumRandValue = tradeCosts.modelPortfolioMinimumTradeValue;
             this.minimumEstimatedUnits = 0; // model portfolios won't have a buy price, thus the estimated units shouldn't be validated
         }
-        
+
         this.minimumTradeValue = this.minimumRandValue;
         this.minimumRandValue = this.minimumRandValue > instrument.buyPrice ? this.minimumRandValue : instrument.buyPrice;
     }

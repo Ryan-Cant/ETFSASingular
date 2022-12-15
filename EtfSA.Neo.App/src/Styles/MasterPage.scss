@@ -34,8 +34,8 @@ div.container-xl {
     z-index: 1;
     margin-bottom: 2rem;
     display: flex;
-   
-    > .container {
+
+    >.container {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -128,28 +128,32 @@ div.toast-container {
         width: 105px;
     }
 }
+
 @include media-breakpoint-up(xxl) {
     .app-right-panel {
         padding-top: 1rem;
     }
 }
+
 @include media-breakpoint-down(lg) {
     .app-footer {
         font-size: 13px;
     }
 }
+
 @include media-breakpoint-down(sm) {
     .app-header-panel {
         .app-hamburger {
             display: block;
         }
     }
+
     .app-footer {
         font-size: 12px;
-    }    
+    }
 }
-@include media-breakpoint-down(xs) {
-}
+
+@include media-breakpoint-down(xs) {}
 
 .neo-file-drop {
     border-radius: 8px;
@@ -257,4 +261,15 @@ div.toast-container {
 .link-medium {
     font-size: medium;
     font-weight: bold;
+}
+
+.icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+
+    i {
+        font-size: 20px;
+        // margin-right: 10px;
+    }
 }

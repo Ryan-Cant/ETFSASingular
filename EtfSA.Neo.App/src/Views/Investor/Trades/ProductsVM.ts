@@ -3,6 +3,9 @@ import { Attributes, List, Model, ModelBase, NeoModel } from '@singularsystems/n
 import { AppService, Types } from '../../../Services/AppService';
 import Instrument from '../../../Models/Instruments/Instrument';
 import PortfolioCatalogue from '../../../Models/Catalogue/PortfolioCatalogue';
+import { Cart } from "../../../Models/Base/Cart";
+import CartDetailLookup from "../../../Models/Base/CartDetailLookup";
+import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
 
 @NeoModel
 export class FilterCriteria extends ModelBase {
@@ -25,6 +28,8 @@ export class FilterCriteria extends ModelBase {
     public strategyID: number | null = null;
 }
 
+{/* !!!!!!!!!!!! On refresh of purchase page if on tax free it will auto switch to discretionary !!!!!!!!!!!!*/ }
+
 @NeoModel
 export default class ProductsVM extends Views.ViewModelBase {
 
@@ -35,19 +40,34 @@ export default class ProductsVM extends Views.ViewModelBase {
         public oldSiteIntegration = AppService.get(Types.Services.OldSiteIntegration),
         public investorService = AppService.get(Types.Services.CurrentInvestorService),
         private config = AppService.get(Types.Config),
+        public cartApiClient = AppService.get(Types.ApiClients.CartApiClient),
+        private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
     ) {
         super(taskRunner);
     }
 
+    public cart: Cart | null = new Cart();
+    public cartDetailLookups = new List(CartDetailLookup);
+    public totalCartAmount = 0;
+    public showCartModal = false;
     public instruments = new List(Instrument);
     public filterCriteria = new FilterCriteria();
     public portfolioCatalogue: PortfolioCatalogue | null = null;
     public researchPageUrl = this.config.researchPageUrl;
-    
+
     public async initialise() {
         this.instruments = await this.investorService.portfolioData?.fetchInstruments()!
         this.appendSelectAllInstrument();
         this.clearFilterCriteria();
+        this.appDataCache.debitOrderDays.get()
+
+        var cartResult = await this.taskRunner.waitFor(this.cartApiClient.getCartDetailLookup(this.investorService.portfolioData!.portfolio.portfolioID));
+        if (cartResult.data) {
+            this.cartDetailLookups.set(cartResult.data);
+            this.cartDetailLookups.forEach(c => {
+                this.totalCartAmount += c.amount
+            })
+        }
     }
 
     public appendSelectAllInstrument() {
@@ -56,6 +76,35 @@ export default class ProductsVM extends Views.ViewModelBase {
         instrument.instrumentID = -1;
         instrument.instrumentName = "All";
         this.instruments.unshift(instrument);
+    }
+
+    public async deleteCartItem(instrumentID: number | null) {
+        var portfolioId = this.investorService.portfolioData!.portfolio.portfolioID;
+        if (instrumentID) {
+            await this.taskRunner.run(async () => {
+                this.cartApiClient.deleteCartDetail(portfolioId, instrumentID)
+                this.notifications.addSuccess("Item deleted", "The cart item was successfully deleted", NotificationDuration.Standard);
+            })
+        } else {
+            await this.taskRunner.run(async () => {
+                this.cartApiClient.deleteCartDetail(portfolioId, instrumentID)
+                this.notifications.addSuccess("Delete all successful", "All cart items was successfully deleted", NotificationDuration.Long);
+                this.cartDetailLookups.length = 0;
+            })
+        }
+        this.refreshCartInfo()
+    }
+
+    private refreshCartInfo() {
+        this.totalCartAmount = 0;
+
+        if (this.cartDetailLookups.length > 0) {
+            this.cartDetailLookups.forEach(c => {
+                this.totalCartAmount += c.amount;
+            })
+        } else {
+            this.totalCartAmount = 0;
+        }
     }
 
     public get filteredList() {

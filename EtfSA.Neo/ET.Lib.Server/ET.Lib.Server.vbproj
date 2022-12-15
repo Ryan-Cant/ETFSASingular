@@ -147,13 +147,13 @@
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerification.vb" />
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerificationList.vb" />
     <Compile Include="BusinessObjects\Integration\InvestorIntegration.vb" />
+    <Compile Include="BusinessObjects\Investors\Cart.vb" />
+    <Compile Include="BusinessObjects\Investors\CartDetail.vb" />
+    <Compile Include="BusinessObjects\Investors\CartDetailList.vb" />
+    <Compile Include="BusinessObjects\Investors\CartList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailDocument.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Documents\InvestorDocumentFile.vb" />
-    <Compile Include="BusinessObjects\Investors\InvestorCart.vb" />
-    <Compile Include="BusinessObjects\Investors\InvestorCartDetail.vb" />
-    <Compile Include="BusinessObjects\Investors\InvestorCartDetailList.vb" />
-    <Compile Include="BusinessObjects\Investors\InvestorCartList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorForeignTax.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorForeignTaxList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorHistory.vb" />
