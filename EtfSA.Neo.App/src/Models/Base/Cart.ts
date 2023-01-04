@@ -57,8 +57,6 @@ export class CartDetail extends APIModelBase {
     @Attributes.Float()
     public amount: number = 0;
 
-    // public trackingState: TrackingState | null = null;
-
     // Client only properties / methods
 
     protected addBusinessRules(rules: Validation.Rules<this>) {

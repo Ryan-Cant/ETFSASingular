@@ -8,6 +8,8 @@ import closeIcon from "../../../assets/img/close-icon.svg";
 import BreadCrumb from "../../../App/Components/BreadCrumb";
 import PurchaseView from "./Purchase";
 import { Misc, NumberUtils } from "@singularsystems/neo-core";
+import Cart from "../../../App/Components/Cart";
+import Popover from "../../../App/Components/Popover";
 
 @observer
 export default class ProductView extends Views.ViewBase<ProductsVM> {
@@ -20,6 +22,12 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
         return super.getBreadCrumbList();
     }
 
+    public handleClick() {
+        this.viewModel.showPopover = false;
+    }
+
+    private containerRef = React.createRef<HTMLDivElement>();
+
     render() {
         const viewModel = this.viewModel;
 
@@ -27,8 +35,10 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
             <div className="product-container">
                 <div className="header">
                     <BreadCrumb rootItem={{ label: "Home", link: "/" }} />
-                    <div>
-                        <Neo.Button variant="info" className="mr-2" tooltip={"View to cart"} onClick={() => viewModel.showCartModal = true}>
+                    <div ref={this.containerRef}>
+                        <Neo.Button variant="info" className="mr-2" tooltip={"Click to view cart"}
+                            // onMouseLeave={e => { this.viewModel.showPopover = false }} onMouseDown={e => { this.viewModel.showPopover = true }}
+                            onClick={() => { this.viewModel.showPopover = !this.viewModel.showPopover; }}>
                             <div className="icon-btn">
                                 <i className="fa fa-shopping-cart mr-2" />
                                 <span>{NumberUtils.format(this.viewModel.totalCartAmount, Misc.NumberFormat.CurrencyDecimals, "R")}</span>
@@ -132,15 +142,44 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
                     </div>
                 </div>
 
-                {/* Doug: This is where the modal probably should be changed into a more cart like look */}
+                {this.viewModel.showPopover && this.containerRef.current &&
+                    <Popover
+                        anchorElement={this.containerRef.current}
+                        alignment="right"
+                        yOffset={10}
+                        xOffset={-180}
+                        onHide={() => this.viewModel.showPopover = false}
+                        onlyCloseOnMouseLeave>
+                        {viewModel.cartDetailLookups.length > 0 &&
+                            <div>
+                                <NeoGrid.Grid items={viewModel.cartDetailLookups}>
+                                    {(item, meta) => (
+                                        <NeoGrid.Row>
+                                            <NeoGrid.Column display={item.meta.instrumentName} />
+                                            <NeoGrid.Column display={item.meta.amount} numProps={{ format: Misc.NumberFormat.CurrencyDecimals, currencySymbol: "R" }} />
+                                            <NeoGrid.ButtonColumn showDelete onClick={() => viewModel.deleteCartItem(item.meta.instrumentID.value)} buttonSize="sm" />
+                                        </NeoGrid.Row>
+                                    )}
+                                </NeoGrid.Grid>
 
-                <Neo.Modal
+                                <div className="row cart-buttons">
+                                    <Neo.Button onClick={() => this.navigation.navigateToView(PurchaseView, { instrumentCode: "none" })} variant="info">Submit</Neo.Button>
+                                    <Neo.Button onClick={() => viewModel.deleteCartItem(null)} variant="info">Delete All</Neo.Button>
+                                </div>
+                            </div>
+                        }
+                        {viewModel.cartDetailLookups.length === 0 &&
+                            <span>Your cart is empty</span>
+                        }
+                    </Popover>}
+
+
+                {/* <Neo.Modal
                     title={"Cart"}
                     show={this.viewModel.showCartModal}
                     size="lg"
                     onClose={() => this.viewModel.showCartModal = false}
                     buttons={[{ disabled: viewModel.cartDetailLookups.length === 0, text: "Submit", variant: "info", onClick: (c) => this.navigation.navigateToView(PurchaseView, { instrumentCode: "none" }) }]}>
-                    {/*Doug: I am passing in "none" because an empty string or null doesn't hit the view params updated method */}
                     {viewModel.cartDetailLookups.length > 0 &&
                         <div>
                             <NeoGrid.Grid items={viewModel.cartDetailLookups}>
@@ -154,15 +193,13 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
                             </NeoGrid.Grid>
                             <div className="cartmodal">
                                 <Neo.Button onClick={() => viewModel.deleteCartItem(null)} variant="info">Delete All</Neo.Button>
-                                {/*<Neo.Button variant="primary">Finish Order</Neo.Button> */}
                             </div>
                         </div>
                     }
                     {viewModel.cartDetailLookups.length === 0 &&
                         <span>This Cart is empty</span>
                     }
-
-                </Neo.Modal>
+                </Neo.Modal> */}
 
             </div >
         );

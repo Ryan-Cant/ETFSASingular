@@ -390,6 +390,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="BusinessObjects\Investors\MySQL\" />
+    <Folder Include="SQL Scripts\2.0.10.3\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Dlls\System.Net.Http.Formatting.dll" />

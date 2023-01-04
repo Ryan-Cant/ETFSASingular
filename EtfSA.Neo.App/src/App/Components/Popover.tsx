@@ -8,6 +8,8 @@ export interface IPopoverProps {
     onHide: () => void;
     yOffset: number;
     className?: string;
+    xOffset?: number;
+    onlyCloseOnMouseLeave?: true | undefined;
 }
 
 export default class Popover extends React.Component<IPopoverProps> {
@@ -30,15 +32,15 @@ export default class Popover extends React.Component<IPopoverProps> {
             const anchorRect = anchor.getBoundingClientRect();
             const thisRect = this.popoverRef.current.getBoundingClientRect();
 
-            const left = this.props.alignment === "center" ? 
+            const left = this.props.alignment === "center" ?
                 anchor.offsetLeft + (anchorRect.width / 2) - (thisRect.width / 2) :
-                anchor.offsetLeft + anchorRect.width - thisRect.width;
+                (anchor.offsetLeft + anchorRect.width - thisRect.width) + (this.props.xOffset ? this.props.xOffset : 0);
             this.popoverRef.current.style.left = left + "px";
-            
+
             const top = anchor.offsetTop + anchorRect.height + this.props.yOffset + 10; // Add arrow height
             this.popoverRef.current.style.top = top + "px";
         }
-        
+
     }
 
     componentWillUnmount() {
@@ -53,15 +55,15 @@ export default class Popover extends React.Component<IPopoverProps> {
                 return;
             }
             target = target!.parentElement;
-        }  while (target && ++level < 5)
+        } while (target && ++level < 5)
 
-       this.props.onHide();
+        this.props.onHide();
     }
 
     public render() {
 
         return (
-            <div ref={this.popoverRef} className={Utils.joinWithSpaces("popover-container", this.props.className)} onClick={(e) => this.props.onHide()}>
+            <div ref={this.popoverRef} className={Utils.joinWithSpaces("popover-container", this.props.className)} onClick={(e) => !this.props.onlyCloseOnMouseLeave && this.props.onHide()}>
                 <img alt="" src={PopoutArrow} className={"popover-arrow arrow-" + this.props.alignment} />
                 <div className="popover-body">
                     {this.props.children}

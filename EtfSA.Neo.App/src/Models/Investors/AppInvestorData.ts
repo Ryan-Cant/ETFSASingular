@@ -12,8 +12,7 @@ export default class AppInvestorData extends ModelBase {
 
     constructor(
         public investorId: number,
-        private investorQueryApiClient = AppService.get(Types.ApiClients.InvestorQueryApiClient)
-    ) {
+        private investorQueryApiClient = AppService.get(Types.ApiClients.InvestorQueryApiClient)) {
 
         super();
 

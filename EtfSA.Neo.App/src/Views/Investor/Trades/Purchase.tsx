@@ -29,20 +29,15 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
         super("Buys", PurchaseVM, props);
     }
 
-    // async componentDidMount() {
-    //     console.log(this.viewParams.instrumentCode.value, 'HERE');
-    //     await this.viewModel.load(this.viewParams.instrumentCode.value === null ? "" : this.viewParams.instrumentCode.asString());
-    // }
-
     async beforeRouteChanged(props: Routing.IRouteChangedProps) {
-        // if (props.isNewView) {
-        //     if (this.viewModel.validTradeRequest) {
-        //         this.viewModel.updateCart();
-        //     } else {
-        //         props.leavePrompt = "Please fix the issues on the before leaving, if you leave now the information won't be saved."
-        //     }
-        // }
-
+        var validation = this.viewModel.tradeRequest.validator.getRuleResult(TradeRequest.validTradeRules)
+        if (this.viewModel.tradeRequest.isDirty) {
+            if (validation!.isValid) {
+                this.viewModel.updateCart();
+            } else {
+                props.leavePrompt = "Leaving without fixing the following issues will result in not saving your information: " + validation?.errors
+            }
+        }
     }
 
     public getBreadCrumbList() {
@@ -68,7 +63,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
         return (
             <div className="transaction-page">
                 <BreadCrumb rootItem={{ label: "Home", link: "/" }} />
-                <div className="search row">
+                <div className="search-btn row">
                     <div className="title col-10">You are investing in:</div>
                     <div className="col-2">
                         <Neo.Button variant="info" className="mr-2" tooltip={"Go to search"} onClick={() => viewModel.navigateToDashboard(false)}>
@@ -82,11 +77,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                 <div className="page-container">
                     <div className="row">
                         <div className="col-md-9">
-
                             <Neo.Form model={viewModel.tradeRequest} onSubmit={() => viewModel.beginTradeConfirmation()} validationDisplayMode={ValidationDisplayMode.Always}>
-
-                                {/*Doug: I moved the below into the form to be able to use the validationDisplayMode={ValidationDisplayMode.Always} */}
-
                                 <div className="row">
                                     <div className="fieldset-content-box ml-3 col-3" key={viewModel.tradeRequest.meta.investmentTypeID.uniqueID}>
                                         <label>{"Investment Type"}</label>
@@ -111,16 +102,11 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                             </fieldset>
                                             :
                                             <fieldset>
-                                                {/* I would love this debitOrderDay to have a default value (like 3rd day), but I've not looked into it */}
                                                 <Neo.RadioList
                                                     key={viewModel.tradeRequest.meta.debitOrderDay.uniqueID}
                                                     bind={viewModel.tradeRequest.meta.debitOrderDay}
                                                     radioList={{ items: debitOrderDays, valueMember: "dayOfMonth", displayMember: "description" }}
-                                                    //Doug: not working as intended, was last busy with this
-                                                    onSelectCapture={() => viewModel.updateCart()}
-                                                // Doug: worried about this, I didnt want to add it here and in the setSourceOfFundsValues, but this is done because these 2 can be null and fail validation
-                                                // and because when a user comes back to the purchase page when already have cart items if they change the above it will not actually update until the change the instrument or amount
-                                                // I added a "redundant" save method when exiting the page just to be sure, when doing that I don't really need the update cart here
+                                                // onSelectCapture={() => viewModel.updateCart()}
                                                 />
                                             </fieldset>
                                         }
@@ -128,16 +114,6 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                     <div className="fieldset-content-box ml-3 col-5" key={viewModel.tradeRequest.meta.sourceOfFundsID.uniqueID}>
                                         <label>{"Source of Funds"}</label>
                                         <fieldset>
-
-                                            {/* Doug: this property is a bit bugged, when going to a user with no existing recurring trades and switching to recurring trades this property will be set to the first option, but is actually NULL.
-                                                This is failing the cart save because the valid check is failing without letting the user know ( no red line over text box ) */}
-
-                                            {/* I would say ignore the above comment, I can't seem to let it fail on me again. There was a particular scenario for it to fail, problem is when it does it removes 
-                                            everything in the cart (I'll have to look into it when I'm back), maybe fixed */}
-
-                                            {/* I've been testing using the 10@singular and 998@singular, 10@singular does have recurring trades on the descr side */}
-
-                                            {/* Doug: Please leave comments if you see something out of place or want to offer advice */}
                                             <Neo.FormGroup bind={viewModel.tradeRequest.meta.sourceOfFundsID}
                                                 select={{
                                                     items: viewModel.appDataCache.sourceOfFunds.currentData,

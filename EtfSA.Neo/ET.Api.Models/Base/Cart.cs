@@ -25,10 +25,5 @@
     public int CartID { get; set; }
     public int InstrumentID { get; set; }
     public decimal Amount { get; set; }
-
-    /// <summary>
-    /// Tracking state used only for updating foreign tax details.
-    /// </summary>
-    //public TrackingState TrackingState { get; set; }
   }
 }

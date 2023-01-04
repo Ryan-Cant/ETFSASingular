@@ -19,7 +19,7 @@ import { InvestmentType } from "../../../Models/Registration/Enums/InvestmentTyp
 import { PaymentType } from "../../../Models/Registration/Enums/PaymentType";
 import { PurchaseInstrumentDetail } from "../../../Models/Instruments/InstrumentDetail";
 import SourceOfFunds from "../../../Models/Catalogue/SourceOfFunds";
-import { Cart, CartDetail } from "../../../Models/Base/Cart";
+import { Cart } from "../../../Models/Base/Cart";
 
 export default class PurchaseVM extends Views.ViewModelBase {
 
@@ -38,8 +38,6 @@ export default class PurchaseVM extends Views.ViewModelBase {
         super(taskRunner);
     }
 
-    public cart = new Cart();
-    public pendingCartItems = new List(CartDetail);
     public tradeRequest = new TradeRequest();
     public investorOTPDetails: InvestorOTPDetails | null = null;
     public instruments = new List(Instrument);
@@ -49,6 +47,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
     public portfolio: InvestorLinkedPortfolioLookup | null = null;
     public accountInformation: AccountInformationVM | null = null;
     public tradeConfirmation = new TradeConfirmationVM();
+    public cart = new Cart();
 
     get availableInstruments() {
         return this.instruments.filter(i => i.instrumentID !== -1 && !this.tradeRequest.selectedInstruments.find(c => c.instrumentID === i.instrumentID));
@@ -123,9 +122,11 @@ export default class PurchaseVM extends Views.ViewModelBase {
         }
 
         this.calculateTradeFees();
+
+        this.tradeRequest.markOld();
     }
 
-    public updateTradeRequestInfo() {
+    public updateCartTradeRequestInfo() {
         this.cart.debitOrderDay = this.tradeRequest.debitOrderDay;
         this.cart.investmentType = this.tradeRequest.investmentTypeID;
         this.cart.portfolioID = this.currentInvestorService.portfolioData!.portfolio.portfolioID;
@@ -134,29 +135,32 @@ export default class PurchaseVM extends Views.ViewModelBase {
         this.cart.paymentMethodID = this.tradeRequest.paymentMethodID;
     }
 
+    public async saveCart() {
+        this.updateCartTradeRequestInfo()
+
+        this.tradeRequest.selectedInstruments.forEach(instrument => {
+            var cartItem = this.cart!.cartDetails.addNew();
+            cartItem.instrumentID = instrument.instrumentID;
+            cartItem.amount = instrument.amount;
+        });
+
+        await this.taskRunner.run(async () => {
+            this.cartApiClient.putCart(this.cart.toJSObject());
+            this.notifications.addSuccess("Information updated", "Investment information updated sucessfully", NotificationDuration.Standard);
+            this.tradeRequest.markOld();
+        });
+    }
+
     public async updateCart() {
         if (this.tradeRequest.isDirty) {
             var validation = this.tradeRequest.validator.getRuleResult(TradeRequest.validTradeRules);
 
-            // if (item.instrumentID !== 0 && item.amount > 0) {
             if (validation!.isValid && this.tradeRequest.isValid) {
-                this.updateTradeRequestInfo()
-
-                this.tradeRequest.selectedInstruments.forEach(instrument => {
-                    var cartItem = this.cart!.cartDetails.addNew();
-                    cartItem.instrumentID = instrument.instrumentID;
-                    cartItem.amount = instrument.amount;
-                });
-
-                await this.taskRunner.run(async () => {
-                    this.cartApiClient.putCart(this.cart.toJSObject());
-                    this.notifications.addSuccess("Information updated", "Investment information updated sucessfully", NotificationDuration.Standard);
-                });
+                this.saveCart();
             }
             else {
-                this.notifications.addDanger("Error Saving Information", validation?.errors, NotificationDuration.Standard);
+                this.notifications.addDanger("Unable to save information", validation?.errors, NotificationDuration.Standard);
             }
-            // }
         }
     }
 
@@ -309,6 +313,6 @@ export default class PurchaseVM extends Views.ViewModelBase {
             this.tradeRequest.sourceOfFundsAdditionalInfo = "";
         }
 
-        this.updateCart();
+        // this.updateCart();
     }
 }

@@ -1,5 +1,4 @@
 import { Attributes, ModelBase, Rules } from "@singularsystems/neo-core";
-import { Required } from "@singularsystems/neo-core/dist/Validation/Decorators";
 
 export class PurchaseTradeRequestBase extends ModelBase {
     public portfolioTypeID: number = 0;

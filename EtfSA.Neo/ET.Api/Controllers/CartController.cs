@@ -1,18 +1,9 @@
 ﻿namespace ET.Api.Controllers
 {
-  using ET.Api.Models.Enums;
-  using ET.Api.Models.Investors;
-  using ET.Api.Services;
   using ET.Lib.Investors;
-  //using Microsoft.AspNetCore.Mvc;
-  using System;
   using System.Collections.Generic;
-  using System.Data;
   using System.Linq;
-  using System.Net;
   using System.Web.Http;
-
-  //using System.Web.Http;
 
   [RoutePrefix("api/cart")]
   public class CartController : APIControllerBase<ET.Lib.Investors.Cart, ET.Lib.Investors.CartList, Models.Cart>
@@ -105,7 +96,6 @@
           }
           else
           {
-            // when in the newCart but not in the oldCart then it is added
             var newCartItem = CurrentCart.CartDetailList.AddNew();
             newCartItem.Amount = instrument.Amount;
             newCartItem.InstrumentID = instrument.InstrumentID;
