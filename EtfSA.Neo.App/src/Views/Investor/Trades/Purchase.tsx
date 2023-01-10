@@ -30,12 +30,12 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
     }
 
     async beforeRouteChanged(props: Routing.IRouteChangedProps) {
-        var validation = this.viewModel.tradeRequest.validator.getRuleResult(TradeRequest.validTradeRules)
-        if (this.viewModel.tradeRequest.isDirty) {
-            if (validation!.isValid) {
-                this.viewModel.updateCart();
-            } else {
-                props.leavePrompt = "Leaving without fixing the following issues will result in not saving your information: " + validation?.errors
+        if (!this.viewModel.purchaseSubmitted) {
+            var errorInfo = this.viewModel.checkAndSaveCart();
+            if (this.viewModel.cart.cartDetails.length !== 0) {
+                if (errorInfo) {
+                    props.leavePrompt = "Leaving without fixing the following issues will result in not saving your information: " + errorInfo;
+                }
             }
         }
     }
@@ -106,7 +106,6 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                                     key={viewModel.tradeRequest.meta.debitOrderDay.uniqueID}
                                                     bind={viewModel.tradeRequest.meta.debitOrderDay}
                                                     radioList={{ items: debitOrderDays, valueMember: "dayOfMonth", displayMember: "description" }}
-                                                // onSelectCapture={() => viewModel.updateCart()}
                                                 />
                                             </fieldset>
                                         }
@@ -127,7 +126,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                 <hr />
                                 <NeoGrid.Grid items={viewModel.tradeRequest.selectedInstruments} addButton={{ text: "Add Instrument", variant: "info" }} className="mb-1">
                                     {(item, meta) => (
-                                        <NeoGrid.Row onBlur={async () => item.instrumentID !== 0 && item.amount > 0 ? await this.viewModel.updateCart() : ''}>
+                                        <NeoGrid.Row onBlur={async () => (item.instrumentID !== 0 && item.amount > 0) && viewModel.checkAndSaveCart()}>
                                             <NeoGrid.Column bindContext={item.meta.instrumentID} className="column-width-30" label={"Instrument"} alignment={"left"}>
                                                 <Neo.AutoCompleteDropDown
                                                     items={viewModel.availableInstruments}

@@ -105,7 +105,6 @@ export default class ProductsVM extends Views.ViewModelBase {
     }
 
     public async deleteCartItem(instrumentID: number | null) {
-        console.log('HERE12312')
         var portfolioId = this.investorService.portfolioData!.portfolio.portfolioID;
         if (instrumentID) {
             await this.taskRunner.run(async () => {
@@ -117,6 +116,7 @@ export default class ProductsVM extends Views.ViewModelBase {
                 this.cartApiClient.deleteCartDetail(portfolioId, instrumentID)
                 this.notifications.addSuccess("Delete successful", "All cart items was successfully deleted", NotificationDuration.Long);
                 this.cartDetailLookups.length = 0;
+                this.showPopover = false;
             })
         }
         this.refreshCartInfo()
@@ -129,6 +129,8 @@ export default class ProductsVM extends Views.ViewModelBase {
             this.cartDetailLookups.forEach(c => {
                 this.totalCartAmount += c.amount;
             })
+        } else {
+            this.showPopover = false
         }
     }
 }

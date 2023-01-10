@@ -36,7 +36,7 @@ export default class UserStatus extends React.Component {
         const parent = (e.target as HTMLElement).closest(".app-user-container");
         if (!parent) {
             this.showPopover = false;
-        } 
+        }
     }
 
     public render() {
@@ -44,7 +44,7 @@ export default class UserStatus extends React.Component {
         const isRegistered = !this.investorService.investorData?.mustCompleteRegistration;
 
         return (
-            user && 
+            user &&
             <div>
                 <div className="app-user-container">
 
@@ -53,7 +53,7 @@ export default class UserStatus extends React.Component {
                             <img src={documentsIcon} alt="Documents" className="user-documents-icon" onClick={() => this.investorService.toggleDocumentPanel()} />
                             <img src={settingsIcon} alt="Settings" className="user-settings-icon" onClick={() => this.investorService.toggleAccountInformationPanel()} />
                         </>}
-                    
+
                     <div className="app-user-header" onClick={e => { this.showPopover = !this.showPopover; }} ref={this.containerRef}>
                         <span className="app-user-icon">
                             <i className="fa fa-user" />
@@ -65,7 +65,7 @@ export default class UserStatus extends React.Component {
                     </div>
                 </div>
 
-                {this.showPopover && this.containerRef.current && 
+                {this.showPopover && this.containerRef.current &&
                     <Popover anchorElement={this.containerRef.current} alignment="right" yOffset={30} onHide={() => this.showPopover = false}>
                         {isRegistered && <div className="popover-item" onClick={() => this.userInfomationVM.userInfoPanelController.showInfoPanel()}>
                             Personal Details
@@ -76,7 +76,7 @@ export default class UserStatus extends React.Component {
                         <div className="popover-item" onClick={this.logoutClicked}>
                             Sign Out
                         </div>
-                    </Popover>}                
+                    </Popover>}
             </div>
         )
     }

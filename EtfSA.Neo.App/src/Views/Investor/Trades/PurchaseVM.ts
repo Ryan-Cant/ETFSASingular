@@ -48,6 +48,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
     public accountInformation: AccountInformationVM | null = null;
     public tradeConfirmation = new TradeConfirmationVM();
     public cart = new Cart();
+    public purchaseSubmitted = false;
 
     get availableInstruments() {
         return this.instruments.filter(i => i.instrumentID !== -1 && !this.tradeRequest.selectedInstruments.find(c => c.instrumentID === i.instrumentID));
@@ -107,63 +108,6 @@ export default class PurchaseVM extends Views.ViewModelBase {
         }
     }
 
-    public loadCartToPage() {
-        this.tradeRequest.debitOrderDay = this.cart.debitOrderDay ?? 0;
-        this.tradeRequest.investmentTypeID = this.cart.investmentType;
-        this.tradeRequest.sourceOfFundsID = this.cart.sourceOfFundsID;
-        this.tradeRequest.isSourceOfFundsAdditionalInfoRequired = this.cart.sourceOfFundsDescriptionRequired;
-        this.tradeRequest.sourceOfFundsAdditionalInfo = this.cart.sourceOfFundsDescription;
-        this.tradeRequest.paymentMethodID = this.cart.paymentMethodID;
-
-        if (this.cart.cartDetails.length > 0) {
-            this.cart.cartDetails.forEach(instrument => {
-                this.preloadInstrument(null, instrument.amount, instrument.instrumentID)
-            });
-        }
-
-        this.calculateTradeFees();
-
-        this.tradeRequest.markOld();
-    }
-
-    public updateCartTradeRequestInfo() {
-        this.cart.debitOrderDay = this.tradeRequest.debitOrderDay;
-        this.cart.investmentType = this.tradeRequest.investmentTypeID;
-        this.cart.portfolioID = this.currentInvestorService.portfolioData!.portfolio.portfolioID;
-        this.cart.sourceOfFundsID = this.tradeRequest.sourceOfFundsID;
-        this.cart.sourceOfFundsDescription = this.tradeRequest.sourceOfFundsAdditionalInfo;
-        this.cart.paymentMethodID = this.tradeRequest.paymentMethodID;
-    }
-
-    public async saveCart() {
-        this.updateCartTradeRequestInfo()
-
-        this.tradeRequest.selectedInstruments.forEach(instrument => {
-            var cartItem = this.cart!.cartDetails.addNew();
-            cartItem.instrumentID = instrument.instrumentID;
-            cartItem.amount = instrument.amount;
-        });
-
-        await this.taskRunner.run(async () => {
-            this.cartApiClient.putCart(this.cart.toJSObject());
-            this.notifications.addSuccess("Information updated", "Investment information updated sucessfully", NotificationDuration.Standard);
-            this.tradeRequest.markOld();
-        });
-    }
-
-    public async updateCart() {
-        if (this.tradeRequest.isDirty) {
-            var validation = this.tradeRequest.validator.getRuleResult(TradeRequest.validTradeRules);
-
-            if (validation!.isValid && this.tradeRequest.isValid) {
-                this.saveCart();
-            }
-            else {
-                this.notifications.addDanger("Unable to save information", validation?.errors, NotificationDuration.Standard);
-            }
-        }
-    }
-
     public calculateTradeFees() {
         this.tradeRequest.selectedInstruments.forEach(si => {
             const instrument = this.instruments.find(i => i.instrumentID === si.instrumentID);
@@ -215,17 +159,6 @@ export default class PurchaseVM extends Views.ViewModelBase {
         } else {
             this.notifications.addDanger("Error Loading Instrument", "The supplied instrument code does not exist", NotificationDuration.Standard);
             this.navigation.navigateToView(ProductView);
-        }
-    }
-
-    public async deleteCartDetail(instrumentId: number) {
-        this.tradeRequest.ensureAtLeastOneInstrument();
-
-        if (instrumentId !== 0) {
-            await this.taskRunner.run(async () => {
-                this.cartApiClient.deleteCartDetail(this.cart.portfolioID, instrumentId)
-                this.notifications.addSuccess("Item deleted", "The instrument was successfully deleted", NotificationDuration.Standard);
-            })
         }
     }
 
@@ -290,11 +223,13 @@ export default class PurchaseVM extends Views.ViewModelBase {
                     ? this.tradeConfirmation.showSuccessModal = true
                     : this.tradeConfirmation.showBankDetails = true;
 
-                this.cart.cartDetails.length = 0;
-                this.cartApiClient.putCart(this.cart.toJSObject());
+                this.cartApiClient.deleteCartDetail(this.cart.portfolioID, null)
 
+                this.cart = new Cart();
                 this.tradeRequest = new TradeRequest();
                 this.tradeConfirmation = new TradeConfirmationVM();
+
+                this.purchaseSubmitted = true;
             });
         } else {
             this.notifications.addWarning("Issue during submission of purchase", "Please try again", NotificationDuration.Long);
@@ -312,7 +247,75 @@ export default class PurchaseVM extends Views.ViewModelBase {
         if (!item.requiresAdditionalInfo) {
             this.tradeRequest.sourceOfFundsAdditionalInfo = "";
         }
+    }
 
-        // this.updateCart();
+    public loadCartToPage() {
+        this.tradeRequest.debitOrderDay = this.cart.debitOrderDay ?? 0;
+        this.tradeRequest.investmentTypeID = this.cart.investmentType;
+        this.tradeRequest.sourceOfFundsID = this.cart.sourceOfFundsID;
+        this.tradeRequest.isSourceOfFundsAdditionalInfoRequired = this.cart.sourceOfFundsDescriptionRequired;
+        this.tradeRequest.sourceOfFundsAdditionalInfo = this.cart.sourceOfFundsDescription;
+        this.tradeRequest.paymentMethodID = this.cart.paymentMethodID;
+
+        if (this.cart.cartDetails.length > 0) {
+            this.cart.cartDetails.forEach(instrument => {
+                this.preloadInstrument(null, instrument.amount, instrument.instrumentID);
+            });
+        } else {
+            this.tradeRequest.ensureAtLeastOneInstrument();
+        }
+
+        this.calculateTradeFees();
+        this.tradeRequest.markOld();
+    }
+
+    public checkAndSaveCart() {
+        var validation = this.tradeRequest.validator.getRuleResult(TradeRequest.validTradeRules);
+
+        if (validation!.isValid && this.tradeRequest.isValid) {
+            this.saveCart();
+            return null;
+        }
+        else {
+            if (!this.purchaseSubmitted) {
+                this.notifications.addDanger("Unable to save information", validation?.errors, NotificationDuration.Standard);
+                return validation?.errors;
+            }
+        }
+        return null;
+    }
+
+    public async saveCart() {
+        if (this.tradeRequest.isDirty) {
+            this.cart.debitOrderDay = this.tradeRequest.debitOrderDay;
+            this.cart.investmentType = this.tradeRequest.investmentTypeID;
+            this.cart.portfolioID = this.currentInvestorService.portfolioData!.portfolio.portfolioID;
+            this.cart.sourceOfFundsID = this.tradeRequest.sourceOfFundsID;
+            this.cart.sourceOfFundsDescription = this.tradeRequest.sourceOfFundsAdditionalInfo;
+            this.cart.paymentMethodID = this.tradeRequest.paymentMethodID;
+
+            this.tradeRequest.selectedInstruments.forEach(instrument => {
+                var cartItem = this.cart!.cartDetails.addNew();
+                cartItem.instrumentID = instrument.instrumentID;
+                cartItem.amount = instrument.amount;
+            });
+
+            await this.taskRunner.run(async () => {
+                this.cartApiClient.putCart(this.cart.toJSObject());
+                this.notifications.addSuccess("Information updated", "Investment information updated sucessfully", NotificationDuration.Standard);
+                this.tradeRequest.markOld();
+            });
+        }
+    }
+
+    public async deleteCartDetail(instrumentId: number) {
+        this.tradeRequest.ensureAtLeastOneInstrument();
+
+        if (instrumentId !== 0) {
+            await this.taskRunner.run(async () => {
+                this.cartApiClient.deleteCartDetail(this.cart.portfolioID, instrumentId)
+                this.notifications.addSuccess("Instrument deleted", "The instrument was successfully deleted", NotificationDuration.Standard);
+            })
+        }
     }
 }

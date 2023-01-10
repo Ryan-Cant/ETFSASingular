@@ -120,20 +120,20 @@
     {
       var Cart = ET.Lib.Investors.Cart.GetCart(portfolioID);
 
-      if (instrumentID != null)
-      {
-        if (instrumentID != 0)
+      if (Cart != null) {
+
+        if (instrumentID != null)
         {
-          var deletedCartDetail = Cart.CartDetailList.FirstOrDefault(c => c.InstrumentID == instrumentID);
-          Cart.CartDetailList.Remove(deletedCartDetail);  
+            var deletedCartDetail = Cart.CartDetailList.FirstOrDefault(c => c.InstrumentID == instrumentID);
+            Cart.CartDetailList.Remove(deletedCartDetail);
         }
+        else
+        {
+          Cart.CartDetailList.Clear();
+        }
+
+        APIHelpers.AssertSaveResult(Cart.TrySave());
       }
-      else
-      {
-        Cart.CartDetailList.Clear();
-      }
-      
-      APIHelpers.AssertSaveResult(Cart.TrySave());
     }
   }
 }
