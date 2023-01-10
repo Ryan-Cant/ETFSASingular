@@ -248,8 +248,6 @@ Namespace Investors
 
     Public Sub New()
 
-      'MarkAsChild()
-
     End Sub
 
     Friend Shared Function GetCart(dr As SafeDataReader) As Cart
@@ -276,7 +274,6 @@ Namespace Investors
         End With
       End Using
 
-      'MarkAsChild()
       MarkOld()
       BusinessRules.CheckRules()
 

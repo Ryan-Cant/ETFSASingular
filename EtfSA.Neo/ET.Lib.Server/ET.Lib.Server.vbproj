@@ -390,11 +390,11 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="BusinessObjects\Investors\MySQL\" />
-    <Folder Include="SQL Scripts\2.0.10.3\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Dlls\System.Net.Http.Formatting.dll" />
     <Content Include="SQL Scripts\2.0.10.0\Insert MaxTradeValue System Setting Value.sql" />
+    <Content Include="SQL Scripts\2.0.10.3\Deleting Payment Method.sql" />
     <Content Include="SQL Scripts\2.0.5.0\ETR-162 20220623.sql" />
     <Content Include="SQL Scripts\2.0.8.0\Create RODistributionList Proc.sql" />
     <Content Include="SQL Scripts\2.0.8.0\Insert Forgot Username Communication Type.sql" />

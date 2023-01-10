@@ -44,21 +44,19 @@ export default class ProductsVM extends Views.ViewModelBase {
         super(taskRunner);
     }
 
-    public cart: Cart | null = new Cart();
-    public cartDetailLookups = new List(CartDetailLookup);
-    public totalCartAmount = 0;
-    public showCartModal = false;
     public instruments = new List(Instrument);
     public filterCriteria = new FilterCriteria();
     public portfolioCatalogue: PortfolioCatalogue | null = null;
     public researchPageUrl = this.config.researchPageUrl;
+    public cart: Cart | null = new Cart();
+    public cartDetailLookups = new List(CartDetailLookup);
     public showPopover = false;
+    public totalCartAmount = 0;
 
     public async initialise() {
         this.instruments = await this.investorService.portfolioData?.fetchInstruments()!
         this.appendSelectAllInstrument();
         this.clearFilterCriteria();
-        this.appDataCache.debitOrderDays.get();
 
         var cartResult = await this.taskRunner.waitFor(this.cartApiClient.getCartDetailLookup(this.investorService.portfolioData!.portfolio.portfolioID));
         if (cartResult.data) {

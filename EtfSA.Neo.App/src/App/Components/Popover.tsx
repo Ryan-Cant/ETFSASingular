@@ -32,7 +32,7 @@ export default class Popover extends React.Component<IPopoverProps> {
 
             const left = this.props.alignment === "center" ?
                 anchor.offsetLeft + (anchorRect.width / 2) - (thisRect.width / 2) :
-                (anchor.offsetLeft + anchorRect.width - thisRect.width);
+                anchor.offsetLeft + anchorRect.width - thisRect.width;
             this.popoverRef.current.style.left = left + "px";
 
             const top = anchor.offsetTop + anchorRect.height + this.props.yOffset + 10; // Add arrow height

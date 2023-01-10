@@ -19,29 +19,6 @@ Namespace Investors
 
 #Region " Business Methods "
 
-    Public Function ConvertToApiList() As List(Of ET.Api.Models.Cart)
-      Return Me.Select(Function(c) New ET.Api.Models.Cart() With {
-        .CartID = c.CartID,
-        .PortfolioID = c.PortfolioID,
-        .SourceOfFundsID = c.SourceOfFundsID,
-        .SourceOfFundsDescription = c.SourceOfFundsDescription,
-        .InvestmentType = c.InvestmentType,
-        .PaymentMethodID = c.PaymentMethodID,
-        .DebitOrderDay = c.DebitOrderDay,
-        .ModifiedDate = c.ModifiedDate,
-        .CartDetails = c.CartDetailList.ConvertToApiList()}).ToList()
-    End Function
-
-    'Public int CartID { Get; Set; }
-    'Public int PortfolioID { Get; Set; }
-    'Public int SourceOfFundsID { Get; Set; }
-    'Public String SourceOfFundsDescription { Get; Set; }
-    'Public InvestmentType InvestmentType { Get; Set; }
-    'Public int PaymentMethodID { Get; Set; }
-    'Public int? DebitOrderDay { Get; Set; }
-    'Public DateTime ModifiedDate { Get; Set; }
-    'Public List<CartDetail> CartDetails { Get; Set; }
-
     Public Function GetItem(CartID As Integer) As Cart
 
       For Each child As Cart In Me

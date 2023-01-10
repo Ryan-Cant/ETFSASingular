@@ -39,7 +39,10 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
                             }>
                             Research Page
                         </Neo.Button>
-                        <Neo.Button variant="info" onMouseOver={() => { this.viewModel.showPopover = true }} onClick={() => this.navigation.navigateToView(PurchaseView, { instrumentCode: "none" })}>
+                        <Neo.Button
+                            variant="info"
+                            onMouseOver={() => { this.viewModel.showPopover = true }}
+                            onClick={() => this.navigation.navigateToView(PurchaseView, { instrumentCode: "none" })}>
                             <div className="icon-btn">
                                 <i className="fa fa-shopping-cart mr-2" />
                                 <span>{NumberUtils.format(this.viewModel.totalCartAmount, Misc.NumberFormat.CurrencyDecimals, "R")}</span>
@@ -150,14 +153,14 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
                                 <NeoGrid.Grid className="popover-body" items={viewModel.cartDetailLookups} footerButtons={() =>
                                     <div className="row justify-content-between mt-3">
                                         <Neo.Button onClick={() => this.navigation.navigateToView(PurchaseView, { instrumentCode: "none" })} variant="info" className="ml-3">Purchase</Neo.Button>
-                                        <Neo.Button onClick={() => viewModel.deleteCartItem(null)} variant="info" className="mr-3">Delete All</Neo.Button>
+                                        <Neo.Button onClick={async () => await viewModel.deleteCartItem(null)} variant="info" className="mr-3">Delete All</Neo.Button>
                                     </div>
                                 } showAddButton={false}>
                                     {(item, meta) => (
                                         <NeoGrid.Row>
                                             <NeoGrid.Column display={item.meta.instrumentName} width={250} />
                                             <NeoGrid.Column display={item.meta.amount} numProps={{ format: Misc.NumberFormat.CurrencyDecimals, currencySymbol: "R" }} />
-                                            <NeoGrid.ButtonColumn showDelete onClick={() => viewModel.deleteCartItem(item.meta.instrumentID.value)} buttonSize="sm" />
+                                            <NeoGrid.ButtonColumn showDelete onClick={async () => await viewModel.deleteCartItem(item.meta.instrumentID.value)} buttonSize="sm" />
                                         </NeoGrid.Row>
                                     )}
                                 </NeoGrid.Grid>

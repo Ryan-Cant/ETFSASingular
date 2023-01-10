@@ -6,7 +6,6 @@ import Instrument from "./Instrument";
 
 class InstrumentDetail extends ModelBase {
 
-    @Rules.Required("Please choose an instrument to purchase.")
     public instrumentID: number = 0;
 
     @Attributes.Float()

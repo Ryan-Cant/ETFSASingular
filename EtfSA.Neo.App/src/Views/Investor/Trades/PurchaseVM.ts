@@ -111,6 +111,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
     public calculateTradeFees() {
         this.tradeRequest.selectedInstruments.forEach(si => {
             const instrument = this.instruments.find(i => i.instrumentID === si.instrumentID);
+
             if (instrument) {
                 si.setPurchaseTradeValues(this.tradeRequest, instrument);
             } else {
@@ -309,13 +310,13 @@ export default class PurchaseVM extends Views.ViewModelBase {
     }
 
     public async deleteCartDetail(instrumentId: number) {
-        this.tradeRequest.ensureAtLeastOneInstrument();
-
         if (instrumentId !== 0) {
             await this.taskRunner.run(async () => {
                 this.cartApiClient.deleteCartDetail(this.cart.portfolioID, instrumentId)
                 this.notifications.addSuccess("Instrument deleted", "The instrument was successfully deleted", NotificationDuration.Standard);
             })
         }
+
+        this.tradeRequest.ensureAtLeastOneInstrument();
     }
 }
