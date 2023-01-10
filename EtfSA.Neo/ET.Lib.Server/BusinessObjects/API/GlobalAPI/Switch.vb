@@ -67,8 +67,10 @@ Namespace API.GlobalAPI
                    InstrumentUnits As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
                    ModelPortfolioInstrument As Maintenance.Instrument, portfolio_id As String)
       Me.elements = New List(Of c_sells_element)
+      Dim UnitCode = GetUnitCode(InstrumentAmounts)
+
       For Each ia In InstrumentAmounts
-        Me.elements.Add(New c_sells_element(Math.Abs(ia.Item2), ia.Item1, ModelPortfolioInstrument, portfolio_id, "ZAR"))
+        Me.elements.Add(New c_sells_element(Math.Abs(ia.Item2), ia.Item1, ModelPortfolioInstrument, portfolio_id, UnitCode))
       Next
       If ModelPortfolioInstrument Is Nothing Then
         For Each ia In InstrumentUnits
@@ -76,6 +78,10 @@ Namespace API.GlobalAPI
         Next
       End If
     End Sub
+
+    Private Function GetUnitCode(InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal))) As String
+      Return If(InstrumentAmounts.All(Function(c) c.Item2 = 100), "Percent", "ZAR")
+    End Function
 
     Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.UnpaginatedList+json"
     Public Property elements As List(Of c_sells_element)

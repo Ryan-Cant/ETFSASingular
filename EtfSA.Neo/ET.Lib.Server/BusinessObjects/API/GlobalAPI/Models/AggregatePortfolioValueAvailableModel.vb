@@ -15,25 +15,34 @@ Namespace API.GlobalAPI.Models.AggregatePortfolio
     Public Function CalculateSaleSplits(Instrument As String, SaleAmount As Decimal) As List(Of Tuple(Of Maintenance.Instrument, Decimal))
 
       Dim dict As New List(Of Tuple(Of Maintenance.Instrument, Decimal))
-      Dim total_portfolio_value As Decimal = Me.total.number
+      Dim sellEntirePortfolio As Boolean = False
+
       For Each item In Me.portfolio_values.elements.Where(Function(f) f.portfolio_name = Instrument)
+        If SaleAmount <= item.value.number AndAlso SaleAmount >= (item.value.number * 0.9) Then
+          sellEntirePortfolio = True
+        End If
+
         For Each uv In item.unit_values.elements
-          'Dim amt = Math.Round(uv.value.number * SaleAmount / total_portfolio_value, 2)
-          Dim amt = Math.Round(uv.percentage_of_portfolio.number * SaleAmount / 100, 2)
+          Dim value = If(sellEntirePortfolio, 100, Math.Round(uv.percentage_of_portfolio.number * SaleAmount / 100, 2))
           Dim i = Maintenance.Instrument.NewInstrument
+
           i.InvestableTypeID = CommonData.Enums.InvestableType.Instrument
           i.InstrumentCode = uv.instrument.code
           i.InstrumentName = uv.instrument.id.Split(":")(3)
-          'i.InstrumentCode = i.Instrument
-          dict.Add(New Tuple(Of Maintenance.Instrument, Decimal)(i, amt))
+          dict.Add(New Tuple(Of Maintenance.Instrument, Decimal)(i, value))
         Next
       Next
-      Dim delta = SaleAmount - dict.Sum(Function(f) f.Item2)
-      If delta <> 0 Then
-        Dim item = dict.OrderByDescending(Function(f) f.Item2).FirstOrDefault
-        dict.Remove(item)
-        dict.Add(New Tuple(Of Maintenance.Instrument, Decimal)(item.Item1, item.Item2 + delta))
+
+      If Not sellEntirePortfolio Then
+        Dim delta = SaleAmount - dict.Sum(Function(f) f.Item2)
+
+        If delta <> 0 Then
+          Dim item = dict.OrderByDescending(Function(f) f.Item2).FirstOrDefault
+          dict.Remove(item)
+          dict.Add(New Tuple(Of Maintenance.Instrument, Decimal)(item.Item1, item.Item2 + delta))
+        End If
       End If
+
       Return dict
 
     End Function
