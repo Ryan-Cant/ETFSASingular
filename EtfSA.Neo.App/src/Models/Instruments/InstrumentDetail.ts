@@ -1,4 +1,4 @@
-import { NeoModel, ModelBase, Attributes, Validation, Rules } from "@singularsystems/neo-core";
+import { NeoModel, ModelBase, Attributes, Validation } from "@singularsystems/neo-core";
 import { InvestableType } from "../Base/Enums/InvestableType";
 import TradeCost, { TradeFees } from "../Base/TradeCost";
 import { Switch, TradeRequest } from '../Base/TradeRequest';
