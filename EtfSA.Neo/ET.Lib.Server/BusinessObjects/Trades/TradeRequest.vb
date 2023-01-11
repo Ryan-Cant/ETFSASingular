@@ -106,7 +106,7 @@ Namespace Trades
       End Get
       Set(ByVal Value As Decimal)
         If ProcessBalanceCheck AndAlso Not IsNothing(GlobalInstrumentBalance) AndAlso Not IsNothing(Singular.Misc.ZeroNothing(Value)) Then
-          If Integration.InvestorIntegration.CheckAmountThreshold(GlobalInstrumentBalance, Value, Me.NoOfUnits) Then
+          If Integration.InvestorIntegration.CheckAmountThreshold(GlobalInstrumentBalance, Value, Me.NoOfUnits, Me.Percentage, Me.InstrumentID) Then
             PropertyHasChanged(NoOfUnitsProperty)
           End If
         End If

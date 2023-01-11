@@ -6,6 +6,7 @@ Imports ET.Api.Models.TradeRequests
 Imports ET.Lib.API
 Imports ET.Lib.API.GlobalAPI.Contract
 Imports ET.Lib.Investors
+Imports ET.[Lib].Maintenance
 
 Namespace Integration
 
@@ -499,11 +500,16 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CheckAmountThreshold(GlobalInstrumentBalance As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance, ByRef Amount As Decimal, ByRef NoOfUnits As Decimal) As Boolean
+    Public Shared Function CheckAmountThreshold(GlobalInstrumentBalance As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance, ByRef Amount As Decimal, ByRef NoOfUnits As Decimal, ByRef Percent As Decimal, InstrumentID As Integer) As Boolean
 
       If Abs(Amount) <= GlobalInstrumentBalance.ValueAvailable AndAlso Abs(Amount) >= (GlobalInstrumentBalance.ValueAvailable * 0.9) Then
-        'Amount = 0
-        NoOfUnits = -GlobalInstrumentBalance.UnitsAvailable
+
+        If InstrumentList.GetInstrumentList(InstrumentID).First.InvestableTypeID = CommonData.Enums.InvestableType.ModelPortfolio Then
+          Percent = 100
+        Else
+          NoOfUnits = -GlobalInstrumentBalance.UnitsAvailable
+        End If
+
         Return True
       End If
       Return False

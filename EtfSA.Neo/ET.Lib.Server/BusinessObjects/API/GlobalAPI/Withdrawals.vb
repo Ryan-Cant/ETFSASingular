@@ -25,7 +25,7 @@ Namespace API.GlobalAPI
 
     Public Shared Sub PostWithdrawal(IDNo As String, PortfolioTypeID As Integer, RequestedPaymentDate As Date, WithdrawalAmount As Decimal,
                                      bank_account_oid As String,
-                                     InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+                                     InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal, Decimal)),
                                      InstrumentQuantities As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
                                      ModelPortfolioInstrument As Maintenance.Instrument,
                                      ByRef self_link As String)
@@ -71,7 +71,7 @@ Namespace API.GlobalAPI
 
       Public Sub New(contract As String, requested_payment_date As Date, bank_account_oid As String,
                      WithdrawalAmount As Decimal,
-                     InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+                     InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal, Decimal)),
                      InstrumentQuantities As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
                      ModelPortfolioInstrument As Maintenance.Instrument)
         Me.instruction_owner = New CommonModels.c_instruction_owner(contract)
@@ -102,7 +102,7 @@ Namespace API.GlobalAPI
       Inherits Base.GlobalAPIModelBase
 
       Public Sub New(Withdrawal As Decimal,
-                     InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+                     InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal, Decimal)),
                      InstrumentQuantities As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
                      ModelPortfolioInstrument As Maintenance.Instrument)
         Me.cash = New c_cash(0)
@@ -192,13 +192,13 @@ Namespace API.GlobalAPI
 
       'End Sub
 
-      Public Sub New(InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+      Public Sub New(InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal, Decimal)),
                      InstrumentQuantities As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
                      ModelPortfolioInstrument As Maintenance.Instrument)
         ' Add Amount Sale lines.
         If InstrumentAmounts.Count > 0 Then
           For Each e In InstrumentAmounts
-            Me.elements.Add(New c_element_fund_raising_item_amount(e.Item2, e.Item1, ModelPortfolioInstrument))
+            Me.elements.Add(New c_element_fund_raising_item_amount(e.Item2, e.Item1, ModelPortfolioInstrument, e.Item3))
           Next
         End If
         ' Add Quantity Sale lines
@@ -233,8 +233,8 @@ Namespace API.GlobalAPI
     Public Class c_element_fund_raising_item_amount
       Inherits c_element_fund_raising_item_base
 
-      Public Sub New(WithdrawalAmount As Decimal, Instrument As Maintenance.Instrument, ModelPortfolioInstrument As Maintenance.Instrument)
-        Me.amount = New c_amount(WithdrawalAmount, "ZAR")
+      Public Sub New(WithdrawalAmount As Decimal, Instrument As Maintenance.Instrument, ModelPortfolioInstrument As Maintenance.Instrument, Percent As Decimal)
+        Me.amount = New c_amount(If(Percent <> 0, Percent, WithdrawalAmount), If(Percent <> 0, "Percent", "ZAR"))
         Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
         If ModelPortfolioInstrument Is Nothing Then
           Me.portfolio = New c_portfolio()
