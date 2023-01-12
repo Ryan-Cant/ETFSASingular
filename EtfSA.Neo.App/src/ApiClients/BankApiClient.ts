@@ -3,7 +3,7 @@ import { AxiosPromise } from 'axios';
 import { injectable } from 'inversify';
 import Types from '../AppTypes';
 import { AppService } from '../Services/AppService';
-import Bank from '../Models/Base/Bank';
+import Bank from '../Models/Catalogue/Bank';
 
 export interface IBankApiClient {
 

@@ -7,9 +7,10 @@
   using System.Web.Http;
   using ET.Api.Models;
   using ET.Api.Models.Catalogue;
+  using ET.Api.Models.Instruments;
 
   [RoutePrefix("api/catalogue")]
-  public class CatalogueController: ApiController
+  public class CatalogueController : ApiController
   {
     /// <summary>
     /// Gets data used on the portfolio pages.

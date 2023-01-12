@@ -30,13 +30,13 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
 
     public getBreadCrumbList() {
         const breadcrumbs = super.getBreadCrumbList();
-        
+
         breadcrumbs.splice(0, 0, {
             label: 'Product',
             link: '/product'
-        })
+        });
 
-        return breadcrumbs
+        return breadcrumbs;
     }
 
     protected async viewParamsUpdated() {
@@ -48,7 +48,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
     render() {
         const viewModel = this.viewModel;
         const validation = viewModel.tradeRequest.validator.getRuleResult(TradeRequest.validTradeRules);
-        const debitOrderDays = viewModel.appDataCache.debitOrderDays.currentData
+        const debitOrderDays = viewModel.appDataCache.debitOrderDays.currentData;
 
         return (
             <div className="transaction-page">
@@ -58,7 +58,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                     <div className="row">
                         <div className="col-md-9">
                             <div className="row">
-                                <div className="fieldset-content-box ml-3 col-5" key={viewModel.tradeRequest.meta.investmentTypeID.uniqueID}>
+                                <div className="fieldset-content-box ml-3 col-3" key={viewModel.tradeRequest.meta.investmentTypeID.uniqueID}>
                                     <label>{"Investment Type"}</label>
                                     <fieldset>
                                         <Neo.RadioList
@@ -68,7 +68,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                         />
                                     </fieldset>
                                 </div>
-                                <div className="fieldset-content-box ml-4 col-5">
+                                <div className="fieldset-content-box ml-4 col-3">
                                     <label>{viewModel.tradeRequest.investmentTypeID === InvestmentType.OnceOffInvestment ? "Payment Type" : "Debit Order Date"}</label>
                                     {viewModel.tradeRequest.investmentTypeID === InvestmentType.OnceOffInvestment
                                         ?
@@ -82,12 +82,24 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                         :
                                         <fieldset>
                                             <Neo.RadioList
-                                                key={viewModel.tradeRequest.meta.debitOrderDay.uniqueID} 
+                                                key={viewModel.tradeRequest.meta.debitOrderDay.uniqueID}
                                                 bind={viewModel.tradeRequest.meta.debitOrderDay}
                                                 radioList={{ items: debitOrderDays, valueMember: "dayOfMonth", displayMember: "description" }}
                                             />
                                         </fieldset>
                                     }
+                                </div>
+                                <div className="fieldset-content-box ml-3 col-5" key={viewModel.tradeRequest.meta.sourceOfFundsID.uniqueID}>
+                                    <label>{"Source of Funds"}</label>
+                                    <fieldset>
+                                        <Neo.FormGroup bind={viewModel.tradeRequest.meta.sourceOfFundsID}
+                                            select={{
+                                                items: viewModel.appDataCache.sourceOfFunds.currentData,
+                                                displayMember: "sourceOfFundsName",
+                                                onItemSelected: (i) => viewModel.setSourceOfFundsValues(i!)
+                                            }} suppressLabel />
+                                        <Neo.FormGroup bind={viewModel.tradeRequest.meta.sourceOfFundsAdditionalInfo} placeholder={viewModel.sourceOfFundPlaceholder} hidden={!viewModel.showFreeTextInput} label="Source of Funds additional info" />
+                                    </fieldset>
                                 </div>
                             </div>
                             <hr />

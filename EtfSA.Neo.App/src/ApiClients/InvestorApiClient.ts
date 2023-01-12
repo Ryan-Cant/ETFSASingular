@@ -5,13 +5,13 @@ import Types from '../AppTypes';
 import { AppService } from '../Services/AppService';
 import APIResponse from '../Models/APIResponse';
 import Investor from '../Models/Registration/Investor';
-import InvestorAddressDetail from '../Models/Base/InvestorAddressDetail';
-import InvestorBankDetail from '../Models/Base/InvestorBankDetail';
-import InvestorTaxDetail from '../Models/Base/InvestorTaxDetail';
+import InvestorAddressDetail from '../Models/Investors/InvestorAddressDetail';
+import InvestorBankDetail from '../Models/Investors/InvestorBankDetail';
+import InvestorTaxDetail from '../Models/Investors/InvestorTaxDetail';
 import UpdateIdentityCommand from '../Models/Investors/UpdateIdentityCommand';
 import UpdateAddressCommand from '../Models/Investors/UpdateAddressCommand';
 import { IDCheckResult } from '../Models/Enums/IDCheckResult';
-import InvestorOTPDetails from "../Models/Base/InvestorOTPDetails";
+import InvestorOTPDetails from "../Models/Investors/InvestorOTPDetails";
 
 export interface IInvestorApiClient {
 

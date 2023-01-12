@@ -1,9 +1,7 @@
 ﻿' Generated 09 Mar 2016 14:01 - Singular Systems Object Generator Version 2.2.677
-Imports Csla
-Imports Csla.Serialization
 Imports Csla.Data
-Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
+Imports ET.Lib.Maintenance
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
 #End If
@@ -12,7 +10,7 @@ Namespace Trades
 
   <Serializable()> _
   Public Class TradeRequest
-    Inherits ETBusinessBase(Of TradeRequest)
+    Inherits TradeRequestBase(Of TradeRequest)
 
 #Region " Properties and Methods "
 
@@ -105,10 +103,24 @@ Namespace Trades
         Return GetProperty(AmountProperty)
       End Get
       Set(ByVal Value As Decimal)
-        If ProcessBalanceCheck AndAlso Not IsNothing(GlobalInstrumentBalance) AndAlso Not IsNothing(Singular.Misc.ZeroNothing(Value)) Then
-          If Integration.InvestorIntegration.CheckAmountThreshold(GlobalInstrumentBalance, Value, Me.NoOfUnits) Then
+        If ProcessBalanceCheck AndAlso Not IsNothing(GlobalInstrumentBalance) AndAlso Not IsNothing(Singular.Misc.ZeroNothing(Value)) _
+          AndAlso Math.Abs(Value) <= GlobalInstrumentBalance.ValueAvailable _
+          AndAlso Math.Abs(Value) >= GlobalInstrumentBalance.ValueAvailable * 0.9 Then
+
+          Dim Instrument = InstrumentList.GetInstrumentList(InstrumentID).FirstOrDefault()
+
+          If Instrument Is Nothing Then
+            Throw New NullReferenceException($"Instrument does not exist for ID: {InstrumentID}. Failed to set Trade Request Amount")
+          End If
+
+          If Instrument.InvestableTypeID = CommonData.Enums.InvestableType.ModelPortfolio Then
+            Me.Percentage = 100
+            PropertyHasChanged(PercentageProperty)
+          Else
+            Me.NoOfUnits = -GlobalInstrumentBalance.UnitsAvailable
             PropertyHasChanged(NoOfUnitsProperty)
           End If
+
         End If
         SetProperty(AmountProperty, Value)
       End Set
@@ -118,7 +130,7 @@ Namespace Trades
     ''' <summary>
     ''' Gets and sets the Percentage value
     ''' </summary>
-    <Display(Name:="Percentage", Description:="Maximum amount in Percentage"),
+    <Display(Name:="Percentage", Description:="Percentage that will be used in place of No. Of Units and/or Amount when submitting to the broker (e.g. Tau), whenever Percentage <> 0"),
     Required(ErrorMessage:="Percentage required")>
     Public Property Percentage() As Decimal
       Get
@@ -126,20 +138,6 @@ Namespace Trades
       End Get
       Set(ByVal Value As Decimal)
         SetProperty(PercentageProperty, Value)
-      End Set
-    End Property
-
-    Public Shared SubmittedDateTimeProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.SubmittedDateTime, "Submitted Date Time", CType(Nothing, DateTime?))
-    ''' <summary>
-    ''' Gets and sets the Submitted Date Time value
-    ''' </summary>
-    <Display(Name:="Submitted Date Time", Description:="Date the Trade request was successfully submitted to Global.")>
-    Public Property SubmittedDateTime As DateTime?
-      Get
-        Return GetProperty(SubmittedDateTimeProperty)
-      End Get
-      Set(Value As DateTime?)
-        SetProperty(SubmittedDateTimeProperty, Value)
       End Set
     End Property
 
@@ -186,6 +184,7 @@ Namespace Trades
         SetProperty(self_linkProperty, Value)
       End Set
     End Property
+
 
 #End Region
 
@@ -243,32 +242,30 @@ Namespace Trades
         .ServerRuleFunction = Function(c)
                                 If c.ProcessBalanceCheck AndAlso c.GetParent() IsNot Nothing Then
                                   Return Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, c.GlobalInstrumentBalance, c.Amount, c.NoOfUnits)
-                                  'If Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, GlobalInstrumentBalance, c.Amount, c.NoOfUnits) Then
-                                  '  Return ""
-                                  'Else
-                                  '  Return "Your sell instruction plus the related " & vbCrLf &
-                                  '         "costs exceed the amount in this " & vbCrLf &
-                                  '         "account. Please enter a lower amount."
-                                  'End If
                                 End If
                                 Return ""
                               End Function
       End With
 
-
       With AddWebRule(AmountProperty)
         .AddTriggerProperties({NoOfUnitsProperty, PercentageProperty})
         .ServerRuleFunction = Function(c)
-                                'If (NoOfUnits <> 0 And Amount = 0 And Percentage = 0) Or (NoOfUnits = 0 And Amount <> 0 And Percentage = 0) Or (NoOfUnits = 0 And Amount = 0 And Percentage <> 0) Then
                                 If Amount <> 0 AndAlso Not (NoOfUnits <> 0 AndAlso Percentage <> 0) Then
                                   Return ""
                                 Else
-                                  Return "A trade value must always be supplied for Amount and can only be supplied for one of the following fields: (NoOfUnits or Percentage)"
+                                  Return "Amount cannot be zero. Furthermore, only one of the fields [No. Of Units] and [Percentage] can be <> 0, otherwise both must be zero"
                                 End If
                               End Function
       End With
 
-
+      With AddWebRule(PercentageProperty)
+        .ServerRuleFunction = Function(c)
+                                If Percentage < 0 Then
+                                  Return "Percentage must be > 0"
+                                End If
+                                Return ""
+                              End Function
+      End With
 
     End Sub
 
@@ -347,6 +344,8 @@ Namespace Trades
       cm.Parameters.AddWithValue("@CancelledDateTime", Singular.Misc.NothingDBNull(CancelledDateTime))
       cm.Parameters.AddWithValue("@CancelledReason", GetProperty(CancelledReasonProperty))
       cm.Parameters.AddWithValue("@self_link", GetProperty(self_linkProperty))
+      cm.Parameters.AddWithValue("SourceOfFundsID", Misc.ZeroDBNull(GetProperty(SourceOfFundsIDProperty)))
+      cm.Parameters.AddWithValue("SourceOfFundsAdditionalInfo", GetProperty(SourceOfFundsAdditionalInfoProperty))
 
       Return Sub()
                'Post Save

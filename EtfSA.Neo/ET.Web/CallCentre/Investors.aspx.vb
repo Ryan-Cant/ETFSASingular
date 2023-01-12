@@ -4,8 +4,7 @@
   Public Class InvestorsVM
     Inherits ETViewModel(Of InvestorsVM)
 
-    <System.ComponentModel.DisplayName("ID No")>
-    Public Property FindIDNo As String
+    Public Property InvestorCriteria As New [Lib].Investors.InvestorList.Criteria()
     Public Property InvestorList As [Lib].Investors.InvestorList
     Public Property SelectedInvestor As [Lib].Investors.Investor
 
@@ -25,8 +24,8 @@
     End Sub
 
     <Singular.Web.WebCallable()>
-    Public Shared Function FindInvestor(IDNo As String)
-      Return [Lib].Investors.InvestorList.GetInvestorList(IDNo)
+    Public Shared Function FindInvestor(IDNo As String, FirstName As String, Surname As String, CellNo As String, Email As String)
+      Return [Lib].Investors.InvestorList.GetInvestorList(IDNo, FirstName, Surname, CellNo, Email)
     End Function
 
     <Singular.Web.WebCallable()>

@@ -19,7 +19,6 @@ Namespace API.GlobalAPI
 
       Dim result = Contract.GetContractOptions(c.id)
       Dim obj = System.Web.Helpers.Json.Decode(result)
-      'Dim BankAccNo As String = "62638068595"
       Dim query = (From a In DirectCast(obj.payment_method_bank_accounts.elements, System.Web.Helpers.DynamicJsonArray)
                    From b In DirectCast(a.bank_accounts.elements, System.Web.Helpers.DynamicJsonArray)
                    Where DirectCast(b.text, String).Contains(InvestorBankDetail.AccountNo)
@@ -33,9 +32,6 @@ Namespace API.GlobalAPI
           Dim obj1 = System.Web.Helpers.Json.Decode(result)
 
           Return obj1.subject.id.ToString.Split(":")(3)
-
-          'Dim ba As New Get_BankAccounts(obj1.account_holder_name, obj1.account_number, obj1.description, obj1.id.split(":")(3))
-          'query = ba.id
         Else
           Return ""
         End If

@@ -360,11 +360,11 @@
     /// </summary>
     [System.Web.Mvc.HttpGet]
     [Route("get-investor-address-details")]
-    public Models.InvestorAddressDetail GetInvestorAddressDetails()
+    public Models.Investors.InvestorAddressDetail GetInvestorAddressDetails()
     {
 
       var investor = Investor.GetInvestorNoChildren() ?? throw new Exception("Investor not found");
-      var investorModel = new Models.InvestorAddressDetail()
+      var investorModel = new Models.Investors.InvestorAddressDetail()
       {
         AddressLine1 = investor.AddressLine1,
         AddressLine2 = investor.AddressLine2,
@@ -418,7 +418,7 @@
     /// </summary>
     [HttpPut]
     [Route("bank-details")]
-    public void UpdateInvestorBankDetail([FromBody()] List<Models.InvestorBankDetail> bankDetails)
+    public void UpdateInvestorBankDetail([FromBody()] List<Models.Investors.InvestorBankDetail> bankDetails)
     {
       var investor = Investor.GetInvestorNoChildren() ?? throw new ArgumentNullException("Investor not found");
 
@@ -429,7 +429,7 @@
           throw new Models.InvalidDomainOperationException("Investor id must match the users selected investor id.");
         }
 
-        var investorBankDetail = new InvestorBankDetail()
+        var investorBankDetail = new Lib.Investors.InvestorBankDetail()
         {
           BankID = bankDetail.BankID,
           FirstName = bankDetail.IsThirdParty ? bankDetail.FirstName : investor.FirstName,
@@ -460,7 +460,7 @@
     /// </summary>
     [HttpPut]
     [Route("tax-details")]
-    public void UpdateInvestorTaxDetail([FromBody] Models.InvestorTaxDetail taxDetail)
+    public void UpdateInvestorTaxDetail([FromBody] Models.Investors.InvestorTaxDetail taxDetail)
     {
       // Need the full investor with child lists in order to add / update / delete foreign tax details.
       var investor = Investor.GetInvestor() ?? throw new Exception("Investor not found");
@@ -552,11 +552,11 @@
     /// </summary>
     [HttpGet]
     [Route("GetInvestorOTPDetails")]
-    public Models.InvestorOTPDetails GetInvestorOTPDetails()
+    public Models.Investors.InvestorOTPDetails GetInvestorOTPDetails()
     {
       var Investor = Lib.Investors.Investor.GetInvestor();
 
-      var InvestorModel = new Models.InvestorOTPDetails()
+      var InvestorModel = new Models.Investors.InvestorOTPDetails()
       {
         EmailAddress = Investor.EmailAddress,
         CellNo = Investor.CellNo,
