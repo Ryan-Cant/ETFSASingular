@@ -1,6 +1,5 @@
 ﻿Imports ET.Lib.API.GlobalAPI.Base
-Imports ET.Lib.API.GlobalAPI.Contract
-Imports ET.[Lib].Trades
+Imports ET.Lib.Trades
 
 Namespace API.GlobalAPI.Models.AggregatePortfolio
 

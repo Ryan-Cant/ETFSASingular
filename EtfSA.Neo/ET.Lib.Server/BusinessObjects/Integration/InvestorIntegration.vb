@@ -6,7 +6,7 @@ Imports ET.Api.Models.TradeRequests
 Imports ET.Lib.API
 Imports ET.Lib.API.GlobalAPI.Contract
 Imports ET.Lib.Investors
-Imports ET.[Lib].Maintenance
+Imports ET.Lib.Maintenance
 
 Namespace Integration
 
