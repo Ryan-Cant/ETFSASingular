@@ -1,4 +1,4 @@
-import { Attributes, List, LookupBase, NeoModel, Validation } from '@singularsystems/neo-core';
+import { Attributes, List, LookupBase, Misc, NeoModel, NumberUtils, Validation } from '@singularsystems/neo-core';
 import ApiModelBase from '../ApiModelBase';
 import { PurchaseInstrumentDetail } from '../Instruments/InstrumentDetail';
 import { PurchaseTradeRequestBase } from '../Library/PurchaseTradeRequest';
@@ -85,6 +85,7 @@ export class RecurringTradeRequestPost extends PurchaseTradeRequestBase {
         super.addBusinessRules(rules);
 
         rules.failWhen(c => c.amount <= 0, "Please enter an amount above zero.");
+        rules.failWhen(c => c.amount > c.tradeCosts?.maximumTradeValue!, c => `The entered amount is above the ${NumberUtils.format(c.tradeCosts?.maximumTradeValue!, Misc.NumberFormat.CurrencyDecimals)} limit.`)
         rules.failWhen(c => c.hasSentOtp && !c.otp, "Please enter a one time pin.").onProperties(c => c.otp);
     }
 
