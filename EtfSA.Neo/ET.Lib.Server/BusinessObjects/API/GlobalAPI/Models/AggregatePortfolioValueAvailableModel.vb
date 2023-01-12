@@ -1,5 +1,6 @@
 ﻿Imports ET.Lib.API.GlobalAPI.Base
 Imports ET.Lib.API.GlobalAPI.Contract
+Imports ET.[Lib].Trades
 
 Namespace API.GlobalAPI.Models.AggregatePortfolio
 
@@ -12,23 +13,24 @@ Namespace API.GlobalAPI.Models.AggregatePortfolio
       Return Newtonsoft.Json.JsonConvert.DeserializeObject(Of AggregatePortfolioValueAvailableModel)(result)
     End Function
 
-    Public Function CalculateSaleSplits(Instrument As String, SaleAmount As Decimal, Percentage As Decimal) As List(Of Tuple(Of Maintenance.Instrument, Decimal, Decimal))
+    Public Function CalculateSaleSplits(Instrument As String, TradeRequest As TradeRequest) As List(Of Tuple(Of Maintenance.Instrument, Decimal, Decimal))
 
       Dim dict As New List(Of Tuple(Of Maintenance.Instrument, Decimal, Decimal))
+      Dim SaleAmount = -TradeRequest.Amount
       For Each item In Me.portfolio_values.elements.Where(Function(f) f.portfolio_name = Instrument)
 
         For Each uv In item.unit_values.elements
-          Dim value = If(Percentage > 0, 0, Math.Round(uv.percentage_of_portfolio.number * SaleAmount / 100, 2))
+          Dim value = If(TradeRequest.Percentage > 0, 0, Math.Round(uv.percentage_of_portfolio.number * SaleAmount / 100, 2))
           Dim i = Maintenance.Instrument.NewInstrument
 
           i.InvestableTypeID = CommonData.Enums.InvestableType.Instrument
           i.InstrumentCode = uv.instrument.code
           i.InstrumentName = uv.instrument.id.Split(":")(3)
-          dict.Add(New Tuple(Of Maintenance.Instrument, Decimal, Decimal)(i, value, Percentage))
+          dict.Add(New Tuple(Of Maintenance.Instrument, Decimal, Decimal)(i, value, TradeRequest.Percentage))
         Next
       Next
 
-      If Percentage = 0 Then
+      If TradeRequest.Percentage = 0 Then
         Dim delta = SaleAmount - dict.Sum(Function(f) f.Item2)
 
         If delta <> 0 Then

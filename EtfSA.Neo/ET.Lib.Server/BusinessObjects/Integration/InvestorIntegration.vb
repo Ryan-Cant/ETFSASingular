@@ -378,7 +378,7 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreateSaleTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, Amount As Decimal, Optional Percentage As Decimal = 0.0) As Trades.TradeBatch
+    Public Shared Function CreateSaleTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, Amount As Decimal) As Trades.TradeBatch
 
       Singular.Web.WebError.LogError("CreateSaleTradeRequest", "", "Entering function", "", "")
       Try
@@ -405,9 +405,7 @@ Namespace Integration
                 Catch ex As Exception
                   Singular.Web.WebError.LogError("CreateSaleTradeRequest", "", "Exception setting InstrumentID", "", "")
                 End Try
-                '.NoOfUnits = -Abs(NoOfUnits)
                 .Amount = -Abs(Amount)
-                .Percentage = Percentage
               End With
             End With
 
@@ -500,22 +498,6 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CheckAmountThreshold(GlobalInstrumentBalance As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance, ByRef Amount As Decimal, ByRef NoOfUnits As Decimal, ByRef Percent As Decimal, InstrumentID As Integer) As Boolean
-
-      If Abs(Amount) <= GlobalInstrumentBalance.ValueAvailable AndAlso Abs(Amount) >= (GlobalInstrumentBalance.ValueAvailable * 0.9) Then
-
-        If InstrumentList.GetInstrumentList(InstrumentID).First.InvestableTypeID = CommonData.Enums.InvestableType.ModelPortfolio Then
-          Percent = 100
-        Else
-          NoOfUnits = -GlobalInstrumentBalance.UnitsAvailable
-        End If
-
-        Return True
-      End If
-      Return False
-
-    End Function
-
     Public Shared Function GetGlobalInstrumentBalance(PortfolioID As Integer, InstrumentID As Integer) As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
 
       Dim Investor = Investors.Investor.GetInvestor()
@@ -585,13 +567,6 @@ Namespace Integration
       End Try
 
       ' TODO: load dividends in a separate call
-      'Dim Dividends As Decimal = 0
-      'Try
-      '  Dividends = Investors.ROPortfolioDistributionList.GetROPortfolioDistributionList(Investor.IDNo, Portfolio.PortfolioTypeID).GetNetAmount()
-      'Catch ex As Exception
-      '  Singular.Web.WebError.LogError(ex, "GetROPortfolioDistributionList", "Failed to get Dividend value for Investor ID: " & Investor.IDNo)
-      '  Dividends = 0.0
-      'End Try
 
       If Contract Is Nothing Then
         ContractBalances = New GlobalAPI.Contract.PortfolioBalance
@@ -602,33 +577,6 @@ Namespace Integration
 
       ContractBalances.IRR = IRR
       ContractBalances.NetContributions = NetContributions
-      'Dim links = (From pt In PendingTrades
-      '            Where Not String.IsNullOrEmpty(pt.self_link)
-      '            Group By pt.self_link Into Group
-      '            Select self_link).ToList
-
-      'For Each link In links
-      '  Dim amt As Decimal = 0
-      '  If API.GlobalAPI.Contributions.PendingDirectDebitTradeDone(link, amt) Then
-
-      '    Dim cmd2 As Singular.CommandProc = Nothing
-      '    Dim cmd As New Singular.CommandProc("[CmdProcs].[cmdUpdTradeLinks]")
-      '    cmd.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
-      '    cmd.Parameters.AddWithValue("@self_link", link)
-      '    cmd.CommandType = CommandType.StoredProcedure
-      '    cmd.FetchType = Singular.CommandProc.FetchTypes.DataRow
-      '    cmd2 = cmd.Execute()
-
-      '    If IsNothing(cmd2) OrElse Singular.Misc.IsNullNothingOrEmpty(cmd2.DataRow(0)) Then
-      '      Throw New Exception("Pending Trade links not updated.")
-      '    End If
-
-      '    PendingTrades.ClearLinks(link)
-      '  Else
-
-      '  End If
-      'Next
-
 
       If PendingTrades IsNot Nothing Then
         For Each tr In PendingTrades.Where(Function(f) Not String.IsNullOrEmpty(f.self_link) OrElse Singular.Misc.IsNullNothingOrEmpty(f.SubmittedDateTime)) ' ContractBalances.Instruments

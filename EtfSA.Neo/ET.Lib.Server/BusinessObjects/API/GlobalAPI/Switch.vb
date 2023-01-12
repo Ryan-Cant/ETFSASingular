@@ -28,7 +28,7 @@ Namespace API.GlobalAPI
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(Switch, , False)
       result = GlobalAPI.GetResponseStreamResult(Switch.GetMethod, HttpWebRequestType.POST, InputJson)
       self_link = GlobalAPI.GetLink(System.Web.Helpers.Json.Decode(result).links, "self")
-      result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+      GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
 
     End Sub
 
@@ -68,8 +68,8 @@ Namespace API.GlobalAPI
                    ModelPortfolioInstrument As Maintenance.Instrument, portfolio_id As String)
       Me.elements = New List(Of c_sells_element)
       For Each ia In InstrumentAmounts
-        Dim amount = If(ia.Item3 <> 0, ia.Item3, ia.Item2)
-        Dim unit = If(ia.Item3 <> 0, "Percent", "ZAR")
+        Dim amount = If(ia.Item3 > 0, ia.Item3, ia.Item2)
+        Dim unit = If(ia.Item3 > 0, "Percent", "ZAR")
 
         Me.elements.Add(New c_sells_element(Math.Abs(amount), ia.Item1, ModelPortfolioInstrument, portfolio_id, unit))
       Next
