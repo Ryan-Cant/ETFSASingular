@@ -147,8 +147,8 @@ Namespace Scheduler
                   Next
                   If Not purchase.CancelledDateTime.HasValue Then purchase.MarkAsSent()
 
-                    Case Enums.PaymentMethod.EFT
-                      For Each tr In purchase.TradeRequestList
+                Case Enums.PaymentMethod.EFT
+                  For Each tr In purchase.TradeRequestList
                     Dim instrument = CommonData.Lists.InstrumentList.GetItem(tr.InstrumentID)
                     Dim self_link As String = ""
                     Dim FailedReason As String = ""
