@@ -10,7 +10,6 @@ Imports Singular.Misc
 Imports Singular.DataAnnotations
 Imports System.Data.SqlClient
 
-
 Namespace Investors
 
   <Serializable()>
@@ -18,14 +17,6 @@ Namespace Investors
     Inherits ETBusinessListBase(Of CartDetailList, CartDetail)
 
 #Region " Business Methods "
-
-    Public Function ConvertToApiList() As List(Of ET.Api.Models.CartDetail)
-      Return Me.Select(Function(c) New ET.Api.Models.CartDetail() With {
-        .CartDetailID = c.CartDetailID,
-        .CartID = c.CartID,
-        .InstrumentID = c.InstrumentID,
-        .Amount = c.Amount}).ToList()
-    End Function
 
     Public Function GetItem(CartDetailID As Integer) As CartDetail
 

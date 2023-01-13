@@ -1,5 +1,6 @@
-﻿namespace ET.Api.Models
+﻿namespace ET.Api.Models.Cart
 {
+  using ET.Api.Models;
   using ET.Api.Models.Enums;
   using System;
   using System.Collections.Generic;
@@ -7,8 +8,6 @@
 
   public class Cart : APIModelBase
   {
-    public int CartID { get; set; }
-
     public int PortfolioID { get; set; }
 
     public int SourceOfFundsID { get; set; }
@@ -22,8 +21,6 @@
     public int? DebitOrderDay { get; set; }
 
     public bool SourceOfFundsDescriptionRequired { get; set; }
-
-    public DateTime ModifiedDate { get; set; }
 
     public List<CartDetail> CartDetails { get; set; }
   }

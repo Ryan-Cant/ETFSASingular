@@ -2,8 +2,8 @@ import { Data, Model } from '@singularsystems/neo-core';
 import { AxiosPromise } from 'axios';
 import { injectable } from 'inversify';
 import { AppService, Types } from '../Services/AppService';
-import { Cart } from '../Models/Base/Cart';
-import CartDetailLookup from '../Models/Base/CartDetailLookup';
+import { Cart } from '../Models/Cart/Cart';
+import CartDetailLookup from '../Models/Cart/CartDetailLookup';
 
 export interface ICartApiClient extends Data.IReadApiClient<Cart, string> {
 

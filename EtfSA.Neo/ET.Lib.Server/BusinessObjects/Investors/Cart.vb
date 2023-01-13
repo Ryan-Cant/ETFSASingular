@@ -153,33 +153,6 @@ Namespace Investors
 
 #Region " Methods "
 
-    Public Shared Function CreateNewCart(cart As ET.Api.Models.Cart) As Cart
-      Dim newCart = New Cart()
-      newCart.PortfolioID = cart.PortfolioID
-      newCart.SourceOfFundsID = cart.SourceOfFundsID
-      newCart.SourceOfFundsDescription = cart.SourceOfFundsDescription
-      newCart.InvestmentType = cart.InvestmentType
-      newCart.PaymentMethodID = cart.PaymentMethodID
-      newCart.DebitOrderDay = cart.DebitOrderDay
-
-      For Each cartDetail In cart.CartDetails
-        Dim newCartDetail = newCart.CartDetailList.AddNew()
-        newCartDetail.InstrumentID = cartDetail.InstrumentID
-        newCartDetail.Amount = cartDetail.Amount
-      Next
-
-      Return newCart
-    End Function
-
-    Public Sub SetCartProps(Cart As ET.Api.Models.Cart)
-      Me.PortfolioID = Cart.PortfolioID
-      Me.SourceOfFundsID = Cart.SourceOfFundsID
-      Me.SourceOfFundsDescription = Cart.SourceOfFundsDescription
-      Me.InvestmentType = Cart.InvestmentType
-      Me.PaymentMethodID = Cart.PaymentMethodID
-      Me.DebitOrderDay = Cart.DebitOrderDay
-    End Sub
-
     Protected Overrides Function GetIdValue() As Object
 
       Return GetProperty(CartIDProperty)

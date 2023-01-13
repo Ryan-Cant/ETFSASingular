@@ -76,7 +76,7 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
                             <Neo.FormGroup
                                 bind={viewModel.filterCriteria.meta.regionID}
                                 select={{
-                                    items: viewModel.appDataCache.regions.fetchInitial(),
+                                    itemSource: viewModel.appDataCache.regions,
                                     allowNulls: true,
                                     nullText: "Choose the region",
                                     onItemSelected: () => viewModel.onItemSelect(),
@@ -85,7 +85,7 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
                             <Neo.FormGroup
                                 bind={viewModel.filterCriteria.meta.assetClassID}
                                 select={{
-                                    items: viewModel.appDataCache.assetClasses.fetchInitial(),
+                                    itemSource: viewModel.appDataCache.assetClasses,
                                     allowNulls: true,
                                     nullText: "Choose the asset class",
                                     onItemSelected: () => viewModel.onItemSelect(),
@@ -96,7 +96,7 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
                                     viewModel.filterCriteria.meta.instrumentProviderIDs
                                 }
                                 select={{
-                                    items: viewModel.appDataCache.providers.fetchInitial(),
+                                    itemSource: viewModel.appDataCache.providers,
                                 }}
                             >
                                 <Neo.AutoCompleteDropDown
@@ -111,7 +111,7 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
                             <Neo.FormGroup
                                 bind={viewModel.filterCriteria.meta.strategyID}
                                 select={{
-                                    items: viewModel.appDataCache.strategies.fetchInitial(),
+                                    itemSource: viewModel.appDataCache.strategies,
                                     allowNulls: true,
                                     nullText: "Choose the Strategy",
                                     onItemSelected: () => viewModel.onItemSelect(),
@@ -143,6 +143,7 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
                         anchorElement={this.containerRef.current}
                         alignment="right"
                         yOffset={10}
+                        maxElementNesting={50}
                         onHide={isInPopover => {
                             if (!isInPopover) {
                                 this.viewModel.showPopover = false

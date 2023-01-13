@@ -8,6 +8,7 @@ export interface IPopoverProps {
     onHide: (isInPopover: boolean) => void;
     yOffset: number;
     className?: string;
+    maxElementNesting?: number;
 }
 
 export default class Popover extends React.Component<IPopoverProps> {
@@ -53,7 +54,7 @@ export default class Popover extends React.Component<IPopoverProps> {
                 return;
             }
             target = target!.parentElement;
-        } while (target && ++level < 50)
+        } while (target && ++level < (this.props.maxElementNesting ? this.props.maxElementNesting : 5))
 
         this.props.onHide(false);
     }

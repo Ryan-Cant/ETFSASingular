@@ -1,12 +1,11 @@
-import { Attributes, List, Misc, NeoModel, Validation } from '@singularsystems/neo-core';
+import { Attributes, List, NeoModel, Validation } from '@singularsystems/neo-core';
 import APIModelBase from '../Library/APIModelBase';
 import { InvestmentType } from '../Registration/Enums/InvestmentType';
 import { PaymentType } from "../Registration/Enums/PaymentType";
+import { TradeRequest } from "../Base/TradeRequest";
 
 @NeoModel
 export class Cart extends APIModelBase {
-
-    public cartID: number = 0;
 
     public portfolioID: number = 0;
 
@@ -25,12 +24,30 @@ export class Cart extends APIModelBase {
 
     public sourceOfFundsDescriptionRequired: boolean = false;
 
-    @Attributes.Date(Misc.TimeZoneFormat.None)
-    public modifiedDate: Date = new Date();
-
     public cartDetails = new List(CartDetail);
 
     // Client only properties / methods
+
+    public updateFromTradeRequest(tradeRequest: TradeRequest) {
+        this.debitOrderDay = tradeRequest.debitOrderDay;
+        this.investmentType = tradeRequest.investmentTypeID;
+        this.sourceOfFundsID = tradeRequest.sourceOfFundsID;
+        this.sourceOfFundsDescription = tradeRequest.sourceOfFundsAdditionalInfo;
+        this.paymentMethodID = tradeRequest.paymentMethodID;
+
+        tradeRequest.selectedInstruments.forEach(instrument => {
+            var existingCartDetail = this.cartDetails.find(c => c.instrumentID === instrument.instrumentID)
+
+            if (existingCartDetail) {
+                existingCartDetail.amount = instrument.amount;
+            } else {
+                var cartItem = this.cartDetails.addNew();
+                cartItem.instrumentID = instrument.instrumentID;
+                cartItem.amount = instrument.amount;
+            }
+
+        });
+    }
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);

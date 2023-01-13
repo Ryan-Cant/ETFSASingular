@@ -1,4 +1,5 @@
 ﻿' Generated 26 Feb 2016 08:50 - Singular Systems Object Generator Version 2.2.677
+Imports ET.Api.Models
 Imports ET.Lib.API.GlobalAPI
 Imports ET.Lib.API.GlobalAPI.Models.AggregatePortfolio
 Imports ET.Lib.Trades
@@ -63,7 +64,7 @@ Namespace Scheduler
           For Each rtr In RTRL
             rtr.EndDate = Now
 
-            Dim rtr_new = RecurringTradeRequest.NewRecurringTradeRequest(rtr)
+            Dim rtr_new = ET.Lib.Trades.RecurringTradeRequest.NewRecurringTradeRequest(rtr)
             RTRL_New.Add(rtr_new)
 
           Next
@@ -116,7 +117,7 @@ Namespace Scheduler
               End If
 
               Select Case purchase.PaymentMethodID
-                Case CommonData.Enums.PaymentMethod.DirectDebit
+                Case Enums.PaymentMethod.DirectDebit
                   Dim PurchaseQuery = From trade In purchase.TradeRequestList
                                       Join instrument In CommonData.Lists.InstrumentList On instrument.InstrumentID Equals trade.InstrumentID
                                       Select New With {.Instrument = instrument,
@@ -146,8 +147,8 @@ Namespace Scheduler
                   Next
                   If Not purchase.CancelledDateTime.HasValue Then purchase.MarkAsSent()
 
-                Case CommonData.Enums.PaymentMethod.EFT
-                  For Each tr In purchase.TradeRequestList
+                    Case Enums.PaymentMethod.EFT
+                      For Each tr In purchase.TradeRequestList
                     Dim instrument = CommonData.Lists.InstrumentList.GetItem(tr.InstrumentID)
                     Dim self_link As String = ""
                     Dim FailedReason As String = ""

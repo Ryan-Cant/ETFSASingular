@@ -10,7 +10,6 @@ Imports Singular.Misc
 Imports Singular.DataAnnotations
 Imports System.Data.SqlClient
 
-
 Namespace Investors
 
   <Serializable()>
@@ -61,7 +60,6 @@ Namespace Investors
 
       Public Sub New()
 
-
       End Sub
 
     End Class
@@ -111,7 +109,6 @@ Namespace Investors
           End If
         End While
       End If
-
 
       For Each child As Cart In Me
         child.CheckRules()

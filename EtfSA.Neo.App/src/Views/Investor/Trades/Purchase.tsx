@@ -1,4 +1,4 @@
-import { EnumHelper, Misc, NumberUtils } from "@singularsystems/neo-core";
+import { EnumHelper, Misc, NumberUtils, Validation } from "@singularsystems/neo-core";
 import { Neo, NeoGrid, Routing, Views } from "@singularsystems/neo-react";
 import { observer } from "mobx-react";
 import React from "react";
@@ -10,7 +10,6 @@ import PurchaseVM from "./PurchaseVM";
 import ClickLink from "../../../App/Components/ClickLink";
 import TradeConfirmationComponent from "../../Registration/Components/TradeConfirmationComponent";
 import BreadCrumb from "../../../App/Components/BreadCrumb";
-import { ValidationDisplayMode } from "@singularsystems/neo-core/dist/Validation/Misc";
 
 class PurchaseParams {
     instrumentCode = {};
@@ -32,10 +31,8 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
     async beforeRouteChanged(props: Routing.IRouteChangedProps) {
         if (!this.viewModel.purchaseSubmitted) {
             var errorInfo = this.viewModel.checkAndSaveCart();
-            if (this.viewModel.cart.cartDetails.length !== 0) {
-                if (errorInfo) {
-                    props.leavePrompt = "Leaving without fixing the following issues will result in not saving your information: " + errorInfo;
-                }
+            if (errorInfo) {
+                props.leavePrompt = "Leaving without fixing the following issues will result in not saving your information: " + errorInfo;
             }
         }
     }
@@ -77,7 +74,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                 <div className="page-container">
                     <div className="row">
                         <div className="col-md-9">
-                            <Neo.Form model={viewModel.tradeRequest} onSubmit={() => viewModel.beginTradeConfirmation()} validationDisplayMode={ValidationDisplayMode.Always}>
+                            <Neo.Form model={viewModel.tradeRequest} onSubmit={() => viewModel.beginTradeConfirmation()} validationDisplayMode={Validation.DisplayMode.Always}>
                                 <div className="row">
                                     <div className="fieldset-content-box ml-3 col-3" key={viewModel.tradeRequest.meta.investmentTypeID.uniqueID}>
                                         <label>{"Investment Type"}</label>
@@ -124,7 +121,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                     </div>
                                 </div>
                                 <hr />
-                                <NeoGrid.Grid items={viewModel.tradeRequest.selectedInstruments} addButton={{ text: "Add Instrument", variant: "info" }} className="mb-1">
+                                <NeoGrid.Grid items={viewModel.tradeRequest.selectedInstruments} addButton={{ text: "Add Instrument", variant: "info", onClick: () => viewModel.addInstrument() }} className="mb-1">
                                     {(item, meta) => (
                                         <NeoGrid.Row onBlur={async () => (item.instrumentID !== 0 && item.amount > 0) && viewModel.checkAndSaveCart()}>
                                             <NeoGrid.Column bindContext={item.meta.instrumentID} className="column-width-30" label={"Instrument"} alignment={"left"}>
@@ -196,7 +193,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                     </div>
                 </div>
                 <TradeConfirmationComponent viewModel={viewModel} tradeConfirmationVM={viewModel.tradeConfirmation} />
-            </div>
+            </div >
         );
     }
 }

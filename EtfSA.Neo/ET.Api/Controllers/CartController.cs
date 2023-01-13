@@ -1,37 +1,39 @@
 ﻿namespace ET.Api.Controllers
 {
+  using ET.Api.Models.Cart;
   using ET.Lib.Investors;
   using System.Collections.Generic;
   using System.Linq;
   using System.Web.Http;
 
   [RoutePrefix("api/cart")]
-  public class CartController : APIControllerBase<ET.Lib.Investors.Cart, ET.Lib.Investors.CartList, Models.Cart>
+  public class CartController : APIControllerBase<ET.Lib.Investors.Cart, ET.Lib.Investors.CartList, Models.Cart.Cart>
   {
 
     /// <summary>
     /// Returns the list of cart detail lookup linked to a portfolio.
     /// </summary>
     [HttpGet]
-    public List<Models.CartDetailLookup> GetCartDetailLookup(int portfolioID)
+    public List<CartDetailLookup> GetCartDetailLookup(int portfolioID)
     {
       var Cart = ET.Lib.Investors.Cart.GetCart(portfolioID);
 
       if (Cart == null)
       {
-        return new List<Models.CartDetailLookup>();
+        return new List<CartDetailLookup>();
       }
 
       var Instruments = ET.Lib.CommonData.Lists.InstrumentList;
 
       var cartDetailLookups = (from detail in Cart.CartDetailList
-                  join instrument in Instruments on detail.InstrumentID equals instrument.InstrumentID
-                  select new Models.CartDetailLookup()
-                  {
-                    InstrumentID = instrument.InstrumentID,
-                    InstrumentName = instrument.InstrumentName,
-                    Amount = detail.Amount,
-                  }).ToList();
+                              join instrument in Instruments on detail.InstrumentID equals instrument.InstrumentID
+                              orderby detail.Amount descending
+                              select new CartDetailLookup()
+                              {
+                                InstrumentID = instrument.InstrumentID,
+                                InstrumentName = instrument.InstrumentName,
+                                Amount = detail.Amount,
+                              }).ToList();
 
       return cartDetailLookups;    
     }
@@ -40,15 +42,14 @@
     /// Returns the cart linked to a portfolio.
     /// </summary>
     [HttpGet]
-    public Models.Cart GetCart(int portfolioID)
+    public Models.Cart.Cart GetCart(int portfolioID)
     {
       var Cart = ET.Lib.Investors.Cart.GetCart(portfolioID);
 
       if (Cart != null)
       {
-        var CartModel = new Models.Cart()
+        var CartModel = new Models.Cart.Cart()
         {
-          CartID = Cart.CartID,
           PortfolioID = Cart.PortfolioID,
           SourceOfFundsID = Cart.SourceOfFundsID,
           SourceOfFundsDescription = Cart.SourceOfFundsDescription,
@@ -56,8 +57,13 @@
           PaymentMethodID = Cart.PaymentMethodID,
           DebitOrderDay = Cart.DebitOrderDay,
           SourceOfFundsDescriptionRequired = Cart.SourceOfFundsDescriptionRequired,
-          ModifiedDate = Cart.ModifiedDate,
-          CartDetails = Cart.CartDetailList.ConvertToApiList()
+          CartDetails = (from detail in Cart.CartDetailList
+                         select new Models.Cart.CartDetail() {
+                           CartDetailID = detail.CartDetailID,
+                           CartID = (int)detail.CartID,
+                           InstrumentID = (int)detail.InstrumentID,
+                           Amount = detail.Amount,
+                         }).ToList()
         };
 
         return CartModel;
@@ -70,46 +76,40 @@
     /// Saves the cart linked to a portfolio.
     /// </summary>
     [HttpPut]
-    public void PutCart(Models.Cart newCart)
+    public void PutCart(Models.Cart.Cart newCart)
     {
-      var CurrentCart = ET.Lib.Investors.Cart.GetCart(newCart.PortfolioID);
+      var currentCart = ET.Lib.Investors.Cart.GetCart(newCart.PortfolioID);
 
-      if (CurrentCart == null)
+      if (currentCart == null)
       {
-        CurrentCart = ET.Lib.Investors.Cart.CreateNewCart(newCart);
+        currentCart = this.CreateNewCart(newCart);
       }
       else
       {
+        currentCart.SourceOfFundsID = newCart.SourceOfFundsID;
+        currentCart.SourceOfFundsDescription = newCart.SourceOfFundsDescription;
+        currentCart.InvestmentType = newCart.InvestmentType;
+        currentCart.PaymentMethodID = newCart.PaymentMethodID;
+        currentCart.DebitOrderDay = newCart.DebitOrderDay;
 
-        CurrentCart.SetCartProps(newCart);
-
-        var cartItemDeletedList = CurrentCart.CartDetailList.Clone();
-
-        foreach (var instrument in newCart.CartDetails)
+        foreach (var newCartDetail in newCart.CartDetails)
         {
-          var cartItem = CurrentCart.CartDetailList.FirstOrDefault(c => c.InstrumentID == instrument.InstrumentID);
+          var cartItem = currentCart.CartDetailList.FirstOrDefault(c => c.InstrumentID == newCartDetail.InstrumentID);
 
           if (cartItem != null)
           {
-            cartItemDeletedList.Remove(cartItem);
-            cartItem.Amount = instrument.Amount;
+            cartItem.Amount = newCartDetail.Amount;
           }
           else
           {
-            var newCartItem = CurrentCart.CartDetailList.AddNew();
-            newCartItem.Amount = instrument.Amount;
-            newCartItem.InstrumentID = instrument.InstrumentID;
+            var newCartItem = currentCart.CartDetailList.AddNew();
+            newCartItem.Amount = newCartDetail.Amount;
+            newCartItem.InstrumentID = newCartDetail.InstrumentID;
           }
         }
-
-        foreach (var deletedInstrument in cartItemDeletedList)
-        {
-          CurrentCart.CartDetailList.Remove(deletedInstrument);
-        }
-
       }
 
-       APIHelpers.AssertSaveResult(CurrentCart.TrySave());
+       APIHelpers.AssertSaveResult(currentCart.TrySave());
     }
 
     /// <summary>
@@ -134,6 +134,26 @@
 
         APIHelpers.AssertSaveResult(Cart.TrySave());
       }
+    }
+
+    private ET.Lib.Investors.Cart CreateNewCart(ET.Api.Models.Cart.Cart cart)
+    {
+      var newCart = new ET.Lib.Investors.Cart();
+      newCart.PortfolioID = cart.PortfolioID;
+      newCart.SourceOfFundsID = cart.SourceOfFundsID;
+      newCart.SourceOfFundsDescription = cart.SourceOfFundsDescription;
+      newCart.InvestmentType = cart.InvestmentType;
+      newCart.PaymentMethodID = cart.PaymentMethodID;
+      newCart.DebitOrderDay = cart.DebitOrderDay;
+
+      foreach (var cartDetail in cart.CartDetails)
+      {
+        var newCartDetail = newCart.CartDetailList.AddNew();
+        newCartDetail.InstrumentID = cartDetail.InstrumentID;
+        newCartDetail.Amount = cartDetail.Amount;
+      }
+
+      return newCart;
     }
   }
 }

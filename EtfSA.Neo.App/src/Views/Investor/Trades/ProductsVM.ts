@@ -3,8 +3,8 @@ import { Attributes, List, Model, ModelBase, NeoModel } from '@singularsystems/n
 import { AppService, Types } from '../../../Services/AppService';
 import Instrument from '../../../Models/Instruments/Instrument';
 import PortfolioCatalogue from '../../../Models/Catalogue/PortfolioCatalogue';
-import { Cart } from "../../../Models/Base/Cart";
-import CartDetailLookup from "../../../Models/Base/CartDetailLookup";
+import { Cart } from "../../../Models/Cart/Cart";
+import CartDetailLookup from "../../../Models/Cart/CartDetailLookup";
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
 
 @NeoModel
@@ -61,9 +61,7 @@ export default class ProductsVM extends Views.ViewModelBase {
         var cartResult = await this.taskRunner.waitFor(this.cartApiClient.getCartDetailLookup(this.investorService.portfolioData!.portfolio.portfolioID));
         if (cartResult.data) {
             this.cartDetailLookups.set(cartResult.data);
-            this.cartDetailLookups.forEach(c => {
-                this.totalCartAmount += c.amount;
-            })
+            this.totalCartAmount = this.cartDetailLookups.sum(c => c.amount);
         }
     }
 
@@ -124,9 +122,7 @@ export default class ProductsVM extends Views.ViewModelBase {
         this.totalCartAmount = 0;
 
         if (this.cartDetailLookups.length > 0) {
-            this.cartDetailLookups.forEach(c => {
-                this.totalCartAmount += c.amount;
-            })
+            this.totalCartAmount = this.cartDetailLookups.sum(c => c.amount)
         } else {
             this.showPopover = false
         }

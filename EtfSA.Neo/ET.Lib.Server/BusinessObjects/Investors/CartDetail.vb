@@ -10,7 +10,6 @@ Imports Singular.Misc
 Imports Singular.DataAnnotations
 Imports System.Data.SqlClient
 
-
 Namespace Investors
 
   <Serializable()>
@@ -32,28 +31,28 @@ Namespace Investors
       End Get
     End Property
 
-    Public Shared CartIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.CartID, "CartID", Nothing)
+    Public Shared CartIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.CartID, "CartID", 0)
     ''' <summary>
     ''' Gets the CartID value
     ''' </summary>
     <Display(AutoGenerateField:=False)>
-    Public ReadOnly Property CartID() As Integer?
+    Public ReadOnly Property CartID() As Integer
       Get
         Return GetProperty(CartIDProperty)
       End Get
     End Property
 
-    Public Shared InstrumentIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InstrumentID, "InstrumentID", Nothing)
+    Public Shared InstrumentIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InstrumentID, "InstrumentID", 0)
     ''' <summary>
     ''' Gets and sets the InstrumentID value
     ''' </summary>
     <Display(Name:="InstrumentID", Description:=""),
     Required(ErrorMessage:="InstrumentID required")>
-    Public Property InstrumentID() As Integer?
+    Public Property InstrumentID() As Integer
       Get
         Return GetProperty(InstrumentIDProperty)
       End Get
-      Set(ByVal Value As Integer?)
+      Set(ByVal Value As Integer)
         SetProperty(InstrumentIDProperty, Value)
       End Set
     End Property
@@ -77,7 +76,7 @@ Namespace Investors
 
 #Region " Methods "
 
-    Public Sub UpdateFromApiModel(ApiModel As ET.Api.Models.CartDetail)
+    Public Sub UpdateFromApiModel(ApiModel As ET.Api.Models.Cart.CartDetail)
       Me.InstrumentID = ApiModel.InstrumentID
       Me.Amount = ApiModel.Amount
     End Sub

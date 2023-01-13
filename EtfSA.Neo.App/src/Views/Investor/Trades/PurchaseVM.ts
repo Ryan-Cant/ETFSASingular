@@ -19,7 +19,8 @@ import { InvestmentType } from "../../../Models/Registration/Enums/InvestmentTyp
 import { PaymentType } from "../../../Models/Registration/Enums/PaymentType";
 import { PurchaseInstrumentDetail } from "../../../Models/Instruments/InstrumentDetail";
 import SourceOfFunds from "../../../Models/Catalogue/SourceOfFunds";
-import { Cart } from "../../../Models/Base/Cart";
+import { Cart } from "../../../Models/Cart/Cart";
+import { runInAction } from "mobx";
 
 export default class PurchaseVM extends Views.ViewModelBase {
 
@@ -95,7 +96,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
         }
 
         if (!this.cart.isNew) {
-            this.loadCartToPage();
+            runInAction(() => this.setTradeRequestFromCart());
         }
 
         if (!this.investorOTPDetails || !this.accountInformation.investor) {
@@ -106,6 +107,11 @@ export default class PurchaseVM extends Views.ViewModelBase {
         } else {
             ModalUtils.showMessage('Error loading investor details', 'Please try again.');
         }
+    }
+
+    public addInstrument() {
+        var test = this.tradeRequest.selectedInstruments.addNew();
+        test.isNew = true;
     }
 
     public calculateTradeFees() {
@@ -250,7 +256,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
         }
     }
 
-    public loadCartToPage() {
+    public setTradeRequestFromCart() {
         this.tradeRequest.debitOrderDay = this.cart.debitOrderDay ?? 0;
         this.tradeRequest.investmentTypeID = this.cart.investmentType;
         this.tradeRequest.sourceOfFundsID = this.cart.sourceOfFundsID;
@@ -274,7 +280,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
         var validation = this.tradeRequest.validator.getRuleResult(TradeRequest.validTradeRules);
 
         if (validation!.isValid && this.tradeRequest.isValid) {
-            this.saveCart();
+            runInAction(() => this.saveCart());
             return null;
         }
         else {
@@ -288,18 +294,8 @@ export default class PurchaseVM extends Views.ViewModelBase {
 
     public async saveCart() {
         if (this.tradeRequest.isDirty) {
-            this.cart.debitOrderDay = this.tradeRequest.debitOrderDay;
-            this.cart.investmentType = this.tradeRequest.investmentTypeID;
             this.cart.portfolioID = this.currentInvestorService.portfolioData!.portfolio.portfolioID;
-            this.cart.sourceOfFundsID = this.tradeRequest.sourceOfFundsID;
-            this.cart.sourceOfFundsDescription = this.tradeRequest.sourceOfFundsAdditionalInfo;
-            this.cart.paymentMethodID = this.tradeRequest.paymentMethodID;
-
-            this.tradeRequest.selectedInstruments.forEach(instrument => {
-                var cartItem = this.cart!.cartDetails.addNew();
-                cartItem.instrumentID = instrument.instrumentID;
-                cartItem.amount = instrument.amount;
-            });
+            this.cart.updateFromTradeRequest(this.tradeRequest);
 
             await this.taskRunner.run(async () => {
                 this.cartApiClient.putCart(this.cart.toJSObject());
@@ -314,6 +310,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
             await this.taskRunner.run(async () => {
                 this.cartApiClient.deleteCartDetail(this.cart.portfolioID, instrumentId)
                 this.notifications.addSuccess("Instrument deleted", "The instrument was successfully deleted", NotificationDuration.Standard);
+                this.cart.cartDetails.removeWithoutTracking(this.cart.cartDetails.find(c => c.instrumentID === instrumentId)!);
             })
         }
 
