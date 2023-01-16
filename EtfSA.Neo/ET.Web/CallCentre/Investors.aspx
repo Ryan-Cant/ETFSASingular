@@ -263,6 +263,7 @@
           }
         });
       }
+      ViewModel.SelectedInvestor.Set(null);
     }
 
     function Save() {
