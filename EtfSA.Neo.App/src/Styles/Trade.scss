@@ -22,7 +22,7 @@
         label {
             font-size: small;
             font-weight: normal;
-        
+
             &.font-medium {
                 font-size: 15px;
                 text-align: start;
@@ -51,5 +51,13 @@
         font-weight: bold;
         padding: 15px 0;
     }
-}
 
+    .search-btn {
+        margin-right: 0px;
+        margin-left: 0px;
+
+        .col-2 {
+            text-align: right;
+        }
+    }
+}

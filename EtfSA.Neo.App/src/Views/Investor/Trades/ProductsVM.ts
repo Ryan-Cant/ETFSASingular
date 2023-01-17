@@ -3,6 +3,9 @@ import { Attributes, List, Model, ModelBase, NeoModel } from '@singularsystems/n
 import { AppService, Types } from '../../../Services/AppService';
 import Instrument from '../../../Models/Instruments/Instrument';
 import PortfolioCatalogue from '../../../Models/Catalogue/PortfolioCatalogue';
+import { Cart } from "../../../Models/Cart/Cart";
+import CartDetailLookup from "../../../Models/Cart/CartDetailLookup";
+import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
 
 @NeoModel
 export class FilterCriteria extends ModelBase {
@@ -35,6 +38,8 @@ export default class ProductsVM extends Views.ViewModelBase {
         public oldSiteIntegration = AppService.get(Types.Services.OldSiteIntegration),
         public investorService = AppService.get(Types.Services.CurrentInvestorService),
         private config = AppService.get(Types.Config),
+        public cartApiClient = AppService.get(Types.ApiClients.CartApiClient),
+        private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
     ) {
         super(taskRunner);
     }
@@ -43,11 +48,21 @@ export default class ProductsVM extends Views.ViewModelBase {
     public filterCriteria = new FilterCriteria();
     public portfolioCatalogue: PortfolioCatalogue | null = null;
     public researchPageUrl = this.config.researchPageUrl;
-    
+    public cart: Cart | null = new Cart();
+    public cartDetailLookups = new List(CartDetailLookup);
+    public showPopover = false;
+    public totalCartAmount = 0;
+
     public async initialise() {
         this.instruments = await this.investorService.portfolioData?.fetchInstruments()!
         this.appendSelectAllInstrument();
         this.clearFilterCriteria();
+
+        var cartResult = await this.taskRunner.waitFor(this.cartApiClient.getCartDetailLookup(this.investorService.portfolioData!.portfolio.portfolioID));
+        if (cartResult.data) {
+            this.cartDetailLookups.set(cartResult.data);
+            this.totalCartAmount = this.cartDetailLookups.sum(c => c.amount);
+        }
     }
 
     public appendSelectAllInstrument() {
@@ -82,6 +97,34 @@ export default class ProductsVM extends Views.ViewModelBase {
 
         if (!this.filterCriteria.regionID && !this.filterCriteria.assetClassID && !this.filterCriteria.strategyID && this.filterCriteria.instrumentProviders.length === 0) {
             this.filterCriteria.isSelfDirty = false;
+        }
+    }
+
+    public async deleteCartItem(instrumentID: number | null) {
+        var portfolioId = this.investorService.portfolioData!.portfolio.portfolioID;
+        if (instrumentID) {
+            await this.taskRunner.run(async () => {
+                this.cartApiClient.deleteCartDetail(portfolioId, instrumentID)
+                this.notifications.addSuccess("Delete successful", "The cart item was successfully deleted", NotificationDuration.Standard);
+            })
+        } else {
+            await this.taskRunner.run(async () => {
+                this.cartApiClient.deleteCartDetail(portfolioId, instrumentID)
+                this.notifications.addSuccess("Delete successful", "All cart items was successfully deleted", NotificationDuration.Long);
+                this.cartDetailLookups.length = 0;
+                this.showPopover = false;
+            })
+        }
+        this.refreshCartInfo()
+    }
+
+    private refreshCartInfo() {
+        this.totalCartAmount = 0;
+
+        if (this.cartDetailLookups.length > 0) {
+            this.totalCartAmount = this.cartDetailLookups.sum(c => c.amount)
+        } else {
+            this.showPopover = false
         }
     }
 }
