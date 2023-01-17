@@ -258,7 +258,6 @@
             Singular.AddMessage(1, 'Find Investor', result.Error).Fade(2000);
           }
         });
-
         ViewModel.SelectedInvestor.Set(null);
       }
       else {
