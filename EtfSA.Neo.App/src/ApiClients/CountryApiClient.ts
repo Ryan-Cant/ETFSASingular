@@ -3,7 +3,7 @@ import { AxiosPromise } from 'axios';
 import { injectable } from 'inversify';
 import Types from '../AppTypes';
 import { AppService } from '../Services/AppService';
-import Country from '../Models/Base/Country';
+import Country from '../Models/Catalogue/Country';
 
 export interface ICountryApiClient {
 

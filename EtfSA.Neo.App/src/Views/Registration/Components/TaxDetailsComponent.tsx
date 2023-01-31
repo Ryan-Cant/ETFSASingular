@@ -6,7 +6,7 @@ import { AppService, Types } from '../../../Services/AppService';
 import { injectable } from 'inversify';
 import { RegistrationState } from '../../../Models/Registration/Enums/RegistrationState';
 // eslint-disable-next-line
-import InvestorTaxDetail from '../../../Models/Base/InvestorTaxDetail';
+import InvestorTaxDetail from '../../../Models/Investors/InvestorTaxDetail';
 import { NotificationDuration } from '../../../Models/Enums/NotificationDuration';
 import TaxDetails from '../../Investor/Components/TaxDetails';
 import Investor from '../../../Models/Registration/Investor';

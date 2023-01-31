@@ -1,17 +1,16 @@
-import { Attributes, List, ModelBase, NeoModel, Validation } from '@singularsystems/neo-core';
+import { Attributes, List, Misc, NeoModel, NumberUtils, Validation } from '@singularsystems/neo-core';
 import APIModelBase from '../Library/APIModelBase';
 import { InvestmentType } from '../Registration/Enums/InvestmentType';
 import { PaymentType } from '../Registration/Enums/PaymentType';
-import { InstrumentsToDetails } from "./InstrumentsToDetails";
 import TradeCost, { TradeFees } from './TradeCost';
-import { SelectedInstrument } from './Instrument';
+import { PurchaseInstrumentDetail, SwitchInstrumentDetail } from '../Instruments/InstrumentDetail';
 import { RecurringTradeRequestPost } from './RecurringTradeRequest';
+import { PurchaseTradeRequestBase } from '../Library/PurchaseTradeRequest';
 
 @NeoModel
-export class TradeRequest extends ModelBase {
+export class TradeRequest extends PurchaseTradeRequestBase {
 
-    public portfolioTypeID: number = 0;
-
+    @Attributes.OnChanged<TradeRequest>(c => c.investmentTypeChange, false)
     public investmentTypeID: InvestmentType = InvestmentType.OnceOffInvestment;
 
     public paymentMethodID: PaymentType = PaymentType.EFT;
@@ -20,7 +19,18 @@ export class TradeRequest extends ModelBase {
 
     public otp: string = "";
 
-    public selectedInstruments = new List(SelectedInstrument);
+    public selectedInstruments = new List(PurchaseInstrumentDetail);
+
+    // Client only properties / methods
+
+    @Attributes.NoTracking()
+    public isSourceOfFundsAdditionalInfoRequired: boolean = false;
+
+    @Attributes.NoTracking()
+    public initialSourceOfFundsID: number = 0;
+
+    @Attributes.NoTracking()
+    public initialSourceOfFundsAdditionalInfo: string = "";
 
     public get totalPurchaseAmount() {
         return this.selectedInstruments.sum(c => c.amount);
@@ -32,7 +42,11 @@ export class TradeRequest extends ModelBase {
 
     public static validTradeRules: Validation.IRule | null = null;
 
-    // Client only properties / methods
+    @Attributes.NoTracking()
+    public get hasTradeCosts() {
+        return this.selectedInstruments.sum(c => c.tradeFees.totalFees) > 0;
+    }
+
     @Attributes.NoTracking()
     public tradeCosts = new TradeCost();
 
@@ -47,28 +61,38 @@ export class TradeRequest extends ModelBase {
 
     @Attributes.NoTracking()
     public hasAcceptedTermsAndConditions: boolean = false;
-    
+
     @Attributes.NoTracking()
     public hasAcceptedDebitOrderAuthority: boolean = false;
 
+    private investmentTypeChange() {
+        if (this.investmentTypeID === InvestmentType.RecurringInvestment) {
+            this.paymentMethodID = PaymentType.OnceOffCollection;
+            this.sourceOfFundsID = this.initialSourceOfFundsID;
+            this.sourceOfFundsAdditionalInfo = this.initialSourceOfFundsAdditionalInfo;
+        }
+    }
+
     public toPurchase(): Purchase {
-        return Purchase.mapFrom(this)
+        return Purchase.mapFrom(this);
     }
 
     public toRecurringTradeRequest(): RecurringTradeRequestPost {
-         let recurringTradeRequest = new RecurringTradeRequestPost()
+        let recurringTradeRequest = new RecurringTradeRequestPost();
 
-         recurringTradeRequest.portfolioTypeID = this.portfolioTypeID;
-         recurringTradeRequest.debitOrderDay = this.debitOrderDay;
-         recurringTradeRequest.otp = this.otp;
+        recurringTradeRequest.portfolioTypeID = this.portfolioTypeID;
+        recurringTradeRequest.debitOrderDay = this.debitOrderDay;
+        recurringTradeRequest.otp = this.otp;
+        recurringTradeRequest.sourceOfFundsID = this.sourceOfFundsID;
+        recurringTradeRequest.sourceOfFundsAdditionalInfo = this.sourceOfFundsAdditionalInfo;
 
-         this.selectedInstruments.forEach(c => {
-            let instrument = new SelectedInstrument()
-            
+        this.selectedInstruments.forEach(c => {
+            let instrument = new PurchaseInstrumentDetail();
+
             instrument.instrumentID = c.instrumentID;
             instrument.amount = c.amount;
             recurringTradeRequest.selectedInstruments.push(instrument);
-         })
+        });
 
         return recurringTradeRequest;
     }
@@ -76,8 +100,8 @@ export class TradeRequest extends ModelBase {
     public ensureAtLeastOneInstrument() {
         if (this.selectedInstruments.length === 0) {
             this.selectedInstruments.addNew();
-            this.calculateFees();
         }
+        this.calculateFees();
     }
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
@@ -93,33 +117,46 @@ export class TradeRequest extends ModelBase {
             if (this.selectedInstruments.some(c => c.amount <= 0)) {
                 rule.addError("The amounts entered are too low. Please enter higher amounts.");
             }
+            if ((this.investmentTypeID === InvestmentType.RecurringInvestment || this.paymentMethodID === PaymentType.OnceOffCollection) && this.selectedInstruments.some(c => c.amount > this.tradeCosts.maximumTradeValue)) {
+                rule.addError(`The entered amount is above the ${NumberUtils.format(this.tradeCosts.maximumTradeValue, Misc.NumberFormat.CurrencyDecimals)} limit.`);
+            }
+            if (this.investmentTypeID === InvestmentType.RecurringInvestment && this.debitOrderDay === 0) {
+                rule.addError("The debit order day is required.");
+            }
         }
-     }
+
+        if (this.sourceOfFundsID === 0 || (this.isSourceOfFundsAdditionalInfoRequired && this.sourceOfFundsAdditionalInfo.trim() === "")) {
+            rule.addError("Please specify the source of funds and the additional info if applicable.");
+        }
+
+        if (!this.isSourceOfFundsAdditionalInfoRequired && this.sourceOfFundsAdditionalInfo.trim() !== "") {
+            rule.addError("Please remove the source of funds additional info.");
+        }
+    }
 
     calculateFees() {
         let tradeFees = new TradeFees();
 
         this.selectedInstruments.forEach(e => {
-            let fees = this.tradeCosts.getFees(e.amount);
-
-            tradeFees.brokerage += fees.brokerage;
-            tradeFees.vat += fees.vat;
-            tradeFees.strateFee += fees.strateFee;
+            if (e.instrumentID !== null) {
+                tradeFees.brokerage += e.tradeFees.brokerage;
+                tradeFees.strateFee += e.tradeFees.strateFee;
+                tradeFees.vat += e.tradeFees.vat;
+            }
         });
+
         this.tradeFees = tradeFees;
     }
 }
 
 @NeoModel
-export class Purchase extends APIModelBase {
-
-    public portfolioTypeID: number = 0;
+export class Purchase extends PurchaseTradeRequestBase {
 
     public paymentMethodID: PaymentType = PaymentType.EFT;
 
     public otp: string = "";
 
-    public selectedInstruments = new List(SelectedInstrument);
+    public selectedInstruments = new List(PurchaseInstrumentDetail);
 
     // Client only properties / methods
 }
@@ -172,7 +209,7 @@ export class Switch extends APIModelBase {
     @Attributes.Integer()
     public instrumentID_From: number = 0;
 
-    public instrumentsToDetails = new List(InstrumentsToDetails);
+    public switchToInstrumentDetails = new List(SwitchInstrumentDetail);
 
     @Attributes.Float()
     public amount: number = 0;
@@ -203,7 +240,7 @@ export class Switch extends APIModelBase {
     }
 
     private validTradeRules(rule: Validation.IRuleContext) {
-        if (this.instrumentsToDetails.length < 1) {
+        if (this.switchToInstrumentDetails.length < 1) {
             rule.addError("Please choose an instrument to switch with.");
         } else {
             if (this.amount <= 0) {
@@ -230,7 +267,7 @@ export class Switch extends APIModelBase {
         var totalInstrumentToTradeFees = new TradeFees();
 
         // Calculate fees for each instrument to
-        this.instrumentsToDetails.forEach(e => {
+        this.switchToInstrumentDetails.forEach(e => {
             totalInstrumentToTradeFees.brokerage = totalInstrumentToTradeFees.brokerage + e.tradeFees.brokerage;
             totalInstrumentToTradeFees.vat = totalInstrumentToTradeFees.vat + e.tradeFees.vat;
             totalInstrumentToTradeFees.strateFee = totalInstrumentToTradeFees.strateFee + e.tradeFees.strateFee;
@@ -242,5 +279,4 @@ export class Switch extends APIModelBase {
         this.tradeFees.vat = this.tradeFees.vat + totalInstrumentToTradeFees.vat;
         this.tradeFees.strateFee = this.tradeFees.strateFee + totalInstrumentToTradeFees.strateFee;
     }
-
 }

@@ -3,7 +3,7 @@ import { AxiosPromise } from 'axios';
 import { injectable } from 'inversify';
 import Types from '../AppTypes';
 import { AppService } from '../Services/AppService';
-import Province from '../Models/Base/Province';
+import Province from '../Models/Catalogue/Province';
 
 export interface IProvinceApiClient {
 

@@ -1,9 +1,12 @@
 ﻿Imports System.Math
+Imports System.Web
 Imports ET.Api.Models
+Imports ET.Api.Models.Instruments
 Imports ET.Api.Models.TradeRequests
 Imports ET.Lib.API
 Imports ET.Lib.API.GlobalAPI.Contract
 Imports ET.Lib.Investors
+Imports ET.Lib.Maintenance
 
 Namespace Integration
 
@@ -186,8 +189,16 @@ Namespace Integration
 
 #Region " Trades "
 
-    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, SelectedInstruments As List(Of SelectedInstrument)) As Trades.RecurringTradeRequest
+    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, SelectedInstruments As List(Of InstrumentDetail), SourceOfFundsID As Integer, SourceOfFundsAdditionalInfo As String) As Trades.RecurringTradeRequest
       Try
+
+        If (SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
+        End If
+
+        If DebitOrderDay = 0 Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "The debit order day is required.")
+        End If
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
@@ -228,6 +239,8 @@ Namespace Integration
             .PortfolioID = Portfolio.PortfolioID
             .DebitOrderDay = DebitOrderDay
             .DebitOrderFrequencyID = CommonData.Enums.DebitOrderFrequency.Monthly
+            .SourceOfFundsID = SourceOfFundsID
+            .SourceOfFundsAdditionalInfo = SourceOfFundsAdditionalInfo
 
             ' Create / Update Purchase Trade Request
             For Each i In SelectedInstruments
@@ -323,6 +336,11 @@ Namespace Integration
     Public Shared Function CreatePurchaseTradeRequest(Purchase As Purchase) As Trades.TradeBatch
 
       Try
+
+        If (Purchase.PaymentMethodID = CommonData.Enums.PaymentMethod.DirectDebit AndAlso Purchase.SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
+        End If
+
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(Purchase.PortfolioTypeID)
 
         If Portfolio IsNot Nothing Then
@@ -337,10 +355,13 @@ Namespace Integration
             For Each i In Purchase.SelectedInstruments
               With tb.TradeRequestList
                 Dim tr As Trades.TradeRequest = .AddNew()
+
                 With tr
                   .ProcessBalanceCheck = False
                   .InstrumentID = i.InstrumentID
                   .Amount = Abs(i.Amount)
+                  .SourceOfFundsID = Purchase.SourceOfFundsID
+                  .SourceOfFundsAdditionalInfo = Purchase.SourceOfFundsAdditionalInfo
                 End With
                 .Add(tr)
               End With
@@ -357,7 +378,7 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreateSaleTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, Amount As Decimal, Optional Percentage As Decimal = 0.0) As Trades.TradeBatch
+    Public Shared Function CreateSaleTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, Amount As Decimal) As Trades.TradeBatch
 
       Singular.Web.WebError.LogError("CreateSaleTradeRequest", "", "Entering function", "", "")
       Try
@@ -384,9 +405,7 @@ Namespace Integration
                 Catch ex As Exception
                   Singular.Web.WebError.LogError("CreateSaleTradeRequest", "", "Exception setting InstrumentID", "", "")
                 End Try
-                '.NoOfUnits = -Abs(NoOfUnits)
                 .Amount = -Abs(Amount)
-                .Percentage = Percentage
               End With
             End With
 
@@ -403,7 +422,7 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, InstrumentsToDetails As List(Of InstrumentsToDetails), Amount As Decimal) As Trades.TradeBatch
+    Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, SwitchToInstrumentDetails As List(Of InstrumentDetail), Amount As Decimal) As Trades.TradeBatch
 
       Try
 
@@ -430,11 +449,11 @@ Namespace Integration
               End With
               .Add(tr_from)
 
-              For Each instrument In InstrumentsToDetails
+              For Each instrument In SwitchToInstrumentDetails
                 Dim tr_to As Trades.TradeRequest = .AddNew()
                 With tr_to
                   .ProcessBalanceCheck = False
-                  .InstrumentID = instrument.InstrumentID_To
+                  .InstrumentID = instrument.InstrumentID
                   .Amount = Abs(Math.Round(instrument.Amount, 2))
                 End With
                 .Add(tr_to)
@@ -476,17 +495,6 @@ Namespace Integration
       End If
 
       Return ""
-
-    End Function
-
-    Public Shared Function CheckAmountThreshold(GlobalInstrumentBalance As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance, ByRef Amount As Decimal, ByRef NoOfUnits As Decimal) As Boolean
-
-      If Abs(Amount) <= GlobalInstrumentBalance.ValueAvailable AndAlso Abs(Amount) >= (GlobalInstrumentBalance.ValueAvailable * 0.9) Then
-        'Amount = 0
-        NoOfUnits = -GlobalInstrumentBalance.UnitsAvailable
-        Return True
-      End If
-      Return False
 
     End Function
 
@@ -559,13 +567,6 @@ Namespace Integration
       End Try
 
       ' TODO: load dividends in a separate call
-      'Dim Dividends As Decimal = 0
-      'Try
-      '  Dividends = Investors.ROPortfolioDistributionList.GetROPortfolioDistributionList(Investor.IDNo, Portfolio.PortfolioTypeID).GetNetAmount()
-      'Catch ex As Exception
-      '  Singular.Web.WebError.LogError(ex, "GetROPortfolioDistributionList", "Failed to get Dividend value for Investor ID: " & Investor.IDNo)
-      '  Dividends = 0.0
-      'End Try
 
       If Contract Is Nothing Then
         ContractBalances = New GlobalAPI.Contract.PortfolioBalance
@@ -576,33 +577,6 @@ Namespace Integration
 
       ContractBalances.IRR = IRR
       ContractBalances.NetContributions = NetContributions
-      'Dim links = (From pt In PendingTrades
-      '            Where Not String.IsNullOrEmpty(pt.self_link)
-      '            Group By pt.self_link Into Group
-      '            Select self_link).ToList
-
-      'For Each link In links
-      '  Dim amt As Decimal = 0
-      '  If API.GlobalAPI.Contributions.PendingDirectDebitTradeDone(link, amt) Then
-
-      '    Dim cmd2 As Singular.CommandProc = Nothing
-      '    Dim cmd As New Singular.CommandProc("[CmdProcs].[cmdUpdTradeLinks]")
-      '    cmd.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
-      '    cmd.Parameters.AddWithValue("@self_link", link)
-      '    cmd.CommandType = CommandType.StoredProcedure
-      '    cmd.FetchType = Singular.CommandProc.FetchTypes.DataRow
-      '    cmd2 = cmd.Execute()
-
-      '    If IsNothing(cmd2) OrElse Singular.Misc.IsNullNothingOrEmpty(cmd2.DataRow(0)) Then
-      '      Throw New Exception("Pending Trade links not updated.")
-      '    End If
-
-      '    PendingTrades.ClearLinks(link)
-      '  Else
-
-      '  End If
-      'Next
-
 
       If PendingTrades IsNot Nothing Then
         For Each tr In PendingTrades.Where(Function(f) Not String.IsNullOrEmpty(f.self_link) OrElse Singular.Misc.IsNullNothingOrEmpty(f.SubmittedDateTime)) ' ContractBalances.Instruments

@@ -67,14 +67,7 @@ Public Class MaintenanceVM
       With .AddMaintenancePage(Of ET.Lib.Maintenance.StrategyList)("Strategies")
         .AddRefreshType(Of ET.Lib.Maintenance.StrategyList)()
       End With
-      '.AddMaintenancePage(Of ET.Lib.Maintenance.ROPaymentMethodList)("Payment Methods")
-      'With .AddMaintenancePage(Of ET.Lib.Maintenance.ROProvinceList)("Provinces")
-
-      '  .AllowAdd = False
-      '  .AllowRemove = False
-      'End With
-
-
+      .AddMaintenancePage(Of ET.Lib.Maintenance.SourceOfFundsList)("Source of Funds")
 
     End With
 

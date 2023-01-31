@@ -1,12 +1,11 @@
-import { Attributes, List, LookupBase, NeoModel, Validation } from '@singularsystems/neo-core';
+import { Attributes, List, LookupBase, Misc, NeoModel, NumberUtils, Validation } from '@singularsystems/neo-core';
 import ApiModelBase from '../ApiModelBase';
-import { SelectedInstrument } from './Instrument';
+import { PurchaseInstrumentDetail } from '../Instruments/InstrumentDetail';
+import { PurchaseTradeRequestBase } from '../Library/PurchaseTradeRequest';
 import TradeCost, { TradeFees } from './TradeCost';
 
 @NeoModel
-export class RecurringTradeRequest extends ApiModelBase {
-
-    public portfolioTypeID: number = 0;
+export class RecurringTradeRequest extends PurchaseTradeRequestBase {
 
     @Attributes.Integer()
     public debitOrderDay: number = 0;
@@ -53,15 +52,13 @@ export class RecurringTradeRequestDetail extends LookupBase {
 }
 
 @NeoModel
-export class RecurringTradeRequestPost extends ApiModelBase {
-
-    public portfolioTypeID: number = 0;
+export class RecurringTradeRequestPost extends PurchaseTradeRequestBase {
 
     @Attributes.Integer()
     public debitOrderDay: number = 0;
 
     @Attributes.Nullable()
-    public selectedInstruments = new List(SelectedInstrument)
+    public selectedInstruments = new List(PurchaseInstrumentDetail)
 
     public otp: string = "";
 
@@ -88,6 +85,7 @@ export class RecurringTradeRequestPost extends ApiModelBase {
         super.addBusinessRules(rules);
 
         rules.failWhen(c => c.amount <= 0, "Please enter an amount above zero.");
+        rules.failWhen(c => c.amount > c.tradeCosts?.maximumTradeValue!, c => `The entered amount is above the ${NumberUtils.format(c.tradeCosts?.maximumTradeValue!, Misc.NumberFormat.CurrencyDecimals)} limit.`)
         rules.failWhen(c => c.hasSentOtp && !c.otp, "Please enter a one time pin.").onProperties(c => c.otp);
     }
 

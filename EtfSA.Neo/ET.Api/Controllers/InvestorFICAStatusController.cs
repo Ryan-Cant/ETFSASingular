@@ -2,14 +2,15 @@
 {
   using System.Collections.Generic;
   using System.Web.Http;
+  using ET.Api.Models.Investors;
 
-  public class InvestorFICAStatusController : APIReadOnlyControllerBase<ET.Lib.Maintenance.ROInvestorFICAStatus, ET.Lib.Maintenance.ROInvestorFICAStatusList, Models.InvestorFicaStatus>
+  public class InvestorFICAStatusController : APIReadOnlyControllerBase<ET.Lib.Maintenance.ROInvestorFICAStatus, ET.Lib.Maintenance.ROInvestorFICAStatusList, InvestorFicaStatus>
   {
     /// <summary>
     /// Returns all Investor FICA Statuses
     /// </summary>
     [HttpGet]
-    public List<Models.InvestorFicaStatus> GetInvestorFICAStatusList()
+    public List<InvestorFicaStatus> GetInvestorFICAStatusList()
     {
       return GetList(ET.Lib.Maintenance.ROInvestorFICAStatusList.GetROInvestorFICAStatusList());
     }

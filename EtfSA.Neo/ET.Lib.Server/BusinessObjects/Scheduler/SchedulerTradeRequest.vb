@@ -37,8 +37,7 @@ Namespace Scheduler
 
     Public Sub SubmitTradesToGlobal(Optional WriteProgress As Action(Of String) = Nothing)
 
-      'If there have been any bank detail changes today then update any affected recurring contributions
-      'ProcessBankAccountChanges(WriteProgress)
+      'TODO: If there have been any bank detail changes today then update any affected recurring contributions
 
       SubmitPurchases(WriteProgress)
       SubmitSales(WriteProgress)
@@ -294,7 +293,7 @@ Namespace Scheduler
               Dim modelPortfolioInstrument = CommonData.Lists.InstrumentList.GetItem(tr.InstrumentID)
               Dim apva = AggregatePortfolioValueAvailableModel.GetAggregatePortfolioValueAvailableModel(contract.id)
               'sale amounts are negative so we need to turn in to a positive
-              Dim dict = apva.CalculateSaleSplits(modelPortfolioInstrument.InstrumentName, -tr.Amount)
+              Dim dict = apva.CalculateSaleSplits(modelPortfolioInstrument.InstrumentName, tr)
 
               Dim self_link As String = ""
               API.GlobalAPI.Withdrawals.PostWithdrawal(investor.IDNo, portfolio.PortfolioTypeID, Now, tr.Amount, bank_oid, dict, New List(Of Tuple(Of Maintenance.Instrument, Decimal))(), modelPortfolioInstrument, self_link)
@@ -307,7 +306,7 @@ Namespace Scheduler
             Dim InstrumentAmounts = (From s In sale.TradeRequestList
                                      Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
                                      Where s.NoOfUnits = 0
-                                     Select New Tuple(Of Maintenance.Instrument, Decimal)(ins, Math.Abs(s.Amount))).ToList
+                                     Select New Tuple(Of Maintenance.Instrument, Decimal, Decimal)(ins, Math.Abs(s.Amount), 0)).ToList
 
             'we will only have items in the list if the trade submitted is greater than 90% of the holding
             Dim InstrumentQuantities = (From s In sale.TradeRequestList
@@ -362,7 +361,7 @@ Namespace Scheduler
           Dim portfoliotype = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
           Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
 
-          Dim InstrumentAmountSell As List(Of Tuple(Of Maintenance.Instrument, Decimal)) = Nothing
+          Dim InstrumentAmountSell As List(Of Tuple(Of Maintenance.Instrument, Decimal, Decimal)) = Nothing
 
           Dim InvestableType_Sale = CType((From tr In switch.TradeRequestList
                                            Join i In CommonData.Lists.InstrumentList On tr.InstrumentID Equals i.InstrumentID
@@ -378,12 +377,12 @@ Namespace Scheduler
             Dim contract As Contract.ContractSummary = API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, portfolio.PortfolioTypeID)
             Dim apva = AggregatePortfolioValueAvailableModel.GetAggregatePortfolioValueAvailableModel(contract.id)
             'sale amounts are negative so we need to turn in to a positive
-            InstrumentAmountSell = apva.CalculateSaleSplits(modelPortfolioInstrument.InstrumentName, -tr.Amount)
+            InstrumentAmountSell = apva.CalculateSaleSplits(modelPortfolioInstrument.InstrumentName, tr)
           Else
             InstrumentAmountSell = (From s In switch.TradeRequestList
                                     Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
                                     Where s.Amount < 0 And s.NoOfUnits = 0
-                                    Select New Tuple(Of Maintenance.Instrument, Decimal)(ins, s.Amount)).ToList
+                                    Select New Tuple(Of Maintenance.Instrument, Decimal, Decimal)(ins, s.Amount, 0)).ToList
 
             InstrumentUnitsSell_Instrument = (From s In switch.TradeRequestList
                                               Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
@@ -399,15 +398,25 @@ Namespace Scheduler
           Dim TotalAmountSplit As Decimal = InstrumentAmountBuy.Sum(Function(f) f.Value)
           If TotalAmountSplit <> 100 Then
             Dim max = InstrumentAmountBuy.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
-            InstrumentAmountBuy(max) += (100 - TotalAmountSplit)
+            InstrumentAmountBuy(max) += 100 - TotalAmountSplit
           End If
 
           Dim self_link As String = ""
-          API.GlobalAPI.Switch.PostSwitch(investor.IDNo, portfolio.PortfolioTypeID, InstrumentAmountBuy, InstrumentAmountSell, InstrumentUnitsSell_Instrument, modelPortfolioInstrument, self_link)
+          API.GlobalAPI.Switch.PostSwitch(
+            investor.IDNo,
+            portfolio.PortfolioTypeID,
+            InstrumentAmountBuy,
+            InstrumentAmountSell,
+            InstrumentUnitsSell_Instrument,
+            modelPortfolioInstrument,
+            self_link)
+
           For Each tr In switch.TradeRequestList
             tr.self_link = self_link
           Next
+
           switch.MarkAsSent()
+
         Catch ex As Exception
           switch.CancelledReason = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
           switch.CancelledDateTime = Now

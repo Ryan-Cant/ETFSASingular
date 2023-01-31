@@ -1,6 +1,7 @@
 ﻿namespace ET.Api.Models
 {
   using System;
+  using ET.Api.Models.Investors;
 
   public class Investor : APIModelBase
   {

@@ -43,6 +43,9 @@ export default class TradeCost extends APIModelBase {
     @Attributes.Integer()
     public instrumentMinimumTradeValue: number = 0;
 
+    @Attributes.Integer()
+    public maximumTradeValue: number = 0;
+
     // Client only properties / methods
 
     public getBrokerage(tradeAmount: number): number {

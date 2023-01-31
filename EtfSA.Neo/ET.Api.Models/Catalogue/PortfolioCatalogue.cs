@@ -1,6 +1,7 @@
 ﻿namespace ET.Api.Models.Catalogue
 {
   using System.Collections.Generic;
+  using ET.Api.Models.Instruments;
 
   public class PortfolioCatalogue
   {
