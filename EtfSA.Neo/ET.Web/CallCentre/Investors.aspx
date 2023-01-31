@@ -245,10 +245,6 @@
 
     function Find() {
       if (HasCriteria()) {
-        ViewModel.SelectedInvestor.Set(null);
-        Singular.AddMessage(2, 'Investor Search', 'Please populate at least one of the search criteria...').Fade(8000);
-      }
-      else {
         ViewModel.CallServerMethod('FindInvestor', {
           IDNo: ViewModel.InvestorCriteria().IDNo().trim(),
           FirstName: ViewModel.InvestorCriteria().FirstName().trim(),
@@ -262,6 +258,9 @@
             Singular.AddMessage(1, 'Find Investor', result.Error).Fade(2000);
           }
         });
+        ViewModel.SelectedInvestor.Set(null);
+      } else {
+        Singular.AddMessage(2, 'Investor Search', 'Please populate at least one of the search criteria...').Fade(8000);
       }
     }
 
@@ -282,10 +281,10 @@
             && ViewModel.InvestorCriteria().IDNo().trim() == ""
             && ViewModel.InvestorCriteria().CellNo().trim() == ""
             && ViewModel.InvestorCriteria().EmailAddress().trim() == "") {
-          return true;
+          return false;
         }
       }
-      return false;
+      return true;
     }
 
   </script>

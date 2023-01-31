@@ -316,6 +316,8 @@ Namespace Trades
           LoadProperty(CancelledDateTimeProperty, .GetValue(9))
           LoadProperty(CancelledReasonProperty, .GetString(10))
           LoadProperty(self_linkProperty, .GetString(11))
+          LoadProperty(SourceOfFundsIDProperty, .GetInt32(12))
+          LoadProperty(SourceOfFundsAdditionalInfoProperty, .GetString(13))
         End With
       End Using
 
