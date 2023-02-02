@@ -329,7 +329,7 @@ Namespace Trades
           LoadProperty(ModifiedDateTimeProperty, .GetSmartDate(9))
           LoadProperty(InvestorIDProperty, .GetInt32(10))
           LoadProperty(CancelSubmittedDateTimeProperty, .GetValue(11))
-          LoadProperty(SourceOfFundsIDProperty, Misc.ZeroNothing(.GetInt32(12)))
+          LoadProperty(SourceOfFundsIDProperty, .GetValue(12))
           LoadProperty(SourceOfFundsAdditionalInfoProperty, .GetString(13))
         End With
       End Using
@@ -351,7 +351,7 @@ Namespace Trades
       cm.Parameters.AddWithValue("@EndDate", Singular.Misc.NothingDBNull(EndDate))
       cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
       cm.Parameters.AddWithValue("@CancelSubmittedDateTime", Singular.Misc.NothingDBNull(CancelSubmittedDateTime))
-      cm.Parameters.AddWithValue("@SourceOfFundsID", GetProperty(SourceOfFundsIDProperty))
+      cm.Parameters.AddWithValue("@SourceOfFundsID", Singular.Misc.NothingDBNull(GetProperty(SourceOfFundsIDProperty)))
       cm.Parameters.AddWithValue("@SourceOfFundsAdditionalInfo", GetProperty(SourceOfFundsAdditionalInfoProperty))
 
       Return Sub()

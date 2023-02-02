@@ -5,7 +5,7 @@ import { PaymentType } from '../Registration/Enums/PaymentType';
 import TradeCost, { TradeFees } from './TradeCost';
 import { PurchaseInstrumentDetail, SwitchInstrumentDetail } from '../Instruments/InstrumentDetail';
 import { RecurringTradeRequestPost } from './RecurringTradeRequest';
-import { PurchaseTradeRequestBase } from '../Library/PurchaseTradeRequest';
+import PurchaseTradeRequestBase from '../Library/PurchaseTradeRequestBase';
 
 @NeoModel
 export class TradeRequest extends PurchaseTradeRequestBase {
@@ -27,7 +27,7 @@ export class TradeRequest extends PurchaseTradeRequestBase {
     public isSourceOfFundsAdditionalInfoRequired: boolean = false;
 
     @Attributes.NoTracking()
-    public initialSourceOfFundsID: number = 0;
+    public initialSourceOfFundsID: number | null =  null;
 
     @Attributes.NoTracking()
     public initialSourceOfFundsAdditionalInfo: string = "";
@@ -125,7 +125,7 @@ export class TradeRequest extends PurchaseTradeRequestBase {
             }
         }
 
-        if (this.sourceOfFundsID === 0 || (this.isSourceOfFundsAdditionalInfoRequired && this.sourceOfFundsAdditionalInfo.trim() === "")) {
+        if (!this.sourceOfFundsID || (this.isSourceOfFundsAdditionalInfoRequired && this.sourceOfFundsAdditionalInfo.trim() === "")) {
             rule.addError("Please specify the source of funds and the additional info if applicable.");
         }
 
