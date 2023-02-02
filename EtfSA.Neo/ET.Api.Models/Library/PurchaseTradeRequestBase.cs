@@ -7,7 +7,7 @@ namespace ET.Api.Models
     /// Reference to the portfolio type
     /// </summary>
     public int PortfolioTypeID { get; set; }
-    public int SourceOfFundsID { get; set; }
+    public int? SourceOfFundsID { get; set; }
     public string SourceOfFundsAdditionalInfo { get; set; }
   }
 }
