@@ -1,7 +1,7 @@
 import { Attributes, List, LookupBase, Misc, NeoModel, NumberUtils, Validation } from '@singularsystems/neo-core';
 import ApiModelBase from '../ApiModelBase';
 import { PurchaseInstrumentDetail } from '../Instruments/InstrumentDetail';
-import { PurchaseTradeRequestBase } from '../Library/PurchaseTradeRequest';
+import PurchaseTradeRequestBase  from '../Library/PurchaseTradeRequestBase';
 import TradeCost, { TradeFees } from './TradeCost';
 
 @NeoModel

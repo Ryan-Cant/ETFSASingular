@@ -21,16 +21,16 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared SourceOfFundsIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.SourceOfFundsID, "Source Of Funds", 0)
+    Public Shared SourceOfFundsIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.SourceOfFundsID, "Source Of Funds")
     ''' <summary>
     ''' Gets and sets the Source of Funds ID
     ''' </summary>
     <Display(Name:="Source of Funds", Description:="An ID reference of the selected Source of Funds")>
-    Public Property SourceOfFundsID As Integer
+    Public Property SourceOfFundsID As Integer?
       Get
         Return GetProperty(SourceOfFundsIDProperty)
       End Get
-      Set(ByVal Value As Integer)
+      Set(ByVal Value As Integer?)
         SetProperty(SourceOfFundsIDProperty, Value)
       End Set
     End Property

@@ -51,7 +51,12 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
     public changeDebitOrderDay(day: number) {
 
         this.taskRunner.run(async () => {
-            await this.debitOrderApiClient.postRecurringTradeRequest({ portfolioTypeID: this.portfolio.portfolioTypeID, debitOrderDay: day});
+           
+            await this.debitOrderApiClient.postRecurringTradeRequest({ 
+                portfolioTypeID: this.portfolio.portfolioTypeID, 
+                debitOrderDay: day, 
+                sourceOfFundsID: this.debitOrderDetails!.sourceOfFundsID,
+                sourceOfFundsAdditionalInfo: this.debitOrderDetails!.sourceOfFundsAdditionalInfo});
 
             // Update previously loaded data.
             this.debitOrderDetails!.debitOrderDay = day;
@@ -102,11 +107,13 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
         this.taskRunner.run(async () => {
             if (this.editingDebitOrder) {
                 this.editingDebitOrder!.selectedInstruments[0]!.amount = this.editingDebitOrder?.amount;
-                
+
                 await this.debitOrderApiClient.postRecurringTradeRequest({
                     ...this.editingDebitOrder.toJSObject(),
                     portfolioTypeID: this.debitOrderDetails!.portfolioTypeID,
                     debitOrderDay: this.debitOrderDetails!.debitOrderDay,
+                    sourceOfFundsID: this.debitOrderDetails!.sourceOfFundsID,
+                    sourceOfFundsAdditionalInfo: this.debitOrderDetails!.sourceOfFundsAdditionalInfo
                 });
                 this.otpService.storeValidOtp(this.editingDebitOrder.otp);
                 
