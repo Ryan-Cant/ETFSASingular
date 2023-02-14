@@ -46,7 +46,6 @@ export default class SwitchVM extends Views.ViewModelBase {
             this.toInstruments.set(instrumentResult.data);
             var switchInstrument = this.toInstruments.find(c => c.instrumentID === this.currentSwitch.instrumentID_From);
             this.hasTradeCosts = portfolioInstrumentBalance.hasTradeCosts;
-            portfolioInstrumentBalance.valueAvailable = 1000000
 
             // Remove Instrument_From from the available switch instruments
             if (switchInstrument) {
