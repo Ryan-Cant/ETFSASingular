@@ -46,6 +46,8 @@ Namespace Reporting
 
       Public IDNo As String
       Public PortfolioType As String
+      Public StartDate As Date
+      Public EndDate As Date
 
       Public Sub New()
 
@@ -66,10 +68,10 @@ Namespace Reporting
 
     End Sub
 
-    Public Shared Function GetRODistributionList(PortfolioType As String) As RODistributionList
+    Public Shared Function GetRODistributionList(PortfolioType As String, Optional StartDate As Date = Nothing, Optional EndDate As Date = Nothing) As RODistributionList
       Dim investor = Investors.Investor.GetInvestor()
 
-      Return DataPortal.Fetch(Of RODistributionList)(New Criteria() With {.IDNo = investor.IDNo, .PortfolioType = PortfolioType})
+      Return DataPortal.Fetch(Of RODistributionList)(New Criteria() With {.IDNo = investor.IDNo, .PortfolioType = PortfolioType, .StartDate = StartDate, .EndDate = EndDate})
 
     End Function
 
@@ -96,6 +98,8 @@ Namespace Reporting
             cm.CommandText = "GetProcs.getRODistributionList"
             cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
             cm.Parameters.AddWithValue("@Product", crit.PortfolioType)
+            cm.Parameters.AddWithValue("@StartDate", crit.StartDate)
+            cm.Parameters.AddWithValue("@EndDate", crit.EndDate)
 
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)

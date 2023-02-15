@@ -31,7 +31,7 @@ export class Cart extends APIModelBase {
     public updateFromTradeRequest(tradeRequest: TradeRequest) {
         this.debitOrderDay = tradeRequest.debitOrderDay;
         this.investmentType = tradeRequest.investmentTypeID;
-        this.sourceOfFundsID = tradeRequest.sourceOfFundsID;
+        this.sourceOfFundsID = tradeRequest.sourceOfFundsID ?? 1;
         this.sourceOfFundsDescription = tradeRequest.sourceOfFundsAdditionalInfo;
         this.paymentMethodID = tradeRequest.paymentMethodID;
 

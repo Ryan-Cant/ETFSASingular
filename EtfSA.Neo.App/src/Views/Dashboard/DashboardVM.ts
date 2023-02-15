@@ -1,6 +1,7 @@
 import { EnumHelper, NeoModel } from '@singularsystems/neo-core';
 import AppPortfolioData from '../../Models/Portfolio/AppPortfolioData';
 import { IGraphData } from '../../Models/Portfolio/GraphData';
+import StatementCriteria from "../../Models/Portfolio/StatementCriteria";
 import { AppService, Types } from '../../Services/AppService';
 import ETInvestorVMBase from '../ETInvestorVMBase';
 import SwitchVM from "../Investor/Trades/SwitchVM";
@@ -36,16 +37,26 @@ export default class DashboardVM extends ETInvestorVMBase {
 
     public viewType: DashboardViewType | null = null;
     public instrumentGraphData: IGraphData | null = null;
-    public withdrawCashVM : WithdrawCashVM | null = null;
-    public switchVM : SwitchVM | null = null;
+    public withdrawCashVM: WithdrawCashVM | null = null;
+    public switchVM: SwitchVM | null = null;
+    public transactionCriteria: StatementCriteria | null = null;
 
-    public async initialise() {}
+    public async initialise() { }
 
     public showInstrumentGraphData(data: AppPortfolioData, instrumentCode: string) {
         this.instrumentGraphData = data.getGraphData(instrumentCode);
         if (!this.instrumentGraphData) {
             this.notifications.showMessage("Graph", "Graph data not available for this instrument.");
         }
+    }
+
+    public setTransactionReportModal() {
+        this.transactionCriteria = new StatementCriteria();
+        this.transactionCriteria!.portfolioTypeId = this.investorService.portfolioData!.portfolio.portfolioTypeID;
+    }
+
+    public closeTransactionModal() {
+        this.transactionCriteria = null;
     }
 
     public async beginWithdraw(instrumentCode: string) {
