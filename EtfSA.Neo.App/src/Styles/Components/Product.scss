@@ -27,7 +27,7 @@
         border-bottom: solid 1px #d4d6e2;
         align-items: center;
       }
-  
+
       >:nth-child(2) {
         padding: 15px 90px;
         border-bottom: solid 1px #d4d6e2;
@@ -48,11 +48,11 @@
       justify-content: center;
       align-content: center;
       align-items: center;
-  
+
       img {
         height: 120px;
       }
-      
+
       p {
         font-weight: bold;
         font-size: larger;
@@ -64,9 +64,9 @@
   select {
     min-height: calc(1.5em + 1.75rem + 2px);
     border-radius: 7px !important;
-    font-size: 1rem;    
+    font-size: 1rem;
   }
-  
+
   .react-select-bs__control {
     min-height: calc(1.5em + 1.75rem + 3px) !important;
     border-radius: 7px !important;
@@ -79,7 +79,7 @@
     font-size: 1rem;
     margin-top: 2px;
   }
-  
+
   .react-select-bs__multi-value__label {
     background-color: #a22a24;
     color: white !important;
@@ -92,6 +92,7 @@
     padding: 14px;
     border-radius: 7px;
   }
+
   /* end controls */
 
   .product {
@@ -164,11 +165,11 @@
         }
 
         .invert-caret {
-          transform: rotate( -180deg );
+          transform: rotate(-180deg);
         }
       }
     }
-    
+
     .rating {
       position: absolute;
       background-color: #ececec;
@@ -207,7 +208,7 @@
       height: 165px;
       font-size: 12px;
 
-      > p {
+      >p {
         line-height: 10px;
       }
     }

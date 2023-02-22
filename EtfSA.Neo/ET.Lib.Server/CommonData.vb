@@ -3,7 +3,7 @@ Imports System.ComponentModel.DataAnnotations
 Public Class CommonData
   Inherits Singular.CommonData.CommonDataBase(Of ETCachedLists)
 
-  Public Const VersionNo As String = "2.0.11.2"
+  Public Const VersionNo As String = "2.0.12.0"
 
   <Serializable()>
   Public Class ETCachedLists
@@ -347,12 +347,6 @@ Public Class CommonData
       Purchase = 1
       Withdrawal = 2
       Switch = 3
-    End Enum
-
-    Public Enum PaymentMethod As Integer
-      EFT = 1
-      DirectDebit = 2
-      RecurringDebit = 3
     End Enum
 
     Public Enum DebitOrderFrequency As Integer
