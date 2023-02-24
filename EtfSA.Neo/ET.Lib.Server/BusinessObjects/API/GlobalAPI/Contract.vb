@@ -102,7 +102,7 @@ Namespace API.GlobalAPI
       Catch ex As Exception
         Singular.Web.WebError.LogError(ex, "API.GlobalAPI.Contract.GetContract",
                                        String.Format("IDNo: '{0}', AccountID: {1}", IDNo, PortfolioTypeID.ToString()))
-        Return Nothing
+        Throw New Exception(ex.Message)
       End Try
 
     End Function
@@ -163,35 +163,39 @@ Namespace API.GlobalAPI
 
     Public Shared Function CheckContract(Investor As ITauInvestor, Portfolio As ITauPortfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False,
                                                Optional ByRef contractSummary As ContractSummary = Nothing) As Boolean
+      Try
+        If contractSummary Is Nothing Then contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
 
-      If contractSummary Is Nothing Then contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
-      If contractSummary Is Nothing Then
-
-        If AutoAdd Then
-          'create it
-          Dim PersonOID = Person.GetPersonOID(Investor.IDNo)
-          If String.IsNullOrEmpty(PersonOID) Then
-            'create person if they don't exist on Global API
-            Person.PostPerson(Investor, Portfolio)
-          Else
-            'create the contract
-            PostContract(Investor.IDNo, Portfolio.PortfolioTypeID)
+        If contractSummary Is Nothing Then
+          If AutoAdd Then
+            'create it
+            Dim PersonOID = Person.GetPersonOID(Investor.IDNo)
+            If String.IsNullOrEmpty(PersonOID) Then
+              'create person if they don't exist on Global API
+              Person.PostPerson(Investor, Portfolio)
+            Else
+              'create the contract
+              PostContract(Investor.IDNo, Portfolio.PortfolioTypeID)
+            End If
+            'check again if the contractSummary has been created
+            System.Threading.Thread.Sleep(1000)
+            contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
+            If contractSummary IsNot Nothing Then
+              PostFundRaisingStrategy(contractSummary.number)
+              ' Set this to true if the contractSummary did not exist and we added it.
+              WasAdded = True
+              Return True
+            End If
           End If
-          'check again if the contractSummary has been created
-          System.Threading.Thread.Sleep(1000)
-          contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
-          If contractSummary IsNot Nothing Then
-            PostFundRaisingStrategy(contractSummary.number)
-            ' Set this to true if the contractSummary did not exist and we added it.
-            WasAdded = True
-            Return True
-          End If
+        Else
+          Return True
         End If
-      Else
-        Return True
-      End If
 
-      Return False
+        Return False
+      Catch ex As Exception
+        Web.WebError.LogError(Nothing, Nothing, ex.StackTrace, $"Error checking contract for InvestorID: {Investor.InvestorID}, for portfolioID: {Portfolio.PortfolioID}.", ex.Message)
+        Throw New Exception(ex.Message)
+      End Try
     End Function
 
     Shared Function GetContractBalances(ROInstrumentList As Maintenance.ROInstrumentList, contract_oid As String) As PortfolioBalance
