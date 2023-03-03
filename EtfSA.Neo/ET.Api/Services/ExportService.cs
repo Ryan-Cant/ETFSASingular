@@ -9,13 +9,13 @@ namespace ET.Api.Services
     public static byte[] ConvertListToByteArray<T>(IList<T> list, string reportName)
     {
       var ee = new Singular.Data.ExcelExporter();
-      ee.PopulateData(ToDataSet(list), reportName);
+      ee.PopulateData(ToDataTable(list), reportName);
       var ms = ee.GetStream();
 
       return ms.ToArray();
     }
 
-    public static DataTable ToDataSet<T>(this IList<T> list)
+    public static DataTable ToDataTable<T>(this IList<T> list)
     {
       Type elementType = typeof(T);
       DataTable dataTable = new DataTable();

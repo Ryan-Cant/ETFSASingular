@@ -39,7 +39,7 @@ export default class DistributionGrid extends React.Component<IDistributionGridC
                     title="Distribution Report"
                     bindModel={viewModel.meta.distributionReportCriteria}
                     closeButton={false}
-                    acceptButton={{ text: "Download Distribution Report", onClick: () => viewModel.downloadDistributionReport() }}>
+                    acceptButton={{ text: "Download Report", onClick: () => viewModel.downloadDistributionReport() }}>
                     {(distributionReportCriteria: StatementCriteria) => (
                         <div>
                             <Neo.FormGroupInline bind={distributionReportCriteria.meta.startDate} />
