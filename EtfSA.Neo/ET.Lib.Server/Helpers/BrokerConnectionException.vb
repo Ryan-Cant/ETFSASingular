@@ -13,5 +13,4 @@
     MyBase.New(Message, Exception)
   End Sub
 
-
 End Class
