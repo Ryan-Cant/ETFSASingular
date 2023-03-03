@@ -81,22 +81,22 @@ Namespace API.GlobalAPI
           End Using
         End Using
       Catch ex As Net.WebException
+        If ex.Response IsNot Nothing Then
+          Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
+            [error] = sr.ReadToEnd()
+          End Using
+        Else
+          [error] = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
+        End If
+        GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, String.Format("Error: {0}", Json), [error])
+        System.Diagnostics.Debug.Print([error])
+
         Select Case ex.Status
           Case WebExceptionStatus.NameResolutionFailure,
-               WebExceptionStatus.ConnectionClosed,
-               WebExceptionStatus.ConnectFailure,
-               WebExceptionStatus.ProtocolError
+            WebExceptionStatus.ConnectionClosed,
+            WebExceptionStatus.ConnectFailure,
+            WebExceptionStatus.ProtocolError
             Throw New BrokerConnectionException(ex.Message)
-          Case Else
-            If ex.Response IsNot Nothing Then
-              Using sr As New IO.StreamReader(ex.Response.GetResponseStream)
-                [error] = sr.ReadToEnd()
-              End Using
-            Else
-              [error] = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
-            End If
-            GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, String.Format("Error: {0}", Json), [error])
-            System.Diagnostics.Debug.Print([error])
         End Select
       End Try
       Return result
