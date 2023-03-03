@@ -86,7 +86,7 @@ Namespace API.GlobalAPI
                WebExceptionStatus.ConnectionClosed,
                WebExceptionStatus.ConnectFailure,
                WebExceptionStatus.ProtocolError
-            Throw New WebException(ex.Message)
+            Throw New BrokerConnectionException(ex.Message)
           Case Else
             If ex.Response IsNot Nothing Then
               Using sr As New IO.StreamReader(ex.Response.GetResponseStream)

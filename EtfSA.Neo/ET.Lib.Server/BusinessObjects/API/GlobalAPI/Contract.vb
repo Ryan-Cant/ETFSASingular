@@ -99,10 +99,11 @@ Namespace API.GlobalAPI
                                                              Select s).ToList
         Dim cs As ContractSummary = ContractSummaries.FirstOrDefault
         Return cs
+      Catch bcex As BrokerConnectionException
+        Throw bcex
       Catch ex As Exception
-        Singular.Web.WebError.LogError(ex, "API.GlobalAPI.Contract.GetContract",
-                                       String.Format("IDNo: '{0}', AccountID: {1}", IDNo, PortfolioTypeID.ToString()))
-        Throw New Exception(ex.Message)
+        Singular.Web.WebError.LogError(ex, "API.GlobalAPI.Contract.GetContract", String.Format("IDNo: '{0}', AccountID: {1}", IDNo, PortfolioTypeID.ToString()))
+        Return Nothing
       End Try
 
     End Function
@@ -192,9 +193,9 @@ Namespace API.GlobalAPI
         End If
 
         Return False
-      Catch ex As Exception
+      Catch ex As BrokerConnectionException
         Web.WebError.LogError(Nothing, Nothing, ex.StackTrace, $"Error checking contract for InvestorID: {Investor.InvestorID}, for portfolioID: {Portfolio.PortfolioID}.", ex.Message)
-        Throw New Exception(ex.Message)
+        Throw ex
       End Try
     End Function
 
