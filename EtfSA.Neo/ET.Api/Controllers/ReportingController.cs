@@ -1,10 +1,11 @@
-﻿using ET.Api.Models;
-using ET.Lib.Reporting;
-using System;
-using System.Collections.Generic;
-using System.Net.Http;
+﻿using System.Collections.Generic;
 using System.Net;
+using System.Net.Http;
 using System.Web.Http;
+using ET.Api.Models;
+using ET.Api.Services;
+using ET.Lib.Reporting;
+using Microsoft.Ajax.Utilities;
 
 namespace ET.Api.Controllers
 {
@@ -22,32 +23,33 @@ namespace ET.Api.Controllers
     }
 
     /// <summary>
-    /// Requests a statement from Global and returns the Statement as a Byte Array.
+    /// Returns a http response with the distribution reporting content for the given criteria
     /// </summary>
     [HttpGet]
     [Route("distribution-report")]
     public HttpResponseMessage GetDistributionReport([FromUri] StatementCriteria criteria)
     {
-      Singular.Documents.Document DetailedStatement;
-      List<Models.Reporting.Distribution> DistributionList;
+      List<Models.Reporting.Distribution> distributionList;
 
-      try
+      // Get the list
+      var portfolioTypeList = ET.Lib.Maintenance.PortfolioTypeList.GetPortfolioTypeList();
+      var portfolioType = portfolioTypeList.GetItem(criteria.PortfolioTypeId).PortfolioTypeName;
+      distributionList = GetList(RODistributionList.GetRODistributionList(portfolioType, criteria.StartDate, criteria.EndDate));
+
+      if (distributionList.Count == 0)
       {
-        var portfolioTypeList = ET.Lib.Maintenance.PortfolioTypeList.GetPortfolioTypeList();
-        var portfolioType = portfolioTypeList.GetItem(criteria.PortfolioTypeId).PortfolioTypeName;
-        DistributionList = GetList(RODistributionList.GetRODistributionList(portfolioType, criteria.StartDate, criteria.EndDate));
-      }
-      catch (Exception)
-      {
-        throw new System.Web.HttpException((int)HttpStatusCode.InternalServerError, "Statement not Found");
+        throw new System.Web.HttpException((int)HttpStatusCode.Gone, "Distribution document not available for the supplied criteria.");
       }
 
-      if (DistributionList is null)
-      {
-        throw new System.Web.HttpException((int)HttpStatusCode.Gone, "Statement document not available for the supplied criteria.");
-      }
+      var reportName = string.Format("Distributions_{0}_{1}_{2}.xlsx", portfolioType.Replace(" ", string.Empty), criteria.StartDate.ToString("dd-MMM-yyyy"), criteria.EndDate.ToString("dd-MMM-yyyy"));
 
-      return Request.CreateResponse(HttpStatusCode.OK, DetailedStatement, new FileMediaFormatter());
+      // Get byte array from list
+      var distributionListArray = ExportService.ConvertListToByteArray(distributionList, reportName.SubstringUpToFirst('_'));
+
+      // Convert the byte array into a document response
+      var docResponse = DocumentController.ConvertDocumentToResponse(distributionListArray, reportName, true, false);
+
+      return docResponse;
     }
   }
 }

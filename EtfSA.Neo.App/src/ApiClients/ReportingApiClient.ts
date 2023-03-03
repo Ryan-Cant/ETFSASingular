@@ -1,15 +1,21 @@
-import { Data, Model } from '@singularsystems/neo-core';
+import { Data, Model, Utils } from '@singularsystems/neo-core';
 import { AxiosPromise } from 'axios';
 import { injectable } from 'inversify';
 import { AppService, Types } from '../Services/AppService';
 import Distribution from '../Models/Reporting/Distribution';
+import StatementCriteria from '../Models/Portfolio/StatementCriteria';
 
 export interface IReportingApiClient {
 
-    /** 
+    /**
      * Returns distributions
      */
     getDistributionList(portfolioType: string): AxiosPromise<Array<Model.PlainTrackedObject<Distribution>>>;
+
+    /** 
+     * Requests a statement from Global and returns the Statement as a Byte Array.
+     */
+    getDistributionReport(criteria: Model.PartialPlainNonTrackedObject<StatementCriteria>): AxiosPromise<Blob>;
 
     // Client only properties / methods
 }
@@ -23,6 +29,10 @@ export default class ReportingApiClient extends Data.ReadApiClient<Distribution,
 
     getDistributionList(portfolioType: string): AxiosPromise<Array<Model.PlainTrackedObject<Distribution>>> {
         return this.axios.get(`${this.apiPath}/distributions/${portfolioType}`);
+    }
+
+    getDistributionReport(criteria: Model.PartialPlainNonTrackedObject<StatementCriteria>): AxiosPromise<Blob> {
+        return this.axios.get(`${this.apiPath}/distribution-report?${Utils.getQueryString(criteria)}`, {responseType: "blob"});
     }
 
     // Client only properties / methods

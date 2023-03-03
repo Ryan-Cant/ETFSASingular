@@ -2,6 +2,7 @@ import React from 'react';
 import { Neo, NeoGrid } from '@singularsystems/neo-react';
 import DashboardVM from '../DashboardVM';
 import { observer } from 'mobx-react';
+import StatementCriteria from '../../../Models/Portfolio/StatementCriteria';
 
 interface IDistributionGridComponentProps {
     viewModel: DashboardVM;
@@ -16,7 +17,7 @@ export default class DistributionGrid extends React.Component<IDistributionGridC
         return (
             <div>
                 <div className="download-report-btn">
-                    <Neo.Button variant="info" onClick={() => viewModel.setTransactionReportModal()}>Download Transactions</Neo.Button>
+                    <Neo.Button variant="info" onClick={() => viewModel.setDistributionReportCriteria()}>Download Transactions</Neo.Button>
                 </div>
                 <div className="grid-container">
                     <NeoGrid.Grid items={viewModel.investorService.portfolioData?.distributions}>
@@ -35,16 +36,14 @@ export default class DistributionGrid extends React.Component<IDistributionGridC
                 </div>
 
                 <Neo.Modal
-                    title="Transaction Report"
-                    bindModel={viewModel.meta.transactionCriteria}
-                    onClose={() => viewModel.closeTransactionModal()}
+                    title="Distribution Report"
+                    bindModel={viewModel.meta.distributionReportCriteria}
                     closeButton={false}
-                    showCancelButton={true}
-                    acceptButton={{ text: "Download Report" }}>
-                    {() => (
+                    acceptButton={{ text: "Download Distribution Report", onClick: () => viewModel.downloadDistributionReport() }}>
+                    {(distributionReportCriteria: StatementCriteria) => (
                         <div>
-                            <Neo.FormGroupInline bind={viewModel.transactionCriteria!.meta.startDate} />
-                            <Neo.FormGroupInline bind={viewModel.transactionCriteria!.meta.endDate} />
+                            <Neo.FormGroupInline bind={distributionReportCriteria.meta.startDate} />
+                            <Neo.FormGroupInline bind={distributionReportCriteria.meta.endDate} />
                         </div>
                     )}
                 </Neo.Modal>

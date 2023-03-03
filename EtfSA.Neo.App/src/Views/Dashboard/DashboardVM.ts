@@ -1,4 +1,4 @@
-import { EnumHelper, NeoModel } from '@singularsystems/neo-core';
+import { DateUtils, EnumHelper, FileUtils, NeoModel } from '@singularsystems/neo-core';
 import AppPortfolioData from '../../Models/Portfolio/AppPortfolioData';
 import { IGraphData } from '../../Models/Portfolio/GraphData';
 import StatementCriteria from "../../Models/Portfolio/StatementCriteria";
@@ -39,7 +39,7 @@ export default class DashboardVM extends ETInvestorVMBase {
     public instrumentGraphData: IGraphData | null = null;
     public withdrawCashVM: WithdrawCashVM | null = null;
     public switchVM: SwitchVM | null = null;
-    public transactionCriteria: StatementCriteria | null = null;
+    public distributionReportCriteria: StatementCriteria | null = null;
 
     public async initialise() { }
 
@@ -49,16 +49,7 @@ export default class DashboardVM extends ETInvestorVMBase {
             this.notifications.showMessage("Graph", "Graph data not available for this instrument.");
         }
     }
-
-    public setTransactionReportModal() {
-        this.transactionCriteria = new StatementCriteria();
-        this.transactionCriteria!.portfolioTypeId = this.investorService.portfolioData!.portfolio.portfolioTypeID;
-    }
-
-    public closeTransactionModal() {
-        this.transactionCriteria = null;
-    }
-
+    
     public async beginWithdraw(instrumentCode: string) {
         this.withdrawCashVM = this.registerViewModel(WithdrawCashVM);
         if (this.portfolioBalance !== null) {
@@ -70,7 +61,7 @@ export default class DashboardVM extends ETInvestorVMBase {
             this.navigation.navigateToView(Dashboard)
         }
     }
-
+    
     public async beginSwitch(instrumentCode: string) {
         this.switchVM = this.registerViewModel(SwitchVM);
         if (this.portfolioBalance !== null) {
@@ -79,6 +70,24 @@ export default class DashboardVM extends ETInvestorVMBase {
         }
         else {
             this.navigation.navigateToView(Dashboard)
+        }
+    }
+
+    public setDistributionReportCriteria() {
+        this.distributionReportCriteria = new StatementCriteria();
+        var today = DateUtils.today();
+        this.distributionReportCriteria.endDate = new Date(today.getFullYear(), today.getMonth(), 1);
+        this.distributionReportCriteria.startDate = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+        this.distributionReportCriteria!.portfolioTypeId = this.investorService.portfolioData!.portfolio.portfolioTypeID;
+    }
+
+    public async downloadDistributionReport() {
+        if (this.distributionReportCriteria) {
+            this.taskRunner.run("Fetching distributions", async () => {
+                const response = await this.reportingApiClient.getDistributionReport(this.distributionReportCriteria!.toQueryObject());
+                FileUtils.showSaveFile(response);
+                this.distributionReportCriteria = null;
+            });
         }
     }
 }
