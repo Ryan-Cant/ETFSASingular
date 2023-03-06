@@ -90,6 +90,14 @@ Namespace API.GlobalAPI
         End If
         GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, String.Format("Error: {0}", Json), [error])
         System.Diagnostics.Debug.Print([error])
+
+        Select Case ex.Status
+          Case WebExceptionStatus.NameResolutionFailure,
+            WebExceptionStatus.ConnectionClosed,
+            WebExceptionStatus.ConnectFailure,
+            WebExceptionStatus.ProtocolError
+            Throw New BrokerConnectionException(ex.Message)
+        End Select
       End Try
       Return result
 
