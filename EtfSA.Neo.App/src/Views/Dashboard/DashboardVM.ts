@@ -39,7 +39,7 @@ export default class DashboardVM extends ETInvestorVMBase {
     public instrumentGraphData: IGraphData | null = null;
     public withdrawCashVM: WithdrawCashVM | null = null;
     public switchVM: SwitchVM | null = null;
-    public distributionReportCriteria: StatementCriteria | null = null;
+    public distributionExportCriteria: StatementCriteria | null = null;
 
     public async initialise() { }
 
@@ -73,20 +73,20 @@ export default class DashboardVM extends ETInvestorVMBase {
         }
     }
 
-    public setDistributionReportCriteria() {
-        this.distributionReportCriteria = new StatementCriteria();
+    public setDistributionExportCriteria() {
+        this.distributionExportCriteria = new StatementCriteria();
         var today = DateUtils.today();
-        this.distributionReportCriteria.endDate = new Date(today.getFullYear(), today.getMonth(), 1);
-        this.distributionReportCriteria.startDate = new Date(today.getFullYear(), today.getMonth() + 1, 0);
-        this.distributionReportCriteria!.portfolioTypeId = this.investorService.portfolioData!.portfolio.portfolioTypeID;
+        this.distributionExportCriteria.endDate = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+        this.distributionExportCriteria.startDate = new Date(today.getFullYear(), today.getMonth(), 1);
+        this.distributionExportCriteria!.portfolioTypeId = this.investorService.portfolioData!.portfolio.portfolioTypeID;
     }
 
-    public async downloadDistributionReport() {
-        if (this.distributionReportCriteria) {
+    public downloadDistributionReport() {
+        if (this.distributionExportCriteria) {
             this.taskRunner.run("Fetching distributions", async () => {
-                const response = await this.reportingApiClient.getDistributionReport(this.distributionReportCriteria!.toQueryObject());
+                const response = await this.reportingApiClient.getDistributionReport(this.distributionExportCriteria!.toQueryObject());
                 FileUtils.showSaveFile(response);
-                this.distributionReportCriteria = null;
+                this.distributionExportCriteria = null;
             });
         }
     }

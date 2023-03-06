@@ -17,7 +17,7 @@ export default class DistributionGrid extends React.Component<IDistributionGridC
         return (
             <div>
                 <div className="download-report-btn">
-                    <Neo.Button variant="info" onClick={() => viewModel.setDistributionReportCriteria()}>Download Transactions</Neo.Button>
+                    <Neo.Button variant="info" onClick={() => viewModel.setDistributionExportCriteria()}>Download Transactions</Neo.Button>
                 </div>
                 <div className="grid-container">
                     <NeoGrid.Grid items={viewModel.investorService.portfolioData?.distributions}>
@@ -37,13 +37,13 @@ export default class DistributionGrid extends React.Component<IDistributionGridC
 
                 <Neo.Modal
                     title="Distribution Report"
-                    bindModel={viewModel.meta.distributionReportCriteria}
+                    bindModel={viewModel.meta.distributionExportCriteria}
                     closeButton={false}
-                    acceptButton={{ text: "Download Report", onClick: () => viewModel.downloadDistributionReport() }}>
-                    {(distributionReportCriteria: StatementCriteria) => (
+                    acceptButton={{ text: "Download Report", onClick: async () => await viewModel.downloadDistributionReport() }}>
+                    {(distributionExportCriteria: StatementCriteria) => (
                         <div>
-                            <Neo.FormGroupInline bind={distributionReportCriteria.meta.startDate} />
-                            <Neo.FormGroupInline bind={distributionReportCriteria.meta.endDate} />
+                            <Neo.FormGroupInline bind={distributionExportCriteria.meta.startDate} />
+                            <Neo.FormGroupInline bind={distributionExportCriteria.meta.endDate} />
                         </div>
                     )}
                 </Neo.Modal>
