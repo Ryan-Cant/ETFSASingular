@@ -90,6 +90,7 @@ Namespace API.GlobalAPI
     End Function
 
     Public Shared Function GetContractSummary(IDNo As String, PortfolioTypeID As Integer) As ContractSummary
+
       Try
         Dim product_name As String = GlobalAPI.GetProductName(PortfolioTypeID)
         Dim ContractSummaries As List(Of ContractSummary) = (From s As ContractSummary In GetContractSummaries(IDNo)
