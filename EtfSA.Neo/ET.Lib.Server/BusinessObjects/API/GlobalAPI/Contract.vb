@@ -100,9 +100,10 @@ Namespace API.GlobalAPI
         Dim cs As ContractSummary = ContractSummaries.FirstOrDefault
         Return cs
       Catch bcex As BrokerConnectionException
+        Web.WebError.LogError(bcex, "API.GlobalAPI.Contract.GetContract", String.Format("IDNo: '{0}', AccountID: {1}", IDNo, PortfolioTypeID.ToString()))
         Throw bcex
       Catch ex As Exception
-        Singular.Web.WebError.LogError(ex, "API.GlobalAPI.Contract.GetContract", String.Format("IDNo: '{0}', AccountID: {1}", IDNo, PortfolioTypeID.ToString()))
+        Web.WebError.LogError(ex, "API.GlobalAPI.Contract.GetContract", String.Format("IDNo: '{0}', AccountID: {1}", IDNo, PortfolioTypeID.ToString()))
         Return Nothing
       End Try
 
