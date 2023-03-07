@@ -123,9 +123,6 @@ Namespace Trades
 
     End Function
 
-
-
-
     Private Sub Fetch(sdr As SafeDataReader)
 
       Me.RaiseListChangedEvents = False
