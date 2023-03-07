@@ -13,7 +13,7 @@ export interface IReportingApiClient {
     getDistributionList(portfolioType: string): AxiosPromise<Array<Model.PlainTrackedObject<Distribution>>>;
 
     /** 
-     * Requests a statement from Global and returns the Statement as a Byte Array.
+     * Returns a http response with the distribution reporting content for the given criteria
      */
     getDistributionReport(criteria: Model.PartialPlainNonTrackedObject<StatementCriteria>): AxiosPromise<Blob>;
 
