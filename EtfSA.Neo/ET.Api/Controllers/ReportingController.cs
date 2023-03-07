@@ -5,7 +5,6 @@ using System.Web.Http;
 using ET.Api.Models;
 using ET.Api.Services;
 using ET.Lib.Reporting;
-using Microsoft.Ajax.Utilities;
 
 namespace ET.Api.Controllers
 {
@@ -38,13 +37,13 @@ namespace ET.Api.Controllers
 
       if (distributionList.Count == 0)
       {
-        throw new System.Web.HttpException((int)HttpStatusCode.Gone, "Please note there is no data for the supplied date range.");
+        throw new System.Web.HttpException((int)HttpStatusCode.Gone, "Please note, there is no data for the supplied date range.");
       }
 
       var reportName = string.Format("Distributions_{0}_{1}_{2}.xlsx", portfolioType.Replace(" ", string.Empty), criteria.StartDate.ToString("dd-MMM-yyyy"), criteria.EndDate.ToString("dd-MMM-yyyy"));
 
       // Get byte array from list
-      var distributionListArray = ExportService.ConvertListToByteArray(distributionList, reportName.SubstringUpToFirst('_'));
+      var distributionListArray = ExportService.ConvertListToByteArray(distributionList, "Distributions");
 
       // Convert the byte array into a document response
       var docResponse = DocumentController.ConvertDocumentToResponse(distributionListArray, reportName, true, false);
