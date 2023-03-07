@@ -293,7 +293,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
 
             await this.taskRunner.run(async () => {
                 this.cartApiClient.putCart(this.cart.toJSObject());
-                this.notifications.addSuccess("Information updated", "Investment information updated sucessfully", NotificationDuration.Standard);
+                this.notifications.addSuccess("Information updated", "Investment information updated successfully", NotificationDuration.Standard);
             });
         }
     }
