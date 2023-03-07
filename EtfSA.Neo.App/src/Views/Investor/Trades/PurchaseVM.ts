@@ -109,11 +109,6 @@ export default class PurchaseVM extends Views.ViewModelBase {
         }
     }
 
-    public addInstrument() {
-        var test = this.tradeRequest.selectedInstruments.addNew();
-        test.isNew = true;
-    }
-
     public calculateTradeFees() {
         this.tradeRequest.selectedInstruments.forEach(si => {
             const instrument = this.instruments.find(i => i.instrumentID === si.instrumentID);
@@ -273,7 +268,6 @@ export default class PurchaseVM extends Views.ViewModelBase {
         }
 
         this.calculateTradeFees();
-        this.tradeRequest.markOld();
     }
 
     public checkAndSaveCart() {
@@ -299,8 +293,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
 
             await this.taskRunner.run(async () => {
                 this.cartApiClient.putCart(this.cart.toJSObject());
-                this.notifications.addSuccess("Information updated", "Investment information updated sucessfully", NotificationDuration.Standard);
-                this.tradeRequest.markOld();
+                this.notifications.addSuccess("Information updated", "Investment information updated successfully", NotificationDuration.Standard);
             });
         }
     }

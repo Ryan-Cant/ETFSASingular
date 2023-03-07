@@ -31,7 +31,7 @@ export class Cart extends APIModelBase {
     public updateFromTradeRequest(tradeRequest: TradeRequest) {
         this.debitOrderDay = tradeRequest.debitOrderDay;
         this.investmentType = tradeRequest.investmentTypeID;
-        this.sourceOfFundsID = tradeRequest.sourceOfFundsID;
+        this.sourceOfFundsID = tradeRequest.sourceOfFundsID!;
         this.sourceOfFundsDescription = tradeRequest.sourceOfFundsAdditionalInfo;
         this.paymentMethodID = tradeRequest.paymentMethodID;
 
@@ -45,7 +45,6 @@ export class Cart extends APIModelBase {
                 cartItem.instrumentID = instrument.instrumentID;
                 cartItem.amount = instrument.amount;
             }
-
         });
     }
 
