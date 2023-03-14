@@ -94,9 +94,15 @@ Namespace API.GlobalAPI
         Select Case ex.Status
           Case WebExceptionStatus.NameResolutionFailure,
             WebExceptionStatus.ConnectionClosed,
-            WebExceptionStatus.ConnectFailure,
-            WebExceptionStatus.ProtocolError
+            WebExceptionStatus.ConnectFailure
+
             Throw New BrokerConnectionException(ex.Message)
+          Case WebExceptionStatus.ProtocolError
+            Dim ExResponse = TryCast(ex.Response, HttpWebResponse)
+
+            If ExResponse IsNot Nothing AndAlso ExResponse.StatusCode <> HttpStatusCode.Conflict Then
+              Throw New BrokerConnectionException(ex.Message)
+            End If
         End Select
       End Try
       Return result
