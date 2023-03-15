@@ -9,8 +9,4 @@
     MyBase.New(Message)
   End Sub
 
-  Public Sub New(Message As String, Exception As Exception)
-    MyBase.New(Message, Exception)
-  End Sub
-
 End Class
