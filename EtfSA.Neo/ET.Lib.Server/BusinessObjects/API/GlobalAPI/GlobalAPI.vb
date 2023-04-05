@@ -94,7 +94,8 @@ Namespace API.GlobalAPI
         Select Case ex.Status
           Case WebExceptionStatus.NameResolutionFailure,
             WebExceptionStatus.ConnectionClosed,
-            WebExceptionStatus.ConnectFailure
+            WebExceptionStatus.ConnectFailure,
+            WebExceptionStatus.SecureChannelFailure
 
             Throw New BrokerConnectionException(ex.Message)
           Case WebExceptionStatus.ProtocolError

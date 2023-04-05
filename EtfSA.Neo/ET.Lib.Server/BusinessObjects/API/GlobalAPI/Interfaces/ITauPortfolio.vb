@@ -6,5 +6,6 @@
   Property TermsAcceptedDate As DateTime?
   Property ClosedDate As DateTime?
   Property ReinvestDividends As Boolean
+  ReadOnly Property ContractCreatedDate As DateTime?
 
 End Interface
