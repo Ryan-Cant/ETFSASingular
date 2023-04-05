@@ -190,7 +190,6 @@ Namespace API.GlobalAPI
               Investors.Portfolio.MarkPortfolioContractCreated(Portfolio.PortfolioID)
 
               Return True
-
             End If
           End If
         Else

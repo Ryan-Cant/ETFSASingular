@@ -139,7 +139,6 @@ Namespace Investors
     ''' Initially this was populated when a contract was created for onborading ComputerShare investors but this is now populated when the system detects that a contract exists in Tau. 
     ''' This feature was added in April 2023 so dates may not correlate with actual contract creation dates
     ''' </summary>
-    ''' <returns></returns>
     Public ReadOnly Property ContractCreatedDate As Date? Implements ITauPortfolio.ContractCreatedDate
       Get
         Return GetProperty(ContractCreatedDateProperty)
