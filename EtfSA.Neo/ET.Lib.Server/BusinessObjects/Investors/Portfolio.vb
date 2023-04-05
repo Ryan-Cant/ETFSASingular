@@ -134,6 +134,17 @@ Namespace Investors
 
     End Property
 
+    Public Shared ContractCreatedDateProperty As PropertyInfo(Of Date?) = RegisterProperty(Of Date?)(Function(c) c.ContractCreatedDate, "Contract Created Date")
+    ''' <summary>
+    ''' Initially this was populated when a contract was created for onborading ComputerShare investors but this is now populated when the system detects that a contract exists in Tau. 
+    ''' This feature was added in April 2023 so dates may not correlate with actual contract creation dates
+    ''' </summary>
+    Public ReadOnly Property ContractCreatedDate As Date? Implements ITauPortfolio.ContractCreatedDate
+      Get
+        Return GetProperty(ContractCreatedDateProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -210,6 +221,15 @@ Namespace Investors
 
     End Function
 
+    Public Shared Sub MarkPortfolioContractCreated(PortfolioID As Integer)
+
+      Dim cProc = New CommandProc("[CmdProcs].[cmdSetPortfolioContractCreated]")
+      cProc.Parameters.AddWithValue("@PortfolioID", PortfolioID)
+      cProc.CommandType = CommandType.StoredProcedure
+      cProc.Execute()
+
+    End Sub
+
     Protected Sub Fetch(sdr As SafeDataReader)
 
       Using BypassPropertyChecks
@@ -222,6 +242,7 @@ Namespace Investors
           LoadProperty(TermsAcceptedDateProperty, .GetValue(5))
           LoadProperty(ClosedDateProperty, .GetValue(6))
           LoadProperty(ReinvestDividendsProperty, .GetValue(7))
+          LoadProperty(ContractCreatedDateProperty, .GetValue(8))
         End With
       End Using
 
