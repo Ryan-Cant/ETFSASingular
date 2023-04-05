@@ -161,7 +161,7 @@ Namespace API.GlobalAPI
                                                Optional ByRef contractSummary As ContractSummary = Nothing) As Boolean
 
       'In the case where we have previously determined that a contract exists, we need to set AutoAdd to false to minimise the chances of creating duplicate contract should a network error occur.
-      If Not Misc.IsNullNothingOrEmpty(Portfolio.ContractCreatedDate) Then
+      If Portfolio.ContractCreatedDate IsNot Nothing Then
         AutoAdd = False
       End If
 
@@ -187,12 +187,10 @@ Namespace API.GlobalAPI
               PostFundRaisingStrategy(contractSummary.number)
               ' Set this to true if the contractSummary did not exist and we added it.
               WasAdded = True
-              Dim cProc = New CommandProc("[CmdProcs].[cmdSetPortfolioContractCreated]")
+              Investors.Portfolio.MarkPortfolioContractCreated(Portfolio.PortfolioID)
 
-              cProc.Parameters.AddWithValue("@PortfolioID", Portfolio.PortfolioID)
-              cProc.CommandType = CommandType.StoredProcedure
-              cProc.Execute()
               Return True
+
             End If
           End If
         Else

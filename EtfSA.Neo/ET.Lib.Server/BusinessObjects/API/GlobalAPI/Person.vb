@@ -197,7 +197,7 @@ Namespace API.GlobalAPI
       For Each i In investorList
         For Each p In i.ROPortfolioList
           Try
-            If p.ContractCreatedDate Is Nothing Then
+            If p.AutoCreateContract AndAlso p.ContractCreatedDate Is Nothing Then
               Contract.CheckContract(i, p, True, WasAdded, contractSummary)
 
               If WasAdded OrElse contractSummary IsNot Nothing Then
