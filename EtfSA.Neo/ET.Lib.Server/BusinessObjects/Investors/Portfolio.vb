@@ -134,6 +134,14 @@ Namespace Investors
 
     End Property
 
+    Public Shared ContractCreatedDateProperty As PropertyInfo(Of Date?) = RegisterProperty(Of Date?)(Function(c) c.ContractCreatedDate, "Contract Created Date")
+
+    Public ReadOnly Property ContractCreatedDate As Date? Implements ITauPortfolio.ContractCreatedDate
+      Get
+        Return GetProperty(ContractCreatedDateProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -222,6 +230,7 @@ Namespace Investors
           LoadProperty(TermsAcceptedDateProperty, .GetValue(5))
           LoadProperty(ClosedDateProperty, .GetValue(6))
           LoadProperty(ReinvestDividendsProperty, .GetValue(7))
+          LoadProperty(ContractCreatedDateProperty, .GetValue(8))
         End With
       End Using
 
