@@ -201,11 +201,7 @@ Namespace API.GlobalAPI
               Contract.CheckContract(i, p, True, WasAdded, contractSummary)
 
               If WasAdded OrElse contractSummary IsNot Nothing Then
-                Dim cProc = New CommandProc("[CmdProcs].[cmdSetPortfolioContractCreated]")
-
-                cProc.Parameters.AddWithValue("@PortfolioID", p.PortfolioID)
-                cProc.CommandType = CommandType.StoredProcedure
-                cProc.Execute()
+                Investors.Portfolio.MarkPortfolioContractCreated(p.PortfolioID)
               End If
             End If
           Catch ex As Exception
