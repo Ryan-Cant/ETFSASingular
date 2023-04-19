@@ -316,6 +316,7 @@ Namespace API.GlobalAPI
       Catch ex As BrokerConnectionException
         Throw ex
       End Try
+
     End Function
 
     Public Shared Function GetValueHistory(criteria As GraphDataCriteria, contract_oid As String) As PortfolioHistory.PortfolioHistory
