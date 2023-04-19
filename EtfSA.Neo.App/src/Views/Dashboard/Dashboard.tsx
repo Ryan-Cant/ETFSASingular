@@ -142,7 +142,6 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
     }
 
     private getTotalContributionSummary(portfolioTypeID: number, netContributions: number | undefined, taxYearContributions: number | undefined) {
-
         return (
             <div className="content-box">
                 <div className="header">
@@ -158,8 +157,6 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                         {this.renderValue(taxYearContributions)}
                     </>
                 )}
-
-
             </div>
         );
     }
