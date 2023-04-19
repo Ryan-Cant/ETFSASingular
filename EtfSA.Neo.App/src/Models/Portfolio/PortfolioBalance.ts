@@ -109,9 +109,6 @@ export class PortfolioInstrumentBalance extends ApiModelBase {
 
     public instrumentProviderId: number | null = null;
 
-    @Attributes.Float()
-    public currentTaxYearContributions: number = 0;
-
     // Client only properties / methods
 
     public get valueInclPending() {
