@@ -309,7 +309,7 @@ Namespace API.GlobalAPI
                                Select amount = e.amount.number, taxYear = Integer.Parse(e.tax_year.text))
 
           totalNetContributions = contributions.Sum(Function(c) c.amount)
-          currentTaxYearContributions = contributions.Where(Function(c) c.taxYear = Date.Now.Year).Sum(Function(c) c.amount)
+          currentTaxYearContributions = contributions.Where(Function(c) c.taxYear = GetFinancialYear(Date.Now)).Sum(Function(c) c.amount)
         End If
 
         Return New Tuple(Of Decimal, Decimal)(totalNetContributions, currentTaxYearContributions)
@@ -318,6 +318,19 @@ Namespace API.GlobalAPI
       End Try
 
     End Function
+
+    Public Shared Function GetFinancialYear(ofDate As Date)
+      Dim financialYearStartMonth As Integer = 3
+
+      If ofDate.Month >= financialYearStartMonth AndAlso financialYearStartMonth <> 1 Then
+        Return ofDate.Year + 1
+      Else
+        Return ofDate.Year
+      End If
+    End Function
+
+
+
 
     Public Shared Function GetValueHistory(criteria As GraphDataCriteria, contract_oid As String) As PortfolioHistory.PortfolioHistory
 
