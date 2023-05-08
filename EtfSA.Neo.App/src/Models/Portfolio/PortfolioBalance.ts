@@ -106,6 +106,8 @@ export class PortfolioInstrumentBalance extends ApiModelBase {
 
     public instrumentProviderId: number | null = null;
 
+    public isCashInstrument: boolean = false;
+
     // Client only properties / methods
 
     public get valueInclPending() {

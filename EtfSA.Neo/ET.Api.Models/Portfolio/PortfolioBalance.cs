@@ -41,6 +41,7 @@
       public int? RegionId { get; set; }
 
       public int? InstrumentProviderId { get; set; }
+      public bool IsCashInstrument { get; set; }
     }
   }
 }

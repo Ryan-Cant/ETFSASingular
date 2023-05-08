@@ -7,6 +7,7 @@ Imports ET.Lib.API
 Imports ET.Lib.API.GlobalAPI.Contract
 Imports ET.Lib.Investors
 Imports ET.Lib.Maintenance
+Imports ET.[Lib].SystemSettings
 
 Namespace Integration
 
@@ -565,7 +566,6 @@ Namespace Integration
         Singular.Web.WebError.LogError(ex, "GetROTransactionSummaryList", "Failed to get Net Contributions Value for Investor ID: " & PortfolioData.IDNo)
         NetContributions = 0.0
       End Try
-
       ' TODO: load dividends in a separate call
 
       If Contract Is Nothing Then
@@ -596,9 +596,14 @@ Namespace Integration
               .InstrumentCode = roIns.InstrumentCode
               .ValuePending += tr.Amount
               .UnitsPending += tr.NoOfUnits
+              .IsCashInstrument = roIns.CashInd
             End With
             ContractBalances.Instruments.Add(iNew)
             ContractBalances.PendingBalance += tr.Amount
+          End If
+
+          If roIns.CashInd Then
+            ContractBalances.CashAvailable += tr.Amount
           End If
         Next
       End If
@@ -609,10 +614,27 @@ Namespace Integration
         For Each i In ContractBalances.Instruments
           If i.InstrumentCode = MoneyMarketInstrument.InstrumentCode Then
             .AvailableBalance += -i.ValueAvailable
-            .CashAvailable += i.ValueTotal
+            '.CashAvailable += i.ValueTotal ' This is incorrect. 
           End If
         Next
+  
+        Dim CashInstrumentCode = Singular.SystemSettings.GetSystemSetting(Of GeneralSettings).SellFeeNominatedInstrument.Substring(0, 10)
 
+        If CashInstrumentCode IsNot Nothing Then
+          If .Instruments.FirstOrDefault(Function(c) c.InstrumentCode = CashInstrumentCode) Is Nothing Then
+            Dim i = Instruments.FirstOrDefault(Function(c) c.InstrumentCode = CashInstrumentCode)
+            If i IsNot Nothing Then
+              Dim ib As New GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
+              With ib
+                .Instrument = i.Instrument
+                .InstrumentCode = i.InstrumentCode
+                .ValueAvailable += ContractBalances.CashAvailable
+                .IsCashInstrument = True
+              End With
+              ContractBalances.Instruments.Add(ib)
+            End If
+          End If
+        End If
       End With
 
       Return ContractBalances

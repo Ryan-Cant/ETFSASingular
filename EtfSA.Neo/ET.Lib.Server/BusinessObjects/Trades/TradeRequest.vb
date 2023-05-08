@@ -241,7 +241,11 @@ Namespace Trades
         .AddTriggerProperties({NoOfUnitsProperty})
         .ServerRuleFunction = Function(c)
                                 If c.ProcessBalanceCheck AndAlso c.GetParent() IsNot Nothing Then
-                                  Return Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, c.GlobalInstrumentBalance, c.Amount, c.NoOfUnits)
+                                  If CommonData.Lists.ROInstrumentList.FirstOrDefault(Function(i) i.InstrumentID = i.InstrumentID).Instrument = "SHARECASHZ" Then
+                                    Return c.Amount <= c.GlobalInstrumentBalance.ValueAvailable
+                                  Else
+                                    Return Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, c.GlobalInstrumentBalance, c.Amount, c.NoOfUnits)
+                                  End If
                                 End If
                                 Return ""
                               End Function

@@ -40,6 +40,7 @@ export default class DashboardVM extends ETInvestorVMBase {
     public withdrawCashVM: WithdrawCashVM | null = null;
     public switchVM: SwitchVM | null = null;
     public distributionExportCriteria: StatementCriteria | null = null;
+    public shareCashZAR = "SHARECASHZ"
 
     public async initialise() { }
 
@@ -65,7 +66,8 @@ export default class DashboardVM extends ETInvestorVMBase {
     public async beginSwitch(instrumentCode: string) {
         this.switchVM = this.registerViewModel(SwitchVM);
         if (this.portfolioBalance !== null) {
-            var currentInstrument = this.portfolioBalance.instruments.find(c => c.instrumentCode === instrumentCode) ?? null;
+            var currentInstrument  = this.portfolioBalance.instruments.find(c => c.instrumentCode === instrumentCode) ?? null;
+
             await this.switchVM.load(currentInstrument);
         }
         else {

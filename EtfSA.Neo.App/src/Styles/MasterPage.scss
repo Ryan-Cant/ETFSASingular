@@ -9,6 +9,14 @@ body {
     color: $text-color;
 }
 
+a {
+    &[disabled] {
+        pointer-events: none;
+        color: $text-lighter;
+        text-decoration: none;
+    }
+}
+
 div.container-xl {
     max-width: 1160px;
     padding: 0px 15px;

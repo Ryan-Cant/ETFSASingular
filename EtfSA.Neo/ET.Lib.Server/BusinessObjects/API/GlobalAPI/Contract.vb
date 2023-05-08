@@ -83,17 +83,11 @@ Namespace API.GlobalAPI
 
     End Sub
 
-    Private Shared Function GetContractSummaries(IDNo As String) As List(Of ContractSummary)
-
-      Return Get_ContractSummaryList.GetContractSummaries(IDNo)
-
-    End Function
-
     Public Shared Function GetContractSummary(IDNo As String, PortfolioTypeID As Integer) As ContractSummary
 
       Try
         Dim product_name As String = GlobalAPI.GetProductName(PortfolioTypeID)
-        Dim ContractSummaries As List(Of ContractSummary) = (From s As ContractSummary In GetContractSummaries(IDNo)
+        Dim ContractSummaries As List(Of ContractSummary) = (From s As ContractSummary In Get_ContractSummaryList.GetContractSummaries(IDNo)
                                                              Where s.product = product_name
                                                              Order By s.commencement_date Descending
                                                              Select s).ToList
@@ -145,7 +139,7 @@ Namespace API.GlobalAPI
 
       Dim Mapping = New Dictionary(Of Integer, ContractSummary)
 
-      Dim Contracts = GetContractSummaries(Identity.InvestorIDNo).OrderByDescending(Function(c) c.commencement_date)
+      Dim Contracts = Get_ContractSummaryList.GetContractSummaries(Identity.InvestorIDNo).OrderByDescending(Function(c) c.commencement_date)
       For Each Contract In Contracts
         Dim PortfolioType = GlobalAPI.GetPortfolioTypeIdFromProductName(Contract.product)
         If PortfolioType <> -1 AndAlso Not Mapping.ContainsKey(PortfolioType) Then
@@ -345,6 +339,7 @@ Namespace API.GlobalAPI
         Public Property PriceDate As Date
         Public Property UnitsPending As Decimal = 0
         Public Property ValuePending As Decimal = 0
+        Public Property IsCashInstrument As Boolean = False
       End Class
 
     End Class

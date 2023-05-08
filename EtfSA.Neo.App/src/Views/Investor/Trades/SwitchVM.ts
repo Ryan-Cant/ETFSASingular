@@ -41,33 +41,37 @@ export default class SwitchVM extends Views.ViewModelBase {
 
     public async load(portfolioInstrumentBalance: PortfolioInstrumentBalance | null) {
         if (portfolioInstrumentBalance !== null) {
-            this.setCurrentSwitch(await this.taskRunner.waitFor(this.appDataCache.tradeCosts.getDataAsync()), portfolioInstrumentBalance);
-            var instrumentResult = await this.taskRunner.waitFor(this.instrumentApiClient.getTradeableInstrumentList(this.currentSwitch.portfolioTypeID));
+            let instrumentResult = await this.taskRunner.waitFor(this.instrumentApiClient.getTradeableInstrumentList(this.currentInvestorService.investorData!.selectedPortfolio!.portfolioTypeID));
+            let switchInstrument  = this.toInstruments.find(c => c.instrumentID === this.currentSwitch.instrumentID_From);
+
             this.toInstruments.set(instrumentResult.data);
-            var switchInstrument = this.toInstruments.find(c => c.instrumentID === this.currentSwitch.instrumentID_From);
+            this.setCurrentSwitch(await this.taskRunner.waitFor(this.appDataCache.tradeCosts.getDataAsync()), portfolioInstrumentBalance);
             this.hasTradeCosts = portfolioInstrumentBalance.hasTradeCosts;
 
-            // Remove Instrument_From from the available switch instruments
-            if (switchInstrument) {
-                this.toInstruments.remove(switchInstrument);
-            } else {
-                this.notifications.addDanger("Error loading instrument", StringConstants.getErrorNotificationText("while loading this instrument"), NotificationDuration.Long);
-                this.navigateToDashboard();
+            if (!portfolioInstrumentBalance.isCashInstrument) {
+                // Remove Instrument_From from the available switch instruments
+                if (switchInstrument) {
+                    this.toInstruments.remove(switchInstrument);
+                } else {
+                    this.ShowMessage("Error loading instrument", "while loading this instrument")
+                }
             }
 
             if (!this.investor) {
                 const investorResult = await this.taskRunner.waitFor(this.investorApiClient.getInvestorOTPDetails());
                 this.investorOTPDetails = InvestorOTPDetails.fromJSObject<InvestorOTPDetails>(investorResult.data);
                 if (!this.investorOTPDetails) {
-                    this.notifications.addDanger("Error loading investor", StringConstants.getErrorNotificationText("while opening the switch page"), NotificationDuration.Long);
-                    this.navigateToDashboard();
+                    this.ShowMessage("Error loading investor", "while opening the switch page")
                 }
             }
-
         } else {
-            this.notifications.addDanger("Error loading portfolio", StringConstants.getErrorNotificationText("while opening the switch page"), NotificationDuration.Long);
-            this.navigateToDashboard();
+            this.ShowMessage("Error loading portfolio", "while opening the switch page")
         }
+    }
+
+    private ShowMessage(title: string, message: string) {
+        this.notifications.addDanger(title, StringConstants.getErrorNotificationText(message), NotificationDuration.Long);
+        this.navigateToDashboard();
     }
 
     public recalculateSwitch(currentInstrumentDetail: SwitchInstrumentDetail) {

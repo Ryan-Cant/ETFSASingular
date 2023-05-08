@@ -62,7 +62,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
             });
         }
         return breadcrumbList;
-    }    
+    }
 
     public render() {
         const viewModel = this.viewModel,
@@ -70,34 +70,34 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
             portfolioBalance = viewModel.portfolioBalance,
             hasInvestments = !portfolioBalance || portfolioBalance.hasInvestments,
             isFicad = viewModel.investorInfo?.ficaVerified;
-            
+
         return (
             <div>
                 <div className="dashboard-header">
                     <InvestmentSelectionComponent />
-                
-                    {portfolioBalance && 
+
+                    {portfolioBalance &&
                         (
                             <div className="dashboard-top-right">
                                 <InfoIcon className="mr-2" toolTip={"Internal Rate of Return (IRR).\nPlease see FAQs for more details."} />
                                 <span className={"mr-2 fa " + (portfolioBalance.irr < 0 ? "fa-arrow-down text-negative" : "fa-arrow-up text-positive")} />
                                 <span className="irr-value mr-3">
-                                    {NumberUtils.format(Math.abs(portfolioBalance.irr/100), Misc.NumberFormat.PercentDecimals)}
+                                    {NumberUtils.format(Math.abs(portfolioBalance.irr / 100), Misc.NumberFormat.PercentDecimals)}
                                 </span>
                                 <Neo.Button disabled={!isFicad} tooltip={isFicad ? "" : StringConstants.notFicadTooltip} variant="info" onClick={() => this.navigation.navigateToView(ProductView)}>Invest</Neo.Button>
                             </div>
                         )
                     }
                 </div>
-                
+
                 {portfolioData &&
                     <div>
-                        {!hasInvestments && 
+                        {!hasInvestments &&
                             <div className="dashboard-invest-now">
                                 <div>
                                     <img src={openBox} alt="Invest Now" />
                                 </div>
-                                
+
                                 <Neo.Button disabled={!isFicad} tooltip={isFicad ? "" : StringConstants.notFicadTooltip} className="mt-3" onClick={() => this.navigation.navigateToView(ProductView)}>Invest Now</Neo.Button>
                             </div>}
 
@@ -105,52 +105,71 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                             <>
                                 {!viewModel.viewType && this.renderPortfolioSummary(portfolioData, portfolioBalance)}
                                 {viewModel.viewType &&
-                                <>
-                                    <div className="mt-3 mb-5">
-                                        <BreadCrumb rootItem={{label: "Home", link: "/"}} />
-                                    </div>
+                                    <>
+                                        <div className="mt-3 mb-5">
+                                            <BreadCrumb rootItem={{ label: "Home", link: "/" }} />
+                                        </div>
 
-                                    {!portfolioBalance && <ETLoader />}
+                                        {!portfolioBalance && <ETLoader />}
 
-                                    {portfolioBalance &&
-                                        <>
-                                            {viewModel.viewType === DashboardViewType.ETPs && 
-                                                <ETPGrid viewModel={viewModel} data={portfolioData} balance={portfolioBalance} 
-                                                onWithdraw={instrumentCode => this.viewParams.setValues({viewType: DashboardViewType.Withdrawal, instrumentCode: instrumentCode })}
-                                                onSwitch={instrumentCode => this.viewParams.setValues({viewType: DashboardViewType.Switch, instrumentCode: instrumentCode })}
-                                                onPurchase={instrumentCode => this.navigation.navigateToView(PurchaseView, { instrumentCode: instrumentCode })} />
-                                            }
+                                        {portfolioBalance &&
+                                            <>
+                                                {viewModel.viewType === DashboardViewType.ETPs &&
+                                                    <ETPGrid viewModel={viewModel} data={portfolioData} balance={portfolioBalance}
+                                                        onWithdraw={instrumentCode => this.viewParams.setValues({ viewType: DashboardViewType.Withdrawal, instrumentCode: instrumentCode })}
+                                                        onSwitch={instrumentCode => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: instrumentCode })}
+                                                        onPurchase={instrumentCode => this.navigation.navigateToView(PurchaseView, { instrumentCode: instrumentCode })} />
+                                                }
 
-                                            {viewModel.viewType === DashboardViewType.Withdrawal && viewModel.withdrawCashVM !== null &&
-                                                <WithdrawCash viewModel={viewModel.withdrawCashVM}/>
-                                            }
+                                                {viewModel.viewType === DashboardViewType.Withdrawal && viewModel.withdrawCashVM !== null &&
+                                                    <WithdrawCash viewModel={viewModel.withdrawCashVM} />
+                                                }
 
-                                            {viewModel.viewType === DashboardViewType.Switch && viewModel.switchVM !== null &&
-                                                <Switch viewModel={viewModel.switchVM}/>
-                                            }
+                                                {viewModel.viewType === DashboardViewType.Switch && viewModel.switchVM !== null &&
+                                                    <Switch viewModel={viewModel.switchVM} />
+                                                }
 
-                                            {viewModel.viewType === DashboardViewType.Distributions && 
-                                                <DistributionGrid viewModel={viewModel}/>
-                                            }
-                                        </>}
-                                </>}
+                                                {viewModel.viewType === DashboardViewType.Distributions &&
+                                                    <DistributionGrid viewModel={viewModel} />
+                                                }
+                                            </>}
+                                    </>}
                             </>}
                     </div>}
             </div>
         )
     }
 
+    private renderCashCardLinks(hasPendingSwitch: boolean) {
+
+        return (
+            <div className="row mt-5">
+                <div className="col-md-6">
+                    <ClickLink className='text-left'
+                        disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingSwitch}
+                        onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{!hasPendingSwitch ? "Switch" : "Pending Switch"}
+                    </ClickLink>
+                </div>
+                <div className="col-md-6">
+                    <ClickLink className='text-right' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>SEE DIVIDENDS & FEES</ClickLink>
+                </div>
+            </div>
+        );
+    }
+
     private renderPortfolioSummary(data: AppPortfolioData, balance: PortfolioBalance | null) {
 
         const allocationByClass = data.assetAllocationByClass;
-
+       const shareCash = balance?.instruments.find(c => c.isCashInstrument);
+        let hasPendingSwitch = (shareCash && shareCash.valuePending !== 0) ?? false;
+  
         return (
             <div className="mt-4">
                 <div className="dashboard-value-summary">
                     <Neo.GridLayout md={2} xl={4} withGaps>
                         {this.getValueSummary("ETPs", etpIcon, balance?.availableBalance, <ClickLink onClick={() => this.viewParams.viewType.value = DashboardViewType.ETPs}>SEE ALL ETPs</ClickLink>)}
-                        {this.getValueSummary("Total contributions to date", calendarIcon, balance?.netContributions)}
-                        {this.getValueSummary("Cash", cashIcon, balance?.cashAvailable, <ClickLink onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>SEE DIVIDEND AND FEE TRANSACTIONS</ClickLink>)}
+                {this.getValueSummary("Total contributions to date", calendarIcon, balance?.netContributions)}
+                        {this.getValueSummary("Cash", cashIcon, balance?.cashAvailable, this.renderCashCardLinks(hasPendingSwitch))}
                         {this.getValueSummary("Total value of investments", valueIcon, balance?.totalBalance)}
                     </Neo.GridLayout>
                 </div>
@@ -161,7 +180,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                             <LineChart data={data} />
                         </div>
                         <div className="col-md-6 col-xl-3">
-                            {allocationByClass && 
+                            {allocationByClass &&
                                 <div className="content-box grey">
                                     <h4>Asset Allocation</h4>
                                     <PieChart graphData={allocationByClass} animate />
@@ -179,18 +198,18 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                     <small>{header}</small>
                     <img src={icon} alt={header} />
                 </div>
-                <div className="value">
-                    {value === undefined && <ETLoader />}
-                    {value !== undefined &&
-                        <>
-                            {value === 0 ? "-" : NumberUtils.format(value, Misc.NumberFormat.CurrencyDecimals)}
-                        </>}
-                </div>
-                {link && 
-                    <div className="text-right mt-2">
-                        {link}
-                    </div>}
+            <div className="value">
+                {value === undefined && <ETLoader />}
+                {value !== undefined &&
+                    <>
+                        {value === 0 ? "-" : NumberUtils.format(value, Misc.NumberFormat.CurrencyDecimals)}
+                    </>}
             </div>
+            {link &&
+              <div className="text-right mt-2">
+                {link}
+              </div>}
+          </div>
         )
     }
 }
