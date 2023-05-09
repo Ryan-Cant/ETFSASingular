@@ -209,6 +209,7 @@
     const ValidDocumentTypes = [1, 2, 5, 10];
 
     var AuthorisationIcon = function (doc) {
+
       if (doc.AuthType._latestValue && doc.AuthType._latestValue === 1) {
         return '../Singular/Images/IconAuth.png';
       } else if (doc.AuthType._latestValue && doc.AuthType._latestValue === 2) {
@@ -224,6 +225,7 @@
       } else if (doc.AuthType() === 0 && doc.PreApprovedBy() === ViewModel.currentUserID()) {
         return '../Images/blue-tick.png';
       }
+
     }
 
     var HideRejectionReason = function (doc) {

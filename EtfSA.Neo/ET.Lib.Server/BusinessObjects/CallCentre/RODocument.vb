@@ -46,7 +46,7 @@ Namespace CallCentre.Documents
     ''' Gets the Document Type value
     ''' </summary>
     <Display(Name:="Document Type", Description:=""),
-                                                                                    Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.RODocumentTypeList))>
+    Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.RODocumentTypeList))>
     Public Property DocumentTypeID() As Integer
       Get
         Return GetProperty(DocumentTypeIDProperty)
@@ -98,7 +98,7 @@ Namespace CallCentre.Documents
     Public Property Done As Integer = 0 '0=No, 1=Busy, 2=Yes
 
     <Display(Name:="Document Rejection Reason"), Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.RODocumentRejectionReasonList), AutoSetProperties:={"RejectReason"}, AutoSetFromProperties:={"DocumentRejectionReason"}),
-                                                                                     DisplayName("Choose rejection reason")>
+     DisplayName("Choose rejection reason")>
     Public Property DocumentRejectionReasonID As Integer
 
     Public Property RejectReason As String
