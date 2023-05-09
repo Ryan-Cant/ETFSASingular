@@ -209,7 +209,6 @@
     const ValidDocumentTypes = [1, 2, 5, 10];
 
     var AuthorisationIcon = function (doc) {
-
       if (doc.AuthType._latestValue && doc.AuthType._latestValue === 1) {
         return '../Singular/Images/IconAuth.png';
       } else if (doc.AuthType._latestValue && doc.AuthType._latestValue === 2) {
@@ -220,8 +219,10 @@
         return '../Singular/Images/IconError.png';
       } else if (doc.AuthType() && doc.AuthType() === 1) {
         return '../Singular/Images/IconAuth.png';
-      } else {
+      } else if (doc.AuthType() && doc.AuthType() === 2) {
         return '../Singular/Images/IconError.png';
+      } else if (doc.AuthType() === 0 && doc.PreApprovedBy() === ViewModel.currentUserID()) {
+        return '../Images/blue-tick.png';
       }
     }
 
@@ -238,6 +239,10 @@
 
     var CanAuthoriseDocumentType = function (doc) {
       if (doc) {
+        if (doc.PreApprovedBy() === ViewModel.currentUserID()) {
+          doc.Done(2);
+          return false;
+        }
         return doc.Done() === 0 && ValidDocumentTypes.indexOf(doc.DocumentTypeID()) !== -1;
       } else {
         return false

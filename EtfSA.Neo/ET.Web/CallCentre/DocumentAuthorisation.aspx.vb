@@ -1,10 +1,8 @@
 ﻿Imports ET.Lib.CallCentre
 Imports ET.Lib.CallCentre.Documents
-Imports ET.Lib.Investors
-Imports System.Linq
-Imports Singular.Web
-Imports System.Windows.Forms
 Imports ET.Lib.CommonData.Enums
+Imports ET.Lib.Investors
+Imports Singular.Web
 
 Public Class DocumentAuthorisation
   Inherits ETPageBase(Of DocumentAuthorisationVM)
@@ -30,6 +28,12 @@ Public Class DocumentAuthorisationVM
   Public Property FetchInvestor As Integer
 
   Public Property UserIsInRollInd As Boolean
+
+  Public ReadOnly Property currentUserID As Integer
+    Get
+      Return Singular.Security.CurrentIdentity.UserID
+    End Get
+  End Property
 
   Protected Overrides Sub Setup()
     MyBase.Setup()
@@ -115,9 +119,9 @@ Public Class DocumentAuthorisationVM
     End If
 
     Dim cProc As New Singular.CommandProc(
-      "CmdProcs.cmdCheckForDuplicates",
-      {"@EmailAddress", "@IDNo", "@UserName", "@InvestorID"},
-      {investor.EmailAddress, investor.IDNo, investor.UserName, investor.InvestorID})
+                                      "CmdProcs.cmdCheckForDuplicates",
+                                      {"@EmailAddress", "@IDNo", "@UserName", "@InvestorID"},
+                                      {investor.EmailAddress, investor.IDNo, investor.UserName, investor.InvestorID})
     cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
 
     Dim result = cProc.Execute()
@@ -259,9 +263,9 @@ Public Class DocumentAuthorisationVM
 
             'Update the document.
             Dim cProc As New Singular.CommandProc(
-              "UpdProcs.UpdROCallCentreInvestorDocumentList",
-              {"@InvestorDocumentID", "@AuthType", "@RejectReason", "@UserID", "@BranchCode", "@AccountNo", "@BankID"},
-              {InvestorDocumentID, AuthType, RejectReason, Singular.Security.CurrentIdentity.UserID, BranchCode, AccNo, BankID})
+                              "UpdProcs.UpdROCallCentreInvestorDocumentList",
+                              {"@InvestorDocumentID", "@AuthType", "@RejectReason", "@UserID", "@BranchCode", "@AccountNo", "@BankID"},
+                              {InvestorDocumentID, AuthType, RejectReason, Singular.Security.CurrentIdentity.UserID, BranchCode, AccNo, BankID})
             cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
 
             cProc = cProc.Execute
@@ -278,12 +282,12 @@ Public Class DocumentAuthorisationVM
 
   Public Function RefreshLock() As Singular.Web.Result
     Return New Singular.Web.Result(
-    Sub()
+                                    Sub()
 
-      Dim cProc As New Singular.CommandProc("CmdProcs.cmdRefreshDocumentLocks", "@UserID", Singular.Security.CurrentIdentity.UserID)
-      cProc.Execute()
+                                      Dim cProc As New Singular.CommandProc("CmdProcs.cmdRefreshDocumentLocks", "@UserID", Singular.Security.CurrentIdentity.UserID)
+                                      cProc.Execute()
 
-    End Sub)
+                                    End Sub)
   End Function
 
 End Class

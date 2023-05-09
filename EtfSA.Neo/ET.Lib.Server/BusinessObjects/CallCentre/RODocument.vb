@@ -1,6 +1,4 @@
 ﻿' Generated 23 Jul 2014 13:06 - Singular Systems Object Generator Version 2.1.661
-Imports Csla
-Imports Csla.Serialization
 Imports Csla.Data
 Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
@@ -48,7 +46,7 @@ Namespace CallCentre.Documents
     ''' Gets the Document Type value
     ''' </summary>
     <Display(Name:="Document Type", Description:=""),
-    Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.RODocumentTypeList))>
+                                                                                    Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.RODocumentTypeList))>
     Public Property DocumentTypeID() As Integer
       Get
         Return GetProperty(DocumentTypeIDProperty)
@@ -100,10 +98,12 @@ Namespace CallCentre.Documents
     Public Property Done As Integer = 0 '0=No, 1=Busy, 2=Yes
 
     <Display(Name:="Document Rejection Reason"), Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.RODocumentRejectionReasonList), AutoSetProperties:={"RejectReason"}, AutoSetFromProperties:={"DocumentRejectionReason"}),
-     DisplayName("Choose rejection reason")>
+                                                                                     DisplayName("Choose rejection reason")>
     Public Property DocumentRejectionReasonID As Integer
 
     Public Property RejectReason As String
+
+    Public Property PreApprovedBy As Integer?
 
 #End Region
 
@@ -201,6 +201,7 @@ Namespace CallCentre.Documents
         'End If
         mIsIDDocument = .GetBoolean(9)
         LoadProperty(CreatedByProperty, Singular.Misc.ZeroNothing(.GetInt32(10)))
+        PreApprovedBy = Singular.Misc.ZeroNothing(.GetInt32(11))
       End With
 
       MarkAsChild()
