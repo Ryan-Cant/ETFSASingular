@@ -513,16 +513,23 @@ Namespace API.GlobalAPI
 
       Public Shared Function GetContract(contractSummary As ContractSummary) As Get_Contract
 
-        Dim link = contractSummary.links.Where(Function(f) f.Key = "self").FirstOrDefault.Value
-        Dim [error] As String = ""
-        If Not String.IsNullOrEmpty(link) Then
-          Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET, [error])
-          If String.IsNullOrEmpty([error]) AndAlso Not String.IsNullOrEmpty(result) Then
-            Dim e = System.Web.Helpers.Json.Decode(result)
-            Return New Get_Contract(e.number, e.id.split(":")(3), e.product_name, Singular.Dates.Parse(e.commencement_date, "yyyy-MM-dd"), e.status, e.links)
+        Try
+          Dim link = contractSummary.links.Where(Function(f) f.Key = "self").FirstOrDefault.Value
+          Dim [error] As String = ""
+
+          If Not String.IsNullOrEmpty(link) Then
+            Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET, [error])
+            If String.IsNullOrEmpty([error]) AndAlso Not String.IsNullOrEmpty(result) Then
+              Dim e = System.Web.Helpers.Json.Decode(result)
+              Return New Get_Contract(e.number, e.id.split(":")(3), e.product_name, Singular.Dates.Parse(e.commencement_date, "yyyy-MM-dd"), e.status, e.links)
+            End If
           End If
-        End If
-        Return Nothing
+
+          Return Nothing
+        Catch ex As Exception
+          Web.WebError.LogError(ex)
+          Return Nothing
+        End Try
 
       End Function
 
