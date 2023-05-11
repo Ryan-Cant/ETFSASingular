@@ -527,6 +527,7 @@ Namespace API.GlobalAPI
 
           Return Nothing
         Catch ex As Exception
+          Web.WebError.LogError(ex)
           Return Nothing
         End Try
 
