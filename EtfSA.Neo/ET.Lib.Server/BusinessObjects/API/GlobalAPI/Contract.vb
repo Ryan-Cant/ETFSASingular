@@ -297,7 +297,6 @@ Namespace API.GlobalAPI
 
     Public Shared Function GetContributions(ContractNumber As String)
 
-
       Dim errorMessage = String.Empty
         Dim result As String = GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{ContractNumber}/contributions", HttpWebRequestType.GET, errorMessage)
         Dim totalNetContributions As Decimal = 0.00
@@ -329,9 +328,6 @@ Namespace API.GlobalAPI
         Return ofDate.Year
       End If
     End Function
-
-
-
 
     Public Shared Function GetValueHistory(criteria As GraphDataCriteria, contract_oid As String) As PortfolioHistory.PortfolioHistory
 
@@ -367,7 +363,6 @@ Namespace API.GlobalAPI
       Public Property NetContributions As Decimal = 0
       Public Property Dividends As Decimal = 0
       Public Property CurrentTaxYearContributions As Decimal = 0
-
 
       <Serializable>
       Public Class InstrumentBalance
