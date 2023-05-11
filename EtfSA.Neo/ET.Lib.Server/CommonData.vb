@@ -416,6 +416,14 @@ Public Class CommonData
 
   End Class
 
+  Public Shadows Class Structures
+    Public Structure TaxYearContributionState
+      Const Done = "Done"
+      Const Busy = "Busy"
+      Const AwaitingCashConfirmation = "Awaiting Cash Confirmation"
+    End Structure
+  End Class
+
   Shared Sub New()
 
     mLists = New ETCachedLists()

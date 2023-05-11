@@ -144,19 +144,20 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
     private getTotalContributionSummary(portfolioTypeID: number, netContributions: number | undefined, taxYearContributions: number | undefined) {
         return (
             <div className="content-box">
-                <div className="header">
-                    <small>Total Contributions to Date</small>
-                    <img src={calendarIcon} alt={'Total contributions to date'} />
-                </div>
-                {this.renderValue(netContributions)}
                 {portfolioTypeID === PortfolioTypes.TaxFree && (
                     <>
                         <div className="header">
-                            <small>Tax Year Contributions ({new Date().getFullYear()})</small>
+                            <small>Current Tax Year Contributions</small>
+                            {portfolioTypeID === PortfolioTypes.TaxFree && <img src={calendarIcon} alt={'Total contributions to date'} /> }
                         </div>
                         {this.renderValue(taxYearContributions)}
                     </>
                 )}
+                <div className="header">
+                    <small>Total Contributions to Date</small>
+                    {portfolioTypeID !== PortfolioTypes.TaxFree && <img src={calendarIcon} alt={'Total contributions to date'} /> }
+                </div>
+                {this.renderValue(netContributions)}
             </div>
         );
     }
@@ -202,9 +203,8 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                 </div>
                 {this.renderValue(value)}
                 {link &&
-                    <div className="mt-2">
-                        {link}
-                    </div>}
+                    <div className="mt-2">{link}</div>
+                }
             </div>
         );
     }
