@@ -89,7 +89,6 @@ Namespace API.GlobalAPI
           [error] = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
         End If
         GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, String.Format("Error: {0}", Json), [error])
-        System.Diagnostics.Debug.Print([error])
 
         Select Case ex.Status
           Case WebExceptionStatus.NameResolutionFailure,
