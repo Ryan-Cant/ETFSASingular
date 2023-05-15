@@ -222,8 +222,10 @@
         return '../Singular/Images/IconAuth.png';
       } else if (doc.AuthType() && doc.AuthType() === 2) {
         return '../Singular/Images/IconError.png';
-      } else if (doc.AuthType() === 0 && doc.PreApprovedBy() === ViewModel.currentUserID()) {
+      } else if (doc.AuthType() === 0 && doc.PreApprovedBy() === ViewModel.CurrentUserID()) {
         return '../Images/blue-tick.png';
+      } else {
+        return '../Singular/Images/IconError.png';
       }
 
     }
@@ -241,7 +243,7 @@
 
     var CanAuthoriseDocumentType = function (doc) {
       if (doc) {
-        if (doc.PreApprovedBy() === ViewModel.currentUserID()) {
+        if (doc.PreApprovedBy() === ViewModel.CurrentUserID()) {
           doc.Done(2);
           return false;
         }
@@ -286,7 +288,7 @@
             ViewModel.CallServerMethod('Update',
               {
                 InvestorDocumentID: doc.InvestorDocumentID(), AuthType: doc.AuthType, RejectReason: doc.RejectReason(),
-                BranchCode: Parent.BranchCode(), AccNo: Parent.AccountNo(), BankID: Parent.BankID(), CreatedBy: doc.CreatedBy()
+                BranchCode: Parent.BranchCode(), AccNo: Parent.AccountNo(), BankID: Parent.BankID(), CreatedBy: doc.CreatedBy(), PreApprovedBy: doc.PreApprovedBy()
               },
               function (args) {
                 if (args.Success) {

@@ -29,7 +29,7 @@ Public Class DocumentAuthorisationVM
 
   Public Property UserIsInRollInd As Boolean
 
-  Public ReadOnly Property currentUserID As Integer
+  Public ReadOnly Property CurrentUserID As Integer
     Get
       Return Singular.Security.CurrentIdentity.UserID
     End Get
@@ -237,7 +237,7 @@ Public Class DocumentAuthorisationVM
 
   End Function
 
-  Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer, CreatedBy As Integer) As Singular.Web.Result
+  Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer, CreatedBy As Integer, PreApprovedBy As Integer?) As Singular.Web.Result
 
     Return New Singular.Web.Result(
       Function()
@@ -253,8 +253,13 @@ Public Class DocumentAuthorisationVM
           '  Next
           'End If
 
-          If AuthType = Documents.AuthTypes.Authorised AndAlso CreatedBy = ET.Lib.Security.ETWebSecurity.CurrentIdentity.UserID Then
-            Return New Singular.Web.Result(False, "You can't authorize a document you added.")
+          If AuthType = Documents.AuthTypes.Authorised Then
+            If CreatedBy = ET.Lib.Security.ETWebSecurity.CurrentIdentity.UserID Then
+              Return New Singular.Web.Result(False, "You can't authorize a document you added.")
+            End If
+            If PreApprovedBy = ET.Lib.Security.ETWebSecurity.CurrentIdentity.UserID Then
+              Return New Singular.Web.Result(False, "You can't authorize a document you pre-authorised.")
+            End If
           End If
 
           If AuthType = Documents.AuthTypes.Rejected AndAlso Singular.Misc.IsNullNothingOrEmpty(RejectReason) Then
