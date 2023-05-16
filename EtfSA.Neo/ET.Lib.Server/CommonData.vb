@@ -416,7 +416,7 @@ Public Class CommonData
 
   End Class
 
-  Public Shadows Class Structures
+  Public Class Structures
     Public Structure TaxYearContributionState
       Const Done = "Done"
       Const Busy = "Busy"
