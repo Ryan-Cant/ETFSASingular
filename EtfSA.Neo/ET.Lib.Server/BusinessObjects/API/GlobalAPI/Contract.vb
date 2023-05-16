@@ -298,9 +298,10 @@ Namespace API.GlobalAPI
     Public Shared Function GetContributions(ContractNumber As String)
 
       Dim errorMessage = String.Empty
-        Dim result As String = GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{ContractNumber}/contributions", HttpWebRequestType.GET, errorMessage)
-        Dim totalNetContributions As Decimal = 0.00
-        Dim currentTaxYearContributions As Decimal = 0.00
+      Dim result As String = GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{ContractNumber}/contributions", HttpWebRequestType.GET, errorMessage)
+      Dim totalNetContributions As Decimal = 0.00
+      Dim currentTaxYearContributions As Decimal = 0.00
+      Dim currentTaxYear = DateHelper.GetTaxYear(Date.Now)
 
       If String.IsNullOrEmpty(errorMessage) AndAlso Not String.IsNullOrEmpty(result) Then
         Dim contributions = (From e In CType(Web.Helpers.Json.Decode(result).elements, Web.Helpers.DynamicJsonArray)
@@ -312,21 +313,11 @@ Namespace API.GlobalAPI
                              Select amount = e.amount.number, taxYear = Integer.Parse(e.tax_year.text))
 
         totalNetContributions = contributions.Sum(Function(c) c.amount)
-          currentTaxYearContributions = contributions.Where(Function(c) c.taxYear = GetFinancialYear(Date.Now)).Sum(Function(c) c.amount)
-        End If
-
-        Return New Tuple(Of Decimal, Decimal)(totalNetContributions, currentTaxYearContributions)
-
-    End Function
-
-    Public Shared Function GetFinancialYear(ofDate As Date)
-      Dim financialYearStartMonth As Integer = 3
-
-      If ofDate.Month >= financialYearStartMonth AndAlso financialYearStartMonth <> 1 Then
-        Return ofDate.Year + 1
-      Else
-        Return ofDate.Year
+        currentTaxYearContributions = contributions.Where(Function(c) c.taxYear = currentTaxYear).Sum(Function(c) c.amount)
       End If
+
+      Return New Tuple(Of Decimal, Decimal)(totalNetContributions, currentTaxYearContributions)
+
     End Function
 
     Public Shared Function GetValueHistory(criteria As GraphDataCriteria, contract_oid As String) As PortfolioHistory.PortfolioHistory

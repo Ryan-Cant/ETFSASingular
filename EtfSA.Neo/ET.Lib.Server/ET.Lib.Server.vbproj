@@ -311,6 +311,7 @@
     <Compile Include="CommonData.vb" />
     <Compile Include="BusinessObjects\Documents\DocumentHelper.vb" />
     <Compile Include="BrokerConnectionException.vb" />
+    <Compile Include="Helpers\DateHelper.vb" />
     <Compile Include="Helpers\IDChecker.vb" />
     <Compile Include="Helpers\MimeTypeHandler.vb" />
     <Compile Include="Helpers\MySqlEmbeddedResource.vb" />
