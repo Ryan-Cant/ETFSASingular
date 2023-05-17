@@ -134,28 +134,6 @@ Namespace Investors
 
     End Property
 
-    Private mCurrentTaxYearContributions As Decimal = 0D
-    ''' <summary>
-    ''' Gets the current tax contributions
-    ''' </summary>
-    <Display(Name:="Current Tax Year Contributions", Description:="")>
-    Public ReadOnly Property CurrentTaxYearContributions As Decimal Implements ITauPortfolio.CurrentTaxYearContributions
-      Get
-        Return mCurrentTaxYearContributions
-      End Get
-    End Property
-
-    Private mTotalContributions As Decimal = 0D
-    ''' <summary>
-    ''' Gets the total contributions to date
-    ''' </summary>
-    <Display(Name:="Total Contributions", Description:="")>
-    Public ReadOnly Property TotalContributions As Decimal Implements ITauPortfolio.TotalContributions
-      Get
-        Return mTotalContributions
-      End Get
-    End Property
-
     Public Shared ContractCreatedDateProperty As PropertyInfo(Of Date?) = RegisterProperty(Of Date?)(Function(c) c.ContractCreatedDate, "Contract Created Date")
     ''' <summary>
     ''' Initially this was populated when a contract was created for onborading ComputerShare investors but this is now populated when the system detects that a contract exists in Tau. 
