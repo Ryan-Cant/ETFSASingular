@@ -6,5 +6,7 @@
   Property TermsAcceptedDate As DateTime?
   Property ClosedDate As DateTime?
   Property ReinvestDividends As Boolean
+  ReadOnly Property CurrentTaxYearContributions As Decimal
+  ReadOnly Property TotalContributions As Decimal
 
 End Interface

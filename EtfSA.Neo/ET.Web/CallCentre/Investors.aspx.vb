@@ -1,4 +1,6 @@
-﻿Public Class InvestorEdit
+﻿Imports ET.Lib.Investors.ReadOnly
+
+Public Class InvestorEdit
   Inherits ETPageBase(Of InvestorsVM)
 
   Public Class InvestorsVM
@@ -31,6 +33,19 @@
     <Singular.Web.WebCallable()>
     Public Shared Function SaveInvestor(SelectedInvestor As [Lib].Investors.Investor)
       Return SelectedInvestor.TrySave(GetType([Lib].Investors.InvestorList))
+    End Function
+
+    <Singular.Web.WebCallable>
+    Public Shared Function FetchContributions(InvestorID As Integer, ROPortfolioList As List(Of ROPortfolio))
+      Try
+        For Each p As ROPortfolio In ROPortfolioList
+          Dim ic As Tuple(Of Decimal, Decimal) = ET.Lib.Integration.InvestorIntegration.GetInvestorContributions(InvestorID, p.PortfolioTypeID)
+          p.SetContributions(ic.Item1, ic.Item2)
+        Next
+        Return ROPortfolioList
+      Catch ex As Exception
+        Return New Singular.Web.Result(True, "Error fetching contributions")
+      End Try
     End Function
 
   End Class

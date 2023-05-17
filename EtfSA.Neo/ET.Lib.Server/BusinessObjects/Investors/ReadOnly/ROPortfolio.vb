@@ -130,6 +130,28 @@ Namespace Investors.ReadOnly
       End Get
     End Property
 
+    Private mCurrentTaxYearContributions As Decimal = 0D
+    ''' <summary>
+    ''' Gets the current tax contributions
+    ''' </summary>
+    <Display(Name:="Current Tax Year Contributions", Description:="")>
+    Public ReadOnly Property CurrentTaxYearContributions As Decimal Implements ITauPortfolio.CurrentTaxYearContributions
+      Get
+        Return mCurrentTaxYearContributions
+      End Get
+    End Property
+
+    Private mTotalContributions As Decimal = 0D
+    ''' <summary>
+    ''' Gets the total contributions to date
+    ''' </summary>
+    <Display(Name:="Total Contributions", Description:="")>
+    Public ReadOnly Property TotalContributions As Decimal Implements ITauPortfolio.TotalContributions
+      Get
+        Return mTotalContributions
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -145,6 +167,11 @@ Namespace Investors.ReadOnly
       Return Me.PortfolioTypeID.ToString()
 
     End Function
+
+    Public Sub SetContributions(TotalContributions As Decimal, TaxYearContributions As Decimal)
+      mTotalContributions = TotalContributions
+      mCurrentTaxYearContributions = TaxYearContributions
+    End Sub
 
 #End Region
 
