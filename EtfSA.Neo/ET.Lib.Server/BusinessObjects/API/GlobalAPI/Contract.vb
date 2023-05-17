@@ -83,17 +83,11 @@ Namespace API.GlobalAPI
 
     End Sub
 
-    Private Shared Function GetContractSummaries(IDNo As String) As List(Of ContractSummary)
-
-      Return Get_ContractSummaryList.GetContractSummaries(IDNo)
-
-    End Function
-
     Public Shared Function GetContractSummary(IDNo As String, PortfolioTypeID As Integer) As ContractSummary
 
       Try
         Dim product_name As String = GlobalAPI.GetProductName(PortfolioTypeID)
-        Dim ContractSummaries As List(Of ContractSummary) = (From s As ContractSummary In GetContractSummaries(IDNo)
+        Dim ContractSummaries As List(Of ContractSummary) = (From s As ContractSummary In Get_ContractSummaryList.GetContractSummaries(IDNo)
                                                              Where s.product = product_name
                                                              Order By s.commencement_date Descending
                                                              Select s).ToList
@@ -145,7 +139,7 @@ Namespace API.GlobalAPI
 
       Dim Mapping = New Dictionary(Of Integer, ContractSummary)
 
-      Dim Contracts = GetContractSummaries(Identity.InvestorIDNo).OrderByDescending(Function(c) c.commencement_date)
+      Dim Contracts = Get_ContractSummaryList.GetContractSummaries(Identity.InvestorIDNo).OrderByDescending(Function(c) c.commencement_date)
       For Each Contract In Contracts
         Dim PortfolioType = GlobalAPI.GetPortfolioTypeIdFromProductName(Contract.product)
         If PortfolioType <> -1 AndAlso Not Mapping.ContainsKey(PortfolioType) Then
@@ -165,6 +159,12 @@ Namespace API.GlobalAPI
 
     Public Shared Function CheckContract(Investor As ITauInvestor, Portfolio As ITauPortfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False,
                                                Optional ByRef contractSummary As ContractSummary = Nothing) As Boolean
+
+      'In the case where we have previously determined that a contract exists, we need to set AutoAdd to false to minimise the chances of creating duplicate contract should a network error occur.
+      If Portfolio.ContractCreatedDate IsNot Nothing Then
+        AutoAdd = False
+      End If
+
       Try
         If contractSummary Is Nothing Then contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
 
@@ -182,10 +182,13 @@ Namespace API.GlobalAPI
             'check again if the contractSummary has been created
             System.Threading.Thread.Sleep(1000)
             contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
+
             If contractSummary IsNot Nothing Then
               PostFundRaisingStrategy(contractSummary.number)
               ' Set this to true if the contractSummary did not exist and we added it.
               WasAdded = True
+              Investors.Portfolio.MarkPortfolioContractCreated(Portfolio.PortfolioID)
+
               Return True
             End If
           End If
@@ -536,16 +539,23 @@ Namespace API.GlobalAPI
 
       Public Shared Function GetContract(contractSummary As ContractSummary) As Get_Contract
 
-        Dim link = contractSummary.links.Where(Function(f) f.Key = "self").FirstOrDefault.Value
-        Dim [error] As String = ""
-        If Not String.IsNullOrEmpty(link) Then
-          Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET, [error])
-          If String.IsNullOrEmpty([error]) AndAlso Not String.IsNullOrEmpty(result) Then
-            Dim e = System.Web.Helpers.Json.Decode(result)
-            Return New Get_Contract(e.number, e.id.split(":")(3), e.product_name, Singular.Dates.Parse(e.commencement_date, "yyyy-MM-dd"), e.status, e.links)
+        Try
+          Dim link = contractSummary.links.Where(Function(f) f.Key = "self").FirstOrDefault.Value
+          Dim [error] As String = ""
+
+          If Not String.IsNullOrEmpty(link) Then
+            Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET, [error])
+            If String.IsNullOrEmpty([error]) AndAlso Not String.IsNullOrEmpty(result) Then
+              Dim e = System.Web.Helpers.Json.Decode(result)
+              Return New Get_Contract(e.number, e.id.split(":")(3), e.product_name, Singular.Dates.Parse(e.commencement_date, "yyyy-MM-dd"), e.status, e.links)
+            End If
           End If
-        End If
-        Return Nothing
+
+          Return Nothing
+        Catch ex As Exception
+          Web.WebError.LogError(ex)
+          Return Nothing
+        End Try
 
       End Function
 

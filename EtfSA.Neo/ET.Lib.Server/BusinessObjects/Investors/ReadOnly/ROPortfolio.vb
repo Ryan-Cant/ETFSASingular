@@ -124,7 +124,7 @@ Namespace Investors.ReadOnly
     ''' Gets and sets the Contract Created Date value
     ''' </summary>
     <Display(Name:="Contract Created Date", Description:="Date the portfolio was closed, when closing a portfolio, all instruments will be sold.")>
-    Public ReadOnly Property ContractCreatedDate As Date?
+    Public ReadOnly Property ContractCreatedDate As Date? Implements ITauPortfolio.ContractCreatedDate
       Get
         Return GetProperty(ContractCreatedDateProperty)
       End Get
