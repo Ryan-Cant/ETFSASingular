@@ -209,25 +209,17 @@
     const ValidDocumentTypes = [1, 2, 5, 10];
 
     var AuthorisationIcon = function (doc) {
+      let icon = '';
 
-      if (doc.AuthType._latestValue && doc.AuthType._latestValue === 1) {
-        return '../Singular/Images/IconAuth.png';
-      } else if (doc.AuthType._latestValue && doc.AuthType._latestValue === 2) {
-        return '../Singular/Images/IconError.png';
-      } else if (doc.AuthType && doc.AuthType === 1) {
-        return '../Singular/Images/IconAuth.png';
-      } else if (doc.AuthType && doc.AuthType === 2) {
-        return '../Singular/Images/IconError.png';
-      } else if (doc.AuthType() && doc.AuthType() === 1) {
-        return '../Singular/Images/IconAuth.png';
-      } else if (doc.AuthType() && doc.AuthType() === 2) {
-        return '../Singular/Images/IconError.png';
-      } else if (doc.AuthType() === 0 && doc.PreApprovedBy() === ViewModel.CurrentUserID()) {
-        return '../Images/blue-tick.png';
-      } else {
-        return '../Singular/Images/IconError.png';
+      if (doc.AuthType() === 0 && doc.PreApprovedBy() === ViewModel.CurrentUserID()) {
+        icon = '../Images/blue-tick.png';
+      } else if (doc.AuthType() === 1) {
+        icon = '../Singular/Images/IconAuth.png';
+      } else if (doc.AuthType() == 2) {
+        icon = '../Singular/Images/IconError.png';
       }
 
+      return icon
     }
 
     var HideRejectionReason = function (doc) {
@@ -255,11 +247,11 @@
 
     var RejectOrAuthorise = function (doc, authtype) {
       var Action
-      doc.AuthType = authtype
-      if (doc.AuthType == 1) {
+      doc.AuthType(authtype)
+      if (doc.AuthType() == 1) {
         Action = "Authorise"
       }
-      else if (doc.AuthType == 2) {
+      else if (doc.AuthType() == 2) {
         Action = "Reject"
       }
       Singular.ShowMessageQuestion(Action, 'Are you sure you want to ' + Action.toLowerCase() + ' this document?', function () {
@@ -279,15 +271,15 @@
       if (!doc.Done()) {
         if (doc.DocumentTypeID() !== 0) {
           var Parent = doc.GetParent();
-          if (doc.AuthType == 2 && !doc.DocumentRejectionReasonID()) {
+          if (doc.AuthType() == 2 && !doc.DocumentRejectionReasonID()) {
             Singular.ShowMessage('Update', 'Please select a rejected reason.');
-          } else if (doc.AuthType == 1 && doc.DocumentTypeID() == 6 && (!Parent.BranchCode() || !Parent.AccountNo() || !Parent.BankID())) {
+          } else if (doc.AuthType() == 1 && doc.DocumentTypeID() == 6 && (!Parent.BranchCode() || !Parent.AccountNo() || !Parent.BankID())) {
             Singular.ShowMessage('Update', 'Please enter the bank details that are in the document.');
           } else {
             doc.Done(1);
             ViewModel.CallServerMethod('Update',
               {
-                InvestorDocumentID: doc.InvestorDocumentID(), AuthType: doc.AuthType, RejectReason: doc.RejectReason(),
+                InvestorDocumentID: doc.InvestorDocumentID(), AuthType: doc.AuthType(), RejectReason: doc.RejectReason(),
                 BranchCode: Parent.BranchCode(), AccNo: Parent.AccountNo(), BankID: Parent.BankID(), CreatedBy: doc.CreatedBy(), PreApprovedBy: doc.PreApprovedBy()
               },
               function (args) {
