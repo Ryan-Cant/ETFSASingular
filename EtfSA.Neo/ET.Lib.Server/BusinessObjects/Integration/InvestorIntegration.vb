@@ -555,28 +555,21 @@ Namespace Integration
         IRR = GlobalAPI.Contract.GetIRRCalculation(Contract)
       End If
 
-      Dim ROTranSummary As Investors.ROTransactionSummaryList
+      Dim Contributions As Tuple(Of Decimal, Decimal)
 
-      '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
-      Dim NetContributions As Decimal = 0
-      Try
-        ROTranSummary = Investors.ROTransactionSummaryList.GetROTransactionSummaryList(PortfolioData.IDNo, PortfolioData.PortfolioTypeID)
-        NetContributions = ROTranSummary.GetNetAmount()
-      Catch ex As Exception
-        Singular.Web.WebError.LogError(ex, "GetROTransactionSummaryList", "Failed to get Net Contributions Value for Investor ID: " & PortfolioData.IDNo)
-        NetContributions = 0.0
-      End Try
       ' TODO: load dividends in a separate call
 
       If Contract Is Nothing Then
         ContractBalances = New GlobalAPI.Contract.PortfolioBalance
       Else
         ' Get available Balance from Global Take Global's pending trades into account as well.
-        ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Instruments, Contract.id)
+        ContractBalances = GetContractBalances(Instruments, Contract.id)
+        Contributions = GetContributions(Contract.number)
+        ContractBalances.NetContributions = Contributions.Item1
+        ContractBalances.CurrentTaxYearContributions = Contributions.Item2
       End If
 
       ContractBalances.IRR = IRR
-      ContractBalances.NetContributions = NetContributions
 
       If PendingTrades IsNot Nothing Then
         For Each tr In PendingTrades.Where(Function(f) Not String.IsNullOrEmpty(f.self_link) OrElse Singular.Misc.IsNullNothingOrEmpty(f.SubmittedDateTime)) ' ContractBalances.Instruments
@@ -617,7 +610,7 @@ Namespace Integration
             '.CashAvailable += i.ValueTotal ' This is incorrect. 
           End If
         Next
-  
+
         Dim CashInstrumentCode = Singular.SystemSettings.GetSystemSetting(Of GeneralSettings).SellFeeNominatedInstrument.Substring(0, 10)
 
         If CashInstrumentCode IsNot Nothing Then

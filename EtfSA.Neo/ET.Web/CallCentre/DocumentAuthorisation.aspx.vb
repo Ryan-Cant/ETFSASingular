@@ -1,10 +1,8 @@
 ﻿Imports ET.Lib.CallCentre
 Imports ET.Lib.CallCentre.Documents
-Imports ET.Lib.Investors
-Imports System.Linq
-Imports Singular.Web
-Imports System.Windows.Forms
 Imports ET.Lib.CommonData.Enums
+Imports ET.Lib.Investors
+Imports Singular.Web
 
 Public Class DocumentAuthorisation
   Inherits ETPageBase(Of DocumentAuthorisationVM)
@@ -30,6 +28,12 @@ Public Class DocumentAuthorisationVM
   Public Property FetchInvestor As Integer
 
   Public Property UserIsInRollInd As Boolean
+
+  Public ReadOnly Property CurrentUserID As Integer
+    Get
+      Return Singular.Security.CurrentIdentity.UserID
+    End Get
+  End Property
 
   Protected Overrides Sub Setup()
     MyBase.Setup()
@@ -233,7 +237,7 @@ Public Class DocumentAuthorisationVM
 
   End Function
 
-  Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer, CreatedBy As Integer) As Singular.Web.Result
+  Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer, CreatedBy As Integer, PreApprovedBy As Integer?) As Singular.Web.Result
 
     Return New Singular.Web.Result(
       Function()
@@ -249,8 +253,13 @@ Public Class DocumentAuthorisationVM
           '  Next
           'End If
 
-          If AuthType = Documents.AuthTypes.Authorised AndAlso CreatedBy = ET.Lib.Security.ETWebSecurity.CurrentIdentity.UserID Then
-            Return New Singular.Web.Result(False, "You can't authorize a document you added.")
+          If AuthType = Documents.AuthTypes.Authorised Then
+            If CreatedBy = ET.Lib.Security.ETWebSecurity.CurrentIdentity.UserID Then
+              Return New Singular.Web.Result(False, "You can't authorize a document you added.")
+            End If
+            If PreApprovedBy = ET.Lib.Security.ETWebSecurity.CurrentIdentity.UserID Then
+              Return New Singular.Web.Result(False, "You can't authorize a document you pre-authorised.")
+            End If
           End If
 
           If AuthType = Documents.AuthTypes.Rejected AndAlso Singular.Misc.IsNullNothingOrEmpty(RejectReason) Then

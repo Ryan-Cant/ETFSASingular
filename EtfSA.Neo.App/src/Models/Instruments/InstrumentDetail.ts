@@ -88,7 +88,7 @@ export class SwitchInstrumentDetail extends InstrumentDetail {
     public setSwitchTradeValues(parentSwitch: Switch, instrument: Instrument) {
 
         this.setTradeValues(instrument, parentSwitch.tradeCosts);
-        this.amount = Math.round(this.amount * 100) / 100;
+        this.amount = Math.trunc(this.amount * 100) / 100;
         this.minimumTradePercentage = this.minimumTradeValue / parentSwitch.valueAvailable;
         this.minimumPercentageValue = this.minimumRandValue / parentSwitch.valueAvailable;
 

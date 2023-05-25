@@ -25,6 +25,7 @@ import Switch from "../Investor/Trades/Switch";
 import DistributionGrid from './Components/DistributionGrid';
 import ProductView from '../Investor/Trades/Product';
 import PurchaseView from '../Investor/Trades/Purchase';
+import { PortfolioTypes } from '../../Models/Enums/PortfolioTypes';
 
 class DashboardParams {
     viewType = {}
@@ -140,6 +141,27 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
         )
     }
 
+    private getTotalContributionSummary(portfolioTypeID: number, netContributions: number | undefined, taxYearContributions: number | undefined) {
+        return (
+            <div className="content-box">
+                {portfolioTypeID === PortfolioTypes.TaxFree && (
+                    <>
+                        <div className="header">
+                            <small>Current Tax Year Contributions</small>
+                            {portfolioTypeID === PortfolioTypes.TaxFree && <img src={calendarIcon} alt={'Total contributions to date'} /> }
+                        </div>
+                        {this.renderValue(taxYearContributions)}
+                    </>
+                )}
+                <div className="header">
+                    <small>Total Contributions to Date</small>
+                    {portfolioTypeID !== PortfolioTypes.TaxFree && <img src={calendarIcon} alt={'Total contributions to date'} /> }
+                </div>
+                {this.renderValue(netContributions)}
+            </div>
+        );
+    }
+
     private renderCashCardLinks(hasPendingSwitch: boolean) {
         return (
             <div className="row mt-5">
@@ -167,7 +189,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                 <div className="dashboard-value-summary">
                     <Neo.GridLayout md={2} xl={4} withGaps>
                         {this.getValueSummary("ETPs", etpIcon, balance?.availableBalance, <ClickLink onClick={() => this.viewParams.viewType.value = DashboardViewType.ETPs}>SEE ALL ETPs</ClickLink>)}
-                        {this.getValueSummary("Total contributions to date", calendarIcon, balance?.netContributions)}
+                        {this.getTotalContributionSummary(balance?.portfolioTypeID!, balance?.netContributions, balance?.currentTaxYearContributions)}
                         {this.getValueSummary("Cash", cashIcon, balance?.cashAvailable, this.renderCashCardLinks(hasPendingSwitch))}
                         {this.getValueSummary("Total value of investments", valueIcon, balance?.totalBalance)}
                     </Neo.GridLayout>
@@ -197,18 +219,23 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                     <small>{header}</small>
                     <img src={icon} alt={header} />
                 </div>
-                <div className="value">
-                    {value === undefined && <ETLoader />}
-                    {value !== undefined &&
-                        <>
-                            {value === 0 ? "-" : NumberUtils.format(value, Misc.NumberFormat.CurrencyDecimals)}
-                        </>}
-                </div>
+                {this.renderValue(value)}
                 {link &&
-                    <div className="text-right mt-2">
-                        {link}
-                    </div>}
+                    <div className="mt-2">{link}</div>
+                }
             </div>
-        )
+        );
+    }
+
+    private renderValue(value: number | undefined) {
+        return (
+            <div className="value">
+                {value === undefined && <ETLoader />}
+                {value !== undefined &&
+                    <>
+                        {value === 0 ? "-" : NumberUtils.format(value, Misc.NumberFormat.CurrencyDecimals)}
+                    </>}
+            </div>
+        );
     }
 }
