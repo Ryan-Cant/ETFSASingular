@@ -92,7 +92,11 @@ Namespace API.GlobalAPI
       Me.amount = New CommonModels.c_percentage_allocation(amount, IIf(unit_code = "", Instrument.GetAPINodeValue(), unit_code))
       Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
       If ModelPortfolioInstrument Is Nothing Then
-        Me.portfolio = New CommonModels.c_generic_with_id(portfolio_id)
+        If Instrument.CashInd Then
+          Me.portfolio = New CommonModels.c_generic_with_id("portfolio", "Instruments")
+        Else
+          Me.portfolio = New CommonModels.c_generic_with_id(portfolio_id)
+        End If
       Else
         Me.portfolio = New CommonModels.c_generic_with_id("model_portfolio", ModelPortfolioInstrument.InstrumentName)
       End If

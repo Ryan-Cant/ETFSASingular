@@ -141,7 +141,6 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
     }
 
     private renderCashCardLinks(hasPendingSwitch: boolean) {
-
         return (
             <div className="row mt-5">
                 <div className="col-md-6">
@@ -160,15 +159,15 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
     private renderPortfolioSummary(data: AppPortfolioData, balance: PortfolioBalance | null) {
 
         const allocationByClass = data.assetAllocationByClass;
-       const shareCash = balance?.instruments.find(c => c.isCashInstrument);
+        const shareCash = balance?.instruments.find(c => c.isCashInstrument);
         let hasPendingSwitch = (shareCash && shareCash.valuePending !== 0) ?? false;
-  
+
         return (
             <div className="mt-4">
                 <div className="dashboard-value-summary">
                     <Neo.GridLayout md={2} xl={4} withGaps>
                         {this.getValueSummary("ETPs", etpIcon, balance?.availableBalance, <ClickLink onClick={() => this.viewParams.viewType.value = DashboardViewType.ETPs}>SEE ALL ETPs</ClickLink>)}
-                {this.getValueSummary("Total contributions to date", calendarIcon, balance?.netContributions)}
+                        {this.getValueSummary("Total contributions to date", calendarIcon, balance?.netContributions)}
                         {this.getValueSummary("Cash", cashIcon, balance?.cashAvailable, this.renderCashCardLinks(hasPendingSwitch))}
                         {this.getValueSummary("Total value of investments", valueIcon, balance?.totalBalance)}
                     </Neo.GridLayout>
@@ -198,18 +197,18 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                     <small>{header}</small>
                     <img src={icon} alt={header} />
                 </div>
-            <div className="value">
-                {value === undefined && <ETLoader />}
-                {value !== undefined &&
-                    <>
-                        {value === 0 ? "-" : NumberUtils.format(value, Misc.NumberFormat.CurrencyDecimals)}
-                    </>}
+                <div className="value">
+                    {value === undefined && <ETLoader />}
+                    {value !== undefined &&
+                        <>
+                            {value === 0 ? "-" : NumberUtils.format(value, Misc.NumberFormat.CurrencyDecimals)}
+                        </>}
+                </div>
+                {link &&
+                    <div className="text-right mt-2">
+                        {link}
+                    </div>}
             </div>
-            {link &&
-              <div className="text-right mt-2">
-                {link}
-              </div>}
-          </div>
         )
     }
 }

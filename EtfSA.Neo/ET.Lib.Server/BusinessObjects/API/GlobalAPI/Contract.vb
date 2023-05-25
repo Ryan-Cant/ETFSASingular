@@ -248,9 +248,23 @@ Namespace API.GlobalAPI
         If portfolio_values.portfolio_name = "Instruments" Then
           For Each unit_values In portfolio_values.unit_values.elements
             If unit_values.instrument.type = "Share Cash" Then
-              For Each unit_values_ShareChase In unit_values.unit_values.elements
-                pb.CashAvailable += unit_values_ShareChase.value.number
+              Dim CashAvailable = 0D
+              Dim ShareCashBalance = New PortfolioBalance.InstrumentBalance()
+
+              For Each unit_values_ShareCash In unit_values.unit_values.elements
+                CashAvailable += unit_values_ShareCash.value.number
               Next
+
+              With ShareCashBalance
+                .InstrumentCode = unit_values.instrument.code
+                .Instrument = unit_values.instrument.name
+                .IsCashInstrument = 1
+                .ValueAvailable = CashAvailable
+              End With
+
+              pb.Instruments.Add(shareCashBalance)
+              pb.CashAvailable = CashAvailable
+
             Else
               Dim ib = pb.Instruments.Where(Function(f) f.InstrumentCode = unit_values.instrument.code).FirstOrDefault
               If ib Is Nothing Then Continue For
@@ -266,11 +280,7 @@ Namespace API.GlobalAPI
         Else
           Dim ib = pb.Instruments.Where(Function(f) f.Instrument = portfolio_values.portfolio_name).FirstOrDefault
           For Each unit_values In portfolio_values.unit_values.elements
-            If unit_values.instrument.type = "Share Cash" Then
-              For Each unit_values_ShareChase In unit_values.unit_values.elements
-                pb.CashAvailable += unit_values_ShareChase.value.number
-              Next
-            Else
+            If unit_values.instrument.type <> "Share Cash" Then
               If ib Is Nothing Then Continue For
               With ib
                 .UnitsTotal += unit_values.units_total.number
