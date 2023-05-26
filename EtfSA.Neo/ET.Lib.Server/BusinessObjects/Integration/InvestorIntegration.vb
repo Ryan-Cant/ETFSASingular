@@ -7,7 +7,6 @@ Imports ET.Lib.API
 Imports ET.Lib.API.GlobalAPI.Contract
 Imports ET.Lib.Investors
 Imports ET.Lib.Maintenance
-Imports ET.[Lib].SystemSettings
 
 Namespace Integration
 
