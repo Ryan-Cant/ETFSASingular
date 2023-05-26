@@ -66,7 +66,7 @@ export default class DashboardVM extends ETInvestorVMBase {
     public async beginSwitch(instrumentCode: string) {
         this.switchVM = this.registerViewModel(SwitchVM);
         if (this.portfolioBalance !== null) {
-            var currentInstrument  = this.portfolioBalance.instruments.find(c => c.instrumentCode === instrumentCode) ?? null;
+            var currentInstrument = this.portfolioBalance.instruments.find(c => c.instrumentCode === instrumentCode) ?? null;
 
             await this.switchVM.load(currentInstrument);
         }

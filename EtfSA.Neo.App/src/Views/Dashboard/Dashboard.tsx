@@ -148,14 +148,14 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                     <>
                         <div className="header">
                             <small>Current Tax Year Contributions</small>
-                            {portfolioTypeID === PortfolioTypes.TaxFree && <img src={calendarIcon} alt={'Total contributions to date'} /> }
+                            {portfolioTypeID === PortfolioTypes.TaxFree && <img src={calendarIcon} alt={'Total contributions to date'} />}
                         </div>
                         {this.renderValue(taxYearContributions)}
                     </>
                 )}
                 <div className="header">
                     <small>Total Contributions to Date</small>
-                    {portfolioTypeID !== PortfolioTypes.TaxFree && <img src={calendarIcon} alt={'Total contributions to date'} /> }
+                    {portfolioTypeID !== PortfolioTypes.TaxFree && <img src={calendarIcon} alt={'Total contributions to date'} />}
                 </div>
                 {this.renderValue(netContributions)}
             </div>
@@ -172,7 +172,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                     </ClickLink>
                 </div>
                 <div className="col-md-6">
-                    <ClickLink className='text-right' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>SEE DIVIDENDS & FEES</ClickLink>
+              <ClickLink className='text-right' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>SEE DIVIDENDS & FEES</ClickLink>
                 </div>
             </div>
         );
