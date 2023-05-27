@@ -162,19 +162,27 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
         );
     }
 
-    private renderCashCardLinks(hasPendingSwitch: boolean) {
+    private renderCashCardLinks(hasPendingShareCashTransaction: boolean) {
+
         return (
-            <div className="row mt-5">
-                <div className="col-md-6">
-                    <ClickLink className='text-left'
-                        disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingSwitch}
-                        onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{!hasPendingSwitch ? "Switch" : "Pending Switch"}
-                    </ClickLink>
-                </div>
-                <div className="col-md-6">
-              <ClickLink className='text-right' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>SEE DIVIDENDS & FEES</ClickLink>
-                </div>
-            </div>
+            !hasPendingShareCashTransaction
+                ? (
+                    <div className="row mt-5">
+                        <div className="col-md-6">
+                            <ClickLink className='text-left'
+                                disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingShareCashTransaction}
+                                onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{"SWITCH"}
+                            </ClickLink>
+                        </div>
+                        <div className="col-md-6">
+                            <ClickLink className='text-left'
+                                disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingShareCashTransaction}
+                                onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Withdrawal, instrumentCode: this.viewModel.shareCashZAR })}>{"WITHDRAWAL"}
+                            </ClickLink>
+                        </div>
+                    </div>
+                )
+                : <ClickLink className='text-left' onClick={() => {}} disabled={true}>{"PENDING CASH TRANSACTION"}</ClickLink>
         );
     }
 
@@ -191,7 +199,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                         {this.getValueSummary("ETPs", etpIcon, balance?.availableBalance, <ClickLink onClick={() => this.viewParams.viewType.value = DashboardViewType.ETPs}>SEE ALL ETPs</ClickLink>)}
                         {this.getTotalContributionSummary(balance?.portfolioTypeID!, balance?.netContributions, balance?.currentTaxYearContributions)}
                         {this.getValueSummary("Cash", cashIcon, balance?.cashAvailable, this.renderCashCardLinks(hasPendingSwitch))}
-                        {this.getValueSummary("Total value of investments", valueIcon, balance?.totalBalance)}
+                        {this.getValueSummary("Total value of investments", valueIcon, balance?.totalBalance, <ClickLink className='text-right' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>SEE DIVIDENDS & FEES TRANSACTION</ClickLink>)}
                     </Neo.GridLayout>
                 </div>
 
@@ -207,7 +215,8 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                                     <PieChart graphData={allocationByClass} animate />
                                 </div>}
                         </div>
-                    </div>}
+                    </div>
+                }
             </div>
         )
     }

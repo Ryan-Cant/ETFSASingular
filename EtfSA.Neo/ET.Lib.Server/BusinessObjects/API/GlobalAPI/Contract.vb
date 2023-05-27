@@ -271,7 +271,7 @@ Namespace API.GlobalAPI
                 .ValueAvailable = CashAvailable
               End With
 
-              pb.Instruments.Add(shareCashBalance)
+              pb.Instruments.Add(ShareCashBalance)
               pb.CashAvailable = CashAvailable
 
             Else
