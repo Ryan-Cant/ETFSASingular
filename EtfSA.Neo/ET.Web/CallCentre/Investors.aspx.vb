@@ -44,7 +44,7 @@ Public Class InvestorEdit
         Next
         Return ROPortfolioList
       Catch ex As Exception
-        Return New Singular.Web.Result(True, "Error fetching contributions")
+        Return New Singular.Web.Result(False, "Error fetching contributions")
       End Try
     End Function
 
