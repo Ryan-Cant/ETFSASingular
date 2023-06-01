@@ -25,11 +25,11 @@ import Switch from "../Investor/Trades/Switch";
 import DistributionGrid from './Components/DistributionGrid';
 import ProductView from '../Investor/Trades/Product';
 import PurchaseView from '../Investor/Trades/Purchase';
-import { PortfolioTypes } from '../../Models/Enums/PortfolioTypes';
+import { PortfolioType } from '../../Models/Enums/PortfolioType';
 
 class DashboardParams {
-    viewType = {}
-    instrumentCode = {}
+    viewType = {};
+    instrumentCode = {};
 }
 
 @observer
@@ -138,24 +138,24 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                             </>}
                     </div>}
             </div>
-        )
+        );
     }
 
     private getTotalContributionSummary(portfolioTypeID: number, netContributions: number | undefined, taxYearContributions: number | undefined) {
         return (
             <div className="content-box">
-                {portfolioTypeID === PortfolioTypes.TaxFree && (
+                {portfolioTypeID === PortfolioType.TaxFree && (
                     <>
                         <div className="header">
                             <small>Current Tax Year Contributions</small>
-                            {portfolioTypeID === PortfolioTypes.TaxFree && <img src={calendarIcon} alt={'Total contributions to date'} />}
+                            {portfolioTypeID === PortfolioType.TaxFree && <img src={calendarIcon} alt={'Total contributions to date'} />}
                         </div>
                         {this.renderValue(taxYearContributions)}
                     </>
                 )}
                 <div className="header">
                     <small>Total Contributions to Date</small>
-                    {portfolioTypeID !== PortfolioTypes.TaxFree && <img src={calendarIcon} alt={'Total contributions to date'} />}
+                    {portfolioTypeID !== PortfolioType.TaxFree && <img src={calendarIcon} alt={'Total contributions to date'} />}
                 </div>
                 {this.renderValue(netContributions)}
             </div>
@@ -168,11 +168,11 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                 <div className="col-md-6">
                     <ClickLink className='text-left'
                         disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingSwitch}
-                        onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{!hasPendingSwitch ? "Switch" : "Pending Switch"}
+                        onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{!hasPendingSwitch ? "SWITCH" : "PENDING SWITCH"}
                     </ClickLink>
                 </div>
                 <div className="col-md-6">
-              <ClickLink className='text-right' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>SEE DIVIDENDS & FEES</ClickLink>
+                    <ClickLink className='text-right' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>SEE DIVIDENDS & FEES</ClickLink>
                 </div>
             </div>
         );
@@ -181,8 +181,13 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
     private renderPortfolioSummary(data: AppPortfolioData, balance: PortfolioBalance | null) {
 
         const allocationByClass = data.assetAllocationByClass;
-        const shareCash = balance?.instruments.find(c => c.isCashInstrument);
-        let hasPendingSwitch = (shareCash && shareCash.valuePending !== 0) ?? false;
+        let valuePending = 0;
+
+        if (balance) {
+            valuePending = balance.instruments
+                .filter(c => c.isCashInstrument)
+                .reduce((sum, currentValue) => sum + currentValue.valuePending, 0);
+        }
 
         return (
             <div className="mt-4">
@@ -190,7 +195,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                     <Neo.GridLayout md={2} xl={4} withGaps>
                         {this.getValueSummary("ETPs", etpIcon, balance?.availableBalance, <ClickLink onClick={() => this.viewParams.viewType.value = DashboardViewType.ETPs}>SEE ALL ETPs</ClickLink>)}
                         {this.getTotalContributionSummary(balance?.portfolioTypeID!, balance?.netContributions, balance?.currentTaxYearContributions)}
-                        {this.getValueSummary("Cash", cashIcon, balance?.cashAvailable, this.renderCashCardLinks(hasPendingSwitch))}
+                        {this.getValueSummary("Cash", cashIcon, balance?.cashAvailable, this.renderCashCardLinks(valuePending !== 0))}
                         {this.getValueSummary("Total value of investments", valueIcon, balance?.totalBalance)}
                     </Neo.GridLayout>
                 </div>
@@ -209,7 +214,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                         </div>
                     </div>}
             </div>
-        )
+        );
     }
 
     private getValueSummary(header: string, icon: string, value?: number, link?: JSX.Element) {

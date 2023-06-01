@@ -41,35 +41,35 @@ export default class SwitchVM extends Views.ViewModelBase {
 
     public async load(portfolioInstrumentBalance: PortfolioInstrumentBalance | null) {
         if (portfolioInstrumentBalance !== null) {
-            let instrumentResult = await this.taskRunner.waitFor(this.instrumentApiClient.getTradeableInstrumentList(this.currentInvestorService.investorData!.selectedPortfolio!.portfolioTypeID));
-            let switchInstrument  = this.toInstruments.find(c => c.instrumentID === this.currentSwitch.instrumentID_From);
+            this.setCurrentSwitch(await this.taskRunner.waitFor(this.appDataCache.tradeCosts.getDataAsync()), portfolioInstrumentBalance);
+            var instrumentResult = await this.taskRunner.waitFor(this.instrumentApiClient.getTradeableInstrumentList(this.currentSwitch.portfolioTypeID));
 
             this.toInstruments.set(instrumentResult.data);
-            this.setCurrentSwitch(await this.taskRunner.waitFor(this.appDataCache.tradeCosts.getDataAsync()), portfolioInstrumentBalance);
+            var switchInstrument = this.toInstruments.find(c => c.instrumentID === this.currentSwitch.instrumentID_From);
             this.hasTradeCosts = portfolioInstrumentBalance.hasTradeCosts;
-
-            if (!portfolioInstrumentBalance.isCashInstrument) {
-                // Remove Instrument_From from the available switch instruments
-                if (switchInstrument) {
-                    this.toInstruments.remove(switchInstrument);
-                } else {
-                    this.ShowMessage("Error loading instrument", "while loading this instrument")
-                }
+            
+            // Remove Instrument_From from the available switch instruments
+            if (switchInstrument) {
+                this.toInstruments.remove(switchInstrument);
+            } else {
+                this.showNotificationAndClose("Error loading instrument", "while loading this instrument");
+                this.navigateToDashboard();
             }
-
+            
             if (!this.investor) {
                 const investorResult = await this.taskRunner.waitFor(this.investorApiClient.getInvestorOTPDetails());
+
                 this.investorOTPDetails = InvestorOTPDetails.fromJSObject<InvestorOTPDetails>(investorResult.data);
                 if (!this.investorOTPDetails) {
-                    this.ShowMessage("Error loading investor", "while opening the switch page")
+                    this.showNotificationAndClose("Error loading investor", "while opening the switch page");
                 }
             }
         } else {
-            this.ShowMessage("Error loading portfolio", "while opening the switch page")
+            this.showNotificationAndClose("Error loading portfolio", "while opening the switch page");
         }
     }
 
-    private ShowMessage(title: string, message: string) {
+    private showNotificationAndClose(title: string, message: string) {
         this.notifications.addDanger(title, StringConstants.getErrorNotificationText(message), NotificationDuration.Long);
         this.navigateToDashboard();
     }
