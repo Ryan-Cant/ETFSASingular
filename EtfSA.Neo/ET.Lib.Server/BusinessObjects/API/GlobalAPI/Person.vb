@@ -186,7 +186,7 @@ Namespace API.GlobalAPI
             End If
           End If
         Catch ex As Exception
-          Web.WebError.LogError(New Exception($"Error updating investor details for IDNo: {i.IDNo}"))
+          Web.WebError.LogError(ex, "API.GlobalAPI.Person.PutPersons", $"IDNo: {i.IDNo}")
         End Try
       Next
 
