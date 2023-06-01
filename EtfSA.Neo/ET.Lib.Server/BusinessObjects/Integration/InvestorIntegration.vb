@@ -594,7 +594,7 @@ Namespace Integration
             ContractBalances.PendingBalance += tr.Amount
           End If
 
-          If roIns.CashInd Then
+          If roIns.CashInd AndAlso tr.Amount < 0 Then
             ContractBalances.CashAvailable += tr.Amount
           End If
         Next
