@@ -53,7 +53,6 @@ export default class SwitchVM extends Views.ViewModelBase {
                 this.toInstruments.remove(switchInstrument);
             } else {
                 this.showNotificationAndClose("Error loading instrument", "while loading this instrument");
-                this.navigateToDashboard();
             }
             
             if (!this.investor) {
