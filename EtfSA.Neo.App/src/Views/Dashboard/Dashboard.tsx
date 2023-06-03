@@ -162,17 +162,21 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
         );
     }
 
-    private renderCashCardLinks(hasPendingSwitch: boolean) {
+    private renderCashCardLinks(hasPendingShareCashTransaction: boolean) {
+
         return (
             <div className="row mt-5">
                 <div className="col-md-6">
                     <ClickLink className='text-left'
-                        disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingSwitch}
-                        onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{!hasPendingSwitch ? "SWITCH" : "PENDING SWITCH"}
+                        disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingShareCashTransaction}
+                        onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{"SWITCH"}
                     </ClickLink>
                 </div>
                 <div className="col-md-6">
-                    <ClickLink className='text-right' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>SEE DIVIDENDS & FEES</ClickLink>
+                    <ClickLink className='text-left'
+                        disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingShareCashTransaction}
+                        onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Withdrawal, instrumentCode: this.viewModel.shareCashZAR })}>{"WITHDRAW"}
+                    </ClickLink>
                 </div>
             </div>
         );
@@ -203,7 +207,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                 {balance &&
                     <div className="row mt-5">
                         <div className="col-md-6 col-xl-9">
-                            <LineChart data={data} />
+                            {/* <LineChart data={data} /> */}
                         </div>
                         <div className="col-md-6 col-xl-3">
                             {allocationByClass &&
