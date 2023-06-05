@@ -19,6 +19,8 @@ import { InvestmentType } from "../../../Models/Registration/Enums/InvestmentTyp
 import { PaymentType } from "../../../Models/Registration/Enums/PaymentType";
 import { PurchaseInstrumentDetail } from "../../../Models/Instruments/InstrumentDetail";
 import SourceOfFunds from "../../../Models/Catalogue/SourceOfFunds";
+import { Cart } from "../../../Models/Cart/Cart";
+import { runInAction } from "mobx";
 
 export default class PurchaseVM extends Views.ViewModelBase {
 
@@ -32,6 +34,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
         private recurringTradeRequestApiClient = AppService.get(Types.ApiClients.RecurringTradeRequestApiClient),
         private otpService = AppService.get(Types.Services.OtpService),
         private tradeRequestApiClient = AppService.get(Types.ApiClients.TradeRequestApiClient),
+        private cartApiClient = AppService.get(Types.ApiClients.CartApiClient),
     ) {
         super(taskRunner);
     }
@@ -45,6 +48,8 @@ export default class PurchaseVM extends Views.ViewModelBase {
     public portfolio: InvestorLinkedPortfolioLookup | null = null;
     public accountInformation: AccountInformationVM | null = null;
     public tradeConfirmation = new TradeConfirmationVM();
+    public cart = new Cart();
+    public purchaseSubmitted = false;
 
     get availableInstruments() {
         return this.instruments.filter(i => i.instrumentID !== -1 && !this.tradeRequest.selectedInstruments.find(c => c.instrumentID === i.instrumentID));
@@ -63,7 +68,6 @@ export default class PurchaseVM extends Views.ViewModelBase {
         this.accountInformation = this.currentInvestorService.investorData?.accountInformationVM!;
         this.instruments = await this.currentInvestorService.portfolioData?.fetchInstruments()!;
 
-        this.preloadInstrument(instrumentCode);
         this.appDataCache.debitOrderDays.get();
         this.appDataCache.sourceOfFunds.get();
 
@@ -80,6 +84,19 @@ export default class PurchaseVM extends Views.ViewModelBase {
             this.tradeRequest.debitOrderDay = this.recurringTradeRequest.debitOrderDay;
             this.tradeRequest.initialSourceOfFundsID = this.recurringTradeRequest.sourceOfFundsID;
             this.tradeRequest.initialSourceOfFundsAdditionalInfo = this.recurringTradeRequest.sourceOfFundsAdditionalInfo;
+        }
+
+        var cartResult = await this.taskRunner.waitFor(this.cartApiClient.getCart(this.portfolio!.portfolioID));
+        if (cartResult.data) {
+            this.cart.set(cartResult.data);
+        }
+
+        if (instrumentCode.length > 0) {
+            this.preloadInstrument(instrumentCode);
+        }
+
+        if (!this.cart.isNew) {
+            runInAction(() => this.setTradeRequestFromCart());
         }
 
         if (!this.investorOTPDetails || !this.accountInformation.investor) {
@@ -121,13 +138,21 @@ export default class PurchaseVM extends Views.ViewModelBase {
         }
     }
 
-    public preloadInstrument(selectedInstrumentCode: string) {
-        let foundInstrument = this.instruments.find(c => c.instrumentCode === selectedInstrumentCode);
+    public preloadInstrument(selectedInstrumentCode: string | null, amount: number = 0, instrumentID: number | null = 0) {
+
+        let foundInstrument: Instrument | undefined;
+
+        if (selectedInstrumentCode) {
+            foundInstrument = this.instruments.find(c => c.instrumentCode === selectedInstrumentCode);
+        } else if (instrumentID) {
+            foundInstrument = this.instruments.find(c => c.instrumentID === instrumentID);
+        }
 
         if (foundInstrument) {
             if (!this.tradeRequest.selectedInstruments.find(c => c.instrumentID === foundInstrument?.instrumentID)) {
                 let instrument = new PurchaseInstrumentDetail();
 
+                instrument.amount = amount;
                 instrument.instrumentID = foundInstrument.instrumentID;
                 instrument.instrument = foundInstrument.instrumentName;
 
@@ -200,8 +225,13 @@ export default class PurchaseVM extends Views.ViewModelBase {
                     ? this.tradeConfirmation.showSuccessModal = true
                     : this.tradeConfirmation.showBankDetails = true;
 
+                this.cartApiClient.deleteCartDetail(this.cart.portfolioID, null)
+
+                this.cart = new Cart();
                 this.tradeRequest = new TradeRequest();
                 this.tradeConfirmation = new TradeConfirmationVM();
+
+                this.purchaseSubmitted = true;
             });
         } else {
             this.notifications.addWarning("Issue during submission of purchase", "Please try again", NotificationDuration.Long);
@@ -219,5 +249,64 @@ export default class PurchaseVM extends Views.ViewModelBase {
         if (!item.requiresAdditionalInfo) {
             this.tradeRequest.sourceOfFundsAdditionalInfo = "";
         }
+    }
+
+    public setTradeRequestFromCart() {
+        this.tradeRequest.debitOrderDay = this.cart.debitOrderDay ?? 0;
+        this.tradeRequest.investmentTypeID = this.cart.investmentType;
+        this.tradeRequest.sourceOfFundsID = this.cart.sourceOfFundsID;
+        this.tradeRequest.isSourceOfFundsAdditionalInfoRequired = this.cart.sourceOfFundsDescriptionRequired;
+        this.tradeRequest.sourceOfFundsAdditionalInfo = this.cart.sourceOfFundsDescription;
+        this.tradeRequest.paymentMethodID = this.cart.paymentMethodID;
+
+        if (this.cart.cartDetails.length > 0) {
+            this.cart.cartDetails.forEach(instrument => {
+                this.preloadInstrument(null, instrument.amount, instrument.instrumentID);
+            });
+        } else {
+            this.tradeRequest.ensureAtLeastOneInstrument();
+        }
+
+        this.calculateTradeFees();
+    }
+
+    public checkAndSaveCart() {
+        var validation = this.tradeRequest.validator.getRuleResult(TradeRequest.validTradeRules);
+
+        if (validation!.isValid && this.tradeRequest.isValid) {
+            runInAction(() => this.saveCart());
+            return null;
+        }
+        else {
+            if (!this.purchaseSubmitted) {
+                this.notifications.addDanger("Unable to save information", validation?.errors, NotificationDuration.Standard);
+                return validation?.errors;
+            }
+        }
+        return null;
+    }
+
+    public async saveCart() {
+        if (this.tradeRequest.isDirty) {
+            this.cart.portfolioID = this.currentInvestorService.portfolioData!.portfolio.portfolioID;
+            this.cart.updateFromTradeRequest(this.tradeRequest);
+
+            await this.taskRunner.run(async () => {
+                this.cartApiClient.putCart(this.cart.toJSObject());
+                this.notifications.addSuccess("Information updated", "Investment information updated successfully", NotificationDuration.Standard);
+            });
+        }
+    }
+
+    public async deleteCartDetail(instrumentId: number) {
+        if (instrumentId !== 0) {
+            await this.taskRunner.run(async () => {
+                this.cartApiClient.deleteCartDetail(this.cart.portfolioID, instrumentId)
+                this.notifications.addSuccess("Instrument deleted", "The instrument was successfully deleted", NotificationDuration.Standard);
+                this.cart.cartDetails.removeWithoutTracking(this.cart.cartDetails.find(c => c.instrumentID === instrumentId)!);
+            })
+        }
+
+        this.tradeRequest.ensureAtLeastOneInstrument();
     }
 }

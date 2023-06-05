@@ -17,7 +17,7 @@ export interface ISourceOfFundsApiClient extends Data.IReadApiClient<SourceOfFun
 @injectable()
 export default class SourceOfFundsApiClient extends Data.ReadApiClient<SourceOfFunds, string> implements ISourceOfFundsApiClient {
 
-    constructor (config = AppService.get(Types.Config)) {
+    constructor(config = AppService.get(Types.Config)) {
         super(`${config.apiPath}/SourceOfFunds`);
     }
 

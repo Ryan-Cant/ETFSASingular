@@ -148,43 +148,46 @@ Namespace API.GlobalAPI
         Dim person As New c_person_post(i.FirstName, i.Surname, i.IDNo, i.FirstName(0), i.BirthDate, i.Gender, "English", "Single", i.Title,
                                           i.CellNo, i.EmailAddress, "", "", i.AddressLine1, i.AddressLine2, i.AddressLine3, i.Suburb, i.City, "", i.PostalCode,
                                           country.CountryName, countryOID, passport_number:=IIf(i.IDTypeID = Enums.IDType.Passport, i.IDNo, String.Empty))
+        Try
+          If PersonExists(i.IDNo, "") Then
+            Dim result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "contact_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.contact_details, , False))
 
-        If PersonExists(i.IDNo, "") Then
-          Dim result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "contact_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.contact_details, , False))
+            If Not String.IsNullOrEmpty(result) Then
+              GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+            End If
 
-          If Not String.IsNullOrEmpty(result) Then
-            GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
-          End If
+            result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "personal_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.personal_detail, , False))
+            If Not String.IsNullOrEmpty(result) Then
+              GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+            End If
 
-          result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "personal_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.personal_detail, , False))
-          If Not String.IsNullOrEmpty(result) Then
-            GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
-          End If
+            result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "physical_address"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.physical_address, , False))
+            If Not String.IsNullOrEmpty(result) Then
+              GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+            End If
 
-          result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "physical_address"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.physical_address, , False))
-          If Not String.IsNullOrEmpty(result) Then
-            GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
-          End If
+            If i.HasForeignTaxDetails Then
+              Dim roles = GetRoles(i.IDNo)
+              Dim aeoi = New Models.AutomaticExchangeOfInformation(True, Now.Date.ToString("yyyy-MM-dd"))
+              Dim inputJson = JSonWriter.SerialiseObject(aeoi, , False)
 
-          If i.HasForeignTaxDetails Then
-            Dim roles = GetRoles(i.IDNo)
-            Dim aeoi = New Models.AutomaticExchangeOfInformation(True, Now.Date.ToString("yyyy-MM-dd"))
-            Dim inputJson = JSonWriter.SerialiseObject(aeoi, , False)
+              result = GlobalAPI.GetResponseStreamResult(aeoi.PostMethod(roles.elements(0).id), HttpWebRequestType.POST, inputJson)
 
-            result = GlobalAPI.GetResponseStreamResult(aeoi.PostMethod(roles.elements(0).id), HttpWebRequestType.POST, inputJson)
+              If Not String.IsNullOrEmpty(result) Then
+                GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
+              End If
+            End If
+
+            Dim taxResidenceConfiguration = New Investor.c_tax_residence_configuration(i.TaxNumber, countryOID)
+            result = GlobalAPI.GetResponseStreamResult(taxResidenceConfiguration.PostMethod(GetInvestorOID(i.IDNo)), HttpWebRequestType.POST, JSonWriter.SerialiseObject(taxResidenceConfiguration, , False))
 
             If Not String.IsNullOrEmpty(result) Then
               GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
             End If
           End If
-
-          Dim taxResidenceConfiguration = New Investor.c_tax_residence_configuration(i.TaxNumber, countryOID)
-          result = GlobalAPI.GetResponseStreamResult(taxResidenceConfiguration.PostMethod(GetInvestorOID(i.IDNo)), HttpWebRequestType.POST, JSonWriter.SerialiseObject(taxResidenceConfiguration, , False))
-
-          If Not String.IsNullOrEmpty(result) Then
-            GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
-          End If
-        End If
+        Catch ex As Exception
+          Web.WebError.LogError(ex, "API.GlobalAPI.Person.PutPersons", $"IDNo: {i.IDNo}")
+        End Try
       Next
 
     End Sub

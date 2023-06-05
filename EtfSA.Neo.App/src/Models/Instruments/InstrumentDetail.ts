@@ -5,6 +5,7 @@ import { Switch, TradeRequest } from '../Base/TradeRequest';
 import Instrument from "./Instrument";
 
 class InstrumentDetail extends ModelBase {
+
     public instrumentID: number = 0;
 
     @Attributes.Float()
@@ -59,7 +60,7 @@ class InstrumentDetail extends ModelBase {
             this.minimumRandValue = tradeCosts.modelPortfolioMinimumTradeValue;
             this.minimumEstimatedUnits = 0; // model portfolios won't have a buy price, thus the estimated units shouldn't be validated
         }
-        
+
         this.minimumTradeValue = this.minimumRandValue;
         this.minimumRandValue = this.minimumRandValue > instrument.buyPrice ? this.minimumRandValue : instrument.buyPrice;
     }
@@ -87,7 +88,7 @@ export class SwitchInstrumentDetail extends InstrumentDetail {
     public setSwitchTradeValues(parentSwitch: Switch, instrument: Instrument) {
 
         this.setTradeValues(instrument, parentSwitch.tradeCosts);
-        this.amount = Math.round(this.amount * 100) / 100;
+        this.amount = Math.trunc(this.amount * 100) / 100;
         this.minimumTradePercentage = this.minimumTradeValue / parentSwitch.valueAvailable;
         this.minimumPercentageValue = this.minimumRandValue / parentSwitch.valueAvailable;
 

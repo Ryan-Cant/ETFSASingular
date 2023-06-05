@@ -1,5 +1,5 @@
-import { EnumHelper, Misc, NumberUtils } from "@singularsystems/neo-core";
-import { Neo, NeoGrid, Views } from "@singularsystems/neo-react";
+import { EnumHelper, Misc, NumberUtils, Validation } from "@singularsystems/neo-core";
+import { Neo, NeoGrid, Routing, Views } from "@singularsystems/neo-react";
 import { observer } from "mobx-react";
 import React from "react";
 import { TradeRequest } from "../../../Models/Base/TradeRequest";
@@ -28,6 +28,15 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
         super("Buys", PurchaseVM, props);
     }
 
+    async beforeRouteChanged(props: Routing.IRouteChangedProps) {
+        if (!this.viewModel.purchaseSubmitted) {
+            var errorInfo = this.viewModel.checkAndSaveCart();
+            if (errorInfo) {
+                props.leavePrompt = "Leaving without fixing the following issues will result in not saving your information: " + errorInfo;
+            }
+        }
+    }
+
     public getBreadCrumbList() {
         const breadcrumbs = super.getBreadCrumbList();
 
@@ -40,9 +49,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
     }
 
     protected async viewParamsUpdated() {
-        if (this.viewParams.instrumentCode.value) {
-            await this.viewModel.load(this.viewParams.instrumentCode.asString());
-        }
+        await this.viewModel.load(this.viewParams.instrumentCode.asString() === "none" ? "" : this.viewParams.instrumentCode.asString());
     }
 
     render() {
@@ -53,60 +60,70 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
         return (
             <div className="transaction-page">
                 <BreadCrumb rootItem={{ label: "Home", link: "/" }} />
-                <div className="title">You are investing in:</div>
+                <div className="search-btn row">
+                    <div className="title col-10">You are investing in:</div>
+                    <div className="col-2">
+                        <Neo.Button variant="info" className="mr-2" tooltip={"Go to search"} onClick={() => viewModel.navigateToDashboard(false)}>
+                            <div className="icon-btn">
+                                <span>Search</span>
+                                <i className="fa fa-search-plus" />
+                            </div>
+                        </Neo.Button>
+                    </div>
+                </div>
                 <div className="page-container">
                     <div className="row">
                         <div className="col-md-9">
-                            <div className="row">
-                                <div className="fieldset-content-box ml-3 col-3" key={viewModel.tradeRequest.meta.investmentTypeID.uniqueID}>
-                                    <label>{"Investment Type"}</label>
-                                    <fieldset>
-                                        <Neo.RadioList
-                                            key={viewModel.tradeRequest.meta.investmentTypeID.uniqueID}
-                                            bind={viewModel.tradeRequest.meta.investmentTypeID}
-                                            radioList={{ enumType: InvestmentType }}
-                                        />
-                                    </fieldset>
-                                </div>
-                                <div className="fieldset-content-box ml-4 col-3">
-                                    <label>{viewModel.tradeRequest.investmentTypeID === InvestmentType.OnceOffInvestment ? "Payment Type" : "Debit Order Date"}</label>
-                                    {viewModel.tradeRequest.investmentTypeID === InvestmentType.OnceOffInvestment
-                                        ?
+                            <Neo.Form model={viewModel.tradeRequest} onSubmit={() => viewModel.beginTradeConfirmation()} validationDisplayMode={Validation.DisplayMode.Always}>
+                                <div className="row">
+                                    <div className="fieldset-content-box ml-3 col-3" key={viewModel.tradeRequest.meta.investmentTypeID.uniqueID}>
+                                        <label>{"Investment Type"}</label>
                                         <fieldset>
                                             <Neo.RadioList
-                                                key={viewModel.tradeRequest.meta.paymentMethodID.uniqueID}
-                                                bind={viewModel.tradeRequest.meta.paymentMethodID}
-                                                radioList={{ enumType: PaymentType }}
+                                                key={viewModel.tradeRequest.meta.investmentTypeID.uniqueID}
+                                                bind={viewModel.tradeRequest.meta.investmentTypeID}
+                                                radioList={{ enumType: InvestmentType }}
                                             />
                                         </fieldset>
-                                        :
+                                    </div>
+                                    <div className="fieldset-content-box ml-4 col-3">
+                                        <label>{viewModel.tradeRequest.investmentTypeID === InvestmentType.OnceOffInvestment ? "Payment Type" : "Debit Order Date"}</label>
+                                        {viewModel.tradeRequest.investmentTypeID === InvestmentType.OnceOffInvestment
+                                            ?
+                                            <fieldset>
+                                                <Neo.RadioList
+                                                    key={viewModel.tradeRequest.meta.paymentMethodID.uniqueID}
+                                                    bind={viewModel.tradeRequest.meta.paymentMethodID}
+                                                    radioList={{ enumType: PaymentType }}
+                                                />
+                                            </fieldset>
+                                            :
+                                            <fieldset>
+                                                <Neo.RadioList
+                                                    key={viewModel.tradeRequest.meta.debitOrderDay.uniqueID}
+                                                    bind={viewModel.tradeRequest.meta.debitOrderDay}
+                                                    radioList={{ items: debitOrderDays, valueMember: "dayOfMonth", displayMember: "description" }}
+                                                />
+                                            </fieldset>
+                                        }
+                                    </div>
+                                    <div className="fieldset-content-box ml-3 col-5" key={viewModel.tradeRequest.meta.sourceOfFundsID.uniqueID}>
+                                        <label>{"Source of Funds"}</label>
                                         <fieldset>
-                                            <Neo.RadioList
-                                                key={viewModel.tradeRequest.meta.debitOrderDay.uniqueID}
-                                                bind={viewModel.tradeRequest.meta.debitOrderDay}
-                                                radioList={{ items: debitOrderDays, valueMember: "dayOfMonth", displayMember: "description" }}
-                                            />
+                                            <Neo.FormGroup bind={viewModel.tradeRequest.meta.sourceOfFundsID}
+                                                select={{
+                                                    items: viewModel.appDataCache.sourceOfFunds.currentData,
+                                                    displayMember: "sourceOfFundsName",
+                                                    onItemSelected: (i) => viewModel.setSourceOfFundsValues(i!)
+                                                }} suppressLabel />
+                                            <Neo.FormGroup bind={viewModel.tradeRequest.meta.sourceOfFundsAdditionalInfo} placeholder={viewModel.sourceOfFundPlaceholder} hidden={!viewModel.showFreeTextInput} label="Source of Funds additional info" />
                                         </fieldset>
-                                    }
+                                    </div>
                                 </div>
-                                <div className="fieldset-content-box ml-3 col-5" key={viewModel.tradeRequest.meta.sourceOfFundsID.uniqueID}>
-                                    <label>{"Source of Funds"}</label>
-                                    <fieldset>
-                                        <Neo.FormGroup bind={viewModel.tradeRequest.meta.sourceOfFundsID}
-                                            select={{
-                                                items: viewModel.appDataCache.sourceOfFunds.currentData,
-                                                displayMember: "sourceOfFundsName",
-                                                onItemSelected: (i) => viewModel.setSourceOfFundsValues(i!)
-                                            }} suppressLabel />
-                                        <Neo.FormGroup bind={viewModel.tradeRequest.meta.sourceOfFundsAdditionalInfo} placeholder={viewModel.sourceOfFundPlaceholder} hidden={!viewModel.showFreeTextInput} label="Source of Funds additional info" />
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <hr />
-                            <Neo.Form model={viewModel.tradeRequest} onSubmit={() => viewModel.beginTradeConfirmation()}>
-                                <NeoGrid.Grid items={viewModel.tradeRequest.selectedInstruments} addButton={{ text: "Add Instrument", variant: "info" }} className="mb-1">
+                                <hr />
+                                <NeoGrid.Grid items={viewModel.tradeRequest.selectedInstruments} addButton={{ text: "Add Instrument", variant: "info", onClick: () => viewModel.tradeRequest.selectedInstruments.addNew() }} className="mb-1">
                                     {(item, meta) => (
-                                        <NeoGrid.Row>
+                                        <NeoGrid.Row onBlur={async () => (item.instrumentID !== 0 && item.amount > 0) && viewModel.checkAndSaveCart()}>
                                             <NeoGrid.Column bindContext={item.meta.instrumentID} className="column-width-30" label={"Instrument"} alignment={"left"}>
                                                 <Neo.AutoCompleteDropDown
                                                     items={viewModel.availableInstruments}
@@ -132,7 +149,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                             />
                                             <NeoGrid.ButtonColumn
                                                 showDelete
-                                                onClick={() => viewModel.tradeRequest.ensureAtLeastOneInstrument()}
+                                                onClick={() => viewModel.deleteCartDetail(item.meta.instrumentID.value)}
                                                 buttonSize="sm"
                                             />
                                         </NeoGrid.Row>
@@ -176,7 +193,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                     </div>
                 </div>
                 <TradeConfirmationComponent viewModel={viewModel} tradeConfirmationVM={viewModel.tradeConfirmation} />
-            </div>
+            </div >
         );
     }
 }

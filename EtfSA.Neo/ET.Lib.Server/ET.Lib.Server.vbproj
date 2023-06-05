@@ -147,6 +147,10 @@
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerification.vb" />
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerificationList.vb" />
     <Compile Include="BusinessObjects\Integration\InvestorIntegration.vb" />
+    <Compile Include="BusinessObjects\Investors\Cart.vb" />
+    <Compile Include="BusinessObjects\Investors\CartDetail.vb" />
+    <Compile Include="BusinessObjects\Investors\CartDetailList.vb" />
+    <Compile Include="BusinessObjects\Investors\CartList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailDocument.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Documents\InvestorDocumentFile.vb" />
@@ -306,7 +310,7 @@
     <Compile Include="BusinessObjects\Trades\TradeRequestList.vb" />
     <Compile Include="CommonData.vb" />
     <Compile Include="BusinessObjects\Documents\DocumentHelper.vb" />
-    <Compile Include="Helpers\BrokerConnectionException.vb" />
+    <Compile Include="BrokerConnectionException.vb" />
     <Compile Include="Helpers\IDChecker.vb" />
     <Compile Include="Helpers\MimeTypeHandler.vb" />
     <Compile Include="Helpers\MySqlEmbeddedResource.vb" />
@@ -391,6 +395,7 @@
   <ItemGroup>
     <Content Include="Dlls\System.Net.Http.Formatting.dll" />
     <Content Include="SQL Scripts\2.0.10.0\Insert MaxTradeValue System Setting Value.sql" />
+    <Content Include="SQL Scripts\2.0.12\Deleting Payment Method.sql" />
     <Content Include="SQL Scripts\2.0.5.0\ETR-162 20220623.sql" />
     <Content Include="SQL Scripts\2.0.8.0\Create RODistributionList Proc.sql" />
     <Content Include="SQL Scripts\2.0.8.0\Insert Forgot Username Communication Type.sql" />
