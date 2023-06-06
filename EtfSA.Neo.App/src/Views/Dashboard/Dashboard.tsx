@@ -25,7 +25,7 @@ import Switch from "../Investor/Trades/Switch";
 import DistributionGrid from './Components/DistributionGrid';
 import ProductView from '../Investor/Trades/Product';
 import PurchaseView from '../Investor/Trades/Purchase';
-import { PortfolioType } from '../../Models/Enums/PortfolioType';
+import { PortfolioType } from '../../Models/Portfolio/PortfolioType';
 
 class DashboardParams {
     viewType = {};
@@ -148,14 +148,14 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                     <>
                         <div className="header">
                             <small>Current Tax Year Contributions</small>
-                            {portfolioTypeID === PortfolioType.TaxFree && <img src={calendarIcon} alt={'Total contributions to date'} />}
+                            {portfolioTypeID === PortfolioType.TaxFree && <img src={calendarIcon} alt={'Total contributions to date'} /> }
                         </div>
                         {this.renderValue(taxYearContributions)}
                     </>
                 )}
                 <div className="header">
                     <small>Total Contributions to Date</small>
-                    {portfolioTypeID !== PortfolioType.TaxFree && <img src={calendarIcon} alt={'Total contributions to date'} />}
+                    {portfolioTypeID !== PortfolioType.TaxFree && <img src={calendarIcon} alt={'Total contributions to date'} /> }
                 </div>
                 {this.renderValue(netContributions)}
             </div>

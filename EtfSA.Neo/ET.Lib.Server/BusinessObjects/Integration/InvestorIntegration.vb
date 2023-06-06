@@ -737,7 +737,14 @@ Namespace Integration
 
     End Function
 
+    Public Shared Function GetInvestorContributions(InvestorID As Integer, PortfolioTypeID As Integer)
 
+      Dim Investor = Investors.Investor.GetInvestor(InvestorID)
+      Dim Contract = GetContractSummary(Investor.IDNo, PortfolioTypeID)
+
+      Return GetContributions(Contract.number)
+
+    End Function
 #End Region
 
 

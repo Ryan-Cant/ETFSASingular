@@ -206,12 +206,18 @@
 
           With .AddTab("Portfolios")
             With .Helpers.TableFor(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor, False, False)
+              With .AddButton("Fetch Contributions")
+                .AddBinding(Singular.Web.KnockoutBindingString.click, "FetchContributions()")
+                .Style.MarginVH(10, 0)
+              End With
               With .AddChildTable(Of ET.Lib.Investors.ReadOnly.ROPortfolio)(Function(c) c.ROPortfolioList, False, False)
                 .FirstRow.AddReadOnlyColumn(Function(c) c.PortfolioTypeID, 150)
                 .FirstRow.AddReadOnlyColumn(Function(c) c.PrimaryInd, 150).AddClass("align-ind-rows")
                 .FirstRow.AddReadOnlyColumn(Function(c) c.TermsAcceptedDate, 150)
                 .FirstRow.AddReadOnlyColumn(Function(c) c.ClosedDate, 150)
                 .FirstRow.AddReadOnlyColumn(Function(c) c.ReinvestDividends, 150).AddClass("align-ind-rows")
+                .FirstRow.AddReadOnlyColumn(Function(c) c.CurrentTaxYearContributions, 250)
+                .FirstRow.AddReadOnlyColumn(Function(c) c.TotalContributions, 150)
               End With
             End With
           End With
@@ -285,6 +291,16 @@
         }
       }
       return true;
+    }
+
+    function FetchContributions() {
+      ViewModel.CallServerMethod('FetchContributions', { InvestorID: ViewModel.SelectedInvestor().InvestorID(), ROPortfolioList: ViewModel.SelectedInvestor().ROPortfolioList.Serialise(), ShowLoadingBar: true }, function (result) {
+        if (!result.Data) {
+          Singular.AddMessage(1, 'Fetching Investor Contributions', result.ErrorText).Fade(5000);
+        } else {
+          ViewModel.SelectedInvestor().ROPortfolioList.Set(result.Data)
+        }
+      })
     }
 
   </script>
