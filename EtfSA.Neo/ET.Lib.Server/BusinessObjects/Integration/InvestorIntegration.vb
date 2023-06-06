@@ -1191,11 +1191,11 @@ Namespace Integration
 
       Dim GlobalDoc As Object = GlobalAPI.Statement.GetDetailedStatement(ContractId, StartDate, EndDate)
       Select Case PortfolioTypeID
-        Case CommonData.Enums.PortfolioTypeID.Normal
+        Case CommonData.Enums.PortfolioType.Discretionary
           DetailedStatement.DocumentName = "Normal_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
-        Case CommonData.Enums.PortfolioTypeID.TaxFree
+        Case CommonData.Enums.PortfolioType.TaxFree
           DetailedStatement.DocumentName = "TaxFree_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
-        Case CommonData.Enums.PortfolioTypeID.RetirementAnnuity
+        Case CommonData.Enums.PortfolioType.RetirementAnnuity
           DetailedStatement.DocumentName = "RetirementAnnuity_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
       End Select
       If IsNothing(GlobalDoc) Then Return Nothing
