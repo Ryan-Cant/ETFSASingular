@@ -192,6 +192,13 @@ Namespace Integration
     Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, SelectedInstruments As List(Of InstrumentDetail), SourceOfFundsID As Integer?, SourceOfFundsAdditionalInfo As String) As Trades.RecurringTradeRequest
       Try
 
+        If (From selectedInstrument In SelectedInstruments
+            Join instrument In CommonData.Lists.ROInstrumentList On selectedInstrument.InstrumentID Equals instrument.InstrumentID
+            Where instrument.CashInd
+            Select selectedInstrument).Any() Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Cash instruments are not tradeable. Please select another instrument to purchase.")
+        End If
+
         If (SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
           Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
         End If
@@ -337,6 +344,13 @@ Namespace Integration
 
       Try
 
+        If (From selectedInstrument In Purchase.SelectedInstruments
+            Join instrument In CommonData.Lists.ROInstrumentList On selectedInstrument.InstrumentID Equals instrument.InstrumentID
+            Where instrument.CashInd
+            Select selectedInstrument).Any() Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Cash instruments are not tradeable. Please select another instrument to purchase.")
+        End If
+
         If (Purchase.PaymentMethodID = Enums.PaymentMethod.DirectDebit AndAlso Purchase.SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
           Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
         End If
@@ -425,7 +439,10 @@ Namespace Integration
     Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, SwitchToInstrumentDetails As List(Of InstrumentDetail), Amount As Decimal) As Trades.TradeBatch
 
       Try
-        If SwitchToInstrumentDetails.Any(Function(c) CommonData.Lists.ROInstrumentList.Any(Function(i) i.CashInd AndAlso i.InstrumentID = c.InstrumentID)) Then
+        If (From switchToInstrument In SwitchToInstrumentDetails
+            Join instrument In CommonData.Lists.ROInstrumentList On switchToInstrument.InstrumentID Equals instrument.InstrumentID
+            Where instrument.CashInd
+            Select switchToInstrument).Any() Then
           Throw New HttpException(Net.HttpStatusCode.BadRequest, "Cash instruments are not tradeable. Please select another instrument to switch to.")
         End If
 
