@@ -41,7 +41,7 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
         return (
             <div>
                 <div className="grid-container">
-                    <NeoGrid.Grid items={balance.instruments}>
+                    <NeoGrid.Grid items={balance.instruments.filter(c => !c.isCashInstrument)}>
                         {(item, meta) => (
                             <NeoGrid.Row>
                                 <NeoGrid.Column width={48} hideBelow="md">

@@ -192,6 +192,13 @@ Namespace Integration
     Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, SelectedInstruments As List(Of InstrumentDetail), SourceOfFundsID As Integer?, SourceOfFundsAdditionalInfo As String) As Trades.RecurringTradeRequest
       Try
 
+        If (From selectedInstrument In SelectedInstruments
+            Join instrument In CommonData.Lists.ROInstrumentList On selectedInstrument.InstrumentID Equals instrument.InstrumentID
+            Where instrument.CashInd
+            Select selectedInstrument).Any() Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Cash instruments are not tradeable. Please select another instrument to purchase.")
+        End If
+
         If (SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
           Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
         End If
@@ -337,6 +344,13 @@ Namespace Integration
 
       Try
 
+        If (From selectedInstrument In Purchase.SelectedInstruments
+            Join instrument In CommonData.Lists.ROInstrumentList On selectedInstrument.InstrumentID Equals instrument.InstrumentID
+            Where instrument.CashInd
+            Select selectedInstrument).Any() Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Cash instruments are not tradeable. Please select another instrument to purchase.")
+        End If
+
         If (Purchase.PaymentMethodID = Enums.PaymentMethod.DirectDebit AndAlso Purchase.SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
           Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
         End If
@@ -425,6 +439,12 @@ Namespace Integration
     Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, SwitchToInstrumentDetails As List(Of InstrumentDetail), Amount As Decimal) As Trades.TradeBatch
 
       Try
+        If (From switchToInstrument In SwitchToInstrumentDetails
+            Join instrument In CommonData.Lists.ROInstrumentList On switchToInstrument.InstrumentID Equals instrument.InstrumentID
+            Where instrument.CashInd
+            Select switchToInstrument).Any() Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Cash instruments are not tradeable. Please select another instrument to switch to.")
+        End If
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
@@ -588,9 +608,14 @@ Namespace Integration
               .InstrumentCode = roIns.InstrumentCode
               .ValuePending += tr.Amount
               .UnitsPending += tr.NoOfUnits
+              .IsCashInstrument = roIns.CashInd
             End With
             ContractBalances.Instruments.Add(iNew)
             ContractBalances.PendingBalance += tr.Amount
+          End If
+
+          If roIns.CashInd AndAlso tr.Amount < 0 Then
+            ContractBalances.CashAvailable += tr.Amount
           End If
         Next
       End If
@@ -601,10 +626,8 @@ Namespace Integration
         For Each i In ContractBalances.Instruments
           If i.InstrumentCode = MoneyMarketInstrument.InstrumentCode Then
             .AvailableBalance += -i.ValueAvailable
-            .CashAvailable += i.ValueTotal
           End If
         Next
-
       End With
 
       Return ContractBalances
@@ -1168,11 +1191,11 @@ Namespace Integration
 
       Dim GlobalDoc As Object = GlobalAPI.Statement.GetDetailedStatement(ContractId, StartDate, EndDate)
       Select Case PortfolioTypeID
-        Case CommonData.Enums.PortfolioTypeID.Normal
+        Case CommonData.Enums.PortfolioType.Discretionary
           DetailedStatement.DocumentName = "Normal_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
-        Case CommonData.Enums.PortfolioTypeID.TaxFree
+        Case CommonData.Enums.PortfolioType.TaxFree
           DetailedStatement.DocumentName = "TaxFree_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
-        Case CommonData.Enums.PortfolioTypeID.RetirementAnnuity
+        Case CommonData.Enums.PortfolioType.RetirementAnnuity
           DetailedStatement.DocumentName = "RetirementAnnuity_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
       End Select
       If IsNothing(GlobalDoc) Then Return Nothing

@@ -40,6 +40,7 @@ export default class DashboardVM extends ETInvestorVMBase {
     public withdrawCashVM: WithdrawCashVM | null = null;
     public switchVM: SwitchVM | null = null;
     public distributionExportCriteria: StatementCriteria | null = null;
+    public readonly shareCashZAR = "SHARECASHZAR"
 
     public async initialise() { }
 

@@ -43,31 +43,32 @@ export default class SwitchVM extends Views.ViewModelBase {
         if (portfolioInstrumentBalance !== null) {
             this.setCurrentSwitch(await this.taskRunner.waitFor(this.appDataCache.tradeCosts.getDataAsync()), portfolioInstrumentBalance);
             var instrumentResult = await this.taskRunner.waitFor(this.instrumentApiClient.getTradeableInstrumentList(this.currentSwitch.portfolioTypeID));
+
             this.toInstruments.set(instrumentResult.data);
             var switchInstrument = this.toInstruments.find(c => c.instrumentID === this.currentSwitch.instrumentID_From);
             this.hasTradeCosts = portfolioInstrumentBalance.hasTradeCosts;
-
+            
             // Remove Instrument_From from the available switch instruments
             if (switchInstrument) {
                 this.toInstruments.remove(switchInstrument);
-            } else {
-                this.notifications.addDanger("Error loading instrument", StringConstants.getErrorNotificationText("while loading this instrument"), NotificationDuration.Long);
-                this.navigateToDashboard();
             }
-
+            
             if (!this.investor) {
                 const investorResult = await this.taskRunner.waitFor(this.investorApiClient.getInvestorOTPDetails());
+
                 this.investorOTPDetails = InvestorOTPDetails.fromJSObject<InvestorOTPDetails>(investorResult.data);
                 if (!this.investorOTPDetails) {
-                    this.notifications.addDanger("Error loading investor", StringConstants.getErrorNotificationText("while opening the switch page"), NotificationDuration.Long);
-                    this.navigateToDashboard();
+                    this.showNotificationAndClose("Error loading investor", "while opening the switch page");
                 }
             }
-
         } else {
-            this.notifications.addDanger("Error loading portfolio", StringConstants.getErrorNotificationText("while opening the switch page"), NotificationDuration.Long);
-            this.navigateToDashboard();
+            this.showNotificationAndClose("Error loading portfolio", "while opening the switch page");
         }
+    }
+
+    private showNotificationAndClose(title: string, message: string) {
+        this.notifications.addDanger(title, StringConstants.getErrorNotificationText(message), NotificationDuration.Long);
+        this.navigateToDashboard();
     }
 
     public recalculateSwitch(currentInstrumentDetail: SwitchInstrumentDetail) {

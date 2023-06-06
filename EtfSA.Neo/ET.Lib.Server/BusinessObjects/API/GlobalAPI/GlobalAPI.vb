@@ -204,15 +204,15 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Friend Shared Function GetPortfolioTypeIdFromProductName(ProductName As String) As CommonData.Enums.PortfolioTypeID
+    Friend Shared Function GetPortfolioTypeIdFromProductName(ProductName As String) As CommonData.Enums.PortfolioType
       Dim ApiSettings = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings)
 
       If String.Equals(ProductName, ApiSettings.NormalInvestmentPlanName, StringComparison.OrdinalIgnoreCase) Then
-        Return CommonData.Enums.PortfolioTypeID.Normal
+        Return CommonData.Enums.PortfolioType.Discretionary
       ElseIf String.Equals(ProductName, ApiSettings.TaxFreeSavingsPlanName, StringComparison.OrdinalIgnoreCase) Then
-        Return CommonData.Enums.PortfolioTypeID.TaxFree
+        Return CommonData.Enums.PortfolioType.TaxFree
       ElseIf String.Equals(ProductName, ApiSettings.RetirementAnnuityPlanName, StringComparison.OrdinalIgnoreCase) Then
-        Return CommonData.Enums.PortfolioTypeID.RetirementAnnuity
+        Return CommonData.Enums.PortfolioType.RetirementAnnuity
       End If
 
       Return -1
@@ -224,11 +224,11 @@ Namespace API.GlobalAPI
       Dim product_name As String = ""
 
       Select Case (PortfolioTypeID)
-        Case CommonData.Enums.PortfolioTypeID.Normal
+        Case CommonData.Enums.PortfolioType.Discretionary
           product_name = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).NormalInvestmentPlanName
-        Case CommonData.Enums.PortfolioTypeID.TaxFree
+        Case CommonData.Enums.PortfolioType.TaxFree
           product_name = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).TaxFreeSavingsPlanName
-        Case CommonData.Enums.PortfolioTypeID.RetirementAnnuity
+        Case CommonData.Enums.PortfolioType.RetirementAnnuity
           product_name = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).RetirementAnnuityPlanName
       End Select
       Return product_name
