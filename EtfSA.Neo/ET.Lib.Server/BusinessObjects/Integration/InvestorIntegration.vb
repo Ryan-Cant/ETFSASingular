@@ -425,6 +425,9 @@ Namespace Integration
     Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, SwitchToInstrumentDetails As List(Of InstrumentDetail), Amount As Decimal) As Trades.TradeBatch
 
       Try
+        If SwitchToInstrumentDetails.Any(Function(c) CommonData.Lists.ROInstrumentList.Any(Function(i) i.CashInd AndAlso i.InstrumentID = c.InstrumentID)) Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Cash instruments are not tradeable. Please select another instrument to switch to.")
+        End If
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
