@@ -48,6 +48,20 @@
       return this.ConvertDocumentToResponse(file.Document, file.DocumentName, isAttachment: true, false);
     }
 
+    [HttpGet]
+    [Route("investor-document")]
+    /// <summary>
+    /// Gets a tax certificate
+    /// </summary>
+    public HttpResponseMessage GetTaxCertificate([FromUri] int documentID)
+    {
+      var investorId = ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID ?? throw new InvalidDomainOperationException("Investor linked user requred.");
+
+      var file = Models.Investors.InvestorFile.FetchDocument(investorId, documentID, (int)DocumentType.Investor);
+
+      return ConvertDocumentToResponse(file.Document, file.DocumentName, isAttachment: true, false);
+    }
+
     private async Task<TDocument> ConvertUploadedFileToSingularDocument<TDocument>()
       where TDocument : Singular.Documents.Document, new()
     {

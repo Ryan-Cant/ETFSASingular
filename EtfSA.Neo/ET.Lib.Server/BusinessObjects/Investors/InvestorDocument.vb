@@ -86,17 +86,34 @@ Namespace Investors
         End Property
 
         Public Shared DocumentNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DocumentName, "Document Name")
-        ''' <summary>
-        ''' Gets the Document Name value
-        ''' </summary>
-        <Display(Name:="Document Name", Description:="")>
-        Public ReadOnly Property DocumentName() As String
-            Get
-                Return GetProperty(DocumentNameProperty)
-            End Get
-        End Property
+    ''' <summary>
+    ''' Gets and sets the Document Name value
+    ''' </summary>
+    <Display(Name:="Document Name", Description:="")>
+    Public Property DocumentName() As String
+      Get
+        Return GetProperty(DocumentNameProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(DocumentNameProperty, Value)
+      End Set
+    End Property
 
-        Private mIsBankStatement As Boolean = False
+    Public Shared PortfolioTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.PortfolioTypeID, "Portfolio Type", Nothing)
+    ''' <summary>
+    ''' Gets and sets the Portfolio Type ID
+    ''' </summary>
+    <Display(Name:="Portfolio Type", Description:="")>
+    Public Property PortfolioTypeID() As Integer?
+      Get
+        Return GetProperty(PortfolioTypeIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(PortfolioTypeIDProperty, Value)
+      End Set
+    End Property
+
+    Private mIsBankStatement As Boolean = False
         Public ReadOnly Property IsBankStatement As Boolean
             Get
                 Return mIsBankStatement
@@ -179,9 +196,11 @@ Namespace Investors
         With sdr
           LoadProperty(InvestorDocumentIDProperty, .GetInt32(0))
           LoadProperty(GuidProperty, .GetGuid(1))
-          LoadProperty(InvestorIDProperty, Singular.Misc.ZeroNothing(.GetInt32(2)))
-          LoadProperty(DocumentIDProperty, Singular.Misc.ZeroNothing(.GetInt32(3)))
-          LoadProperty(DocumentTypeIDProperty, Singular.Misc.ZeroNothing(.GetInt32(4)))
+          LoadProperty(InvestorIDProperty, Misc.ZeroNothing(.GetInt32(2)))
+          LoadProperty(DocumentIDProperty, Misc.ZeroNothing(.GetInt32(3)))
+          LoadProperty(DocumentTypeIDProperty, Misc.ZeroNothing(.GetInt32(4)))
+          LoadProperty(DocumentNameProperty, .GetString(5))
+          LoadProperty(PortfolioTypeIDProperty, Misc.NothingDBNull(.GetInt32(6)))
         End With
       End Using
 
@@ -195,9 +214,10 @@ Namespace Investors
       AddPrimaryKeyParam(cm, InvestorDocumentIDProperty)
 
       cm.Parameters.AddWithValue("@RecordUID", Guid)
-      cm.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
+      cm.Parameters.AddWithValue("@InvestorID", Misc.IsNull(Security.ETWebSecurity.CurrentIdentity.InvestorID, GetProperty(InvestorIDProperty)))
       cm.Parameters.AddWithValue("@DocumentID", GetProperty(DocumentIDProperty))
       cm.Parameters.AddWithValue("@DocumentTypeID", GetProperty(DocumentTypeIDProperty))
+      cm.Parameters.AddWithValue("@PortfolioTypeID", GetProperty(PortfolioTypeIDProperty))
 
       Return Sub()
                'Post Save

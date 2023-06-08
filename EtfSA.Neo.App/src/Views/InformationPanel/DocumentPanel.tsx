@@ -28,14 +28,11 @@ export default class DocumentPanel extends React.Component<IDocumentPanelProps> 
                             <h4>Downloads</h4>
 
                             <Neo.Loader task={this.downloadTask}>
-                                {this.renderMainLink("Tax Certificate", () => viewModel.viewTaxCertificate())}
+                                {this.renderMainLink("Tax Certificate", () => viewModel.viewTaxCertificates())}
                                 {this.renderMainLink("Statement", () => viewModel.beginViewStatement())}
-
                                 {this.renderMainLink("Advice Mandate", () => this.downloadDocument(MaintenanceDocumentType.InvestmentAdviceMandate), "fa fa-download")}
-
                                 {portfolioList.find(c => c.portfolioTypeID === PortfolioType.Discretionary) &&
                                     this.renderMainLink("Discretionary Investment Mandate", () => this.downloadDocument(MaintenanceDocumentType.NormalMandate), "fa fa-download")}
-
                                 {portfolioList.find(c => c.portfolioTypeID === PortfolioType.TaxFree) &&
                                     this.renderMainLink("Tax Free Investment Mandate", () => this.downloadDocument(MaintenanceDocumentType.TaxFreeMandate), "fa fa-download")}
                             </Neo.Loader>
@@ -46,10 +43,16 @@ export default class DocumentPanel extends React.Component<IDocumentPanelProps> 
                         </InfoPanelColumn>
 
                         <InfoPanelColumn name="TaxCertificate" renderBackLink>
-                            <h4>Tax Certificate</h4>
-                            <p>
-                                Please contact us to request a tax certificate.
-                            </p>
+                            <h4>Tax Certificates</h4>
+                            <Neo.FormGroup
+                                bind={viewModel.meta.SelectedPortfolioType}
+                                select={{
+                                    items: viewModel.appInvestorData.investor?.portfolioList,
+                                    valueMember: "portfolioTypeID"
+                                }} />
+                            {viewModel.taxCertificates.length === 0
+                                ? <div>No tax certificates available.</div>
+                                : viewModel.taxCertificateListByPortfolio?.map(c => this.renderMainLink(c.documentName, () => viewModel.downloadTaxCertificate(c.documentID), "fa fa-download"))}
                         </InfoPanelColumn>
                     </div>
                 </InfoPanel>
@@ -59,10 +62,10 @@ export default class DocumentPanel extends React.Component<IDocumentPanelProps> 
 
     private renderMainLink(text: string, onClick: () => void, icon?: string) {
         return (
-            <a className="link-with-arrow" href="/" onClick={e => { e.preventDefault(); onClick();}}>
+            <a className="link-with-arrow" href="/" onClick={e => { e.preventDefault(); onClick(); }}>
                 {text} <i className={"fa fa-fw " + (icon ?? "fa-angle-right")} />
             </a>
-        )
+        );
     }
 
     private downloadDocument(documentType: MaintenanceDocumentType) {
@@ -82,11 +85,10 @@ export default class DocumentPanel extends React.Component<IDocumentPanelProps> 
                     <Neo.FormGroup bind={criteria.meta.endDate} />
 
                     <div className="text-right mt-4">
-                        <Neo.Button task={viewModel.statementTask} isSubmit>Download</Neo.Button>
+                        <Neo.Button task={viewModel.downloadTask} isSubmit>Download</Neo.Button>
                     </div>
                 </Neo.Form>
-                
             </div>
-        )
+        );
     }
 }

@@ -14,23 +14,28 @@ export interface IDocumentApiClient {
      * Uploads an investor document.
      * Note: This method returns the url of the api endpoint. It performs no logic.
      * @returns Status.
-     */
+    */
     getInvestorDocumentUploadUrl(): string;
 
     getInvestorDocument(documentType: DocumentType): AxiosPromise<Blob>;
 
     /**
      * Method used to fetch the document from the DB
-     */
+    */
     fetchMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer>;
 
     /**
      * Method used to fetch public maintenance document from the DB
-     */
+    */
     fetchPublicMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer>;
 
     getInstrumentProviderImageUrl(instrumentProviderId: number): string;
 
+    /**
+     * Method used to fetch tax certificate
+    */
+    getTaxCertificate(documentID: number): AxiosPromise<ArrayBuffer>;
+    
     // Client only
 
     readonly allowedInvestorDocumentExtensions: string[];
@@ -46,11 +51,11 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
     }
 
     public fetchMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer> {
-        return this.axios.get(`${this.apiPath}/maintenance-document?MaintenanceDocTypeID=${MaintenanceDocTypeID}`, { responseType: "arraybuffer" })
+        return this.axios.get(`${this.apiPath}/maintenance-document?MaintenanceDocTypeID=${MaintenanceDocTypeID}`, { responseType: "arraybuffer" });
     }
 
     public fetchPublicMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer> {
-        return this.axios.get(`${this.apiPath}/public-maintenance-document?MaintenanceDocTypeID=${MaintenanceDocTypeID}`, { responseType: "arraybuffer" })
+        return this.axios.get(`${this.apiPath}/public-maintenance-document?MaintenanceDocTypeID=${MaintenanceDocTypeID}`, { responseType: "arraybuffer" });
     }
 
     public getInvestorDocumentUploadUrl(): string {
@@ -63,6 +68,10 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
 
     public getInstrumentProviderImageUrl(instrumentProviderId: number) {
         return `${this.apiPath}/instrument-provider-image?instrumentProviderId=${instrumentProviderId}`;
+    }
+
+    public getTaxCertificate(documentID: number): AxiosPromise<ArrayBuffer> {
+        return this.axios.get(`${this.apiPath}/investor-document?documentID=${documentID}`, {responseType: "arraybuffer"});
     }
 
     // Client only

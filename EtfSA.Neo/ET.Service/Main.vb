@@ -27,6 +27,7 @@ Public Class Main
     Me.AddProgram(New TAUSynchronisationScheduleProgram)
     Me.AddProgram(New TradeRequestScheduleProgram)
     Me.AddProgram(New CheckQueryScheduleProgram)
+    Me.AddProgram(New InvestorDocumentImporter)
 
     Dim newCI As System.Globalization.CultureInfo = System.Threading.Thread.CurrentThread.CurrentCulture.Clone()
     newCI.NumberFormat.CurrencyDecimalSeparator = "."
