@@ -72,16 +72,19 @@ Public Class InvestorDocumentImporter
 
           If InvestorContract IsNot Nothing Then
             If Path.GetExtension(FilePath) = ".pdf" Then
-              Dim doc = New TemporaryDocument(Path.GetFileName(FilePath), File.ReadAllBytes(FilePath).ToArray()).SaveToDatabase()
               Dim investor = InvestorList.FirstOrDefault(Function(c) c.IDNo = InvestorContract.IDNo)
 
-              With InvestorDocumentList.AddNew()
-                .InvestorID = investor.InvestorID
-                .DocumentID = doc.DocumentID
-                .DocumentName = doc.DocumentName
-                .DocumentTypeID = CommonData.Enums.DocumentType.TaxCertificate
-                .PortfolioTypeID = If(InvestorContract.PortfolioType = "Discretionary Investment", CommonData.Enums.PortfolioTypeID.Normal, CommonData.Enums.PortfolioTypeID.Normal)
-              End With
+              If investor IsNot Nothing Then
+                Dim doc = New TemporaryDocument(Path.GetFileName(FilePath), File.ReadAllBytes(FilePath).ToArray()).SaveToDatabase()
+
+                With InvestorDocumentList.AddNew()
+                  .InvestorID = investor.InvestorID
+                  .DocumentID = doc.DocumentID
+                  .DocumentName = doc.DocumentName
+                  .DocumentTypeID = CommonData.Enums.DocumentType.TaxCertificate
+                  .PortfolioTypeID = If(InvestorContract.PortfolioType = "Discretionary Investment", CommonData.Enums.PortfolioTypeID.Normal, CommonData.Enums.PortfolioTypeID.Normal)
+                End With
+              End If
             End If
           End If
         Next

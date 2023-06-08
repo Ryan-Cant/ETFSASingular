@@ -44,15 +44,18 @@ export default class DocumentPanel extends React.Component<IDocumentPanelProps> 
 
                         <InfoPanelColumn name="TaxCertificate" renderBackLink>
                             <h4>Tax Certificates</h4>
-                            <Neo.FormGroup
-                                bind={viewModel.meta.SelectedPortfolioType}
-                                select={{
-                                    items: viewModel.appInvestorData.investor?.portfolioList,
-                                    valueMember: "portfolioTypeID"
-                                }} />
+
                             {viewModel.taxCertificates.length === 0
                                 ? <div>No tax certificates available.</div>
-                                : viewModel.taxCertificateListByPortfolio?.map(c => this.renderMainLink(c.documentName, () => viewModel.downloadTaxCertificate(c.documentID), "fa fa-download"))}
+                                : <>
+                                    <Neo.FormGroup
+                                        bind={viewModel.meta.SelectedPortfolioType}
+                                        select={{
+                                            items: viewModel.appInvestorData.investor?.portfolioList,
+                                            valueMember: "portfolioTypeID"
+                                        }} />
+                                    {viewModel.taxCertificateListByPortfolio?.map(c => this.renderMainLink(c.documentName, () => viewModel.downloadTaxCertificate(c.documentID), "fa fa-download"))}
+                                </>}
                         </InfoPanelColumn>
                     </div>
                 </InfoPanel>
