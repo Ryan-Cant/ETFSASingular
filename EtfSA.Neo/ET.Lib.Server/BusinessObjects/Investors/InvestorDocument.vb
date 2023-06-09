@@ -74,18 +74,18 @@ Namespace Investors
       End Set
     End Property
 
-        Public Shared DocumentTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DocumentType, "Document Type")
-        ''' <summary>
-        ''' Gets the Document Type value
-        ''' </summary>
-        <Display(Name:="Document Type", Description:="")>
-        Public ReadOnly Property DocumentType() As String
-            Get
-                Return GetProperty(DocumentTypeProperty)
-            End Get
-        End Property
+    Public Shared DocumentTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DocumentType, "Document Type")
+    ''' <summary>
+    ''' Gets the Document Type value
+    ''' </summary>
+    <Display(Name:="Document Type", Description:="")>
+    Public ReadOnly Property DocumentType() As String
+      Get
+        Return GetProperty(DocumentTypeProperty)
+      End Get
+    End Property
 
-        Public Shared DocumentNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DocumentName, "Document Name")
+    Public Shared DocumentNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.DocumentName, "Document Name")
     ''' <summary>
     ''' Gets and sets the Document Name value
     ''' </summary>
@@ -114,23 +114,23 @@ Namespace Investors
     End Property
 
     Private mIsBankStatement As Boolean = False
-        Public ReadOnly Property IsBankStatement As Boolean
-            Get
-                Return mIsBankStatement
-            End Get
-        End Property
+    Public ReadOnly Property IsBankStatement As Boolean
+      Get
+        Return mIsBankStatement
+      End Get
+    End Property
 
-        Private mIsIDDocument As Boolean = False
-        Public ReadOnly Property IsIDDocument As Boolean
-            Get
-                Return mIsIDDocument
-            End Get
-        End Property
+    Private mIsIDDocument As Boolean = False
+    Public ReadOnly Property IsIDDocument As Boolean
+      Get
+        Return mIsIDDocument
+      End Get
+    End Property
 #End Region
 
 #Region " Methods "
 
-        Protected Overrides Function GetIdValue() As Object
+    Protected Overrides Function GetIdValue() As Object
 
       Return GetProperty(InvestorDocumentIDProperty)
 

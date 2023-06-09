@@ -9,7 +9,6 @@
   using ET.Api.Models.Investors;
 
   [RoutePrefix("api/investor-document")]
-
   public class InvestorDocumentController : APIControllerBase<ET.Lib.Investors.InvestorDocument, ET.Lib.Investors.InvestorDocumentList, InvestorDocument>
   {
     /// <summary>

@@ -12,7 +12,7 @@ export interface IInvestorDocumentApiClient {
     getInvestorDocument(guidString: string): AxiosPromise<Blob>;
 
     /** 
-     * Returns all Investor Documents
+     * Returns Tax Certificates
      */
     getTaxCertificates(): AxiosPromise<Array<Model.PlainTrackedObject<InvestorDocument>>>;
 
