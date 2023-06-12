@@ -158,6 +158,7 @@
     <Compile Include="BusinessObjects\Investors\InvestorForeignTaxList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorHistory.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorHistoryList.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorIdNoLookup.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorStatus.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorStatusList.vb" />
     <Compile Include="BusinessObjects\Investors\PoliticalSensitivity.vb" />

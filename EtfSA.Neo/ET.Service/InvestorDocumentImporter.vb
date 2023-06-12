@@ -39,7 +39,6 @@ Public Class InvestorDocumentImporter
     Dim ImportCount = 0
 
     Try
-      Dim ContractNoList As New List(Of String)
       Dim InvestorContractList As New List(Of Object)
 
       If String.IsNullOrEmpty(ImportPath) Then
@@ -51,13 +50,6 @@ Public Class InvestorDocumentImporter
       End If
 
       If Files.Length > 0 Then
-        For Each FilePath In Files
-          Dim ContractNo = ExtractContractNumber(FilePath)
-
-          If Not String.IsNullOrEmpty(ContractNo) Then
-            ContractNoList.Add(ContractNo)
-          End If
-        Next
 
         Dim cProc As New CommandProc("GetProcs.getInvestorContractList", {}, {}, CommandProc.FetchTypes.DataSet) With {
           .ConnectionString = SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).TauDatabaseConnectionString
@@ -72,7 +64,7 @@ Public Class InvestorDocumentImporter
         )
 
         If InvestorContractList IsNot Nothing Then
-          Dim InvestorList = New ROInvestorLookup().GetInvestorList()
+          Dim InvestorList = New InvestorIdNoLookup().GetInvestorList()
 
           For Each FilePath In Files
             Dim ContractNo = ExtractContractNumber(FilePath)
@@ -124,26 +116,5 @@ Public Class InvestorDocumentImporter
     Return String.Empty
 
   End Function
-
-  Public Class ROInvestorLookup
-    Public Property InvestorID As Integer
-    Public Property IDNo As String
-
-    Public Function GetInvestorList() As List(Of ROInvestorLookup)
-      Dim ReturnList = New List(Of ROInvestorLookup)
-
-      Dim cProc As New CommandProc("[GetProcs].[GetInvestorLookup]", {"@InvestorID", "@IsForImport"}, {Nothing, True}, CommandProc.FetchTypes.DataSet)
-
-      cProc.ExecuteReaderLocal(
-          Sub(sdr)
-            While sdr.Read
-              Data.DataFunctions.PopulateList(Of ROInvestorLookup)(ReturnList, sdr)
-            End While
-          End Sub
-        )
-      Return ReturnList
-
-    End Function
-  End Class
 
 End Class
