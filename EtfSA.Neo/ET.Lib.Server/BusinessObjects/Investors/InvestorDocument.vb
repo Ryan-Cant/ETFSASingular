@@ -1,8 +1,5 @@
 ﻿' Generated 07 Sep 2015 11:15 - Singular Systems Object Generator Version 2.2.677
-Imports Csla
-Imports Csla.Serialization
 Imports Csla.Data
-Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
@@ -10,7 +7,7 @@ Imports System.Data.SqlClient
 
 Namespace Investors
 
-  <Serializable()> _
+  <Serializable()>
   Public Class InvestorDocument
     Inherits ETBusinessBase(Of InvestorDocument)
 
@@ -110,6 +107,16 @@ Namespace Investors
       End Get
       Set(ByVal Value As Integer?)
         SetProperty(PortfolioTypeIDProperty, Value)
+      End Set
+    End Property
+
+    Private mIsFromImport As Boolean = False
+    Public Property IsFromImport() As Boolean
+      Get
+        Return mIsFromImport
+      End Get
+      Set(ByVal Value As Boolean)
+        mIsFromImport = Value
       End Set
     End Property
 
@@ -218,6 +225,11 @@ Namespace Investors
       cm.Parameters.AddWithValue("@DocumentID", GetProperty(DocumentIDProperty))
       cm.Parameters.AddWithValue("@DocumentTypeID", GetProperty(DocumentTypeIDProperty))
       cm.Parameters.AddWithValue("@PortfolioTypeID", GetProperty(PortfolioTypeIDProperty))
+
+      If IsFromImport Then
+        cm.Parameters.AddWithValue("@ApprovedBy", 1)
+        cm.Parameters.AddWithValue("@ApprovedDateTime", Now)
+      End If
 
       Return Sub()
                'Post Save

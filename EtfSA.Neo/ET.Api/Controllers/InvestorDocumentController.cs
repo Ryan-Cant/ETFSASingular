@@ -12,16 +12,6 @@
   public class InvestorDocumentController : APIControllerBase<ET.Lib.Investors.InvestorDocument, ET.Lib.Investors.InvestorDocumentList, InvestorDocument>
   {
     /// <summary>
-    /// This method returns the Investor document based  on the guiString passed as a parameter
-    /// </summary>
-    [HttpGet]
-    [Route("GetInvestorDocument")]
-    public InvestorDocument GetInvestorDocument(string guidString)
-    {
-      return GetItem(ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(Guid.Parse(guidString)).FirstOrDefault());
-    }
-
-    /// <summary>
     /// Returns all Tax Certificates
     /// </summary>
     [HttpGet]

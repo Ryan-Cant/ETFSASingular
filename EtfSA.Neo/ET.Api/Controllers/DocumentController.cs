@@ -51,9 +51,9 @@
     [HttpGet]
     [Route("investor-document")]
     /// <summary>
-    /// Gets a tax certificate
+    /// Gets an investor document by ID
     /// </summary>
-    public HttpResponseMessage GetTaxCertificate([FromUri] int documentID)
+    public HttpResponseMessage GetInvestorDocumentById([FromUri] int documentID)
     {
       var investorId = ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID ?? throw new InvalidDomainOperationException("Investor linked user requred.");
 

@@ -1,5 +1,8 @@
-﻿Imports System.IO
+﻿Imports System.CodeDom
+Imports System.IO
+Imports Csla.Rules
 Imports ET.[Lib]
+Imports ET.Lib.CommonData.Enums
 Imports ET.Lib.Investors
 Imports Singular
 Imports Singular.Documents
@@ -29,73 +32,82 @@ Public Class InvestorDocumentImporter
   Protected Overrides Sub TimeUp()
     WriteProgress($"Importing investor documents")
 
+    ImportPath = Singular.SystemSettings.General.GetSystemSetting(Of ET.Lib.SystemSettings.GeneralSettings).InvestorDocumentsLocalLocation
+    ArchivePath = ImportPath.Replace("Incoming", "Archive")
+
+    Dim Files = Directory.GetFiles(ImportPath)
+    Dim ImportCount = 0
+
     Try
-      ImportPath = Singular.SystemSettings.General.GetSystemSetting(Of ET.Lib.SystemSettings.GeneralSettings).InvestorDocumentsLocalLocation
-      ArchivePath = ImportPath.Replace("Incoming", "Archive")
+      Dim ContractNoList As New List(Of String)
+      Dim InvestorContractList As New List(Of Object)
 
       If String.IsNullOrEmpty(ImportPath) Then
         Throw New Exception("Investor documents folder not found.")
-      End If
-
-      If Not Directory.Exists(ImportPath) Then
-        Directory.CreateDirectory(ImportPath)
       End If
 
       If Not Directory.Exists(ArchivePath) Then
         Directory.CreateDirectory(ArchivePath)
       End If
 
-      Dim InvestorContractList As New List(Of Object)
-      Dim DocumentList As New DocumentList
-      Dim InvestorList As InvestorList
-      Dim InvestorDocumentList As New InvestorDocumentList
-
-      Dim cProc As New CommandProc("GetProcs.getInvestorContractList", {}, {}, CommandProc.FetchTypes.DataSet) With {
-        .ConnectionString = SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).TauDatabaseConnectionString
-      }
-
-      cProc.ExecuteReaderLocal(
-        Sub(sdr)
-          While sdr.Read
-            InvestorContractList.Add(New With {.IDNo = sdr.GetString(0), .ContractNo = sdr.GetString(1), .PortfolioType = sdr.GetString(2)})
-          End While
-        End Sub
-      )
-
-      If InvestorContractList IsNot Nothing Then
-        InvestorList = InvestorList.GetInvestorListAll(False)
-        Dim Files = Directory.GetFiles(ImportPath)
-
+      If Files.Length > 0 Then
         For Each FilePath In Files
-          Dim ContractNumber = ExtractContractNumber(FilePath)
-          Dim InvestorContract = InvestorContractList.FirstOrDefault(Function(c) c.ContractNo = ContractNumber)
+          Dim ContractNo = ExtractContractNumber(FilePath)
 
-          If InvestorContract IsNot Nothing Then
-            If Path.GetExtension(FilePath) = ".pdf" Then
-              Dim investor = InvestorList.FirstOrDefault(Function(c) c.IDNo = InvestorContract.IDNo)
-
-              If investor IsNot Nothing Then
-                Dim doc = New TemporaryDocument(Path.GetFileName(FilePath), File.ReadAllBytes(FilePath).ToArray()).SaveToDatabase()
-
-                With InvestorDocumentList.AddNew()
-                  .InvestorID = investor.InvestorID
-                  .DocumentID = doc.DocumentID
-                  .DocumentName = doc.DocumentName
-                  .DocumentTypeID = CommonData.Enums.DocumentType.TaxCertificate
-                  .PortfolioTypeID = If(InvestorContract.PortfolioType = "Discretionary Investment", CommonData.Enums.PortfolioTypeID.Normal, CommonData.Enums.PortfolioTypeID.Normal)
-                End With
-              End If
-            End If
+          If Not String.IsNullOrEmpty(ContractNo) Then
+            ContractNoList.Add(ContractNo)
           End If
         Next
 
-        With InvestorDocumentList.TrySave()
-          AuthoriseImportedDocuments(.SavedObject)
-          MoveProcessedFiles(.SavedObject, Files.Length)
-        End With
+        Dim cProc As New CommandProc("GetProcs.getInvestorContractList", {}, {}, CommandProc.FetchTypes.DataSet) With {
+          .ConnectionString = SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).TauDatabaseConnectionString
+        }
+
+        cProc.ExecuteReaderLocal(
+          Sub(sdr)
+            While sdr.Read
+              InvestorContractList.Add(New With {.IDNo = sdr.GetString(0), .ContractNo = sdr.GetString(1), .PortfolioTypeID = sdr.GetInt32(2)})
+            End While
+          End Sub
+        )
+
+        If InvestorContractList IsNot Nothing Then
+          Dim InvestorList = New ROInvestorLookup().GetInvestorList()
+
+          For Each FilePath In Files
+            Dim ContractNo = ExtractContractNumber(FilePath)
+            Dim InvestorContract = InvestorContractList.FirstOrDefault(Function(c) c.ContractNo = ContractNo)
+            Dim InvestorDocument As New InvestorDocument
+
+            If InvestorContract IsNot Nothing Then
+              If Path.GetExtension(FilePath) = ".pdf" Then
+                Dim Investor = InvestorList.FirstOrDefault(Function(c) c.IDNo = InvestorContract.IDNo)
+
+                If Investor IsNot Nothing Then
+                  Dim doc = New TemporaryDocument(Path.GetFileName(FilePath), File.ReadAllBytes(FilePath).ToArray()).SaveToDatabase()
+
+                  With InvestorDocument
+                    .InvestorID = Investor.InvestorID
+                    .DocumentID = doc.DocumentID
+                    .DocumentName = doc.DocumentName
+                    .DocumentTypeID = DocumentType.TaxCertificate
+                    .PortfolioTypeID = InvestorContract.PortfolioTypeID
+                    .IsFromImport = True
+                  End With
+
+                  InvestorDocument.TrySave()
+                  File.Move(Path.Combine(ImportPath, doc.DocumentName), Path.Combine(ArchivePath, doc.DocumentName))
+                  ImportCount += 1
+                End If
+              End If
+            End If
+          Next
+        End If
       End If
     Catch ex As Exception
       WriteProgress($"Error downloading investor documents: {Singular.Debug.RecurseExceptionMessage(ex)}", ProgressType.Failure)
+    Finally
+      WriteProgress($"Import complete. {ImportCount} of {Files.Count} documents imported", ProgressType.Success)
     End Try
 
   End Sub
@@ -113,55 +125,25 @@ Public Class InvestorDocumentImporter
 
   End Function
 
-  Private Function AuthoriseImportedDocuments(InvestorDocumentList As InvestorDocumentList)
+  Public Class ROInvestorLookup
+    Public Property InvestorID As Integer
+    Public Property IDNo As String
 
-    Try
-      If InvestorDocumentList IsNot Nothing Then
+    Public Function GetInvestorList() As List(Of ROInvestorLookup)
+      Dim ReturnList = New List(Of ROInvestorLookup)
 
-        Dim cProc As New CommandProc("[UpdProcs].[updInvestorDocument.AuthoriseImport]", {"@InvestorDocumentIDs"}, {GetXMLIDsFromList(InvestorDocumentList, True)}) With {
-        .FetchType = CommandProc.FetchTypes.None
-        }
-        cProc.Execute()
-      End If
-    Catch ex As Exception
-      Throw ex
-    End Try
+      Dim cProc As New CommandProc("[GetProcs].[GetInvestorLookup]", {"@InvestorID", "@IsForImport"}, {Nothing, True}, CommandProc.FetchTypes.DataSet)
 
-    Return Nothing
+      cProc.ExecuteReaderLocal(
+          Sub(sdr)
+            While sdr.Read
+              Data.DataFunctions.PopulateList(Of ROInvestorLookup)(ReturnList, sdr)
+            End While
+          End Sub
+        )
+      Return ReturnList
 
-  End Function
-
-  Private Shared Function GetXMLIDsFromList(ByVal List As Object, ObjectIsID As Boolean) As String
-
-    Dim ds As New DataSet("DataSet")
-
-    ds.Tables.Add("Table")
-    ds.Tables("Table").Columns.Add("ID")
-    ds.Tables("Table").Columns("ID").ColumnMapping = MappingType.Attribute
-
-    For Each obj As Object In List
-      If ObjectIsID Then
-        ds.Tables("Table").Rows.Add(obj)
-      Else
-        ds.Tables("Table").Rows.Add(obj.GetID)
-      End If
-
-    Next
-
-    Return ds.GetXml
-
-  End Function
-
-  Private Sub MoveProcessedFiles(InvestorDocumentList As InvestorDocumentList, TotalNumberOfFiles As Integer)
-
-    If InvestorDocumentList IsNot Nothing Then
-      For Each document In InvestorDocumentList
-        File.Move(Path.Combine(ImportPath, document.DocumentName), Path.Combine(ArchivePath, document.DocumentName))
-      Next
-    End If
-
-    WriteProgress($"Import Successful! { InvestorDocumentList.Count} of {TotalNumberOfFiles} documents imported", ProgressType.Success)
-
-  End Sub
+    End Function
+  End Class
 
 End Class

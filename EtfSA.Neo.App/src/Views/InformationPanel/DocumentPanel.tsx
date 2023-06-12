@@ -4,7 +4,6 @@ import { observer } from 'mobx-react';
 import { InfoPanel, InfoPanelColumn } from '../../App/Components/InfoPanel';
 import { Neo } from '@singularsystems/neo-react';
 import { MaintenanceDocumentType } from '../../Models/Base/Enums/MaintenanceDocumentType';
-import { AppService, Types } from '../../Services/AppService';
 import { PortfolioType } from '../../Models/Portfolio/PortfolioType';
 
 interface IDocumentPanelProps {
@@ -13,8 +12,6 @@ interface IDocumentPanelProps {
 
 @observer
 export default class DocumentPanel extends React.Component<IDocumentPanelProps> {
-
-    private downloadTask = AppService.get(Types.Neo.TaskRunner);
 
     public render() {
         const viewModel = this.props.viewModel,
@@ -27,7 +24,7 @@ export default class DocumentPanel extends React.Component<IDocumentPanelProps> 
                         <InfoPanelColumn name="Home" backToText="Downloads">
                             <h4>Downloads</h4>
 
-                            <Neo.Loader task={this.downloadTask}>
+                            <Neo.Loader task={viewModel.downloadTask}>
                                 {this.renderMainLink("Tax Certificate", () => viewModel.viewTaxCertificates())}
                                 {this.renderMainLink("Statement", () => viewModel.beginViewStatement())}
                                 {this.renderMainLink("Advice Mandate", () => this.downloadDocument(MaintenanceDocumentType.InvestmentAdviceMandate), "fa fa-download")}
@@ -44,18 +41,20 @@ export default class DocumentPanel extends React.Component<IDocumentPanelProps> 
 
                         <InfoPanelColumn name="TaxCertificate" renderBackLink>
                             <h4>Tax Certificates</h4>
-
-                            {viewModel.taxCertificates.length === 0
-                                ? <div>No tax certificates available.</div>
-                                : <>
-                                    <Neo.FormGroup
-                                        bind={viewModel.meta.SelectedPortfolioType}
-                                        select={{
-                                            items: viewModel.appInvestorData.investor?.portfolioList,
-                                            valueMember: "portfolioTypeID"
-                                        }} />
-                                    {viewModel.taxCertificateListByPortfolio?.map(c => this.renderMainLink(c.documentName, () => viewModel.downloadTaxCertificate(c.documentID), "fa fa-download"))}
-                                </>}
+                            
+                            <Neo.Loader task={viewModel.downloadTask}>
+                                {viewModel.taxCertificates.length === 0
+                                    ? <div>No tax certificates available.</div>
+                                    : <>
+                                        <Neo.FormGroup
+                                            bind={viewModel.meta.selectedPortfolioType}
+                                            select={{
+                                                items: viewModel.appInvestorData.investor?.portfolioList,
+                                                valueMember: "portfolioTypeID"
+                                            }} />
+                                        {viewModel.taxCertificateListByPortfolio?.map(c => this.renderMainLink(c.documentName, () => viewModel.downloadTaxCertificate(c.documentID), "fa fa-download"))}
+                                    </>}
+                            </Neo.Loader>
                         </InfoPanelColumn>
                     </div>
                 </InfoPanel>
@@ -72,7 +71,7 @@ export default class DocumentPanel extends React.Component<IDocumentPanelProps> 
     }
 
     private downloadDocument(documentType: MaintenanceDocumentType) {
-        this.props.viewModel.documentApiClient.downloadMaintenanceDocument(documentType, this.downloadTask);
+        this.props.viewModel.documentApiClient.downloadMaintenanceDocument(documentType, this.props.viewModel.downloadTask);
     }
 
     private renderStatementCriteria() {

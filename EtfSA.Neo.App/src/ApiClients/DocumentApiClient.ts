@@ -32,9 +32,9 @@ export interface IDocumentApiClient {
     getInstrumentProviderImageUrl(instrumentProviderId: number): string;
 
     /**
-     * Method used to fetch tax certificate
+     * Method used to fetch investor document by ID
     */
-    getTaxCertificate(documentID: number): AxiosPromise<ArrayBuffer>;
+    getInvestorDocumentById(documentID: number): AxiosPromise<ArrayBuffer>;
     
     // Client only
 
@@ -70,7 +70,7 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
         return `${this.apiPath}/instrument-provider-image?instrumentProviderId=${instrumentProviderId}`;
     }
 
-    public getTaxCertificate(documentID: number): AxiosPromise<ArrayBuffer> {
+    public getInvestorDocumentById(documentID: number): AxiosPromise<ArrayBuffer> {
         return this.axios.get(`${this.apiPath}/investor-document?documentID=${documentID}`, {responseType: "arraybuffer"});
     }
 

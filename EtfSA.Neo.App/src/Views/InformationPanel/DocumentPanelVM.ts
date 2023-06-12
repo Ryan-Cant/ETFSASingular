@@ -15,7 +15,6 @@ export default class DocumentPanelVM extends Views.ViewModelBase {
         private statementApiClient = AppService.get(Types.ApiClients.StatementApiClient),
         public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
         public investorDocumentApiClient = AppService.get(Types.ApiClients.InvestorDocumentApiClient)) {
-
         super(taskRunner);
     }
 
@@ -26,16 +25,16 @@ export default class DocumentPanelVM extends Views.ViewModelBase {
     public downloadTask = AppService.get(Types.Neo.TaskRunner);
 
     @Attributes.Display("Investment Type")
-    public SelectedPortfolioType: number = 0;
+    public selectedPortfolioType: number = 0;
 
     public taxCertificates = new List(InvestorDocument);
 
     get taxCertificateListByPortfolio() {
-        return this.taxCertificates.filter(c => c.portfolioTypeID === this.SelectedPortfolioType);
+        return this.taxCertificates.filter(c => c.portfolioTypeID === this.selectedPortfolioType);
     }
 
     public async viewTaxCertificates() {
-        var result = await this.taskRunner.waitFor(this.investorDocumentApiClient.getTaxCertificates());
+        var result = await this.downloadTask.waitFor(this.investorDocumentApiClient.getTaxCertificates());
 
         this.taxCertificates.set(result.data);
         this.panelController.forward("TaxCertificate");
@@ -55,7 +54,7 @@ export default class DocumentPanelVM extends Views.ViewModelBase {
     }
 
     public async downloadTaxCertificate(documentID: number) {
-        const response = await this.downloadTask.waitFor(this.documentApiClient.getTaxCertificate(documentID));
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocumentById(documentID));
 
         FileUtils.showSaveFile(response);
     }
