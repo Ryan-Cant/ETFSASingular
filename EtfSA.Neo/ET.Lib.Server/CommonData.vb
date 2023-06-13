@@ -414,6 +414,18 @@ Public Class CommonData
       IDNo = 3
     End Enum
 
+    Public Enum DocumentType
+      ID = 1
+      ProofOfAddress = 2
+      BankStatement = 3
+      BankingDetails = 4
+      TaxDocument = 5
+      DebitOrderAuthority = 8
+      ThirdPartyDebitOrderAuthority = 9
+      InvestmentAdvice = 10
+      TaxCertificate = 11
+    End Enum
+
   End Class
 
   Shared Sub New()

@@ -4,13 +4,14 @@ Imports Csla.Serialization
 Imports Csla.Data
 Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
+Imports ET.Api.Models.Enums
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
 #End If
 
 Namespace Investors
 
-  <Serializable()> _
+  <Serializable()>
   Public Class InvestorDocumentList
     Inherits ETBusinessListBase(Of InvestorDocumentList, InvestorDocument)
 
@@ -48,12 +49,14 @@ Namespace Investors
 
 #Region " Data Access "
 
-    <Serializable()> _
+    <Serializable()>
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
       Public GUID As Guid
       Public InvestorID As Integer
+      Public DocumentTypeID As Integer?
+      Public FetchAll As Boolean = False
       Public Sub New()
 
 
@@ -91,6 +94,12 @@ Namespace Investors
 
     End Function
 
+    Public Shared Function GetInvestorDocumentList(InvestorID As Integer, DocumentTypeID As Integer) As InvestorDocumentList
+
+      Return DataPortal.Fetch(Of InvestorDocumentList)(New Criteria() With {.InvestorID = InvestorID, .DocumentTypeID = DocumentTypeID, .FetchAll = True})
+
+    End Function
+
     Public Shared Function GetInvestorDocumentList(ByVal guid As Guid) As InvestorDocumentList
 
       Return DataPortal.Fetch(Of InvestorDocumentList)(New Criteria(guid))
@@ -124,8 +133,12 @@ Namespace Investors
             End If
 
             If Not crit.GUID = Guid.Empty Then
-              cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
+              cm.Parameters.AddWithValue("@RecordUID", Misc.NothingDBNull(crit.GUID))
             End If
+
+            cm.Parameters.AddWithValue("@DocumentTypeID", Misc.NothingDBNull(crit.DocumentTypeID))
+            cm.Parameters.AddWithValue("@FetchAll", crit.FetchAll)
+
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

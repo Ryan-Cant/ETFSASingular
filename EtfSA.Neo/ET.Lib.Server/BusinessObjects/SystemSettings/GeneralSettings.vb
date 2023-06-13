@@ -24,6 +24,9 @@ Namespace SystemSettings
     <Category("3rd Party Banking Settings"), Display(Description:="Alert Email Addresses")>
     Public Property AlertEmailAddresses As String = ""
 
+    <Category("Documents Settings"), Display(Description:="The location where investor documents tp be imported are stored locally.")>
+    Public Property InvestorDocumentsLocalLocation As String = ""
+
 #End Region
 
 #Region " Hyphen Settings "
