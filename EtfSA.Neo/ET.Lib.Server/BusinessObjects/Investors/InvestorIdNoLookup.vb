@@ -1,21 +1,24 @@
-﻿Public Class InvestorIdNoLookup
-  Public Property InvestorID As Integer
-  Public Property IDNo As String
+﻿Namespace Investors
 
-  Public Function GetInvestorList() As List(Of InvestorIdNoLookup)
-    Dim ReturnList = New List(Of InvestorIdNoLookup)
+  Public Class InvestorIdNoLookup
+    Public Property InvestorID As Integer
+    Public Property IDNo As String
 
-    Dim cProc As New CommandProc("[GetProcs].[GetInvestorLookup]", {"@InvestorID", "@IsForImport"}, {Nothing, True}, CommandProc.FetchTypes.DataSet)
+    Public Function GetInvestorList() As List(Of InvestorIdNoLookup)
+      Dim ReturnList = New List(Of InvestorIdNoLookup)
 
-    cProc.ExecuteReaderLocal(
-          Sub(sdr)
-            While sdr.Read
-              Data.DataFunctions.PopulateList(Of InvestorIdNoLookup)(ReturnList, sdr)
-            End While
-          End Sub
-        )
-    Return ReturnList
+      Dim cProc As New CommandProc("[GetProcs].[GetInvestorLookup]", {"@InvestorID", "@IsForImport"}, {Nothing, True}, CommandProc.FetchTypes.DataSet)
 
-  End Function
+      cProc.ExecuteReaderLocal(
+            Sub(sdr)
+              While sdr.Read
+                Data.DataFunctions.PopulateList(Of InvestorIdNoLookup)(ReturnList, sdr)
+              End While
+            End Sub
+          )
+      Return ReturnList
 
-End Class
+    End Function
+  End Class
+
+End Namespace
