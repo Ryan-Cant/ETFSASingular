@@ -28,7 +28,7 @@ Public Class InvestorDocumentImporter
   End Function
 
   Protected Overrides Sub TimeUp()
-    WriteProgress($"Importing investor documents")
+    WriteProgress("Importing investor documents")
 
     ImportPath = Singular.SystemSettings.General.GetSystemSetting(Of ET.Lib.SystemSettings.GeneralSettings).InvestorDocumentsLocalLocation
     ArchivePath = ImportPath.Replace("Incoming", "Archive")
@@ -74,20 +74,27 @@ Public Class InvestorDocumentImporter
                 Dim Investor = InvestorList.FirstOrDefault(Function(c) c.IDNo = InvestorContract.IDNo)
 
                 If Investor IsNot Nothing Then
-                  Dim doc = New TemporaryDocument(Path.GetFileName(FilePath), File.ReadAllBytes(FilePath).ToArray()).SaveToDatabase()
+                  Try
 
-                  With InvestorDocument
-                    .InvestorID = Investor.InvestorID
-                    .DocumentID = doc.DocumentID
-                    .DocumentName = doc.DocumentName
-                    .DocumentTypeID = DocumentType.TaxCertificate
-                    .PortfolioTypeID = InvestorContract.PortfolioTypeID
-                    .IsFromImport = True
-                  End With
+                    Dim doc = New TemporaryDocument(Path.GetFileName(FilePath), File.ReadAllBytes(FilePath).ToArray())
+                    doc.Document.OverridesModifiedBy = 1
+                    doc.SaveToDatabase()
 
-                  InvestorDocument.TrySave()
-                  File.Move(Path.Combine(ImportPath, doc.DocumentName), Path.Combine(ArchivePath, doc.DocumentName))
-                  ImportCount += 1
+                    With InvestorDocument
+                      .InvestorID = Investor.InvestorID
+                      .DocumentID = doc.DocumentID
+                      .DocumentName = doc.DocumentName
+                      .DocumentTypeID = DocumentType.TaxCertificate
+                      .PortfolioTypeID = InvestorContract.PortfolioTypeID
+                      .IsFromImport = True
+                    End With
+
+                    InvestorDocument.TrySave()
+                    File.Move(Path.Combine(ImportPath, doc.DocumentName), Path.Combine(ArchivePath, doc.DocumentName))
+                    ImportCount += 1
+                  Catch ex As Exception
+                    Throw ex
+                  End Try
                 End If
               End If
             End If

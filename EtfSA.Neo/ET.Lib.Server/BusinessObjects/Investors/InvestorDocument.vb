@@ -221,7 +221,7 @@ Namespace Investors
       AddPrimaryKeyParam(cm, InvestorDocumentIDProperty)
 
       cm.Parameters.AddWithValue("@RecordUID", Guid)
-      cm.Parameters.AddWithValue("@InvestorID", Misc.IsNull(Security.ETWebSecurity.CurrentIdentity.InvestorID, GetProperty(InvestorIDProperty)))
+      cm.Parameters.AddWithValue("@InvestorID", Misc.IsNull(Security.ETWebSecurity.CurrentIdentity?.InvestorID, GetProperty(InvestorIDProperty)))
       cm.Parameters.AddWithValue("@DocumentID", GetProperty(DocumentIDProperty))
       cm.Parameters.AddWithValue("@DocumentTypeID", GetProperty(DocumentTypeIDProperty))
       cm.Parameters.AddWithValue("@PortfolioTypeID", GetProperty(PortfolioTypeIDProperty))
