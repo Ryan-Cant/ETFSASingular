@@ -75,7 +75,6 @@ Public Class InvestorDocumentImporter
 
                 If Investor IsNot Nothing Then
                   Try
-
                     Dim doc = New TemporaryDocument(Path.GetFileName(FilePath), File.ReadAllBytes(FilePath).ToArray())
                     doc.Document.OverridesModifiedBy = 1
                     doc.SaveToDatabase()
