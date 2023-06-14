@@ -9,5 +9,6 @@
     TaxDocument = 5,
     DebitOrderAuthority = 8,
     ThirdPartyDebitOrderAuthority = 9,
+    TaxCertificate = 11
   }
 }

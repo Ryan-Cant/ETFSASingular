@@ -1,6 +1,5 @@
 ﻿Imports Singular.Web.Data
 Imports ET.Api.Models
-Imports ET.Lib.Interfaces
 
 Namespace API.GlobalAPI
 
