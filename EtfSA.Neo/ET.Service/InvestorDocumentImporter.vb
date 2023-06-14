@@ -74,26 +74,23 @@ Public Class InvestorDocumentImporter
                 Dim Investor = InvestorList.FirstOrDefault(Function(c) c.IDNo = InvestorContract.IDNo)
 
                 If Investor IsNot Nothing Then
-                  Try
-                    Dim doc = New TemporaryDocument(Path.GetFileName(FilePath), File.ReadAllBytes(FilePath).ToArray())
-                    doc.Document.OverridesModifiedBy = 1
-                    doc.SaveToDatabase()
+                  Dim doc = New TemporaryDocument(Path.GetFileName(FilePath), File.ReadAllBytes(FilePath).ToArray())
 
-                    With InvestorDocument
-                      .InvestorID = Investor.InvestorID
-                      .DocumentID = doc.DocumentID
-                      .DocumentName = doc.DocumentName
-                      .DocumentTypeID = DocumentType.TaxCertificate
-                      .PortfolioTypeID = InvestorContract.PortfolioTypeID
-                      .IsFromImport = True
-                    End With
+                  doc.Document.OverridesModifiedBy = 1
+                  doc.SaveToDatabase()
 
-                    InvestorDocument.TrySave()
-                    File.Move(Path.Combine(ImportPath, doc.DocumentName), Path.Combine(ArchivePath, doc.DocumentName))
-                    ImportCount += 1
-                  Catch ex As Exception
-                    Throw ex
-                  End Try
+                  With InvestorDocument
+                    .InvestorID = Investor.InvestorID
+                    .DocumentID = doc.DocumentID
+                    .DocumentName = doc.DocumentName
+                    .DocumentTypeID = DocumentType.TaxCertificate
+                    .PortfolioTypeID = InvestorContract.PortfolioTypeID
+                    .IsFromImport = True
+                  End With
+
+                  InvestorDocument.TrySave()
+                  File.Move(Path.Combine(ImportPath, doc.DocumentName), Path.Combine(ArchivePath, doc.DocumentName))
+                  ImportCount += 1
                 End If
               End If
             End If
