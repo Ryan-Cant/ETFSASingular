@@ -10,6 +10,10 @@ export default class InvestorDocument extends ApiModelBase {
 
     public documentTypeID: number = 0;
 
+    public documentName: string = "";
+    
+    public portfolioTypeID: number | null = null
+
     // Client only properties / methods
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
