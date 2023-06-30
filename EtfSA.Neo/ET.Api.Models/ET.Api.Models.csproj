@@ -20,6 +20,9 @@
     <Reference Include="System.ComponentModel.DataAnnotations">
       <HintPath>Dlls\System.ComponentModel.DataAnnotations.dll</HintPath>
     </Reference>
+	<Reference Include="netstandard">
+	  <Private>True</Private>
+	</Reference>
   </ItemGroup>
 
 </Project>
