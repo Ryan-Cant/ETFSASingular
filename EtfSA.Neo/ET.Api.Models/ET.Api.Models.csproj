@@ -25,4 +25,10 @@
 	</Reference>
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="Dlls\netstandard.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>
