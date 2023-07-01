@@ -21,6 +21,7 @@
       <HintPath>Dlls\System.ComponentModel.DataAnnotations.dll</HintPath>
     </Reference>
 	<Reference Include="netstandard">
+      <HintPath>Dlls\netstandard.dll</HintPath>
 	  <Private>True</Private>
 	</Reference>
   </ItemGroup>
