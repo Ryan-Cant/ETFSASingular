@@ -172,7 +172,7 @@ Namespace Trades
 
     Public Shared self_linkProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.self_link, "self_link", "")
     ''' <summary>
-    ''' Gets and sets the Cancelled Reason value
+    ''' Gets and sets the Self link value
     ''' </summary>
     <Display(Name:="self_link", Description:="Link to the trade on the Global system"),
     StringLength(500, ErrorMessage:="self_link cannot be more than 500 characters")>
