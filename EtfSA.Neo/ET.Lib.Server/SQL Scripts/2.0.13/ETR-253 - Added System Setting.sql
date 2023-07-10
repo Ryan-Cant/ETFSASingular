@@ -8,7 +8,7 @@ WHERE SystemSettingID = 2
 ORDER BY 1 DESC
 
 INSERT INTO SystemSettingValues (SystemSettingID, PropertyName, PropertyValue)
-VALUES (2, 'AttachStatementsToStatementProgram', 1)
+VALUES (2, 'AttachStatementsToStatementProgram', CONVERT(Bit, 1))
 
 SELECT * 
 FROM SystemSettingValues
