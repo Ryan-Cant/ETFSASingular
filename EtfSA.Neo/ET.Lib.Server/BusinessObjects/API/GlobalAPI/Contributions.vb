@@ -188,7 +188,7 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Public Shared Function CancelRecurringContribution(IDNo As String, PortfolioTypeID As Integer, ByRef ForceCancellation As Boolean) As Boolean
+    Public Shared Function CancelRecurringContribution(IDNo As String, PortfolioTypeID As Integer) As Boolean
 
       Dim product_name As String = GlobalAPI.GetProductName(PortfolioTypeID)
       Dim RecurringContribution As Get_RecurringContribution = GetRecurringContribution(IDNo, PortfolioTypeID)
@@ -215,8 +215,8 @@ Namespace API.GlobalAPI
           Web.WebError.LogError(New Exception($"Error while cancelling the recurring contribution {IDNo} for the product {product_name}. No cancel link found."))
         End If
       Else
-        ForceCancellation = True
         Web.WebError.LogError(New Exception($"No recurring contribution for {IDNo} for the product {product_name}"))
+        Return True
       End If
 
       Return False
