@@ -163,20 +163,23 @@ Namespace API.GlobalAPI
 
       Dim RecurringContribution As Get_RecurringContribution = Nothing
       Dim c = Contract.GetContractSummary(IDNo, PortfolioTypeID)
-      Dim ContractModelObject As ContractModel = ContractModel.GetContractModel(c.id)
 
-      If Not IsNothing(ContractModelObject) Then
-        Dim link As ContractModel.Link = ContractModelObject.links.FirstOrDefault(Function(i) i.rel = "all_recurring_contributions")
+      If c IsNot Nothing Then
+        Dim ContractModelObject As ContractModel = ContractModel.GetContractModel(c.id)
 
-        If Not Singular.Misc.IsNullNothing(link) AndAlso Not String.IsNullOrEmpty(link.href) Then
-          Dim [error] As String = ""
+        If Not IsNothing(ContractModelObject) Then
+          Dim link As ContractModel.Link = ContractModelObject.links.FirstOrDefault(Function(i) i.rel = "all_recurring_contributions")
 
-          Dim result = GlobalAPI.GetResponseStreamResult(link.href, HttpWebRequestType.GET, [error])
-          If String.IsNullOrEmpty([error]) Then
-            RecurringContribution = (From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
-                                     Where IsNothing(e.end_date)
-                                     Select New Get_RecurringContribution(e.id, e.start_date, e.end_date, e.next_anniversary_date, e.contribution_day,
+          If Not Singular.Misc.IsNullNothing(link) AndAlso Not String.IsNullOrEmpty(link.href) Then
+            Dim [error] As String = ""
+
+            Dim result = GlobalAPI.GetResponseStreamResult(link.href, HttpWebRequestType.GET, [error])
+            If String.IsNullOrEmpty([error]) Then
+              RecurringContribution = (From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
+                                       Where IsNothing(e.end_date)
+                                       Select New Get_RecurringContribution(e.id, e.start_date, e.end_date, e.next_anniversary_date, e.contribution_day,
                                                                          e.escalation_day, e.escalation_month, e.last_processed_date, e.links)).FirstOrDefault
+            End If
           End If
         End If
       End If
@@ -213,6 +216,7 @@ Namespace API.GlobalAPI
         End If
       Else
         Web.WebError.LogError(New Exception($"No recurring contribution for {IDNo} for the product {product_name}"))
+        Return True
       End If
 
       Return False

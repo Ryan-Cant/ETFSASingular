@@ -188,10 +188,12 @@ Namespace Scheduler
         Dim p = Me.Portfolio(rtr.InvestorID, rtr.PortfolioID)
         Dim i = Me.Investor(p.InvestorID)
         Dim pt = CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID)
+
         If Contributions.CancelRecurringContribution(i.IDNo, pt.PortfolioTypeID) Then
           rtr.CancelSubmittedDateTime = Now
         End If
       Next
+
       RecurringTradeRequestList_Active.TrySave()
 
       For Each rtr In RecurringTradeRequestList
