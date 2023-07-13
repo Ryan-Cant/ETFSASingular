@@ -8,6 +8,7 @@ import etpIcon from '../../assets/img/et-ps-icon.svg';
 import calendarIcon from '../../assets/img/calendar-icon.svg';
 import cashIcon from '../../assets/img/cash-icon.svg';
 import valueIcon from '../../assets/img/total-value-icon.svg';
+import caret from "../../assets/img/caret.svg";
 import { EnumHelper, Misc, NumberUtils } from '@singularsystems/neo-core';
 import AppPortfolioData from '../../Models/Portfolio/AppPortfolioData';
 import { PortfolioBalance } from '../../Models/Portfolio/PortfolioBalance';
@@ -142,40 +143,28 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
     }
 
     private getTotalContributionSummary(portfolioTypeID: number, netContributions: number | undefined, taxYearContributions: number | undefined) {
+
         return (
             <div className="content-box">
-                {portfolioTypeID === PortfolioType.TaxFree && (
-                    <>
-                        <div className="header">
-                            <small>Current Tax Year Contributions</small>
-                            {portfolioTypeID === PortfolioType.TaxFree && <img src={calendarIcon} alt={'Total contributions to date'} /> }
-                        </div>
-                        {this.renderValue(taxYearContributions)}
-                    </>
-                )}
                 <div className="header">
-                    <small>Total Contributions to Date</small>
-                    {portfolioTypeID !== PortfolioType.TaxFree && <img src={calendarIcon} alt={'Total contributions to date'} /> }
+                    <img src={calendarIcon} alt={'Total contributions to date'} />
                 </div>
-                {this.renderValue(netContributions)}
+                {[
+                    { header: "Current Tax Year Contributions", contributions: taxYearContributions, showFor: [PortfolioType.TaxFree] },
+                    { header: "Total Contributions to Date", contributions: netContributions, showFor: [PortfolioType.Discretionary, PortfolioType.TaxFree] }
+                ].map(c => this.renderValue(c.header, c.contributions, !c.showFor.includes(portfolioTypeID)))}
             </div>
         );
     }
 
-    private renderCashCardLinks(hasPendingSwitch: boolean) {
-        return (
-            <div className="row mt-5">
-                <div className="col-md-6">
-                    <ClickLink className='text-left'
-                        disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingSwitch}
-                        onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{!hasPendingSwitch ? "SWITCH" : "PENDING SWITCH"}
-                    </ClickLink>
-                </div>
-                <div className="col-md-6">
-                    <ClickLink className='text-right' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>SEE DIVIDENDS & FEES</ClickLink>
-                </div>
-            </div>
-        );
+
+    private GetCashCardLinks(hasPendingSwitch: boolean) {
+
+        return [
+            <ClickLink className='text-left' disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingSwitch} onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{!hasPendingSwitch ? "Swich" : "Pending Switch"}</ClickLink>,
+            <ClickLink className='text-right' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>See Dividends & Fees</ClickLink>
+        ];
+
     }
 
     private renderPortfolioSummary(data: AppPortfolioData, balance: PortfolioBalance | null) {
@@ -193,9 +182,9 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
             <div className="mt-4">
                 <div className="dashboard-value-summary">
                     <Neo.GridLayout md={2} xl={4} withGaps>
-                        {this.getValueSummary("ETPs", etpIcon, balance?.availableBalance, <ClickLink onClick={() => this.viewParams.viewType.value = DashboardViewType.ETPs}>SEE ALL ETPs</ClickLink>)}
+                        {this.getValueSummary("ETPs", etpIcon, balance?.availableBalance, <ClickLink onClick={() => this.viewParams.viewType.value = DashboardViewType.ETPs}>See all ETPs</ClickLink>)}
                         {this.getTotalContributionSummary(balance?.portfolioTypeID!, balance?.netContributions, balance?.currentTaxYearContributions)}
-                        {this.getValueSummary("Cash", cashIcon, balance?.cashAvailable, this.renderCashCardLinks(valuePending !== 0))}
+                        {this.getValueSummary("Cash", cashIcon, balance?.cashAvailable, this.GetCashCardLinks(valuePending !== 0))}
                         {this.getValueSummary("Total value of investments", valueIcon, balance?.totalBalance)}
                     </Neo.GridLayout>
                 </div>
@@ -217,30 +206,38 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
         );
     }
 
-    private getValueSummary(header: string, icon: string, value?: number, link?: JSX.Element) {
+    private getValueSummary(header: string, icon: string, value?: number, link?: JSX.Element | Array<JSX.Element>) {
         return (
             <div className="content-box">
                 <div className="header">
-                    <small>{header}</small>
                     <img src={icon} alt={header} />
                 </div>
-                {this.renderValue(value)}
+                {this.renderValue(header, value)}
                 {link &&
-                    <div className="mt-2">{link}</div>
+                    (Array.isArray(link)
+                        ? <div className="links-wrapper">
+                            {link.map(c => <div className="link">{c}<img className="link-icon" src={caret} alt="link icon" /></div>)}
+                        </div>
+                        : <div className="link">{link}<img className="link-icon" src={caret} alt="link icon" /></div>
+                    )
                 }
             </div>
         );
     }
 
-    private renderValue(value: number | undefined) {
+    private renderValue(header: string, value: number | undefined, IsVisible: boolean = false) {
         return (
-            <div className="value">
-                {value === undefined && <ETLoader />}
-                {value !== undefined &&
-                    <>
-                        {value === 0 ? "-" : NumberUtils.format(value, Misc.NumberFormat.CurrencyDecimals)}
-                    </>}
-            </div>
+            !IsVisible && (
+                <div className="value">
+                    <div><small>{header}</small></div>
+                    {value === undefined && <ETLoader />}
+                    {value !== undefined &&
+                        <div>
+                            {value === 0 ? "-" : NumberUtils.format(value, Misc.NumberFormat.CurrencyDecimals)}
+                        </div>
+                    }
+                </div>
+            )
         );
     }
 }
