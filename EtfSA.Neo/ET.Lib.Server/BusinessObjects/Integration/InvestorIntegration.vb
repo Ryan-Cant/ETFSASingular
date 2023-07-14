@@ -1230,7 +1230,9 @@ Namespace Integration
                   .Subject = "etfSA Monthly Statement"
                   .ToEmailAddress = Inv.EmailAddress
                   .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.MonthlyStatement, CommonData.Enums.CommunicationPreferenceType.Email, {"FirstName", "Surname"}, {Inv.FirstName, Inv.Surname})
-                  .EmailAttachmentList.Add(EmailAttactment)
+                  If Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.APISettings).AttachStatementsToStatementProgram Then
+                    .EmailAttachmentList.Add(EmailAttactment)
+                  End If
 
                   .TrySave(GetType(Singular.Emails.EmailList))
                 End With
