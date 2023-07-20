@@ -161,7 +161,12 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
     private GetCashCardLinks(hasPendingSwitch: boolean) {
 
         return [
-            <ClickLink className='text-left' disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingSwitch} onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{!hasPendingSwitch ? "Swich" : "Pending Switch"}</ClickLink>,
+            <ClickLink 
+                className='text-left' 
+                disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingSwitch} 
+                onClick={() => 
+                    this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{!hasPendingSwitch ? "Swich" : "Pending Switch"}
+            </ClickLink>,
             <ClickLink className='text-right' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>See Dividends & Fees</ClickLink>
         ];
 
