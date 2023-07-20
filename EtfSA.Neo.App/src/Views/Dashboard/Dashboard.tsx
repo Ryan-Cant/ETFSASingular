@@ -165,7 +165,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                 className='text-left' 
                 disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingSwitch} 
                 onClick={() => 
-                    this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{!hasPendingSwitch ? "Swich" : "Pending Switch"}
+                    this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{!hasPendingSwitch ? "Switch" : "Pending Switch"}
             </ClickLink>,
             <ClickLink className='text-right' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>See Dividends & Fees</ClickLink>
         ];
@@ -237,7 +237,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                     <div><small>{header}</small></div>
                     {value === undefined && <ETLoader />}
                     {value !== undefined &&
-                        <div>
+                        <div className='value-bold'>
                             {value === 0 ? "-" : NumberUtils.format(value, Misc.NumberFormat.CurrencyDecimals)}
                         </div>
                     }
