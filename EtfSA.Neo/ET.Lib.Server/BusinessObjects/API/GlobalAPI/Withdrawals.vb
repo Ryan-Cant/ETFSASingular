@@ -230,12 +230,7 @@ Namespace API.GlobalAPI
       Public Sub New(WithdrawalAmount As Decimal, Instrument As Maintenance.Instrument)
         Me.amount = New c_amount(WithdrawalAmount, Instrument.GetAPINodeValue())
         Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
-
-        If Instrument.InvestableTypeID <> CommonData.Enums.InvestableType.Instrument Then
-          Me.portfolio = New c_portfolio("model_portfolio", "Instruments")
-        Else
-          Me.portfolio = New c_portfolio("portfolio", "Instruments")
-        End If
+        Me.portfolio = New c_portfolio("portfolio", "Instruments")
       End Sub
 
       Public Property amount As c_amount
