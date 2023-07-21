@@ -15,6 +15,7 @@
     public decimal PendingBalance { get; set; } = 0m;
     public decimal IRR { get; set; } = 0m;
     public decimal NetContributions { get; set; } = 0m;
+    public decimal CurrentTaxYearContributions { get; set; } = 0m;
     public decimal Dividends { get; set; } = 0m;
     public List<PortfolioInstrumentBalance> Instruments { get; set; } = new List<PortfolioInstrumentBalance>();
 
@@ -41,6 +42,7 @@
       public int? RegionId { get; set; }
 
       public int? InstrumentProviderId { get; set; }
+      public bool IsCashInstrument { get; set; }
     }
   }
 }

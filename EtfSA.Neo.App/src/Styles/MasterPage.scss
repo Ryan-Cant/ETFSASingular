@@ -9,6 +9,34 @@ body {
     color: $text-color;
 }
 
+a {
+    color: $etfSA-red-primary;
+    font-size: 14px;
+    transition: all .3s ease-in-out;
+    position: relative;
+
+    &:hover {
+        color: $etfSA-red-primary;
+        text-decoration: none;
+        animation: animateLink 1s normal;
+    }
+       
+    &[disabled] {
+        pointer-events: none;
+        color: $text-lighter;
+        text-decoration: none;
+    }
+}
+
+@keyframes animateLink {
+    0% {
+        opacity: 0.4;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
 div.container-xl {
     max-width: 1160px;
     padding: 0px 15px;
@@ -271,4 +299,12 @@ div.toast-container {
     i {
         font-size: 20px;
     }
+}
+
+.download-report-btn {
+    justify-content: flex-end;
+    align-items: center;
+    display: flex;
+    margin-right: 1px;
+    margin-bottom: 10px;
 }

@@ -2,14 +2,13 @@
 {
   using System;
 
-  public class Distribution: APIModelBase
+  public class Distribution : APIModelBase
   {
     public string PolicyNo { get; set; }
     public string TransactionType { get; set; }
     public DateTime SettlementDate { get; set; }
     public string InstrumentName { get; set; }
     public string InstrumentCode { get; set; }
-    public decimal Units { get; set; }
     public decimal Amount { get; set; }
   }
 }

@@ -19,7 +19,7 @@ export default class HeaderTokenAuthService implements IAuthenticationService {
 
         this.refreshUserToken = this.refreshUserToken.bind(this);
     }
-
+    
     private redirectPath: string = "/";
 
     @observable.ref

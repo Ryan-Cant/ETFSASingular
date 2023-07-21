@@ -16,9 +16,6 @@ export default class Distribution extends APIModelBase {
     public instrumentCode: string = "";
 
     @Attributes.Float()
-    public units: number = 0;
-
-    @Attributes.Float()
     public amount: number = 0;
 
     // Client only properties / methods

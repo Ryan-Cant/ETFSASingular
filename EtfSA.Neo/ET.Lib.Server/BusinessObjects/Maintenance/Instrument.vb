@@ -33,7 +33,7 @@ Namespace Maintenance
     ''' </summary>
     <Display(Name:="Instrument Code", Description:="Code used to Uniquely identify an Instrument"),
     Required(ErrorMessage:="Instrument Code required"),
-    StringLength(10, ErrorMessage:="Instrument Code cannot be more than 10 characters")>
+    StringLength(12, ErrorMessage:="Instrument Code cannot be more than 12 characters")>
     Public Property InstrumentCode() As String
       Get
         Return GetProperty(InstrumentCodeProperty)

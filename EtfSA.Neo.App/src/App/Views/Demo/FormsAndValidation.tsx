@@ -307,7 +307,7 @@ class ValidationDisplay extends React.Component<{ rule: Validation.IRule | null,
 
         return (
             displayInfo && result!.hasDetail && <div>
-                <Neo.Alert variant={displayInfo.variant}><i className={"fa fa-" + displayInfo.iconClass} /> {displayInfo.displayText}</Neo.Alert>
+                <Neo.Alert variant={displayInfo.variant}><i className={"fa " + displayInfo.icon} /> {displayInfo.displayText}</Neo.Alert>
             </div>
         )
     }
