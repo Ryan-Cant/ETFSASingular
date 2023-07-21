@@ -158,18 +158,20 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
     }
 
 
-    private GetCashCardLinks(hasPendingSwitch: boolean) {
+    private GetCashCardLinks(hasPendingShareCashTransaction: boolean) {
 
         return [
             <ClickLink 
-                className='text-left' 
-                disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingSwitch} 
-                onClick={() => 
-                    this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{!hasPendingSwitch ? "Switch" : "Pending Switch"}
+                className='text-left'
+                disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingShareCashTransaction}
+                onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{"Switch"}
             </ClickLink>,
-            <ClickLink className='text-right' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>See Dividends & Fees</ClickLink>
+            <ClickLink 
+                className='text-left'
+                disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingShareCashTransaction}
+                onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Withdrawal, instrumentCode: this.viewModel.shareCashZAR })}>{"Withdraw"}
+            </ClickLink>
         ];
-
     }
 
     private renderPortfolioSummary(data: AppPortfolioData, balance: PortfolioBalance | null) {
@@ -190,7 +192,9 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                         {this.getValueSummary("ETPs", etpIcon, balance?.availableBalance, <ClickLink onClick={() => this.viewParams.viewType.value = DashboardViewType.ETPs}>See all ETPs</ClickLink>)}
                         {this.getTotalContributionSummary(balance?.portfolioTypeID!, balance?.netContributions, balance?.currentTaxYearContributions)}
                         {this.getValueSummary("Cash", cashIcon, balance?.cashAvailable, this.GetCashCardLinks(valuePending !== 0))}
-                        {this.getValueSummary("Total value of investments", valueIcon, balance?.totalBalance)}
+                        {this.getValueSummary("Total value of investments", valueIcon, balance?.totalBalance, 
+                            <ClickLink className='text-right' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>See Dividend and Fee Transactions</ClickLink>)
+                        }
                     </Neo.GridLayout>
                 </div>
 
