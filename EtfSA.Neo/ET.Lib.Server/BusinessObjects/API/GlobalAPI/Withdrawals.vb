@@ -231,7 +231,7 @@ Namespace API.GlobalAPI
         Me.amount = New c_amount(WithdrawalAmount, Instrument.GetAPINodeValue())
         Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
 
-        If CommonData.Lists.InvestableTypeList.GetItem(Instrument.InvestableTypeID).InvestableType <> "Instrument" Then
+        If Instrument.InvestableTypeID <> CommonData.Enums.InvestableType.Instrument Then
           Me.portfolio = New c_portfolio("model_portfolio", "Instruments")
         Else
           Me.portfolio = New c_portfolio("portfolio", "Instruments")
