@@ -42,7 +42,7 @@ Namespace API.GlobalAPI
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(Withdrawal, , False)
       Dim result As String = GlobalAPI.GetResponseStreamResult(Withdrawal.GetMethod(contract_number), HttpWebRequestType.POST, InputJson)
       self_link = GlobalAPI.GetLink(System.Web.Helpers.Json.Decode(result).links, "self")
-      'GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+      GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
 
     End Sub
 
