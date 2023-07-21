@@ -12,7 +12,7 @@ Namespace API.GlobalAPI
 
     Public Shared Sub GetWithdrawalOptions(IDNo As String)
 
-      Dim contract_number As String = Contract.GetContractSummary(IDNo, CommonData.Enums.PortfolioTypeID.Normal).number
+      Dim contract_number As String = Contract.GetContractSummary(IDNo, CommonData.Enums.PortfolioType.Discretionary).number
       Dim party_oid As String = Person.GetPersonOID(IDNo)
       Dim a = String.Format("/rest/instructions/withdrawals/options?contract_id=urn:tau:natural:contract:{0}", contract_number)
       Dim result = GlobalAPI.GetResponseStreamResult(a, HttpWebRequestType.GET)

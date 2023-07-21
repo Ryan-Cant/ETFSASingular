@@ -28,6 +28,7 @@ import OtpService from './Services/OtpService';
 import { IReportingApiClient } from './ApiClients/ReportingApiClient'
 import { ISourceOfFundsApiClient } from './ApiClients/SourceOfFundsApiClient';
 import { ICartApiClient } from './ApiClients/CartApiClient'
+import { IInvestorDocumentApiClient } from './ApiClients/InvestorDocumentApiClient';
 
 const Types = {
     ApiClients: {
@@ -36,6 +37,7 @@ const Types = {
         InvestorQueryApiClient: new AppServices.ServiceIdentifier<IInvestorQueryApiClient>("InvestorQueryApiClient"),
         PortfolioApiClient: new AppServices.ServiceIdentifier<IPortfolioApiClient>("PortfolioApiClient"),
         DocumentApiClient: new AppServices.ServiceIdentifier<IDocumentApiClient>("DocumentApiClient"),
+        InvestorDocumentApiClient: new AppServices.ServiceIdentifier<IInvestorDocumentApiClient>("InvestorDocumentApiClient"),
         PoliticalSensitivityApiClient: new AppServices.ServiceIdentifier<IPoliticalSensitivityApiClient>("PoliticalSensitivityApiClient"),
         ProvinceApiClient: new AppServices.ServiceIdentifier<IProvinceApiClient>("ProvinceApiClient"),
         BankApiClient: new AppServices.ServiceIdentifier<IBankApiClient>("BankApiClient"),

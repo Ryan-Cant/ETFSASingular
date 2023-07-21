@@ -4,9 +4,9 @@
 
     If ofDate.Month >= 3 Then
       Return ofDate.Year + 1
-    Else
-      Return ofDate.Year
     End If
+
+    Return ofDate.Year
 
   End Function
 

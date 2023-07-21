@@ -1,6 +1,4 @@
-﻿Imports ETLib
-
-Public Class EmailScheduledProgram
+﻿Public Class EmailScheduledProgram
   Inherits Singular.Service.EmailScheduleBase
 
   Public Sub New(ByVal mc As Singular.Emails.SingularMailSettings.MailCredential)
