@@ -1,9 +1,6 @@
 [submodule "Singular.Service"]
 	path = Singular.Service
 	url = git@bitbucket.org:iiintel/Singular.Service.git
-[submodule "Singular.Server"]
-	path = Singular.Server
-	url = git@bitbucket.org:iiintel/Singular.Server.git
 [submodule "Singular.Web"]
 	path = Singular.Web
 	url = git@bitbucket.org:iiintel/Singular.Web.git
