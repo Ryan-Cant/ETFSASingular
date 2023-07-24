@@ -10,6 +10,8 @@ import { IDType } from '../../../Models/Registration/Enums/IDType';
 import UpdateIdentityCommand from '../../../Models/Investors/UpdateIdentityCommand';
 import IdentityDetails from '../../Investor/Components/IdentityDetails';
 import Investor from '../../../Models/Registration/Investor';
+import { DocumentType } from '../../../Models/Enums/DocumentType';
+import { AxiosResponse } from 'axios';
 
 interface IIdentificationComponentProps {
     taskRunner: ITaskRunner;
@@ -28,21 +30,29 @@ export class IdentificationComponentVM extends Views.ViewModelBase {
         public securityApiClient = AppService.get(Types.ApiClients.SecurityApiClient),
         public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
+        private downloadTask = AppService.get(Types.Neo.TaskRunner),
         public navigation = AppService.get(Types.Neo.Routing.NavigationHelper)) {
 
         super(taskRunner);
 
         this.command = new UpdateIdentityCommand(investor.investorID);
         this.command.idNo = investor.idNo;
+        console.log(this.command)
     }
 
     
     public command: UpdateIdentityCommand;
+    public document: AxiosResponse<Blob> | null = null;
 
     public async saveIdentity() {
         if (this.command.isValid) {
             await this.taskRunner.run(() => this.investorApiClient.updateInvestorIdentity(this.command.toJSObject()));
         }
+    }
+
+    public async checkIdentity() {
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocument(DocumentType.Identity));
+        this.document = response
     }
 }
 

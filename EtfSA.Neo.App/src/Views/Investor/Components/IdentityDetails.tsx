@@ -5,6 +5,9 @@ import UpdateIdentityCommand from '../../../Models/Investors/UpdateIdentityComma
 import { Gender } from '../../../Models/Registration/Enums/Gender';
 import { IDType } from '../../../Models/Registration/Enums/IDType';
 import { AppService, Types } from '../../../Services/AppService';
+import ClickLink from '../../../App/Components/ClickLink';
+import { DocumentType } from '../../../Models/Enums/DocumentType';
+import { FileUtils } from '@singularsystems/neo-core';
 
 interface IIdentityDetailsProps {
     command: UpdateIdentityCommand;
@@ -14,7 +17,13 @@ interface IIdentityDetailsProps {
 export default class IdentityDetails extends React.Component<IIdentityDetailsProps> {
 
     private documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient);
+    private downloadTask = AppService.get(Types.Neo.TaskRunner);
     private appDataCache = AppService.get(Types.Services.AppDataCache);
+
+    private async downloadIdentityDoc() {
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocument(DocumentType.Identity));
+        FileUtils.showSaveFile(response);
+    }
 
     public render() {
         const { command } = this.props;
@@ -58,6 +67,9 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
                                     {command.documentId &&
                                         <p className="upload-text">Upload complete</p>
                                     }
+                                    <div>
+                                        <ClickLink onClick={e => this.downloadIdentityDoc()}>Download identity doc <i className="fa fa-download" /></ClickLink>
+                                    </div>
                                     Drag {command.idType === IDType.IDCard ? "the front of your card" : "your file"} here or browse to {!command.documentId ? "upload" : "update"}.
                                 </p>
                                 <p className="file-type-text">Jpeg or pdf</p>
@@ -78,6 +90,9 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
                                 {command.additionalDocumentId &&
                                 <p className="upload-text">Upload complete</p>
                             }
+                                <div>
+                                    <ClickLink onClick={e => this.downloadIdentityDoc()}>Download identity doc <i className="fa fa-download" /></ClickLink>
+                                </div>
                                 <p className="upload-text">Drag the back of your card here or browse to {!command.additionalDocumentId ? "upload" : "update"}.</p>
                                 <p className="file-type-text">Jpeg or pdf</p>
                                 <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />

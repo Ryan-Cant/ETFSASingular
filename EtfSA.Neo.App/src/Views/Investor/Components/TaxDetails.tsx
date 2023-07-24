@@ -42,6 +42,9 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
                                             {taxDetail.documentId &&
                                                 <p className="upload-text">Upload complete</p>
                                             }
+                                            {taxDetail.documentId ??
+                                                <ClickLink onClick={e => this.documentApiClient.getInvestorDocumentById(taxDetail.documentId!)}>Download SARS issued document <i className="fa fa-download" /></ClickLink>
+                                            }
                                             <p className="upload-text">Drag your file here or browse to {!taxDetail.documentId ? "upload" : "update"}.</p>
                                             <p className="file-type-text">Jpeg or pdf</p>
                                             <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
