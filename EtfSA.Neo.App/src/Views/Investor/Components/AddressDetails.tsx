@@ -4,6 +4,8 @@ import React from 'react';
 import InvestorAddressDetail from '../../../Models/Investors/InvestorAddressDetail';
 import UpdateAddressCommand from '../../../Models/Investors/UpdateAddressCommand';
 import { AppService, Types } from '../../../Services/AppService';
+import ClickLink from '../../../App/Components/ClickLink';
+import { FileUtils } from '@singularsystems/neo-core';
 
 interface IUpdatableAddressDetailsProps {
     command: UpdateAddressCommand;
@@ -13,6 +15,12 @@ interface IUpdatableAddressDetailsProps {
 export class UpdatableAddressDetails extends React.Component<IUpdatableAddressDetailsProps> {
 
     private documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient);
+    private downloadTask = AppService.get(Types.Neo.TaskRunner);
+
+    private async downloadDocument(documentID: number) {
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocumentById(documentID));
+        FileUtils.showSaveFile(response);
+    }
 
     public render() {
         const command = this.props.command,
@@ -37,6 +45,11 @@ export class UpdatableAddressDetails extends React.Component<IUpdatableAddressDe
                             }
                             <p className="upload-text">Drag your file here or browse to {!command.documentId ? "upload" : "update"}.</p>
                             <p className="file-type-text">Jpeg or pdf</p>
+                            {command.documentId &&
+                                <p className="file-download-text">
+                                    <ClickLink onClick={e => this.downloadDocument(command.documentId!)}>Download <i className="fa fa-download" /></ClickLink>
+                                </p>
+                            }
                             <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
                         </Neo.FileDropArea>
                     </Neo.FileContext>

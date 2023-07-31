@@ -6,7 +6,6 @@ import { Gender } from '../../../Models/Registration/Enums/Gender';
 import { IDType } from '../../../Models/Registration/Enums/IDType';
 import { AppService, Types } from '../../../Services/AppService';
 import ClickLink from '../../../App/Components/ClickLink';
-import { DocumentType } from '../../../Models/Enums/DocumentType';
 import { FileUtils } from '@singularsystems/neo-core';
 
 interface IIdentityDetailsProps {
@@ -20,8 +19,8 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
     private downloadTask = AppService.get(Types.Neo.TaskRunner);
     private appDataCache = AppService.get(Types.Services.AppDataCache);
 
-    private async downloadIdentityDoc() {
-        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocument(DocumentType.Identity));
+    private async downloadDocument(documentID: number) {
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocumentById(documentID));
         FileUtils.showSaveFile(response);
     }
 
@@ -64,15 +63,17 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
                             <Neo.FileDropArea className={!command.documentId && !command.additionalDocumentId ? "neo-file-drop" : "neo-file-drop-uploaded"}>
                                 <Neo.FileUploadButton className={!command.documentId ? "upload-icon" : "upload-completed-icon"}></Neo.FileUploadButton>
                                 <p className="upload-text">
-                                    {command.documentId &&
+                                    {command.documentId &&                                      
                                         <p className="upload-text">Upload complete</p>
-                                    }
-                                    <div>
-                                        <ClickLink onClick={e => this.downloadIdentityDoc()}>Download identity doc <i className="fa fa-download" /></ClickLink>
-                                    </div>
+                                    }                                
                                     Drag {command.idType === IDType.IDCard ? "the front of your card" : "your file"} here or browse to {!command.documentId ? "upload" : "update"}.
                                 </p>
                                 <p className="file-type-text">Jpeg or pdf</p>
+                                {command.documentId &&
+                                    <p className="file-download-text">
+                                        <ClickLink onClick={e => this.downloadDocument(command.documentId!)}>Download <i className="fa fa-download" /></ClickLink>
+                                    </p>
+                                }
                                 <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
                             </Neo.FileDropArea>
                         </Neo.FileContext>
@@ -89,12 +90,14 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
                                 <Neo.FileUploadButton className={!command.additionalDocumentId ? "upload-icon" : "upload-completed-icon"}></Neo.FileUploadButton>
                                 {command.additionalDocumentId &&
                                 <p className="upload-text">Upload complete</p>
-                            }
-                                <div>
-                                    <ClickLink onClick={e => this.downloadIdentityDoc()}>Download identity doc <i className="fa fa-download" /></ClickLink>
-                                </div>
+                                }
                                 <p className="upload-text">Drag the back of your card here or browse to {!command.additionalDocumentId ? "upload" : "update"}.</p>
-                                <p className="file-type-text">Jpeg or pdf</p>
+                                <p className="file-type-text">Jpeg or pdf</p>                               
+                                {command.additionalDocumentId &&
+                                    <p className="file-download-text">
+                                        <ClickLink onClick={e => this.downloadDocument(command.additionalDocumentId!)}>Download <i className="fa fa-download" /></ClickLink>
+                                    </p>
+                                }
                                 <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
                             </Neo.FileDropArea>
                         </Neo.FileContext>
