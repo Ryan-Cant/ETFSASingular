@@ -1,4 +1,7 @@
-﻿Namespace API.GlobalAPI
+﻿Imports ET.Api.Models
+Imports ET.Api.Models.Instruments
+
+Namespace API.GlobalAPI
 
   Public Enum WithdrawalUnitType
     Amount
@@ -67,7 +70,7 @@
                      InstrumentQuantities As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
                      ModelPortfolioInstrument As Maintenance.Instrument)
         Me.instruction_owner = New CommonModels.c_instruction_owner(contract)
-        Me.type = New c_withdrawal_type(Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).WithdrawalTypeOID) '"42502721483310623"
+        Me.type = New c_withdrawal_type("withdrawal_type", "Withdrawal")
         Me.raise_funds = New c_raise_funds(InstrumentAmounts, InstrumentQuantities, ModelPortfolioInstrument)
         Me.payments = New c_payments(requested_payment_date, bank_account_oid)
 
@@ -209,8 +212,9 @@
       Public Sub New(WithdrawalAmount As Decimal, Instrument As Maintenance.Instrument, ModelPortfolioInstrument As Maintenance.Instrument, Percentage As Decimal)
         Me.amount = New c_amount(If(Percentage > 0, Percentage, WithdrawalAmount), If(Percentage > 0, "Percent", "ZAR"))
         Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
+
         If ModelPortfolioInstrument Is Nothing Then
-          Me.portfolio = New c_portfolio()
+          Me.portfolio = New c_portfolio("portfolio", "Instruments")
         Else
           Me.portfolio = New c_portfolio(ModelPortfolioInstrument)
         End If
@@ -226,7 +230,7 @@
       Public Sub New(WithdrawalAmount As Decimal, Instrument As Maintenance.Instrument)
         Me.amount = New c_amount(WithdrawalAmount, Instrument.GetAPINodeValue())
         Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
-        Me.portfolio = New c_portfolio()
+        Me.portfolio = New c_portfolio("portfolio", "Instruments")
       End Sub
 
       Public Property amount As c_amount
@@ -256,6 +260,10 @@
 
       Public Sub New(ModelPortfolioInstrument As Maintenance.Instrument)
         MyBase.New("model_portfolio", ModelPortfolioInstrument.InstrumentName, True)
+      End Sub
+
+      Public Sub New(KeyType As String, URNKey As String)
+        MyBase.New(KeyType, URNKey)
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
@@ -380,6 +388,11 @@
       Public Sub New(WithdrawalType_OID As String)
         MyBase.New(WithdrawalType_OID)
       End Sub
+
+      Public Sub New(KeyType As String, URNKey As String)
+        MyBase.New(KeyType, URNKey)
+      End Sub
+
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
 
     End Class
