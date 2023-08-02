@@ -166,7 +166,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
             <ClickLink
                 className='text-left'
                 disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingShareCashTransaction}
-                onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{"Switch"}
+                onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{"Reinvest"}
             </ClickLink>,
             <ClickLink
                 className='text-left'
