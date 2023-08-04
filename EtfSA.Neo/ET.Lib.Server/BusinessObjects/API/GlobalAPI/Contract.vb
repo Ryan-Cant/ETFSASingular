@@ -260,7 +260,12 @@ Namespace API.GlobalAPI
               Dim ShareCashBalance = New PortfolioBalance.InstrumentBalance()
 
               For Each unit_values_ShareCash In unit_values.unit_values.elements
-                pb.CashAvailable += unit_values_ShareCash.value.number
+                Select Case unit_values_ShareCash.type
+                  Case "Available"
+                    pb.CashAvailable += unit_values_ShareCash.value.number
+                  Case "In Transit"
+                    pb.CashReserved += unit_values_ShareCash.value.number
+                End Select
               Next
 
               With ShareCashBalance

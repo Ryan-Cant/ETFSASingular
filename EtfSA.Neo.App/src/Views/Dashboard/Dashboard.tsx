@@ -191,7 +191,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                     <Neo.GridLayout md={2} xl={4} withGaps>
                         {this.getValueSummary("ETPs", etpIcon, balance?.availableBalance, <ClickLink onClick={() => this.viewParams.viewType.value = DashboardViewType.ETPs}>See all ETPs</ClickLink>)}
                         {this.getTotalContributionSummary(balance?.portfolioTypeID!, balance?.netContributions, balance?.currentTaxYearContributions)}
-                        {this.getValueSummary("Cash", cashIcon, balance?.cashAvailable, this.GetCashCardLinks(valuePending !== 0))}
+                        {this.getValueSummary("Cash", cashIcon, (balance?.cashAvailable ?? 0) + (balance?.cashReserved ?? 0) , this.GetCashCardLinks(valuePending !== 0))}
                         {this.getValueSummary("Total value of investments", valueIcon, balance?.totalBalance, 
                             <ClickLink className='text-right' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>See Dividend and Fee Transactions</ClickLink>)
                         }
