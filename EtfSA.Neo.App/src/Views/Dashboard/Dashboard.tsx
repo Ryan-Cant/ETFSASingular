@@ -149,10 +149,12 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                 <div className="header">
                     <img src={calendarIcon} alt={'Total contributions to date'} />
                 </div>
-                {[
-                    { header: "Current Tax Year Contributions", contributions: taxYearContributions, showFor: [PortfolioType.TaxFree] },
-                    { header: "Total Contributions to Date", contributions: netContributions, showFor: [PortfolioType.Discretionary, PortfolioType.TaxFree] }
-                ].map(c => this.renderValue(c.header, c.contributions, !c.showFor.includes(portfolioTypeID)))}
+                <div className="value-wrapper">
+                    {[
+                        { header: "Current Tax Year Contributions", contributions: taxYearContributions, showFor: [PortfolioType.TaxFree] },
+                        { header: "Total Contributions to Date", contributions: netContributions, showFor: [PortfolioType.Discretionary, PortfolioType.TaxFree] }
+                    ].map(c => this.renderValue(c.header, c.contributions, !c.showFor.includes(portfolioTypeID)))}
+                </div>
             </div>
         );
     }
@@ -161,12 +163,12 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
     private GetCashCardLinks(hasPendingShareCashTransaction: boolean) {
 
         return [
-            <ClickLink 
+            <ClickLink
                 className='text-left'
                 disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingShareCashTransaction}
-                onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{"Switch"}
+                onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{"Reinvest"}
             </ClickLink>,
-            <ClickLink 
+            <ClickLink
                 className='text-left'
                 disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingShareCashTransaction}
                 onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Withdrawal, instrumentCode: this.viewModel.shareCashZAR })}>{"Withdraw"}
@@ -201,7 +203,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                 {balance &&
                     <div className="row mt-5">
                         <div className="col-md-6 col-xl-9">
-                             <LineChart data={data} /> 
+                            <LineChart data={data} />
                         </div>
                         <div className="col-md-6 col-xl-3">
                             {allocationByClass &&
@@ -221,15 +223,17 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                 <div className="header">
                     <img src={icon} alt={header} />
                 </div>
-                {this.renderValue(header, value)}
+                <div className="value-wrapper">
+                    {this.renderValue(header, value)}
+                </div>
+                <div className="links-wrapper">
                 {link &&
                     (Array.isArray(link)
-                        ? <div className="links-wrapper">
-                            {link.map(c => <div className="link">{c}<img className="link-icon" src={caret} alt="link icon" /></div>)}
-                        </div>
+                        ? link.map(c => <div className="link">{c}<img className="link-icon" src={caret} alt="link icon" /></div>)
                         : <div className="link">{link}<img className="link-icon" src={caret} alt="link icon" /></div>
                     )
                 }
+                </div>
             </div>
         );
     }
@@ -238,10 +242,10 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
         return (
             !IsVisible && (
                 <div className="value">
-                    <div><small>{header}</small></div>
+                    <small>{header}</small>
                     {value === undefined && <ETLoader />}
                     {value !== undefined &&
-                        <div className='value-bold'>
+                        <div className='amount'>
                             {value === 0 ? "-" : NumberUtils.format(value, Misc.NumberFormat.CurrencyDecimals)}
                         </div>
                     }
