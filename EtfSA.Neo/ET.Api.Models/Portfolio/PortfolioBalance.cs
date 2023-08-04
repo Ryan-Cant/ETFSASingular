@@ -9,6 +9,7 @@
     public int PortfolioTypeID { get; set; }
     public bool TaxFreeInd { get; set; }
     public decimal CashAvailable { get; set; } = 0m;
+    public decimal CashReserved { get; set; } = 0m;
     public decimal TotalBalance { get; set; } = 0m;
     public decimal AvailableBalance { get; set; } = 0m;
     public DateTime ValuationDate { get; set; }
