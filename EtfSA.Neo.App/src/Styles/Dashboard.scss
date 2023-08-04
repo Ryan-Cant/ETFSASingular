@@ -37,13 +37,18 @@
     .content-box {
         display: grid;
         grid-template-rows: 30% auto 25%;
+        min-height: 16vh;
         height: 100%;
+        grid-template-areas:
+            "values header"
+            "values header"
+            "links links";
 
         .header {
-            display: flex;
-            width: 100%;
-            align-items: center;
-            justify-content: flex-end;
+            grid-area: header;
+            align-content: center;
+            text-align: end;
+
 
             img {
                 height: 35px;
@@ -51,40 +56,50 @@
             }
         }
 
-        .value {
-            display: grid;
-            grid-template-rows: 20% auto;
-            align-items: center;
-            align-content: center;
+        .value-wrapper {
+            grid-area: values;
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+            justify-content: flex-end;
+            height: 100%;
 
-            > :first-child {
+            .value {
+                display: grid;
+                grid-template-rows: 25% auto;
+                align-items: center;
+                align-content: center;
+                row-gap: 2px;
+                
                 >small {
                     color: $text-lighter;
                     font-size: initial;
+                    text-wrap: balance;
+                }
+                
+                .amount {
+                    font-size: 26px;
+                    font-weight: 900;
+                    color: #242F57;
                 }
             }
-
-            .value-bold {
-                font-size: 26px;
-                font-weight: 900;
-                color: #242F57;
-            }
-        }
-
-        .link {
-            display: flex;
-            align-items: center;
-            width: 100%;
-            justify-content: flex-end;
         }
 
         .links-wrapper {
+            grid-area: links;
             display: flex;
             justify-content: space-between;
             width: 100%;
 
-            :first-child {
-                justify-content: flex-start;
+            .link {
+                display: flex;
+                align-items: center;
+                width: 100%;
+                text-wrap: balance;
+            }
+
+            :only-child, :last-child {
+                justify-content: flex-end;
             }
         }
     }
