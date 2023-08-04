@@ -40,10 +40,10 @@ Namespace Scheduler
 
       'TODO: If there have been any bank detail changes today then update any affected recurring contributions
 
-      SubmitPurchases(WriteProgress)
-      SubmitSales(WriteProgress)
+      'SubmitPurchases(WriteProgress)
+      'SubmitSales(WriteProgress)
       SubmitSwitches(WriteProgress)
-      SubmitRecurringContributions(WriteProgress)
+      'SubmitRecurringContributions(WriteProgress)
 
     End Sub
 
@@ -439,7 +439,7 @@ Namespace Scheduler
       Dim TradeBatchInvestableTypes = From tb In List
                                       From tr In tb.TradeRequestList
                                       Join i In CommonData.Lists.InstrumentList On tr.InstrumentID Equals i.InstrumentID
-                                      Where tr.NoOfUnits < 0
+                                      Where tr.NoOfUnits < 0 OrElse tr.Amount < 0
                                       Group By tb.TradeBatchID, i.InvestableTypeID Into Count
                                       Where Count > 1
                                       Select TradeBatchID, InvestableTypeID, Count
