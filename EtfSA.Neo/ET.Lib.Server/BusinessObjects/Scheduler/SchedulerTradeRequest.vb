@@ -439,7 +439,7 @@ Namespace Scheduler
       Dim TradeBatchInvestableTypes = From tb In List
                                       From tr In tb.TradeRequestList
                                       Join i In CommonData.Lists.InstrumentList On tr.InstrumentID Equals i.InstrumentID
-                                      Where tr.NoOfUnits < 0
+                                      Where tr.NoOfUnits < 0 OrElse tr.Amount < 0
                                       Group By tb.TradeBatchID, i.InvestableTypeID Into Count
                                       Where Count > 1
                                       Select TradeBatchID, InvestableTypeID, Count
