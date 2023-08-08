@@ -9,12 +9,14 @@
     public int PortfolioTypeID { get; set; }
     public bool TaxFreeInd { get; set; }
     public decimal CashAvailable { get; set; } = 0m;
+    public decimal CashReserved { get; set; } = 0m;
     public decimal TotalBalance { get; set; } = 0m;
     public decimal AvailableBalance { get; set; } = 0m;
     public DateTime ValuationDate { get; set; }
     public decimal PendingBalance { get; set; } = 0m;
     public decimal IRR { get; set; } = 0m;
     public decimal NetContributions { get; set; } = 0m;
+    public decimal CurrentTaxYearContributions { get; set; } = 0m;
     public decimal Dividends { get; set; } = 0m;
     public List<PortfolioInstrumentBalance> Instruments { get; set; } = new List<PortfolioInstrumentBalance>();
 
@@ -41,6 +43,7 @@
       public int? RegionId { get; set; }
 
       public int? InstrumentProviderId { get; set; }
+      public bool IsCashInstrument { get; set; }
     }
   }
 }

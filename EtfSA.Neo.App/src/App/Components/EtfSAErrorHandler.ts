@@ -3,7 +3,7 @@ import { IErrorData, IErrorDisplay } from "@singularsystems/neo-core/dist/Compon
 import { AxiosError } from "axios";
 
 export class EtfSAErrorHandler extends Components.ErrorHandler {
-    public parseAxiosError(header: string, body: string, error: AxiosError): IErrorDisplay {
+    public async parseAxiosError(header: string, body: string, error: AxiosError): Promise<IErrorDisplay> {
         
         body = body.replace("Cannot continue due to the following validation errors:", "");
 
@@ -11,7 +11,7 @@ export class EtfSAErrorHandler extends Components.ErrorHandler {
 
         if (error.response!.data) {
             
-            let rawErrorData = error.response!.data;
+            let rawErrorData = await this.ensureAxiosErrorData(error.response!.data);
             
             if (error.response?.data?.apiValidationMessageList && error.response?.data.apiValidationMessageList.length >= 1) {
 

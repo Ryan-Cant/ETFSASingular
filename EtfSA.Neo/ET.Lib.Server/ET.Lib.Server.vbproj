@@ -312,6 +312,7 @@
     <Compile Include="CommonData.vb" />
     <Compile Include="BusinessObjects\Documents\DocumentHelper.vb" />
     <Compile Include="BrokerConnectionException.vb" />
+    <Compile Include="Helpers\DateHelper.vb" />
     <Compile Include="Helpers\IDChecker.vb" />
     <Compile Include="Helpers\MimeTypeHandler.vb" />
     <Compile Include="Helpers\MySqlEmbeddedResource.vb" />
@@ -397,6 +398,7 @@
     <Content Include="Dlls\System.Net.Http.Formatting.dll" />
     <Content Include="SQL Scripts\2.0.10.0\Insert MaxTradeValue System Setting Value.sql" />
     <Content Include="SQL Scripts\2.0.12\Deleting Payment Method.sql" />
+    <Content Include="SQL Scripts\2.0.13\ETR-253 - Added System Setting.sql" />
     <Content Include="SQL Scripts\2.0.13\Insert New Server Program.sql" />
     <Content Include="SQL Scripts\2.0.13\Insert New System Setting Value.sql" />
     <Content Include="SQL Scripts\2.0.5.0\ETR-162 20220623.sql" />

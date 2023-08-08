@@ -188,10 +188,12 @@ Namespace Scheduler
         Dim p = Me.Portfolio(rtr.InvestorID, rtr.PortfolioID)
         Dim i = Me.Investor(p.InvestorID)
         Dim pt = CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID)
+
         If Contributions.CancelRecurringContribution(i.IDNo, pt.PortfolioTypeID) Then
           rtr.CancelSubmittedDateTime = Now
         End If
       Next
+
       RecurringTradeRequestList_Active.TrySave()
 
       For Each rtr In RecurringTradeRequestList
@@ -437,7 +439,7 @@ Namespace Scheduler
       Dim TradeBatchInvestableTypes = From tb In List
                                       From tr In tb.TradeRequestList
                                       Join i In CommonData.Lists.InstrumentList On tr.InstrumentID Equals i.InstrumentID
-                                      Where tr.NoOfUnits < 0
+                                      Where tr.NoOfUnits < 0 OrElse tr.Amount < 0
                                       Group By tb.TradeBatchID, i.InvestableTypeID Into Count
                                       Where Count > 1
                                       Select TradeBatchID, InvestableTypeID, Count

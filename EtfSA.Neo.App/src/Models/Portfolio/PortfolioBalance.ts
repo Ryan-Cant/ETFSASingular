@@ -14,6 +14,9 @@ export class PortfolioBalance extends ApiModelBase {
     public cashAvailable: number = 0.0;
 
     @Attributes.Float()
+    public cashReserved: number = 0.0;
+
+    @Attributes.Float()
     public totalBalance: number = 0.0;
 
     @Attributes.Float()
@@ -31,6 +34,9 @@ export class PortfolioBalance extends ApiModelBase {
 
     @Attributes.Float()
     public netContributions: number = 0.0;
+
+    @Attributes.Float()
+    public currentTaxYearContributions: number = 0.0;
 
     public instruments = new List(PortfolioInstrumentBalance);
 
@@ -105,6 +111,8 @@ export class PortfolioInstrumentBalance extends ApiModelBase {
     public regionId: number | null = null;
 
     public instrumentProviderId: number | null = null;
+
+    public isCashInstrument: boolean = false;
 
     // Client only properties / methods
 

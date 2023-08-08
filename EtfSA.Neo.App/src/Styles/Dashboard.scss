@@ -13,7 +13,7 @@
     flex-wrap: wrap;
     margin-top: -1rem;
 
-    > div {
+    >div {
         margin-top: 1rem;
     }
 
@@ -33,22 +33,74 @@
 
 
 .dashboard-value-summary {
-    .content-box {
-        height: 100%;
-        
-        .header {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
 
-            small {
-                color: $text-lighter;
-                font-size: initial;
+    .content-box {
+        display: grid;
+        grid-template-rows: 30% auto 25%;
+        min-height: 16vh;
+        height: 100%;
+        grid-template-areas:
+            "values header"
+            "values header"
+            "links links";
+
+        .header {
+            grid-area: header;
+            align-content: center;
+            text-align: end;
+
+
+            img {
+                height: 35px;
+                object-fit: contain;
             }
         }
-        .value {
-            font-size: 26px;
-            font-weight: 900;
+
+        .value-wrapper {
+            grid-area: values;
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+            justify-content: flex-end;
+            height: 100%;
+
+            .value {
+                display: grid;
+                grid-template-rows: 25% auto;
+                align-items: center;
+                align-content: center;
+                row-gap: 2px;
+                
+                >small {
+                    color: $text-lighter;
+                    font-size: initial;
+                    text-wrap: balance;
+                }
+                
+                .amount {
+                    font-size: 26px;
+                    font-weight: 900;
+                    color: #242F57;
+                }
+            }
+        }
+
+        .links-wrapper {
+            grid-area: links;
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+
+            .link {
+                display: flex;
+                align-items: center;
+                width: 100%;
+                text-wrap: balance;
+            }
+
+            :only-child, :last-child {
+                justify-content: flex-end;
+            }
         }
     }
 }
@@ -65,6 +117,7 @@
         }
 
     }
+
     .graph-criteria {
         display: flex;
         padding: 0.5rem 1rem;

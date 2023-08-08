@@ -19,7 +19,11 @@ export default class HeaderTokenAuthService implements IAuthenticationService {
 
         this.refreshUserToken = this.refreshUserToken.bind(this);
     }
-
+    
+    ensureSignedIn(redirectLocal?: string | undefined): boolean {
+        throw new Error('Method not implemented.');
+    }
+    
     private redirectPath: string = "/";
 
     @observable.ref

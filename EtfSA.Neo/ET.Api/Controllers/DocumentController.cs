@@ -1,17 +1,17 @@
 ﻿namespace ET.Api.Controllers
 {
-  using ET.Api.Library;
   using System;
   using System.Collections.Generic;
   using System.IO;
+  using System.Linq;
   using System.Net;
   using System.Net.Http;
+  using System.Net.Http.Headers;
   using System.Threading.Tasks;
   using System.Web.Http;
-  using System.Net.Http.Headers;
-  using ET.Lib.Documents;
+  using ET.Api.Library;
   using ET.Api.Models;
-  using System.Linq;
+  using ET.Lib.Documents;
 
   [RoutePrefix("api/document")]
   public class DocumentController : ApiController
@@ -45,7 +45,7 @@
 
       var file = Models.Investors.InvestorFile.FetchLatest(investorId, documentType);
 
-      return this.ConvertDocumentToResponse(file.Document, file.DocumentName, isAttachment: true, false);
+      return ConvertDocumentToResponse(file.Document, file.DocumentName, isAttachment: true, false);
     }
 
     [HttpGet]
@@ -100,10 +100,10 @@
 
     private HttpResponseMessage ConvertDocumentToResponse(Singular.Documents.Document document, bool isAttachment)
     {
-      return this.ConvertDocumentToResponse(document.Document, document.DocumentName, isAttachment);
+      return ConvertDocumentToResponse(document.Document, document.DocumentName, isAttachment);
     }
 
-    private HttpResponseMessage ConvertDocumentToResponse(byte[] documentData, string documentName, bool isAttachment, bool isCached = true)
+    public static HttpResponseMessage ConvertDocumentToResponse(byte[] documentData, string documentName, bool isAttachment, bool isCached = true)
     {
       var documentStream = new MemoryStream(documentData);
       var result = new HttpResponseMessage(HttpStatusCode.OK);
@@ -119,10 +119,11 @@
       // TODO: change to X_FILENAME once supported in neo.
       result.Content.Headers.Add("Access-Control-Expose-Headers", "Content-Disposition");
 
-      if (isCached) { 
+      if (isCached)
+      {
         result.Headers.CacheControl = new CacheControlHeaderValue();
         result.Headers.CacheControl.Public = true;
-        result.Headers.CacheControl.MaxAge = TimeSpan.FromDays(180d); 
+        result.Headers.CacheControl.MaxAge = TimeSpan.FromDays(180d);
       }
 
       return result;
@@ -196,6 +197,5 @@
 
       return Request.CreateResponse(HttpStatusCode.OK, doc, new FileMediaFormatter());
     }
-
   }
 }

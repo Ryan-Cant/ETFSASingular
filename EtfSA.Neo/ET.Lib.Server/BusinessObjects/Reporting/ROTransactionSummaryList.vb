@@ -84,12 +84,12 @@ Namespace Investors
             cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
 
             Select Case crit.PortfolioTypeID
-              Case CommonData.Enums.PortfolioTypeID.Normal
+              Case CommonData.Enums.PortfolioType.Discretionary
                 cm.Parameters.AddWithValue("@product", Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).NormalInvestmentPlanName)
-              Case CommonData.Enums.PortfolioTypeID.TaxFree
+              Case CommonData.Enums.PortfolioType.TaxFree
                 taxFree = True
                 cm.Parameters.AddWithValue("@product", Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).TaxFreeSavingsPlanName)
-              Case CommonData.Enums.PortfolioTypeID.RetirementAnnuity
+              Case CommonData.Enums.PortfolioType.RetirementAnnuity
                 cm.Parameters.AddWithValue("@product", Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).RetirementAnnuityPlanName)
             End Select
 

@@ -257,9 +257,26 @@ Namespace API.GlobalAPI
         If portfolio_values.portfolio_name = "Instruments" Then
           For Each unit_values In portfolio_values.unit_values.elements
             If unit_values.instrument.type = "Share Cash" Then
-              For Each unit_values_ShareChase In unit_values.unit_values.elements
-                pb.CashAvailable += unit_values_ShareChase.value.number
+              Dim ShareCashBalance = New PortfolioBalance.InstrumentBalance()
+
+              For Each unit_values_ShareCash In unit_values.unit_values.elements
+                Select Case unit_values_ShareCash.type
+                  Case "Available"
+                    pb.CashAvailable += unit_values_ShareCash.value.number
+                  Case "In Transit"
+                    pb.CashReserved += unit_values_ShareCash.value.number
+                End Select
               Next
+
+              With ShareCashBalance
+                .InstrumentCode = unit_values.instrument.code
+                .Instrument = unit_values.instrument.name
+                .IsCashInstrument = True
+                .ValueAvailable = pb.CashAvailable
+              End With
+
+              pb.Instruments.Add(ShareCashBalance)
+
             Else
               Dim ib = pb.Instruments.Where(Function(f) f.InstrumentCode = unit_values.instrument.code).FirstOrDefault
               If ib Is Nothing Then Continue For
@@ -275,11 +292,7 @@ Namespace API.GlobalAPI
         Else
           Dim ib = pb.Instruments.Where(Function(f) f.Instrument = portfolio_values.portfolio_name).FirstOrDefault
           For Each unit_values In portfolio_values.unit_values.elements
-            If unit_values.instrument.type = "Share Cash" Then
-              For Each unit_values_ShareChase In unit_values.unit_values.elements
-                pb.CashAvailable += unit_values_ShareChase.value.number
-              Next
-            Else
+            If unit_values.instrument.type <> "Share Cash" Then
               If ib Is Nothing Then Continue For
               With ib
                 .UnitsTotal += unit_values.units_total.number
@@ -295,6 +308,31 @@ Namespace API.GlobalAPI
       Next
 
       Return pb
+
+    End Function
+
+    Public Shared Function GetContributions(ContractNumber As String)
+
+      Dim errorMessage = String.Empty
+      Dim result As String = GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{ContractNumber}/contributions", HttpWebRequestType.GET, errorMessage)
+      Dim totalNetContributions As Decimal = 0.00
+      Dim currentTaxYearContributions As Decimal = 0.00
+      Dim currentTaxYear = DateHelper.GetTaxYear(Date.Now)
+
+      If String.IsNullOrEmpty(errorMessage) AndAlso Not String.IsNullOrEmpty(result) Then
+        Dim contributions = (From e In CType(Web.Helpers.Json.Decode(result).elements, Web.Helpers.DynamicJsonArray)
+                             Where {
+                               CommonData.Structures.TaxYearContributionState.Done,
+                               CommonData.Structures.TaxYearContributionState.Busy,
+                               CommonData.Structures.TaxYearContributionState.AwaitingCashConfirmation
+                              }.Contains(e.state)
+                             Select amount = e.amount.number, taxYear = Integer.Parse(e.tax_year.text))
+
+        totalNetContributions = contributions.Sum(Function(c) c.amount)
+        currentTaxYearContributions = contributions.Where(Function(c) c.taxYear = currentTaxYear).Sum(Function(c) c.amount)
+      End If
+
+      Return New Tuple(Of Decimal, Decimal)(totalNetContributions, currentTaxYearContributions)
 
     End Function
 
@@ -331,6 +369,7 @@ Namespace API.GlobalAPI
       Public Property IRR As Decimal = 0
       Public Property NetContributions As Decimal = 0
       Public Property Dividends As Decimal = 0
+      Public Property CurrentTaxYearContributions As Decimal = 0
 
       <Serializable>
       Public Class InstrumentBalance
@@ -348,6 +387,7 @@ Namespace API.GlobalAPI
         Public Property PriceDate As Date
         Public Property UnitsPending As Decimal = 0
         Public Property ValuePending As Decimal = 0
+        Public Property IsCashInstrument As Boolean = False
       End Class
 
     End Class
