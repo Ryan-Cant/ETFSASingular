@@ -53,7 +53,7 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
                                             <p className="file-type-text">Jpeg or pdf</p>
                                             {taxDetail.documentId &&
                                                 <p className="file-download-text">
-                                                    <ClickLink onClick={e => this.downloadDocument(taxDetail.documentId!)}>Download <i className="fa fa-download" /></ClickLink>
+                                                    <ClickLink onClick={() => this.downloadDocument(taxDetail.documentId!)}>Download <i className="fa fa-download" /></ClickLink>
                                                 </p>
                                             }
                                             <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />

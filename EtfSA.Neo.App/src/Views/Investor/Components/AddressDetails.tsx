@@ -47,7 +47,7 @@ export class UpdatableAddressDetails extends React.Component<IUpdatableAddressDe
                             <p className="file-type-text">Jpeg or pdf</p>
                             {command.documentId &&
                                 <p className="file-download-text">
-                                    <ClickLink onClick={e => this.downloadDocument(command.documentId!)}>Download <i className="fa fa-download" /></ClickLink>
+                                    <ClickLink onClick={() => this.downloadDocument(command.documentId!)}>Download <i className="fa fa-download" /></ClickLink>
                                 </p>
                             }
                             <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />

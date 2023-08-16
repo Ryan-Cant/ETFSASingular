@@ -24,6 +24,16 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
         FileUtils.showSaveFile(response);
     }
 
+    public renderDownloadButton(documentId: number | null) {
+        return (
+            documentId &&
+                <p className="file-download-text">
+                    <ClickLink onClick={() => this.downloadDocument(documentId!)}>Download <i className="fa fa-download" /></ClickLink>
+                </p>
+            
+        )
+    }
+
     public render() {
         const { command } = this.props;
 
@@ -69,11 +79,7 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
                                     Drag {command.idType === IDType.IDCard ? "the front of your card" : "your file"} here or browse to {!command.documentId ? "upload" : "update"}.
                                 </p>
                                 <p className="file-type-text">Jpeg or pdf</p>
-                                {command.documentId &&
-                                    <p className="file-download-text">
-                                        <ClickLink onClick={e => this.downloadDocument(command.documentId!)}>Download <i className="fa fa-download" /></ClickLink>
-                                    </p>
-                                }
+                                {this.renderDownloadButton(command.documentId)}
                                 <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
                             </Neo.FileDropArea>
                         </Neo.FileContext>
@@ -92,12 +98,8 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
                                 <p className="upload-text">Upload complete</p>
                                 }
                                 <p className="upload-text">Drag the back of your card here or browse to {!command.additionalDocumentId ? "upload" : "update"}.</p>
-                                <p className="file-type-text">Jpeg or pdf</p>                               
-                                {command.additionalDocumentId &&
-                                    <p className="file-download-text">
-                                        <ClickLink onClick={e => this.downloadDocument(command.additionalDocumentId!)}>Download <i className="fa fa-download" /></ClickLink>
-                                    </p>
-                                }
+                                <p className="file-type-text">Jpeg or pdf</p>
+                                {this.renderDownloadButton(command.additionalDocumentId)}
                                 <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
                             </Neo.FileDropArea>
                         </Neo.FileContext>
