@@ -29,8 +29,7 @@ export default class IdentityDetails extends React.Component<IIdentityDetailsPro
             documentId &&
                 <p className="file-download-text">
                     <ClickLink onClick={() => this.downloadDocument(documentId!)}>Download <i className="fa fa-download" /></ClickLink>
-                </p>
-            
+                </p>       
         )
     }
 
