@@ -760,7 +760,7 @@ Namespace Integration
       Dim Contract = GetContractSummary(Investor.IDNo, PortfolioTypeID)
 
       If Contract IsNot Nothing Then
-        Return GetContributions(Contract?.number)
+        Return GetContributions(Contract.number)
       Else
         Return New Tuple(Of Decimal, Decimal)(0, 0)
       End If
