@@ -382,6 +382,62 @@ Namespace HyphenVerification
       End Set
     End Property
 
+    Public Shared CellphoneNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.CellphoneNo, "Cellphone", String.Empty)
+    ''' <summary>
+    ''' Gets and sets the Cellphone No value
+    ''' </summary>
+    <Display(Name:="Cellphone No", Description:="The cellphone no to verify along with the bank details.")>
+    Public Property CellphoneNo() As String
+      Get
+        Return GetProperty(CellphoneNoProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(CellphoneNoProperty, Value)
+      End Set
+    End Property
+
+    Public Shared EmailAddressProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.EmailAddress, "Email Address", String.Empty)
+    ''' <summary>
+    ''' Gets and sets the Email Address value
+    ''' </summary>
+    <Display(Name:="Email Address", Description:="The email address to verify along with the bank details.")>
+    Public Property EmailAddress() As String
+      Get
+        Return GetProperty(EmailAddressProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(EmailAddressProperty, Value)
+      End Set
+    End Property
+
+    Public Shared IsCellphoneNoValidProperty As PropertyInfo(Of Boolean?) = RegisterProperty(Of Boolean?)(Function(c) c.IsCellphoneNoValid, "Is Cellphone No Valid?", CType(Nothing, Boolean?))
+    ''' <summary>
+    ''' Gets and sets the Is Cellphone No Valid value
+    ''' </summary>
+    <Display(Name:="Is Cellphone No Valid?", Description:="Indicates that the submitted email address is valid or not. Null means it has not been submitted.")>
+    Public Property IsCellphoneNoValid() As Boolean?
+      Get
+        Return GetProperty(IsCellphoneNoValidProperty)
+      End Get
+      Set(ByVal Value As Boolean?)
+        SetProperty(IsCellphoneNoValidProperty, Value)
+      End Set
+    End Property
+
+    Public Shared IsEmailAddressValidProperty As PropertyInfo(Of Boolean?) = RegisterProperty(Of Boolean?)(Function(c) c.IsEmailAddressValid, "Is Emaild Address Valid?", CType(Nothing, Boolean?))
+    ''' <summary>
+    ''' Gets and sets the Is Email Address Valid value
+    ''' </summary>
+    <Display(Name:="Is Email Address Valid?", Description:="Indicates that the submitted email address is valid or not. Null means it has not been submitted.")>
+    Public Property IsEmailAddressValid() As Boolean?
+      Get
+        Return GetProperty(IsEmailAddressValidProperty)
+      End Get
+      Set(ByVal Value As Boolean?)
+        SetProperty(IsEmailAddressValidProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -570,6 +626,8 @@ Namespace HyphenVerification
       Me.InitialsMatch = HyphenResponse(ResponseData.initialMatch)
       Me.SurnameNameMatch = HyphenResponse(ResponseData.lastNameMatch)
       Me.ResultCode = ResponseData.messageCode
+      Me.IsCellphoneNoValid = HyphenResponse(ResponseData.phoneValid)
+      Me.IsEmailAddressValid = HyphenResponse(ResponseData.emailValid)
 
     End Sub
 
@@ -582,6 +640,8 @@ Namespace HyphenVerification
       Request.RequestData.idNumber = Me.IDNo.Replace("/", "")
       Request.RequestData.initials = ""
       Request.RequestData.lastName = Me.Surname.ToUpper()
+      Request.RequestData.phoneNumber = Me.CellphoneNo
+      Request.RequestData.emailAddress = Me.EmailAddress
 
       SetRequestAuthorisation(Request)
 
@@ -622,7 +682,8 @@ Namespace HyphenVerification
         Me.HyphenReference = Response.transactionReference
         Me.InitialsMatch = HyphenResponse(Response.initialMatch)
         Me.SurnameNameMatch = HyphenResponse(Response.lastNameMatch)
-        'Me.ResultCode = Response.MessageCode
+        Me.IsCellphoneNoValid = HyphenResponse(Response.phoneValid)
+        Me.IsEmailAddressValid = HyphenResponse(Response.emailValid)
         Me.ResultMessage = Response.messageDescription
         Me.ResponseDateTime = Now
       End If
@@ -796,6 +857,8 @@ Namespace HyphenVerification
           End If
           LoadProperty(ResultCodeProperty, .GetString(23))
           LoadProperty(ResultMessageProperty, .GetString(24))
+          LoadProperty(CellphoneNoProperty, .GetString(25))
+          LoadProperty(EmailAddressProperty, .GetString(26))
         End With
       End Using
 
@@ -833,6 +896,10 @@ Namespace HyphenVerification
       cm.Parameters.AddWithValue("@AccountOpenGreaterThreeMonths", Singular.Misc.NothingDBNull(GetProperty(AccountOpenGreaterThreeMonthsProperty)))
       cm.Parameters.AddWithValue("@ResultCode", GetProperty(ResultCodeProperty))
       cm.Parameters.AddWithValue("@ResultMessage", GetProperty(ResultMessageProperty))
+      cm.Parameters.AddWithValue("@CellphoneNo", GetProperty(CellphoneNoProperty))
+      cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))
+      cm.Parameters.AddWithValue("@IsCellphoneNoValid", Misc.NothingDBNull(GetProperty(IsCellphoneNoValidProperty)))
+      cm.Parameters.AddWithValue("@IsEmailAddressValid", Misc.NothingDBNull(GetProperty(IsEmailAddressValidProperty)))
 
       Return Sub()
                'Post Save
