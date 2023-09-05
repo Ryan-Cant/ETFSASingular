@@ -414,7 +414,7 @@ Namespace HyphenVerification
     ''' <summary>
     ''' Gets and sets the Is Cellphone No Valid value
     ''' </summary>
-    <Display(Name:="Is Cellphone No Valid?", Description:="Indicates that the submitted email address is valid or not. Null means it has not been submitted.")>
+    <Display(Name:="Is Cellphone No Valid?", Description:="Indicates whether the submitted cellphone number is valid or not. Null means it has not been submitted.")>
     Public Property IsCellphoneNoValid() As Boolean?
       Get
         Return GetProperty(IsCellphoneNoValidProperty)
@@ -428,7 +428,7 @@ Namespace HyphenVerification
     ''' <summary>
     ''' Gets and sets the Is Email Address Valid value
     ''' </summary>
-    <Display(Name:="Is Email Address Valid?", Description:="Indicates that the submitted email address is valid or not. Null means it has not been submitted.")>
+    <Display(Name:="Is Email Address Valid?", Description:="Indicates whether the submitted email address is valid or not. Null means it has not been submitted.")>
     Public Property IsEmailAddressValid() As Boolean?
       Get
         Return GetProperty(IsEmailAddressValidProperty)
