@@ -759,7 +759,11 @@ Namespace Integration
       Dim Investor = Investors.Investor.GetInvestor(InvestorID)
       Dim Contract = GetContractSummary(Investor.IDNo, PortfolioTypeID)
 
-      Return GetContributions(Contract.number)
+      If Contract IsNot Nothing Then
+        Return GetContributions(Contract.number)
+      Else
+        Return New Tuple(Of Decimal, Decimal)(0, 0)
+      End If
 
     End Function
 #End Region
