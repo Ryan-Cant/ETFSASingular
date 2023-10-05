@@ -1244,7 +1244,7 @@ Namespace Integration
                 End If
               End If
             Catch ex As Exception
-              Web.WebError.LogError(ex, $"Could not send statement to investor — IDNo: {Inv.IDNo} for PortfolioID: {Portfolio.PortfolioTypeID}.")
+              Web.WebError.LogError(ex, $"Could not send statement to investor — IDNo: {Inv.IDNo} for PortfolioID: {Portfolio.PortfolioID}.")
             End Try
           Next
         Next
