@@ -5,6 +5,7 @@ Imports ET.Api.Models.Instruments
 Imports ET.Api.Models.TradeRequests
 Imports ET.Lib.API
 Imports ET.Lib.API.GlobalAPI.Contract
+Imports ET.Lib.API.GlobalAPI.Contributions
 Imports ET.Lib.Investors
 Imports ET.Lib.Maintenance
 
@@ -69,7 +70,6 @@ Namespace Integration
 
             TimResponse = ThisIsMeAPI.AppendTaxModule(Investor.tim_id, Investor.EmailAddress, Investor.TaxNumber, tim_file)
           End If
-
         End If
       End If
 
@@ -556,6 +556,23 @@ Namespace Integration
 
     End Function
 
+    Public Shared Function GetTAUActiveRecurringTradeRequest(ContractNo As Integer) As Get_RecurringContribution
+      Dim ErrorMessage = String.Empty
+      Dim Result As String = GlobalAPI.GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{ContractNo}/contributions", HttpWebRequestType.GET, ErrorMessage)
+
+      If String.IsNullOrEmpty(ErrorMessage) AndAlso Not String.IsNullOrEmpty(Result) Then
+        Dim ActiveRecurringTradeRequest = (From e In CType(Web.Helpers.Json.Decode(Result).elements, Web.Helpers.DynamicJsonArray)
+                                           Where IsNothing(e.end_date)
+                                           Select New Get_RecurringContribution(
+                                             e.id, e.start_date, e.end_date, e.next_anniversary_date, e.contribution_day, 
+                                             e.escalation_day, e.escalation_month,e.last_processed_date, e.links)
+                                          ).FirstOrDefault
+
+        Return ActiveRecurringTradeRequest
+      End If
+
+      Return Nothing
+    End Function
 #End Region
 
 #Region " Portfolio "
@@ -792,9 +809,10 @@ Namespace Integration
     End Function
 
 
+
+
+
 #End Region
-
-
 #Region " Correspondence "
 
     Public Shared Function GenerateVerificationEmailSalt(EmailAddress As String, EmailVerificationTypeID As Integer, PrimaryKeyID As Integer) As String
