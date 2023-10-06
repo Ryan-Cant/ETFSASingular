@@ -1221,27 +1221,31 @@ Namespace Integration
         Dim InvestorList = Investors.InvestorList.GetInvestorListAll(True).Where(Function(f) f.InvestorStatusID >= CommonData.Enums.InvestorStatus.ReadyToInvest)
         For Each Inv In InvestorList
           For Each Portfolio In Inv.ROPortfolioList
-            Dim DetailedStatement As Singular.Documents.Document
+            Try
 
-            Dim ContractSummary = GetContractSummary(Inv.IDNo, Portfolio.PortfolioTypeID)
+              Dim DetailedStatement As Singular.Documents.Document
+              Dim ContractSummary = GetContractSummary(Inv.IDNo, Portfolio.PortfolioTypeID)
 
-            If ContractSummary IsNot Nothing Then
-              DetailedStatement = Integration.InvestorIntegration.GetDetailedStatementFromGlobal(ContractSummary.id, Portfolio.PortfolioTypeID, StartDate, EndDate)
-              If Not IsNothing(DetailedStatement) Then
-                Dim Email = Singular.Emails.Email.NewEmail
-                Dim EmailAttactment = Singular.Emails.EmailAttachment.NewEmailAttachment(DetailedStatement.DocumentName, DetailedStatement.Document)
-                With Email
-                  .Subject = "etfSA Monthly Statement"
-                  .ToEmailAddress = Inv.EmailAddress
-                  .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.MonthlyStatement, CommonData.Enums.CommunicationPreferenceType.Email, {"FirstName", "Surname"}, {Inv.FirstName, Inv.Surname})
-                  If Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.APISettings).AttachStatementsToStatementProgram Then
-                    .EmailAttachmentList.Add(EmailAttactment)
-                  End If
+              If ContractSummary IsNot Nothing Then
+                DetailedStatement = Integration.InvestorIntegration.GetDetailedStatementFromGlobal(ContractSummary.id, Portfolio.PortfolioTypeID, StartDate, EndDate)
+                If Not IsNothing(DetailedStatement) Then
+                  Dim Email = Singular.Emails.Email.NewEmail
+                  Dim EmailAttactment = Singular.Emails.EmailAttachment.NewEmailAttachment(DetailedStatement.DocumentName, DetailedStatement.Document)
+                  With Email
+                    .Subject = "etfSA Monthly Statement"
+                    .ToEmailAddress = Inv.EmailAddress
+                    .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.MonthlyStatement, CommonData.Enums.CommunicationPreferenceType.Email, {"FirstName", "Surname"}, {Inv.FirstName, Inv.Surname})
+                    If Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.APISettings).AttachStatementsToStatementProgram Then
+                      .EmailAttachmentList.Add(EmailAttactment)
+                    End If
 
-                  .TrySave(GetType(Singular.Emails.EmailList))
-                End With
+                    .TrySave(GetType(Singular.Emails.EmailList))
+                  End With
+                End If
               End If
-            End If
+            Catch ex As Exception
+              Web.WebError.LogError(ex, $"Could not send statement to investor — IDNo: {Inv.IDNo} for PortfolioID: {Portfolio.PortfolioID}.")
+            End Try
           Next
         Next
 
