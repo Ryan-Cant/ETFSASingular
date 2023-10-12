@@ -425,35 +425,6 @@ Namespace Scheduler
 
     End Sub
 
-    Private Shared Function CreateUniqueTradeForSalesBatchByInvestableType(List As TradeBatchList) As TradeBatchList
-
-      'Need to check if the SaleList has any TradeBatches that contain trade with mixed instrument types.
-      'If there are mixed instrument types then they need to be separated into a new TradeBatch
-      Dim TradeBatchInvestableTypes = From tb In List
-                                      From tr In tb.TradeRequestList
-                                      Join i In CommonData.Lists.InstrumentList On tr.InstrumentID Equals i.InstrumentID
-                                      Where tr.NoOfUnits < 0 OrElse tr.Amount < 0
-                                      Group By tb.TradeBatchID, i.InvestableTypeID Into Count
-                                      Where Count > 1
-                                      Select TradeBatchID, InvestableTypeID, Count
-
-      For Each item In TradeBatchInvestableTypes
-        Dim tradeBatch = List.Where(Function(f) f.TradeBatchID = item.TradeBatchID).FirstOrDefault
-        Dim newTradeBatch As TradeBatch = Nothing
-        For Each tradeRequest In tradeBatch.TradeRequestList
-          Dim i As Maintenance.Instrument = CommonData.Lists.InstrumentList.GetItem(tradeRequest.InstrumentID)
-          If i.InvestableTypeID = CommonData.Enums.InvestableType.ModelPortfolio Then
-            newTradeBatch = List.AddNew
-            tradeBatch.CopyDetails(newTradeBatch)
-            tradeRequest.ChangeParentTradeBatch(newTradeBatch)
-          End If
-        Next
-      Next
-      If List.IsDirty Then List = List.Save
-      Return List
-
-    End Function
-
 #End Region
 
 #Region " Data Access "
