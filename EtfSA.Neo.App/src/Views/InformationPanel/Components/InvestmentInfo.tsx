@@ -22,16 +22,6 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
                     <Neo.Loader task={viewModel.taskRunner}>
                         <h4>{viewModel.portfolio.portfolioType} Investment</h4>
 
-                        <div className="my-4">
-                            <strong>Dividends</strong>
-                            <Neo.FormGroup 
-                                className="mt-1" 
-                                bind={viewModel.portfolio.meta.pendingReinvestDividends} 
-                                label="I would like to have my dividends reinvested."
-                                onChange={() => this.beginChangeReinvestDividends()} />
-                        </div>
-                        
-
                         <div className="mt-4">
                             <strong>Debit Orders</strong>
 
