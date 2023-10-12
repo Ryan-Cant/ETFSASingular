@@ -269,9 +269,6 @@ Namespace Scheduler
     Private Sub SubmitSales(Optional WriteProgress As Action(Of String) = Nothing)
 
       Dim SaleList = Trades.TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Withdrawal)
-      'Need to check if the SaleList has any TradeBatches that contain trade with mixed instrument types.
-      'If there are mixed instrument types then they need to be separated into a new TradeBatch
-      SaleList = CreateUniqueTradeForSalesBatchByInvestableType(SaleList)
 
       If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} sales", SaleList.Count))
       For Each sale In SaleList
@@ -342,10 +339,6 @@ Namespace Scheduler
     Private Sub SubmitSwitches(Optional WriteProgress As Action(Of String) = Nothing)
 
       Dim SwitchList = Trades.TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Switch)
-
-      'Need to check if the SaleList has any TradeBatches that contain trade with mixed instrument types.
-      'If there are mixed instrument types then they need to be separated into a new TradeBatch
-      SwitchList = CreateUniqueTradeForSalesBatchByInvestableType(SwitchList)
 
       If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} switches", SwitchList.Count))
       For Each switch In SwitchList
