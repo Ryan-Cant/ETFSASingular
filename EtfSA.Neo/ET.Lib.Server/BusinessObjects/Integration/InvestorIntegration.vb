@@ -556,21 +556,35 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function GetTAUActiveRecurringTradeRequest(ContractNo As Integer) As Get_RecurringContribution
+    Public Shared Function GetTAUActiveRecurringTradeRequest(ContractNo As String) As Object
       Dim ErrorMessage = String.Empty
-      Dim Result As String = GlobalAPI.GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{ContractNo}/contributions", HttpWebRequestType.GET, ErrorMessage)
+      Dim Result As String = GlobalAPI.GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{ContractNo}/recurring_contributions", HttpWebRequestType.GET, ErrorMessage)
 
       If String.IsNullOrEmpty(ErrorMessage) AndAlso Not String.IsNullOrEmpty(Result) Then
         Dim ActiveRecurringTradeRequest = (From e In CType(Web.Helpers.Json.Decode(Result).elements, Web.Helpers.DynamicJsonArray)
                                            Where IsNothing(e.end_date)
-                                           Select New Get_RecurringContribution(
-                                             e.id, e.start_date, e.end_date, e.next_anniversary_date, e.contribution_day, 
-                                             e.escalation_day, e.escalation_month,e.last_processed_date, e.links)
+                                           Select e.id, e.start_date, e.next_collection_amount.number, e.investable_choice.investable_selections.elements,
+                                             e.bank_account, e.next_collection_date
                                           ).FirstOrDefault
 
         Return ActiveRecurringTradeRequest
       End If
 
+      Return Nothing
+    End Function
+
+    Public Shared Function GetTAUBankAccount(BankAccountJSON As Object) As Object
+      Dim BankAccountResult As String = GlobalAPI.GlobalAPI.GetResponseStreamResult(BankAccountJSON.links(0).href, HttpWebRequestType.GET)
+
+      If Not Misc.IsNullNothingOrEmpty(BankAccountResult) Then
+        Dim BankAccountDetails = Web.Helpers.Json.Decode(BankAccountResult)
+
+        Return New With {
+          .AccountNumber = BankAccountDetails.account_number,
+          .BankName = BankAccountDetails.bank.text,
+          .BranchCode = BankAccountDetails.branch.text
+        }
+      End If
       Return Nothing
     End Function
 #End Region

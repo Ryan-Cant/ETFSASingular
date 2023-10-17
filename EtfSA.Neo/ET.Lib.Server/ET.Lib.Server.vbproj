@@ -172,6 +172,7 @@
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorList.vb" />
     <Compile Include="BusinessObjects\Maintenance\SourceOfFunds.vb" />
     <Compile Include="BusinessObjects\Maintenance\SourceOfFundsList.vb" />
+    <Compile Include="BusinessObjects\Reporting\ContractLookup.vb" />
     <Compile Include="BusinessObjects\Reporting\RODistribution.vb" />
     <Compile Include="BusinessObjects\Reporting\RODistributionList.vb" />
     <Compile Include="BusinessObjects\Maintenance\AssetClass.vb" />

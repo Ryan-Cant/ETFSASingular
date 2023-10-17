@@ -1,28 +1,43 @@
-﻿Imports Csla
+﻿Imports System.Text.RegularExpressions
 Imports ET.[Lib]
-Imports ET.Lib.API
-Imports ET.Lib.API.GlobalAPI.Contributions
-Imports ET.Lib.API.GlobalAPI.Models.Contract
+Imports ET.Lib.API.GlobalAPI
 Imports ET.Lib.CommonData.Enums
+Imports ET.Lib.Maintenance
+Imports ET.Lib.Reporting
 Imports ET.Lib.Trades
 Imports Infragistics.Documents.Excel
 Imports Singular
 Imports Singular.Service
-Imports System
-Imports System.Net.Mail
-Imports System.Security.Principal
 
 Public Class TAURecurringTradeRequestScheduledProgram
   Inherits ScheduleProgramBase
 
-  Private Property InvestorsToReport As Dictionary(Of Integer, Platform) = Nothing
+  Private Property InvestorsToReport As New List(Of ContractLookup)
 
   Public Sub New()
     MyBase.New(7, "TAU Recurring Trade Request Schedule Program")
   End Sub
 
   Protected Overrides Sub TimeUp()
-    CheckRecurringTradeRequestDiscrepencies()
+    Dim LastRunDate As Date = JobManager.GetLastRunTime(1).JobDate.Date
+
+    Try
+      WriteProgress("Checking for recurring trade requests discrepencies...")
+
+      If LastRunDate = Date.MinValue Then
+        LastRunDate = New Date(1900, 1, 1)
+      End If
+
+      If Now.Date > LastRunDate Then
+        CheckRecurringTradeRequestDiscrepencies()
+        JobManager.MarkJobComplete(1, Now)
+        WriteProgress("Discrepency check complete.")
+      End If
+
+    Catch ex As Exception
+      WriteProgress("Error while checking for recurring trade requests discrepencies." & Singular.Debug.RecurseExceptionMessage(ex))
+    End Try
+
   End Sub
 
   Protected Overrides Function StartSchedule() As Boolean
@@ -36,61 +51,107 @@ Public Class TAURecurringTradeRequestScheduledProgram
   End Function
 
   Private Sub CheckRecurringTradeRequestDiscrepencies()
-    Dim ActiveRecurringTradeRequestList = RecurringTradeRequestList.GetRecurringTradeRequestList(Nothing, False)
-    Dim ContractNumberList As New List(Of ContractLookup)
+    Dim Investors = ET.Lib.Investors.InvestorList.GetInvestorListAll()
+    Dim ActiveRecurringTradeRequestList = RecurringTradeRequestList.GetRecurringTradeRequestList(Nothing, True)
+    Dim ContractLookupList As New List(Of ContractLookup)
 
-    With New Singular.CommandProc("GetProcs.getInvestorContractList")
+    With New CommandProc("GetProcs.getInvestorContractList")
+      .ConnectionString = SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).TauDatabaseConnectionString
       .ExecuteReaderLocal(
       Sub(sdr)
         While sdr.Read
-          Singular.Data.DataFunctions.PopulateList(Of ContractLookup)(ContractNumberList, sdr)
+          Dim Investor = Investors.FirstOrDefault(Function(c) c.IDNo = sdr.GetString(0))
+          Dim PortfolioType = CommonData.Lists.PortFolioTypeList.FirstOrDefault(Function(c) c.PortfolioTypeID = sdr.GetInt32(2))
+
+          If Investor IsNot Nothing AndAlso PortfolioType IsNot Nothing Then
+            ContractLookupList.Add(New ContractLookup With {
+                                   .InvestorID = Investor.InvestorID,
+                                   .ContractNo = sdr.GetString(1),
+                                   .PortfolioType = PortfolioType.PortfolioTypeName
+                                  })
+          End If
         End While
       End Sub)
     End With
 
-    'WriteProgress(String.Format("Checking against {0} active recurring purchases", ActiveRecurringTradeRequestList.Count))
-    ' what if contracts no longer exist
-    ' if we are going to batch the checks
-    '   - how many call should we make it per run?
-    '   - do we still need to have this scheduler? we could add it the TAU sync program.
+    WriteProgress(String.Format("Checking against {0} active recurring purchases", ActiveRecurringTradeRequestList.Count))
 
-    For Each ContractLookup In ContractNumberList
-      Dim PlatformWithIssue As Platform = Platform.Hub
+    For Each ContractLookup In ContractLookupList
+
       Try
         Dim ActiveRecurringTradeRequest = ActiveRecurringTradeRequestList.FirstOrDefault(Function(c) c.InvestorID = ContractLookup.InvestorID)
         Dim TAUActiveRecurringTradeRequest = Integration.InvestorIntegration.GetTAUActiveRecurringTradeRequest(ContractLookup.ContractNo)
 
         If ActiveRecurringTradeRequest IsNot Nothing Then
           If ActiveRecurringTradeRequest.SubmittedDateTime IsNot Nothing AndAlso TAUActiveRecurringTradeRequest Is Nothing Then
-            PlatformWithIssue = Platform.TAU
-            ' do we need to verify the amount?
             ' does not exist at TAU
+            Dim Investor = Investors.FirstOrDefault(Function(c) c.InvestorID = ContractLookup.InvestorID)
+            Dim InvestorBankDetails = Investor.InvestorBankDetailList.OrderByDescending(Function(c) c.BankDetailAuthorisedDate).FirstOrDefault(Function(c) c.BankDetailAuthorisedDate IsNot Nothing And c.OldInd)
+            Dim Bank = CommonData.Lists.BankList.FirstOrDefault(Function(c) c.BankID = InvestorBankDetails.BankID)
+
+            For Each RecurringTradeRequestDetail In ActiveRecurringTradeRequest.RecurringTradeRequestDetailList
+              Dim Instrument = CommonData.Lists.InstrumentList.FirstOrDefault(Function(c) c.InstrumentID = RecurringTradeRequestDetail.InstrumentID)
+              Dim DebitOrderDate = New Date(ActiveRecurringTradeRequest.StartDate.Value.Date.Year,
+                                            ActiveRecurringTradeRequest.StartDate.Value.Date.Month,
+                                            ActiveRecurringTradeRequest.DebitOrderDay)
+
+              With ContractLookup
+                .HubDebitOrderDate = DebitOrderDate
+                .HubStartDate = ActiveRecurringTradeRequest.StartDate
+                .HubInvestmentAmount = RecurringTradeRequestDetail.Amount
+                .HubBankName = Bank.BankName
+                .HubAccountNumber = InvestorBankDetails.AccountNo
+                .HubBranchCode = InvestorBankDetails.BranchCode
+                .HubInstrumentCode = Instrument.InstrumentCode
+                .IsThirdPartyBankDetails = InvestorBankDetails.ThirdPartyInd
+              End With
+
+              InvestorsToReport.Add(ContractLookup)
+            Next
+
           End If
         Else
+          ' does not exist at the Hub
           If TAUActiveRecurringTradeRequest IsNot Nothing Then
-            PlatformWithIssue = Platform.Hub
-            ' does not exist at the Hub
+            Dim BankDetails = Integration.InvestorIntegration.GetTAUBankAccount(TAUActiveRecurringTradeRequest.bank_account)
+
+            For Each RecurringTradeRequest In TAUActiveRecurringTradeRequest.elements
+              Dim InstrumentName As String = RecurringTradeRequest.investable.text
+
+              With ContractLookup
+                .TAUDebitOrderDate = Date.Parse(TAUActiveRecurringTradeRequest.next_collection_date)
+                .TAUInstrumentCode = New Regex("\((.*?)\)").Match(InstrumentName).Groups(1).Value
+                .TAUInvestmentAmount = Decimal.Parse(TAUActiveRecurringTradeRequest.number)
+                .TAUBankName = BankDetails.BankName
+                .TAUBankAccountNumber = BankDetails.AccountNumber
+                .TAUBranchCode = New Regex("\((.*?)\)").Match(BankDetails.BranchCode).Groups(1).Value
+                .TAUCommencementDate = Date.Parse(TAUActiveRecurringTradeRequest.start_date)
+              End With
+            Next
+
+            InvestorsToReport.Add(ContractLookup)
           End If
         End If
       Catch ex As Exception
-        ' Do we continue if this fails, or stop the operation
+        WriteProgress($"Error running recurring trade request sync for contract: {ContractLookup.ContractNo}. Message: {ex.Message}")
       End Try
 
-      InvestorsToReport.Add(ContractLookup.InvestorID, PlatformWithIssue)
     Next
+
+    NotifyAdminTeam()
 
   End Sub
 
-  Private Sub NofityAdminTeam()
+  Private Sub NotifyAdminTeam()
     Dim EmailAddress As String = SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).EmailAddress
 
-    If Not Misc.IsNullNothingOrEmpty(InvestorsToReport) AndAlso Not Misc.IsNullNothingOrEmpty(EmailAddress) Then
+    If InvestorsToReport.Count > 0 AndAlso Not Misc.IsNullNothingOrEmpty(EmailAddress) Then
 
       With Emails.Email.NewEmail
         .ToEmailAddress = EmailAddress
         .EmailAttachmentList.Add(CreateAttachment())
         .Subject = "Out-of-sync Recurring Trade Requests"
-        .Body = "Good day," & vbCrLf & "Please see attached the list of out-of-sync recurring trade requests. "
+        .Body = "Good day, <br/><br/> Please see attached the list of out-of-sync recurring trade requests."
         .TrySave(GetType(Emails.EmailList))
       End With
 
@@ -100,6 +161,13 @@ Public Class TAURecurringTradeRequestScheduledProgram
   Private Function CreateAttachment()
     Dim Workbook As New Workbook(WorkbookFormat.Excel2007)
     Dim Worksheet = Workbook.Worksheets.Add("Investor Data")
+
+    ' set format strings
+    Worksheet.Columns(3).CellFormat.FormatString = "dd MMM yyyy hh:mm"
+    Worksheet.Columns(10).CellFormat.FormatString = "dd MMM yyyy hh:mm"
+    Worksheet.Columns(16).CellFormat.FormatString = "dd MMM yyyy hh:mm"
+    Worksheet.Columns(5).CellFormat.FormatString = "#,###,##0;(#,###,##0)"
+    Worksheet.Columns(12).CellFormat.FormatString = "#,###,##0;(#,###,##0)"
 
     With Worksheet.Rows(0)
       .Cells(0).Value = "Contract Number"
@@ -113,35 +181,51 @@ Public Class TAURecurringTradeRequestScheduledProgram
       .Cells(8).Value = "Hub Branch Code"
       .Cells(9).Value = "Is Third Party Bank Details?"
       .Cells(10).Value = "Hub Start Date"
-      .Cells(11).Value = "TAU Instrument Code"
-      .Cells(12).Value = "TAU Investment Amount"
-      .Cells(13).Value = "TAU Bank Details"
+      .Cells(11).Value = "TAU Debit Order Date"
+      .Cells(12).Value = "TAU Instrument Code"
+      .Cells(13).Value = "TAU Investment Amount"
       .Cells(14).Value = "TAU Bank Name"
       .Cells(15).Value = "TAU Bank Account Number"
       .Cells(16).Value = "TAU Branch Code"
-      .Cells(16).Value = "TAU Commencement Date"
+      .Cells(17).Value = "TAU Commencement Date"
       .CellFormat.Font.Bold = ExcelDefaultableBoolean.True
     End With
 
     Dim RowIndex As Integer = 1
+
     For Each ir In InvestorsToReport
+
       With Worksheet.Rows(RowIndex)
-        .Cells(0).Value = ir.Key
-        .Cells(0).Value = ir.Value
+        .Cells(0).Value = ir.ContractNo
+        .Cells(1).Value = ir.InvestorID
+        .Cells(2).Value = ir.PortfolioType
+        .Cells(3).Value = ir.HubDebitOrderDate
+        .Cells(4).Value = ir.HubInstrumentCode
+        .Cells(5).Value = ir.HubInvestmentAmount
+        .Cells(6).Value = ir.HubBankName
+        .Cells(7).Value = ir.HubAccountNumber
+        .Cells(8).Value = ir.HubBranchCode
+        .Cells(9).Value = ir.IsThirdPartyBankDetails
+        .Cells(10).Value = ir.HubStartDate
+        .Cells(11).Value = ir.TAUDebitOrderDate
+        .Cells(12).Value = ir.TAUInstrumentCode
+        .Cells(13).Value = ir.TAUInvestmentAmount
+        .Cells(14).Value = ir.TAUBankName
+        .Cells(15).Value = ir.TAUBankAccountNumber
+        .Cells(16).Value = ir.TAUBranchCode
+        .Cells(17).Value = ir.TAUCommencementDate
       End With
+
+      RowIndex += 1
     Next
 
     Using ms As New IO.MemoryStream()
       Workbook.Save(ms)
 
-      Return New Documents.Document($"Out-of-sync Recurring Trade Requests{Now.ToString("yyyyMMdd_HHmm")}.xlsx", ms.ToArray)
+      Dim Document = New Documents.Document($"Out-of-sync Recurring Trade Requests{Now.ToString("yyyyMMdd_HHmm")}.xlsx", ms.ToArray)
+
+      Return Emails.EmailAttachment.NewEmailAttachment(Document.DocumentName, Document.Document)
     End Using
   End Function
 
-End Class
-
-Class ContractLookup
-  Public Property ContractNo As Integer
-  Public Property InvestorID As Integer
-  Public Property RecurringContributionCheckedDate As DateTime?
 End Class
