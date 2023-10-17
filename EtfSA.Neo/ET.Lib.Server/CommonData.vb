@@ -279,11 +279,6 @@ Public Class CommonData
 
   Public Shadows Class Enums
 
-    Public Enum Platform
-      Hub = 1
-      TAU = 2
-    End Enum
-
     Public Enum EmailVerificationType As Integer
       Registration = 1
       ForgotPassword = 2
