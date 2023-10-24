@@ -67,15 +67,14 @@ export default class ProductsVM extends Views.ViewModelBase {
         this.setDefaultInstrumentProvider();
     }
 
-  public setDefaultInstrumentProvider() {
-    let defaultInstrumentProvider = this.appDataCache.providers.data.find(c => c.instrumentProviderID === InstrumentProvider.etfSA)
+    public setDefaultInstrumentProvider() {
+        let defaultInstrumentProvider = this.appDataCache.providers.data.find(c => c.instrumentProviderID === InstrumentProvider.etfSA)
 
-    if (defaultInstrumentProvider) {
-        this.filterCriteria.instrumentProviders.push({ id: defaultInstrumentProvider.instrumentProviderID, display: defaultInstrumentProvider.instrumentProviderName });
-        this.filterCriteria.instrumentProviderIDs.push(InstrumentProvider.etfSA);
-        this.filterCriteria.isSelfDirty = true;
-
-    }
+        if (defaultInstrumentProvider) {
+            this.filterCriteria.instrumentProviders.push({ id: defaultInstrumentProvider.instrumentProviderID, display: defaultInstrumentProvider.instrumentProviderName });
+            this.filterCriteria.instrumentProviderIDs.push(InstrumentProvider.etfSA);
+            this.filterCriteria.isSelfDirty = true;
+        }
     }
 
     public appendSelectAllInstrument() {
