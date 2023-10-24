@@ -2,7 +2,9 @@
 Imports ET.[Lib]
 Imports ET.Lib.API.GlobalAPI
 Imports ET.Lib.CommonData.Enums
+Imports ET.Lib.Investors
 Imports ET.Lib.Maintenance
+Imports ET.Lib.Maintenance.Investor.Readonly
 Imports ET.Lib.Reporting
 Imports ET.Lib.Trades
 Imports Infragistics.Documents.Excel
@@ -12,6 +14,10 @@ Imports Singular.Service
 Public Class TAURecurringTradeRequestScheduledProgram
   Inherits ScheduleProgramBase
 
+  Enum TAURecurringTradeRequestSyncJob
+    RecurringTradeRequestSync = 1
+  End Enum
+
   Private Property InvestorsToReport As New List(Of ContractLookup)
 
   Public Sub New()
@@ -19,10 +25,10 @@ Public Class TAURecurringTradeRequestScheduledProgram
   End Sub
 
   Protected Overrides Sub TimeUp()
-    Dim LastRunDate As Date = JobManager.GetLastRunTime(1).JobDate.Date
+    Dim LastRunDate As Date = JobManager.GetLastRunTime(TAURecurringTradeRequestSyncJob.RecurringTradeRequestSync).JobDate.Date
 
     Try
-      WriteProgress("Checking for recurring trade requests discrepencies...")
+      WriteProgress("Checking for recurring trade request discrepancies...")
 
       If LastRunDate = Date.MinValue Then
         LastRunDate = New Date(1900, 1, 1)
@@ -30,12 +36,12 @@ Public Class TAURecurringTradeRequestScheduledProgram
 
       If Now.Date > LastRunDate Then
         CheckRecurringTradeRequestDiscrepencies()
-        JobManager.MarkJobComplete(1, Now)
-        WriteProgress("Discrepency check complete.")
+        JobManager.MarkJobComplete(TAURecurringTradeRequestSyncJob.RecurringTradeRequestSync, Now)
+        WriteProgress("Discrepancy check complete.")
       End If
 
     Catch ex As Exception
-      WriteProgress("Error while checking for recurring trade requests discrepencies." & Singular.Debug.RecurseExceptionMessage(ex))
+      WriteProgress("Error while checking for recurring trade requests discrepancies." & Singular.Debug.RecurseExceptionMessage(ex))
     End Try
 
   End Sub
@@ -51,27 +57,28 @@ Public Class TAURecurringTradeRequestScheduledProgram
   End Function
 
   Private Sub CheckRecurringTradeRequestDiscrepencies()
-    Dim Investors = ET.Lib.Investors.InvestorList.GetInvestorListAll()
+    Dim Investors = New InvestorIdNoLookup().GetInvestorList().ToDictionary(Function(c) c.IDNo)
     Dim ActiveRecurringTradeRequestList = RecurringTradeRequestList.GetRecurringTradeRequestList(Nothing, True)
     Dim ContractLookupList As New List(Of ContractLookup)
 
     With New CommandProc("GetProcs.getInvestorContractList")
       .ConnectionString = SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).TauDatabaseConnectionString
       .ExecuteReaderLocal(
-      Sub(sdr)
-        While sdr.Read
-          Dim Investor = Investors.FirstOrDefault(Function(c) c.IDNo = sdr.GetString(0))
-          Dim PortfolioType = CommonData.Lists.PortFolioTypeList.FirstOrDefault(Function(c) c.PortfolioTypeID = sdr.GetInt32(2))
+        Sub(sdr)
+          While sdr.Read
+            Dim Investor = Investors(sdr.GetString(0))
+            Dim PortfolioType = CommonData.Lists.PortFolioTypeList.FirstOrDefault(Function(c) c.PortfolioTypeID = sdr.GetInt32(2))
 
-          If Investor IsNot Nothing AndAlso PortfolioType IsNot Nothing Then
-            ContractLookupList.Add(New ContractLookup With {
-                                   .InvestorID = Investor.InvestorID,
-                                   .ContractNo = sdr.GetString(1),
-                                   .PortfolioType = PortfolioType.PortfolioTypeName
-                                  })
-          End If
-        End While
-      End Sub)
+            If Investor IsNot Nothing AndAlso PortfolioType IsNot Nothing Then
+              ContractLookupList.Add(New ContractLookup With {
+                                     .InvestorID = Investor.InvestorID,
+                                     .ContractNo = sdr.GetString(1),
+                                     .PortfolioType = PortfolioType.PortfolioTypeName,
+                                     .Investor = Investor
+                                    })
+            End If
+          End While
+        End Sub)
     End With
 
     WriteProgress(String.Format("Checking against {0} active recurring purchases", ActiveRecurringTradeRequestList.Count))
@@ -85,8 +92,7 @@ Public Class TAURecurringTradeRequestScheduledProgram
         If ActiveRecurringTradeRequest IsNot Nothing Then
           If ActiveRecurringTradeRequest.SubmittedDateTime IsNot Nothing AndAlso TAUActiveRecurringTradeRequest Is Nothing Then
             ' does not exist at TAU
-            Dim Investor = Investors.FirstOrDefault(Function(c) c.InvestorID = ContractLookup.InvestorID)
-            Dim InvestorBankDetails = Investor.InvestorBankDetailList.OrderByDescending(Function(c) c.BankDetailAuthorisedDate).FirstOrDefault(Function(c) c.BankDetailAuthorisedDate IsNot Nothing And c.OldInd)
+            Dim InvestorBankDetails = ROInvestorBankDetailList.GetROInvestorBankDetailList(ContractLookup.InvestorID).FirstOrDefault()
             Dim Bank = CommonData.Lists.BankList.FirstOrDefault(Function(c) c.BankID = InvestorBankDetails.BankID)
 
             For Each RecurringTradeRequestDetail In ActiveRecurringTradeRequest.RecurringTradeRequestDetailList
@@ -103,7 +109,7 @@ Public Class TAURecurringTradeRequestScheduledProgram
                 .HubAccountNumber = InvestorBankDetails.AccountNo
                 .HubBranchCode = InvestorBankDetails.BranchCode
                 .HubInstrumentCode = Instrument.InstrumentCode
-                .IsThirdPartyBankDetails = InvestorBankDetails.ThirdPartyInd
+                .IsThirdPartyBankDetails = InvestorBankDetails.IsThirdPartyBankDetails
               End With
 
               InvestorsToReport.Add(ContractLookup)

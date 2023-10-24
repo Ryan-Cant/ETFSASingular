@@ -20,6 +20,7 @@
     Public Property TAUBankAccountNumber As String
     Public Property TAUBranchCode As String
     Public Property TAUCommencementDate As Date?
+    Public Property Investor As Investors.InvestorIdNoLookup
 
   End Class
 
