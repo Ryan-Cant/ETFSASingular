@@ -92,6 +92,7 @@ Namespace Maintenance.Investor.Readonly
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getROInvestorBankDetailList"
+            cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using
