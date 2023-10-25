@@ -11,21 +11,21 @@ Imports Infragistics.Documents.Excel
 Imports Singular
 Imports Singular.Service
 
-Public Class TAURecurringTradeRequestScheduledProgram
+Public Class RecurringTradeRequestDiscrepancyChecker
   Inherits ScheduleProgramBase
 
-  Enum TAURecurringTradeRequestSyncJob
+  Enum RecurringTradeRequestDiscrepancyCheckerJob
     RecurringTradeRequestSync = 1
   End Enum
 
   Private Property InvestorsToReport As New List(Of ContractLookup)
 
   Public Sub New()
-    MyBase.New(7, "TAU Recurring Trade Request Schedule Program")
+    MyBase.New(7, "Recurring Trade Request Discrepancy Checker")
   End Sub
 
   Protected Overrides Sub TimeUp()
-    Dim LastRunDate As Date = JobManager.GetLastRunTime(TAURecurringTradeRequestSyncJob.RecurringTradeRequestSync).JobDate.Date
+    Dim LastRunDate As Date = JobManager.GetLastRunTime(RecurringTradeRequestDiscrepancyCheckerJob.RecurringTradeRequestSync).JobDate.Date
 
     Try
       WriteProgress("Checking for recurring trade request discrepancies...")
@@ -36,7 +36,7 @@ Public Class TAURecurringTradeRequestScheduledProgram
 
       If Now.Date > LastRunDate Then
         CheckRecurringTradeRequestDiscrepencies()
-        JobManager.MarkJobComplete(TAURecurringTradeRequestSyncJob.RecurringTradeRequestSync, Now)
+        JobManager.MarkJobComplete(RecurringTradeRequestDiscrepancyCheckerJob.RecurringTradeRequestSync, Now)
         WriteProgress("Discrepancy check complete.")
       End If
 
@@ -47,12 +47,12 @@ Public Class TAURecurringTradeRequestScheduledProgram
   End Sub
 
   Protected Overrides Function StartSchedule() As Boolean
-    WriteProgress("TAU Recurring Trade Request Schedule Program Started")
+    WriteProgress("Recurring Trade Request Discrepancy Checker Started")
     Return True
   End Function
 
   Protected Overrides Function StopSchedule() As Boolean
-    WriteProgress("TAU Recurring Trade Request Schedule Program Started")
+    WriteProgress("Recurring Trade Request Discrepancy Checker Started")
     Return True
   End Function
 

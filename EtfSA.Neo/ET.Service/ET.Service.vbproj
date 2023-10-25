@@ -98,7 +98,7 @@
   <ItemGroup>
     <Compile Include="CheckQueryScheduleProgram.vb" />
     <Compile Include="InvestorDocumentImporter.vb" />
-    <Compile Include="TAURecurringTradeRequestScheduledProgram.vb" />
+    <Compile Include="RecurringTradeRequestDiscrepancyChecker.vb" />
     <Compile Include="TradeRequestScheduleProgram.vb" />
     <Compile Include="TAUSynchronisationScheduleProgram.vb" />
     <Compile Include="StatementScheduleProgram.vb" />
