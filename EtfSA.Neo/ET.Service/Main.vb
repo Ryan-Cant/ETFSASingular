@@ -3,7 +3,7 @@
 Public Class Main
   Inherits Singular.Service.ServiceBase
 
-  Public Const SchedulerVersionNo = "2.0.3.1"
+  Public Const SchedulerVersionNo = "2.0.4.0"
 
   Protected Overrides Sub AddServerPrograms()
 
@@ -28,6 +28,7 @@ Public Class Main
     Me.AddProgram(New TradeRequestScheduleProgram)
     Me.AddProgram(New CheckQueryScheduleProgram)
     Me.AddProgram(New InvestorDocumentImporter)
+    Me.AddProgram(New RecurringTradeRequestDiscrepancyChecker)
 
     Dim newCI As System.Globalization.CultureInfo = System.Threading.Thread.CurrentThread.CurrentCulture.Clone()
     newCI.NumberFormat.CurrencyDecimalSeparator = "."
