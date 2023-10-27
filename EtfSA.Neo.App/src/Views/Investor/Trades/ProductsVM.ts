@@ -6,6 +6,7 @@ import PortfolioCatalogue from '../../../Models/Catalogue/PortfolioCatalogue';
 import { Cart } from "../../../Models/Cart/Cart";
 import CartDetailLookup from "../../../Models/Cart/CartDetailLookup";
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
+import { InstrumentProvider } from '../../../Models/Registration/Enums/InstrumentProvider';
 
 @NeoModel
 export class FilterCriteria extends ModelBase {
@@ -62,6 +63,17 @@ export default class ProductsVM extends Views.ViewModelBase {
         if (cartResult.data) {
             this.cartDetailLookups.set(cartResult.data);
             this.totalCartAmount = this.cartDetailLookups.sum(c => c.amount);
+        }
+        this.setDefaultInstrumentProvider();
+    }
+
+    public setDefaultInstrumentProvider() {
+        let defaultInstrumentProvider = this.appDataCache.providers.data.find(c => c.instrumentProviderID === InstrumentProvider.etfSA)
+
+        if (defaultInstrumentProvider) {
+            this.filterCriteria.instrumentProviders.push({ id: defaultInstrumentProvider.instrumentProviderID, display: defaultInstrumentProvider.instrumentProviderName });
+            this.filterCriteria.instrumentProviderIDs.push(InstrumentProvider.etfSA);
+            this.filterCriteria.isSelfDirty = true;
         }
     }
 

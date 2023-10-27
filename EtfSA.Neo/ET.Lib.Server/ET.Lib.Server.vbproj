@@ -164,6 +164,8 @@
     <Compile Include="BusinessObjects\Investors\PoliticalSensitivity.vb" />
     <Compile Include="BusinessObjects\Investors\PoliticalSensitivityList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\InvestorPortfolioLookup.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetail.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROPortfolio.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROPortfolioList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocument.vb" />
@@ -172,6 +174,7 @@
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorList.vb" />
     <Compile Include="BusinessObjects\Maintenance\SourceOfFunds.vb" />
     <Compile Include="BusinessObjects\Maintenance\SourceOfFundsList.vb" />
+    <Compile Include="BusinessObjects\Reporting\ContractLookup.vb" />
     <Compile Include="BusinessObjects\Reporting\RODistribution.vb" />
     <Compile Include="BusinessObjects\Reporting\RODistributionList.vb" />
     <Compile Include="BusinessObjects\Maintenance\AssetClass.vb" />
