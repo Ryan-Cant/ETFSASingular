@@ -278,6 +278,36 @@ Namespace Integration
 
     End Function
 
+    Public Shared Function GetTAURecurringTradeRequestList(ContractNo As String) As IEnumerable(Of Object)
+      Dim ErrorMessage = String.Empty
+      Dim Result As String = GlobalAPI.GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{ContractNo}/recurring_contributions", HttpWebRequestType.GET, ErrorMessage)
+
+      If String.IsNullOrEmpty(ErrorMessage) AndAlso Not String.IsNullOrEmpty(Result) Then
+        Dim RecurringTradeRequest = (From e In CType(Web.Helpers.Json.Decode(Result).elements, Web.Helpers.DynamicJsonArray)
+                                     Select id = e.id.Split(":")(3), e.start_date, amount = e.next_collection_amount.number, details = e.investable_choice.investable_selections.elements,
+                                             e.bank_account, e.next_collection_date).ToList
+
+        Return RecurringTradeRequest
+      End If
+
+      Return Nothing
+    End Function
+
+    Public Shared Function GetTAUBankAccount(BankAccountJSON As Object) As Object
+      Dim BankAccountResult As String = GlobalAPI.GlobalAPI.GetResponseStreamResult(BankAccountJSON.links(0).href, HttpWebRequestType.GET)
+
+      If Not Misc.IsNullNothingOrEmpty(BankAccountResult) Then
+        Dim BankAccountDetails = Web.Helpers.Json.Decode(BankAccountResult)
+
+        Return New With {
+          .AccountNumber = BankAccountDetails.account_number,
+          .BankName = BankAccountDetails.bank.text,
+          .BranchCode = BankAccountDetails.branch.text
+        }
+      End If
+      Return Nothing
+    End Function
+
     Public Shared Function CancelRecurringTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer) As Trades.RecurringTradeRequest
       Try
 
@@ -1331,6 +1361,19 @@ Namespace Integration
       End If
 
     End Sub
+
+    Shared Function GetDebitOrderByInstructionNumber(InstructionNumber As String) As Byte()
+
+      Dim address As String = String.Format("/rest/contracts/contract_detailed_statement_pdf/?contract_id=urn:tau:persistent:{0}", InstructionNumber)
+
+      Dim req = GlobalAPI.GlobalAPI.GetRequest(address, HttpWebRequestType.GET, "")
+      Dim ms As New IO.MemoryStream
+      Using resp As IO.Stream = req.GetResponse.GetResponseStream()
+        resp.CopyTo(ms)
+      End Using
+      Return ms.ToArray()
+
+    End Function
 
 #End Region
 

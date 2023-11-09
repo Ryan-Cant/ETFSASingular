@@ -2,7 +2,7 @@ import { Data, Model } from '@singularsystems/neo-core';
 import { AxiosPromise } from 'axios';
 import { injectable } from 'inversify';
 import { AppService, Types } from '../Services/AppService';
-import { DebitOrderDays, RecurringTradeRequest, RecurringTradeRequestCancel, RecurringTradeRequestPost } from '../Models/Base/RecurringTradeRequest';
+import { DebitOrderDays, RecurringTradeRequest, RecurringTradeRequestCancel, RecurringTradeRequestPost, TAURecurringTradeRequest } from '../Models/Base/RecurringTradeRequest';
 
 export interface IRecurringTradeRequestApiClient extends Data.IReadApiClient<RecurringTradeRequest, string> {
 
@@ -25,6 +25,11 @@ export interface IRecurringTradeRequestApiClient extends Data.IReadApiClient<Rec
      * Returns all Debit Order Days
      */
     getDebitOrderDaysList(): AxiosPromise<Array<Model.PlainTrackedObject<DebitOrderDays>>>;
+
+    /** 
+     * Returns historical recurring debit orders
+     */
+    getRecurringDebitOrderList(PortfolioTypeID: number): AxiosPromise<Array<Model.PlainTrackedObject<TAURecurringTradeRequest>>>;
 
     // Client only properties / methods
 }
@@ -50,6 +55,10 @@ export default class RecurringTradeRequestApiClient extends Data.ReadApiClient<R
 
     public getDebitOrderDaysList(): AxiosPromise<Array<Model.PlainTrackedObject<DebitOrderDays>>> {
         return this.axios.get(`${this.apiPath}/allowed-days`);
+    }
+
+    public getRecurringDebitOrderList(PortfolioTypeID: number): AxiosPromise<Array<Model.PlainTrackedObject<TAURecurringTradeRequest>>> {
+        return this.axios.get(`${this.apiPath}/recurring-debit-orders?PortfolioTypeID=${PortfolioTypeID}`);
     }
 
     // Client only properties / methods

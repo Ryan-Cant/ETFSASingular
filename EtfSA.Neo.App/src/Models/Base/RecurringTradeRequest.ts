@@ -1,7 +1,7 @@
 import { Attributes, List, LookupBase, Misc, NeoModel, NumberUtils, Validation } from '@singularsystems/neo-core';
 import ApiModelBase from '../ApiModelBase';
 import { PurchaseInstrumentDetail } from '../Instruments/InstrumentDetail';
-import PurchaseTradeRequestBase  from '../Library/PurchaseTradeRequestBase';
+import PurchaseTradeRequestBase from '../Library/PurchaseTradeRequestBase';
 import TradeCost, { TradeFees } from './TradeCost';
 
 @NeoModel
@@ -139,6 +139,33 @@ export class DebitOrderDays extends ApiModelBase {
             return "New debit order days";
         } else {
             return this.description;
+        }
+    }
+}
+@NeoModel
+export class TAURecurringTradeRequest extends ApiModelBase {
+    
+    public portfolioTypeID: number = 0;
+
+    public instructionNumber: string = "0";
+
+    @Attributes.Date(Misc.TimeZoneFormat.None)
+    public startDate: Date | null = null;
+
+    @Attributes.Float()
+    public amount: number = 0;
+
+    // Client only properties / methods
+
+    protected addBusinessRules(rules: Validation.Rules<this>) {
+        super.addBusinessRules(rules);
+    }
+
+    public toString(): string {
+        if (this.isNew) {
+            return "New tau recurring trade request";
+        } else {
+            return "TAU Recurring Trade Request";
         }
     }
 }

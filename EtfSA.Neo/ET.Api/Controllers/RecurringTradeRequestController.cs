@@ -7,7 +7,11 @@
   using System.Net;
   using System.Web;
   using System.Web.Http;
+  using ET.Lib.Security;
+  using iText.Layout.Borders;
+  using iText.Layout.Element;
   using Microsoft.VisualBasic;
+  using static ET.Lib.API.GlobalAPI.Contract;
 
   [RoutePrefix("api/debit-orders")]
   public class RecurringTradeRequestController : APIControllerBase<ET.Lib.Trades.RecurringTradeRequest, ET.Lib.Trades.RecurringTradeRequestList, Models.RecurringTradeRequest>
@@ -125,6 +129,43 @@
       }
 
       return DebitOrderDaysList;
+    }
+
+    /// <summary>
+    /// Returns historical recurring debit orders
+    /// </summary>
+    [HttpGet]
+    [Route("recurring-debit-orders")]
+    public List<Models.TAURecurringTradeRequest> GetRecurringDebitOrderList(int PortfolioTypeID)
+    {
+      var Identity = ETWebSecurity.CurrentIdentity();
+      var DebitOrderList = new List<Models.TAURecurringTradeRequest>();
+      _ = Identity.ContractIdMapping.TryGetValue(PortfolioTypeID, out ContractSummary Contract);
+
+      if (Contract != null)
+      {
+        var TAURecurringTradeRequestList = Lib.Integration.InvestorIntegration.GetTAURecurringTradeRequestList(Contract.number);
+
+        foreach ( var TAURecurringTradeRequest in TAURecurringTradeRequestList)
+        {
+          var type = TAURecurringTradeRequest.GetType();
+          var InstructionNumber = type.GetProperty("id");
+          var Portfolio = type.GetProperty("PortfolioTypeID");
+          var Amount = type.GetProperty("amount");
+          var StartDate = type.GetProperty("start_date");
+
+          DebitOrderList.Add(new Models.TAURecurringTradeRequest()
+          {
+            InstructionNumber = (string)InstructionNumber.GetValue(TAURecurringTradeRequest),
+            PortfolioTypeID = 1, //int.Parse((string)Portfolio.GetValue(TAURecurringTradeRequest)),
+            StartDate = DateTime.Parse((string) StartDate.GetValue(TAURecurringTradeRequest)),
+            Amount = decimal.Parse((string) Amount.GetValue(TAURecurringTradeRequest))
+
+          });
+        }
+      }
+      
+      return DebitOrderList;
     }
   }
 }

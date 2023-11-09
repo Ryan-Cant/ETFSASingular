@@ -1,5 +1,4 @@
 ﻿Imports Singular.Reporting
-Imports System.ComponentModel.DataAnnotations
 
 Public Class ReportCriteria
   Inherits DefaultCriteria
@@ -11,6 +10,14 @@ Public Class ReportCriteria
   <ComponentModel.DataAnnotations.Display(Name:="End Date"), ComponentModel.DataAnnotations.Required(ErrorMessage:="End Date Required"),
   Singular.DataAnnotations.DateField(AlwaysShow:=True, MinDateProperty:="StartDate", FormatString:="dd MMM yyyy")>
   Public Property EndDate As Date = Singular.Dates.DateMonthEnd(Now.Date)
+
+End Class
+
+Public Class DebitOrderMandateCriteria
+  Inherits DefaultCriteria
+
+  Public Property InstructionNumber As String
+  Public Property TradeType As String
 
 End Class
 

@@ -1,7 +1,7 @@
 ﻿namespace ET.Api.Models
 {
-  using ET.Api.Models.Base;
   using ET.Api.Models.Instruments;
+  using System;
   using System.Collections.Generic;
 
   public class RecurringTradeRequest : PurchaseTradeRequestBase
@@ -44,5 +44,13 @@
   {
     public int DayOfMonth { get; set; }
     public string Description { get; set; }
+  }
+
+  public class TAURecurringTradeRequest : APIModelBase
+  {
+    public int PortfolioTypeID { get; set; }
+    public string InstructionNumber { get; set; }
+    public DateTime StartDate { get; set; } 
+    public decimal Amount { get; set; }
   }
 }

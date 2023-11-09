@@ -197,5 +197,20 @@
 
       return Request.CreateResponse(HttpStatusCode.OK, doc, new FileMediaFormatter());
     }
+
+    /// <summary>
+    /// Returns a trade debit order mandate document
+    /// </summary>
+    [HttpGet]
+    [Route("investor-document")]
+    public HttpResponseMessage GetTradeDebitOrderMandateDocument([FromUri] string InstructionNumber)
+    {
+      _ = string.IsNullOrEmpty(InstructionNumber) ? throw new Exception("Instruction number not found") : "";
+
+      var TradeDebitOrderMandate = new ET.Reports.InvestorReports.DebitOrderMandate();
+      var ms = TradeDebitOrderMandate.GetDocumentFile(Singular.Reporting.ReportDocumentType.PDF);
+
+      return ConvertDocumentToResponse(ms.FileStream.ToArray(), ms.FileName, true);
+    }
   }
 }

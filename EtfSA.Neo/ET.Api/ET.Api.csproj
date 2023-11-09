@@ -14,7 +14,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>ET.Api</RootNamespace>
     <AssemblyName>ET.Api</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <LangVersion>7.3</LangVersion>
     <MvcBuildViews>false</MvcBuildViews>
     <UseIISExpress>false</UseIISExpress>
@@ -57,7 +57,7 @@
       <HintPath>..\packages\Common.Logging.Core.3.4.1\lib\net40\Common.Logging.Core.dll</HintPath>
     </Reference>
     <Reference Include="Csla">
-      <HintPath>..\..\Singular.Server\Dlls\Csla.dll</HintPath>
+      <HintPath>..\packages\CSLA-Core.4.11.2\lib\net461\Csla.dll</HintPath>
     </Reference>
     <Reference Include="Infragistics4.Documents.Excel.v12.2, Version=12.2.20122.2038, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
     <Reference Include="itext.barcodes, Version=7.1.16.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
@@ -237,9 +237,9 @@
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
-    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Web.Routing" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Configuration" />
@@ -341,6 +341,7 @@
     <Compile Include="Controllers\CountryController.cs" />
     <Compile Include="Controllers\CartController.cs" />
     <Compile Include="Controllers\InvestorQueryController.cs" />
+    <Compile Include="Controllers\InvestorReportController.cs" />
     <Compile Include="Controllers\PoliticalSensitivityController.cs" />
     <Compile Include="Controllers\BankAccountTypeController.cs" />
     <Compile Include="Controllers\BankController.cs" />
@@ -444,6 +445,7 @@
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
     <Folder Include="Views\Country\" />
+    <Folder Include="Views\InvestorReport\" />
     <Folder Include="Views\Secuirty\" />
   </ItemGroup>
   <ItemGroup>
@@ -476,13 +478,13 @@
     <Content Include="Scripts\jquery-3.4.1.min.map" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Singular.Server\Singular.Server.472.vbproj">
-      <Project>{2cb7ebc8-a8a2-441c-a6b8-a76f64b2158d}</Project>
-      <Name>Singular.Server.472</Name>
+    <ProjectReference Include="..\..\Singular.Server\Singular.Server.472-Csla4.11.2.vbproj">
+      <Project>{4182658b-f6d9-4448-b6ce-e867ab85a928}</Project>
+      <Name>Singular.Server.472-Csla4.11.2</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\Singular.Web\Singular.Web.472.vbproj">
+    <ProjectReference Include="..\..\Singular.Web\Singular.Web.472-Csla4.11.2.vbproj">
       <Project>{5f74ab00-b5e2-47a3-8dbe-f726cb3d03cd}</Project>
-      <Name>Singular.Web.472</Name>
+      <Name>Singular.Web.472-Csla4.11.2</Name>
     </ProjectReference>
     <ProjectReference Include="..\ET.Api.Models\ET.Api.Models.csproj">
       <Project>{8b0c0e60-c13d-41b8-b947-f36f08edb3fb}</Project>
@@ -491,6 +493,10 @@
     <ProjectReference Include="..\ET.Lib.Server\ET.Lib.Server.vbproj">
       <Project>{16f5d071-3939-42ac-bcd3-3008ca3185c6}</Project>
       <Name>ET.Lib.Server</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ET.Reports\ET.Reports.vbproj">
+      <Project>{49aafd07-d660-436d-9176-40b795b817b5}</Project>
+      <Name>ET.Reports</Name>
     </ProjectReference>
   </ItemGroup>
   <PropertyGroup>
