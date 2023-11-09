@@ -21,7 +21,7 @@ Public Class RecurringTradeRequestDiscrepancyChecker
   Private Property InvestorsToReport As New List(Of ContractLookup)
 
   Public Sub New()
-    MyBase.New(7, "Recurring Trade Request Discrepancy Checker")
+    MyBase.New(11, "Recurring Trade Request Discrepancy Checker")
   End Sub
 
   Protected Overrides Sub TimeUp()
