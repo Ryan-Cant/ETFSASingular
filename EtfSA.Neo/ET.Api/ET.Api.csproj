@@ -478,13 +478,13 @@
     <Content Include="Scripts\jquery-3.4.1.min.map" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Singular.Server\Singular.Server.472-Csla4.11.2.vbproj">
-      <Project>{4182658b-f6d9-4448-b6ce-e867ab85a928}</Project>
-      <Name>Singular.Server.472-Csla4.11.2</Name>
+    <ProjectReference Include="..\..\Singular.Server\Singular.Server.48-CR40.vbproj">
+      <Project>{ba04ab84-b132-4dfd-9654-0e6706819fc4}</Project>
+      <Name>Singular.Server.48-CR40</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\Singular.Web\Singular.Web.472-Csla4.11.2.vbproj">
+    <ProjectReference Include="..\..\Singular.Web\Singular.Web.48-Csla4.11.2.vbproj">
       <Project>{5f74ab00-b5e2-47a3-8dbe-f726cb3d03cd}</Project>
-      <Name>Singular.Web.472-Csla4.11.2</Name>
+      <Name>Singular.Web.48-Csla4.11.2</Name>
     </ProjectReference>
     <ProjectReference Include="..\ET.Api.Models\ET.Api.Models.csproj">
       <Project>{8b0c0e60-c13d-41b8-b947-f36f08edb3fb}</Project>

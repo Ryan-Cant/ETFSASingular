@@ -10,7 +10,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Singular.Server\Singular.Server.472-Csla4.11.2.vbproj" />
+    <ProjectReference Include="..\..\Singular.Server\Singular.Server.48-CR40.vbproj" />
   </ItemGroup>
 
   <ItemGroup>

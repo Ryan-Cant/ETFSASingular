@@ -159,13 +159,13 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Singular.Server\Singular.Server.472-Csla4.11.2.vbproj">
-      <Project>{4182658b-f6d9-4448-b6ce-e867ab85a928}</Project>
-      <Name>Singular.Server.472-Csla4.11.2</Name>
+    <ProjectReference Include="..\..\Singular.Server\Singular.Server.48-CR40.vbproj">
+      <Project>{ba04ab84-b132-4dfd-9654-0e6706819fc4}</Project>
+      <Name>Singular.Server.48-CR40</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\Singular.Service\Singular.Service.472-Csla4.11.2.vbproj">
+    <ProjectReference Include="..\..\Singular.Service\Singular.Service.48-Csla4.11.2.vbproj">
       <Project>{ef6feada-aa15-462c-b346-13a840b0cb21}</Project>
-      <Name>Singular.Service.472-Csla4.11.2</Name>
+      <Name>Singular.Service.48-Csla4.11.2</Name>
     </ProjectReference>
     <ProjectReference Include="..\ET.Lib.Server\ET.Lib.Server.vbproj">
       <Project>{16f5d071-3939-42ac-bcd3-3008ca3185c6}</Project>
