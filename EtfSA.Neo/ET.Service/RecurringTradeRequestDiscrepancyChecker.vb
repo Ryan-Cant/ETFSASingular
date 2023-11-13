@@ -60,23 +60,28 @@ Public Class RecurringTradeRequestDiscrepancyChecker
     Dim Investors = New InvestorIdNoLookup().GetInvestorList().ToDictionary(Function(c) c.IDNo)
     Dim ActiveRecurringTradeRequestList = RecurringTradeRequestList.GetRecurringTradeRequestList(Nothing, True)
     Dim ContractLookupList As New List(Of ContractLookup)
+    Dim InvestorsNotFoundInTheHub As New List(Of String)
 
     With New CommandProc("GetProcs.getInvestorContractList")
       .ConnectionString = SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).TauDatabaseConnectionString
       .ExecuteReaderLocal(
         Sub(sdr)
           While sdr.Read
-            Dim Investor = Investors(sdr.GetString(0))
-            Dim PortfolioType = CommonData.Lists.PortFolioTypeList.FirstOrDefault(Function(c) c.PortfolioTypeID = sdr.GetInt32(2))
+            Try
+              Dim Investor = Investors(sdr.GetString(0))
+              Dim PortfolioType = CommonData.Lists.PortFolioTypeList.FirstOrDefault(Function(c) c.PortfolioTypeID = sdr.GetInt32(2))
 
-            If Investor IsNot Nothing AndAlso PortfolioType IsNot Nothing Then
-              ContractLookupList.Add(New ContractLookup With {
+              If PortfolioType IsNot Nothing Then
+                ContractLookupList.Add(New ContractLookup With {
                                      .InvestorID = Investor.InvestorID,
                                      .ContractNo = sdr.GetString(1),
                                      .PortfolioType = PortfolioType.PortfolioTypeName,
                                      .Investor = Investor
                                     })
-            End If
+              End If
+            Catch ex As Exception
+              InvestorsNotFoundInTheHub.Add(sdr.GetString(0))
+            End Try
           End While
         End Sub)
     End With
@@ -143,6 +148,10 @@ Public Class RecurringTradeRequestDiscrepancyChecker
       End Try
 
     Next
+
+    If InvestorsNotFoundInTheHub.Count > 0 Then
+      WriteProgress(($"The following investors do not exist in the hub: {InvestorsNotFoundInTheHub.ToString.Split(",")}"))
+    End If
 
     NotifyAdminTeam()
 
