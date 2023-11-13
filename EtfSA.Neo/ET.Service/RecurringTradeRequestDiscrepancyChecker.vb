@@ -79,7 +79,7 @@ Public Class RecurringTradeRequestDiscrepancyChecker
                                      .Investor = Investor
                                     })
               End If
-            Catch ex As Exception
+            Catch ex As KeyNotFoundException
               InvestorsNotFoundInTheHub.Add(sdr.GetString(0))
             End Try
           End While
