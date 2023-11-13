@@ -150,7 +150,7 @@ Public Class RecurringTradeRequestDiscrepancyChecker
     Next
 
     If InvestorsNotFoundInTheHub.Count > 0 Then
-      WriteProgress(($"The following investors do not exist in the hub: {InvestorsNotFoundInTheHub.ToString.Split(",")}"))
+      WriteProgress($"The following investors do not exist in the hub: {String.Join(",", InvestorsNotFoundInTheHub)}")
     End If
 
     NotifyAdminTeam()
@@ -165,8 +165,8 @@ Public Class RecurringTradeRequestDiscrepancyChecker
       With Emails.Email.NewEmail
         .ToEmailAddress = EmailAddress
         .EmailAttachmentList.Add(CreateAttachment())
-        .Subject = "Out-of-sync Recurring Trade Requests"
-        .Body = "Good day, <br/><br/> Please see attached the list of out-of-sync recurring trade requests."
+        .Subject = "Out-Of-sync Recurring Trade Requests"
+        .Body = "Good day, <br/> < br /> Please see attached the list of out-of-sync recurring trade requests."
         .TrySave(GetType(Emails.EmailList))
       End With
 
