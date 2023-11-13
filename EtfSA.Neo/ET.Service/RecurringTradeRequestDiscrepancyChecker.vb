@@ -166,7 +166,7 @@ Public Class RecurringTradeRequestDiscrepancyChecker
         .ToEmailAddress = EmailAddress
         .EmailAttachmentList.Add(CreateAttachment())
         .Subject = "Out-Of-sync Recurring Trade Requests"
-        .Body = "Good day, <br/> < br /> Please see attached the list of out-of-sync recurring trade requests."
+        .Body = "Good day, <br/> <br/> Please see attached the list of out-of-sync recurring trade requests."
         .TrySave(GetType(Emails.EmailList))
       End With
 
