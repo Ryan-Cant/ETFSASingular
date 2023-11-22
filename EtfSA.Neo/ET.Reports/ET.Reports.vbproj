@@ -56,8 +56,10 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.ApplicationServices" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -129,12 +131,12 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Singular.Server\Singular.Server.48-CR40.vbproj">
-      <Project>{ba04ab84-b132-4dfd-9654-0e6706819fc4}</Project>
+      <Project>{2cb7ebc8-a8a2-441c-a6b8-a76f64b2158d}</Project>
       <Name>Singular.Server.48-CR40</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\Singular.Web\Singular.Web.48-Csla4.11.2.vbproj">
+    <ProjectReference Include="..\..\Singular.Web\Singular.Web.48-CR40.vbproj">
       <Project>{5f74ab00-b5e2-47a3-8dbe-f726cb3d03cd}</Project>
-      <Name>Singular.Web.48-Csla4.11.2</Name>
+      <Name>Singular.Web.48-CR40</Name>
     </ProjectReference>
     <ProjectReference Include="..\ET.Lib.Server\ET.Lib.Server.vbproj">
       <Project>{16f5d071-3939-42ac-bcd3-3008ca3185c6}</Project>

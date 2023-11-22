@@ -1,6 +1,7 @@
 ﻿
 'Imports ET.[Lib].Integration
 
+Imports ET.[Lib].Security
 Imports Singular.Reporting
 
 Namespace InvestorReports
@@ -18,15 +19,17 @@ Namespace InvestorReports
       End Get
     End Property
 
-    'Protected Overrides ReadOnly Property ExportFileName As String
-    '  Get
-    '    Return ReportName + " " + Me.ReportCriteria.InstructionNumber
-    '  End Get
-    'End Property
+    Protected Overrides ReadOnly Property ExportFileName As String
+      Get
+        Return "DebitOrderMandate_" + ReportCriteria.ContractNo + "_" + Now 'Me.ReportCriteria.InstructionNumber
+      End Get
+    End Property
 
     Public Overrides Function GetDataSource() As DataSet
       Dim Dataset = New DataSet()
-      'Dim TAURecurringTradeRequestList = ET.Lib..InvestorIntegration.GetTAURecurringTradeRequest(ReportCriteria.InstructionNumber)
+      Dim Identity = ETWebSecurity.CurrentIdentity()
+      Dim TAURecurringTradeRequest = Nothing
+      Identity.InstructionsMapping.TryGetValue(ReportCriteria.ContractNo, TAURecurringTradeRequest)
 
       With Dataset
         .Tables.Add(New DataTable("DebitOrderTrades"))
@@ -45,20 +48,23 @@ Namespace InvestorReports
         End With
       End With
 
-      Dim row = Dataset.Tables(0).NewRow
+      If TAURecurringTradeRequest IsNot Nothing Then
 
-      row("InvestorFullName") = "Douglas Mabasa"
-      row("InvestorAddress") = "327 Takalani Street, Johannesburg, Soweto, 1818"
-      row("DebitOrderDate") = Now
-      row("CollectionFrequency") = "Monthly"
-      row("TotalAmount") = 2000
-      row("InstrumentCode") = "CTOP50"
-      row("Instrument") = "CTOP50"
-      row("Bank Details") = "012345678, Nedbank, 198765"
-      row("ContractNo") = "2023012220"
-      row("OTPTimestamp") = Now
+        Dim row = Dataset.Tables(0).NewRow
 
-      Dataset.Tables(0).Rows.Add(row)
+        row("InvestorFullName") = TAURecurringTradeRequest.InvestorFullName
+        row("InvestorAddress") = TAURecurringTradeRequest.InvestorAddress
+        row("DebitOrderDate") = TAURecurringTradeRequest.DebitOrderDate
+        row("CollectionFrequency") = TAURecurringTradeRequest.CollectionFrequency
+        row("TotalAmount") = TAURecurringTradeRequest.TotalAmount
+        row("InstrumentCode") = TAURecurringTradeRequest.InstrumentCode
+        row("Instrument") = TAURecurringTradeRequest.Instrument
+        row("Bank Details") = TAURecurringTradeRequest.BankDetails
+        row("ContractNo") = TAURecurringTradeRequest.ContractNo
+        row("OTPTimestamp") = TAURecurringTradeRequest.OTPTimestamp
+
+        Dataset.Tables(0).Rows.Add(row)
+      End If
 
       Return Dataset
 

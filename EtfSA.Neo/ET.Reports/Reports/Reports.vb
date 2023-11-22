@@ -16,7 +16,9 @@ End Class
 Public Class DebitOrderMandateCriteria
   Inherits DefaultCriteria
 
-  Public Property InstructionNumber As String
+  Public Property InstructionNumber As Int64
+  Public Property ContractNo As String
+
   Public Property TradeType As String
 
 End Class

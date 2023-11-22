@@ -7,6 +7,7 @@ Imports ET.Lib.API
 Imports ET.Lib.API.GlobalAPI.Contract
 Imports ET.Lib.Investors
 Imports ET.Lib.Maintenance
+Imports ET.[Lib].Security
 
 Namespace Integration
 
@@ -278,20 +279,26 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function GetTAURecurringTradeRequestList(ContractNo As String) As IEnumerable(Of Object)
+    Public Shared Sub GetTAURecurringTradeRequestList(Identity As ETIdentity)
       Dim ErrorMessage = String.Empty
-      Dim Result As String = GlobalAPI.GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{ContractNo}/recurring_contributions", HttpWebRequestType.GET, ErrorMessage)
 
-      If String.IsNullOrEmpty(ErrorMessage) AndAlso Not String.IsNullOrEmpty(Result) Then
-        Dim RecurringTradeRequest = (From e In CType(Web.Helpers.Json.Decode(Result).elements, Web.Helpers.DynamicJsonArray)
-                                     Select id = e.id.Split(":")(3), e.start_date, amount = e.next_collection_amount.number, details = e.investable_choice.investable_selections.elements,
-                                             e.bank_account, e.next_collection_date).ToList
+      For Each Contract In Identity.ContractIdMapping
+        Dim Result As String = GlobalAPI.GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{Contract.Value.number}/recurring_contributions", HttpWebRequestType.GET, ErrorMessage)
 
-        Return RecurringTradeRequest
-      End If
+        If String.IsNullOrEmpty(ErrorMessage) AndAlso Not String.IsNullOrEmpty(Result) Then
+          Dim RecurringTradeRequest = (From e In CType(Web.Helpers.Json.Decode(Result).elements, Web.Helpers.DynamicJsonArray)
+                                       Select id = e.id.Split(":")(3),
+                                            e.start_date,
+                                            amount = Misc.IsNull(e.next_collection_amount?.number, "0"),
+                                            details = e.investable_choice.investable_selections.elements,
+                                            e.bank_account,
+                                            e.next_collection_date
+                                    ).ToList
+          Identity.InstructionsMapping.Add(Contract.Value.number, RecurringTradeRequest)
+        End If
+      Next
 
-      Return Nothing
-    End Function
+    End Sub
 
     Public Shared Function GetTAUBankAccount(BankAccountJSON As Object) As Object
       Dim BankAccountResult As String = GlobalAPI.GlobalAPI.GetResponseStreamResult(BankAccountJSON.links(0).href, HttpWebRequestType.GET)

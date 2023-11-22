@@ -144,20 +144,20 @@
 
       if (Contract != null)
       {
-        var TAURecurringTradeRequestList = Lib.Integration.InvestorIntegration.GetTAURecurringTradeRequestList(Contract.number);
+        Lib.Integration.InvestorIntegration.GetTAURecurringTradeRequestList(Identity);
 
-        foreach ( var TAURecurringTradeRequest in TAURecurringTradeRequestList)
-        {
+        //foreach (var TAURecurringTradeRequest in TAURecurringTradeRequestList)
+          foreach (var TAURecurringTradeRequest in Identity.ContractIdMapping)
+          {
           var type = TAURecurringTradeRequest.GetType();
           var InstructionNumber = type.GetProperty("id");
-          var Portfolio = type.GetProperty("PortfolioTypeID");
           var Amount = type.GetProperty("amount");
           var StartDate = type.GetProperty("start_date");
 
           DebitOrderList.Add(new Models.TAURecurringTradeRequest()
           {
             InstructionNumber = (string)InstructionNumber.GetValue(TAURecurringTradeRequest),
-            PortfolioTypeID = 1, //int.Parse((string)Portfolio.GetValue(TAURecurringTradeRequest)),
+            PortfolioTypeID = PortfolioTypeID,
             StartDate = DateTime.Parse((string) StartDate.GetValue(TAURecurringTradeRequest)),
             Amount = decimal.Parse((string) Amount.GetValue(TAURecurringTradeRequest))
 
