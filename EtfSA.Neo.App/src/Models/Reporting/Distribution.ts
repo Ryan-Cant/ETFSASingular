@@ -1,4 +1,4 @@
-import { Attributes, Misc, NeoModel, Rules, Validation } from '@singularsystems/neo-core';
+import { Attributes, Misc, NeoModel, Validation } from '@singularsystems/neo-core';
 import APIModelBase from '../Library/APIModelBase';
 
 @NeoModel
@@ -17,6 +17,9 @@ export default class Distribution extends APIModelBase {
 
     @Attributes.Float()
     public amount: number = 0;
+
+    @Attributes.Float()
+    public withholdingTax: number = 0;
 
     // Client only properties / methods
 

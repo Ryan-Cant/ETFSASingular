@@ -20,18 +20,21 @@ export default class DistributionGrid extends React.Component<IDistributionGridC
                     <Neo.Button variant="info" onClick={() => viewModel.setDistributionExportCriteria()}>Download Transactions</Neo.Button>
                 </div>
                 <div className="grid-container">
-                    <NeoGrid.Grid items={viewModel.investorService.portfolioData?.distributions}>
-                        {(item, meta) => (
-                            <NeoGrid.Row>
-                                <NeoGrid.Column label="Policy Number" display={meta.policyNo} />
-                                <NeoGrid.Column label="Transaction Type" display={meta.transactionType} />
-                                <NeoGrid.Column label="Settlement Date" display={meta.settlementDate} />
-                                <NeoGrid.Column label="Instrument" display={meta.instrumentName} />
-                                <NeoGrid.Column label="Instrument Code" display={meta.instrumentCode} />
-                                <NeoGrid.Column label="Amount (R)" display={meta.amount} numProps={{ currencySymbol: "R" }} />
-                            </NeoGrid.Row>
-                        )}
-                    </NeoGrid.Grid>
+                    <Neo.Loader task={viewModel.taskRunner}>
+                        <NeoGrid.Grid items={viewModel.investorService.portfolioData?.distributions}>
+                            {(item, meta) => (
+                                <NeoGrid.Row>
+                                    <NeoGrid.Column label="Policy Number" display={meta.policyNo} />
+                                    <NeoGrid.Column label="Transaction Type" display={meta.transactionType} />
+                                    <NeoGrid.Column label="Settlement Date" display={meta.settlementDate} />
+                                    <NeoGrid.Column label="Instrument" display={meta.instrumentName} />
+                                    <NeoGrid.Column label="Instrument Code" display={meta.instrumentCode} />
+                                    <NeoGrid.Column label="Amount (R)" display={meta.amount} numProps={{ currencySymbol: "R" }} />
+                                    <NeoGrid.Column label="Withholding Tax (R)" display={meta.withholdingTax} numProps={{ currencySymbol: "R" }} />
+                                </NeoGrid.Row>
+                            )}
+                        </NeoGrid.Grid>
+                    </Neo.Loader>
                     <div className='grid-footer-text'>Note: Financial transactions are limited to the last 5 years</div>
                 </div>
 

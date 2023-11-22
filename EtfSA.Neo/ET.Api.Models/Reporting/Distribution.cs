@@ -10,5 +10,6 @@
     public string InstrumentName { get; set; }
     public string InstrumentCode { get; set; }
     public decimal Amount { get; set; }
+    public decimal WithholdingTax { get; set; }
   }
 }
