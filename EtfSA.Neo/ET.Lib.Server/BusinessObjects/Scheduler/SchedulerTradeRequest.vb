@@ -269,9 +269,6 @@ Namespace Scheduler
     Private Sub SubmitSales(Optional WriteProgress As Action(Of String) = Nothing)
 
       Dim SaleList = Trades.TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Withdrawal)
-      'Need to check if the SaleList has any TradeBatches that contain trade with mixed instrument types.
-      'If there are mixed instrument types then they need to be separated into a new TradeBatch
-      SaleList = CreateUniqueTradeForSalesBatchByInvestableType(SaleList)
 
       If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} sales", SaleList.Count))
       For Each sale In SaleList
@@ -342,10 +339,6 @@ Namespace Scheduler
     Private Sub SubmitSwitches(Optional WriteProgress As Action(Of String) = Nothing)
 
       Dim SwitchList = Trades.TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Switch)
-
-      'Need to check if the SaleList has any TradeBatches that contain trade with mixed instrument types.
-      'If there are mixed instrument types then they need to be separated into a new TradeBatch
-      SwitchList = CreateUniqueTradeForSalesBatchByInvestableType(SwitchList)
 
       If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} switches", SwitchList.Count))
       For Each switch In SwitchList
@@ -431,35 +424,6 @@ Namespace Scheduler
       If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Done submitting {0} switches", SwitchList.Count))
 
     End Sub
-
-    Private Shared Function CreateUniqueTradeForSalesBatchByInvestableType(List As TradeBatchList) As TradeBatchList
-
-      'Need to check if the SaleList has any TradeBatches that contain trade with mixed instrument types.
-      'If there are mixed instrument types then they need to be separated into a new TradeBatch
-      Dim TradeBatchInvestableTypes = From tb In List
-                                      From tr In tb.TradeRequestList
-                                      Join i In CommonData.Lists.InstrumentList On tr.InstrumentID Equals i.InstrumentID
-                                      Where tr.NoOfUnits < 0 OrElse tr.Amount < 0
-                                      Group By tb.TradeBatchID, i.InvestableTypeID Into Count
-                                      Where Count > 1
-                                      Select TradeBatchID, InvestableTypeID, Count
-
-      For Each item In TradeBatchInvestableTypes
-        Dim tradeBatch = List.Where(Function(f) f.TradeBatchID = item.TradeBatchID).FirstOrDefault
-        Dim newTradeBatch As TradeBatch = Nothing
-        For Each tradeRequest In tradeBatch.TradeRequestList
-          Dim i As Maintenance.Instrument = CommonData.Lists.InstrumentList.GetItem(tradeRequest.InstrumentID)
-          If i.InvestableTypeID = CommonData.Enums.InvestableType.ModelPortfolio Then
-            newTradeBatch = List.AddNew
-            tradeBatch.CopyDetails(newTradeBatch)
-            tradeRequest.ChangeParentTradeBatch(newTradeBatch)
-          End If
-        Next
-      Next
-      If List.IsDirty Then List = List.Save
-      Return List
-
-    End Function
 
 #End Region
 

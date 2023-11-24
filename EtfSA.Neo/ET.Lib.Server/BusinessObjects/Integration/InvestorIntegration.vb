@@ -5,6 +5,7 @@ Imports ET.Api.Models.Instruments
 Imports ET.Api.Models.TradeRequests
 Imports ET.Lib.API
 Imports ET.Lib.API.GlobalAPI.Contract
+Imports ET.Lib.API.GlobalAPI.Contributions
 Imports ET.Lib.Investors
 Imports ET.Lib.Maintenance
 
@@ -69,7 +70,6 @@ Namespace Integration
 
             TimResponse = ThisIsMeAPI.AppendTaxModule(Investor.tim_id, Investor.EmailAddress, Investor.TaxNumber, tim_file)
           End If
-
         End If
       End If
 
@@ -556,6 +556,37 @@ Namespace Integration
 
     End Function
 
+    Public Shared Function GetTAUActiveRecurringTradeRequest(ContractNo As String) As Object
+      Dim ErrorMessage = String.Empty
+      Dim Result As String = GlobalAPI.GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{ContractNo}/recurring_contributions", HttpWebRequestType.GET, ErrorMessage)
+
+      If String.IsNullOrEmpty(ErrorMessage) AndAlso Not String.IsNullOrEmpty(Result) Then
+        Dim ActiveRecurringTradeRequest = (From e In CType(Web.Helpers.Json.Decode(Result).elements, Web.Helpers.DynamicJsonArray)
+                                           Where IsNothing(e.end_date)
+                                           Select e.id, e.start_date, e.next_collection_amount.number, e.investable_choice.investable_selections.elements,
+                                             e.bank_account, e.next_collection_date
+                                          ).FirstOrDefault
+
+        Return ActiveRecurringTradeRequest
+      End If
+
+      Return Nothing
+    End Function
+
+    Public Shared Function GetTAUBankAccount(BankAccountJSON As Object) As Object
+      Dim BankAccountResult As String = GlobalAPI.GlobalAPI.GetResponseStreamResult(BankAccountJSON.links(0).href, HttpWebRequestType.GET)
+
+      If Not Misc.IsNullNothingOrEmpty(BankAccountResult) Then
+        Dim BankAccountDetails = Web.Helpers.Json.Decode(BankAccountResult)
+
+        Return New With {
+          .AccountNumber = BankAccountDetails.account_number,
+          .BankName = BankAccountDetails.bank.text,
+          .BranchCode = BankAccountDetails.branch.text
+        }
+      End If
+      Return Nothing
+    End Function
 #End Region
 
 #Region " Portfolio "
@@ -792,9 +823,10 @@ Namespace Integration
     End Function
 
 
+
+
+
 #End Region
-
-
 #Region " Correspondence "
 
     Public Shared Function GenerateVerificationEmailSalt(EmailAddress As String, EmailVerificationTypeID As Integer, PrimaryKeyID As Integer) As String
