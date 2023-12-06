@@ -75,6 +75,7 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\CSLA-Core.4.11.2\lib\net461\Csla.dll</HintPath>
     </Reference>
+    <Reference Include="Infragistics4.Documents.Excel.v12.2, Version=12.2.20122.2038, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
     <Reference Include="System" />
     <Reference Include="System.Configuration.Install" />
     <Reference Include="System.Data" />
@@ -100,6 +101,7 @@
   <ItemGroup>
     <Compile Include="CheckQueryScheduleProgram.vb" />
     <Compile Include="InvestorDocumentImporter.vb" />
+    <Compile Include="RecurringTradeRequestDiscrepancyChecker.vb" />
     <Compile Include="TradeRequestScheduleProgram.vb" />
     <Compile Include="TAUSynchronisationScheduleProgram.vb" />
     <Compile Include="StatementScheduleProgram.vb" />
