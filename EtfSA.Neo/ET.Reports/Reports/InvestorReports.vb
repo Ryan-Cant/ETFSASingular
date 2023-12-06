@@ -1,7 +1,7 @@
 ﻿
 'Imports ET.[Lib].Integration
 
-Imports ET.[Lib].Security
+Imports Singular
 Imports Singular.Reporting
 
 Namespace InvestorReports
@@ -13,6 +13,13 @@ Namespace InvestorReports
     Public Sub New()
 
     End Sub
+
+    Public Sub New(ContractNo As String, SelfLink As String, Optional IDNo As String = "")
+      Me.ReportCriteria.ContractNo = ContractNo
+      Me.ReportCriteria.SelfLink = SelfLink
+      Me.ReportCriteria.IDNo = IDNo
+    End Sub
+
     Public Overrides ReadOnly Property ReportName As String
       Get
         Return "Debit Order Mandate On Trades"
@@ -21,58 +28,35 @@ Namespace InvestorReports
 
     Protected Overrides ReadOnly Property ExportFileName As String
       Get
-        Return "DebitOrderMandate_" + ReportCriteria.ContractNo + "_" + Now 'Me.ReportCriteria.InstructionNumber
+        Return "DebitOrderMandate_" + ReportCriteria.ContractNo + "_" + Now
       End Get
     End Property
 
     Public Overrides Function GetDataSource() As DataSet
-      Dim Dataset = New DataSet()
-      Dim Identity = ETWebSecurity.CurrentIdentity()
-      Dim TAURecurringTradeRequest = Nothing
-      Identity.InstructionsMapping.TryGetValue(ReportCriteria.ContractNo, TAURecurringTradeRequest)
 
-      With Dataset
-        .Tables.Add(New DataTable("DebitOrderTrades"))
-        With .Tables("DebitOrderTrades")
-          .NewRow()
-          .Columns.Add("InvestorFullName", GetType(String))
-          .Columns.Add("InvestorAddress", GetType(String))
-          .Columns.Add("DebitOrderDate", GetType(Date))
-          .Columns.Add("CollectionFrequency", GetType(String))
-          .Columns.Add("TotalAmount", GetType(Decimal))
-          .Columns.Add("InstrumentCode", GetType(String))
-          .Columns.Add("Instrument", GetType(String))
-          .Columns.Add("Bank Details", GetType(String))
-          .Columns.Add("ContractNo", GetType(String))
-          .Columns.Add("OTPTimestamp", GetType(String))
-        End With
-      End With
-
-      If TAURecurringTradeRequest IsNot Nothing Then
-
-        Dim row = Dataset.Tables(0).NewRow
-
-        row("InvestorFullName") = TAURecurringTradeRequest.InvestorFullName
-        row("InvestorAddress") = TAURecurringTradeRequest.InvestorAddress
-        row("DebitOrderDate") = TAURecurringTradeRequest.DebitOrderDate
-        row("CollectionFrequency") = TAURecurringTradeRequest.CollectionFrequency
-        row("TotalAmount") = TAURecurringTradeRequest.TotalAmount
-        row("InstrumentCode") = TAURecurringTradeRequest.InstrumentCode
-        row("Instrument") = TAURecurringTradeRequest.Instrument
-        row("Bank Details") = TAURecurringTradeRequest.BankDetails
-        row("ContractNo") = TAURecurringTradeRequest.ContractNo
-        row("OTPTimestamp") = TAURecurringTradeRequest.OTPTimestamp
-
-        Dataset.Tables(0).Rows.Add(row)
-      End If
-
-      Return Dataset
+      Return [Lib].Integration.InvestorIntegration.DownloadDebitOrderTradeMandate(Me.ReportCriteria.SelfLink, Me.ReportCriteria.IDNo)
 
     End Function
 
     Public Function HasAccess() As Boolean Implements IStandAloneReport.HasAccess
       Return True
     End Function
+
+    Protected Overrides Sub SetupCommandProc(cmd As CommandProc)
+
+    End Sub
+
+    Public Overrides ReadOnly Property EncryptPDF As Boolean
+      Get
+        Return True
+      End Get
+    End Property
+
+    Public Overrides ReadOnly Property DocumentPassword As String
+      Get
+        Return ReportCriteria.IDNo
+      End Get
+    End Property
 
     Public Overrides ReadOnly Property CrystalReportType As Type
       Get

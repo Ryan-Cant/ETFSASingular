@@ -242,6 +242,22 @@
               End With
             End With
           End With
+
+          With .AddTab("Other Documents")
+            With .Helpers.Button("Fetch Debit Order Mandates")
+              .AddBinding(Singular.Web.KnockoutBindingString.click, "FetchDebitOrderMandates()")
+              .Style.MarginVH(10, 0)
+            End With
+
+            With .Helpers.ForEach(Of ET.Lib.CallCentre.TAUDebitOrder)(Function(c) ViewModel.DebitOrderList)
+              With .Helpers.Div()
+                .Helpers.ReadOnlyFor(Function(c) c.DocumentName)
+                With .Helpers.Button("Download")
+                  .AddBinding(Singular.Web.KnockoutBindingString.click, "DownloadDebitOrderMandate($data.ContractNo, $data.SelfLink)")
+                End With
+              End With
+            End With
+          End With
         End With
       End With
     End Using
@@ -301,6 +317,25 @@
           ViewModel.SelectedInvestor().ROPortfolioList.Set(result.Data)
         }
       })
+    }
+
+    function FetchDebitOrderMandates() {
+      ViewModel.CallServerMethod('FetchDebitOrderMandates', { InvestorID: ViewModel.SelectedInvestor().InvestorID(), ROPortfolioList: ViewModel.SelectedInvestor().ROPortfolioList.Serialise(), ShowLoadingBar: true }, function (result) {
+        if (!result.Data) {
+          Singular.AddMessage(1, 'Fetching Debit Order Mandates', result.ErrorText).Fade(5000);
+        } else {
+          ViewModel.DebitOrderList.Set(result.Data)
+        }
+      })
+    }
+
+    function DownloadDebitOrderMandate(ContractNo, SelfLink) {
+      ViewModel.DownloadFile('DownloadDebitOrderMandate', {
+        ContractNo: ContractNo,
+        SelfLink: SelfLink,
+        IDNo: ViewModel.SelectedInvestor().IDNo(),
+        ShowLoadingBar: true
+      }, function () { })
     }
 
   </script>

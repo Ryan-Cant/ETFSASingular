@@ -46,11 +46,12 @@
     public string Description { get; set; }
   }
 
-  public class TAURecurringTradeRequest : APIModelBase
+  public class TAUDebitOrder : APIModelBase
   {
+    public string ContractNumber { get; set; }
+    public string SelfLink { get; set; }
     public int PortfolioTypeID { get; set; }
-    public string InstructionNumber { get; set; }
-    public DateTime StartDate { get; set; } 
+    public DateTime StartDate { get; set; }
     public decimal Amount { get; set; }
   }
 }

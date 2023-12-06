@@ -122,6 +122,7 @@
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\SellFeeFundRaisingStrategy.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\PortfolioHistory.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\Unit.vb" />
+    <Compile Include="BusinessObjects\CallCentre\TAUDebitOrder.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Person.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Statement.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Switch.vb" />

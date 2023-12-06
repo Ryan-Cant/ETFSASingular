@@ -57,8 +57,6 @@ Namespace Security
     ''' </summary>
     Public Property ContractIdMapping As Dictionary(Of Integer, ContractSummary)
 
-    Public Property InstructionsMapping As Dictionary(Of String, IEnumerable(Of Object))
-
     Public Function AssertInvestorID() As Integer
       If Me.InvestorID Is Nothing Then
         Throw New UnauthorizedAccessException("Investor is required for this operation.")

@@ -2,16 +2,12 @@
 {
   using System;
   using System.Collections.Generic;
-  using System.ComponentModel.DataAnnotations;
   using System.Linq;
   using System.Net;
   using System.Web;
   using System.Web.Http;
+  using ET.Api.Models;
   using ET.Lib.Security;
-  using iText.Layout.Borders;
-  using iText.Layout.Element;
-  using Microsoft.VisualBasic;
-  using static ET.Lib.API.GlobalAPI.Contract;
 
   [RoutePrefix("api/debit-orders")]
   public class RecurringTradeRequestController : APIControllerBase<ET.Lib.Trades.RecurringTradeRequest, ET.Lib.Trades.RecurringTradeRequestList, Models.RecurringTradeRequest>
@@ -136,35 +132,33 @@
     /// </summary>
     [HttpGet]
     [Route("recurring-debit-orders")]
-    public List<Models.TAURecurringTradeRequest> GetRecurringDebitOrderList(int PortfolioTypeID)
+    public List<TAUDebitOrder> GetRecurringDebitOrderList(int PortfolioTypeID)
     {
       var Identity = ETWebSecurity.CurrentIdentity();
-      var DebitOrderList = new List<Models.TAURecurringTradeRequest>();
-      _ = Identity.ContractIdMapping.TryGetValue(PortfolioTypeID, out ContractSummary Contract);
+      var DebitOrderList = new List<TAUDebitOrder>();
+
+      _ = Identity.ContractIdMapping.TryGetValue(PortfolioTypeID, out Lib.API.GlobalAPI.Contract.ContractSummary Contract);
 
       if (Contract != null)
       {
-        Lib.Integration.InvestorIntegration.GetTAURecurringTradeRequestList(Identity);
-
-        //foreach (var TAURecurringTradeRequest in TAURecurringTradeRequestList)
-          foreach (var TAURecurringTradeRequest in Identity.ContractIdMapping)
+          foreach (var DebitOrder in Lib.Integration.InvestorIntegration.GetDebitOrdertList(Contract.number))
           {
-          var type = TAURecurringTradeRequest.GetType();
-          var InstructionNumber = type.GetProperty("id");
-          var Amount = type.GetProperty("amount");
-          var StartDate = type.GetProperty("start_date");
-
-          DebitOrderList.Add(new Models.TAURecurringTradeRequest()
-          {
-            InstructionNumber = (string)InstructionNumber.GetValue(TAURecurringTradeRequest),
-            PortfolioTypeID = PortfolioTypeID,
-            StartDate = DateTime.Parse((string) StartDate.GetValue(TAURecurringTradeRequest)),
-            Amount = decimal.Parse((string) Amount.GetValue(TAURecurringTradeRequest))
-
-          });
+            var Type = DebitOrder.GetType();
+            var SelfLink = (string)Type.GetProperty("SelfLink").GetValue(DebitOrder);
+            decimal Amount = (decimal)Type.GetProperty("Amount").GetValue(DebitOrder);
+            DateTime StartDate = DateTime.Parse((string)Type.GetProperty("StartDate").GetValue(DebitOrder));
+            
+            DebitOrderList.Add(new Models.TAUDebitOrder()
+            {
+              SelfLink = SelfLink,
+              PortfolioTypeID = PortfolioTypeID,
+              StartDate = StartDate,
+              Amount = Amount,
+              ContractNumber = Contract.number
+            });
         }
       }
-      
+
       return DebitOrderList;
     }
   }

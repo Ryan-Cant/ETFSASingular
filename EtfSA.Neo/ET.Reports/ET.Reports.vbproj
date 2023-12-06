@@ -118,7 +118,13 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+    <None Include="Datasets\DebitOrderMandateOnTrades.xsc">
+      <DependentUpon>DebitOrderMandateOnTrades.xsd</DependentUpon>
+    </None>
     <None Include="Datasets\DebitOrderMandateOnTrades.xsd" />
+    <None Include="Datasets\DebitOrderMandateOnTrades.xss">
+      <DependentUpon>DebitOrderMandateOnTrades.xsd</DependentUpon>
+    </None>
     <None Include="My Project\Application.myapp">
       <Generator>MyApplicationCodeGenerator</Generator>
       <LastGenOutput>Application.Designer.vb</LastGenOutput>

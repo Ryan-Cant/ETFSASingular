@@ -12,6 +12,7 @@
   using ET.Api.Library;
   using ET.Api.Models;
   using ET.Lib.Documents;
+  using Singular.Rules;
 
   [RoutePrefix("api/document")]
   public class DocumentController : ApiController
@@ -203,11 +204,12 @@
     /// </summary>
     [HttpGet]
     [Route("investor-document")]
-    public HttpResponseMessage GetTradeDebitOrderMandateDocument([FromUri] string InstructionNumber)
+    public HttpResponseMessage GetTradeDebitOrderMandateDocument([FromUri] string ContractNo, string selfLink)
     {
-      _ = string.IsNullOrEmpty(InstructionNumber) ? throw new Exception("Instruction number not found") : "";
+      _ = selfLink == "" ? throw new Exception("self link not found") : "";
 
-      var TradeDebitOrderMandate = new ET.Reports.InvestorReports.DebitOrderMandate();
+      var TradeDebitOrderMandate = new ET.Reports.InvestorReports.DebitOrderMandate(ContractNo, selfLink);
+
       var ms = TradeDebitOrderMandate.GetDocumentFile(Singular.Reporting.ReportDocumentType.PDF);
 
       return ConvertDocumentToResponse(ms.FileStream.ToArray(), ms.FileName, true);

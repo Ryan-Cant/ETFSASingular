@@ -38,17 +38,20 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
 
                                 {viewModel.debitOrderDetails && this.renderDebitOrders(viewModel.debitOrderDetails)}
                             </div>
-
                         </div>
 
-                        <Neo.Loader task={viewModel.downloadTask}>
-                                {viewModel.TAUDebitOrderList.length > 0
-                                    && (
-                                    <div className="mt-4 mb-4">
-                                    <strong>Debit Orders Mandate: Trades</strong>
-                                        {viewModel.TAUDebitOrderList?.map(c => this.renderDownloadLink(c.startDate!.toDateString() + " — " + NumberUtils.format(c.amount, Misc.NumberFormat.CurrencyDecimals, "R"), () => viewModel.downloadTradeDebitOrderMandate(c.instructionNumber), "fa fa-download"))}
-                                    </div>)}
-                            </Neo.Loader>
+                        <div className="mt-4 mb-4">
+                            {viewModel.TAUDebitOrderList && !viewModel.taskRunner.isBusy
+                                && (
+                                    <div className="mt-2">
+                                        <strong>Debit Orders Mandate: Trades</strong>
+                                        {viewModel.TAUDebitOrderList.map(c =>
+                                            this.renderDownloadLink("DebitOrderMandate_" + c.startDate!.toDateString() + "_" + NumberUtils.format(c.amount, Misc.NumberFormat.CurrencyDecimals, "R"), () => viewModel.downloadTradeDebitOrderMandate(c.contractNumber, c.selfLink, c.portfolioTypeID), "fa fa-download"))
+                                        }
+                                    </div>
+                                )}
+                        </div>
+
                     </Neo.Loader>
                 </InfoPanelColumn>
 
@@ -92,7 +95,7 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
                     </NeoGrid.Grid>
                 </div>
 
-            </div>)
+            </div>);
     }
 
     private renderEditDebitOrder(debitOrder: RecurringTradeRequestPost) {
@@ -133,7 +136,7 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
                         <Neo.Button onClick={() => viewModel.submitChangeDebitOrder()}>Submit</Neo.Button>
                     </Neo.Form>}
             </div>
-        )
+        );
     }
 
     private async beginChangeReinvestDividends() {

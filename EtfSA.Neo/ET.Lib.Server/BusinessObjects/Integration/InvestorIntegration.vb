@@ -6,6 +6,7 @@ Imports ET.Api.Models.TradeRequests
 Imports ET.Lib.API
 Imports ET.Lib.API.GlobalAPI.Contract
 Imports ET.Lib.Investors
+Imports ET.[Lib].Investors.[ReadOnly]
 Imports ET.Lib.Maintenance
 Imports ET.[Lib].Security
 
@@ -279,26 +280,123 @@ Namespace Integration
 
     End Function
 
-    Public Shared Sub GetTAURecurringTradeRequestList(Identity As ETIdentity)
+    Public Shared Function GetDebitOrdertList(ContractNumber As String) As IEnumerable
       Dim ErrorMessage = String.Empty
+      Dim Result As String = String.Empty
+      Dim DebitOrderList = New List(Of Object)
 
-      For Each Contract In Identity.ContractIdMapping
-        Dim Result As String = GlobalAPI.GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{Contract.Value.number}/recurring_contributions", HttpWebRequestType.GET, ErrorMessage)
+      Result = GlobalAPI.GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{ContractNumber}/recurring_contributions", HttpWebRequestType.GET, ErrorMessage)
 
-        If String.IsNullOrEmpty(ErrorMessage) AndAlso Not String.IsNullOrEmpty(Result) Then
-          Dim RecurringTradeRequest = (From e In CType(Web.Helpers.Json.Decode(Result).elements, Web.Helpers.DynamicJsonArray)
-                                       Select id = e.id.Split(":")(3),
-                                            e.start_date,
-                                            amount = Misc.IsNull(e.next_collection_amount?.number, "0"),
-                                            details = e.investable_choice.investable_selections.elements,
-                                            e.bank_account,
-                                            e.next_collection_date
-                                    ).ToList
-          Identity.InstructionsMapping.Add(Contract.Value.number, RecurringTradeRequest)
+      If String.IsNullOrEmpty(ErrorMessage) AndAlso Not String.IsNullOrEmpty(Result) Then
+        Dim data = (From e In CType(Web.Helpers.Json.Decode(Result).elements, Web.Helpers.DynamicJsonArray)
+                    Select SelfLink = e.links(0).href,
+                                      StartDate = e.start_date,
+                                      Amount = CType(Misc.IsNull(e.next_collection_amount?.number, e.initial_contribution.number), Decimal),
+                                      ContractNo = ContractNumber
+                                  ).ToList()
+        DebitOrderList.AddRange(data)
+      End If
+
+      Result = GlobalAPI.GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{ContractNumber}/lump_sum_contributions", HttpWebRequestType.GET, ErrorMessage)
+      If String.IsNullOrEmpty(ErrorMessage) AndAlso Not String.IsNullOrEmpty(Result) Then
+        Dim data = (From e In CType(Web.Helpers.Json.Decode(Result).elements, Web.Helpers.DynamicJsonArray)
+                    Where e.method_of_payment.text = "Direct Debit" AndAlso e.started = True
+                    Select SelfLink = e.links(0).href,
+                                      StartDate = e.contribution_date,
+                                      Amount = CType(e.lump_sum_amount.number, Decimal),
+                                      ContractNo = ContractNumber
+                                  ).ToList()
+        DebitOrderList.AddRange(data)
+      End If
+      Return DebitOrderList
+
+      Return Nothing
+
+    End Function
+
+    Public Shared Function DownloadDebitOrderTradeMandate(SelfLink As String, Optional IDNo As String = "") As DataSet
+      Dim Dataset = New DataSet()
+      Dim ErrorMessage As String = ""
+
+      Dim Result As String = GlobalAPI.GlobalAPI.GetResponseStreamResult(SelfLink, HttpWebRequestType.GET, ErrorMessage)
+
+      If String.IsNullOrEmpty(ErrorMessage) AndAlso Not String.IsNullOrEmpty(Result) Then
+        With Dataset
+          .Tables.Add(New DataTable("InvestorDetails"))
+          .Tables.Add(New DataTable("DebitOrders"))
+
+          With .Tables("InvestorDetails")
+            .NewRow()
+            .Columns.Add("InvestorFullName", GetType(String))
+            .Columns.Add("AddressLine1", GetType(String))
+            .Columns.Add("AddressLine2", GetType(String))
+            .Columns.Add("AddressLine3", GetType(String))
+            .Columns.Add("City", GetType(String))
+            .Columns.Add("Country", GetType(String))
+            .Columns.Add("Bank Details", GetType(String))
+          End With
+
+          With .Tables("DebitOrders")
+            .Columns.Add("DebitOrderDate", GetType(Date))
+            .Columns.Add("CollectionFrequency", GetType(String))
+            .Columns.Add("Amount", GetType(Decimal))
+            .Columns.Add("Instrument", GetType(String))
+          End With
+        End With
+
+        Dim LocalIDNo = IDNo
+
+        If LocalIDNo = "" Then
+          LocalIDNo = Investors.Investor.GetInvestor().IDNo
         End If
-      Next
 
-    End Sub
+        Dim InvestorData = GlobalAPI.Person.GetInvestorNameAndAddress(LocalIDNo)
+        Dim Row = Dataset.Tables("InvestorDetails").NewRow
+
+        Row("InvestorFullName") = InvestorData.InvestorName
+        Row("AddressLine1") = InvestorData.AddressLine1
+        Row("AddressLine2") = InvestorData.AddressLine2
+        Row("AddressLine3") = InvestorData.AddressLine3
+        Row("City") = InvestorData.City
+        Row("Country") = InvestorData.Country
+
+
+        If SelfLink.Contains("lump_sum_contributions") Then
+          ' Once-Off debits
+          Dim OnceOffDebitOrder = System.Web.Helpers.Json.Decode(Result)
+          Row("Bank Details") = OnceOffDebitOrder.bank_account.text
+
+          For Each detail In OnceOffDebitOrder.investable_choice.investable_selections.elements
+            Dim OnceOffDebitOrderRow = Dataset.Tables("DebitOrders").NewRow
+
+            OnceOffDebitOrderRow("DebitOrderDate") = OnceOffDebitOrder.contribution_date
+            OnceOffDebitOrderRow("CollectionFrequency") = "Once-off"
+            OnceOffDebitOrderRow("Amount") = OnceOffDebitOrder.lump_sum_amount.number * (detail.percentage_allocation.number / 100.0)
+            OnceOffDebitOrderRow("Instrument") = detail.investable.text
+
+            Dataset.Tables("DebitOrders").Rows.Add(OnceOffDebitOrderRow)
+          Next
+        Else
+          ' Recurring debits
+          Dim RecurringDebitOrder = System.Web.Helpers.Json.Decode(Result).elements(0)
+          Dim RecurringDebitOrderRow = Dataset.Tables("DebitOrders").NewRow
+
+          Row("Bank Details") = RecurringDebitOrder.bank_account.text
+          RecurringDebitOrderRow("DebitOrderDate") = RecurringDebitOrder.start_date
+          RecurringDebitOrderRow("CollectionFrequency") = RecurringDebitOrder.frequency.text
+          RecurringDebitOrderRow("Amount") = RecurringDebitOrder.initial_contribution.number
+          RecurringDebitOrderRow("Instrument") = RecurringDebitOrder.investable_choice.investable_selections.elements(0).investable.text
+
+          Dataset.Tables("DebitOrders").Rows.Add(RecurringDebitOrderRow)
+        End If
+
+        Dataset.Tables("InvestorDetails").Rows.Add(Row)
+
+      End If
+
+      Return Dataset
+
+    End Function
 
     Public Shared Function GetTAUBankAccount(BankAccountJSON As Object) As Object
       Dim BankAccountResult As String = GlobalAPI.GlobalAPI.GetResponseStreamResult(BankAccountJSON.links(0).href, HttpWebRequestType.GET)
@@ -385,11 +483,11 @@ Namespace Integration
             Join instrument In CommonData.Lists.ROInstrumentList On selectedInstrument.InstrumentID Equals instrument.InstrumentID
             Where instrument.CashInd
             Select selectedInstrument).Any() Then
-          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Cash instruments are not tradeable. Please select another instrument to purchase.")
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Cash instruments are Not tradeable. Please Select another instrument To purchase.")
         End If
 
         If (Purchase.PaymentMethodID = Enums.PaymentMethod.DirectDebit AndAlso Purchase.SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
-          Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount Is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
         End If
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(Purchase.PortfolioTypeID)
@@ -431,7 +529,7 @@ Namespace Integration
 
     Public Shared Function CreateSaleTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, Amount As Decimal) As Trades.TradeBatch
 
-      Singular.Web.WebError.LogError("CreateSaleTradeRequest", "", "Entering function", "", "")
+      Singular.Web.WebError.LogError("CreateSaleTradeRequest", "", "Entering Function", "", "")
       Try
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
@@ -480,7 +578,7 @@ Namespace Integration
             Join instrument In CommonData.Lists.ROInstrumentList On switchToInstrument.InstrumentID Equals instrument.InstrumentID
             Where instrument.CashInd
             Select switchToInstrument).Any() Then
-          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Cash instruments are not tradeable. Please select another instrument to switch to.")
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Cash instruments are Not tradeable. Please Select another instrument To switch To.")
         End If
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
@@ -537,17 +635,17 @@ Namespace Integration
 
       For Each tr In PendingInstrumentTrades
         If tr.Amount < 0 OrElse tr.NoOfUnits < 0 Then
-          Return "You already have a pending Sale on this product. " & vbCrLf &
+          Return "You already have a pending Sale On this product. " & vbCrLf &
                  "Only one sale/switch per product can be placed at a time.  " & vbCrLf &
-                 "Please wait for this sale to be processed before submitting another."
+                 "Please wait For this sale To be processed before submitting another."
         End If
       Next
 
       If GlobalInstrumentBalance Is Nothing Then
-        Return "Error fetching portfolio balance, please contact etfSA for assistance."
+        Return "Error fetching portfolio balance, please contact etfSA For assistance."
       ElseIf Abs(Amount) > (GlobalInstrumentBalance.ValueAvailable) Then
         Return "Your sell instruction including the related " & vbCrLf &
-               "costs exceed the amount in this " & vbCrLf &
+               "costs exceed the amount In this " & vbCrLf &
                "account. Please enter a lower amount."
       End If
 
@@ -572,7 +670,7 @@ Namespace Integration
 
         If GlobalBalance IsNot Nothing AndAlso GlobalBalance.Instruments.Count > 0 Then
           GlobalInstrumentBalance = GlobalBalance.Instruments.Where(Function(f) If(Instrument.InvestableTypeID = CommonData.Enums.InvestableType.Instrument, f.InstrumentCode = Instrument.InstrumentCode, f.Instrument = Instrument.InstrumentName)).FirstOrDefault
-          If GlobalInstrumentBalance Is Nothing Then Singular.Web.WebError.LogError(New Exception("Unable to find GlobalInstrumentBalance for InstrumentID: " & InstrumentID & " for PortfolioID: " & PortfolioID))
+          If GlobalInstrumentBalance Is Nothing Then Singular.Web.WebError.LogError(New Exception("Unable To find GlobalInstrumentBalance For InstrumentID: " & InstrumentID & " for PortfolioID: " & PortfolioID))
         End If
 
         Return GlobalInstrumentBalance
@@ -1369,19 +1467,6 @@ Namespace Integration
 
     End Sub
 
-    Shared Function GetDebitOrderByInstructionNumber(InstructionNumber As String) As Byte()
-
-      Dim address As String = String.Format("/rest/contracts/contract_detailed_statement_pdf/?contract_id=urn:tau:persistent:{0}", InstructionNumber)
-
-      Dim req = GlobalAPI.GlobalAPI.GetRequest(address, HttpWebRequestType.GET, "")
-      Dim ms As New IO.MemoryStream
-      Using resp As IO.Stream = req.GetResponse.GetResponseStream()
-        resp.CopyTo(ms)
-      End Using
-      Return ms.ToArray()
-
-    End Function
-
 #End Region
 
 #Region " Instruments "
@@ -1408,7 +1493,6 @@ Namespace Integration
         Next
         InstrumentList.TrySave()
       End If
-
 
 
     End Sub
