@@ -47,7 +47,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
 
         const result = await this.taskRunner.waitForAll({
            r : this.debitOrderApiClient.getRecurringTradeRequestDetails(this.portfolio.portfolioTypeID),
-           d: this.debitOrderApiClient.getRecurringDebitOrderList(this.portfolio.portfolioTypeID)
+           d: this.debitOrderApiClient.getHistoricalDebitOrderList(this.portfolio.portfolioTypeID)
         }
 );
         if (result) {

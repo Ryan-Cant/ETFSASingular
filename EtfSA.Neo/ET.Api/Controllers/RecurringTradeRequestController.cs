@@ -128,11 +128,11 @@
     }
 
     /// <summary>
-    /// Returns historical recurring debit orders
+    /// Returns historical debit orders
     /// </summary>
     [HttpGet]
-    [Route("recurring-debit-orders")]
-    public List<TAUDebitOrder> GetRecurringDebitOrderList(int PortfolioTypeID)
+    [Route("historical-debit-orders")]
+    public List<TAUDebitOrder> GetHistoricalDebitOrderList(int PortfolioTypeID)
     {
       var Identity = ETWebSecurity.CurrentIdentity();
       var DebitOrderList = new List<TAUDebitOrder>();
@@ -151,7 +151,6 @@
             DebitOrderList.Add(new Models.TAUDebitOrder()
             {
               SelfLink = SelfLink,
-              PortfolioTypeID = PortfolioTypeID,
               StartDate = StartDate,
               Amount = Amount,
               ContractNumber = Contract.number

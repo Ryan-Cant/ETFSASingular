@@ -137,7 +137,6 @@ export default class AppPortfolioData extends ModelBase {
 
     public setLineGraphTimeRange(timeRange: TimeRange) {
         if (timeRange !== this.graphCriteria.timeRange) {
-            console.log('fetch graph data')
             this.graphCriteria.timeRange = timeRange;
             this.fetchGraphData()
         }
