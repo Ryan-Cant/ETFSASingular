@@ -42,7 +42,7 @@ export interface IDocumentApiClient {
 
     downloadMaintenanceDocument(maintenanceDocumentType: MaintenanceDocumentType, taskRunner: ITaskRunner): Promise<void>;
 
-    getTradeDebitOrderMandateDocument(ContractNo: string, SelfLink: string, PortfolioTypeID: number):  AxiosPromise<ArrayBuffer>;
+    getTradeDebitOrderMandateDocument(contractNo: string, selfLink: string, portfolioTypeID: number):  AxiosPromise<ArrayBuffer>;
 }
 
 @injectable()
