@@ -15,6 +15,7 @@ End Class
 
 Public Class DebitOrderMandateCriteria
   Inherits DefaultCriteria
+
   Public Property ContractNo As String
   Public Property SelfLink As String
   Public Property IDNo As String

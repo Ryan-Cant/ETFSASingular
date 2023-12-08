@@ -57,8 +57,8 @@ export default class RecurringTradeRequestApiClient extends Data.ReadApiClient<R
         return this.axios.get(`${this.apiPath}/allowed-days`);
     }
 
-    public getHistoricalDebitOrderList(PortfolioTypeID: number): AxiosPromise<Array<Model.PlainTrackedObject<TAUDebitOrder>>> {
-        return this.axios.get(`${this.apiPath}/historical-debit-orders?PortfolioTypeID=${PortfolioTypeID}`);
+    public getHistoricalDebitOrderList(portfolioTypeID: number): AxiosPromise<Array<Model.PlainTrackedObject<TAUDebitOrder>>> {
+        return this.axios.get(`${this.apiPath}/historical-debit-orders?PortfolioTypeID=${portfolioTypeID}`);
     }
 
     // Client only properties / methods

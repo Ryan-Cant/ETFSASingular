@@ -410,6 +410,7 @@ Namespace Integration
           .BranchCode = BankAccountDetails.branch.text
         }
       End If
+
       Return Nothing
     End Function
 
@@ -483,7 +484,7 @@ Namespace Integration
             Join instrument In CommonData.Lists.ROInstrumentList On selectedInstrument.InstrumentID Equals instrument.InstrumentID
             Where instrument.CashInd
             Select selectedInstrument).Any() Then
-          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Cash instruments are Not tradeable. Please Select another instrument To purchase.")
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Cash instruments are not tradeable. Please select another instrument to purchase.")
         End If
 
         If (Purchase.PaymentMethodID = Enums.PaymentMethod.DirectDebit AndAlso Purchase.SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
@@ -708,20 +709,6 @@ Namespace Integration
       Return Nothing
     End Function
 
-    Public Shared Function GetTAUBankAccount(BankAccountJSON As Object) As Object
-      Dim BankAccountResult As String = GlobalAPI.GlobalAPI.GetResponseStreamResult(BankAccountJSON.links(0).href, HttpWebRequestType.GET)
-
-      If Not Misc.IsNullNothingOrEmpty(BankAccountResult) Then
-        Dim BankAccountDetails = Web.Helpers.Json.Decode(BankAccountResult)
-
-        Return New With {
-          .AccountNumber = BankAccountDetails.account_number,
-          .BankName = BankAccountDetails.bank.text,
-          .BranchCode = BankAccountDetails.branch.text
-        }
-      End If
-      Return Nothing
-    End Function
 #End Region
 
 #Region " Portfolio "

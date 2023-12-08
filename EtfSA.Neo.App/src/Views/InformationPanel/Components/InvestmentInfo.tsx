@@ -13,13 +13,6 @@ interface IInvestmentInfoProps {
 @observer
 export default class InvestmentInfo extends React.Component<IInvestmentInfoProps> {
 
-    private renderDownloadLink(text: string, onClick: () => void, icon?: string) {
-        return (
-            <a className="link-with-arrow" href="/" onClick={e => { e.preventDefault(); onClick(); }}>
-                {text} <i className={"fa fa-fw " + (icon ?? "fa-angle-right")} />
-            </a>
-        );
-    }
     public render() {
         const viewModel = this.props.viewModel;
 
@@ -39,7 +32,8 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
                                 {viewModel.debitOrderDetails && this.renderDebitOrders(viewModel.debitOrderDetails)}
                             </div>
                         </div>
-
+                    </Neo.Loader>
+                    <Neo.Loader task={viewModel.downloadTask}>
                         <div className="mt-4 mb-4">
                             {viewModel.TAUDebitOrderList && !viewModel.taskRunner.isBusy
                                 && (
@@ -51,7 +45,6 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
                                     </div>
                                 )}
                         </div>
-
                     </Neo.Loader>
                 </InfoPanelColumn>
 
@@ -61,6 +54,14 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
                     </Neo.Loader>
                 </InfoPanelColumn>
             </>
+        );
+    }
+
+    private renderDownloadLink(text: string, onClick: () => void, icon?: string) {
+        return (
+            <a className="link-with-arrow" href="/" onClick={e => { e.preventDefault(); onClick(); }}>
+                {text} <i className={"fa fa-fw " + (icon ?? "fa-angle-right")} />
+            </a>
         );
     }
 

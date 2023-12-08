@@ -46,13 +46,13 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
     public async initialise() {
 
         const result = await this.taskRunner.waitForAll({
-           r : this.debitOrderApiClient.getRecurringTradeRequestDetails(this.portfolio.portfolioTypeID),
-           d: this.debitOrderApiClient.getHistoricalDebitOrderList(this.portfolio.portfolioTypeID)
+            trades : this.debitOrderApiClient.getRecurringTradeRequestDetails(this.portfolio.portfolioTypeID),
+            debitOrders: this.debitOrderApiClient.getHistoricalDebitOrderList(this.portfolio.portfolioTypeID)
         }
 );
         if (result) {
-            this.debitOrderDetails = RecurringTradeRequest.fromJSObject<RecurringTradeRequest>(result.r.data);
-            this.TAUDebitOrderList?.set(result.d.data)
+          this.debitOrderDetails = RecurringTradeRequest.fromJSObject<RecurringTradeRequest>(result.trades.data);
+          this.TAUDebitOrderList?.set(result.debitOrders.data)
         }
     }
 
@@ -146,8 +146,8 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
         });
     }
 
-    public async downloadTradeDebitOrderMandate(ContractNo: string, SelfLink: string, PortfolioTypeID: number) {
-        const response = await this.downloadTask.waitFor(this.documentApiClient.getTradeDebitOrderMandateDocument(ContractNo, SelfLink, PortfolioTypeID));
+    public async downloadTradeDebitOrderMandate(contractNo: string, selfLink: string, portfolioTypeID: number) {
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getTradeDebitOrderMandateDocument(contractNo, selfLink, portfolioTypeID));
 
         FileUtils.showSaveFile(response);
     }

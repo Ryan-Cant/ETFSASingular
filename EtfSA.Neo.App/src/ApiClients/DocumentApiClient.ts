@@ -76,8 +76,8 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
         return this.axios.get(`${this.apiPath}/investor-document?documentID=${documentID}`, {responseType: "arraybuffer"});
     }
 
-    public getTradeDebitOrderMandateDocument(ContractNo: string, SelfLink: string, PortfolioTypeID: number):  AxiosPromise<ArrayBuffer> {
-        return this.axios.get(`${this.apiPath}/investor-document?ContractNo=${encodeURIComponent(ContractNo)}&SelfLink=${encodeURIComponent(SelfLink)}&PortfolioTypeID=${encodeURIComponent(PortfolioTypeID)}`, {responseType: "arraybuffer"});
+    public getTradeDebitOrderMandateDocument(contractNo: string, selfLink: string, portfolioTypeID: number):  AxiosPromise<ArrayBuffer> {
+        return this.axios.get(`${this.apiPath}/investor-document?ContractNo=${encodeURIComponent(contractNo)}&SelfLink=${encodeURIComponent(selfLink)}&PortfolioTypeID=${encodeURIComponent(portfolioTypeID)}`, {responseType: "arraybuffer"});
     }
 
     // Client only
