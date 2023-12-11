@@ -11,7 +11,7 @@
     <AssemblyName>ET.Service</AssemblyName>
     <FileAlignment>512</FileAlignment>
     <MyType>Console</MyType>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <SccProjectName>SAK</SccProjectName>
     <SccLocalPath>SAK</SccLocalPath>
     <SccAuxPath>SAK</SccAuxPath>
@@ -71,7 +71,10 @@
   <PropertyGroup />
   <PropertyGroup />
   <ItemGroup>
-    <Reference Include="Csla, Version=4.2.0.0, Culture=neutral, PublicKeyToken=93be5fdc093e4c30" />
+    <Reference Include="Csla, Version=4.2.0.0, Culture=neutral, PublicKeyToken=93be5fdc093e4c30, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\CSLA-Core.4.11.2\lib\net461\Csla.dll</HintPath>
+    </Reference>
     <Reference Include="Infragistics4.Documents.Excel.v12.2, Version=12.2.20122.2038, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
     <Reference Include="System" />
     <Reference Include="System.Configuration.Install" />
@@ -158,13 +161,17 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Singular.Server\Singular.Server.472.vbproj">
+    <ProjectReference Include="..\..\Singular.Server\Singular.Server.48-CR40.vbproj">
       <Project>{2cb7ebc8-a8a2-441c-a6b8-a76f64b2158d}</Project>
-      <Name>Singular.Server.472</Name>
+      <Name>Singular.Server.48-CR40</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\Singular.Service\Singular.Service.472.vbproj">
+    <ProjectReference Include="..\..\Singular.Service\Singular.Service.48-CR40.vbproj">
       <Project>{ef6feada-aa15-462c-b346-13a840b0cb21}</Project>
-      <Name>Singular.Service.472</Name>
+      <Name>Singular.Service.48-CR40</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Singular.Web\Singular.Web.48-CR40.vbproj">
+      <Project>{5f74ab00-b5e2-47a3-8dbe-f726cb3d03cd}</Project>
+      <Name>Singular.Web.48-CR40</Name>
     </ProjectReference>
     <ProjectReference Include="..\ET.Lib.Server\ET.Lib.Server.vbproj">
       <Project>{16f5d071-3939-42ac-bcd3-3008ca3185c6}</Project>

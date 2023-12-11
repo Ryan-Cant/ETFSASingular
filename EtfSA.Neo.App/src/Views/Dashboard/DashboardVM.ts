@@ -46,6 +46,7 @@ export default class DashboardVM extends ETInvestorVMBase {
 
     public showInstrumentGraphData(data: AppPortfolioData, instrumentCode: string) {
         this.instrumentGraphData = data.getGraphData(instrumentCode);
+
         if (!this.instrumentGraphData) {
             this.notifications.showMessage("Graph", "Graph data not available for this instrument.");
         }

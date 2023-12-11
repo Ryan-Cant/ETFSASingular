@@ -13,7 +13,7 @@
     <OutputType>Library</OutputType>
     <RootNamespace>ET.Web</RootNamespace>
     <AssemblyName>ET.Web</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <MyType>Custom</MyType>
     <UseIISExpress>false</UseIISExpress>
     <SccProjectName>SAK</SccProjectName>
@@ -72,7 +72,7 @@
   <ItemGroup>
     <Reference Include="Csla, Version=4.2.0.0, Culture=neutral, PublicKeyToken=93be5fdc093e4c30, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\Singular.Server\Dlls\Csla.dll</HintPath>
+      <HintPath>..\packages\CSLA-Core.4.11.2\lib\net461\Csla.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
@@ -443,17 +443,17 @@
     <Folder Include="Scripts\" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Singular.Server\Singular.Server.472.vbproj">
+    <ProjectReference Include="..\..\Singular.Server\Singular.Server.48-CR40.vbproj">
       <Project>{2cb7ebc8-a8a2-441c-a6b8-a76f64b2158d}</Project>
-      <Name>Singular.Server.472</Name>
+      <Name>Singular.Server.48-CR40</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\Singular.Service\Singular.Service.472.vbproj">
+    <ProjectReference Include="..\..\Singular.Service\Singular.Service.48-CR40.vbproj">
       <Project>{ef6feada-aa15-462c-b346-13a840b0cb21}</Project>
-      <Name>Singular.Service.472</Name>
+      <Name>Singular.Service.48-CR40</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\Singular.Web\Singular.Web.472.vbproj">
+    <ProjectReference Include="..\..\Singular.Web\Singular.Web.48-CR40.vbproj">
       <Project>{5f74ab00-b5e2-47a3-8dbe-f726cb3d03cd}</Project>
-      <Name>Singular.Web.472</Name>
+      <Name>Singular.Web.48-CR40</Name>
     </ProjectReference>
     <ProjectReference Include="..\ET.Api.Models\ET.Api.Models.csproj">
       <Project>{8b0c0e60-c13d-41b8-b947-f36f08edb3fb}</Project>
