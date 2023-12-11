@@ -87,6 +87,17 @@ Namespace Reporting
       End Get
     End Property
 
+    Public Shared WithholdingTaxProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.WithholdingTax, "Withholding Tax")
+    ''' <summary>
+    ''' Gets the Withholding Tax value
+    ''' </summary>
+    <Display(Name:="WithholdingTax", Description:="")>
+    Public ReadOnly Property WithholdingTax() As Decimal
+      Get
+        Return GetProperty(WithholdingTaxProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -126,6 +137,7 @@ Namespace Reporting
         LoadProperty(InstrumentNameProperty, .GetString(3))
         LoadProperty(InstrumentCodeProperty, .GetString(4))
         LoadProperty(AmountProperty, .GetDecimal(5))
+        LoadProperty(WithholdingTaxProperty, .GetDecimal(6))
       End With
 
     End Sub

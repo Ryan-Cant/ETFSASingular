@@ -1,7 +1,7 @@
-import { Attributes, List, LookupBase, Misc, NeoModel, NumberUtils, Validation } from '@singularsystems/neo-core';
+import { Attributes, List, LookupBase, Misc, NeoModel, NumberUtils, Rules, Validation } from '@singularsystems/neo-core';
 import ApiModelBase from '../ApiModelBase';
 import { PurchaseInstrumentDetail } from '../Instruments/InstrumentDetail';
-import PurchaseTradeRequestBase  from '../Library/PurchaseTradeRequestBase';
+import PurchaseTradeRequestBase from '../Library/PurchaseTradeRequestBase';
 import TradeCost, { TradeFees } from './TradeCost';
 
 @NeoModel
@@ -97,7 +97,6 @@ export class RecurringTradeRequestPost extends PurchaseTradeRequestBase {
         }
     }
 }
-
 @NeoModel
 export class RecurringTradeRequestCancel extends ApiModelBase {
 
@@ -139,6 +138,38 @@ export class DebitOrderDays extends ApiModelBase {
             return "New debit order days";
         } else {
             return this.description;
+        }
+    }
+}
+@NeoModel
+export class TAUDebitOrder extends ApiModelBase {
+    public contractNumber: string = "";
+
+    public selfLink: string = "";
+
+    public portfolioTypeID: number = 0;
+
+    @Rules.Required()
+    @Attributes.Date(Misc.TimeZoneFormat.None)
+    public startDate: Date | null = null;
+
+    @Attributes.Date(Misc.TimeZoneFormat.None)
+    public nextCollectionDate: Date | null = null;
+
+    @Attributes.Float()
+    public amount: number = 0;
+
+    // Client only properties / methods
+
+    protected addBusinessRules(rules: Validation.Rules<this>) {
+        super.addBusinessRules(rules);
+    }
+
+    public toString(): string {
+        if (this.isNew || !this.contractNumber) {
+            return "New tau debit order";
+        } else {
+            return this.contractNumber;
         }
     }
 }

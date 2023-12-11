@@ -13,7 +13,7 @@
     <AssemblyName>ET.Lib</AssemblyName>
     <FileAlignment>512</FileAlignment>
     <MyType>Windows</MyType>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <SccProjectName>SAK</SccProjectName>
     <SccLocalPath>SAK</SccLocalPath>
     <SccAuxPath>SAK</SccAuxPath>
@@ -55,7 +55,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Csla">
-      <HintPath>..\..\Singular.Server\Dlls\Csla.dll</HintPath>
+      <HintPath>..\packages\CSLA-Core.4.11.2\lib\net461\Csla.dll</HintPath>
     </Reference>
     <Reference Include="MySql.Data, Version=6.9.9.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
       <HintPath>..\packages\MySql.Data.6.9.9\lib\net45\MySql.Data.dll</HintPath>
@@ -122,6 +122,7 @@
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\SellFeeFundRaisingStrategy.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\PortfolioHistory.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\Unit.vb" />
+    <Compile Include="BusinessObjects\CallCentre\TAUDebitOrder.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Person.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Statement.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Switch.vb" />
@@ -411,13 +412,13 @@
     <Content Include="SQL Scripts\2.0.8.0\Insert Forgot Username Communication Type.sql" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Singular.Server\Singular.Server.472.vbproj">
+    <ProjectReference Include="..\..\Singular.Server\Singular.Server.48-CR40.vbproj">
       <Project>{2cb7ebc8-a8a2-441c-a6b8-a76f64b2158d}</Project>
-      <Name>Singular.Server.472</Name>
+      <Name>Singular.Server.48-CR40</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\Singular.Web\Singular.Web.472.vbproj">
+    <ProjectReference Include="..\..\Singular.Web\Singular.Web.48-CR40.vbproj">
       <Project>{5f74ab00-b5e2-47a3-8dbe-f726cb3d03cd}</Project>
-      <Name>Singular.Web.472</Name>
+      <Name>Singular.Web.48-CR40</Name>
     </ProjectReference>
     <ProjectReference Include="..\ET.Api.Models\ET.Api.Models.csproj">
       <Project>{8b0c0e60-c13d-41b8-b947-f36f08edb3fb}</Project>

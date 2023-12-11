@@ -41,6 +41,8 @@ export interface IDocumentApiClient {
     readonly allowedInvestorDocumentExtensions: string[];
 
     downloadMaintenanceDocument(maintenanceDocumentType: MaintenanceDocumentType, taskRunner: ITaskRunner): Promise<void>;
+
+    getTradeDebitOrderMandateDocument(contractNo: string, selfLink: string, portfolioTypeID: number):  AxiosPromise<ArrayBuffer>;
 }
 
 @injectable()
@@ -72,6 +74,10 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
 
     public getInvestorDocumentById(documentID: number): AxiosPromise<ArrayBuffer> {
         return this.axios.get(`${this.apiPath}/investor-document?documentID=${documentID}`, {responseType: "arraybuffer"});
+    }
+
+    public getTradeDebitOrderMandateDocument(contractNo: string, selfLink: string, portfolioTypeID: number):  AxiosPromise<ArrayBuffer> {
+        return this.axios.get(`${this.apiPath}/investor-document?ContractNo=${encodeURIComponent(contractNo)}&SelfLink=${encodeURIComponent(selfLink)}&PortfolioTypeID=${encodeURIComponent(portfolioTypeID)}`, {responseType: "arraybuffer"});
     }
 
     // Client only
