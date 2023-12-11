@@ -488,7 +488,7 @@ Namespace Integration
         End If
 
         If (Purchase.PaymentMethodID = Enums.PaymentMethod.DirectDebit AndAlso Purchase.SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
-          Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount Is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
         End If
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(Purchase.PortfolioTypeID)
@@ -530,7 +530,7 @@ Namespace Integration
 
     Public Shared Function CreateSaleTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, Amount As Decimal) As Trades.TradeBatch
 
-      Singular.Web.WebError.LogError("CreateSaleTradeRequest", "", "Entering Function", "", "")
+      Singular.Web.WebError.LogError("CreateSaleTradeRequest", "", "Entering function", "", "")
       Try
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
@@ -579,7 +579,7 @@ Namespace Integration
             Join instrument In CommonData.Lists.ROInstrumentList On switchToInstrument.InstrumentID Equals instrument.InstrumentID
             Where instrument.CashInd
             Select switchToInstrument).Any() Then
-          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Cash instruments are Not tradeable. Please Select another instrument To switch To.")
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Cash instruments are not tradeable. Please select another instrument to switch to.")
         End If
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
@@ -636,17 +636,17 @@ Namespace Integration
 
       For Each tr In PendingInstrumentTrades
         If tr.Amount < 0 OrElse tr.NoOfUnits < 0 Then
-          Return "You already have a pending Sale On this product. " & vbCrLf &
+          Return "You already have a pending Sale on this product. " & vbCrLf &
                  "Only one sale/switch per product can be placed at a time.  " & vbCrLf &
-                 "Please wait For this sale To be processed before submitting another."
+                 "Please wait for this sale to be processed before submitting another."
         End If
       Next
 
       If GlobalInstrumentBalance Is Nothing Then
-        Return "Error fetching portfolio balance, please contact etfSA For assistance."
+        Return "Error fetching portfolio balance, please contact etfSA for assistance."
       ElseIf Abs(Amount) > (GlobalInstrumentBalance.ValueAvailable) Then
         Return "Your sell instruction including the related " & vbCrLf &
-               "costs exceed the amount In this " & vbCrLf &
+               "costs exceed the amount in this " & vbCrLf &
                "account. Please enter a lower amount."
       End If
 
@@ -671,7 +671,7 @@ Namespace Integration
 
         If GlobalBalance IsNot Nothing AndAlso GlobalBalance.Instruments.Count > 0 Then
           GlobalInstrumentBalance = GlobalBalance.Instruments.Where(Function(f) If(Instrument.InvestableTypeID = CommonData.Enums.InvestableType.Instrument, f.InstrumentCode = Instrument.InstrumentCode, f.Instrument = Instrument.InstrumentName)).FirstOrDefault
-          If GlobalInstrumentBalance Is Nothing Then Singular.Web.WebError.LogError(New Exception("Unable To find GlobalInstrumentBalance For InstrumentID: " & InstrumentID & " for PortfolioID: " & PortfolioID))
+          If GlobalInstrumentBalance Is Nothing Then Singular.Web.WebError.LogError(New Exception("Unable to find GlobalInstrumentBalance for InstrumentID: " & InstrumentID & " for PortfolioID: " & PortfolioID))
         End If
 
         Return GlobalInstrumentBalance
