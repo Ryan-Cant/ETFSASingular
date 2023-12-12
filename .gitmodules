@@ -1,9 +1,9 @@
-[submodule "Singular.Server"]
-	path = Singular.Server
+[submodule "singular-server"]
+	path = singular-server
 	url = git@github.com:SingularSystems/singular-server.git
-[submodule "Singular.Service"]
-	path = Singular.Service
+[submodule "singular-service"]
+	path = singular-service
 	url = git@github.com:SingularSystems/singular-service.git
-[submodule "Singular.Web"]
-	path = Singular.Web
+[submodule "singular-web"]
+	path = singular-web
 	url = git@github.com:SingularSystems/singular-web.git
