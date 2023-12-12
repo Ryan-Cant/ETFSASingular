@@ -19,11 +19,11 @@ Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "ET.Service", "ET.Service\ET
 EndProject
 Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "ET.Web", "ET.Web\ET.Web.vbproj", "{5AC4F8EC-F87E-4629-8041-9E50720C9208}"
 EndProject
-Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "Singular.Web.48-CR40", "..\Singular.Web\Singular.Web.48-CR40.vbproj", "{5F74AB00-B5E2-47A3-8DBE-F726CB3D03CD}"
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "Singular.Server.48-CR40", "..\singular-server\Singular.Server.48-CR40.vbproj", "{2CB7EBC8-A8A2-441C-A6B8-A76F64B2158D}"
 EndProject
-Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "Singular.Server.48-CR40", "..\Singular.Server\Singular.Server.48-CR40.vbproj", "{2CB7EBC8-A8A2-441C-A6B8-A76F64B2158D}"
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "Singular.Service.48-CR40", "..\singular-service\Singular.Service.48-CR40.vbproj", "{EF6FEADA-AA15-462C-B346-13A840B0CB21}"
 EndProject
-Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "Singular.Service.48-CR40", "..\Singular.Service\Singular.Service.48-CR40.vbproj", "{EF6FEADA-AA15-462C-B346-13A840B0CB21}"
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "Singular.Web.48-CR40", "..\singular-web\Singular.Web.48-CR40.vbproj", "{5F74AB00-B5E2-47A3-8DBE-F726CB3D03CD}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -55,10 +55,6 @@ Global
 		{5AC4F8EC-F87E-4629-8041-9E50720C9208}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5AC4F8EC-F87E-4629-8041-9E50720C9208}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5AC4F8EC-F87E-4629-8041-9E50720C9208}.Release|Any CPU.Build.0 = Release|Any CPU
-		{5F74AB00-B5E2-47A3-8DBE-F726CB3D03CD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{5F74AB00-B5E2-47A3-8DBE-F726CB3D03CD}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{5F74AB00-B5E2-47A3-8DBE-F726CB3D03CD}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{5F74AB00-B5E2-47A3-8DBE-F726CB3D03CD}.Release|Any CPU.Build.0 = Release|Any CPU
 		{2CB7EBC8-A8A2-441C-A6B8-A76F64B2158D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{2CB7EBC8-A8A2-441C-A6B8-A76F64B2158D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2CB7EBC8-A8A2-441C-A6B8-A76F64B2158D}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -67,6 +63,10 @@ Global
 		{EF6FEADA-AA15-462C-B346-13A840B0CB21}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EF6FEADA-AA15-462C-B346-13A840B0CB21}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EF6FEADA-AA15-462C-B346-13A840B0CB21}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5F74AB00-B5E2-47A3-8DBE-F726CB3D03CD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5F74AB00-B5E2-47A3-8DBE-F726CB3D03CD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5F74AB00-B5E2-47A3-8DBE-F726CB3D03CD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5F74AB00-B5E2-47A3-8DBE-F726CB3D03CD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
