@@ -136,11 +136,11 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Singular.Server\Singular.Server.48-CR40.vbproj">
+    <ProjectReference Include="..\..\singular-server\Singular.Server.48-CR40.vbproj">
       <Project>{2cb7ebc8-a8a2-441c-a6b8-a76f64b2158d}</Project>
       <Name>Singular.Server.48-CR40</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\Singular.Web\Singular.Web.48-CR40.vbproj">
+    <ProjectReference Include="..\..\singular-web\Singular.Web.48-CR40.vbproj">
       <Project>{5f74ab00-b5e2-47a3-8dbe-f726cb3d03cd}</Project>
       <Name>Singular.Web.48-CR40</Name>
     </ProjectReference>
