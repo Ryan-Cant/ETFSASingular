@@ -98,18 +98,18 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                                         <div className="mt-3 mb-5">
                                             <BreadCrumb rootItem={{ label: "Home", link: "/" }} />
                                         </div>
-                                        
-                                            {viewModel.viewType === DashboardViewType.Withdrawal && viewModel.withdrawCashVM !== null &&
-                                                <WithdrawCash viewModel={viewModel.withdrawCashVM} />
-                                            }
 
-                                            {viewModel.viewType === DashboardViewType.Switch && viewModel.switchVM !== null &&
-                                                <Switch viewModel={viewModel.switchVM} />
-                                            }
+                                        {viewModel.viewType === DashboardViewType.Withdrawal && viewModel.withdrawCashVM !== null &&
+                                            <WithdrawCash viewModel={viewModel.withdrawCashVM} />
+                                        }
 
-                                            {viewModel.viewType === DashboardViewType.Distributions &&
-                                                <DistributionGrid viewModel={viewModel} />
-                                            }
+                                        {viewModel.viewType === DashboardViewType.Switch && viewModel.switchVM !== null &&
+                                            <Switch viewModel={viewModel.switchVM} />
+                                        }
+
+                                        {viewModel.viewType === DashboardViewType.Distributions &&
+                                            <DistributionGrid viewModel={viewModel} />
+                                        }
                                     </>}
                             </>}
                     </div>}
