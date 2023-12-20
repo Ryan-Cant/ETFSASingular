@@ -93,9 +93,10 @@ export default class DashboardVM extends ETInvestorVMBase {
     }
 
     public beginViewStatement(portfolioTypeID?: number) {
+        var today = DateUtils.today();
+        
         this.investorService.toggleDocumentPanel();
         this.statementCriteria = new StatementCriteria();
-        var today = DateUtils.today();
         
         if (portfolioTypeID) {
             this.statementCriteria.portfolioTypeId = portfolioTypeID;
