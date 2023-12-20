@@ -3,14 +3,20 @@
     z-index: 2;
     display: inline-flex;
 
-    .user-documents-icon {
-        margin-right: 0.5rem;
-        cursor: pointer; 
-    }
-
-    .user-settings-icon {
+    .app-menu-items {
+        display: flex;
         margin-right: 1rem;
-        cursor: pointer;
+
+        .app-icon {
+            display: flex;
+            cursor: pointer;
+            margin-right: 0.5rem;
+    
+            >p {
+                margin-top: 18px;
+                margin-left: 5px;
+            }
+        }
     }
 
     .app-user-header {
@@ -39,12 +45,22 @@
 @include media-breakpoint-down(lg) {
 
 }
+
 @include media-breakpoint-down(sm) {
 
     .app-user-container {
         .app-user-header {
             .app-user-name {
                 display: none;
+            }
+        }
+        .app-menu-items {
+            margin-right: 0.5rem;
+
+            .app-icon {
+                >p {
+                    display: none;
+                }
             }
         }
     }

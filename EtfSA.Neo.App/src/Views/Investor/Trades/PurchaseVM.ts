@@ -10,7 +10,6 @@ import StringConstants from "../../../Services/StringConstants";
 import ProductView from "./Product";
 import Dashboard from '../../Dashboard/Dashboard';
 import { RecurringTradeRequest } from "../../../Models/Base/RecurringTradeRequest";
-import { InfoPanelController } from "../../../App/Components/InfoPanel";
 import InvestmentInfoVM from "../../InformationPanel/Components/InvestmentInfoVM";
 import InvestorLinkedPortfolioLookup from "../../../Models/Investors/InvestorLinkedPortfolioLookup";
 import { TradeConfirmationVM } from "../../Registration/Components/TradeConfirmationComponent";
@@ -43,7 +42,6 @@ export default class PurchaseVM extends Views.ViewModelBase {
     public investorOTPDetails: InvestorOTPDetails | null = null;
     public instruments = new List(Instrument);
     public recurringTradeRequest: RecurringTradeRequest | null = null;
-    public panelController = new InfoPanelController();
     public investmentVM: InvestmentInfoVM | null = null;
     public portfolio: InvestorLinkedPortfolioLookup | null = null;
     public accountInformation: AccountInformationVM | null = null;
@@ -162,13 +160,6 @@ export default class PurchaseVM extends Views.ViewModelBase {
             this.notifications.addDanger("Error Loading Instrument", "The supplied instrument code does not exist", NotificationDuration.Standard);
             this.navigation.navigateToView(ProductView);
         }
-    }
-
-    public beginTradeConfirmation() {
-        if (this.tradeRequest.investmentTypeID === InvestmentType.RecurringInvestment) {
-            this.tradeRequest.paymentMethodID = 3;
-        }
-        this.tradeConfirmation.showHideConfirmationModal();
     }
 
     public async showOtp(resendOtp: boolean = true) {
