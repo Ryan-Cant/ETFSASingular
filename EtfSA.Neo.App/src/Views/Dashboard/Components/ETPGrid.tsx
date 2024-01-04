@@ -70,9 +70,9 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                     bindModel={viewModel.meta.instrumentGraphData}
                     closeButton={false}
                     size="lg">
-                    {(graphData: IGraphData) => (
+                    {() => (
                         <div>
-                            <LineChart data={data} graphData={graphData} suppressSeriesOptions />
+                            <LineChart data={data} suppressSeriesOptions />
                         </div>
                     )}
                 </Neo.Modal>
