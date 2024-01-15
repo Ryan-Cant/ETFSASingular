@@ -31,7 +31,7 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
 
         return (
             <>
-                <InfoPanel controller={viewModel.panelController} arrowAnchorSelector="#user-settings-icon">
+                <InfoPanel controller={viewModel.panelController} arrowAnchorSelector="#user-settings-wrapper">
                     <div className="account-information-panel">
                         <InfoPanelColumn name="Home" backToText="Settings">
                             {this.renderHomeView()}

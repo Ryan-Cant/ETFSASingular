@@ -49,12 +49,12 @@ export default class UserStatus extends React.Component {
                 <div className="app-user-container">
 
                     {isRegistered &&
-                  <div className="app-menu-items">
-                    <div className="app-icon" id="user-documents-icon" onClick={() => this.investorService.toggleDocumentPanel()}>
-                                <img src={documentsIcon} alt="Documents"  />
+                        <div className="app-menu-items">
+                            <div className="app-icon" id="user-documents-wrapper" onClick={() => this.investorService.toggleDocumentPanel()}>
+                                <img src={documentsIcon} alt="Documents" />
                                 <p>Downloads</p>
                             </div>
-                    <div className="app-icon" id="user-settings-icon" onClick={() => this.investorService.toggleAccountInformationPanel()} >
+                            <div className="app-icon" id="user-settings-wrapper" onClick={() => this.investorService.toggleAccountInformationPanel()} >
                                 <img src={settingsIcon} alt="Settings" />
                                 <p>Settings</p>
                             </div>
