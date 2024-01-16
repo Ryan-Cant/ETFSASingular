@@ -19,7 +19,7 @@ export default class DocumentPanel extends React.Component<IDocumentPanelProps> 
 
         return (
             <div>
-                <InfoPanel controller={viewModel.panelController} arrowAnchorSelector=".user-documents-icon">
+                <InfoPanel controller={viewModel.panelController} arrowAnchorSelector="#user-documents-wrapper">
                     <div className="downloads-info-panel">
                         <InfoPanelColumn name="Home" backToText="Downloads">
                             <h4>Downloads</h4>
