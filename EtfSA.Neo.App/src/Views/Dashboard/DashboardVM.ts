@@ -56,8 +56,8 @@ export default class DashboardVM extends ETInvestorVMBase {
         this.withdrawCashVM = this.registerViewModel(WithdrawCashVM);
         if (this.portfolioBalance !== null) {
             var currentInstrument = this.portfolioBalance?.instruments.find(c => c.instrumentCode === instrumentCode) ?? null;
-                this.withdrawCashVM!.setPortfolioInstrumentBalance(currentInstrument);
-                await this.withdrawCashVM.initialise();
+            this.withdrawCashVM!.setPortfolioInstrumentBalance(currentInstrument);
+            await this.withdrawCashVM.initialise();
         }
         else {
             this.navigation.navigateToView(Dashboard)
