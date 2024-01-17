@@ -21,7 +21,7 @@ export default class WithdrawCash extends React.Component<IWithdrawCashProps> {
 
         return (
             <div className="transaction-page">
-                <h3 className="page-header">{"Withdraw from " + viewModel.instrumentBalanceDetails!.instrument}</h3>
+                <h3 className="page-header">{"Withdraw from " + viewModel.instrumentBalanceDetails?.instrument}</h3>
 
                 <div className="page-container mt-4">
 
@@ -43,7 +43,7 @@ export default class WithdrawCash extends React.Component<IWithdrawCashProps> {
                                     <Neo.Link onClick={() => viewModel.withdrawAvailableUnits()}>{viewModel.isWithdrawAll ? "ENTER SPECIFIC AMOUNT" : "WITHDRAW ALL"}</Neo.Link>
                                 </div>
 
-                                <div hidden={!viewModel.instrumentBalanceDetails!.hasTradeCosts}>
+                                <div hidden={!viewModel.instrumentBalanceDetails?.hasTradeCosts ?? false}>
                                     <TradeCostDetails tradeFees={viewModel.currentSale.tradeFees}/>
                                 </div>
 

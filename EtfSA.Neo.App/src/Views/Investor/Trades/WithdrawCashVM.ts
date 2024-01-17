@@ -37,16 +37,20 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
     public showSuccessModal: boolean = false;
 
     public async initialise() {
-        this.currentSale.tradeCosts = await this.taskRunner.waitFor(this.appDataCache.tradeCosts.getDataAsync());
-        this.currentSale.valueAvailable = this.instrumentBalanceDetails!.valueAvailable;
-        this.portfolioTypeID = this.currentInvestorService!.investorData!.selectedPortfolio!.portfolioTypeID;
-
-        if (!this.investor) {
-            const investorResult = await this.taskRunner.waitFor(this.investorApiClient.getInvestor());
-            this.investor = Investor.fromJSObject<Investor>(investorResult.data);
+        if(!this.instrumentBalanceDetails) {
+            this.navigateToDashboard()
+        } else {
+            this.currentSale.tradeCosts = await this.taskRunner.waitFor(this.appDataCache.tradeCosts.getDataAsync());
+            this.currentSale.valueAvailable = this.instrumentBalanceDetails!.valueAvailable;
+            this.portfolioTypeID = this.currentInvestorService!.investorData!.selectedPortfolio!.portfolioTypeID;
+    
             if (!this.investor) {
-                this.notifications.addDanger("Error loading investor", StringConstants.getErrorNotificationText("opening the withdrawal page"), NotificationDuration.Long);
-                this.navigateToDashboard();
+                const investorResult = await this.taskRunner.waitFor(this.investorApiClient.getInvestor());
+                this.investor = Investor.fromJSObject<Investor>(investorResult.data);
+                if (!this.investor) {
+                    this.notifications.addDanger("Error loading investor", StringConstants.getErrorNotificationText("opening the withdrawal page"), NotificationDuration.Long);
+                    this.navigateToDashboard();
+                }
             }
         }
     }
