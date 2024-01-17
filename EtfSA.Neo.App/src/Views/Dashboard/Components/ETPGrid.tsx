@@ -54,9 +54,6 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                                 <NeoGrid.Column label="Total Value (R)" display={meta.valueInclPending} numProps={{ currencySymbol: "R", zeroText: "-" }} className="color-alt" hideBelow="md" />
                                 <NeoGrid.Column label="Value Available (R)" display={meta.availableValueInclPending} numProps={{ currencySymbol: "R", zeroText: "-" }} className="color-alt" />
                                 <NeoGrid.Column alignment="center" hideBelow="lg">
-                                    <div className={"available-box" + (item.valuePending ? " pending" : "")}>{item.valuePending ? "Pending" : "Available"}</div>
-                                </NeoGrid.Column>
-                                <NeoGrid.Column alignment="center" hideBelow="lg">
                                     <Neo.Button isOutline onClick={() => viewModel.showInstrumentGraphData(data, item.instrumentCode)}>View Graph</Neo.Button>
                                 </NeoGrid.Column>
                                 <NeoGrid.ButtonColumn>
@@ -73,9 +70,9 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                     bindModel={viewModel.meta.instrumentGraphData}
                     closeButton={false}
                     size="lg">
-                    {(graphData: IGraphData) => (
+                    {() => (
                         <div>
-                            <LineChart data={data} graphData={graphData} suppressSeriesOptions />
+                            <LineChart data={data} suppressSeriesOptions />
                         </div>
                     )}
                 </Neo.Modal>

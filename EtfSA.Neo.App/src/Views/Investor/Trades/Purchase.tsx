@@ -74,7 +74,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                 <div className="page-container">
                     <div className="row">
                         <div className="col-md-9">
-                            <Neo.Form model={viewModel.tradeRequest} onSubmit={() => viewModel.beginTradeConfirmation()} validationDisplayMode={Validation.DisplayMode.Always}>
+                            <Neo.Form model={viewModel.tradeRequest} onSubmit={() => viewModel.tradeConfirmation.showHideConfirmationModal()} validationDisplayMode={Validation.DisplayMode.Always}>
                                 <div className="row">
                                     <div className="fieldset-content-box ml-3 col-3" key={viewModel.tradeRequest.meta.investmentTypeID.uniqueID}>
                                         <label>{"Investment Type"}</label>

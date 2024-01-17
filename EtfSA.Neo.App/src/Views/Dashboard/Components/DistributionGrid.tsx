@@ -40,7 +40,7 @@ export default class DistributionGrid extends React.Component<IDistributionGridC
 
                 <Neo.Modal
                     title="Distribution Report"
-                    bindModel={viewModel.meta.distributionExportCriteria}
+                    bindModel={viewModel.meta.statementCriteria}
                     closeButton={false}
                     acceptButton={{ text: "Download Report", onClick: () => viewModel.downloadDistributionReport() }}>
                     {(distributionExportCriteria: StatementCriteria) => (
