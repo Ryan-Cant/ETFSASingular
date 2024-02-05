@@ -15,7 +15,6 @@ import { PortfolioBalance } from '../../Models/Portfolio/PortfolioBalance';
 import ETLoader from '../../App/Components/ETLoader';
 import ClickLink from '../../App/Components/ClickLink';
 import BreadCrumb from '../../App/Components/BreadCrumb';
-import LineChart from './Components/LineChart';
 import ETPGrid from './Components/ETPGrid';
 import InfoIcon from '../../App/Components/InfoIcon';
 import PieChart from './Components/PieChart';
@@ -26,6 +25,7 @@ import DistributionGrid from './Components/DistributionGrid';
 import ProductView from '../Investor/Trades/Product';
 import PurchaseView from '../Investor/Trades/Purchase';
 import { PortfolioType } from '../../Models/Portfolio/PortfolioType';
+import DashboardLineChart from './Components/DashboardLineChart';
 
 class DashboardParams {
     viewType = {};
@@ -179,23 +179,25 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                 {balance &&
                     <div>
                         {portfolioData &&
-                            <ETPGrid viewModel={this.viewModel} data={portfolioData} balance={balance}
-                                onWithdraw={instrumentCode => this.viewParams.setValues({ viewType: DashboardViewType.Withdrawal, instrumentCode: instrumentCode })}
-                                onSwitch={instrumentCode => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: instrumentCode })}
-                                onPurchase={instrumentCode => this.navigation.navigateToView(PurchaseView, { instrumentCode: instrumentCode })} />
+                            <>
+                                <ETPGrid viewModel={this.viewModel} data={portfolioData} balance={balance}
+                                    onWithdraw={instrumentCode => this.viewParams.setValues({ viewType: DashboardViewType.Withdrawal, instrumentCode: instrumentCode })}
+                                    onSwitch={instrumentCode => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: instrumentCode })}
+                                    onPurchase={instrumentCode => this.navigation.navigateToView(PurchaseView, { instrumentCode: instrumentCode })} />
+                                <div className="row mt-5">
+                                    <div className="col-md-6 col-xl-9">
+                                        <DashboardLineChart data={portfolioData} />
+                                    </div>
+                                    <div className="col-md-6 col-xl-3">
+                                        {allocationByClass &&
+                                            <div className="content-box grey">
+                                                <h4>Asset Allocation</h4>
+                                                <PieChart graphData={allocationByClass} animate />
+                                            </div>}
+                                    </div>
+                                </div>
+                            </>
                         }
-                        <div className="row mt-5">
-                            <div className="col-md-6 col-xl-9">
-                                <LineChart data={data} />
-                            </div>
-                            <div className="col-md-6 col-xl-3">
-                                {allocationByClass &&
-                                    <div className="content-box grey">
-                                        <h4>Asset Allocation</h4>
-                                        <PieChart graphData={allocationByClass} animate />
-                                    </div>}
-                            </div>
-                        </div>
                     </div>
                 }
             </div>
