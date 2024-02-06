@@ -113,16 +113,14 @@ Namespace API.GlobalAPI
                       Where e.name = "PersonInvestor"
                       Select selfLink = e.party.links(0).href, name = e.party.text).FirstOrDefault()
 
-        If Not Misc.IsNullNothingOrEmpty(result.selfLink) Then
+        If Not Misc.IsNullNothingOrEmpty(Result.selfLink) Then
           Dim Party = System.Web.Helpers.Json.Decode(GlobalAPI.GetResponseStreamResult(Result.selfLink, HttpWebRequestType.GET))
+          Dim AddressLines = New String() {Party.physical_address.line1, Party.physical_address.line2, Party.physical_address.line3, Party.physical_address.city, Party.physical_address.country.text}
 
           Return New With {
-            .AddressLine1 = Party.physical_address.line1,
-            .AddressLine2 = Party.physical_address.line2,
-            .AddressLine3 = Party.physical_address.line3,
-            .City = Party.physical_address.city,
-            .Country = Party.physical_address.country.text,
-            .InvestorName = Result.name}
+            .Address = String.Join(",", AddressLines.Where(Function(c) Not String.IsNullOrEmpty(c))),
+            .InvestorName = Result.name
+          }
         End If
 
       End If
