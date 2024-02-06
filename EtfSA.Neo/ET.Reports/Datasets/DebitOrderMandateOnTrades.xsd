@@ -7,22 +7,19 @@
           <xs:complexType>
             <xs:sequence>
               <xs:element name="InvestorFullName" type="xs:string" minOccurs="0" />
-              <xs:element name="AddressLine1" type="xs:string" minOccurs="0" />
-              <xs:element name="AddressLine2" type="xs:string" minOccurs="0" />
-              <xs:element name="AddressLine3" type="xs:string" minOccurs="0" />
-              <xs:element name="City" type="xs:string" minOccurs="0" />
-              <xs:element name="Country" type="xs:string" minOccurs="0" />
+              <xs:element name="Address" type="xs:string" minOccurs="0" />
               <xs:element name="Bank_x0020_Details" type="xs:string" minOccurs="0" />
-              <xs:element name="DebitOrderDate" type="xs:dateTime" minOccurs="0" />
-              <xs:element name="CollectionFrequency" type="xs:string" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
         <xs:element name="DebitOrders">
           <xs:complexType>
             <xs:sequence>
+              <xs:element name="DebitOrderDate" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="CollectionFrequency" type="xs:string" minOccurs="0" />
               <xs:element name="Amount" type="xs:decimal" minOccurs="0" />
               <xs:element name="Instrument" type="xs:string" minOccurs="0" />
+              <xs:element name="OTPTimestamp" type="xs:dateTime" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
@@ -30,8 +27,8 @@
           <xs:complexType>
             <xs:sequence>
               <xs:element name="ContractNo" msdata:Caption="Contract No" type="xs:string" default="202003090006" minOccurs="0" />
-              <xs:element name="SelfLink" msdata:Caption="Self Link" type="xs:string" default="https://tau-wealthport-clone.lautus.net/rest/instructions/lump_sum_contributions/urn:tau:persistent:990660376676022:0" minOccurs="0" />
-              <xs:element name="IDNo" msdata:Caption="ID No" type="xs:string" default="9001205267080" minOccurs="0" />
+              <xs:element name="SelfLink" msdata:Caption="Self Link" type="xs:string" default="https://tau-wealthport-clone.lautus.net/rest/instructions/lump_sum_contributions/urn:tau:persistent:990660384518687:0" minOccurs="0" />
+              <xs:element name="IDNo" msdata:Caption="ID No" type="xs:string" default="" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
