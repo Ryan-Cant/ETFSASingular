@@ -1,34 +1,43 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <xs:schema id="NewDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
-  <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="NewDataSet" msprop:Generator_DataSetName="NewDataSet">
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element name="InvestorDetails">
+        <xs:element name="InvestorDetails" msprop:Generator_RowEvHandlerName="InvestorDetailsRowChangeEventHandler" msprop:Generator_RowDeletedName="InvestorDetailsRowDeleted" msprop:Generator_RowDeletingName="InvestorDetailsRowDeleting" msprop:Generator_RowEvArgName="InvestorDetailsRowChangeEvent" msprop:Generator_TablePropName="InvestorDetails" msprop:Generator_RowChangedName="InvestorDetailsRowChanged" msprop:Generator_RowChangingName="InvestorDetailsRowChanging" msprop:Generator_TableClassName="InvestorDetailsDataTable" msprop:Generator_RowClassName="InvestorDetailsRow" msprop:Generator_TableVarName="tableInvestorDetails" msprop:Generator_UserTableName="InvestorDetails">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="InvestorFullName" type="xs:string" minOccurs="0" />
-              <xs:element name="Address" type="xs:string" minOccurs="0" />
-              <xs:element name="Bank_x0020_Details" type="xs:string" minOccurs="0" />
+              <xs:element name="InvestorFullName" msprop:Generator_ColumnPropNameInRow="InvestorFullName" msprop:Generator_ColumnPropNameInTable="InvestorFullNameColumn" msprop:Generator_ColumnVarNameInTable="columnInvestorFullName" msprop:Generator_UserColumnName="InvestorFullName" type="xs:string" minOccurs="0" />
+              <xs:element name="Address" msprop:Generator_ColumnPropNameInRow="Address" msprop:Generator_ColumnPropNameInTable="AddressColumn" msprop:Generator_ColumnVarNameInTable="columnAddress" msprop:Generator_UserColumnName="Address" type="xs:string" minOccurs="0" />
+              <xs:element name="Bank_x0020_Details" msprop:Generator_ColumnPropNameInRow="Bank_Details" msprop:Generator_ColumnPropNameInTable="Bank_DetailsColumn" msprop:Generator_ColumnVarNameInTable="columnBank_Details" msprop:Generator_UserColumnName="Bank Details" type="xs:string" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="DebitOrders">
+        <xs:element name="DebitOrders" msprop:Generator_RowEvHandlerName="DebitOrdersRowChangeEventHandler" msprop:Generator_RowDeletedName="DebitOrdersRowDeleted" msprop:Generator_RowDeletingName="DebitOrdersRowDeleting" msprop:Generator_RowEvArgName="DebitOrdersRowChangeEvent" msprop:Generator_TablePropName="DebitOrders" msprop:Generator_RowChangedName="DebitOrdersRowChanged" msprop:Generator_RowChangingName="DebitOrdersRowChanging" msprop:Generator_TableClassName="DebitOrdersDataTable" msprop:Generator_RowClassName="DebitOrdersRow" msprop:Generator_TableVarName="tableDebitOrders" msprop:Generator_UserTableName="DebitOrders">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="DebitOrderDate" type="xs:dateTime" minOccurs="0" />
-              <xs:element name="CollectionFrequency" type="xs:string" minOccurs="0" />
-              <xs:element name="Amount" type="xs:decimal" minOccurs="0" />
-              <xs:element name="Instrument" type="xs:string" minOccurs="0" />
-              <xs:element name="OTPTimestamp" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="DebitOrderDate" msprop:Generator_ColumnPropNameInRow="DebitOrderDate" msprop:Generator_ColumnPropNameInTable="DebitOrderDateColumn" msprop:Generator_ColumnVarNameInTable="columnDebitOrderDate" msprop:Generator_UserColumnName="DebitOrderDate" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="CollectionFrequency" msprop:Generator_ColumnPropNameInRow="CollectionFrequency" msprop:Generator_ColumnPropNameInTable="CollectionFrequencyColumn" msprop:Generator_ColumnVarNameInTable="columnCollectionFrequency" msprop:Generator_UserColumnName="CollectionFrequency" type="xs:string" minOccurs="0" />
+              <xs:element name="Amount" msprop:Generator_ColumnPropNameInRow="Amount" msprop:Generator_ColumnPropNameInTable="AmountColumn" msprop:Generator_ColumnVarNameInTable="columnAmount" msprop:Generator_UserColumnName="Amount" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Instrument" msprop:Generator_ColumnPropNameInRow="Instrument" msprop:Generator_ColumnPropNameInTable="InstrumentColumn" msprop:Generator_ColumnVarNameInTable="columnInstrument" msprop:Generator_UserColumnName="Instrument" type="xs:string" minOccurs="0" />
+              <xs:element name="OTPTimestamp" msprop:Generator_ColumnPropNameInRow="OTPTimestamp" msprop:Generator_ColumnPropNameInTable="OTPTimestampColumn" msprop:Generator_ColumnVarNameInTable="columnOTPTimestamp" msprop:Generator_UserColumnName="OTPTimestamp" type="xs:dateTime" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="Information" msprop:ReportCriteria="True">
+        <xs:element name="Information" msprop:Generator_RowChangingName="InformationRowChanging" msprop:Generator_RowEvArgName="InformationRowChangeEvent" msprop:ReportCriteria="True" msprop:Generator_RowChangedName="InformationRowChanged" msprop:Generator_RowEvHandlerName="InformationRowChangeEventHandler" msprop:Generator_RowDeletedName="InformationRowDeleted" msprop:Generator_TableClassName="InformationDataTable" msprop:Generator_RowClassName="InformationRow" msprop:Generator_TablePropName="Information" msprop:Generator_TableVarName="tableInformation" msprop:Generator_RowDeletingName="InformationRowDeleting" msprop:Generator_UserTableName="Information">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="ContractNo" msdata:Caption="Contract No" type="xs:string" default="202003090006" minOccurs="0" />
-              <xs:element name="SelfLink" msdata:Caption="Self Link" type="xs:string" default="https://tau-wealthport-clone.lautus.net/rest/instructions/lump_sum_contributions/urn:tau:persistent:990660384518687:0" minOccurs="0" />
-              <xs:element name="IDNo" msdata:Caption="ID No" type="xs:string" default="" minOccurs="0" />
+              <xs:element name="ContractNo" msdata:Caption="Contract No" msprop:Generator_ColumnPropNameInRow="ContractNo" msprop:Generator_ColumnPropNameInTable="ContractNoColumn" msprop:Generator_ColumnVarNameInTable="columnContractNo" msprop:Generator_UserColumnName="ContractNo" type="xs:string" default="" minOccurs="0" />
+              <xs:element name="SelfLink" msdata:Caption="Self Link" msprop:Generator_ColumnPropNameInRow="SelfLink" msprop:Generator_ColumnPropNameInTable="SelfLinkColumn" msprop:Generator_ColumnVarNameInTable="columnSelfLink" msprop:Generator_UserColumnName="SelfLink" type="xs:string" default="" minOccurs="0" />
+              <xs:element name="IDNo" msdata:Caption="ID No" msprop:Generator_ColumnPropNameInRow="IDNo" msprop:Generator_ColumnPropNameInTable="IDNoColumn" msprop:Generator_ColumnVarNameInTable="columnIDNo" msprop:Generator_UserColumnName="IDNo" type="xs:string" default="" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>

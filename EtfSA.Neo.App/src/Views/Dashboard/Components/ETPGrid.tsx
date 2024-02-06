@@ -1,7 +1,6 @@
 import React from 'react';
 import { Neo, NeoGrid } from '@singularsystems/neo-react';
 import DashboardVM from '../DashboardVM';
-import AppPortfolioData from '../../../Models/Portfolio/AppPortfolioData';
 import { PortfolioBalance, PortfolioInstrumentBalance } from '../../../Models/Portfolio/PortfolioBalance';
 import { IGraphData } from '../../../Models/Portfolio/GraphData';
 import { observer } from 'mobx-react';
@@ -12,7 +11,6 @@ import ModalLineChart from './ModalLineChart';
 
 interface IETPGridComponentProps {
     viewModel: DashboardVM;
-    data: AppPortfolioData;
     balance: PortfolioBalance;
     onWithdraw: (instrumentCode: string) => void;
     onSwitch: (instrumentCode: string) => void;
@@ -34,7 +32,7 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
     }
     
     public render() {
-        const { viewModel, data, balance } = this.props;
+        const { viewModel, balance } = this.props;
         const isFicad = viewModel.investorInfo?.ficaVerified;
         const isReadyToInvest = viewModel.investorService.investorData?.readyToInvest;
 
@@ -73,9 +71,9 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                     {(graphData: IGraphData) => (
                         <div>
                             <ModalLineChart
-                                graphTask={viewModel.graphTask}
+                                graphTask={viewModel.instrumentGraphTask}
                                 graphState={graphData} 
-                                graphCriteria={viewModel.graphCriteria}
+                                graphCriteria={viewModel.instrumentGraphCriteria}
                                 setLineGraphTimeRange={ (timeRange) => viewModel.setLineGraphTimeRange(timeRange)}
                             />
                         </div>

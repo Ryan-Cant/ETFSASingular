@@ -1,6 +1,5 @@
 import { DateUtils, EnumHelper, FileUtils, NeoModel } from '@singularsystems/neo-core';
-import AppPortfolioData from '../../Models/Portfolio/AppPortfolioData';
-import { GraphData, IGraphData } from '../../Models/Portfolio/GraphData';
+import { IGraphData } from '../../Models/Portfolio/GraphData';
 import StatementCriteria from "../../Models/Portfolio/StatementCriteria";
 import { AppService, Types } from '../../Services/AppService';
 import ETInvestorVMBase from '../ETInvestorVMBase';
@@ -38,18 +37,19 @@ export default class DashboardVM extends ETInvestorVMBase {
 
     public viewType: DashboardViewType | null = null;
     public instrumentGraphData: IGraphData | null = null;
-    public graphCriteria = new GraphDataCriteria();
+    public instrumentGraphCriteria = new GraphDataCriteria();
     public withdrawCashVM: WithdrawCashVM | null = null;
     public switchVM: SwitchVM | null = null;
     public statementCriteria: StatementCriteria | null = null;
     public readonly shareCashZAR = "SHARECASHZAR";
     public portfolioData = this.investorService.portfolioData;
-    public graphTask = AppService.get(Types.Neo.TaskRunner);
+    public instrumentGraphTask = AppService.get(Types.Neo.TaskRunner);
 
     public async initialise() { }
 
     public showInstrumentGraphData(instrumentCode: string) {
-        this.graphCriteria.seriesId = instrumentCode;
+        this.instrumentGraphCriteria.seriesId = instrumentCode;
+        this.instrumentGraphCriteria.timeRange = TimeRange.Year
         
         if (this.portfolioData) {
             this.instrumentGraphData = this.portfolioData!.getGraphData(instrumentCode);
@@ -61,10 +61,10 @@ export default class DashboardVM extends ETInvestorVMBase {
     }
 
     public async setLineGraphTimeRange(timeRange: TimeRange) {
-        if (timeRange !== this.graphCriteria.timeRange) {
-            this.graphCriteria.timeRange = timeRange;
-            this.instrumentGraphData = await this.portfolioData!.getGraphDataForInstrument(this.graphTask, this.graphCriteria)
-        }
+        if (timeRange !== this.instrumentGraphCriteria.timeRange) {
+            this.instrumentGraphCriteria.timeRange = timeRange;
+            this.instrumentGraphData = await this.portfolioData!.getGraphDataForInstrument(this.instrumentGraphTask, this.instrumentGraphCriteria)
+        }   
     }
 
     public async beginWithdraw(instrumentCode: string) {
