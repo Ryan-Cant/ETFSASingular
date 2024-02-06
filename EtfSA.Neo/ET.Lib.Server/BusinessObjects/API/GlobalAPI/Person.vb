@@ -118,7 +118,7 @@ Namespace API.GlobalAPI
           Dim AddressLines = New String() {Party.physical_address.line1, Party.physical_address.line2, Party.physical_address.line3, Party.physical_address.city, Party.physical_address.country.text}
 
           Return New With {
-            .Address = String.Join(",", AddressLines.Where(Function(c) Not String.IsNullOrEmpty(c))),
+            .Address = String.Join(", ", AddressLines.Where(Function(c) Not String.IsNullOrEmpty(c))),
             .InvestorName = Result.name
           }
         End If

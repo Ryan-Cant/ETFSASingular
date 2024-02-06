@@ -378,7 +378,6 @@ Namespace Integration
           RecurringDebitOrderRow("CollectionFrequency") = RecurringDebitOrder.frequency.text
           RecurringDebitOrderRow("Amount") = RecurringDebitOrder.initial_contribution.number
           RecurringDebitOrderRow("Instrument") = RecurringDebitOrder.investable_choice.investable_selections.elements(0).investable.text
-          RecurringDebitOrderRow("OTPTimestamp") = DateTime.MinValue
 
           Dataset.Tables("DebitOrders").Rows.Add(RecurringDebitOrderRow)
         End If
