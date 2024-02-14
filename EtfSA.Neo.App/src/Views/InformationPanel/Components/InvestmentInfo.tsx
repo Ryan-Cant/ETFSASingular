@@ -38,10 +38,12 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
                             {viewModel.TAUDebitOrderList && !viewModel.taskRunner.isBusy
                                 && (
                                     <div className="mt-2">
-                                        <strong>Debit Orders Mandate: Trades</strong>
-                                        {viewModel.TAUDebitOrderList.map(c =>
-                                            this.renderDownloadLink("DebitOrderMandate_" + c.startDate!.toDateString() + "_" + NumberUtils.format(c.amount, Misc.NumberFormat.CurrencyDecimals, "R"), () => viewModel.downloadTradeDebitOrderMandate(c.contractNumber, c.selfLink), "fa fa-download"))
-                                        }
+                                        <strong>Debit Order Mandates: Trades</strong>
+                                        <div className="mt-2">
+                                            {viewModel.TAUDebitOrderList.map(c =>
+                                                this.renderDownloadLink("DebitOrderMandate_" + c.startDate!.toDateString() + "_" + NumberUtils.format(c.amount, Misc.NumberFormat.CurrencyDecimals, "R"), () => viewModel.downloadTradeDebitOrderMandate(c.contractNumber, c.selfLink), "fa fa-download"))
+                                            }
+                                        </div>
                                     </div>
                                 )}
                         </div>
