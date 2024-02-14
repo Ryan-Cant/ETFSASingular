@@ -16,11 +16,7 @@ interface IModalLineChartProps {
 
 @observer
 export default class ModalLineChart extends React.Component<IModalLineChartProps> {
-
-    constructor(props: IModalLineChartProps) {
-        super(props);
-    }
-
+    
     public render() {
         const graphState = this.props.graphState,
             criteria = this.props.graphCriteria;

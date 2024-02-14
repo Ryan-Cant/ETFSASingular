@@ -180,7 +180,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                     <div>
                         {portfolioData &&
                             <>
-                                <ETPGrid viewModel={this.viewModel} data={portfolioData} balance={balance}
+                                <ETPGrid viewModel={this.viewModel} balance={balance}
                                     onWithdraw={instrumentCode => this.viewParams.setValues({ viewType: DashboardViewType.Withdrawal, instrumentCode: instrumentCode })}
                                     onSwitch={instrumentCode => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: instrumentCode })}
                                     onPurchase={instrumentCode => this.navigation.navigateToView(PurchaseView, { instrumentCode: instrumentCode })} />

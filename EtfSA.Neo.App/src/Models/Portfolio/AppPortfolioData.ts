@@ -168,7 +168,7 @@ export default class AppPortfolioData extends ModelBase {
         let _graphData = graphData ?? this.graphData;
 
         if (_graphData) {
-            if (seriesId && graphData) {
+            if (seriesId && _graphData) {
                 if (seriesId === "ByClass") {
                     return this.lineChartByClass;
                 }
