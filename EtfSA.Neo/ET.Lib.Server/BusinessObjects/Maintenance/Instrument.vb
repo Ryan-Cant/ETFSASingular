@@ -131,6 +131,19 @@ Namespace Maintenance
       End Set
     End Property
 
+    Public Shared IsTradeableProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.IsTradeable, "Is Tradeable?", True)
+    ''' <summary>
+    ''' Gets and sets the IsTradeable value
+    ''' </summary>
+    Public Property IsTradeable() As Boolean
+      Get
+        Return GetProperty(IsTradeableProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(IsTradeableProperty, Value)
+      End Set
+    End Property
+
     Public Shared InstrumentDescriptionProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.InstrumentDescription, "Instrument Description", "")
     ''' <summary>
     ''' Gets and Sets Instrument Description
@@ -529,6 +542,7 @@ Namespace Maintenance
           LoadProperty(InstrumentTypeIDProperty, .GetInt32(21))
           LoadProperty(IncomeTreatmentIDProperty, .GetInt32(22))
           LoadProperty(InvestableTypeIDProperty, .GetInt32(23))
+          LoadProperty(IsTradeableProperty, .GetBoolean(24))
         End With
       End Using
 
@@ -563,6 +577,7 @@ Namespace Maintenance
       cm.Parameters.AddWithValue("@InstrumentTypeID", Singular.Misc.ZeroNothing(GetProperty(InstrumentTypeIDProperty)))
       cm.Parameters.AddWithValue("@IncomeTreatmentID", Singular.Misc.ZeroNothing(GetProperty(IncomeTreatmentIDProperty)))
       cm.Parameters.AddWithValue("@InvestableTypeID", GetProperty(InvestableTypeIDProperty))
+      cm.Parameters.AddWithValue("@IsTradeable", GetProperty(IsTradeableProperty))
 
       Return Sub()
                'Post Save

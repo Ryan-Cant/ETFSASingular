@@ -50,7 +50,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
     public purchaseSubmitted = false;
 
     get availableInstruments() {
-        return this.instruments.filter(i => i.instrumentID !== -1 && !this.tradeRequest.selectedInstruments.find(c => c.instrumentID === i.instrumentID));
+        return this.instruments.filter(i => i.instrumentID !== -1 && i.isTradeable && !this.tradeRequest.selectedInstruments.find(c => c.instrumentID === i.instrumentID));
     }
 
     get sourceOfFundPlaceholder() {

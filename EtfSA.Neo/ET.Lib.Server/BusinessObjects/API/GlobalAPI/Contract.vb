@@ -388,6 +388,7 @@ Namespace API.GlobalAPI
         Public Property UnitsPending As Decimal = 0
         Public Property ValuePending As Decimal = 0
         Public Property IsCashInstrument As Boolean = False
+        Public Property IsTradeable As Boolean = True
       End Class
 
     End Class

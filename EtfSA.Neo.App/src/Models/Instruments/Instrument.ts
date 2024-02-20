@@ -20,6 +20,8 @@ export default class Instrument extends ApiModelBase {
 
     public oldInd: boolean = false;
 
+    public isTradeable: boolean = true;
+
     public instrumentDescription: string = "";
 
     public instrumentRiskRatingID: number = 0;

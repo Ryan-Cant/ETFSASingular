@@ -200,6 +200,7 @@
             balanceModel.RegionId = instrument.RegionID;
             balanceModel.InstrumentProviderId = instrument.InstrumentProviderID;
             balanceModel.InstrumentID = instrument.InstrumentID;
+            balanceModel.IsTradeable = instrument.IsTradeable;
           }
 
           PortfolioBalance.Instruments.Add(balanceModel);
