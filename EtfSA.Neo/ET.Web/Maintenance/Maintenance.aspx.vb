@@ -68,6 +68,7 @@ Public Class MaintenanceVM
         .AddRefreshType(Of ET.Lib.Maintenance.StrategyList)()
       End With
       .AddMaintenancePage(Of ET.Lib.Maintenance.SourceOfFundsList)("Source of Funds")
+
       With .AddMaintenancePage(Of ET.Lib.Maintenance.IncomeTreatmentList)("Income Treatments")
         .AddRefreshType(Of ET.Lib.Maintenance.IncomeTreatmentList)()
       End With
