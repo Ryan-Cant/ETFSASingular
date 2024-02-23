@@ -104,6 +104,30 @@ Namespace API.GlobalAPI
 
     End Function
 
+    Public Shared Function GetInvestorNameAndAddress(IDNo As String) As Object
+
+      Dim Roles = GetRoles(IDNo)
+
+      If Roles IsNot Nothing Then
+        Dim Result = (From e In CType(Roles.elements, Web.Helpers.DynamicJsonArray)
+                      Where e.name = "PersonInvestor"
+                      Select selfLink = e.party.links(0).href, name = e.party.text).FirstOrDefault()
+
+        If Not Misc.IsNullNothingOrEmpty(Result.selfLink) Then
+          Dim Party = System.Web.Helpers.Json.Decode(GlobalAPI.GetResponseStreamResult(Result.selfLink, HttpWebRequestType.GET))
+          Dim AddressLines = New String() {Party.physical_address.line1, Party.physical_address.line2, Party.physical_address.line3, Party.physical_address.city, Party.physical_address.country.text}
+
+          Return New With {
+            .Address = String.Join(", ", AddressLines.Where(Function(c) Not String.IsNullOrEmpty(c))),
+            .InvestorName = Result.name
+          }
+        End If
+
+      End If
+      Return ""
+
+    End Function
+
     Public Shared Function GetRoles_Link(IDNo As String, LinkName As String) As String
 
       Dim o = GetRoles(IDNo)

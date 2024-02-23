@@ -2,12 +2,12 @@
 {
   using System;
   using System.Collections.Generic;
-  using System.ComponentModel.DataAnnotations;
   using System.Linq;
   using System.Net;
   using System.Web;
   using System.Web.Http;
-  using Microsoft.VisualBasic;
+  using ET.Api.Models;
+  using ET.Lib.Security;
 
   [RoutePrefix("api/debit-orders")]
   public class RecurringTradeRequestController : APIControllerBase<ET.Lib.Trades.RecurringTradeRequest, ET.Lib.Trades.RecurringTradeRequestList, Models.RecurringTradeRequest>
@@ -125,6 +125,40 @@
       }
 
       return DebitOrderDaysList;
+    }
+
+    /// <summary>
+    /// Returns historical debit orders
+    /// </summary>
+    [HttpGet]
+    [Route("historical-debit-orders")]
+    public List<TAUDebitOrder> GetHistoricalDebitOrderList(int PortfolioTypeID)
+    {
+      var Identity = ETWebSecurity.CurrentIdentity();
+      var DebitOrderList = new List<TAUDebitOrder>();
+
+      _ = Identity.ContractIdMapping.TryGetValue(PortfolioTypeID, out Lib.API.GlobalAPI.Contract.ContractSummary Contract);
+
+      if (Contract != null)
+      {
+          foreach (var DebitOrder in Lib.Integration.InvestorIntegration.GetDebitOrdertList(Contract.number))
+          {
+            var Type = DebitOrder.GetType();
+            var SelfLink = (string)Type.GetProperty("SelfLink").GetValue(DebitOrder);
+            decimal Amount = (decimal)Type.GetProperty("Amount").GetValue(DebitOrder);
+            DateTime StartDate = DateTime.Parse((string)Type.GetProperty("StartDate").GetValue(DebitOrder));
+            
+            DebitOrderList.Add(new Models.TAUDebitOrder()
+            {
+              SelfLink = SelfLink,
+              StartDate = StartDate,
+              Amount = Amount,
+              ContractNumber = Contract.number
+            });
+        }
+      }
+
+      return DebitOrderList;
     }
   }
 }

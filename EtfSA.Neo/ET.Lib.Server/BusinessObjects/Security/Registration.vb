@@ -246,7 +246,7 @@ Namespace Security
 
       End Sub
 
-      Protected Overrides Sub Execute(ByVal context As Csla.Rules.RuleContext)
+      Protected Overrides Sub Execute(ByVal context As Rules.IRuleContext)
 
         Dim EmailAddress As String = context.InputPropertyValues(Me.PrimaryProperty)
 

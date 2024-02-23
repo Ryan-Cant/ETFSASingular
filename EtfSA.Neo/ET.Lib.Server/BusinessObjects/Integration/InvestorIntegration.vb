@@ -7,7 +7,9 @@ Imports ET.Lib.API
 Imports ET.Lib.API.GlobalAPI.Contract
 Imports ET.Lib.API.GlobalAPI.Contributions
 Imports ET.Lib.Investors
+Imports ET.[Lib].Investors.[ReadOnly]
 Imports ET.Lib.Maintenance
+Imports ET.[Lib].Security
 
 Namespace Integration
 
@@ -276,6 +278,132 @@ Namespace Integration
       End Try
 
 
+    End Function
+
+    Public Shared Function GetDebitOrdertList(ContractNumber As String) As IEnumerable
+      Dim ErrorMessage = String.Empty
+      Dim Result As String = String.Empty
+      Dim DebitOrderList = New List(Of Object)
+
+      Result = GlobalAPI.GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{ContractNumber}/recurring_contributions", HttpWebRequestType.GET, ErrorMessage)
+
+      If String.IsNullOrEmpty(ErrorMessage) AndAlso Not String.IsNullOrEmpty(Result) Then
+        Dim data = (From e In CType(Web.Helpers.Json.Decode(Result).elements, Web.Helpers.DynamicJsonArray)
+                    Select SelfLink = e.links(0).href,
+                                      StartDate = e.start_date,
+                                      Amount = CType(Misc.IsNull(e.next_collection_amount?.number, e.initial_contribution.number), Decimal),
+                                      ContractNo = ContractNumber
+                                  ).ToList()
+        DebitOrderList.AddRange(data)
+      End If
+
+      Result = GlobalAPI.GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{ContractNumber}/lump_sum_contributions", HttpWebRequestType.GET, ErrorMessage)
+      If String.IsNullOrEmpty(ErrorMessage) AndAlso Not String.IsNullOrEmpty(Result) Then
+        Dim data = (From e In CType(Web.Helpers.Json.Decode(Result).elements, Web.Helpers.DynamicJsonArray)
+                    Where e.method_of_payment.text = "Direct Debit" AndAlso e.started = True
+                    Select SelfLink = e.links(0).href,
+                                      StartDate = e.contribution_date,
+                                      Amount = CType(e.lump_sum_amount.number, Decimal),
+                                      ContractNo = ContractNumber
+                                  ).ToList()
+        DebitOrderList.AddRange(data)
+      End If
+      Return DebitOrderList
+
+      Return Nothing
+
+    End Function
+
+    Public Shared Function DownloadDebitOrderTradeMandate(SelfLink As String, Optional IDNo As String = "") As DataSet
+      Dim Dataset = New DataSet()
+      Dim ErrorMessage As String = ""
+
+      Dim Result As String = GlobalAPI.GlobalAPI.GetResponseStreamResult(SelfLink, HttpWebRequestType.GET, ErrorMessage)
+
+      If String.IsNullOrEmpty(ErrorMessage) AndAlso Not String.IsNullOrEmpty(Result) Then
+        With Dataset
+          .Tables.Add(New DataTable("InvestorDetails"))
+          .Tables.Add(New DataTable("DebitOrders"))
+
+          With .Tables("InvestorDetails")
+            .NewRow()
+            .Columns.Add("InvestorFullName", GetType(String))
+            .Columns.Add("Address", GetType(String))
+            .Columns.Add("Bank Details", GetType(String))
+          End With
+
+          With .Tables("DebitOrders")
+            .Columns.Add("DebitOrderDate", GetType(Date))
+            .Columns.Add("CollectionFrequency", GetType(String))
+            .Columns.Add("Amount", GetType(Decimal))
+            .Columns.Add("Instrument", GetType(String))
+            .Columns.Add("OTPTimestamp", GetType(Date))
+          End With
+        End With
+
+        Dim LocalIDNo = IDNo
+
+        If LocalIDNo = "" Then
+          LocalIDNo = Investors.Investor.GetInvestor().IDNo
+        End If
+
+        Dim InvestorData = GlobalAPI.Person.GetInvestorNameAndAddress(LocalIDNo)
+        Dim Row = Dataset.Tables("InvestorDetails").NewRow
+
+        Row("InvestorFullName") = InvestorData.InvestorName
+        Row("Address") = InvestorData.Address
+
+        If SelfLink.Contains("lump_sum_contributions") Then
+          ' Once-Off debits
+          Dim OnceOffDebitOrder = System.Web.Helpers.Json.Decode(Result)
+          Row("Bank Details") = OnceOffDebitOrder.bank_account.text
+
+          For Each detail In OnceOffDebitOrder.investable_choice.investable_selections.elements
+            Dim OnceOffDebitOrderRow = Dataset.Tables("DebitOrders").NewRow
+
+            OnceOffDebitOrderRow("DebitOrderDate") = OnceOffDebitOrder.contribution_date
+            OnceOffDebitOrderRow("CollectionFrequency") = "Once-off"
+            OnceOffDebitOrderRow("Amount") = OnceOffDebitOrder.lump_sum_amount.number * (detail.percentage_allocation.number / 100.0)
+            OnceOffDebitOrderRow("Instrument") = detail.investable.text
+            OnceOffDebitOrderRow("OTPTimestamp") = OnceOffDebitOrder.creation_timestamp
+            Dataset.Tables("DebitOrders").Rows.Add(OnceOffDebitOrderRow)
+          Next
+        Else
+          ' Recurring debits
+          Dim RecurringDebitOrder = System.Web.Helpers.Json.Decode(Result).elements(0)
+          Dim RecurringDebitOrderRow = Dataset.Tables("DebitOrders").NewRow
+
+          Row("Bank Details") = RecurringDebitOrder.bank_account.text
+          RecurringDebitOrderRow("DebitOrderDate") = RecurringDebitOrder.start_date
+          RecurringDebitOrderRow("CollectionFrequency") = RecurringDebitOrder.frequency.text
+          RecurringDebitOrderRow("Amount") = RecurringDebitOrder.initial_contribution.number
+          RecurringDebitOrderRow("Instrument") = RecurringDebitOrder.investable_choice.investable_selections.elements(0).investable.text
+
+          Dataset.Tables("DebitOrders").Rows.Add(RecurringDebitOrderRow)
+        End If
+
+        Dataset.Tables("InvestorDetails").Rows.Add(Row)
+
+      End If
+
+      Return Dataset
+
+    End Function
+
+    Public Shared Function GetTAUBankAccount(BankAccountJSON As Object) As Object
+      Dim BankAccountResult As String = GlobalAPI.GlobalAPI.GetResponseStreamResult(BankAccountJSON.links(0).href, HttpWebRequestType.GET)
+
+      If Not Misc.IsNullNothingOrEmpty(BankAccountResult) Then
+        Dim BankAccountDetails = Web.Helpers.Json.Decode(BankAccountResult)
+
+        Return New With {
+          .AccountNumber = BankAccountDetails.account_number,
+          .BankName = BankAccountDetails.bank.text,
+          .BranchCode = BankAccountDetails.branch.text
+        }
+      End If
+
+      Return Nothing
     End Function
 
     Public Shared Function CancelRecurringTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer) As Trades.RecurringTradeRequest
@@ -573,20 +701,6 @@ Namespace Integration
       Return Nothing
     End Function
 
-    Public Shared Function GetTAUBankAccount(BankAccountJSON As Object) As Object
-      Dim BankAccountResult As String = GlobalAPI.GlobalAPI.GetResponseStreamResult(BankAccountJSON.links(0).href, HttpWebRequestType.GET)
-
-      If Not Misc.IsNullNothingOrEmpty(BankAccountResult) Then
-        Dim BankAccountDetails = Web.Helpers.Json.Decode(BankAccountResult)
-
-        Return New With {
-          .AccountNumber = BankAccountDetails.account_number,
-          .BankName = BankAccountDetails.bank.text,
-          .BranchCode = BankAccountDetails.branch.text
-        }
-      End If
-      Return Nothing
-    End Function
 #End Region
 
 #Region " Portfolio "
@@ -1390,7 +1504,6 @@ Namespace Integration
         Next
         InstrumentList.TrySave()
       End If
-
 
 
     End Sub

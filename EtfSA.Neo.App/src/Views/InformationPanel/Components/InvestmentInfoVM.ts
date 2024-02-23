@@ -1,8 +1,8 @@
-import { NeoModel } from "@singularsystems/neo-core";
+import { FileUtils, List, NeoModel } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
 import { InfoPanelController } from "../../../App/Components/InfoPanel";
 import { PurchaseInstrumentDetail } from "../../../Models/Instruments/InstrumentDetail";
-import { RecurringTradeRequest, RecurringTradeRequestDetail, RecurringTradeRequestPost } from "../../../Models/Base/RecurringTradeRequest";
+import { RecurringTradeRequest, RecurringTradeRequestDetail, RecurringTradeRequestPost, TAUDebitOrder } from "../../../Models/Base/RecurringTradeRequest";
 import { NotificationDuration } from "../../../Models/Enums/NotificationDuration";
 import InvestorLinkedPortfolioLookup from "../../../Models/Investors/InvestorLinkedPortfolioLookup";
 import { AppService, Types } from "../../../Services/AppService";
@@ -20,6 +20,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
         private debitOrderApiClient = AppService.get(Types.ApiClients.RecurringTradeRequestApiClient),
         private investorService = AppService.get(Types.Services.CurrentInvestorService),
         public appDataCache = AppService.get(Types.Services.AppDataCache),
+        public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
         private otpService = AppService.get(Types.Services.OtpService)) {
         super();
     }
@@ -37,14 +38,21 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
     // Debit orders.
 
     public debitOrderDetails: RecurringTradeRequest | null = null;
+    public TAUDebitOrderList = new List(TAUDebitOrder);
     public editingDebitOrder: RecurringTradeRequestPost | null = null;
     public instrument: Instrument | null = null
+    public downloadTask = AppService.get(Types.Neo.TaskRunner);
 
     public async initialise() {
 
-        const result = await this.taskRunner.waitFor(this.debitOrderApiClient.getRecurringTradeRequestDetails(this.portfolio.portfolioTypeID));
+        const result = await this.taskRunner.waitForAll({
+            trades : this.debitOrderApiClient.getRecurringTradeRequestDetails(this.portfolio.portfolioTypeID),
+            debitOrders: this.debitOrderApiClient.getHistoricalDebitOrderList(this.portfolio.portfolioTypeID)
+        }
+);
         if (result) {
-            this.debitOrderDetails = RecurringTradeRequest.fromJSObject<RecurringTradeRequest>(result.data);
+          this.debitOrderDetails = RecurringTradeRequest.fromJSObject<RecurringTradeRequest>(result.trades.data);
+          this.TAUDebitOrderList?.set(result.debitOrders.data)
         }
     }
 
@@ -136,5 +144,11 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
 
             this.notificationService.addSuccess(this.portfolio.portfolioType + " investment", "Debit order cancelled successfully.", NotificationDuration.Standard);
         });
+    }
+
+    public async downloadTradeDebitOrderMandate(contractNo: string, selfLink: string) {
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getTradeDebitOrderMandateDocument(contractNo, selfLink));
+
+        FileUtils.showSaveFile(response);
     }
 }

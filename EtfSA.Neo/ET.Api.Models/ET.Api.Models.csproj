@@ -6,16 +6,16 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Singular.Server\Singular.Server.472.vbproj" />
+    <ProjectReference Include="..\..\singular-server\Singular.Server.48-CR40.vbproj" />
   </ItemGroup>
 
   <ItemGroup>
     <Reference Include="Csla">
-      <HintPath>..\..\Singular.Server\Dlls\CSLA 4.6.5\NET46\Csla.dll</HintPath>
+      <HintPath>..\..\singular-server\Dlls\CSLA 4.11.2\Csla.dll</HintPath>
     </Reference>
     <Reference Include="System.ComponentModel.DataAnnotations">
       <HintPath>Dlls\System.ComponentModel.DataAnnotations.dll</HintPath>
