@@ -50,7 +50,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
     public purchaseSubmitted = false;
 
     get availableInstruments() {
-        return this.instruments.filter(i => i.instrumentID !== -1 && i.isTradeable && !this.tradeRequest.selectedInstruments.find(c => c.instrumentID === i.instrumentID));
+        return this.instruments.filter(i => i.instrumentID !== -1 && !this.tradeRequest.selectedInstruments.find(c => c.instrumentID === i.instrumentID));
     }
 
     get sourceOfFundPlaceholder() {
@@ -157,8 +157,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
                 this.tradeRequest.selectedInstruments.push(instrument);
             }
         } else {
-            this.notifications.addDanger("Error Loading Instrument", "The supplied instrument code does not exist", NotificationDuration.Standard);
-            this.navigation.navigateToView(ProductView);
+            this.notifications.addDanger("Error Loading Instrument", "One or more supplied instrument codes does not exist or is currently not tradeable.", NotificationDuration.Standard);
         }
     }
 
