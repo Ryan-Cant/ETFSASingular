@@ -167,8 +167,11 @@ Namespace Scheduler
             End If
           End If
         Catch ex As Exception
-          purchase.CancelledReason = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
-          purchase.CancelledDateTime = Now
+          purchase.FailedSubmissionCount += 1
+          If purchase.FailedSubmissionCount >= 3 Then
+            purchase.CancelledReason = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
+            purchase.CancelledDateTime = Now
+          End If
         Finally
           PurchaseList.Save()
         End Try
@@ -323,8 +326,11 @@ Namespace Scheduler
 
           sale.MarkAsSent()
         Catch ex As Exception
-          sale.CancelledReason = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
-          sale.CancelledDateTime = Now
+          sale.FailedSubmissionCount += 1
+          If sale.FailedSubmissionCount >= 3 Then
+            sale.CancelledReason = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
+            sale.CancelledDateTime = Now
+          End If
         Finally
           SaleList.Save()
         End Try
@@ -414,8 +420,11 @@ Namespace Scheduler
           switch.MarkAsSent()
 
         Catch ex As Exception
-          switch.CancelledReason = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
-          switch.CancelledDateTime = Now
+          switch.FailedSubmissionCount += 1
+          If switch.FailedSubmissionCount >= 3 Then
+            switch.CancelledReason = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
+            switch.CancelledDateTime = Now
+          End If
         Finally
           SwitchList.Save()
         End Try
