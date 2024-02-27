@@ -142,7 +142,7 @@ Namespace Trades
     ''' <summary>
     ''' Gets and sets the Submission Count value
     ''' </summary>
-    <Display(Name:="Submission Count", Description:="")>
+    <Display(Name:="Failed Submission Count", Description:="")>
     Public Property FailedSubmissionCount() As Integer
       Get
         Return GetProperty(FailedSubmissionCountProperty)
