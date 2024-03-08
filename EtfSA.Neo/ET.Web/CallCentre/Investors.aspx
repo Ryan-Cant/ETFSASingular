@@ -353,9 +353,9 @@
     }
 
     function ShowComTypeChangeDiag() {
-      if (ViewModel.SelectedInvestor().IsDirty() && !ViewModel.HasConfirmedComChangeDiag() && ViewModel.TabIndex() == 6) {
+      if (ViewModel.SelectedInvestor().IsDirty() && !ViewModel.HasConfirmedComChange() && ViewModel.TabIndex() == 6) {
         Singular.ShowMessage("Confirm Change", "Changing the investor's main communication preference type will update their communication preferences for the following communication types: <li>OTP <li>Trade Instruction Notification <li>Cash Deposits/Withdrawals Notification <li>Login Notification");
-        ViewModel.HasConfirmedComChangeDiag(true);
+        ViewModel.HasConfirmedComChange(true);
       }
     }
 
