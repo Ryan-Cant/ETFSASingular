@@ -18,6 +18,7 @@ Public Class InvestorEdit
 
     Public Shared TabIndexProperty As Csla.PropertyInfo(Of Integer) = RegisterSProperty(Of Integer)(Function(c) c.TabIndex)
     Public Property TabIndex As Integer
+    Public Property HasConfirmedComChange As Boolean = False
 
     Protected Overrides Sub Setup()
       MyBase.Setup()

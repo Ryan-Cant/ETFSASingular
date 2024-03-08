@@ -258,6 +258,20 @@
               End With
             End With
           End With
+
+          If Singular.Security.HasAccess("Communication Preferences") Then
+            With .AddTab("Communication Preferences")
+              With .Helpers.With(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor)
+                With .Helpers.DivC("container")
+                  With .Helpers.Div()
+                    .Helpers.LabelFor(Function(c) c.MainCommunicationPreferenceTypeID)
+                    .Helpers.EditorFor(Function(c) c.MainCommunicationPreferenceTypeID)
+                  End With
+                End With
+              End With
+            End With
+          End If
+
         End With
       End With
     End Using
@@ -338,5 +352,12 @@
       }, function () { })
     }
 
-  </script>
+    function ShowComTypeChangeDiag() {
+      if (ViewModel.SelectedInvestor().IsDirty() && !ViewModel.HasConfirmedComChange() && ViewModel.TabIndex() == 6) {
+        Singular.ShowMessage("Confirm Change", "Changing the investor's main communication preference type will update their communication preferences for the following communication types: <li>OTP <li>Trade Instruction Notification <li>Cash Deposits/Withdrawals Notification <li>Login Notification");
+        ViewModel.HasConfirmedComChange(true);
+      }
+    }
+
+    </script>
 </asp:Content>
