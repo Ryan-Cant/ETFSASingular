@@ -44,6 +44,8 @@
 
       public int? InstrumentProviderId { get; set; }
       public bool IsCashInstrument { get; set; }
+
+      public bool IsTradeable { get; set; }
     }
   }
 }

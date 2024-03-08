@@ -55,7 +55,7 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                                     <Neo.Button isOutline onClick={() => viewModel.showInstrumentGraphData(item.instrumentCode)}>View Graph</Neo.Button>
                                 </NeoGrid.Column>
                                 <NeoGrid.ButtonColumn>
-                                    <Neo.Button isOutline disabled={!isFicad || !isReadyToInvest} 
+                                    <Neo.Button isOutline disabled={!isFicad || !isReadyToInvest || !item.isTradeable}
                                         tooltip={this.addToolTip(item.valuePending ? true : false, isFicad!, isReadyToInvest!, meta.valueAvailable.value > 0)} menuItems={this.getButtonOptions(item, meta)}>Transact</Neo.Button>
                                 </NeoGrid.ButtonColumn>
                             </NeoGrid.Row>

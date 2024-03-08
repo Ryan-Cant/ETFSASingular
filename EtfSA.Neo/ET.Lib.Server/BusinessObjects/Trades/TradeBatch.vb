@@ -138,13 +138,27 @@ Namespace Trades
       End Get
     End Property
 
+    Public Shared FailedSubmissionCountProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.FailedSubmissionCount, "Failed Submission Count", 0)
+    ''' <summary>
+    ''' Gets and sets the Submission Count value
+    ''' </summary>
+    <Display(Name:="Failed Submission Count", Description:="")>
+    Public Property FailedSubmissionCount() As Integer
+      Get
+        Return GetProperty(FailedSubmissionCountProperty)
+      End Get
+      Set(ByVal Value As Integer)
+        SetProperty(FailedSubmissionCountProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Child Lists "
 
     Public Shared TradeRequestListProperty As PropertyInfo(Of TradeRequestList) = RegisterProperty(Of TradeRequestList)(Function(c) c.TradeRequestList, "Trade Request List")
 
-    <Display(AutoGenerateField:=False)> _
+    <Display(AutoGenerateField:=False)>
     Public ReadOnly Property TradeRequestList() As TradeRequestList
       Get
         If GetProperty(TradeRequestListProperty) Is Nothing Then
@@ -291,6 +305,7 @@ Namespace Trades
           LoadProperty(CancelledDateTimeProperty, .GetValue(7))
           LoadProperty(CancelledReasonProperty, .GetString(8))
           LoadProperty(InvestorIDProperty, .GetInt32(9))
+          LoadProperty(FailedSubmissionCountProperty, .GetInt32(10))
         End With
       End Using
 
@@ -312,6 +327,7 @@ Namespace Trades
         cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
         cm.Parameters.AddWithValue("@CancelledDateTime", Singular.Misc.NothingDBNull(CancelledDateTime))
         cm.Parameters.AddWithValue("@CancelledReason", GetProperty(CancelledReasonProperty))
+        cm.Parameters.AddWithValue("@FailedSubmissionCount", GetProperty(FailedSubmissionCountProperty))
       End If
 
       cm.Parameters.AddWithValue("@PortfolioID", GetProperty(PortfolioIDProperty))

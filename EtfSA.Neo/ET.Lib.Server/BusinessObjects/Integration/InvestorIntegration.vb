@@ -194,12 +194,7 @@ Namespace Integration
     Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, SelectedInstruments As List(Of InstrumentDetail), SourceOfFundsID As Integer?, SourceOfFundsAdditionalInfo As String) As Trades.RecurringTradeRequest
       Try
 
-        If (From selectedInstrument In SelectedInstruments
-            Join instrument In CommonData.Lists.ROInstrumentList On selectedInstrument.InstrumentID Equals instrument.InstrumentID
-            Where instrument.CashInd
-            Select selectedInstrument).Any() Then
-          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Cash instruments are not tradeable. Please select another instrument to purchase.")
-        End If
+        CheckInstrumentsTradeable(SelectedInstruments)
 
         If (SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
           Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
@@ -472,12 +467,7 @@ Namespace Integration
 
       Try
 
-        If (From selectedInstrument In Purchase.SelectedInstruments
-            Join instrument In CommonData.Lists.ROInstrumentList On selectedInstrument.InstrumentID Equals instrument.InstrumentID
-            Where instrument.CashInd
-            Select selectedInstrument).Any() Then
-          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Cash instruments are not tradeable. Please select another instrument to purchase.")
-        End If
+        CheckInstrumentsTradeable(Purchase.SelectedInstruments)
 
         If (Purchase.PaymentMethodID = Enums.PaymentMethod.DirectDebit AndAlso Purchase.SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
           Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
@@ -567,12 +557,7 @@ Namespace Integration
     Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, SwitchToInstrumentDetails As List(Of InstrumentDetail), Amount As Decimal) As Trades.TradeBatch
 
       Try
-        If (From switchToInstrument In SwitchToInstrumentDetails
-            Join instrument In CommonData.Lists.ROInstrumentList On switchToInstrument.InstrumentID Equals instrument.InstrumentID
-            Where instrument.CashInd
-            Select switchToInstrument).Any() Then
-          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Cash instruments are not tradeable. Please select another instrument to switch to.")
-        End If
+        CheckInstrumentsTradeable(SwitchToInstrumentDetails)
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
@@ -684,6 +669,24 @@ Namespace Integration
 
     End Function
 
+    Public Shared Sub CheckInstrumentsTradeable(InstrumentsToCheck As List(Of InstrumentDetail))
+
+      Dim SelectedInstrumentQuery = (From selectedInstrument In InstrumentsToCheck
+                                     Join instrument In CommonData.Lists.ROInstrumentList On selectedInstrument.InstrumentID Equals instrument.InstrumentID
+                                     Where instrument.CashInd Or Not instrument.IsTradeable
+                                     Select instrument)
+
+      If SelectedInstrumentQuery.Any() Then
+        Dim selectedInstrument = SelectedInstrumentQuery.First()
+
+        If Not selectedInstrument.IsTradeable Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, selectedInstrument.Instrument & " is currently not tradeable. Please select another instrument.")
+        ElseIf selectedInstrument.CashInd Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, selectedInstrument.Instrument & " is a cash instrument, cash instruments are not tradeable. Please select another instrument.")
+        End If
+      End If
+    End Sub
+
     Public Shared Function GetTAUActiveRecurringTradeRequest(ContractNo As String) As Object
       Dim ErrorMessage = String.Empty
       Dim Result As String = GlobalAPI.GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{ContractNo}/recurring_contributions", HttpWebRequestType.GET, ErrorMessage)
@@ -754,6 +757,7 @@ Namespace Integration
               .ValuePending += tr.Amount
               .UnitsPending += tr.NoOfUnits
               .IsCashInstrument = roIns.CashInd
+              .IsTradeable = roIns.IsTradeable
             End With
             ContractBalances.Instruments.Add(iNew)
             ContractBalances.PendingBalance += tr.Amount

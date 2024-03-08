@@ -2,6 +2,7 @@
 Imports Csla.Data
 Imports System.ComponentModel.DataAnnotations
 Imports ET.Lib.Investors.ReadOnly
+Imports ET.Lib.CommonData.Enums
 
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
@@ -563,6 +564,17 @@ Namespace Investors
       End Get
     End Property
 
+    Public Shared MainCommunicationPreferenceTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.MainCommunicationPreferenceTypeID)
+    <Display(Name:="Main Communication Preference Type"), Singular.DataAnnotations.DropDownWeb(GetType(CommunicationPreferenceType), OnItemSelectJSFunction:="ShowComTypeChangeDiag()")>
+    Public Property MainCommunicationPreferenceTypeID() As Integer?
+      Get
+        Return GetProperty(MainCommunicationPreferenceTypeIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(MainCommunicationPreferenceTypeIDProperty, Value)
+      End Set
+    End Property
+
     Public Shared ImportNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ImportName, "Import name", "")
     ''' <summary>
     ''' Gets the Import Name
@@ -895,6 +907,7 @@ Namespace Investors
           LoadProperty(UserNameProperty, .GetString(38))
           LoadProperty(ImportNameProperty, .GetString(39))
           LoadProperty(AddressDocumentIDProperty, .GetValue(40))
+          LoadProperty(MainCommunicationPreferenceTypeIDProperty, .GetValue(41))
         End With
       End Using
 
@@ -947,6 +960,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@TaxFailedReason", GetProperty(TaxFailedReasonProperty))
       cm.Parameters.AddWithValue("@IDTypeID", GetProperty(IDTypeIDProperty))
       cm.Parameters.AddWithValue("@RequiresInvestmentAdvice", GetProperty(RequiresInvestmentAdviceProperty))
+      cm.Parameters.AddWithValue("@MainCommunicationPreferenceTypeID", GetProperty(MainCommunicationPreferenceTypeIDProperty))
       If (Not Me.IsNew) Then
         cm.Parameters.AddWithValue("@UserName", GetProperty(UserNameProperty))
       End If

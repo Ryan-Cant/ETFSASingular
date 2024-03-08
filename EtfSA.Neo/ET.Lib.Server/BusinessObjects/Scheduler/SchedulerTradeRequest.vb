@@ -89,10 +89,12 @@ Namespace Scheduler
           Dim WasAdded = False
           Dim contract As Contract.ContractSummary = Nothing
           If Not API.GlobalAPI.Contract.CheckContract(investor, portfolio, True, WasAdded, contract) Then
-
             'this will check if the person exists and then if the contract exists. If either do not exist they will be added
-            purchase.CancelledDateTime = Now
-            purchase.CancelledReason = "Unable to create contract"
+            purchase.FailedSubmissionCount += 1
+            If purchase.FailedSubmissionCount >= 3 Then
+              purchase.CancelledReason = "Unable to create contract"
+              purchase.CancelledDateTime = Now
+            End If
           Else
             ' This is to ensure that we give some time between submitting trades after creating the contract. (It will not run immediately after creating the contract.)
             If Not WasAdded Then
@@ -138,8 +140,11 @@ Namespace Scheduler
                   For Each tr In purchase.TradeRequestList
                     tr.self_link = self_link
                     If Not String.IsNullOrEmpty(FailedReason) Then
-                      tr.CancelledDateTime = Now
-                      purchase.CancelledDateTime = Now
+                      purchase.FailedSubmissionCount += 1
+                      If purchase.FailedSubmissionCount >= 3 Then
+                        tr.CancelledDateTime = Now
+                        purchase.CancelledDateTime = Now
+                      End If
                     End If
                     tr.CancelledReason = FailedReason
                     purchase.CancelledReason = FailedReason
@@ -157,18 +162,24 @@ Namespace Scheduler
                       tr.self_link = self_link
                       purchase.MarkAsSent()
                     Else
-                      tr.CancelledDateTime = Now
-                      tr.CancelledReason = FailedReason
-                      purchase.CancelledDateTime = Now
-                      purchase.CancelledReason = FailedReason
+                      purchase.FailedSubmissionCount += 1
+                      If purchase.FailedSubmissionCount >= 3 Then
+                        tr.CancelledDateTime = Now
+                        tr.CancelledReason = FailedReason
+                        purchase.CancelledDateTime = Now
+                        purchase.CancelledReason = FailedReason
+                      End If
                     End If
                   Next
               End Select
             End If
           End If
         Catch ex As Exception
-          purchase.CancelledReason = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
-          purchase.CancelledDateTime = Now
+          purchase.FailedSubmissionCount += 1
+          If purchase.FailedSubmissionCount >= 3 Then
+            purchase.CancelledReason = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
+            purchase.CancelledDateTime = Now
+          End If
         Finally
           PurchaseList.Save()
         End Try
@@ -323,8 +334,11 @@ Namespace Scheduler
 
           sale.MarkAsSent()
         Catch ex As Exception
-          sale.CancelledReason = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
-          sale.CancelledDateTime = Now
+          sale.FailedSubmissionCount += 1
+          If sale.FailedSubmissionCount >= 3 Then
+            sale.CancelledReason = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
+            sale.CancelledDateTime = Now
+          End If
         Finally
           SaleList.Save()
         End Try
@@ -347,6 +361,7 @@ Namespace Scheduler
           Dim TotalAmountBuy = switch.TradeRequestList.Where(Function(f) f.Amount > 0).Sum(Function(f) f.Amount)
           Dim TotalUnitsSell = switch.TradeRequestList.Where(Function(f) f.NoOfUnits < 0).Sum(Function(f) f.NoOfUnits)
           If TotalAmount <> 0 AndAlso Not TotalUnitsSell < 0 Then
+            switch.FailedSubmissionCount += 1
             switch.CancelledDateTime = Now
             switch.CancelledReason = "Switches must sum to zero. Total instrument amount to 'sell' must equal instrument amount to 'buy'"
             Continue For
@@ -414,8 +429,11 @@ Namespace Scheduler
           switch.MarkAsSent()
 
         Catch ex As Exception
-          switch.CancelledReason = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
-          switch.CancelledDateTime = Now
+          switch.FailedSubmissionCount += 1
+          If switch.FailedSubmissionCount >= 3 Then
+            switch.CancelledReason = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
+            switch.CancelledDateTime = Now
+          End If
         Finally
           SwitchList.Save()
         End Try
