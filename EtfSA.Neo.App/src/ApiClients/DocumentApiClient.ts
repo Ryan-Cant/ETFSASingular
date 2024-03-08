@@ -42,7 +42,7 @@ export interface IDocumentApiClient {
 
     downloadMaintenanceDocument(maintenanceDocumentType: MaintenanceDocumentType, taskRunner: ITaskRunner): Promise<void>;
 
-    getTradeDebitOrderMandateDocument(contractNo: string, selfLink: string, portfolioTypeID: number):  AxiosPromise<ArrayBuffer>;
+    getTradeDebitOrderMandateDocument(contractNo: string, selfLink: string):  AxiosPromise<ArrayBuffer>;
 }
 
 @injectable()
@@ -76,8 +76,8 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
         return this.axios.get(`${this.apiPath}/investor-document?documentID=${documentID}`, {responseType: "arraybuffer"});
     }
 
-    public getTradeDebitOrderMandateDocument(contractNo: string, selfLink: string, portfolioTypeID: number):  AxiosPromise<ArrayBuffer> {
-        return this.axios.get(`${this.apiPath}/investor-document?ContractNo=${encodeURIComponent(contractNo)}&SelfLink=${encodeURIComponent(selfLink)}&PortfolioTypeID=${encodeURIComponent(portfolioTypeID)}`, {responseType: "arraybuffer"});
+    public getTradeDebitOrderMandateDocument(contractNo: string, selfLink: string):  AxiosPromise<ArrayBuffer> {
+        return this.axios.get(`${this.apiPath}/investor-document?ContractNo=${encodeURIComponent(contractNo)}&SelfLink=${encodeURIComponent(selfLink)}`, {responseType: "arraybuffer"});
     }
 
     // Client only

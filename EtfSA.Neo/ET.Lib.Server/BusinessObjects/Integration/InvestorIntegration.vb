@@ -328,11 +328,7 @@ Namespace Integration
           With .Tables("InvestorDetails")
             .NewRow()
             .Columns.Add("InvestorFullName", GetType(String))
-            .Columns.Add("AddressLine1", GetType(String))
-            .Columns.Add("AddressLine2", GetType(String))
-            .Columns.Add("AddressLine3", GetType(String))
-            .Columns.Add("City", GetType(String))
-            .Columns.Add("Country", GetType(String))
+            .Columns.Add("Address", GetType(String))
             .Columns.Add("Bank Details", GetType(String))
           End With
 
@@ -341,6 +337,7 @@ Namespace Integration
             .Columns.Add("CollectionFrequency", GetType(String))
             .Columns.Add("Amount", GetType(Decimal))
             .Columns.Add("Instrument", GetType(String))
+            .Columns.Add("OTPTimestamp", GetType(Date))
           End With
         End With
 
@@ -354,12 +351,7 @@ Namespace Integration
         Dim Row = Dataset.Tables("InvestorDetails").NewRow
 
         Row("InvestorFullName") = InvestorData.InvestorName
-        Row("AddressLine1") = InvestorData.AddressLine1
-        Row("AddressLine2") = InvestorData.AddressLine2
-        Row("AddressLine3") = InvestorData.AddressLine3
-        Row("City") = InvestorData.City
-        Row("Country") = InvestorData.Country
-
+        Row("Address") = InvestorData.Address
 
         If SelfLink.Contains("lump_sum_contributions") Then
           ' Once-Off debits
@@ -373,7 +365,7 @@ Namespace Integration
             OnceOffDebitOrderRow("CollectionFrequency") = "Once-off"
             OnceOffDebitOrderRow("Amount") = OnceOffDebitOrder.lump_sum_amount.number * (detail.percentage_allocation.number / 100.0)
             OnceOffDebitOrderRow("Instrument") = detail.investable.text
-
+            OnceOffDebitOrderRow("OTPTimestamp") = OnceOffDebitOrder.creation_timestamp
             Dataset.Tables("DebitOrders").Rows.Add(OnceOffDebitOrderRow)
           Next
         Else
