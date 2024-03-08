@@ -146,8 +146,8 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
         });
     }
 
-    public async downloadTradeDebitOrderMandate(contractNo: string, selfLink: string, portfolioTypeID: number) {
-        const response = await this.downloadTask.waitFor(this.documentApiClient.getTradeDebitOrderMandateDocument(contractNo, selfLink, portfolioTypeID));
+    public async downloadTradeDebitOrderMandate(contractNo: string, selfLink: string) {
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getTradeDebitOrderMandateDocument(contractNo, selfLink));
 
         FileUtils.showSaveFile(response);
     }

@@ -1,18 +1,16 @@
 import React from 'react';
 import { Neo, NeoGrid } from '@singularsystems/neo-react';
 import DashboardVM from '../DashboardVM';
-import AppPortfolioData from '../../../Models/Portfolio/AppPortfolioData';
 import { PortfolioBalance, PortfolioInstrumentBalance } from '../../../Models/Portfolio/PortfolioBalance';
 import { IGraphData } from '../../../Models/Portfolio/GraphData';
-import LineChart from './LineChart';
 import { observer } from 'mobx-react';
 import StringConstants from '../../../Services/StringConstants';
 import { TransformMetaType } from '@singularsystems/neo-core/dist/Model';
 import { IButtonDropDownItem } from '@singularsystems/neo-core/dist/Components';
+import ModalLineChart from './ModalLineChart';
 
 interface IETPGridComponentProps {
     viewModel: DashboardVM;
-    data: AppPortfolioData;
     balance: PortfolioBalance;
     onWithdraw: (instrumentCode: string) => void;
     onSwitch: (instrumentCode: string) => void;
@@ -32,9 +30,9 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
 
         return options;
     }
-
+    
     public render() {
-        const { viewModel, data, balance } = this.props;
+        const { viewModel, balance } = this.props;
         const isFicad = viewModel.investorInfo?.ficaVerified;
         const isReadyToInvest = viewModel.investorService.investorData?.readyToInvest;
 
@@ -54,7 +52,7 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                                 <NeoGrid.Column label="Total Value (R)" display={meta.valueInclPending} numProps={{ currencySymbol: "R", zeroText: "-" }} className="color-alt" hideBelow="md" />
                                 <NeoGrid.Column label="Value Available (R)" display={meta.availableValueInclPending} numProps={{ currencySymbol: "R", zeroText: "-" }} className="color-alt" />
                                 <NeoGrid.Column alignment="center" hideBelow="lg">
-                                    <Neo.Button isOutline onClick={() => viewModel.showInstrumentGraphData(data, item.instrumentCode)}>View Graph</Neo.Button>
+                                    <Neo.Button isOutline onClick={() => viewModel.showInstrumentGraphData(item.instrumentCode)}>View Graph</Neo.Button>
                                 </NeoGrid.Column>
                                 <NeoGrid.ButtonColumn>
                                     <Neo.Button isOutline disabled={!isFicad || !isReadyToInvest || !item.isTradeable}
@@ -70,9 +68,14 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                     bindModel={viewModel.meta.instrumentGraphData}
                     closeButton={false}
                     size="lg">
-                    {() => (
+                    {(graphData: IGraphData) => (
                         <div>
-                            <LineChart data={data} suppressSeriesOptions />
+                            <ModalLineChart
+                                graphTask={viewModel.instrumentGraphTask}
+                                graphState={graphData} 
+                                graphCriteria={viewModel.instrumentGraphCriteria}
+                                setLineGraphTimeRange={ (timeRange) => viewModel.setLineGraphTimeRange(timeRange)}
+                            />
                         </div>
                     )}
                 </Neo.Modal>
