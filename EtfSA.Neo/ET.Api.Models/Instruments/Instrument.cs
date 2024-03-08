@@ -38,6 +38,11 @@
     public bool OldInd { get; set; }
 
     /// <summary>
+    /// Used to mark instruments that are not tradeable.
+    /// </summary>
+    public bool IsTradeable { get; set; }
+
+    /// <summary>
     /// Description of the Instrument
     /// </summary>
     public string InstrumentDescription { get; set; }
