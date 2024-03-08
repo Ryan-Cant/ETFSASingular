@@ -22,7 +22,7 @@
     [HttpGet]
     public List<Instrument> GetTradeableInstrumentList(int PortfolioTypeID)
     {
-      return GetList(ET.Lib.Maintenance.InstrumentList.GetInstrumentList(default, default, false, false, PortfolioTypeID, IsTradeable: true));
+      return GetList(ET.Lib.Maintenance.InstrumentList.GetInstrumentList(InstrumentID: default, MoneyMarketInd: default, CashInd: false, OldInd:false, PortfolioTypeID, IsTradeable: true));
     }
   }
 }
