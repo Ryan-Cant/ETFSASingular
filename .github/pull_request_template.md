@@ -1,6 +1,8 @@
 **Ticket**: None | [TicketNo](https://iiintel.jira.com/browse/ETR-)
 
-**Server**: None | ServerName
+**Server**: 
+- [x] None 
+- [ ] singsqljhbdev\sql17
 
 **Database**: 
 -  [x] None 
