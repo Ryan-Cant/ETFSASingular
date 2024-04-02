@@ -327,7 +327,7 @@ Namespace Trades
         cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
         cm.Parameters.AddWithValue("@CancelledDateTime", Singular.Misc.NothingDBNull(CancelledDateTime))
         cm.Parameters.AddWithValue("@CancelledReason", GetProperty(CancelledReasonProperty))
-        cm.Parameters.AddWithValue("@FailedSubmissionCount", GetProperty(FailedSubmissionCountProperty))
+        cm.Parameters.AddWithValue("@FailedSubmissionCount", Singular.Misc.NothingDBNull(FailedSubmissionCountProperty))
       End If
 
       cm.Parameters.AddWithValue("@PortfolioID", GetProperty(PortfolioIDProperty))
