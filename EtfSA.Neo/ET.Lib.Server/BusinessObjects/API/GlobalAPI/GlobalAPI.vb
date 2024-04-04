@@ -199,7 +199,13 @@ Namespace API.GlobalAPI
       Dim result As String = ""
       Dim l = links.Where(Function(f) f.rel = LinkName).FirstOrDefault
       Dim link As String = l.href
-      result = GetResponseStreamResult(link, HttpWebRequestType.POST)
+
+      If link.Contains("/submit") Then
+        result = GetResponseStreamResult(link, HttpWebRequestType.POST, "{}")
+      Else
+        result = GetResponseStreamResult(link, HttpWebRequestType.POST)
+      End If
+
       Return result
 
     End Function
