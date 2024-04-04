@@ -327,12 +327,12 @@ Namespace Trades
         cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
         cm.Parameters.AddWithValue("@CancelledDateTime", Singular.Misc.NothingDBNull(CancelledDateTime))
         cm.Parameters.AddWithValue("@CancelledReason", GetProperty(CancelledReasonProperty))
-        cm.Parameters.AddWithValue("@FailedSubmissionCount", GetProperty(FailedSubmissionCountProperty))
       End If
 
       cm.Parameters.AddWithValue("@PortfolioID", GetProperty(PortfolioIDProperty))
       cm.Parameters.AddWithValue("@TradeTypeID", GetProperty(TradeTypeIDProperty))
       cm.Parameters.AddWithValue("@PaymentMethodID", Singular.Misc.NothingDBNull(PaymentMethodID))
+      cm.Parameters.AddWithValue("@FailedSubmissionCount", GetProperty(FailedSubmissionCountProperty))
 
       Return Sub()
                'Post Save

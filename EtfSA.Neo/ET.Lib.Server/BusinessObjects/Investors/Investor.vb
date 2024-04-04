@@ -960,9 +960,9 @@ Namespace Investors
       cm.Parameters.AddWithValue("@TaxFailedReason", GetProperty(TaxFailedReasonProperty))
       cm.Parameters.AddWithValue("@IDTypeID", GetProperty(IDTypeIDProperty))
       cm.Parameters.AddWithValue("@RequiresInvestmentAdvice", GetProperty(RequiresInvestmentAdviceProperty))
-      cm.Parameters.AddWithValue("@MainCommunicationPreferenceTypeID", GetProperty(MainCommunicationPreferenceTypeIDProperty))
       If (Not Me.IsNew) Then
         cm.Parameters.AddWithValue("@UserName", GetProperty(UserNameProperty))
+        cm.Parameters.AddWithValue("@MainCommunicationPreferenceTypeID", Singular.Misc.ZeroNothingDBNull(MainCommunicationPreferenceTypeID))
       End If
 
       Return Sub()
