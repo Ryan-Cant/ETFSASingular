@@ -235,7 +235,7 @@ export default class AppPortfolioData extends ModelBase {
         return this._instruments;
     }
 
-    public getInstrumentCodeFromName(instrumentCode: string) {
-        return this._instruments.find(c=> c.instrumentCode === instrumentCode)!.instrumentName
+    public getInstrumentName(instrumentCode: string) {
+        return this._instruments.find(c=> c.instrumentCode === instrumentCode)?.instrumentName
     }
 }
