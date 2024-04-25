@@ -51,7 +51,7 @@ export default class DashboardVM extends ETInvestorVMBase {
         
         if (this.portfolioData) {
             if (isModelPortfolio) {
-                instrumentCode = this.portfolioData.getInstrumentCodeFromName(instrumentCode)
+                instrumentCode = this.portfolioData.getInstrumentCodeFromName(instrumentCode);
             }
             this.instrumentGraphData = this.portfolioData!.getGraphData(instrumentCode);
             this.instrumentGraphCriteria.seriesId = instrumentCode;
