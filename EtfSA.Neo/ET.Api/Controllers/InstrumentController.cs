@@ -1,6 +1,7 @@
 ﻿namespace ET.Api.Controllers
 {
   using System.Collections.Generic;
+  using System.Linq;
   using System.Web.Mvc;
   using ET.Api.Models.Instruments;
 
@@ -21,7 +22,7 @@
     [HttpGet]
     public List<Instrument> GetTradeableInstrumentList(int PortfolioTypeID)
     {
-      return GetList(ET.Lib.Maintenance.InstrumentList.GetInstrumentList(default, default, false, false, PortfolioTypeID));
+      return GetList(ET.Lib.Maintenance.InstrumentList.GetInstrumentList(InstrumentID: default, MoneyMarketInd: default, CashInd: false, OldInd:false, PortfolioTypeID, IsTradeable: true));
     }
   }
 }

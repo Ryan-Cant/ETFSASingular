@@ -59,6 +59,7 @@ Namespace Maintenance
       Public CashInd As Boolean? = Nothing
       Public OldInd As Boolean? = Nothing
       Public PortfolioTypeID As Integer = Nothing
+      Public IsTradeable As Boolean? = Nothing
 
       Public Sub New()
 
@@ -86,9 +87,9 @@ Namespace Maintenance
     End Function
 
     Public Shared Function GetInstrumentList(Optional InstrumentID As Integer = Nothing, Optional MoneyMarketInd As Boolean? = Nothing,
-                                             Optional CashInd As Boolean? = Nothing, Optional OldInd As Boolean? = Nothing, Optional PortfolioTypeID As Integer = Nothing) As InstrumentList
+                                             Optional CashInd As Boolean? = Nothing, Optional OldInd As Boolean? = Nothing, Optional PortfolioTypeID As Integer = Nothing, Optional IsTradeable As Boolean? = Nothing) As InstrumentList
 
-      Return DataPortal.Fetch(Of InstrumentList)(New Criteria() With {.InstrumentID = InstrumentID, .MoneyMarketInd = MoneyMarketInd, .CashInd = CashInd, .OldInd = OldInd, .PortfolioTypeID = PortfolioTypeID})
+      Return DataPortal.Fetch(Of InstrumentList)(New Criteria() With {.InstrumentID = InstrumentID, .MoneyMarketInd = MoneyMarketInd, .CashInd = CashInd, .OldInd = OldInd, .PortfolioTypeID = PortfolioTypeID, .IsTradeable = IsTradeable})
 
     End Function
 
@@ -119,6 +120,8 @@ Namespace Maintenance
             cm.Parameters.AddWithValue("@CashInd", Singular.Misc.NothingDBNull(crit.CashInd))
             cm.Parameters.AddWithValue("@OldInd", Singular.Misc.NothingDBNull(crit.OldInd))
             cm.Parameters.AddWithValue("@PortfolioTypeID", Singular.Misc.ZeroNothingDBNull(crit.PortfolioTypeID))
+            cm.Parameters.AddWithValue("@IsTradeable", Singular.Misc.NothingDBNull(crit.IsTradeable))
+
 
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)

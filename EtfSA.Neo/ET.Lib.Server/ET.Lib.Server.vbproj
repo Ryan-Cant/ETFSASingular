@@ -401,6 +401,7 @@
   <ItemGroup>
     <Content Include="Dlls\System.Net.Http.Formatting.dll" />
     <Content Include="SQL Scripts\2.0.10.0\Insert MaxTradeValue System Setting Value.sql" />
+    <Content Include="SQL Scripts\2.0.18\Insert_Comm_Prefs_Security_Role.sql" />
     <Content Include="SQL Scripts\2.0.12\Deleting Payment Method.sql" />
     <Content Include="SQL Scripts\2.0.13\ETR-253 - Added System Setting.sql" />
     <Content Include="SQL Scripts\2.0.13\Insert New Server Program.sql" />
