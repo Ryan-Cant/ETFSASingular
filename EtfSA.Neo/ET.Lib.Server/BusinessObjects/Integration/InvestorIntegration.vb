@@ -758,6 +758,7 @@ Namespace Integration
               .UnitsPending += tr.NoOfUnits
               .IsCashInstrument = roIns.CashInd
               .IsTradeable = roIns.IsTradeable
+              .HasGraphDataAvailable = False
             End With
             ContractBalances.Instruments.Add(iNew)
             ContractBalances.PendingBalance += tr.Amount

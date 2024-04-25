@@ -116,6 +116,10 @@ export class PortfolioInstrumentBalance extends ApiModelBase {
 
     public isTradeable: boolean = true;
 
+    public isModelPortfolio: boolean = false
+
+    public hasGraphDataAvailable: boolean = false
+
     // Client only properties / methods
 
     public get valueInclPending() {

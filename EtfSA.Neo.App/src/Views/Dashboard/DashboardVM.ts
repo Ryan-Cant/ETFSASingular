@@ -47,9 +47,12 @@ export default class DashboardVM extends ETInvestorVMBase {
 
     public async initialise() { }
 
-    public showInstrumentGraphData(instrumentCode: string) {
+    public showInstrumentGraphData(instrumentCode: string, isModelPortfolio: boolean = false) {
         
         if (this.portfolioData) {
+            if (isModelPortfolio) {
+                instrumentCode = this.portfolioData.getInstrumentCodeFromName(instrumentCode)
+            }
             this.instrumentGraphData = this.portfolioData!.getGraphData(instrumentCode);
             this.instrumentGraphCriteria.seriesId = instrumentCode;
             this.instrumentGraphCriteria.timeRange = this.portfolioData.graphCriteria.timeRange;
