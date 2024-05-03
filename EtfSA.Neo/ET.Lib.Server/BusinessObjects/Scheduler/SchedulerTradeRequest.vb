@@ -41,9 +41,9 @@ Namespace Scheduler
       'TODO: If there have been any bank detail changes today then update any affected recurring contributions
 
       SubmitPurchases(WriteProgress)
-      'SubmitSales(WriteProgress)
-      'SubmitSwitches(WriteProgress)
-      'SubmitRecurringContributions(WriteProgress)
+      SubmitSales(WriteProgress)
+      SubmitSwitches(WriteProgress)
+      SubmitRecurringContributions(WriteProgress)
 
     End Sub
 
