@@ -41,9 +41,9 @@ Namespace Scheduler
       'TODO: If there have been any bank detail changes today then update any affected recurring contributions
 
       SubmitPurchases(WriteProgress)
-      SubmitSales(WriteProgress)
-      SubmitSwitches(WriteProgress)
-      SubmitRecurringContributions(WriteProgress)
+      'SubmitSales(WriteProgress)
+      'SubmitSwitches(WriteProgress)
+      'SubmitRecurringContributions(WriteProgress)
 
     End Sub
 
@@ -117,6 +117,7 @@ Namespace Scheduler
                 Continue For
               End If
 
+              Dim LimitExceeded As Boolean = False
               Select Case purchase.PaymentMethodID
                 Case Enums.PaymentMethod.DirectDebit
                   Dim PurchaseQuery = From trade In purchase.TradeRequestList
@@ -136,18 +137,23 @@ Namespace Scheduler
 
                   Dim self_link As String = ""
                   Dim FailedReason As String = ""
-                  API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, TotalAmount, pm.PaymentMethodName, InstrumentAmounts, portfolio.PortfolioTypeID, bank_oid, FailedReason, self_link)
+                  API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, TotalAmount, pm.PaymentMethodName, InstrumentAmounts, portfolio.PortfolioTypeID, bank_oid, FailedReason, LimitExceeded, self_link)
                   For Each tr In purchase.TradeRequestList
                     tr.self_link = self_link
                     If Not String.IsNullOrEmpty(FailedReason) Then
-                      purchase.FailedSubmissionCount += 1
-                      If purchase.FailedSubmissionCount >= 3 Then
+                      If LimitExceeded Then
+                        purchase.FailedSubmissionCount = 1
+                      Else
+                        purchase.FailedSubmissionCount += 1
+                      End If
+
+                      If purchase.FailedSubmissionCount >= 3 OrElse LimitExceeded Then
                         tr.CancelledDateTime = Now
+                        tr.CancelledReason = FailedReason
                         purchase.CancelledDateTime = Now
+                        purchase.CancelledReason = FailedReason
                       End If
                     End If
-                    tr.CancelledReason = FailedReason
-                    purchase.CancelledReason = FailedReason
                   Next
                   If Not purchase.CancelledDateTime.HasValue Then purchase.MarkAsSent()
 
@@ -162,8 +168,13 @@ Namespace Scheduler
                       tr.self_link = self_link
                       purchase.MarkAsSent()
                     Else
-                      purchase.FailedSubmissionCount += 1
-                      If purchase.FailedSubmissionCount >= 3 Then
+                      If LimitExceeded Then
+                        purchase.FailedSubmissionCount = 1
+                      Else
+                        purchase.FailedSubmissionCount += 1
+                      End If
+
+                      If purchase.FailedSubmissionCount >= 3 OrElse LimitExceeded Then
                         tr.CancelledDateTime = Now
                         tr.CancelledReason = FailedReason
                         purchase.CancelledDateTime = Now
