@@ -123,39 +123,41 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                 <hr />
                                 <NeoGrid.Grid items={viewModel.tradeRequest.selectedInstruments} addButton={{ text: "Add Instrument", variant: "info", onClick: () => viewModel.tradeRequest.selectedInstruments.addNew() }} className="mb-1">
                                     {(item, meta) => (
-                                        <NeoGrid.Row onBlur={async () => (item.instrumentID !== 0 && item.amount > 0) && viewModel.checkAndSaveCart()}>
-                                            <NeoGrid.Column bindContext={item.meta.instrumentID} className="column-width-30" label={"Instrument"} alignment={"left"}>
-                                                <Neo.AutoCompleteDropDown
-                                                    items={viewModel.availableInstruments}
-                                                    bind={item.meta.instrumentID}
-                                                    bindDisplay={item.meta.instrument}
-                                                    displayMember="instrumentName"
-                                                    onItemSelected={() => viewModel.calculateTradeFees()}
-                                                    valueMember="instrumentID"
+                                        <div className="expand-on-hover">
+                                            <NeoGrid.Row onBlur={async () => (item.instrumentID !== 0 && item.amount > 0) && viewModel.checkAndSaveCart()}>
+                                                <NeoGrid.Column bindContext={item.meta.instrumentID} className="column-width-30" label={"Instrument"} alignment={"left"}>
+                                                    <Neo.AutoCompleteDropDown
+                                                        items={viewModel.availableInstruments}
+                                                        bind={item.meta.instrumentID}
+                                                        bindDisplay={item.meta.instrument}
+                                                        displayMember="instrumentName"
+                                                        onItemSelected={() => viewModel.calculateTradeFees()}
+                                                        valueMember="instrumentID"
+                                                    />
+                                                </NeoGrid.Column>
+                                                <NeoGrid.Column
+                                                    bind={meta.amount} numProps={{ format: Misc.NumberFormat.CurrencyDecimals, currencySymbol: "R" }}
+                                                    width={"20%"}
+                                                    label="Amount"
+                                                    disabled={item.instrumentID === null}
+                                                    onChange={() => viewModel.calculateTradeFees()}
                                                 />
-                                            </NeoGrid.Column>
-                                            <NeoGrid.Column
-                                                bind={meta.amount} numProps={{ format: Misc.NumberFormat.CurrencyDecimals, currencySymbol: "R" }}
-                                                width={"20%"}
-                                                label="Amount"
-                                                disabled={item.instrumentID === null}
-                                                onChange={() => viewModel.calculateTradeFees()}
-                                            />
-                                            <NeoGrid.Column
-                                                display={meta.estimatedUnits}
-                                                width={"15%"}
-                                                label="Est. Units"
-                                                numProps={{ format: Misc.NumberFormat.NoDecimals, zeroText: "-" }}
-                                            />
-                                            <NeoGrid.ButtonColumn
-                                                showDelete
-                                                onClick={() => viewModel.deleteCartDetail(item.meta.instrumentID.value)}
-                                                buttonSize="sm"
-                                            />
-                                        </NeoGrid.Row>
+                                                <NeoGrid.Column
+                                                    display={meta.estimatedUnits}
+                                                    width={"15%"}
+                                                    label="Est. Units"
+                                                    numProps={{ format: Misc.NumberFormat.NoDecimals, zeroText: "-" }}
+                                                />
+                                                <NeoGrid.ButtonColumn
+                                                    showDelete
+                                                    onClick={() => viewModel.deleteCartDetail(item.meta.instrumentID.value)}
+                                                    buttonSize="sm"
+                                                />
+                                            </NeoGrid.Row>
+                                        </div>
                                     )}
                                 </NeoGrid.Grid>
-                                <div className="mb-3 ml-4">
+                                <div className="mb-3">
                                     {(viewModel.tradeRequest.investmentTypeID === InvestmentType.RecurringInvestment && viewModel.recurringTradeRequest) &&
                                         <div className="row">
                                             <div className="content-box col-md-11 ml-4 mb-3 mt-2">
@@ -168,7 +170,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                         <TradeCostDetails tradeFees={viewModel.tradeRequest.tradeFees} />
                                     </div>
                                     <hr />
-                                    <div className="row" style={{ paddingBottom: "Inherit" }}>
+                                    <div className="row-breakdown" style={{ paddingBottom: "Inherit" }}>
                                         <div className="col-8">Estimated Final Amount:</div>
                                         <div className="col-4 text-right">{NumberUtils.format(viewModel.tradeRequest.estimatedFinalAmount, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
                                     </div>

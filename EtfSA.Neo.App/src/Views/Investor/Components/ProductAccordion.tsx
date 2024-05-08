@@ -26,13 +26,13 @@ export default class ProductAccordion extends Component<IProductAccordionProps> 
           />
         </span>
         <span className="rating">{instrument.totalExpenseRatio}%</span>
+        <span className={`instrument-code ${instrument.isExpanded ? "is-extended" : ""}`}>{instrument.instrumentCode}</span>
         <div className={"information-wrapper"}>
           <div className="title-wrapper" onClick={() => instrument.isExpanded = !instrument.isExpanded}>
             <p className="title">{instrument.instrumentName}</p>
             <img src={caret} className={instrument.isExpanded ? "invert-caret" : ""} alt="caret" />
           </div>
           <p className="description" hidden={!instrument.isExpanded}>{instrument.instrumentDescription}</p>
-          <span className={`instrument-code ${instrument.isExpanded ? "is-extended" : ""}`}>{instrument.instrumentCode}</span>
           <div className="extra-info-wrapper" hidden={!instrument.isExpanded}>
             <p>
               <b>Type:</b> {instrument.investableType}

@@ -36,6 +36,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                     <NeoGrid.Grid items={viewModel.currentSwitch.switchToInstrumentDetails}
                                         addButton={{
                                             text: "Add Instrument",
+                                            size: "sm",
                                             disabled: amountExceedsAvailable,
                                             tooltip: amountExceedsAvailable ? "The total withdrawal amount exceeds the available holdings. Please enter lower amounts." : ""
                                         }}
@@ -46,40 +47,42 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                             </div>
                                         }>
                                         {(item, meta) => (
-                                            <NeoGrid.Row>
-                                                <NeoGrid.Column bindContext={item.meta.instrumentID} className="column-width-30" label={"Instrument To"} alignment={"left"}>
-                                                    <Neo.AutoCompleteDropDown
-                                                        bind={item.meta.instrumentID}
-                                                        displayMember="instrumentName"
-                                                        valueMember="instrumentID"
-                                                        onItemSelected={() => viewModel.onInstrumentSelected(item)}
-                                                        items={viewModel.toInstruments}
+                                            <div className="expand-on-hover">
+                                                <NeoGrid.Row>
+                                                    <NeoGrid.Column bindContext={item.meta.instrumentID} className="column-width-30" label={"Instrument To"} alignment={"left"}>
+                                                        <Neo.AutoCompleteDropDown
+                                                            bind={item.meta.instrumentID}
+                                                            displayMember="instrumentName"
+                                                            valueMember="instrumentID"
+                                                            onItemSelected={() => viewModel.onInstrumentSelected(item)}
+                                                            items={viewModel.toInstruments}
+                                                        />
+                                                    </NeoGrid.Column>
+                                                    <NeoGrid.Column
+                                                        bind={meta.percentage}
+                                                        numProps={{ format: Misc.NumberFormat.PercentDecimals }}
+                                                        width={"20%"}
+                                                        label="%"
+                                                        hidden={viewModel.isPercentage}
+                                                        disabled={viewModel.checkInstrumentInd(item, viewModel.isPercentage)}
+                                                        onChange={() => viewModel.recalculateSwitch(item)}
                                                     />
-                                                </NeoGrid.Column>
-                                                <NeoGrid.Column
-                                                    bind={meta.percentage}
-                                                    numProps={{ format: Misc.NumberFormat.PercentDecimals }}
-                                                    width={"20%"}
-                                                    label="%"
-                                                    hidden={viewModel.isPercentage}
-                                                    disabled={viewModel.checkInstrumentInd(item, viewModel.isPercentage)}
-                                                    onChange={() => viewModel.recalculateSwitch(item)}
-                                                />
-                                                <NeoGrid.Column
-                                                    bind={meta.amount}
-                                                    numProps={{ format: Misc.NumberFormat.CurrencyDecimals, currencySymbol: "R" }}
-                                                    width={"20%"}
-                                                    label="Amount"
-                                                    disabled={viewModel.checkInstrumentInd(item, !viewModel.isPercentage)}
-                                                    onChange={() => viewModel.recalculateSwitch(item)}
-                                                />
-                                                <NeoGrid.Column
-                                                    display={meta.estimatedUnits}
-                                                    numProps={{ format: Misc.NumberFormat.NoDecimals, zeroText: "-" }}
-                                                    width={"15%"}
-                                                    label="Est. Units" />
-                                                <NeoGrid.ButtonColumn showDelete onClick={() => viewModel.recalculateSwitch(item)} buttonSize="sm" />
-                                            </NeoGrid.Row>
+                                                    <NeoGrid.Column
+                                                        bind={meta.amount}
+                                                        numProps={{ format: Misc.NumberFormat.CurrencyDecimals, currencySymbol: "R" }}
+                                                        width={"20%"}
+                                                        label="Amount"
+                                                        disabled={viewModel.checkInstrumentInd(item, !viewModel.isPercentage)}
+                                                        onChange={() => viewModel.recalculateSwitch(item)}
+                                                    />
+                                                    <NeoGrid.Column
+                                                        display={meta.estimatedUnits}
+                                                        numProps={{ format: Misc.NumberFormat.NoDecimals, zeroText: "-" }}
+                                                        width={"15%"}
+                                                        label="Est. Units" />
+                                                    <NeoGrid.ButtonColumn showDelete onClick={() => viewModel.recalculateSwitch(item)} buttonSize="sm" />
+                                                </NeoGrid.Row>
+                                            </div>
                                         )}
                                     </NeoGrid.Grid>
                                 </div>
