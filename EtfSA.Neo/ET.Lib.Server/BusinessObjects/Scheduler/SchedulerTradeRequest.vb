@@ -41,9 +41,9 @@ Namespace Scheduler
       'TODO: If there have been any bank detail changes today then update any affected recurring contributions
 
       SubmitPurchases(WriteProgress)
-      SubmitSales(WriteProgress)
-      SubmitSwitches(WriteProgress)
-      SubmitRecurringContributions(WriteProgress)
+      'SubmitSales(WriteProgress)
+      'SubmitSwitches(WriteProgress)
+      'SubmitRecurringContributions(WriteProgress)
 
     End Sub
 
@@ -141,12 +141,7 @@ Namespace Scheduler
                   For Each tr In purchase.TradeRequestList
                     tr.self_link = self_link
                     If Not String.IsNullOrEmpty(FailedReason) Then
-                      If LimitExceeded Then
-                        purchase.FailedSubmissionCount = 1
-                      Else
-                        purchase.FailedSubmissionCount += 1
-                      End If
-
+                      purchase.FailedSubmissionCount += 1
                       If purchase.FailedSubmissionCount >= 3 OrElse LimitExceeded Then
                         tr.CancelledDateTime = Now
                         tr.CancelledReason = FailedReason
@@ -168,12 +163,7 @@ Namespace Scheduler
                       tr.self_link = self_link
                       purchase.MarkAsSent()
                     Else
-                      If LimitExceeded Then
-                        purchase.FailedSubmissionCount = 1
-                      Else
-                        purchase.FailedSubmissionCount += 1
-                      End If
-
+                      purchase.FailedSubmissionCount += 1
                       If purchase.FailedSubmissionCount >= 3 OrElse LimitExceeded Then
                         tr.CancelledDateTime = Now
                         tr.CancelledReason = FailedReason
