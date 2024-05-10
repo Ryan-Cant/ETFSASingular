@@ -163,7 +163,7 @@ Namespace Scheduler
                     Dim self_link As String = ""
                     Dim FailedReason As String = ""
                     If API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, tr.Amount, pm.PaymentMethodName,
-                                                                         New Dictionary(Of Integer, Decimal) From {{instrument.InstrumentID, 100.0}}, portfolio.PortfolioTypeID, "", FailedReason, self_link) Then
+                                                                         New Dictionary(Of Integer, Decimal) From {{instrument.InstrumentID, 100.0}}, portfolio.PortfolioTypeID, "", FailedReason, LimitExceeded, self_link) Then
 
                       tr.self_link = self_link
                       purchase.MarkAsSent()
