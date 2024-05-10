@@ -43,6 +43,7 @@ Namespace API.GlobalAPI
                                               InstrumentAmounts As Dictionary(Of Integer, Decimal), PortfolioTypeID As Integer,
                                                     Optional bank_oid As String = "",
                                                     Optional ByRef FailedReason As String = "",
+                                                    Optional ByRef LimitExceeded As Boolean = False,
                                                     Optional ByRef self_link As String = "") As Boolean
 
       Dim result As String = ""
@@ -74,9 +75,11 @@ Namespace API.GlobalAPI
 
         If AnnualTotal + TotalAmount > AnnualLimit Then
           FailedReason = String.Format("Cannot load lump sum payment as this will exceed the annual limit of {0}. The maximum contribution allowed is {1}", AnnualLimit.ToString("R #,##0.00"), (AnnualLimit - AnnualTotal).ToString("R #,##0.00"))
+          LimitExceeded = True
           Return False
         ElseIf LifetimeTotal + TotalAmount > LifetimeLimit Then
           FailedReason = String.Format("Cannot load lump sum payment as this will exceed the lifetime limit of {0}. The maximum contribution allowed is {1}", LifetimeLimit.ToString("R #,##0.00"), (LifetimeLimit - LifetimeTotal).ToString("R #,##0.00"))
+          LimitExceeded = True
           Return False
         End If
 
