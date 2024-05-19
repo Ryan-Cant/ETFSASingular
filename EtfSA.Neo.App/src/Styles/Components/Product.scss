@@ -38,16 +38,26 @@
 
       @media only screen and (max-width: 821px) {
         >:first-child {
-          padding: 10px 30px 20px 20px;
+          padding: 10px 15px 20px 0px;
           width: 100%;
           font-size: 20px;
         }
 
         >:nth-child(2) {
           display: inline-block;
-          padding: 20px 20px;
+          padding: 20px 0px;
           border-bottom: none;
           width: 100%;
+        }
+      }
+
+      @media only screen and (min-width: 821px) and (max-width: 1024px) {
+         >:nth-child(2) {
+          padding: 15px 0px;
+        }
+
+        .product-list {
+          padding-left: 0px;
         }
       }
     }
@@ -93,6 +103,16 @@
     font-size: 1rem;
   }
 
+  @media only screen and (min-width: 500px) and (max-width: 1000px) {
+    select {
+      width: 285px;
+    }
+
+    .react-select-bs__control {
+      width: 285px;
+    }
+  }
+
   .react-select-bs__control {
     min-height: calc(1.5em + 1.75rem + 3px) !important;
     border-radius: 7px !important;
@@ -111,9 +131,12 @@
     color: white !important;
   }
 
+  .css-g1d714-ValueContainer {
+    flex-wrap: nowrap;
+}
+
   .clear-filters {
     width: 50px;
-    margin: 2px;
     background: #f5f5f5;
     padding: 14px;
     border-radius: 7px;

@@ -188,7 +188,7 @@ div.form-group {
     }
 }
 
-@media only screen and (max-width: 400px) {
+@media only screen and (max-width: 450px) {
     .page-container {
         padding: 5px;
     }
@@ -197,6 +197,29 @@ div.form-group {
 .status-image {
     img {
         height: 53px;
+    }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 950px) {
+    .row {
+        display: block;
+    }
+
+    .fieldset-content-box {
+        max-width: 250px !important;
+        margin-bottom: 10px;
+        margin-left: 15px !important;
+        margin-right: 0px !important;
+    }
+
+    .total-amounts {
+        margin-top: 10px;
+        max-width: 100%;
+        margin-top: 25px;
+    }
+
+    .purchase-section {
+        max-width: 100% !important;
     }
 }
 
@@ -282,6 +305,12 @@ div.form-group {
             padding: 15px 0;
         }
     }
+}
+
+.product-container {
+    @media (min-width: 768px) and (max-width: 1023px) {
+        margin-left: 15px;
+    } 
 }
 
 .neo-tooltip {
