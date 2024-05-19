@@ -196,11 +196,11 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                             </Neo.Form>
                         </div>
                         <div className="col-md-3 mb-3 total-amounts">
-                        {this.layoutService.currentScreenSize >= ScreenSize.Medium &&
-                                        <div className="content-box">
-                                            <label>Total Purchase Amount</label>
-                                            <div>{NumberUtils.format(viewModel.tradeRequest.totalPurchaseAmount, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
-                                        </div>}
+                            {this.layoutService.currentScreenSize >= ScreenSize.Medium &&
+                                <div className="content-box">
+                                    <label>Total Purchase Amount</label>
+                                    <div>{NumberUtils.format(viewModel.tradeRequest.totalPurchaseAmount, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
+                                </div>}
                         </div>
                     </div>
                 </div>

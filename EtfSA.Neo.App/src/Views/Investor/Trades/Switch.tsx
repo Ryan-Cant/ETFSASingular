@@ -51,40 +51,40 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                             </div>
                                         }>
                                         {(item, meta) => (
-                                                <NeoGrid.Row>
-                                                    <NeoGrid.Column bindContext={item.meta.instrumentID} className="column-width-30" label={"Instrument To"} alignment={"left"}>
-                                                        <Neo.AutoCompleteDropDown
-                                                            bind={item.meta.instrumentID}
-                                                            displayMember="instrumentName"
-                                                            valueMember="instrumentID"
-                                                            onItemSelected={() => viewModel.onInstrumentSelected(item)}
-                                                            items={viewModel.toInstruments}
-                                                        />
-                                                    </NeoGrid.Column>
-                                                    <NeoGrid.Column
-                                                        bind={meta.percentage}
-                                                        numProps={{ format: Misc.NumberFormat.PercentDecimals }}
-                                                        width={this.layoutService.currentScreenSize >= ScreenSize.Medium ? "20%" : "30%"}
-                                                        label="%"
-                                                        hidden={viewModel.isPercentage}
-                                                        disabled={viewModel.checkInstrumentInd(item, viewModel.isPercentage)}
-                                                        onChange={() => viewModel.recalculateSwitch(item)}
+                                            <NeoGrid.Row>
+                                                <NeoGrid.Column bindContext={item.meta.instrumentID} className="column-width-30" label={"Instrument To"} alignment={"left"}>
+                                                    <Neo.AutoCompleteDropDown
+                                                        bind={item.meta.instrumentID}
+                                                        displayMember="instrumentName"
+                                                        valueMember="instrumentID"
+                                                        onItemSelected={() => viewModel.onInstrumentSelected(item)}
+                                                        items={viewModel.toInstruments}
                                                     />
-                                                    <NeoGrid.Column
-                                                        bind={meta.amount}
-                                                        numProps={{ format: Misc.NumberFormat.CurrencyDecimals, currencySymbol: "R" }}
-                                                        width={this.layoutService.currentScreenSize >= ScreenSize.Medium ? "20%" : "30%"}
-                                                        label="Amount"
-                                                        disabled={viewModel.checkInstrumentInd(item, !viewModel.isPercentage)}
-                                                        onChange={() => viewModel.recalculateSwitch(item)}
-                                                    />
-                                                    <NeoGrid.Column
-                                                        display={meta.estimatedUnits}
-                                                        numProps={{ format: Misc.NumberFormat.NoDecimals, zeroText: "-" }}
-                                                        width={"15%"}
-                                                        label="Est. Units" />
-                                                    <NeoGrid.ButtonColumn showDelete onClick={() => viewModel.recalculateSwitch(item)} buttonSize="sm" />
-                                                </NeoGrid.Row>
+                                                </NeoGrid.Column>
+                                                <NeoGrid.Column
+                                                    bind={meta.percentage}
+                                                    numProps={{ format: Misc.NumberFormat.PercentDecimals }}
+                                                    width={this.layoutService.currentScreenSize >= ScreenSize.Medium ? "20%" : "30%"}
+                                                    label="%"
+                                                    hidden={viewModel.isPercentage}
+                                                    disabled={viewModel.checkInstrumentInd(item, viewModel.isPercentage)}
+                                                    onChange={() => viewModel.recalculateSwitch(item)}
+                                                />
+                                                <NeoGrid.Column
+                                                    bind={meta.amount}
+                                                    numProps={{ format: Misc.NumberFormat.CurrencyDecimals, currencySymbol: "R" }}
+                                                    width={this.layoutService.currentScreenSize >= ScreenSize.Medium ? "20%" : "30%"}
+                                                    label="Amount"
+                                                    disabled={viewModel.checkInstrumentInd(item, !viewModel.isPercentage)}
+                                                    onChange={() => viewModel.recalculateSwitch(item)}
+                                                />
+                                                <NeoGrid.Column
+                                                    display={meta.estimatedUnits}
+                                                    numProps={{ format: Misc.NumberFormat.NoDecimals, zeroText: "-" }}
+                                                    width={"15%"}
+                                                    label="Est. Units" />
+                                                <NeoGrid.ButtonColumn showDelete onClick={() => viewModel.recalculateSwitch(item)} buttonSize="sm" />
+                                            </NeoGrid.Row>
                                         )}
                                     </NeoGrid.Grid>
                                 </div>
@@ -97,7 +97,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
 
                                     <hr />
 
-                                    <div className="row" style={{ paddingBottom: "Inherit" }}>
+                                    <div className="row-breakdown" style={{ paddingBottom: "Inherit" }}>
                                         <div className="col-8">Estimated Final Amount:</div>
                                         <div className="col-4 text-right">{NumberUtils.format(viewModel.currentSwitch.amount - viewModel.currentSwitch.tradeFees.totalFees, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
                                     </div>
@@ -123,12 +123,12 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                 <label>Total Switch Amount</label>
                                 <div className={amountExceedsAvailable ? "error-text" : ""}>
                                     {NumberUtils.format(viewModel.currentSwitch.amount ?? 0, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
-                            </div>}               
+                            </div>}
 
                         </div>
 
                         <div className="order-first order-md-2 col-md-3 mb-3 total-amounts">
-                        {this.layoutService.currentScreenSize >= ScreenSize.Medium && <div className="content-box">
+                            {this.layoutService.currentScreenSize >= ScreenSize.Medium && <div className="content-box">
                                 <label>Available Holdings</label>
                                 <div>{NumberUtils.format(viewModel.currentSwitch.valueAvailable ?? 0, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
                                 <hr />

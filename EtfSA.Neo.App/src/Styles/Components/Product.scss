@@ -36,7 +36,7 @@
         margin-right: 0;
       }
 
-      @media only screen and (max-width: 821px) {
+      @media only screen and (max-width: 1023px) {
         >:first-child {
           padding: 10px 15px 20px 0px;
           width: 100%;
@@ -103,7 +103,7 @@
     font-size: 1rem;
   }
 
-  @media only screen and (min-width: 500px) and (max-width: 1000px) {
+  @media only screen and (min-width: 576px) and (max-width: 1023px) {
     select {
       width: 285px;
     }
@@ -285,7 +285,7 @@
     }
   }
 
-  @media only screen and (max-width: 821px) {
+  @media only screen and (max-width: 1023px) {
     .product {
       width: 100%;
       margin: 30px 0px;
