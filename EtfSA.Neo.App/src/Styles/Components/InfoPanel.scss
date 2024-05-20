@@ -120,5 +120,7 @@
 @include media-breakpoint-down(xs) {
     .app-info-panel {
         right: 0;
+        left: 0;
+        width: 100%;
     }
 }
