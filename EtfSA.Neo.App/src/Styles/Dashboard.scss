@@ -29,6 +29,18 @@
             font-size: 20px;
         }
     }
+
+    @media (max-width: 768px) {
+        .dashboard-top-right {
+            justify-content: flex-start
+        }
+    }
+}
+
+@media (max-width: 1023px) {
+    .dashboard-header {
+        flex-direction: column;
+    }
 }
 
 
