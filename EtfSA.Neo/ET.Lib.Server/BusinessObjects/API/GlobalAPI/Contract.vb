@@ -225,16 +225,23 @@ Namespace API.GlobalAPI
           Next
         Else
           Dim ib = New PortfolioBalance.InstrumentBalance
-          ib.Instrument = portfolio_values.portfolio_name
           Dim modelPortfolioROInstrument = ROInstrumentList.GetItemByInstrumentName(portfolio_values.portfolio_name)
+
+          ib.Instrument = portfolio_values.portfolio_name
+          ib.IsModelPortfolio = True
+
           If modelPortfolioROInstrument IsNot Nothing Then
             ib.InstrumentCode = modelPortfolioROInstrument.InstrumentCode
           Else
             Singular.Web.WebError.LogError(New Exception($"Portfolio balance instrument with name {portfolio_values.portfolio_name} not found"))
           End If
+
           ib.ValueAvailable = portfolio_values.value.number
-          If portfolio_values.unit_values.elements.Count > 0 Then ib.PriceDate = portfolio_values.unit_values.elements(0).price_date
-          ib.Price = 1
+
+          If portfolio_values.unit_values.elements.Count > 0 Then
+            ib.PriceDate = portfolio_values.unit_values.elements(0).price_date
+          End If
+
           With ib
             For Each unit_values In portfolio_values.unit_values.elements
               'Cannot set .InstrumentCode as this is a grouping of multiple instruments
@@ -389,6 +396,8 @@ Namespace API.GlobalAPI
         Public Property ValuePending As Decimal = 0
         Public Property IsCashInstrument As Boolean = False
         Public Property IsTradeable As Boolean = True
+        Public Property IsModelPortfolio As Boolean = False
+        Public Property HasGraphDataAvailable As Boolean = True
       End Class
 
     End Class
