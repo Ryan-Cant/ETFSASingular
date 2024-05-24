@@ -1,7 +1,5 @@
 import React from 'react';
 import { observer } from 'mobx-react';
-import customDivider from "../../assets/img/divider-bump.png";
-import customDividerGrey from "../../assets/img/divider-bump-grey.png";
 import investorHubLogo from "../../assets/img/ETFSA_On White.png";
 import investorHubLogo2x from "../../assets/img/ETFSA_On White@2x.png";
 import investorHubLogo3x from "../../assets/img/ETFSA_On White@3x.png";
