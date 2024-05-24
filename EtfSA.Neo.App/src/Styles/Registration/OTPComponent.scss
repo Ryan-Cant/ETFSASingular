@@ -1,3 +1,8 @@
+@font-face {
+    font-family: "Ubuntu";
+    src: url(../../assets/fonts/Ubuntu-Regular.ttf) format("truetype");
+}
+
 .otp-container {
     .otp-overlay {
         position: fixed;
@@ -88,7 +93,7 @@
     }
     
     .otpInput {
-        font-family: Avenir-Roman;
+        font-family: 'Ubuntu';
         .form-control {
             width: 57px;
             height: 56px;
@@ -106,7 +111,7 @@
     .otp-component-email {
         padding-left: 41px;
         margin-left: -15px;
-        font-family: Avenir-Roman;
+        font-family: 'Ubuntu';
     
         .header {
             margin: 0 29px 3px 0;
