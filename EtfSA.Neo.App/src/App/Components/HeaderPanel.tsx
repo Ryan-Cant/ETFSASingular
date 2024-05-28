@@ -2,7 +2,7 @@ import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
 import { AppService, Types } from '../../Services/AppService';
-import logo from "../../assets/img/logo.png";
+import logo from "../../assets/img/ETFSA_On Black.png";
 import hamburger from "../../assets/img/hamburger-icon.svg";
 import { IETViewBase } from '../../Views/ETViewBase';
 import UserStatus from './UserStatus';
@@ -63,7 +63,7 @@ export default class HeaderPanel extends React.Component {
                         </div>
 
                         <div className="app-header-logo">
-                            <img className="header-logo" src={logo} alt="etfSA logo" />
+                            <img className="header-logo" src={logo} alt="etfSA logo" style={{ width: '135px' }}/>
                         </div>
                     </div>}
             </div>
