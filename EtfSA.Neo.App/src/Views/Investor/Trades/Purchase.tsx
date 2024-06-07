@@ -10,6 +10,8 @@ import PurchaseVM from "./PurchaseVM";
 import ClickLink from "../../../App/Components/ClickLink";
 import TradeConfirmationComponent from "../../Registration/Components/TradeConfirmationComponent";
 import BreadCrumb from "../../../App/Components/BreadCrumb";
+import { AppService, Types } from "../../../Services/AppService";
+import { ScreenSize } from "../../../Services/AppLayout";
 
 class PurchaseParams {
     instrumentCode = {};
@@ -23,6 +25,8 @@ EnumHelper.decorateEnum(PaymentType, (d) => {
 @observer
 export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchaseParams> {
     static params = new PurchaseParams();
+
+    private layoutService = AppService.get(Types.Services.AppLayout);
 
     constructor(props: any) {
         super("Buys", PurchaseVM, props);
@@ -73,7 +77,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                 </div>
                 <div className="page-container">
                     <div className="row">
-                        <div className="col-md-9">
+                        <div className="col-md-9 purchase-section">
                             <Neo.Form model={viewModel.tradeRequest} onSubmit={() => viewModel.tradeConfirmation.showHideConfirmationModal()} validationDisplayMode={Validation.DisplayMode.Always}>
                                 <div className="row">
                                     <div className="fieldset-content-box ml-3 col-3" key={viewModel.tradeRequest.meta.investmentTypeID.uniqueID}>
@@ -123,39 +127,40 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                 <hr />
                                 <NeoGrid.Grid items={viewModel.tradeRequest.selectedInstruments} addButton={{ text: "Add Instrument", variant: "info", onClick: () => viewModel.tradeRequest.selectedInstruments.addNew() }} className="mb-1">
                                     {(item, meta) => (
-                                        <NeoGrid.Row onBlur={async () => (item.instrumentID !== 0 && item.amount > 0) && viewModel.checkAndSaveCart()}>
-                                            <NeoGrid.Column bindContext={item.meta.instrumentID} className="column-width-30" label={"Instrument"} alignment={"left"}>
-                                                <Neo.AutoCompleteDropDown
-                                                    items={viewModel.availableInstruments}
-                                                    bind={item.meta.instrumentID}
-                                                    bindDisplay={item.meta.instrument}
-                                                    displayMember="instrumentName"
-                                                    onItemSelected={() => viewModel.calculateTradeFees()}
-                                                    valueMember="instrumentID"
+                                        
+                                            <NeoGrid.Row onBlur={async () => (item.instrumentID !== 0 && item.amount > 0) && viewModel.checkAndSaveCart()}>
+                                                <NeoGrid.Column bindContext={item.meta.instrumentID} className="column-width-30" label={"Instrument"} alignment={"left"}>
+                                                    <Neo.AutoCompleteDropDown
+                                                        items={viewModel.availableInstruments}
+                                                        bind={item.meta.instrumentID}
+                                                        bindDisplay={item.meta.instrument}
+                                                        displayMember="instrumentName"
+                                                        onItemSelected={() => viewModel.calculateTradeFees()}
+                                                        valueMember="instrumentID"
+                                                    />
+                                                </NeoGrid.Column>                                              
+                                                <NeoGrid.Column
+                                                    bind={meta.amount} numProps={{ format: Misc.NumberFormat.CurrencyDecimals, currencySymbol: "R" }}
+                                                    width={this.layoutService.currentScreenSize >= ScreenSize.Medium ? "20%" : "30%"}
+                                                    label="Amount"
+                                                    disabled={item.instrumentID === null}
+                                                    onChange={() => viewModel.calculateTradeFees()}
                                                 />
-                                            </NeoGrid.Column>
-                                            <NeoGrid.Column
-                                                bind={meta.amount} numProps={{ format: Misc.NumberFormat.CurrencyDecimals, currencySymbol: "R" }}
-                                                width={"20%"}
-                                                label="Amount"
-                                                disabled={item.instrumentID === null}
-                                                onChange={() => viewModel.calculateTradeFees()}
-                                            />
-                                            <NeoGrid.Column
-                                                display={meta.estimatedUnits}
-                                                width={"15%"}
-                                                label="Est. Units"
-                                                numProps={{ format: Misc.NumberFormat.NoDecimals, zeroText: "-" }}
-                                            />
-                                            <NeoGrid.ButtonColumn
-                                                showDelete
-                                                onClick={() => viewModel.deleteCartDetail(item.meta.instrumentID.value)}
-                                                buttonSize="sm"
-                                            />
-                                        </NeoGrid.Row>
+                                                <NeoGrid.Column
+                                                    display={meta.estimatedUnits}
+                                                    width={"15%"}
+                                                    label="Est. Units"
+                                                    numProps={{ format: Misc.NumberFormat.NoDecimals, zeroText: "-" }}
+                                                />
+                                                <NeoGrid.ButtonColumn
+                                                    showDelete
+                                                    onClick={() => viewModel.deleteCartDetail(item.meta.instrumentID.value)}
+                                                    buttonSize="sm"
+                                                />
+                                            </NeoGrid.Row>                                       
                                     )}
                                 </NeoGrid.Grid>
-                                <div className="mb-3 ml-4">
+                                <div className="mb-3">
                                     {(viewModel.tradeRequest.investmentTypeID === InvestmentType.RecurringInvestment && viewModel.recurringTradeRequest) &&
                                         <div className="row">
                                             <div className="content-box col-md-11 ml-4 mb-3 mt-2">
@@ -168,10 +173,16 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                         <TradeCostDetails tradeFees={viewModel.tradeRequest.tradeFees} />
                                     </div>
                                     <hr />
-                                    <div className="row" style={{ paddingBottom: "Inherit" }}>
+                                    <div className="row-breakdown" style={{ paddingBottom: "Inherit" }}>
                                         <div className="col-8">Estimated Final Amount:</div>
                                         <div className="col-4 text-right">{NumberUtils.format(viewModel.tradeRequest.estimatedFinalAmount, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
                                     </div>
+
+                                    {this.layoutService.currentScreenSize < ScreenSize.Medium &&
+                                        <div className="content-box">
+                                            <label>Total Purchase Amount</label>
+                                            <div>{NumberUtils.format(viewModel.tradeRequest.totalPurchaseAmount, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
+                                        </div>}
                                 </div>
                                 <div className="text-right">
                                     <Neo.Button
@@ -184,11 +195,12 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                 </div>
                             </Neo.Form>
                         </div>
-                        <div className="col-md-3 mb-3">
-                            <div className="content-box">
-                                <label>Total Purchase Amount</label>
-                                <div>{NumberUtils.format(viewModel.tradeRequest.totalPurchaseAmount, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
-                            </div>
+                        <div className="col-md-3 mb-3 total-amounts">
+                            {this.layoutService.currentScreenSize >= ScreenSize.Medium &&
+                                <div className="content-box">
+                                    <label>Total Purchase Amount</label>
+                                    <div>{NumberUtils.format(viewModel.tradeRequest.totalPurchaseAmount, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
+                                </div>}
                         </div>
                     </div>
                 </div>

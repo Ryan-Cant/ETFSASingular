@@ -35,11 +35,46 @@
         margin-left: 0;
         margin-right: 0;
       }
+
+      @media only screen and (max-width: 1023px) {
+        >:first-child {
+          padding: 10px 15px 20px 0px;
+          width: 100%;
+          font-size: 20px;
+        }
+
+        >:nth-child(2) {
+          display: inline-block;
+          padding: 20px 0px;
+          border-bottom: none;
+          width: 100%;
+        }
+      }
+
+      @media only screen and (min-width: 821px) and (max-width: 1024px) {
+         >:nth-child(2) {
+          padding: 15px 0px;
+        }
+
+        .product-list {
+          padding-left: 0px;
+        }
+      }
     }
 
     .product-list {
       min-height: 38vh;
       padding-left: 80px;
+    }
+
+    @media only screen and (max-width: 821px) {
+      .product-list {
+        min-height: auto;
+        padding-left: 20px;
+        padding-right: 20px;
+        margin-top: 50px;
+        border-top: solid 1px #d4d6e2;
+      }   
     }
 
     .no-results {
@@ -50,7 +85,8 @@
       align-items: center;
 
       img {
-        height: 120px;
+        height: 5vh;
+        margin: 10px;
       }
 
       p {
@@ -67,10 +103,20 @@
     font-size: 1rem;
   }
 
+  @media only screen and (min-width: 576px) and (max-width: 1023px) {
+    select {
+      width: 285px;
+    }
+
+    .react-select-bs__control {
+      width: 285px;
+    }
+  }
+
   .react-select-bs__control {
     min-height: calc(1.5em + 1.75rem + 3px) !important;
     border-radius: 7px !important;
-    padding-left: 0.375rem;
+    padding-left: 2px;
   }
 
   .react-select-bs__placeholder {
@@ -85,9 +131,12 @@
     color: white !important;
   }
 
+  .css-g1d714-ValueContainer {
+    flex-wrap: nowrap;
+}
+
   .clear-filters {
     width: 50px;
-    margin: 2px;
     background: #f5f5f5;
     padding: 14px;
     border-radius: 7px;
@@ -130,6 +179,7 @@
 
     .information-wrapper {
       position: relative;
+      width: 100%;
 
       .description {
         width: 205px;
@@ -141,7 +191,7 @@
         display: grid;
         grid-template-columns: 1fr 24px;
         align-items: center;
-        max-width: 245px;
+        width: 100%;
 
         .title {
           position: relative;
@@ -176,7 +226,7 @@
       padding: 8px 20px;
       margin-top: -11px;
       border-bottom-left-radius: 11px;
-      margin-left: 201px;
+      right: -1px;
       font-weight: bold;
       width: 66px;
       border: 1px solid #dadada;
@@ -188,7 +238,8 @@
       padding: 8px 8px;
       margin-top: -9px;
       border-top-left-radius: 11px;
-      margin-left: 201px;
+      right: -1px;
+      bottom: -1px;
       font-weight: bold;
       width: 66px;
       border: 1px solid #dadada;
@@ -231,6 +282,13 @@
     h4 {
       font-size: 1.2em;
       white-space: nowrap;
+    }
+  }
+
+  @media only screen and (max-width: 1023px) {
+    .product {
+      width: 100%;
+      margin: 30px 0px;
     }
   }
 }

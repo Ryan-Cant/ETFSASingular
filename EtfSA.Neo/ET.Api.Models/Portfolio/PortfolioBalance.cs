@@ -46,6 +46,10 @@
       public bool IsCashInstrument { get; set; }
 
       public bool IsTradeable { get; set; }
+
+      public bool IsModelPortfolio { get; set; }
+
+      public bool HasGraphDataAvailable { get; set; }
     }
   }
 }

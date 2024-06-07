@@ -60,6 +60,15 @@
           }
       }
 
+      window.onload = function () {
+      if (screen.width < 480) {
+          var metaViewport = document.querySelector('meta[name="viewport"]');
+          if (metaViewport) {
+              metaViewport.setAttribute('content', 'width=480, user-scalable=no');
+          }
+      }
+    }
+
     </script>
   </body>
 </html>

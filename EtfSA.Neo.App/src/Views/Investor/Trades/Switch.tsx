@@ -6,6 +6,8 @@ import NumberUtils from "@singularsystems/neo-core/dist/NumberUtils";
 import { Misc } from "@singularsystems/neo-core";
 import TradeCostDetails from "../Components/TradeCostDetails";
 import { Switch } from "../../../Models/Base/TradeRequest";
+import { AppService, Types } from "../../../Services/AppService";
+import { ScreenSize } from '../../../Services/AppLayout';
 
 interface ISwitchProps {
     viewModel: SwitchVM;
@@ -13,6 +15,8 @@ interface ISwitchProps {
 
 @observer
 export default class SwitchComponent extends React.Component<ISwitchProps> {
+    private layoutService = AppService.get(Types.Services.AppLayout);
+
 
     public render() {
         const viewModel = this.props.viewModel;
@@ -36,6 +40,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                     <NeoGrid.Grid items={viewModel.currentSwitch.switchToInstrumentDetails}
                                         addButton={{
                                             text: "Add Instrument",
+                                            size: "sm",
                                             disabled: amountExceedsAvailable,
                                             tooltip: amountExceedsAvailable ? "The total withdrawal amount exceeds the available holdings. Please enter lower amounts." : ""
                                         }}
@@ -59,7 +64,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                                 <NeoGrid.Column
                                                     bind={meta.percentage}
                                                     numProps={{ format: Misc.NumberFormat.PercentDecimals }}
-                                                    width={"20%"}
+                                                    width={this.layoutService.currentScreenSize >= ScreenSize.Medium ? "20%" : "30%"}
                                                     label="%"
                                                     hidden={viewModel.isPercentage}
                                                     disabled={viewModel.checkInstrumentInd(item, viewModel.isPercentage)}
@@ -68,7 +73,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                                 <NeoGrid.Column
                                                     bind={meta.amount}
                                                     numProps={{ format: Misc.NumberFormat.CurrencyDecimals, currencySymbol: "R" }}
-                                                    width={"20%"}
+                                                    width={this.layoutService.currentScreenSize >= ScreenSize.Medium ? "20%" : "30%"}
                                                     label="Amount"
                                                     disabled={viewModel.checkInstrumentInd(item, !viewModel.isPercentage)}
                                                     onChange={() => viewModel.recalculateSwitch(item)}
@@ -92,7 +97,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
 
                                     <hr />
 
-                                    <div className="row" style={{ paddingBottom: "Inherit" }}>
+                                    <div className="row-breakdown" style={{ paddingBottom: "Inherit" }}>
                                         <div className="col-8">Estimated Final Amount:</div>
                                         <div className="col-4 text-right">{NumberUtils.format(viewModel.currentSwitch.amount - viewModel.currentSwitch.tradeFees.totalFees, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
                                     </div>
@@ -104,10 +109,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                 </div>
 
                             </Neo.Form>
-                        </div>
-
-                        <div className="order-first order-md-2 col-md-3 mb-3">
-                            <div className="content-box">
+                            {this.layoutService.currentScreenSize < ScreenSize.Medium && <div className="content-box">
                                 <label>Available Holdings</label>
                                 <div>{NumberUtils.format(viewModel.currentSwitch.valueAvailable ?? 0, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
                                 <hr />
@@ -121,7 +123,26 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                 <label>Total Switch Amount</label>
                                 <div className={amountExceedsAvailable ? "error-text" : ""}>
                                     {NumberUtils.format(viewModel.currentSwitch.amount ?? 0, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
-                            </div>
+                            </div>}
+
+                        </div>
+
+                        <div className="order-first order-md-2 col-md-3 mb-3 total-amounts">
+                            {this.layoutService.currentScreenSize >= ScreenSize.Medium && <div className="content-box">
+                                <label>Available Holdings</label>
+                                <div>{NumberUtils.format(viewModel.currentSwitch.valueAvailable ?? 0, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
+                                <hr />
+                                {!viewModel.isPercentage &&
+                                    <div>
+                                        <label>Total Switch %</label>
+                                        <div className={amountExceedsAvailable ? "error-text" : ""}>
+                                            {NumberUtils.format(viewModel.totalPercentage ?? 0, Misc.NumberFormat.PercentDecimals, "%")}</div>
+                                        <hr />
+                                    </div>}
+                                <label>Total Switch Amount</label>
+                                <div className={amountExceedsAvailable ? "error-text" : ""}>
+                                    {NumberUtils.format(viewModel.currentSwitch.amount ?? 0, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
+                            </div>}
                         </div>
                     </div>
                 </div>

@@ -47,12 +47,15 @@ export default class ETPGrid extends React.Component<IETPGridComponentProps> {
                                 </NeoGrid.Column>
                                 <NeoGrid.Column label="ETP Name" display={meta.instrument} className="color-highlight" />
                                 <NeoGrid.Column label="Units" display={meta.unitsAvailable} numProps={{ formatString: "#,##0.##" }} />
-                                <NeoGrid.Column label="Share Price" display={meta.price} numProps={{ currencySymbol: "R" }} hideBelow="md" />
+                                <NeoGrid.Column label="Share Price" display={meta.price} numProps={{ currencySymbol: "R", zeroText: "-" }} hideBelow="md" />
                                 <NeoGrid.Column label="Pending Trade (R)" display={meta.valuePending} numProps={{ currencySymbol: "R", zeroText: "-" }} className="color-alt" hideBelow="md" />
                                 <NeoGrid.Column label="Total Value (R)" display={meta.valueInclPending} numProps={{ currencySymbol: "R", zeroText: "-" }} className="color-alt" hideBelow="md" />
                                 <NeoGrid.Column label="Value Available (R)" display={meta.availableValueInclPending} numProps={{ currencySymbol: "R", zeroText: "-" }} className="color-alt" />
                                 <NeoGrid.Column alignment="center" hideBelow="lg">
-                                    <Neo.Button isOutline onClick={() => viewModel.showInstrumentGraphData(item.instrumentCode)}>View Graph</Neo.Button>
+                                    <Neo.Button 
+                                        isOutline 
+                                        disabled={!item.hasGraphDataAvailable}
+                                        onClick={() => viewModel.showInstrumentGraphData(item.instrumentCode, item.isModelPortfolio)}>View Graph</Neo.Button>
                                 </NeoGrid.Column>
                                 <NeoGrid.ButtonColumn>
                                     <Neo.Button isOutline disabled={!isFicad || !isReadyToInvest || !item.isTradeable}
