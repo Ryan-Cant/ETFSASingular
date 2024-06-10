@@ -184,6 +184,10 @@ export class Sale extends APIModelBase {
     @Attributes.NoTracking()
     public valueAvailable: number = 0;
 
+    get isAboveThreshold() : boolean {
+        return this.amount >= (this.valueAvailable * 0.9) && this.amount <= this.valueAvailable
+    }
+
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
 
@@ -233,6 +237,10 @@ export class Switch extends APIModelBase {
     @Attributes.NoTracking()
     public hasTradeCosts: boolean = true;
 
+    get isAboveThreshold() : boolean {
+        return this.amount >= (this.valueAvailable * 0.9) && this.amount <= this.valueAvailable
+    }
+    
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
 

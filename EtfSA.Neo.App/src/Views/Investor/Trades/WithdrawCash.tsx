@@ -39,6 +39,7 @@ export default class WithdrawCash extends React.Component<IWithdrawCashProps> {
                                 numProps={{ format: Misc.NumberFormat.CurrencyDecimals, currencySymbol: "R"}}
                                 onChange={() => viewModel.setTransactionFees()}/>
 
+                                {(viewModel.currentSale.isAboveThreshold && !viewModel.isWithdrawAll)&& <div className="row col-12 warning-text pb-2">Please note a sale of over 90% of your holdings will lead to a 100% withdrawal</div>}
                                 <div className="link-smaller text-right pb-2">
                                     <Neo.Link onClick={() => viewModel.withdrawAvailableUnits()}>{viewModel.isWithdrawAll ? "ENTER SPECIFIC AMOUNT" : "WITHDRAW ALL"}</Neo.Link>
                                 </div>
