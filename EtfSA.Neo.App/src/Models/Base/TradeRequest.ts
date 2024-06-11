@@ -185,7 +185,7 @@ export class Sale extends APIModelBase {
     public valueAvailable: number = 0;
 
     get isAboveThreshold() : boolean {
-        return this.amount >= (this.valueAvailable * 0.9) && this.amount <= this.valueAvailable
+        return this.amount >= (this.valueAvailable * 0.9) && this.amount <= this.valueAvailable;
     }
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
@@ -238,7 +238,7 @@ export class Switch extends APIModelBase {
     public hasTradeCosts: boolean = true;
 
     get isAboveThreshold() : boolean {
-        return this.amount >= (this.valueAvailable * 0.9) && this.amount <= this.valueAvailable
+        return this.amount >= (this.valueAvailable * 0.9) && this.amount <= this.valueAvailable;
     }
     
     protected addBusinessRules(rules: Validation.Rules<this>) {
