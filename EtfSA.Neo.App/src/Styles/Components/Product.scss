@@ -8,6 +8,25 @@
     padding: 15px 0;
   }
 
+  @media only screen and (max-width: 821px) {
+    .header {
+      display: block;
+    }   
+
+    .product-button {
+      width: 45%;
+      margin-right: 0px !important;
+    }
+
+    .product-button-container {
+      display: flex;
+      margin-top: 15px;
+      width: 100%;
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
   .title {
     font-size: 28px;
     font-weight: bold;

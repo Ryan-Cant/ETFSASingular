@@ -151,6 +151,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                                     width={"15%"}
                                                     label="Est. Units"
                                                     numProps={{ format: Misc.NumberFormat.NoDecimals, zeroText: "-" }}
+                                                    hidden={this.layoutService.currentScreenSize < ScreenSize.Medium}
                                                 />
                                                 <NeoGrid.ButtonColumn
                                                     showDelete

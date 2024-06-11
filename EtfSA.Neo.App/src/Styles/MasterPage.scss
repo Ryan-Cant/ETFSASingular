@@ -67,9 +67,8 @@ div.container-xl {
     .app-header-logo {
         position: absolute;
         text-align: center;
-        top: 45px;
+        top: 5px;
         z-index: 2;
-        left: calc(50% - 170px);
         width: 170px;
         height: 70px;
         padding: 18px;
@@ -131,11 +130,11 @@ div.bread-crumb {
     .app-footer-content {
         padding-top: 12px;
         img.footer-logo {
-            max-width: 136px;
+            max-width: 120px;
         }
 
         .col-footer-content {
-            padding-top: 0.75rem;
+            align-content: center;
         }
     }
 }
@@ -180,9 +179,23 @@ div.toast-container {
     .app-footer {
         font-size: 12px;
     }
+
+    .app-header-logo {
+        left: 45px;
+    }
+
+    .col-footer-content {
+        margin-top: 5px;
+        text-align: center;
+        max-width: fit-content;
+    }
 }
 
-@include media-breakpoint-down(xs) {}
+@include media-breakpoint-down(xs) {
+    .app-header-logo {
+        left: 45px;
+    }
+}
 
 .neo-file-drop {
     border-radius: 8px;
@@ -305,6 +318,10 @@ div.toast-container {
     i {
         font-size: 20px;
     }
+}
+
+.icon-btn-block {
+    display: block;
 }
 
 .download-report-btn {
