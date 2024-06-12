@@ -30,10 +30,10 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
             <div className="product-container">
                 <div className="header">
                     <BreadCrumb rootItem={{ label: "Home", link: "/" }} />
-                    <div ref={this.containerRef}>
+                    <div className ="product-button-container" ref={this.containerRef}>
                         <Neo.Button
                             variant="info"
-                            className="mr-2"
+                            className="mr-md-2 product-button"
                             onClick={() =>
                                 window.open(`${viewModel.researchPageUrl}`, "_blank")
                             }>
@@ -41,9 +41,10 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
                         </Neo.Button>
                         <Neo.Button
                             variant="info"
+                            className="product-button"
                             onMouseOver={() => { this.viewModel.showPopover = true }}
                             onClick={() => this.navigation.navigateToView(PurchaseView, { instrumentCode: "none" })}>
-                            <div className="icon-btn">
+                            <div className="icon-btn-block">
                                 <i className="fa fa-shopping-cart mr-2" />
                                 <span>{NumberUtils.format(this.viewModel.totalCartAmount, Misc.NumberFormat.CurrencyDecimals, "R")}</span>
                             </div>

@@ -31,7 +31,7 @@ export default class Footer extends React.Component {
                 <div className="app-footer-divider"></div>
                 
                 <div className="app-footer-content container">
-                    <div className="row">
+                    <div className="row flex-centered">
                         <div className="col-6 col-md-4 order-2 order-md-1 col-footer-content ">
                             <span>© {new Date().getFullYear()} ETFSA. All rights reserved.</span>
                         </div>

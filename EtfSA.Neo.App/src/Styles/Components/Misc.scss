@@ -150,6 +150,12 @@ div.form-group {
         margin-right: -7px;
         margin-left: -7px;
     }
+    
+    .flex-centered {
+        display: flex;
+        align-items: center;
+        flex-flow: column;
+    }
 
     .fieldset-content-box {
         max-width: 100%;
