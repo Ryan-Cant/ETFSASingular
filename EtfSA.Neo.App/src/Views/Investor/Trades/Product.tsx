@@ -33,7 +33,7 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
                     <div className ="product-button-container" ref={this.containerRef}>
                         <Neo.Button
                             variant="info"
-                            className="mr-2 product-button"
+                            className="mr-md-2 product-button"
                             onClick={() =>
                                 window.open(`${viewModel.researchPageUrl}`, "_blank")
                             }>
@@ -41,7 +41,7 @@ export default class ProductView extends Views.ViewBase<ProductsVM> {
                         </Neo.Button>
                         <Neo.Button
                             variant="info"
-                            className="mr-2 product-button"
+                            className="product-button"
                             onMouseOver={() => { this.viewModel.showPopover = true }}
                             onClick={() => this.navigation.navigateToView(PurchaseView, { instrumentCode: "none" })}>
                             <div className="icon-btn-block">
