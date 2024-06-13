@@ -75,6 +75,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                                     numProps={{ format: Misc.NumberFormat.CurrencyDecimals, currencySymbol: "R" }}
                                                     width={this.layoutService.currentScreenSize >= ScreenSize.Medium ? "20%" : "30%"}
                                                     label="Amount"
+                                                    hidden={!viewModel.isPercentage && this.layoutService.currentScreenSize <= ScreenSize.Medium}
                                                     disabled={viewModel.checkInstrumentInd(item, !viewModel.isPercentage)}
                                                     onChange={() => viewModel.recalculateSwitch(item)}
                                                 />
@@ -82,7 +83,8 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                                     display={meta.estimatedUnits}
                                                     numProps={{ format: Misc.NumberFormat.NoDecimals, zeroText: "-" }}
                                                     width={"15%"}
-                                                    label="Est. Units" />
+                                                    label="Est. Units" 
+                                                    hideBelow='md'/>
                                                 <NeoGrid.ButtonColumn showDelete onClick={() => viewModel.recalculateSwitch(item)} buttonSize="sm" />
                                             </NeoGrid.Row>
                                         )}

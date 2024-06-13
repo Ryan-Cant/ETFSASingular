@@ -50,6 +50,10 @@ export default class HeaderPanel extends React.Component {
                                 <img src={hamburger} alt="" />
                             </div>
 
+                            <div className="app-header-logo">
+                                <img className="header-logo" src={logo} alt="etfSA logo" style={{ width: '135px' }}/>
+                            </div>
+
                             <div className="app-header-end">
                                 <UserStatus />
                             </div>
@@ -62,9 +66,6 @@ export default class HeaderPanel extends React.Component {
                             <UserInformationPanel />
                         </div>
 
-                        <div className="app-header-logo">
-                            <img className="header-logo" src={logo} alt="etfSA logo" style={{ width: '135px' }}/>
-                        </div>
                     </div>}
             </div>
         )
