@@ -47,6 +47,11 @@
         font-weight: bolder;
     }
 
+    .warning-text {
+        color: #b7872a;
+        font-weight: bolder;
+    }
+
     .title {
         font-size: 28px;
         font-weight: bold;
@@ -62,7 +67,6 @@
         }
     }
 }
-
 
 .transaction-page {
     @media (min-width: 768px) and (max-width: 1023px) {

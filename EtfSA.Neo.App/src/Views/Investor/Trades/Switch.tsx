@@ -92,6 +92,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                 </div>
 
                                 <div className="mb-3 ml-4">
+                                {viewModel.currentSwitch.isAboveThreshold && <div className="warning-text pb-2">Please note a switch of over 90% of your holdings will lead to a 100% switch</div>}
                                     <div hidden={!viewModel.hasTradeCosts}>
                                         <h4>Total Costs for this Transaction</h4>
                                         <TradeCostDetails tradeFees={viewModel.currentSwitch.tradeFees} />
