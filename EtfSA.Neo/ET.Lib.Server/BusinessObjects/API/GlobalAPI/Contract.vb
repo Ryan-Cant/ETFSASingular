@@ -242,12 +242,6 @@ Namespace API.GlobalAPI
             ib.PriceDate = portfolio_values.unit_values.elements(0).price_date
           End If
 
-          With ib
-            For Each unit_values In portfolio_values.unit_values.elements
-              'Cannot set .InstrumentCode as this is a grouping of multiple instruments
-              .UnitsAvailable += unit_values.units.number
-            Next
-          End With
           pb.Instruments.Add(ib)
         End If
       Next
