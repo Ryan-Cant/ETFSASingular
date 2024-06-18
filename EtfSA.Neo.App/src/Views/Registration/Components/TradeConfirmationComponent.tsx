@@ -129,7 +129,7 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
                     <hr />
                     <Neo.GridLayout md={1} rows={5}>
                         <p className='message'>Your account will be debited with an estimated {message.amountInRands} {message.debitFrequency}. You will be notified when your investment has been completed.</p>
-                        <Neo.FormGroup bind={viewModel.tradeRequest.meta.hasAcceptedTermsAndConditions} label="I have read and understood the information application to this/these ETFs" />
+                        <Neo.FormGroup bind={viewModel.tradeRequest.meta.hasAcceptedTermsAndConditions} label="I have read and understood the information application to this/these investment(s)" />
                         <Neo.FormGroup bind={viewModel.tradeRequest.meta.hasAcceptedDebitOrderAuthority} label={"I have read and accepted the "}
                             append={<label className="custom-control-append-label"><ClickLink onClick={() => this.props.tradeConfirmationVM.downloadMaintenanceDocument(MaintenanceDocumentType.DebitOrderAuthority)}>debit order authority</ClickLink></label>} />
                         <hr />
@@ -194,7 +194,7 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
                     </NeoGrid.Grid>
                     <Neo.GridLayout md={1} rows={5}>
                         <p className='message'>After you have confirmed this trade, banking details will be provided to deposit funds</p>
-                        <Neo.FormGroup bind={viewModel.tradeRequest.meta.hasAcceptedTermsAndConditions} label="I have read and understood the information applicable to this/these ETFs" />
+                        <Neo.FormGroup bind={viewModel.tradeRequest.meta.hasAcceptedTermsAndConditions} label="I have read and understood the information applicable to this/these investment(s)" />
                     </Neo.GridLayout>
                 </Neo.Form>
             </Neo.Modal>

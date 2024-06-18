@@ -75,6 +75,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                                     numProps={{ format: Misc.NumberFormat.CurrencyDecimals, currencySymbol: "R" }}
                                                     width={this.layoutService.currentScreenSize >= ScreenSize.Medium ? "20%" : "30%"}
                                                     label="Amount"
+                                                    hidden={!viewModel.isPercentage && this.layoutService.currentScreenSize <= ScreenSize.Medium}
                                                     disabled={viewModel.checkInstrumentInd(item, !viewModel.isPercentage)}
                                                     onChange={() => viewModel.recalculateSwitch(item)}
                                                 />
@@ -82,7 +83,8 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                                     display={meta.estimatedUnits}
                                                     numProps={{ format: Misc.NumberFormat.NoDecimals, zeroText: "-" }}
                                                     width={"15%"}
-                                                    label="Est. Units" />
+                                                    label="Est. Units" 
+                                                    hideBelow='md'/>
                                                 <NeoGrid.ButtonColumn showDelete onClick={() => viewModel.recalculateSwitch(item)} buttonSize="sm" />
                                             </NeoGrid.Row>
                                         )}
@@ -90,6 +92,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                 </div>
 
                                 <div className="mb-3 ml-4">
+                                {viewModel.currentSwitch.isAboveThreshold && <div className="warning-text pb-2">Please note a switch of over 90% of your holdings will lead to a 100% switch</div>}
                                     <div hidden={!viewModel.hasTradeCosts}>
                                         <h4>Total Costs for this Transaction</h4>
                                         <TradeCostDetails tradeFees={viewModel.currentSwitch.tradeFees} />

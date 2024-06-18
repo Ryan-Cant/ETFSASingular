@@ -8,6 +8,24 @@
     padding: 15px 0;
   }
 
+  @media only screen and (max-width: 821px) {
+    .header {
+      display: block;
+    }   
+
+    .product-button {
+      width: 45%;
+    }
+
+    .product-button-container {
+      display: flex;
+      margin-top: 15px;
+      width: 100%;
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
   .title {
     font-size: 28px;
     font-weight: bold;
@@ -127,7 +145,7 @@
   }
 
   .react-select-bs__multi-value__label {
-    background-color: #a22a24;
+    background-color: #ba2840;
     color: white !important;
   }
 

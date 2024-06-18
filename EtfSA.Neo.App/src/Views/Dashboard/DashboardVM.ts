@@ -42,22 +42,23 @@ export default class DashboardVM extends ETInvestorVMBase {
     public switchVM: SwitchVM | null = null;
     public statementCriteria: StatementCriteria | null = null;
     public readonly shareCashZAR = "SHARECASHZAR";
-    public portfolioData = this.investorService.portfolioData;
+    
     public instrumentGraphTask = AppService.get(Types.Neo.TaskRunner);
 
     public async initialise() { }
 
     public showInstrumentGraphData(instrumentCode: string, isModelPortfolio: boolean = false) {
-        
-        if (this.portfolioData) {
+        let portfolioData = this.investorService.portfolioData;
+
+        if (portfolioData) {
             if (isModelPortfolio) {
-                instrumentCode = this.portfolioData.getInstrumentName(instrumentCode) ?? '';
+                instrumentCode = portfolioData.getInstrumentName(instrumentCode) ?? '';
             }
 
             if (instrumentCode) {
-                this.instrumentGraphData = this.portfolioData!.getGraphData(instrumentCode);
+                this.instrumentGraphData = portfolioData!.getGraphData(instrumentCode);
                 this.instrumentGraphCriteria.seriesId = instrumentCode;
-                this.instrumentGraphCriteria.timeRange = this.portfolioData.graphCriteria.timeRange;
+                this.instrumentGraphCriteria.timeRange = portfolioData.graphCriteria.timeRange;
             }
         }
 
@@ -69,7 +70,7 @@ export default class DashboardVM extends ETInvestorVMBase {
     public async setLineGraphTimeRange(timeRange: TimeRange) {
         if (timeRange !== this.instrumentGraphCriteria.timeRange) {
             this.instrumentGraphCriteria.timeRange = timeRange;
-            this.instrumentGraphData = await this.portfolioData!.getGraphDataForInstrument(this.instrumentGraphTask, this.instrumentGraphCriteria)
+            this.instrumentGraphData = await this.investorService.portfolioData!.getGraphDataForInstrument(this.instrumentGraphTask, this.instrumentGraphCriteria)
         }   
     }
 

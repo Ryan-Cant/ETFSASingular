@@ -71,7 +71,7 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
             } else {
                 this.setEmptyTransaction();
             }
-        }    
+        }
     }
 
     public setBankDetails(){

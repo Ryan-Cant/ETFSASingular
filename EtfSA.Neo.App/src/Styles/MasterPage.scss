@@ -1,22 +1,17 @@
-@font-face {
-    font-family: "Avenir-Roman";
-    src: url(../assets/fonts/avenir-roman.ttf) format("truetype");
-}
-
 body {
-    font-family: Avenir-Roman;
+    font-family: 'Ubuntu';
     font-size: 15px;
     color: $text-color;
 }
 
 a {
-    color: $etfSA-red-primary;
+    color: $etfSA-black-primary;
     font-size: 14px;
     transition: all .3s ease-in-out;
     position: relative;
 
     &:hover {
-        color: $etfSA-red-primary;
+        color: $etfSA-black-primary;
         text-decoration: none;
         animation: animateLink 1s normal;
     }
@@ -56,7 +51,7 @@ div.container-xl {
 }
 
 .app-header-panel {
-    background-color: $etfSA-red-primary;
+    background-color: $etfSA-black-primary;
     color: #fff;
     height: 80px;
     z-index: 1;
@@ -71,10 +66,14 @@ div.container-xl {
 
     .app-header-logo {
         position: absolute;
-        text-align: center;
-        top: 35px;
+        text-align: left;
+        top: 5px;
         z-index: 2;
-        left: calc(50% - 48px);
+        width: 170px;
+        height: 70px;
+        padding-top: 18px;
+        padding-bottom: 18px;
+        background: $etfSA-black-primary;
     }
 
     .app-header-end {
@@ -117,6 +116,7 @@ div.bread-crumb {
 
 .app-footer {
     padding-bottom: 0.5rem;
+    padding-top: 1.5rem;
 
     .app-footer-divider {
         border-bottom: 1px solid #d2d5e1;
@@ -129,12 +129,13 @@ div.bread-crumb {
     }
 
     .app-footer-content {
+        padding-top: 12px;
         img.footer-logo {
-            max-width: 136px;
+            max-width: 65px;
         }
 
         .col-footer-content {
-            padding-top: 0.75rem;
+            align-content: center;
         }
     }
 }
@@ -179,9 +180,23 @@ div.toast-container {
     .app-footer {
         font-size: 12px;
     }
+
+    .app-header-logo {
+        left: 45px;
+    }
+
+    .col-footer-content {
+        margin-top: 5px;
+        text-align: center;
+        max-width: fit-content;
+    }
 }
 
-@include media-breakpoint-down(xs) {}
+@include media-breakpoint-down(xs) {
+    .app-header-logo {
+        left: 45px;
+    }
+}
 
 .neo-file-drop {
     border-radius: 8px;
@@ -304,6 +319,10 @@ div.toast-container {
     i {
         font-size: 20px;
     }
+}
+
+.icon-btn-block {
+    display: block;
 }
 
 .download-report-btn {

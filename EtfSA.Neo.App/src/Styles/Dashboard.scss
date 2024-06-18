@@ -32,7 +32,8 @@
 
     @media (max-width: 768px) {
         .dashboard-top-right {
-            justify-content: flex-start
+            width: 100%;
+            place-content: center;
         }
     }
 }
@@ -40,6 +41,8 @@
 @media (max-width: 1023px) {
     .dashboard-header {
         flex-direction: column;
+        padding-left: 10px;
+        padding-right: 10px;
     }
 }
 
