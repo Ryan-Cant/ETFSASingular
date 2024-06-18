@@ -39,10 +39,16 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        flex-wrap: wrap;
     }
 
     .error-text {
         color: #D90000;
+        font-weight: bolder;
+    }
+
+    .warning-text {
+        color: #b7872a;
         font-weight: bolder;
     }
 
@@ -60,4 +66,10 @@
             text-align: right;
         }
     }
+}
+
+.transaction-page {
+    @media (min-width: 768px) and (max-width: 1023px) {
+        margin-left: 15px;
+    } 
 }

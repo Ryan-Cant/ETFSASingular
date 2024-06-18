@@ -29,6 +29,21 @@
             font-size: 20px;
         }
     }
+
+    @media (max-width: 768px) {
+        .dashboard-top-right {
+            width: 100%;
+            place-content: center;
+        }
+    }
+}
+
+@media (max-width: 1023px) {
+    .dashboard-header {
+        flex-direction: column;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
 }
 
 
