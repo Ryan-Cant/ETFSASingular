@@ -283,6 +283,7 @@ Namespace API.GlobalAPI
         .line2 = If(arrAddressLine.Count > 1, arrAddressLine(1), String.Empty)
         .line3 = If(arrAddressLine.Count > 2, arrAddressLine(2), String.Empty)
       End With
+
     End Sub
 
     Public Function PutMethod(IDNo As String, pathName As String) As String
