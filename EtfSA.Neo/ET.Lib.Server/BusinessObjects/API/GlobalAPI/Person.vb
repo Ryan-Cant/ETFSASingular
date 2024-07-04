@@ -270,12 +270,6 @@ Namespace API.GlobalAPI
     Private Sub PrepareAddressLinesforTAU()
       Dim addressLineList As New List(Of String)({Me.physical_address.line1, Me.physical_address.line2, Me.physical_address.line3})
 
-      If String.IsNullOrEmpty(Me.physical_address.line1) Then
-        Me.physical_address.line1 = Me.physical_address.line2
-        Me.physical_address.line2 = Me.physical_address.line3
-        Me.physical_address.line3 = String.Empty
-      End If
-
       Dim arrAddressLine = addressLineList.Where(Function(c) Not String.IsNullOrWhiteSpace(c)).ToArray()
 
       With physical_address
@@ -283,6 +277,12 @@ Namespace API.GlobalAPI
         .line2 = If(arrAddressLine.Count > 1, arrAddressLine(1), String.Empty)
         .line3 = If(arrAddressLine.Count > 2, arrAddressLine(2), String.Empty)
       End With
+
+      If String.IsNullOrEmpty(Me.physical_address.line1) Then
+        Me.physical_address.line1 = Me.physical_address.line2
+        Me.physical_address.line2 = Me.physical_address.line3
+        Me.physical_address.line3 = String.Empty
+      End If
 
     End Sub
 
