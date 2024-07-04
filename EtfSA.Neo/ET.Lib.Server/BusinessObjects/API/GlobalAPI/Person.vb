@@ -269,7 +269,6 @@ Namespace API.GlobalAPI
 
     Private Sub PrepareAddressLinesforTAU()
       Dim addressLineList As New List(Of String)({Me.physical_address.line1, Me.physical_address.line2, Me.physical_address.line3})
-
       Dim arrAddressLine = addressLineList.Where(Function(c) Not String.IsNullOrWhiteSpace(c)).ToArray()
 
       With physical_address
