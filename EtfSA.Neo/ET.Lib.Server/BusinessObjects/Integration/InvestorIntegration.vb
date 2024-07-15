@@ -5,12 +5,10 @@ Imports ET.Api.Models.Instruments
 Imports ET.Api.Models.TradeRequests
 Imports ET.Lib.API
 Imports ET.Lib.API.GlobalAPI.Contract
-Imports ET.Lib.API.GlobalAPI.Contributions
+Imports ET.[Lib].API.GlobalAPI.Models
 Imports ET.Lib.Investors
-Imports ET.[Lib].Investors.[ReadOnly]
 Imports ET.Lib.Maintenance
 Imports ET.[Lib].Security
-
 Namespace Integration
 
   Public Class InvestorIntegration
@@ -411,11 +409,41 @@ Namespace Integration
           Dim rtrl = Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(Portfolio.PortfolioID)
           Dim rtr As Trades.RecurringTradeRequest
 
-          If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
+          If Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
             rtrl = Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Portfolio.PortfolioID, True)
             ' Check that there is only one record returned. Otherwise we have a problem.
-            If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
-              Return Nothing
+            If Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
+              ' fetch the recurring trade request from TAU.
+              ' Create a cancelled recurring trade request in the hub, then create a new recurring trade request 
+
+              Dim Identity = ETWebSecurity.CurrentIdentity()
+              Dim ContractSummary As ContractSummary = Nothing
+
+              Identity.ContractIdMapping.TryGetValue(Portfolio.PortfolioTypeID, ContractSummary)
+              Dim activeContribution = Contribution.GetActiveContribution(ContractSummary.number)
+
+              If activeContribution IsNot Nothing Then
+                With rtrl.AddNew()
+                  .DebitOrderDay = Integer.Parse(activeContribution.contribution_day)
+                  .PortfolioID = Portfolio.PortfolioID
+                  .SourceOfFundsAdditionalInfo = String.Empty
+                  .EndDate = Now
+                  .SubmittedDateTime = Now
+                End With
+
+                For Each element In activeContribution.investable_choice.investable_selections.elements
+                  Dim Instrument = Contribution.GetInstrument(element.investable.text)
+
+                  With rtrl(0).RecurringTradeRequestDetailList.AddNew()
+                    .Amount = Decimal.Parse(activeContribution.next_collection_amount.number) * (element.percentage_allocation.number / 100)
+                    .InstrumentID = Instrument.InstrumentID
+                    .InstrumentName = Instrument.InstrumentName
+                  End With
+                Next
+
+                rtrl.TrySave()
+                rtr = Trades.RecurringTradeRequest.NewRecurringTradeRequest(rtrl(0))
+              End If
             Else
               ' Submitted Active Recurring Trade Request
               ' Dont overwrite, create a new Recurring Trade Request

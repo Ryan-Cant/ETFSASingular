@@ -7,7 +7,10 @@
   using System.Web;
   using System.Web.Http;
   using ET.Api.Models;
+  using ET.Lib;
+  using ET.Lib.API.GlobalAPI.Models;
   using ET.Lib.Security;
+  using static ET.Lib.API.GlobalAPI.Contract;
 
   [RoutePrefix("api/debit-orders")]
   public class RecurringTradeRequestController : APIControllerBase<ET.Lib.Trades.RecurringTradeRequest, ET.Lib.Trades.RecurringTradeRequestList, Models.RecurringTradeRequest>
@@ -20,31 +23,11 @@
     [Route("")]
     public Models.RecurringTradeRequest GetRecurringTradeRequestDetails(int portfolioTypeID)
     {
-      var investorId = Lib.Security.ETWebSecurity.CurrentIdentity().AssertInvestorID();
+      var investorId = ETWebSecurity.CurrentIdentity().AssertInvestorID();
+      var Portfolio = Lib.Integration.InvestorIntegration.GetPortfolioObject(portfolioTypeID);
+      Lib.Trades.RecurringTradeRequestList rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(Portfolio.PortfolioID);
 
-      var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(portfolioTypeID);
-      int? PortfolioID = default;
-      ET.Lib.Trades.RecurringTradeRequestList rtrl;
-
-      if (Portfolio != null)
-      {
-        PortfolioID = Portfolio.PortfolioID;
-        rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(PortfolioID);
-        if (Singular.Misc.IsNullNothingOrEmpty(rtrl) || rtrl.Count == 0)
-        {
-          rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(PortfolioID, true);
-        }
-      }
-      else
-      {
-        rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(null, investorId);
-        if (Singular.Misc.IsNullNothingOrEmpty(rtrl) || rtrl.Count == 0)
-        {
-          rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(null, true, investorId);
-        }
-      }
-
-      var tradeRequest = rtrl.Select(c => new Models.RecurringTradeRequest()
+      var tradeRequest = rtrl?.Select(c => new Models.RecurringTradeRequest()
       {
         PortfolioTypeID = portfolioTypeID,
         DebitOrderDay = c.DebitOrderDay,
@@ -60,10 +43,67 @@
           InstrumentName = c.InstrumentName,
           Amount = c.Amount
         });
+      } else
+      {
+        var Identity = ETWebSecurity.CurrentIdentity();
+        _ = Identity.ContractIdMapping.TryGetValue((int)Portfolio.PortfolioTypeID, out ContractSummary Contract);
+
+        if (Contract != null)
+        {
+          var TAUActiveRecurringTradeRequest = Contribution.GetActiveContribution(Contract.number);
+
+          if (TAUActiveRecurringTradeRequest != null)
+          {
+            tradeRequest = new RecurringTradeRequest
+            {
+              DebitOrderDay = int.Parse(TAUActiveRecurringTradeRequest.contribution_day),
+              PortfolioTypeID = portfolioTypeID,
+              SourceOfFundsAdditionalInfo = string.Empty
+            };
+
+            var recurringTradeRequestDetailList = Lib.Trades.RecurringTradeRequestDetailList.NewRecurringTradeRequestDetailList();
+
+            foreach (var element in TAUActiveRecurringTradeRequest.investable_choice.investable_selections.elements)
+            {
+              var Instrument = GetInstrument(element.investable.text);
+
+              if (Instrument != null)
+              {
+                recurringTradeRequestDetailList.Add(new Lib.Trades.RecurringTradeRequestDetail()
+                {
+                  InstrumentID = Instrument.InstrumentID,
+                  InstrumentName = Instrument.InstrumentName,
+                  Amount = decimal.Parse(TAUActiveRecurringTradeRequest.next_collection_amount.number) * (element.percentage_allocation.number / 100)
+                });
+              }
+            }
+
+            tradeRequest.Instruments = recurringTradeRequestDetailList.Select(c => new Models.RecurringTradeRequestDetail()
+            {
+              InstrumentID = c.InstrumentID.Value,
+              InstrumentName = c.InstrumentName,
+              Amount = c.Amount
+            }); 
+          }
+        }
       }
 
       return tradeRequest;
     }
+
+  private Lib.Maintenance.Instrument GetInstrument(string text)
+  {
+    int startIndex = text.IndexOf('(') + 1;
+    int endIndex = text.IndexOf(')', startIndex);
+
+    if (startIndex > 0 && endIndex > startIndex)
+    {
+      var instrumentCode = text.Substring(startIndex, endIndex - startIndex);
+      return CommonData.Lists.InstrumentList.GetItemByInstrumentCode(instrumentCode);
+    }
+
+    return null;
+  }
 
     /// <summary>
     /// Inserts or Updates the recurring trade request.

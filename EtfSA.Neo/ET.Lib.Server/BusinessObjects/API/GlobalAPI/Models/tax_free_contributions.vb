@@ -1,10 +1,6 @@
-﻿Namespace API.GlobalAPI.Models
+﻿Imports ET.Lib.API.GlobalAPI.Models.Common
 
-  Public Class Link
-    Public Property media_type As String
-    Public Property rel As String
-    Public Property href As String
-  End Class
+Namespace API.GlobalAPI.Models
 
   Public Class Period
     Public Property media_type As String
@@ -28,13 +24,6 @@
     Public Property id As String
     Public Property all_ids As String()
     Public Property text As String
-  End Class
-
-  Public Class Unit
-    Public Property media_type As String
-    Public Property code As String
-    Public Property display_format As String
-    Public Property decimal_places As Integer
   End Class
 
   Public Class Premium

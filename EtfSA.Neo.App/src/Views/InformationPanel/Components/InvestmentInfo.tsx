@@ -74,32 +74,43 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
 
         return (
             <div>
-                <div className="space-between">
-                    <span>Total monthly debit order amount:</span>
-                    <span>{NumberUtils.format(debitOrderDetails.totalDebitOrderAmount, Misc.NumberFormat.CurrencyDecimals)}</span>
-                </div>
-                <div className="mt-3">
-                    <Neo.FormGroupInline
-                        label="Debit order day"
-                        bind={debitOrderDetails.meta.pendingDebitOrderDay}
-                        select={{ itemSource: viewModel.appDataCache.debitOrderDays, onItemSelected: day => this.beginChangeDebitOrderDay(debitOrderDetails, day) }} />
-                </div>
-                <div className="panel-grid-container">
-                    <NeoGrid.Grid items={debitOrderDetails.instruments}>
-                        {(item, meta) => (
-                            <NeoGrid.Row showInHeader={false}>
-                                <NeoGrid.Column display={meta.instrumentName} />
-                                <NeoGrid.Column display={meta.amount} numProps={{ currencySymbol: "R" }} />
-                                <NeoGrid.ButtonColumn
-                                    editButton={{ size: "sm", variant: "primary", onClick: () => viewModel.editDebitOrder(item) }}
-                                    deleteButton={{ size: "sm", onClick: () => this.beginCancelDebitOrder(item) }}>
+                {!debitOrderDetails.hasSentOtp
+                    ? <>
+                        <div className="space-between">
+                            <span>Total monthly debit order amount:</span>
+                            <span>{NumberUtils.format(debitOrderDetails.totalDebitOrderAmount, Misc.NumberFormat.CurrencyDecimals)}</span>
+                        </div>
+                        <div className="mt-3">
+                            <Neo.FormGroupInline
+                                label="Debit order day"
+                                bind={debitOrderDetails.meta.pendingDebitOrderDay}
+                                select={{ itemSource: viewModel.appDataCache.debitOrderDays, onItemSelected: day => this.beginChangeDebitOrderDay(debitOrderDetails, day) }} />
+                        </div>
+                        <div className="panel-grid-container">
+                            <NeoGrid.Grid items={debitOrderDetails.instruments}>
+                                {(item, meta) => (
+                                    <NeoGrid.Row showInHeader={false}>
+                                        <NeoGrid.Column display={meta.instrumentName} />
+                                        <NeoGrid.Column display={meta.amount} numProps={{ currencySymbol: "R" }} />
+                                        <NeoGrid.ButtonColumn
+                                            editButton={{ size: "sm", variant: "primary", onClick: () => viewModel.editDebitOrder(item) }}
+                                            deleteButton={{ size: "sm", onClick: () => this.beginCancelDebitOrder(item) }}>
 
-                                </NeoGrid.ButtonColumn>
-                            </NeoGrid.Row>
-                        )}
-                    </NeoGrid.Grid>
-                </div>
+                                        </NeoGrid.ButtonColumn>
+                                    </NeoGrid.Row>
+                                )}
+                            </NeoGrid.Grid>
+                        </div>
+                    </>
+                    : <Neo.Form model={debitOrderDetails}>
+                        <p>
+                            You have been sent a one time pin. Please enter it below in order to change your debit order.
+                        </p>
+                        <Neo.FormGroup bind={debitOrderDetails.meta.otp} label="One time pin" />
 
+                        <Neo.Button onClick={() => viewModel.changeDebitOrderDay(debitOrderDetails.pendingDebitOrderDay, debitOrderDetails.otp)}>Submit</Neo.Button>
+                    </Neo.Form>
+                }
             </div>);
     }
 
@@ -168,11 +179,16 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
 
             const result = await ModalUtils.showYesNoDismissible(
                 portfolio.portfolioType + " Investment",
-                `Change debit order date to ${day.description}?`);
+                `Change debit order date to ${day.description}?`, async () => {
+                    let opt = await viewModel.taskRunner.waitFor(viewModel.otpService.sendOtp());
+                    if (opt) {
+                        viewModel.changeDebitOrderDay(day.dayOfMonth, opt);
+                    } else {
+                        viewModel.debitOrderDetails!.hasSentOtp = true;
+                    }
+                });
 
-            if (result === Misc.ModalResult.Yes) {
-                viewModel.changeDebitOrderDay(day.dayOfMonth);
-            } else {
+            if (result !== Misc.ModalResult.Yes) {
                 debitOrder.pendingDebitOrderDay = debitOrder.debitOrderDay;
             }
         }

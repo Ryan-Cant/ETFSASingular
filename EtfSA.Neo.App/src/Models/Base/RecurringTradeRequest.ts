@@ -12,7 +12,12 @@ export class RecurringTradeRequest extends PurchaseTradeRequestBase {
 
     public instruments = new List(RecurringTradeRequestDetail);
 
+    public otp: string = "";
     // Client only properties / methods
+
+    public hasSentOtp = false;
+
+    public message: string = "";
 
     public pendingDebitOrderDay: number = 0;
 
@@ -22,6 +27,8 @@ export class RecurringTradeRequest extends PurchaseTradeRequestBase {
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
+        rules.failWhen(c => c.hasSentOtp && !c.otp, "Please enter a one time pin.").onProperties(c => c.otp);
+
     }
 
     protected onDeserialiseCompleted(wasCreated: boolean): void {
