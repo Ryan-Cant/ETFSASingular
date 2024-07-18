@@ -25,7 +25,6 @@ Public Class DefaultVM
   Public Property HasStatisticAccess As Boolean
   Public Property GridList As New List(Of ReportDetail)
 
-
   Protected Overrides Sub Setup()
     GenearteInvestorStatic(GridList)
     MyBase.Setup()
@@ -33,7 +32,6 @@ Public Class DefaultVM
   End Sub
 
   Public Sub GenearteInvestorStatic(ByRef testList As List(Of ReportDetail))
-
     Dim DataSet = Singular.CommandProc.GetDataSet("GetProcs.getInvestorStatistics", {}, {})
     For Each DataRow In DataSet.Tables(0).Rows
       testList.Add(New ReportDetail With {
@@ -41,7 +39,6 @@ Public Class DefaultVM
         .ValuePeriod = DataRow("ValuePeriod"),
         .Value = DataRow("Value")
          })
-
     Next
   End Sub
 
@@ -54,5 +51,3 @@ Public Class ReportDetail
   Public Property ValuePeriod As String
 
 End Class
-
-
