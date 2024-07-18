@@ -140,14 +140,16 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
         return [
             <ClickLink
                 className='text-left'
-                disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingShareCashTransaction}
+                softDisable={!this.viewModel.canTransact(DashboardViewType.Switch, hasPendingShareCashTransaction)}
+                toolTip={this.viewModel.canTransact(DashboardViewType.Switch, hasPendingShareCashTransaction) ? "" : this.viewModel.disabledToolTip }
                 onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{"Reinvest"}
             </ClickLink>,
             <ClickLink
                 className='text-left'
-                disabled={!this.viewModel.investorInfo?.ficaVerified || hasPendingShareCashTransaction}
+                softDisable={!this.viewModel.canTransact(DashboardViewType.Withdrawal, hasPendingShareCashTransaction)}
+                toolTip={this.viewModel.canTransact(DashboardViewType.Withdrawal, hasPendingShareCashTransaction) ? "" : this.viewModel.disabledToolTip }
                 onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Withdrawal, instrumentCode: this.viewModel.shareCashZAR })}>{"Withdraw"}
-            </ClickLink>
+            </ClickLink>,
         ];
     }
 

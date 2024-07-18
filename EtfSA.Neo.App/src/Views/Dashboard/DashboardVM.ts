@@ -7,6 +7,7 @@ import SwitchVM from "../Investor/Trades/SwitchVM";
 import WithdrawCashVM from '../Investor/Trades/WithdrawCashVM';
 import Dashboard from './Dashboard';
 import GraphDataCriteria, { TimeRange } from '../../Models/Portfolio/GraphDataCriteria';
+import TradeCost from '../../Models/Base/TradeCost';
 
 export enum DashboardViewType {
     Withdrawal = "withdrawal",
@@ -30,7 +31,8 @@ export default class DashboardVM extends ETInvestorVMBase {
         public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
         public reportingApiClient = AppService.get(Types.ApiClients.ReportingApiClient),
         public investorService = AppService.get(Types.Services.CurrentInvestorService),
-        public portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient)
+        public portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
+        public catalogueApiClient = AppService.get(Types.ApiClients.CatalogueApiClient)
     ) {
         super(taskRunner);
     }
@@ -42,10 +44,14 @@ export default class DashboardVM extends ETInvestorVMBase {
     public switchVM: SwitchVM | null = null;
     public statementCriteria: StatementCriteria | null = null;
     public readonly shareCashZAR = "SHARECASHZAR";
+    public readonly disabledToolTip = "Minimum requirements not met";
     
     public instrumentGraphTask = AppService.get(Types.Neo.TaskRunner);
+    public tradeCosts: TradeCost | null = new TradeCost();
 
-    public async initialise() { }
+    public async initialise() {
+        this.tradeCosts = await this.catalogueApiClient.getTradeCosts();
+    }
 
     public showInstrumentGraphData(instrumentCode: string, isModelPortfolio: boolean = false) {
         let portfolioData = this.investorService.portfolioData;
@@ -128,5 +134,21 @@ export default class DashboardVM extends ETInvestorVMBase {
             this.investorService.investorData?.documentsVM.statementCriteria.mapFrom(this.statementCriteria);
             this.investorService.investorData?.documentsVM.panelController.forward("Statement");
         }
+    }
+
+    public canTransact(viewType : DashboardViewType, hasPendingShareCashTransaction: boolean): boolean {
+        if (!this.investorInfo?.ficaVerified || hasPendingShareCashTransaction) {
+            return false;
+        }
+
+        switch (viewType) {
+            case DashboardViewType.Switch:
+                return (this.portfolioBalance?.availableBalance ?? 0) > (this.tradeCosts?.instrumentMinimumTradeValue ?? 0);
+            case DashboardViewType.Withdrawal:
+                return (this.portfolioBalance?.availableBalance ?? 0) > 0;
+            default:
+                return false;
+        }
+
     }
 }
