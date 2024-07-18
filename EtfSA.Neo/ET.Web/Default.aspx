@@ -9,8 +9,12 @@
   Using h = Helpers
 
     With h.Toolbar()
-      .Helpers.HTML.Heading2(If(ViewModel.HasStatisticAccess, "ETFSA Investor Hub Statistics", "Welcome to EtfSA"))
+      .Helpers.HTML.Heading2("EtfSA Investor Hub Statistics")
+      .IsVisible = Function(c) ViewModel.HasStatisticAccess
     End With
+    If Not ViewModel.HasStatisticAccess Then
+      h.HTML.Heading2("Welcome to EtfSA")
+    End If
 
     If ViewModel.HasStatisticAccess Then
       With h.TableFor(Of ET.Web.ReportDetail)(Function(c) c.GridList, False, False)
