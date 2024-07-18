@@ -1,5 +1,3 @@
-Imports ET.Lib.Investors
-
 Public Class _Default
   Inherits ETPageBase(Of DefaultVM)
 
