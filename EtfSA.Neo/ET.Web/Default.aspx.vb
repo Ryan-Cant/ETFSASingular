@@ -24,15 +24,17 @@ Public Class DefaultVM
   Public Property GridList As New List(Of ReportDetail)
 
   Protected Overrides Sub Setup()
-    GenearteInvestorStatic(GridList)
     MyBase.Setup()
     HasStatisticAccess = Singular.Security.HasAccess("Reports.Statistics Dashboard")
+    If HasStatisticAccess Then
+      GenerateInvestorStatic(GridList)
+    End If
   End Sub
 
-  Public Sub GenearteInvestorStatic(ByRef testList As List(Of ReportDetail))
+  Public Sub GenerateInvestorStatic(ByRef ReportDetailList As List(Of ReportDetail))
     Dim DataSet = Singular.CommandProc.GetDataSet("GetProcs.getInvestorStatistics", {}, {})
     For Each DataRow In DataSet.Tables(0).Rows
-      testList.Add(New ReportDetail With {
+      ReportDetailList.Add(New ReportDetail With {
         .Description = DataRow("Description"),
         .ValuePeriod = DataRow("ValuePeriod"),
         .Value = DataRow("Value")
