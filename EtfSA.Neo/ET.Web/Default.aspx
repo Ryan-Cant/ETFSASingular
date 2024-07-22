@@ -9,13 +9,13 @@
 
     With h.Toolbar()
       .Helpers.HTML.Heading2("EtfSA Investor Hub Statistics")
-      .IsVisible = Function(c) ViewModel.HasStatisticAccess
+      .IsVisible = Function(c) ViewModel.HasStatisticsAccess
     End With
-    If Not ViewModel.HasStatisticAccess Then
+    If Not ViewModel.HasStatisticsAccess Then
       h.HTML.Heading2("Welcome to EtfSA")
     End If
 
-    If ViewModel.HasStatisticAccess Then
+    If ViewModel.HasStatisticsAccess Then
       With h.TableFor(Of ET.Web.ReportDetail)(Function(c) c.GridList, False, False)
         .Style.Width = "50%"
         .FirstRow.AddReadOnlyColumn(Function(c) c.Description)

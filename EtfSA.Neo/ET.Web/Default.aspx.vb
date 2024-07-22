@@ -20,18 +20,18 @@ End Class
 
 Public Class DefaultVM
   Inherits ETViewModel(Of DefaultVM)
-  Public Property HasStatisticAccess As Boolean
+  Public Property HasStatisticsAccess As Boolean
   Public Property GridList As New List(Of ReportDetail)
 
   Protected Overrides Sub Setup()
     MyBase.Setup()
-    HasStatisticAccess = Singular.Security.HasAccess("Reports.Statistics Dashboard")
-    If HasStatisticAccess Then
-      GenerateInvestorStatic(GridList)
+    HasStatisticsAccess = Singular.Security.HasAccess("Reports.Statistics Dashboard")
+    If HasStatisticsAccess Then
+      GenerateInvestorStatics(GridList)
     End If
   End Sub
 
-  Public Sub GenerateInvestorStatic(ByRef ReportDetailList As List(Of ReportDetail))
+  Public Sub GenerateInvestorStatics(ByRef ReportDetailList As List(Of ReportDetail))
     Dim DataSet = Singular.CommandProc.GetDataSet("GetProcs.getInvestorStatistics", {}, {})
     For Each DataRow In DataSet.Tables(0).Rows
       ReportDetailList.Add(New ReportDetail With {
