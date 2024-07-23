@@ -27,11 +27,11 @@ Public Class DefaultVM
     MyBase.Setup()
     HasStatisticsAccess = Singular.Security.HasAccess("Reports.Statistics Dashboard")
     If HasStatisticsAccess Then
-      GenerateInvestorStatics(GridList)
+      GenerateInvestorStatistics(GridList)
     End If
   End Sub
 
-  Public Sub GenerateInvestorStatics(ByRef ReportDetailList As List(Of ReportDetail))
+  Public Sub GenerateInvestorStatistics(ByRef ReportDetailList As List(Of ReportDetail))
     Dim DataSet = Singular.CommandProc.GetDataSet("GetProcs.getInvestorStatistics", {}, {})
     For Each DataRow In DataSet.Tables(0).Rows
       ReportDetailList.Add(New ReportDetail With {
