@@ -171,7 +171,8 @@
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="Library\web.config" />
+    <Content Include="Library\Web.config" />
+    <Content Include="Styles\Web.config" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
