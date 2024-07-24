@@ -149,6 +149,7 @@
     <Content Include="Images\JQuery\ui-icons_cd0a0a_256x240.png" />
     <Content Include="Images\JQuery\ui-icons_f4f5f5_256x240.png" />
     <Content Include="Images\JQuery\ui-icons_ffffff_256x240.png" />
+    <Content Include="Library\Web.config" />
     <Content Include="Library\WebStats.aspx" />
     <Content Include="Maintenance\CommunicationTypes.aspx" />
     <Content Include="Maintenance\FAQ.aspx" />
@@ -171,7 +172,6 @@
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="Library\web.config" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
