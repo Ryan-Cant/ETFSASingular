@@ -466,7 +466,7 @@ Namespace HyphenVerification
 
     Public Sub SendNewRequestREST()
 
-      Dim httpWebRequest = DirectCast(WebRequest.Create("https://ws.hyphen.co.za/webservice/avs/avsRequest"), HttpWebRequest)
+      Dim httpWebRequest = DirectCast(WebRequest.Create("https://api.hyphen.co.za/webservice/avs/avsRequest"), HttpWebRequest)
       httpWebRequest.ContentType = "application/json"
       httpWebRequest.Method = "POST"
 
@@ -518,7 +518,7 @@ Namespace HyphenVerification
     'NEW REST Query
     Public Sub QueryRequestRest()
 
-      Dim httpWebRequest = DirectCast(WebRequest.Create("https://ws.hyphen.co.za/webservice/avs/avsSearch"), HttpWebRequest)
+      Dim httpWebRequest = DirectCast(WebRequest.Create("https://api.hyphen.co.za/webservice/avs/avsSearch"), HttpWebRequest)
       httpWebRequest.ContentType = "application/json"
       httpWebRequest.Method = "POST"
 

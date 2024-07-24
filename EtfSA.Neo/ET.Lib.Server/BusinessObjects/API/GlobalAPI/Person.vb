@@ -277,6 +277,12 @@ Namespace API.GlobalAPI
         .line3 = If(arrAddressLine.Count > 2, arrAddressLine(2), String.Empty)
       End With
 
+      If String.IsNullOrEmpty(Me.physical_address.line1) Then
+        Me.physical_address.line1 = Me.physical_address.line2
+        Me.physical_address.line2 = Me.physical_address.line3
+        Me.physical_address.line3 = String.Empty
+      End If
+
     End Sub
 
     Public Function PutMethod(IDNo As String, pathName As String) As String
