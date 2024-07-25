@@ -91,6 +91,10 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
         let currentInstrument = this.editingDebitOrder!.selectedInstruments[0]
         let estimatedUnitsCalculation = (this.editingDebitOrder!.amount - this.editingDebitOrder!.fees.totalFees) / this.instrument!.buyPrice;
         
+        if (this.instrument && this.editingDebitOrder?.tradeCosts) {
+            currentInstrument.setTradeValues(this.instrument, this.editingDebitOrder.tradeCosts);
+        }
+
         if (this.instrument?.investableTypeID === InvestableType.Instrument) {
           currentInstrument.estimatedUnits = this.instrument.buyPrice > 0 ? Math.floor(estimatedUnitsCalculation) : 0;
         } else {
