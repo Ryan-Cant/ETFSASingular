@@ -92,6 +92,7 @@ export class RecurringTradeRequestPost extends PurchaseTradeRequestBase {
 
         rules.failWhen(c => c.amount <= 0, "Please enter an amount above zero.");
         rules.failWhen(c => c.amount > c.tradeCosts?.maximumTradeValue!, c => `The entered amount is above the ${NumberUtils.format(c.tradeCosts?.maximumTradeValue!, Misc.NumberFormat.CurrencyDecimals)} limit.`)
+        rules.failWhen(c => c.amount < c.tradeCosts?.instrumentMinimumTradeValue!, c => `The entered amount is below the minimum trade value of ${NumberUtils.format(c.tradeCosts?.instrumentMinimumTradeValue!, Misc.NumberFormat.CurrencyDecimals)}.`)
         rules.failWhen(c => c.hasSentOtp && !c.otp, "Please enter a one time pin.").onProperties(c => c.otp);
     }
 

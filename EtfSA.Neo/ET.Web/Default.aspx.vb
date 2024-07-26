@@ -1,5 +1,5 @@
 Public Class _Default
-  Inherits ETPageBase(Of ETEmptyViewModel)
+  Inherits ETPageBase(Of DefaultVM)
 
   Public Sub New()
 
@@ -15,5 +15,39 @@ Public Class _Default
     'End If
 
   End Sub
+
+End Class
+
+Public Class DefaultVM
+  Inherits ETViewModel(Of DefaultVM)
+  Public Property HasStatisticsAccess As Boolean
+  Public Property GridList As New List(Of ReportDetail)
+
+  Protected Overrides Sub Setup()
+    MyBase.Setup()
+    HasStatisticsAccess = Singular.Security.HasAccess("Reports.Statistics Dashboard")
+    If HasStatisticsAccess Then
+      GenerateInvestorStatistics(GridList)
+    End If
+  End Sub
+
+  Public Sub GenerateInvestorStatistics(ByRef ReportDetailList As List(Of ReportDetail))
+    Dim DataSet = Singular.CommandProc.GetDataSet("GetProcs.getInvestorStatistics", {}, {})
+    For Each DataRow In DataSet.Tables(0).Rows
+      ReportDetailList.Add(New ReportDetail With {
+        .Description = DataRow("Description"),
+        .ValuePeriod = DataRow("ValuePeriod"),
+        .Value = DataRow("Value")
+         })
+    Next
+  End Sub
+
+End Class
+
+Public Class ReportDetail
+
+  Public Property Description As String
+  Public Property Value As String
+  Public Property ValuePeriod As String
 
 End Class
