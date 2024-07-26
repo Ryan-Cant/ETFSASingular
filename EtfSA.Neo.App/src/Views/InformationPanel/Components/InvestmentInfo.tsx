@@ -104,7 +104,7 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
                     </>
                     : <Neo.Form model={debitOrderDetails}>
                         <p>
-                            You have been sent a one time pin. Please enter it below in order to change your debit order.
+                            You have been sent a one time pin. Please enter it below to change your debit order.
                         </p>
                         <Neo.FormGroup bind={debitOrderDetails.meta.otp} label="One time pin" />
 
@@ -180,9 +180,9 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
             const result = await ModalUtils.showYesNoDismissible(
                 portfolio.portfolioType + " Investment",
                 `Change debit order date to ${day.description}?`, async () => {
-                    let opt = await viewModel.taskRunner.waitFor(viewModel.otpService.sendOtp());
-                    if (opt) {
-                        viewModel.changeDebitOrderDay(day.dayOfMonth, opt);
+                    let otp = await viewModel.taskRunner.waitFor(viewModel.otpService.sendOtp());
+                    if (otp) {
+                        viewModel.changeDebitOrderDay(day.dayOfMonth, otp);
                     } else {
                         viewModel.debitOrderDetails!.hasSentOtp = true;
                     }

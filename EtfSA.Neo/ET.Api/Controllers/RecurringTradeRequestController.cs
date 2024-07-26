@@ -43,10 +43,9 @@
           InstrumentName = c.InstrumentName,
           Amount = c.Amount
         });
-      } else
-      {
+      } else {
         var Identity = ETWebSecurity.CurrentIdentity();
-        _ = Identity.ContractIdMapping.TryGetValue((int)Portfolio.PortfolioTypeID, out ContractSummary Contract);
+        Identity.ContractIdMapping.TryGetValue((int)Portfolio.PortfolioTypeID, out ContractSummary Contract);
 
         if (Contract != null)
         {
@@ -61,15 +60,15 @@
               SourceOfFundsAdditionalInfo = string.Empty
             };
 
-            var recurringTradeRequestDetailList = Lib.Trades.RecurringTradeRequestDetailList.NewRecurringTradeRequestDetailList();
+            var recurringTradeRequestDetailList = new List<RecurringTradeRequestDetail>();
 
             foreach (var element in TAUActiveRecurringTradeRequest.investable_choice.investable_selections.elements)
             {
-              var Instrument = GetInstrument(element.investable.text);
+              var Instrument = Contribution.GetInstrument(element.investable.text);
 
               if (Instrument != null)
               {
-                recurringTradeRequestDetailList.Add(new Lib.Trades.RecurringTradeRequestDetail()
+                recurringTradeRequestDetailList.Add(new RecurringTradeRequestDetail()
                 {
                   InstrumentID = Instrument.InstrumentID,
                   InstrumentName = Instrument.InstrumentName,
@@ -78,32 +77,13 @@
               }
             }
 
-            tradeRequest.Instruments = recurringTradeRequestDetailList.Select(c => new Models.RecurringTradeRequestDetail()
-            {
-              InstrumentID = c.InstrumentID.Value,
-              InstrumentName = c.InstrumentName,
-              Amount = c.Amount
-            }); 
+            tradeRequest.Instruments = recurringTradeRequestDetailList;
           }
         }
       }
 
       return tradeRequest;
     }
-
-  private Lib.Maintenance.Instrument GetInstrument(string text)
-  {
-    int startIndex = text.IndexOf('(') + 1;
-    int endIndex = text.IndexOf(')', startIndex);
-
-    if (startIndex > 0 && endIndex > startIndex)
-    {
-      var instrumentCode = text.Substring(startIndex, endIndex - startIndex);
-      return CommonData.Lists.InstrumentList.GetItemByInstrumentCode(instrumentCode);
-    }
-
-    return null;
-  }
 
     /// <summary>
     /// Inserts or Updates the recurring trade request.
@@ -119,9 +99,9 @@
         var OTPCheck = APIHelpers.VerifyOTP(model.OTP);
         OTPCheck.Assert();
       }
-
+      
       var rtr = ET.Lib.Integration.InvestorIntegration.CreateRecurringTradeRequest(model.PortfolioTypeID, model.DebitOrderDay, model.SelectedInstruments, model.SourceOfFundsID, model.SourceOfFundsAdditionalInfo);
-
+      
       var save = rtr.TrySave(typeof(ET.Lib.Trades.RecurringTradeRequestList));
 
       APIHelpers.AssertSaveResult(save);
@@ -177,7 +157,7 @@
       var Identity = ETWebSecurity.CurrentIdentity();
       var DebitOrderList = new List<TAUDebitOrder>();
 
-      _ = Identity.ContractIdMapping.TryGetValue(PortfolioTypeID, out Lib.API.GlobalAPI.Contract.ContractSummary Contract);
+      Identity.ContractIdMapping.TryGetValue(PortfolioTypeID, out Lib.API.GlobalAPI.Contract.ContractSummary Contract);
 
       if (Contract != null)
       {

@@ -9,6 +9,7 @@ Imports ET.[Lib].API.GlobalAPI.Models
 Imports ET.Lib.Investors
 Imports ET.Lib.Maintenance
 Imports ET.[Lib].Security
+
 Namespace Integration
 
   Public Class InvestorIntegration
@@ -217,8 +218,39 @@ Namespace Integration
 
             ' Check that there is only one record returned. Otherwise we have a problem.
             If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
-              ' No active, so create a new one..
-              rtr = Trades.RecurringTradeRequest.NewRecurringTradeRequest
+              ' No active, so create a new one
+              ' If there is an active recurring trade request at TAU then first create a cancelled one in the hub
+
+              Dim Identity = ETWebSecurity.CurrentIdentity()
+              Dim ContractSummary As ContractSummary = Nothing
+
+              Identity.ContractIdMapping.TryGetValue(Portfolio.PortfolioTypeID, ContractSummary)
+              Dim activeContribution = Contribution.GetActiveContribution(ContractSummary.number)
+
+              If activeContribution Is Nothing Then
+                rtr = Trades.RecurringTradeRequest.NewRecurringTradeRequest
+              Else
+                With rtrl.AddNew()
+                  .DebitOrderDay = Integer.Parse(activeContribution.contribution_day)
+                  .PortfolioID = Portfolio.PortfolioID
+                  .SourceOfFundsAdditionalInfo = String.Empty
+                  .EndDate = Now
+                  .SubmittedDateTime = Now
+                End With
+
+                For Each element In activeContribution.investable_choice.investable_selections.elements
+                  Dim Instrument = Contribution.GetInstrument(element.investable.text)
+
+                  With rtrl(0).RecurringTradeRequestDetailList.AddNew()
+                    .Amount = Decimal.Parse(activeContribution.next_collection_amount.number) * (element.percentage_allocation.number / 100)
+                    .InstrumentID = Instrument.InstrumentID
+                    .InstrumentName = Instrument.InstrumentName
+                  End With
+                Next
+
+                rtrl.Save()
+                rtr = Trades.RecurringTradeRequest.NewRecurringTradeRequest(rtrl(0))
+              End If
             Else
               ' Active Submitted Request found: Terminate existing and create new.
               rtrl(0).EndDate = Now

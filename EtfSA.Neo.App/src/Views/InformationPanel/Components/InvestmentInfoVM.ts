@@ -72,7 +72,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
             this.debitOrderDetails!.debitOrderDay = day;
             this.debitOrderDetails!.hasSentOtp = false;
             this.debitOrderDetails!.otp = "";
-            this.notificationService.addSuccess(this.portfolio.portfolioType + " investment", "Debit order date updated successfully. It will be processed within 15 mins", NotificationDuration.Standard);
+            this.notificationService.addSuccess(this.portfolio.portfolioType + " investment", "Debit order date updated successfully.", NotificationDuration.Standard);
         });
     }
 
@@ -133,7 +133,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
                 const debitOrder = this.debitOrderDetails!.instruments.find(c => c.instrumentID === this.editingDebitOrder!.selectedInstruments[0].instrumentID)!;
                 debitOrder.amount = this.editingDebitOrder!.amount;
 
-                this.notificationService.addSuccess(this.portfolio.portfolioType + " investment", "Debit order updated successfully. It will be processed within 15 mins.", NotificationDuration.Standard);
+                this.notificationService.addSuccess(this.portfolio.portfolioType + " investment", "Debit order updated successfully.", NotificationDuration.Standard);
                 this.panelController.back();
             }
         });
