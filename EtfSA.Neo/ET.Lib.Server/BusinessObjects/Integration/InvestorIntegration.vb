@@ -218,18 +218,18 @@ Namespace Integration
 
             ' Check that there is only one record returned. Otherwise we have a problem.
             If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
-              ' No active, so create a new one
-              ' If there is an active recurring trade request at TAU then first create a cancelled one in the hub
+              ' No active RTR on the hub's database.
+              ' Now we must check if there is an active RTR at Tau and if there is, create a cancelled record on the hub's database.
+              ' The GlobalScheduleProgram will submit the cancellation to Tau which will then allow the new RTR to be submitted to Tau successfully.
 
               Dim Identity = ETWebSecurity.CurrentIdentity()
               Dim ContractSummary As ContractSummary = Nothing
 
               Identity.ContractIdMapping.TryGetValue(Portfolio.PortfolioTypeID, ContractSummary)
               Dim activeContribution = Contribution.GetActiveContribution(ContractSummary.number)
+              rtr = Trades.RecurringTradeRequest.NewRecurringTradeRequest
 
-              If activeContribution Is Nothing Then
-                rtr = Trades.RecurringTradeRequest.NewRecurringTradeRequest
-              Else
+              If activeContribution IsNot Nothing Then
                 With rtrl.AddNew()
                   .DebitOrderDay = Integer.Parse(activeContribution.contribution_day)
                   .PortfolioID = Portfolio.PortfolioID
@@ -249,7 +249,6 @@ Namespace Integration
                 Next
 
                 rtrl.Save()
-                rtr = Trades.RecurringTradeRequest.NewRecurringTradeRequest(rtrl(0))
               End If
             Else
               ' Active Submitted Request found: Terminate existing and create new.

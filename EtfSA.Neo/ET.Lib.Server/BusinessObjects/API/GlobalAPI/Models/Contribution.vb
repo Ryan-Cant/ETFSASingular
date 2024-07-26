@@ -58,12 +58,6 @@ Namespace API.GlobalAPI.Models
 
   End Class
 
-  Public Class Initial_Contribution
-    Public Property media_type As String
-    Public Property number As String
-    Public Property unit As Unit
-  End Class
-
   Public Class InvestableChoice
     Public Property media_type As String
     Public Property investable_selections As InvestableSelections
