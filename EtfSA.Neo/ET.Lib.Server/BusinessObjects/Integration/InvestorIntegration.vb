@@ -472,7 +472,7 @@ Namespace Integration
                   End With
                 Next
 
-                rtrl.TrySave()
+                rtrl.Save()
                 rtr = Trades.RecurringTradeRequest.NewRecurringTradeRequest(rtrl(0))
               End If
             Else
