@@ -140,14 +140,14 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
         return [
             <ClickLink
                 className='text-left'
-                softDisable={!this.viewModel.canSwitch}
-                tooltip={this.viewModel.canSwitch ? "" : this.viewModel.disabledToolTip }
+                softDisable={!this.viewModel.canSwitchCash}
+                tooltip={this.viewModel.canSwitchCash ? "" : this.viewModel.disabledToolTip }
                 onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{"Reinvest"}
             </ClickLink>,
             <ClickLink
                 className='text-left'
-                softDisable={!this.viewModel.canWithDraw}
-                tooltip={this.viewModel.canWithDraw ? "" : this.viewModel.disabledToolTip }
+                softDisable={!this.viewModel.canWithdrawCash}
+                tooltip={this.viewModel.canWithdrawCash ? "" : this.viewModel.disabledToolTip }
                 onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Withdrawal, instrumentCode: this.viewModel.shareCashZAR })}>{"Withdraw"}
             </ClickLink>,
         ];

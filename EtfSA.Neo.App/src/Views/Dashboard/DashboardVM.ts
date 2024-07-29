@@ -42,8 +42,8 @@ export default class DashboardVM extends ETInvestorVMBase {
     public withdrawCashVM: WithdrawCashVM | null = null;
     public switchVM: SwitchVM | null = null;
     public statementCriteria: StatementCriteria | null = null;
-    public canWithDraw: boolean = false;
-    public canSwitch: boolean = false;
+    public canWithdrawCash: boolean = false;
+    public canSwitchCash: boolean = false;
     public readonly shareCashZAR = "SHARECASHZAR";
     public readonly disabledToolTip = "Minimum requirements not met";
     
@@ -152,10 +152,10 @@ export default class DashboardVM extends ETInvestorVMBase {
 
         if (this.investorInfo?.ficaVerified && !hasPendingShareCashTransaction) {
             if ((portfolioBalance?.cashAvailable ?? 0) > (this.tradeCosts?.instrumentMinimumTradeValue ?? 0)) {
-                this.canSwitch = true;
+                this.canSwitchCash = true;
             }
             if ((portfolioBalance?.cashAvailable! ?? 0) > 0) {
-                this.canWithDraw = true;
+                this.canWithdrawCash = true;
             }
         }
     }
