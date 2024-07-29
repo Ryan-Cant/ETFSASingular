@@ -2,6 +2,8 @@ import React from 'react';
 
 interface IClickLinkProps extends React.DetailedHTMLProps<React.HTMLProps<HTMLAnchorElement>, HTMLAnchorElement> {
     onClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+    tooltip?: string;
+    softDisable?: boolean;
 }
 
 export default class ClickLink extends React.Component<IClickLinkProps> {
@@ -19,8 +21,11 @@ export default class ClickLink extends React.Component<IClickLinkProps> {
     }
 
     public render() {
+        if (this.props.softDisable) {
+            return <span className='soft-disable' data-tip={this.props.tooltip}>{this.props.children}</span>
+        }
         const { onClick, ...rest } = this.props;
 
-        return <a href="/" {...rest} onClick={this.onClick}>{this.props.children}</a>
+        return <a href="/" {...rest} onClick={this.onClick} data-tip={this.props.tooltip}>{this.props.children}</a>
     }
 }
