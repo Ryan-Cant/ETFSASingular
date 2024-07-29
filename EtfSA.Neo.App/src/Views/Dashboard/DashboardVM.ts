@@ -31,7 +31,6 @@ export default class DashboardVM extends ETInvestorVMBase {
         public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
         public reportingApiClient = AppService.get(Types.ApiClients.ReportingApiClient),
         public investorService = AppService.get(Types.Services.CurrentInvestorService),
-        public portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
         public catalogueApiClient = AppService.get(Types.ApiClients.CatalogueApiClient)
     ) {
         super(taskRunner);
@@ -43,6 +42,8 @@ export default class DashboardVM extends ETInvestorVMBase {
     public withdrawCashVM: WithdrawCashVM | null = null;
     public switchVM: SwitchVM | null = null;
     public statementCriteria: StatementCriteria | null = null;
+    public canWithDraw: boolean = false;
+    public canSwitch: boolean = false;
     public readonly shareCashZAR = "SHARECASHZAR";
     public readonly disabledToolTip = "Minimum requirements not met";
     
@@ -51,6 +52,7 @@ export default class DashboardVM extends ETInvestorVMBase {
 
     public async initialise() {
         this.tradeCosts = await this.catalogueApiClient.getTradeCosts();
+        await this.setCanTransactAvailableCash();
     }
 
     public showInstrumentGraphData(instrumentCode: string, isModelPortfolio: boolean = false) {
@@ -136,19 +138,25 @@ export default class DashboardVM extends ETInvestorVMBase {
         }
     }
 
-    public canTransact(viewType : DashboardViewType, hasPendingShareCashTransaction: boolean): boolean {
-        if (!this.investorInfo?.ficaVerified || hasPendingShareCashTransaction) {
-            return false;
-        }
+    public async setCanTransactAvailableCash(){
+        let valuePending = 0;
+        let hasPendingShareCashTransaction = false;
+        let portfolioBalance = await this.investorService.getPortfolioAsync();
 
-        switch (viewType) {
-            case DashboardViewType.Switch:
-                return (this.portfolioBalance?.availableBalance ?? 0) > (this.tradeCosts?.instrumentMinimumTradeValue ?? 0);
-            case DashboardViewType.Withdrawal:
-                return (this.portfolioBalance?.availableBalance ?? 0) > 0;
-            default:
-                return false;
+        if (portfolioBalance) {
+            valuePending = portfolioBalance.instruments
+                .filter(c => c.isCashInstrument)
+                .reduce((sum, currentValue) => sum + currentValue.valuePending, 0);
         }
+        hasPendingShareCashTransaction = valuePending !== 0;
 
+        if (this.investorInfo?.ficaVerified && !hasPendingShareCashTransaction) {
+            if ((portfolioBalance?.cashAvailable ?? 0) > (this.tradeCosts?.instrumentMinimumTradeValue ?? 0)) {
+                this.canSwitch = true;
+            }
+            if ((portfolioBalance?.cashAvailable! ?? 0) > 0) {
+                this.canWithDraw = true;
+            }
+        }
     }
 }

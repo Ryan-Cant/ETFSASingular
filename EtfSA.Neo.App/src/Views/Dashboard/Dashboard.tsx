@@ -135,19 +135,19 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
     }
 
 
-    private GetCashCardLinks(hasPendingShareCashTransaction: boolean) {
+    private GetCashCardLinks() {
 
         return [
             <ClickLink
                 className='text-left'
-                softDisable={!this.viewModel.canTransact(DashboardViewType.Switch, hasPendingShareCashTransaction)}
-                toolTip={this.viewModel.canTransact(DashboardViewType.Switch, hasPendingShareCashTransaction) ? "" : this.viewModel.disabledToolTip }
+                softDisable={!this.viewModel.canSwitch}
+                tooltip={this.viewModel.canSwitch ? "" : this.viewModel.disabledToolTip }
                 onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{"Reinvest"}
             </ClickLink>,
             <ClickLink
                 className='text-left'
-                softDisable={!this.viewModel.canTransact(DashboardViewType.Withdrawal, hasPendingShareCashTransaction)}
-                toolTip={this.viewModel.canTransact(DashboardViewType.Withdrawal, hasPendingShareCashTransaction) ? "" : this.viewModel.disabledToolTip }
+                softDisable={!this.viewModel.canWithDraw}
+                tooltip={this.viewModel.canWithDraw ? "" : this.viewModel.disabledToolTip }
                 onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Withdrawal, instrumentCode: this.viewModel.shareCashZAR })}>{"Withdraw"}
             </ClickLink>,
         ];
@@ -157,13 +157,6 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
 
         const allocationByClass = data.assetAllocationByClass;
         const portfolioData = this.viewModel.investorService.portfolioData;
-        let valuePending = 0;
-
-        if (balance) {
-            valuePending = balance.instruments
-                .filter(c => c.isCashInstrument)
-                .reduce((sum, currentValue) => sum + currentValue.valuePending, 0);
-        }
 
         return (
             <div className="mt-4">
@@ -171,7 +164,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                     <Neo.GridLayout md={2} xl={4} withGaps>
                         {this.getValueSummary("ETPs", etpIcon, balance?.availableBalance, <ClickLink onClick={() => this.viewModel.beginViewStatement(portfolioData?.portfolio.portfolioTypeID)}>Download Statement</ClickLink>)}
                         {this.getTotalContributionSummary(balance?.portfolioTypeID!, balance?.netContributions, balance?.currentTaxYearContributions)}
-                        {this.getValueSummary("Cash", cashIcon, (balance?.cashAvailable ?? 0) + (balance?.cashReserved ?? 0), this.GetCashCardLinks(valuePending !== 0))}
+                        {this.getValueSummary("Cash", cashIcon, (balance?.cashAvailable ?? 0) + (balance?.cashReserved ?? 0), this.GetCashCardLinks())}
                         {this.getValueSummary("Total value of investments", valueIcon, balance?.totalBalance,
                             <ClickLink className='text-right' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>See Dividend and Fee Transactions</ClickLink>)
                         }
