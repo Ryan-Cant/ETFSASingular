@@ -332,3 +332,10 @@ div.toast-container {
     margin-right: 1px;
     margin-bottom: 10px;
 }
+
+.soft-disable {
+    cursor: pointer;
+    color: $text-lighter;
+    text-decoration: none;
+    font-size: 14px;
+}
