@@ -34,6 +34,7 @@ export default class DashboardVM extends ETInvestorVMBase {
         public catalogueApiClient = AppService.get(Types.ApiClients.CatalogueApiClient)
     ) {
         super(taskRunner);
+        this.registerReaction(() => investorService.investorData!.selectedPortfolio?.portfolioID, () => this.setCanTransactAvailableCash());
     }
 
     public viewType: DashboardViewType | null = null;
@@ -52,6 +53,7 @@ export default class DashboardVM extends ETInvestorVMBase {
 
     public async initialise() {
         this.tradeCosts = await this.catalogueApiClient.getTradeCosts();
+        await this.setCanTransactAvailableCash();
     }
 
     public showInstrumentGraphData(instrumentCode: string, isModelPortfolio: boolean = false) {
