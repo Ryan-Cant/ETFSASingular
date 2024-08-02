@@ -59,6 +59,8 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
             portfolioBalance = viewModel.portfolioBalance,
             hasInvestments = !portfolioBalance || portfolioBalance.hasInvestments,
             isFicad = viewModel.investorInfo?.ficaVerified;
+        
+        viewModel.setCanTransactAvailableCash();
 
         return (
             <div>
