@@ -88,6 +88,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
         this.editingDebitOrder.tradeCosts = await this.appDataCache.tradeCosts.getDataAsync();
 
         this.instrument = (await this.investorService.portfolioData?.fetchInstruments()!).find(c => c.instrumentID === debitOrder.instrumentID)!;
+        this.editingDebitOrder.investableType = this.instrument.investableTypeID;
         this.panelController.forward("EditDebitOrder");
     }
 
@@ -104,6 +105,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
         } else {
             currentInstrument.estimatedUnits = 0;
         }
+        console.log(currentInstrument);
     }
 
     public async confirmChangeDebitOrder() {

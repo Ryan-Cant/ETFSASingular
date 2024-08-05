@@ -3,6 +3,7 @@ import ApiModelBase from '../ApiModelBase';
 import { PurchaseInstrumentDetail } from '../Instruments/InstrumentDetail';
 import PurchaseTradeRequestBase from '../Library/PurchaseTradeRequestBase';
 import TradeCost, { TradeFees } from './TradeCost';
+import { InvestableType } from './Enums/InvestableType';
 
 @NeoModel
 export class RecurringTradeRequest extends PurchaseTradeRequestBase {
@@ -83,6 +84,9 @@ export class RecurringTradeRequestPost extends PurchaseTradeRequestBase {
     @Attributes.NoTracking()
     public hasSentOtp = false;
 
+    @Attributes.NoTracking()
+    public investableType: InvestableType | null = null;
+
     public get fees() {
         return this.tradeCosts?.getFees(this.amount) ?? new TradeFees();
     }
@@ -92,7 +96,8 @@ export class RecurringTradeRequestPost extends PurchaseTradeRequestBase {
 
         rules.failWhen(c => c.amount <= 0, "Please enter an amount above zero.");
         rules.failWhen(c => c.amount > c.tradeCosts?.maximumTradeValue!, c => `The entered amount is above the ${NumberUtils.format(c.tradeCosts?.maximumTradeValue!, Misc.NumberFormat.CurrencyDecimals)} limit.`)
-        rules.failWhen(c => c.amount < c.tradeCosts?.instrumentMinimumTradeValue!, c => `The entered amount is below the minimum trade value of ${NumberUtils.format(c.tradeCosts?.instrumentMinimumTradeValue!, Misc.NumberFormat.CurrencyDecimals)}.`)
+        rules.failWhen(c => c.amount < c.tradeCosts?.instrumentMinimumTradeValue! && c.investableType! === InvestableType.Instrument, c => `The entered amount is below the minimum trade value of ${NumberUtils.format(c.tradeCosts?.instrumentMinimumTradeValue!, Misc.NumberFormat.CurrencyDecimals)}.`)
+        rules.failWhen(c => c.amount < c.tradeCosts?.modelPortfolioMinimumTradeValue! && c.investableType! === InvestableType.ModelPortfolio, c => `The entered amount is below the minimum trade value of ${NumberUtils.format(c.tradeCosts?.modelPortfolioMinimumTradeValue!, Misc.NumberFormat.CurrencyDecimals)}.`)
         rules.failWhen(c => c.hasSentOtp && !c.otp, "Please enter a one time pin.").onProperties(c => c.otp);
     }
 
