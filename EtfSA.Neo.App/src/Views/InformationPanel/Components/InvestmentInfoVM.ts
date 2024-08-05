@@ -105,7 +105,6 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
         } else {
             currentInstrument.estimatedUnits = 0;
         }
-        console.log(currentInstrument);
     }
 
     public async confirmChangeDebitOrder() {
