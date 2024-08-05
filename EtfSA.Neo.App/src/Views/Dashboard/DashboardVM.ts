@@ -34,6 +34,7 @@ export default class DashboardVM extends ETInvestorVMBase {
         public catalogueApiClient = AppService.get(Types.ApiClients.CatalogueApiClient)
     ) {
         super(taskRunner);
+        this.registerReaction(() => investorService.investorData!.selectedPortfolio?.portfolioID, () => this.setCanTransactAvailableCash());
     }
 
     public viewType: DashboardViewType | null = null;
@@ -151,12 +152,14 @@ export default class DashboardVM extends ETInvestorVMBase {
         hasPendingShareCashTransaction = valuePending !== 0;
 
         if (this.investorInfo?.ficaVerified && !hasPendingShareCashTransaction) {
-            if ((portfolioBalance?.cashAvailable ?? 0) > (this.tradeCosts?.instrumentMinimumTradeValue ?? 0)) {
-                this.canSwitchCash = true;
-            }
-            if ((portfolioBalance?.cashAvailable! ?? 0) > 0) {
-                this.canWithdrawCash = true;
-            }
+            const cashAvailable = portfolioBalance?.cashAvailable ?? 0;
+            const minTradeValue = this.tradeCosts?.instrumentMinimumTradeValue ?? 0;
+        
+            this.canSwitchCash = cashAvailable > minTradeValue;
+            this.canWithdrawCash = cashAvailable > 0;
+        } else {
+            this.canSwitchCash = false;
+            this.canWithdrawCash = false;
         }
     }
 }
