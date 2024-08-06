@@ -1,6 +1,3 @@
-USE EtfSA_Neo_Dev
-GO
-
 BEGIN TRAN
 
 SELECT *
