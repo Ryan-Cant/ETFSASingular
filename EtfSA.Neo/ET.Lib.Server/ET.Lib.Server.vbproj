@@ -110,18 +110,24 @@
     <Compile Include="BusinessObjects\API\GlobalAPI\Interfaces\ITauPortfolio.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\JSON\LumpSumContribution.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\AggregatePortfolioValueAvailableModel.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Common\BankAccount.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Common\Frequency.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Common\Link.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\ContractModel.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Contribution.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\Fee.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\FeeOption.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\FundRaisingStrategy.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\GlobalAPIModel.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\IFAFixedRate.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\IFAFixedFeeRule.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Investable.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Investor\AutomaticExchangeOfInformation.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\ModelPortfolioModel.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\SellFeeFundRaisingStrategy.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\PortfolioHistory.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\Unit.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Common\Unit.vb" />
     <Compile Include="BusinessObjects\CallCentre\TAUDebitOrder.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Person.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Statement.vb" />
@@ -410,6 +416,7 @@
     <Content Include="SQL Scripts\2.0.15\Insert Server Program.sql" />
     <Content Include="SQL Scripts\2.0.5.0\ETR-162 20220623.sql" />
     <Content Include="SQL Scripts\2.0.8.0\Create RODistributionList Proc.sql" />
+    <Content Include="SQL Scripts\2.0.20\ETR-305-Statistics-Dashboard.sql" />
     <Content Include="SQL Scripts\2.0.8.0\Insert Forgot Username Communication Type.sql" />
   </ItemGroup>
   <ItemGroup>

@@ -7,6 +7,7 @@ import SwitchVM from "../Investor/Trades/SwitchVM";
 import WithdrawCashVM from '../Investor/Trades/WithdrawCashVM';
 import Dashboard from './Dashboard';
 import GraphDataCriteria, { TimeRange } from '../../Models/Portfolio/GraphDataCriteria';
+import TradeCost from '../../Models/Base/TradeCost';
 
 export enum DashboardViewType {
     Withdrawal = "withdrawal",
@@ -30,9 +31,10 @@ export default class DashboardVM extends ETInvestorVMBase {
         public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
         public reportingApiClient = AppService.get(Types.ApiClients.ReportingApiClient),
         public investorService = AppService.get(Types.Services.CurrentInvestorService),
-        public portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient)
+        public catalogueApiClient = AppService.get(Types.ApiClients.CatalogueApiClient)
     ) {
         super(taskRunner);
+        this.registerReaction(() => investorService.investorData!.selectedPortfolio?.portfolioID, () => this.setCanTransactAvailableCash());
     }
 
     public viewType: DashboardViewType | null = null;
@@ -41,11 +43,18 @@ export default class DashboardVM extends ETInvestorVMBase {
     public withdrawCashVM: WithdrawCashVM | null = null;
     public switchVM: SwitchVM | null = null;
     public statementCriteria: StatementCriteria | null = null;
+    public canWithdrawCash: boolean = false;
+    public canSwitchCash: boolean = false;
     public readonly shareCashZAR = "SHARECASHZAR";
+    public readonly disabledToolTip = "Minimum requirements not met";
     
     public instrumentGraphTask = AppService.get(Types.Neo.TaskRunner);
+    public tradeCosts: TradeCost | null = new TradeCost();
 
-    public async initialise() { }
+    public async initialise() {
+        this.tradeCosts = await this.catalogueApiClient.getTradeCosts();
+        await this.setCanTransactAvailableCash();
+    }
 
     public showInstrumentGraphData(instrumentCode: string, isModelPortfolio: boolean = false) {
         let portfolioData = this.investorService.portfolioData;
@@ -127,6 +136,30 @@ export default class DashboardVM extends ETInvestorVMBase {
             this.statementCriteria.startDate = DateUtils.monthStart(today);
             this.investorService.investorData?.documentsVM.statementCriteria.mapFrom(this.statementCriteria);
             this.investorService.investorData?.documentsVM.panelController.forward("Statement");
+        }
+    }
+
+    public async setCanTransactAvailableCash(){
+        let valuePending = 0;
+        let hasPendingShareCashTransaction = false;
+        let portfolioBalance = await this.investorService.getPortfolioAsync();
+
+        if (portfolioBalance) {
+            valuePending = portfolioBalance.instruments
+                .filter(c => c.isCashInstrument)
+                .reduce((sum, currentValue) => sum + currentValue.valuePending, 0);
+        }
+        hasPendingShareCashTransaction = valuePending !== 0;
+
+        if (this.investorInfo?.ficaVerified && !hasPendingShareCashTransaction) {
+            const cashAvailable = portfolioBalance?.cashAvailable ?? 0;
+            const minTradeValue = this.tradeCosts?.instrumentMinimumTradeValue ?? 0;
+        
+            this.canSwitchCash = cashAvailable > minTradeValue;
+            this.canWithdrawCash = cashAvailable > 0;
+        } else {
+            this.canSwitchCash = false;
+            this.canWithdrawCash = false;
         }
     }
 }
