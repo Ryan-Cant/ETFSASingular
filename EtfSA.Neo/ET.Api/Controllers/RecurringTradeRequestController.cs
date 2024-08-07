@@ -68,11 +68,12 @@
 
               if (Instrument != null)
               {
+                var Amount = decimal.Parse(TAUActiveRecurringTradeRequest.next_collection_amount.number) * (element.percentage_allocation.number / 100);
                 recurringTradeRequestDetailList.Add(new RecurringTradeRequestDetail()
                 {
                   InstrumentID = Instrument.InstrumentID,
                   InstrumentName = Instrument.InstrumentName,
-                  Amount = decimal.Parse(TAUActiveRecurringTradeRequest.next_collection_amount.number) * (element.percentage_allocation.number / 100)
+                  Amount = Math.Round(Amount)
                 });
               }
             }
