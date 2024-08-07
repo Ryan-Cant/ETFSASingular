@@ -40,6 +40,17 @@ Namespace Maintenance
 
     End Function
 
+    Public Function GetItemByInstrumentName(InstrumentName As String) As Instrument
+
+      For Each child As Instrument In Me
+        If child.InstrumentName = InstrumentName Then
+          Return child
+        End If
+      Next
+      Return Nothing
+
+    End Function
+
     Public Overrides Function ToString() As String
 
       Return "Instruments"
