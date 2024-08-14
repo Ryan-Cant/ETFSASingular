@@ -1,4 +1,5 @@
-﻿Imports ET.Lib.API.GlobalAPI.Base
+﻿Imports System.Text.RegularExpressions
+Imports ET.Lib.API.GlobalAPI.Base
 Imports ET.Lib.API.GlobalAPI.Models.Common
 Imports ET.Lib.API.GlobalAPI.Models.ModelPortfolio
 Imports Link = ET.Lib.API.GlobalAPI.Models.Common.Link
@@ -29,15 +30,17 @@ Namespace API.GlobalAPI.Models
     End Function
 
     Public Shared Function GetInstrument(Text As String) As Maintenance.Instrument
-      Dim startIndex As Integer = Text.IndexOf("(") + 1
-      Dim endIndex As Integer = Text.IndexOf(")", startIndex)
+      Dim Instrument As Maintenance.Instrument
+      Dim Pattern As String = "\((.*)\)"
 
-      If startIndex > 0 AndAlso endIndex > startIndex Then
-        Dim InstrumentCode = Text.Substring(startIndex, endIndex - startIndex)
-        Return CommonData.Lists.InstrumentList.GetItemByInstrumentCode(InstrumentCode)
+      If (Regex.IsMatch(Text, Pattern)) Then
+        Dim InstrumentCode As String = Regex.Match(Text, Pattern).Groups(1).Value
+        Instrument = CommonData.Lists.InstrumentList.GetItemByInstrumentCode(InstrumentCode)
+      Else
+        Instrument = CommonData.Lists.InstrumentList.GetItemByInstrumentName(Trim(Text))
       End If
 
-      Return Nothing
+      Return Instrument
     End Function
 
   End Class
