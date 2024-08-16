@@ -226,29 +226,32 @@ Namespace Integration
               Dim ContractSummary As ContractSummary = Nothing
 
               Identity.ContractIdMapping.TryGetValue(Portfolio.PortfolioTypeID, ContractSummary)
-              Dim activeContribution = Contribution.GetActiveContribution(ContractSummary.number)
               rtr = Trades.RecurringTradeRequest.NewRecurringTradeRequest
 
-              If activeContribution IsNot Nothing Then
-                With rtrl.AddNew()
-                  .DebitOrderDay = Integer.Parse(activeContribution.contribution_day)
-                  .PortfolioID = Portfolio.PortfolioID
-                  .SourceOfFundsAdditionalInfo = String.Empty
-                  .EndDate = Now
-                  .SubmittedDateTime = Now
-                End With
+              If ContractSummary IsNot Nothing Then
+                Dim activeContribution = Contribution.GetActiveContribution(ContractSummary.number)
 
-                For Each element In activeContribution.investable_choice.investable_selections.elements
-                  Dim Instrument = Contribution.GetInstrument(element.investable.text)
-
-                  With rtrl(0).RecurringTradeRequestDetailList.AddNew()
-                    .Amount = Decimal.Parse(activeContribution.next_collection_amount.number) * (element.percentage_allocation.number / 100)
-                    .InstrumentID = Instrument.InstrumentID
-                    .InstrumentName = Instrument.InstrumentName
+                If activeContribution IsNot Nothing Then
+                  With rtrl.AddNew()
+                    .DebitOrderDay = Integer.Parse(activeContribution.contribution_day)
+                    .PortfolioID = Portfolio.PortfolioID
+                    .SourceOfFundsAdditionalInfo = String.Empty
+                    .EndDate = Now
+                    .SubmittedDateTime = Now
                   End With
-                Next
 
-                rtrl.Save()
+                  For Each element In activeContribution.investable_choice.investable_selections.elements
+                    Dim Instrument = Contribution.GetInstrument(element.investable.text)
+
+                    With rtrl(0).RecurringTradeRequestDetailList.AddNew()
+                      .Amount = Decimal.Parse(activeContribution.next_collection_amount.number) * (element.percentage_allocation.number / 100)
+                      .InstrumentID = Instrument.InstrumentID
+                      .InstrumentName = Instrument.InstrumentName
+                    End With
+                  Next
+
+                  rtrl.Save()
+                End If
               End If
             Else
               ' Active Submitted Request found: Terminate existing and create new.
