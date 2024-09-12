@@ -2,6 +2,7 @@
 Imports ET.Lib.API.GlobalAPI.Contract
 Imports ET.Lib.API.GlobalAPI.Models.Contract
 Imports ET.Lib.CallCentre
+Imports ET.Lib.Investors
 Imports ET.Lib.Investors.ReadOnly
 
 Public Class InvestorEdit
@@ -20,8 +21,12 @@ Public Class InvestorEdit
     Public Property TabIndex As Integer
     Public Property HasConfirmedComChange As Boolean = False
 
+    Public Property HasUserInactiveRole As Boolean
+
     Protected Overrides Sub Setup()
       MyBase.Setup()
+
+      HasUserInactiveRole = Singular.Security.HasAccess("Call Centre Admin.User Inactivity")
 
       ClientDataProvider.AddDataSource(Of ET.Lib.Maintenance.PortfolioTypeList)(Singular.DataAnnotations.DropDownWeb.SourceType.CommonData)
       ClientDataProvider.AddDataSource(Of ET.Lib.Maintenance.InvestorTypeList)(Singular.DataAnnotations.DropDownWeb.SourceType.CommonData)
@@ -39,6 +44,11 @@ Public Class InvestorEdit
 
     <Singular.Web.WebCallable()>
     Public Shared Function SaveInvestor(SelectedInvestor As [Lib].Investors.Investor)
+
+      Dim cProc As New Singular.CommandProc("CmdProcs.cmdSetUserActiveORInActive", {"@UserID", "@IsActive"},
+        {SelectedInvestor.UserID, SelectedInvestor.InActive})
+      cProc.Execute()
+
       Return SelectedInvestor.TrySave(GetType([Lib].Investors.InvestorList))
     End Function
 

@@ -35,10 +35,13 @@ Namespace Investors
     ''' Gets the User value
     ''' </summary>
     <Display(Name:="User", Description:="")>
-    Public ReadOnly Property UserID() As Integer
+    Public Property UserID() As Integer
       Get
         Return GetProperty(UserIDProperty)
       End Get
+      Set(ByVal Value As Integer)
+        SetProperty(UserIDProperty, Value)
+      End Set
 
     End Property
 
@@ -610,6 +613,20 @@ Namespace Investors
       End Get
     End Property
 
+    Public Shared InActiveProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.InActive)
+    ''' <summary>
+    ''' Gets and sets the Inactive
+    ''' </summary>
+    <Display(Name:="InActive")>
+    Public Property InActive() As Boolean
+      Get
+        Return GetProperty(InActiveProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(InActiveProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Child Lists "
@@ -908,6 +925,7 @@ Namespace Investors
           LoadProperty(ImportNameProperty, .GetString(39))
           LoadProperty(AddressDocumentIDProperty, .GetValue(40))
           LoadProperty(MainCommunicationPreferenceTypeIDProperty, .GetValue(41))
+          LoadProperty(InActiveProperty, .GetBoolean(42))
         End With
       End Using
 

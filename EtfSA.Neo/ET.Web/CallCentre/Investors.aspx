@@ -200,6 +200,13 @@
                 .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
                 .Helpers.ReadOnlyRowFor(Function(c) c.UserName)
                 .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
+                With .Helpers.ReadOnlyRowFor(Function(c) c.InActive)
+                  With .Helpers.Button("Options", Singular.Web.ButtonMainStyle.Warning, Singular.Web.ButtonSize.ExtraSmall, Singular.Web.FontAwesomeIcon.cog)
+                    .Style.MarginI(, , , 10)
+                    .IsVisible = Function(c) ViewModel.HasUserInactiveRole
+                    .ClickJS = "ShowInactiveOptions(e)"
+                  End With
+                End With
               End With
             End With
           End With
@@ -357,6 +364,17 @@
         Singular.ShowMessage("Confirm Change", "Changing the investor's main communication preference type will update their communication preferences for the following communication types: <li>OTP <li>Trade Instruction Notification <li>Cash Deposits/Withdrawals Notification <li>Login Notification");
         ViewModel.HasConfirmedComChange(true);
       }
+    }
+function ShowInactiveOptions(e) {
+
+      Singular.ContextMenu.Show([
+        { Text: 'Mark As Inactive', Key: 1, Icon: 'fa fa-thumbs-down' },
+        { Text: 'Mark As Active', Key: 0, Icon: 'fa fa-thumbs-up' }], e.target, function (item, e) {
+
+          Singular.ContextMenu.Hide();
+          ViewModel.SelectedInvestor().InActive(item.Key);
+        });
+
     }
 
     </script>
