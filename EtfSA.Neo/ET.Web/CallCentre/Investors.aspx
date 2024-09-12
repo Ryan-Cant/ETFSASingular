@@ -365,7 +365,8 @@
         ViewModel.HasConfirmedComChange(true);
       }
     }
-function ShowInactiveOptions(e) {
+
+    function ShowInactiveOptions(e) {
       Singular.ContextMenu.Show([
         { Text: 'Mark As Inactive', Key: 1, Icon: 'fa fa-thumbs-down' },
         { Text: 'Mark As Active', Key: 0, Icon: 'fa fa-thumbs-up' }], e.target, function (item, e) {
