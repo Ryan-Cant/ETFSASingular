@@ -44,11 +44,6 @@ Public Class InvestorEdit
 
     <Singular.Web.WebCallable()>
     Public Shared Function SaveInvestor(SelectedInvestor As [Lib].Investors.Investor)
-
-      Dim cProc As New Singular.CommandProc("CmdProcs.cmdSetUserInactive", {"@UserID", "@IsActive"},
-        {SelectedInvestor.UserID, SelectedInvestor.InActive})
-      cProc.Execute()
-
       Return SelectedInvestor.TrySave(GetType([Lib].Investors.InvestorList))
     End Function
 

@@ -200,7 +200,7 @@
                 .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
                 .Helpers.ReadOnlyRowFor(Function(c) c.UserName)
                 .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
-                With .Helpers.ReadOnlyRowFor(Function(c) c.InActive)
+                With .Helpers.ReadOnlyRowFor(Function(c) c.Inactive)
                   With .Helpers.Button("Options", Singular.Web.ButtonMainStyle.Warning, Singular.Web.ButtonSize.ExtraSmall, Singular.Web.FontAwesomeIcon.cog)
                     .Style.MarginI(, , , 10)
                     .IsVisible = Function(c) ViewModel.HasUserInactiveRole
@@ -368,11 +368,11 @@
 
     function ShowInactiveOptions(e) {
       Singular.ContextMenu.Show([
-        { Text: 'Mark As Inactive', Key: 1, Icon: 'fa fa-thumbs-down' },
-        { Text: 'Mark As Active', Key: 0, Icon: 'fa fa-thumbs-up' }], e.target, function (item, e) {
+        { Text: 'Mark As Inactive', Key: true, Icon: 'fa fa-thumbs-down' },
+        { Text: 'Mark As Active', Key: false, Icon: 'fa fa-thumbs-up' }], e.target, function (item, e) {
 
           Singular.ContextMenu.Hide();
-          ViewModel.SelectedInvestor().InActive(item.Key);
+        ViewModel.SelectedInvestor().Inactive(item.Key);
         });
     }
 

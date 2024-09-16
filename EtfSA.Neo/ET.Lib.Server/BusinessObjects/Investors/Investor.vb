@@ -35,13 +35,10 @@ Namespace Investors
     ''' Gets the User value
     ''' </summary>
     <Display(Name:="User", Description:="")>
-    Public Property UserID() As Integer
+    Public ReadOnly Property UserID() As Integer
       Get
         Return GetProperty(UserIDProperty)
       End Get
-      Set(ByVal Value As Integer)
-        SetProperty(UserIDProperty, Value)
-      End Set
 
     End Property
 
@@ -613,17 +610,17 @@ Namespace Investors
       End Get
     End Property
 
-    Public Shared InActiveProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.InActive)
+    Public Shared InactiveProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.Inactive)
     ''' <summary>
     ''' Gets and sets the Inactive
     ''' </summary>
-    <Display(Name:="InActive")>
-    Public Property InActive() As Boolean
+    <Display(Name:="Inactive")>
+    Public Property Inactive() As Boolean
       Get
-        Return GetProperty(InActiveProperty)
+        Return GetProperty(InactiveProperty)
       End Get
       Set(ByVal Value As Boolean)
-        SetProperty(InActiveProperty, Value)
+        SetProperty(InactiveProperty, Value)
       End Set
     End Property
 
@@ -925,7 +922,7 @@ Namespace Investors
           LoadProperty(ImportNameProperty, .GetString(39))
           LoadProperty(AddressDocumentIDProperty, .GetValue(40))
           LoadProperty(MainCommunicationPreferenceTypeIDProperty, .GetValue(41))
-          LoadProperty(InActiveProperty, .GetBoolean(42))
+          LoadProperty(InactiveProperty, .GetBoolean(42))
         End With
       End Using
 
@@ -982,6 +979,7 @@ Namespace Investors
         cm.Parameters.AddWithValue("@UserName", GetProperty(UserNameProperty))
         cm.Parameters.AddWithValue("@MainCommunicationPreferenceTypeID", Singular.Misc.ZeroNothingDBNull(MainCommunicationPreferenceTypeID))
       End If
+      cm.Parameters.AddWithValue("@Inactive", GetProperty(InactiveProperty))
 
       Return Sub()
                'Post Save
