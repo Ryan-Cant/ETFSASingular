@@ -203,7 +203,7 @@
                 With .Helpers.ReadOnlyRowFor(Function(c) c.Inactive)
                   With .Helpers.Button("Options", Singular.Web.ButtonMainStyle.Warning, Singular.Web.ButtonSize.ExtraSmall, Singular.Web.FontAwesomeIcon.cog)
                     .Style.MarginI(, , , 10)
-                    .IsVisible = Function(c) ViewModel.HasUserInactiveRole
+                    .IsVisible = Function(c) ViewModel.HasUserInactivityRole
                     .ClickJS = "ShowInactiveOptions(e)"
                   End With
                 End With

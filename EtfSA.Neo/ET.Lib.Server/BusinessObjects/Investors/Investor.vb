@@ -612,7 +612,7 @@ Namespace Investors
 
     Public Shared InactiveProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.Inactive)
     ''' <summary>
-    ''' Gets and sets the Inactive
+    ''' Gets and sets the Inactive value
     ''' </summary>
     <Display(Name:="Inactive")>
     Public Property Inactive() As Boolean

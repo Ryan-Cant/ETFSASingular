@@ -21,12 +21,12 @@ Public Class InvestorEdit
     Public Property TabIndex As Integer
     Public Property HasConfirmedComChange As Boolean = False
 
-    Public Property HasUserInactiveRole As Boolean
+    Public Property HasUserInactivityRole As Boolean
 
     Protected Overrides Sub Setup()
       MyBase.Setup()
 
-      HasUserInactiveRole = Singular.Security.HasAccess("Call Centre Admin.User Inactivity")
+      HasUserInactivityRole = Singular.Security.HasAccess("Call Centre Admin.User Inactivity")
 
       ClientDataProvider.AddDataSource(Of ET.Lib.Maintenance.PortfolioTypeList)(Singular.DataAnnotations.DropDownWeb.SourceType.CommonData)
       ClientDataProvider.AddDataSource(Of ET.Lib.Maintenance.InvestorTypeList)(Singular.DataAnnotations.DropDownWeb.SourceType.CommonData)
