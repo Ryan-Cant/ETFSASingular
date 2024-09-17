@@ -4,42 +4,42 @@
   <%= Singular.Web.CSSFile.IncludeSGridStyles()%>
   <style type="text/css">
 
-     div.row span.display {
-        border: 1px solid #e5e5e5;
-        border-radius: 2px;
-        padding: 3px;
-        width: 150px;
-        margin-right:14px;
-      }
+    div.row span.display {
+      border: 1px solid #e5e5e5;
+      border-radius: 2px;
+      padding: 3px;
+      width: 150px;
+      margin-right:14px;
+    }
 
       div.row span.display:empty:before {
         content: '-';
       }
 
-      div.row span.label, div.row label {
-        display: inline-block;
-        text-align: left;
-        width: 150px;
-        padding-right: 10px;
-        color: #444;
-      }
-      
-      div.row {
-        overflow: hidden;
-        padding: 3px 0;
-        display: block;
-      }
-      
-      .align-ind-rows {
-        height: 33px;
-      }
+    div.row span.label, div.row label {
+      display: inline-block;
+      text-align: left;
+      width: 150px;
+      padding-right: 10px;
+      color: #444;
+    }
 
-      fieldset, .block {
-        margin: 15px 0;
-        padding: 15px;
-        border: 1px solid #ddd;
-        background: #F5F5F5;
-      }
+    div.row {
+      overflow: hidden;
+      padding: 3px 0;
+      display: block;
+    }
+
+    .align-ind-rows {
+      height: 33px;
+    }
+
+    fieldset, .block {
+      margin: 15px 0;
+      padding: 15px;
+      border: 1px solid #ddd;
+      background: #F5F5F5;
+    }
 
       fieldset.left {
         margin-left: -15px;
@@ -49,31 +49,31 @@
         font-weight: 600;
       }
 
-      input[type='checkbox'] {
-        position: relative;
-        top: 2px;
-        width: auto;
-      }
+    input[type='checkbox'] {
+      position: relative;
+      top: 2px;
+      width: auto;
+    }
 
-      .Grid .Grid-ChildCell.order-contact {
-        padding: 15px 10px !important;
-      }
+    .Grid .Grid-ChildCell.order-contact {
+      padding: 15px 10px !important;
+    }
 
-      .container {
-        display: flex;
-        padding: 10px 0;
-      }
-      
-      .gap {
-        margin: 30px 0;
-        border-top: 1px solid #ddd;
-      }
+    .container {
+      display: flex;
+      padding: 10px 0;
+    }
 
-      div.row input[type=text] {
-        position : relative;
-        width: 157px;
-        margin-right:14px;
-      }
+    .gap {
+      margin: 30px 0;
+      border-top: 1px solid #ddd;
+    }
+
+    div.row input[type=text] {
+      position : relative;
+      width: 157px;
+      margin-right:14px;
+    }
 
   </style>
 </asp:Content>
@@ -309,7 +309,7 @@
 
     function Save() {
       ViewModel.CallServerMethod('SaveInvestor', { SelectedInvestor: ViewModel.SelectedInvestor.Serialise(), ShowLoadingBar: true}, function (result) {
-        if (result.Success) { 
+        if (result.Success) {
           Singular.AddMessage(3, 'Save', 'Saved Successfully.').Fade(2000);
         } else {
           Singular.AddMessage(1, 'Error Saving', result.ErrorText).Fade(2000);
@@ -320,10 +320,10 @@
     function HasCriteria() {
       if(ViewModel.InvestorCriteria().Serialise()) {
         if (ViewModel.InvestorCriteria().FirstName().trim() == ""
-            && ViewModel.InvestorCriteria().Surname().trim() == ""
-            && ViewModel.InvestorCriteria().IDNo().trim() == ""
-            && ViewModel.InvestorCriteria().CellNo().trim() == ""
-            && ViewModel.InvestorCriteria().EmailAddress().trim() == "") {
+          && ViewModel.InvestorCriteria().Surname().trim() == ""
+          && ViewModel.InvestorCriteria().IDNo().trim() == ""
+          && ViewModel.InvestorCriteria().CellNo().trim() == ""
+          && ViewModel.InvestorCriteria().EmailAddress().trim() == "") {
           return false;
         }
       }
@@ -369,12 +369,12 @@
     function ShowInactiveOptions(e) {
       Singular.ContextMenu.Show([
         { Text: 'Mark As Inactive', Key: true, Icon: 'fa fa-thumbs-down' },
-        { Text: 'Mark As Active', Key: false, Icon: 'fa fa-thumbs-up' }], e.target, function (item, e) {
-
-          Singular.ContextMenu.Hide();
+        { Text: 'Mark As Active', Key: false, Icon: 'fa fa-thumbs-up' }
+      ], e.target, function (item, e) {
+        Singular.ContextMenu.Hide();
         ViewModel.SelectedInvestor().Inactive(item.Key);
-        });
+      });
     }
 
-    </script>
+  </script>
 </asp:Content>
