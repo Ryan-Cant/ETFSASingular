@@ -317,6 +317,13 @@ Public Class CommonData
       MonthlyStatement = 24
       ThirdPartyBankDetailDontExistTAU = 28
       ForgotUsername = 29
+      SwitchOrderFailed = 30
+      RecurringTradeOrderCancelled = 31
+    End Enum
+
+    Public Enum RecurringTradeRequestNotificationType As Integer
+      Submission = 1
+      Cancellation = 2
     End Enum
 
     Public Enum InvestorStatus
