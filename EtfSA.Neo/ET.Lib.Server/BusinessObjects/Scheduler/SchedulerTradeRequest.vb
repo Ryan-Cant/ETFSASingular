@@ -253,13 +253,13 @@ Namespace Scheduler
                   Continue For
                 End If
 
-
                 Dim StartDate As Date = New Date(rtr.StartDate.Value.Year, rtr.StartDate.Value.Month, rtr.DebitOrderDay)
                 While StartDate < Now
                   StartDate = StartDate.AddMonths(1)
                 End While
                 Contributions.PostRecurringContribution(i.IDNo, pt.TaxFree, TotalAmount, StartDate, InstrumentAmounts, bank_oid, p.PortfolioTypeID)
                 rtr.MarkAsSent()
+                Integration.InvestorIntegration.SendRecurringTradeRequestNotificationEmail(rtr, p, CommonData.Enums.RecurringTradeRequestNotificationType.Submission)
               End If
             End If
           End If
@@ -273,8 +273,9 @@ Namespace Scheduler
         End Try
       Next
 
-      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Done submitting {0} recurring purchases", RecurringTradeRequestList.Count))
+      Integration.InvestorIntegration.SendRecurringTradeRequestCancellationNotifications(RecurringTradeRequestList_Active)
 
+      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Done submitting {0} recurring purchases", RecurringTradeRequestList.Count))
 
     End Sub
 

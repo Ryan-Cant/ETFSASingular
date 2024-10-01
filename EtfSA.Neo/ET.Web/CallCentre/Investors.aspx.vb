@@ -2,6 +2,7 @@
 Imports ET.Lib.API.GlobalAPI.Contract
 Imports ET.Lib.API.GlobalAPI.Models.Contract
 Imports ET.Lib.CallCentre
+Imports ET.Lib.Investors
 Imports ET.Lib.Investors.ReadOnly
 
 Public Class InvestorEdit
@@ -20,8 +21,12 @@ Public Class InvestorEdit
     Public Property TabIndex As Integer
     Public Property HasConfirmedComChange As Boolean = False
 
+    Public Property HasUserInactivityRole As Boolean
+
     Protected Overrides Sub Setup()
       MyBase.Setup()
+
+      HasUserInactivityRole = Singular.Security.HasAccess("Call Centre Admin.User Inactivity")
 
       ClientDataProvider.AddDataSource(Of ET.Lib.Maintenance.PortfolioTypeList)(Singular.DataAnnotations.DropDownWeb.SourceType.CommonData)
       ClientDataProvider.AddDataSource(Of ET.Lib.Maintenance.InvestorTypeList)(Singular.DataAnnotations.DropDownWeb.SourceType.CommonData)

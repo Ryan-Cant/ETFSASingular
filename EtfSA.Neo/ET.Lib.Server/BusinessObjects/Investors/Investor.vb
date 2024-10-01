@@ -610,6 +610,20 @@ Namespace Investors
       End Get
     End Property
 
+    Public Shared InactiveProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.Inactive)
+    ''' <summary>
+    ''' Gets and sets the Inactive value
+    ''' </summary>
+    <Display(Name:="Inactive")>
+    Public Property Inactive() As Boolean
+      Get
+        Return GetProperty(InactiveProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(InactiveProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Child Lists "
@@ -908,6 +922,7 @@ Namespace Investors
           LoadProperty(ImportNameProperty, .GetString(39))
           LoadProperty(AddressDocumentIDProperty, .GetValue(40))
           LoadProperty(MainCommunicationPreferenceTypeIDProperty, .GetValue(41))
+          LoadProperty(InactiveProperty, .GetBoolean(42))
         End With
       End Using
 
@@ -964,6 +979,7 @@ Namespace Investors
         cm.Parameters.AddWithValue("@UserName", GetProperty(UserNameProperty))
         cm.Parameters.AddWithValue("@MainCommunicationPreferenceTypeID", Singular.Misc.ZeroNothingDBNull(MainCommunicationPreferenceTypeID))
       End If
+      cm.Parameters.AddWithValue("@Inactive", GetProperty(InactiveProperty))
 
       Return Sub()
                'Post Save
