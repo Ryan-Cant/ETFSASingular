@@ -1582,10 +1582,10 @@ Namespace Integration
             Dim total As String = ""
 
             For Each detail In RecurringTradeRequest.RecurringTradeRequestDetailList
-              instrumentList += "R" & detail.Amount & " in " & detail.InstrumentName & "<br>"
+              instrumentList += "<li> R" & detail.Amount.ToString("F2") & " in " & detail.InstrumentName & "</li>"
             Next
 
-            total = RecurringTradeRequest.RecurringTradeRequestDetailList.Sum(Function(c) c.Amount)
+            total = RecurringTradeRequest.RecurringTradeRequestDetailList.Sum(Function(c) c.Amount).ToString("F2")
             subject = "Recurring Trade Order Successful"
             body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommunicationTypes.RecurringTradeOrderSuccessful,
                                                                                      CommunicationPreferenceType.Email, {"FirstName", "UpdatedOrPlaced", "PortfolioType", "Value", "WillIncludeOrIncludes", "InstrumentList"},
