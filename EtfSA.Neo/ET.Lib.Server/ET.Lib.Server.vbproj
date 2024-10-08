@@ -417,6 +417,7 @@
     <Content Include="SQL Scripts\2.0.5.0\ETR-162 20220623.sql" />
     <Content Include="SQL Scripts\2.0.8.0\Create RODistributionList Proc.sql" />
     <Content Include="SQL Scripts\2.0.20\ETR-305-Statistics-Dashboard.sql" />
+    <Content Include="SQL Scripts\2.0.8.0\ETR-307-Inactive - User Status Update.sql" />
     <Content Include="SQL Scripts\2.0.8.0\Insert Forgot Username Communication Type.sql" />
   </ItemGroup>
   <ItemGroup>

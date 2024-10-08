@@ -101,7 +101,8 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
 
     private renderOnceOffCollectionModal() {
         const { viewModel } = this.props;
-        const investorBankDetails = viewModel.accountInformation?.appInvestorData.accountInformationVM.investor?.primaryBankDetails;
+        const investor = viewModel.accountInformation?.appInvestorData.accountInformationVM.investor;
+        const investorBankDetails = investor?.thirdPartyBankDetails ?? investor?.primaryBankDetails;
         const message = {
             debitFrequency: viewModel.tradeRequest.investmentTypeID === InvestmentType.RecurringInvestment ? "per month" : "",
             amountInRands: NumberUtils.format(viewModel.tradeRequest.totalPurchaseAmount, Misc.NumberFormat.CurrencyDecimals, "R")

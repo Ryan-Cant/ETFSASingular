@@ -27,7 +27,6 @@ export default class DocumentPanel extends React.Component<IDocumentPanelProps> 
                             <Neo.Loader task={viewModel.downloadTask}>
                                 {this.renderMainLink("Tax Certificate", () => viewModel.viewTaxCertificates())}
                                 {this.renderMainLink("Statement", () => viewModel.beginViewStatement())}
-                                {this.renderMainLink("Advice Mandate", () => this.downloadDocument(MaintenanceDocumentType.InvestmentAdviceMandate), "fa fa-download")}
                                 {portfolioList.find(c => c.portfolioTypeID === PortfolioType.Discretionary) &&
                                     this.renderMainLink("Discretionary Investment Mandate", () => this.downloadDocument(MaintenanceDocumentType.NormalMandate), "fa fa-download")}
                                 {portfolioList.find(c => c.portfolioTypeID === PortfolioType.TaxFree) &&

@@ -6,9 +6,12 @@ Imports ET.Api.Models.TradeRequests
 Imports ET.Lib.API
 Imports ET.Lib.API.GlobalAPI.Contract
 Imports ET.[Lib].API.GlobalAPI.Models
+Imports ET.Lib.API.GlobalAPI.Models.AggregatePortfolio
+Imports ET.Lib.CommonData.Enums
 Imports ET.Lib.Investors
 Imports ET.Lib.Maintenance
 Imports ET.[Lib].Security
+Imports ET.Lib.Trades
 
 Namespace Integration
 
@@ -692,6 +695,25 @@ Namespace Integration
       Return ""
 
     End Function
+
+    Public Shared Sub SendRecurringTradeRequestCancellationNotifications(CancelledRecurringTradeRequests As RecurringTradeRequestList)
+
+      Dim RecurringTradeRequestsGrp = CancelledRecurringTradeRequests.
+                            GroupBy(Function(rtr) rtr.InvestorID).
+                            Select(Function(group) group.OrderByDescending(Function(rtr) rtr.CancelSubmittedDateTime).First()).
+                            ToList()
+
+      For Each rtr In RecurringTradeRequestsGrp
+        ' Check whether the investor has any other active recurring trade requests remaining. If not, send the cancellation notification email.
+        Dim ExistingRecurringTradeRequests = RecurringTradeRequestList.GetRecurringTradeRequestList(PortfolioID:=Nothing, IsActive:=True, InvestorID:=rtr.InvestorID)
+
+        If ExistingRecurringTradeRequests.Count = 0 Then
+          Dim portfolio = Investors.Portfolio.GetPortfolio(rtr.InvestorID, rtr.PortfolioID)
+          SendRecurringTradeRequestNotificationEmail(rtr, portfolio, RecurringTradeRequestNotificationType.Cancellation)
+        End If
+      Next
+
+    End Sub
 
     Public Shared Function GetGlobalInstrumentBalance(PortfolioID As Integer, InstrumentID As Integer) As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
 
@@ -1541,6 +1563,46 @@ Namespace Integration
           .SendAndSave()
         End With
 
+      End If
+
+    End Sub
+
+    Public Shared Sub SendRecurringTradeRequestNotificationEmail(RecurringTradeRequest As Trades.RecurringTradeRequest, Portfolio As Investors.Portfolio, NotificationType As RecurringTradeRequestNotificationType)
+
+      Dim investor = Investors.Investor.GetInvestor(RecurringTradeRequest.InvestorID)
+      Dim Email = Emails.Email.NewEmail
+      Dim subject = String.Empty
+      Dim body = String.Empty
+      Dim portfolioType = CType(Portfolio.PortfolioTypeID, CommonData.Enums.PortfolioType).ToString()
+
+      If Not String.IsNullOrEmpty(investor.EmailAddress) Then
+        Select Case NotificationType
+          Case RecurringTradeRequestNotificationType.Submission
+            Dim instrumentList As String = ""
+            Dim total As String = ""
+
+            For Each detail In RecurringTradeRequest.RecurringTradeRequestDetailList
+              instrumentList += "<li> R" & detail.Amount.ToString("F2") & " in " & detail.InstrumentName & "</li>"
+            Next
+
+            total = RecurringTradeRequest.RecurringTradeRequestDetailList.Sum(Function(c) c.Amount).ToString("F2")
+            subject = "Recurring Trade Order Successful"
+            body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommunicationTypes.RecurringTradeOrderSuccessful,
+                                                                                     CommunicationPreferenceType.Email, {"FirstName", "UpdatedOrPlaced", "PortfolioType", "Value", "WillIncludeOrIncludes", "InstrumentList"},
+                                                                                     {investor.FirstName, If(RecurringTradeRequest.IsNew, "placed", "updated"), portfolioType, total, If(RecurringTradeRequest.IsNew, "will include", "includes"), instrumentList})
+
+          Case RecurringTradeRequestNotificationType.Cancellation
+            subject = "Recurring Trade Order Cancelled"
+            body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommunicationTypes.RecurringTradeOrderCancelled,
+                                                                                     CommunicationPreferenceType.Email, {"FirstName", "PortfolioType"}, {investor.FirstName, portfolioType})
+        End Select
+
+        With Email
+          .ToEmailAddress = investor.EmailAddress
+          .Subject = subject
+          .Body = body
+          .TrySave(GetType(Singular.Emails.EmailList))
+        End With
       End If
 
     End Sub

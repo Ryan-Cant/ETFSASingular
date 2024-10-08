@@ -3,7 +3,7 @@ Imports System.ComponentModel.DataAnnotations
 Public Class CommonData
   Inherits Singular.CommonData.CommonDataBase(Of ETCachedLists)
 
-  Public Const VersionNo As String = "2.0.20.2"
+  Public Const VersionNo As String = "2.0.21.1"
 
   <Serializable()>
   Public Class ETCachedLists
@@ -317,6 +317,13 @@ Public Class CommonData
       MonthlyStatement = 24
       ThirdPartyBankDetailDontExistTAU = 28
       ForgotUsername = 29
+      SwitchOrderFailed = 30
+      RecurringTradeOrderCancelled = 31
+    End Enum
+
+    Public Enum RecurringTradeRequestNotificationType As Integer
+      Submission = 1
+      Cancellation = 2
     End Enum
 
     Public Enum InvestorStatus
