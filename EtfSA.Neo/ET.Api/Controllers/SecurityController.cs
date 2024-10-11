@@ -5,7 +5,6 @@
   using System.Data;
   using System.Net;
   using System.Web.Http;
-  using ET.Api.Models.Investors;
   using ET.Api.Models.Security;
   using ET.Api.Services;
   using ET.Lib.Investors;
@@ -107,7 +106,7 @@
         Response.GUID = Reg.Guid;
         Response.ObjectType = RegisterModel.GetType().Name;
 
-        if (Reg.OTPTypeId == (int)ET.Lib.CommonData.Enums.CommunicationPreferenceType.SMS)
+        if (Reg.OTPTypeId == (int)ET.Lib.CommonData.Enums.CommunicationPreferenceType.SMS || Reg.OTPTypeId == (int)ET.Lib.CommonData.Enums.CommunicationPreferenceType.Both)
         {
           Reg.OTP = ET.Lib.Integration.InvestorIntegration.CreateOTP(4);
         }
@@ -117,7 +116,7 @@
         Response.ObjectType = "Registration";
         Registration NewReg = (Registration)Save.SavedObject;
 
-        if (Save.Success && Reg.OTPTypeId == (int)ET.Lib.CommonData.Enums.CommunicationPreferenceType.SMS)
+        if (Save.Success && (Reg.OTPTypeId == (int)ET.Lib.CommonData.Enums.CommunicationPreferenceType.SMS || Reg.OTPTypeId == (int)ET.Lib.CommonData.Enums.CommunicationPreferenceType.Both))
         {
           Response.AdditionalData = NewReg.RegistrationID.ToString();
           Singular.SmsSending.Sms Sms = Singular.SmsSending.Sms.NewSms();
@@ -224,7 +223,7 @@
     {
       var Response = new APIResponse();
 
-     var userInfo = Singular.CommandProc.GetObject<UserInfo>("[CmdProcs].[cmdFetchUserInfo]", new { IDNo = ForgotUsernameModel.IDNo });
+      var userInfo = Singular.CommandProc.GetObject<UserInfo>("[CmdProcs].[cmdFetchUserInfo]", new { IDNo = ForgotUsernameModel.IDNo });
 
       if (userInfo != null && userInfo.EmailAddress.Trim() != string.Empty && userInfo.Username != string.Empty)
       {
@@ -250,12 +249,14 @@
     {
       var Response = new APIResponse();
 
-      var userInfo = Singular.CommandProc.GetObject<UserInfo>("[CmdProcs].[cmdFetchUserInfo]", new { Username = ForgotPasswordModel.Username});
-      
+      var userInfo = Singular.CommandProc.GetObject<UserInfo>("[CmdProcs].[cmdFetchUserInfo]", new { Username = ForgotPasswordModel.Username });
+
       // Force response.success to always be true so that the username used is always seen to be correct.
-      if (userInfo != null && userInfo.EmailAddress != string.Empty) {
+      if (userInfo != null && userInfo.EmailAddress != string.Empty)
+      {
         Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(userInfo.EmailAddress, (int)userInfo.UserID);
-      } else
+      }
+      else
       {
         Response.Success = true;
       }
@@ -317,7 +318,7 @@
 
     [HttpPost]
     [Route("change-password")]
-    public string ChangePassword ([FromBody] Models.ChangePassword passwordDetails)
+    public string ChangePassword([FromBody] Models.ChangePassword passwordDetails)
     {
       var passwordChanger = new ET.Lib.Security.ChangePassword();
       passwordChanger.OldPassword = passwordDetails.OldPassword;

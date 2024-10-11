@@ -266,7 +266,7 @@
             End With
           End With
 
-          If Singular.Security.HasAccess("Communication Preferences") Then
+          If Singular.Security.HasAccess("Call Centre Admin.Communication Preferences") Then
             With .AddTab("Communication Preferences")
               With .Helpers.With(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor)
                 With .Helpers.DivC("container")
