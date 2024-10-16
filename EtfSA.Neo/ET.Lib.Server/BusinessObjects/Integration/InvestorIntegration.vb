@@ -1078,7 +1078,7 @@ Namespace Integration
       ' Creates a registration confirmation Email that will be sent by the scheduler.
       Dim Success As Boolean = False
       Try
-        If (Registration.OTPTypeId = CommonData.Enums.CommunicationPreferenceType.Email Or Registration.OTPTypeId = CommonData.Enums.CommunicationPreferenceType.Both) Then
+        If (Registration.OTPTypeId = CommonData.Enums.CommunicationPreferenceType.Email OrElse Registration.OTPTypeId = CommonData.Enums.CommunicationPreferenceType.Both) Then
           Dim Salt As String = GenerateVerificationEmailSalt(Registration.EmailAddress, CommonData.Enums.EmailVerificationType.Registration, Registration.RegistrationID)
           Dim RegLink As String
           RegLink = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.CodeFuncAPISettings).RegistrationVerificationURL
@@ -1308,7 +1308,7 @@ Namespace Integration
           Return "OTP Method was not changed."
         End If
 
-        If Singular.Misc.IsNullNothingOrEmpty(Investor.CellNo) AndAlso (CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS Or CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Both) Then
+        If Singular.Misc.IsNullNothingOrEmpty(Investor.CellNo) AndAlso (CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS OrElse CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Both) Then
           Return "A Cell Number must be Supplied and Verified before SMS OTP Method can be selected."
         End If
 
