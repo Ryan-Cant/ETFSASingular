@@ -17,7 +17,7 @@ Ensure that [Crystal Reports](\\SINGFSJHB\Software\Software\CrystalReports\VS 20
 # E. IIS
 After running the solution for the first time with both ET.Api and ET.Web as the startup project, the following steps need to be followed to configure IIS:
 
-Add the ET.Api and ET.Web sites :
+Add the ET.Api and ET.Web sites to the DefaultAppPool:
 1. Navigate to Sites
 2. Click on the site you want to add to the DefaultAppPool
 3. Click on Basic Settings

@@ -1191,6 +1191,7 @@ Namespace Integration
           Case CommunicationPreferenceType.Both
             SendEmail(Investor, OTP)
             SendSMS(Investor, OTP)
+            Return True
           Case CommonData.Enums.CommunicationPreferenceType.Email
             SendEmail(Investor, OTP)
             Return True
@@ -1308,7 +1309,9 @@ Namespace Integration
           Return "OTP Method was not changed."
         End If
 
-        If Singular.Misc.IsNullNothingOrEmpty(Investor.CellNo) AndAlso (CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS OrElse CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Both) Then
+        If Singular.Misc.IsNullNothingOrEmpty(Investor.CellNo) _
+          AndAlso (CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS _
+            OrElse CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Both) Then
           Return "A Cell Number must be Supplied and Verified before SMS OTP Method can be selected."
         End If
 

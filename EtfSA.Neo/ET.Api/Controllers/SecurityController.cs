@@ -116,7 +116,8 @@
         Response.ObjectType = "Registration";
         Registration NewReg = (Registration)Save.SavedObject;
 
-        if (Save.Success && (Reg.OTPTypeId == (int)ET.Lib.CommonData.Enums.CommunicationPreferenceType.SMS || Reg.OTPTypeId == (int)ET.Lib.CommonData.Enums.CommunicationPreferenceType.Both))
+        if (Save.Success && (Reg.OTPTypeId == (int)ET.Lib.CommonData.Enums.CommunicationPreferenceType.SMS
+                            || Reg.OTPTypeId == (int)ET.Lib.CommonData.Enums.CommunicationPreferenceType.Both))
         {
           Response.AdditionalData = NewReg.RegistrationID.ToString();
           Singular.SmsSending.Sms Sms = Singular.SmsSending.Sms.NewSms();

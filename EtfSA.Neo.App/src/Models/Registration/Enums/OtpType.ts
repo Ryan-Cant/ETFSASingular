@@ -7,7 +7,7 @@ export enum OtpType {
 }
 
 EnumHelper.decorateEnum(OtpType, e => {
-    e.describe(OtpType.Email, "Email", "Email");
-    e.describe(OtpType.CellNo, "Cell No", "Cell No");
-    e.describe(OtpType.Both, "Both", "Email and Cell No");
+    e.describe(OtpType.Email, "Email", "email");
+    e.describe(OtpType.CellNo, "SMS", "SMS");
+    e.describe(OtpType.Both, "Email and SMS", "email and SMS");
 });
