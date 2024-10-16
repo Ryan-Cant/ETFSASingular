@@ -47,7 +47,7 @@ If you do not have NVM (Node Version Manager) installed, you can install it by r
 ```powershell
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
 ```
-If you have any issues, use the following link as a reference: [NVM](https://github.com/nvm-sh/nvm#git-install)
+If you have any issues, use the following link as a reference: [NVM](https://github.com/nvm-sh/nvm#git-install).
 
 Open a terminal as Administrator and run the following command to install Node 14.21.3:
 ```powershell
