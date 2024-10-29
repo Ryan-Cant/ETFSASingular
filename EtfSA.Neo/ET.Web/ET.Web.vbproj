@@ -302,6 +302,9 @@
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Maintenance\FAQVM.vb" />
+    <Compile Include="Maintenance\InstrumentMaintenance.vb">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="Maintenance\Maintenance.aspx.designer.vb">
       <DependentUpon>Maintenance.aspx</DependentUpon>
     </Compile>

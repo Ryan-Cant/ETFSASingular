@@ -177,7 +177,7 @@ Namespace Maintenance
     ''' <summary>
     ''' Gets and sets the Has Trade Costs indicator
     ''' </summary>
-    <Display(Name:="HasTradeCosts", Description:="Used to mark instruments that do not attract trade costs."),
+    <Display(Name:="Has Trade Costs", Description:="Used to mark instruments that do not attract trade costs."),
     Required(ErrorMessage:="Has Trade Costs is required")>
     Public Property HasTradeCosts() As Boolean
       Get
@@ -407,6 +407,46 @@ Namespace Maintenance
       End Get
     End Property
 
+    Public Shared MinimumInvestmentAmountProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.MinimumInvestmentAmount, "Minimum Investment Amount", 300)
+    ''' <summary>
+    ''' Gets and sets the Minimum Investment Amount value
+    ''' </summary>
+    <Display(Name:="Minimum Investment Amount", Description:="This is the minimum investment amount required when investors want to purchase the instrument")>
+    Public Property MinimumInvestmentAmount() As Decimal
+      Get
+        Return GetProperty(MinimumInvestmentAmountProperty)
+      End Get
+      Set(ByVal Value As Decimal)
+        SetProperty(MinimumInvestmentAmountProperty, Value)
+      End Set
+    End Property
+
+    Public Shared DeletedByProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.DeletedBy)
+    ''' <summary>
+    ''' Gets and sets the Deleted By value
+    ''' </summary>
+    Public Property DeletedBy() As Integer?
+      Get
+        Return GetProperty(DeletedByProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(DeletedByProperty, Value)
+      End Set
+    End Property
+
+    Public Shared DeletedOnProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.DeletedOn)
+    ''' <summary>
+    ''' Gets and sets the Deleted On value
+    ''' </summary>
+    Public Property DeletedOn As DateTime?
+      Get
+        Return GetProperty(DeletedOnProperty)
+      End Get
+      Set(ByVal Value As DateTime?)
+        SetProperty(DeletedOnProperty, Value)
+      End Set
+    End Property
+
     Public Function GetAPINode() As String
 
       Return CommonData.Lists.InvestableTypeList.GetItem(InvestableTypeID).InvestableType.ToLower()
@@ -543,6 +583,7 @@ Namespace Maintenance
           LoadProperty(IncomeTreatmentIDProperty, .GetInt32(22))
           LoadProperty(InvestableTypeIDProperty, .GetInt32(23))
           LoadProperty(IsTradeableProperty, .GetBoolean(24))
+          LoadProperty(MinimumInvestmentAmountProperty, .GetDecimal(25))
         End With
       End Using
 
@@ -578,6 +619,10 @@ Namespace Maintenance
       cm.Parameters.AddWithValue("@IncomeTreatmentID", Singular.Misc.ZeroNothing(GetProperty(IncomeTreatmentIDProperty)))
       cm.Parameters.AddWithValue("@InvestableTypeID", GetProperty(InvestableTypeIDProperty))
       cm.Parameters.AddWithValue("@IsTradeable", GetProperty(IsTradeableProperty))
+      cm.Parameters.AddWithValue("@MinimumInvestmentAmount", GetProperty(MinimumInvestmentAmountProperty))
+      cm.Parameters.AddWithValue("@DeletedBy", Singular.Misc.NothingDBNull(GetProperty(DeletedByProperty)))
+      cm.Parameters.AddWithValue("@DeletedOn", Singular.Misc.NothingDBNull(DeletedOn))
+
 
       Return Sub()
                'Post Save
