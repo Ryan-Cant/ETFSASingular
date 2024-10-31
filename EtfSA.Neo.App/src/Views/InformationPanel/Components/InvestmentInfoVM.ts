@@ -89,7 +89,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
 
         this.instrument = (await this.investorService.portfolioData?.fetchInstruments()!).find(c => c.instrumentID === debitOrder.instrumentID)!;
         this.editingDebitOrder.investableType = this.instrument.investableTypeID;
-        this.editingDebitOrder.MinimumInvestmentAmount = this.instrument.minimumInvestmentAmount;
+        this.editingDebitOrder.minimumInvestmentAmount = this.instrument.minimumInvestmentAmount;
         this.panelController.forward("EditDebitOrder");
     }
 

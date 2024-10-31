@@ -177,7 +177,7 @@ Namespace Maintenance
     ''' <summary>
     ''' Gets and sets the Has Trade Costs indicator
     ''' </summary>
-    <Display(Name:="Has Trade Costs", Description:="Used to mark instruments that do not attract trade costs."),
+    <Display(Name:="Has Trade Costs?", Description:="Used to mark instruments that do not attract trade costs."),
     Required(ErrorMessage:="Has Trade Costs is required")>
     Public Property HasTradeCosts() As Boolean
       Get
