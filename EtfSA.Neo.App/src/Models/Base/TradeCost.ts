@@ -38,9 +38,6 @@ export default class TradeCost extends APIModelBase {
     public annualContributionLimit: number = 0;
 
     @Attributes.Integer()
-    public modelPortfolioMinimumTradeValue: number = 0;
-
-    @Attributes.Integer()
     public instrumentMinimumTradeValue: number = 0;
 
     @Attributes.Integer()

@@ -89,6 +89,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
 
         this.instrument = (await this.investorService.portfolioData?.fetchInstruments()!).find(c => c.instrumentID === debitOrder.instrumentID)!;
         this.editingDebitOrder.investableType = this.instrument.investableTypeID;
+        this.editingDebitOrder.minimumInvestmentAmount = this.instrument.minimumInvestmentAmount;
         this.panelController.forward("EditDebitOrder");
     }
 
@@ -96,8 +97,8 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
         let currentInstrument = this.editingDebitOrder!.selectedInstruments[0]
         let estimatedUnitsCalculation = (this.editingDebitOrder!.amount - this.editingDebitOrder!.fees.totalFees) / this.instrument!.buyPrice;
         
-        if (this.instrument && this.editingDebitOrder?.tradeCosts) {
-            currentInstrument.setTradeValues(this.instrument, this.editingDebitOrder.tradeCosts);
+        if (this.instrument) {
+            currentInstrument.setTradeValues(this.instrument);
         }
 
         if (this.instrument?.investableTypeID === InvestableType.Instrument) {

@@ -126,5 +126,10 @@
     /// Instrument provider Image ID.
     /// </summary>
     public int InstrumentProviderImageID { get; set; }
+
+    /// <summary>
+    /// This is the minimum investment amount required when investors want to purchase the instrument
+    /// </summary>
+    public decimal MinimumInvestmentAmount { get; set; }
   }
 }
