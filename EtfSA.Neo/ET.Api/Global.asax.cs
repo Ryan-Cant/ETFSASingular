@@ -1,17 +1,17 @@
 ﻿// Note: For instructions on enabling IIS6 or IIS7 classic mode, 
 // visit http://go.microsoft.com/?LinkId=9394802
-using System;
-using System.Configuration;
-using System.Web;
-using global::System.Web.Http;
-using System.Web.Mvc;
-using global::System.Web.Optimization;
-using System.Web.Routing;
-using Newtonsoft.Json.Serialization;
-using Newtonsoft.Json;
-
 namespace ET.Api
 {
+  using System;
+  using System.Configuration;
+  using System.Web;
+  using System.Web.Mvc;
+  using System.Web.Routing;
+  using global::System.Web.Http;
+  using global::System.Web.Optimization;
+  using Newtonsoft.Json;
+  using Newtonsoft.Json.Serialization;
+
   public class WebApiApplication : HttpApplication
   {
     public void Application_BeginRequest(object sender, EventArgs e)
@@ -70,6 +70,16 @@ namespace ET.Api
 
       switch (Singular.SmsSending.SmsSender.SMSProvider)
       {
+        case Singular.SmsSending.SMSProviderType.CellFind:
+          {
+            ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).UserName = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().UserName;
+            ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).Password = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().Password;
+            ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).ClientReference = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSClientReference;
+            ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).From = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSFrom;
+            ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).CallbackURL = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSCallbackURL;
+            ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).ReportMask = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSReportMask;
+            break;
+          }
         case Singular.SmsSending.SMSProviderType.Clickatell:
           {
             ((Singular.SmsSending.ClickatellSettings)Singular.SmsSending.SmsSender.Settings).ApiID = Int32.Parse(Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SenderID);
@@ -77,8 +87,6 @@ namespace ET.Api
           }
       }
 
-      Singular.SmsSending.SmsSender.Settings.UserName = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().UserName;
-      Singular.SmsSending.SmsSender.Settings.Password = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().Password;
       Singular.Security.Security.PasswordPolicy = new Singular.Security.PasswordPolicyDefinition()
       {
         MinPasswordLength = 8,
