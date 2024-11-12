@@ -35,6 +35,7 @@ export default class SwitchVM extends Views.ViewModelBase {
     public showSuccessModal: boolean = false;
     public isPercentage: boolean = true;
     public toInstruments = new List(Instrument);
+    public fromInstrument = new Instrument();
     public totalPercentage: number = 0;
     public hasTradeCosts: boolean = true;
     public hasTradeCostsList: boolean[] = [];
@@ -46,6 +47,7 @@ export default class SwitchVM extends Views.ViewModelBase {
 
             this.toInstruments.set(instrumentResult.data);
             var switchInstrument = this.toInstruments.find(c => c.instrumentID === this.currentSwitch.instrumentID_From);
+            this.fromInstrument = switchInstrument ?? new Instrument();
             this.hasTradeCosts = portfolioInstrumentBalance.hasTradeCosts;
             
             // Remove Instrument_From from the available switch instruments
@@ -198,6 +200,7 @@ export default class SwitchVM extends Views.ViewModelBase {
         this.currentSwitch.instrumentName = portfolioInstrumentBalance.instrument;
         this.currentSwitch.portfolioTypeID = this.currentInvestorService.investorData!.selectedPortfolio!.portfolioTypeID;
         this.currentSwitch.hasTradeCosts = portfolioInstrumentBalance.hasTradeCosts;
+        this.currentSwitch.underlyingInstrumentsCount = this.fromInstrument.underlyingInstrumentsCount;
         this.currentSwitch.switchToInstrumentDetails.addNew();
     }
 

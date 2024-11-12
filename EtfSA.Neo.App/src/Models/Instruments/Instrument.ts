@@ -60,6 +60,8 @@ export default class Instrument extends ApiModelBase {
 
     public minimumInvestmentAmount: number = 0;
 
+    public underlyingInstrumentsCount: number = 0;
+
     // Client only properties / methods
     @Attributes.NoTracking()
     public isExpanded: boolean = false;

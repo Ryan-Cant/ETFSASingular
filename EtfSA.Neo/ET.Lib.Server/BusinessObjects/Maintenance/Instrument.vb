@@ -447,6 +447,16 @@ Namespace Maintenance
       End Set
     End Property
 
+    Public Shared UnderlyingInstrumentsCountProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.UnderlyingInstrumentsCount, "Underlying Instruments Count")
+    ''' <summary>
+    ''' Gets the Underlying Instruments Count value, this is the number of instruments linked to a Model Portfolio
+    ''' </summary>
+    Public ReadOnly Property UnderlyingInstrumentsCount() As Integer
+      Get
+        Return GetProperty(UnderlyingInstrumentsCountProperty)
+      End Get
+    End Property
+
     Public Function GetAPINode() As String
 
       Return CommonData.Lists.InvestableTypeList.GetItem(InvestableTypeID).InvestableType.ToLower()
@@ -584,6 +594,7 @@ Namespace Maintenance
           LoadProperty(InvestableTypeIDProperty, .GetInt32(23))
           LoadProperty(IsTradeableProperty, .GetBoolean(24))
           LoadProperty(MinimumInvestmentAmountProperty, .GetDecimal(25))
+          LoadProperty(UnderlyingInstrumentsCountProperty, .GetInt32(26))
         End With
       End Using
 

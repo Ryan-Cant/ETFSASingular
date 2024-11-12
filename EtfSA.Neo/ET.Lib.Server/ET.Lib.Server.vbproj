@@ -123,6 +123,7 @@
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\IFAFixedFeeRule.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Investable.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Investor\AutomaticExchangeOfInformation.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\ModelPortfolioInstrumentSelection.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\ModelPortfolioModel.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\SellFeeFundRaisingStrategy.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\PortfolioHistory.vb" />
@@ -179,6 +180,8 @@
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestor.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ModelPortfolioInstrument.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ModelPortfolioInstrumentList.vb" />
     <Compile Include="BusinessObjects\Maintenance\SourceOfFunds.vb" />
     <Compile Include="BusinessObjects\Maintenance\SourceOfFundsList.vb" />
     <Compile Include="BusinessObjects\Reporting\ContractLookup.vb" />

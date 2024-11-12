@@ -139,9 +139,9 @@ export class TradeRequest extends PurchaseTradeRequestBase {
 
         this.selectedInstruments.forEach(e => {
             if (e.instrumentID !== null) {
-                tradeFees.brokerage += e.tradeFees.brokerage;
-                tradeFees.strateFee += e.tradeFees.strateFee;
-                tradeFees.vat += e.tradeFees.vat;
+                tradeFees.brokerage += e.tradeFees.brokerage * e.tradeCostMultiplier;
+                tradeFees.strateFee += e.tradeFees.strateFee * e.tradeCostMultiplier;
+                tradeFees.vat += e.tradeFees.vat * e.tradeCostMultiplier;
             }
         });
 
@@ -237,6 +237,9 @@ export class Switch extends APIModelBase {
     @Attributes.NoTracking()
     public hasTradeCosts: boolean = true;
 
+    @Attributes.NoTracking()
+    public underlyingInstrumentsCount: number = 0;
+
     get isAboveThreshold() : boolean {
         return this.amount >= (this.valueAvailable * 0.9) && this.amount <= this.valueAvailable;
     }
@@ -271,20 +274,23 @@ export class Switch extends APIModelBase {
         }
     }
 
-    public setTradeFees() {
+    public setTradeFees(switchFromUnderlyingInstrumentsCount: number) {
         var totalInstrumentToTradeFees = new TradeFees();
+
+        // trade cost multiplier for the instrument from, use 1 if the instrument is not a model portfolio
+        var multiplierFrom = Math.max(1, switchFromUnderlyingInstrumentsCount);
 
         // Calculate fees for each instrument to
         this.switchToInstrumentDetails.forEach(e => {
-            totalInstrumentToTradeFees.brokerage = totalInstrumentToTradeFees.brokerage + e.tradeFees.brokerage;
-            totalInstrumentToTradeFees.vat = totalInstrumentToTradeFees.vat + e.tradeFees.vat;
-            totalInstrumentToTradeFees.strateFee = totalInstrumentToTradeFees.strateFee + e.tradeFees.strateFee;
+            totalInstrumentToTradeFees.brokerage = totalInstrumentToTradeFees.brokerage + e.tradeFees.brokerage * e.tradeCostMultiplier;
+            totalInstrumentToTradeFees.vat = totalInstrumentToTradeFees.vat + e.tradeFees.vat * e.tradeCostMultiplier;
+            totalInstrumentToTradeFees.strateFee = totalInstrumentToTradeFees.strateFee + e.tradeFees.strateFee * e.tradeCostMultiplier;
         });
 
         // Calculate fees for the instrument from
         this.tradeFees = this.hasTradeCosts ? this.tradeCosts.getFees(this.amount) : new TradeFees();
-        this.tradeFees.brokerage = this.tradeFees.brokerage + totalInstrumentToTradeFees.brokerage;
-        this.tradeFees.vat = this.tradeFees.vat + totalInstrumentToTradeFees.vat;
-        this.tradeFees.strateFee = this.tradeFees.strateFee + totalInstrumentToTradeFees.strateFee;
+        this.tradeFees.brokerage = (this.tradeFees.brokerage * multiplierFrom) + totalInstrumentToTradeFees.brokerage;
+        this.tradeFees.vat = (this.tradeFees.vat * multiplierFrom) + totalInstrumentToTradeFees.vat;
+        this.tradeFees.strateFee = (this.tradeFees.strateFee * multiplierFrom) + totalInstrumentToTradeFees.strateFee;
     }
 }

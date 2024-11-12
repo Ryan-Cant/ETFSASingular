@@ -1,6 +1,6 @@
 import { NeoModel, ModelBase, Attributes, Validation } from "@singularsystems/neo-core";
 import { InvestableType } from "../Base/Enums/InvestableType";
-import TradeCost, { TradeFees } from "../Base/TradeCost";
+import { TradeFees } from "../Base/TradeCost";
 import { Switch, TradeRequest } from '../Base/TradeRequest';
 import Instrument from "./Instrument";
 
@@ -37,6 +37,9 @@ class InstrumentDetail extends ModelBase {
     @Attributes.NoTracking()
     public minimumEstimatedUnits: number = 1;
 
+    @Attributes.NoTracking()
+    public tradeCostMultiplier: number = 1;
+
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
 
@@ -53,6 +56,9 @@ class InstrumentDetail extends ModelBase {
 
         if (instrument.investableTypeID === InvestableType.ModelPortfolio) {
             this.minimumEstimatedUnits = 0; // model portfolios won't have a buy price, thus the estimated units shouldn't be validated
+            this.tradeCostMultiplier = Math.max(1, instrument.underlyingInstrumentsCount);
+        } else {
+            this.tradeCostMultiplier = 1;
         }
 
         this.minimumTradeValue = this.minimumRandValue;
@@ -102,7 +108,7 @@ export class SwitchInstrumentDetail extends InstrumentDetail {
             }
         }
 
-        parentSwitch.setTradeFees();
+        parentSwitch.setTradeFees(parentSwitch.underlyingInstrumentsCount);
     }
 }
 
