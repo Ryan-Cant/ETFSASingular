@@ -68,24 +68,12 @@ namespace ET.Api
 
       Singular.SmsSending.SmsSender.SMSProvider = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSGateway;
 
-      switch (Singular.SmsSending.SmsSender.SMSProvider)
-      {
-        case Singular.SmsSending.SMSProviderType.CellFind:
-          {
-            ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).UserName = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().UserName;
-            ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).Password = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().Password;
-            ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).ClientReference = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSClientReference;
-            ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).From = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSFrom;
-            ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).CallbackURL = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSCallbackURL;
-            ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).ReportMask = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSReportMask;
-            break;
-          }
-        case Singular.SmsSending.SMSProviderType.Clickatell:
-          {
-            ((Singular.SmsSending.ClickatellSettings)Singular.SmsSending.SmsSender.Settings).ApiID = Int32.Parse(Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SenderID);
-            break;
-          }
-      }
+      ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).UserName = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().UserName;
+      ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).Password = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().Password;
+      ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).ClientReference = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSClientReference;
+      ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).From = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSFrom;
+      ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).CallbackURL = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSCallbackURL;
+      ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).ReportMask = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSReportMask;
 
       Singular.Security.Security.PasswordPolicy = new Singular.Security.PasswordPolicyDefinition()
       {
