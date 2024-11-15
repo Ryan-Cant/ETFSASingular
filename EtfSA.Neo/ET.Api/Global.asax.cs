@@ -67,13 +67,15 @@ namespace ET.Api
       };
 
       Singular.SmsSending.SmsSender.SMSProvider = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSGateway;
+      var smsSettings = (Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings;
+      var correspondenceSettings = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>();
 
-      ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).UserName = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().UserName;
-      ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).Password = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().Password;
-      ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).ClientReference = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSClientReference;
-      ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).From = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSFrom;
-      ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).CallbackURL = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSCallbackURL;
-      ((Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings).ReportMask = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSReportMask;
+      smsSettings.UserName = correspondenceSettings.UserName;
+      smsSettings.Password = correspondenceSettings.Password;
+      smsSettings.ClientReference = correspondenceSettings.SMSClientReference;
+      smsSettings.From = correspondenceSettings.SMSFrom;
+      smsSettings.CallbackURL = correspondenceSettings.SMSCallbackURL;
+      smsSettings.ReportMask = correspondenceSettings.SMSReportMask;
 
       Singular.Security.Security.PasswordPolicy = new Singular.Security.PasswordPolicyDefinition()
       {
