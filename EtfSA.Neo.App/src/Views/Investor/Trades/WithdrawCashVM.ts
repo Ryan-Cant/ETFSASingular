@@ -1,4 +1,4 @@
-import { List, Misc, ModalUtils, NeoModel } from '@singularsystems/neo-core';
+import { Misc, ModalUtils, NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import { injectable } from 'inversify';
 import InvestorBankDetail from '../../../Models/Investors/InvestorBankDetail';
@@ -10,7 +10,6 @@ import Investor from '../../../Models/Registration/Investor';
 import { AppService, Types } from '../../../Services/AppService';
 import StringConstants from "../../../Services/StringConstants";
 import Home from '../../Dashboard/Dashboard';
-import Instrument from '../../../Models/Instruments/Instrument';
 
 @injectable()
 @NeoModel
@@ -25,14 +24,12 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
         private appDataCache = AppService.get(Types.Services.AppDataCache),
         private currentInvestorService = AppService.get(Types.Services.CurrentInvestorService),
         private investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
-        private instrumentApiClient = AppService.get(Types.ApiClients.InstrumentApiClient)
         ) {
         super(taskRunner);
     }
 
     public currentSale = new Sale();
     public instrumentBalanceDetails: PortfolioInstrumentBalance | null = null;
-    public instruments = new List(Instrument);
     public investor: Investor | null = null;
     public bankDetails: InvestorBankDetail | null = null;
     private portfolioTypeID: number | null = 0;
@@ -46,8 +43,6 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
             this.currentSale.tradeCosts = await this.taskRunner.waitFor(this.appDataCache.tradeCosts.getDataAsync());
             this.currentSale.valueAvailable = this.instrumentBalanceDetails!.valueAvailable;
             this.portfolioTypeID = this.currentInvestorService!.investorData!.selectedPortfolio!.portfolioTypeID;
-            var instrumentsResult = await this.taskRunner.waitFor(this.instrumentApiClient.getTradeableInstrumentList(this.portfolioTypeID));
-            this.instruments.set(instrumentsResult.data);
     
             if (!this.investor) {
                 const investorResult = await this.taskRunner.waitFor(this.investorApiClient.getInvestor());
@@ -70,16 +65,11 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
     }
 
     public setTransactionFees() {
-        const costMultiplier = this.instruments.find(i => i.instrumentID === this.instrumentBalanceDetails!.instrumentID)?.underlyingInstrumentsCount || 1;
+        const costMultiplier = this.instrumentBalanceDetails?.underlyingInstrumentsCount || 1;
 
         if (this.instrumentBalanceDetails!.hasTradeCosts) {
             if (this.currentSale.amount !== 0) {
-                this.currentSale.tradeFees = this.currentSale.tradeCosts.getFees(this.currentSale.amount);
-
-                // Multiply fees by the underlying instruments count
-                this.currentSale.tradeFees.brokerage = this.currentSale.tradeFees.brokerage * costMultiplier;
-                this.currentSale.tradeFees.strateFee = this.currentSale.tradeFees.strateFee * costMultiplier;
-                this.currentSale.tradeFees.vat = this.currentSale.tradeFees.vat * costMultiplier;
+                this.currentSale.tradeFees = this.currentSale.tradeCosts.getFees(this.currentSale.amount, costMultiplier);
             } else {
                 this.setEmptyTransaction();
             }

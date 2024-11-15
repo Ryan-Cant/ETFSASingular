@@ -50,6 +50,8 @@
       public bool IsModelPortfolio { get; set; }
 
       public bool HasGraphDataAvailable { get; set; }
-    }
+
+	  public int UnderlyingInstrumentsCount { get; set; }
+	}
   }
 }

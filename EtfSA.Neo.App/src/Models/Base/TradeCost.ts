@@ -53,9 +53,11 @@ export default class TradeCost extends APIModelBase {
         return Math.round(Math.min(this.strateCostMax, Math.max(this.strateCostMin, tradeAmount * this.strateCostPercentage)) * 100) / 100;
     }
 
-    public getFees(tradeAmount: number) {
-        const brokerage = this.getBrokerage(tradeAmount);
-        const strateFee = this.getStrateFee(tradeAmount);
+    public getFees(tradeAmount: number, feeMultiplier?: number | null): TradeFees {
+        // trade fees multiplier for model portfolios, as multiple instruments are traded
+        const effectiveMultiplier = Math.max(1, feeMultiplier ?? 1);
+        const brokerage = this.getBrokerage(tradeAmount) * effectiveMultiplier;
+        const strateFee = this.getStrateFee(tradeAmount) * effectiveMultiplier;
 
         const fees = new TradeFees();
         fees.brokerage = brokerage;
