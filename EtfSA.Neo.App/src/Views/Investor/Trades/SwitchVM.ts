@@ -198,6 +198,7 @@ export default class SwitchVM extends Views.ViewModelBase {
         this.currentSwitch.instrumentName = portfolioInstrumentBalance.instrument;
         this.currentSwitch.portfolioTypeID = this.currentInvestorService.investorData!.selectedPortfolio!.portfolioTypeID;
         this.currentSwitch.hasTradeCosts = portfolioInstrumentBalance.hasTradeCosts;
+        this.currentSwitch.underlyingInstrumentsCount = portfolioInstrumentBalance.underlyingInstrumentsCount;
         this.currentSwitch.switchToInstrumentDetails.addNew();
     }
 

@@ -120,6 +120,8 @@ export class PortfolioInstrumentBalance extends ApiModelBase {
 
     public hasGraphDataAvailable: boolean = true;
 
+    public underlyingInstrumentsCount: number = 0;
+
     // Client only properties / methods
 
     public get valueInclPending() {

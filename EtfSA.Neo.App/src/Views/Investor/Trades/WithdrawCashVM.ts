@@ -23,7 +23,7 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
         private tradeRequestApiClient = AppService.get(Types.ApiClients.TradeRequestApiClient),
         private appDataCache = AppService.get(Types.Services.AppDataCache),
         private currentInvestorService = AppService.get(Types.Services.CurrentInvestorService),
-        private investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient)
+        private investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
         ) {
         super(taskRunner);
     }
@@ -65,9 +65,11 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
     }
 
     public setTransactionFees() {
+        const costMultiplier = this.instrumentBalanceDetails?.underlyingInstrumentsCount || 1;
+
         if (this.instrumentBalanceDetails!.hasTradeCosts) {
             if (this.currentSale.amount !== 0) {
-                this.currentSale.tradeFees = this.currentSale.tradeCosts.getFees(this.currentSale.amount);
+                this.currentSale.tradeFees = this.currentSale.tradeCosts.getFees(this.currentSale.amount, costMultiplier);
             } else {
                 this.setEmptyTransaction();
             }

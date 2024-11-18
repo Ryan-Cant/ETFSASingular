@@ -201,6 +201,7 @@
             balanceModel.InstrumentProviderId = instrument.InstrumentProviderID;
             balanceModel.InstrumentID = instrument.InstrumentID;
             balanceModel.IsTradeable = instrument.IsTradeable;
+            balanceModel.UnderlyingInstrumentsCount = instrument.UnderlyingInstrumentsCount;
           }
 
           PortfolioBalance.Instruments.Add(balanceModel);
