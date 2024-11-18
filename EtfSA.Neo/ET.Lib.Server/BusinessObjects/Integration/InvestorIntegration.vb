@@ -1087,7 +1087,7 @@ Namespace Integration
           Dim Email = Singular.Emails.Email.NewEmail
           With Email
             .ToEmailAddress = Registration.EmailAddress
-            .Subject = "etfSA Registration Confirmation"
+            .Subject = "ETFSA Registration Confirmation"
             .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.NewUserActivation, CommonData.Enums.CommunicationPreferenceType.Email, {"ActivationLink", "FirstName"}, {RegLink, Registration.FirstName})
 
             .SendAndSave()
@@ -1117,7 +1117,7 @@ Namespace Integration
         Dim Email = Singular.Emails.Email.NewEmail
         With Email
           .ToEmailAddress = EmailAddress
-          .Subject = "etfSA - Forgot Password"
+          .Subject = "ETFSA - Forgot Password"
           .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ForgotPassword,
                                                                                  CommonData.Enums.CommunicationPreferenceType.Email, {"ResetPasswordLink"}, {ForgotPasswordLink})
           .SendAndSave()
@@ -1138,7 +1138,7 @@ Namespace Integration
         Dim Email = Singular.Emails.Email.NewEmail
         With Email
           .ToEmailAddress = emailAddress
-          .Subject = "etfSA - Forgot Username"
+          .Subject = "ETFSA - Forgot Username"
           .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ForgotUsername,
                                                                                  CommonData.Enums.CommunicationPreferenceType.Email, {"Username"}, {username})
           .SendAndSave()
@@ -1469,7 +1469,7 @@ Namespace Integration
                   Dim Email = Singular.Emails.Email.NewEmail
                   Dim EmailAttactment = Singular.Emails.EmailAttachment.NewEmailAttachment(DetailedStatement.DocumentName, DetailedStatement.Document)
                   With Email
-                    .Subject = "etfSA Monthly Statement"
+                    .Subject = "ETFSA Monthly Statement"
                     .ToEmailAddress = Inv.EmailAddress
                     .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.MonthlyStatement, CommonData.Enums.CommunicationPreferenceType.Email, {"FirstName", "Surname"}, {Inv.FirstName, Inv.Surname})
                     If Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.APISettings).AttachStatementsToStatementProgram Then
