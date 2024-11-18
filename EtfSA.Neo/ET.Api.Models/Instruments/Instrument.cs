@@ -133,7 +133,7 @@
     public decimal MinimumInvestmentAmount { get; set; }
 
 	/// <summary>
-	/// this is the number of instruments linked to a Model Portfolio
+	/// This is the number of instruments linked to a Model Portfolio
 	/// </summary>
 	public int UnderlyingInstrumentsCount { get; set; }
   }

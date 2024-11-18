@@ -131,10 +131,10 @@ Public Class TAUSynchronisationScheduleProgram
 
     WriteProgress("Updating Model Portfolios...")
 
-    Dim modelPortfolios = ET.Lib.Maintenance.InstrumentList.GetInstrumentList(InvestableType.ModelPortfolio, IsTradeable:=True)
+    Dim ModelPortfolios = ET.Lib.Maintenance.InstrumentList.GetInstrumentList(InvestableType.ModelPortfolio, IsTradeable:=True)
 
-    For Each i In modelPortfolios
-      Dim underlyingInstruments = ET.Lib.Maintenance.ModelPortfolioInstrumentList.GetModelPortfolioInstrumentList(i.InstrumentID)
+    For Each i In ModelPortfolios
+      Dim UnderlyingInstruments = ET.Lib.Maintenance.ModelPortfolioInstrumentList.GetModelPortfolioInstrumentList(i.InstrumentID)
       Dim TAUModelPortfolio = Models.ModelPortfolio.ModelPortfolioModel.GetModelPortfolioModelAtDate(i.InstrumentName, Date.Now)
 
       If TAUModelPortfolio IsNot Nothing Then
@@ -143,7 +143,7 @@ Public Class TAUSynchronisationScheduleProgram
         .ToList()
 
         If (TAUUnderlyingInstruments.Count > 0) Then
-          SyncModelPortfolioInstruments(TAUUnderlyingInstruments, underlyingInstruments, i.InstrumentID)
+          SyncModelPortfolioInstruments(TAUUnderlyingInstruments, UnderlyingInstruments, i.InstrumentID)
         Else
           WriteProgress("TAU returned zero results for Model Portfolio with InstrumentID: " & i.InstrumentID.ToString())
         End If
@@ -184,10 +184,10 @@ Public Class TAUSynchronisationScheduleProgram
   End Sub
 
   Private Function GetInstrumentCode(input As String) As String
-    Dim startIndex As Integer = input.IndexOf("(")
-    Dim endIndex As Integer = input.IndexOf(")")
-    If startIndex >= 0 AndAlso endIndex > startIndex Then
-      Return input.Substring(startIndex + 1, endIndex - startIndex - 1)
+    Dim StartIndex As Integer = input.IndexOf("(")
+    Dim EndIndex As Integer = input.IndexOf(")")
+    If StartIndex >= 0 AndAlso EndIndex > StartIndex Then
+      Return input.Substring(StartIndex + 1, EndIndex - StartIndex - 1)
     End If
     Return String.Empty
   End Function
