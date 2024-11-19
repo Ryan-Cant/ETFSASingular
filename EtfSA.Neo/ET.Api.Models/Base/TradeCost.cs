@@ -50,16 +50,6 @@
     public decimal AnnualContributionLimit { get; set; }
 
     /// <summary>
-    /// The minimum value a model portfolio instrument can be traded for
-    /// </summary>
-    public int ModelPortfolioMinimumTradeValue { get; set; }
-
-    /// <summary>
-    /// The minimum value a etf instrument can be traded for
-    /// </summary>
-    public int InstrumentMinimumTradeValue { get; set; }
-
-    /// <summary>
     /// The maximum value a etf instrument/model portfolio can be traded for, via debit order/once off collection
     /// </summary>
     public decimal MaximumTradeValue { get; set; }

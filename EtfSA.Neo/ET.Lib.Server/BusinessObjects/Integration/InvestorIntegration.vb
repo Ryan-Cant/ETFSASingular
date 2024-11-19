@@ -1078,7 +1078,7 @@ Namespace Integration
       ' Creates a registration confirmation Email that will be sent by the scheduler.
       Dim Success As Boolean = False
       Try
-        If (Registration.OTPTypeId = CommonData.Enums.CommunicationPreferenceType.Email) Then
+        If (Registration.OTPTypeId = CommonData.Enums.CommunicationPreferenceType.Email OrElse Registration.OTPTypeId = CommonData.Enums.CommunicationPreferenceType.Both) Then
           Dim Salt As String = GenerateVerificationEmailSalt(Registration.EmailAddress, CommonData.Enums.EmailVerificationType.Registration, Registration.RegistrationID)
           Dim RegLink As String
           RegLink = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.CodeFuncAPISettings).RegistrationVerificationURL
@@ -1087,7 +1087,7 @@ Namespace Integration
           Dim Email = Singular.Emails.Email.NewEmail
           With Email
             .ToEmailAddress = Registration.EmailAddress
-            .Subject = "etfSA Registration Confirmation"
+            .Subject = "ETFSA Registration Confirmation"
             .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.NewUserActivation, CommonData.Enums.CommunicationPreferenceType.Email, {"ActivationLink", "FirstName"}, {RegLink, Registration.FirstName})
 
             .SendAndSave()
@@ -1117,7 +1117,7 @@ Namespace Integration
         Dim Email = Singular.Emails.Email.NewEmail
         With Email
           .ToEmailAddress = EmailAddress
-          .Subject = "etfSA - Forgot Password"
+          .Subject = "ETFSA - Forgot Password"
           .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ForgotPassword,
                                                                                  CommonData.Enums.CommunicationPreferenceType.Email, {"ResetPasswordLink"}, {ForgotPasswordLink})
           .SendAndSave()
@@ -1138,7 +1138,7 @@ Namespace Integration
         Dim Email = Singular.Emails.Email.NewEmail
         With Email
           .ToEmailAddress = emailAddress
-          .Subject = "etfSA - Forgot Username"
+          .Subject = "ETFSA - Forgot Username"
           .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ForgotUsername,
                                                                                  CommonData.Enums.CommunicationPreferenceType.Email, {"Username"}, {username})
           .SendAndSave()
@@ -1166,7 +1166,6 @@ Namespace Integration
       Dim OTP = Security.Crypto.GenerateOTP()
 
       If Not IsNothing(Investor) Then
-
         Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdCreateOTP]")
         cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
         cProc.Parameters.AddWithValue("@OTP", OTP)
@@ -1188,40 +1187,45 @@ Namespace Integration
         End If
 
         ' Send OTP
-        If CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email Then
-
-          'Generate Email OTP
-          Dim Email = Singular.Emails.Email.NewEmail
-          With Email
-            .ToEmailAddress = Investor.EmailAddress
-            .Subject = "OTP"
-            .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
-                                                                                           CommonData.Enums.CommunicationPreferenceType.Email, {"OTP"}, {OTP})
-            .SendAndSave()
-          End With
-
-          Return True
-        ElseIf CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS Then
-
-          'Generate SMS OTP
-          Dim Sms = Singular.SmsSending.Sms.NewSms()
-          Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
-                                                                                           CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP", "DateTime"}, {OTP, Now.ToString("dd-MM-yyy hh:mm:ss tt")})
-          Sms.AddRecipient(Investor.CellNo, Investor.FirstName & " " & Investor.Surname)
-          Sms.SendAndSave()
-
-          Return True
-
-        Else
-          Throw New Exception($"Invalid OTP Communication Preference: {CommunicationPreferenceTypeID}")
-        End If
-
+        Select Case CommunicationPreferenceTypeID
+          Case CommunicationPreferenceType.Both
+            SendEmail(Investor, OTP)
+            SendSMS(Investor, OTP)
+            Return True
+          Case CommonData.Enums.CommunicationPreferenceType.Email
+            SendEmail(Investor, OTP)
+            Return True
+          Case CommonData.Enums.CommunicationPreferenceType.SMS
+            SendSMS(Investor, OTP)
+            Return True
+          Case Else
+            Throw New Exception($"Invalid OTP Communication Preference: {CommunicationPreferenceTypeID}")
+        End Select
       End If
 
       Return False
-
     End Function
 
+    Private Shared Sub SendSMS(Investor As Investors.Investor, OTP As String)
+      'Generate SMS OTP
+      Dim Sms = Singular.SmsSending.Sms.NewSms()
+      Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
+                                                                                       CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP", "DateTime"}, {OTP, Now.ToString("dd-MM-yyy hh:mm:ss tt")})
+      Sms.AddRecipient(Investor.CellNo, Investor.FirstName & " " & Investor.Surname)
+      Sms.SendAndSave()
+    End Sub
+
+    Private Shared Sub SendEmail(Investor As Investors.Investor, OTP As String)
+      'Generate Email OTP
+      Dim Email = Singular.Emails.Email.NewEmail
+      With Email
+        .ToEmailAddress = Investor.EmailAddress
+        .Subject = "OTP"
+        .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
+                                                                                           CommonData.Enums.CommunicationPreferenceType.Email, {"OTP"}, {OTP})
+        .SendAndSave()
+      End With
+    End Sub
 
     Public Shared Function SendOTPChangeCellNo(Investor As Investors.Investor, CellNo As String) As String
 
@@ -1305,7 +1309,9 @@ Namespace Integration
           Return "OTP Method was not changed."
         End If
 
-        If CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS AndAlso Singular.Misc.IsNullNothingOrEmpty(Investor.CellNo) Then
+        If Singular.Misc.IsNullNothingOrEmpty(Investor.CellNo) _
+          AndAlso (CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS _
+            OrElse CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Both) Then
           Return "A Cell Number must be Supplied and Verified before SMS OTP Method can be selected."
         End If
 
@@ -1319,10 +1325,6 @@ Namespace Integration
           cProc.Parameters.AddWithValue("@CommunicationPreferenceTypeID", Singular.Misc.ZeroNothingDBNull(CommunicationPreferenceTypeID))
           cProc.CommandType = CommandType.StoredProcedure
           cProc = cProc.Execute()
-
-          'Generate SMS OTP
-          'Dim OTPType As String = ""
-          'OTPType = IIf(CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email, "Email", "SMS")
 
           ' We are sending OTPs for OTP Preference Changes only via SMS as email is not secure
           Dim Sms = Singular.SmsSending.Sms.NewSms()
@@ -1467,7 +1469,7 @@ Namespace Integration
                   Dim Email = Singular.Emails.Email.NewEmail
                   Dim EmailAttactment = Singular.Emails.EmailAttachment.NewEmailAttachment(DetailedStatement.DocumentName, DetailedStatement.Document)
                   With Email
-                    .Subject = "etfSA Monthly Statement"
+                    .Subject = "ETFSA Monthly Statement"
                     .ToEmailAddress = Inv.EmailAddress
                     .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.MonthlyStatement, CommonData.Enums.CommunicationPreferenceType.Email, {"FirstName", "Surname"}, {Inv.FirstName, Inv.Surname})
                     If Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.APISettings).AttachStatementsToStatementProgram Then

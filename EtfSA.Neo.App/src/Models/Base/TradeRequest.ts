@@ -237,6 +237,9 @@ export class Switch extends APIModelBase {
     @Attributes.NoTracking()
     public hasTradeCosts: boolean = true;
 
+    @Attributes.NoTracking()
+    public underlyingInstrumentsCount: number = 0;
+
     get isAboveThreshold() : boolean {
         return this.amount >= (this.valueAvailable * 0.9) && this.amount <= this.valueAvailable;
     }
@@ -271,20 +274,23 @@ export class Switch extends APIModelBase {
         }
     }
 
-    public setTradeFees() {
+    public setTradeFees(switchFromUnderlyingInstrumentsCount: number) {
         var totalInstrumentToTradeFees = new TradeFees();
+
+        // trade cost multiplier for the instrument from, use 1 if the instrument is not a model portfolio
+        var multiplierFrom = Math.max(1, switchFromUnderlyingInstrumentsCount);
 
         // Calculate fees for each instrument to
         this.switchToInstrumentDetails.forEach(e => {
-            totalInstrumentToTradeFees.brokerage = totalInstrumentToTradeFees.brokerage + e.tradeFees.brokerage;
-            totalInstrumentToTradeFees.vat = totalInstrumentToTradeFees.vat + e.tradeFees.vat;
-            totalInstrumentToTradeFees.strateFee = totalInstrumentToTradeFees.strateFee + e.tradeFees.strateFee;
+            totalInstrumentToTradeFees.brokerage += e.tradeFees.brokerage;
+            totalInstrumentToTradeFees.strateFee += e.tradeFees.strateFee;
+            totalInstrumentToTradeFees.vat += e.tradeFees.vat;
         });
 
         // Calculate fees for the instrument from
-        this.tradeFees = this.hasTradeCosts ? this.tradeCosts.getFees(this.amount) : new TradeFees();
-        this.tradeFees.brokerage = this.tradeFees.brokerage + totalInstrumentToTradeFees.brokerage;
-        this.tradeFees.vat = this.tradeFees.vat + totalInstrumentToTradeFees.vat;
-        this.tradeFees.strateFee = this.tradeFees.strateFee + totalInstrumentToTradeFees.strateFee;
+        this.tradeFees = this.hasTradeCosts ? this.tradeCosts.getFees(this.amount, multiplierFrom) : new TradeFees();
+        this.tradeFees.brokerage += totalInstrumentToTradeFees.brokerage;
+        this.tradeFees.strateFee += totalInstrumentToTradeFees.strateFee;
+        this.tradeFees.vat += totalInstrumentToTradeFees.vat;
     }
 }

@@ -123,6 +123,7 @@
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\IFAFixedFeeRule.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Investable.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Investor\AutomaticExchangeOfInformation.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\ModelPortfolioInstrumentSelection.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\ModelPortfolioModel.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\SellFeeFundRaisingStrategy.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\PortfolioHistory.vb" />
@@ -179,6 +180,8 @@
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestor.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ModelPortfolioInstrument.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ModelPortfolioInstrumentList.vb" />
     <Compile Include="BusinessObjects\Maintenance\SourceOfFunds.vb" />
     <Compile Include="BusinessObjects\Maintenance\SourceOfFundsList.vb" />
     <Compile Include="BusinessObjects\Reporting\ContractLookup.vb" />
@@ -414,10 +417,11 @@
     <Content Include="SQL Scripts\2.0.13\Insert New System Setting Value.sql" />
     <Content Include="SQL Scripts\2.0.14\Insert Switch Communication Type.sql" />
     <Content Include="SQL Scripts\2.0.15\Insert Server Program.sql" />
+    <Content Include="SQL Scripts\2.0.20\ETR-308-Remove-Old-Settings.sql" />
     <Content Include="SQL Scripts\2.0.5.0\ETR-162 20220623.sql" />
     <Content Include="SQL Scripts\2.0.8.0\Create RODistributionList Proc.sql" />
     <Content Include="SQL Scripts\2.0.20\ETR-305-Statistics-Dashboard.sql" />
-    <Content Include="SQL Scripts\2.0.8.0\ETR-307-Inactive - User Status Update.sql" />
+    <Content Include="SQL Scripts\2.0.20\ETR-307-Inactive - User Status Update.sql" />
     <Content Include="SQL Scripts\2.0.8.0\Insert Forgot Username Communication Type.sql" />
   </ItemGroup>
   <ItemGroup>
