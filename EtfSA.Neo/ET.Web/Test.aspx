@@ -29,6 +29,10 @@
         .AddBinding(Singular.Web.KnockoutBindingString.click, "testEmailSchedule()")
       End With
 
+      With h.Button("Test SMS Schedule Program", Singular.Web.ButtonMainStyle.Primary, Singular.Web.ButtonSize.Normal, Singular.Web.FontAwesomeIcon.blank)
+        .AddBinding(Singular.Web.KnockoutBindingString.click, "testSMSSchedule()")
+      End With
+
     End Using
   %>
 
@@ -58,8 +62,14 @@
       });
     }
 
-        function testEmailSchedule() {
+    function testEmailSchedule() {
       ViewModel.CallServerMethod('TestEmailSchedule', {}, function (result) {
+        Singular.ShowMessage('Execute', 'Complete');
+      });
+    }
+
+    function testSMSSchedule() {
+      ViewModel.CallServerMethod('TestSMSSchedule', {}, function (result) {
         Singular.ShowMessage('Execute', 'Complete');
       });
     }

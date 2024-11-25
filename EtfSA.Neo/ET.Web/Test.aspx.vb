@@ -59,6 +59,14 @@ Public Class TestVM
   End Sub
 
   <Singular.Web.WebCallable>
+  Public Sub TestSMSSchedule()
+    If Debugger.IsAttached Then
+      Dim x As New ET.Service.SMSScheduledProgram()
+      x.TestTimeUp()
+    End If
+  End Sub
+
+  <Singular.Web.WebCallable>
   Public Sub TestEmailSchedule()
     If Debugger.IsAttached Then
 
