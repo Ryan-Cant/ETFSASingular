@@ -1,5 +1,5 @@
-﻿Imports System.ComponentModel.DataAnnotations
-Imports System.ComponentModel
+﻿Imports System.ComponentModel
+Imports System.ComponentModel.DataAnnotations
 
 Namespace SystemSettings
 
@@ -61,7 +61,19 @@ Namespace SystemSettings
     Public Property Password As String = ""
 
     <Category("SMS Settings"), Display(Description:="Gateway"), Singular.DataAnnotations.DropDownWeb(GetType(Singular.SmsSending.SMSProviderType))>
-    Public Property SMSGateway As Singular.SmsSending.SMSProviderType = Singular.SmsSending.SMSProviderType.Clickatell
+    Public Property SMSGateway As Singular.SmsSending.SMSProviderType = Singular.SmsSending.SMSProviderType.CellFind
+
+    <Category("SMS Settings"), Display(Description:="The Client Reference is used to distinguish SMSs sent from here to other clients")>
+    Public Property SMSClientReference As String
+
+    <Category("SMS Settings"), Display(Description:="The number SMS is sent from")>
+    Public Property SMSFrom As String
+
+    <Category("SMS Settings"), Display(Description:="The URL where the updates to SMSs will be sent in the case the status of the message changes")>
+    Public Property SMSCallbackURL As String
+
+    <Category("SMS Settings"), Display(Description:="Determines the responses we can receive")>
+    Public Property SMSReportMask As Integer
 
 #End Region
 
