@@ -1,17 +1,17 @@
 ﻿// Note: For instructions on enabling IIS6 or IIS7 classic mode, 
 // visit http://go.microsoft.com/?LinkId=9394802
-using System;
-using System.Configuration;
-using System.Web;
-using global::System.Web.Http;
-using System.Web.Mvc;
-using global::System.Web.Optimization;
-using System.Web.Routing;
-using Newtonsoft.Json.Serialization;
-using Newtonsoft.Json;
-
 namespace ET.Api
 {
+  using System;
+  using System.Configuration;
+  using System.Web;
+  using System.Web.Mvc;
+  using System.Web.Routing;
+  using global::System.Web.Http;
+  using global::System.Web.Optimization;
+  using Newtonsoft.Json;
+  using Newtonsoft.Json.Serialization;
+
   public class WebApiApplication : HttpApplication
   {
     public void Application_BeginRequest(object sender, EventArgs e)
@@ -67,18 +67,16 @@ namespace ET.Api
       };
 
       Singular.SmsSending.SmsSender.SMSProvider = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SMSGateway;
+      var smsSettings = (Singular.SmsSending.CellfindSettings)Singular.SmsSending.SmsSender.Settings;
+      var correspondenceSettings = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>();
 
-      switch (Singular.SmsSending.SmsSender.SMSProvider)
-      {
-        case Singular.SmsSending.SMSProviderType.Clickatell:
-          {
-            ((Singular.SmsSending.ClickatellSettings)Singular.SmsSending.SmsSender.Settings).ApiID = Int32.Parse(Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().SenderID);
-            break;
-          }
-      }
+      smsSettings.UserName = correspondenceSettings.UserName;
+      smsSettings.Password = correspondenceSettings.Password;
+      smsSettings.ClientReference = correspondenceSettings.SMSClientReference;
+      smsSettings.From = correspondenceSettings.SMSFrom;
+      smsSettings.CallbackURL = correspondenceSettings.SMSCallbackURL;
+      smsSettings.ReportMask = correspondenceSettings.SMSReportMask;
 
-      Singular.SmsSending.SmsSender.Settings.UserName = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().UserName;
-      Singular.SmsSending.SmsSender.Settings.Password = Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CorrespondenceSettings>().Password;
       Singular.Security.Security.PasswordPolicy = new Singular.Security.PasswordPolicyDefinition()
       {
         MinPasswordLength = 8,
