@@ -55,13 +55,19 @@ Public Class InvestorsReport
     End Get
   End Property
 
+  Public Overrides ReadOnly Property GridInfo As GridInfo
+    Get
+      Return New GridInfo(Me)
+    End Get
+  End Property
+
   Protected Overrides Sub SetupCommandProc(cmd As Singular.CommandProc)
     cmd.CommandText = "RptProcs.rptInvestorReport"
   End Sub
 End Class
 
 Public Class TradeCriteria
-  Inherits DefaultCriteria
+  Inherits ReportCriteria
 
   <ComponentModel.DataAnnotations.Display(Name:="Trade Type"), Singular.DataAnnotations.DropDownWeb(GetType(ET.Lib.Trades.ROTradeTypeList),
   DisplayMember:="TradeType", ValueMember:="TradeTypeID")>
@@ -83,6 +89,12 @@ Public Class TradesReport
     End Get
   End Property
 
+  Public Overrides ReadOnly Property GridInfo As GridInfo
+    Get
+      Return New GridInfo(Me)
+    End Get
+  End Property
+
   Protected Overrides Sub SetupCommandProc(cmd As Singular.CommandProc)
     cmd.CommandText = "RptProcs.rptTradeReport"
   End Sub
@@ -93,6 +105,12 @@ Public Class PortfolioReinvestDivHistoryReport
   Public Overrides ReadOnly Property ReportName As String
     Get
       Return "Reinvest dividends history Report"
+    End Get
+  End Property
+
+  Public Overrides ReadOnly Property GridInfo As GridInfo
+    Get
+      Return New GridInfo(Me)
     End Get
   End Property
 
