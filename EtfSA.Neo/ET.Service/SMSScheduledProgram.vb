@@ -35,4 +35,28 @@
     End Get
   End Property
 
+  Protected Overrides ReadOnly Property From As String
+    Get
+      Return Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).SMSFrom
+    End Get
+  End Property
+
+  Public Overrides ReadOnly Property ClientReference As String
+    Get
+      Return Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).SMSClientReference
+    End Get
+  End Property
+
+  Public Overrides ReadOnly Property CallbackURL As String
+    Get
+      Return Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).SMSCallbackURL
+    End Get
+  End Property
+
+  Public Overrides ReadOnly Property ReportMask As Integer
+    Get
+      Return Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).SMSReportMask
+    End Get
+  End Property
+
 End Class

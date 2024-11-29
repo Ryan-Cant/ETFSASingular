@@ -1,5 +1,6 @@
 ﻿Imports ET.Lib.API.GlobalAPI
 Imports ET.Lib.Investors.ReadOnly
+Imports ET.Lib.CommonData.Enums
 
 Public Class TAUSynchronisationScheduleProgram
   Inherits Singular.Service.ScheduleProgramBase
@@ -28,6 +29,7 @@ Public Class TAUSynchronisationScheduleProgram
     SyncPrices()
     SyncInvestorDetails()
     UpdateFeeConfigurations()
+    SyncModelPortfolios()
   End Sub
 
   Private Sub SyncPrices()
@@ -124,4 +126,69 @@ Public Class TAUSynchronisationScheduleProgram
     End Try
 
   End Sub
+
+  Private Sub SyncModelPortfolios()
+
+    WriteProgress("Updating Model Portfolios...")
+
+    Dim ModelPortfolios = ET.Lib.Maintenance.InstrumentList.GetInstrumentList(InvestableType.ModelPortfolio, IsTradeable:=True)
+
+    For Each i In ModelPortfolios
+      Dim UnderlyingInstruments = ET.Lib.Maintenance.ModelPortfolioInstrumentList.GetModelPortfolioInstrumentList(i.InstrumentID)
+      Dim TAUModelPortfolio = Models.ModelPortfolio.ModelPortfolioModel.GetModelPortfolioModelAtDate(i.InstrumentName, Date.Now)
+
+      If TAUModelPortfolio IsNot Nothing Then
+        Dim TAUUnderlyingInstruments As List(Of String) = TAUModelPortfolio.instrument_selections.elements _
+        .Select(Function(selection) GetInstrumentCode(selection.instrument.text)) _
+        .ToList()
+
+        If (TAUUnderlyingInstruments.Count > 0) Then
+          SyncModelPortfolioInstruments(TAUUnderlyingInstruments, UnderlyingInstruments, i.InstrumentID)
+        Else
+          WriteProgress("TAU returned zero results for Model Portfolio with InstrumentID: " & i.InstrumentID.ToString())
+        End If
+      End If
+
+    Next
+
+    WriteProgress("Model Portfolios were updated successfully.")
+  End Sub
+
+  Private Sub SyncModelPortfolioInstruments(TAUUnderlyingInstruments As List(Of String), underlyingInstruments As ET.Lib.Maintenance.ModelPortfolioInstrumentList, instrumentID As Integer)
+
+    ' Add instruments that are linked to the Model Portfolio at TAU, but not in our table
+    For Each tauInstrumentCode In TAUUnderlyingInstruments
+      If Not underlyingInstruments.Any(Function(c) c.InstrumentCode = tauInstrumentCode) Then
+        Dim newInstrument As New ET.Lib.Maintenance.ModelPortfolioInstrument With {
+          .InstrumentCode = tauInstrumentCode,
+          .InstrumentID = instrumentID
+        }
+
+        underlyingInstruments.Add(newInstrument)
+      End If
+    Next
+
+    ' Remove instruments that are in our table, but not linked to the Model Portfolio at TAU
+    For Each underlyingInstrument In underlyingInstruments.ToList()
+      If Not TAUUnderlyingInstruments.Contains(underlyingInstrument.InstrumentCode) Then
+        underlyingInstruments.Remove(underlyingInstrument)
+      End If
+    Next
+
+    With underlyingInstruments.TrySave()
+      If Not .Success Then
+        WriteProgress("ModelPortfolioInstruments list failed to save. " & .ErrorText)
+      End If
+    End With
+
+  End Sub
+
+  Private Function GetInstrumentCode(input As String) As String
+    Dim StartIndex As Integer = input.IndexOf("(")
+    Dim EndIndex As Integer = input.IndexOf(")")
+    If StartIndex >= 0 AndAlso EndIndex > StartIndex Then
+      Return input.Substring(StartIndex + 1, EndIndex - StartIndex - 1)
+    End If
+    Return String.Empty
+  End Function
 End Class

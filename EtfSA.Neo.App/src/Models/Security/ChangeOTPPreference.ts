@@ -1,4 +1,4 @@
-import { ModelBase, NeoModel, Rules } from "@singularsystems/neo-core";
+import { EnumHelper, ModelBase, NeoModel, Rules } from "@singularsystems/neo-core";
 import { OtpType } from "../Registration/Enums/OtpType";
 
 @NeoModel
@@ -14,6 +14,6 @@ export default class ChangeOTPPreference extends ModelBase {
     public otp: string = "";
 
     public get otpTypeViaText() {
-        return this.newMethod === OtpType.CellNo ? "sms" : "email";
+        return EnumHelper.getItemMetadata(OtpType, this.newMethod).description;
     }
 }

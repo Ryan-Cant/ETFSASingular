@@ -71,6 +71,7 @@ Namespace Maintenance
       Public OldInd As Boolean? = Nothing
       Public PortfolioTypeID As Integer = Nothing
       Public IsTradeable As Boolean? = Nothing
+      Public InvestableTypeID As Integer? = Nothing
 
       Public Sub New()
 
@@ -97,11 +98,17 @@ Namespace Maintenance
 
     End Function
 
+    Public Shared Function GetInstrumentList(InvestableType As Integer, IsTradeable As Boolean) As InstrumentList
+
+      Return DataPortal.Fetch(Of InstrumentList)(New Criteria() With {.InvestableTypeID = InvestableType, .IsTradeable = IsTradeable})
+
+    End Function
+
     Public Shared Function GetInstrumentList(Optional InstrumentID As Integer = Nothing, Optional MoneyMarketInd As Boolean? = Nothing,
-                                             Optional CashInd As Boolean? = Nothing, Optional OldInd As Boolean? = Nothing, Optional PortfolioTypeID As Integer = Nothing, Optional IsTradeable As Boolean? = Nothing) As InstrumentList
+                                             Optional CashInd As Boolean? = Nothing, Optional OldInd As Boolean? = Nothing, Optional PortfolioTypeID As Integer = Nothing,
+                                             Optional IsTradeable As Boolean? = Nothing, Optional InvestableTypeID As Integer? = Nothing) As InstrumentList
 
-      Return DataPortal.Fetch(Of InstrumentList)(New Criteria() With {.InstrumentID = InstrumentID, .MoneyMarketInd = MoneyMarketInd, .CashInd = CashInd, .OldInd = OldInd, .PortfolioTypeID = PortfolioTypeID, .IsTradeable = IsTradeable})
-
+      Return DataPortal.Fetch(Of InstrumentList)(New Criteria() With {.InstrumentID = InstrumentID, .MoneyMarketInd = MoneyMarketInd, .CashInd = CashInd, .OldInd = OldInd, .PortfolioTypeID = PortfolioTypeID, .IsTradeable = IsTradeable, .InvestableTypeID = InvestableTypeID})
     End Function
 
     Private Sub Fetch(sdr As SafeDataReader)
@@ -132,7 +139,7 @@ Namespace Maintenance
             cm.Parameters.AddWithValue("@OldInd", Singular.Misc.NothingDBNull(crit.OldInd))
             cm.Parameters.AddWithValue("@PortfolioTypeID", Singular.Misc.ZeroNothingDBNull(crit.PortfolioTypeID))
             cm.Parameters.AddWithValue("@IsTradeable", Singular.Misc.NothingDBNull(crit.IsTradeable))
-
+            cm.Parameters.AddWithValue("@InvestableTypeID", Singular.Misc.NothingDBNull(crit.InvestableTypeID))
 
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)

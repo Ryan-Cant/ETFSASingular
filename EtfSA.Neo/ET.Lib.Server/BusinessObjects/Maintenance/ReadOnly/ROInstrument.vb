@@ -116,6 +116,16 @@ Namespace Maintenance
       End Get
     End Property
 
+    Public Shared UnderlyingInstrumentsCountProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.UnderlyingInstrumentsCount, "Underlying Instruments Count")
+    ''' <summary>
+    ''' Gets the Underlying Instruments Count value, this is the number of instruments linked to a Model Portfolio
+    ''' </summary>
+    Public ReadOnly Property UnderlyingInstrumentsCount() As Integer
+      Get
+        Return GetProperty(UnderlyingInstrumentsCountProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -172,6 +182,7 @@ Namespace Maintenance
         LoadProperty(BuyPriceProperty, .GetDecimal(6))
         LoadProperty(SellPriceProperty, .GetDecimal(7))
         LoadProperty(IsTradeableProperty, .GetBoolean(9))
+        LoadProperty(UnderlyingInstrumentsCountProperty, .GetInt32(10))
       End With
 
     End Sub

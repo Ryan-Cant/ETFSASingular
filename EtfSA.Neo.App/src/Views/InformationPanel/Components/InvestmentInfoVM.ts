@@ -89,16 +89,24 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
 
         this.instrument = (await this.investorService.portfolioData?.fetchInstruments()!).find(c => c.instrumentID === debitOrder.instrumentID)!;
         this.editingDebitOrder.investableType = this.instrument.investableTypeID;
+        this.editingDebitOrder.minimumInvestmentAmount = this.instrument.minimumInvestmentAmount;
+        this.debitOrderEstimatedUnits();
         this.panelController.forward("EditDebitOrder");
     }
 
     public debitOrderEstimatedUnits() {
         let currentInstrument = this.editingDebitOrder!.selectedInstruments[0]
-        let estimatedUnitsCalculation = (this.editingDebitOrder!.amount - this.editingDebitOrder!.fees.totalFees) / this.instrument!.buyPrice;
         
-        if (this.instrument && this.editingDebitOrder?.tradeCosts) {
-            currentInstrument.setTradeValues(this.instrument, this.editingDebitOrder.tradeCosts);
+        if (this.instrument) {
+            currentInstrument.setTradeValues(this.instrument);
         }
+
+         var tradeFees = this.editingDebitOrder!.tradeCosts!.getFees(this.editingDebitOrder!.amount, currentInstrument.tradeCostMultiplier)
+         this.editingDebitOrder!.fees.brokerage = tradeFees.brokerage;
+         this.editingDebitOrder!.fees.strateFee = tradeFees.strateFee;
+         this.editingDebitOrder!.fees.vat = tradeFees.vat;
+
+        let estimatedUnitsCalculation = (this.editingDebitOrder!.amount - this.editingDebitOrder!.fees.totalFees) / this.instrument!.buyPrice;
 
         if (this.instrument?.investableTypeID === InvestableType.Instrument) {
             currentInstrument.estimatedUnits = this.instrument.buyPrice > 0 ? Math.floor(estimatedUnitsCalculation) : 0;
