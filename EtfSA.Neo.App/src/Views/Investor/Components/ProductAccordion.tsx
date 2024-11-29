@@ -4,6 +4,7 @@ import React, { Component } from "react";
 import Instrument from "../../../Models/Instruments/Instrument";
 import ProductsVM from "../Trades/ProductsVM";
 import caret from '../../../assets/img/caret.png'
+import { Misc, NumberUtils } from "@singularsystems/neo-core";
 
 interface IProductAccordionProps {
   instrument: Instrument;
@@ -42,6 +43,9 @@ export default class ProductAccordion extends Component<IProductAccordionProps> 
             </p>
             <p>
               <b>Income Treatment:</b> {instrument.incomeTreatmentDescription}
+            </p>
+            <p>
+              <b>Minimum Investment Amount:</b> {NumberUtils.format(instrument.minimumInvestmentAmount, Misc.NumberFormat.CurrencyDecimals)}
             </p>
           </div>
           <Neo.Button className="button-invest" onClick={() => onSelect(instrument.instrumentCode)}>
