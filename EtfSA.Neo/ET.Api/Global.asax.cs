@@ -87,8 +87,8 @@ namespace ET.Api
         AllowConsecutiveCharacters = true
       };
 
-	  Singular.CSLALib.CSLALib.ContextInfo.SetContextInfo = true;
-	}
+      Singular.CSLALib.CSLALib.ContextInfo.SetContextInfo = true;
+    }
 
     protected void Application_PreSendRequestHeaders()
     {
