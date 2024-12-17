@@ -23,15 +23,15 @@
       Dim PendingTrades = ET.Lib.Trades.ROTradeRequestList.GetROTradeRequestListALL(True)
       Dim links = (From pt In PendingTrades
                    Where Not String.IsNullOrEmpty(pt.self_link)
-                   Group By pt.self_link, pt.PortfolioID Into Group
-                   Select self_link, PortfolioID).ToList
+                   Group By pt.self_link, pt.PortfolioID, pt.TradeTypeID Into Group
+                   Select self_link, PortfolioID, TradeTypeID).ToList
 
       For Each link In links
         Dim amt As Decimal = 0
         Try
 
           Dim cmd2 As Singular.CommandProc = Nothing
-          Select Case ET.Lib.API.GlobalAPI.Contributions.PendingDirectDebitTradeDone(link.self_link, amt)
+          Select Case ET.Lib.API.GlobalAPI.Contributions.PendingDirectDebitTradeDone(link.self_link, amt, link.TradeTypeID)
             Case ET.Lib.API.GlobalAPI.Contributions.instruction_state.Done
               Dim cmd As New Singular.CommandProc("[CmdProcs].[cmdUpdTradeLinks]")
               cmd.Parameters.AddWithValue("@PortfolioID", link.PortfolioID)

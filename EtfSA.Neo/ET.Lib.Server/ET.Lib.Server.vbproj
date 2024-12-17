@@ -105,6 +105,7 @@
     <Compile Include="BusinessObjects\API\GlobalAPI\CommonModels.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Contract.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Contributions.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Instruction.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Instrument.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Interfaces\ITauInvestor.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Interfaces\ITauPortfolio.vb" />
