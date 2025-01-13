@@ -44,7 +44,7 @@ export default class WithdrawCash extends React.Component<IWithdrawCashProps> {
                                     <Neo.Link onClick={() => viewModel.withdrawAvailableUnits()}>{viewModel.isWithdrawAll ? "ENTER SPECIFIC AMOUNT" : "WITHDRAW ALL"}</Neo.Link>
                                 </div>
 
-                                <div hidden={viewModel.instrumentBalanceDetails === null ? false : viewModel.instrumentBalanceDetails.hasTradeCosts}>
+                                <div hidden={viewModel.instrumentBalanceDetails === null ? true : viewModel.instrumentBalanceDetails.hasTradeCosts}>
                                     <TradeCostDetails tradeFees={viewModel.currentSale.tradeFees}/>
                                 </div>
 
