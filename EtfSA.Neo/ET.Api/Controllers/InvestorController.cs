@@ -1,15 +1,15 @@
 ﻿namespace ET.Api.Controllers
 {
-  using ET.Api.Models.Enums;
-  using ET.Api.Models.Investors;
-  using ET.Api.Services;
-  using ET.Lib.Investors;
   using System;
   using System.Collections.Generic;
   using System.Data;
   using System.Linq;
   using System.Net;
   using System.Web.Http;
+  using ET.Api.Models.Enums;
+  using ET.Api.Models.Investors;
+  using ET.Api.Services;
+  using ET.Lib.Investors;
 
   [RoutePrefix("api/investor")]
   public class InvestorController : APIControllerBase<ET.Lib.Investors.Investor, ET.Lib.Investors.InvestorList, Models.Investor>
@@ -451,7 +451,7 @@
 
         investor.InvestorBankDetailList.Add(investorBankDetail);
       }
-      
+
       APIHelpers.AssertSaveResult(investor.TrySave());
     }
 
@@ -508,8 +508,8 @@
       investor.Gender = command.Gender != null ? command.Gender.ToString() : string.Empty;
       investor.BirthDate = command.BirthDate;
       investor.IDNo = command.IdNo;
-      investor.CountryID = command.CountryId != null ? command.CountryId : (int)ET.Lib.CommonData.Enums.Country.SouthAfrica;
-      
+      investor.IDCountryOfIssueID = command.CountryId != null ? command.CountryId : (int)ET.Lib.CommonData.Enums.Country.SouthAfrica;
+
       Singular.Documents.Document file;
 
       if (command.AdditionalDocumentId is null)

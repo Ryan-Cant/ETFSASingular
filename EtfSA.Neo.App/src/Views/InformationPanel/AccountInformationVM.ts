@@ -33,7 +33,8 @@ export default class AccountInformationVM extends Views.ViewModelBase {
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
-        public portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient)) {
+        public portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
+        public appDataCache = AppService.get(Types.Services.AppDataCache)) {
         super();
     }
 

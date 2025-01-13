@@ -135,6 +135,19 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared IDCountryOfIssueIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.IDCountryOfIssueID, "Country of issue", 0)
+    ''' <summary>
+    ''' Gets and sets the Country ID value
+    ''' </summary>
+    <Display(Name:="Country of issue", Description:=""), DataAnnotations.DropDownWeb(GetType(Maintenance.ROCountryList))>
+    Public Property IDCountryOfIssueID() As Integer?
+      Get
+        Return GetProperty(IDCountryOfIssueIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(IDCountryOfIssueIDProperty, Value)
+      End Set
+    End Property
 
     Public Shared TitleProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Title, "Title", "")
     ''' <summary>

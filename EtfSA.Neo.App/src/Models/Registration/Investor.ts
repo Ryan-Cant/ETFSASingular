@@ -25,6 +25,8 @@ export default class Investor extends APIModelBase implements InvestorOTPDetails
 
     public idNo: string = "";
 
+    public idCountryOfIssueID: number | null = null;
+
     @Attributes.Date()
     public birthDate: Date | null = null;
 
