@@ -41,7 +41,7 @@ export default class AccountIdentityInfo extends React.Component<IAccountIdentit
 
                 <div className='mt-3'>
                     <Neo.FormGroup label='Country of issue'>
-                        <Neo.AutoCompleteDropDown bind={investor.meta.idCountryOfIssueID} items={this.props.viewModel.appDataCache.countries} disabled/>
+                        <Neo.AutoCompleteDropDown bind={investor.meta.passportCountryOfIssueID} items={this.props.viewModel.appDataCache.countries} disabled/>
                     </Neo.FormGroup>
                 </div>
 

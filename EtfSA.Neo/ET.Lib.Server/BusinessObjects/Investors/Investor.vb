@@ -135,17 +135,17 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared IDCountryOfIssueIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.IDCountryOfIssueID, "Country of issue", 0)
+    Public Shared PassportCountryOfIssueIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.PassportCountryOfIssueID, "Passport country of issue", 0)
     ''' <summary>
     ''' Gets and sets the Country ID value
     ''' </summary>
     <Display(Name:="Country of issue", Description:=""), DataAnnotations.DropDownWeb(GetType(Maintenance.ROCountryList))>
-    Public Property IDCountryOfIssueID() As Integer?
+    Public Property PassportCountryOfIssueID() As Integer?
       Get
-        Return GetProperty(IDCountryOfIssueIDProperty)
+        Return GetProperty(PassportCountryOfIssueIDProperty)
       End Get
       Set(ByVal Value As Integer?)
-        SetProperty(IDCountryOfIssueIDProperty, Value)
+        SetProperty(PassportCountryOfIssueIDProperty, Value)
       End Set
     End Property
 
@@ -936,6 +936,7 @@ Namespace Investors
           LoadProperty(AddressDocumentIDProperty, .GetValue(40))
           LoadProperty(MainCommunicationPreferenceTypeIDProperty, .GetValue(41))
           LoadProperty(InactiveProperty, .GetBoolean(42))
+          LoadProperty(PassportCountryOfIssueIDProperty, .GetInt32(43))
         End With
       End Using
 
@@ -988,6 +989,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@TaxFailedReason", GetProperty(TaxFailedReasonProperty))
       cm.Parameters.AddWithValue("@IDTypeID", GetProperty(IDTypeIDProperty))
       cm.Parameters.AddWithValue("@RequiresInvestmentAdvice", GetProperty(RequiresInvestmentAdviceProperty))
+      cm.Parameters.AddWithValue("@PassportCountryOfIssueID", GetProperty(PassportCountryOfIssueIDProperty))
       If (Not Me.IsNew) Then
         cm.Parameters.AddWithValue("@UserName", GetProperty(UserNameProperty))
         cm.Parameters.AddWithValue("@MainCommunicationPreferenceTypeID", Singular.Misc.ZeroNothingDBNull(MainCommunicationPreferenceTypeID))

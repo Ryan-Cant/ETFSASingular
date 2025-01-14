@@ -94,6 +94,7 @@
         EmailAddress = Investor.EmailAddress,
         CellNo = Investor.CellNo,
         IDNo = Investor.IDNo,
+        PassportCountryOfIssueID = Investor.PassportCountryOfIssueID,
         BirthDate = Investor.BirthDate,
         OTPMethod = (int)Investor.InvestorCommunicationPreferenceList.GetItemByType((int)ET.Lib.CommonData.Enums.CommunicationTypes.OTP).CommunicationPreferenceTypeID,
 
@@ -401,6 +402,7 @@
       investor.Suburb = addressDetail.Suburb;
       investor.PostalCode = addressDetail.PostalCode;
       investor.ProvinceID = addressDetail.ProvinceID;
+      investor.CountryID = addressDetail.CountryID;
 
       var file = Lib.Documents.DocumentHelper.GetInvestorDocument(command.DocumentId);
 
@@ -508,7 +510,7 @@
       investor.Gender = command.Gender != null ? command.Gender.ToString() : string.Empty;
       investor.BirthDate = command.BirthDate;
       investor.IDNo = command.IdNo;
-      investor.IDCountryOfIssueID = command.CountryId != null ? command.CountryId : (int)ET.Lib.CommonData.Enums.Country.SouthAfrica;
+      investor.PassportCountryOfIssueID = command.CountryId != null ? command.CountryId : (int)ET.Lib.CommonData.Enums.Country.SouthAfrica;
 
       Singular.Documents.Document file;
 

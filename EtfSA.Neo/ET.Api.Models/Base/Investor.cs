@@ -47,9 +47,9 @@
     public string IDNo { get; set; }
 
     /// <summary>
-    /// Gets or sets the ID country of issue ID.
+    /// Gets or sets the passport country of issue ID.
     /// </summary>
-    public int IDCountryOfIssueID { get; set; }
+    public int? PassportCountryOfIssueID { get; set; }
 
     /// <summary>
     /// Date of Birth of the investor.
