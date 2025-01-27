@@ -1,6 +1,6 @@
 ﻿Imports ET.Lib.API.GlobalAPI
-Imports ET.Lib.Investors.ReadOnly
 Imports ET.Lib.CommonData.Enums
+Imports ET.Lib.Investors.ReadOnly
 
 Public Class TAUSynchronisationScheduleProgram
   Inherits Singular.Service.ScheduleProgramBase
@@ -26,10 +26,10 @@ Public Class TAUSynchronisationScheduleProgram
 
   Protected Overrides Sub TimeUp()
 
-    SyncPrices()
+    'SyncPrices()
     SyncInvestorDetails()
-    UpdateFeeConfigurations()
-    SyncModelPortfolios()
+    'UpdateFeeConfigurations()
+    'SyncModelPortfolios()
   End Sub
 
   Private Sub SyncPrices()
@@ -64,7 +64,8 @@ Public Class TAUSynchronisationScheduleProgram
 
   Private Sub SyncInvestorDetails()
 
-    Dim LastRunDate As Date = JobManager.GetLastRunTime(TAUSyncJob.InvestorDetails).JobDate.Date
+    'Dim LastRunDate As Date = JobManager.GetLastRunTime(TAUSyncJob.InvestorDetails).JobDate.Date
+    Dim LastRunDate As Date = New DateTime(2025, 1, 13)
 
     Try
 

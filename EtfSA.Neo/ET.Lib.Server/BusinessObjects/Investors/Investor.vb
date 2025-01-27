@@ -137,10 +137,10 @@ Namespace Investors
 
     Public Shared PassportCountryOfIssueIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.PassportCountryOfIssueID, "Passport country of issue", 0)
     ''' <summary>
-    ''' Gets and sets the Country ID value
+    ''' Gets and sets the Passport Country of Issue ID value
     ''' </summary>
     <Display(Name:="Country of issue", Description:=""), DataAnnotations.DropDownWeb(GetType(Maintenance.ROCountryList))>
-    Public Property PassportCountryOfIssueID() As Integer?
+    Public Property PassportCountryOfIssueID() As Integer? Implements ITauInvestor.PassportCountryOfIssueID
       Get
         Return GetProperty(PassportCountryOfIssueIDProperty)
       End Get

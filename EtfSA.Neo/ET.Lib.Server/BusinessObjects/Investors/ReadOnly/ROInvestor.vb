@@ -91,6 +91,19 @@ Namespace Investors.ReadOnly
       End Set
     End Property
 
+    Public Shared PassportCountryOfIssueIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.PassportCountryOfIssueID, "Passport country of issue", 1)
+    ''' <summary>
+    ''' Gets and sets the Passport Country of Issue ID value
+    ''' </summary>
+    <Display(Name:="Country of issue", Description:="")>', DataAnnotations.DropDownWeb(GetType(Maintenance.ROCountryList))>
+    Public Property PassportCountryOfIssueID() As Integer? Implements ITauInvestor.PassportCountryOfIssueID
+      Get
+        Return GetProperty(PassportCountryOfIssueIDProperty)
+      End Get
+      Set(value As Integer?)
+      End Set
+    End Property
+
     Public Shared TitleProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Title, "Title", "")
     ''' <summary>
     ''' Gets the Title value
@@ -356,22 +369,23 @@ Namespace Investors.ReadOnly
         LoadProperty(EmailAddressProperty, .GetString(3))
         LoadProperty(CellNoProperty, .GetString(4))
         LoadProperty(IDNoProperty, .GetString(5))
-        LoadProperty(TitleProperty, .GetString(6))
-        LoadProperty(GenderProperty, .GetString(7))
-        LoadProperty(BirthDateProperty, .GetValue(8))
-        LoadProperty(ProvinceIDProperty, Singular.Misc.ZeroNothing(.GetInt32(9)))
-        LoadProperty(AddressLine1Property, .GetString(10))
-        LoadProperty(AddressLine2Property, .GetString(11))
-        LoadProperty(AddressLine3Property, .GetString(12))
-        LoadProperty(CityProperty, .GetString(13))
-        LoadProperty(SuburbProperty, .GetString(14))
-        LoadProperty(PostalCodeProperty, .GetString(15))
-        LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(16))
-        LoadProperty(CountryIDProperty, .GetInt32(17))
-        LoadProperty(IDTypeIDProperty, .GetInt32(18))
-        LoadProperty(HasForeignTaxDetailsProperty, .GetBoolean(19))
-        LoadProperty(TaxNumberProperty, .GetString(20))
-        LoadProperty(IsInvestmentAdviceDocumentAuthorisedProperty, .GetBoolean(21))
+        LoadProperty(PassportCountryOfIssueIDProperty, .GetInt32(6))
+        LoadProperty(TitleProperty, .GetString(7))
+        LoadProperty(GenderProperty, .GetString(8))
+        LoadProperty(BirthDateProperty, .GetValue(9))
+        LoadProperty(ProvinceIDProperty, Singular.Misc.ZeroNothing(.GetInt32(10)))
+        LoadProperty(AddressLine1Property, .GetString(11))
+        LoadProperty(AddressLine2Property, .GetString(12))
+        LoadProperty(AddressLine3Property, .GetString(13))
+        LoadProperty(CityProperty, .GetString(14))
+        LoadProperty(SuburbProperty, .GetString(15))
+        LoadProperty(PostalCodeProperty, .GetString(16))
+        LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(17))
+        LoadProperty(CountryIDProperty, .GetInt32(18))
+        LoadProperty(IDTypeIDProperty, .GetInt32(19))
+        LoadProperty(HasForeignTaxDetailsProperty, .GetBoolean(20))
+        LoadProperty(TaxNumberProperty, .GetString(21))
+        LoadProperty(IsInvestmentAdviceDocumentAuthorisedProperty, .GetBoolean(22))
       End With
 
     End Sub

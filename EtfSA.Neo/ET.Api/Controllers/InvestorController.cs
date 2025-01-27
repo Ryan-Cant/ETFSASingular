@@ -510,7 +510,7 @@
       investor.Gender = command.Gender != null ? command.Gender.ToString() : string.Empty;
       investor.BirthDate = command.BirthDate;
       investor.IDNo = command.IdNo;
-      investor.PassportCountryOfIssueID = command.CountryId != null ? command.CountryId : (int)ET.Lib.CommonData.Enums.Country.SouthAfrica;
+      investor.PassportCountryOfIssueID = command.CountryId != 0 ? command.CountryId : (int)ET.Lib.CommonData.Enums.Country.SouthAfrica;
 
       Singular.Documents.Document file;
 
