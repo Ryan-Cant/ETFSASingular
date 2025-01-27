@@ -190,9 +190,6 @@ Namespace API.GlobalAPI
                                           country.CountryName, countryOID, passport_number:=IIf(i.IDTypeID = Enums.IDType.Passport, i.IDNo, String.Empty), passportCountryOfIssueOID)
         Try
           If PersonExists(i.IDNo, "") Then
-            Dim test3 = JSonWriter.SerialiseObject(person.contact_details, , False)
-            Dim test1 = JSonWriter.SerialiseObject(person.personal_detail, , False)
-            Dim test2 = JSonWriter.SerialiseObject(person.physical_address, , False)
 
             Dim result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "contact_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.contact_details, , False))
 
