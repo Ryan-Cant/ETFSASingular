@@ -267,9 +267,9 @@ Namespace API.GlobalAPI
                    gender As String, language As String, marital_status As String, title As String,
                    cell As String, email_address As String, home_phone As String, work_phone As String,
                    line1 As String, line2 As String, line3 As String, suburb As String, city As String, region As String, code As String,
-                   country As String, country_oid As String, passport_number As String, PassportCountryOfIssueOid As String)
+                   country As String, country_oid As String, passport_number As String, passport_country_of_issue_oid As String)
 
-      Me.personal_detail = New c_personal_detail(first_names, surname, id_number, initials, date_of_birth, gender, language, marital_status, title, PassportCountryOfIssueOid, passport_number)
+      Me.personal_detail = New c_personal_detail(first_names, surname, id_number, initials, date_of_birth, gender, language, marital_status, title, passport_country_of_issue_oid, passport_number)
       Me.contact_details = New c_contact_details(id_number, String.Format("{0} {1}", first_names, surname), cell, email_address, "", "", home_phone, work_phone)
       Me.physical_address = New c_address(id_number, String.Format("{0} {1}", first_names, surname), line1, line2, line3, suburb, city, region, code, country, country_oid)
 

@@ -936,7 +936,7 @@ Namespace Investors
           LoadProperty(AddressDocumentIDProperty, .GetValue(40))
           LoadProperty(MainCommunicationPreferenceTypeIDProperty, .GetValue(41))
           LoadProperty(InactiveProperty, .GetBoolean(42))
-          LoadProperty(PassportCountryOfIssueIDProperty, .GetInt32(43))
+          LoadProperty(PassportCountryOfIssueIDProperty, Singular.Misc.ZeroNothing(.GetInt32(43)))
         End With
       End Using
 
