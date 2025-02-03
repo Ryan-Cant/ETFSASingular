@@ -82,6 +82,7 @@ Public Class Global_asax
 
     Singular.Reporting.Dynamic.Settings.DropDowns.DatabaseSchema = "DropDowns"
 
+    Singular.CSLALib.ContextInfo.SetContextInfo = True
   End Sub
 
   Public Overrides Sub Application_Start(sender As Object, e As EventArgs)

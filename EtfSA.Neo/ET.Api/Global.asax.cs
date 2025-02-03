@@ -86,6 +86,8 @@ namespace ET.Api
         WarningPasswordExpiresDays = 0,
         AllowConsecutiveCharacters = true
       };
+
+      Singular.CSLALib.CSLALib.ContextInfo.SetContextInfo = true;
     }
 
     protected void Application_PreSendRequestHeaders()

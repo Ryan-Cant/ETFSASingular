@@ -12,7 +12,7 @@ Namespace API.GlobalAPI
       Cancelled
     End Enum
 
-    Public Shared Function PendingDirectDebitTradeDone(self_link As String, ByRef PendingAmount As Decimal) As instruction_state
+    Public Shared Function PendingDirectDebitTradeDone(self_link As String, ByRef PendingAmount As Decimal, TradeTypeID As CommonData.Enums.TradeType) As instruction_state
 
       If String.IsNullOrEmpty(self_link) Then Return False
 
@@ -20,6 +20,15 @@ Namespace API.GlobalAPI
       Dim base As API.GlobalAPI.JSON.LumpSumContribution.Trade = Newtonsoft.Json.JsonConvert.DeserializeObject(Of API.GlobalAPI.JSON.LumpSumContribution.Trade)(result)
 
       If Not IsNothing(base) Then
+        If TradeTypeID = CommonData.Enums.TradeType.Withdrawal AndAlso base.instruction_state <> "Done" Then
+          ' Withdrawals can be cancelled on the Request as opposed to the Instruction, in this case the Request status takes preference
+          Dim RequestStatus = Request.GetRequestResponse(base.id).elements.Where(Function(c) c.subject.id = base.id).FirstOrDefault().status
+
+          If Not String.IsNullOrEmpty(RequestStatus) AndAlso RequestStatus = "Cancelled" Then
+            Return instruction_state.Cancelled
+          End If
+        End If
+
         Select Case base.instruction_state
           Case "Done"
             Return instruction_state.Done
