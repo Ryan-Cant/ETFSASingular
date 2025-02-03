@@ -1,6 +1,6 @@
 ﻿Imports ET.Lib.API.GlobalAPI
-Imports ET.Lib.Investors.ReadOnly
 Imports ET.Lib.CommonData.Enums
+Imports ET.Lib.Investors.ReadOnly
 
 Public Class TAUSynchronisationScheduleProgram
   Inherits Singular.Service.ScheduleProgramBase
@@ -139,8 +139,8 @@ Public Class TAUSynchronisationScheduleProgram
 
       If TAUModelPortfolio IsNot Nothing Then
         Dim TAUUnderlyingInstruments As List(Of String) = TAUModelPortfolio.instrument_selections.elements _
-        .Select(Function(selection) GetInstrumentCode(selection.instrument.text)) _
-        .ToList()
+          .Select(Function(selection) GetInstrumentCode(selection.instrument.text)) _
+          .ToList()
 
         If (TAUUnderlyingInstruments.Count > 0) Then
           SyncModelPortfolioInstruments(TAUUnderlyingInstruments, UnderlyingInstruments, i.InstrumentID)

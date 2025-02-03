@@ -94,6 +94,20 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared CountryOfIssueProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.CountryOfIssue, "Country of issue", 0)
+    ''' <summary>
+    ''' Gets and sets the country of issue value
+    ''' </summary>
+    <Display(Name:="Country of issue", Description:="")>
+    Public Property CountryOfIssue() As String
+      Get
+        Return GetProperty(CountryOfIssueProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(CountryOfIssueProperty, Value)
+      End Set
+    End Property
+
     Public Shared IDTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.IDTypeID, 0)
     ''' <summary>
     ''' Gets and sets the ID Type ID value
@@ -224,6 +238,20 @@ Namespace Investors
       End Get
       Set(ByVal Value As String)
         SetProperty(SuburbProperty, Value)
+      End Set
+    End Property
+
+    Public Shared CountryProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Country, "Country", "")
+    ''' <summary>
+    ''' Gets and sets the Country ID value
+    ''' </summary>
+    <Display(Name:="Country", Description:="")>
+    Public Property Country() As String
+      Get
+        Return GetProperty(CountryProperty)
+      End Get
+      Set(ByVal Value As String)
+        SetProperty(CountryProperty, Value)
       End Set
     End Property
 
@@ -393,11 +421,13 @@ Namespace Investors
     Public Property CurrentAddressLine3 As String
     Public Property CurrentCity As String
     Public Property CurrentSuburb As String
+    Public Property CurrentCountry As String
     Public Property CurrentPostalCode As String
     Public Property CurrentEmailAddress As String
     Public Property CurrentCellNo As String
     Public Property CurrentRequiresInvestmentAdvice As Boolean
     Public Property CurrentIDTypeID As Integer
+    Public Property CurrentCountryOfIssue As String
     Public Property CurrentUserName As String
     Public Property CurrentProvince As String
     Public Property Province As String
@@ -497,24 +527,28 @@ Namespace Investors
           LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(21))
           LoadProperty(IDTypeIDProperty, .GetInt32(22))
           LoadProperty(UserNameProperty, .GetString(23))
-          CurrentFirstName = .GetString(24)
-          CurrentSurname = .GetString(25)
-          CurrentIDNo = .GetString(26)
-          CurrentTitle = .GetString(27)
-          CurrentTaxNumber = .GetString(28)
-          CurrentAddressLine1 = .GetString(29)
-          CurrentAddressLine2 = .GetString(30)
-          CurrentAddressLine3 = .GetString(31)
-          CurrentCity = .GetString(32)
-          CurrentSuburb = .GetString(33)
-          CurrentPostalCode = .GetString(34)
-          CurrentEmailAddress = .GetString(35)
-          CurrentCellNo = .GetString(36)
-          CurrentRequiresInvestmentAdvice = .GetBoolean(37)
-          CurrentIDTypeID = .GetInt32(38)
-          CurrentUserName = .GetString(39)
-          CurrentProvince = .GetString(40)
-          Province = .GetString(41)
+          LoadProperty(CountryProperty, .GetString(24))
+          LoadProperty(CountryOfIssueProperty, .GetString(25))
+          CurrentFirstName = .GetString(26)
+          CurrentSurname = .GetString(27)
+          CurrentIDNo = .GetString(28)
+          CurrentTitle = .GetString(29)
+          CurrentTaxNumber = .GetString(30)
+          CurrentAddressLine1 = .GetString(31)
+          CurrentAddressLine2 = .GetString(32)
+          CurrentAddressLine3 = .GetString(33)
+          CurrentCity = .GetString(34)
+          CurrentSuburb = .GetString(35)
+          CurrentPostalCode = .GetString(36)
+          CurrentEmailAddress = .GetString(37)
+          CurrentCellNo = .GetString(38)
+          CurrentRequiresInvestmentAdvice = .GetBoolean(39)
+          CurrentIDTypeID = .GetInt32(40)
+          CurrentCountry = .GetString(41)
+          CurrentCountryOfIssue = .GetString(42)
+          CurrentUserName = .GetString(43)
+          CurrentProvince = .GetString(44)
+          Province = .GetString(45)
         End With
       End Using
 
