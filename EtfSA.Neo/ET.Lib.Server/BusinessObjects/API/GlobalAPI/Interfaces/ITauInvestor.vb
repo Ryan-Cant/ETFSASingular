@@ -22,5 +22,6 @@
   ReadOnly Property IsInvestmentAdviceDocumentAuthorised As Boolean
   ReadOnly Property ROPortfolioList As Investors.ReadOnly.ROPortfolioList
   ReadOnly Property InvestorForeignTaxList As Investors.InvestorForeignTaxList
+  Property PassportCountryOfIssueID() As Integer?
 
 End Interface

@@ -39,6 +39,12 @@ export default class AccountIdentityInfo extends React.Component<IAccountIdentit
                     <Neo.FormGroup label="Number" display={investor.meta.idNo} />
                 </div>
 
+                <div className='mt-3'>
+                    <Neo.FormGroup label='Country of issue'>
+                        <Neo.AutoCompleteDropDown bind={investor.meta.passportCountryOfIssueID} items={this.props.viewModel.appDataCache.countries} disabled/>
+                    </Neo.FormGroup>
+                </div>
+
                 <div>
                     <ClickLink onClick={e => this.downloadIDDocument()}>Download ID <i className="fa fa-download" /></ClickLink>
                 </div>

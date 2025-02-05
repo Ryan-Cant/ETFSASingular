@@ -1,7 +1,7 @@
 ﻿Imports ET.Lib.CallCentre
 Imports ET.Lib.CallCentre.Documents
-Imports ET.Lib.Investors
 Imports ET.Lib.CommonData.Enums
+Imports ET.Lib.Investors
 
 Public Class InvestorDetails
   Inherits ETPageBase(Of InvestorDetailsVM)
@@ -139,11 +139,13 @@ End Sub)
       investorChangeDetailList.Add(SetInvestorChangeDetails("AddressLine3", .CurrentAddressLine3, .AddressLine3, If(.CurrentAddressLine3 <> .AddressLine3, True, False)))
       investorChangeDetailList.Add(SetInvestorChangeDetails("City", .CurrentCity, .City, If(.CurrentCity <> .City, True, False)))
       investorChangeDetailList.Add(SetInvestorChangeDetails("Suburb", .CurrentSuburb, .Suburb, If(.CurrentSuburb <> .Suburb, True, False)))
+      investorChangeDetailList.Add(SetInvestorChangeDetails("Country", .CurrentCountry, .Country, If(.CurrentCountry <> .Country, True, False)))
       investorChangeDetailList.Add(SetInvestorChangeDetails("PostalCode", .CurrentPostalCode, .PostalCode, If(.CurrentPostalCode <> .PostalCode, True, False)))
       investorChangeDetailList.Add(SetInvestorChangeDetails("CellNo", .CurrentCellNo, .CellNo, If(.CurrentCellNo <> .CellNo, True, False)))
       investorChangeDetailList.Add(SetInvestorChangeDetails("EmailAddress", .CurrentEmailAddress, .EmailAddress, If(.CurrentEmailAddress <> .EmailAddress, True, False)))
       investorChangeDetailList.Add(SetInvestorChangeDetails("RequiresInvestmentAdvice", .CurrentRequiresInvestmentAdvice.ToString(), .RequiresInvestmentAdvice.ToString(), If(.CurrentRequiresInvestmentAdvice <> .RequiresInvestmentAdvice, True, False)))
       investorChangeDetailList.Add(SetInvestorChangeDetails("IDTypeID", [Enum].GetName(GetType(ET.Api.Models.Enums.IDType), .CurrentIDTypeID), [Enum].GetName(GetType(ET.Api.Models.Enums.IDType), .IDTypeID), If(.CurrentIDTypeID <> .IDTypeID, True, False)))
+      investorChangeDetailList.Add(SetInvestorChangeDetails("CountryOfIssue", .CurrentCountryOfIssue, .CountryOfIssue, If(.CurrentCountryOfIssue <> .CountryOfIssue, True, False)))
       investorChangeDetailList.Add(SetInvestorChangeDetails("UserName", .CurrentUserName, .UserName, If(.CurrentUserName <> .UserName, True, False)))
     End With
 
