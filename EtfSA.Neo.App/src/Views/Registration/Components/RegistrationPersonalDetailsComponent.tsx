@@ -1,13 +1,14 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
-import { NeoModel } from '@singularsystems/neo-core';
+import { EnumHelper, NeoModel } from '@singularsystems/neo-core';
 import { NotificationDuration } from '../../../Models/Enums/NotificationDuration';
 import { AppService, Types } from '../../../Services/AppService';
 import Registration from '../../../Models/Registration/Registration';
 import { injectable } from 'inversify';
 import OTPComponent, { OTPComponentVM } from './OTPComponent';
 import RegisterVM from '../RegisterVM';
+import { InvestorTypes } from '../../../Models/Registration/Enums/InvestorTypes';
 
 export interface IRegistrationPersonalDetailsComponentProps {
     viewModel: RegistrationPersonalDetailsComponentVM;
@@ -88,6 +89,11 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
                             <Neo.GridLayout lg={2}>
                                 <Neo.FormGroup bind={viewModel.registration.meta.password} input={{ type: "password" }} label={<><span className="required-indicator">* </span>Password</>} />
                                 <Neo.FormGroup bind={viewModel.registration.meta.renterPassword} input={{ type: "password" }} label={<><span className="required-indicator">* </span>Re-enter password</>} />
+                            </Neo.GridLayout>
+
+                            <h4 className="mt-3">Investor Type</h4>
+                            <Neo.GridLayout lg={2}>
+                                <Neo.DropDown bind={viewModel.registration.meta.investorTypeId} select={{ items: EnumHelper.asList(InvestorTypes)}} disabled={true} />
                             </Neo.GridLayout>
 
                             <h4 className="mt-3"><span className="required-indicator">* </span>Where would you like to receive your OTP?</h4>

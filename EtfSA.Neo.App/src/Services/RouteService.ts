@@ -17,6 +17,7 @@ import FAQView from '../Views/FAQView';
 import ContactUsView from '../Views/ContactUsView';
 import ProductView from '../Views/Investor/Trades/Product';
 import PurchaseView from '../Views/Investor/Trades/Purchase';
+import KYCDDRegisterView from '../Views/Registration/KYCDDRegisterView';
 
 interface IRouteExtensions {
     
@@ -76,6 +77,9 @@ export class RouteService {
             },
             {
                 path: "/register", component: RegisterView, allowAnonymous: true
+            },
+            {
+                path: "/kycddregister", component: KYCDDRegisterView, allowAnonymous: true
             },
             {
                 path: "/registerActivation", component: RegistrationActivation, allowAnonymous: true

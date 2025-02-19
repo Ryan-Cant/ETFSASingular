@@ -1,4 +1,5 @@
 ﻿Imports System.Math
+Imports System.Net.WebRequestMethods
 Imports System.Web
 Imports ET.Api.Models
 Imports ET.Api.Models.Instruments
@@ -10,8 +11,10 @@ Imports ET.Lib.API.GlobalAPI.Models.AggregatePortfolio
 Imports ET.Lib.CommonData.Enums
 Imports ET.Lib.Investors
 Imports ET.Lib.Maintenance
+Imports ET.Lib.RequestModels
 Imports ET.[Lib].Security
 Imports ET.Lib.Trades
+Imports Singular.CSLALib.Database
 
 Namespace Integration
 
@@ -1638,6 +1641,52 @@ Namespace Integration
 
 
     End Sub
+
+#End Region
+
+#Region " KYC DD "
+
+    Public Shared Sub GenerateAndSaveInvestorKYCDDLink(InvestorID As Integer)
+
+      Dim Investor = Investors.Investor.GetInvestor(InvestorID)
+      Dim WorkflowID = GetKYCDDWorkflowIDForInvestorType(Investor.InvestorTypeID)
+      'Dim KYCDDBaseURL = GetFromSystemSettings
+
+      'TODO: Confirm if other data points need to be sent
+      Dim InsertClientRequest As New InsertClientRequest With {
+        .custom_id = InvestorID,
+        .given_name = Investor.FirstName,
+        .family_name = Investor.Surname,
+        .email = Investor.EmailAddress,
+        .cell_number = Investor.CellNo
+      }
+
+      Dim Client As New KYCDDClient(String.Format("https://api.kycdd.co.za/client/{0}/insert", WorkflowID))
+      Dim InsertedClient = Client.InsertClient(InsertClientRequest)
+
+      Client = New KYCDDClient(String.Format("https://api.kycdd.co.za/client/{0}/get_url", WorkflowID))
+      Dim ClientURLResponse = Client.GetClientURL(New ClientURLRequest With {.client_id = InsertedClient.client_id})
+
+      Dim cProc As New Singular.CommandProc("[InsProcs].[insInvestorKYCDDRegistration]")
+      cProc.Parameters.AddWithValue("@InvestorID", InvestorID)
+      cProc.Parameters.AddWithValue("@ClientURL", InsertedClient.client_id)
+      cProc.Parameters.AddWithValue("@ClientURL", ClientURLResponse.url)
+      cProc.CommandType = CommandType.StoredProcedure
+      cProc = cProc.Execute()
+
+    End Sub
+
+    Public Shared Function GetKYCDDWorkflowIDForInvestorType(InvestorType As Integer)
+
+      ' Only Investor of type Individual currently in use, other investor types to be added when respective workflows are active in KYCDD
+      Select Case InvestorType
+        Case 1
+          Return "9e0330be-5abf-4cae-a704-de0791ced8e7" 'TODO: Add to WebConfig
+      End Select
+
+      Return ""
+
+    End Function
 
 #End Region
 

@@ -637,6 +637,17 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared ClientURLProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ClientURL, "KYCDD Client ID", "")
+    ''' <summary>
+    ''' Gets and sets the Client URL, used with KYCDD Registration
+    ''' </summary>
+    <Display(Name:="KYCDD Client ID", Description:="")>
+    Public ReadOnly Property ClientURL() As String
+      Get
+        Return GetProperty(ClientURLProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Child Lists "
@@ -937,6 +948,7 @@ Namespace Investors
           LoadProperty(MainCommunicationPreferenceTypeIDProperty, .GetValue(41))
           LoadProperty(InactiveProperty, .GetBoolean(42))
           LoadProperty(PassportCountryOfIssueIDProperty, Singular.Misc.ZeroNothing(.GetInt32(43)))
+          LoadProperty(ClientURLProperty, .GetString(44))
         End With
       End Using
 

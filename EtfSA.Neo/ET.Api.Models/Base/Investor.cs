@@ -129,5 +129,10 @@
     /// Investors tax details
     /// </summary>
     public InvestorTaxDetail InvestorTaxDetail { get; } = new InvestorTaxDetail();
+
+    /// <summary>
+    /// Investor's KYCDD client ID
+    /// </summary>
+    public string ClientURL { get; set; }
   }
 }

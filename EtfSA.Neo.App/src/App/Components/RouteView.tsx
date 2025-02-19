@@ -5,6 +5,7 @@ import { withRouter, Switch, Route, Redirect } from 'react-router';
 import { AppService, Types } from '../../Services/AppService';
 import RegisterView from '../../Views/Registration/RegisterView';
 import { investorProfileRoute } from '../../Services/RouteService';
+import KYCDDRegisterView from '../../Views/Registration/KYCDDRegisterView';
 
 class RouteView extends Routing.RouteView {
 
@@ -33,7 +34,9 @@ class RouteView extends Routing.RouteView {
                     return <div>Restoring profile...</div>
                 }
                 if (investorData.mustCompleteRegistration) {
-                    return <Redirect to={this.navigation.getPathForView(RegisterView)} />
+                    // Add system setting logic
+                    // return <Redirect to={this.navigation.getPathForView(RegisterView)} />
+                    return <Redirect to={this.navigation.getPathForView(KYCDDRegisterView)} />
                 }
                 if (!investorData.readyToInvest && route.path !== investorProfileRoute.path) {
                     return <Redirect to={investorProfileRoute.path!} />

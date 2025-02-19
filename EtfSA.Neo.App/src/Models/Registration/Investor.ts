@@ -65,6 +65,8 @@ export default class Investor extends APIModelBase implements InvestorOTPDetails
     @Attributes.ChildObject(InvestorTaxDetail)
     public investorTaxDetail = new InvestorTaxDetail();
 
+    public clientURL: string = "";
+
     // Client only properties / methods
 
     protected addBusinessRules(rules: Validation.Rules<this>) {

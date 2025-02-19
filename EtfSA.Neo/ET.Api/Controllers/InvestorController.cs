@@ -122,7 +122,8 @@
           TaxNumber = Investor.TaxNumber,
           DocumentId = Investor.TaxDocumentID,
           InvestorForeignTaxes = Investor.InvestorForeignTaxList.ConvertToApiList()
-        }
+        },
+         ClientURL = Investor.ClientURL
       };
 
       var activeAccounts = Investor.InvestorBankDetailList.Where(c => !c.OldInd);
