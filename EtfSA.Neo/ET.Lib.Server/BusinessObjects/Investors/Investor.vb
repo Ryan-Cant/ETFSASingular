@@ -135,6 +135,19 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared PassportCountryOfIssueIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.PassportCountryOfIssueID, "Passport country of issue", 0)
+    ''' <summary>
+    ''' Gets and sets the Passport Country of Issue ID value
+    ''' </summary>
+    <Display(Name:="Country of issue", Description:=""), DataAnnotations.DropDownWeb(GetType(Maintenance.ROCountryList))>
+    Public Property PassportCountryOfIssueID() As Integer? Implements ITauInvestor.PassportCountryOfIssueID
+      Get
+        Return GetProperty(PassportCountryOfIssueIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(PassportCountryOfIssueIDProperty, Value)
+      End Set
+    End Property
 
     Public Shared TitleProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Title, "Title", "")
     ''' <summary>
@@ -923,6 +936,7 @@ Namespace Investors
           LoadProperty(AddressDocumentIDProperty, .GetValue(40))
           LoadProperty(MainCommunicationPreferenceTypeIDProperty, .GetValue(41))
           LoadProperty(InactiveProperty, .GetBoolean(42))
+          LoadProperty(PassportCountryOfIssueIDProperty, Singular.Misc.ZeroNothing(.GetInt32(43)))
         End With
       End Using
 
@@ -975,6 +989,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@TaxFailedReason", GetProperty(TaxFailedReasonProperty))
       cm.Parameters.AddWithValue("@IDTypeID", GetProperty(IDTypeIDProperty))
       cm.Parameters.AddWithValue("@RequiresInvestmentAdvice", GetProperty(RequiresInvestmentAdviceProperty))
+      cm.Parameters.AddWithValue("@PassportCountryOfIssueID", GetProperty(PassportCountryOfIssueIDProperty))
       If (Not Me.IsNew) Then
         cm.Parameters.AddWithValue("@UserName", GetProperty(UserNameProperty))
         cm.Parameters.AddWithValue("@MainCommunicationPreferenceTypeID", Singular.Misc.ZeroNothingDBNull(MainCommunicationPreferenceTypeID))

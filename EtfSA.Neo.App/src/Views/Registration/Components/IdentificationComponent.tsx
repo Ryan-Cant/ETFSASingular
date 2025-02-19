@@ -34,6 +34,7 @@ export class IdentificationComponentVM extends Views.ViewModelBase {
 
         this.command = new UpdateIdentityCommand(investor.investorID);
         this.command.idNo = investor.idNo;
+        this.command.countryId = investor.passportCountryOfIssueID;
     }
 
     
