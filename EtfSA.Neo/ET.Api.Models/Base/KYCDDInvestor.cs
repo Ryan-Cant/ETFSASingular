@@ -102,6 +102,9 @@
     [JsonProperty("address_level2")]
     public string AddressLevel2 { get; set; }
 
+    [JsonProperty("province")]
+    public string Province { get; set; }
+
     [JsonProperty("country")]
     public string Country { get; set; }
 

@@ -1,6 +1,5 @@
-﻿Imports System.Net
-Imports System.Net.Http
-Imports System.Threading.Tasks
+﻿Imports System.IO
+Imports System.Net
 Imports ET.Lib.API
 Imports ET.Lib.RequestModels
 Imports Newtonsoft.Json
@@ -8,18 +7,18 @@ Imports Newtonsoft.Json
 Public Class KYCDDClient
 
   Private ReadOnly KYCDDAPIKey As String
-  Private ReadOnly RequestUri As String
+  Private ReadOnly BaseUri As String
 
-  Public Sub New(RequestUri As String)
-    Me.KYCDDAPIKey = "7b34dc99-6b85-4da9-878b-f10df4b437c7" 'TODO: Fetch from WebConfig
-    Me.RequestUri = RequestUri
+  Public Sub New()
+    KYCDDAPIKey = System.Web.Configuration.WebConfigurationManager.AppSettings("KYCDDApiKey")
+    BaseUri = System.Web.Configuration.WebConfigurationManager.AppSettings("KYCDDBaseUri")
   End Sub
 
-  Public Function InsertClient(InsertClientRequest As InsertClientRequest) As InsertClientResponse
+  Public Function InsertClient(InsertClientRequest As InsertClientRequest, WorkflowID As String) As InsertClientResponse
 
     Dim RequestBody = JsonConvert.SerializeObject(InsertClientRequest)
 
-    Dim Request = CreateHttpRequest(HttpWebRequestType.POST).GetResponse()
+    Dim Request = CreateHttpRequest(HttpWebRequestType.POST, $"/client/{WorkflowID}/insert", RequestBody).GetResponse()
 
     Using ResponseStream = Request.GetResponseStream()
       Using sr As New IO.StreamReader(ResponseStream)
@@ -30,11 +29,11 @@ Public Class KYCDDClient
 
   End Function
 
-  Public Function GetClientURL(ClientURLRequest As ClientURLRequest) As ClientURLResponse
+  Public Function GetClientURL(ClientURLRequest As ClientURLRequest, WorkflowID As String) As ClientURLResponse
 
     Dim RequestBody = JsonConvert.SerializeObject(ClientURLRequest)
 
-    Dim Request = CreateHttpRequest(HttpWebRequestType.POST).GetResponse()
+    Dim Request = CreateHttpRequest(HttpWebRequestType.POST, $"/client/{WorkflowID}/get_url", RequestBody).GetResponse()
 
     Using ResponseStream = Request.GetResponseStream()
       Using sr As New IO.StreamReader(ResponseStream)
@@ -45,13 +44,22 @@ Public Class KYCDDClient
 
   End Function
 
-  Private Function CreateHttpRequest(RequestType As ET.Lib.API.HttpWebRequestType) As HttpWebRequest
+  Private Function CreateHttpRequest(RequestType As ET.Lib.API.HttpWebRequestType, RequestUri As String, RequestBody As String) As HttpWebRequest
 
     Dim request As HttpWebRequest
-    request = WebRequest.Create(RequestUri)
+
+    request = WebRequest.Create(String.Concat(BaseUri, RequestUri))
     request.Headers.Add("Authorization", KYCDDAPIKey)
     request.Method = RequestType
     request.ContentType = "application/json"
+
+    If Not String.IsNullOrEmpty(RequestBody) Then
+      Using streamWriter As New StreamWriter(request.GetRequestStream())
+        streamWriter.Write(RequestBody)
+        streamWriter.Flush()
+        streamWriter.Close()
+      End Using
+    End If
 
     Return request
   End Function

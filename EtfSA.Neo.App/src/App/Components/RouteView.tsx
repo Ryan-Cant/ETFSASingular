@@ -12,6 +12,7 @@ class RouteView extends Routing.RouteView {
     private routeService = AppService.get(Types.Services.RouteService);
     private investorService = AppService.get(Types.Services.CurrentInvestorService);
     private navigation = AppService.get(Types.Neo.Routing.NavigationHelper);
+    private config = AppService.get(Types.Config);
 
     constructor(props: any) {
         super(props);
@@ -34,9 +35,11 @@ class RouteView extends Routing.RouteView {
                     return <div>Restoring profile...</div>
                 }
                 if (investorData.mustCompleteRegistration) {
-                    // Add system setting logic
-                    // return <Redirect to={this.navigation.getPathForView(RegisterView)} />
-                    return <Redirect to={this.navigation.getPathForView(KYCDDRegisterView)} />
+                    if (this.config.enableKYCDDRegistrations) {
+                        return <Redirect to={this.navigation.getPathForView(KYCDDRegisterView)} />
+                    } else {
+                        return <Redirect to={this.navigation.getPathForView(RegisterView)} />
+                    }
                 }
                 if (!investorData.readyToInvest && route.path !== investorProfileRoute.path) {
                     return <Redirect to={investorProfileRoute.path!} />

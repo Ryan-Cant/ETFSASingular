@@ -25,13 +25,15 @@ export default class KYCDDRegisterView extends ETViewBase<RegisterVM> {
             <div className="register-main-container">
                 {this.viewModel.registrationState === RegistrationState.PersonalDetails &&
                     <div>
+                        {/* Capture basic details on platform first*/}
                         <RegistrationPersonalDetailsComponent viewModel={this.viewModel.registrationPersonalDetailsComponentVM} registerVM={this.viewModel} />
                     </div>
                 }
-                {this.viewModel.registrationState === RegistrationState.AccountType &&
+                {/* Capture the rest through KYC DD*/}
+                {this.viewModel.registrationState !== RegistrationState.AccountCreated && this.viewModel.investor.clientURL &&
                     <iframe
                         src={this.viewModel.investor.clientURL}
-                        title="KYCDD Registration"
+                        title="KYC DD Registration"
                         className="iframe-full-height"
                     ></iframe>
                 }

@@ -76,7 +76,7 @@ Namespace Investors
       Public Property Surname As String = String.Empty
       Public Property CellNo As String = String.Empty
       Public Property EmailAddress As String = String.Empty
-      Public Property ClientID As Guid
+      Public Property ClientID As Guid = Nothing
       Public Property FetchChildren As Boolean = True
 
       Public Sub New()
@@ -132,11 +132,11 @@ Namespace Investors
       Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.IDNo = IDNo, .FirstName = FirstName, .Surname = Surname, .CellNo = CellNo, .EmailAddress = Email})
     End Function
 
-    'Public Shared Function GetInvestorList(ClientID As Guid) As InvestorList
+    Public Shared Function GetInvestorList(ClientID As Guid) As InvestorList
 
-    '  Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.ClientID = ClientID})
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.ClientID = ClientID})
 
-    'End Function
+    End Function
 
     ''' <summary>
     ''' Ensure that this method in not called directly by an investor, as it bypasses the logged in check.
@@ -279,7 +279,7 @@ Namespace Investors
             cm.Parameters.AddWithValue("@Surname", crit.Surname)
             cm.Parameters.AddWithValue("@CellNo", crit.CellNo)
             cm.Parameters.AddWithValue("@Email", crit.EmailAddress)
-            'cm.Parameters.AddWithValue("@ClientID", Singular.Misc.ZeroDBNull(crit.ClientID))
+            cm.Parameters.AddWithValue("@ClientID", crit.ClientID)
             cm.Parameters.AddWithValue("@LatestAuthInd", crit.LatestAuthInd)
             cm.Parameters.AddWithValue("@FetchChildren", crit.FetchChildren)
             Using sdr As New SafeDataReader(cm.ExecuteReader)

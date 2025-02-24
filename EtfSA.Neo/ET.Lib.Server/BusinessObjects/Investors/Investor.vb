@@ -739,9 +739,11 @@ Namespace Investors
 
     Public Shared Sub UpdateInvestorStatusHistory()
       ' Run proc to check if Status has changed. If status has changed this proc will insert a new status history record
+      Dim EnableKYCDDRegistration As Boolean = System.Web.Configuration.WebConfigurationManager.AppSettings("EnableKYCDDRegistrations")
+
       Try
 
-        If Security.ETWebSecurity.CurrentIdentity.InvestorID IsNot Nothing Then
+        If Not EnableKYCDDRegistration AndAlso Security.ETWebSecurity.CurrentIdentity.InvestorID IsNot Nothing Then
           Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
           'TODO: Remove the below once forms authentication has been implemented in Neo
           cProc.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
@@ -750,7 +752,6 @@ Namespace Investors
 
           'LoadProperty(InvestorStatusIDProperty, cProc.DataRowValue)
         End If
-
       Catch ex As Exception
         Throw ex
       End Try
