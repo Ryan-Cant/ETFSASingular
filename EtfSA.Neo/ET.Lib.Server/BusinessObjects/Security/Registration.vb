@@ -111,7 +111,7 @@ Namespace Security
 
     Public Shared InvestorTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorTypeID, "Investor Type ID", 1)
     ''' <summary>
-    ''' Gets and sets the Email Address value
+    ''' Gets and sets the Investor Type value
     ''' </summary>
     <Display(Name:="Investor Type", Description:=""), Required(ErrorMessage:="An Investor Type is required")>
     Public Property InvestorTypeID() As Integer

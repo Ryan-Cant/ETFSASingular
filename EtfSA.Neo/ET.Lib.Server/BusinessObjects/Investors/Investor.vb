@@ -637,7 +637,7 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared ClientURLProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ClientURL, "KYCDD Client ID", "")
+    Public Shared ClientURLProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ClientURL, "KYCDD Client URL", "")
     ''' <summary>
     ''' Gets and sets the Client URL, used with KYCDD Registration
     ''' </summary>

@@ -1673,7 +1673,7 @@ Namespace Integration
 
     Public Shared Function GetKYCDDWorkflowIDForInvestorType(InvestorType As Integer)
 
-      ' Only Investor of type Individual currently in use, other investor types to be added when respective workflows are active in KYCDD
+      ' Only Investor of type Individual currently in use, other investor types to be added when respective workflows are active in KYC DD
       Select Case InvestorType
         Case 1
           Return System.Web.Configuration.WebConfigurationManager.AppSettings("HubIndividualWorkflowID")
