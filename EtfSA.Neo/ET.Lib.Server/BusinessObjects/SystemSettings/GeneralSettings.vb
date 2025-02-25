@@ -96,12 +96,6 @@ Namespace SystemSettings
 
 #End Region
 
-    '#Region " KYC DD Settings "
-
-    '    <Category("KYC DD"), Display(Name:="Enable KYC DD Registration")>
-    '    Public Property EnableKYCDDRegistration As Boolean
-
-    '#End Region
 
   End Class
 
