@@ -1701,15 +1701,6 @@ Namespace Integration
       Return True
     End Function
 
-    Public Shared Sub UpdateInvestorStatusHistory(InvestorID As Integer)
-
-      Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
-      cProc.Parameters.AddWithValue("@InvestorID", InvestorID)
-      cProc.FetchType = CommandProc.FetchTypes.DataRow
-      cProc = cProc.Execute()
-
-    End Sub
-
 #End Region
 
 
