@@ -1,8 +1,8 @@
-﻿namespace ET.Api.Models
-{
-  using System;
-  using ET.Api.Models.Investors;
+﻿using System;
+using ET.Api.Models.Investors;
 
+namespace ET.Api.Models
+{
   public class Investor : APIModelBase
   {
     /// <summary>
@@ -131,8 +131,8 @@
     public InvestorTaxDetail InvestorTaxDetail { get; } = new InvestorTaxDetail();
 
     /// <summary>
-    /// Investor's KYCDD client ID
+    /// Investor's External Registration ID
     /// </summary>
-    public string ClientURL { get; set; }
+    public Guid ExternalRegistrationID { get; set; }
   }
 }

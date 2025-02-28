@@ -1646,8 +1646,9 @@ Namespace Integration
 
     Public Shared Sub GenerateAndSaveInvestorKYCDDLink(InvestorID As Integer)
 
-      Dim Investor = Investors.Investor.GetInvestor(InvestorID)
-      Dim WorkflowID = GetKYCDDWorkflowIDForInvestorType(Investor.InvestorTypeID)
+      Dim Investor = Investors.Investor.GetInvestor(InvestorID, False)
+      Dim WorkflowID = ET.Lib.CommonData.Lists.InvestorTypeList _
+        .Where(Function(f) f.InvestorTypeID = Investor.InvestorTypeID).FirstOrDefault().WorkflowID.ToString()
 
       Dim InsertClientRequest As New InsertClientRequest With {
         .custom_id = InvestorID,
@@ -1660,28 +1661,12 @@ Namespace Integration
       Dim Client As New KYCDDClient()
 
       Dim InsertedClient = Client.InsertClient(InsertClientRequest, WorkflowID)
-      Dim ClientURLResponse = Client.GetClientURL(New ClientURLRequest With {.client_id = InsertedClient.client_id}, WorkflowID)
 
-      Dim cProc As New Singular.CommandProc("[InsProcs].[insInvestorKYCDDRegistration]")
-      cProc.Parameters.AddWithValue("@InvestorID", InvestorID)
-      cProc.Parameters.AddWithValue("@ClientID", InsertedClient.client_id)
-      cProc.Parameters.AddWithValue("@ClientURL", ClientURLResponse.url)
-      cProc.CommandType = CommandType.StoredProcedure
-      cProc = cProc.Execute()
+      Investor.ExternalRegistrationID = Guid.Parse(InsertedClient.client_id)
+
+      Investor.TrySave(GetType(Investors.InvestorList))
 
     End Sub
-
-    Public Shared Function GetKYCDDWorkflowIDForInvestorType(InvestorType As Integer)
-
-      ' Only Investor of type Individual currently in use, other investor types to be added when respective workflows are active in KYC DD
-      Select Case InvestorType
-        Case 1
-          Return System.Web.Configuration.WebConfigurationManager.AppSettings("HubIndividualWorkflowID")
-      End Select
-
-      Return ""
-
-    End Function
 
 #End Region
 

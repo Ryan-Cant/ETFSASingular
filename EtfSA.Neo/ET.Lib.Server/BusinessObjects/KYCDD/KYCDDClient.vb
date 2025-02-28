@@ -10,8 +10,8 @@ Public Class KYCDDClient
   Private ReadOnly BaseUri As String
 
   Public Sub New()
-    KYCDDAPIKey = System.Web.Configuration.WebConfigurationManager.AppSettings("KYCDDApiKey")
-    BaseUri = System.Web.Configuration.WebConfigurationManager.AppSettings("KYCDDBaseUri")
+    KYCDDAPIKey = System.Configuration.ConfigurationManager.AppSettings("KYCDDApiKey")
+    BaseUri = System.Configuration.ConfigurationManager.AppSettings("KYCDDBaseUri")
   End Sub
 
   Public Function InsertClient(InsertClientRequest As InsertClientRequest, WorkflowID As String) As InsertClientResponse

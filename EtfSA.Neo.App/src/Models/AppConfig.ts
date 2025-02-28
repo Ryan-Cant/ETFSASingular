@@ -20,7 +20,9 @@ export class AppConfig extends AppServices.ConfigModel {
     }
 
     public enableKYCDDRegistrations: boolean = true;
-    
+
+    public KYCDDBaseRegistrationUrl: string = "";
+
     /**
      * Transforms property values loaded from config.json
      */

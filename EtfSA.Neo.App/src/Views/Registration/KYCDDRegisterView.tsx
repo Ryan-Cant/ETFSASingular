@@ -6,10 +6,13 @@ import { RegistrationState } from '../../Models/Registration/Enums/RegistrationS
 import AccountCreatedComponent from './Components/AccountCreatedComponent';
 import ETViewBase from '../ETViewBase';
 import '../../Styles/Registration/Register.scss';
+import { AppService, Types } from '../../Services/AppService';
 
 @observer
 export default class KYCDDRegisterView extends ETViewBase<RegisterVM> {
 
+    private config = AppService.get(Types.Config);
+    
     constructor(props: unknown) {
         super("KYCDDRegister", RegisterVM, props);
 
@@ -30,9 +33,9 @@ export default class KYCDDRegisterView extends ETViewBase<RegisterVM> {
                     </div>
                 }
                 {/* Capture the rest through KYC DD*/}
-                {this.viewModel.registrationState !== RegistrationState.AccountCreated && this.viewModel.investor.clientURL &&
+                {this.viewModel.registrationState !== RegistrationState.AccountCreated && this.viewModel.investor.externalRegistrationID &&
                     <iframe
-                        src={this.viewModel.investor.clientURL}
+                        src={this.config.KYCDDBaseRegistrationUrl + this.viewModel.investor.externalRegistrationID}
                         title="KYC DD Registration"
                         className="iframe-full-height"
                     ></iframe>

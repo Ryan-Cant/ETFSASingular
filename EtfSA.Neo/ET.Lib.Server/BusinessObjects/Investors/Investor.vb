@@ -637,15 +637,18 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared ClientURLProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ClientURL, "KYCDD Client URL", "")
+    Public Shared ExternalRegistrationIDProperty As PropertyInfo(Of Guid) = RegisterProperty(Function(c) c.ExternalRegistrationID, "External Registration ID", Guid.Empty)
     ''' <summary>
-    ''' Gets and sets the Client URL, used with KYCDD Registration
+    ''' Gets and Sets the External Registration ID, currently used with KYCDD Registration
     ''' </summary>
-    <Display(Name:="KYCDD Client ID", Description:="")>
-    Public ReadOnly Property ClientURL() As String
+    <Display(Name:="External Registration ID", Description:="")>
+    Public Property ExternalRegistrationID() As Guid
       Get
-        Return GetProperty(ClientURLProperty)
+        Return GetProperty(ExternalRegistrationIDProperty)
       End Get
+      Set(ByVal Value As Guid)
+        SetProperty(ExternalRegistrationIDProperty, Value)
+      End Set
     End Property
 
 #End Region
@@ -737,25 +740,24 @@ Namespace Investors
       SetProperty(InvestorStatusIDProperty, InvestorStatusID)
     End Sub
 
-    Public Shared Sub UpdateInvestorStatusHistory()
-      ' Run proc to check if Status has changed. If status has changed this proc will insert a new status history record
-      Dim EnableKYCDDRegistration As Boolean = System.Web.Configuration.WebConfigurationManager.AppSettings("EnableKYCDDRegistrations")
+    Public Shared Sub UpdateInvestorStatusHistory(Optional InvestorID As Integer? = Nothing)
 
       Try
 
-        If Not EnableKYCDDRegistration AndAlso Security.ETWebSecurity.CurrentIdentity.InvestorID IsNot Nothing Then
-          Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
-          'TODO: Remove the below once forms authentication has been implemented in Neo
-          cProc.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
-          'cProc.FetchType = CommandProc.FetchTypes.DataRow
-          cProc = cProc.Execute()
-
-          'LoadProperty(InvestorStatusIDProperty, cProc.DataRowValue)
+        Dim resolvedInvestorID As Integer? = InvestorID
+        If resolvedInvestorID Is Nothing Then
+          resolvedInvestorID = If(Security.ETWebSecurity.CurrentIdentity IsNot Nothing, Security.ETWebSecurity.CurrentIdentity.InvestorID, Nothing)
         End If
-      Catch ex As Exception
-        Throw ex
-      End Try
 
+        If resolvedInvestorID IsNot Nothing Then
+          Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
+          cProc.Parameters.AddWithValue("@InvestorID", resolvedInvestorID)
+          cProc.Execute()
+        End If
+
+      Catch ex As Exception
+        Throw
+      End Try
     End Sub
 
     Protected Overrides Function GetIdValue() As Object
@@ -949,7 +951,7 @@ Namespace Investors
           LoadProperty(MainCommunicationPreferenceTypeIDProperty, .GetValue(41))
           LoadProperty(InactiveProperty, .GetBoolean(42))
           LoadProperty(PassportCountryOfIssueIDProperty, Singular.Misc.ZeroNothing(.GetInt32(43)))
-          LoadProperty(ClientURLProperty, .GetString(44))
+          LoadProperty(ExternalRegistrationIDProperty, .GetGuid(44))
         End With
       End Using
 
@@ -1008,6 +1010,7 @@ Namespace Investors
         cm.Parameters.AddWithValue("@MainCommunicationPreferenceTypeID", Singular.Misc.ZeroNothingDBNull(MainCommunicationPreferenceTypeID))
       End If
       cm.Parameters.AddWithValue("@Inactive", GetProperty(InactiveProperty))
+      cm.Parameters.AddWithValue("@ExternalRegistrationID", GetProperty(ExternalRegistrationIDProperty))
 
       Return Sub()
                'Post Save

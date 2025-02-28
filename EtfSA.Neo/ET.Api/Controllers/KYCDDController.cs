@@ -1,17 +1,15 @@
-﻿namespace ET.Api.Controllers
-{
-  using System;
-  using System.Linq;
-  using System.Net;
-  using System.Text;
-  using System.Threading.Tasks;
-  using System.Web.Http;
-  using ET.Api.Models;
-  using ET.Lib;
-  using ET.Lib.CallCentre.Documents;
-  using ET.Lib.Integration;
-  using Newtonsoft.Json;
+﻿using System;
+using System.Linq;
+using System.Net;
+using System.Text;
+using System.Threading.Tasks;
+using System.Web.Http;
+using ET.Api.Models;
+using Newtonsoft.Json;
+using Singular.Web;
 
+namespace ET.Api.Controllers
+{
   [RoutePrefix("api/KYCDD")]
   public class KYCDDController : ApiController
   {
@@ -37,7 +35,7 @@
 
       var requestBody = await Request.Content.ReadAsByteArrayAsync();
 
-      var secretKey = System.Web.Configuration.WebConfigurationManager.AppSettings["WebhookSigningKey"];
+      var secretKey = System.Configuration.ConfigurationManager.AppSettings["KYCDDWebhookSigningKey"];
       if (string.IsNullOrEmpty(secretKey))
       {
         throw new HttpResponseException(HttpStatusCode.InternalServerError);
@@ -51,9 +49,21 @@
       }
 
       var requestBodyString = System.Text.Encoding.UTF8.GetString(requestBody);
-      var KYCDDInvestor = JsonConvert.DeserializeObject<Models.KYCDDInvestor>(requestBodyString) ?? throw new HttpResponseException(HttpStatusCode.BadRequest);
+      var KYCDDInvestor = JsonConvert.DeserializeObject<Models.KYCDDInvestor>(requestBodyString);
 
-      var investor = ET.Lib.Investors.InvestorList.GetInvestorList(KYCDDInvestor.ClientID).FirstOrDefault() ?? throw new HttpResponseException(HttpStatusCode.BadRequest);
+      if (KYCDDInvestor == null)
+      {
+        WebError.LogError("KYCDDController", "", "", "KYCDDInvestor null after deserialisation", requestBodyString);
+        throw new HttpResponseException(HttpStatusCode.BadRequest);
+      }
+
+      var investor = ET.Lib.Investors.InvestorList.GetInvestorList(KYCDDInvestor.ClientID).FirstOrDefault();
+
+      if (investor == null)
+      {
+        WebError.LogError("KYCDDController", "", "", "Investor not found", requestBodyString);
+        throw new HttpResponseException(HttpStatusCode.BadRequest);
+      }
 
       investor.FirstName = KYCDDInvestor.GivenName;
       investor.Surname = KYCDDInvestor.FamilyName;
@@ -68,23 +78,28 @@
       investor.AddressLine2 = KYCDDInvestor.AddressLine2;
       investor.AddressLine3 = KYCDDInvestor.PostalAddressLine3;
       investor.PostalCode = KYCDDInvestor.PostalCode;
-      investor.City = KYCDDInvestor.PostalCity;
+      investor.City = KYCDDInvestor.AddressLevel2;
       investor.PostalCode = KYCDDInvestor.PostalCode;
-      investor.ProvinceID = ET.Lib.Maintenance.ROProvinceList.GetROProvinceList()
-          .FirstOrDefault(c => c.ProvinceName.ToLower() == KYCDDInvestor.Province.ToLower())?.ProvinceID;
-      investor.CountryID = ET.Lib.Maintenance.ROCountryList.GetROCountryList()
-          .FirstOrDefault(c => c.CountryName.ToLower() == KYCDDInvestor.Country.ToLower())?.CountryID;
+      investor.ProvinceID = ET.Lib.CommonData.Lists.ProvinceList
+          .FirstOrDefault(c => c.ProvinceName.ToLower() == KYCDDInvestor.Province?.ToLower())?.ProvinceID;
+      investor.CountryID = ET.Lib.CommonData.Lists.ROCountryList
+          .FirstOrDefault(c => c.CountryName.ToLower() == KYCDDInvestor.Country?.ToLower())?.CountryID;
+
+      if (investor.ProvinceID == null || investor.CountryID == null)
+      {
+        WebError.LogError("KYCDDController", "", "", "Province or Country not found", requestBodyString);
+      }
 
       if (!String.IsNullOrEmpty(KYCDDInvestor.BankAccountNumber))
       {
         var investorBankDetail = new Lib.Investors.InvestorBankDetail()
         {
-          BankID = ET.Lib.Maintenance.ROBankList.GetROBankList()
-              .FirstOrDefault(c => c.BankName.ToLower() == KYCDDInvestor.BankName.ToLower())?.BankID,
+          BankID = ET.Lib.CommonData.Lists.BankList
+            .FirstOrDefault(c => c.BankName.ToLower() == KYCDDInvestor.BankName.ToLower())?.BankID,
           FirstName = KYCDDInvestor.BankAccountHolder,
-          BankAccountTypeID = ET.Lib.Maintenance.ROBankAccountTypeList.GetROBankAccountTypeList()
-              .FirstOrDefault(c => c.BankAccountTypeName.ToLower() == KYCDDInvestor.AccountType.ToLower())?.BankAccountTypeID,
-          BranchCode = KYCDDInvestor.BankBranchCode.Replace(" ",""),
+          BankAccountTypeID = ET.Lib.CommonData.Lists.BankAccountTypeList
+            .FirstOrDefault(c => c.BankAccountTypeName.ToLower() == KYCDDInvestor.AccountType.ToLower())?.BankAccountTypeID,
+          BranchCode = KYCDDInvestor.BankBranchCode.Replace(" ", ""),
           AccountNo = KYCDDInvestor.BankAccountNumber.Replace(" ", "")
         };
 
@@ -93,11 +108,15 @@
         {
           investor.InvestorBankDetailList.Add(investorBankDetail);
         }
+        else
+        {
+          WebError.LogError("KYCDDController", "", "", "Bank details not saved", requestBodyString);
+        }
       }
 
       APIHelpers.AssertSaveResult(investor.TrySave());
 
-      InvestorIntegration.UpdateInvestorStatusHistory(investor.InvestorID);
+      Lib.Investors.Investor.UpdateInvestorStatusHistory(investor.InvestorID);
 
       return new APIResponse { Success = true };
     }
