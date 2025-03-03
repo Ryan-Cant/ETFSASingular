@@ -53,7 +53,7 @@ namespace ET.Api.Controllers
 
       if (KYCDDInvestor == null)
       {
-        WebError.LogError("KYCDDController", "", "", "KYCDDInvestor null after deserialisation", requestBodyString);
+        WebError.LogError("KYCDDController", "", "", "KYCDDInvestor null after deserialisation", "");
         throw new HttpResponseException(HttpStatusCode.BadRequest);
       }
 
@@ -61,7 +61,7 @@ namespace ET.Api.Controllers
 
       if (investor == null)
       {
-        WebError.LogError("KYCDDController", "", "", "Investor not found", requestBodyString);
+        WebError.LogError("KYCDDController", "", "", "Investor not found", KYCDDInvestor.ClientID.ToString());
         throw new HttpResponseException(HttpStatusCode.BadRequest);
       }
 
@@ -87,7 +87,7 @@ namespace ET.Api.Controllers
 
       if (investor.ProvinceID == null || investor.CountryID == null)
       {
-        WebError.LogError("KYCDDController", "", "", "Province or Country not found", requestBodyString);
+        WebError.LogError("KYCDDController", "", "Province or Country not found", KYCDDInvestor.Province, KYCDDInvestor.Country);
       }
 
       if (!String.IsNullOrEmpty(KYCDDInvestor.BankAccountNumber))
@@ -110,7 +110,7 @@ namespace ET.Api.Controllers
         }
         else
         {
-          WebError.LogError("KYCDDController", "", "", "Bank details not saved", requestBodyString);
+          WebError.LogError("KYCDDController", "", "Bank details not saved", KYCDDInvestor.BankName, KYCDDInvestor.AccountType);
         }
       }
 
