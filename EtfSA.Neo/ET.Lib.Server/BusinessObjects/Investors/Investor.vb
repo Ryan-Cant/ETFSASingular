@@ -742,22 +742,19 @@ Namespace Investors
 
     Public Shared Sub UpdateInvestorStatusHistory(Optional InvestorID As Integer? = Nothing)
 
-      Try
+      Dim resolvedInvestorID As Integer? = Security.ETWebSecurity.CurrentIdentity?.InvestorID
+      If resolvedInvestorID Is Nothing Then
+        resolvedInvestorID = InvestorID
+      ElseIf InvestorID IsNot Nothing Then
+        Throw New Exception("InvestorID cannot be passed in when the current user is logged in.")
+      End If
 
-        Dim resolvedInvestorID As Integer? = InvestorID
-        If resolvedInvestorID Is Nothing Then
-          resolvedInvestorID = If(Security.ETWebSecurity.CurrentIdentity IsNot Nothing, Security.ETWebSecurity.CurrentIdentity.InvestorID, Nothing)
-        End If
+      If resolvedInvestorID IsNot Nothing Then
+        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
+        cProc.Parameters.AddWithValue("@InvestorID", resolvedInvestorID)
+        cProc.Execute()
+      End If
 
-        If resolvedInvestorID IsNot Nothing Then
-          Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
-          cProc.Parameters.AddWithValue("@InvestorID", resolvedInvestorID)
-          cProc.Execute()
-        End If
-
-      Catch ex As Exception
-        Throw
-      End Try
     End Sub
 
     Protected Overrides Function GetIdValue() As Object
