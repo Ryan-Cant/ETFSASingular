@@ -1,9 +1,5 @@
 ﻿' Generated 07 Sep 2015 11:15 - Singular Systems Object Generator Version 2.2.677
-Imports Csla
-Imports Csla.Serialization
 Imports Csla.Data
-Imports System.ComponentModel
-Imports System.ComponentModel.DataAnnotations
 Imports ET.Lib.Investors.ReadOnly
 
 #If SILVERLIGHT = False Then
@@ -76,6 +72,7 @@ Namespace Investors
       Public Property Surname As String = String.Empty
       Public Property CellNo As String = String.Empty
       Public Property EmailAddress As String = String.Empty
+      Public Property ExternalRegistrationID As Guid = Nothing
       Public Property FetchChildren As Boolean = True
 
       Public Sub New()
@@ -129,6 +126,12 @@ Namespace Investors
 
     Public Shared Function GetInvestorList(IDNo As String, FirstName As String, Surname As String, CellNo As String, Email As String) As InvestorList
       Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.IDNo = IDNo, .FirstName = FirstName, .Surname = Surname, .CellNo = CellNo, .EmailAddress = Email})
+    End Function
+
+    Public Shared Function GetInvestorList(ExternalRegistrationID As Guid) As InvestorList
+
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.ExternalRegistrationID = ExternalRegistrationID})
+
     End Function
 
     ''' <summary>
@@ -272,6 +275,7 @@ Namespace Investors
             cm.Parameters.AddWithValue("@Surname", crit.Surname)
             cm.Parameters.AddWithValue("@CellNo", crit.CellNo)
             cm.Parameters.AddWithValue("@Email", crit.EmailAddress)
+            cm.Parameters.AddWithValue("@ExternalRegistrationID", crit.ExternalRegistrationID)
             cm.Parameters.AddWithValue("@LatestAuthInd", crit.LatestAuthInd)
             cm.Parameters.AddWithValue("@FetchChildren", crit.FetchChildren)
             Using sdr As New SafeDataReader(cm.ExecuteReader)

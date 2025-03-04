@@ -9,5 +9,7 @@
         "branchCode": "250017",
         "accountNumber": "62355062656",
         "accountType": "Current"
-    }
+    },
+    "enableKYCDDRegistrations": true,
+    "KYCDDBaseRegistrationUrl" : "https://etfsa.kycdd.co.za/client/"
 }

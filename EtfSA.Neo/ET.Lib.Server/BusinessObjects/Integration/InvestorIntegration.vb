@@ -10,6 +10,7 @@ Imports ET.Lib.API.GlobalAPI.Models.AggregatePortfolio
 Imports ET.Lib.CommonData.Enums
 Imports ET.Lib.Investors
 Imports ET.Lib.Maintenance
+Imports ET.Lib.RequestModels
 Imports ET.[Lib].Security
 Imports ET.Lib.Trades
 
@@ -1641,6 +1642,34 @@ Namespace Integration
 
 #End Region
 
+#Region " KYC DD "
+
+    Public Shared Sub GenerateAndSaveInvestorKYCDDLink(InvestorID As Integer)
+
+      Dim Investor = Investors.Investor.GetInvestor(InvestorID, False)
+      Dim WorkflowID = ET.Lib.CommonData.Lists.InvestorTypeList _
+        .Where(Function(f) f.InvestorTypeID = Investor.InvestorTypeID).FirstOrDefault().WorkflowID.ToString()
+
+      Dim InsertClientRequest As New InsertClientRequest With {
+        .custom_id = InvestorID,
+        .given_name = Investor.FirstName,
+        .family_name = Investor.Surname,
+        .email = Investor.EmailAddress,
+        .cell_number = Investor.CellNo
+      }
+
+      Dim Client As New KYCDDClient()
+
+      Dim InsertedClient = Client.InsertClient(InsertClientRequest, WorkflowID)
+
+      Investor.ExternalRegistrationID = Guid.Parse(InsertedClient.client_id)
+
+      Investor.TrySave(GetType(Investors.InvestorList))
+
+    End Sub
+
+#End Region
+
 #Region " Generic "
 
     Public Shared Function GetPortfolioObject(guidString As String) As Investors.Portfolio
@@ -1671,7 +1700,6 @@ Namespace Integration
       End Try
       Return True
     End Function
-
 
 #End Region
 
