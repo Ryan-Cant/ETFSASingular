@@ -411,6 +411,34 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared PassportCountryOfIssueIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.PassportCountryOfIssueID, "")
+    ''' <summary>
+    ''' Gets and sets the Passport Country Of Issue ID value
+    ''' </summary>
+    <Display(Name:="Passport Country Of Issue", Description:=""), DataAnnotations.DropDownWeb(GetType(Maintenance.ROCountryList))>
+    Public Property PassportCountryOfIssueID() As Integer?
+      Get
+        Return GetProperty(PassportCountryOfIssueIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(PassportCountryOfIssueIDProperty, Value)
+      End Set
+    End Property
+
+    Public Shared CountryIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.CountryID, "")
+    ''' <summary>
+    ''' Gets and sets the Country ID value
+    ''' </summary>
+    <Display(Name:="Country", Description:=""), DataAnnotations.DropDownWeb(GetType(Maintenance.ROCountryList))>
+    Public Property CountryID() As Integer?
+      Get
+        Return GetProperty(CountryIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(CountryIDProperty, Value)
+      End Set
+    End Property
+
     Public Property CurrentFirstName As String
     Public Property CurrentSurname As String
     Public Property CurrentIDNo As String
@@ -527,28 +555,30 @@ Namespace Investors
           LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(21))
           LoadProperty(IDTypeIDProperty, .GetInt32(22))
           LoadProperty(UserNameProperty, .GetString(23))
-          LoadProperty(CountryProperty, .GetString(24))
-          LoadProperty(CountryOfIssueProperty, .GetString(25))
-          CurrentFirstName = .GetString(26)
-          CurrentSurname = .GetString(27)
-          CurrentIDNo = .GetString(28)
-          CurrentTitle = .GetString(29)
-          CurrentTaxNumber = .GetString(30)
-          CurrentAddressLine1 = .GetString(31)
-          CurrentAddressLine2 = .GetString(32)
-          CurrentAddressLine3 = .GetString(33)
-          CurrentCity = .GetString(34)
-          CurrentSuburb = .GetString(35)
-          CurrentPostalCode = .GetString(36)
-          CurrentEmailAddress = .GetString(37)
-          CurrentCellNo = .GetString(38)
-          CurrentRequiresInvestmentAdvice = .GetBoolean(39)
-          CurrentIDTypeID = .GetInt32(40)
-          CurrentCountry = .GetString(41)
-          CurrentCountryOfIssue = .GetString(42)
-          CurrentUserName = .GetString(43)
-          CurrentProvince = .GetString(44)
-          Province = .GetString(45)
+          LoadProperty(PassportCountryOfIssueIDProperty, .GetInt32(24))
+          LoadProperty(CountryIDProperty, Singular.Misc.ZeroNothing(.GetInt32(25)))
+          LoadProperty(CountryProperty, .GetString(26))
+          LoadProperty(CountryOfIssueProperty, .GetString(27))
+          CurrentFirstName = .GetString(28)
+          CurrentSurname = .GetString(29)
+          CurrentIDNo = .GetString(30)
+          CurrentTitle = .GetString(31)
+          CurrentTaxNumber = .GetString(32)
+          CurrentAddressLine1 = .GetString(33)
+          CurrentAddressLine2 = .GetString(34)
+          CurrentAddressLine3 = .GetString(35)
+          CurrentCity = .GetString(36)
+          CurrentSuburb = .GetString(37)
+          CurrentPostalCode = .GetString(38)
+          CurrentEmailAddress = .GetString(39)
+          CurrentCellNo = .GetString(40)
+          CurrentRequiresInvestmentAdvice = .GetBoolean(41)
+          CurrentIDTypeID = .GetInt32(42)
+          CurrentCountry = .GetString(43)
+          CurrentCountryOfIssue = .GetString(44)
+          CurrentUserName = .GetString(45)
+          CurrentProvince = .GetString(46)
+          Province = .GetString(47)
         End With
       End Using
 
@@ -585,6 +615,8 @@ Namespace Investors
       cm.Parameters.AddWithValue("@RequiresInvestmentAdvice", GetProperty(RequiresInvestmentAdviceProperty))
       cm.Parameters.AddWithValue("@IDTypeID", GetProperty(IDTypeIDProperty))
       cm.Parameters.AddWithValue("@UserName", GetProperty(UserNameProperty))
+      cm.Parameters.AddWithValue("@PassportCountryOfIssueID", Singular.Misc.ZeroDBNull(GetProperty(PassportCountryOfIssueIDProperty)))
+      cm.Parameters.AddWithValue("@CountryID", Singular.Misc.ZeroDBNull(GetProperty(CountryIDProperty)))
 
       Return Sub(scm)
                ' Post Save
