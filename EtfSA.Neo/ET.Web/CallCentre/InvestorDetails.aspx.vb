@@ -96,6 +96,8 @@ Public Class InvestorDetailsVM
         .RequiresInvestmentAdvice = InvestorHistory.RequiresInvestmentAdvice
         .IDTypeID = InvestorHistory.IDTypeID
         .UserName = InvestorHistory.UserName
+        .PassportCountryOfIssueID = InvestorHistory.PassportCountryOfIssueID
+        .CountryID = InvestorHistory.CountryID
       End With
       Dim SaveHelper = Investor.TrySave(GetType(InvestorList))
       If Not SaveHelper.Success Then
