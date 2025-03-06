@@ -415,7 +415,7 @@ Namespace Investors
     ''' <summary>
     ''' Gets and sets the Passport Country Of Issue ID value
     ''' </summary>
-    <Display(Name:="Country", Description:=""), DataAnnotations.DropDownWeb(GetType(Maintenance.ROCountryList))>
+    <Display(Name:="Passport Country Of Issue", Description:=""), DataAnnotations.DropDownWeb(GetType(Maintenance.ROCountryList))>
     Public Property PassportCountryOfIssueID() As Integer?
       Get
         Return GetProperty(PassportCountryOfIssueIDProperty)
