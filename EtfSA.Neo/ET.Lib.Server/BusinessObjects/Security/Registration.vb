@@ -109,6 +109,20 @@ Namespace Security
       End Set
     End Property
 
+    Public Shared InvestorTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorTypeID, "Investor Type ID", 1)
+    ''' <summary>
+    ''' Gets and sets the Investor Type value
+    ''' </summary>
+    <Display(Name:="Investor Type", Description:=""), Required(ErrorMessage:="An Investor Type is required")>
+    Public Property InvestorTypeID() As Integer
+      Get
+        Return GetProperty(InvestorTypeIDProperty)
+      End Get
+      Set(ByVal Value As Integer)
+        SetProperty(InvestorTypeIDProperty, Value)
+      End Set
+    End Property
+
 
     Public Shared CreatedDateProperty As PropertyInfo(Of SmartDate) = RegisterProperty(Of SmartDate)(Function(c) c.CreatedDate, "Created Date", New SmartDate(DateTime.Now()))
     ''' <summary>
@@ -350,6 +364,7 @@ Namespace Security
           LoadProperty(OTPTypeIDProperty, .GetInt32(7))
           LoadProperty(CellNoProperty, .GetString(8))
           LoadProperty(OTPProperty, .GetString(9))
+          LoadProperty(InvestorTypeIDProperty, .GetInt32(10))
         End With
       End Using
 

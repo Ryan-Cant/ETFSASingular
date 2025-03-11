@@ -1,0 +1,67 @@
+﻿Imports System.IO
+Imports System.Net
+Imports ET.Lib.API
+Imports ET.Lib.RequestModels
+Imports Newtonsoft.Json
+
+Public Class KYCDDClient
+
+  Private ReadOnly KYCDDAPIKey As String
+  Private ReadOnly BaseUri As String
+
+  Public Sub New()
+    KYCDDAPIKey = System.Configuration.ConfigurationManager.AppSettings("KYCDDApiKey")
+    BaseUri = System.Configuration.ConfigurationManager.AppSettings("KYCDDBaseUri")
+  End Sub
+
+  Public Function InsertClient(InsertClientRequest As InsertClientRequest, WorkflowID As String) As InsertClientResponse
+
+    Dim RequestBody = JsonConvert.SerializeObject(InsertClientRequest)
+
+    Dim Request = CreateHttpRequest(HttpWebRequestType.POST, $"/client/{WorkflowID}/insert", RequestBody).GetResponse()
+
+    Using ResponseStream = Request.GetResponseStream()
+      Using sr As New IO.StreamReader(ResponseStream)
+        Dim Result As String = sr.ReadToEnd
+        Return JsonConvert.DeserializeObject(Of InsertClientResponse)(Result)
+      End Using
+    End Using
+
+  End Function
+
+  Public Function GetClientURL(ClientURLRequest As ClientURLRequest, WorkflowID As String) As ClientURLResponse
+
+    Dim RequestBody = JsonConvert.SerializeObject(ClientURLRequest)
+
+    Dim Request = CreateHttpRequest(HttpWebRequestType.POST, $"/client/{WorkflowID}/get_url", RequestBody).GetResponse()
+
+    Using ResponseStream = Request.GetResponseStream()
+      Using sr As New IO.StreamReader(ResponseStream)
+        Dim Result As String = sr.ReadToEnd
+        Return JsonConvert.DeserializeObject(Of ClientURLResponse)(Result)
+      End Using
+    End Using
+
+  End Function
+
+  Private Function CreateHttpRequest(RequestType As ET.Lib.API.HttpWebRequestType, RequestUri As String, RequestBody As String) As HttpWebRequest
+
+    Dim request As HttpWebRequest
+
+    request = WebRequest.Create(String.Concat(BaseUri, RequestUri))
+    request.Headers.Add("Authorization", KYCDDAPIKey)
+    request.Method = RequestType
+    request.ContentType = "application/json"
+
+    If Not String.IsNullOrEmpty(RequestBody) Then
+      Using streamWriter As New StreamWriter(request.GetRequestStream())
+        streamWriter.Write(RequestBody)
+        streamWriter.Flush()
+        streamWriter.Close()
+      End Using
+    End If
+
+    Return request
+  End Function
+
+End Class

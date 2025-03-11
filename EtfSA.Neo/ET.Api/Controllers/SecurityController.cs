@@ -1,15 +1,17 @@
-﻿namespace ET.Api.Controllers
-{
-  using System;
-  using System.Collections.Generic;
-  using System.Data;
-  using System.Net;
-  using System.Web.Http;
-  using ET.Api.Models.Security;
-  using ET.Api.Services;
-  using ET.Lib.Investors;
-  using ET.Lib.Security;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Net;
+using System.Web.Http;
+using System.Web.WebPages;
+using ET.Api.Models.Security;
+using ET.Api.Services;
+using ET.Lib.Integration;
+using ET.Lib.Investors;
+using ET.Lib.Security;
 
+namespace ET.Api.Controllers
+{
   /// <summary>
   /// handles security related issues.
   /// </summary>
@@ -196,6 +198,12 @@
 
       var Response = new APIResponse();
       Response.ObjectType = "RegistrationActivation";
+
+      if (System.Configuration.ConfigurationManager.AppSettings["EnableKYCDDRegistrations"].AsBool())
+      {
+        var InvestorID = (int)cProc.DataRow[2];
+        InvestorIntegration.GenerateAndSaveInvestorKYCDDLink(InvestorID);
+      }
 
       Response.Success = (int)cProc.DataRow[0] != 0;
 

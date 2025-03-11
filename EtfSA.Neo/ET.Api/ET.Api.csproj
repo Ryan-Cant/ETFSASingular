@@ -341,6 +341,7 @@
     <Compile Include="Controllers\CountryController.cs" />
     <Compile Include="Controllers\CartController.cs" />
     <Compile Include="Controllers\InvestorQueryController.cs" />
+    <Compile Include="Controllers\KYCDDController.cs" />
     <Compile Include="Controllers\PoliticalSensitivityController.cs" />
     <Compile Include="Controllers\BankAccountTypeController.cs" />
     <Compile Include="Controllers\BankController.cs" />

@@ -1,6 +1,7 @@
 import { Attributes, NeoModel, Rules, Utils, Validation } from '@singularsystems/neo-core';
 import APIModelBase from '../Library/APIModelBase';
 import { OtpType } from './Enums/OtpType';
+import { InvestorTypes } from './Enums/InvestorTypes';
 
 @NeoModel
 export default class Registration extends APIModelBase {
@@ -23,6 +24,9 @@ export default class Registration extends APIModelBase {
 
     @Rules.Required()
     public password: string = "";
+
+    @Rules.Required()
+    public investorTypeId: InvestorTypes = InvestorTypes.Individual;
 
     public otpTypeId: OtpType = 0;
 

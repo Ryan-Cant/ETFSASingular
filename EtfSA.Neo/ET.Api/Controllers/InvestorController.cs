@@ -1,16 +1,16 @@
-﻿namespace ET.Api.Controllers
-{
-  using System;
-  using System.Collections.Generic;
-  using System.Data;
-  using System.Linq;
-  using System.Net;
-  using System.Web.Http;
-  using ET.Api.Models.Enums;
-  using ET.Api.Models.Investors;
-  using ET.Api.Services;
-  using ET.Lib.Investors;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Net;
+using System.Web.Http;
+using ET.Api.Models.Enums;
+using ET.Api.Models.Investors;
+using ET.Api.Services;
+using ET.Lib.Investors;
 
+namespace ET.Api.Controllers
+{
   [RoutePrefix("api/investor")]
   public class InvestorController : APIControllerBase<ET.Lib.Investors.Investor, ET.Lib.Investors.InvestorList, Models.Investor>
   {
@@ -122,7 +122,8 @@
           TaxNumber = Investor.TaxNumber,
           DocumentId = Investor.TaxDocumentID,
           InvestorForeignTaxes = Investor.InvestorForeignTaxList.ConvertToApiList()
-        }
+        },
+        ExternalRegistrationID = Investor.ExternalRegistrationID
       };
 
       var activeAccounts = Investor.InvestorBankDetailList.Where(c => !c.OldInd);
