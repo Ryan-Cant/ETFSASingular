@@ -100,6 +100,8 @@ Public Class DocumentAuthorisationVM
           .ChangeStatus = InvestorChangeStatus.OriginalRecord
           .RequiresInvestmentAdvice = investor.RequiresInvestmentAdvice
           .UserName = investor.UserName
+          .PassportCountryOfIssueID = investor.PassportCountryOfIssueID
+          .CountryID = investor.CountryID
         End With
 
         InvHistoryList.Save()
@@ -175,6 +177,8 @@ Public Class DocumentAuthorisationVM
           .RequiresInvestmentAdvice = investor.RequiresInvestmentAdvice
           .IDTypeID = investor.IDTypeID
           .UserName = investor.UserName
+          .PassportCountryOfIssueID = investor.PassportCountryOfIssueID
+          .CountryID = investor.CountryID
         End With
 
         InvHistoryList.Save()
