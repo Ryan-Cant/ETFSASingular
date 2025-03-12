@@ -1,9 +1,9 @@
-﻿namespace ET.Api.Models
-{
-  using System;
-  using System.Collections.Generic;
-  using Newtonsoft.Json;
+﻿using System;
+using System.Collections.Generic;
+using Newtonsoft.Json;
 
+namespace ET.Api.Models
+{
   public class KYCDDInvestor
   {
     [JsonProperty("client_id")]
@@ -16,7 +16,7 @@
     public string Step { get; set; }
 
     [JsonProperty("is_the_investor_registered_for_personal_income")]
-    public bool? IsInvestorRegisteredForPersonalIncome { get; set; }
+    public string IsInvestorRegisteredForPersonalIncome { get; set; }
 
     [JsonProperty("title")]
     public string Title { get; set; }

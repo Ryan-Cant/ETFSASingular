@@ -1,8 +1,5 @@
 ﻿' Generated 17 Dec 2015 12:21 - Singular Systems Object Generator Version 2.2.677
-Imports Csla
-Imports Csla.Serialization
 Imports Csla.Data
-Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
@@ -35,13 +32,13 @@ Namespace Investors
     ''' Gets and sets the Investor value
     ''' </summary>
     <Display(Name:="Investor", Description:="")>
-    Public ReadOnly Property InvestorID() As Integer? Implements ITauPortfolio.InvestorID
+    Public Property InvestorID() As Integer? Implements ITauPortfolio.InvestorID
       Get
         Return GetProperty(InvestorIDProperty)
       End Get
-      'Set(ByVal Value As Integer?)
-      '  SetProperty(InvestorIDProperty, Value)
-      'End Set
+      Set(ByVal Value As Integer?)
+        SetProperty(InvestorIDProperty, Value)
+      End Set
     End Property
 
     Public Shared PortfolioTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.PortfolioTypeID, "Portfolio Type", Nothing)

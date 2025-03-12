@@ -10,4 +10,9 @@
   Public Class ClientURLRequest
     Public Property client_id As String
   End Class
+
+  Public Class ClientDocumentRequest
+    Public Property client_id As String
+  End Class
+
 End Namespace

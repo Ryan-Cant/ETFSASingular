@@ -339,6 +339,16 @@ Public Class CommonData
 
     End Enum
 
+    Public Enum InvestorType
+      Individual = 1
+      Other = 2
+    End Enum
+
+    Public Enum InvestorKYCDDStatus
+      Passed = 1
+      Incomplete = 2
+    End Enum
+
     Public Enum MaintenanceDocumentType As Integer
       NormalMandate = 1
       TaxFreeMandate = 2

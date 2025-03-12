@@ -5,8 +5,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Web.Http;
 using ET.Api.Models;
+using ET.Lib;
+using ET.Lib.Integration;
 using Newtonsoft.Json;
 using Singular.Web;
+using static ET.Lib.CommonData.Enums;
 
 namespace ET.Api.Controllers
 {
@@ -90,7 +93,10 @@ namespace ET.Api.Controllers
         WebError.LogError("KYCDDController", "", "Province or Country not found", KYCDDInvestor.Province, KYCDDInvestor.Country);
       }
 
-      if (!String.IsNullOrEmpty(KYCDDInvestor.BankAccountNumber))
+      InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(investor);
+
+      if (!String.IsNullOrEmpty(KYCDDInvestor.BankAccountNumber) &&
+          investor.InvestorDocumentList.Any(c => c.DocumentTypeID == (int)CommonData.Enums.DocumentType.ID))
       {
         var investorBankDetail = new Lib.Investors.InvestorBankDetail()
         {
@@ -114,7 +120,40 @@ namespace ET.Api.Controllers
         }
       }
 
+      if (investor.InvestorTypeID == (int)CommonData.Enums.InvestorType.Individual)
+      {
+        var investorPortfolioList = Lib.Investors.PortfolioList.GetPortfolioList(investor.InvestorID);
+
+        // portfolio types to check & create
+        var requiredPortfolioTypesIndividual = new[]
+        {
+          CommonData.Enums.PortfolioType.TaxFree,
+          CommonData.Enums.PortfolioType.Discretionary
+        };
+
+        // Iterate over each required portfolio type and create if missing
+        foreach (var portfolioType in requiredPortfolioTypesIndividual)
+        {
+          if (!investorPortfolioList.Any(p => p.PortfolioTypeID == (int)portfolioType))
+          {
+            var newPortfolio = new ET.Lib.Investors.Portfolio
+            {
+              InvestorID = investor.InvestorID,
+              PortfolioTypeID = (int)portfolioType,
+              TermsAcceptedDate = DateTime.UtcNow // Update once property on document is available
+            };
+
+            newPortfolio.TrySave(typeof(ET.Lib.Investors.PortfolioList));
+          }
+        }
+      }
+
       APIHelpers.AssertSaveResult(investor.TrySave());
+
+      if (KYCDDInvestor.Step.ToLower() == InvestorKYCDDStatus.Passed.ToString().ToLower())
+      {
+        // Handle KYCDD passed
+      }
 
       Lib.Investors.Investor.UpdateInvestorStatusHistory(investor.InvestorID);
 
