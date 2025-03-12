@@ -86,7 +86,7 @@ namespace ET.Api.Controllers
       investor.ProvinceID = ET.Lib.CommonData.Lists.ProvinceList
           .FirstOrDefault(c => c.ProvinceName.ToLower() == KYCDDInvestor.Province?.ToLower())?.ProvinceID;
       investor.CountryID = ET.Lib.CommonData.Lists.ROCountryList
-          .FirstOrDefault(c => c.CountryName.ToLower() == KYCDDInvestor.Country?.ToLower())?.CountryID;
+          .FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDInvestor.Country?.ToLower())?.CountryID;
 
       if (investor.ProvinceID == null || investor.CountryID == null)
       {
