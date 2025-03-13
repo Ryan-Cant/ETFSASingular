@@ -117,6 +117,23 @@ namespace ET.Api.Models
     [JsonProperty("do_you_have_a_different_postal_address")]
     public string HasDifferentPostalAddress { get; set; }
 
+    [JsonProperty("postal_address_line_1")]
+    public string PostalAddressLine1 { get; set; }
+
+    [JsonProperty("postal_address_line_2")]
+    public string PostalAddressLine2 { get; set; }
+
+    [JsonProperty("postal_address_line_3")]
+    public string PostalAddressLine3 { get; set; }
+
+    public string PostalCity { get; set; }
+
+    [JsonProperty("postal_country")]
+    public string PostalCountry { get; set; }
+
+    [JsonProperty("postal_postal_code")]
+    public string PostalPostalCode { get; set; }
+
     [JsonProperty("client_risk_score")]
     public int ClientRiskScore { get; set; }
 
