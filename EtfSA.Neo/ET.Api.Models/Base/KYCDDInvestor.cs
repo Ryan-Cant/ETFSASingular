@@ -126,6 +126,7 @@ namespace ET.Api.Models
     [JsonProperty("postal_address_line_3")]
     public string PostalAddressLine3 { get; set; }
 
+    [JsonProperty("postal_city")]
     public string PostalCity { get; set; }
 
     [JsonProperty("postal_country")]
