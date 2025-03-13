@@ -76,26 +76,26 @@ namespace ET.Api.Controllers
       investor.Gender = KYCDDInvestor.Sex;
       investor.BirthDate = KYCDDInvestor.Birthday;
       investor.TaxNumber = KYCDDInvestor.IncomeTaxNumber;
-      investor.AddressLine1 = KYCDDInvestor.AddressLine1;
-      investor.AddressLine2 = KYCDDInvestor.AddressLine2;
-      investor.AddressLine3 = KYCDDInvestor.PostalAddressLine3;
-      investor.PostalCode = KYCDDInvestor.PostalCode;
-      investor.City = KYCDDInvestor.AddressLevel2;
-      investor.PostalCode = KYCDDInvestor.PostalCode;
+      investor.AddressLine1 = KYCDDInvestor.PhysicalAddressLine1;
+      investor.AddressLine2 = KYCDDInvestor.PhysicalAddressLine2;
+      investor.AddressLine3 = KYCDDInvestor.PhysicalAddressLine3;
+      investor.PostalCode = KYCDDInvestor.PhysicalPostalCode;
+      investor.City = KYCDDInvestor.PhysicalCity;
       investor.ProvinceID = ET.Lib.CommonData.Lists.ProvinceList
-          .FirstOrDefault(c => c.ProvinceName.ToLower() == KYCDDInvestor.Province?.ToLower())?.ProvinceID;
+          .FirstOrDefault(c => c.ProvinceName.ToLower() == KYCDDInvestor.PhysicalProvince?.ToLower())?.ProvinceID;
       investor.CountryID = ET.Lib.CommonData.Lists.ROCountryList
-          .FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDInvestor.Country?.ToLower())?.CountryID;
+          .FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDInvestor.PhysicalCountry?.ToLower())?.CountryID;
 
       if (investor.ProvinceID == null || investor.CountryID == null)
       {
-        WebError.LogError("KYCDDController", "", "Province or Country not found", KYCDDInvestor.Province, KYCDDInvestor.Country);
+        WebError.LogError("KYCDDController", "", "Province or Country not found", KYCDDInvestor.PhysicalProvince, KYCDDInvestor.PhysicalCountry);
       }
 
       InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(investor);
+      var investorDocs = ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(investor.InvestorID);
 
       if (!String.IsNullOrEmpty(KYCDDInvestor.BankAccountNumber) &&
-          investor.InvestorDocumentList.Any(c => c.DocumentTypeID == (int)CommonData.Enums.DocumentType.ID))
+          investorDocs.Any(c => c.DocumentTypeID == (int)CommonData.Enums.DocumentType.ID))
       {
         var investorBankDetail = new Lib.Investors.InvestorBankDetail()
         {
@@ -119,6 +119,41 @@ namespace ET.Api.Controllers
         }
       }
 
+      if (KYCDDInvestor.ThirdPartyBankDetails != null)
+      {
+        var kycddThirdPartyBank = KYCDDInvestor.ThirdPartyBankDetails.FirstOrDefault();
+
+        var thirdpartyBankDetail = new Lib.Investors.InvestorBankDetail()
+        {
+          BankID = ET.Lib.CommonData.Lists.BankList
+            .FirstOrDefault(c => c.BankName.ToLower() == kycddThirdPartyBank.BankName?.ToLower())?.BankID,
+          FirstName = kycddThirdPartyBank.BankAccountHolder,
+          BankAccountTypeID = ET.Lib.CommonData.Lists.BankAccountTypeList
+            .FirstOrDefault(c => c.BankAccountTypeName.ToLower() == kycddThirdPartyBank.AccountType?.ToLower())?.BankAccountTypeID,
+          BranchCode = kycddThirdPartyBank.BankBranchCode?.Replace(" ", ""),
+          AccountNo = kycddThirdPartyBank.BankAccountNumber?.Replace(" ", ""),
+          ThirdPartyIDNo = kycddThirdPartyBank.NationalID
+        };
+
+        if (thirdpartyBankDetail.BankID != null && !string.IsNullOrEmpty(thirdpartyBankDetail.FirstName)
+            && thirdpartyBankDetail.BankAccountTypeID != null && !string.IsNullOrEmpty(thirdpartyBankDetail.BranchCode)
+            && !string.IsNullOrEmpty(thirdpartyBankDetail.ThirdPartyIDNo))
+        {
+          investor.InvestorBankDetailList.Add(thirdpartyBankDetail);
+
+          if (kycddThirdPartyBank.ThirdPartyBankingDocument != null)
+          {
+            InvestorIntegration.DownloadAndSaveKYCDDDocument(kycddThirdPartyBank.ThirdPartyBankingDocument.Link,
+              kycddThirdPartyBank.ThirdPartyBankingDocument.Name, investor.InvestorID, CommonData.Enums.DocumentType.ThirdPartyDebitOrderAuthority);
+          }
+        }
+        else
+        {
+          WebError.LogError("KYCDDController", "Third Party Bank details not saved", $"ID no is null? {String.IsNullOrEmpty(kycddThirdPartyBank.NationalID)}",
+            kycddThirdPartyBank.BankName, kycddThirdPartyBank.AccountType);
+        }
+      }
+
       if (investor.InvestorTypeID == (int)CommonData.Enums.InvestorType.Individual)
       {
         var investorPortfolioList = Lib.Investors.PortfolioList.GetPortfolioList(investor.InvestorID);
@@ -138,8 +173,7 @@ namespace ET.Api.Controllers
             var newPortfolio = new ET.Lib.Investors.Portfolio
             {
               InvestorID = investor.InvestorID,
-              PortfolioTypeID = (int)portfolioType,
-              TermsAcceptedDate = DateTime.UtcNow // Update once property on document is available
+              PortfolioTypeID = (int)portfolioType
             };
 
             newPortfolio.TrySave(typeof(ET.Lib.Investors.PortfolioList));

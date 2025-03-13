@@ -1719,15 +1719,17 @@ Namespace Integration
         tempDoc.Document.OverridesModifiedBy = 1
         tempDoc.SaveToDatabase()
 
-        Dim InvestorDocument As New Investors.InvestorDocument With {
+        Dim existingDoc = ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(InvestorID, DocumentType).FirstOrDefault
+
+        If existingDoc Is Nothing OrElse existingDoc.DocumentID <> tempDoc.DocumentID Then          Dim InvestorDocument As New Investors.InvestorDocument With {
             .InvestorID = InvestorID,
             .DocumentID = tempDoc.DocumentID,
             .DocumentName = tempDoc.DocumentName,
-            .DocumentTypeID = DocumentType,
-            .IsFromKYCDD = True
-        }
+            .DocumentTypeID = DocumentType
+          }
 
-        InvestorDocument.TrySave()
+          InvestorDocument.TrySave()
+        End If
       Catch ex As Exception
         Web.WebError.LogError("InvestorIntegration", "", "", "Error saving document", URLPath)
       End Try
