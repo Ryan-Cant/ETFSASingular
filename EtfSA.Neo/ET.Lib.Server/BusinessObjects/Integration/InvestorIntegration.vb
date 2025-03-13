@@ -1721,8 +1721,7 @@ Namespace Integration
 
         Dim existingDoc = ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(InvestorID, DocumentType).FirstOrDefault
 
-        If existingDoc Is Nothing OrElse existingDoc.DocumentID <> tempDoc.DocumentID Then
-          Dim InvestorDocument As New Investors.InvestorDocument With {
+        If existingDoc Is Nothing OrElse existingDoc.DocumentID <> tempDoc.DocumentID Then          Dim InvestorDocument As New Investors.InvestorDocument With {
             .InvestorID = InvestorID,
             .DocumentID = tempDoc.DocumentID,
             .DocumentName = tempDoc.DocumentName,
