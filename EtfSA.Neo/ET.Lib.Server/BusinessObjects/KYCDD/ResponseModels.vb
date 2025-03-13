@@ -27,7 +27,7 @@ Namespace ResponseModels
     Public Property thirdPartyDebitAuthority As Document
     Public Property client_kyc_report As Document
     <JsonProperty("etfsa_investor_hub_terms_and_conditions_pdf")>
-    Public Property EtfsaInvestorHubTerms As Document
+    Public Property etfsaInvestorHubTerms As Document
     Public Property status As String
   End Class
 End Namespace

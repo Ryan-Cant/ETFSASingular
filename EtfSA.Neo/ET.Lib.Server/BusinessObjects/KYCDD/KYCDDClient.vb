@@ -2,6 +2,7 @@
 Imports System.Net
 Imports ET.Lib.API
 Imports ET.Lib.RequestModels
+Imports ET.Lib.ResponseModels
 Imports Newtonsoft.Json
 
 Public Class KYCDDClient
