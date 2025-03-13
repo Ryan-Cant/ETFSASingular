@@ -1683,14 +1683,14 @@ Namespace Integration
         Exit Sub
       End If
 
-      Dim potentialDocuments = New List(Of KeyValuePair(Of RequestModels.Document, CommonData.Enums.DocumentType)) From {
-        New KeyValuePair(Of RequestModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.identity_document, CommonData.Enums.DocumentType.ID),
-        New KeyValuePair(Of RequestModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.banking_documents, CommonData.Enums.DocumentType.BankStatement),
-        New KeyValuePair(Of RequestModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.proof_of_address, CommonData.Enums.DocumentType.ProofOfAddress),
-        New KeyValuePair(Of RequestModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.proof_of_tax, CommonData.Enums.DocumentType.TaxCertificate)
+      Dim potentialDocuments = New List(Of KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)) From {
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.identity_document, CommonData.Enums.DocumentType.ID),
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.banking_documents, CommonData.Enums.DocumentType.BankStatement),
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.proof_of_address, CommonData.Enums.DocumentType.ProofOfAddress),
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.proof_of_tax, CommonData.Enums.DocumentType.TaxCertificate)
       }
 
-      Dim Documents As Dictionary(Of RequestModels.Document, CommonData.Enums.DocumentType) =
+      Dim Documents As Dictionary(Of ResponseModels.Document, CommonData.Enums.DocumentType) =
         potentialDocuments.Where(Function(kvp) kvp.Key IsNot Nothing).ToDictionary(Function(kvp) kvp.Key, Function(kvp) kvp.Value)
 
       For Each kvp In Documents
