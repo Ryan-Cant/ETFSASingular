@@ -1,4 +1,4 @@
-﻿Imports System.Math
+Imports System.Math
 Imports System.Web
 Imports ET.Api.Models
 Imports ET.Api.Models.Instruments
