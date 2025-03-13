@@ -146,6 +146,9 @@ namespace ET.Api.Models
     [JsonProperty("status_type_id")]
     public Guid StatusTypeID { get; set; }
 
+    [JsonProperty("parent_guardian_information")]
+    public List<ParentGuardian> ParentGuardianInformation { get; set; }
+
     [JsonProperty("3rd_party_bank_details")]
     public List<ThirdPartyBankDetails> ThirdPartyBankDetails { get; set; }
 
@@ -253,9 +256,6 @@ namespace ET.Api.Models
 
     [JsonProperty("status_type_id")]
     public Guid StatusTypeId { get; set; }
-
-    [JsonProperty("parent_guardian_information")]
-    public List<ParentGuardian> ParentGuardianInformation { get; set; }
 
     [JsonProperty("parent_workflow_id")]
     public Guid ParentWorkflowId { get; set; }
