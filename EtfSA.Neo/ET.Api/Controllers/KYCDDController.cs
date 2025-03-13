@@ -158,14 +158,12 @@ namespace ET.Api.Controllers
       {
         var investorPortfolioList = Lib.Investors.PortfolioList.GetPortfolioList(investor.InvestorID);
 
-        // portfolio types to check & create
         var requiredPortfolioTypesIndividual = new[]
         {
           CommonData.Enums.PortfolioType.TaxFree,
           CommonData.Enums.PortfolioType.Discretionary
         };
 
-        // Iterate over each required portfolio type and create if missing
         foreach (var portfolioType in requiredPortfolioTypesIndividual)
         {
           if (!investorPortfolioList.Any(p => p.PortfolioTypeID == (int)portfolioType))
