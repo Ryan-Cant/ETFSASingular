@@ -9,7 +9,6 @@ using ET.Lib;
 using ET.Lib.Integration;
 using Newtonsoft.Json;
 using Singular.Web;
-using static ET.Lib.CommonData.Enums;
 
 namespace ET.Api.Controllers
 {
@@ -149,11 +148,6 @@ namespace ET.Api.Controllers
       }
 
       APIHelpers.AssertSaveResult(investor.TrySave());
-
-      if (KYCDDInvestor.Step.ToLower() == InvestorKYCDDStatus.Passed.ToString().ToLower())
-      {
-        // Handle KYCDD passed
-      }
 
       Lib.Investors.Investor.UpdateInvestorStatusHistory(investor.InvestorID);
 
