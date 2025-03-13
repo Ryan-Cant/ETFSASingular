@@ -237,6 +237,9 @@ namespace ET.Api.Models
     [JsonProperty("status_type_id")]
     public Guid StatusTypeId { get; set; }
 
+    [JsonProperty("parent_guardian_information")]
+    public List<ParentGuardian> ParentGuardianInformation { get; set; }
+
     [JsonProperty("parent_workflow_id")]
     public Guid ParentWorkflowId { get; set; }
 
