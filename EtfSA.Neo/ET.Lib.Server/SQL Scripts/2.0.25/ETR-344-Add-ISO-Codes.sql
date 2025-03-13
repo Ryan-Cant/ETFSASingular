@@ -157,5 +157,6 @@ UPDATE Countries SET ISOCode =
         WHEN 'Oman' THEN 'OM'
         WHEN 'Pakistan' THEN 'PK'
         WHEN 'South Africa' THEN 'ZA'
+        WHEN 'USA' THEN 'US'
         ELSE NULL
     END;
