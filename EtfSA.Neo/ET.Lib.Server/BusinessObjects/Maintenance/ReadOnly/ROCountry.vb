@@ -43,6 +43,17 @@ Namespace Maintenance
       End Get
     End Property
 
+    Public Shared ISOCodeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ISOCode, "ISO Code", "")
+    ''' <summary>
+    ''' Gets the ISO Code value
+    ''' </summary>
+    <Display(Name:="ISO Code", Description:="")>
+    Public ReadOnly Property ISOCode() As String
+      Get
+        Return GetProperty(ISOCodeProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -78,6 +89,7 @@ Namespace Maintenance
       With sdr
         LoadProperty(CountryIDProperty, .GetInt32(0))
         LoadProperty(CountryNameProperty, .GetString(1))
+        LoadProperty(ISOCodeProperty, .GetString(2))
       End With
 
     End Sub

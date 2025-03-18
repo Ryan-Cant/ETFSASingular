@@ -1,9 +1,9 @@
-﻿namespace ET.Api.Models
-{
-  using System;
-  using System.Collections.Generic;
-  using Newtonsoft.Json;
+﻿using System;
+using System.Collections.Generic;
+using Newtonsoft.Json;
 
+namespace ET.Api.Models
+{
   public class KYCDDInvestor
   {
     [JsonProperty("client_id")]
@@ -16,7 +16,7 @@
     public string Step { get; set; }
 
     [JsonProperty("is_the_investor_registered_for_personal_income")]
-    public bool? IsInvestorRegisteredForPersonalIncome { get; set; }
+    public string IsInvestorRegisteredForPersonalIncome { get; set; }
 
     [JsonProperty("title")]
     public string Title { get; set; }
@@ -29,6 +29,9 @@
 
     [JsonProperty("family_name")]
     public string FamilyName { get; set; }
+
+    [JsonProperty("name")]
+    public string FullName { get; set; }
 
     [JsonProperty("sex")]
     public string Sex { get; set; }
@@ -90,26 +93,26 @@
     [JsonProperty("account_type")]
     public string AccountType { get; set; }
 
-    [JsonProperty("address_line1")]
-    public string AddressLine1 { get; set; }
+    [JsonProperty("physical_address_line_1")]
+    public string PhysicalAddressLine1 { get; set; }
 
-    [JsonProperty("address_line2")]
-    public string AddressLine2 { get; set; }
+    [JsonProperty("physical_address_line_2")]
+    public string PhysicalAddressLine2 { get; set; }
 
-    [JsonProperty("address_level1")]
-    public string AddressLevel1 { get; set; }
+    [JsonProperty("physical_address_line_3")]
+    public string PhysicalAddressLine3 { get; set; }
 
-    [JsonProperty("address_level2")]
-    public string AddressLevel2 { get; set; }
+    [JsonProperty("physical_city")]
+    public string PhysicalCity { get; set; }
 
-    [JsonProperty("province")]
-    public string Province { get; set; }
+    [JsonProperty("physical_province")]
+    public string PhysicalProvince { get; set; }
 
-    [JsonProperty("country")]
-    public string Country { get; set; }
+    [JsonProperty("physical_country")]
+    public string PhysicalCountry { get; set; }
 
-    [JsonProperty("postal_code")]
-    public string PostalCode { get; set; }
+    [JsonProperty("physical_postal_code")]
+    public string PhysicalPostalCode { get; set; }
 
     [JsonProperty("do_you_have_a_different_postal_address")]
     public string HasDifferentPostalAddress { get; set; }
@@ -123,8 +126,14 @@
     [JsonProperty("postal_address_line_3")]
     public string PostalAddressLine3 { get; set; }
 
-    [JsonProperty("name")]
-    public string Name { get; set; }
+    [JsonProperty("postal_city")]
+    public string PostalCity { get; set; }
+
+    [JsonProperty("postal_country")]
+    public string PostalCountry { get; set; }
+
+    [JsonProperty("postal_postal_code")]
+    public string PostalPostalCode { get; set; }
 
     [JsonProperty("client_risk_score")]
     public int ClientRiskScore { get; set; }
@@ -136,28 +145,16 @@
     public DateTime DateEnteredCurrentStep { get; set; }
 
     [JsonProperty("status_type_id")]
-    public Guid StatusTypeId { get; set; }
+    public Guid StatusTypeID { get; set; }
 
     [JsonProperty("parent_guardian_information")]
     public List<ParentGuardian> ParentGuardianInformation { get; set; }
 
-    [JsonProperty("physical_address_lines")]
-    public List<string> PhysicalAddressLines { get; set; }
+    [JsonProperty("3rd_party_bank_details")]
+    public List<ThirdPartyBankDetails> ThirdPartyBankDetails { get; set; }
 
-    [JsonProperty("postal_address_lines")]
-    public List<string> PostalAddressLines { get; set; }
-
-    [JsonProperty("rsa_id_passport_number")]
-    public string RsaIdPassportNumber { get; set; }
-
-    [JsonProperty("postal_city")]
-    public string PostalCity { get; set; }
-
-    [JsonProperty("postal_country")]
-    public string PostalCountry { get; set; }
-
-    [JsonProperty("postal_postal_code")]
-    public string PostalPostalCode { get; set; }
+    [JsonProperty("status")]
+    public string Status { get; set; }
   }
 
   public class ParentGuardian
@@ -277,4 +274,54 @@
     public Guid ParentStatusTypeId { get; set; }
   }
 
+  public class ThirdPartyBankDetails
+  {
+    [JsonProperty("client_id")]
+    public Guid ClientID { get; set; }
+
+    [JsonProperty("bank_name")]
+    public string BankName { get; set; }
+
+    [JsonProperty("bank_account_number")]
+    public string BankAccountNumber { get; set; }
+
+    [JsonProperty("bank_account_holder")]
+    public string BankAccountHolder { get; set; }
+
+    [JsonProperty("bank_branch_code")]
+    public string BankBranchCode { get; set; }
+
+    [JsonProperty("account_type")]
+    public string AccountType { get; set; }
+
+    [JsonProperty("family_name")]
+    public string FamilyName { get; set; }
+
+    [JsonProperty("initials")]
+    public string Initials { get; set; }
+
+    [JsonProperty("national_id")]
+    public string NationalID { get; set; }
+
+    [JsonProperty("3rd_party_banking_documents")]
+    public ThirdPartyBankingDocument ThirdPartyBankingDocument { get; set; }
+
+  }
+  public class ThirdPartyBankingDocument
+  {
+    [JsonProperty("client_doc_id")]
+    public string ClientDocID { get; set; }
+
+    [JsonProperty("name")]
+    public string Name { get; set; }
+
+    [JsonProperty("link")]
+    public string Link { get; set; }
+
+    [JsonProperty("type")]
+    public string Type { get; set; }
+
+    [JsonProperty("desc")]
+    public string Desc { get; set; }
+  }
 }

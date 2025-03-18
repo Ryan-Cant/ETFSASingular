@@ -133,6 +133,16 @@ Namespace Investors
         Return mIsIDDocument
       End Get
     End Property
+
+    Private mIsFromKYCDD As Boolean = False
+    Public Property IsFromKYCDD() As Boolean
+      Get
+        Return mIsFromKYCDD
+      End Get
+      Set(ByVal Value As Boolean)
+        mIsFromKYCDD = Value
+      End Set
+    End Property
 #End Region
 
 #Region " Methods "
