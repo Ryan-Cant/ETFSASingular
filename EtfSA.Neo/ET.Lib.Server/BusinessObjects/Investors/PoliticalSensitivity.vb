@@ -31,10 +31,13 @@ Namespace Investors
     ''' Gets and sets the Investor value
     ''' </summary>
     <Display(Name:="Investor", Description:="")>
-    Public ReadOnly Property InvestorID() As Integer?
+    Public Property InvestorID() As Integer?
       Get
         Return GetParent().InvestorID
       End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(InvestorIDProperty, Value)
+      End Set
     End Property
 
     Public Shared AssociatedIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.AssociatedInd, "Associated", False)
@@ -131,6 +134,16 @@ Namespace Investors
       Get
         Return GetProperty(CreatedDateTimeProperty)
       End Get
+    End Property
+
+    Private mIsFromKYCDD As Boolean = False
+    Public Property IsFromKYCDD() As Boolean
+      Get
+        Return mIsFromKYCDD
+      End Get
+      Set(ByVal Value As Boolean)
+        mIsFromKYCDD = Value
+      End Set
     End Property
 
 #End Region
@@ -244,14 +257,19 @@ Namespace Investors
     Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
 
       If Me.IsNew Then
-        LoadProperty(CreatedByProperty, Settings.CurrentUser.UserID)
-        If GetParent() Is Nothing Then
-          LoadProperty(InvestorIDProperty, Security.ETWebSecurity.CurrentIdentity.InvestorID)
-        Else
-          LoadProperty(InvestorIDProperty, GetParent().InvestorID)
-        End If
+        LoadProperty(CreatedByProperty, If(Settings.CurrentUser IsNot Nothing, Settings.CurrentUser.UserID, 1))
+
+        Dim parent = GetParent()
+        Dim investorID As Object = If(parent IsNot Nothing, parent.InvestorID,
+        If(Security.ETWebSecurity.CurrentIdentity IsNot Nothing AndAlso Not Me.IsFromKYCDD,
+            Security.ETWebSecurity.CurrentIdentity.InvestorID, InvestorIDProperty))
+
+        LoadProperty(InvestorIDProperty, investorID)
       Else
-        LoadProperty(InvestorIDProperty, GetParent().InvestorID)
+        Dim parent = GetParent()
+        If parent IsNot Nothing Then
+          LoadProperty(InvestorIDProperty, parent.InvestorID)
+        End If
       End If
 
       AddPrimaryKeyParam(cm, PoliticalSensitivityIDProperty)
@@ -262,7 +280,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@Duration", GetProperty(DurationProperty))
       cm.Parameters.AddWithValue("@Year", GetProperty(YearProperty))
       cm.Parameters.AddWithValue("@Position", GetProperty(PositionProperty))
-      cm.Parameters.AddWithValue("@CreatedBy", Security.ETWebSecurity.CurrentIdentity.UserID)
+      cm.Parameters.AddWithValue("@CreatedBy", If(Me.IsFromKYCDD, 1, Security.ETWebSecurity.CurrentIdentity.UserID))
 
       Return Sub(scm)
                ' Post Save

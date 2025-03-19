@@ -241,6 +241,12 @@ Namespace Investors
         cm.Parameters.AddWithValue("@ApprovedDateTime", Now)
       End If
 
+      If IsFromKYCDD Then
+        cm.Parameters.AddWithValue("@LockUserID", 1)
+        cm.Parameters.AddWithValue("@PreApprovedBy", 1) 'KYC DD does initial high-level verification on documents on upload
+        cm.Parameters.AddWithValue("@PreApprovedDateTime", Date.Now)
+      End If
+
       Return Sub()
                'Post Save
                If Me.IsNew Then

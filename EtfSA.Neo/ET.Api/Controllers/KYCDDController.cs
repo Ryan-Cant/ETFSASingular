@@ -4,7 +4,6 @@ using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web.Http;
-using ET.Api.Models;
 using ET.Lib;
 using ET.Lib.Integration;
 using Newtonsoft.Json;
@@ -154,7 +153,7 @@ namespace ET.Api.Controllers
         }
       }
 
-      if (investor.InvestorTypeID == (int)CommonData.Enums.InvestorType.Individual)
+      if (investor.InvestorTypeID == (int)CommonData.Enums.InvestorType.Individual && KYCDDInvestor.PortfolioTypesSelection != null)
       {
         var investorPortfolioList = Lib.Investors.PortfolioList.GetPortfolioList(investor.InvestorID);
 
@@ -166,7 +165,8 @@ namespace ET.Api.Controllers
 
         foreach (var portfolioType in requiredPortfolioTypesIndividual)
         {
-          if (!investorPortfolioList.Any(p => p.PortfolioTypeID == (int)portfolioType))
+          // check if investor has selected the relevant portfolio and create it
+          if (!investorPortfolioList.Any(p => p.PortfolioTypeID == (int)portfolioType) && KYCDDInvestor.PortfolioTypesSelection.Any(c => StringHelper.CompareIgnoreCaseAndSpaces(c.ToString(), portfolioType.ToString())))
           {
             var newPortfolio = new ET.Lib.Investors.Portfolio
             {
@@ -177,6 +177,41 @@ namespace ET.Api.Controllers
             newPortfolio.TrySave(typeof(ET.Lib.Investors.PortfolioList));
           }
         }
+      }
+
+      if (KYCDDInvestor.Step.ToLower() == "passed")
+      {
+
+        foreach (var doc in investorDocs)
+        {
+          InvestorIntegration.AuthoriseDocumentFromKYCDD(doc.InvestorDocumentID, (int)ET.Lib.CallCentre.Documents.AuthTypes.Authorised, "", "", "", 1);
+        }
+
+        // Mark all portfolios as accepted
+        var investorPortfolioList = Lib.Investors.PortfolioList.GetPortfolioList(investor.InvestorID);
+
+        foreach (var portfolio in investorPortfolioList)
+        {
+          portfolio.TermsAcceptedDate = DateTime.Now; // TODO: Get time from Mandate Signed Date when available
+        }
+        investorPortfolioList.TrySave();
+
+        // Mark as not politically exposed
+        var politicalSensitivity = new ET.Lib.Investors.PoliticalSensitivity
+        {
+          InvestorID = investor.InvestorID,
+          AssociatedInd = false // We don't have this information from KYCDD
+        };
+
+        // mark Tax number as verified
+        investor.InvestorFICAStatusIDTaxNumber = (int)CommonData.Enums.InvestorFICAStatus.Approved;
+        investor.FicaVerified = true;
+
+        // Mark bank details as verified
+        var bankDetails = investor.InvestorBankDetailList.Where(c => !c.OldInd).ToList().First();
+        bankDetails.BankDetailAuthorisedDate = DateTime.Now;
+
+        bankDetails.TrySave(typeof(ET.Lib.Investors.InvestorBankDetailList));
       }
 
       APIHelpers.AssertSaveResult(investor.TrySave());

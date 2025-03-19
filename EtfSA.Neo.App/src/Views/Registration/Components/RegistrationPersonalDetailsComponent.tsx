@@ -91,11 +91,6 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
                                 <Neo.FormGroup bind={viewModel.registration.meta.renterPassword} input={{ type: "password" }} label={<><span className="required-indicator">* </span>Re-enter password</>} />
                             </Neo.GridLayout>
 
-                            <h4 className="mt-3">Investor Type</h4>
-                            <Neo.GridLayout lg={2}>
-                                <Neo.DropDown bind={viewModel.registration.meta.investorTypeId} select={{ items: EnumHelper.asList(InvestorTypes)}} disabled={true} />
-                            </Neo.GridLayout>
-
                             <h4 className="mt-3"><span className="required-indicator">* </span>Where would you like to receive your OTP?</h4>
                             <Neo.GridLayout lg={2} className="mb-3">
                                 <Neo.Input bind={viewModel.registration.meta.cellphoneOtp} input={{ type: "checkbox" }} label={"Cellphone"} />

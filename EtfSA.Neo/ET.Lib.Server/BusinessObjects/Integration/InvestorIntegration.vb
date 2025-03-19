@@ -2,6 +2,7 @@ Imports System.Math
 Imports System.Web
 Imports ET.Api.Models
 Imports ET.Api.Models.Instruments
+Imports ET.Api.Models.Investors
 Imports ET.Api.Models.TradeRequests
 Imports ET.Lib.API
 Imports ET.Lib.API.GlobalAPI.Contract
@@ -1648,8 +1649,7 @@ Namespace Integration
     Public Shared Sub GenerateAndSaveInvestorKYCDDLink(InvestorID As Integer)
 
       Dim Investor = Investors.Investor.GetInvestor(InvestorID, False)
-      Dim WorkflowID = ET.Lib.CommonData.Lists.InvestorTypeList _
-        .Where(Function(f) f.InvestorTypeID = Investor.InvestorTypeID).FirstOrDefault().WorkflowID.ToString()
+      Dim WorkflowID = System.Configuration.ConfigurationManager.AppSettings("KYCDDHubAccountWorkflowID")
 
       Dim InsertClientRequest As New InsertClientRequest With {
         .custom_id = InvestorID,
@@ -1726,7 +1726,8 @@ Namespace Integration
             .InvestorID = InvestorID,
             .DocumentID = tempDoc.DocumentID,
             .DocumentName = tempDoc.DocumentName,
-            .DocumentTypeID = DocumentType
+            .DocumentTypeID = DocumentType,
+            .IsFromKYCDD = True
           }
 
           InvestorDocument.TrySave()
@@ -1734,6 +1735,16 @@ Namespace Integration
       Catch ex As Exception
         Web.WebError.LogError("InvestorIntegration", "", "", "Error saving document", URLPath)
       End Try
+    End Sub
+
+    Public Shared Sub AuthoriseDocumentFromKYCDD(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer)
+      Dim cProc As New Singular.CommandProc(
+        "UpdProcs.UpdROCallCentreInvestorDocumentList",
+        {"@InvestorDocumentID", "@AuthType", "@RejectReason", "@UserID", "@BranchCode", "@AccountNo", "@BankID"},
+        {InvestorDocumentID, AuthType, RejectReason, 4097, BranchCode, AccNo, BankID})
+      cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+      ' TODO: the above proc must be renamed to a proper name in the next PR
+      cProc = cProc.Execute
     End Sub
 
 #End Region
