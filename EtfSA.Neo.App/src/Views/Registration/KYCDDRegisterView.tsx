@@ -18,13 +18,17 @@ export default class KYCDDRegisterView extends ETViewBase<RegisterVM> {
         this.sidebarType = "none";
     }
 
+    protected async initialise() {
+        await super.initialise();
+
+        if (this.viewModel.investor.externalRegistrationStepID > ExternalRegistrationStep.Incomplete) {
+            this.navigation.navigateInternal(investorProfileRoute.path!);
+        }
+    }
+    
     public render() {
         if (!this.viewModel.investor || !this.viewModel.investor.externalRegistrationID || this.viewModel.investor.externalRegistrationID === "00000000-0000-0000-0000-000000000000") {
             return <p>Loading KYC DD data...</p>;
-        }
-
-        if (this.viewModel.investor.externalRegistrationStepID > ExternalRegistrationStep.Incomplete) {
-            return <Redirect to={investorProfileRoute.path!} />
         }
     
         return (

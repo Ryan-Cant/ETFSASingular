@@ -20,6 +20,7 @@ export default class KYCDDScriptLoaderComponent extends React.Component<IKYCDDSc
     constructor(props: IKYCDDScriptLoaderComponentProps) {
         super(props);
         this.containerRef = React.createRef<HTMLDivElement>();
+        this.handleMessage = this.handleMessage.bind(this);
     }
 
     componentDidMount() {
@@ -51,6 +52,10 @@ export default class KYCDDScriptLoaderComponent extends React.Component<IKYCDDSc
     }
     
     handleMessage = async (event: MessageEvent) => {
+        if (event.origin !== "https://iframe.kycdd.co.za") {
+            return;
+        }
+        
         if (
             typeof event.data === "object" &&
             Object.keys(event.data).length === 1 &&
