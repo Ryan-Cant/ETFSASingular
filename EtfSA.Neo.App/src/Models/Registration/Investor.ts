@@ -67,6 +67,8 @@ export default class Investor extends APIModelBase implements InvestorOTPDetails
 
     public externalRegistrationID: string = Utils.emptyGuid();
 
+    public externalRegistrationStepID: number = 0;
+
     // Client only properties / methods
 
     protected addBusinessRules(rules: Validation.Rules<this>) {

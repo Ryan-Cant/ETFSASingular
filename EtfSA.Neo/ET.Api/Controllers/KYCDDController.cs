@@ -58,7 +58,7 @@ namespace ET.Api.Controllers
         throw new HttpResponseException(HttpStatusCode.BadRequest);
       }
 
-      var investor = ET.Lib.Investors.InvestorList.GetInvestorList(KYCDDInvestor.ClientID).FirstOrDefault();
+      var investor = ET.Lib.Investors.InvestorList.GetInvestorList(KYCDDInvestor.ClientID, true).FirstOrDefault();
 
       if (investor == null)
       {
@@ -93,24 +93,37 @@ namespace ET.Api.Controllers
       InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(investor);
       var investorDocs = ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(investor.InvestorID);
 
-      if (!String.IsNullOrEmpty(KYCDDInvestor.BankAccountNumber) &&
-          investorDocs.Any(c => c.DocumentTypeID == (int)CommonData.Enums.DocumentType.ID))
+      if (!string.IsNullOrEmpty(KYCDDInvestor.BankAccountNumber) &&
+        investorDocs.Any(c => c.DocumentTypeID == (int)CommonData.Enums.DocumentType.ID))
       {
         var investorBankDetail = new Lib.Investors.InvestorBankDetail()
         {
           BankID = ET.Lib.CommonData.Lists.BankList
-            .FirstOrDefault(c => c.BankName.ToLower() == KYCDDInvestor.BankName.ToLower())?.BankID,
+                .FirstOrDefault(c => c.BankName.ToLower() == KYCDDInvestor.BankName.ToLower())?.BankID,
           FirstName = KYCDDInvestor.BankAccountHolder,
           BankAccountTypeID = ET.Lib.CommonData.Lists.BankAccountTypeList
-            .FirstOrDefault(c => c.BankAccountTypeName.ToLower() == KYCDDInvestor.AccountType.ToLower())?.BankAccountTypeID,
+                .FirstOrDefault(c => c.BankAccountTypeName.ToLower() == KYCDDInvestor.AccountType.ToLower())?.BankAccountTypeID,
           BranchCode = KYCDDInvestor.BankBranchCode.Replace(" ", ""),
           AccountNo = KYCDDInvestor.BankAccountNumber.Replace(" ", "")
         };
 
-        if (investorBankDetail.BankID != null && !String.IsNullOrEmpty(investorBankDetail.FirstName)
-            && investorBankDetail.BankAccountTypeID != null && !string.IsNullOrEmpty(investorBankDetail.BranchCode))
+        if (investorBankDetail.BankID != null &&
+            !string.IsNullOrEmpty(investorBankDetail.FirstName) &&
+            investorBankDetail.BankAccountTypeID != null &&
+            !string.IsNullOrEmpty(investorBankDetail.BranchCode))
         {
-          investor.InvestorBankDetailList.Add(investorBankDetail);
+
+          bool exists = investor.InvestorBankDetailList.Any(existing =>
+              existing.BankID == investorBankDetail.BankID &&
+              existing.FirstName == investorBankDetail.FirstName &&
+              existing.BankAccountTypeID == investorBankDetail.BankAccountTypeID &&
+              existing.BranchCode == investorBankDetail.BranchCode &&
+              existing.AccountNo == investorBankDetail.AccountNo);
+
+          if (!exists)
+          {
+            investor.InvestorBankDetailList.Add(investorBankDetail);
+          }
         }
         else
         {
@@ -138,7 +151,20 @@ namespace ET.Api.Controllers
             && thirdpartyBankDetail.BankAccountTypeID != null && !string.IsNullOrEmpty(thirdpartyBankDetail.BranchCode)
             && !string.IsNullOrEmpty(thirdpartyBankDetail.ThirdPartyIDNo))
         {
-          investor.InvestorBankDetailList.Add(thirdpartyBankDetail);
+
+          bool exists = investor.InvestorBankDetailList.Any(existing =>
+            existing.BankID == thirdpartyBankDetail.BankID &&
+            existing.FirstName == thirdpartyBankDetail.FirstName &&
+            existing.BankAccountTypeID == thirdpartyBankDetail.BankAccountTypeID &&
+            existing.BranchCode == thirdpartyBankDetail.BranchCode &&
+            existing.AccountNo == thirdpartyBankDetail.AccountNo &&
+            existing.ThirdPartyIDNo == thirdpartyBankDetail.ThirdPartyIDNo);
+
+          if (!exists)
+          {
+            investor.InvestorBankDetailList.Add(thirdpartyBankDetail);
+          }
+
 
           if (kycddThirdPartyBank.ThirdPartyBankingDocument != null)
           {
@@ -179,29 +205,39 @@ namespace ET.Api.Controllers
         }
       }
 
-      if (KYCDDInvestor.Step.ToLower() == "passed")
+      if (KYCDDInvestor.Step.ToLower() == "awaiting_review")
       {
-
-        foreach (var doc in investorDocs)
-        {
-          InvestorIntegration.AuthoriseDocumentFromKYCDD(doc.InvestorDocumentID, (int)ET.Lib.CallCentre.Documents.AuthTypes.Authorised, "", "", "", 1);
-        }
+        investor.ExternalRegistrationStepID = (int)CommonData.Enums.ExternalRegistrationStep.AwaitingReview;
 
         // Mark all portfolios as accepted
         var investorPortfolioList = Lib.Investors.PortfolioList.GetPortfolioList(investor.InvestorID);
 
         foreach (var portfolio in investorPortfolioList)
         {
-          portfolio.TermsAcceptedDate = DateTime.Now; // TODO: Get time from Mandate Signed Date when available
+          portfolio.TermsAcceptedDate = DateTime.Now;
         }
         investorPortfolioList.TrySave();
+      }
+
+      if (KYCDDInvestor.Step.ToLower() == "passed")
+      {
+
+        investor.ExternalRegistrationStepID = (int)CommonData.Enums.ExternalRegistrationStep.Passed;
+
+        foreach (var doc in investorDocs)
+        {
+          InvestorIntegration.AuthoriseDocumentFromKYCDD(doc.InvestorDocumentID, (int)ET.Lib.CallCentre.Documents.AuthTypes.Authorised, "", "", "", 1);
+        }
 
         // Mark as not politically exposed
         var politicalSensitivity = new ET.Lib.Investors.PoliticalSensitivity
         {
           InvestorID = investor.InvestorID,
-          AssociatedInd = false // We don't have this information from KYCDD
+          AssociatedInd = false, // We don't have this information from KYCDD
+          IsFromKYCDD = true
         };
+
+        investor.PoliticalSensitivityList.Add(politicalSensitivity);
 
         // mark Tax number as verified
         investor.InvestorFICAStatusIDTaxNumber = (int)CommonData.Enums.InvestorFICAStatus.Approved;
@@ -210,8 +246,6 @@ namespace ET.Api.Controllers
         // Mark bank details as verified
         var bankDetails = investor.InvestorBankDetailList.Where(c => !c.OldInd).ToList().First();
         bankDetails.BankDetailAuthorisedDate = DateTime.Now;
-
-        bankDetails.TrySave(typeof(ET.Lib.Investors.InvestorBankDetailList));
       }
 
       APIHelpers.AssertSaveResult(investor.TrySave());

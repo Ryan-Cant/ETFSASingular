@@ -7,6 +7,7 @@ import { AccountTypeComponentVM } from './Components/AccountTypeComponent';
 import Investor from '../../Models/Registration/Investor';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
+import { ExternalRegistrationStep } from '../../Models/Registration/Enums/ExternalRegistrationStep';
 
 @NeoModel
 export default class RegisterVM extends Views.ViewModelBase {
@@ -46,5 +47,22 @@ export default class RegisterVM extends Views.ViewModelBase {
         } else {
             this.registrationState = RegistrationState.PersonalDetails;
         }
+    }
+
+    public updateExternalRegistrationStep(ExternalRegistrationStepID: ExternalRegistrationStep): Promise<void> {
+        return this.taskRunner.run(async () => {
+
+            if (this.investor) {
+                this.investor.externalRegistrationStepID = ExternalRegistrationStepID
+            }
+            var response = await this.investorApiClient.putInvestor(this.investor.toJSObject());
+            if (response.data !== null) {
+                if (!response.data.success) {
+                    this.notifications.addDanger("Investor", "An error occured when changing the registration step", NotificationDuration.Standard);
+                }
+            }
+        }).catch((ex: string) => {
+            this.notifications.addDanger("Investor", "An error occured when updating the registration step", NotificationDuration.Standard);
+        });
     }
 }

@@ -1,9 +1,7 @@
-﻿namespace ET.Api.Models.Investors
-{
-  using System;
-  using System.Collections.Generic;
-  using System.Text;
+﻿using System.Collections.Generic;
 
+namespace ET.Api.Models.Investors
+{
   public class InvestorLookup
   {
     public int InvestorID { get; set; }
@@ -21,5 +19,7 @@
     public bool FicaVerified { get; set; }
 
     public List<InvestorLinkedPortfolioLookup> PortfolioList { get; } = new List<InvestorLinkedPortfolioLookup>();
+
+    public int ExternalRegistrationStepID { get; set; }
   }
 }

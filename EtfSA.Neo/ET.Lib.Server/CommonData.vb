@@ -344,9 +344,10 @@ Public Class CommonData
       Other = 2
     End Enum
 
-    Public Enum InvestorKYCDDStatus
-      Passed = 1
-      Incomplete = 2
+    Public Enum ExternalRegistrationStep
+      Incomplete = 1
+      AwaitingReview = 2
+      Passed = 3
     End Enum
 
     Public Enum MaintenanceDocumentType As Integer

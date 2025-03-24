@@ -1649,7 +1649,8 @@ Namespace Integration
     Public Shared Sub GenerateAndSaveInvestorKYCDDLink(InvestorID As Integer)
 
       Dim Investor = Investors.Investor.GetInvestor(InvestorID, False)
-      Dim WorkflowID = System.Configuration.ConfigurationManager.AppSettings("KYCDDHubAccountWorkflowID")
+      Dim WorkflowID = ET.Lib.CommonData.Lists.InvestorTypeList _
+        .Where(Function(f) f.InvestorTypeID = Investor.InvestorTypeID).FirstOrDefault().WorkflowID.ToString()
 
       Dim InsertClientRequest As New InsertClientRequest With {
         .custom_id = InvestorID,
@@ -1687,7 +1688,7 @@ Namespace Integration
         New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.identity_document, CommonData.Enums.DocumentType.ID),
         New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.banking_documents, CommonData.Enums.DocumentType.BankStatement),
         New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.proof_of_address, CommonData.Enums.DocumentType.ProofOfAddress),
-        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.proof_of_tax, CommonData.Enums.DocumentType.TaxCertificate)
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.proof_of_tax, CommonData.Enums.DocumentType.TaxDocument)
       }
 
       Dim Documents As Dictionary(Of ResponseModels.Document, CommonData.Enums.DocumentType) =
@@ -1741,7 +1742,7 @@ Namespace Integration
       Dim cProc As New Singular.CommandProc(
         "UpdProcs.UpdROCallCentreInvestorDocumentList",
         {"@InvestorDocumentID", "@AuthType", "@RejectReason", "@UserID", "@BranchCode", "@AccountNo", "@BankID"},
-        {InvestorDocumentID, AuthType, RejectReason, 4097, BranchCode, AccNo, BankID})
+        {InvestorDocumentID, AuthType, RejectReason, System.Configuration.ConfigurationManager.AppSettings("KYCDDUserID"), BranchCode, AccNo, BankID})
       cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
       ' TODO: the above proc must be renamed to a proper name in the next PR
       cProc = cProc.Execute

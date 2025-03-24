@@ -242,8 +242,8 @@ Namespace Investors
       End If
 
       If IsFromKYCDD Then
-        cm.Parameters.AddWithValue("@LockUserID", 1)
-        cm.Parameters.AddWithValue("@PreApprovedBy", 1) 'KYC DD does initial high-level verification on documents on upload
+        cm.Parameters.AddWithValue("@LockUserID", System.Configuration.ConfigurationManager.AppSettings("KYCDDUserID"))
+        cm.Parameters.AddWithValue("@PreApprovedBy", 1)
         cm.Parameters.AddWithValue("@PreApprovedDateTime", Date.Now)
       End If
 
