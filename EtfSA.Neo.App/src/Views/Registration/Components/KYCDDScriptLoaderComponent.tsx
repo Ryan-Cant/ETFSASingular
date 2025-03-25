@@ -35,7 +35,7 @@ export default class KYCDDScriptLoaderComponent extends React.Component<IKYCDDSc
         const script = document.createElement("script");
         script.src = "https://iframe.kycdd.co.za/js/load.js";
         script.async = true;
-        script.setAttribute("data-workflow_id", "9e0330be-5abf-4cae-a704-de0791ced8e7");
+        script.setAttribute("data-workflow_id", investor.workflowID);
         script.setAttribute("data-client_id", investor.externalRegistrationID);
     
         this.scriptRef = script;

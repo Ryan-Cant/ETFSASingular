@@ -341,7 +341,11 @@ Public Class CommonData
 
     Public Enum InvestorType
       Individual = 1
-      Other = 2
+      Minor = 2
+      Company = 3
+      Trust = 4
+      Club_Association_Stokvel = 5
+      ClosedCorporation = 6
     End Enum
 
     Public Enum ExternalRegistrationStep

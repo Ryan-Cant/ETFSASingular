@@ -125,6 +125,7 @@ namespace ET.Api.Controllers
         },
         ExternalRegistrationID = Investor.ExternalRegistrationID,
         ExternalRegistrationStepID = Investor.ExternalRegistrationStepID,
+        WorkflowID = ET.Lib.CommonData.Lists.InvestorTypeList.Where(c => c.InvestorTypeID == Investor.InvestorTypeID).FirstOrDefault().WorkflowID
       };
 
       var activeAccounts = Investor.InvestorBankDetailList.Where(c => !c.OldInd);
