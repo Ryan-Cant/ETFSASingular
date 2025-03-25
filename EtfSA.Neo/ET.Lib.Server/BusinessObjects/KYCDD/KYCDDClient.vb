@@ -2,6 +2,7 @@
 Imports System.Net
 Imports ET.Lib.API
 Imports ET.Lib.RequestModels
+Imports ET.Lib.ResponseModels
 Imports Newtonsoft.Json
 
 Public Class KYCDDClient
@@ -44,7 +45,24 @@ Public Class KYCDDClient
 
   End Function
 
+  Public Function GetClientDocuments(ClientDocumentRequest As ClientDocumentRequest) As ClientDocumentsResponse
+
+    Dim RequestBody = JsonConvert.SerializeObject(ClientDocumentRequest)
+
+    Dim Request = CreateHttpRequest(HttpWebRequestType.POST, $"/client_doc/get", RequestBody).GetResponse()
+
+    Using ResponseStream = Request.GetResponseStream()
+      Using sr As New IO.StreamReader(ResponseStream)
+        Dim Result As String = sr.ReadToEnd
+        Return JsonConvert.DeserializeObject(Of ClientDocumentsResponse)(Result)
+      End Using
+    End Using
+
+  End Function
+
   Private Function CreateHttpRequest(RequestType As ET.Lib.API.HttpWebRequestType, RequestUri As String, RequestBody As String) As HttpWebRequest
+
+    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12
 
     Dim request As HttpWebRequest
 

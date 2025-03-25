@@ -133,6 +133,16 @@ Namespace Investors
         Return mIsIDDocument
       End Get
     End Property
+
+    Private mIsFromKYCDD As Boolean = False
+    Public Property IsFromKYCDD() As Boolean
+      Get
+        Return mIsFromKYCDD
+      End Get
+      Set(ByVal Value As Boolean)
+        mIsFromKYCDD = Value
+      End Set
+    End Property
 #End Region
 
 #Region " Methods "
@@ -229,6 +239,12 @@ Namespace Investors
       If IsFromImport Then
         cm.Parameters.AddWithValue("@ApprovedBy", 1)
         cm.Parameters.AddWithValue("@ApprovedDateTime", Now)
+      End If
+
+      If IsFromKYCDD Then
+        cm.Parameters.AddWithValue("@LockUserID", System.Configuration.ConfigurationManager.AppSettings("KYCDDUserID"))
+        cm.Parameters.AddWithValue("@PreApprovedBy", 1)
+        cm.Parameters.AddWithValue("@PreApprovedDateTime", Date.Now)
       End If
 
       Return Sub()

@@ -72,7 +72,12 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
                     <div className="register-personal-details">
                         <Neo.Form model={viewModel.registration} allReadOnly={viewModel.showOtpPanel}>
 
-                            <h4>Personal Information</h4>
+                            <h4>Investor Type</h4>
+                            <Neo.GridLayout lg={2}>
+                                <Neo.DropDown bind={viewModel.registration.meta.investorTypeId} select={{ items: EnumHelper.asList(InvestorTypes)}} />
+                            </Neo.GridLayout>
+
+                            <h4 className="mt-3">Personal Information</h4>
                             <p> <span className="required-indicator">* </span>indicates a required field</p>
                             <Neo.GridLayout lg={2}  >
                                 <Neo.FormGroup bind={viewModel.registration.meta.firstName} label={<><span className="required-indicator">* </span>Name</>} />
@@ -89,11 +94,6 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
                             <Neo.GridLayout lg={2}>
                                 <Neo.FormGroup bind={viewModel.registration.meta.password} input={{ type: "password" }} label={<><span className="required-indicator">* </span>Password</>} />
                                 <Neo.FormGroup bind={viewModel.registration.meta.renterPassword} input={{ type: "password" }} label={<><span className="required-indicator">* </span>Re-enter password</>} />
-                            </Neo.GridLayout>
-
-                            <h4 className="mt-3">Investor Type</h4>
-                            <Neo.GridLayout lg={2}>
-                                <Neo.DropDown bind={viewModel.registration.meta.investorTypeId} select={{ items: EnumHelper.asList(InvestorTypes)}} disabled={true} />
                             </Neo.GridLayout>
 
                             <h4 className="mt-3"><span className="required-indicator">* </span>Where would you like to receive your OTP?</h4>

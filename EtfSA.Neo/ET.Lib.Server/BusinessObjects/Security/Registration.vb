@@ -1,6 +1,4 @@
 ﻿' Generated 03 Nov 2015 11:10 - Singular Systems Object Generator Version 2.2.677
-Imports Csla
-Imports Csla.Serialization
 Imports Csla.Data
 Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
@@ -393,6 +391,8 @@ Namespace Security
       Else
         cm.Parameters.AddWithValue("@Password", GetProperty(PasswordProperty))
       End If
+
+      cm.Parameters.AddWithValue("@InvestorTypeID", GetProperty(InvestorTypeIDProperty))
 
       Return Sub()
                'Post Save

@@ -339,6 +339,21 @@ Public Class CommonData
 
     End Enum
 
+    Public Enum InvestorType
+      Individual = 1
+      Minor = 2
+      Company = 3
+      Trust = 4
+      Club_Association_Stokvel = 5
+      ClosedCorporation = 6
+    End Enum
+
+    Public Enum ExternalRegistrationStep
+      Incomplete = 1
+      AwaitingReview = 2
+      Passed = 3
+    End Enum
+
     Public Enum MaintenanceDocumentType As Integer
       NormalMandate = 1
       TaxFreeMandate = 2

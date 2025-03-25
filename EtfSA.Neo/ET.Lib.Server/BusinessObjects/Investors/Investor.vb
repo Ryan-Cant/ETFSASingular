@@ -651,6 +651,20 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared ExternalRegistrationStepIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.ExternalRegistrationStepID)
+    ''' <summary>
+    ''' Gets and sets the External Registration Step ID value, currently used with KYCDD Registration
+    ''' </summary>
+    <Display(Name:="ExternalRegistrationStep")>
+    Public Property ExternalRegistrationStepID() As Integer?
+      Get
+        Return GetProperty(ExternalRegistrationStepIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(ExternalRegistrationStepIDProperty, Value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Child Lists "
@@ -949,6 +963,7 @@ Namespace Investors
           LoadProperty(InactiveProperty, .GetBoolean(42))
           LoadProperty(PassportCountryOfIssueIDProperty, Singular.Misc.ZeroNothing(.GetInt32(43)))
           LoadProperty(ExternalRegistrationIDProperty, .GetGuid(44))
+          LoadProperty(ExternalRegistrationStepIDProperty, Singular.Misc.ZeroNothing(.GetInt32(45)))
         End With
       End Using
 
@@ -1008,6 +1023,7 @@ Namespace Investors
       End If
       cm.Parameters.AddWithValue("@Inactive", GetProperty(InactiveProperty))
       cm.Parameters.AddWithValue("@ExternalRegistrationID", GetProperty(ExternalRegistrationIDProperty))
+      cm.Parameters.AddWithValue("@ExternalRegistrationStepID", GetProperty(ExternalRegistrationStepIDProperty))
 
       Return Sub()
                'Post Save
