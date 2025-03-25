@@ -139,5 +139,10 @@ namespace ET.Api.Models
     /// Investor's External Registration Step ID
     /// </summary>
     public int? ExternalRegistrationStepID { get; set; }
+
+    /// <summary>
+    /// Investor's Workflow ID
+    /// </summary>
+    public Guid WorkflowID { get; set; }
   }
 }
