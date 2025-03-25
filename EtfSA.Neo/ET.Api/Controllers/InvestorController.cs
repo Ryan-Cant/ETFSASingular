@@ -123,7 +123,8 @@ namespace ET.Api.Controllers
           DocumentId = Investor.TaxDocumentID,
           InvestorForeignTaxes = Investor.InvestorForeignTaxList.ConvertToApiList()
         },
-        ExternalRegistrationID = Investor.ExternalRegistrationID
+        ExternalRegistrationID = Investor.ExternalRegistrationID,
+        ExternalRegistrationStepID = Investor.ExternalRegistrationStepID,
       };
 
       var activeAccounts = Investor.InvestorBankDetailList.Where(c => !c.OldInd);
@@ -316,6 +317,7 @@ namespace ET.Api.Controllers
         investor.InvestorFICAStatusIDTaxNumber = InvestorModel.InvestorFICAStatusTaxNumber;
         investor.TaxFailedReason = InvestorModel.TaxStatusReason;
         investor.InvestorTypeID = InvestorModel.InvestorTypeID;
+        investor.ExternalRegistrationStepID = InvestorModel.ExternalRegistrationStepID;
 
         var response = new APIResponse();
         Singular.SaveHelper Save = investor.TrySave(typeof(InvestorList));

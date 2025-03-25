@@ -241,6 +241,12 @@ Namespace Investors
         cm.Parameters.AddWithValue("@ApprovedDateTime", Now)
       End If
 
+      If IsFromKYCDD Then
+        cm.Parameters.AddWithValue("@LockUserID", System.Configuration.ConfigurationManager.AppSettings("KYCDDUserID"))
+        cm.Parameters.AddWithValue("@PreApprovedBy", 1)
+        cm.Parameters.AddWithValue("@PreApprovedDateTime", Date.Now)
+      End If
+
       Return Sub()
                'Post Save
                If Me.IsNew Then

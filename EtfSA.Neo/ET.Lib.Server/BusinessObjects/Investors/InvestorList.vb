@@ -128,9 +128,9 @@ Namespace Investors
       Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.IDNo = IDNo, .FirstName = FirstName, .Surname = Surname, .CellNo = CellNo, .EmailAddress = Email})
     End Function
 
-    Public Shared Function GetInvestorList(ExternalRegistrationID As Guid) As InvestorList
+    Public Shared Function GetInvestorList(ExternalRegistrationID As Guid, FetchChildren As Boolean) As InvestorList
 
-      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.ExternalRegistrationID = ExternalRegistrationID})
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.ExternalRegistrationID = ExternalRegistrationID, .FetchChildren = FetchChildren})
 
     End Function
 

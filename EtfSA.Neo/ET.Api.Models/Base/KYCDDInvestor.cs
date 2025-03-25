@@ -155,6 +155,14 @@ namespace ET.Api.Models
 
     [JsonProperty("status")]
     public string Status { get; set; }
+
+    [JsonProperty("which_type_of_investment_would_you_like_to_open")]
+    private string _portfolioTypesSelection { get; set; }
+
+    public List<string> PortfolioTypesSelection
+    {
+      get => JsonConvert.DeserializeObject<List<string>>(_portfolioTypesSelection ?? "[]");
+    }
   }
 
   public class ParentGuardian

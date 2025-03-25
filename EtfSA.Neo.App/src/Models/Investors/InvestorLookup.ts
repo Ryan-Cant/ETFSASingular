@@ -23,6 +23,8 @@ export default class InvestorLookup extends LookupBase {
     @Attributes.Observable()
     public portfolioList = new List(InvestorLinkedPortfolioLookup);
 
+    public externalRegistrationStepID: number = 0;
+
     // Client only properties / methods
 
     public get investorType() {

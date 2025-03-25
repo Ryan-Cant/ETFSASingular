@@ -6,6 +6,7 @@ import AccountInformationVM from "../../Views/InformationPanel/AccountInformatio
 import InvestorLinkedPortfolioLookup from "./InvestorLinkedPortfolioLookup";
 import InvestorFicaStatusLookup from "./InvestorFicaStatusLookup";
 import DocumentPanelVM from "../../Views/InformationPanel/DocumentPanelVM";
+import { ExternalRegistrationStep } from "../Registration/Enums/ExternalRegistrationStep";
 
 @NeoModel
 export default class AppInvestorData extends ModelBase {
@@ -19,6 +20,7 @@ export default class AppInvestorData extends ModelBase {
         this.accountInformationVM = new AccountInformationVM(investorId, this);
         this.documentsVM = new DocumentPanelVM(this);
     }
+    private config = AppService.get(Types.Config);
 
     private _investor: InvestorLookup | null = null;
 
@@ -71,7 +73,9 @@ export default class AppInvestorData extends ModelBase {
     }
 
     public get mustCompleteRegistration() {
-        return !this._investor || this._investor.investorStatusID < RegistrationState.Mandate;
+        return !this._investor ||
+            (!this.config.enableKYCDDRegistrations && this._investor.investorStatusID < RegistrationState.Mandate) ||
+            (this.config.enableKYCDDRegistrations && this._investor.externalRegistrationStepID < ExternalRegistrationStep.AwaitingReview);
     }
 
     public get readyToInvest() {
