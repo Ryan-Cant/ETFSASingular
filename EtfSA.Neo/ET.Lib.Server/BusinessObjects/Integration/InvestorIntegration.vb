@@ -1081,7 +1081,7 @@ Namespace Integration
       ' Creates a registration confirmation Email that will be sent by the scheduler.
       Dim Success As Boolean = False
       Try
-        If (Registration.OTPTypeId = CommonData.Enums.CommunicationPreferenceType.Email OrElse Registration.OTPTypeId = CommonData.Enums.CommunicationPreferenceType.Both) Then
+        If Registration.OTPTypeId = CommonData.Enums.CommunicationPreferenceType.Email Then
           Dim Salt As String = GenerateVerificationEmailSalt(Registration.EmailAddress, CommonData.Enums.EmailVerificationType.Registration, Registration.RegistrationID)
           Dim RegLink As String
           RegLink = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.CodeFuncAPISettings).RegistrationVerificationURL
