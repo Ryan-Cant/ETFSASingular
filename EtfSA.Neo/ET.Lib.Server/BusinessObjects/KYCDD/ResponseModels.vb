@@ -28,6 +28,11 @@ Namespace ResponseModels
     Public Property client_kyc_report As Document
     <JsonProperty("etfsa_investor_hub_terms_and_conditions_pdf")>
     Public Property etfsaInvestorHubTerms As Document
+    Public Property entity_banking_document As Document
+    Public Property sars_vat_documents As Document
+    Public Property cipc_documents As Document
+    Public Property trust_letter_of_authority As Document
+    Public Property trust_deed As Document
     Public Property status As String
   End Class
 End Namespace

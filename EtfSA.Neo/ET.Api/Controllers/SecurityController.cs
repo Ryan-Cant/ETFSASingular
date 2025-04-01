@@ -1,11 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using System.Net;
 using System.Web.Http;
 using System.Web.WebPages;
 using ET.Api.Models.Security;
 using ET.Api.Services;
+using ET.Lib;
 using ET.Lib.Integration;
 using ET.Lib.Investors;
 using ET.Lib.Security;
@@ -198,11 +200,18 @@ namespace ET.Api.Controllers
 
       var Response = new APIResponse();
       Response.ObjectType = "RegistrationActivation";
+      var InvestorID = (int)cProc.DataRow[2];
 
       if (System.Configuration.ConfigurationManager.AppSettings["EnableKYCDDRegistrations"].AsBool())
       {
-        var InvestorID = (int)cProc.DataRow[2];
         InvestorIntegration.GenerateAndSaveInvestorKYCDDLink(InvestorID);
+      }
+
+      var SavedInvestor = InvestorList.GetInvestorList(InvestorID).FirstOrDefault();
+
+      if (SavedInvestor.InvestorTypeID != (int)CommonData.Enums.InvestorType.Individual)
+      {
+        InvestorIntegration.CreateAndSaveLinkedInvestor(SavedInvestor);
       }
 
       Response.Success = (int)cProc.DataRow[0] != 0;

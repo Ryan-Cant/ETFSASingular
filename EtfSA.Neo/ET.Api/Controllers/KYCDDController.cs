@@ -4,6 +4,7 @@ using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web.Http;
+using ET.Api.Models;
 using ET.Lib;
 using ET.Lib.Integration;
 using Newtonsoft.Json;
@@ -15,14 +16,14 @@ namespace ET.Api.Controllers
   public class KYCDDController : ApiController
   {
     /// <summary>
-    /// Updates a registered investor's details
+    /// Updates a registered authorisedRepresentative's details
     /// </summary>
     [HttpPost]
     [AllowAnonymous]
-    [Route("update-investor")]
-    public async Task<APIResponse> UpdateInvestor()
+    // [AuthorizeXSignature256]
+    [System.Web.Http.Route("update-authorisedRepresentative-individual")] // TODO: change the webhook address.
+    public async Task<APIResponse> UpdateInvestorIndividual()
     {
-
       if (!Request.Headers.Contains("X-Signature-SHA256"))
       {
         throw new HttpResponseException(HttpStatusCode.Unauthorized);
@@ -90,7 +91,7 @@ namespace ET.Api.Controllers
         WebError.LogError("KYCDDController", "", "Province or Country not found", KYCDDInvestor.PhysicalProvince, KYCDDInvestor.PhysicalCountry);
       }
 
-      InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(investor);
+      InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(investor, KYCDDInvestor.ClientID);
       var investorDocs = ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(investor.InvestorID);
 
       if (!string.IsNullOrEmpty(KYCDDInvestor.BankAccountNumber) &&
@@ -191,7 +192,7 @@ namespace ET.Api.Controllers
 
         foreach (var portfolioType in requiredPortfolioTypesIndividual)
         {
-          // check if investor has selected the relevant portfolio and create it
+          // check if authorisedRepresentative has selected the relevant portfolio and create it
           if (!investorPortfolioList.Any(p => p.PortfolioTypeID == (int)portfolioType) && KYCDDInvestor.PortfolioTypesSelection.Any(c => StringHelper.CompareIgnoreCaseAndSpaces(c.ToString(), portfolioType.ToString())))
           {
             var newPortfolio = new ET.Lib.Investors.Portfolio
@@ -251,6 +252,86 @@ namespace ET.Api.Controllers
       APIHelpers.AssertSaveResult(investor.TrySave());
 
       Lib.Investors.Investor.UpdateInvestorStatusHistory(investor.InvestorID);
+
+      return new APIResponse { Success = true };
+    }
+
+    [HttpPost]
+    [AllowAnonymous]
+    // [AuthorizeXSignature256]
+    [System.Web.Http.Route("update-authorisedRepresentative-legal-entity")] // TODO: change the webhook address.
+    public async Task<APIResponse> UpdateInvestorLegalEntity()
+    {
+      if (!Request.Headers.Contains("X-Signature-SHA256"))
+      {
+        throw new HttpResponseException(HttpStatusCode.Unauthorized);
+      }
+
+      var receivedSignature = Request.Headers.GetValues("X-Signature-SHA256").FirstOrDefault();
+      if (string.IsNullOrEmpty(receivedSignature))
+      {
+        throw new HttpResponseException(HttpStatusCode.Forbidden);
+      }
+
+      var requestBody = await Request.Content.ReadAsByteArrayAsync();
+
+      var secretKey = System.Configuration.ConfigurationManager.AppSettings["KYCDDWebhookSigningKey"];
+      if (string.IsNullOrEmpty(secretKey))
+      {
+        throw new HttpResponseException(HttpStatusCode.InternalServerError);
+      }
+
+      var computedSignature = ComputeHmacSha256(requestBody, secretKey);
+
+      if (!computedSignature.Equals(receivedSignature, StringComparison.OrdinalIgnoreCase))
+      {
+        throw new HttpResponseException(HttpStatusCode.Forbidden);
+      }
+
+      var requestBodyString = System.Text.Encoding.UTF8.GetString(requestBody);
+      var KYCDDLegalEntity = JsonConvert.DeserializeObject<Models.KYCDDLegalEntity>(requestBodyString);
+
+      if (KYCDDLegalEntity == null)
+      {
+        WebError.LogError("KYCDDController", "", "", "KYCDDInvestor null after deserialisation", "");
+        throw new HttpResponseException(HttpStatusCode.BadRequest);
+      }
+
+      var authorisedRepresentative = ET.Lib.Investors.InvestorList.GetInvestorList(KYCDDLegalEntity.ClientID, true).FirstOrDefault();
+
+      if (authorisedRepresentative == null)
+      {
+        WebError.LogError("KYCDDController", "", "", "Investor not found", KYCDDLegalEntity.ClientID.ToString());
+        throw new HttpResponseException(HttpStatusCode.BadRequest);
+      }
+
+      // Populate authorised representative data
+      var legalEntityAuthorisedRepresentative = KYCDDLegalEntity.AuthorisedRepresentative.First();
+
+      InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(authorisedRepresentative, legalEntityAuthorisedRepresentative.ClientID);
+      var authorisedRepresentativeDocs = ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(authorisedRepresentative.InvestorID);
+
+      authorisedRepresentative.FirstName = legalEntityAuthorisedRepresentative.FirstName;
+      authorisedRepresentative.Surname = legalEntityAuthorisedRepresentative.LastName;
+      authorisedRepresentative.EmailAddress = legalEntityAuthorisedRepresentative.EmailAddress;
+      authorisedRepresentative.CellNo = legalEntityAuthorisedRepresentative.CellNumber;
+      authorisedRepresentative.IDNo = legalEntityAuthorisedRepresentative.IdOrPassportNumber;
+      authorisedRepresentative.Title = legalEntityAuthorisedRepresentative.Title;
+      authorisedRepresentative.Gender = legalEntityAuthorisedRepresentative.Sex;
+      authorisedRepresentative.BirthDate = legalEntityAuthorisedRepresentative.DateOfBirth;
+      authorisedRepresentative.TaxNumber = legalEntityAuthorisedRepresentative.IncomeTaxNumber;
+      authorisedRepresentative.AddressLine1 = legalEntityAuthorisedRepresentative.AddressLine1;
+      authorisedRepresentative.AddressLine2 = legalEntityAuthorisedRepresentative.AddressLine2;
+      // authorisedRepresentative.AddressLine3 = legalEntityAuthorisedRepresentative.AddressLine2; 
+      authorisedRepresentative.PostalCode = legalEntityAuthorisedRepresentative.PostalCode;
+      // authorisedRepresentative.City = legalEntityAuthorisedRepresentative.city;
+      authorisedRepresentative.ProvinceID = ET.Lib.CommonData.Lists.ProvinceList
+          .FirstOrDefault(c => c.ProvinceName.ToLower() == legalEntityAuthorisedRepresentative.Province?.ToLower())?.ProvinceID;
+      authorisedRepresentative.CountryID = ET.Lib.CommonData.Lists.ROCountryList
+          .FirstOrDefault(c => c.ISOCode.ToLower() == legalEntityAuthorisedRepresentative.Country?.ToLower())?.CountryID;
+
+      // Populate company data
+
 
       return new APIResponse { Success = true };
     }

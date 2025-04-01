@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using ET.Api.Models.Base;
 using Newtonsoft.Json;
 
 namespace ET.Api.Models
@@ -312,24 +313,7 @@ namespace ET.Api.Models
     public string NationalID { get; set; }
 
     [JsonProperty("3rd_party_banking_documents")]
-    public ThirdPartyBankingDocument ThirdPartyBankingDocument { get; set; }
+    public KYCDDDocument ThirdPartyBankingDocument { get; set; }
 
-  }
-  public class ThirdPartyBankingDocument
-  {
-    [JsonProperty("client_doc_id")]
-    public string ClientDocID { get; set; }
-
-    [JsonProperty("name")]
-    public string Name { get; set; }
-
-    [JsonProperty("link")]
-    public string Link { get; set; }
-
-    [JsonProperty("type")]
-    public string Type { get; set; }
-
-    [JsonProperty("desc")]
-    public string Desc { get; set; }
   }
 }

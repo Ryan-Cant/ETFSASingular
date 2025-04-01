@@ -1670,11 +1670,11 @@ Namespace Integration
 
     End Sub
 
-    Public Shared Sub FetchAndSaveVerifiedDocumentsFromKYCDD(Investor As ET.Lib.Investors.Investor)
+    Public Shared Sub FetchAndSaveVerifiedDocumentsFromKYCDD(Investor As ET.Lib.Investors.Investor, clientID As Guid)
 
       Dim Client As New KYCDDClient()
       Dim ClientDocumentsRequest As New ClientDocumentRequest With {
-        .client_id = Investor.ExternalRegistrationID.ToString()
+        .client_id = clientID.ToString()
       }
 
       Dim InvestorDocuments = Client.GetClientDocuments(ClientDocumentsRequest)
@@ -1688,7 +1688,8 @@ Namespace Integration
         New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.identity_document, CommonData.Enums.DocumentType.ID),
         New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.banking_documents, CommonData.Enums.DocumentType.BankStatement),
         New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.proof_of_address, CommonData.Enums.DocumentType.ProofOfAddress),
-        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.proof_of_tax, CommonData.Enums.DocumentType.TaxDocument)
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.cipc_documents, CommonData.Enums.DocumentType.RegistrationDocument),
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.trust_deed, CommonData.Enums.DocumentType.TrustDeed)
       }
 
       Dim Documents As Dictionary(Of ResponseModels.Document, CommonData.Enums.DocumentType) =
@@ -1783,6 +1784,30 @@ Namespace Integration
 
 #End Region
 
+#Region " Linked Investors "
+
+    Public Shared Sub CreateAndSaveLinkedInvestor(Investor As ET.Lib.Investors.Investor)
+
+      Dim LinkedInvestor = New ET.Lib.Investors.Investor With {
+        .FirstName = Investor.FirstName,
+        .Surname = Investor.Surname,
+        .Guid = Guid.NewGuid(),
+        .EmailAddress = "temp_" + Investor.EmailAddress
+      }
+
+      LinkedInvestor = LinkedInvestor.TrySave(GetType(InvestorList)).SavedObject
+
+      Dim InvestorLink = New ET.Lib.Investors.InvestorLink With {
+        .InvestorID = Investor.InvestorID,
+        .LinkedInvestorID = LinkedInvestor.InvestorID,
+        .IsAuthorisedPerson = True
+      }
+
+      InvestorLink.TrySave(GetType(InvestorLinkList))
+
+    End Sub
+
+#End Region
 
 #End Region
 

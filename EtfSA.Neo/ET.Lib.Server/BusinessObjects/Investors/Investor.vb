@@ -30,12 +30,12 @@ Namespace Investors
       End Get
     End Property
 
-    Public Shared UserIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.UserID, "User", 0)
+    Public Shared UserIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.UserID, "User", 0)
     ''' <summary>
     ''' Gets the User value
     ''' </summary>
     <Display(Name:="User", Description:="")>
-    Public ReadOnly Property UserID() As Integer
+    Public ReadOnly Property UserID() As Integer?
       Get
         Return GetProperty(UserIDProperty)
       End Get
@@ -135,7 +135,7 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared PassportCountryOfIssueIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.PassportCountryOfIssueID, "Passport country of issue", 0)
+    Public Shared PassportCountryOfIssueIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.PassportCountryOfIssueID, "Passport country of issue", Nothing)
     ''' <summary>
     ''' Gets and sets the Passport Country of Issue ID value
     ''' </summary>
@@ -978,6 +978,7 @@ Namespace Investors
 
       If Me.IsNew Then
         cm.Parameters.AddWithValue("@RecordUID", Guid)
+        cm.Parameters.AddWithValue("@UserID", Singular.Misc.ZeroNothingDBNull(InvestorTypeID))
       End If
 
       Dim birthDateFromIDNumber = Singular.Misc.IDNumber.GetBirthDateFromIDNumber(IDNo)
