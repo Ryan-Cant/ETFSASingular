@@ -84,6 +84,7 @@ namespace ET.Api.Controllers
           .FirstOrDefault(c => c.ProvinceName.ToLower() == KYCDDInvestor.PhysicalProvince?.ToLower())?.ProvinceID;
       investor.CountryID = ET.Lib.CommonData.Lists.ROCountryList
           .FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDInvestor.PhysicalCountry?.ToLower())?.CountryID;
+      investor.Suburb = KYCDDInvestor.PhysicalSuburb;
 
       if (investor.ProvinceID == null || investor.CountryID == null)
       {
@@ -205,47 +206,79 @@ namespace ET.Api.Controllers
         }
       }
 
-      if (KYCDDInvestor.Step.ToLower() == "awaiting_review")
+      if (!String.IsNullOrEmpty(KYCDDInvestor.RegisteredForTaxInAnotherCountry))
       {
-        investor.ExternalRegistrationStepID = (int)CommonData.Enums.ExternalRegistrationStep.AwaitingReview;
-
-        // Mark all portfolios as accepted
-        var investorPortfolioList = Lib.Investors.PortfolioList.GetPortfolioList(investor.InvestorID);
-
-        foreach (var portfolio in investorPortfolioList)
+        if (KYCDDInvestor.RegisteredForTaxInAnotherCountry.Equals("yes", StringComparison.OrdinalIgnoreCase))
         {
-          portfolio.TermsAcceptedDate = DateTime.Now;
+          bool exists = investor.InvestorForeignTaxList.Any(existing =>
+            existing.CountryID == ET.Lib.CommonData.Lists.ROCountryList
+              .FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDInvestor.TaxRegisteredCountry?.ToLower())?.CountryID &&
+            existing.TaxNumber == KYCDDInvestor.ForeignTaxNumber);
+
+          if (!exists)
+          {
+            var investorForeignTax = new Lib.Investors.InvestorForeignTax()
+            {
+              CountryID = ET.Lib.CommonData.Lists.ROCountryList
+                .FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDInvestor.TaxRegisteredCountry?.ToLower())?.CountryID,
+              TaxNumber = KYCDDInvestor.ForeignTaxNumber
+            };
+
+            investor.InvestorForeignTaxList.Add(investorForeignTax);
+          }
         }
-        investorPortfolioList.TrySave();
+        else
+        {
+          investor.InvestorForeignTaxList.Clear();
+        }
       }
 
-      if (KYCDDInvestor.Step.ToLower() == "passed")
+      switch (KYCDDInvestor.Step.ToLower())
       {
+        case "incomplete":
+          investor.ExternalRegistrationStepID = (int)CommonData.Enums.ExternalRegistrationStep.Incomplete;
+          break;
 
-        investor.ExternalRegistrationStepID = (int)CommonData.Enums.ExternalRegistrationStep.Passed;
+        case "awaiting_review":
+          investor.ExternalRegistrationStepID = (int)CommonData.Enums.ExternalRegistrationStep.AwaitingReview;
 
-        foreach (var doc in investorDocs)
-        {
-          InvestorIntegration.AuthoriseDocumentFromKYCDD(doc.InvestorDocumentID, (int)ET.Lib.CallCentre.Documents.AuthTypes.Authorised, "", "", "", 1);
-        }
+          // Mark all portfolios as accepted
+          var investorPortfolioList = Lib.Investors.PortfolioList.GetPortfolioList(investor.InvestorID);
+          foreach (var portfolio in investorPortfolioList)
+          {
+            portfolio.TermsAcceptedDate = DateTime.Now;
+          }
+          investorPortfolioList.TrySave();
+          break;
 
-        // Mark as not politically exposed
-        var politicalSensitivity = new ET.Lib.Investors.PoliticalSensitivity
-        {
-          InvestorID = investor.InvestorID,
-          AssociatedInd = false, // We don't have this information from KYCDD
-          IsFromKYCDD = true
-        };
+        case "passed":
+          investor.ExternalRegistrationStepID = (int)CommonData.Enums.ExternalRegistrationStep.Passed;
 
-        investor.PoliticalSensitivityList.Add(politicalSensitivity);
+          foreach (var doc in investorDocs)
+          {
+            InvestorIntegration.AuthoriseDocumentFromKYCDD(doc.InvestorDocumentID, (int)ET.Lib.CallCentre.Documents.AuthTypes.Authorised, "", "", "", 1);
+          }
 
-        // mark Tax number as verified
-        investor.InvestorFICAStatusIDTaxNumber = (int)CommonData.Enums.InvestorFICAStatus.Approved;
-        investor.FicaVerified = true;
+          // Mark as not politically exposed
+          var politicalSensitivity = new ET.Lib.Investors.PoliticalSensitivity
+          {
+            InvestorID = investor.InvestorID,
+            AssociatedInd = false, // We don't have this information from KYCDD
+            IsFromKYCDD = true
+          };
+          investor.PoliticalSensitivityList.Add(politicalSensitivity);
 
-        // Mark bank details as verified
-        var bankDetails = investor.InvestorBankDetailList.Where(c => !c.OldInd).ToList().First();
-        bankDetails.BankDetailAuthorisedDate = DateTime.Now;
+          // Mark Tax number as verified
+          investor.InvestorFICAStatusIDTaxNumber = (int)CommonData.Enums.InvestorFICAStatus.Approved;
+          investor.FicaVerified = true;
+
+          // Mark bank details as verified
+          var bankDetails = investor.InvestorBankDetailList.FirstOrDefault(c => !c.OldInd);
+          if (bankDetails != null)
+          {
+            bankDetails.BankDetailAuthorisedDate = DateTime.Now;
+          }
+          break;
       }
 
       APIHelpers.AssertSaveResult(investor.TrySave());

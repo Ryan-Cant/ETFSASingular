@@ -1,9 +1,5 @@
 ﻿' Generated 06 Apr 2016 09:28 - Singular Systems Object Generator Version 2.2.677
-Imports Csla
-Imports Csla.Serialization
 Imports Csla.Data
-Imports System.ComponentModel
-Imports System.ComponentModel.DataAnnotations
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
 #End If
@@ -116,6 +112,7 @@ Namespace HyphenVerification
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getHyphenVerificationList"
             cm.Parameters.AddWithValue("@RequestSent", Singular.Misc.NothingDBNull(crit.RequestSent))
+            cm.Parameters.AddWithValue("@ResponseReceived", Singular.Misc.NothingDBNull(crit.ResponseReceived))
             cm.Parameters.AddWithValue("@ResponseReceived", Singular.Misc.NothingDBNull(crit.ResponseReceived))
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)

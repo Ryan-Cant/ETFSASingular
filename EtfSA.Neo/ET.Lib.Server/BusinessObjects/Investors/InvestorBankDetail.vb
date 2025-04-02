@@ -224,6 +224,19 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared VerifiedThroughKYCDDProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.VerifiedThroughKYCDD, "VerifiedThroughKYCDD", False)
+    ''' <summary>
+    ''' Gets and sets the Verified Through KYCDD value
+    ''' </summary>
+    Public Property VerifiedThroughKYCDD() As Boolean
+      Get
+        Return GetProperty(VerifiedThroughKYCDDProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(VerifiedThroughKYCDDProperty, Value)
+      End Set
+    End Property
+
     Public Shared InvestorBankDetailDocumentListProperty As PropertyInfo(Of InvestorBankDetailDocumentList) = RegisterProperty(Of InvestorBankDetailDocumentList)(Function(c) c.InvestorBankDetailDocumentList, "Investor Bank Detail List")
     Public ReadOnly Property InvestorBankDetailDocumentList() As InvestorBankDetailDocumentList
       Get
@@ -391,6 +404,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
       cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))
       cm.Parameters.AddWithValue("@BankDetailAuthorisedDate", Singular.Misc.NothingDBNull(BankDetailAuthorisedDate))
+      cm.Parameters.AddWithValue("@VerifiedThroughKYCDD", GetProperty(VerifiedThroughKYCDDProperty))
 
 
       'Comment: AccountName will be the Investor's name, taken from the Investor table in the getInvestorBankDetailList proc

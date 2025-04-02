@@ -105,6 +105,9 @@ namespace ET.Api.Models
     [JsonProperty("physical_city")]
     public string PhysicalCity { get; set; }
 
+    [JsonProperty("physical_suburb")]
+    public string PhysicalSuburb { get; set; }
+
     [JsonProperty("physical_province")]
     public string PhysicalProvince { get; set; }
 
