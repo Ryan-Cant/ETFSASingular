@@ -113,7 +113,6 @@ Namespace HyphenVerification
             cm.CommandText = "GetProcs.getHyphenVerificationList"
             cm.Parameters.AddWithValue("@RequestSent", Singular.Misc.NothingDBNull(crit.RequestSent))
             cm.Parameters.AddWithValue("@ResponseReceived", Singular.Misc.NothingDBNull(crit.ResponseReceived))
-            cm.Parameters.AddWithValue("@ResponseReceived", Singular.Misc.NothingDBNull(crit.ResponseReceived))
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using
