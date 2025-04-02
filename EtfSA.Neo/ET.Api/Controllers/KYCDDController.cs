@@ -105,7 +105,8 @@ namespace ET.Api.Controllers
           BankAccountTypeID = ET.Lib.CommonData.Lists.BankAccountTypeList
                 .FirstOrDefault(c => c.BankAccountTypeName.ToLower() == KYCDDInvestor.AccountType.ToLower())?.BankAccountTypeID,
           BranchCode = KYCDDInvestor.BankBranchCode.Replace(" ", ""),
-          AccountNo = KYCDDInvestor.BankAccountNumber.Replace(" ", "")
+          AccountNo = KYCDDInvestor.BankAccountNumber.Replace(" ", ""),
+          InsertHyphenVerificationRecord = false
         };
 
         if (investorBankDetail.BankID != null &&
@@ -116,7 +117,7 @@ namespace ET.Api.Controllers
 
           bool exists = investor.InvestorBankDetailList.Any(existing =>
               existing.BankID == investorBankDetail.BankID &&
-              existing.FirstName == investorBankDetail.FirstName &&
+              string.Equals(StringHelper.NormalizeSpaces(existing.AccountName), investorBankDetail.FirstName, StringComparison.OrdinalIgnoreCase) &&
               existing.BankAccountTypeID == investorBankDetail.BankAccountTypeID &&
               existing.BranchCode == investorBankDetail.BranchCode &&
               existing.AccountNo == investorBankDetail.AccountNo);
@@ -145,7 +146,8 @@ namespace ET.Api.Controllers
             .FirstOrDefault(c => c.BankAccountTypeName.ToLower() == kycddThirdPartyBank.AccountType?.ToLower())?.BankAccountTypeID,
           BranchCode = kycddThirdPartyBank.BankBranchCode?.Replace(" ", ""),
           AccountNo = kycddThirdPartyBank.BankAccountNumber?.Replace(" ", ""),
-          ThirdPartyIDNo = kycddThirdPartyBank.NationalID
+          ThirdPartyIDNo = kycddThirdPartyBank.NationalID,
+          InsertHyphenVerificationRecord = false
         };
 
         if (thirdpartyBankDetail.BankID != null && !string.IsNullOrEmpty(thirdpartyBankDetail.FirstName)
@@ -155,7 +157,7 @@ namespace ET.Api.Controllers
 
           bool exists = investor.InvestorBankDetailList.Any(existing =>
             existing.BankID == thirdpartyBankDetail.BankID &&
-            existing.FirstName == thirdpartyBankDetail.FirstName &&
+            string.Equals(StringHelper.NormalizeSpaces(existing.AccountName), thirdpartyBankDetail.FirstName, StringComparison.OrdinalIgnoreCase) &&
             existing.BankAccountTypeID == thirdpartyBankDetail.BankAccountTypeID &&
             existing.BranchCode == thirdpartyBankDetail.BranchCode &&
             existing.AccountNo == thirdpartyBankDetail.AccountNo &&
@@ -210,21 +212,26 @@ namespace ET.Api.Controllers
       {
         if (KYCDDInvestor.RegisteredForTaxInAnotherCountry.Equals("yes", StringComparison.OrdinalIgnoreCase))
         {
-          bool exists = investor.InvestorForeignTaxList.Any(existing =>
-            existing.CountryID == ET.Lib.CommonData.Lists.ROCountryList
-              .FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDInvestor.TaxRegisteredCountry?.ToLower())?.CountryID &&
-            existing.TaxNumber == KYCDDInvestor.ForeignTaxNumber);
+          var investorTaxRegisteredCountry = CommonData.Lists.ROCountryList.FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDInvestor.TaxRegisteredCountry.ToLower());
+          bool exists = investor.InvestorForeignTaxList.Any(foreignTax =>
+            foreignTax.CountryID == investorTaxRegisteredCountry.CountryID && foreignTax.TaxNumber == KYCDDInvestor.ForeignTaxNumber);
 
-          if (!exists)
+          if (investorTaxRegisteredCountry == null)
           {
-            var investorForeignTax = new Lib.Investors.InvestorForeignTax()
+            WebError.LogError("KYCDDController", "", "Foreign Tax details not saved", "Country not found", KYCDDInvestor.TaxRegisteredCountry);
+          }
+          else
+          {
+            if (!exists)
             {
-              CountryID = ET.Lib.CommonData.Lists.ROCountryList
-                .FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDInvestor.TaxRegisteredCountry?.ToLower())?.CountryID,
-              TaxNumber = KYCDDInvestor.ForeignTaxNumber
-            };
+              var investorForeignTax = new Lib.Investors.InvestorForeignTax()
+              {
+                CountryID = investorTaxRegisteredCountry.CountryID,
+                TaxNumber = KYCDDInvestor.ForeignTaxNumber
+              };
 
-            investor.InvestorForeignTaxList.Add(investorForeignTax);
+              investor.InvestorForeignTaxList.Add(investorForeignTax);
+            }
           }
         }
         else
