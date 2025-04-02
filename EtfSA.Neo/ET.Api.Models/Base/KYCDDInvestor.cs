@@ -186,8 +186,8 @@ namespace ET.Api.Models
     [JsonProperty("given_name")]
     public string GivenName { get; set; }
 
-    [JsonProperty("surname")]
-    public string Surname { get; set; }
+    [JsonProperty("family_name")]
+    public string FamilyName { get; set; }
 
     [JsonProperty("sex")]
     public string Sex { get; set; }
@@ -246,6 +246,9 @@ namespace ET.Api.Models
     [JsonProperty("address_level2")]
     public string AddressLevel2 { get; set; }
 
+    [JsonProperty("address_level4")]
+    public string AddressLevel4 { get; set; }
+
     [JsonProperty("country")]
     public string Country { get; set; }
 
@@ -281,6 +284,15 @@ namespace ET.Api.Models
 
     [JsonProperty("parent_status_type_id")]
     public Guid ParentStatusTypeId { get; set; }
+
+    [JsonProperty("identity_document")]
+    public KYCDDDocument IdentityDocument { get; set; }
+
+    [JsonProperty("proof_of_address")]
+    public KYCDDDocument ProofOfAddress { get; set; }
+
+    [JsonProperty("proof_of_tax")]
+    public KYCDDDocument ProofOfTax { get; set; }
   }
 
   public class ThirdPartyBankDetails

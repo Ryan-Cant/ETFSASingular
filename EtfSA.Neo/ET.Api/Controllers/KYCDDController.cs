@@ -7,6 +7,7 @@ using System.Web.Http;
 using ET.Api.Models;
 using ET.Lib;
 using ET.Lib.Integration;
+using ET.Lib.Investors;
 using Newtonsoft.Json;
 using Singular.Web;
 
@@ -21,7 +22,7 @@ namespace ET.Api.Controllers
     [HttpPost]
     [AllowAnonymous]
     // [AuthorizeXSignature256]
-    [System.Web.Http.Route("update-authorisedRepresentative-individual")] // TODO: change the webhook address.
+    [System.Web.Http.Route("update-investor")] // TODO: change the webhook address.
     public async Task<APIResponse> UpdateInvestorIndividual()
     {
       if (!Request.Headers.Contains("X-Signature-SHA256"))
@@ -247,6 +248,50 @@ namespace ET.Api.Controllers
         // Mark bank details as verified
         var bankDetails = investor.InvestorBankDetailList.Where(c => !c.OldInd).ToList().First();
         bankDetails.BankDetailAuthorisedDate = DateTime.Now;
+      }
+
+      if (KYCDDInvestor.ParentGuardianInformation != null)
+      {
+        // This means that the registered investor is a minor.
+        // The parent (authorised representative) needs to be the investor that can log in, the minor should be the linked investor
+        // Sets the external registration and User ID of Authorised Representative to that of the minor, to allow parent to log in
+
+        var KYCDDparentGuardian = KYCDDInvestor.ParentGuardianInformation.FirstOrDefault();
+
+        var authorisedRepresentative = new ET.Lib.Investors.Investor
+        {
+          FirstName = KYCDDparentGuardian.GivenName,
+          Surname = KYCDDparentGuardian.FamilyName,
+          EmailAddress = KYCDDparentGuardian.EmailAddress,
+          CellNo = KYCDDparentGuardian.CellNumber,
+          IDNo = KYCDDparentGuardian.RsaIdNumber,
+          Title = KYCDDparentGuardian.Title,
+          Gender = KYCDDparentGuardian.Sex,
+          BirthDate = KYCDDparentGuardian.Birthday,
+          TaxNumber = KYCDDparentGuardian.IncomeTaxNumber,
+          AddressLine1 = KYCDDparentGuardian.AddressLine1,
+          AddressLine2 = KYCDDparentGuardian.AddressLine2,
+          PostalCode = KYCDDparentGuardian.PostalCode,
+          City = KYCDDparentGuardian.AddressLevel2,
+          Suburb = KYCDDparentGuardian.AddressLevel4,
+          ProvinceID = ET.Lib.CommonData.Lists.ProvinceList
+             .FirstOrDefault(c => c.ProvinceName.ToLower() == KYCDDInvestor.PhysicalProvince?.ToLower())?.ProvinceID,
+          CountryID = ET.Lib.CommonData.Lists.ROCountryList
+            .FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDInvestor.PhysicalCountry?.ToLower())?.CountryID,
+          ExternalRegistrationID = KYCDDInvestor.ClientID,
+        };
+
+        var save = authorisedRepresentative.TrySave(typeof(InvestorList));
+        ET.Lib.Investors.Investor newAR = (ET.Lib.Investors.Investor)save.SavedObject;
+
+        var InvestorLink = new ET.Lib.Investors.InvestorLink
+        {
+          InvestorID = newAR.InvestorID,
+          LinkedInvestorID = investor.InvestorID,
+          IsAuthorisedPerson = true
+        };
+
+        InvestorLink.TrySave(typeof(InvestorLinkList));
       }
 
       APIHelpers.AssertSaveResult(investor.TrySave());
