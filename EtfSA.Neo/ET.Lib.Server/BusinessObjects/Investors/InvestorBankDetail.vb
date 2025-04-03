@@ -234,7 +234,7 @@ Namespace Investors
       End Get
     End Property
 
-    Public Property InsertHyphenVerificationRecord As Boolean = True
+    Public Property BankDetailVerificationType As CommonData.Enums.BankDetailVerificationType = CommonData.Enums.BankDetailVerificationType.Hyphen
 #End Region
 
 #Region " Methods "
@@ -394,7 +394,7 @@ Namespace Investors
       cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
       cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))
       cm.Parameters.AddWithValue("@BankDetailAuthorisedDate", Singular.Misc.NothingDBNull(BankDetailAuthorisedDate))
-      cm.Parameters.Add("@InsertHyphenVerificationRecord", SqlDbType.Bit).Value = InsertHyphenVerificationRecord
+      cm.Parameters.Add("@BankDetailVerificationType", SqlDbType.Int).Value = BankDetailVerificationType
 
 
       'Comment: AccountName will be the Investor's name, taken from the Investor table in the getInvestorBankDetailList proc

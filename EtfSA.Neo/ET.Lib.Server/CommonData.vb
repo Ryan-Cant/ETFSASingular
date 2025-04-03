@@ -448,6 +448,11 @@ Public Class CommonData
       TaxCertificate = 11
     End Enum
 
+    Public Enum BankDetailVerificationType
+      Hyphen = 1
+      KYCDD = 2
+    End Enum
+
   End Class
 
   Public Class Structures

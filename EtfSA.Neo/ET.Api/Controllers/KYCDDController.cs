@@ -106,7 +106,7 @@ namespace ET.Api.Controllers
                 .FirstOrDefault(c => c.BankAccountTypeName.ToLower() == KYCDDInvestor.AccountType.ToLower())?.BankAccountTypeID,
           BranchCode = KYCDDInvestor.BankBranchCode.Replace(" ", ""),
           AccountNo = KYCDDInvestor.BankAccountNumber.Replace(" ", ""),
-          InsertHyphenVerificationRecord = false
+          BankDetailVerificationType = CommonData.Enums.BankDetailVerificationType.KYCDD
         };
 
         if (investorBankDetail.BankID != null &&
@@ -147,7 +147,7 @@ namespace ET.Api.Controllers
           BranchCode = kycddThirdPartyBank.BankBranchCode?.Replace(" ", ""),
           AccountNo = kycddThirdPartyBank.BankAccountNumber?.Replace(" ", ""),
           ThirdPartyIDNo = kycddThirdPartyBank.NationalID,
-          InsertHyphenVerificationRecord = false
+          BankDetailVerificationType = CommonData.Enums.BankDetailVerificationType.KYCDD
         };
 
         if (thirdpartyBankDetail.BankID != null && !string.IsNullOrEmpty(thirdpartyBankDetail.FirstName)
@@ -213,15 +213,17 @@ namespace ET.Api.Controllers
         if (KYCDDInvestor.RegisteredForTaxInAnotherCountry.Equals("yes", StringComparison.OrdinalIgnoreCase))
         {
           var investorTaxRegisteredCountry = CommonData.Lists.ROCountryList.FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDInvestor.TaxRegisteredCountry.ToLower());
-          bool exists = investor.InvestorForeignTaxList.Any(foreignTax =>
-            foreignTax.CountryID == investorTaxRegisteredCountry.CountryID && foreignTax.TaxNumber == KYCDDInvestor.ForeignTaxNumber);
 
           if (investorTaxRegisteredCountry == null)
           {
             WebError.LogError("KYCDDController", "", "Foreign Tax details not saved", "Country not found", KYCDDInvestor.TaxRegisteredCountry);
+            throw new HttpResponseException(HttpStatusCode.BadRequest);
           }
           else
           {
+            bool exists = investor.InvestorForeignTaxList.Any(foreignTax =>
+              foreignTax.CountryID == investorTaxRegisteredCountry.CountryID && foreignTax.TaxNumber == KYCDDInvestor.ForeignTaxNumber);
+
             if (!exists)
             {
               var investorForeignTax = new Lib.Investors.InvestorForeignTax()
