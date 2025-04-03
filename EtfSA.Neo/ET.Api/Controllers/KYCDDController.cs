@@ -241,7 +241,7 @@ namespace ET.Api.Controllers
 
         investor.PoliticalSensitivityList.Add(politicalSensitivity);
 
-        // mark Tax number as verified
+        // Mark Tax number as verified
         investor.InvestorFICAStatusIDTaxNumber = (int)CommonData.Enums.InvestorFICAStatus.Approved;
         investor.FicaVerified = true;
 
@@ -275,16 +275,24 @@ namespace ET.Api.Controllers
           City = KYCDDparentGuardian.AddressLevel2,
           Suburb = KYCDDparentGuardian.AddressLevel4,
           ProvinceID = ET.Lib.CommonData.Lists.ProvinceList
-             .FirstOrDefault(c => c.ProvinceName.ToLower() == KYCDDInvestor.PhysicalProvince?.ToLower())?.ProvinceID,
+             .FirstOrDefault(c => c.ProvinceName.ToLower() == KYCDDparentGuardian.Province?.ToLower())?.ProvinceID,
           CountryID = ET.Lib.CommonData.Lists.ROCountryList
-            .FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDInvestor.PhysicalCountry?.ToLower())?.CountryID,
-          ExternalRegistrationID = KYCDDInvestor.ClientID,
+            .FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDparentGuardian.Country?.ToLower())?.CountryID,
+          ExternalRegistrationID = KYCDDInvestor.ClientID
         };
+
+        if (investor.ProvinceID == null || investor.CountryID == null)
+        {
+          WebError.LogError("KYCDDController", "", "Province or Country not found", KYCDDInvestor.PhysicalProvince, KYCDDInvestor.PhysicalCountry);
+        }
 
         var save = authorisedRepresentative.TrySave(typeof(InvestorList));
         ET.Lib.Investors.Investor newAR = (ET.Lib.Investors.Investor)save.SavedObject;
 
-        var InvestorLink = new ET.Lib.Investors.InvestorLink
+        // Fetch and save Authorised representative's documents
+        InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(newAR, KYCDDparentGuardian.ClientId);
+
+        var InvestorLink = new InvestorLink
         {
           InvestorID = newAR.InvestorID,
           LinkedInvestorID = investor.InvestorID,
@@ -304,7 +312,7 @@ namespace ET.Api.Controllers
     [HttpPost]
     [AllowAnonymous]
     // [AuthorizeXSignature256]
-    [System.Web.Http.Route("update-authorisedRepresentative-legal-entity")] // TODO: change the webhook address.
+    [System.Web.Http.Route("update-investor-legal-entity")] // TODO: change the webhook address.
     public async Task<APIResponse> UpdateInvestorLegalEntity()
     {
       if (!Request.Headers.Contains("X-Signature-SHA256"))

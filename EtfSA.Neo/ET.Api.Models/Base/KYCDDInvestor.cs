@@ -252,6 +252,9 @@ namespace ET.Api.Models
     [JsonProperty("country")]
     public string Country { get; set; }
 
+    [JsonProperty("province")]
+    public string Province { get; set; }
+
     [JsonProperty("postal_code")]
     public string PostalCode { get; set; }
 
