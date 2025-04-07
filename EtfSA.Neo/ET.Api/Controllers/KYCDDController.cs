@@ -22,7 +22,7 @@ namespace ET.Api.Controllers
     [HttpPost]
     [AllowAnonymous]
     // [AuthorizeXSignature256]
-    [System.Web.Http.Route("update-investor")] // TODO: change the webhook address.
+    [System.Web.Http.Route("update-investor")]
     public async Task<APIResponse> UpdateInvestorIndividual()
     {
       if (!Request.Headers.Contains("X-Signature-SHA256"))
@@ -60,20 +60,7 @@ namespace ET.Api.Controllers
         throw new HttpResponseException(HttpStatusCode.BadRequest);
       }
 
-      var investorList = InvestorList.GetInvestorList(KYCDDInvestor.ClientID, true);
-      ET.Lib.Investors.Investor investor = null;
-
-
-      // temp hack to get correct investor
-      if (investorList.Count > 1)
-      {
-        investor = investorList.OrderBy(c => c.InvestorID).First();
-      }
-      else
-      {
-        investor = investorList.FirstOrDefault();
-      }
-
+      var investor = InvestorList.GetInvestorList(KYCDDInvestor.ClientID, true).FirstOrDefault();
 
       if (investor == null)
       {
@@ -197,7 +184,7 @@ namespace ET.Api.Controllers
         }
       }
 
-      if (investor.InvestorTypeID == (int)CommonData.Enums.InvestorType.Individual && KYCDDInvestor.PortfolioTypesSelection != null)
+      if (KYCDDInvestor.PortfolioTypesSelection != null)
       {
         var investorPortfolioList = Lib.Investors.PortfolioList.GetPortfolioList(investor.InvestorID);
 
@@ -260,10 +247,10 @@ namespace ET.Api.Controllers
       if (KYCDDInvestor.ParentGuardianInformation != null)
       {
         /*
-         - This means that the registering investor is a minor.
-         - The parent (authorised representative) needs to be the investor that can log in, the minor should be the linked investor
-         - Sets the external registration and User ID of Authorised Representative to that of the minor, to allow parent to log in
-         - There can only be one authorised representative for a minor
+         * This means that the registering investor is a minor
+         * The authorised representative needs to be the investor that can log in, the minor should be the linked investor
+         * Sets the external registration and User ID of Authorised Representative to that of the minor, to allow parent to log in
+         * There can only be one authorised representative for a minor
         */
 
         var KYCDDparentGuardian = KYCDDInvestor.ParentGuardianInformation.FirstOrDefault();
@@ -271,84 +258,105 @@ namespace ET.Api.Controllers
         if (KYCDDparentGuardian.ClientId != null && KYCDDparentGuardian.ClientId != Guid.Empty && KYCDDparentGuardian.IDNo != null)
         {
 
+          investor.InvestorTypeID = (int)CommonData.Enums.InvestorType.Minor;
+
+          // check for an existing linked authorised representative
           var existingAR = InvestorIntegration.GetAuthorisedRepresentativeForInvestor(investor.InvestorID);
 
-          if (existingAR == null)
+          // check if an existing investor exists with the same ID, if so, don't create a new one. Investor link will be created after KYC verification
+          var existingRegisteredInvestor = ET.Lib.Investors.InvestorList.GetInvestorList(KYCDDparentGuardian.IDNo, true)
+            .Where(c => c.InvestorStatusID == (int)CommonData.Enums.InvestorStatus.ReadyToInvest).FirstOrDefault();
+
+          if (existingRegisteredInvestor == null)
           {
-            var authorisedRepresentative = new ET.Lib.Investors.Investor
+            if (existingAR == null)
             {
-              FirstName = KYCDDparentGuardian.GivenName,
-              Surname = KYCDDparentGuardian.FamilyName,
-              EmailAddress = KYCDDparentGuardian.EmailAddress,
-              CellNo = KYCDDparentGuardian.CellNumber,
-              IDNo = KYCDDparentGuardian.IDNo,
-              Title = KYCDDparentGuardian.Title,
-              Gender = KYCDDparentGuardian.Sex,
-              BirthDate = KYCDDparentGuardian.Birthday,
-              TaxNumber = KYCDDparentGuardian.IncomeTaxNumber,
-              AddressLine1 = KYCDDparentGuardian.AddressLine1,
-              AddressLine2 = KYCDDparentGuardian.AddressLine2,
-              PostalCode = KYCDDparentGuardian.PostalCode,
-              City = KYCDDparentGuardian.AddressLevel2,
-              Suburb = KYCDDparentGuardian.AddressLevel4,
-              ProvinceID = ET.Lib.CommonData.Lists.ProvinceList
-                .FirstOrDefault(c => c.ProvinceName.ToLower() == KYCDDparentGuardian.Province?.ToLower())?.ProvinceID,
-              CountryID = ET.Lib.CommonData.Lists.ROCountryList
-                .FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDparentGuardian.Country?.ToLower())?.CountryID,
-              ExternalRegistrationID = KYCDDparentGuardian.ClientId
-            };
+              var authorisedRepresentative = new ET.Lib.Investors.Investor
+              {
+                FirstName = KYCDDparentGuardian.GivenName,
+                Surname = KYCDDparentGuardian.FamilyName,
+                EmailAddress = KYCDDparentGuardian.EmailAddress,
+                CellNo = KYCDDparentGuardian.CellNumber,
+                IDNo = KYCDDparentGuardian.IDNo,
+                InvestorTypeID = (int)CommonData.Enums.InvestorType.Individual,
+                Title = KYCDDparentGuardian.Title,
+                Gender = KYCDDparentGuardian.Sex,
+                BirthDate = KYCDDparentGuardian.Birthday,
+                TaxNumber = KYCDDparentGuardian.IncomeTaxNumber,
+                AddressLine1 = KYCDDparentGuardian.AddressLine1,
+                AddressLine2 = KYCDDparentGuardian.AddressLine2,
+                PostalCode = KYCDDparentGuardian.PostalCode,
+                City = KYCDDparentGuardian.AddressLevel2,
+                Suburb = KYCDDparentGuardian.AddressLevel4,
+                ProvinceID = ET.Lib.CommonData.Lists.ProvinceList
+                  .FirstOrDefault(c => c.ProvinceName.ToLower() == KYCDDparentGuardian.Province?.ToLower())?.ProvinceID,
+                CountryID = ET.Lib.CommonData.Lists.ROCountryList
+                  .FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDparentGuardian.Country?.ToLower())?.CountryID,
+                ExternalRegistrationID = KYCDDparentGuardian.ClientId
+              };
 
-            if (investor.ProvinceID == null || investor.CountryID == null)
-            {
-              WebError.LogError("KYCDDController", "", "Province or Country not found", KYCDDInvestor.PhysicalProvince, KYCDDInvestor.PhysicalCountry);
+              if (!authorisedRepresentative.InvestorCommunicationPreferenceList.Where(cp => cp.CommunicationPreferenceTypeID == (int)CommonData.Enums.CommunicationTypes.OTP).Any())
+              {
+                authorisedRepresentative.InvestorCommunicationPreferenceList.Add(new ET.Lib.Investors.InvestorCommunicationPreference
+                {
+                  CommunicationTypeID = (int)CommonData.Enums.CommunicationTypes.OTP,
+                  CommunicationPreferenceTypeID = (int)CommonData.Enums.CommunicationPreferenceType.Email,
+                });
+              }
+
+              if (investor.ProvinceID == null || investor.CountryID == null)
+              {
+                WebError.LogError("KYCDDController", "", "Province or Country not found", KYCDDInvestor.PhysicalProvince, KYCDDInvestor.PhysicalCountry);
+              }
+
+              var save = authorisedRepresentative.TrySave(typeof(InvestorList));
+              ET.Lib.Investors.Investor newAR = (ET.Lib.Investors.Investor)save.SavedObject;
+
+              // Fetch and save Authorised representative's documents
+              InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(newAR, KYCDDparentGuardian.ClientId);
+
+              // Create the Investor Link
+              var InvestorLink = new InvestorLink
+              {
+                InvestorID = newAR.InvestorID,
+                LinkedInvestorID = investor.InvestorID,
+                IsAuthorisedPerson = true,
+                Capacity = KYCDDparentGuardian.Capacity
+              };
+
+              InvestorLink.TrySave(typeof(InvestorLinkList));
             }
-
-            var save = authorisedRepresentative.TrySave(typeof(InvestorList));
-            ET.Lib.Investors.Investor newAR = (ET.Lib.Investors.Investor)save.SavedObject;
-
-            // Fetch and save Authorised representative's documents
-            InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(newAR, KYCDDparentGuardian.ClientId);
-
-            var InvestorLink = new InvestorLink
+            else
             {
-              InvestorID = newAR.InvestorID,
-              LinkedInvestorID = investor.InvestorID,
-              IsAuthorisedPerson = true,
-              Capacity = KYCDDparentGuardian.Capacity
-            };
+              existingAR.FirstName = KYCDDparentGuardian.GivenName;
+              existingAR.Surname = KYCDDparentGuardian.FamilyName;
+              existingAR.EmailAddress = KYCDDparentGuardian.EmailAddress;
+              existingAR.CellNo = KYCDDparentGuardian.CellNumber;
+              existingAR.IDNo = KYCDDparentGuardian.IDNo;
+              existingAR.Title = KYCDDparentGuardian.Title;
+              existingAR.Gender = KYCDDparentGuardian.Sex;
+              existingAR.BirthDate = KYCDDparentGuardian.Birthday;
+              existingAR.TaxNumber = KYCDDparentGuardian.IncomeTaxNumber;
+              existingAR.AddressLine1 = KYCDDparentGuardian.AddressLine1;
+              existingAR.AddressLine2 = KYCDDparentGuardian.AddressLine2;
+              existingAR.PostalCode = KYCDDparentGuardian.PostalCode;
+              existingAR.City = KYCDDparentGuardian.AddressLevel2;
+              existingAR.ProvinceID = ET.Lib.CommonData.Lists.ProvinceList
+                  .FirstOrDefault(c => c.ProvinceName.ToLower() == KYCDDparentGuardian.Province?.ToLower())?.ProvinceID;
+              existingAR.CountryID = ET.Lib.CommonData.Lists.ROCountryList
+                  .FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDparentGuardian.Country?.ToLower())?.CountryID;
+              existingAR.Suburb = KYCDDparentGuardian.AddressLevel4;
 
-            InvestorLink.TrySave(typeof(InvestorLinkList));
-          }
-          else
-          {
-            existingAR.FirstName = KYCDDparentGuardian.GivenName;
-            existingAR.Surname = KYCDDparentGuardian.FamilyName;
-            existingAR.EmailAddress = KYCDDparentGuardian.EmailAddress;
-            existingAR.CellNo = KYCDDparentGuardian.CellNumber;
-            existingAR.IDNo = KYCDDparentGuardian.IDNo;
-            existingAR.Title = KYCDDparentGuardian.Title;
-            existingAR.Gender = KYCDDparentGuardian.Sex;
-            existingAR.BirthDate = KYCDDparentGuardian.Birthday;
-            existingAR.TaxNumber = KYCDDparentGuardian.IncomeTaxNumber;
-            existingAR.AddressLine1 = KYCDDparentGuardian.AddressLine1;
-            existingAR.AddressLine2 = KYCDDparentGuardian.AddressLine2;
-            existingAR.PostalCode = KYCDDparentGuardian.PostalCode;
-            existingAR.City = KYCDDparentGuardian.AddressLevel2;
-            existingAR.ProvinceID = ET.Lib.CommonData.Lists.ProvinceList
-                .FirstOrDefault(c => c.ProvinceName.ToLower() == KYCDDparentGuardian.Province?.ToLower())?.ProvinceID;
-            existingAR.CountryID = ET.Lib.CommonData.Lists.ROCountryList
-                .FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDparentGuardian.Country?.ToLower())?.CountryID;
-            existingAR.Suburb = KYCDDparentGuardian.AddressLevel4;
+              if (existingAR.ProvinceID == null || existingAR.CountryID == null)
+              {
+                WebError.LogError("KYCDDController", "", "Province or Country not found", KYCDDparentGuardian.Province, KYCDDparentGuardian.Country);
+              }
 
-            if (existingAR.ProvinceID == null || existingAR.CountryID == null)
-            {
-              WebError.LogError("KYCDDController", "", "Province or Country not found", KYCDDparentGuardian.Province, KYCDDparentGuardian.Country);
+              existingAR.TrySave(typeof(InvestorList));
+
+              // Fetch and save Authorised representative's documents
+              InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(existingAR, existingAR.ExternalRegistrationID);
             }
-
-            existingAR.TrySave(typeof(InvestorList));
-
-            // Fetch and save Authorised representative's documents
-            InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(existingAR, existingAR.ExternalRegistrationID);
           }
         }
       }
@@ -398,6 +406,79 @@ namespace ET.Api.Controllers
           {
             bankDetails.BankDetailAuthorisedDate = DateTime.Now;
           }
+
+          /*
+           * Handling of minor and authorised representative:
+           * If the investor is a minor, the authorised representative will be the one that can log in and trade on behalf of the minor
+           * Therefore, we ensure the User record is linked to the authorised representative
+           * If the authorised representative was registered and verified previously, we create the investor link and leave the User record as is and set the User on the Minor to inactive
+           * If the authorised representative was created as part of the KYC DD registration process, we need to move the UserID from the minor's investor record to the authorised representative's investor record
+          */
+
+          if (investor.InvestorTypeID == (int)CommonData.Enums.InvestorType.Minor)
+          {
+            var AR = InvestorIntegration.GetAuthorisedRepresentativeForInvestor(investor.InvestorID);
+
+            if (AR == null)
+            {
+              var KYCDDparentGuardian = KYCDDInvestor.ParentGuardianInformation.FirstOrDefault();
+
+              var existingRegisteredInvestor = ET.Lib.Investors.InvestorList.GetInvestorList(KYCDDparentGuardian.IDNo, true)
+                .Where(c => c.InvestorStatusID == (int)CommonData.Enums.InvestorStatus.ReadyToInvest).FirstOrDefault();
+
+              if (existingRegisteredInvestor != null)
+              {
+                var InvestorLink = new InvestorLink
+                {
+                  InvestorID = existingRegisteredInvestor.InvestorID,
+                  LinkedInvestorID = investor.InvestorID,
+                  IsAuthorisedPerson = true,
+                  Capacity = KYCDDparentGuardian.Capacity
+                };
+
+                InvestorLink.TrySave(typeof(InvestorLinkList));
+
+                InvestorIntegration.DeactivateUser(investor.UserID);
+              }
+
+              break;
+            }
+            else
+            {
+              foreach (var doc in AR.InvestorDocumentList)
+              {
+                InvestorIntegration.AuthoriseDocumentFromKYCDD(doc.InvestorDocumentID, (int)ET.Lib.CallCentre.Documents.AuthTypes.Authorised, "", "", "", 1);
+              }
+
+              var ARpoliticalSensitivity = new ET.Lib.Investors.PoliticalSensitivity
+              {
+                InvestorID = AR.InvestorID,
+                AssociatedInd = false, // We don't have this information from KYCDD
+                IsFromKYCDD = true
+              };
+              AR.PoliticalSensitivityList.Add(politicalSensitivity);
+
+              // Mark Tax number as verified
+              AR.InvestorFICAStatusIDTaxNumber = (int)CommonData.Enums.InvestorFICAStatus.Approved;
+              AR.FicaVerified = true;
+
+              APIHelpers.AssertSaveResult(AR.TrySave());
+
+              Lib.Investors.Investor.UpdateInvestorStatusHistory(AR.InvestorID);
+
+              // Move the UserID from the minor to the authorised representative
+              var cProc = new Singular.CommandProc(
+                CommandText: "CmdProcs.cmdSwapInvestorUser",
+                new[] { "@RemoveFromInvestorID", "@MoveToInvestorID" },
+                new object[] { investor.InvestorID, AR.InvestorID })
+              {
+                FetchType = Singular.CommandProc.FetchTypes.None
+              };
+
+              cProc.Execute();
+            }
+          }
+
           break;
       }
 

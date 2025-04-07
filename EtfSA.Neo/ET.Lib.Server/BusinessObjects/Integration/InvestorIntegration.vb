@@ -1028,9 +1028,15 @@ Namespace Integration
 
     End Function
 
-
-
-
+    Public Shared Sub DeactivateUser(UserID As Integer?)
+      If UserID IsNot Nothing Then
+        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdDeactivateUser]")
+        cProc.Parameters.AddWithValue("@UserID", UserID)
+        cProc.CommandType = CommandType.StoredProcedure
+        cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+        cProc.Execute()
+      End If
+    End Sub
 
 #End Region
 #Region " Correspondence "
