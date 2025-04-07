@@ -60,7 +60,20 @@ namespace ET.Api.Controllers
         throw new HttpResponseException(HttpStatusCode.BadRequest);
       }
 
-      var investor = ET.Lib.Investors.InvestorList.GetInvestorList(KYCDDInvestor.ClientID, true).FirstOrDefault();
+      var investorList = InvestorList.GetInvestorList(KYCDDInvestor.ClientID, true);
+      ET.Lib.Investors.Investor investor = null;
+
+
+      // temp hack to get correct investor
+      if (investorList.Count > 1)
+      {
+        investor = investorList.OrderBy(c => c.InvestorID).First();
+      }
+      else
+      {
+        investor = investorList.FirstOrDefault();
+      }
+
 
       if (investor == null)
       {
@@ -86,6 +99,7 @@ namespace ET.Api.Controllers
           .FirstOrDefault(c => c.ProvinceName.ToLower() == KYCDDInvestor.PhysicalProvince?.ToLower())?.ProvinceID;
       investor.CountryID = ET.Lib.CommonData.Lists.ROCountryList
           .FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDInvestor.PhysicalCountry?.ToLower())?.CountryID;
+      investor.Suburb = KYCDDInvestor.PhysicalSuburb;
 
       if (investor.ProvinceID == null || investor.CountryID == null)
       {
@@ -106,7 +120,8 @@ namespace ET.Api.Controllers
           BankAccountTypeID = ET.Lib.CommonData.Lists.BankAccountTypeList
                 .FirstOrDefault(c => c.BankAccountTypeName.ToLower() == KYCDDInvestor.AccountType.ToLower())?.BankAccountTypeID,
           BranchCode = KYCDDInvestor.BankBranchCode.Replace(" ", ""),
-          AccountNo = KYCDDInvestor.BankAccountNumber.Replace(" ", "")
+          AccountNo = KYCDDInvestor.BankAccountNumber.Replace(" ", ""),
+          BankDetailVerificationType = CommonData.Enums.BankDetailVerificationType.KYCDD
         };
 
         if (investorBankDetail.BankID != null &&
@@ -117,7 +132,7 @@ namespace ET.Api.Controllers
 
           bool exists = investor.InvestorBankDetailList.Any(existing =>
               existing.BankID == investorBankDetail.BankID &&
-              existing.FirstName == investorBankDetail.FirstName &&
+              string.Equals(StringHelper.NormalizeSpaces(existing.AccountName), investorBankDetail.FirstName, StringComparison.OrdinalIgnoreCase) &&
               existing.BankAccountTypeID == investorBankDetail.BankAccountTypeID &&
               existing.BranchCode == investorBankDetail.BranchCode &&
               existing.AccountNo == investorBankDetail.AccountNo);
@@ -146,7 +161,8 @@ namespace ET.Api.Controllers
             .FirstOrDefault(c => c.BankAccountTypeName.ToLower() == kycddThirdPartyBank.AccountType?.ToLower())?.BankAccountTypeID,
           BranchCode = kycddThirdPartyBank.BankBranchCode?.Replace(" ", ""),
           AccountNo = kycddThirdPartyBank.BankAccountNumber?.Replace(" ", ""),
-          ThirdPartyIDNo = kycddThirdPartyBank.NationalID
+          ThirdPartyIDNo = kycddThirdPartyBank.NationalID,
+          BankDetailVerificationType = CommonData.Enums.BankDetailVerificationType.KYCDD
         };
 
         if (thirdpartyBankDetail.BankID != null && !string.IsNullOrEmpty(thirdpartyBankDetail.FirstName)
@@ -156,7 +172,7 @@ namespace ET.Api.Controllers
 
           bool exists = investor.InvestorBankDetailList.Any(existing =>
             existing.BankID == thirdpartyBankDetail.BankID &&
-            existing.FirstName == thirdpartyBankDetail.FirstName &&
+            string.Equals(StringHelper.NormalizeSpaces(existing.AccountName), thirdpartyBankDetail.FirstName, StringComparison.OrdinalIgnoreCase) &&
             existing.BankAccountTypeID == thirdpartyBankDetail.BankAccountTypeID &&
             existing.BranchCode == thirdpartyBankDetail.BranchCode &&
             existing.AccountNo == thirdpartyBankDetail.AccountNo &&
@@ -207,99 +223,182 @@ namespace ET.Api.Controllers
         }
       }
 
-      if (KYCDDInvestor.Step.ToLower() == "awaiting_review")
+      if (!String.IsNullOrEmpty(KYCDDInvestor.RegisteredForTaxInAnotherCountry))
       {
-        investor.ExternalRegistrationStepID = (int)CommonData.Enums.ExternalRegistrationStep.AwaitingReview;
-
-        // Mark all portfolios as accepted
-        var investorPortfolioList = Lib.Investors.PortfolioList.GetPortfolioList(investor.InvestorID);
-
-        foreach (var portfolio in investorPortfolioList)
+        if (KYCDDInvestor.RegisteredForTaxInAnotherCountry.Equals("yes", StringComparison.OrdinalIgnoreCase))
         {
-          portfolio.TermsAcceptedDate = DateTime.Now;
+          var investorTaxRegisteredCountry = CommonData.Lists.ROCountryList.FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDInvestor.TaxRegisteredCountry.ToLower());
+
+          if (investorTaxRegisteredCountry == null)
+          {
+            WebError.LogError("KYCDDController", "", "Foreign Tax details not saved", "Country not found", KYCDDInvestor.TaxRegisteredCountry);
+            throw new HttpResponseException(HttpStatusCode.BadRequest);
+          }
+          else
+          {
+            bool exists = investor.InvestorForeignTaxList.Any(foreignTax =>
+              foreignTax.CountryID == investorTaxRegisteredCountry.CountryID && foreignTax.TaxNumber == KYCDDInvestor.ForeignTaxNumber);
+
+            if (!exists)
+            {
+              var investorForeignTax = new Lib.Investors.InvestorForeignTax()
+              {
+                CountryID = investorTaxRegisteredCountry.CountryID,
+                TaxNumber = KYCDDInvestor.ForeignTaxNumber
+              };
+
+              investor.InvestorForeignTaxList.Add(investorForeignTax);
+            }
+          }
         }
-        investorPortfolioList.TrySave();
-      }
-
-      if (KYCDDInvestor.Step.ToLower() == "passed")
-      {
-
-        investor.ExternalRegistrationStepID = (int)CommonData.Enums.ExternalRegistrationStep.Passed;
-
-        foreach (var doc in investorDocs)
+        else
         {
-          InvestorIntegration.AuthoriseDocumentFromKYCDD(doc.InvestorDocumentID, (int)ET.Lib.CallCentre.Documents.AuthTypes.Authorised, "", "", "", 1);
+          investor.InvestorForeignTaxList.Clear();
         }
-
-        // Mark as not politically exposed
-        var politicalSensitivity = new ET.Lib.Investors.PoliticalSensitivity
-        {
-          InvestorID = investor.InvestorID,
-          AssociatedInd = false, // We don't have this information from KYCDD
-          IsFromKYCDD = true
-        };
-
-        investor.PoliticalSensitivityList.Add(politicalSensitivity);
-
-        // Mark Tax number as verified
-        investor.InvestorFICAStatusIDTaxNumber = (int)CommonData.Enums.InvestorFICAStatus.Approved;
-        investor.FicaVerified = true;
-
-        // Mark bank details as verified
-        var bankDetails = investor.InvestorBankDetailList.Where(c => !c.OldInd).ToList().First();
-        bankDetails.BankDetailAuthorisedDate = DateTime.Now;
       }
 
       if (KYCDDInvestor.ParentGuardianInformation != null)
       {
-        // This means that the registered investor is a minor.
-        // The parent (authorised representative) needs to be the investor that can log in, the minor should be the linked investor
-        // Sets the external registration and User ID of Authorised Representative to that of the minor, to allow parent to log in
+        /*
+         - This means that the registering investor is a minor.
+         - The parent (authorised representative) needs to be the investor that can log in, the minor should be the linked investor
+         - Sets the external registration and User ID of Authorised Representative to that of the minor, to allow parent to log in
+         - There can only be one authorised representative for a minor
+        */
 
         var KYCDDparentGuardian = KYCDDInvestor.ParentGuardianInformation.FirstOrDefault();
 
-        var authorisedRepresentative = new ET.Lib.Investors.Investor
+        if (KYCDDparentGuardian.ClientId != null && KYCDDparentGuardian.ClientId != Guid.Empty && KYCDDparentGuardian.IDNo != null)
         {
-          FirstName = KYCDDparentGuardian.GivenName,
-          Surname = KYCDDparentGuardian.FamilyName,
-          EmailAddress = KYCDDparentGuardian.EmailAddress,
-          CellNo = KYCDDparentGuardian.CellNumber,
-          IDNo = KYCDDparentGuardian.RsaIdNumber,
-          Title = KYCDDparentGuardian.Title,
-          Gender = KYCDDparentGuardian.Sex,
-          BirthDate = KYCDDparentGuardian.Birthday,
-          TaxNumber = KYCDDparentGuardian.IncomeTaxNumber,
-          AddressLine1 = KYCDDparentGuardian.AddressLine1,
-          AddressLine2 = KYCDDparentGuardian.AddressLine2,
-          PostalCode = KYCDDparentGuardian.PostalCode,
-          City = KYCDDparentGuardian.AddressLevel2,
-          Suburb = KYCDDparentGuardian.AddressLevel4,
-          ProvinceID = ET.Lib.CommonData.Lists.ProvinceList
-             .FirstOrDefault(c => c.ProvinceName.ToLower() == KYCDDparentGuardian.Province?.ToLower())?.ProvinceID,
-          CountryID = ET.Lib.CommonData.Lists.ROCountryList
-            .FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDparentGuardian.Country?.ToLower())?.CountryID,
-          ExternalRegistrationID = KYCDDInvestor.ClientID
-        };
 
-        if (investor.ProvinceID == null || investor.CountryID == null)
-        {
-          WebError.LogError("KYCDDController", "", "Province or Country not found", KYCDDInvestor.PhysicalProvince, KYCDDInvestor.PhysicalCountry);
+          var existingAR = InvestorIntegration.GetAuthorisedRepresentativeForInvestor(investor.InvestorID);
+
+          if (existingAR == null)
+          {
+            var authorisedRepresentative = new ET.Lib.Investors.Investor
+            {
+              FirstName = KYCDDparentGuardian.GivenName,
+              Surname = KYCDDparentGuardian.FamilyName,
+              EmailAddress = KYCDDparentGuardian.EmailAddress,
+              CellNo = KYCDDparentGuardian.CellNumber,
+              IDNo = KYCDDparentGuardian.IDNo,
+              Title = KYCDDparentGuardian.Title,
+              Gender = KYCDDparentGuardian.Sex,
+              BirthDate = KYCDDparentGuardian.Birthday,
+              TaxNumber = KYCDDparentGuardian.IncomeTaxNumber,
+              AddressLine1 = KYCDDparentGuardian.AddressLine1,
+              AddressLine2 = KYCDDparentGuardian.AddressLine2,
+              PostalCode = KYCDDparentGuardian.PostalCode,
+              City = KYCDDparentGuardian.AddressLevel2,
+              Suburb = KYCDDparentGuardian.AddressLevel4,
+              ProvinceID = ET.Lib.CommonData.Lists.ProvinceList
+                .FirstOrDefault(c => c.ProvinceName.ToLower() == KYCDDparentGuardian.Province?.ToLower())?.ProvinceID,
+              CountryID = ET.Lib.CommonData.Lists.ROCountryList
+                .FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDparentGuardian.Country?.ToLower())?.CountryID,
+              ExternalRegistrationID = KYCDDparentGuardian.ClientId
+            };
+
+            if (investor.ProvinceID == null || investor.CountryID == null)
+            {
+              WebError.LogError("KYCDDController", "", "Province or Country not found", KYCDDInvestor.PhysicalProvince, KYCDDInvestor.PhysicalCountry);
+            }
+
+            var save = authorisedRepresentative.TrySave(typeof(InvestorList));
+            ET.Lib.Investors.Investor newAR = (ET.Lib.Investors.Investor)save.SavedObject;
+
+            // Fetch and save Authorised representative's documents
+            InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(newAR, KYCDDparentGuardian.ClientId);
+
+            var InvestorLink = new InvestorLink
+            {
+              InvestorID = newAR.InvestorID,
+              LinkedInvestorID = investor.InvestorID,
+              IsAuthorisedPerson = true,
+              Capacity = KYCDDparentGuardian.Capacity
+            };
+
+            InvestorLink.TrySave(typeof(InvestorLinkList));
+          }
+          else
+          {
+            existingAR.FirstName = KYCDDparentGuardian.GivenName;
+            existingAR.Surname = KYCDDparentGuardian.FamilyName;
+            existingAR.EmailAddress = KYCDDparentGuardian.EmailAddress;
+            existingAR.CellNo = KYCDDparentGuardian.CellNumber;
+            existingAR.IDNo = KYCDDparentGuardian.IDNo;
+            existingAR.Title = KYCDDparentGuardian.Title;
+            existingAR.Gender = KYCDDparentGuardian.Sex;
+            existingAR.BirthDate = KYCDDparentGuardian.Birthday;
+            existingAR.TaxNumber = KYCDDparentGuardian.IncomeTaxNumber;
+            existingAR.AddressLine1 = KYCDDparentGuardian.AddressLine1;
+            existingAR.AddressLine2 = KYCDDparentGuardian.AddressLine2;
+            existingAR.PostalCode = KYCDDparentGuardian.PostalCode;
+            existingAR.City = KYCDDparentGuardian.AddressLevel2;
+            existingAR.ProvinceID = ET.Lib.CommonData.Lists.ProvinceList
+                .FirstOrDefault(c => c.ProvinceName.ToLower() == KYCDDparentGuardian.Province?.ToLower())?.ProvinceID;
+            existingAR.CountryID = ET.Lib.CommonData.Lists.ROCountryList
+                .FirstOrDefault(c => c.ISOCode.ToLower() == KYCDDparentGuardian.Country?.ToLower())?.CountryID;
+            existingAR.Suburb = KYCDDparentGuardian.AddressLevel4;
+
+            if (existingAR.ProvinceID == null || existingAR.CountryID == null)
+            {
+              WebError.LogError("KYCDDController", "", "Province or Country not found", KYCDDparentGuardian.Province, KYCDDparentGuardian.Country);
+            }
+
+            existingAR.TrySave(typeof(InvestorList));
+
+            // Fetch and save Authorised representative's documents
+            InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(existingAR, existingAR.ExternalRegistrationID);
+          }
         }
+      }
 
-        var save = authorisedRepresentative.TrySave(typeof(InvestorList));
-        ET.Lib.Investors.Investor newAR = (ET.Lib.Investors.Investor)save.SavedObject;
+      switch (KYCDDInvestor.Step.ToLower())
+      {
+        case "incomplete":
+          investor.ExternalRegistrationStepID = (int)CommonData.Enums.ExternalRegistrationStep.Incomplete;
+          break;
 
-        // Fetch and save Authorised representative's documents
-        InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(newAR, KYCDDparentGuardian.ClientId);
+        case "awaiting_review":
+          investor.ExternalRegistrationStepID = (int)CommonData.Enums.ExternalRegistrationStep.AwaitingReview;
 
-        var InvestorLink = new InvestorLink
-        {
-          InvestorID = newAR.InvestorID,
-          LinkedInvestorID = investor.InvestorID,
-          IsAuthorisedPerson = true
-        };
+          // Mark all portfolios as accepted
+          var investorPortfolioList = Lib.Investors.PortfolioList.GetPortfolioList(investor.InvestorID);
+          foreach (var portfolio in investorPortfolioList)
+          {
+            portfolio.TermsAcceptedDate = DateTime.Now;
+          }
+          investorPortfolioList.TrySave();
+          break;
 
-        InvestorLink.TrySave(typeof(InvestorLinkList));
+        case "passed":
+          investor.ExternalRegistrationStepID = (int)CommonData.Enums.ExternalRegistrationStep.Passed;
+
+          foreach (var doc in investorDocs)
+          {
+            InvestorIntegration.AuthoriseDocumentFromKYCDD(doc.InvestorDocumentID, (int)ET.Lib.CallCentre.Documents.AuthTypes.Authorised, "", "", "", 1);
+          }
+
+          // Mark as not politically exposed
+          var politicalSensitivity = new ET.Lib.Investors.PoliticalSensitivity
+          {
+            InvestorID = investor.InvestorID,
+            AssociatedInd = false, // We don't have this information from KYCDD
+            IsFromKYCDD = true
+          };
+          investor.PoliticalSensitivityList.Add(politicalSensitivity);
+
+          // Mark Tax number as verified
+          investor.InvestorFICAStatusIDTaxNumber = (int)CommonData.Enums.InvestorFICAStatus.Approved;
+          investor.FicaVerified = true;
+
+          // Mark bank details as verified
+          var bankDetails = investor.InvestorBankDetailList.FirstOrDefault(c => !c.OldInd);
+          if (bankDetails != null)
+          {
+            bankDetails.BankDetailAuthorisedDate = DateTime.Now;
+          }
+          break;
       }
 
       APIHelpers.AssertSaveResult(investor.TrySave());

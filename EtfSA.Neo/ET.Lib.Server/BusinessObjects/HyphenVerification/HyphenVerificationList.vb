@@ -1,9 +1,5 @@
 ﻿' Generated 06 Apr 2016 09:28 - Singular Systems Object Generator Version 2.2.677
-Imports Csla
-Imports Csla.Serialization
 Imports Csla.Data
-Imports System.ComponentModel
-Imports System.ComponentModel.DataAnnotations
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
 #End If

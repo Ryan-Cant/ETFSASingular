@@ -1807,6 +1807,18 @@ Namespace Integration
 
     End Sub
 
+    Public Shared Function GetAuthorisedRepresentativeForInvestor(InvestorID As Integer) As ET.Lib.Investors.Investor
+      Dim InvestorLink = Investors.InvestorLinkList.GetInvestorLinkList(InvestorID:=Nothing, LinkedInvestorID:=InvestorID)?.Where(Function(c) c.IsAuthorisedPerson).FirstOrDefault()
+
+      If InvestorLink Is Nothing Then
+        Return Nothing
+      Else
+        Dim AuthorisedRepresentative = Investors.InvestorList.GetInvestorList(InvestorLink.InvestorID).FirstOrDefault()
+        Return AuthorisedRepresentative
+      End If
+
+    End Function
+
 #End Region
 
 #End Region

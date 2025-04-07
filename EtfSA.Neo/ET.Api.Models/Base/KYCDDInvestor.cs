@@ -106,6 +106,9 @@ namespace ET.Api.Models
     [JsonProperty("physical_city")]
     public string PhysicalCity { get; set; }
 
+    [JsonProperty("physical_suburb")]
+    public string PhysicalSuburb { get; set; }
+
     [JsonProperty("physical_province")]
     public string PhysicalProvince { get; set; }
 
@@ -195,6 +198,9 @@ namespace ET.Api.Models
     [JsonProperty("occupation")]
     public string Occupation { get; set; }
 
+    [JsonProperty("capacity")]
+    public string Capacity { get; set; }
+
     [JsonProperty("email_address")]
     public string EmailAddress { get; set; }
 
@@ -207,8 +213,8 @@ namespace ET.Api.Models
     [JsonProperty("home_number")]
     public string HomeNumber { get; set; }
 
-    [JsonProperty("rsa_id_number")]
-    public string RsaIdNumber { get; set; }
+    [JsonProperty("national_id")]
+    public string IDNo { get; set; }
 
     [JsonProperty("bday")]
     public DateTime? Birthday { get; set; }

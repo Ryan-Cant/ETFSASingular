@@ -43,6 +43,8 @@ Namespace Investors
     <Serializable()>
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
+      Public Property InvestorID As Integer?
+      Public Property LinkedInvestorID As Integer?
 
       Public Sub New()
 
@@ -63,9 +65,9 @@ Namespace Investors
 
     End Sub
 
-    Public Shared Function GetInvestorLinkList() As InvestorLinkList
+    Public Shared Function GetInvestorLinkList(InvestorID As Integer?, LinkedInvestorID As Integer?) As InvestorLinkList
 
-      Return DataPortal.Fetch(Of InvestorLinkList)(New Criteria())
+      Return DataPortal.Fetch(Of InvestorLinkList)(New Criteria() With {.InvestorID = InvestorID, .LinkedInvestorID = LinkedInvestorID})
 
     End Function
 
@@ -88,6 +90,8 @@ Namespace Investors
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getInvestorLinkList"
+            cm.Parameters.AddWithValue("@InvestorID", Singular.Misc.ZeroDBNull(crit.InvestorID))
+            cm.Parameters.AddWithValue("@LinkedInvestorID", Singular.Misc.ZeroDBNull(crit.LinkedInvestorID))
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

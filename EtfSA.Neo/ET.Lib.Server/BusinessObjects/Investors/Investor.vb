@@ -734,6 +734,16 @@ Namespace Investors
       End Get
     End Property
 
+    Public Shared InvestorLinkListProperty As PropertyInfo(Of InvestorLinkList) = RegisterProperty(Of InvestorLinkList)(Function(c) c.InvestorLinkList, "Investor Link List")
+    Public ReadOnly Property InvestorLinkList() As InvestorLinkList
+      Get
+        If GetProperty(InvestorLinkListProperty) Is Nothing Then
+          LoadProperty(InvestorLinkListProperty, InvestorLinkList.NewInvestorLinkList())
+        End If
+        Return GetProperty(InvestorLinkListProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
