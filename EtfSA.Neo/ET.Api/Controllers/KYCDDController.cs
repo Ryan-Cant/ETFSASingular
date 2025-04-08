@@ -196,7 +196,7 @@ namespace ET.Api.Controllers
 
         foreach (var portfolioType in requiredPortfolioTypesIndividual)
         {
-          // check if authorisedRepresentative has selected the relevant portfolio and create it
+          // check if investor has selected the relevant portfolio and create it
           if (!investorPortfolioList.Any(p => p.PortfolioTypeID == (int)portfolioType) && KYCDDInvestor.PortfolioTypesSelection.Any(c => StringHelper.CompareIgnoreCaseAndSpaces(c.ToString(), portfolioType.ToString())))
           {
             var newPortfolio = new ET.Lib.Investors.Portfolio
