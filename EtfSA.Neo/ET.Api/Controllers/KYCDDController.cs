@@ -17,14 +17,14 @@ namespace ET.Api.Controllers
   public class KYCDDController : ApiController
   {
     /// <summary>
-    /// Updates a registered authorisedRepresentative's details
+    /// Updates a registered investor's details
     /// </summary>
     [HttpPost]
     [AllowAnonymous]
-    // [AuthorizeXSignature256]
-    [System.Web.Http.Route("update-investor")]
+    [Route("update-investor")]
     public async Task<APIResponse> UpdateInvestorIndividual()
     {
+      // TODO: Add generic authorisation filter
       if (!Request.Headers.Contains("X-Signature-SHA256"))
       {
         throw new HttpResponseException(HttpStatusCode.Unauthorized);
@@ -428,6 +428,7 @@ namespace ET.Api.Controllers
 
               if (existingRegisteredInvestor != null)
               {
+                // Authorised representative was already registered and verified. Create Investor Link and deactivate minor's User record.
                 var InvestorLink = new InvestorLink
                 {
                   InvestorID = existingRegisteredInvestor.InvestorID,
@@ -445,28 +446,8 @@ namespace ET.Api.Controllers
             }
             else
             {
-              foreach (var doc in AR.InvestorDocumentList)
-              {
-                InvestorIntegration.AuthoriseDocumentFromKYCDD(doc.InvestorDocumentID, (int)ET.Lib.CallCentre.Documents.AuthTypes.Authorised, "", "", "", 1);
-              }
-
-              var ARpoliticalSensitivity = new ET.Lib.Investors.PoliticalSensitivity
-              {
-                InvestorID = AR.InvestorID,
-                AssociatedInd = false, // We don't have this information from KYCDD
-                IsFromKYCDD = true
-              };
-              AR.PoliticalSensitivityList.Add(politicalSensitivity);
-
-              // Mark Tax number as verified
-              AR.InvestorFICAStatusIDTaxNumber = (int)CommonData.Enums.InvestorFICAStatus.Approved;
-              AR.FicaVerified = true;
-
-              APIHelpers.AssertSaveResult(AR.TrySave());
-
-              Lib.Investors.Investor.UpdateInvestorStatusHistory(AR.InvestorID);
-
               // Move the UserID from the minor to the authorised representative
+              // Authorised representative will be verified separately
               var cProc = new Singular.CommandProc(
                 CommandText: "CmdProcs.cmdSwapInvestorUser",
                 new[] { "@RemoveFromInvestorID", "@MoveToInvestorID" },
@@ -491,10 +472,10 @@ namespace ET.Api.Controllers
 
     [HttpPost]
     [AllowAnonymous]
-    // [AuthorizeXSignature256]
-    [System.Web.Http.Route("update-investor-legal-entity")] // TODO: change the webhook address.
+    [Route("update-investor-legal-entity")]
     public async Task<APIResponse> UpdateInvestorLegalEntity()
     {
+      // TODO: Add generic authorisation filter
       if (!Request.Headers.Contains("X-Signature-SHA256"))
       {
         throw new HttpResponseException(HttpStatusCode.Unauthorized);
@@ -555,15 +536,13 @@ namespace ET.Api.Controllers
       authorisedRepresentative.TaxNumber = legalEntityAuthorisedRepresentative.IncomeTaxNumber;
       authorisedRepresentative.AddressLine1 = legalEntityAuthorisedRepresentative.AddressLine1;
       authorisedRepresentative.AddressLine2 = legalEntityAuthorisedRepresentative.AddressLine2;
-      // authorisedRepresentative.AddressLine3 = legalEntityAuthorisedRepresentative.AddressLine2; 
       authorisedRepresentative.PostalCode = legalEntityAuthorisedRepresentative.PostalCode;
-      // authorisedRepresentative.City = legalEntityAuthorisedRepresentative.city;
       authorisedRepresentative.ProvinceID = ET.Lib.CommonData.Lists.ProvinceList
           .FirstOrDefault(c => c.ProvinceName.ToLower() == legalEntityAuthorisedRepresentative.Province?.ToLower())?.ProvinceID;
       authorisedRepresentative.CountryID = ET.Lib.CommonData.Lists.ROCountryList
           .FirstOrDefault(c => c.ISOCode.ToLower() == legalEntityAuthorisedRepresentative.Country?.ToLower())?.CountryID;
 
-      // Populate company data
+      // TODO: Populate company data
 
 
       return new APIResponse { Success = true };

@@ -988,7 +988,7 @@ Namespace Investors
 
       If Me.IsNew Then
         cm.Parameters.AddWithValue("@RecordUID", Guid)
-        cm.Parameters.AddWithValue("@UserID", Singular.Misc.ZeroNothingDBNull(InvestorTypeID))
+        cm.Parameters.AddWithValue("@UserID", Singular.Misc.ZeroNothingDBNull(UserID))
       End If
 
       Dim birthDateFromIDNumber = Singular.Misc.IDNumber.GetBirthDateFromIDNumber(IDNo)
