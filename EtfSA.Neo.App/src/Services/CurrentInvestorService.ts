@@ -80,7 +80,9 @@ export default class CurrentInvestorService extends ModelBase {
         // Fetch the linked investor's data from the backen
         sessionStorage.setItem("currentInvestorID", linkedInvestorID.toString());
         this.investorData!.selectedPortfolio = this.investorData!.investor?.portfolioList[0] ?? null;
-        this._investorData = new AppInvestorData(linkedInvestorID);
+        if (this.investorData && this.investorData.accountInformationVM) {
+            this.investorData.accountInformationVM.investorId = linkedInvestorID;
+        }
 
         await this.investorData!.clearInvestorPortfolio();
         await this.investorData!.fetchInvestor(linkedInvestorID);
