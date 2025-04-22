@@ -15,6 +15,7 @@ Namespace Trades
 #Region " Properties and Methods "
 
 #Region " Properties "
+    Public InvestorID As Integer
 
     'Set to True when creating a sale, to ensure that the availabale balance is checked bofore saving. And to Apply 90% trade threshold.
     Public ProcessBalanceCheck As Boolean = False
@@ -57,7 +58,7 @@ Namespace Trades
       Set(ByVal Value As Integer?)
         SetProperty(InstrumentIDProperty, Value)
         If ProcessBalanceCheck AndAlso Not IsNothing(Singular.Misc.ZeroNothing(Value)) Then
-          GlobalInstrumentBalance = Integration.InvestorIntegration.GetGlobalInstrumentBalance(Me.GetParent.PortfolioID, Value)
+          GlobalInstrumentBalance = Integration.InvestorIntegration.GetGlobalInstrumentBalance(Me.GetParent.PortfolioID, Value, Me.InvestorID)
         End If
       End Set
     End Property

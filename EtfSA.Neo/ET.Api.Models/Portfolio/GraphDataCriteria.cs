@@ -1,12 +1,12 @@
-﻿namespace ET.Api.Models
-{
-  using System;
-  using System.Collections.Generic;
-  using System.Text;
-  using ET.Api.Models.Enums;
+﻿using System;
+using ET.Api.Models.Enums;
 
+namespace ET.Api.Models
+{
   public class GraphDataCriteria
   {
+    public int InvestorID { get; set; }
+
     public DateTime FromDate { get; set; }
 
     public DateTime ToDate { get; set; }

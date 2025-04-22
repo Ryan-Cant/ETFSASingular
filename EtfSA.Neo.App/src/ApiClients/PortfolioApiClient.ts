@@ -50,7 +50,7 @@ export interface IPortfolioApiClient {
     /**
      * Returns the specified Portfolio's balance from Global based on the PortfolioTypeID supplied.
      */
-    getPortfolioBalance(portfolioTypeId: number): AxiosPromise<Model.PlainTrackedObject<PortfolioBalance>>;
+    getPortfolioBalance(portfolioTypeId: number, investorId?: number): AxiosPromise<Model.PlainTrackedObject<PortfolioBalance>>;
 
     getGraphData(portfolioTypeId: number, criteria: Model.PartialPlainNonTrackedObject<GraphDataCriteria>): AxiosPromise<Model.PlainTrackedObject<GraphData>>;
 
@@ -95,8 +95,9 @@ export default class PortfolioApiClient extends Data.ApiClientBase implements IP
         return this.axios.post(`${this.apiPath}/open-portfolio`, PortfolioSign)
     }
 
-    public getPortfolioBalance(portfolioTypeId: number): AxiosPromise<Model.PlainTrackedObject<PortfolioBalance>> {
-        return this.axios.get(`${this.apiPath}/balance/${portfolioTypeId}`);
+    public getPortfolioBalance(portfolioTypeId: number, investorId?: number): AxiosPromise<Model.PlainTrackedObject<PortfolioBalance>> {
+        const url = investorId ? `${this.apiPath}/balance/${portfolioTypeId}/${investorId}` : `${this.apiPath}/balance/${portfolioTypeId}`;
+        return this.axios.get(url);
     }
 
     public getGraphData(portfolioTypeId: number, criteria: Model.PartialPlainNonTrackedObject<GraphDataCriteria>): AxiosPromise<Model.PlainTrackedObject<GraphData>> {

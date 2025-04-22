@@ -1,13 +1,12 @@
-﻿namespace ET.Api.Controllers
-{
-  using System;
-  using System.Collections.Generic;
-  using System.Linq;
-  using System.Net;
-  using System.Web.Http;
-  using ET.Api.Models;
-  using ET.Api.Models.Base;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Web.Http;
+using ET.Api.Models;
 
+namespace ET.Api.Controllers
+{
   [RoutePrefix("api/portfolio")]
   public class PortfolioController : APIControllerBase<ET.Lib.Investors.Portfolio, ET.Lib.Investors.PortfolioList, Portfolio>
   {
@@ -174,9 +173,83 @@
     [Route("balance/{portfolioTypeId}")]
     public Models.PortfolioBalance GetPortfolioBalance([FromUri] int portfolioTypeId)
     {
-      var investorId = Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID;
-      var portfolioLookup = Lib.Investors.InvestorPortfolioLookup.Fetch(investorId.Value, portfolioTypeId);
-      var contract = Lib.API.GlobalAPI.Contract.GetContractSummary(portfolioTypeId);
+      var resolvedInvestorId = Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID;
+
+      //if (resolvedInvestorId != null && resolvedInvestorId != investorId)
+      //{
+      //  if (InvestorIntegration.InvestorAuthorisedToTrade(resolvedInvestorId, investorId))
+      //  {
+      //    resolvedInvestorId = investorId;
+      //  }
+      //  else
+      //  {
+      //    throw new System.Web.HttpException(500, $"An error has occurred. Please try again. If the error persists, please contact an administrator.");
+      //  }
+      //}
+
+      var investor = ET.Lib.Investors.InvestorList.GetInvestorList(resolvedInvestorId, false).FirstOrDefault();
+      var portfolioLookup = Lib.Investors.InvestorPortfolioLookup.Fetch(investor.InvestorID, portfolioTypeId);
+      var contract = Lib.API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, portfolioTypeId);
+
+      var InvestorPortfolioBalance = ET.Lib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(portfolioLookup, contract);
+      var PortfolioBalance = new Models.PortfolioBalance();
+      APIHelpers.BuildModelFromObject(PortfolioBalance, InvestorPortfolioBalance);
+
+      if (PortfolioBalance != null)
+      {
+        PortfolioBalance.PortfolioID = portfolioLookup.PortfolioID;
+        PortfolioBalance.PortfolioTypeID = portfolioLookup.PortfolioTypeID;
+
+        var instrumentIndex = Lib.CommonData.Lists.InstrumentList.IndexByInstrumentCode;
+
+        foreach (var instrumentBalance in InvestorPortfolioBalance.Instruments)
+        {
+          var balanceModel = new Models.PortfolioBalance.PortfolioInstrumentBalance();
+          APIHelpers.BuildModelFromObject(balanceModel, instrumentBalance);
+          if (instrumentIndex.TryGetValue(instrumentBalance.InstrumentCode, out var instrument))
+          {
+            balanceModel.HasTradeCosts = instrument.HasTradeCosts;
+            balanceModel.AssetClassId = instrument.AssetClassID;
+            balanceModel.RegionId = instrument.RegionID;
+            balanceModel.InstrumentProviderId = instrument.InstrumentProviderID;
+            balanceModel.InstrumentID = instrument.InstrumentID;
+            balanceModel.IsTradeable = instrument.IsTradeable;
+            balanceModel.UnderlyingInstrumentsCount = instrument.UnderlyingInstrumentsCount;
+          }
+
+          PortfolioBalance.Instruments.Add(balanceModel);
+        }
+      }
+
+      return PortfolioBalance;
+    }
+
+    /// <summary>
+    /// Returns the specified Portfolio's balance from Global based on the PortfolioTypeID supplied.
+    /// </summary>
+    [HttpGet]
+    [Route("balance/{portfolioTypeId}/{investorId}")]
+    public Models.PortfolioBalance GetPortfolioBalance([FromUri] int portfolioTypeId, [FromUri] int investorId)
+    {
+      var resolvedInvestorId = Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID;
+
+      //if (resolvedInvestorId != null && resolvedInvestorId != investorId)
+      //{
+      //  if (InvestorIntegration.InvestorAuthorisedToTrade(resolvedInvestorId, investorId))
+      //  {
+      //    resolvedInvestorId = investorId;
+      //  }
+      //  else
+      //  {
+      //    throw new System.Web.HttpException(500, $"An error has occurred. Please try again. If the error persists, please contact an administrator.");
+      //  }
+      //}
+
+      resolvedInvestorId = investorId;
+
+      var investor = ET.Lib.Investors.InvestorList.GetInvestorList(resolvedInvestorId, false).FirstOrDefault();
+      var portfolioLookup = Lib.Investors.InvestorPortfolioLookup.Fetch(investor.InvestorID, portfolioTypeId);
+      var contract = Lib.API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, portfolioTypeId);
 
       var InvestorPortfolioBalance = ET.Lib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(portfolioLookup, contract);
       var PortfolioBalance = new Models.PortfolioBalance();
@@ -215,7 +288,7 @@
     [Route("graph-data/{portfolioTypeId}")]
     public GraphData GetGraphData([FromUri] GraphDataCriteria criteria, [FromUri] int portfolioTypeId)
     {
-      var contract = Lib.API.GlobalAPI.Contract.GetContractSummary(portfolioTypeId);
+      var contract = ET.Lib.API.GlobalAPI.Contract.GetInvestorContractSummary(criteria.InvestorID, portfolioTypeId);
 
       if (contract != null)
       {

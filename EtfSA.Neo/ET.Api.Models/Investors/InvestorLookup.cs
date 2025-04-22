@@ -20,6 +20,8 @@ namespace ET.Api.Models.Investors
 
     public List<InvestorLinkedPortfolioLookup> PortfolioList { get; } = new List<InvestorLinkedPortfolioLookup>();
 
+    public List<LinkedInvestorLookup> LinkedInvestorList { get; } = new List<LinkedInvestorLookup>();
+
     public int ExternalRegistrationStepID { get; set; }
   }
 }

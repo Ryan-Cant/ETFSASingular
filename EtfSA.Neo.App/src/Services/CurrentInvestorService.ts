@@ -9,7 +9,8 @@ import AppPortfolioData from '../Models/Portfolio/AppPortfolioData';
 @NeoModel
 export default class CurrentInvestorService extends ModelBase {
 
-    constructor(private authenticationService = AppService.get(Types.Services.AppAuthenticationService)) {
+    constructor(
+        private authenticationService = AppService.get(Types.Services.AppAuthenticationService)) {
         super();
     }
 
@@ -73,5 +74,16 @@ export default class CurrentInvestorService extends ModelBase {
             return await portfolioData.getPortfolioAsync();
         }
         return null;
+    }
+
+    public async loadLinkedInvestorData(linkedInvestorID: number) {
+        // Fetch the linked investor's data from the backen
+        sessionStorage.setItem("currentInvestorID", linkedInvestorID.toString());
+        this.investorData!.selectedPortfolio = this.investorData!.investor?.portfolioList[0] ?? null;
+        this._investorData = new AppInvestorData(linkedInvestorID);
+
+        await this.investorData!.clearInvestorPortfolio();
+        await this.investorData!.fetchInvestor(linkedInvestorID);
+        await this.portfolioData!.fetchPortfolio(linkedInvestorID);
     }
 }

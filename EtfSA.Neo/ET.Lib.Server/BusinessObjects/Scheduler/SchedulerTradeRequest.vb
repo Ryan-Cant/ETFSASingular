@@ -42,8 +42,8 @@ Namespace Scheduler
 
       SubmitPurchases(WriteProgress)
       SubmitSales(WriteProgress)
-      SubmitSwitches(WriteProgress)
-      SubmitRecurringContributions(WriteProgress)
+      'SubmitSwitches(WriteProgress)
+      'SubmitRecurringContributions(WriteProgress)
 
     End Sub
 

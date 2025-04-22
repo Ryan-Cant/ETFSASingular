@@ -28,9 +28,10 @@ export enum InfoPanelView {
 @NeoModel
 export default class AccountInformationVM extends Views.ViewModelBase {
 
-    constructor(public readonly investorId: number,
+    constructor(public investorId: number,
         public appInvestorData: AppInvestorData,
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
+        public currentInvestorService = AppService.get(Types.Services.CurrentInvestorService),
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
         public portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
@@ -51,8 +52,10 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     }
 
     private async ensureInvestor(taskRunner: ITaskRunner) {
-        if (!this.investor) {
-            const result = await taskRunner.waitFor(this.investorApiClient.getInvestor());
+        const investorId = this.currentInvestorService.investorData?.investorId;
+
+        if (!this.investor || this.investor.investorID !== investorId) {
+            const result = await taskRunner.waitFor(this.investorApiClient.getInvestor(investorId));
             this.investor = Investor.fromJSObject<Investor>(result.data);
         }
     }
@@ -212,6 +215,8 @@ export default class AccountInformationVM extends Views.ViewModelBase {
         this.newInvestmentCommand.maintenanceDocumentType = portfolioTypeId === PortfolioType.Discretionary ? 
             MaintenanceDocumentType.NormalMandate : 
             MaintenanceDocumentType.TaxFreeMandate;
+
+        this.newInvestmentCommand.investorID = this.investorId;
 
         this.panelController.forward("StartInvestment");
     }

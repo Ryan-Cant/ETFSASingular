@@ -72,6 +72,11 @@ export default class AppInvestorData extends ModelBase {
         this._ficaStatuses = null;
     }
 
+    public async clearInvestorPortfolio()
+    {
+        this.selectedPortfolio = null;
+    }
+
     public get mustCompleteRegistration() {
         return !this._investor ||
             (!this.config.enableKYCDDRegistrations && this._investor.investorStatusID < RegistrationState.Mandate) ||
@@ -109,12 +114,17 @@ export default class AppInvestorData extends ModelBase {
     @Attributes.Observable(false)
     private investorPromise: Promise<any> | null = null;
 
-    private async fetchInvestor() {
+    public async fetchInvestor(investorId?: number) {
         if (!this.investorPromise) {
-            this.investorPromise = this.investorQueryApiClient.getInvestorLookup();
+            // here we need to check if the selected invester is maybe the minor
+            if (investorId === undefined) {
+                investorId = sessionStorage.getItem('currentInvestorID') ? Number(sessionStorage.getItem('currentInvestorID')) : undefined;
+            }
+            this.investorPromise = this.investorQueryApiClient.getInvestorLookup(investorId!);
             const result = await this.investorPromise;
 
             this.investor = InvestorLookup.fromJSObject<InvestorLookup>(result.data);
+            this.investorId = this.investor.investorID;
             this.investorPromise = null;
         }
 
@@ -136,7 +146,7 @@ export default class AppInvestorData extends ModelBase {
         return this._ficaStatuses;
     }
 
-    public refetchInvestor() {
-        this.fetchInvestor();
+    public refetchInvestor(investorId?: number) {
+        this.fetchInvestor(investorId!);
     }
 }

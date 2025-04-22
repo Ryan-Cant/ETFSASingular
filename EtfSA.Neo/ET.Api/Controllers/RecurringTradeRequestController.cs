@@ -1,17 +1,15 @@
-﻿namespace ET.Api.Controllers
-{
-  using System;
-  using System.Collections.Generic;
-  using System.Linq;
-  using System.Net;
-  using System.Web;
-  using System.Web.Http;
-  using ET.Api.Models;
-  using ET.Lib;
-  using ET.Lib.API.GlobalAPI.Models;
-  using ET.Lib.Security;
-  using static ET.Lib.API.GlobalAPI.Contract;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Web;
+using System.Web.Http;
+using ET.Api.Models;
+using ET.Lib.API.GlobalAPI.Models;
+using ET.Lib.Security;
 
+namespace ET.Api.Controllers
+{
   [RoutePrefix("api/debit-orders")]
   public class RecurringTradeRequestController : APIControllerBase<ET.Lib.Trades.RecurringTradeRequest, ET.Lib.Trades.RecurringTradeRequestList, Models.RecurringTradeRequest>
   {
@@ -21,10 +19,11 @@
     /// <param name="PortfolioTypeID"></param>
     [HttpGet]
     [Route("")]
-    public Models.RecurringTradeRequest GetRecurringTradeRequestDetails(int portfolioTypeID)
+    public Models.RecurringTradeRequest GetRecurringTradeRequestDetails(int portfolioTypeID, int investorID)
     {
       var investorId = ETWebSecurity.CurrentIdentity().AssertInvestorID();
-      var Portfolio = Lib.Integration.InvestorIntegration.GetPortfolioObject(portfolioTypeID);
+      // TODO: check if investor is authorised to trade
+      var Portfolio = Lib.Integration.InvestorIntegration.GetPortfolioObject(portfolioTypeID, investorID);
       Lib.Trades.RecurringTradeRequestList rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(Portfolio.PortfolioID);
 
       var tradeRequest = rtrl?.Select(c => new Models.RecurringTradeRequest()
@@ -43,9 +42,10 @@
           InstrumentName = c.InstrumentName,
           Amount = c.Amount
         });
-      } else {
-        var Identity = ETWebSecurity.CurrentIdentity();
-        Identity.ContractIdMapping.TryGetValue((int)Portfolio.PortfolioTypeID, out ContractSummary Contract);
+      }
+      else
+      {
+        var Contract = ET.Lib.API.GlobalAPI.Contract.GetInvestorContractSummary(investorID, Portfolio.PortfolioID);
 
         if (Contract != null)
         {
@@ -100,9 +100,9 @@
         var OTPCheck = APIHelpers.VerifyOTP(model.OTP);
         OTPCheck.Assert();
       }
-      
-      var rtr = ET.Lib.Integration.InvestorIntegration.CreateRecurringTradeRequest(model.PortfolioTypeID, model.DebitOrderDay, model.SelectedInstruments, model.SourceOfFundsID, model.SourceOfFundsAdditionalInfo);
-      
+
+      var rtr = ET.Lib.Integration.InvestorIntegration.CreateRecurringTradeRequest(model.PortfolioTypeID, model.DebitOrderDay, model.SelectedInstruments, model.SourceOfFundsID, model.SourceOfFundsAdditionalInfo, model.InvestorID);
+
       var save = rtr.TrySave(typeof(ET.Lib.Trades.RecurringTradeRequestList));
 
       APIHelpers.AssertSaveResult(save);
@@ -115,12 +115,12 @@
     [Route("cancel")]
     public void CancelRecurringTradeRequest([FromBody] Models.RecurringTradeRequestCancel model)
     {
-      var rtr = ET.Lib.Integration.InvestorIntegration.CancelRecurringTradeRequest(model.PortfolioTypeID, model.InstrumentID);
+      var rtr = ET.Lib.Integration.InvestorIntegration.CancelRecurringTradeRequest(model.PortfolioTypeID, model.InstrumentID, model.InvestorID);
       if (rtr is null)
       {
         throw new HttpException((int)HttpStatusCode.Gone, "Recurring Trade Request not found");
       }
-      
+
       var save = rtr.TrySave(typeof(ET.Lib.Trades.RecurringTradeRequestList));
 
       APIHelpers.AssertSaveResult(save);
@@ -136,7 +136,7 @@
       // Return Enum to the API
       var Dod = Enum.GetValues(typeof(ET.Lib.CommonData.Enums.DebitOrderDays));
       var DebitOrderDaysList = new List<Models.DebitOrderDays>();
-      
+
       foreach (var Detail in Dod)
       {
         var DebitOrderDay = new Models.DebitOrderDays();
@@ -153,29 +153,30 @@
     /// </summary>
     [HttpGet]
     [Route("historical-debit-orders")]
-    public List<TAUDebitOrder> GetHistoricalDebitOrderList(int PortfolioTypeID)
+    public List<TAUDebitOrder> GetHistoricalDebitOrderList(int PortfolioTypeID, int InvestorID)
     {
-      var Identity = ETWebSecurity.CurrentIdentity();
       var DebitOrderList = new List<TAUDebitOrder>();
 
-      Identity.ContractIdMapping.TryGetValue(PortfolioTypeID, out Lib.API.GlobalAPI.Contract.ContractSummary Contract);
+      // TODO: Add authorisation check
+
+      var Contract = ET.Lib.API.GlobalAPI.Contract.GetInvestorContractSummary(InvestorID, PortfolioTypeID);
 
       if (Contract != null)
       {
-          foreach (var DebitOrder in Lib.Integration.InvestorIntegration.GetDebitOrdertList(Contract.number))
+        foreach (var DebitOrder in Lib.Integration.InvestorIntegration.GetDebitOrdertList(Contract.number))
+        {
+          var Type = DebitOrder.GetType();
+          var SelfLink = (string)Type.GetProperty("SelfLink").GetValue(DebitOrder);
+          decimal Amount = (decimal)Type.GetProperty("Amount").GetValue(DebitOrder);
+          DateTime StartDate = DateTime.Parse((string)Type.GetProperty("StartDate").GetValue(DebitOrder));
+
+          DebitOrderList.Add(new Models.TAUDebitOrder()
           {
-            var Type = DebitOrder.GetType();
-            var SelfLink = (string)Type.GetProperty("SelfLink").GetValue(DebitOrder);
-            decimal Amount = (decimal)Type.GetProperty("Amount").GetValue(DebitOrder);
-            DateTime StartDate = DateTime.Parse((string)Type.GetProperty("StartDate").GetValue(DebitOrder));
-            
-            DebitOrderList.Add(new Models.TAUDebitOrder()
-            {
-              SelfLink = SelfLink,
-              StartDate = StartDate,
-              Amount = Amount,
-              ContractNumber = Contract.number
-            });
+            SelfLink = SelfLink,
+            StartDate = StartDate,
+            Amount = Amount,
+            ContractNumber = Contract.number
+          });
         }
       }
 

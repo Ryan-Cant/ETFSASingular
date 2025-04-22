@@ -71,9 +71,10 @@ export default class PurchaseVM extends Views.ViewModelBase {
 
         let results = await this.taskRunner.waitForAll({
             tc: this.appDataCache.tradeCosts.getDataAsync(),
-            rtr: this.recurringTradeRequestApiClient.getRecurringTradeRequestDetails(this.portfolio?.portfolioTypeID!)
+            rtr: this.recurringTradeRequestApiClient.getRecurringTradeRequestDetails(this.portfolio?.portfolioTypeID!, this.currentInvestorService.investorData!.investorId)
         });
 
+        this.tradeRequest.investorID = this.currentInvestorService.investorData!.investorId;
         this.tradeRequest.portfolioTypeID = this.portfolio!.portfolioTypeID;
         this.tradeRequest.tradeCosts = results.tc;
 
@@ -98,7 +99,8 @@ export default class PurchaseVM extends Views.ViewModelBase {
         }
 
         if (!this.investorOTPDetails || !this.accountInformation.investor) {
-            const results = await this.taskRunner.waitForAll({ otpDetails: this.investorApiClient.getInvestorOTPDetails(), investor: this.investorApiClient.getInvestor() });
+            const investorId = this.currentInvestorService.investorData?.investorId;
+            const results = await this.taskRunner.waitForAll({ otpDetails: this.investorApiClient.getInvestorOTPDetails(investorId), investor: this.investorApiClient.getInvestor(investorId) });
 
             this.investorOTPDetails = InvestorOTPDetails.fromJSObject<InvestorOTPDetails>(results.otpDetails.data);
             this.accountInformation.investor = Investor.fromJSObject<Investor>(results.investor.data);

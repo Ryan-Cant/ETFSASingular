@@ -17,7 +17,9 @@ export default class AppPortfolioData extends ModelBase {
         private portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
         private reportingApiClient = AppService.get(Types.ApiClients.ReportingApiClient),
         private instrumentApiClient = AppService.get(Types.ApiClients.InstrumentApiClient),
-        private appCache = AppService.get(Types.Services.AppDataCache)) {
+        private appCache = AppService.get(Types.Services.AppDataCache),
+        private currentInvestorService = AppService.get(Types.Services.CurrentInvestorService),
+        ) {
         super();
     }
 
@@ -62,9 +64,12 @@ export default class AppPortfolioData extends ModelBase {
         this._portfolioBalance = null;
     }
 
-    private async fetchPortfolio() {
+    public async fetchPortfolio(investorId?: number) {
         if (!this.portfolioBalancePromise) {
-            this.portfolioBalancePromise = this.portfolioApiClient.getPortfolioBalance(this.portfolio.portfolioTypeID);
+            if (!investorId || investorId !== this.currentInvestorService.investorData?.investor?.investorID) {
+                investorId = this.currentInvestorService.investorData?.investor?.investorID;
+            }
+            this.portfolioBalancePromise = this.portfolioApiClient.getPortfolioBalance(this.portfolio.portfolioTypeID, investorId!);
             this.initialise();
             const result = await this.portfolioBalancePromise;
 
@@ -90,6 +95,7 @@ export default class AppPortfolioData extends ModelBase {
 
     private async initialise() {
         this.portfolioCatalogue = await this.appCache.getPortfolioCatalogue();
+        this.graphCriteria.investorID = this.currentInvestorService.investorData?.investor?.investorID!;
         this.graphData = await this.fetchGraphData();
         this.fetchInstruments();
     }

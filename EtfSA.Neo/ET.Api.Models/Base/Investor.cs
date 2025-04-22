@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using ET.Api.Models.Investors;
 
 namespace ET.Api.Models
@@ -129,6 +130,11 @@ namespace ET.Api.Models
     /// Investors tax details
     /// </summary>
     public InvestorTaxDetail InvestorTaxDetail { get; } = new InvestorTaxDetail();
+
+    /// <summary>
+    /// Investor's linked investors
+    /// </summary>
+    public List<Investor> LinkedInvestorList { get; set; } = new List<Investor>();
 
     /// <summary>
     /// Investor's External Registration ID
