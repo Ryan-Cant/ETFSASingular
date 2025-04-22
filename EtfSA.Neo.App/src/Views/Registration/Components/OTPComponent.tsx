@@ -143,7 +143,7 @@ export default class OTPComponent extends React.Component<IOTPComponentProps> {
                 <div className="otp-container">
                     <div className="otp-overlay" />
                     <div className="otp-right-panel">
-                        {this.props.registration.otpTypeId === OtpType.CellNo &&
+                        {(this.props.registration.otpTypeId === OtpType.Both || this.props.registration.otpTypeId === OtpType.CellNo) &&
                             <div className="otpComponent">
                                 <p className="header">One Time Pin (OTP)</p>
                                 <p className="subHeader">Sent to your cellphone</p>
