@@ -35,7 +35,7 @@ class RouteView extends Routing.RouteView {
                     return <div>Restoring profile...</div>
                 }
                 if (investorData.mustCompleteRegistration) {
-                    if (this.config.enableKYCDDRegistrations) {
+                    if (this.config.enableKYCDDRegistrations && investorData.investor.externalRegistrationStepID !== 0) {
                         return <Redirect to={this.navigation.getPathForView(KYCDDRegisterView)} />
                     } else {
                         return <Redirect to={this.navigation.getPathForView(RegisterView)} />
