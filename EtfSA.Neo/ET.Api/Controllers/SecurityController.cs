@@ -447,22 +447,7 @@ namespace ET.Api.Controllers
     // LinkedInvestorID is the authorised representative's InvestorID, InvestorID is the legal entity's InvestorID
     private void CreateAndSaveLinkedInvestor(Investor Investor)
     {
-      var LegalEntityInvestor = new ET.Lib.Investors.Investor
-      {
-        Guid = Guid.NewGuid(),
-        EmailAddress = "temp_" + Investor.EmailAddress
-      };
-
-      LegalEntityInvestor = (Investor)LegalEntityInvestor.TrySave(typeof(InvestorList)).SavedObject;
-
-      var InvestorLink = new ET.Lib.Investors.InvestorLink
-      {
-        InvestorID = LegalEntityInvestor.InvestorID,
-        LinkedInvestorID = Investor.InvestorID,
-        IsAuthorisedPerson = true
-      };
-
-      InvestorLink.TrySave(typeof(InvestorLinkList));
+      throw new NotImplementedException("CreateAndSaveLinkedInvestor");
     }
 
     private class UserInfo
