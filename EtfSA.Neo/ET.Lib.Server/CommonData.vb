@@ -446,6 +446,8 @@ Public Class CommonData
       ThirdPartyDebitOrderAuthority = 9
       InvestmentAdvice = 10
       TaxCertificate = 11
+      RegistrationDocument = 12
+      TrustDeed = 13
     End Enum
 
     Public Enum BankDetailVerificationType

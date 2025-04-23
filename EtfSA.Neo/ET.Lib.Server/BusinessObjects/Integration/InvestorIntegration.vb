@@ -1028,9 +1028,13 @@ Namespace Integration
 
     End Function
 
-
-
-
+    Public Shared Sub DeactivateUser(UserID As Integer)
+      Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdDeactivateUser]")
+      cProc.Parameters.AddWithValue("@UserID", UserID)
+      cProc.CommandType = CommandType.StoredProcedure
+      cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+      cProc.Execute()
+    End Sub
 
 #End Region
 #Region " Correspondence "
@@ -1670,11 +1674,11 @@ Namespace Integration
 
     End Sub
 
-    Public Shared Sub FetchAndSaveVerifiedDocumentsFromKYCDD(Investor As ET.Lib.Investors.Investor)
+    Public Shared Sub FetchAndSaveVerifiedDocumentsFromKYCDD(Investor As ET.Lib.Investors.Investor, clientID As Guid)
 
       Dim Client As New KYCDDClient()
       Dim ClientDocumentsRequest As New ClientDocumentRequest With {
-        .client_id = Investor.ExternalRegistrationID.ToString()
+        .client_id = clientID.ToString()
       }
 
       Dim InvestorDocuments = Client.GetClientDocuments(ClientDocumentsRequest)
@@ -1688,7 +1692,8 @@ Namespace Integration
         New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.identity_document, CommonData.Enums.DocumentType.ID),
         New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.banking_documents, CommonData.Enums.DocumentType.BankStatement),
         New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.proof_of_address, CommonData.Enums.DocumentType.ProofOfAddress),
-        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.proof_of_tax, CommonData.Enums.DocumentType.TaxDocument)
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.cipc_documents, CommonData.Enums.DocumentType.RegistrationDocument),
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.trust_deed, CommonData.Enums.DocumentType.TrustDeed)
       }
 
       Dim Documents As Dictionary(Of ResponseModels.Document, CommonData.Enums.DocumentType) =
@@ -1783,6 +1788,21 @@ Namespace Integration
 
 #End Region
 
+#Region " Linked Investors "
+
+    Public Shared Function GetAuthorisedPersonForInvestor(InvestorID As Integer) As ET.Lib.Investors.Investor
+      Dim InvestorLink = Investors.InvestorLinkList.GetInvestorLinkList(InvestorID:=InvestorID, IsAuthorisedPerson:=True).FirstOrDefault()
+
+      If InvestorLink Is Nothing Then
+        Return Nothing
+      Else
+        Dim AuthorisedRepresentative = Investors.InvestorList.GetInvestorList(InvestorLink.LinkedInvestorID).FirstOrDefault()
+        Return AuthorisedRepresentative
+      End If
+
+    End Function
+
+#End Region
 
 #End Region
 

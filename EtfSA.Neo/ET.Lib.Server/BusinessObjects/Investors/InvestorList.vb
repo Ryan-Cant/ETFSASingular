@@ -134,6 +134,12 @@ Namespace Investors
 
     End Function
 
+    Public Shared Function GetInvestorList(IDNo As String) As InvestorList
+
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.IDNo = IDNo, .FetchChildren = False})
+
+    End Function
+
     ''' <summary>
     ''' Ensure that this method in not called directly by an investor, as it bypasses the logged in check.
     ''' </summary>
