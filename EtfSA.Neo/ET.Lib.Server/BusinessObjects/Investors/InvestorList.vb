@@ -134,9 +134,9 @@ Namespace Investors
 
     End Function
 
-    Public Shared Function GetInvestorList(IDNo As String, FetchChildren As Boolean) As InvestorList
+    Public Shared Function GetInvestorList(IDNo As String) As InvestorList
 
-      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.IDNo = IDNo, .FetchChildren = FetchChildren})
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.IDNo = IDNo, .FetchChildren = False})
 
     End Function
 

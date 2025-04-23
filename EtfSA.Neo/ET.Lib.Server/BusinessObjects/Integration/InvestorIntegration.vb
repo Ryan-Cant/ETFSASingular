@@ -1032,14 +1032,12 @@ Namespace Integration
 
     End Function
 
-    Public Shared Sub DeactivateUser(UserID As Integer?)
-      If UserID IsNot Nothing Then
-        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdDeactivateUser]")
-        cProc.Parameters.AddWithValue("@UserID", UserID)
-        cProc.CommandType = CommandType.StoredProcedure
-        cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
-        cProc.Execute()
-      End If
+    Public Shared Sub DeactivateUser(UserID As Integer)
+      Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdDeactivateUser]")
+      cProc.Parameters.AddWithValue("@UserID", UserID)
+      cProc.CommandType = CommandType.StoredProcedure
+      cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+      cProc.Execute()
     End Sub
 
 #End Region
@@ -1091,7 +1089,7 @@ Namespace Integration
       ' Creates a registration confirmation Email that will be sent by the scheduler.
       Dim Success As Boolean = False
       Try
-        If (Registration.OTPTypeId = CommonData.Enums.CommunicationPreferenceType.Email OrElse Registration.OTPTypeId = CommonData.Enums.CommunicationPreferenceType.Both) Then
+        If Registration.OTPTypeId = CommonData.Enums.CommunicationPreferenceType.Email Then
           Dim Salt As String = GenerateVerificationEmailSalt(Registration.EmailAddress, CommonData.Enums.EmailVerificationType.Registration, Registration.RegistrationID)
           Dim RegLink As String
           RegLink = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.CodeFuncAPISettings).RegistrationVerificationURL
@@ -1796,34 +1794,13 @@ Namespace Integration
 
 #Region " Linked Investors "
 
-    Public Shared Sub CreateAndSaveLinkedInvestor(Investor As ET.Lib.Investors.Investor)
-
-      Dim LinkedInvestor = New ET.Lib.Investors.Investor With {
-        .FirstName = Investor.FirstName,
-        .Surname = Investor.Surname,
-        .Guid = Guid.NewGuid(),
-        .EmailAddress = "temp_" + Investor.EmailAddress
-      }
-
-      LinkedInvestor = LinkedInvestor.TrySave(GetType(InvestorList)).SavedObject
-
-      Dim InvestorLink = New ET.Lib.Investors.InvestorLink With {
-        .InvestorID = Investor.InvestorID,
-        .LinkedInvestorID = LinkedInvestor.InvestorID,
-        .IsAuthorisedPerson = True
-      }
-
-      InvestorLink.TrySave(GetType(InvestorLinkList))
-
-    End Sub
-
-    Public Shared Function GetAuthorisedRepresentativeForInvestor(InvestorID As Integer) As ET.Lib.Investors.Investor
-      Dim InvestorLink = Investors.InvestorLinkList.GetInvestorLinkList(InvestorID:=Nothing, LinkedInvestorID:=InvestorID)?.Where(Function(c) c.IsAuthorisedPerson).FirstOrDefault()
+    Public Shared Function GetAuthorisedPersonForInvestor(InvestorID As Integer) As ET.Lib.Investors.Investor
+      Dim InvestorLink = Investors.InvestorLinkList.GetInvestorLinkList(InvestorID:=InvestorID, IsAuthorisedPerson:=True).FirstOrDefault()
 
       If InvestorLink Is Nothing Then
         Return Nothing
       Else
-        Dim AuthorisedRepresentative = Investors.InvestorList.GetInvestorList(InvestorLink.InvestorID).FirstOrDefault()
+        Dim AuthorisedRepresentative = Investors.InvestorList.GetInvestorList(InvestorLink.LinkedInvestorID).FirstOrDefault()
         Return AuthorisedRepresentative
       End If
 

@@ -53,11 +53,18 @@ export default class Registration extends APIModelBase {
         this.otpTypeId = OtpType.Email;
     }
 
+    public get bothOtp() {
+        return this.otpTypeId === OtpType.Both;
+    }
+    public set bothOtp(value: boolean) {
+        this.otpTypeId = OtpType.Both;
+    }
+
     protected addBusinessRules(rules: Validation.Rules<this>) {
 
         rules.failWhen(registration => registration.renterPassword !== registration.password, "Passwords are not the same");
 
-        rules.failWhen(registration => registration.cellphoneOtp === false && registration.emailOtp === false, "You must select an OTP option.")
+        rules.failWhen(registration => registration.cellphoneOtp === false && registration.emailOtp === false && registration.bothOtp === false, "You must select an OTP option.")
 
         rules.failWhen(registration => registration.validCellPhone(registration.cellNo) === false, "Invalid phone number")
     }

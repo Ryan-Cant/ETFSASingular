@@ -207,11 +207,14 @@ namespace ET.Api.Controllers
         InvestorIntegration.GenerateAndSaveInvestorKYCDDLink(InvestorID);
       }
 
-      var SavedInvestor = InvestorList.GetInvestorList(InvestorID).FirstOrDefault();
+      var Investor = InvestorList.GetInvestorList(InvestorID, false).FirstOrDefault();
 
-      if (SavedInvestor.InvestorTypeID != (int)CommonData.Enums.InvestorType.Individual)
+      // Only create the linked investor in the case where it's a non-individual investor. (e.g. Company, Trust, Club/Association/Stokvel or Closed Corporation)
+      // Linked investors don't apply to individuals
+      // For minors, the linked investor will be created after the registration process, when investor is KYC verified
+      if (Investor.InvestorTypeID != (int)CommonData.Enums.InvestorType.Individual)
       {
-        InvestorIntegration.CreateAndSaveLinkedInvestor(SavedInvestor);
+        CreateAndSaveLinkedInvestor(Investor);
       }
 
       Response.Success = (int)cProc.DataRow[0] != 0;
@@ -436,6 +439,15 @@ namespace ET.Api.Controllers
       }
 
       return Response;
+    }
+
+    // Creates and saves a linked investor for the passed-in investor, which will be the authorised representative for a legal entity
+    // First creates a new blank investor, with a temporary email address, first name and surname, which will be changed later once we receive it from the external registration process
+    // Then creates a new investor link between the authorised representative and the linked investor
+    // LinkedInvestorID is the authorised representative's InvestorID, InvestorID is the legal entity's InvestorID
+    private void CreateAndSaveLinkedInvestor(Investor Investor)
+    {
+      throw new NotImplementedException("CreateAndSaveLinkedInvestor");
     }
 
     private class UserInfo
