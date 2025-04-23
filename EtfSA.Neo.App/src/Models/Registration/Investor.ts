@@ -73,6 +73,8 @@ export default class Investor extends APIModelBase implements InvestorOTPDetails
 
     public linkedInvestors = new List(Investor);
 
+    public isAuthorisedPerson: boolean = false;
+
     // Client only properties / methods
 
     protected addBusinessRules(rules: Validation.Rules<this>) {

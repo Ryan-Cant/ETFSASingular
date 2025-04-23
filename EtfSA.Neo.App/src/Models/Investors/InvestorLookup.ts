@@ -29,6 +29,8 @@ export default class InvestorLookup extends LookupBase {
 
     public externalRegistrationStepID: number = 0;
 
+    public isAuthorisedPerson: boolean = false;
+
     // Client only properties / methods
 
     public get investorType() {
