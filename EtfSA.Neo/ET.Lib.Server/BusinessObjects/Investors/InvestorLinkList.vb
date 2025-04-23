@@ -43,8 +43,8 @@ Namespace Investors
     <Serializable()>
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
-      Public Property InvestorID As Integer?
-      Public Property LinkedInvestorID As Integer?
+      Public Property InvestorID As Integer
+      Public Property IsAuthorisedPerson As Boolean? = Nothing
 
       Public Sub New()
 
@@ -65,9 +65,9 @@ Namespace Investors
 
     End Sub
 
-    Public Shared Function GetInvestorLinkList(InvestorID As Integer?, LinkedInvestorID As Integer?) As InvestorLinkList
+    Public Shared Function GetInvestorLinkList(InvestorID As Integer, IsAuthorisedPerson? As Boolean) As InvestorLinkList
 
-      Return DataPortal.Fetch(Of InvestorLinkList)(New Criteria() With {.InvestorID = InvestorID, .LinkedInvestorID = LinkedInvestorID})
+      Return DataPortal.Fetch(Of InvestorLinkList)(New Criteria() With {.InvestorID = InvestorID, .IsAuthorisedPerson = IsAuthorisedPerson})
 
     End Function
 
@@ -91,7 +91,7 @@ Namespace Investors
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getInvestorLinkList"
             cm.Parameters.AddWithValue("@InvestorID", Singular.Misc.ZeroDBNull(crit.InvestorID))
-            cm.Parameters.AddWithValue("@LinkedInvestorID", Singular.Misc.ZeroDBNull(crit.LinkedInvestorID))
+            cm.Parameters.AddWithValue("@IsAuthorisedPerson", crit.IsAuthorisedPerson.Value)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

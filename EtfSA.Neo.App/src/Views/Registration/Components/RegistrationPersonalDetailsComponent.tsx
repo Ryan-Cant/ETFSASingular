@@ -74,7 +74,7 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
 
                             <h4>Investor Type</h4>
                             <Neo.GridLayout lg={2}>
-                                <Neo.DropDown bind={viewModel.registration.meta.investorTypeId} select={{ items: EnumHelper.asList(InvestorTypes)}} />
+                                <Neo.DropDown bind={viewModel.registration.meta.investorTypeId} select={{ items: EnumHelper.asList(InvestorTypes)}} disabled={true} />
                             </Neo.GridLayout>
 
                             <h4 className="mt-3">Personal Information</h4>

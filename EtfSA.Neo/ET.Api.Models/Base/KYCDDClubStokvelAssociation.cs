@@ -25,7 +25,6 @@ namespace ET.Api.Models.Base
     [JsonProperty("chairperson")]
     public string Chairperson { get; set; }
 
-
     [JsonProperty("secretary")]
     public string Secretary { get; set; }
 
