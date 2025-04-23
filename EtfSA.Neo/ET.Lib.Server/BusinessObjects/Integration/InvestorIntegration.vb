@@ -1790,7 +1790,7 @@ Namespace Integration
 
 #Region " Linked Investors "
 
-    Public Shared Function GetAuthorisedRepresentativeForInvestor(InvestorID As Integer) As ET.Lib.Investors.Investor
+    Public Shared Function GetAuthorisedPersonForInvestor(InvestorID As Integer) As ET.Lib.Investors.Investor
       Dim InvestorLink = Investors.InvestorLinkList.GetInvestorLinkList(InvestorID:=InvestorID, IsAuthorisedPerson:=True).FirstOrDefault()
 
       If InvestorLink Is Nothing Then

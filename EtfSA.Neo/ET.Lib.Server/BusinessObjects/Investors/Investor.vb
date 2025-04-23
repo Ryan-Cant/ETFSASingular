@@ -789,9 +789,9 @@ Namespace Investors
       PostalCode = KYCDDInvestor.PhysicalPostalCode
       City = KYCDDInvestor.PhysicalCity
       ProvinceID = ET.Lib.CommonData.Lists.ProvinceList _
-        .FirstOrDefault(Function(c) c.ProvinceName.ToLower() = KYCDDInvestor.PhysicalProvince?.ToLower())?.ProvinceID
+        .FirstOrDefault(Function(c) c.ProvinceName.ToLower() = KYCDDInvestor.PhysicalProvince.ToLower())?.ProvinceID
       CountryID = ET.Lib.CommonData.Lists.ROCountryList _
-        .FirstOrDefault(Function(c) c.ISOCode.ToLower() = KYCDDInvestor.PhysicalCountry?.ToLower())?.CountryID
+        .FirstOrDefault(Function(c) c.ISOCode.ToLower() = KYCDDInvestor.PhysicalCountry.ToLower())?.CountryID
       Suburb = KYCDDInvestor.PhysicalSuburb
 
       If ProvinceID Is Nothing OrElse CountryID Is Nothing Then
@@ -818,9 +818,9 @@ Namespace Investors
         }
 
         If investorBankDetail.BankID IsNot Nothing AndAlso
-        Not String.IsNullOrEmpty(investorBankDetail.FirstName) AndAlso
-        investorBankDetail.BankAccountTypeID IsNot Nothing AndAlso
-        Not String.IsNullOrEmpty(investorBankDetail.BranchCode) Then
+          Not String.IsNullOrEmpty(investorBankDetail.FirstName) AndAlso
+          investorBankDetail.BankAccountTypeID IsNot Nothing AndAlso
+          Not String.IsNullOrEmpty(investorBankDetail.BranchCode) Then
 
           Dim exists As Boolean = InvestorBankDetailList.Any(Function(existing) _
             existing.BankID = investorBankDetail.BankID AndAlso
@@ -963,7 +963,7 @@ Namespace Investors
 
           If existingRegisteredInvestor Is Nothing Then
             ' check for an existing linked authorised representative
-            Dim existingAuthorisedRepresentative = InvestorIntegration.GetAuthorisedRepresentativeForInvestor(InvestorID)
+            Dim existingAuthorisedRepresentative = InvestorIntegration.GetAuthorisedPersonForInvestor(InvestorID)
 
             If existingAuthorisedRepresentative Is Nothing Then
               Dim authorisedRepresentative As New ET.Lib.Investors.Investor With {
@@ -1099,7 +1099,7 @@ Namespace Investors
           ' If the Then authorised representative was created As part Of the KYC DD registration process, we need To move the UserID from the minor's investor record to the authorised representative's investor record
 
           If InvestorTypeID = CType(CommonData.Enums.InvestorType.Minor, Integer) Then
-            Dim authorisedRepresentative = InvestorIntegration.GetAuthorisedRepresentativeForInvestor(InvestorID)
+            Dim authorisedRepresentative = InvestorIntegration.GetAuthorisedPersonForInvestor(InvestorID)
 
             If authorisedRepresentative Is Nothing Then
               Dim KYCDDParentGuardian = KYCDDInvestor.ParentGuardianInformation.FirstOrDefault()
@@ -1372,15 +1372,6 @@ Namespace Investors
       cm.Parameters.AddWithValue("@Suburb", GetProperty(SuburbProperty))
       cm.Parameters.AddWithValue("@PostalCode", GetProperty(PostalCodeProperty))
       cm.Parameters.AddWithValue("@tim_id", GetProperty(tim_idProperty))
-      'cm.Parameters.AddWithValue("@FicaSubmittedDate", Singular.Misc.NothingDBNull(FicaSubmittedDate))
-      cm.Parameters.AddWithValue("@AddressFailedReason", GetProperty(AddressFailedReasonProperty))
-      'cm.Parameters.AddWithValue("@IDApproved", GetProperty(IDApprovedProperty))
-      'cm.Parameters.AddWithValue("@AddressApproved", GetProperty(AddressApprovedProperty))
-      'cm.Parameters.AddWithValue("@FicaVerified", Singular.Misc.NothingDBNull(GetProperty(FicaVerifiedProperty)))
-      'cm.Parameters.AddWithValue("@ReadyToInvest", GetProperty(ReadyToInvestProperty))
-      'cm.Parameters.AddWithValue("@InvestorStatusID", GetProperty(InvestorStatusIDProperty))
-      cm.Parameters.AddWithValue("@HideTour", GetProperty(HideTourProperty))
-      cm.Parameters.AddWithValue("@TaxFailedReason", GetProperty(TaxFailedReasonProperty))
       cm.Parameters.AddWithValue("@IDTypeID", GetProperty(IDTypeIDProperty))
       cm.Parameters.AddWithValue("@RequiresInvestmentAdvice", GetProperty(RequiresInvestmentAdviceProperty))
       cm.Parameters.AddWithValue("@PassportCountryOfIssueID", GetProperty(PassportCountryOfIssueIDProperty))

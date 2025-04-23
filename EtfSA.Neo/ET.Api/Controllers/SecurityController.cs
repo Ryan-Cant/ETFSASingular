@@ -449,8 +449,6 @@ namespace ET.Api.Controllers
     {
       var LegalEntityInvestor = new ET.Lib.Investors.Investor
       {
-        FirstName = "temp_" + Investor.FirstName,
-        Surname = "temp_" + Investor.Surname,
         Guid = Guid.NewGuid(),
         EmailAddress = "temp_" + Investor.EmailAddress
       };
