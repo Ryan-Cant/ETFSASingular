@@ -100,6 +100,7 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
                             <Neo.GridLayout lg={2} className="mb-3">
                                 <Neo.Input bind={viewModel.registration.meta.cellphoneOtp} input={{ type: "checkbox" }} label={"Cellphone"} />
                                 <Neo.Input bind={viewModel.registration.meta.emailOtp} input={{ type: "checkbox" }} label={"E-mail"} />
+                                <Neo.Input bind={viewModel.registration.meta.bothOtp} input={{ type: "checkbox" }} label={"Both"} />
                             </Neo.GridLayout>
 
                             <div className="my-4">

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using ET.Api.Models.Base;
 using Newtonsoft.Json;
 
 namespace ET.Api.Models
@@ -188,14 +189,17 @@ namespace ET.Api.Models
     [JsonProperty("given_name")]
     public string GivenName { get; set; }
 
-    [JsonProperty("surname")]
-    public string Surname { get; set; }
+    [JsonProperty("family_name")]
+    public string FamilyName { get; set; }
 
     [JsonProperty("sex")]
     public string Sex { get; set; }
 
     [JsonProperty("occupation")]
     public string Occupation { get; set; }
+
+    [JsonProperty("capacity")]
+    public string Capacity { get; set; }
 
     [JsonProperty("email_address")]
     public string EmailAddress { get; set; }
@@ -209,8 +213,8 @@ namespace ET.Api.Models
     [JsonProperty("home_number")]
     public string HomeNumber { get; set; }
 
-    [JsonProperty("rsa_id_number")]
-    public string RsaIdNumber { get; set; }
+    [JsonProperty("national_id")]
+    public string IDNo { get; set; }
 
     [JsonProperty("bday")]
     public DateTime? Birthday { get; set; }
@@ -248,8 +252,14 @@ namespace ET.Api.Models
     [JsonProperty("address_level2")]
     public string AddressLevel2 { get; set; }
 
+    [JsonProperty("address_level4")]
+    public string AddressLevel4 { get; set; }
+
     [JsonProperty("country")]
     public string Country { get; set; }
+
+    [JsonProperty("province")]
+    public string Province { get; set; }
 
     [JsonProperty("postal_code")]
     public string PostalCode { get; set; }
@@ -283,6 +293,15 @@ namespace ET.Api.Models
 
     [JsonProperty("parent_status_type_id")]
     public Guid ParentStatusTypeId { get; set; }
+
+    [JsonProperty("identity_document")]
+    public KYCDDDocument IdentityDocument { get; set; }
+
+    [JsonProperty("proof_of_address")]
+    public KYCDDDocument ProofOfAddress { get; set; }
+
+    [JsonProperty("proof_of_tax")]
+    public KYCDDDocument ProofOfTax { get; set; }
   }
 
   public class ThirdPartyBankDetails
@@ -315,24 +334,7 @@ namespace ET.Api.Models
     public string NationalID { get; set; }
 
     [JsonProperty("3rd_party_banking_documents")]
-    public ThirdPartyBankingDocument ThirdPartyBankingDocument { get; set; }
+    public KYCDDDocument ThirdPartyBankingDocument { get; set; }
 
-  }
-  public class ThirdPartyBankingDocument
-  {
-    [JsonProperty("client_doc_id")]
-    public string ClientDocID { get; set; }
-
-    [JsonProperty("name")]
-    public string Name { get; set; }
-
-    [JsonProperty("link")]
-    public string Link { get; set; }
-
-    [JsonProperty("type")]
-    public string Type { get; set; }
-
-    [JsonProperty("desc")]
-    public string Desc { get; set; }
   }
 }
