@@ -72,10 +72,25 @@ export default class AppInvestorData extends ModelBase {
         this._ficaStatuses = null;
     }
 
-    public get mustCompleteRegistration() {
-        return !this._investor ||
-            (!this.config.enableKYCDDRegistrations && this._investor.investorStatusID < RegistrationState.Mandate) ||
-            (this.config.enableKYCDDRegistrations && this._investor.externalRegistrationStepID < ExternalRegistrationStep.AwaitingReview);
+    public get mustCompleteRegistration(): boolean {
+        if (!this._investor) {
+            return true;
+        }
+
+        const stepID = this._investor.externalRegistrationStepID;
+        const statusID = this._investor.investorStatusID;
+    
+        if (this.config.enableKYCDDRegistrations) {           
+            // external registration step is 0, investor registered through legacy registration, we therefore evaluate their investor status ID
+            if (stepID === 0) {
+                return statusID < RegistrationState.Mandate;
+            }
+
+            // investor registered through KYC DD, evaluate their external registration step ID
+            return stepID < ExternalRegistrationStep.AwaitingReview;
+        } else {
+            return statusID < RegistrationState.Mandate;
+        }
     }
 
     public get readyToInvest() {
