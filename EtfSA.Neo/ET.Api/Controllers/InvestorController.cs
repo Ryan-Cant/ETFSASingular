@@ -446,10 +446,11 @@ namespace ET.Api.Controllers
     {
       var investor = Investor.GetInvestorNoChildren() ?? throw new ArgumentNullException("Investor not found");
 
-      if (investor.InvestorID != command.InvestorId)
-      {
-        throw new Models.InvalidDomainOperationException("Investor id must match the users selected investor id.");
-      }
+      // replace with check that checks if the passed-in investor is linked to the investor
+      //if (investor.InvestorID != command.InvestorId)
+      //{
+      //  throw new Models.InvalidDomainOperationException("Investor id must match the users selected investor id.");
+      //}
 
       var addressDetail = command.AddressDetail;
 
