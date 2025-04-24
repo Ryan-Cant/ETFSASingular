@@ -88,7 +88,6 @@ export default class AppInvestorData extends ModelBase {
 
             // investor registered through KYC DD, evaluate their external registration step ID
             return stepID < ExternalRegistrationStep.AwaitingReview;
- 
         } else {
             return statusID < RegistrationState.Mandate;
         }
