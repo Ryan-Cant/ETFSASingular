@@ -6,6 +6,7 @@ import AccountInformationVM from "../../Views/InformationPanel/AccountInformatio
 import InvestorLinkedPortfolioLookup from "./InvestorLinkedPortfolioLookup";
 import InvestorFicaStatusLookup from "./InvestorFicaStatusLookup";
 import DocumentPanelVM from "../../Views/InformationPanel/DocumentPanelVM";
+import { ExternalRegistrationStep } from "../Registration/Enums/ExternalRegistrationStep";
 
 @NeoModel
 export default class AppInvestorData extends ModelBase {
@@ -19,6 +20,7 @@ export default class AppInvestorData extends ModelBase {
         this.accountInformationVM = new AccountInformationVM(investorId, this);
         this.documentsVM = new DocumentPanelVM(this);
     }
+    private config = AppService.get(Types.Config);
 
     private _investor: InvestorLookup | null = null;
 
@@ -70,8 +72,25 @@ export default class AppInvestorData extends ModelBase {
         this._ficaStatuses = null;
     }
 
-    public get mustCompleteRegistration() {
-        return !this._investor || this._investor.investorStatusID < RegistrationState.Mandate;
+    public get mustCompleteRegistration(): boolean {
+        if (!this._investor) {
+            return true;
+        }
+
+        const stepID = this._investor.externalRegistrationStepID;
+        const statusID = this._investor.investorStatusID;
+    
+        if (this.config.enableKYCDDRegistrations) {           
+            // external registration step is 0, investor registered through legacy registration, we therefore evaluate their investor status ID
+            if (stepID === 0) {
+                return statusID < RegistrationState.Mandate;
+            }
+
+            // investor registered through KYC DD, evaluate their external registration step ID
+            return stepID < ExternalRegistrationStep.AwaitingReview;
+        } else {
+            return statusID < RegistrationState.Mandate;
+        }
     }
 
     public get readyToInvest() {

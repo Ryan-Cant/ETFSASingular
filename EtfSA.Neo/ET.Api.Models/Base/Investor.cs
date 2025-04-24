@@ -1,8 +1,8 @@
-﻿namespace ET.Api.Models
-{
-  using System;
-  using ET.Api.Models.Investors;
+﻿using System;
+using ET.Api.Models.Investors;
 
+namespace ET.Api.Models
+{
   public class Investor : APIModelBase
   {
     /// <summary>
@@ -129,5 +129,20 @@
     /// Investors tax details
     /// </summary>
     public InvestorTaxDetail InvestorTaxDetail { get; } = new InvestorTaxDetail();
+
+    /// <summary>
+    /// Investor's External Registration ID
+    /// </summary>
+    public Guid ExternalRegistrationID { get; set; }
+
+    /// <summary>
+    /// Investor's External Registration Step ID
+    /// </summary>
+    public int? ExternalRegistrationStepID { get; set; }
+
+    /// <summary>
+    /// Investor's Workflow ID
+    /// </summary>
+    public Guid WorkflowID { get; set; }
   }
 }

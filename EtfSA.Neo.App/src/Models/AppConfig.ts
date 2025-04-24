@@ -18,6 +18,11 @@ export class AppConfig extends AppServices.ConfigModel {
         accountNumber: 0,
         accountType: ""
     }
+
+    public enableKYCDDRegistrations: boolean = true;
+
+    public KYCDDBaseRegistrationUrl: string = "";
+
     /**
      * Transforms property values loaded from config.json
      */

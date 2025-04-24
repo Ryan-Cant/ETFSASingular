@@ -1,15 +1,19 @@
-﻿namespace ET.Api.Controllers
-{
-  using System;
-  using System.Collections.Generic;
-  using System.Data;
-  using System.Net;
-  using System.Web.Http;
-  using ET.Api.Models.Security;
-  using ET.Api.Services;
-  using ET.Lib.Investors;
-  using ET.Lib.Security;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Net;
+using System.Web.Http;
+using System.Web.WebPages;
+using ET.Api.Models.Security;
+using ET.Api.Services;
+using ET.Lib;
+using ET.Lib.Integration;
+using ET.Lib.Investors;
+using ET.Lib.Security;
 
+namespace ET.Api.Controllers
+{
   /// <summary>
   /// handles security related issues.
   /// </summary>
@@ -196,6 +200,22 @@
 
       var Response = new APIResponse();
       Response.ObjectType = "RegistrationActivation";
+      var InvestorID = (int)cProc.DataRow[2];
+
+      if (System.Configuration.ConfigurationManager.AppSettings["EnableKYCDDRegistrations"].AsBool())
+      {
+        InvestorIntegration.GenerateAndSaveInvestorKYCDDLink(InvestorID);
+      }
+
+      var Investor = InvestorList.GetInvestorList(InvestorID, false).FirstOrDefault();
+
+      // Only create the linked investor in the case where it's a non-individual investor. (e.g. Company, Trust, Club/Association/Stokvel or Closed Corporation)
+      // Linked investors don't apply to individuals
+      // For minors, the linked investor will be created after the registration process, when investor is KYC verified
+      if (Investor.InvestorTypeID != (int)CommonData.Enums.InvestorType.Individual)
+      {
+        CreateAndSaveLinkedInvestor(Investor);
+      }
 
       Response.Success = (int)cProc.DataRow[0] != 0;
 
@@ -419,6 +439,15 @@
       }
 
       return Response;
+    }
+
+    // Creates and saves a linked investor for the passed-in investor, which will be the authorised representative for a legal entity
+    // First creates a new blank investor, with a temporary email address, first name and surname, which will be changed later once we receive it from the external registration process
+    // Then creates a new investor link between the authorised representative and the linked investor
+    // LinkedInvestorID is the authorised representative's InvestorID, InvestorID is the legal entity's InvestorID
+    private void CreateAndSaveLinkedInvestor(Investor Investor)
+    {
+      throw new NotImplementedException("CreateAndSaveLinkedInvestor");
     }
 
     private class UserInfo

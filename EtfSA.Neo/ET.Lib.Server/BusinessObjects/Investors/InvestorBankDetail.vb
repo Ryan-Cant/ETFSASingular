@@ -1,8 +1,5 @@
 ﻿' Generated 07 Sep 2015 11:15 - Singular Systems Object Generator Version 2.2.677
-Imports Csla
-Imports Csla.Serialization
 Imports Csla.Data
-Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
@@ -236,6 +233,8 @@ Namespace Investors
         Return GetProperty(InvestorBankDetailDocumentListProperty)
       End Get
     End Property
+
+    Public Property BankDetailVerificationType As CommonData.Enums.BankDetailVerificationType = CommonData.Enums.BankDetailVerificationType.Hyphen
 #End Region
 
 #Region " Methods "
@@ -367,10 +366,11 @@ Namespace Investors
           LoadProperty(BranchCodeProperty, .GetString(5))
           LoadProperty(FirstNameProperty, .GetString(6))
           LoadProperty(SurnameProperty, .GetString(7))
-          LoadProperty(BankDetailAuthorisedDateProperty, .GetValue(8))
-          LoadProperty(OldIndProperty, .GetBoolean(9))
-          LoadProperty(FailedMessageProperty, .GetString(10))
-          LoadProperty(ThirdPartyIDNoProperty, .GetString(11))
+          LoadProperty(AccountNameProperty, .GetString(8))
+          LoadProperty(BankDetailAuthorisedDateProperty, .GetValue(9))
+          LoadProperty(OldIndProperty, .GetBoolean(10))
+          LoadProperty(FailedMessageProperty, .GetString(11))
+          LoadProperty(ThirdPartyIDNoProperty, .GetString(12))
         End With
       End Using
 
@@ -393,8 +393,8 @@ Namespace Investors
       cm.Parameters.AddWithValue("@ThirdPartyIDNo", GetProperty(ThirdPartyIDNoProperty))
       cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
       cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))
-
-      'cm.Parameters.AddWithValue("@BankDetailAuthorisedDate", Singular.Misc.NothingDBNull(BankDetailAuthorisedDate))
+      cm.Parameters.AddWithValue("@BankDetailAuthorisedDate", Singular.Misc.NothingDBNull(BankDetailAuthorisedDate))
+      cm.Parameters.Add("@BankDetailVerificationType", SqlDbType.Int).Value = BankDetailVerificationType
 
 
       'Comment: AccountName will be the Investor's name, taken from the Investor table in the getInvestorBankDetailList proc

@@ -181,6 +181,9 @@
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestor.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorList.vb" />
+    <Compile Include="BusinessObjects\KYCDD\KYCDDClient.vb" />
+    <Compile Include="BusinessObjects\KYCDD\RequestModels.vb" />
+    <Compile Include="BusinessObjects\KYCDD\ResponseModels.vb" />
     <Compile Include="BusinessObjects\Maintenance\ModelPortfolioInstrument.vb" />
     <Compile Include="BusinessObjects\Maintenance\ModelPortfolioInstrumentList.vb" />
     <Compile Include="BusinessObjects\Maintenance\SourceOfFunds.vb" />
@@ -330,7 +333,10 @@
     <Compile Include="Helpers\IDChecker.vb" />
     <Compile Include="Helpers\MimeTypeHandler.vb" />
     <Compile Include="Helpers\MySqlEmbeddedResource.vb" />
+    <Compile Include="Helpers\StringHelper.vb" />
     <Compile Include="Helpers\TransactionHelper.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorLink.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorLinkList.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>
@@ -419,6 +425,9 @@
     <Content Include="SQL Scripts\2.0.14\Insert Switch Communication Type.sql" />
     <Content Include="SQL Scripts\2.0.15\Insert Server Program.sql" />
     <Content Include="SQL Scripts\2.0.20\ETR-308-Remove-Old-Settings.sql" />
+    <Content Include="SQL Scripts\2.0.25\ETR-341 Add document types.sql" />
+    <Content Include="SQL Scripts\2.0.25\ETR-344 Add investor types and workflow IDs.sql" />
+    <Content Include="SQL Scripts\2.0.25\ETR-344-Add-ISO-Codes.sql" />
     <Content Include="SQL Scripts\2.0.5.0\ETR-162 20220623.sql" />
     <Content Include="SQL Scripts\2.0.8.0\Create RODistributionList Proc.sql" />
     <Content Include="SQL Scripts\2.0.20\ETR-305-Statistics-Dashboard.sql" />

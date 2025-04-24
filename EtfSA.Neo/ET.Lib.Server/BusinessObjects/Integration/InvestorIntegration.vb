@@ -1,7 +1,8 @@
-﻿Imports System.Math
+Imports System.Math
 Imports System.Web
 Imports ET.Api.Models
 Imports ET.Api.Models.Instruments
+Imports ET.Api.Models.Investors
 Imports ET.Api.Models.TradeRequests
 Imports ET.Lib.API
 Imports ET.Lib.API.GlobalAPI.Contract
@@ -10,8 +11,10 @@ Imports ET.Lib.API.GlobalAPI.Models.AggregatePortfolio
 Imports ET.Lib.CommonData.Enums
 Imports ET.Lib.Investors
 Imports ET.Lib.Maintenance
+Imports ET.Lib.RequestModels
 Imports ET.[Lib].Security
 Imports ET.Lib.Trades
+Imports Singular.Documents
 
 Namespace Integration
 
@@ -1025,9 +1028,13 @@ Namespace Integration
 
     End Function
 
-
-
-
+    Public Shared Sub DeactivateUser(UserID As Integer)
+      Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdDeactivateUser]")
+      cProc.Parameters.AddWithValue("@UserID", UserID)
+      cProc.CommandType = CommandType.StoredProcedure
+      cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+      cProc.Execute()
+    End Sub
 
 #End Region
 #Region " Correspondence "
@@ -1078,7 +1085,7 @@ Namespace Integration
       ' Creates a registration confirmation Email that will be sent by the scheduler.
       Dim Success As Boolean = False
       Try
-        If (Registration.OTPTypeId = CommonData.Enums.CommunicationPreferenceType.Email OrElse Registration.OTPTypeId = CommonData.Enums.CommunicationPreferenceType.Both) Then
+        If Registration.OTPTypeId = CommonData.Enums.CommunicationPreferenceType.Email Then
           Dim Salt As String = GenerateVerificationEmailSalt(Registration.EmailAddress, CommonData.Enums.EmailVerificationType.Registration, Registration.RegistrationID)
           Dim RegLink As String
           RegLink = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.CodeFuncAPISettings).RegistrationVerificationURL
@@ -1641,6 +1648,114 @@ Namespace Integration
 
 #End Region
 
+#Region " KYC DD "
+
+    Public Shared Sub GenerateAndSaveInvestorKYCDDLink(InvestorID As Integer)
+
+      Dim Investor = Investors.Investor.GetInvestor(InvestorID, False)
+      Dim WorkflowID = ET.Lib.CommonData.Lists.InvestorTypeList _
+        .Where(Function(f) f.InvestorTypeID = Investor.InvestorTypeID).FirstOrDefault().WorkflowID.ToString()
+
+      Dim InsertClientRequest As New InsertClientRequest With {
+        .custom_id = InvestorID,
+        .given_name = Investor.FirstName,
+        .family_name = Investor.Surname,
+        .email = Investor.EmailAddress,
+        .cell_number = Investor.CellNo
+      }
+
+      Dim Client As New KYCDDClient()
+
+      Dim InsertedClient = Client.InsertClient(InsertClientRequest, WorkflowID)
+
+      Investor.ExternalRegistrationID = Guid.Parse(InsertedClient.client_id)
+
+      Investor.TrySave(GetType(Investors.InvestorList))
+
+    End Sub
+
+    Public Shared Sub FetchAndSaveVerifiedDocumentsFromKYCDD(Investor As ET.Lib.Investors.Investor, clientID As Guid)
+
+      Dim Client As New KYCDDClient()
+      Dim ClientDocumentsRequest As New ClientDocumentRequest With {
+        .client_id = clientID.ToString()
+      }
+
+      Dim InvestorDocuments = Client.GetClientDocuments(ClientDocumentsRequest)
+
+      If InvestorDocuments Is Nothing Then
+        Web.WebError.LogError("InvestorIntegration", "", "", "InvestorDocuments is nothing", $"InvestorID: {Investor.InvestorID}")
+        Exit Sub
+      End If
+
+      Dim potentialDocuments = New List(Of KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)) From {
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.identity_document, CommonData.Enums.DocumentType.ID),
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.banking_documents, CommonData.Enums.DocumentType.BankStatement),
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.proof_of_address, CommonData.Enums.DocumentType.ProofOfAddress),
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.proof_of_tax, CommonData.Enums.DocumentType.TaxDocument),
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.cipc_documents, CommonData.Enums.DocumentType.RegistrationDocument),
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.trust_deed, CommonData.Enums.DocumentType.TrustDeed)
+      }
+
+      Dim Documents As Dictionary(Of ResponseModels.Document, CommonData.Enums.DocumentType) =
+        potentialDocuments.Where(Function(kvp) kvp.Key IsNot Nothing).ToDictionary(Function(kvp) kvp.Key, Function(kvp) kvp.Value)
+
+      For Each kvp In Documents
+        If Not String.IsNullOrEmpty(kvp.Key.client_doc_id) Then
+          DownloadAndSaveKYCDDDocument(kvp.Key.link, kvp.Key.name, Investor.InvestorID, kvp.Value)
+        End If
+      Next
+    End Sub
+
+    Public Shared Sub DownloadAndSaveKYCDDDocument(URLPath As String, DocName As String, InvestorID As Integer, DocumentType As CommonData.Enums.DocumentType)
+
+      Try
+        Dim fileBytes As Byte()
+
+        Using webClient As New System.Net.WebClient()
+          fileBytes = webClient.DownloadData(URLPath)
+        End Using
+
+        If fileBytes Is Nothing OrElse fileBytes.Length = 0 Then
+          Web.WebError.LogError("InvestorIntegration", "", "", "fileBytes is nothing", URLPath)
+          Exit Sub
+        End If
+
+        Dim tempDoc As New TemporaryDocument(DocName, fileBytes)
+
+        tempDoc.Document.OverridesModifiedBy = 1
+        tempDoc.SaveToDatabase()
+
+        Dim existingDoc = ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(InvestorID, DocumentType).FirstOrDefault
+
+        If existingDoc Is Nothing OrElse existingDoc.DocumentID <> tempDoc.DocumentID Then
+          Dim InvestorDocument As New Investors.InvestorDocument With {
+            .InvestorID = InvestorID,
+            .DocumentID = tempDoc.DocumentID,
+            .DocumentName = tempDoc.DocumentName,
+            .DocumentTypeID = DocumentType,
+            .IsFromKYCDD = True
+          }
+
+          InvestorDocument.TrySave()
+        End If
+      Catch ex As Exception
+        Web.WebError.LogError("InvestorIntegration", "", "", "Error saving document", URLPath)
+      End Try
+    End Sub
+
+    Public Shared Sub AuthoriseDocumentFromKYCDD(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer)
+      Dim cProc As New Singular.CommandProc(
+        "UpdProcs.UpdROCallCentreInvestorDocumentList",
+        {"@InvestorDocumentID", "@AuthType", "@RejectReason", "@UserID", "@BranchCode", "@AccountNo", "@BankID"},
+        {InvestorDocumentID, AuthType, RejectReason, System.Configuration.ConfigurationManager.AppSettings("KYCDDUserID"), BranchCode, AccNo, BankID})
+      cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+      ' TODO: the above proc must be renamed to a proper name in the next PR
+      cProc = cProc.Execute
+    End Sub
+
+#End Region
+
 #Region " Generic "
 
     Public Shared Function GetPortfolioObject(guidString As String) As Investors.Portfolio
@@ -1672,9 +1787,23 @@ Namespace Integration
       Return True
     End Function
 
-
 #End Region
 
+#Region " Linked Investors "
+
+    Public Shared Function GetAuthorisedPersonForInvestor(InvestorID As Integer) As ET.Lib.Investors.Investor
+      Dim InvestorLink = Investors.InvestorLinkList.GetInvestorLinkList(InvestorID:=InvestorID, IsAuthorisedPerson:=True).FirstOrDefault()
+
+      If InvestorLink Is Nothing Then
+        Return Nothing
+      Else
+        Dim AuthorisedRepresentative = Investors.InvestorList.GetInvestorList(InvestorLink.LinkedInvestorID).FirstOrDefault()
+        Return AuthorisedRepresentative
+      End If
+
+    End Function
+
+#End Region
 
 #End Region
 
