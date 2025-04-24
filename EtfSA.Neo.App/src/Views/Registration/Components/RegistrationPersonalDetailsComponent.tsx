@@ -76,7 +76,7 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
                             <Neo.GridLayout lg={2}>
                                 <Neo.DropDown 
                                     bind={viewModel.registration.meta.investorTypeId} 
-                                    select={{ items: EnumHelper.asList(InvestorTypes).filter(type => type.id === InvestorTypes.Individual) }} 
+                                    select={{ items: EnumHelper.asList(InvestorTypes).filter(c => c.id == InvestorTypes.Individual)}} 
                                 />
                             </Neo.GridLayout>
 
