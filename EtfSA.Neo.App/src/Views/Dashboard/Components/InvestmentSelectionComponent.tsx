@@ -20,19 +20,11 @@ export default class InvestmentSelectionComponent extends React.Component<IInves
         AppLayout.globalTaskRunner!.waitFor(this.investorService.getPortfolioAsync());
     }
 
-    private async onLinkedInvestorClick(linkedInvestor: LinkedInvestorLookup) {
-        console.log("Changing investor to: ", linkedInvestor);
-    
-        // Set the selected linked investor in the investor service
-        // this.investorService.investorData!.selectedLinkedInvestor = linkedInvestor;
-    
+    private async onLinkedInvestorClick(linkedInvestor: LinkedInvestorLookup) {   
         // Fetch the linked investor's data (e.g., portfolios, account details)
         await AppLayout.globalTaskRunner!.waitFor(this.investorService.loadLinkedInvestorData(linkedInvestor.investorID));
 
         await AppLayout.globalTaskRunner!.waitFor(this.investorService.getPortfolioAsync());
-    
-        // Optionally, trigger a UI update or notification
-        console.log(`Switched to linked investor: ${linkedInvestor.firstName} ${linkedInvestor.surname}`);
     }
 
     public render() {
