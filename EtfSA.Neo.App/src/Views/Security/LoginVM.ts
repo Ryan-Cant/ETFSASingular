@@ -34,7 +34,6 @@ export default class LoginVM extends Views.ViewModelBase {
 
                 if (this.investorService.investorData) {
                     this.investorService.investorData.investor = appUser.userInfo.investor;
-                    sessionStorage.setItem("currentInvestorID", this.investorService.investorData.investor?.investorID.toString() ?? "");
                 }
     
                 // The RouteView app component will redirect to the correct location if the user is in the wrong state.

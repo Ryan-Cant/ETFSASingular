@@ -71,8 +71,6 @@ export default class Investor extends APIModelBase implements InvestorOTPDetails
 
     public workflowID: string = Utils.emptyGuid();
 
-    public linkedInvestors = new List(Investor);
-
     public isAuthorisedPerson: boolean = false;
 
     // Client only properties / methods

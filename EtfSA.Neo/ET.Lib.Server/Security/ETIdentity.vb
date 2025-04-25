@@ -12,6 +12,7 @@ Namespace Security
     Private mInvestorIDNo As String
     Private mInvestorCellNo As String
     Private mOTPType As Integer?
+    Private SelectedInvestorID As Integer?
 
     Public ReadOnly Property EmailAddress As String
       Get
@@ -72,10 +73,13 @@ Namespace Security
         Throw New UnauthorizedAccessException("Investor is required for this operation.")
       End If
 
-      If Me.InvestorID <> InvestorID Then
-        Dim InvestorLink = Investors.InvestorLinkList.GetInvestorLinkList(InvestorID:=InvestorID, IsAuthorisedPerson:=True).FirstOrDefault()
+      If Me.SelectedInvestorID Is Nothing OrElse Me.InvestorID <> InvestorID AndAlso Me.SelectedInvestorID <> InvestorID Then
+        Me.SelectedInvestorID = InvestorID
 
-        If Not InvestorLink.LinkedInvestorID = Me.InvestorID AndAlso Not InvestorLink.InvestorID = InvestorID Then
+        Dim InvestorLink = Investors.InvestorLinkList.GetInvestorLinkList(InvestorID:=InvestorID, IsAuthorisedPerson:=True) _
+          .Where(Function(c) c.LinkedInvestorID = Me.InvestorID).FirstOrDefault()
+
+        If InvestorLink Is Nothing Then
           Throw New UnauthorizedAccessException("The logged-in investor is not authorised to transact on behalf of this investor")
         End If
       End If

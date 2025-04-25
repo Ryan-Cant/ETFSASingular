@@ -56,6 +56,8 @@ export default class AppInvestorData extends ModelBase {
             if (!this.selectedPortfolio) {
                 this.selectedPortfolio = investor.portfolioList.find(c => c.isPrimary) ?? investor.portfolioList[0] ?? null;
             }
+
+            sessionStorage.setItem("currentInvestorID", investor.investorID.toString() ?? "");
         } else {
             this.selectedPortfolio = null;
         }
@@ -135,7 +137,7 @@ export default class AppInvestorData extends ModelBase {
             if (investorId === undefined) {
                 investorId = sessionStorage.getItem('currentInvestorID') ? Number(sessionStorage.getItem('currentInvestorID')) : undefined;
             }
-            this.investorPromise = this.investorQueryApiClient.getInvestorLookup(investorId!);
+            this.investorPromise = this.investorQueryApiClient.getInvestorLookup(investorId);
             const result = await this.investorPromise;
 
             this.investor = InvestorLookup.fromJSObject<InvestorLookup>(result.data);
@@ -162,6 +164,6 @@ export default class AppInvestorData extends ModelBase {
     }
 
     public refetchInvestor(investorId?: number) {
-        this.fetchInvestor(investorId!);
+        this.fetchInvestor(investorId);
     }
 }

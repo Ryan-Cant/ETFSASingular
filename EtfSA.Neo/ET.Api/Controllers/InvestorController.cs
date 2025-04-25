@@ -145,58 +145,6 @@ namespace ET.Api.Controllers
         InvestorModel.ThirdPartyBankDetails = thirdPartyAccount.ConvertToApiModel();
       }
 
-      foreach (var investorLink in Investor.InvestorLinkList)
-      {
-        var linkedInvestor = ET.Lib.Investors.InvestorList.GetInvestorList(investorLink.LinkedInvestorID, false).FirstOrDefault();
-
-        var linkedInvestorModel = new Models.Investor()
-        {
-          InvestorID = linkedInvestor.InvestorID,
-          InvestorTypeID = linkedInvestor.InvestorTypeID ?? 0,
-          InvestorStatusID = linkedInvestor.InvestorStatusID ?? 0,
-          Guid = linkedInvestor.Guid,
-          FirstName = linkedInvestor.FirstName,
-          Surname = linkedInvestor.Surname,
-          EmailAddress = linkedInvestor.EmailAddress,
-          CellNo = linkedInvestor.CellNo,
-          IDNo = linkedInvestor.IDNo,
-          PassportCountryOfIssueID = linkedInvestor.PassportCountryOfIssueID,
-          BirthDate = linkedInvestor.BirthDate,
-          OTPMethod = (int)linkedInvestor.InvestorCommunicationPreferenceList.GetItemByType((int)ET.Lib.CommonData.Enums.CommunicationTypes.OTP).CommunicationPreferenceTypeID,
-
-          InvestorFICAStatusIdentity = linkedInvestor.InvestorFICAStatusIDIdentity,
-          IdentityStatusReason = linkedInvestor.IdentityFailedReason,
-          InvestorFICAStatusAddress = linkedInvestor.InvestorFICAStatusIDAddress,
-          AddressStatusReason = linkedInvestor.AddressFailedReason,
-          HideTour = linkedInvestor.HideTour,
-          InvestorFICAStatusTaxNumber = linkedInvestor.InvestorFICAStatusIDTaxNumber,
-          TaxStatusReason = linkedInvestor.TaxFailedReason,
-          AddressDetails =
-        {
-          CountryID = linkedInvestor.CountryID ?? 0,
-          ProvinceID = linkedInvestor.ProvinceID ?? 0,
-          AddressLine1 = linkedInvestor.AddressLine1,
-          AddressLine2 = linkedInvestor.AddressLine2,
-          AddressLine3 = linkedInvestor.AddressLine3,
-          City = linkedInvestor.City,
-          Suburb = linkedInvestor.Suburb,
-          PostalCode = linkedInvestor.PostalCode,
-          DocumentId = linkedInvestor.AddressDocumentID
-        },
-          InvestorTaxDetail =
-        {
-          TaxNumber = linkedInvestor.TaxNumber,
-          DocumentId = linkedInvestor.TaxDocumentID,
-          InvestorForeignTaxes = linkedInvestor.InvestorForeignTaxList.ConvertToApiList()
-        },
-          ExternalRegistrationID = linkedInvestor.ExternalRegistrationID,
-          ExternalRegistrationStepID = linkedInvestor.ExternalRegistrationStepID,
-          WorkflowID = ET.Lib.CommonData.Lists.InvestorTypeList.Where(c => c.InvestorTypeID == linkedInvestor.InvestorTypeID).FirstOrDefault().WorkflowID
-        };
-
-        InvestorModel.LinkedInvestorList.Add(linkedInvestorModel);
-      }
-
       return InvestorModel;
     }
 
@@ -485,6 +433,11 @@ namespace ET.Api.Controllers
 
       foreach (var bankDetail in bankDetails)
       {
+        if (investor.InvestorID != bankDetail.InvestorID)
+        {
+          throw new Models.InvalidDomainOperationException("Investor id must match the users selected investor id.");
+        }
+
         var investorBankDetail = new Lib.Investors.InvestorBankDetail()
         {
           BankID = bankDetail.BankID,

@@ -1806,11 +1806,6 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function InvestorAuthorisedToTrade(IdentityInvestorID As Integer?, TradingInvestorID As Integer) As Boolean
-      Return True
-
-    End Function
-
 #End Region
 
 #End Region
