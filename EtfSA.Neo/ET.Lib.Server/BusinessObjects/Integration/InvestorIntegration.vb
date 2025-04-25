@@ -229,10 +229,8 @@ Namespace Integration
               ' Now we must check if there is an active RTR at Tau and if there is, create a cancelled record on the hub's database.
               ' The GlobalScheduleProgram will submit the cancellation to Tau which will then allow the new RTR to be submitted to Tau successfully.
 
-              ' Dim Identity = ETWebSecurity.CurrentIdentity()
               Dim ContractSummary As ContractSummary = Nothing
 
-              'Identity.ContractIdMapping.TryGetValue(Portfolio.PortfolioTypeID, ContractSummary)
               ContractSummary = ET.Lib.API.GlobalAPI.Contract.GetInvestorContractSummary(InvestorID, Portfolio.PortfolioTypeID)
               rtr = Trades.RecurringTradeRequest.NewRecurringTradeRequest
 

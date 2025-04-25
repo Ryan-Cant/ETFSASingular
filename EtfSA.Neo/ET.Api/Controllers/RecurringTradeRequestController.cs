@@ -101,6 +101,8 @@ namespace ET.Api.Controllers
         OTPCheck.Assert();
       }
 
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(model.InvestorID);
+
       var rtr = ET.Lib.Integration.InvestorIntegration.CreateRecurringTradeRequest(model.PortfolioTypeID, model.DebitOrderDay, model.SelectedInstruments, model.SourceOfFundsID, model.SourceOfFundsAdditionalInfo, model.InvestorID);
 
       var save = rtr.TrySave(typeof(ET.Lib.Trades.RecurringTradeRequestList));

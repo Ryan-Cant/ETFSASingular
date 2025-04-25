@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Web.Http;
+using ET.Lib.Security;
 
 namespace ET.Api.Controllers
 {
@@ -19,7 +20,7 @@ namespace ET.Api.Controllers
         return OTPCheck;
       }
 
-      //TODO: check if linked investor is authorised to trade
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(Model.InvestorID);
 
       var tb = ET.Lib.Integration.InvestorIntegration.CreatePurchaseTradeRequest(Model);
       var Response = new APIResponse();
@@ -58,6 +59,8 @@ namespace ET.Api.Controllers
         return OTPCheck;
       }
 
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(Model.InvestorID);
+
       var tb = ET.Lib.Integration.InvestorIntegration.CreateSaleTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.Amount, Model.InvestorID);
       var Response = new Api.APIResponse();
       var save = tb.TrySave(typeof(ET.Lib.Trades.TradeBatchList));
@@ -92,6 +95,8 @@ namespace ET.Api.Controllers
       {
         return OTPCheck;
       }
+
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(Model.InvestorID);
 
       var tb = ET.Lib.Integration.InvestorIntegration.CreateSwitchTradeRequest(Model.PortfolioTypeID, Model.InstrumentID_From, Model.SwitchToInstrumentDetails, Model.Amount, Model.InvestorID);
       var Response = new Api.APIResponse();

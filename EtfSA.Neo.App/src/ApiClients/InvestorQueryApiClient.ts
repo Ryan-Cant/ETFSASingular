@@ -13,11 +13,6 @@ export interface IInvestorQueryApiClient {
     getInvestorLookup(investorId?: number): AxiosPromise<Model.PlainObject<InvestorLookup>>;
 
     /** 
-    * Gets investor details for the users selected investor.
-    */
-     //getInvestorLookup(): AxiosPromise<Model.PlainObject<InvestorLookup>>;
-
-    /** 
      * Gets the fica status breakdown for the users selected investor.
      */
     getFicaStatus(): AxiosPromise<Model.PlainObject<InvestorFicaStatusLookup>>;
@@ -31,10 +26,6 @@ export default class InvestorQueryApiClient extends Data.ApiClientBase implement
     constructor (config = AppService.get(Types.Config)) {
         super(`${config.apiPath}/investor-query`);
     }
-
-    //public getInvestorLookup(): AxiosPromise<Model.PlainObject<InvestorLookup>> {
-    //    return this.axios.get(`${this.apiPath}/lookup`);
-    //}
 
     public getInvestorLookup(investorId?: number): AxiosPromise<Model.PlainObject<InvestorLookup>> {
         const url = investorId ? `${this.apiPath}/lookup/${investorId}` : `${this.apiPath}/lookup`;
