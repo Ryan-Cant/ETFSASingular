@@ -131,7 +131,7 @@ export default class AppInvestorData extends ModelBase {
 
     public async fetchInvestor(investorId?: number) {
         if (!this.investorPromise) {
-            // here we need to check if the selected invester is maybe the minor
+            // get the investor ID from session storage
             if (investorId === undefined) {
                 investorId = sessionStorage.getItem('currentInvestorID') ? Number(sessionStorage.getItem('currentInvestorID')) : undefined;
             }

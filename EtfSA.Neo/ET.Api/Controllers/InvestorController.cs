@@ -8,6 +8,7 @@ using ET.Api.Models.Enums;
 using ET.Api.Models.Investors;
 using ET.Api.Services;
 using ET.Lib.Investors;
+using ET.Lib.Security;
 
 namespace ET.Api.Controllers
 {
@@ -81,9 +82,9 @@ namespace ET.Api.Controllers
     [Route("GetInvestor/{investorId}")]
     public Models.Investor GetInvestor([FromUri] int InvestorID)
     {
-      var Investor = Lib.Investors.Investor.GetInvestor(InvestorID, true) ?? throw new Exception("Investor not found");
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(InvestorID);
 
-      // TODO: Add authorised check
+      var Investor = Lib.Investors.Investor.GetInvestor(InvestorID, true) ?? throw new Exception("Investor not found");
 
       var InvestorModel = new Models.Investor()
       {
@@ -444,13 +445,9 @@ namespace ET.Api.Controllers
     [Route("address-details")]
     public void UpdateInvestorAddressDetail([FromBody] UpdateAddressCommand command)
     {
-      var investor = Investor.GetInvestorNoChildren() ?? throw new ArgumentNullException("Investor not found");
+      var investor = Investor.GetInvestor(command.InvestorId, false) ?? throw new ArgumentNullException("Investor not found");
 
-      // replace with check that checks if the passed-in investor is linked to the investor
-      //if (investor.InvestorID != command.InvestorId)
-      //{
-      //  throw new Models.InvalidDomainOperationException("Investor id must match the users selected investor id.");
-      //}
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investor.InvestorID);
 
       var addressDetail = command.AddressDetail;
 
@@ -471,7 +468,7 @@ namespace ET.Api.Controllers
 
       APIHelpers.AssertSaveResult(investor.TrySave());
 
-      this.VerifyFicaDocument(file, DocumentType.ProofOfAddress);
+      this.VerifyFicaDocument(investor, file, DocumentType.ProofOfAddress);
     }
 
     /// <summary>
@@ -481,15 +478,13 @@ namespace ET.Api.Controllers
     [Route("bank-details")]
     public void UpdateInvestorBankDetail([FromBody()] List<Models.Investors.InvestorBankDetail> bankDetails)
     {
-      var investor = Investor.GetInvestorNoChildren() ?? throw new ArgumentNullException("Investor not found");
+      // The bank details list will always be for the same investor
+      var investor = Investor.GetInvestor(bankDetails.First().InvestorID, false) ?? throw new ArgumentNullException("Investor not found");
+
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investor.InvestorID);
 
       foreach (var bankDetail in bankDetails)
       {
-        if (investor.InvestorID != bankDetail.InvestorID)
-        {
-          throw new Models.InvalidDomainOperationException("Investor id must match the users selected investor id.");
-        }
-
         var investorBankDetail = new Lib.Investors.InvestorBankDetail()
         {
           BankID = bankDetail.BankID,
@@ -503,7 +498,7 @@ namespace ET.Api.Controllers
 
         if (bankDetail.DocumentID != null)
         {
-          Lib.Documents.DocumentHelper.AssertInvestorDocument(bankDetail.DocumentID.Value, investor.InvestorID);
+          Lib.Documents.DocumentHelper.AssertInvestorDocument(bankDetail.DocumentID.Value);
 
           var bankDocument = investorBankDetail.InvestorBankDetailDocumentList.AddNew();
           bankDocument.DocumentID = bankDetail.DocumentID.Value;
@@ -523,8 +518,10 @@ namespace ET.Api.Controllers
     [Route("tax-details")]
     public void UpdateInvestorTaxDetail([FromBody] Models.Investors.InvestorTaxDetail taxDetail)
     {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(taxDetail.InvestorId);
+
       // Need the full investor with child lists in order to add / update / delete foreign tax details.
-      var investor = Investor.GetInvestor() ?? throw new Exception("Investor not found");
+      var investor = Investor.GetInvestor(taxDetail.InvestorId, true) ?? throw new Exception("Investor not found");
 
       Singular.Documents.Document taxDoc = null;
 
@@ -545,7 +542,7 @@ namespace ET.Api.Controllers
 
       if (taxDoc != null)
       {
-        this.VerifyFicaDocument(taxDoc, DocumentType.TaxDocument);
+        this.VerifyFicaDocument(investor, taxDoc, DocumentType.TaxDocument);
       }
     }
 
@@ -589,16 +586,16 @@ namespace ET.Api.Controllers
 
       APIHelpers.AssertSaveResult(investor.TrySave());
 
-      this.VerifyFicaDocument(file, DocumentType.Identity);
+      this.VerifyFicaDocument(investor, file, DocumentType.Identity);
     }
 
-    private void VerifyFicaDocument(Singular.Documents.Document document, DocumentType documentType)
+    private void VerifyFicaDocument(Investor investor, Singular.Documents.Document document, DocumentType documentType)
     {
       if (!Singular.SystemSettings.General.GetSystemSetting<ET.Lib.SystemSettings.CodeFuncAPISettings>().BypassFicaSubmit)
       {
         try
         {
-          ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(document, (int)documentType);
+          ET.Lib.Integration.InvestorIntegration.VerifyFicaDocument(investor, document, (int)documentType);
         }
         catch (Exception)
         {
@@ -615,8 +612,9 @@ namespace ET.Api.Controllers
     [Route("GetInvestorOTPDetails/{investorId}")]
     public Models.Investors.InvestorOTPDetails GetInvestorOTPDetails([FromUri] int InvestorID)
     {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(InvestorID);
+
       var Investor = Lib.Investors.Investor.GetInvestor(InvestorID, true);
-      // TODO: Add check to check investor is authorised
 
       var InvestorModel = new Models.Investors.InvestorOTPDetails()
       {

@@ -21,8 +21,8 @@ namespace ET.Api.Controllers
     [Route("")]
     public Models.RecurringTradeRequest GetRecurringTradeRequestDetails(int portfolioTypeID, int investorID)
     {
-      var investorId = ETWebSecurity.CurrentIdentity().AssertInvestorID();
-      // TODO: check if investor is authorised to trade
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorID);
+
       var Portfolio = Lib.Integration.InvestorIntegration.GetPortfolioObject(portfolioTypeID, investorID);
       Lib.Trades.RecurringTradeRequestList rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(Portfolio.PortfolioID);
 
@@ -157,7 +157,7 @@ namespace ET.Api.Controllers
     {
       var DebitOrderList = new List<TAUDebitOrder>();
 
-      // TODO: Add authorisation check
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(InvestorID);
 
       var Contract = ET.Lib.API.GlobalAPI.Contract.GetInvestorContractSummary(InvestorID, PortfolioTypeID);
 

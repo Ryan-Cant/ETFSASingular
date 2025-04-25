@@ -53,10 +53,18 @@ export default class AccountInformationVM extends Views.ViewModelBase {
 
     private async ensureInvestor(taskRunner: ITaskRunner) {
         const investorId = this.currentInvestorService.investorData?.investorId;
+        const cachedInvestorId = Number(sessionStorage.getItem("currentInvestorID"));
+        var resolvedInvestorId = investorId;
 
-        if (!this.investor || this.investor.investorID !== investorId) {
-            const result = await taskRunner.waitFor(this.investorApiClient.getInvestor(investorId));
+        if (cachedInvestorId > 0 && investorId !== cachedInvestorId) {
+            // If the investorId is not the same as the cached one, use the cached one.
+            resolvedInvestorId = cachedInvestorId;
+        }
+
+        if (!this.investor || this.investor.investorID !== investorId || this.investor.investorID !== resolvedInvestorId) {
+            const result = await taskRunner.waitFor(this.investorApiClient.getInvestor(resolvedInvestorId));
             this.investor = Investor.fromJSObject<Investor>(result.data);
+            this.investorId = this.investor.investorID;
         }
     }
 
@@ -122,7 +130,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
 
     public beginEditBankDetails() {
         this.editBankDetail = new InvestorBankDetail();
-        this.editBankDetail.investorID = this.investorId;
+        this.editBankDetail.investorID = this.investor?.investorID!;
         this.beginHideInfoPanel();
     }
 
@@ -174,6 +182,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
         await this.ensureInvestor(this.taskRunner);
 
         this.editTaxDetails = this.investor!.investorTaxDetail.clone(); 
+      this.editTaxDetails.investorId = this.investor?.investorID!;
         this.beginHideInfoPanel();
     }
 

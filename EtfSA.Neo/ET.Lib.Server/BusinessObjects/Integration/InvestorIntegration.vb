@@ -24,10 +24,11 @@ Namespace Integration
 
 #Region " This Is Me "
 
-    Public Shared Function VerifyFicaDocument(Document As Singular.Documents.Document, DocumentTypeID As Integer) As Object
+    Public Shared Function VerifyFicaDocument(Investor As ET.Lib.Investors.Investor, Document As Singular.Documents.Document, DocumentTypeID As Integer) As Object
 
       Dim TimResponse As Object = Nothing
-      Dim Investor = Investors.Investor.GetInvestor()
+
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(Investor.InvestorID)
 
       If Not IsNothing(Investor) Then
 

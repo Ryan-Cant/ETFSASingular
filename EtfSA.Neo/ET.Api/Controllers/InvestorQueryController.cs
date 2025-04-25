@@ -2,6 +2,7 @@
 using System.Web.Http;
 using ET.Api.Models.Investors;
 using ET.Api.Services;
+using ET.Lib.Security;
 
 namespace ET.Api.Controllers
 {
@@ -29,12 +30,9 @@ namespace ET.Api.Controllers
     [Route("lookup/{investorId}")]
     public InvestorLookup GetInvestorLookup([FromUri] int investorId)
     {
-      var investorIdInternal = ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID ?? throw new InvalidOperationException("No investor selected");
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
 
-      // TODO: Check if investorId being passed in is linked to the current identity's investorId, if not throw exception
-      investorIdInternal = investorId;
-
-      return InvestorQueryService.GetInvestorLookup(investorIdInternal);
+      return InvestorQueryService.GetInvestorLookup(investorId);
     }
 
     /// <summary>
