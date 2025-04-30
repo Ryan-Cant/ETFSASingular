@@ -7,6 +7,7 @@
     <base href="%PUBLIC_URL%" />
 
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu">
     <!--
       Notice the use of %PUBLIC_URL% in the tags above.
       It will be replaced with the URL of the `public` folder during the build.
@@ -21,7 +22,7 @@
     <style type="text/css">
       body {
         margin: 0;
-        font-family: 'Avenir-Roman';
+        font-family: 'Ubuntu';
       }
       .root-loading {
         display: flex;
@@ -59,6 +60,15 @@
             window.location = "/oldbrowser.html";
           }
       }
+
+      window.onload = function () {
+      if (screen.width < 480) {
+          var metaViewport = document.querySelector('meta[name="viewport"]');
+          if (metaViewport) {
+              metaViewport.setAttribute('content', 'width=480, user-scalable=no');
+          }
+      }
+    }
 
     </script>
   </body>

@@ -2,6 +2,11 @@
     background: #fff;
     padding: 10px 0;
     border-radius: 10px;
+    & .grid-footer-text {
+        padding: 7px 24px 0px 24px;
+        color: grey;
+        border-top: 1px solid rgba(211,211,211, 0.8);
+    }
 }
 
 table.table {
@@ -36,7 +41,7 @@ table.table {
     }
 
     tr:nth-child(odd) {
-        background: #f4faff;
+        background: #F2F2F2;
     }
     td {
         padding: 7px;
@@ -44,10 +49,10 @@ table.table {
         border: none;
 
         &.color-alt {
-            color: #636e95;
+            color: #808080;
         }
         &.color-highlight {
-            color: #0080ff
+            color: #000000
         }
     } 
 
@@ -62,5 +67,16 @@ table.table {
 
     .btn {
         font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+        th, td {
+            &:first-child {
+                padding-left: 0.5rem;
+            }
+            &:last-child {
+                padding-right: 0.5rem;
+            }
+        }
     }
 }

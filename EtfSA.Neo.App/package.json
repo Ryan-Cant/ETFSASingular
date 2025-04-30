@@ -2,7 +2,7 @@
   "name": "etfsa-react",
   "version": "0.1.0",
   "private": true,
-  "homepage": ".",
+  "homepage": "",
   "dependencies": {
     "@singularsystems/neo-core": "1.2.2",
     "@singularsystems/neo-react": "1.2.3",

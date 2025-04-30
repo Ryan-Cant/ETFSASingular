@@ -22,7 +22,13 @@ import UserInformationVM from './Views/InformationPanel/UserInformationVM';
 import { IFAQApiClient } from './ApiClients/FAQApiClient';
 import { IStatementApiClient } from './ApiClients/StatementApiClient';
 import { IRecurringTradeRequestApiClient } from './ApiClients/RecurringTradeRequestApiClient';
+import { ITradeRequestApiClient } from './ApiClients/TradeRequestApiClient';
+import { IInstrumentApiClient } from './ApiClients/InstrumentApiClient';
 import OtpService from './Services/OtpService';
+import { IReportingApiClient } from './ApiClients/ReportingApiClient'
+import { ISourceOfFundsApiClient } from './ApiClients/SourceOfFundsApiClient';
+import { ICartApiClient } from './ApiClients/CartApiClient'
+import { IInvestorDocumentApiClient } from './ApiClients/InvestorDocumentApiClient';
 
 const Types = {
     ApiClients: {
@@ -31,6 +37,7 @@ const Types = {
         InvestorQueryApiClient: new AppServices.ServiceIdentifier<IInvestorQueryApiClient>("InvestorQueryApiClient"),
         PortfolioApiClient: new AppServices.ServiceIdentifier<IPortfolioApiClient>("PortfolioApiClient"),
         DocumentApiClient: new AppServices.ServiceIdentifier<IDocumentApiClient>("DocumentApiClient"),
+        InvestorDocumentApiClient: new AppServices.ServiceIdentifier<IInvestorDocumentApiClient>("InvestorDocumentApiClient"),
         PoliticalSensitivityApiClient: new AppServices.ServiceIdentifier<IPoliticalSensitivityApiClient>("PoliticalSensitivityApiClient"),
         ProvinceApiClient: new AppServices.ServiceIdentifier<IProvinceApiClient>("ProvinceApiClient"),
         BankApiClient: new AppServices.ServiceIdentifier<IBankApiClient>("BankApiClient"),
@@ -39,7 +46,12 @@ const Types = {
         CatalogueApiClient: new AppServices.ServiceIdentifier<ICatalogueApiClient>("CatalogueApiClient"),
         FAQApiClient: new AppServices.ServiceIdentifier<IFAQApiClient>("FAQApiClient"),
         StatementApiClient: new AppServices.ServiceIdentifier<IStatementApiClient>("StatementApiClient"),
-        RecurringTradeRequestApiClient: new AppServices.ServiceIdentifier<IRecurringTradeRequestApiClient>("RecurringTradeRequestApiClient")
+        RecurringTradeRequestApiClient: new AppServices.ServiceIdentifier<IRecurringTradeRequestApiClient>("RecurringTradeRequestApiClient"),
+        TradeRequestApiClient: new AppServices.ServiceIdentifier<ITradeRequestApiClient>("TradeRequestApiClient"),
+        InstrumentApiClient: new AppServices.ServiceIdentifier<IInstrumentApiClient>("InstrumentApiClient"),
+        ReportingApiClient: new AppServices.ServiceIdentifier<IReportingApiClient>("ReportingApiClient"),
+        SourceOfFundsApiClient: new AppServices.ServiceIdentifier<ISourceOfFundsApiClient>("SourceOfFundsApiClient"),
+        CartApiClient: new AppServices.ServiceIdentifier<ICartApiClient>("CartApiClient")
     },
     Services: {
         AppAuthenticationService: AppServices.NeoTypes.Security.AuthenticationService.asType<HeaderTokenAuthService>(),

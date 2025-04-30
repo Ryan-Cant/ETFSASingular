@@ -4,11 +4,13 @@ import { Routing } from '@singularsystems/neo-react';
 import { AppService, Types } from '../../Services/AppService';
 import RegisterView from '../../Views/Registration/RegisterView';
 import { investorProfileRoute } from '../../Services/RouteService';
+import KYCDDRegisterView from '../../Views/Registration/KYCDDRegisterView';
 
 class RouteView extends Routing.RouteView {
 
     private investorService = AppService.get(Types.Services.CurrentInvestorService);
     private navigation = AppService.get(Types.Neo.Routing.NavigationHelper);
+    private config = AppService.get(Types.Config);
 
     constructor(props: any) {
         super(props, AppService.get(Types.Services.RouteService).routes);
@@ -27,8 +29,11 @@ class RouteView extends Routing.RouteView {
                     return <div>Restoring profile...</div>
                 }
                 if (investorData.mustCompleteRegistration) {
-                    this.navigation.navigateToView(RegisterView);
-                    return undefined; // <Redirect to={this.navigation.getPathForView(RegisterView)} />
+                    if (this.config.enableKYCDDRegistrations && investorData.investor.externalRegistrationStepID !== 0) {
+                        return <Redirect to={this.navigation.getPathForView(KYCDDRegisterView)} />
+                    } else {
+                        return <Redirect to={this.navigation.getPathForView(RegisterView)} />
+                    }
                 }
                 if (!investorData.readyToInvest && route.path !== investorProfileRoute.path) {
                     this.navigation.navigateInternal(investorProfileRoute.path!);

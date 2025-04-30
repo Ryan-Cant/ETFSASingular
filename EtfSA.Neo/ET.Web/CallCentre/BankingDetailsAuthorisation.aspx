@@ -74,7 +74,7 @@
             End With
 
 
-            With .Helpers.HTMLTag("span", "You not authorised to reject/authorise this Document")
+            With .Helpers.HTMLTag("span", "You are not authorised to reject/authorise this Document")
               .AddBinding(Singular.Web.KnockoutBindingString.visible, Function(c) Not c.CreatedBy Is Nothing AndAlso c.CreatedBy = ViewModel.currentUserID AndAlso c.Done <> 2)
             End With
 
@@ -217,7 +217,6 @@
     }
 
     var Save = function (InvestorBankDetailDocument) {
-      var x = 1;
       var Parent = InvestorBankDetailDocument.GetParent();
 
       Singular.Validation.IfValid(InvestorBankDetailDocument, function () {
@@ -227,7 +226,7 @@
         }, function (result) {
           if (result.Success) {
             ViewModel.ROInvestorList.Set(result.Data);
-            Singular.ShowMessage("Saved", "Investor saved Successfully");
+            Singular.ShowMessage("Saved", "Document saved Successfully");
           } else {
             Singular.ShowMessage("Error", result.ErrorText);
           }

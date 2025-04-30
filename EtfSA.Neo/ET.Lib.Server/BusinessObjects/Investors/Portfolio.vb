@@ -1,8 +1,5 @@
 ﻿' Generated 17 Dec 2015 12:21 - Singular Systems Object Generator Version 2.2.677
-Imports Csla
-Imports Csla.Serialization
 Imports Csla.Data
-Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
@@ -10,9 +7,10 @@ Imports System.Data.SqlClient
 
 Namespace Investors
 
-  <Serializable()> _
+  <Serializable()>
   Public Class Portfolio
     Inherits ETBusinessBase(Of Portfolio)
+    Implements ITauPortfolio
 
 #Region " Properties and Methods "
 
@@ -23,7 +21,7 @@ Namespace Investors
     ''' Gets the ID value
     ''' </summary>
     <Display(AutoGenerateField:=False), Key>
-    Public ReadOnly Property PortfolioID() As Integer
+    Public ReadOnly Property PortfolioID() As Integer Implements ITauPortfolio.PortfolioID
       Get
         Return GetProperty(PortfolioIDProperty)
       End Get
@@ -34,13 +32,13 @@ Namespace Investors
     ''' Gets and sets the Investor value
     ''' </summary>
     <Display(Name:="Investor", Description:="")>
-    Public ReadOnly Property InvestorID() As Integer?
+    Public Property InvestorID() As Integer? Implements ITauPortfolio.InvestorID
       Get
         Return GetProperty(InvestorIDProperty)
       End Get
-      'Set(ByVal Value As Integer?)
-      '  SetProperty(InvestorIDProperty, Value)
-      'End Set
+      Set(ByVal Value As Integer?)
+        SetProperty(InvestorIDProperty, Value)
+      End Set
     End Property
 
     Public Shared PortfolioTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.PortfolioTypeID, "Portfolio Type", Nothing)
@@ -49,7 +47,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Portfolio Type", Description:=""),
     Required(ErrorMessage:="Portfolio Type required")>
-    Public Property PortfolioTypeID() As Integer?
+    Public Property PortfolioTypeID() As Integer? Implements ITauPortfolio.PortfolioTypeID
       Get
         Return GetProperty(PortfolioTypeIDProperty)
       End Get
@@ -79,7 +77,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Primary", Description:=""),
     Required(ErrorMessage:="Primary required")>
-    Public Property PrimaryInd() As Boolean
+    Public Property PrimaryInd() As Boolean Implements ITauPortfolio.PrimaryInd
       Get
         Return GetProperty(PrimaryIndProperty)
       End Get
@@ -93,7 +91,7 @@ Namespace Investors
     ''' Gets and sets the Terms Accepted Date value
     ''' </summary>
     <Display(Name:="Terms Accepted Date", Description:="Date and Time the user accepted the terms and conditions for the portfolio.")>
-    Public Property TermsAcceptedDate As DateTime?
+    Public Property TermsAcceptedDate As DateTime? Implements ITauPortfolio.TermsAcceptedDate
       Get
         Return GetProperty(TermsAcceptedDateProperty)
       End Get
@@ -108,7 +106,7 @@ Namespace Investors
     ''' Gets and sets the Closed Date value
     ''' </summary>
     <Display(Name:="Closed Date", Description:="Date the portfolio was closed, when closing a portfolio, all instruments will be sold.")>
-    Public Property ClosedDate As DateTime?
+    Public Property ClosedDate As DateTime? Implements ITauPortfolio.ClosedDate
       Get
         Return GetProperty(ClosedDateProperty)
       End Get
@@ -123,7 +121,7 @@ Namespace Investors
     ''' Gets and sets the reinvest dividends indicator
     ''' </summary>
     <Display(Name:="Closed Date", Description:="Date the portfolio was closed, when closing a portfolio, all instruments will be sold.")>
-    Public Property ReinvestDividends As Boolean
+    Public Property ReinvestDividends As Boolean Implements ITauPortfolio.ReinvestDividends
       Get
         Return GetProperty(ReinvestDividendsProperty)
       End Get
@@ -131,6 +129,39 @@ Namespace Investors
         SetProperty(ReinvestDividendsProperty, value)
       End Set
 
+    End Property
+
+    Public Shared ContractCreatedDateProperty As PropertyInfo(Of Date?) = RegisterProperty(Of Date?)(Function(c) c.ContractCreatedDate, "Contract Created Date")
+    ''' <summary>
+    ''' Initially this was populated when a contract was created for onborading ComputerShare investors but this is now populated when the system detects that a contract exists in Tau. 
+    ''' This feature was added in April 2023 so dates may not correlate with actual contract creation dates
+    ''' </summary>
+    Public ReadOnly Property ContractCreatedDate As Date? Implements ITauPortfolio.ContractCreatedDate
+      Get
+        Return GetProperty(ContractCreatedDateProperty)
+      End Get
+    End Property
+
+    Private mCurrentTaxYearContributions As Decimal = 0D
+    ''' <summary>
+    ''' Gets the current tax contributions
+    ''' </summary>
+    <Display(Name:="Current Tax Year Contributions", Description:="")>
+    Public ReadOnly Property CurrentTaxYearContributions As Decimal Implements ITauPortfolio.CurrentTaxYearContributions
+      Get
+        Return mCurrentTaxYearContributions
+      End Get
+    End Property
+
+    Private mTotalContributions As Decimal = 0D
+    ''' <summary>
+    ''' Gets the total contributions to date
+    ''' </summary>
+    <Display(Name:="Total Contributions", Description:="")>
+    Public ReadOnly Property TotalContributions As Decimal Implements ITauPortfolio.TotalContributions
+      Get
+        Return mTotalContributions
+      End Get
     End Property
 
 #End Region
@@ -209,6 +240,15 @@ Namespace Investors
 
     End Function
 
+    Public Shared Sub MarkPortfolioContractCreated(PortfolioID As Integer)
+
+      Dim cProc = New CommandProc("[CmdProcs].[cmdSetPortfolioContractCreated]")
+      cProc.Parameters.AddWithValue("@PortfolioID", PortfolioID)
+      cProc.CommandType = CommandType.StoredProcedure
+      cProc.Execute()
+
+    End Sub
+
     Protected Sub Fetch(sdr As SafeDataReader)
 
       Using BypassPropertyChecks
@@ -221,6 +261,7 @@ Namespace Investors
           LoadProperty(TermsAcceptedDateProperty, .GetValue(5))
           LoadProperty(ClosedDateProperty, .GetValue(6))
           LoadProperty(ReinvestDividendsProperty, .GetValue(7))
+          LoadProperty(ContractCreatedDateProperty, .GetValue(8))
         End With
       End Using
 

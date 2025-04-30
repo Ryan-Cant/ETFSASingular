@@ -1,7 +1,7 @@
 import React from 'react';
 import { AppService, Types } from '../../Services/AppService';
 import Sidebar from './Sidebar';
-import eftsaLogo from '../../assets/img/logo.png';
+import eftsaLogo from '../../assets/img/ETFSA_On Black.png';
 import { observer } from 'mobx-react';
 
 @observer
@@ -26,11 +26,11 @@ export default class LeftPanel extends React.Component {
         return (
             <div className="big-sidebar">
                 <div className="big-sidebar-content">
-                    <img src={eftsaLogo} alt="" />
+                    <img src={eftsaLogo} alt="" style={{ width: '145px' }}/>
                     <section className="motto">
                         <p>The home of <br />
                             Exchange <br />
-                            Traded Funds</p>
+                            Traded Funds<sup>&reg;</sup></p>
                     </section>
                 </div>
             </div>

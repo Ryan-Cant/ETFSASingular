@@ -1,17 +1,18 @@
 ﻿namespace ET.Api.Controllers
 {
-  using ET.Api.Library;
   using System;
   using System.Collections.Generic;
   using System.IO;
+  using System.Linq;
   using System.Net;
   using System.Net.Http;
+  using System.Net.Http.Headers;
   using System.Threading.Tasks;
   using System.Web.Http;
-  using System.Net.Http.Headers;
-  using ET.Lib.Documents;
+  using ET.Api.Library;
   using ET.Api.Models;
-  using System.Linq;
+  using ET.Lib.Documents;
+  using Singular.Rules;
 
   [RoutePrefix("api/document")]
   public class DocumentController : ApiController
@@ -45,7 +46,21 @@
 
       var file = Models.Investors.InvestorFile.FetchLatest(investorId, documentType);
 
-      return this.ConvertDocumentToResponse(file.Document, file.DocumentName, isAttachment: true, false);
+      return ConvertDocumentToResponse(file.Document, file.DocumentName, isAttachment: true, false);
+    }
+
+    [HttpGet]
+    [Route("investor-document")]
+    /// <summary>
+    /// Gets an investor document by ID
+    /// </summary>
+    public HttpResponseMessage GetInvestorDocumentById([FromUri] int documentID)
+    {
+      var investorId = ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID ?? throw new InvalidDomainOperationException("Investor linked user requred.");
+
+      var file = Models.Investors.InvestorFile.FetchDocument(investorId, documentID, (int)DocumentType.Investor);
+
+      return ConvertDocumentToResponse(file.Document, file.DocumentName, isAttachment: true, false);
     }
 
     private async Task<TDocument> ConvertUploadedFileToSingularDocument<TDocument>()
@@ -86,10 +101,10 @@
 
     private HttpResponseMessage ConvertDocumentToResponse(Singular.Documents.Document document, bool isAttachment)
     {
-      return this.ConvertDocumentToResponse(document.Document, document.DocumentName, isAttachment);
+      return ConvertDocumentToResponse(document.Document, document.DocumentName, isAttachment);
     }
 
-    private HttpResponseMessage ConvertDocumentToResponse(byte[] documentData, string documentName, bool isAttachment, bool isCached = true)
+    public static HttpResponseMessage ConvertDocumentToResponse(byte[] documentData, string documentName, bool isAttachment, bool isCached = true)
     {
       var documentStream = new MemoryStream(documentData);
       var result = new HttpResponseMessage(HttpStatusCode.OK);
@@ -105,10 +120,11 @@
       // TODO: change to X_FILENAME once supported in neo.
       result.Content.Headers.Add("Access-Control-Expose-Headers", "Content-Disposition");
 
-      if (isCached) { 
+      if (isCached)
+      {
         result.Headers.CacheControl = new CacheControlHeaderValue();
         result.Headers.CacheControl.Public = true;
-        result.Headers.CacheControl.MaxAge = TimeSpan.FromDays(180d); 
+        result.Headers.CacheControl.MaxAge = TimeSpan.FromDays(180d);
       }
 
       return result;
@@ -183,5 +199,20 @@
       return Request.CreateResponse(HttpStatusCode.OK, doc, new FileMediaFormatter());
     }
 
+    /// <summary>
+    /// Returns a trade debit order mandate document
+    /// </summary>
+    [HttpGet]
+    [Route("investor-document")]
+    public HttpResponseMessage GetTradeDebitOrderMandateDocument([FromUri] string ContractNo, string selfLink)
+    {
+      _ = selfLink == "" ? throw new Exception("self link not found") : "";
+
+      var TradeDebitOrderMandate = new ET.Reports.InvestorReports.DebitOrderMandate(ContractNo, selfLink);
+
+      var ms = TradeDebitOrderMandate.GetDocumentFile(Singular.Reporting.ReportDocumentType.PDF);
+
+      return ConvertDocumentToResponse(ms.FileStream.ToArray(), ms.FileName, true);
+    }
   }
 }

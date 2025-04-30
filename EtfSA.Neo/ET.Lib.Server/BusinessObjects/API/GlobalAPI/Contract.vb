@@ -1,4 +1,5 @@
 ﻿Imports ET.Api.Models
+Imports ET.Lib.API.GlobalAPI.Models
 Imports ET.Lib.API.GlobalAPI.Models.AggregatePortfolio
 Imports ET.Lib.API.GlobalAPI.Models.Fees
 Imports Newtonsoft.Json
@@ -47,10 +48,10 @@ Namespace API.GlobalAPI
 
     End Sub
 
-    Public Shared Sub PostFees(contractNumber As String, description As String)
+    Public Shared Sub PostFees(contractNumber As String, description As String, requiresInvestmentAdvice As Boolean)
 
       Dim currentFee = Fee.GetFeeModel(contractNumber)
-      Dim finacial_advice_fee As Decimal = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).FinancialAdviseFeePercentage
+      Dim finacial_advice_fee As Decimal = If(requiresInvestmentAdvice, Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).FinancialAdviseFeePercentage, 0)
       Dim feeBasisId As String = currentFee.ifa_fixed_fee_rules.elements.First.fee_basis.id
       Dim feeEventId As String = currentFee.ifa_fixed_fee_rules.elements.First.fee_event.id
       Dim feeNameId As String = currentFee.ifa_fixed_fee_rules.elements.First.fee_name.id
@@ -70,25 +71,33 @@ Namespace API.GlobalAPI
       End If
     End Sub
 
-    Private Shared Function GetContractSummaries(IDNo As String) As List(Of ContractSummary)
+    Public Shared Sub PostFundRaisingStrategy(contractNumber As String)
 
-      Return Get_ContractSummaryList.GetContractSummaries(IDNo)
+      Dim fundRaisingStrategy = New SellFeeFundingRaisingStrategy(contractNumber)
+      Dim InputJson = Web.Data.JSonWriter.SerialiseObject(fundRaisingStrategy, , False)
+      Dim result = GlobalAPI.GetResponseStreamResult(fundRaisingStrategy.GetMethod, HttpWebRequestType.POST, InputJson)
 
-    End Function
+      If Not String.IsNullOrEmpty(result) Then
+        GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
+      End If
+
+    End Sub
 
     Public Shared Function GetContractSummary(IDNo As String, PortfolioTypeID As Integer) As ContractSummary
 
       Try
         Dim product_name As String = GlobalAPI.GetProductName(PortfolioTypeID)
-        Dim ContractSummaries As List(Of ContractSummary) = (From s As ContractSummary In GetContractSummaries(IDNo)
-                                                             Where s.product = product_name AndAlso s.status <> ContractStatus.Done
+        Dim ContractSummaries As List(Of ContractSummary) = (From s As ContractSummary In Get_ContractSummaryList.GetContractSummaries(IDNo)
+                                                             Where s.product = product_name
                                                              Order By s.commencement_date Descending
                                                              Select s).ToList
         Dim cs As ContractSummary = ContractSummaries.FirstOrDefault
         Return cs
+      Catch bcex As BrokerConnectionException
+        Web.WebError.LogError(bcex, "API.GlobalAPI.Contract.GetContract", String.Format("IDNo: '{0}', AccountID: {1}", IDNo, PortfolioTypeID.ToString()))
+        Throw bcex
       Catch ex As Exception
-        Singular.Web.WebError.LogError(ex, "API.GlobalAPI.Contract.GetContract",
-                                       String.Format("IDNo: '{0}', AccountID: {1}", IDNo, PortfolioTypeID.ToString()))
+        Web.WebError.LogError(ex, "API.GlobalAPI.Contract.GetContract", String.Format("IDNo: '{0}', AccountID: {1}", IDNo, PortfolioTypeID.ToString()))
         Return Nothing
       End Try
 
@@ -130,7 +139,7 @@ Namespace API.GlobalAPI
 
       Dim Mapping = New Dictionary(Of Integer, ContractSummary)
 
-      Dim Contracts = GetContractSummaries(Identity.InvestorIDNo).OrderByDescending(Function(c) c.commencement_date)
+      Dim Contracts = Get_ContractSummaryList.GetContractSummaries(Identity.InvestorIDNo).OrderByDescending(Function(c) c.commencement_date)
       For Each Contract In Contracts
         Dim PortfolioType = GlobalAPI.GetPortfolioTypeIdFromProductName(Contract.product)
         If PortfolioType <> -1 AndAlso Not Mapping.ContainsKey(PortfolioType) Then
@@ -148,41 +157,50 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Public Shared Function CheckContract(Investor As Investors.Investor, Portfolio As Investors.Portfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False,
+    Public Shared Function CheckContract(Investor As ITauInvestor, Portfolio As ITauPortfolio, AutoAdd As Boolean, Optional ByRef WasAdded As Boolean = False,
                                                Optional ByRef contractSummary As ContractSummary = Nothing) As Boolean
 
-      If contractSummary Is Nothing Then contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
-      If contractSummary Is Nothing Then
-        If AutoAdd Then
-          'create it
-          Dim PersonOID = Person.GetPersonOID(Investor.IDNo)
-          If String.IsNullOrEmpty(PersonOID) Then
-            'create person if they don't exist on Global API
-            Person.PostPerson(Investor, Portfolio)
-          Else
-            'create the contract
-            PostContract(Investor.IDNo, Portfolio.PortfolioTypeID)
-
-            If Investor.RequiresInvestmentAdvice Then
-              Dim description = Investor.FirstName.Substring(0, 1) + " " + Investor.Surname
-              PostFees(contractSummary.number, description)
-            End If
-
-          End If
-          'check again if the contractSummary has been created
-          System.Threading.Thread.Sleep(1000)
-          contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
-          If contractSummary IsNot Nothing Then
-            ' Set this to true if the contractSummary did not exist and we added it.
-            WasAdded = True
-            Return True
-          End If
-        End If
-      Else
-        Return True
+      'In the case where we have previously determined that a contract exists, we need to set AutoAdd to false to minimise the chances of creating duplicate contract should a network error occur.
+      If Portfolio.ContractCreatedDate IsNot Nothing Then
+        AutoAdd = False
       End If
 
-      Return False
+      Try
+        If contractSummary Is Nothing Then contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
+
+        If contractSummary Is Nothing Then
+          If AutoAdd Then
+            'create it
+            Dim PersonOID = Person.GetPersonOID(Investor.IDNo)
+            If String.IsNullOrEmpty(PersonOID) Then
+              'create person if they don't exist on Global API
+              Person.PostPerson(Investor, Portfolio)
+            Else
+              'create the contract
+              PostContract(Investor.IDNo, Portfolio.PortfolioTypeID)
+            End If
+            'check again if the contractSummary has been created
+            System.Threading.Thread.Sleep(1000)
+            contractSummary = GetContractSummary(Investor.IDNo, Portfolio.PortfolioTypeID)
+
+            If contractSummary IsNot Nothing Then
+              PostFundRaisingStrategy(contractSummary.number)
+              ' Set this to true if the contractSummary did not exist and we added it.
+              WasAdded = True
+              Investors.Portfolio.MarkPortfolioContractCreated(Portfolio.PortfolioID)
+
+              Return True
+            End If
+          End If
+        Else
+          Return True
+        End If
+
+        Return False
+      Catch ex As BrokerConnectionException
+        Web.WebError.LogError(Nothing, Nothing, ex.StackTrace, $"Error checking contract for InvestorID: {Investor.InvestorID}, for portfolioID: {Portfolio.PortfolioID}.", ex.Message)
+        Throw ex
+      End Try
     End Function
 
     Shared Function GetContractBalances(ROInstrumentList As Maintenance.ROInstrumentList, contract_oid As String) As PortfolioBalance
@@ -207,22 +225,23 @@ Namespace API.GlobalAPI
           Next
         Else
           Dim ib = New PortfolioBalance.InstrumentBalance
-          ib.Instrument = portfolio_values.portfolio_name
           Dim modelPortfolioROInstrument = ROInstrumentList.GetItemByInstrumentName(portfolio_values.portfolio_name)
+
+          ib.Instrument = portfolio_values.portfolio_name
+          ib.IsModelPortfolio = True
+
           If modelPortfolioROInstrument IsNot Nothing Then
             ib.InstrumentCode = modelPortfolioROInstrument.InstrumentCode
           Else
             Singular.Web.WebError.LogError(New Exception($"Portfolio balance instrument with name {portfolio_values.portfolio_name} not found"))
           End If
+
           ib.ValueAvailable = portfolio_values.value.number
-          If portfolio_values.unit_values.elements.Count > 0 Then ib.PriceDate = portfolio_values.unit_values.elements(0).price_date
-          ib.Price = 1
-          With ib
-            For Each unit_values In portfolio_values.unit_values.elements
-              'Cannot set .InstrumentCode as this is a grouping of multiple instruments
-              .UnitsAvailable += unit_values.units.number
-            Next
-          End With
+
+          If portfolio_values.unit_values.elements.Count > 0 Then
+            ib.PriceDate = portfolio_values.unit_values.elements(0).price_date
+          End If
+
           pb.Instruments.Add(ib)
         End If
       Next
@@ -239,9 +258,26 @@ Namespace API.GlobalAPI
         If portfolio_values.portfolio_name = "Instruments" Then
           For Each unit_values In portfolio_values.unit_values.elements
             If unit_values.instrument.type = "Share Cash" Then
-              For Each unit_values_ShareChase In unit_values.unit_values.elements
-                pb.CashAvailable += unit_values_ShareChase.value.number
+              Dim ShareCashBalance = New PortfolioBalance.InstrumentBalance()
+
+              For Each unit_values_ShareCash In unit_values.unit_values.elements
+                Select Case unit_values_ShareCash.type
+                  Case "Available"
+                    pb.CashAvailable += unit_values_ShareCash.value.number
+                  Case "In Transit"
+                    pb.CashReserved += unit_values_ShareCash.value.number
+                End Select
               Next
+
+              With ShareCashBalance
+                .InstrumentCode = unit_values.instrument.code
+                .Instrument = unit_values.instrument.name
+                .IsCashInstrument = True
+                .ValueAvailable = pb.CashAvailable
+              End With
+
+              pb.Instruments.Add(ShareCashBalance)
+
             Else
               Dim ib = pb.Instruments.Where(Function(f) f.InstrumentCode = unit_values.instrument.code).FirstOrDefault
               If ib Is Nothing Then Continue For
@@ -257,11 +293,7 @@ Namespace API.GlobalAPI
         Else
           Dim ib = pb.Instruments.Where(Function(f) f.Instrument = portfolio_values.portfolio_name).FirstOrDefault
           For Each unit_values In portfolio_values.unit_values.elements
-            If unit_values.instrument.type = "Share Cash" Then
-              For Each unit_values_ShareChase In unit_values.unit_values.elements
-                pb.CashAvailable += unit_values_ShareChase.value.number
-              Next
-            Else
+            If unit_values.instrument.type <> "Share Cash" Then
               If ib Is Nothing Then Continue For
               With ib
                 .UnitsTotal += unit_values.units_total.number
@@ -277,6 +309,31 @@ Namespace API.GlobalAPI
       Next
 
       Return pb
+
+    End Function
+
+    Public Shared Function GetContributions(ContractNumber As String)
+
+      Dim errorMessage = String.Empty
+      Dim result As String = GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{ContractNumber}/contributions", HttpWebRequestType.GET, errorMessage)
+      Dim totalNetContributions As Decimal = 0.00
+      Dim currentTaxYearContributions As Decimal = 0.00
+      Dim currentTaxYear = DateHelper.GetTaxYear(Date.Now)
+
+      If String.IsNullOrEmpty(errorMessage) AndAlso Not String.IsNullOrEmpty(result) Then
+        Dim contributions = (From e In CType(Web.Helpers.Json.Decode(result).elements, Web.Helpers.DynamicJsonArray)
+                             Where {
+                               CommonData.Structures.TaxYearContributionState.Done,
+                               CommonData.Structures.TaxYearContributionState.Busy,
+                               CommonData.Structures.TaxYearContributionState.AwaitingCashConfirmation
+                              }.Contains(e.state)
+                             Select amount = e.amount.number, taxYear = Integer.Parse(e.tax_year.text))
+
+        totalNetContributions = contributions.Sum(Function(c) c.amount)
+        currentTaxYearContributions = contributions.Where(Function(c) c.taxYear = currentTaxYear).Sum(Function(c) c.amount)
+      End If
+
+      Return New Tuple(Of Decimal, Decimal)(totalNetContributions, currentTaxYearContributions)
 
     End Function
 
@@ -313,6 +370,7 @@ Namespace API.GlobalAPI
       Public Property IRR As Decimal = 0
       Public Property NetContributions As Decimal = 0
       Public Property Dividends As Decimal = 0
+      Public Property CurrentTaxYearContributions As Decimal = 0
 
       <Serializable>
       Public Class InstrumentBalance
@@ -330,6 +388,10 @@ Namespace API.GlobalAPI
         Public Property PriceDate As Date
         Public Property UnitsPending As Decimal = 0
         Public Property ValuePending As Decimal = 0
+        Public Property IsCashInstrument As Boolean = False
+        Public Property IsTradeable As Boolean = True
+        Public Property IsModelPortfolio As Boolean = False
+        Public Property HasGraphDataAvailable As Boolean = True
       End Class
 
     End Class
@@ -495,16 +557,23 @@ Namespace API.GlobalAPI
 
       Public Shared Function GetContract(contractSummary As ContractSummary) As Get_Contract
 
-        Dim link = contractSummary.links.Where(Function(f) f.Key = "self").FirstOrDefault.Value
-        Dim [error] As String = ""
-        If Not String.IsNullOrEmpty(link) Then
-          Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET, [error])
-          If String.IsNullOrEmpty([error]) AndAlso Not String.IsNullOrEmpty(result) Then
-            Dim e = System.Web.Helpers.Json.Decode(result)
-            Return New Get_Contract(e.number, e.id.split(":")(3), e.product_name, Singular.Dates.Parse(e.commencement_date, "yyyy-MM-dd"), e.status, e.links)
+        Try
+          Dim link = contractSummary.links.Where(Function(f) f.Key = "self").FirstOrDefault.Value
+          Dim [error] As String = ""
+
+          If Not String.IsNullOrEmpty(link) Then
+            Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET, [error])
+            If String.IsNullOrEmpty([error]) AndAlso Not String.IsNullOrEmpty(result) Then
+              Dim e = System.Web.Helpers.Json.Decode(result)
+              Return New Get_Contract(e.number, e.id.split(":")(3), e.product_name, Singular.Dates.Parse(e.commencement_date, "yyyy-MM-dd"), e.status, e.links)
+            End If
           End If
-        End If
-        Return Nothing
+
+          Return Nothing
+        Catch ex As Exception
+          Web.WebError.LogError(ex)
+          Return Nothing
+        End Try
 
       End Function
 
@@ -522,8 +591,12 @@ Namespace API.GlobalAPI
       Public Function status() As String
 
         If String.IsNullOrEmpty(_status) Then
-          '_status = "Active" ---- FOR TESTING ----
-          _status = Get_Contract.GetContract(Me).status
+          Dim contract = Get_Contract.GetContract(Me)
+          If contract Is Nothing Then
+            _status = "Done"
+          Else
+            _status = contract.status
+          End If
         End If
         Return _status
 
@@ -553,7 +626,8 @@ Namespace API.GlobalAPI
           Dim result As String = GlobalAPI.GetResponseStreamResult(contractsLink, HttpWebRequestType.GET, [error])
           If String.IsNullOrEmpty([error]) AndAlso Not String.IsNullOrEmpty(result) Then
             list.AddRange((From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
-                           Select New ContractSummary(e.number, e.id.split(":")(3), e.product, Singular.Dates.Parse(e.commencement_date, "yyyy-MM-dd"), e.links)))
+                           Select New ContractSummary(e.number, e.id.split(":")(3), e.product, Singular.Dates.Parse(e.commencement_date, "yyyy-MM-dd"), e.links)
+                           ).Where(Function(c) c.status() <> ContractStatus.Done))
           End If
         End If
         Return list

@@ -30,6 +30,11 @@
     public string Password { get; set; }
 
     /// <summary>
+    /// Investor's investor type
+    /// </summary>
+    public int InvestorTypeID { get; set; }
+
+    /// <summary>
     /// Users OTP Choice (Required)
     /// </summary>
     public int OTPTypeId { get; set; }

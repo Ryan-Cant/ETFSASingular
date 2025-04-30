@@ -1,16 +1,19 @@
-﻿namespace ET.Api.Controllers
-{
-  using System;
-  using System.Collections.Generic;
-  using System.Data;
-  using System.Net;
-  using System.Web.Http;
-  using ET.Api.Models.Investors;
-  using ET.Api.Models.Security;
-  using ET.Api.Services;
-  using ET.Lib.Investors;
-  using ET.Lib.Security;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Net;
+using System.Web.Http;
+using System.Web.WebPages;
+using ET.Api.Models.Security;
+using ET.Api.Services;
+using ET.Lib;
+using ET.Lib.Integration;
+using ET.Lib.Investors;
+using ET.Lib.Security;
 
+namespace ET.Api.Controllers
+{
   /// <summary>
   /// handles security related issues.
   /// </summary>
@@ -45,7 +48,8 @@
           FullName = identity.UserNameReadable,
           InvestorID = identity.InvestorID,
           EmailAddress = identity.EmailAddress,
-          CellNo = identity.InvestorCellNo
+          CellNo = identity.InvestorCellNo,
+          OTPType = identity.OTPType
         };
 
         if (loginResult.InvestorID != null)
@@ -106,7 +110,7 @@
         Response.GUID = Reg.Guid;
         Response.ObjectType = RegisterModel.GetType().Name;
 
-        if (Reg.OTPTypeId == (int)ET.Lib.CommonData.Enums.CommunicationPreferenceType.SMS)
+        if (Reg.OTPTypeId == (int)ET.Lib.CommonData.Enums.CommunicationPreferenceType.SMS || Reg.OTPTypeId == (int)ET.Lib.CommonData.Enums.CommunicationPreferenceType.Both)
         {
           Reg.OTP = ET.Lib.Integration.InvestorIntegration.CreateOTP(4);
         }
@@ -116,7 +120,8 @@
         Response.ObjectType = "Registration";
         Registration NewReg = (Registration)Save.SavedObject;
 
-        if (Save.Success && Reg.OTPTypeId == (int)ET.Lib.CommonData.Enums.CommunicationPreferenceType.SMS)
+        if (Save.Success && (Reg.OTPTypeId == (int)ET.Lib.CommonData.Enums.CommunicationPreferenceType.SMS
+                            || Reg.OTPTypeId == (int)ET.Lib.CommonData.Enums.CommunicationPreferenceType.Both))
         {
           Response.AdditionalData = NewReg.RegistrationID.ToString();
           Singular.SmsSending.Sms Sms = Singular.SmsSending.Sms.NewSms();
@@ -195,6 +200,22 @@
 
       var Response = new APIResponse();
       Response.ObjectType = "RegistrationActivation";
+      var InvestorID = (int)cProc.DataRow[2];
+
+      if (System.Configuration.ConfigurationManager.AppSettings["EnableKYCDDRegistrations"].AsBool())
+      {
+        InvestorIntegration.GenerateAndSaveInvestorKYCDDLink(InvestorID);
+      }
+
+      var Investor = InvestorList.GetInvestorList(InvestorID, false).FirstOrDefault();
+
+      // Only create the linked investor in the case where it's a non-individual investor. (e.g. Company, Trust, Club/Association/Stokvel or Closed Corporation)
+      // Linked investors don't apply to individuals
+      // For minors, the linked investor will be created after the registration process, when investor is KYC verified
+      if (Investor.InvestorTypeID != (int)CommonData.Enums.InvestorType.Individual)
+      {
+        CreateAndSaveLinkedInvestor(Investor);
+      }
 
       Response.Success = (int)cProc.DataRow[0] != 0;
 
@@ -212,6 +233,32 @@
     }
 
     /// <summary>
+    /// Generates a Forgot Username email to the email address corresponding with the specified IDNo.
+    /// The email will contain the investor's username.
+    /// </summary>
+    /// <param name="ForgotUsernameModel"></param>
+    [AllowAnonymous]
+    [HttpPost]
+    [Route("forgot-username")]
+    public APIResponse ForgotUsername([FromBody] Models.ForgotUsername ForgotUsernameModel)
+    {
+      var Response = new APIResponse();
+
+      var userInfo = Singular.CommandProc.GetObject<UserInfo>("[CmdProcs].[cmdFetchUserInfo]", new { IDNo = ForgotUsernameModel.IDNo });
+
+      if (userInfo != null && userInfo.EmailAddress.Trim() != string.Empty && userInfo.Username != string.Empty)
+      {
+        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotUsernameEmail(userInfo.Username, userInfo.EmailAddress);
+      }
+      else
+      {
+        Response.Success = true;
+      }
+
+      return Response;
+    }
+
+    /// <summary>
     /// Generates a Forgot password email to the specified email address.
     /// The email will contain a URL that will redirect the user to a page where they are able to reset their password.
     /// </summary>
@@ -223,12 +270,14 @@
     {
       var Response = new APIResponse();
 
-      var emailAddress = Singular.CommandProc.GetDataValue("cmdProcs.cmdFetchUserEmailAddress", new String[] { "@Username"}, new Object[] { ForgotPasswordModel.Username});
+      var userInfo = Singular.CommandProc.GetObject<UserInfo>("[CmdProcs].[cmdFetchUserInfo]", new { Username = ForgotPasswordModel.Username });
 
       // Force response.success to always be true so that the username used is always seen to be correct.
-      if (emailAddress != null && emailAddress.ToString().Length != 0) {
-        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(emailAddress.ToString());
-      } else
+      if (userInfo != null && userInfo.EmailAddress != string.Empty)
+      {
+        Response.Success = ET.Lib.Integration.InvestorIntegration.GenerateForgotPasswordEmail(userInfo.EmailAddress, (int)userInfo.UserID);
+      }
+      else
       {
         Response.Success = true;
       }
@@ -290,7 +339,7 @@
 
     [HttpPost]
     [Route("change-password")]
-    public string ChangePassword ([FromBody] Models.ChangePassword passwordDetails)
+    public string ChangePassword([FromBody] Models.ChangePassword passwordDetails)
     {
       var passwordChanger = new ET.Lib.Security.ChangePassword();
       passwordChanger.OldPassword = passwordDetails.OldPassword;
@@ -392,6 +441,21 @@
       return Response;
     }
 
+    // Creates and saves a linked investor for the passed-in investor, which will be the authorised representative for a legal entity
+    // First creates a new blank investor, with a temporary email address, first name and surname, which will be changed later once we receive it from the external registration process
+    // Then creates a new investor link between the authorised representative and the linked investor
+    // LinkedInvestorID is the authorised representative's InvestorID, InvestorID is the legal entity's InvestorID
+    private void CreateAndSaveLinkedInvestor(Investor Investor)
+    {
+      throw new NotImplementedException("CreateAndSaveLinkedInvestor");
+    }
+
+    private class UserInfo
+    {
+      public string EmailAddress { get; set; } = string.Empty;
+      public string Username { get; set; } = string.Empty;
+      public int? UserID { get; set; }
+    }
   }
 
 }

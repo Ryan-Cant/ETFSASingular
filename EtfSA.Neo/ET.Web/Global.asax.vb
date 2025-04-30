@@ -1,5 +1,3 @@
-Imports System.Web.SessionState
-
 Public Class Global_asax
   Inherits Singular.Web.ApplicationSettings(Of ET.Lib.Security.ETIdentity)
 
@@ -61,12 +59,16 @@ Public Class Global_asax
                                                                        .FromAccount = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).OutgoingMailUsername}
 
     Singular.SmsSending.SmsSender.SMSProvider = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).SMSGateway
-    Select Case Singular.SmsSending.SmsSender.SMSProvider
-      Case Singular.SmsSending.SMSProviderType.Clickatell
-        CType(Singular.SmsSending.SmsSender.Settings, Singular.SmsSending.ClickatellSettings).ApiID = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).SenderID
-    End Select
-    Singular.SmsSending.SmsSender.Settings.UserName = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).UserName
-    Singular.SmsSending.SmsSender.Settings.Password = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings).Password
+
+    Dim cellFindSettings As Singular.SmsSending.CellfindSettings = CType(Singular.SmsSending.SmsSender.Settings, Singular.SmsSending.CellfindSettings)
+    Dim correspondenceSettings = Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.CorrespondenceSettings)
+
+    cellFindSettings.UserName = correspondenceSettings.UserName
+    cellFindSettings.Password = correspondenceSettings.Password
+    cellFindSettings.ClientReference = correspondenceSettings.SMSClientReference
+    cellFindSettings.From = correspondenceSettings.SMSFrom
+    cellFindSettings.CallbackURL = correspondenceSettings.SMSCallbackURL
+    cellFindSettings.ReportMask = correspondenceSettings.SMSReportMask
 
     Singular.Security.PasswordPolicy = New Singular.Security.PasswordPolicyDefinition With {.MinPasswordLength = 8,
                                                                                             .MaxPasswordLength = 100,
@@ -80,6 +82,7 @@ Public Class Global_asax
 
     Singular.Reporting.Dynamic.Settings.DropDowns.DatabaseSchema = "DropDowns"
 
+    Singular.CSLALib.ContextInfo.SetContextInfo = True
   End Sub
 
   Public Overrides Sub Application_Start(sender As Object, e As EventArgs)

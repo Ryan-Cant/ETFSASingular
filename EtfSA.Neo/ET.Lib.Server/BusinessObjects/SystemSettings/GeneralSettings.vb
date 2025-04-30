@@ -19,6 +19,9 @@ Namespace SystemSettings
       End Get
     End Property
 
+    <Category("Documents Settings"), Display(Description:="The location where investor documents to be imported are stored locally.")>
+    Public Property InvestorDocumentsLocalLocation As String = ""
+
 #Region "3rd Party Banking Settings"
 
     <Category("3rd Party Banking Settings"), Display(Description:="Alert Email Addresses")>
@@ -74,12 +77,22 @@ Namespace SystemSettings
     <Category("Trade Cost"), Display(Description:="Financial Advise Fee Percentage")>
     Public Property FinancialAdviseFeePercentage As Decimal
 
+    <Category("Trade Cost"), Display(Description:="The maximum value a etf instrument/model portfolio can be traded for.")>
+    Public Property MaximumTradeValue As Integer
+
 #End Region
 
-#Region " Tau Database settings "
+#Region " Tau Settings "
 
-    <Category("Tau Database"), Display(Name:="Connection String")>
+    <Category("Tau"), Display(Name:="Connection String")>
     Public Property TauDatabaseConnectionString As String
+
+    <Category("Tau"), Display(Name:="Sell Fee Funding Strategy", Description:="This is what Tau calls 'Ongoing Fee Payment' funding strategy and affects how fees are funded during a withdrawal/sell"),
+      Singular.DataAnnotations.DropDownWeb(GetType(CommonData.Enums.FundRaisingStrategyType))>
+    Public Property SellFeeFundingStrategy As String
+
+    <Category("Tau"), Display(Name:="Sell Fee Nominated Instrument")>
+    Public Property SellFeeNominatedInstrument As String
 
 #End Region
 

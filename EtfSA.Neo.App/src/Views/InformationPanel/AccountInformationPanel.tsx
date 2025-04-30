@@ -15,7 +15,7 @@ import { PortfolioSign } from '../../Models/Registration/Portfolio';
 import ClickLink from '../../App/Components/ClickLink';
 
 interface IAccountInformationProps {
-   viewModel: AccountInformationVM;
+    viewModel: AccountInformationVM;
 }
 
 @observer
@@ -30,8 +30,8 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
         const viewModel = this.props.viewModel;
 
         return (
-            <>  
-                <InfoPanel controller={viewModel.panelController} arrowAnchorSelector=".user-settings-icon">
+            <>
+                <InfoPanel controller={viewModel.panelController} arrowAnchorSelector="#user-settings-wrapper">
                     <div className="account-information-panel">
                         <InfoPanelColumn name="Home" backToText="Settings">
                             {this.renderHomeView()}
@@ -39,7 +39,7 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
 
                         <InfoPanelColumn name="InvestorDetails" renderBackLink>
                             <Neo.Loader task={this.props.viewModel.taskRunner}>
-                                {viewModel.investor && 
+                                {viewModel.investor &&
                                     <>
                                         {viewModel.selectedView === InfoPanelView.Identity && <AccountIdentityInfo viewModel={viewModel} />}
                                         {viewModel.selectedView === InfoPanelView.Address && <AccountAddressInfo viewModel={viewModel} />}
@@ -67,7 +67,7 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
                 <ThirdPartyBankDetailsEditModal viewModel={viewModel} />
                 <TaxDetailsEditModal viewModel={viewModel} />
             </>
-        )
+        );
     }
 
     private renderHomeView() {
@@ -81,7 +81,7 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
                 {this.renderViewLink("Proof of Residence", InfoPanelView.Address)}
 
                 <h4 className="mt-5">Investments & Debit Orders</h4>
-                    {viewModel.appInvestorData.investor &&
+                {viewModel.appInvestorData.investor &&
                     <>
                         {this.renderInvestmentLink(viewModel.appInvestorData.investor, PortfolioType.Discretionary)}
                         {this.renderInvestmentLink(viewModel.appInvestorData.investor, PortfolioType.TaxFree)}
@@ -93,7 +93,7 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
                 {this.renderViewLink("Tax Details", InfoPanelView.TaxDetails)}
                 {this.renderViewLink("3rd Party Bank Account", InfoPanelView.AdditionalBankDetails)}
             </Neo.Loader>
-        )
+        );
     }
 
     private renderStartInvestment(newInvestment: PortfolioSign) {
@@ -116,19 +116,19 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
                     <Neo.Button className="mt-1" isSubmit>Start Investing</Neo.Button>
                 </Neo.Form>
             </div>
-            
-        )
+
+        );
     }
 
     private renderInvestmentLink(investor: InvestorLookup, portfolioType: PortfolioType) {
-        const viewModel = this.props.viewModel, 
+        const viewModel = this.props.viewModel,
             portfolio = investor.portfolioList.find(c => c.portfolioTypeID === portfolioType);
 
         const portfolioTypeName = EnumHelper.getItemMetadata(PortfolioType, portfolioType).display;
 
         return this.renderMainLink(
-            portfolioTypeName, 
-            () => portfolio ? viewModel.selectPortfolio(portfolio) : viewModel.beginNewInvestment(portfolioType), 
+            portfolioTypeName,
+            () => portfolio ? viewModel.selectPortfolio(portfolio) : viewModel.beginNewInvestment(portfolioType),
             portfolio ? undefined : "fa-plus",
             portfolio ? undefined : `Open ${portfolioTypeName} account`);
     }
@@ -139,9 +139,9 @@ export default class AccountInformationPanel extends React.Component<IAccountInf
 
     private renderMainLink(text: string, onClick: () => void, icon?: string, tooltip?: string) {
         return (
-            <a className="link-with-arrow" href="/" data-tip={tooltip} data-tip-align="end" onClick={e => {e.preventDefault(); onClick()}}>
+            <a className="link-with-arrow" href="/" data-tip={tooltip} data-tip-align="end" onClick={e => { e.preventDefault(); onClick(); }}>
                 {text} <i className={"fa fa-fw " + (icon ?? "fa-angle-right")} />
             </a>
-        )
+        );
     }
 }

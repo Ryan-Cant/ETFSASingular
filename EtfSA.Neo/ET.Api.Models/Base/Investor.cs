@@ -1,7 +1,8 @@
-﻿namespace ET.Api.Models
-{
-  using System;
+﻿using System;
+using ET.Api.Models.Investors;
 
+namespace ET.Api.Models
+{
   public class Investor : APIModelBase
   {
     /// <summary>
@@ -44,6 +45,11 @@
     /// Investor's Identity Number.
     /// </summary>
     public string IDNo { get; set; }
+
+    /// <summary>
+    /// Gets or sets the passport country of issue ID.
+    /// </summary>
+    public int? PassportCountryOfIssueID { get; set; }
 
     /// <summary>
     /// Date of Birth of the investor.
@@ -123,5 +129,20 @@
     /// Investors tax details
     /// </summary>
     public InvestorTaxDetail InvestorTaxDetail { get; } = new InvestorTaxDetail();
+
+    /// <summary>
+    /// Investor's External Registration ID
+    /// </summary>
+    public Guid ExternalRegistrationID { get; set; }
+
+    /// <summary>
+    /// Investor's External Registration Step ID
+    /// </summary>
+    public int? ExternalRegistrationStepID { get; set; }
+
+    /// <summary>
+    /// Investor's Workflow ID
+    /// </summary>
+    public Guid WorkflowID { get; set; }
   }
 }

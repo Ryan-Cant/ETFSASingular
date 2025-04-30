@@ -1,6 +1,4 @@
 ﻿' Generated 23 Jul 2014 13:06 - Singular Systems Object Generator Version 2.1.661
-Imports Csla
-Imports Csla.Serialization
 Imports Csla.Data
 Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
@@ -105,6 +103,8 @@ Namespace CallCentre.Documents
 
     Public Property RejectReason As String
 
+    Public Property PreApprovedBy As Integer?
+
 #End Region
 
 #Region "  Methods  "
@@ -201,6 +201,7 @@ Namespace CallCentre.Documents
         'End If
         mIsIDDocument = .GetBoolean(9)
         LoadProperty(CreatedByProperty, Singular.Misc.ZeroNothing(.GetInt32(10)))
+        PreApprovedBy = Singular.Misc.ZeroNothing(.GetInt32(11))
       End With
 
       MarkAsChild()

@@ -7,9 +7,10 @@
   using System.Web.Http;
   using ET.Api.Models;
   using ET.Api.Models.Catalogue;
+  using ET.Api.Models.Instruments;
 
   [RoutePrefix("api/catalogue")]
-  public class CatalogueController: ApiController
+  public class CatalogueController : ApiController
   {
     /// <summary>
     /// Gets data used on the portfolio pages.
@@ -22,6 +23,8 @@
       {
         AssetClasses = APIHelpers.BuildList<AssetClass>(Lib.CommonData.Lists.ROAssetClassList),
         Regions = APIHelpers.BuildList<Region>(Lib.CommonData.Lists.RORegionList),
+        InstrumentProviders = APIHelpers.BuildList<InstrumentProvider>(Lib.CommonData.Lists.ROInstrumentProviderList),
+        Strategies = APIHelpers.BuildList<Strategy>(Lib.CommonData.Lists.ROStrategyList),
       };
     }
 
@@ -46,6 +49,8 @@
       Model.MoneyMarkedRate = obj.MoneyMarkedRate;
       Model.MinLumpSumAmount = obj.MinLumpSumAmount;
       Model.AnnualContributionLimit = obj.AnnualContributionLimit;
+      Model.MaximumTradeValue = obj.MaximumTradeValue;
+
       return Model;
     }
   }

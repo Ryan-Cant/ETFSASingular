@@ -1,9 +1,5 @@
 ﻿' Generated 07 Sep 2015 11:15 - Singular Systems Object Generator Version 2.2.677
-Imports Csla
-Imports Csla.Serialization
 Imports Csla.Data
-Imports System.ComponentModel
-Imports System.ComponentModel.DataAnnotations
 Imports ET.Lib.Investors.ReadOnly
 
 #If SILVERLIGHT = False Then
@@ -71,8 +67,12 @@ Namespace Investors
       Public FetchAll As Boolean = False
       Public LatestAuthInd As Boolean = False
       Public UserID As Integer
-      Public Property IDNo As String
-
+      Public Property IDNo As String = String.Empty
+      Public Property FirstName As String = String.Empty
+      Public Property Surname As String = String.Empty
+      Public Property CellNo As String = String.Empty
+      Public Property EmailAddress As String = String.Empty
+      Public Property ExternalRegistrationID As Guid = Nothing
       Public Property FetchChildren As Boolean = True
 
       Public Sub New()
@@ -124,8 +124,20 @@ Namespace Investors
 
     End Function
 
+    Public Shared Function GetInvestorList(IDNo As String, FirstName As String, Surname As String, CellNo As String, Email As String) As InvestorList
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.IDNo = IDNo, .FirstName = FirstName, .Surname = Surname, .CellNo = CellNo, .EmailAddress = Email})
+    End Function
+
+    Public Shared Function GetInvestorList(ExternalRegistrationID As Guid, FetchChildren As Boolean) As InvestorList
+
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.ExternalRegistrationID = ExternalRegistrationID, .FetchChildren = FetchChildren})
+
+    End Function
+
     Public Shared Function GetInvestorList(IDNo As String) As InvestorList
-      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.IDNo = IDNo})
+
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.IDNo = IDNo, .FetchChildren = False})
+
     End Function
 
     ''' <summary>
@@ -133,9 +145,9 @@ Namespace Investors
     ''' </summary>
     ''' <returns></returns>
     ''' <remarks></remarks>
-    Public Shared Function GetInvestorListAll() As InvestorList
+    Public Shared Function GetInvestorListAll(Optional FetchChildren As Boolean = True) As InvestorList
 
-      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.FetchAll = True})
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.FetchAll = True, .FetchChildren = FetchChildren})
 
     End Function
 
@@ -265,6 +277,11 @@ Namespace Investors
             cm.Parameters.AddWithValue("@UserID", Singular.Misc.ZeroDBNull(crit.UserID))
             cm.Parameters.AddWithValue("@FetchAll", crit.FetchAll)
             cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
+            cm.Parameters.AddWithValue("@FirstName", crit.FirstName)
+            cm.Parameters.AddWithValue("@Surname", crit.Surname)
+            cm.Parameters.AddWithValue("@CellNo", crit.CellNo)
+            cm.Parameters.AddWithValue("@Email", crit.EmailAddress)
+            cm.Parameters.AddWithValue("@ExternalRegistrationID", crit.ExternalRegistrationID)
             cm.Parameters.AddWithValue("@LatestAuthInd", crit.LatestAuthInd)
             cm.Parameters.AddWithValue("@FetchChildren", crit.FetchChildren)
             Using sdr As New SafeDataReader(cm.ExecuteReader)

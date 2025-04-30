@@ -1,4 +1,5 @@
 ﻿' Generated 26 Feb 2016 08:50 - Singular Systems Object Generator Version 2.2.677
+Imports ET.Api.Models
 Imports ET.Lib.API.GlobalAPI
 Imports ET.Lib.API.GlobalAPI.Models.AggregatePortfolio
 Imports ET.Lib.Trades
@@ -37,8 +38,7 @@ Namespace Scheduler
 
     Public Sub SubmitTradesToGlobal(Optional WriteProgress As Action(Of String) = Nothing)
 
-      'If there have been any bank detail changes today then update any affected recurring contributions
-      ProcessBankAccountChanges(WriteProgress)
+      'TODO: If there have been any bank detail changes today then update any affected recurring contributions
 
       SubmitPurchases(WriteProgress)
       SubmitSales(WriteProgress)
@@ -63,7 +63,7 @@ Namespace Scheduler
           For Each rtr In RTRL
             rtr.EndDate = Now
 
-            Dim rtr_new = RecurringTradeRequest.NewRecurringTradeRequest(rtr)
+            Dim rtr_new = ET.Lib.Trades.RecurringTradeRequest.NewRecurringTradeRequest(rtr)
             RTRL_New.Add(rtr_new)
 
           Next
@@ -89,10 +89,12 @@ Namespace Scheduler
           Dim WasAdded = False
           Dim contract As Contract.ContractSummary = Nothing
           If Not API.GlobalAPI.Contract.CheckContract(investor, portfolio, True, WasAdded, contract) Then
-
             'this will check if the person exists and then if the contract exists. If either do not exist they will be added
-            purchase.CancelledDateTime = Now
-            purchase.CancelledReason = "Unable to create contract"
+            purchase.FailedSubmissionCount += 1
+            If purchase.FailedSubmissionCount >= 3 Then
+              purchase.CancelledReason = "Unable to create contract"
+              purchase.CancelledDateTime = Now
+            End If
           Else
             ' This is to ensure that we give some time between submitting trades after creating the contract. (It will not run immediately after creating the contract.)
             If Not WasAdded Then
@@ -115,8 +117,9 @@ Namespace Scheduler
                 Continue For
               End If
 
+              Dim LimitExceeded As Boolean = False
               Select Case purchase.PaymentMethodID
-                Case CommonData.Enums.PaymentMethod.DirectDebit
+                Case Enums.PaymentMethod.DirectDebit
                   Dim PurchaseQuery = From trade In purchase.TradeRequestList
                                       Join instrument In CommonData.Lists.InstrumentList On instrument.InstrumentID Equals trade.InstrumentID
                                       Select New With {.Instrument = instrument,
@@ -134,41 +137,50 @@ Namespace Scheduler
 
                   Dim self_link As String = ""
                   Dim FailedReason As String = ""
-                  API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, TotalAmount, pm.PaymentMethodName, InstrumentAmounts, portfolio.PortfolioTypeID, bank_oid, FailedReason, self_link)
+                  API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, TotalAmount, pm.PaymentMethodName, InstrumentAmounts, portfolio.PortfolioTypeID, bank_oid, FailedReason, LimitExceeded, self_link)
                   For Each tr In purchase.TradeRequestList
                     tr.self_link = self_link
                     If Not String.IsNullOrEmpty(FailedReason) Then
-                      tr.CancelledDateTime = Now
-                      purchase.CancelledDateTime = Now
+                      purchase.FailedSubmissionCount += 1
+                      If purchase.FailedSubmissionCount >= 3 OrElse LimitExceeded Then
+                        tr.CancelledDateTime = Now
+                        tr.CancelledReason = FailedReason
+                        purchase.CancelledDateTime = Now
+                        purchase.CancelledReason = FailedReason
+                      End If
                     End If
-                    tr.CancelledReason = FailedReason
-                    purchase.CancelledReason = FailedReason
                   Next
                   If Not purchase.CancelledDateTime.HasValue Then purchase.MarkAsSent()
 
-                Case CommonData.Enums.PaymentMethod.EFT
+                Case Enums.PaymentMethod.EFT
                   For Each tr In purchase.TradeRequestList
                     Dim instrument = CommonData.Lists.InstrumentList.GetItem(tr.InstrumentID)
                     Dim self_link As String = ""
                     Dim FailedReason As String = ""
                     If API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, tr.Amount, pm.PaymentMethodName,
-                                                                         New Dictionary(Of Integer, Decimal) From {{instrument.InstrumentID, 100.0}}, portfolio.PortfolioTypeID, "", FailedReason, self_link) Then
+                                                                         New Dictionary(Of Integer, Decimal) From {{instrument.InstrumentID, 100.0}}, portfolio.PortfolioTypeID, "", FailedReason, LimitExceeded, self_link) Then
 
                       tr.self_link = self_link
                       purchase.MarkAsSent()
                     Else
-                      tr.CancelledDateTime = Now
-                      tr.CancelledReason = FailedReason
-                      purchase.CancelledDateTime = Now
-                      purchase.CancelledReason = FailedReason
+                      purchase.FailedSubmissionCount += 1
+                      If purchase.FailedSubmissionCount >= 3 OrElse LimitExceeded Then
+                        tr.CancelledDateTime = Now
+                        tr.CancelledReason = FailedReason
+                        purchase.CancelledDateTime = Now
+                        purchase.CancelledReason = FailedReason
+                      End If
                     End If
                   Next
               End Select
             End If
           End If
         Catch ex As Exception
-          purchase.CancelledReason = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
-          purchase.CancelledDateTime = Now
+          purchase.FailedSubmissionCount += 1
+          If purchase.FailedSubmissionCount >= 3 Then
+            purchase.CancelledReason = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
+            purchase.CancelledDateTime = Now
+          End If
         Finally
           PurchaseList.Save()
         End Try
@@ -188,10 +200,12 @@ Namespace Scheduler
         Dim p = Me.Portfolio(rtr.InvestorID, rtr.PortfolioID)
         Dim i = Me.Investor(p.InvestorID)
         Dim pt = CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID)
+
         If Contributions.CancelRecurringContribution(i.IDNo, pt.PortfolioTypeID) Then
           rtr.CancelSubmittedDateTime = Now
         End If
       Next
+
       RecurringTradeRequestList_Active.TrySave()
 
       For Each rtr In RecurringTradeRequestList
@@ -239,13 +253,13 @@ Namespace Scheduler
                   Continue For
                 End If
 
-
                 Dim StartDate As Date = New Date(rtr.StartDate.Value.Year, rtr.StartDate.Value.Month, rtr.DebitOrderDay)
                 While StartDate < Now
                   StartDate = StartDate.AddMonths(1)
                 End While
                 Contributions.PostRecurringContribution(i.IDNo, pt.TaxFree, TotalAmount, StartDate, InstrumentAmounts, bank_oid, p.PortfolioTypeID)
                 rtr.MarkAsSent()
+                Integration.InvestorIntegration.SendRecurringTradeRequestNotificationEmail(rtr, p, CommonData.Enums.RecurringTradeRequestNotificationType.Submission)
               End If
             End If
           End If
@@ -259,17 +273,15 @@ Namespace Scheduler
         End Try
       Next
 
-      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Done submitting {0} recurring purchases", RecurringTradeRequestList.Count))
+      Integration.InvestorIntegration.SendRecurringTradeRequestCancellationNotifications(RecurringTradeRequestList_Active)
 
+      If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Done submitting {0} recurring purchases", RecurringTradeRequestList.Count))
 
     End Sub
 
     Private Sub SubmitSales(Optional WriteProgress As Action(Of String) = Nothing)
 
       Dim SaleList = Trades.TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Withdrawal)
-      'Need to check if the SaleList has any TradeBatches that contain trade with mixed instrument types.
-      'If there are mixed instrument types then they need to be separated into a new TradeBatch
-      SaleList = CreateUniqueTradeForSalesBatchByInvestableType(SaleList)
 
       If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} sales", SaleList.Count))
       For Each sale In SaleList
@@ -294,7 +306,7 @@ Namespace Scheduler
               Dim modelPortfolioInstrument = CommonData.Lists.InstrumentList.GetItem(tr.InstrumentID)
               Dim apva = AggregatePortfolioValueAvailableModel.GetAggregatePortfolioValueAvailableModel(contract.id)
               'sale amounts are negative so we need to turn in to a positive
-              Dim dict = apva.CalculateSaleSplits(modelPortfolioInstrument.InstrumentName, -tr.Amount)
+              Dim dict = apva.CalculateSaleSplits(modelPortfolioInstrument.InstrumentName, tr)
 
               Dim self_link As String = ""
               API.GlobalAPI.Withdrawals.PostWithdrawal(investor.IDNo, portfolio.PortfolioTypeID, Now, tr.Amount, bank_oid, dict, New List(Of Tuple(Of Maintenance.Instrument, Decimal))(), modelPortfolioInstrument, self_link)
@@ -307,7 +319,7 @@ Namespace Scheduler
             Dim InstrumentAmounts = (From s In sale.TradeRequestList
                                      Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
                                      Where s.NoOfUnits = 0
-                                     Select New Tuple(Of Maintenance.Instrument, Decimal)(ins, Math.Abs(s.Amount))).ToList
+                                     Select New Tuple(Of Maintenance.Instrument, Decimal, Decimal)(ins, Math.Abs(s.Amount), 0)).ToList
 
             'we will only have items in the list if the trade submitted is greater than 90% of the holding
             Dim InstrumentQuantities = (From s In sale.TradeRequestList
@@ -324,8 +336,11 @@ Namespace Scheduler
 
           sale.MarkAsSent()
         Catch ex As Exception
-          sale.CancelledReason = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
-          sale.CancelledDateTime = Now
+          sale.FailedSubmissionCount += 1
+          If sale.FailedSubmissionCount >= 3 Then
+            sale.CancelledReason = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
+            sale.CancelledDateTime = Now
+          End If
         Finally
           SaleList.Save()
         End Try
@@ -341,10 +356,6 @@ Namespace Scheduler
 
       Dim SwitchList = Trades.TradeBatchList.GetUnsentTradeBatchList(CommonData.Enums.TradeType.Switch)
 
-      'Need to check if the SaleList has any TradeBatches that contain trade with mixed instrument types.
-      'If there are mixed instrument types then they need to be separated into a new TradeBatch
-      SwitchList = CreateUniqueTradeForSalesBatchByInvestableType(SwitchList)
-
       If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Submitting {0} switches", SwitchList.Count))
       For Each switch In SwitchList
         Try
@@ -352,6 +363,7 @@ Namespace Scheduler
           Dim TotalAmountBuy = switch.TradeRequestList.Where(Function(f) f.Amount > 0).Sum(Function(f) f.Amount)
           Dim TotalUnitsSell = switch.TradeRequestList.Where(Function(f) f.NoOfUnits < 0).Sum(Function(f) f.NoOfUnits)
           If TotalAmount <> 0 AndAlso Not TotalUnitsSell < 0 Then
+            switch.FailedSubmissionCount += 1
             switch.CancelledDateTime = Now
             switch.CancelledReason = "Switches must sum to zero. Total instrument amount to 'sell' must equal instrument amount to 'buy'"
             Continue For
@@ -362,7 +374,7 @@ Namespace Scheduler
           Dim portfoliotype = CommonData.Lists.PortFolioTypeList.GetItem(portfolio.PortfolioTypeID)
           Dim bank = investor.InvestorBankDetailList.Where(Function(f) Not f.OldInd).FirstOrDefault
 
-          Dim InstrumentAmountSell As List(Of Tuple(Of Maintenance.Instrument, Decimal)) = Nothing
+          Dim InstrumentAmountSell As List(Of Tuple(Of Maintenance.Instrument, Decimal, Decimal)) = Nothing
 
           Dim InvestableType_Sale = CType((From tr In switch.TradeRequestList
                                            Join i In CommonData.Lists.InstrumentList On tr.InstrumentID Equals i.InstrumentID
@@ -378,12 +390,12 @@ Namespace Scheduler
             Dim contract As Contract.ContractSummary = API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, portfolio.PortfolioTypeID)
             Dim apva = AggregatePortfolioValueAvailableModel.GetAggregatePortfolioValueAvailableModel(contract.id)
             'sale amounts are negative so we need to turn in to a positive
-            InstrumentAmountSell = apva.CalculateSaleSplits(modelPortfolioInstrument.InstrumentName, -tr.Amount)
+            InstrumentAmountSell = apva.CalculateSaleSplits(modelPortfolioInstrument.InstrumentName, tr)
           Else
             InstrumentAmountSell = (From s In switch.TradeRequestList
                                     Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
                                     Where s.Amount < 0 And s.NoOfUnits = 0
-                                    Select New Tuple(Of Maintenance.Instrument, Decimal)(ins, s.Amount)).ToList
+                                    Select New Tuple(Of Maintenance.Instrument, Decimal, Decimal)(ins, s.Amount, 0)).ToList
 
             InstrumentUnitsSell_Instrument = (From s In switch.TradeRequestList
                                               Join ins In CommonData.Lists.InstrumentList On s.InstrumentID Equals ins.InstrumentID
@@ -399,18 +411,31 @@ Namespace Scheduler
           Dim TotalAmountSplit As Decimal = InstrumentAmountBuy.Sum(Function(f) f.Value)
           If TotalAmountSplit <> 100 Then
             Dim max = InstrumentAmountBuy.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
-            InstrumentAmountBuy(max) += (100 - TotalAmountSplit)
+            InstrumentAmountBuy(max) += 100 - TotalAmountSplit
           End If
 
           Dim self_link As String = ""
-          API.GlobalAPI.Switch.PostSwitch(investor.IDNo, portfolio.PortfolioTypeID, InstrumentAmountBuy, InstrumentAmountSell, InstrumentUnitsSell_Instrument, modelPortfolioInstrument, self_link)
+          API.GlobalAPI.Switch.PostSwitch(
+            investor.IDNo,
+            portfolio.PortfolioTypeID,
+            InstrumentAmountBuy,
+            InstrumentAmountSell,
+            InstrumentUnitsSell_Instrument,
+            modelPortfolioInstrument,
+            self_link)
+
           For Each tr In switch.TradeRequestList
             tr.self_link = self_link
           Next
+
           switch.MarkAsSent()
+
         Catch ex As Exception
-          switch.CancelledReason = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
-          switch.CancelledDateTime = Now
+          switch.FailedSubmissionCount += 1
+          If switch.FailedSubmissionCount >= 3 Then
+            switch.CancelledReason = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
+            switch.CancelledDateTime = Now
+          End If
         Finally
           SwitchList.Save()
         End Try
@@ -419,35 +444,6 @@ Namespace Scheduler
       If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Done submitting {0} switches", SwitchList.Count))
 
     End Sub
-
-    Private Shared Function CreateUniqueTradeForSalesBatchByInvestableType(List As TradeBatchList) As TradeBatchList
-
-      'Need to check if the SaleList has any TradeBatches that contain trade with mixed instrument types.
-      'If there are mixed instrument types then they need to be separated into a new TradeBatch
-      Dim TradeBatchInvestableTypes = From tb In List
-                                      From tr In tb.TradeRequestList
-                                      Join i In CommonData.Lists.InstrumentList On tr.InstrumentID Equals i.InstrumentID
-                                      Where tr.NoOfUnits < 0
-                                      Group By tb.TradeBatchID, i.InvestableTypeID Into Count
-                                      Where Count > 1
-                                      Select TradeBatchID, InvestableTypeID, Count
-
-      For Each item In TradeBatchInvestableTypes
-        Dim tradeBatch = List.Where(Function(f) f.TradeBatchID = item.TradeBatchID).FirstOrDefault
-        Dim newTradeBatch As TradeBatch = Nothing
-        For Each tradeRequest In tradeBatch.TradeRequestList
-          Dim i As Maintenance.Instrument = CommonData.Lists.InstrumentList.GetItem(tradeRequest.InstrumentID)
-          If i.InvestableTypeID = CommonData.Enums.InvestableType.ModelPortfolio Then
-            newTradeBatch = List.AddNew
-            tradeBatch.CopyDetails(newTradeBatch)
-            tradeRequest.ChangeParentTradeBatch(newTradeBatch)
-          End If
-        Next
-      Next
-      If List.IsDirty Then List = List.Save
-      Return List
-
-    End Function
 
 #End Region
 

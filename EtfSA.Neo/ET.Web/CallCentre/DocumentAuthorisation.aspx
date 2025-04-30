@@ -155,6 +155,7 @@
           .Helpers.EditorRowFor(Function(c) c.Surname)
           .Helpers.EditorRowFor(Function(c) c.IDNo)
           .Helpers.EditorRowFor(Function(c) c.IDTypeID)
+          .Helpers.EditorRowFor(Function(c) c.PassportCountryOfIssueID)
           .Helpers.EditorRowFor(Function(c) c.Title)
           .Helpers.EditorRowFor(Function(c) c.TaxNumber)
           .Helpers.EditorRowFor(Function(c) c.ProvinceID)
@@ -163,8 +164,10 @@
           .Helpers.EditorRowFor(Function(c) c.AddressLine3)
           .Helpers.EditorRowFor(Function(c) c.City)
           .Helpers.EditorRowFor(Function(c) c.Suburb)
+          .Helpers.EditorRowFor(Function(c) c.CountryID)
           .Helpers.EditorRowFor(Function(c) c.PostalCode)
           .Helpers.EditorRowFor(Function(c) c.EmailAddress)
+          .Helpers.EditorRowFor(Function(c) c.UserName)
           .Helpers.EditorRowFor(Function(c) c.CellNo)
           .Helpers.EditorRowFor(Function(c) c.RequiresInvestmentAdvice)
           With .Helpers.Button("Save")
@@ -187,6 +190,7 @@
           .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
           .Helpers.ReadOnlyRowFor(Function(c) c.IDTypeID)
           .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
+          .Helpers.ReadOnlyRowFor(Function(c) c.UserName)
           .Helpers.ReadOnlyRowFor(Function(c) c.CellPhone)
           .Helpers.ReadOnlyRowFor(Function(c) c.ResidentialAddress)
           .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
@@ -204,23 +208,20 @@
 
   <script type="text/javascript">
 
-    const ValidDocumentTypes = [1, 2, 5];
+    const ValidDocumentTypes = [1, 2, 5, 10];
 
     var AuthorisationIcon = function (doc) {
+      let icon = '';
 
-      if (doc.AuthType._latestValue && doc.AuthType._latestValue === 1) {
-        return '../Singular/Images/IconAuth.png';
-      } else if (doc.AuthType._latestValue && doc.AuthType._latestValue === 2) {
-        return '../Singular/Images/IconError.png';
-      } else if (doc.AuthType && doc.AuthType === 1) {
-        return '../Singular/Images/IconAuth.png';
-      } else if (doc.AuthType && doc.AuthType === 2) {
-        return '../Singular/Images/IconError.png';
-      } else if (doc.AuthType() && doc.AuthType() === 1) {
-        return '../Singular/Images/IconAuth.png';
-      } else {
-        return '../Singular/Images/IconError.png';
+      if (doc.AuthType() === 0 && doc.PreApprovedBy() === ViewModel.CurrentUserID()) {
+        icon = '../Images/blue-tick.png';
+      } else if (doc.AuthType() === 1) {
+        icon = '../Singular/Images/IconAuth.png';
+      } else if (doc.AuthType() == 2) {
+        icon = '../Singular/Images/IconError.png';
       }
+
+      return icon
     }
 
     var HideRejectionReason = function (doc) {
@@ -236,6 +237,10 @@
 
     var CanAuthoriseDocumentType = function (doc) {
       if (doc) {
+        if (doc.PreApprovedBy() === ViewModel.CurrentUserID()) {
+          doc.Done(2);
+          return false;
+        }
         return doc.Done() === 0 && ValidDocumentTypes.indexOf(doc.DocumentTypeID()) !== -1;
       } else {
         return false
@@ -244,11 +249,11 @@
 
     var RejectOrAuthorise = function (doc, authtype) {
       var Action
-      doc.AuthType = authtype
-      if (doc.AuthType == 1) {
+      doc.AuthType(authtype)
+      if (doc.AuthType() == 1) {
         Action = "Authorise"
       }
-      else if (doc.AuthType == 2) {
+      else if (doc.AuthType() == 2) {
         Action = "Reject"
       }
       Singular.ShowMessageQuestion(Action, 'Are you sure you want to ' + Action.toLowerCase() + ' this document?', function () {
@@ -268,16 +273,16 @@
       if (!doc.Done()) {
         if (doc.DocumentTypeID() !== 0) {
           var Parent = doc.GetParent();
-          if (doc.AuthType == 2 && !doc.DocumentRejectionReasonID()) {
+          if (doc.AuthType() == 2 && !doc.DocumentRejectionReasonID()) {
             Singular.ShowMessage('Update', 'Please select a rejected reason.');
-          } else if (doc.AuthType == 1 && doc.DocumentTypeID() == 6 && (!Parent.BranchCode() || !Parent.AccountNo() || !Parent.BankID())) {
+          } else if (doc.AuthType() == 1 && doc.DocumentTypeID() == 6 && (!Parent.BranchCode() || !Parent.AccountNo() || !Parent.BankID())) {
             Singular.ShowMessage('Update', 'Please enter the bank details that are in the document.');
           } else {
             doc.Done(1);
             ViewModel.CallServerMethod('Update',
               {
-                InvestorDocumentID: doc.InvestorDocumentID(), AuthType: doc.AuthType, RejectReason: doc.RejectReason(),
-                BranchCode: Parent.BranchCode(), AccNo: Parent.AccountNo(), BankID: Parent.BankID(), CreatedBy: doc.CreatedBy()
+                InvestorDocumentID: doc.InvestorDocumentID(), AuthType: doc.AuthType(), RejectReason: doc.RejectReason(),
+                BranchCode: Parent.BranchCode(), AccNo: Parent.AccountNo(), BankID: Parent.BankID(), CreatedBy: doc.CreatedBy(), PreApprovedBy: doc.PreApprovedBy()
               },
               function (args) {
                 if (args.Success) {

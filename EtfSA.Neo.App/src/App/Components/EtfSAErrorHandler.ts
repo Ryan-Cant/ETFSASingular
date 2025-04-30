@@ -3,8 +3,7 @@ import { IErrorData, IErrorDisplay } from "@singularsystems/neo-core/dist/Compon
 import { AxiosError } from "axios";
 
 export class EtfSAErrorHandler extends Components.ErrorHandler {
-
-    public parseAxiosError(header: string, body: string, error: AxiosError): Promise<IErrorDisplay> {
+    public async parseAxiosError(header: string, body: string, error: AxiosError): Promise<IErrorDisplay> {
         
         body = body.replace("Cannot continue due to the following validation errors:", "");
 
@@ -12,7 +11,7 @@ export class EtfSAErrorHandler extends Components.ErrorHandler {
 
         if (error.response?.data) {
             
-            let rawErrorData = error.response.data as any;
+            let rawErrorData = await this.ensureAxiosErrorData(error.response!.data); as any;
             
             if (rawErrorData.apiValidationMessageList && rawErrorData.apiValidationMessageList.length >= 1) {
 
@@ -32,12 +31,12 @@ export class EtfSAErrorHandler extends Components.ErrorHandler {
                     rawErrorData = rawErrorData.errors;
                 }
 
-                if (rawErrorData) {
-                    if (typeof rawErrorData === "string") {
-                        errorDisplay.body = rawErrorData;
-                    } else {
-                        const errorData = { errors: [], properties: [] } as IErrorData;
-                        errorDisplay.data = errorData;
+            if (rawErrorData) {
+                if (typeof rawErrorData === "string") {
+                    errorDisplay.body = this.HTMLtoText(rawErrorData);
+                } else {
+                    const errorData = { errors: [], properties: [] } as IErrorData;
+                    errorDisplay.data = errorData;
 
                         if (rawErrorData[""]) {
                             errorData.errors = rawErrorData[""];
@@ -57,7 +56,7 @@ export class EtfSAErrorHandler extends Components.ErrorHandler {
             }
         }
 
-        return Promise.resolve(errorDisplay);
+        return errorDisplay;
     }
 
     public HTMLtoText = function (str: string) {

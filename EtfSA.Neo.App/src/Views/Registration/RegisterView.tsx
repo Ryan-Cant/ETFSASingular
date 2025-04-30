@@ -13,9 +13,12 @@ import MandateComponent from './Components/MandateComponent';
 import AccountCreatedComponent from './Components/AccountCreatedComponent';
 import ETViewBase from '../ETViewBase';
 import { EnumHelper } from '@singularsystems/neo-core';
+import { AppService, Types } from '../../Services/AppService';
 
 @observer
 export default class RegisterView extends ETViewBase<RegisterVM> {
+    
+    private config = AppService.get(Types.Config);
 
     constructor(props: unknown) {
         super("Register", RegisterVM, props);
@@ -98,6 +101,8 @@ export default class RegisterView extends ETViewBase<RegisterVM> {
     }
 
     private renderSidebar() {
+        if (this.config.enableKYCDDRegistrations) return null;
+        
         const viewModel = this.viewModel,
             currentState = viewModel.registrationState;
 

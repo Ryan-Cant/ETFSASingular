@@ -12,7 +12,7 @@ Namespace API.GlobalAPI
       Cancelled
     End Enum
 
-    Public Shared Function PendingDirectDebitTradeDone(self_link As String, ByRef PendingAmount As Decimal) As instruction_state
+    Public Shared Function PendingDirectDebitTradeDone(self_link As String, ByRef PendingAmount As Decimal, TradeTypeID As CommonData.Enums.TradeType) As instruction_state
 
       If String.IsNullOrEmpty(self_link) Then Return False
 
@@ -20,6 +20,15 @@ Namespace API.GlobalAPI
       Dim base As API.GlobalAPI.JSON.LumpSumContribution.Trade = Newtonsoft.Json.JsonConvert.DeserializeObject(Of API.GlobalAPI.JSON.LumpSumContribution.Trade)(result)
 
       If Not IsNothing(base) Then
+        If TradeTypeID = CommonData.Enums.TradeType.Withdrawal AndAlso base.instruction_state <> "Done" Then
+          ' Withdrawals can be cancelled on the Request as opposed to the Instruction, in this case the Request status takes preference
+          Dim RequestStatus = Request.GetRequestResponse(base.id).elements.Where(Function(c) c.subject.id = base.id).FirstOrDefault().status
+
+          If Not String.IsNullOrEmpty(RequestStatus) AndAlso RequestStatus = "Cancelled" Then
+            Return instruction_state.Cancelled
+          End If
+        End If
+
         Select Case base.instruction_state
           Case "Done"
             Return instruction_state.Done
@@ -43,6 +52,7 @@ Namespace API.GlobalAPI
                                               InstrumentAmounts As Dictionary(Of Integer, Decimal), PortfolioTypeID As Integer,
                                                     Optional bank_oid As String = "",
                                                     Optional ByRef FailedReason As String = "",
+                                                    Optional ByRef LimitExceeded As Boolean = False,
                                                     Optional ByRef self_link As String = "") As Boolean
 
       Dim result As String = ""
@@ -74,9 +84,11 @@ Namespace API.GlobalAPI
 
         If AnnualTotal + TotalAmount > AnnualLimit Then
           FailedReason = String.Format("Cannot load lump sum payment as this will exceed the annual limit of {0}. The maximum contribution allowed is {1}", AnnualLimit.ToString("R #,##0.00"), (AnnualLimit - AnnualTotal).ToString("R #,##0.00"))
+          LimitExceeded = True
           Return False
         ElseIf LifetimeTotal + TotalAmount > LifetimeLimit Then
           FailedReason = String.Format("Cannot load lump sum payment as this will exceed the lifetime limit of {0}. The maximum contribution allowed is {1}", LifetimeLimit.ToString("R #,##0.00"), (LifetimeLimit - LifetimeTotal).ToString("R #,##0.00"))
+          LimitExceeded = True
           Return False
         End If
 
@@ -163,20 +175,23 @@ Namespace API.GlobalAPI
 
       Dim RecurringContribution As Get_RecurringContribution = Nothing
       Dim c = Contract.GetContractSummary(IDNo, PortfolioTypeID)
-      Dim ContractModelObject As ContractModel = ContractModel.GetContractModel(c.id)
 
-      If Not IsNothing(ContractModelObject) Then
-        Dim link As ContractModel.Link = ContractModelObject.links.FirstOrDefault(Function(i) i.rel = "all_recurring_contributions")
+      If c IsNot Nothing Then
+        Dim ContractModelObject As ContractModel = ContractModel.GetContractModel(c.id)
 
-        If Not Singular.Misc.IsNullNothing(link) AndAlso Not String.IsNullOrEmpty(link.href) Then
-          Dim [error] As String = ""
+        If Not IsNothing(ContractModelObject) Then
+          Dim link As ContractModel.Link = ContractModelObject.links.FirstOrDefault(Function(i) i.rel = "all_recurring_contributions")
 
-          Dim result = GlobalAPI.GetResponseStreamResult(link.href, HttpWebRequestType.GET, [error])
-          If String.IsNullOrEmpty([error]) Then
-            RecurringContribution = (From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
-                                     Where IsNothing(e.end_date)
-                                     Select New Get_RecurringContribution(e.id, e.start_date, e.end_date, e.next_anniversary_date, e.contribution_day,
+          If Not Singular.Misc.IsNullNothing(link) AndAlso Not String.IsNullOrEmpty(link.href) Then
+            Dim [error] As String = ""
+
+            Dim result = GlobalAPI.GetResponseStreamResult(link.href, HttpWebRequestType.GET, [error])
+            If String.IsNullOrEmpty([error]) Then
+              RecurringContribution = (From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
+                                       Where IsNothing(e.end_date)
+                                       Select New Get_RecurringContribution(e.id, e.start_date, e.end_date, e.next_anniversary_date, e.contribution_day,
                                                                          e.escalation_day, e.escalation_month, e.last_processed_date, e.links)).FirstOrDefault
+            End If
           End If
         End If
       End If
@@ -213,6 +228,7 @@ Namespace API.GlobalAPI
         End If
       Else
         Web.WebError.LogError(New Exception($"No recurring contribution for {IDNo} for the product {product_name}"))
+        Return True
       End If
 
       Return False

@@ -8,6 +8,8 @@ import { AppConfig } from './Models/AppConfig';
 import { AppDataService } from './Services/AppDataService';
 import { RouteService } from './Services/RouteService';
 import AppLayout from './Services/AppLayout';
+import AsyncSelect from 'react-select/async'
+import ReactSelect from 'react-select';
 import SecurityApiClient from './ApiClients/SecurityApiClient';
 import { EtfSAErrorHandler } from './App/Components/EtfSAErrorHandler';
 import InvestorApiClient from './ApiClients/InvestorApiClient';
@@ -27,6 +29,12 @@ import FAQApiClient from './ApiClients/FAQApiClient';
 import StatementApiClient from './ApiClients/StatementApiClient';
 import RecurringTradeRequestApiClient from './ApiClients/RecurringTradeRequestApiClient';
 import OtpService from './Services/OtpService';
+import TradeRequestApiClient from './ApiClients/TradeRequestApiClient';
+import InstrumentApiClient from "./ApiClients/InstrumentApiClient";
+import ReportingApiClient from './ApiClients/ReportingApiClient';
+import SourceOfFundsApiClient from './ApiClients/SourceOfFundsApiClient';
+import CartApiClient from './ApiClients/CartApiClient';
+import InvestorDocumentApiClient from './ApiClients/InvestorDocumentApiClient';
 import Decimal from "decimal.js-light";
 
 const appModule = new AppServices.Module("App", container => {
@@ -46,6 +54,7 @@ const appModule = new AppServices.Module("App", container => {
     container.bind(Types.ApiClients.SecurityApiClient).to(SecurityApiClient).inSingletonScope();
     container.bind(Types.ApiClients.PortfolioApiClient).to(PortfolioApiClient).inSingletonScope();
     container.bind(Types.ApiClients.DocumentApiClient).to(DocumentApiClient).inSingletonScope();
+    container.bind(Types.ApiClients.InvestorDocumentApiClient).to(InvestorDocumentApiClient).inSingletonScope();
     container.bind(Types.ApiClients.PoliticalSensitivityApiClient).to(PoliticalSensitivityApiClient).inSingletonScope();
     container.bind(Types.ApiClients.ProvinceApiClient).to(ProvinceApiClient).inSingletonScope();
     container.bind(Types.ApiClients.BankApiClient).to(BankApiClient).inSingletonScope();
@@ -55,6 +64,11 @@ const appModule = new AppServices.Module("App", container => {
     container.bind(Types.ApiClients.FAQApiClient).to(FAQApiClient).inSingletonScope();
     container.bind(Types.ApiClients.StatementApiClient).to(StatementApiClient).inSingletonScope();
     container.bind(Types.ApiClients.RecurringTradeRequestApiClient).to(RecurringTradeRequestApiClient).inSingletonScope();
+    container.bind(Types.ApiClients.TradeRequestApiClient).to(TradeRequestApiClient).inSingletonScope();
+    container.bind(Types.ApiClients.InstrumentApiClient).to(InstrumentApiClient).inSingletonScope();
+    container.bind(Types.ApiClients.ReportingApiClient).to(ReportingApiClient).inSingletonScope();
+    container.bind(Types.ApiClients.SourceOfFundsApiClient).to(SourceOfFundsApiClient).inSingletonScope();
+    container.bind(Types.ApiClients.CartApiClient).to(CartApiClient).inSingletonScope();
 
     // Services
     container.bind(Types.Services.AppDataCache).to(AppDataService).inSingletonScope();
@@ -68,6 +82,8 @@ const appModule = new AppServices.Module("App", container => {
 
 
     // Components
+    container.bind(Types.Neo.Components.AsyncSelect).toConstantValue(AsyncSelect);
+    container.bind(Types.Neo.Components.ReactSelect).toConstantValue(ReactSelect);
     container.bind(Types.Neo.UI.ErrorHandler).to(EtfSAErrorHandler).inSingletonScope();
 });
 

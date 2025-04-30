@@ -2,12 +2,15 @@
 {
   using System;
   using System.Collections.Generic;
-  using System.ComponentModel.DataAnnotations;
   using System.Linq;
   using System.Net;
   using System.Web;
   using System.Web.Http;
-  using Microsoft.VisualBasic;
+  using ET.Api.Models;
+  using ET.Lib;
+  using ET.Lib.API.GlobalAPI.Models;
+  using ET.Lib.Security;
+  using static ET.Lib.API.GlobalAPI.Contract;
 
   [RoutePrefix("api/debit-orders")]
   public class RecurringTradeRequestController : APIControllerBase<ET.Lib.Trades.RecurringTradeRequest, ET.Lib.Trades.RecurringTradeRequestList, Models.RecurringTradeRequest>
@@ -20,34 +23,16 @@
     [Route("")]
     public Models.RecurringTradeRequest GetRecurringTradeRequestDetails(int portfolioTypeID)
     {
-      var investorId = Lib.Security.ETWebSecurity.CurrentIdentity().AssertInvestorID();
+      var investorId = ETWebSecurity.CurrentIdentity().AssertInvestorID();
+      var Portfolio = Lib.Integration.InvestorIntegration.GetPortfolioObject(portfolioTypeID);
+      Lib.Trades.RecurringTradeRequestList rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(Portfolio.PortfolioID);
 
-      var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(portfolioTypeID);
-      int? PortfolioID = default;
-      ET.Lib.Trades.RecurringTradeRequestList rtrl;
-
-      if (Portfolio != null)
-      {
-        PortfolioID = Portfolio.PortfolioID;
-        rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(PortfolioID);
-        if (Singular.Misc.IsNullNothingOrEmpty(rtrl) || rtrl.Count == 0)
-        {
-          rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(PortfolioID, true);
-        }
-      }
-      else
-      {
-        rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(null, investorId);
-        if (Singular.Misc.IsNullNothingOrEmpty(rtrl) || rtrl.Count == 0)
-        {
-          rtrl = ET.Lib.Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(null, true, investorId);
-        }
-      }
-
-      var tradeRequest = rtrl.Select(c => new Models.RecurringTradeRequest()
+      var tradeRequest = rtrl?.Select(c => new Models.RecurringTradeRequest()
       {
         PortfolioTypeID = portfolioTypeID,
-        DebitOrderDay = c.DebitOrderDay
+        DebitOrderDay = c.DebitOrderDay,
+        SourceOfFundsID = c.SourceOfFundsID,
+        SourceOfFundsAdditionalInfo = c.SourceOfFundsAdditionalInfo
       }).FirstOrDefault();
 
       if (tradeRequest != null)
@@ -58,6 +43,44 @@
           InstrumentName = c.InstrumentName,
           Amount = c.Amount
         });
+      } else {
+        var Identity = ETWebSecurity.CurrentIdentity();
+        Identity.ContractIdMapping.TryGetValue((int)Portfolio.PortfolioTypeID, out ContractSummary Contract);
+
+        if (Contract != null)
+        {
+          var TAUActiveRecurringTradeRequest = Contribution.GetActiveContribution(Contract.number);
+
+          if (TAUActiveRecurringTradeRequest != null)
+          {
+            tradeRequest = new RecurringTradeRequest
+            {
+              DebitOrderDay = int.Parse(TAUActiveRecurringTradeRequest.contribution_day),
+              PortfolioTypeID = portfolioTypeID,
+              SourceOfFundsAdditionalInfo = string.Empty
+            };
+
+            var recurringTradeRequestDetailList = new List<RecurringTradeRequestDetail>();
+
+            foreach (var element in TAUActiveRecurringTradeRequest.investable_choice.investable_selections.elements)
+            {
+              var Instrument = Contribution.GetInstrument(element.investable.text);
+
+              if (Instrument != null)
+              {
+                var Amount = decimal.Parse(TAUActiveRecurringTradeRequest.next_collection_amount.number) * (element.percentage_allocation.number / 100);
+                recurringTradeRequestDetailList.Add(new RecurringTradeRequestDetail()
+                {
+                  InstrumentID = Instrument.InstrumentID,
+                  InstrumentName = Instrument.InstrumentName,
+                  Amount = Math.Round(Amount)
+                });
+              }
+            }
+
+            tradeRequest.Instruments = recurringTradeRequestDetailList;
+          }
+        }
       }
 
       return tradeRequest;
@@ -71,15 +94,15 @@
     [Route("create")]
     public void PostRecurringTradeRequest([FromBody] Models.RecurringTradeRequestPost model)
     {
-      if (model.InstrumentID != null)
+      if (model.SelectedInstruments.Any())
       {
         // OTP is only required when changing the amount on an instrument.
         var OTPCheck = APIHelpers.VerifyOTP(model.OTP);
         OTPCheck.Assert();
       }
-
-      var rtr = ET.Lib.Integration.InvestorIntegration.CreateRecurringTradeRequest(model.PortfolioTypeID, model.DebitOrderDay, model.InstrumentID, model.Amount);
-
+      
+      var rtr = ET.Lib.Integration.InvestorIntegration.CreateRecurringTradeRequest(model.PortfolioTypeID, model.DebitOrderDay, model.SelectedInstruments, model.SourceOfFundsID, model.SourceOfFundsAdditionalInfo);
+      
       var save = rtr.TrySave(typeof(ET.Lib.Trades.RecurringTradeRequestList));
 
       APIHelpers.AssertSaveResult(save);
@@ -123,6 +146,40 @@
       }
 
       return DebitOrderDaysList;
+    }
+
+    /// <summary>
+    /// Returns historical debit orders
+    /// </summary>
+    [HttpGet]
+    [Route("historical-debit-orders")]
+    public List<TAUDebitOrder> GetHistoricalDebitOrderList(int PortfolioTypeID)
+    {
+      var Identity = ETWebSecurity.CurrentIdentity();
+      var DebitOrderList = new List<TAUDebitOrder>();
+
+      Identity.ContractIdMapping.TryGetValue(PortfolioTypeID, out Lib.API.GlobalAPI.Contract.ContractSummary Contract);
+
+      if (Contract != null)
+      {
+          foreach (var DebitOrder in Lib.Integration.InvestorIntegration.GetDebitOrdertList(Contract.number))
+          {
+            var Type = DebitOrder.GetType();
+            var SelfLink = (string)Type.GetProperty("SelfLink").GetValue(DebitOrder);
+            decimal Amount = (decimal)Type.GetProperty("Amount").GetValue(DebitOrder);
+            DateTime StartDate = DateTime.Parse((string)Type.GetProperty("StartDate").GetValue(DebitOrder));
+            
+            DebitOrderList.Add(new Models.TAUDebitOrder()
+            {
+              SelfLink = SelfLink,
+              StartDate = StartDate,
+              Amount = Amount,
+              ContractNumber = Contract.number
+            });
+        }
+      }
+
+      return DebitOrderList;
     }
   }
 }

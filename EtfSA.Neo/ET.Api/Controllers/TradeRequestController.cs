@@ -3,7 +3,7 @@
   using System.Web.Http;
   using System.Collections.Generic;
 
-  public class TradeRequestController : APIControllerBase<ET.Lib.Trades.TradeBatch, ET.Lib.Trades.TradeBatchList, Models.TradeRequests.TradeRequest>
+  public class TradeRequestController : System.Web.Http.ApiController
   {
     /// <summary>
     /// This method create a purchase to be submitted to global when the scheduler runs.
@@ -15,11 +15,11 @@
       var OTPCheck = APIHelpers.VerifyOTP(Model.OTP);
 
       if (!OTPCheck.Success)
-      { 
-        return OTPCheck; 
+      {
+        return OTPCheck;
       }
-      
-      var tb = ET.Lib.Integration.InvestorIntegration.CreatePurchaseTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.PaymentMethodID, Model.Amount);
+
+      var tb = ET.Lib.Integration.InvestorIntegration.CreatePurchaseTradeRequest(Model);
       var Response = new APIResponse();
       var save = tb.TrySave(typeof(ET.Lib.Trades.TradeBatchList));
       Response.Success = save.Success;
@@ -55,7 +55,7 @@
       {
         return OTPCheck;
       }
-        
+
       var tb = ET.Lib.Integration.InvestorIntegration.CreateSaleTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.Amount);
       var Response = new Api.APIResponse();
       var save = tb.TrySave(typeof(ET.Lib.Trades.TradeBatchList));
@@ -91,7 +91,7 @@
         return OTPCheck;
       }
 
-      var tb = ET.Lib.Integration.InvestorIntegration.CreateSwitchTradeRequest(Model.PortfolioTypeID, Model.InstrumentID_From, Model.InstrumentID_To, Model.Amount);
+      var tb = ET.Lib.Integration.InvestorIntegration.CreateSwitchTradeRequest(Model.PortfolioTypeID, Model.InstrumentID_From, Model.SwitchToInstrumentDetails, Model.Amount);
       var Response = new Api.APIResponse();
       var save = tb.TrySave(typeof(ET.Lib.Trades.TradeBatchList));
       Response.Success = save.Success;

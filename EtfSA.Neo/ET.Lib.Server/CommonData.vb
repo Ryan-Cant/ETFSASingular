@@ -3,7 +3,7 @@ Imports System.ComponentModel.DataAnnotations
 Public Class CommonData
   Inherits Singular.CommonData.CommonDataBase(Of ETCachedLists)
 
-  Public Const VersionNo As String = "2.0.0.6"
+  Public Const VersionNo As String = "2.0.26.0"
 
   <Serializable()>
   Public Class ETCachedLists
@@ -316,6 +316,14 @@ Public Class CommonData
       TradeOrderFailed = 21
       MonthlyStatement = 24
       ThirdPartyBankDetailDontExistTAU = 28
+      ForgotUsername = 29
+      SwitchOrderFailed = 30
+      RecurringTradeOrderCancelled = 31
+    End Enum
+
+    Public Enum RecurringTradeRequestNotificationType As Integer
+      Submission = 1
+      Cancellation = 2
     End Enum
 
     Public Enum InvestorStatus
@@ -329,6 +337,21 @@ Public Class CommonData
       FICAVerified = 8
       ReadyToInvest = 9
 
+    End Enum
+
+    Public Enum InvestorType
+      Individual = 1
+      Minor = 2
+      Company = 3
+      Trust = 4
+      Club_Association_Stokvel = 5
+      ClosedCorporation = 6
+    End Enum
+
+    Public Enum ExternalRegistrationStep
+      Incomplete = 1
+      AwaitingReview = 2
+      Passed = 3
     End Enum
 
     Public Enum MaintenanceDocumentType As Integer
@@ -348,12 +371,6 @@ Public Class CommonData
       Switch = 3
     End Enum
 
-    Public Enum PaymentMethod As Integer
-      EFT = 1
-      DirectDebit = 2
-      RecurringDebit = 3
-    End Enum
-
     Public Enum DebitOrderFrequency As Integer
       Monthly = 1
     End Enum
@@ -365,11 +382,11 @@ Public Class CommonData
     End Enum
 
     Public Enum DebitOrderDays As Integer
-      <Display(Name:="Month Start (3rd)")>
+      <Display(Name:="3rd of the Month")>
       MonthStart = 3
-      <Display(Name:="Mid Month (15th)")>
+      <Display(Name:="15th of the Month")>
       MidMonth = 15
-      <Display(Name:="Month End (27th)")>
+      <Display(Name:="27th of the Month")>
       MonthEnd = 27
     End Enum
 
@@ -380,8 +397,8 @@ Public Class CommonData
       Approved = 4
     End Enum
 
-    Public Enum PortfolioTypeID As Integer
-      Normal = 1
+    Public Enum PortfolioType As Integer
+      Discretionary = 1
       TaxFree = 3
       RetirementAnnuity = 4
     End Enum
@@ -402,6 +419,50 @@ Public Class CommonData
       SouthAfrica = 1
     End Enum
 
+    Public Enum TauOperation As Integer
+      UpdateExisting = 1
+      CreateNew = 2
+    End Enum
+
+    Public Enum FundRaisingStrategyType As Integer
+      SellInProportionToMarketValue = 1
+      SellEffectedInstrument = 2
+      SellNominatedInstrument = 3
+    End Enum
+
+    Public Enum DuplicateType As Integer
+      EmailAddress = 1
+      UserName = 2
+      IDNo = 3
+    End Enum
+
+    Public Enum DocumentType
+      ID = 1
+      ProofOfAddress = 2
+      BankStatement = 3
+      BankingDetails = 4
+      TaxDocument = 5
+      DebitOrderAuthority = 8
+      ThirdPartyDebitOrderAuthority = 9
+      InvestmentAdvice = 10
+      TaxCertificate = 11
+      RegistrationDocument = 12
+      TrustDeed = 13
+    End Enum
+
+    Public Enum BankDetailVerificationType
+      Hyphen = 1
+      KYCDD = 2
+    End Enum
+
+  End Class
+
+  Public Class Structures
+    Public Structure TaxYearContributionState
+      Const Done = "Done"
+      Const Busy = "Busy"
+      Const AwaitingCashConfirmation = "Awaiting Cash Confirmation"
+    End Structure
   End Class
 
   Shared Sub New()

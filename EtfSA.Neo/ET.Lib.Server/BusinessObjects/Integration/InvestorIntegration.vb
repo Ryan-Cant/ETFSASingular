@@ -1,8 +1,20 @@
-﻿Imports System.Math
+Imports System.Math
+Imports System.Web
 Imports ET.Api.Models
+Imports ET.Api.Models.Instruments
+Imports ET.Api.Models.Investors
+Imports ET.Api.Models.TradeRequests
 Imports ET.Lib.API
 Imports ET.Lib.API.GlobalAPI.Contract
+Imports ET.[Lib].API.GlobalAPI.Models
+Imports ET.Lib.API.GlobalAPI.Models.AggregatePortfolio
+Imports ET.Lib.CommonData.Enums
 Imports ET.Lib.Investors
+Imports ET.Lib.Maintenance
+Imports ET.Lib.RequestModels
+Imports ET.[Lib].Security
+Imports ET.Lib.Trades
+Imports Singular.Documents
 
 Namespace Integration
 
@@ -65,7 +77,6 @@ Namespace Integration
 
             TimResponse = ThisIsMeAPI.AppendTaxModule(Investor.tim_id, Investor.EmailAddress, Investor.TaxNumber, tim_file)
           End If
-
         End If
       End If
 
@@ -185,8 +196,18 @@ Namespace Integration
 
 #Region " Trades "
 
-    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, InstrumentID As Integer?, Amount As Decimal) As Trades.RecurringTradeRequest
+    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, SelectedInstruments As List(Of InstrumentDetail), SourceOfFundsID As Integer?, SourceOfFundsAdditionalInfo As String) As Trades.RecurringTradeRequest
       Try
+
+        CheckInstrumentsTradeable(SelectedInstruments)
+
+        If (SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
+        End If
+
+        If DebitOrderDay = 0 Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "The debit order day is required.")
+        End If
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
@@ -203,8 +224,41 @@ Namespace Integration
 
             ' Check that there is only one record returned. Otherwise we have a problem.
             If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
-              ' No active, so create a new one..
+              ' No active RTR on the hub's database.
+              ' Now we must check if there is an active RTR at Tau and if there is, create a cancelled record on the hub's database.
+              ' The GlobalScheduleProgram will submit the cancellation to Tau which will then allow the new RTR to be submitted to Tau successfully.
+
+              Dim Identity = ETWebSecurity.CurrentIdentity()
+              Dim ContractSummary As ContractSummary = Nothing
+
+              Identity.ContractIdMapping.TryGetValue(Portfolio.PortfolioTypeID, ContractSummary)
               rtr = Trades.RecurringTradeRequest.NewRecurringTradeRequest
+
+              If ContractSummary IsNot Nothing Then
+                Dim activeContribution = Contribution.GetActiveContribution(ContractSummary.number)
+
+                If activeContribution IsNot Nothing Then
+                  With rtrl.AddNew()
+                    .DebitOrderDay = Integer.Parse(activeContribution.contribution_day)
+                    .PortfolioID = Portfolio.PortfolioID
+                    .SourceOfFundsAdditionalInfo = String.Empty
+                    .EndDate = Now
+                    .SubmittedDateTime = Now
+                  End With
+
+                  For Each element In activeContribution.investable_choice.investable_selections.elements
+                    Dim Instrument = Contribution.GetInstrument(element.investable.text)
+
+                    With rtrl(0).RecurringTradeRequestDetailList.AddNew()
+                      .Amount = Decimal.Parse(activeContribution.next_collection_amount.number) * (element.percentage_allocation.number / 100)
+                      .InstrumentID = Instrument.InstrumentID
+                      .InstrumentName = Instrument.InstrumentName
+                    End With
+                  Next
+
+                  rtrl.Save()
+                End If
+              End If
             Else
               ' Active Submitted Request found: Terminate existing and create new.
               rtrl(0).EndDate = Now
@@ -227,23 +281,25 @@ Namespace Integration
             .PortfolioID = Portfolio.PortfolioID
             .DebitOrderDay = DebitOrderDay
             .DebitOrderFrequencyID = CommonData.Enums.DebitOrderFrequency.Monthly
-
+            .SourceOfFundsID = Misc.ZeroNothing(SourceOfFundsID)
+            .SourceOfFundsAdditionalInfo = SourceOfFundsAdditionalInfo
 
             ' Create / Update Purchase Trade Request
-            If InstrumentID IsNot Nothing Then
+            For Each i In SelectedInstruments
+              If i.InstrumentID <> 0 Then
+                Dim ExistingDetail = rtr.RecurringTradeRequestDetailList.FirstOrDefault(Function(c) c.InstrumentID = i.InstrumentID)
 
-              Dim ExistingDetail = rtr.RecurringTradeRequestDetailList.FirstOrDefault(Function(c) c.InstrumentID = InstrumentID)
-
-              If ExistingDetail IsNot Nothing Then
-                ' Update
-                ExistingDetail.Amount = Abs(Amount)
-              Else
-                ' Add new
-                Dim NewDetail = rtr.RecurringTradeRequestDetailList.AddNew()
-                NewDetail.InstrumentID = InstrumentID
-                NewDetail.Amount = Abs(Amount)
+                If ExistingDetail IsNot Nothing Then
+                  ' Update
+                  ExistingDetail.Amount = Abs(i.Amount)
+                Else
+                  ' Add new
+                  Dim NewDetail = rtr.RecurringTradeRequestDetailList.AddNew()
+                  NewDetail.InstrumentID = i.InstrumentID
+                  NewDetail.Amount = Abs(i.Amount)
+                End If
               End If
-            End If
+            Next
           End With
 
           Return rtr
@@ -257,6 +313,132 @@ Namespace Integration
 
     End Function
 
+    Public Shared Function GetDebitOrdertList(ContractNumber As String) As IEnumerable
+      Dim ErrorMessage = String.Empty
+      Dim Result As String = String.Empty
+      Dim DebitOrderList = New List(Of Object)
+
+      Result = GlobalAPI.GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{ContractNumber}/recurring_contributions", HttpWebRequestType.GET, ErrorMessage)
+
+      If String.IsNullOrEmpty(ErrorMessage) AndAlso Not String.IsNullOrEmpty(Result) Then
+        Dim data = (From e In CType(Web.Helpers.Json.Decode(Result).elements, Web.Helpers.DynamicJsonArray)
+                    Select SelfLink = e.links(0).href,
+                                      StartDate = e.start_date,
+                                      Amount = CType(Misc.IsNull(e.next_collection_amount?.number, e.initial_contribution.number), Decimal),
+                                      ContractNo = ContractNumber
+                                  ).ToList()
+        DebitOrderList.AddRange(data)
+      End If
+
+      Result = GlobalAPI.GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{ContractNumber}/lump_sum_contributions", HttpWebRequestType.GET, ErrorMessage)
+      If String.IsNullOrEmpty(ErrorMessage) AndAlso Not String.IsNullOrEmpty(Result) Then
+        Dim data = (From e In CType(Web.Helpers.Json.Decode(Result).elements, Web.Helpers.DynamicJsonArray)
+                    Where e.method_of_payment.text = "Direct Debit" AndAlso e.started = True
+                    Select SelfLink = e.links(0).href,
+                                      StartDate = e.contribution_date,
+                                      Amount = CType(e.lump_sum_amount.number, Decimal),
+                                      ContractNo = ContractNumber
+                                  ).ToList()
+        DebitOrderList.AddRange(data)
+      End If
+      Return DebitOrderList
+
+      Return Nothing
+
+    End Function
+
+    Public Shared Function DownloadDebitOrderTradeMandate(SelfLink As String, Optional IDNo As String = "") As DataSet
+      Dim Dataset = New DataSet()
+      Dim ErrorMessage As String = ""
+
+      Dim Result As String = GlobalAPI.GlobalAPI.GetResponseStreamResult(SelfLink, HttpWebRequestType.GET, ErrorMessage)
+
+      If String.IsNullOrEmpty(ErrorMessage) AndAlso Not String.IsNullOrEmpty(Result) Then
+        With Dataset
+          .Tables.Add(New DataTable("InvestorDetails"))
+          .Tables.Add(New DataTable("DebitOrders"))
+
+          With .Tables("InvestorDetails")
+            .NewRow()
+            .Columns.Add("InvestorFullName", GetType(String))
+            .Columns.Add("Address", GetType(String))
+            .Columns.Add("Bank Details", GetType(String))
+          End With
+
+          With .Tables("DebitOrders")
+            .Columns.Add("DebitOrderDate", GetType(Date))
+            .Columns.Add("CollectionFrequency", GetType(String))
+            .Columns.Add("Amount", GetType(Decimal))
+            .Columns.Add("Instrument", GetType(String))
+            .Columns.Add("OTPTimestamp", GetType(Date))
+          End With
+        End With
+
+        Dim LocalIDNo = IDNo
+
+        If LocalIDNo = "" Then
+          LocalIDNo = Investors.Investor.GetInvestor().IDNo
+        End If
+
+        Dim InvestorData = GlobalAPI.Person.GetInvestorNameAndAddress(LocalIDNo)
+        Dim Row = Dataset.Tables("InvestorDetails").NewRow
+
+        Row("InvestorFullName") = InvestorData.InvestorName
+        Row("Address") = InvestorData.Address
+
+        If SelfLink.Contains("lump_sum_contributions") Then
+          ' Once-Off debits
+          Dim OnceOffDebitOrder = System.Web.Helpers.Json.Decode(Result)
+          Row("Bank Details") = OnceOffDebitOrder.bank_account.text
+
+          For Each detail In OnceOffDebitOrder.investable_choice.investable_selections.elements
+            Dim OnceOffDebitOrderRow = Dataset.Tables("DebitOrders").NewRow
+
+            OnceOffDebitOrderRow("DebitOrderDate") = OnceOffDebitOrder.contribution_date
+            OnceOffDebitOrderRow("CollectionFrequency") = "Once-off"
+            OnceOffDebitOrderRow("Amount") = OnceOffDebitOrder.lump_sum_amount.number * (detail.percentage_allocation.number / 100.0)
+            OnceOffDebitOrderRow("Instrument") = detail.investable.text
+            OnceOffDebitOrderRow("OTPTimestamp") = OnceOffDebitOrder.creation_timestamp
+            Dataset.Tables("DebitOrders").Rows.Add(OnceOffDebitOrderRow)
+          Next
+        Else
+          ' Recurring debits
+          Dim RecurringDebitOrder = System.Web.Helpers.Json.Decode(Result).elements(0)
+          Dim RecurringDebitOrderRow = Dataset.Tables("DebitOrders").NewRow
+
+          Row("Bank Details") = RecurringDebitOrder.bank_account.text
+          RecurringDebitOrderRow("DebitOrderDate") = RecurringDebitOrder.start_date
+          RecurringDebitOrderRow("CollectionFrequency") = RecurringDebitOrder.frequency.text
+          RecurringDebitOrderRow("Amount") = RecurringDebitOrder.initial_contribution.number
+          RecurringDebitOrderRow("Instrument") = RecurringDebitOrder.investable_choice.investable_selections.elements(0).investable.text
+
+          Dataset.Tables("DebitOrders").Rows.Add(RecurringDebitOrderRow)
+        End If
+
+        Dataset.Tables("InvestorDetails").Rows.Add(Row)
+
+      End If
+
+      Return Dataset
+
+    End Function
+
+    Public Shared Function GetTAUBankAccount(BankAccountJSON As Object) As Object
+      Dim BankAccountResult As String = GlobalAPI.GlobalAPI.GetResponseStreamResult(BankAccountJSON.links(0).href, HttpWebRequestType.GET)
+
+      If Not Misc.IsNullNothingOrEmpty(BankAccountResult) Then
+        Dim BankAccountDetails = Web.Helpers.Json.Decode(BankAccountResult)
+
+        Return New With {
+          .AccountNumber = BankAccountDetails.account_number,
+          .BankName = BankAccountDetails.bank.text,
+          .BranchCode = BankAccountDetails.branch.text
+        }
+      End If
+
+      Return Nothing
+    End Function
+
     Public Shared Function CancelRecurringTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer) As Trades.RecurringTradeRequest
       Try
 
@@ -267,11 +449,41 @@ Namespace Integration
           Dim rtrl = Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(Portfolio.PortfolioID)
           Dim rtr As Trades.RecurringTradeRequest
 
-          If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
+          If Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
             rtrl = Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Portfolio.PortfolioID, True)
             ' Check that there is only one record returned. Otherwise we have a problem.
-            If Singular.Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
-              Return Nothing
+            If Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
+              ' fetch the recurring trade request from TAU.
+              ' Create a cancelled recurring trade request in the hub, then create a new recurring trade request 
+
+              Dim Identity = ETWebSecurity.CurrentIdentity()
+              Dim ContractSummary As ContractSummary = Nothing
+
+              Identity.ContractIdMapping.TryGetValue(Portfolio.PortfolioTypeID, ContractSummary)
+              Dim activeContribution = Contribution.GetActiveContribution(ContractSummary.number)
+
+              If activeContribution IsNot Nothing Then
+                With rtrl.AddNew()
+                  .DebitOrderDay = Integer.Parse(activeContribution.contribution_day)
+                  .PortfolioID = Portfolio.PortfolioID
+                  .SourceOfFundsAdditionalInfo = String.Empty
+                  .EndDate = Now
+                  .SubmittedDateTime = Now
+                End With
+
+                For Each element In activeContribution.investable_choice.investable_selections.elements
+                  Dim Instrument = Contribution.GetInstrument(element.investable.text)
+
+                  With rtrl(0).RecurringTradeRequestDetailList.AddNew()
+                    .Amount = Decimal.Parse(activeContribution.next_collection_amount.number) * (element.percentage_allocation.number / 100)
+                    .InstrumentID = Instrument.InstrumentID
+                    .InstrumentName = Instrument.InstrumentName
+                  End With
+                Next
+
+                rtrl.Save()
+                rtr = Trades.RecurringTradeRequest.NewRecurringTradeRequest(rtrl(0))
+              End If
             Else
               ' Submitted Active Recurring Trade Request
               ' Dont overwrite, create a new Recurring Trade Request
@@ -319,33 +531,41 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreatePurchaseTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, PaymentMethodID As Integer, Amount As Decimal) As Trades.TradeBatch
+    Public Shared Function CreatePurchaseTradeRequest(Purchase As Purchase) As Trades.TradeBatch
 
       Try
 
-        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
+        CheckInstrumentsTradeable(Purchase.SelectedInstruments)
+
+        If (Purchase.PaymentMethodID = Enums.PaymentMethod.DirectDebit AndAlso Purchase.SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
+        End If
+
+        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(Purchase.PortfolioTypeID)
 
         If Portfolio IsNot Nothing Then
           ' First Create/find batch
           Dim tb = Trades.TradeBatch.NewTradeBatch
           With tb
-
             .PortfolioID = Portfolio.PortfolioID
-            .PaymentMethodID = PaymentMethodID
+            .PaymentMethodID = Purchase.PaymentMethodID
             .TradeTypeID = CommonData.Enums.TradeType.Purchase
 
+            'Create a once-off Trade Request
+            For Each i In Purchase.SelectedInstruments
+              With tb.TradeRequestList
+                Dim tr As Trades.TradeRequest = .AddNew()
 
-            ' Create Purchase Trade Request
-            With tb.TradeRequestList
-              Dim tr As Trades.TradeRequest = .AddNew()
-              With tr
-                .ProcessBalanceCheck = False
-                .InstrumentID = InstrumentID
-                .Amount = Abs(Amount)
+                With tr
+                  .ProcessBalanceCheck = False
+                  .InstrumentID = i.InstrumentID
+                  .Amount = Abs(i.Amount)
+                  .SourceOfFundsID = Misc.ZeroNothing(Purchase.SourceOfFundsID)
+                  .SourceOfFundsAdditionalInfo = Purchase.SourceOfFundsAdditionalInfo
+                End With
+                .Add(tr)
               End With
-              .Add(tr)
-            End With
-
+            Next
           End With
 
           Return tb
@@ -358,7 +578,7 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreateSaleTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, Amount As Decimal, Optional Percentage As Decimal = 0.0) As Trades.TradeBatch
+    Public Shared Function CreateSaleTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, Amount As Decimal) As Trades.TradeBatch
 
       Singular.Web.WebError.LogError("CreateSaleTradeRequest", "", "Entering function", "", "")
       Try
@@ -385,9 +605,7 @@ Namespace Integration
                 Catch ex As Exception
                   Singular.Web.WebError.LogError("CreateSaleTradeRequest", "", "Exception setting InstrumentID", "", "")
                 End Try
-                '.NoOfUnits = -Abs(NoOfUnits)
                 .Amount = -Abs(Amount)
-                .Percentage = Percentage
               End With
             End With
 
@@ -404,10 +622,10 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, InstrumentID_To As Integer, Amount As Decimal) As Trades.TradeBatch
+    Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, SwitchToInstrumentDetails As List(Of InstrumentDetail), Amount As Decimal) As Trades.TradeBatch
 
       Try
-
+        CheckInstrumentsTradeable(SwitchToInstrumentDetails)
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
 
@@ -432,14 +650,15 @@ Namespace Integration
               End With
               .Add(tr_from)
 
-              Dim tr_to As Trades.TradeRequest = .AddNew()
-              With tr_to
-                .ProcessBalanceCheck = False
-                .InstrumentID = InstrumentID_To
-                .Amount = Abs(Amount)
-              End With
-              .Add(tr_to)
-
+              For Each instrument In SwitchToInstrumentDetails
+                Dim tr_to As Trades.TradeRequest = .AddNew()
+                With tr_to
+                  .ProcessBalanceCheck = False
+                  .InstrumentID = instrument.InstrumentID
+                  .Amount = Abs(Math.Round(instrument.Amount, 2))
+                End With
+                .Add(tr_to)
+              Next
             End With
 
           End With
@@ -480,16 +699,24 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CheckAmountThreshold(GlobalInstrumentBalance As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance, ByRef Amount As Decimal, ByRef NoOfUnits As Decimal) As Boolean
+    Public Shared Sub SendRecurringTradeRequestCancellationNotifications(CancelledRecurringTradeRequests As RecurringTradeRequestList)
 
-      If Abs(Amount) <= GlobalInstrumentBalance.ValueAvailable AndAlso Abs(Amount) >= (GlobalInstrumentBalance.ValueAvailable * 0.9) Then
-        'Amount = 0
-        NoOfUnits = -GlobalInstrumentBalance.UnitsAvailable
-        Return True
-      End If
-      Return False
+      Dim RecurringTradeRequestsGrp = CancelledRecurringTradeRequests.
+                            GroupBy(Function(rtr) rtr.InvestorID).
+                            Select(Function(group) group.OrderByDescending(Function(rtr) rtr.CancelSubmittedDateTime).First()).
+                            ToList()
 
-    End Function
+      For Each rtr In RecurringTradeRequestsGrp
+        ' Check whether the investor has any other active recurring trade requests remaining. If not, send the cancellation notification email.
+        Dim ExistingRecurringTradeRequests = RecurringTradeRequestList.GetRecurringTradeRequestList(PortfolioID:=Nothing, IsActive:=True, InvestorID:=rtr.InvestorID)
+
+        If ExistingRecurringTradeRequests.Count = 0 Then
+          Dim portfolio = Investors.Portfolio.GetPortfolio(rtr.InvestorID, rtr.PortfolioID)
+          SendRecurringTradeRequestNotificationEmail(rtr, portfolio, RecurringTradeRequestNotificationType.Cancellation)
+        End If
+      Next
+
+    End Sub
 
     Public Shared Function GetGlobalInstrumentBalance(PortfolioID As Integer, InstrumentID As Integer) As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
 
@@ -529,6 +756,41 @@ Namespace Integration
 
     End Function
 
+    Public Shared Sub CheckInstrumentsTradeable(InstrumentsToCheck As List(Of InstrumentDetail))
+
+      Dim SelectedInstrumentQuery = (From selectedInstrument In InstrumentsToCheck
+                                     Join instrument In CommonData.Lists.ROInstrumentList On selectedInstrument.InstrumentID Equals instrument.InstrumentID
+                                     Where instrument.CashInd Or Not instrument.IsTradeable
+                                     Select instrument)
+
+      If SelectedInstrumentQuery.Any() Then
+        Dim selectedInstrument = SelectedInstrumentQuery.First()
+
+        If Not selectedInstrument.IsTradeable Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, selectedInstrument.Instrument & " is currently not tradeable. Please select another instrument.")
+        ElseIf selectedInstrument.CashInd Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, selectedInstrument.Instrument & " is a cash instrument, cash instruments are not tradeable. Please select another instrument.")
+        End If
+      End If
+    End Sub
+
+    Public Shared Function GetTAUActiveRecurringTradeRequest(ContractNo As String) As Object
+      Dim ErrorMessage = String.Empty
+      Dim Result As String = GlobalAPI.GlobalAPI.GetResponseStreamResult($"/rest/contracts/urn:tau:natural:contract:{ContractNo}/recurring_contributions", HttpWebRequestType.GET, ErrorMessage)
+
+      If String.IsNullOrEmpty(ErrorMessage) AndAlso Not String.IsNullOrEmpty(Result) Then
+        Dim ActiveRecurringTradeRequest = (From e In CType(Web.Helpers.Json.Decode(Result).elements, Web.Helpers.DynamicJsonArray)
+                                           Where IsNothing(e.end_date)
+                                           Select e.id, e.start_date, e.next_collection_amount.number, e.investable_choice.investable_selections.elements,
+                                             e.bank_account, e.next_collection_date
+                                          ).FirstOrDefault
+
+        Return ActiveRecurringTradeRequest
+      End If
+
+      Return Nothing
+    End Function
+
 #End Region
 
 #Region " Portfolio "
@@ -547,63 +809,21 @@ Namespace Integration
         IRR = GlobalAPI.Contract.GetIRRCalculation(Contract)
       End If
 
-      Dim ROTranSummary As Investors.ROTransactionSummaryList
-
-      '' MYSQL Issue Workaround, not sure what should happen if this fails in live.
-      Dim NetContributions As Decimal = 0
-      Try
-        ROTranSummary = Investors.ROTransactionSummaryList.GetROTransactionSummaryList(PortfolioData.IDNo, PortfolioData.PortfolioTypeID)
-        NetContributions = ROTranSummary.GetNetAmount()
-      Catch ex As Exception
-        Singular.Web.WebError.LogError(ex, "GetROTransactionSummaryList", "Failed to get Net Contributions Value for Investor ID: " & PortfolioData.IDNo)
-        NetContributions = 0.0
-      End Try
+      Dim Contributions As Tuple(Of Decimal, Decimal)
 
       ' TODO: load dividends in a separate call
-      'Dim Dividends As Decimal = 0
-      'Try
-      '  Dividends = Investors.ROPortfolioDistributionList.GetROPortfolioDistributionList(Investor.IDNo, Portfolio.PortfolioTypeID).GetNetAmount()
-      'Catch ex As Exception
-      '  Singular.Web.WebError.LogError(ex, "GetROPortfolioDistributionList", "Failed to get Dividend value for Investor ID: " & Investor.IDNo)
-      '  Dividends = 0.0
-      'End Try
 
       If Contract Is Nothing Then
         ContractBalances = New GlobalAPI.Contract.PortfolioBalance
       Else
         ' Get available Balance from Global Take Global's pending trades into account as well.
-        ContractBalances = API.GlobalAPI.Contract.GetContractBalances(Instruments, Contract.id)
+        ContractBalances = GetContractBalances(Instruments, Contract.id)
+        Contributions = GetContributions(Contract.number)
+        ContractBalances.NetContributions = Contributions.Item1
+        ContractBalances.CurrentTaxYearContributions = Contributions.Item2
       End If
 
       ContractBalances.IRR = IRR
-      ContractBalances.NetContributions = NetContributions
-      'Dim links = (From pt In PendingTrades
-      '            Where Not String.IsNullOrEmpty(pt.self_link)
-      '            Group By pt.self_link Into Group
-      '            Select self_link).ToList
-
-      'For Each link In links
-      '  Dim amt As Decimal = 0
-      '  If API.GlobalAPI.Contributions.PendingDirectDebitTradeDone(link, amt) Then
-
-      '    Dim cmd2 As Singular.CommandProc = Nothing
-      '    Dim cmd As New Singular.CommandProc("[CmdProcs].[cmdUpdTradeLinks]")
-      '    cmd.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
-      '    cmd.Parameters.AddWithValue("@self_link", link)
-      '    cmd.CommandType = CommandType.StoredProcedure
-      '    cmd.FetchType = Singular.CommandProc.FetchTypes.DataRow
-      '    cmd2 = cmd.Execute()
-
-      '    If IsNothing(cmd2) OrElse Singular.Misc.IsNullNothingOrEmpty(cmd2.DataRow(0)) Then
-      '      Throw New Exception("Pending Trade links not updated.")
-      '    End If
-
-      '    PendingTrades.ClearLinks(link)
-      '  Else
-
-      '  End If
-      'Next
-
 
       If PendingTrades IsNot Nothing Then
         For Each tr In PendingTrades.Where(Function(f) Not String.IsNullOrEmpty(f.self_link) OrElse Singular.Misc.IsNullNothingOrEmpty(f.SubmittedDateTime)) ' ContractBalances.Instruments
@@ -623,9 +843,16 @@ Namespace Integration
               .InstrumentCode = roIns.InstrumentCode
               .ValuePending += tr.Amount
               .UnitsPending += tr.NoOfUnits
+              .IsCashInstrument = roIns.CashInd
+              .IsTradeable = roIns.IsTradeable
+              .HasGraphDataAvailable = False
             End With
             ContractBalances.Instruments.Add(iNew)
             ContractBalances.PendingBalance += tr.Amount
+          End If
+
+          If roIns.CashInd AndAlso tr.Amount < 0 Then
+            ContractBalances.CashAvailable += tr.Amount
           End If
         Next
       End If
@@ -636,10 +863,8 @@ Namespace Integration
         For Each i In ContractBalances.Instruments
           If i.InstrumentCode = MoneyMarketInstrument.InstrumentCode Then
             .AvailableBalance += -i.ValueAvailable
-            .CashAvailable += i.ValueTotal
           End If
         Next
-
       End With
 
       Return ContractBalances
@@ -766,7 +991,18 @@ Namespace Integration
 
     End Function
 
+    Public Shared Function GetInvestorContributions(InvestorID As Integer, PortfolioTypeID As Integer)
 
+      Dim Investor = Investors.Investor.GetInvestor(InvestorID)
+      Dim Contract = GetContractSummary(Investor.IDNo, PortfolioTypeID)
+
+      If Contract IsNot Nothing Then
+        Return GetContributions(Contract.number)
+      Else
+        Return New Tuple(Of Decimal, Decimal)(0, 0)
+      End If
+
+    End Function
 #End Region
 
 
@@ -792,13 +1028,18 @@ Namespace Integration
 
     End Function
 
+    Public Shared Sub DeactivateUser(UserID As Integer)
+      Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdDeactivateUser]")
+      cProc.Parameters.AddWithValue("@UserID", UserID)
+      cProc.CommandType = CommandType.StoredProcedure
+      cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+      cProc.Execute()
+    End Sub
 
 #End Region
-
-
 #Region " Correspondence "
 
-    Public Shared Function GenerateVerificationEmailSalt(EmailAddress As String, EmailVerificationTypeID As Integer, Optional PrimaryKeyID As Integer = 0) As String
+    Public Shared Function GenerateVerificationEmailSalt(EmailAddress As String, EmailVerificationTypeID As Integer, PrimaryKeyID As Integer) As String
 
       'Create Email Verification and return Salt
 
@@ -844,7 +1085,7 @@ Namespace Integration
       ' Creates a registration confirmation Email that will be sent by the scheduler.
       Dim Success As Boolean = False
       Try
-        If (Registration.OTPTypeId = CommonData.Enums.CommunicationPreferenceType.Email) Then
+        If Registration.OTPTypeId = CommonData.Enums.CommunicationPreferenceType.Email Then
           Dim Salt As String = GenerateVerificationEmailSalt(Registration.EmailAddress, CommonData.Enums.EmailVerificationType.Registration, Registration.RegistrationID)
           Dim RegLink As String
           RegLink = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.CodeFuncAPISettings).RegistrationVerificationURL
@@ -853,7 +1094,7 @@ Namespace Integration
           Dim Email = Singular.Emails.Email.NewEmail
           With Email
             .ToEmailAddress = Registration.EmailAddress
-            .Subject = "etfSA Registration Confirmation"
+            .Subject = "ETFSA Registration Confirmation"
             .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.NewUserActivation, CommonData.Enums.CommunicationPreferenceType.Email, {"ActivationLink", "FirstName"}, {RegLink, Registration.FirstName})
 
             .SendAndSave()
@@ -871,11 +1112,11 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function GenerateForgotPasswordEmail(EmailAddress As String) As Boolean
+    Public Shared Function GenerateForgotPasswordEmail(EmailAddress As String, UserID As Integer) As Boolean
 
       Dim Success As Boolean = True
       Try
-        Dim Salt As String = GenerateVerificationEmailSalt(EmailAddress, CommonData.Enums.EmailVerificationType.ForgotPassword)
+        Dim Salt As String = GenerateVerificationEmailSalt(EmailAddress, CommonData.Enums.EmailVerificationType.ForgotPassword, UserID)
         Dim ForgotPasswordLink As String
         ForgotPasswordLink = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.CodeFuncAPISettings).ForgotPasswordURL
         ForgotPasswordLink += Salt
@@ -883,9 +1124,30 @@ Namespace Integration
         Dim Email = Singular.Emails.Email.NewEmail
         With Email
           .ToEmailAddress = EmailAddress
-          .Subject = "etfSA - Forgot Password"
+          .Subject = "ETFSA - Forgot Password"
           .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ForgotPassword,
                                                                                  CommonData.Enums.CommunicationPreferenceType.Email, {"ResetPasswordLink"}, {ForgotPasswordLink})
+          .SendAndSave()
+        End With
+
+      Catch ex As Exception
+        Throw ex
+      End Try
+
+      Return Success
+
+    End Function
+
+    Public Shared Function GenerateForgotUsernameEmail(username As String, emailAddress As String) As Boolean
+
+      Dim Success As Boolean = True
+      Try
+        Dim Email = Singular.Emails.Email.NewEmail
+        With Email
+          .ToEmailAddress = emailAddress
+          .Subject = "ETFSA - Forgot Username"
+          .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.ForgotUsername,
+                                                                                 CommonData.Enums.CommunicationPreferenceType.Email, {"Username"}, {username})
           .SendAndSave()
         End With
 
@@ -911,7 +1173,6 @@ Namespace Integration
       Dim OTP = Security.Crypto.GenerateOTP()
 
       If Not IsNothing(Investor) Then
-
         Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdCreateOTP]")
         cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
         cProc.Parameters.AddWithValue("@OTP", OTP)
@@ -933,40 +1194,45 @@ Namespace Integration
         End If
 
         ' Send OTP
-        If CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email Then
-
-          'Generate Email OTP
-          Dim Email = Singular.Emails.Email.NewEmail
-          With Email
-            .ToEmailAddress = Investor.EmailAddress
-            .Subject = "OTP"
-            .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
-                                                                                           CommonData.Enums.CommunicationPreferenceType.Email, {"OTP"}, {OTP})
-            .SendAndSave()
-          End With
-
-          Return True
-        ElseIf CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS Then
-
-          'Generate SMS OTP
-          Dim Sms = Singular.SmsSending.Sms.NewSms()
-          Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
-                                                                                           CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP", "DateTime"}, {OTP, Now.ToString("dd-MM-yyy hh:mm:ss tt")})
-          Sms.AddRecipient(Investor.CellNo, Investor.FirstName & " " & Investor.Surname)
-          Sms.SendAndSave()
-
-          Return True
-
-        Else
-          Throw New Exception($"Invalid OTP Communication Preference: {CommunicationPreferenceTypeID}")
-        End If
-
+        Select Case CommunicationPreferenceTypeID
+          Case CommunicationPreferenceType.Both
+            SendEmail(Investor, OTP)
+            SendSMS(Investor, OTP)
+            Return True
+          Case CommonData.Enums.CommunicationPreferenceType.Email
+            SendEmail(Investor, OTP)
+            Return True
+          Case CommonData.Enums.CommunicationPreferenceType.SMS
+            SendSMS(Investor, OTP)
+            Return True
+          Case Else
+            Throw New Exception($"Invalid OTP Communication Preference: {CommunicationPreferenceTypeID}")
+        End Select
       End If
 
       Return False
-
     End Function
 
+    Private Shared Sub SendSMS(Investor As Investors.Investor, OTP As String)
+      'Generate SMS OTP
+      Dim Sms = Singular.SmsSending.Sms.NewSms()
+      Sms.Message = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
+                                                                                       CommonData.Enums.CommunicationPreferenceType.SMS, {"OTP", "DateTime"}, {OTP, Now.ToString("dd-MM-yyy hh:mm:ss tt")})
+      Sms.AddRecipient(Investor.CellNo, Investor.FirstName & " " & Investor.Surname)
+      Sms.SendAndSave()
+    End Sub
+
+    Private Shared Sub SendEmail(Investor As Investors.Investor, OTP As String)
+      'Generate Email OTP
+      Dim Email = Singular.Emails.Email.NewEmail
+      With Email
+        .ToEmailAddress = Investor.EmailAddress
+        .Subject = "OTP"
+        .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.OTP,
+                                                                                           CommonData.Enums.CommunicationPreferenceType.Email, {"OTP"}, {OTP})
+        .SendAndSave()
+      End With
+    End Sub
 
     Public Shared Function SendOTPChangeCellNo(Investor As Investors.Investor, CellNo As String) As String
 
@@ -1050,7 +1316,9 @@ Namespace Integration
           Return "OTP Method was not changed."
         End If
 
-        If CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS AndAlso Singular.Misc.IsNullNothingOrEmpty(Investor.CellNo) Then
+        If Singular.Misc.IsNullNothingOrEmpty(Investor.CellNo) _
+          AndAlso (CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.SMS _
+            OrElse CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Both) Then
           Return "A Cell Number must be Supplied and Verified before SMS OTP Method can be selected."
         End If
 
@@ -1064,10 +1332,6 @@ Namespace Integration
           cProc.Parameters.AddWithValue("@CommunicationPreferenceTypeID", Singular.Misc.ZeroNothingDBNull(CommunicationPreferenceTypeID))
           cProc.CommandType = CommandType.StoredProcedure
           cProc = cProc.Execute()
-
-          'Generate SMS OTP
-          'Dim OTPType As String = ""
-          'OTPType = IIf(CommunicationPreferenceTypeID = CommonData.Enums.CommunicationPreferenceType.Email, "Email", "SMS")
 
           ' We are sending OTPs for OTP Preference Changes only via SMS as email is not secure
           Dim Sms = Singular.SmsSending.Sms.NewSms()
@@ -1102,7 +1366,7 @@ Namespace Integration
           .Parameters.AddWithValue("@OTP", OTP)
           With .Parameters.AddWithValue("@Message", "")
             .Direction = ParameterDirection.InputOutput
-            .Size = 100
+            .Size = 200
           End With
           '  .Execute()
         End With
@@ -1175,11 +1439,11 @@ Namespace Integration
 
       Dim GlobalDoc As Object = GlobalAPI.Statement.GetDetailedStatement(ContractId, StartDate, EndDate)
       Select Case PortfolioTypeID
-        Case CommonData.Enums.PortfolioTypeID.Normal
+        Case CommonData.Enums.PortfolioType.Discretionary
           DetailedStatement.DocumentName = "Normal_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
-        Case CommonData.Enums.PortfolioTypeID.TaxFree
+        Case CommonData.Enums.PortfolioType.TaxFree
           DetailedStatement.DocumentName = "TaxFree_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
-        Case CommonData.Enums.PortfolioTypeID.RetirementAnnuity
+        Case CommonData.Enums.PortfolioType.RetirementAnnuity
           DetailedStatement.DocumentName = "RetirementAnnuity_Statement_" + StartDate.ToString("MMM-yyyy") + ".pdf"
       End Select
       If IsNothing(GlobalDoc) Then Return Nothing
@@ -1198,27 +1462,34 @@ Namespace Integration
         Dim StartDate As Date = Singular.Misc.Dates.DateMonthStart(DateAdd(DateInterval.Month, -1, Now))
         Dim EndDate As Date = Singular.Misc.Dates.DateMonthEnd(StartDate)
 
-        Dim InvestorList = Investors.InvestorList.GetInvestorListAll().Where(Function(f) f.InvestorStatusID >= CommonData.Enums.InvestorStatus.ReadyToInvest)
+        Dim InvestorList = Investors.InvestorList.GetInvestorListAll(True).Where(Function(f) f.InvestorStatusID >= CommonData.Enums.InvestorStatus.ReadyToInvest)
         For Each Inv In InvestorList
-          Dim PortfolioList = Investors.PortfolioList.GetPortfolioList(Inv.InvestorID)
-          For Each Portfolio In PortfolioList
-            Dim DetailedStatement As Singular.Documents.Document
+          For Each Portfolio In Inv.ROPortfolioList
+            Try
 
-            Dim Contract = GetContractSummary(Inv.IDNo, Portfolio.PortfolioTypeID)
+              Dim DetailedStatement As Singular.Documents.Document
+              Dim ContractSummary = GetContractSummary(Inv.IDNo, Portfolio.PortfolioTypeID)
 
-            DetailedStatement = Integration.InvestorIntegration.GetDetailedStatementFromGlobal(Contract.id, Portfolio.PortfolioTypeID, StartDate, EndDate)
-            If Not IsNothing(DetailedStatement) Then
-              Dim Email = Singular.Emails.Email.NewEmail
-              Dim EmailAttactment = Singular.Emails.EmailAttachment.NewEmailAttachment(DetailedStatement.DocumentName, DetailedStatement.Document)
-              With Email
-                .Subject = "etfSA Monthly Statement"
-                .ToEmailAddress = Inv.EmailAddress
-                .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.MonthlyStatement, CommonData.Enums.CommunicationPreferenceType.Email, {""}, {""})
-                .EmailAttachmentList.Add(EmailAttactment)
+              If ContractSummary IsNot Nothing Then
+                DetailedStatement = Integration.InvestorIntegration.GetDetailedStatementFromGlobal(ContractSummary.id, Portfolio.PortfolioTypeID, StartDate, EndDate)
+                If Not IsNothing(DetailedStatement) Then
+                  Dim Email = Singular.Emails.Email.NewEmail
+                  Dim EmailAttactment = Singular.Emails.EmailAttachment.NewEmailAttachment(DetailedStatement.DocumentName, DetailedStatement.Document)
+                  With Email
+                    .Subject = "ETFSA Monthly Statement"
+                    .ToEmailAddress = Inv.EmailAddress
+                    .Body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommonData.Enums.CommunicationTypes.MonthlyStatement, CommonData.Enums.CommunicationPreferenceType.Email, {"FirstName", "Surname"}, {Inv.FirstName, Inv.Surname})
+                    If Singular.SystemSettings.GetSystemSetting(Of ET.Lib.SystemSettings.APISettings).AttachStatementsToStatementProgram Then
+                      .EmailAttachmentList.Add(EmailAttactment)
+                    End If
 
-                .TrySave(GetType(Singular.Emails.EmailList))
-              End With
-            End If
+                    .TrySave(GetType(Singular.Emails.EmailList))
+                  End With
+                End If
+              End If
+            Catch ex As Exception
+              Web.WebError.LogError(ex, $"Could not send statement to investor — IDNo: {Inv.IDNo} for PortfolioID: {Portfolio.PortfolioID}.")
+            End Try
           Next
         Next
 
@@ -1305,6 +1576,46 @@ Namespace Integration
 
     End Sub
 
+    Public Shared Sub SendRecurringTradeRequestNotificationEmail(RecurringTradeRequest As Trades.RecurringTradeRequest, Portfolio As Investors.Portfolio, NotificationType As RecurringTradeRequestNotificationType)
+
+      Dim investor = Investors.Investor.GetInvestor(RecurringTradeRequest.InvestorID)
+      Dim Email = Emails.Email.NewEmail
+      Dim subject = String.Empty
+      Dim body = String.Empty
+      Dim portfolioType = CType(Portfolio.PortfolioTypeID, CommonData.Enums.PortfolioType).ToString()
+
+      If Not String.IsNullOrEmpty(investor.EmailAddress) Then
+        Select Case NotificationType
+          Case RecurringTradeRequestNotificationType.Submission
+            Dim instrumentList As String = ""
+            Dim total As String = ""
+
+            For Each detail In RecurringTradeRequest.RecurringTradeRequestDetailList
+              instrumentList += "<li> R" & detail.Amount.ToString("F2") & " in " & detail.InstrumentName & "</li>"
+            Next
+
+            total = RecurringTradeRequest.RecurringTradeRequestDetailList.Sum(Function(c) c.Amount).ToString("F2")
+            subject = "Recurring Trade Order Successful"
+            body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommunicationTypes.RecurringTradeOrderSuccessful,
+                                                                                     CommunicationPreferenceType.Email, {"FirstName", "UpdatedOrPlaced", "PortfolioType", "Value", "WillIncludeOrIncludes", "InstrumentList"},
+                                                                                     {investor.FirstName, If(RecurringTradeRequest.IsNew, "placed", "updated"), portfolioType, total, If(RecurringTradeRequest.IsNew, "will include", "includes"), instrumentList})
+
+          Case RecurringTradeRequestNotificationType.Cancellation
+            subject = "Recurring Trade Order Cancelled"
+            body = CommonData.Lists.CommunicationTypeList.GetMessageFromTemplates(CommunicationTypes.RecurringTradeOrderCancelled,
+                                                                                     CommunicationPreferenceType.Email, {"FirstName", "PortfolioType"}, {investor.FirstName, portfolioType})
+        End Select
+
+        With Email
+          .ToEmailAddress = investor.EmailAddress
+          .Subject = subject
+          .Body = body
+          .TrySave(GetType(Singular.Emails.EmailList))
+        End With
+      End If
+
+    End Sub
+
 #End Region
 
 #Region " Instruments "
@@ -1333,7 +1644,113 @@ Namespace Integration
       End If
 
 
+    End Sub
 
+#End Region
+
+#Region " KYC DD "
+
+    Public Shared Sub GenerateAndSaveInvestorKYCDDLink(InvestorID As Integer)
+
+      Dim Investor = Investors.Investor.GetInvestor(InvestorID, False)
+      Dim WorkflowID = ET.Lib.CommonData.Lists.InvestorTypeList _
+        .Where(Function(f) f.InvestorTypeID = Investor.InvestorTypeID).FirstOrDefault().WorkflowID.ToString()
+
+      Dim InsertClientRequest As New InsertClientRequest With {
+        .custom_id = InvestorID,
+        .given_name = Investor.FirstName,
+        .family_name = Investor.Surname,
+        .email = Investor.EmailAddress,
+        .cell_number = Investor.CellNo
+      }
+
+      Dim Client As New KYCDDClient()
+
+      Dim InsertedClient = Client.InsertClient(InsertClientRequest, WorkflowID)
+
+      Investor.ExternalRegistrationID = Guid.Parse(InsertedClient.client_id)
+
+      Investor.TrySave(GetType(Investors.InvestorList))
+
+    End Sub
+
+    Public Shared Sub FetchAndSaveVerifiedDocumentsFromKYCDD(Investor As ET.Lib.Investors.Investor, clientID As Guid)
+
+      Dim Client As New KYCDDClient()
+      Dim ClientDocumentsRequest As New ClientDocumentRequest With {
+        .client_id = clientID.ToString()
+      }
+
+      Dim InvestorDocuments = Client.GetClientDocuments(ClientDocumentsRequest)
+
+      If InvestorDocuments Is Nothing Then
+        Web.WebError.LogError("InvestorIntegration", "", "", "InvestorDocuments is nothing", $"InvestorID: {Investor.InvestorID}")
+        Exit Sub
+      End If
+
+      Dim potentialDocuments = New List(Of KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)) From {
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.identity_document, CommonData.Enums.DocumentType.ID),
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.banking_documents, CommonData.Enums.DocumentType.BankStatement),
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.proof_of_address, CommonData.Enums.DocumentType.ProofOfAddress),
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.cipc_documents, CommonData.Enums.DocumentType.RegistrationDocument),
+        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.trust_deed, CommonData.Enums.DocumentType.TrustDeed)
+      }
+
+      Dim Documents As Dictionary(Of ResponseModels.Document, CommonData.Enums.DocumentType) =
+        potentialDocuments.Where(Function(kvp) kvp.Key IsNot Nothing).ToDictionary(Function(kvp) kvp.Key, Function(kvp) kvp.Value)
+
+      For Each kvp In Documents
+        If Not String.IsNullOrEmpty(kvp.Key.client_doc_id) Then
+          DownloadAndSaveKYCDDDocument(kvp.Key.link, kvp.Key.name, Investor.InvestorID, kvp.Value)
+        End If
+      Next
+    End Sub
+
+    Public Shared Sub DownloadAndSaveKYCDDDocument(URLPath As String, DocName As String, InvestorID As Integer, DocumentType As CommonData.Enums.DocumentType)
+
+      Try
+        Dim fileBytes As Byte()
+
+        Using webClient As New System.Net.WebClient()
+          fileBytes = webClient.DownloadData(URLPath)
+        End Using
+
+        If fileBytes Is Nothing OrElse fileBytes.Length = 0 Then
+          Web.WebError.LogError("InvestorIntegration", "", "", "fileBytes is nothing", URLPath)
+          Exit Sub
+        End If
+
+        Dim tempDoc As New TemporaryDocument(DocName, fileBytes)
+
+        tempDoc.Document.OverridesModifiedBy = 1
+        tempDoc.SaveToDatabase()
+
+        Dim existingDoc = ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(InvestorID, DocumentType).FirstOrDefault
+
+        If existingDoc Is Nothing OrElse existingDoc.DocumentID <> tempDoc.DocumentID Then
+          Dim InvestorDocument As New Investors.InvestorDocument With {
+            .InvestorID = InvestorID,
+            .DocumentID = tempDoc.DocumentID,
+            .DocumentName = tempDoc.DocumentName,
+            .DocumentTypeID = DocumentType,
+            .IsFromKYCDD = True
+          }
+
+          InvestorDocument.TrySave()
+        End If
+      Catch ex As Exception
+        Web.WebError.LogError("InvestorIntegration", "", "", "Error saving document", URLPath)
+      End Try
+    End Sub
+
+    Public Shared Sub AuthoriseDocumentFromKYCDD(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer)
+      Dim cProc As New Singular.CommandProc(
+        "UpdProcs.UpdROCallCentreInvestorDocumentList",
+        {"@InvestorDocumentID", "@AuthType", "@RejectReason", "@UserID", "@BranchCode", "@AccountNo", "@BankID"},
+        {InvestorDocumentID, AuthType, RejectReason, System.Configuration.ConfigurationManager.AppSettings("KYCDDUserID"), BranchCode, AccNo, BankID})
+      cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+      ' TODO: the above proc must be renamed to a proper name in the next PR
+      cProc = cProc.Execute
     End Sub
 
 #End Region
@@ -1369,9 +1786,23 @@ Namespace Integration
       Return True
     End Function
 
-
 #End Region
 
+#Region " Linked Investors "
+
+    Public Shared Function GetAuthorisedPersonForInvestor(InvestorID As Integer) As ET.Lib.Investors.Investor
+      Dim InvestorLink = Investors.InvestorLinkList.GetInvestorLinkList(InvestorID:=InvestorID, IsAuthorisedPerson:=True).FirstOrDefault()
+
+      If InvestorLink Is Nothing Then
+        Return Nothing
+      Else
+        Dim AuthorisedRepresentative = Investors.InvestorList.GetInvestorList(InvestorLink.LinkedInvestorID).FirstOrDefault()
+        Return AuthorisedRepresentative
+      End If
+
+    End Function
+
+#End Region
 
 #End Region
 

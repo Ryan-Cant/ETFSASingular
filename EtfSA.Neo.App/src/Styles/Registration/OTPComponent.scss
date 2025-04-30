@@ -75,16 +75,27 @@
             color: #369afe;
         }
     }
+
+    .center-otp-input {
+        input[type = tel]{
+            border: none;
+            outline: none;
+            font-size: larger;
+        }
+        div > div {
+            justify-content: center;
+        }
+    }
     
     .otpInput {
-        font-family: Avenir-Roman;
+        font-family: 'Ubuntu';
         .form-control {
-            width: 51px;
+            width: 57px;
             height: 56px;
             border-radius: 5px;
             text-align: center;
             display: inline-block;
-            margin-right: 40px;
+            margin-right: 20px;
         }
     
         .form-group {
@@ -95,7 +106,7 @@
     .otp-component-email {
         padding-left: 41px;
         margin-left: -15px;
-        font-family: Avenir-Roman;
+        font-family: 'Ubuntu';
     
         .header {
             margin: 0 29px 3px 0;

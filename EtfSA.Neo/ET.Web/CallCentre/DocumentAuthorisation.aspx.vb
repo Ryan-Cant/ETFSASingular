@@ -1,10 +1,8 @@
 ﻿Imports ET.Lib.CallCentre
 Imports ET.Lib.CallCentre.Documents
-Imports ET.Lib.Investors
-Imports System.Linq
-Imports Singular.Web
-Imports System.Windows.Forms
 Imports ET.Lib.CommonData.Enums
+Imports ET.Lib.Investors
+Imports Singular.Web
 
 Public Class DocumentAuthorisation
   Inherits ETPageBase(Of DocumentAuthorisationVM)
@@ -30,6 +28,12 @@ Public Class DocumentAuthorisationVM
   Public Property FetchInvestor As Integer
 
   Public Property UserIsInRollInd As Boolean
+
+  Public ReadOnly Property CurrentUserID As Integer
+    Get
+      Return Singular.Security.CurrentIdentity.UserID
+    End Get
+  End Property
 
   Protected Overrides Sub Setup()
     MyBase.Setup()
@@ -95,6 +99,9 @@ Public Class DocumentAuthorisationVM
           .CreateDateTime = DateTime.Now
           .ChangeStatus = InvestorChangeStatus.OriginalRecord
           .RequiresInvestmentAdvice = investor.RequiresInvestmentAdvice
+          .UserName = investor.UserName
+          .PassportCountryOfIssueID = investor.PassportCountryOfIssueID
+          .CountryID = investor.CountryID
         End With
 
         InvHistoryList.Save()
@@ -114,15 +121,25 @@ Public Class DocumentAuthorisationVM
     End If
 
     Dim cProc As New Singular.CommandProc(
-      "CmdProcs.cmdCheckEmailAddress",
-      {"@EmailAddress", "@InvestorID"},
-      {investor.EmailAddress, investor.InvestorID})
+      "CmdProcs.cmdCheckForDuplicates",
+      {"@EmailAddress", "@IDNo", "@UserName", "@InvestorID"},
+      {investor.EmailAddress, investor.IDNo, investor.UserName, investor.InvestorID})
     cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
 
     Dim result = cProc.Execute()
 
     If result.DataRow IsNot Nothing Then
-      Return New Singular.Web.Result(False, "This email already exists in the system. Please use a unique email address.")
+      Dim duplicateNumber = result.DataRow.Item(0).ToString
+      Select Case duplicateNumber
+        Case DuplicateType.EmailAddress
+          Return New Singular.Web.Result(False, "This email already exists in the system. Please use a unique email address")
+        Case DuplicateType.UserName
+          Return New Singular.Web.Result(False, "This username already exists in the system. Please use a unique username")
+        Case DuplicateType.IDNo
+          Return New Singular.Web.Result(False, "This ID number already exists in the system. Please use a unique ID number")
+        Case Else
+          Return New Singular.Web.Result(False, "An issue occurred while checking for duplicate values. Please make sure the values entered is correct.")
+      End Select
     Else
       Return New Singular.Web.Result(True)
     End If
@@ -159,6 +176,9 @@ Public Class DocumentAuthorisationVM
           .ChangeStatus = InvestorChangeStatus.Pending
           .RequiresInvestmentAdvice = investor.RequiresInvestmentAdvice
           .IDTypeID = investor.IDTypeID
+          .UserName = investor.UserName
+          .PassportCountryOfIssueID = investor.PassportCountryOfIssueID
+          .CountryID = investor.CountryID
         End With
 
         InvHistoryList.Save()
@@ -221,7 +241,7 @@ Public Class DocumentAuthorisationVM
 
   End Function
 
-  Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer, CreatedBy As Integer) As Singular.Web.Result
+  Public Shared Function Update(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer, CreatedBy As Integer, PreApprovedBy As Integer?) As Singular.Web.Result
 
     Return New Singular.Web.Result(
       Function()
@@ -237,8 +257,13 @@ Public Class DocumentAuthorisationVM
           '  Next
           'End If
 
-          If AuthType = Documents.AuthTypes.Authorised AndAlso CreatedBy = ET.Lib.Security.ETWebSecurity.CurrentIdentity.UserID Then
-            Return New Singular.Web.Result(False, "You can't authorize a document you added.")
+          If AuthType = Documents.AuthTypes.Authorised Then
+            If CreatedBy = ET.Lib.Security.ETWebSecurity.CurrentIdentity.UserID Then
+              Return New Singular.Web.Result(False, "You can't authorize a document you added.")
+            End If
+            If PreApprovedBy = ET.Lib.Security.ETWebSecurity.CurrentIdentity.UserID Then
+              Return New Singular.Web.Result(False, "You can't authorize a document you pre-authorised.")
+            End If
           End If
 
           If AuthType = Documents.AuthTypes.Rejected AndAlso Singular.Misc.IsNullNothingOrEmpty(RejectReason) Then

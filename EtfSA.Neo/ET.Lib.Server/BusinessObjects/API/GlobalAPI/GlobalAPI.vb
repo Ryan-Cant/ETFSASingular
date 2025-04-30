@@ -89,7 +89,21 @@ Namespace API.GlobalAPI
           [error] = String.Format("See WebErrors, ErrorID: {0}", Singular.Web.WebError.LogError(ex))
         End If
         GlobalAPI.LogJsonResponse(req.Address.AbsoluteUri, String.Format("Error: {0}", Json), [error])
-        System.Diagnostics.Debug.Print([error])
+
+        Select Case ex.Status
+          Case WebExceptionStatus.NameResolutionFailure,
+            WebExceptionStatus.ConnectionClosed,
+            WebExceptionStatus.ConnectFailure,
+            WebExceptionStatus.SecureChannelFailure
+
+            Throw New BrokerConnectionException(ex.Message)
+          Case WebExceptionStatus.ProtocolError
+            Dim ExResponse = TryCast(ex.Response, HttpWebResponse)
+
+            If ExResponse IsNot Nothing AndAlso ExResponse.StatusCode <> HttpStatusCode.Conflict Then
+              Throw New BrokerConnectionException(ex.Message)
+            End If
+        End Select
       End Try
       Return result
 
@@ -185,20 +199,26 @@ Namespace API.GlobalAPI
       Dim result As String = ""
       Dim l = links.Where(Function(f) f.rel = LinkName).FirstOrDefault
       Dim link As String = l.href
-      result = GetResponseStreamResult(link, HttpWebRequestType.POST)
+
+      If link.Contains("/submit") Then
+        result = GetResponseStreamResult(link, HttpWebRequestType.POST, "{}")
+      Else
+        result = GetResponseStreamResult(link, HttpWebRequestType.POST)
+      End If
+
       Return result
 
     End Function
 
-    Friend Shared Function GetPortfolioTypeIdFromProductName(ProductName As String) As CommonData.Enums.PortfolioTypeID
+    Friend Shared Function GetPortfolioTypeIdFromProductName(ProductName As String) As CommonData.Enums.PortfolioType
       Dim ApiSettings = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings)
 
       If String.Equals(ProductName, ApiSettings.NormalInvestmentPlanName, StringComparison.OrdinalIgnoreCase) Then
-        Return CommonData.Enums.PortfolioTypeID.Normal
+        Return CommonData.Enums.PortfolioType.Discretionary
       ElseIf String.Equals(ProductName, ApiSettings.TaxFreeSavingsPlanName, StringComparison.OrdinalIgnoreCase) Then
-        Return CommonData.Enums.PortfolioTypeID.TaxFree
+        Return CommonData.Enums.PortfolioType.TaxFree
       ElseIf String.Equals(ProductName, ApiSettings.RetirementAnnuityPlanName, StringComparison.OrdinalIgnoreCase) Then
-        Return CommonData.Enums.PortfolioTypeID.RetirementAnnuity
+        Return CommonData.Enums.PortfolioType.RetirementAnnuity
       End If
 
       Return -1
@@ -210,11 +230,11 @@ Namespace API.GlobalAPI
       Dim product_name As String = ""
 
       Select Case (PortfolioTypeID)
-        Case CommonData.Enums.PortfolioTypeID.Normal
+        Case CommonData.Enums.PortfolioType.Discretionary
           product_name = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).NormalInvestmentPlanName
-        Case CommonData.Enums.PortfolioTypeID.TaxFree
+        Case CommonData.Enums.PortfolioType.TaxFree
           product_name = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).TaxFreeSavingsPlanName
-        Case CommonData.Enums.PortfolioTypeID.RetirementAnnuity
+        Case CommonData.Enums.PortfolioType.RetirementAnnuity
           product_name = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).RetirementAnnuityPlanName
       End Select
       Return product_name
@@ -325,6 +345,9 @@ Namespace API.GlobalAPI
         End Class
       End Class
 
+      Public Function PostMethod(investorOID) As String
+        Return $"/rest/role/investors/urn:tau:persistent:{investorOID}:0/tax_residences"
+      End Function
     End Class
 
     Public Overrides Function GetMethod() As String

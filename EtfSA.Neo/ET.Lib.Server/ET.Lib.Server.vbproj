@@ -13,7 +13,7 @@
     <AssemblyName>ET.Lib</AssemblyName>
     <FileAlignment>512</FileAlignment>
     <MyType>Windows</MyType>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <SccProjectName>SAK</SccProjectName>
     <SccLocalPath>SAK</SccLocalPath>
     <SccAuxPath>SAK</SccAuxPath>
@@ -55,15 +55,14 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Csla">
-      <HintPath>..\..\Singular.Server\Dlls\Csla.dll</HintPath>
+      <HintPath>..\packages\CSLA-Core.4.11.2\lib\net461\Csla.dll</HintPath>
     </Reference>
     <Reference Include="MySql.Data, Version=6.9.9.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
       <HintPath>..\packages\MySql.Data.6.9.9\lib\net45\MySql.Data.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=8.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>..\packages\Newtonsoft.Json.8.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="RestSharp, Version=105.2.3.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\RestSharp.105.2.3\lib\net45\RestSharp.dll</HintPath>
@@ -80,7 +79,7 @@
     <Reference Include="System.Web" />
     <Reference Include="System.Web.ApplicationServices" />
     <Reference Include="System.Web.Helpers">
-      <HintPath>..\..\Singular.Web\Dlls\System.Web.Helpers.dll</HintPath>
+      <HintPath>..\..\singular-web\Dlls\System.Web.Helpers.dll</HintPath>
     </Reference>
     <Reference Include="System.Xml" />
     <Reference Include="System.Core" />
@@ -106,19 +105,32 @@
     <Compile Include="BusinessObjects\API\GlobalAPI\CommonModels.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Contract.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Contributions.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Instruction.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Instrument.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Interfaces\ITauInvestor.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Interfaces\ITauPortfolio.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\JSON\LumpSumContribution.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\AggregatePortfolioValueAvailableModel.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Common\BankAccount.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Common\Frequency.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Common\Link.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\ContractModel.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Contribution.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\Fee.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\FeeOption.vb" />
-    <Compile Include="BusinessObjects\API\GlobalAPI\Models\GenericReference.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\FundRaisingStrategy.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\GlobalAPIModel.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\IFAFixedRate.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\IFAFixedFeeRule.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Investable.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Investor\AutomaticExchangeOfInformation.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\ModelPortfolioInstrumentSelection.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\ModelPortfolioModel.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\SellFeeFundRaisingStrategy.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\PortfolioHistory.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Models\Fees\Unit.vb" />
+    <Compile Include="BusinessObjects\API\GlobalAPI\Models\Common\Unit.vb" />
+    <Compile Include="BusinessObjects\CallCentre\TAUDebitOrder.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Person.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Statement.vb" />
     <Compile Include="BusinessObjects\API\GlobalAPI\Switch.vb" />
@@ -128,6 +140,7 @@
     <Compile Include="BusinessObjects\API\ThisIsMe\ThisIsMeAPI.vb" />
     <Compile Include="BusinessObjects\CallCentre\CallType.vb" />
     <Compile Include="BusinessObjects\CallCentre\CallTypeList.vb" />
+    <Compile Include="BusinessObjects\CallCentre\InvestorChangeDetail.vb" />
     <Compile Include="BusinessObjects\CallCentre\ReadOnly\ROCallType.vb" />
     <Compile Include="BusinessObjects\CallCentre\ReadOnly\ROCallTypeList.vb" />
     <Compile Include="BusinessObjects\CallCentre\ROBankDetail.vb" />
@@ -143,6 +156,10 @@
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerification.vb" />
     <Compile Include="BusinessObjects\HyphenVerification\HyphenVerificationList.vb" />
     <Compile Include="BusinessObjects\Integration\InvestorIntegration.vb" />
+    <Compile Include="BusinessObjects\Investors\Cart.vb" />
+    <Compile Include="BusinessObjects\Investors\CartDetail.vb" />
+    <Compile Include="BusinessObjects\Investors\CartDetailList.vb" />
+    <Compile Include="BusinessObjects\Investors\CartList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailDocument.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Documents\InvestorDocumentFile.vb" />
@@ -150,17 +167,30 @@
     <Compile Include="BusinessObjects\Investors\InvestorForeignTaxList.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorHistory.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorHistoryList.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorIdNoLookup.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorStatus.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorStatusList.vb" />
     <Compile Include="BusinessObjects\Investors\PoliticalSensitivity.vb" />
     <Compile Include="BusinessObjects\Investors\PoliticalSensitivityList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\InvestorPortfolioLookup.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetail.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROPortfolio.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROPortfolioList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocument.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
-    <Compile Include="BusinessObjects\Investors\ReadOnly\ROReadyToInvestInvestor.vb" />
-    <Compile Include="BusinessObjects\Investors\ReadOnly\ROReadyToInvestInvestorList.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestor.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorList.vb" />
+    <Compile Include="BusinessObjects\KYCDD\KYCDDClient.vb" />
+    <Compile Include="BusinessObjects\KYCDD\RequestModels.vb" />
+    <Compile Include="BusinessObjects\KYCDD\ResponseModels.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ModelPortfolioInstrument.vb" />
+    <Compile Include="BusinessObjects\Maintenance\ModelPortfolioInstrumentList.vb" />
+    <Compile Include="BusinessObjects\Maintenance\SourceOfFunds.vb" />
+    <Compile Include="BusinessObjects\Maintenance\SourceOfFundsList.vb" />
+    <Compile Include="BusinessObjects\Reporting\ContractLookup.vb" />
+    <Compile Include="BusinessObjects\Reporting\RODistribution.vb" />
+    <Compile Include="BusinessObjects\Reporting\RODistributionList.vb" />
     <Compile Include="BusinessObjects\Maintenance\AssetClass.vb" />
     <Compile Include="BusinessObjects\Maintenance\AssetClassList.vb" />
     <Compile Include="BusinessObjects\Maintenance\IncomeTreatment.vb" />
@@ -189,10 +219,8 @@
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInstrumentTypeList.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInvestorHistoryStatu.vb" />
     <Compile Include="BusinessObjects\Maintenance\ReadOnly\ROInvestorHistoryStatuList.vb" />
-    <Compile Include="BusinessObjects\Investors\ROPortfolioDistribution.vb" />
-    <Compile Include="BusinessObjects\Investors\ROPortfolioDistributionList.vb" />
-    <Compile Include="BusinessObjects\Investors\ROTransactionSummary.vb" />
-    <Compile Include="BusinessObjects\Investors\ROTransactionSummaryList.vb" />
+    <Compile Include="BusinessObjects\Reporting\ROTransactionSummary.vb" />
+    <Compile Include="BusinessObjects\Reporting\ROTransactionSummaryList.vb" />
     <Compile Include="BusinessObjects\Investors\Investor.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetail.vb" />
     <Compile Include="BusinessObjects\Investors\InvestorBankDetailList.vb" />
@@ -205,8 +233,8 @@
     <Compile Include="BusinessObjects\Investors\PortfolioList.vb" />
     <Compile Include="BusinessObjects\Investors\ROInvestorStatus.vb" />
     <Compile Include="BusinessObjects\Investors\ROInvestorStatusList.vb" />
-    <Compile Include="BusinessObjects\Investors\ROTransactionSummaryReport.vb" />
-    <Compile Include="BusinessObjects\Investors\ROTransactionSummaryReportList.vb" />
+    <Compile Include="BusinessObjects\Reporting\ROTransactionSummaryReport.vb" />
+    <Compile Include="BusinessObjects\Reporting\ROTransactionSummaryReportList.vb" />
     <Compile Include="BusinessObjects\Library\ETBusinessBase.vb" />
     <Compile Include="BusinessObjects\Library\ETReadOnlyBase.vb" />
     <Compile Include="BusinessObjects\Maintenance\Bank.vb" />
@@ -296,13 +324,19 @@
     <Compile Include="BusinessObjects\Trades\TradeBatch.vb" />
     <Compile Include="BusinessObjects\Trades\TradeBatchList.vb" />
     <Compile Include="BusinessObjects\Trades\TradeRequest.vb" />
+    <Compile Include="BusinessObjects\Trades\TradeRequestBase.vb" />
     <Compile Include="BusinessObjects\Trades\TradeRequestList.vb" />
     <Compile Include="CommonData.vb" />
     <Compile Include="BusinessObjects\Documents\DocumentHelper.vb" />
+    <Compile Include="BrokerConnectionException.vb" />
+    <Compile Include="Helpers\DateHelper.vb" />
     <Compile Include="Helpers\IDChecker.vb" />
     <Compile Include="Helpers\MimeTypeHandler.vb" />
     <Compile Include="Helpers\MySqlEmbeddedResource.vb" />
+    <Compile Include="Helpers\StringHelper.vb" />
     <Compile Include="Helpers\TransactionHelper.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorLink.vb" />
+    <Compile Include="BusinessObjects\Investors\InvestorLinkList.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>
@@ -382,15 +416,32 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Dlls\System.Net.Http.Formatting.dll" />
+    <Content Include="SQL Scripts\2.0.10.0\Insert MaxTradeValue System Setting Value.sql" />
+    <Content Include="SQL Scripts\2.0.18\Insert_Comm_Prefs_Security_Role.sql" />
+    <Content Include="SQL Scripts\2.0.12\Deleting Payment Method.sql" />
+    <Content Include="SQL Scripts\2.0.13\ETR-253 - Added System Setting.sql" />
+    <Content Include="SQL Scripts\2.0.13\Insert New Server Program.sql" />
+    <Content Include="SQL Scripts\2.0.13\Insert New System Setting Value.sql" />
+    <Content Include="SQL Scripts\2.0.14\Insert Switch Communication Type.sql" />
+    <Content Include="SQL Scripts\2.0.15\Insert Server Program.sql" />
+    <Content Include="SQL Scripts\2.0.20\ETR-308-Remove-Old-Settings.sql" />
+    <Content Include="SQL Scripts\2.0.25\ETR-341 Add document types.sql" />
+    <Content Include="SQL Scripts\2.0.25\ETR-344 Add investor types and workflow IDs.sql" />
+    <Content Include="SQL Scripts\2.0.25\ETR-344-Add-ISO-Codes.sql" />
+    <Content Include="SQL Scripts\2.0.5.0\ETR-162 20220623.sql" />
+    <Content Include="SQL Scripts\2.0.8.0\Create RODistributionList Proc.sql" />
+    <Content Include="SQL Scripts\2.0.20\ETR-305-Statistics-Dashboard.sql" />
+    <Content Include="SQL Scripts\2.0.20\ETR-307-Inactive - User Status Update.sql" />
+    <Content Include="SQL Scripts\2.0.8.0\Insert Forgot Username Communication Type.sql" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Singular.Server\Singular.Server.472.vbproj">
+    <ProjectReference Include="..\..\singular-server\Singular.Server.48-CR40.vbproj">
       <Project>{2cb7ebc8-a8a2-441c-a6b8-a76f64b2158d}</Project>
-      <Name>Singular.Server.472</Name>
+      <Name>Singular.Server.48-CR40</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\Singular.Web\Singular.Web.472.vbproj">
+    <ProjectReference Include="..\..\singular-web\Singular.Web.48-CR40.vbproj">
       <Project>{5f74ab00-b5e2-47a3-8dbe-f726cb3d03cd}</Project>
-      <Name>Singular.Web.472</Name>
+      <Name>Singular.Web.48-CR40</Name>
     </ProjectReference>
     <ProjectReference Include="..\ET.Api.Models\ET.Api.Models.csproj">
       <Project>{8b0c0e60-c13d-41b8-b947-f36f08edb3fb}</Project>

@@ -2,29 +2,34 @@ import { Data, Model } from '@singularsystems/neo-core';
 import { AxiosPromise } from 'axios';
 import { injectable } from 'inversify';
 import { AppService, Types } from '../Services/AppService';
-import { DebitOrderDays, RecurringTradeRequest, RecurringTradeRequestCancel, RecurringTradeRequestPost } from '../Models/Base/RecurringTradeRequest';
+import { DebitOrderDays, RecurringTradeRequest, RecurringTradeRequestCancel, RecurringTradeRequestPost, TAUDebitOrder } from '../Models/Base/RecurringTradeRequest';
 
 export interface IRecurringTradeRequestApiClient extends Data.IReadApiClient<RecurringTradeRequest, string> {
 
-    /** 
+    /**
      * Returns a list of all recurring trade requests for the specified PortfolioTypeID.
      */
      getRecurringTradeRequestDetails(portfolioTypeID: number): AxiosPromise<Model.PlainTrackedObject<RecurringTradeRequest>>;
 
-    /** 
+    /**
      * Inserts or Updates the recurring trade request.
      */
     postRecurringTradeRequest(model: Model.PartialPlainObject<RecurringTradeRequestPost>): AxiosPromise;
 
-    /** 
+    /**
      * This method cancels the recurring Trade requests
      */
     cancelRecurringTradeRequest(model: Model.PartialPlainObject<RecurringTradeRequestCancel>): AxiosPromise;
 
-    /** 
+    /**
      * Returns all Debit Order Days
      */
     getDebitOrderDaysList(): AxiosPromise<Array<Model.PlainTrackedObject<DebitOrderDays>>>;
+
+    /** 
+     * Returns historical debit orders
+     */
+    getHistoricalDebitOrderList(PortfolioTypeID: number): AxiosPromise<Array<Model.PlainTrackedObject<TAUDebitOrder>>>;
 
     // Client only properties / methods
 }
@@ -50,6 +55,10 @@ export default class RecurringTradeRequestApiClient extends Data.ReadApiClient<R
 
     public getDebitOrderDaysList(): AxiosPromise<Array<Model.PlainTrackedObject<DebitOrderDays>>> {
         return this.axios.get(`${this.apiPath}/allowed-days`);
+    }
+
+    public getHistoricalDebitOrderList(portfolioTypeID: number): AxiosPromise<Array<Model.PlainTrackedObject<TAUDebitOrder>>> {
+        return this.axios.get(`${this.apiPath}/historical-debit-orders?PortfolioTypeID=${portfolioTypeID}`);
     }
 
     // Client only properties / methods

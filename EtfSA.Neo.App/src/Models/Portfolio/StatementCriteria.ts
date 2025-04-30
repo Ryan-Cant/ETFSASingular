@@ -9,7 +9,7 @@ export default class StatementCriteria extends ValueObject {
 
     @Rules.Required()
     @Attributes.Date(Misc.TimeZoneFormat.None)
-    public startDate: Date | null = DateUtils.monthStart(new Date());;
+    public startDate: Date | null = DateUtils.monthStart(new Date());
 
     @Rules.Required()
     @Attributes.Date(Misc.TimeZoneFormat.None)

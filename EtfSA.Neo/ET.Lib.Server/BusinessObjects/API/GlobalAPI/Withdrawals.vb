@@ -1,8 +1,5 @@
-﻿Imports System
-Imports System.Net.Http
-Imports System.Net.Http.Headers
-Imports System.Threading.Tasks
-Imports System.Security.Cryptography
+﻿Imports ET.Api.Models
+Imports ET.Api.Models.Instruments
 
 Namespace API.GlobalAPI
 
@@ -15,45 +12,43 @@ Namespace API.GlobalAPI
 
     Public Shared Sub GetWithdrawalOptions(IDNo As String)
 
-      Dim b As Boolean = False
-      Dim contract_number As String = Contract.GetContractSummary(IDNo, CommonData.Enums.PortfolioTypeID.Normal).number
+      Dim contract_number As String = Contract.GetContractSummary(IDNo, CommonData.Enums.PortfolioType.Discretionary).number
       Dim party_oid As String = Person.GetPersonOID(IDNo)
       Dim a = String.Format("/rest/instructions/withdrawals/options?contract_id=urn:tau:natural:contract:{0}", contract_number)
       Dim result = GlobalAPI.GetResponseStreamResult(a, HttpWebRequestType.GET)
 
-		End Sub
+    End Sub
 
     Public Shared Sub PostWithdrawal(IDNo As String, PortfolioTypeID As Integer, RequestedPaymentDate As Date, WithdrawalAmount As Decimal,
                                      bank_account_oid As String,
-                                     InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+                                     InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal, Decimal)),
                                      InstrumentQuantities As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
                                      ModelPortfolioInstrument As Maintenance.Instrument,
                                      ByRef self_link As String)
-
-      'need to follow up with Faan regarding the default bank account
-
-      Dim result As String = ""
       Dim c = Contract.GetContractSummary(IDNo, PortfolioTypeID)
       Dim contract_number As String = c.number
 
       Dim d As Date = Now
 
-      Dim Withdrawal As New Post_Withdrawal(contract_number, RequestedPaymentDate, bank_account_oid, WithdrawalAmount, InstrumentAmounts, InstrumentQuantities, ModelPortfolioInstrument)
+      Dim Withdrawal As New Post_Withdrawal(
+        contract_number,
+        RequestedPaymentDate,
+        bank_account_oid,
+        WithdrawalAmount,
+        InstrumentAmounts,
+        InstrumentQuantities,
+        ModelPortfolioInstrument)
+
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(Withdrawal, , False)
-      result = GlobalAPI.GetResponseStreamResult(Withdrawal.GetMethod(contract_number), HttpWebRequestType.POST, InputJson)
+      Dim result As String = GlobalAPI.GetResponseStreamResult(Withdrawal.GetMethod(contract_number), HttpWebRequestType.POST, InputJson)
       self_link = GlobalAPI.GetLink(System.Web.Helpers.Json.Decode(result).links, "self")
-      result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+      GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
 
     End Sub
 
     Public Shared Sub PostRecurringWithdrawal(IDNo As String, PortfolioTypeID As Integer, StartDate As Date, EscalationPercentage As Decimal, InitialWithdrawal As Decimal,
                                               Frequency As String, EscalationMonth As String, bank_account_oid As String,
                                               payee_breakdown_percentage_allocation As Integer, InstrumentAmounts As Dictionary(Of Integer, Decimal))
-
-      'need to follow up with Faan regarding the default bank account
-
-      Dim result As String = ""
-
       Dim contract_number As String = Contract.GetContractSummary(IDNo, PortfolioTypeID).number
       Dim party_oid As String = Person.GetPersonOID(IDNo)
 
@@ -61,8 +56,8 @@ Namespace API.GlobalAPI
 
       Dim RecurringWithdrawal As New Post_RecurringWithdrawal(StartDate, EscalationPercentage, InitialWithdrawal, Frequency, EscalationMonth, party_oid, bank_account_oid, payee_breakdown_percentage_allocation, InstrumentAmounts)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(RecurringWithdrawal, , False)
-      result = GlobalAPI.GetResponseStreamResult(RecurringWithdrawal.GetMethod(contract_number), HttpWebRequestType.POST, InputJson)
-      result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+      Dim result As String = GlobalAPI.GetResponseStreamResult(RecurringWithdrawal.GetMethod(contract_number), HttpWebRequestType.POST, InputJson)
+      GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
 
     End Sub
 
@@ -71,12 +66,12 @@ Namespace API.GlobalAPI
 
       Public Sub New(contract As String, requested_payment_date As Date, bank_account_oid As String,
                      WithdrawalAmount As Decimal,
-                     InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+                     InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal, Decimal)),
                      InstrumentQuantities As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
                      ModelPortfolioInstrument As Maintenance.Instrument)
         Me.instruction_owner = New CommonModels.c_instruction_owner(contract)
-        Me.type = New c_withdrawal_type(Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).WithdrawalTypeOID) '"42502721483310623"
-        Me.raise_funds = New c_raise_funds(Math.Abs(WithdrawalAmount), InstrumentAmounts, InstrumentQuantities, ModelPortfolioInstrument)
+        Me.type = New c_withdrawal_type("withdrawal_type", "Withdrawal")
+        Me.raise_funds = New c_raise_funds(InstrumentAmounts, InstrumentQuantities, ModelPortfolioInstrument)
         Me.payments = New c_payments(requested_payment_date, bank_account_oid)
 
       End Sub
@@ -88,6 +83,7 @@ Namespace API.GlobalAPI
       Public Property description As String = "Withdrawal"
       Public Property raise_funds As c_raise_funds
       Public Property payments As c_payments
+      Public Property all_information_captured As Boolean = True
 
 
       Public Shadows Function GetMethod(contract_number As String) As String
@@ -101,16 +97,10 @@ Namespace API.GlobalAPI
     Public Class c_raise_funds
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(Withdrawal As Decimal,
-                     InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+      Public Sub New(InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal, Decimal)),
                      InstrumentQuantities As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
                      ModelPortfolioInstrument As Maintenance.Instrument)
         Me.cash = New c_cash(0)
-
-        '' This approach did not handle the scenario where there was a single sale that included both a unit and amount sale. 
-        'If InstrumentAmounts.Count > 0 Then Me.fund_raising_items = New c_fund_raising_items(InstrumentAmounts, WithdrawalUnitType.Amount)
-        'If InstrumentQuantities.Count > 0 Then Me.fund_raising_items = New c_fund_raising_items(InstrumentQuantities, WithdrawalUnitType.Unit)
-
         Me.fund_raising_items = New c_fund_raising_items(InstrumentAmounts, InstrumentQuantities, ModelPortfolioInstrument)
 
       End Sub
@@ -179,26 +169,13 @@ Namespace API.GlobalAPI
     Public Class c_fund_raising_items
       Inherits Base.GlobalAPIModelBase
 
-      '' This approach did not handle the scenario where there was a single sale that included both a unit and amount sale. 
-      'Public Sub New(InstrumentAmounts As Dictionary(Of String, Decimal), WithdrawalUnitType As WithdrawalUnitType)
-      '  For Each e In InstrumentAmounts
-      '    Select Case WithdrawalUnitType
-      '      Case API.GlobalAPI.WithdrawalUnitType.Amount
-      '        Me.elements.Add(New c_element_fund_raising_item_amount(e.Value, e.Key))
-      '      Case API.GlobalAPI.WithdrawalUnitType.Unit
-      '        Me.elements.Add(New c_element_fund_raising_item_unit(e.Value, e.Key))
-      '    End Select
-      '  Next
-
-      'End Sub
-
-      Public Sub New(InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+      Public Sub New(InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal, Decimal)),
                      InstrumentQuantities As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
                      ModelPortfolioInstrument As Maintenance.Instrument)
         ' Add Amount Sale lines.
         If InstrumentAmounts.Count > 0 Then
           For Each e In InstrumentAmounts
-            Me.elements.Add(New c_element_fund_raising_item_amount(e.Item2, e.Item1, ModelPortfolioInstrument))
+            Me.elements.Add(New c_element_fund_raising_item_amount(e.Item2, e.Item1, ModelPortfolioInstrument, e.Item3))
           Next
         End If
         ' Add Quantity Sale lines
@@ -233,11 +210,12 @@ Namespace API.GlobalAPI
     Public Class c_element_fund_raising_item_amount
       Inherits c_element_fund_raising_item_base
 
-      Public Sub New(WithdrawalAmount As Decimal, Instrument As Maintenance.Instrument, ModelPortfolioInstrument As Maintenance.Instrument)
-        Me.amount = New c_amount(WithdrawalAmount, "ZAR")
+      Public Sub New(WithdrawalAmount As Decimal, Instrument As Maintenance.Instrument, ModelPortfolioInstrument As Maintenance.Instrument, Percentage As Decimal)
+        Me.amount = New c_amount(If(Percentage > 0, Percentage, WithdrawalAmount), If(Percentage > 0, "Percent", "ZAR"))
         Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
+
         If ModelPortfolioInstrument Is Nothing Then
-          Me.portfolio = New c_portfolio()
+          Me.portfolio = New c_portfolio("portfolio", "Instruments")
         Else
           Me.portfolio = New c_portfolio(ModelPortfolioInstrument)
         End If
@@ -253,7 +231,7 @@ Namespace API.GlobalAPI
       Public Sub New(WithdrawalAmount As Decimal, Instrument As Maintenance.Instrument)
         Me.amount = New c_amount(WithdrawalAmount, Instrument.GetAPINodeValue())
         Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
-        Me.portfolio = New c_portfolio()
+        Me.portfolio = New c_portfolio("portfolio", "Instruments")
       End Sub
 
       Public Property amount As c_amount
@@ -285,6 +263,10 @@ Namespace API.GlobalAPI
         MyBase.New("model_portfolio", ModelPortfolioInstrument.InstrumentName, True)
       End Sub
 
+      Public Sub New(KeyType As String, URNKey As String)
+        MyBase.New(KeyType, URNKey)
+      End Sub
+
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
 
     End Class
@@ -293,7 +275,7 @@ Namespace API.GlobalAPI
 
 #Region " Recurring Withdrawal "
 
-		Public Class Post_RecurringWithdrawal
+    Public Class Post_RecurringWithdrawal
       Inherits Base.GlobalAPIModelBase
 
       Public Sub New(StartDate As Date, EscalationPercentage As Decimal, InitialWithdrawal As Decimal, Frequency As String, EscalationMonth As String,
@@ -407,10 +389,15 @@ Namespace API.GlobalAPI
       Public Sub New(WithdrawalType_OID As String)
         MyBase.New(WithdrawalType_OID)
       End Sub
+
+      Public Sub New(KeyType As String, URNKey As String)
+        MyBase.New(KeyType, URNKey)
+      End Sub
+
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
 
     End Class
 
-	End Class
+  End Class
 
 End Namespace

@@ -2,9 +2,10 @@ import { Neo } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
 import React from 'react';
 import ClickLink from '../../../App/Components/ClickLink';
-import InvestorTaxDetail from '../../../Models/Base/InvestorTaxDetail';
+import InvestorTaxDetail from '../../../Models/Investors/InvestorTaxDetail';
 import { YesNoList } from '../../../Models/Enums/YesNo';
 import { AppService, Types } from '../../../Services/AppService';
+import { FileUtils } from '@singularsystems/neo-core';
 
 interface ITaxDetailsProps {
     taxDetail: InvestorTaxDetail;
@@ -16,6 +17,12 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
 
     private documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient);
     private appDataCache = AppService.get(Types.Services.AppDataCache);
+    private downloadTask = AppService.get(Types.Neo.TaskRunner);
+
+    private async downloadDocument(documentID: number) {
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocumentById(documentID));
+        FileUtils.showSaveFile(response);
+    }
 
     public render() {
         const { taxDetail, readOnly } = this.props;
@@ -44,6 +51,11 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
                                             }
                                             <p className="upload-text">Drag your file here or browse to {!taxDetail.documentId ? "upload" : "update"}.</p>
                                             <p className="file-type-text">Jpeg or pdf</p>
+                                            {taxDetail.documentId &&
+                                                <p className="file-download-text">
+                                                    <ClickLink onClick={() => this.downloadDocument(taxDetail.documentId!)}>Download <i className="fa fa-download" /></ClickLink>
+                                                </p>
+                                            }
                                             <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
                                         </Neo.FileDropArea>
                                     </Neo.FileContext>

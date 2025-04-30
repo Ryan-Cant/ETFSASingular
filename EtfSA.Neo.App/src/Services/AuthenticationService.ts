@@ -21,13 +21,21 @@ export default class HeaderTokenAuthService implements IAuthenticationService {
 
         makeObservable(this);
     }
-
+    
+    ensureSignedIn(redirectLocal?: string | undefined): boolean {
+        throw new Error('Method not implemented.');
+    }
+    
     private redirectPath: string = "/";
 
     @observable.ref
     private appUser: AppUser | null = null;
 
     private timerHandle: any;
+
+    public loadUserFromToken(): Promise<AppUser | null> {
+        return this.loadUserFromSession();
+    }
 
     public loadUserFromSession(): Promise<AppUser | null> {
         const userJson = sessionStorage.getItem(storageKey);
@@ -39,10 +47,6 @@ export default class HeaderTokenAuthService implements IAuthenticationService {
         } else {
             return Promise.resolve(null);
         }
-    }
-
-    public ensureSignedIn(redirectLocal?: string): boolean {
-        return false;
     }
 
     public beginSignIn(redirectLocal?: string): Promise<any> {

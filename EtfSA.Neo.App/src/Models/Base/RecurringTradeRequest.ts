@@ -1,18 +1,24 @@
-import { Attributes, List, LookupBase, NeoModel, Validation } from '@singularsystems/neo-core';
+import { Attributes, List, LookupBase, Misc, NeoModel, NumberUtils, Rules, Validation } from '@singularsystems/neo-core';
 import ApiModelBase from '../ApiModelBase';
+import { PurchaseInstrumentDetail } from '../Instruments/InstrumentDetail';
+import PurchaseTradeRequestBase from '../Library/PurchaseTradeRequestBase';
 import TradeCost, { TradeFees } from './TradeCost';
+import { InvestableType } from './Enums/InvestableType';
 
 @NeoModel
-export class RecurringTradeRequest extends ApiModelBase {
-
-    public portfolioTypeID: number = 0;
+export class RecurringTradeRequest extends PurchaseTradeRequestBase {
 
     @Attributes.Integer()
     public debitOrderDay: number = 0;
 
     public instruments = new List(RecurringTradeRequestDetail);
 
+    public otp: string = "";
+
     // Client only properties / methods
+   
+    @Attributes.NoTracking()
+    public hasSentOtp = false;
 
     public pendingDebitOrderDay: number = 0;
 
@@ -22,6 +28,7 @@ export class RecurringTradeRequest extends ApiModelBase {
 
     protected addBusinessRules(rules: Validation.Rules<this>) {
         super.addBusinessRules(rules);
+        rules.failWhen(c => c.hasSentOtp && !c.otp, "Please enter your one time pin.").onProperties(c => c.otp);
     }
 
     protected onDeserialiseCompleted(wasCreated: boolean): void {
@@ -52,23 +59,22 @@ export class RecurringTradeRequestDetail extends LookupBase {
 }
 
 @NeoModel
-export class RecurringTradeRequestPost extends ApiModelBase {
-
-    public portfolioTypeID: number = 0;
+export class RecurringTradeRequestPost extends PurchaseTradeRequestBase {
 
     @Attributes.Integer()
     public debitOrderDay: number = 0;
 
     @Attributes.Nullable()
-    public instrumentID: number | null = 0;
-
-    @Attributes.Float()
-    public amount: number = 0;
+    public selectedInstruments = new List(PurchaseInstrumentDetail)
 
     public otp: string = "";
 
     // Client only properties / methods
 
+    @Attributes.Float()
+    @Attributes.NoTracking()
+    public amount: number = 0;
+    
     @Attributes.NoTracking()
     public tradeCosts: TradeCost | null = null;
 
@@ -78,6 +84,12 @@ export class RecurringTradeRequestPost extends ApiModelBase {
     @Attributes.NoTracking()
     public hasSentOtp = false;
 
+    @Attributes.NoTracking()
+    public investableType: InvestableType | null = null;
+
+    @Attributes.NoTracking()
+    public minimumInvestmentAmount: number = 0;
+
     public get fees() {
         return this.tradeCosts?.getFees(this.amount) ?? new TradeFees();
     }
@@ -86,6 +98,8 @@ export class RecurringTradeRequestPost extends ApiModelBase {
         super.addBusinessRules(rules);
 
         rules.failWhen(c => c.amount <= 0, "Please enter an amount above zero.");
+        rules.failWhen(c => c.amount > c.tradeCosts?.maximumTradeValue!, c => `The entered amount is above the ${NumberUtils.format(c.tradeCosts?.maximumTradeValue!, Misc.NumberFormat.CurrencyDecimals)} limit.`)
+        rules.failWhen(c => c.amount < c.minimumInvestmentAmount!, c => `The entered amount is below the minimum trade value of ${NumberUtils.format(c.minimumInvestmentAmount, Misc.NumberFormat.CurrencyDecimals)}.`)
         rules.failWhen(c => c.hasSentOtp && !c.otp, "Please enter a one time pin.").onProperties(c => c.otp);
     }
 
@@ -97,7 +111,6 @@ export class RecurringTradeRequestPost extends ApiModelBase {
         }
     }
 }
-
 @NeoModel
 export class RecurringTradeRequestCancel extends ApiModelBase {
 
@@ -139,6 +152,38 @@ export class DebitOrderDays extends ApiModelBase {
             return "New debit order days";
         } else {
             return this.description;
+        }
+    }
+}
+@NeoModel
+export class TAUDebitOrder extends ApiModelBase {
+    public contractNumber: string = "";
+
+    public selfLink: string = "";
+
+    public portfolioTypeID: number = 0;
+
+    @Rules.Required()
+    @Attributes.Date(Misc.TimeZoneFormat.None)
+    public startDate: Date | null = null;
+
+    @Attributes.Date(Misc.TimeZoneFormat.None)
+    public nextCollectionDate: Date | null = null;
+
+    @Attributes.Float()
+    public amount: number = 0;
+
+    // Client only properties / methods
+
+    protected addBusinessRules(rules: Validation.Rules<this>) {
+        super.addBusinessRules(rules);
+    }
+
+    public toString(): string {
+        if (this.isNew || !this.contractNumber) {
+            return "New tau debit order";
+        } else {
+            return this.contractNumber;
         }
     }
 }

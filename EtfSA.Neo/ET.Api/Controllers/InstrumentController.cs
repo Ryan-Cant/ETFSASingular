@@ -1,15 +1,17 @@
 ﻿namespace ET.Api.Controllers
 {
   using System.Collections.Generic;
+  using System.Linq;
   using System.Web.Mvc;
+  using ET.Api.Models.Instruments;
 
-  public class InstrumentController : APIControllerBase<ET.Lib.Maintenance.Instrument, ET.Lib.Maintenance.InstrumentList, Models.Instrument>
+  public class InstrumentController : APIControllerBase<ET.Lib.Maintenance.Instrument, ET.Lib.Maintenance.InstrumentList, Instrument>
   {
     /// <summary>
     /// Returns all Instruments Including Instrument information from Global.
     /// </summary>
     [HttpGet]
-    public List<Models.Instrument> GetInstrumentList()
+    public List<Instrument> GetInstrumentList()
     {
       return GetList(ET.Lib.Maintenance.InstrumentList.GetInstrumentList());
     }
@@ -18,9 +20,9 @@
     /// Returns all Tradeable Instruments for a particular portfolio type.
     /// </summary>
     [HttpGet]
-    public List<Models.Instrument> GetTradeableInstrumentList(int PortfolioTypeID)
+    public List<Instrument> GetTradeableInstrumentList(int PortfolioTypeID)
     {
-      return GetList(ET.Lib.Maintenance.InstrumentList.GetInstrumentList(default, default, false, false, PortfolioTypeID));
+      return GetList(ET.Lib.Maintenance.InstrumentList.GetInstrumentList(InstrumentID: default, MoneyMarketInd: default, CashInd: false, OldInd:false, PortfolioTypeID, IsTradeable: true));
     }
   }
 }

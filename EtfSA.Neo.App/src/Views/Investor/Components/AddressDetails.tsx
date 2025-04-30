@@ -1,9 +1,11 @@
 import { Neo } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
 import React from 'react';
-import InvestorAddressDetail from '../../../Models/Base/InvestorAddressDetail';
+import InvestorAddressDetail from '../../../Models/Investors/InvestorAddressDetail';
 import UpdateAddressCommand from '../../../Models/Investors/UpdateAddressCommand';
 import { AppService, Types } from '../../../Services/AppService';
+import ClickLink from '../../../App/Components/ClickLink';
+import { FileUtils } from '@singularsystems/neo-core';
 
 interface IUpdatableAddressDetailsProps {
     command: UpdateAddressCommand;
@@ -13,6 +15,12 @@ interface IUpdatableAddressDetailsProps {
 export class UpdatableAddressDetails extends React.Component<IUpdatableAddressDetailsProps> {
 
     private documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient);
+    private downloadTask = AppService.get(Types.Neo.TaskRunner);
+
+    private async downloadDocument(documentID: number) {
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocumentById(documentID));
+        FileUtils.showSaveFile(response);
+    }
 
     public render() {
         const command = this.props.command,
@@ -37,6 +45,11 @@ export class UpdatableAddressDetails extends React.Component<IUpdatableAddressDe
                             }
                             <p className="upload-text">Drag your file here or browse to {!command.documentId ? "upload" : "update"}.</p>
                             <p className="file-type-text">Jpeg or pdf</p>
+                            {command.documentId &&
+                                <p className="file-download-text">
+                                    <ClickLink onClick={() => this.downloadDocument(command.documentId!)}>Download <i className="fa fa-download" /></ClickLink>
+                                </p>
+                            }
                             <Neo.FileUploadProgress variant={"dark"} type={"animated"} reversed />
                         </Neo.FileDropArea>
                     </Neo.FileContext>
@@ -66,10 +79,11 @@ export class AddressDetails extends React.Component<IAddressDetailsProps> {
                 <Neo.FormGroup bind={addressDetail.meta.addressLine2} label={<><span hidden={readOnly} className="required-indicator">* </span>Street address 1</>} />
                 <Neo.FormGroup bind={addressDetail.meta.addressLine3} label={"Street address 2"} />
                 <Neo.FormGroup bind={addressDetail.meta.suburb} label={<><span hidden={readOnly} className="required-indicator">* </span>Suburb</>} />
-                <Neo.FormGroup bind={addressDetail.meta.city} label={<><span hidden={readOnly} className="required-indicator">* </span>City</>} />
 
                 <Neo.GridLayout md={maxColumns} >
+                    <Neo.FormGroup bind={addressDetail.meta.city} label={<><span hidden={readOnly} className="required-indicator">* </span>City</>} />
                     <Neo.FormGroup bind={addressDetail.meta.provinceID} select={{ itemSource: this.appDataCache.provinces }} label={<><span hidden={readOnly} className="required-indicator">* </span>Province</>} />
+                    <Neo.FormGroup bind={addressDetail.meta.countryID} select={{ itemSource: this.appDataCache.countries }} label={<><span hidden={readOnly} className="required-indicator">* </span>Country</>} />
                     <Neo.FormGroup bind={addressDetail.meta.postalCode} maxLength={10} label={<><span hidden={readOnly} className="required-indicator">* </span>Postal code</>} />
                 </Neo.GridLayout>
             </Neo.FormContext>

@@ -1,11 +1,12 @@
 import { Attributes, NeoModel, Utils, Validation } from '@singularsystems/neo-core';
-import InvestorAddressDetail from '../Base/InvestorAddressDetail';
-import InvestorBankDetail from '../Base/InvestorBankDetail';
-import InvestorTaxDetail from '../Base/InvestorTaxDetail';
+import InvestorAddressDetail from '../Investors/InvestorAddressDetail';
+import InvestorBankDetail from '../Investors/InvestorBankDetail';
+import InvestorOTPDetails from "../Investors/InvestorOTPDetails";
+import InvestorTaxDetail from '../Investors/InvestorTaxDetail';
 import APIModelBase from '../Library/APIModelBase';
 
 @NeoModel
-export default class Investor extends APIModelBase {
+export default class Investor extends APIModelBase implements InvestorOTPDetails {
 
     public investorID: number = 0;
 
@@ -23,6 +24,8 @@ export default class Investor extends APIModelBase {
     public cellNo: string = "";
 
     public idNo: string = "";
+
+    public passportCountryOfIssueID: number | null = null;
 
     @Attributes.Date()
     public birthDate: Date | null = null;
@@ -61,6 +64,12 @@ export default class Investor extends APIModelBase {
 
     @Attributes.ChildObject(InvestorTaxDetail)
     public investorTaxDetail = new InvestorTaxDetail();
+
+    public externalRegistrationID: string = Utils.emptyGuid();
+
+    public externalRegistrationStepID: number = 0;
+
+    public workflowID: string = Utils.emptyGuid();
 
     // Client only properties / methods
 

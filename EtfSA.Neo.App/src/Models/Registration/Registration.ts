@@ -1,6 +1,7 @@
 import { Attributes, NeoModel, Rules, Utils, Validation } from '@singularsystems/neo-core';
 import APIModelBase from '../Library/APIModelBase';
 import { OtpType } from './Enums/OtpType';
+import { InvestorTypes } from './Enums/InvestorTypes';
 
 @NeoModel
 export default class Registration extends APIModelBase {
@@ -24,7 +25,10 @@ export default class Registration extends APIModelBase {
     @Rules.Required()
     public password: string = "";
 
-    public otpTypeId?: OtpType;
+    @Rules.Required()
+    public investorTypeId: InvestorTypes = InvestorTypes.Individual;
+
+  public otpTypeId?: OtpType;
 
     public sendEmailOnly: boolean = false;
 
@@ -49,11 +53,18 @@ export default class Registration extends APIModelBase {
         this.otpTypeId = OtpType.Email;
     }
 
+    public get bothOtp() {
+        return this.otpTypeId === OtpType.Both;
+    }
+    public set bothOtp(value: boolean) {
+        this.otpTypeId = OtpType.Both;
+    }
+
     protected addBusinessRules(rules: Validation.Rules<this>) {
 
         rules.failWhen(registration => registration.renterPassword !== registration.password, "Passwords are not the same");
 
-        rules.failWhen(registration => registration.cellphoneOtp === false && registration.emailOtp === false, "You must select an OTP option.")
+        rules.failWhen(registration => registration.cellphoneOtp === false && registration.emailOtp === false && registration.bothOtp === false, "You must select an OTP option.")
 
         rules.failWhen(registration => registration.validCellPhone(registration.cellNo) === false, "Invalid phone number")
     }

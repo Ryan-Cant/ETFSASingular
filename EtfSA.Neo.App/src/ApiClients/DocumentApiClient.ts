@@ -6,7 +6,7 @@ import { AppService } from '../Services/AppService';
 
 import { DocumentType } from '../Models/Enums/DocumentType';
 import { MaintenanceDocumentType } from '../Models/Base/Enums/MaintenanceDocumentType';
-import DcoumentHandler from '../Services/DocumentHandler';
+import DocumentHandler from '../Services/DocumentHandler';
 
 export interface IDocumentApiClient {
 
@@ -14,28 +14,35 @@ export interface IDocumentApiClient {
      * Uploads an investor document.
      * Note: This method returns the url of the api endpoint. It performs no logic.
      * @returns Status.
-     */
+    */
     getInvestorDocumentUploadUrl(): string;
 
     getInvestorDocument(documentType: DocumentType): AxiosPromise<Blob>;
 
     /**
      * Method used to fetch the document from the DB
-     */
+    */
     fetchMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer>;
 
     /**
      * Method used to fetch public maintenance document from the DB
-     */
+    */
     fetchPublicMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer>;
 
     getInstrumentProviderImageUrl(instrumentProviderId: number): string;
 
+    /**
+     * Method used to fetch investor document by ID
+    */
+    getInvestorDocumentById(documentID: number): AxiosPromise<ArrayBuffer>;
+    
     // Client only
 
     readonly allowedInvestorDocumentExtensions: string[];
 
     downloadMaintenanceDocument(maintenanceDocumentType: MaintenanceDocumentType, taskRunner: ITaskRunner): Promise<void>;
+
+    getTradeDebitOrderMandateDocument(contractNo: string, selfLink: string):  AxiosPromise<ArrayBuffer>;
 }
 
 @injectable()
@@ -46,11 +53,11 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
     }
 
     public fetchMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer> {
-        return this.axios.get(`${this.apiPath}/maintenance-document?MaintenanceDocTypeID=${MaintenanceDocTypeID}`, { responseType: "arraybuffer" })
+        return this.axios.get(`${this.apiPath}/maintenance-document?MaintenanceDocTypeID=${MaintenanceDocTypeID}`, { responseType: "arraybuffer" });
     }
 
     public fetchPublicMaintenanceDocument(MaintenanceDocTypeID: number): AxiosPromise<ArrayBuffer> {
-        return this.axios.get(`${this.apiPath}/public-maintenance-document?MaintenanceDocTypeID=${MaintenanceDocTypeID}`, { responseType: "arraybuffer" })
+        return this.axios.get(`${this.apiPath}/public-maintenance-document?MaintenanceDocTypeID=${MaintenanceDocTypeID}`, { responseType: "arraybuffer" });
     }
 
     public getInvestorDocumentUploadUrl(): string {
@@ -65,6 +72,14 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
         return `${this.apiPath}/instrument-provider-image?instrumentProviderId=${instrumentProviderId}`;
     }
 
+    public getInvestorDocumentById(documentID: number): AxiosPromise<ArrayBuffer> {
+        return this.axios.get(`${this.apiPath}/investor-document?documentID=${documentID}`, {responseType: "arraybuffer"});
+    }
+
+    public getTradeDebitOrderMandateDocument(contractNo: string, selfLink: string):  AxiosPromise<ArrayBuffer> {
+        return this.axios.get(`${this.apiPath}/investor-document?ContractNo=${encodeURIComponent(contractNo)}&SelfLink=${encodeURIComponent(selfLink)}`, {responseType: "arraybuffer"});
+    }
+
     // Client only
 
     public get allowedInvestorDocumentExtensions() {
@@ -73,6 +88,6 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
 
     public async downloadMaintenanceDocument(maintenanceDocumentType: MaintenanceDocumentType, taskRunner: ITaskRunner) {
         const result = await taskRunner.waitFor(this.fetchMaintenanceDocument(maintenanceDocumentType));
-        DcoumentHandler.convertAndDownloadDocument(result, true);
+        DocumentHandler.convertAndDownloadDocument(result, true);
     }
 }

@@ -120,6 +120,61 @@ div.form-group {
     }
 }
 
+.fieldset-content-box {
+    border: 1px solid #eaedf7;
+    box-shadow: 0 2px 4px 0 rgba(28, 41, 90, 0.04);
+    background: #fff;
+    padding: .6rem 1.5rem;
+    border-radius: 10px;
+
+    > label {
+        font-size: medium;
+        font-weight: normal;
+        padding: 0 0 0.4rem 0;
+    }
+
+    fieldset {
+        align-content: flex-start;
+        min-height: fit-content;
+        
+        label {
+            font-size: small;
+            font-weight: normal;
+        }
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .row {
+        display: block;
+        margin-right: -7px;
+        margin-left: -7px;
+    }
+    
+    .flex-centered {
+        display: flex;
+        align-items: center;
+        flex-flow: column;
+    }
+
+    .fieldset-content-box {
+        max-width: 100%;
+        margin-bottom: 15px;
+        margin-left: 0px !important;
+        margin-right: 0px !important; 
+    }
+
+  
+    .content-box {
+        margin-left:0px !important;
+        margin-top: 15px;
+    }
+
+    .page-container {
+        margin-top: 15px;
+    }   
+}
+
 .page-container {
     background: #fff;
     padding: 1rem;
@@ -131,14 +186,43 @@ div.form-group {
     }
 }
 
+@media only screen and (max-width: 576px) {
+    .page-container {
+        padding: 5px;
+    }
+} 
+
 .status-image {
     img {
         height: 53px;
     }
 }
 
+@media only screen and (min-width: 768px) and (max-width: 1023px) {
+    .row {
+        display: block;
+    }
+
+    .fieldset-content-box {
+        max-width: 250px !important;
+        margin-bottom: 10px;
+        margin-left: 15px !important;
+        margin-right: 0px !important;
+    }
+
+    .total-amounts {
+        margin-top: 10px;
+        max-width: 100%;
+        margin-top: 25px;
+    }
+
+    .purchase-section {
+        max-width: 100% !important;
+    }
+}
+
 .info-icon {
-    background-color: #8fc6fe;
+    background-color: #FB2648;
     color: #fff;
     font-size: 10px;
     padding: 4px 4px 2px 5px;
@@ -153,6 +237,10 @@ div.form-group {
         padding-bottom: 0.5rem;
         color: $text-light;
     }
+}
+
+.row-breakdown {
+    display: flex;
 }
 
 
@@ -217,11 +305,34 @@ div.form-group {
     }
 }
 
+.product-container {
+    @media (min-width: 768px) and (max-width: 1023px) {
+        margin-left: 15px;
+    } 
+}
+
 .neo-tooltip {
     background-color: $text-color;
     border-radius: 10px;
 
     &.horizontal {
         border-radius: 5px;
+    }
+}
+
+.react-select-bs {
+    flex-grow: 1;
+
+    .react-select-bs__control {
+        border: 1px solid $form-border;
+        border-radius: 1px;
+        min-height: calc(1.5em + .75rem + 2px);
+
+        &.react-select-bs__control--menu-is-open, &.react-select-bs__control--is-focused {
+            color: #495057;
+            border-color: $input-focus-border-color;
+            outline: 0;
+            box-shadow: $input-focus-box-shadow;
+        }
     }
 }

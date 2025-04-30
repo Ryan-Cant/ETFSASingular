@@ -1,12 +1,10 @@
 import React from 'react';
 import { observer } from 'mobx-react';
-import customDivider from "../../assets/img/divider-bump.png";
-import customDividerGrey from "../../assets/img/divider-bump-grey.png";
-import investorHubLogo from "../../assets/img/etf-sa-investor-hub-logo.png";
-import investorHubLogo2x from "../../assets/img/etf-sa-investor-hub-logo@2x.png";
-import investorHubLogo3x from "../../assets/img/etf-sa-investor-hub-logo@3x.png";
+import investorHubLogo from "../../assets/img/ETFSA_On White.png";
+import investorHubLogo2x from "../../assets/img/ETFSA_On White@2x.png";
+import investorHubLogo3x from "../../assets/img/ETFSA_On White@3x.png";
 import { AppService, Types } from '../../Services/AppService';
-import DcoumentHandler from '../../Services/DocumentHandler';
+import DocumentHandler from '../../Services/DocumentHandler';
 import { MaintenanceDocumentType } from '../../Models/Base/Enums/MaintenanceDocumentType';
 import { Neo } from '@singularsystems/neo-react';
 
@@ -21,7 +19,7 @@ export default class Footer extends React.Component {
         this.taskRunner.run("Fetching Document", async () => {
             var response = await this.documentApiClient.fetchPublicMaintenanceDocument(maintenanceDocumentType);
             if (response) {
-                DcoumentHandler.convertAndDownloadDocument(response, true)
+                DocumentHandler.convertAndDownloadDocument(response, true)
             }
         });
     };    
@@ -30,12 +28,10 @@ export default class Footer extends React.Component {
 
         return (
             <div id="footer-panel" className="app-footer">
-                <div className="app-footer-divider">
-                    <img src={this.appLayout.sidebarType === "menu" ? customDividerGrey : customDivider} alt="divider"/>
-                </div>
+                <div className="app-footer-divider"></div>
                 
                 <div className="app-footer-content container">
-                    <div className="row">
+                    <div className="row flex-centered">
                         <div className="col-6 col-md-4 order-2 order-md-1 col-footer-content ">
                             <span>© {new Date().getFullYear()} ETFSA. All rights reserved.</span>
                         </div>

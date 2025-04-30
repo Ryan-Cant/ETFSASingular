@@ -1,7 +1,9 @@
-﻿Public Class Main
+﻿Imports System.Net
+
+Public Class Main
   Inherits Singular.Service.ServiceBase
 
-  Public Const SchedulerVersionNo = "2.0.0.2"
+  Public Const SchedulerVersionNo = "2.0.5.0"
 
   Protected Overrides Sub AddServerPrograms()
 
@@ -25,6 +27,8 @@
     Me.AddProgram(New TAUSynchronisationScheduleProgram)
     Me.AddProgram(New TradeRequestScheduleProgram)
     Me.AddProgram(New CheckQueryScheduleProgram)
+    Me.AddProgram(New InvestorDocumentImporter)
+    Me.AddProgram(New RecurringTradeRequestDiscrepancyChecker)
 
     Dim newCI As System.Globalization.CultureInfo = System.Threading.Thread.CurrentThread.CurrentCulture.Clone()
     newCI.NumberFormat.CurrencyDecimalSeparator = "."
@@ -48,6 +52,8 @@
   Protected Overrides Sub PreSetup()
     MyBase.PreSetup()
 
+    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 Or SecurityProtocolType.Tls11
+
     Singular.Settings.OverridingPath = IO.Path.GetDirectoryName(System.Reflection.Assembly.GetEntryAssembly().Location)
 
   End Sub
@@ -69,8 +75,8 @@
   End Function
 
   ' The main entry point for the process
-  <MTAThread()> _
-  <System.Diagnostics.DebuggerNonUserCode()> _
+  <MTAThread()>
+  <System.Diagnostics.DebuggerNonUserCode()>
   Shared Sub Main()
     Dim ServicesToRun() As System.ServiceProcess.ServiceBase
 

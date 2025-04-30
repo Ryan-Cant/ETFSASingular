@@ -1,16 +1,16 @@
-﻿namespace ET.Api.Controllers
-{
-  using ET.Api.Models.Enums;
-  using ET.Api.Models.Investors;
-  using ET.Api.Services;
-  using ET.Lib.Investors;
-  using System;
-  using System.Collections.Generic;
-  using System.Data;
-  using System.Linq;
-  using System.Net;
-  using System.Web.Http;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Net;
+using System.Web.Http;
+using ET.Api.Models.Enums;
+using ET.Api.Models.Investors;
+using ET.Api.Services;
+using ET.Lib.Investors;
 
+namespace ET.Api.Controllers
+{
   [RoutePrefix("api/investor")]
   public class InvestorController : APIControllerBase<ET.Lib.Investors.Investor, ET.Lib.Investors.InvestorList, Models.Investor>
   {
@@ -94,7 +94,9 @@
         EmailAddress = Investor.EmailAddress,
         CellNo = Investor.CellNo,
         IDNo = Investor.IDNo,
+        PassportCountryOfIssueID = Investor.PassportCountryOfIssueID,
         BirthDate = Investor.BirthDate,
+        OTPMethod = (int)Investor.InvestorCommunicationPreferenceList.GetItemByType((int)ET.Lib.CommonData.Enums.CommunicationTypes.OTP).CommunicationPreferenceTypeID,
 
         InvestorFICAStatusIdentity = Investor.InvestorFICAStatusIDIdentity,
         IdentityStatusReason = Investor.IdentityFailedReason,
@@ -120,7 +122,10 @@
           TaxNumber = Investor.TaxNumber,
           DocumentId = Investor.TaxDocumentID,
           InvestorForeignTaxes = Investor.InvestorForeignTaxList.ConvertToApiList()
-        }
+        },
+        ExternalRegistrationID = Investor.ExternalRegistrationID,
+        ExternalRegistrationStepID = Investor.ExternalRegistrationStepID,
+        WorkflowID = ET.Lib.CommonData.Lists.InvestorTypeList.Where(c => c.InvestorTypeID == Investor.InvestorTypeID).FirstOrDefault().WorkflowID
       };
 
       var activeAccounts = Investor.InvestorBankDetailList.Where(c => !c.OldInd);
@@ -313,6 +318,7 @@
         investor.InvestorFICAStatusIDTaxNumber = InvestorModel.InvestorFICAStatusTaxNumber;
         investor.TaxFailedReason = InvestorModel.TaxStatusReason;
         investor.InvestorTypeID = InvestorModel.InvestorTypeID;
+        investor.ExternalRegistrationStepID = InvestorModel.ExternalRegistrationStepID;
 
         var response = new APIResponse();
         Singular.SaveHelper Save = investor.TrySave(typeof(InvestorList));
@@ -359,11 +365,11 @@
     /// </summary>
     [System.Web.Mvc.HttpGet]
     [Route("get-investor-address-details")]
-    public Models.InvestorAddressDetail GetInvestorAddressDetails()
+    public Models.Investors.InvestorAddressDetail GetInvestorAddressDetails()
     {
 
       var investor = Investor.GetInvestorNoChildren() ?? throw new Exception("Investor not found");
-      var investorModel = new Models.InvestorAddressDetail()
+      var investorModel = new Models.Investors.InvestorAddressDetail()
       {
         AddressLine1 = investor.AddressLine1,
         AddressLine2 = investor.AddressLine2,
@@ -400,6 +406,7 @@
       investor.Suburb = addressDetail.Suburb;
       investor.PostalCode = addressDetail.PostalCode;
       investor.ProvinceID = addressDetail.ProvinceID;
+      investor.CountryID = addressDetail.CountryID;
 
       var file = Lib.Documents.DocumentHelper.GetInvestorDocument(command.DocumentId);
 
@@ -407,9 +414,9 @@
       investorDocument.DocumentID = file.DocumentID;
       investorDocument.DocumentTypeID = (int)DocumentType.ProofOfAddress;
 
-      investor = investor.Save();
+      APIHelpers.AssertSaveResult(investor.TrySave());
 
-      this.VerifyFicaDocument(file, DocumentType.Identity);
+      this.VerifyFicaDocument(file, DocumentType.ProofOfAddress);
     }
 
     /// <summary>
@@ -417,7 +424,7 @@
     /// </summary>
     [HttpPut]
     [Route("bank-details")]
-    public void UpdateInvestorBankDetail([FromBody()] List<Models.InvestorBankDetail> bankDetails)
+    public void UpdateInvestorBankDetail([FromBody()] List<Models.Investors.InvestorBankDetail> bankDetails)
     {
       var investor = Investor.GetInvestorNoChildren() ?? throw new ArgumentNullException("Investor not found");
 
@@ -428,7 +435,7 @@
           throw new Models.InvalidDomainOperationException("Investor id must match the users selected investor id.");
         }
 
-        var investorBankDetail = new InvestorBankDetail()
+        var investorBankDetail = new Lib.Investors.InvestorBankDetail()
         {
           BankID = bankDetail.BankID,
           FirstName = bankDetail.IsThirdParty ? bankDetail.FirstName : investor.FirstName,
@@ -451,7 +458,7 @@
         investor.InvestorBankDetailList.Add(investorBankDetail);
       }
 
-      investor = investor.Save();
+      APIHelpers.AssertSaveResult(investor.TrySave());
     }
 
     /// <summary>
@@ -459,7 +466,7 @@
     /// </summary>
     [HttpPut]
     [Route("tax-details")]
-    public void UpdateInvestorTaxDetail([FromBody] Models.InvestorTaxDetail taxDetail)
+    public void UpdateInvestorTaxDetail([FromBody] Models.Investors.InvestorTaxDetail taxDetail)
     {
       // Need the full investor with child lists in order to add / update / delete foreign tax details.
       var investor = Investor.GetInvestor() ?? throw new Exception("Investor not found");
@@ -479,7 +486,7 @@
         investorDocument.DocumentID = taxDoc.DocumentID;
       }
 
-      investor = investor.Save();
+      APIHelpers.AssertSaveResult(investor.TrySave());
 
       if (taxDoc != null)
       {
@@ -507,8 +514,8 @@
       investor.Gender = command.Gender != null ? command.Gender.ToString() : string.Empty;
       investor.BirthDate = command.BirthDate;
       investor.IDNo = command.IdNo;
-      investor.CountryID = command.CountryId != null ? command.CountryId : (int)ET.Lib.CommonData.Enums.Country.SouthAfrica;
-      
+      investor.PassportCountryOfIssueID = command.CountryId != 0 ? command.CountryId : (int)ET.Lib.CommonData.Enums.Country.SouthAfrica;
+
       Singular.Documents.Document file;
 
       if (command.AdditionalDocumentId is null)
@@ -525,7 +532,7 @@
       investorDocument.DocumentID = file.DocumentID;
       investorDocument.DocumentTypeID = (int)DocumentType.Identity;
 
-      investor = investor.Save();
+      APIHelpers.AssertSaveResult(investor.TrySave());
 
       this.VerifyFicaDocument(file, DocumentType.Identity);
     }
@@ -545,5 +552,25 @@
         }
       }
     }
+
+    /// <summary>
+    /// This methods returns the current logged in Investor's details needed for the OTP.
+    /// </summary>
+    [HttpGet]
+    [Route("GetInvestorOTPDetails")]
+    public Models.Investors.InvestorOTPDetails GetInvestorOTPDetails()
+    {
+      var Investor = Lib.Investors.Investor.GetInvestor();
+
+      var InvestorModel = new Models.Investors.InvestorOTPDetails()
+      {
+        EmailAddress = Investor.EmailAddress,
+        CellNo = Investor.CellNo,
+        OTPMethod = (int)Investor.InvestorCommunicationPreferenceList.GetItemByType((int)ET.Lib.CommonData.Enums.CommunicationTypes.OTP).CommunicationPreferenceTypeID,
+      };
+
+      return InvestorModel;
+    }
+
   }
 }

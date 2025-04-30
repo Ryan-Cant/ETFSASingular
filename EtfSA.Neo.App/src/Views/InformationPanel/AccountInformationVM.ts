@@ -1,7 +1,7 @@
 import {  EnumHelper, ITaskRunner, NeoModel } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
-import InvestorBankDetail from "../../Models/Base/InvestorBankDetail";
-import InvestorTaxDetail from "../../Models/Base/InvestorTaxDetail";
+import InvestorBankDetail from "../../Models/Investors/InvestorBankDetail";
+import InvestorTaxDetail from "../../Models/Investors/InvestorTaxDetail";
 import { FicaStatus } from "../../Models/Enums/FicaStatus";
 import { NotificationDuration } from "../../Models/Enums/NotificationDuration";
 import UpdateAddressCommand from "../../Models/Investors/UpdateAddressCommand";
@@ -33,7 +33,8 @@ export default class AccountInformationVM extends Views.ViewModelBase {
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
-        public portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient)) {
+        public portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
+        public appDataCache = AppService.get(Types.Services.AppDataCache)) {
         super();
     }
 
@@ -131,6 +132,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
                 }
                 this.appInvestorData.clearFicaStatuses();
                 this.editBankDetail = null;
+                this.appInvestorData.refetchInvestor();
                 this.notifications.addSuccess("Bank details", "Your bank details have been updated.", NotificationDuration.Standard);
             }
         });

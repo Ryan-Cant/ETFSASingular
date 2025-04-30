@@ -9,6 +9,7 @@ import RouteView from './App/Components/RouteView';
 import Footer from './App/Components/Footer';
 import { AppService, Types } from './Services/AppService';
 import AppLayout from './Services/AppLayout';
+import OTPModal from "./App/Components/OTPModal";
 
 @observer
 export default class App extends React.Component {
@@ -58,6 +59,7 @@ export default class App extends React.Component {
                     <Neo.ModalContainer />
                     <Neo.ToastContainer notificationStore={NotifyUtils.store} />
                     <Neo.TooltipProvider />
+                    <OTPModal />
                 </div>
             </main>
         );

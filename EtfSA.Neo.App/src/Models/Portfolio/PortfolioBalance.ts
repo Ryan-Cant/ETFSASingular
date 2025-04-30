@@ -14,6 +14,9 @@ export class PortfolioBalance extends ApiModelBase {
     public cashAvailable: number = 0.0;
 
     @Attributes.Float()
+    public cashReserved: number = 0.0;
+
+    @Attributes.Float()
     public totalBalance: number = 0.0;
 
     @Attributes.Float()
@@ -31,6 +34,9 @@ export class PortfolioBalance extends ApiModelBase {
 
     @Attributes.Float()
     public netContributions: number = 0.0;
+
+    @Attributes.Float()
+    public currentTaxYearContributions: number = 0.0;
 
     public instruments = new List(PortfolioInstrumentBalance);
 
@@ -57,6 +63,8 @@ export class PortfolioBalance extends ApiModelBase {
 export class PortfolioInstrumentBalance extends ApiModelBase {
 
     public instrument: string = "";
+
+    public instrumentID: number = 0;
 
     public instrumentCode: string = "";
 
@@ -104,10 +112,24 @@ export class PortfolioInstrumentBalance extends ApiModelBase {
 
     public instrumentProviderId: number | null = null;
 
+    public isCashInstrument: boolean = false;
+
+    public isTradeable: boolean = true;
+
+    public isModelPortfolio: boolean = false;
+
+    public hasGraphDataAvailable: boolean = true;
+
+    public underlyingInstrumentsCount: number = 0;
+
     // Client only properties / methods
 
     public get valueInclPending() {
         return this.valueTotal + this.valuePending;
+    }
+
+    public get availableValueInclPending() {
+        return this.valueAvailable + this.valuePending;
     }
 
     protected addBusinessRules(rules: Validation.Rules<this>) {

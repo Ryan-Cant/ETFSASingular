@@ -2,6 +2,9 @@
 Imports Csla.Data
 Imports System.ComponentModel.DataAnnotations
 Imports ET.Lib.Investors.ReadOnly
+Imports ET.Lib.CommonData.Enums
+Imports ET.Api.Models
+Imports ET.Lib.Integration
 
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
@@ -12,6 +15,7 @@ Namespace Investors
   <Serializable()>
   Public Class Investor
     Inherits ETBusinessBase(Of Investor)
+    Implements ITauInvestor
 
 #Region " Properties and Methods "
 
@@ -22,18 +26,18 @@ Namespace Investors
     ''' Gets the ID value
     ''' </summary>
     <Display(AutoGenerateField:=False), Key>
-    Public ReadOnly Property InvestorID() As Integer
+    Public ReadOnly Property InvestorID() As Integer Implements ITauInvestor.InvestorID
       Get
         Return GetProperty(InvestorIDProperty)
       End Get
     End Property
 
-    Public Shared UserIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.UserID, "User", 0)
+    Public Shared UserIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.UserID, "User", 0)
     ''' <summary>
     ''' Gets the User value
     ''' </summary>
     <Display(Name:="User", Description:="")>
-    Public ReadOnly Property UserID() As Integer
+    Public ReadOnly Property UserID() As Integer?
       Get
         Return GetProperty(UserIDProperty)
       End Get
@@ -47,7 +51,7 @@ Namespace Investors
     <Display(Name:="First Name", Description:=""),
     StringLength(50, ErrorMessage:="First Name cannot be more than 50 characters"),
     Required(ErrorMessage:="First Name required")>
-    Public Property FirstName() As String
+    Public Property FirstName() As String Implements ITauInvestor.FirstName
       Get
         Return GetProperty(FirstNameProperty)
       End Get
@@ -63,7 +67,7 @@ Namespace Investors
     <Display(Name:="Surname", Description:=""),
     StringLength(50, ErrorMessage:="Surname cannot be more than 50 characters"),
     Required(ErrorMessage:="Surname required")>
-    Public Property Surname() As String
+    Public Property Surname() As String Implements ITauInvestor.Surname
       Get
         Return GetProperty(SurnameProperty)
       End Get
@@ -79,7 +83,7 @@ Namespace Investors
     <Display(Name:="Email Address", Description:="The email address for this particular user"),
     Required(ErrorMessage:="Email Address required"),
     StringLength(255, ErrorMessage:="Email Address cannot be more than 255 characters")>
-    Public Property EmailAddress() As String
+    Public Property EmailAddress() As String Implements ITauInvestor.EmailAddress
       Get
         Return GetProperty(EmailAddressProperty)
       End Get
@@ -108,7 +112,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Cell No", Description:=""),
     StringLength(20, ErrorMessage:="Cell No cannot be more than 20 characters")>
-    Public Property CellNo() As String
+    Public Property CellNo() As String Implements ITauInvestor.CellNo
       Get
         Return GetProperty(CellNoProperty)
       End Get
@@ -123,7 +127,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="ID No", Description:=""),
     StringLength(13, ErrorMessage:="ID No cannot be more than 13 characters")>
-    Public Property IDNo() As String
+    Public Property IDNo() As String Implements ITauInvestor.IDNo
       Get
         Return GetProperty(IDNoProperty)
       End Get
@@ -133,6 +137,19 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared PassportCountryOfIssueIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.PassportCountryOfIssueID, "Passport country of issue", Nothing)
+    ''' <summary>
+    ''' Gets and sets the Passport Country of Issue ID value
+    ''' </summary>
+    <Display(Name:="Country of issue", Description:=""), DataAnnotations.DropDownWeb(GetType(Maintenance.ROCountryList))>
+    Public Property PassportCountryOfIssueID() As Integer? Implements ITauInvestor.PassportCountryOfIssueID
+      Get
+        Return GetProperty(PassportCountryOfIssueIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(PassportCountryOfIssueIDProperty, Value)
+      End Set
+    End Property
 
     Public Shared TitleProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Title, "Title", "")
     ''' <summary>
@@ -140,7 +157,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Title", Description:=""),
     StringLength(20, ErrorMessage:="Title cannot be more than 20 characters")>
-    Public Property Title() As String
+    Public Property Title() As String Implements ITauInvestor.Title
       Get
         Return GetProperty(TitleProperty)
       End Get
@@ -155,7 +172,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Gender", Description:=""),
     StringLength(20, ErrorMessage:="Gender cannot be more than 20 characters")>
-    Public Property Gender() As String
+    Public Property Gender() As String Implements ITauInvestor.Gender
       Get
         Return GetProperty(GenderProperty)
       End Get
@@ -169,7 +186,7 @@ Namespace Investors
     ''' Gets and sets the Birth Date value
     ''' </summary>
     <Display(Name:="Birth Date", Description:="")>
-    Public Property BirthDate As DateTime?
+    Public Property BirthDate As DateTime? Implements ITauInvestor.BirthDate
       Get
         Return GetProperty(BirthDateProperty)
       End Get
@@ -200,7 +217,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Tax Number", Description:=""),
     StringLength(10, ErrorMessage:="Tax Number cannot be more than 10 characters")>
-    Public Property TaxNumber() As String
+    Public Property TaxNumber() As String Implements ITauInvestor.TaxNumber
       Get
         Return GetProperty(TaxNumberProperty)
       End Get
@@ -214,7 +231,7 @@ Namespace Investors
     ''' Gets and sets the Country ID value
     ''' </summary>
     <Display(Name:="Country", Description:=""), DataAnnotations.DropDownWeb(GetType(Maintenance.ROCountryList))>
-    Public Property CountryID() As Integer?
+    Public Property CountryID() As Integer? Implements ITauInvestor.CountryID
       Get
         Return GetProperty(CountryIDProperty)
       End Get
@@ -228,7 +245,7 @@ Namespace Investors
     ''' Gets and sets the Province value
     ''' </summary>
     <Display(Name:="Province", Description:="South African Province from the Provinces table."), Singular.DataAnnotations.DropDownWeb(GetType(Maintenance.ROProvinceList))>
-    Public Property ProvinceID() As Integer?
+    Public Property ProvinceID() As Integer? Implements ITauInvestor.ProvinceID
       Get
         Return GetProperty(ProvinceIDProperty)
       End Get
@@ -243,7 +260,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Building or complex", Description:=""),
     StringLength(100, ErrorMessage:="Building or complex cannot be more than 100 characters")>
-    Public Property AddressLine1() As String
+    Public Property AddressLine1() As String Implements ITauInvestor.AddressLine1
       Get
         Return GetProperty(AddressLine1Property)
       End Get
@@ -258,7 +275,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Street address 1", Description:=""),
     StringLength(100, ErrorMessage:="Street address 1 cannot be more than 100 characters")>
-    Public Property AddressLine2() As String
+    Public Property AddressLine2() As String Implements ITauInvestor.AddressLine2
       Get
         Return GetProperty(AddressLine2Property)
       End Get
@@ -273,7 +290,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Street address 2", Description:=""),
     StringLength(100, ErrorMessage:="Street address 2 cannot be more than 100 characters")>
-    Public Property AddressLine3() As String
+    Public Property AddressLine3() As String Implements ITauInvestor.AddressLine3
       Get
         Return GetProperty(AddressLine3Property)
       End Get
@@ -288,7 +305,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="City", Description:=""),
     StringLength(100, ErrorMessage:="City cannot be more than 100 characters")>
-    Public Property City() As String
+    Public Property City() As String Implements ITauInvestor.City
       Get
         Return GetProperty(CityProperty)
       End Get
@@ -303,7 +320,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Suburb", Description:=""),
     StringLength(100, ErrorMessage:="Suburb cannot be more than 100 characters")>
-    Public Property Suburb() As String
+    Public Property Suburb() As String Implements ITauInvestor.Suburb
       Get
         Return GetProperty(SuburbProperty)
       End Get
@@ -318,7 +335,7 @@ Namespace Investors
     ''' </summary>
     <Display(Name:="Postal Code", Description:=""),
     StringLength(20, ErrorMessage:="Postal Code cannot be more than 20 characters")>
-    Public Property PostalCode() As String
+    Public Property PostalCode() As String Implements ITauInvestor.PostalCode
       Get
         Return GetProperty(PostalCodeProperty)
       End Get
@@ -404,8 +421,6 @@ Namespace Investors
       End Set
     End Property
 
-
-
     Public Shared ReadyToInvestProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ReadyToInvest, "Fica Verified")
     ''' <summary>
     ''' Gets and sets the Ready To Invest value
@@ -443,8 +458,6 @@ Namespace Investors
         SetProperty(tim_idProperty, Value)
       End Set
     End Property
-
-
 
     Public Shared OriginalIDNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.OriginalIDNo, "ID No", "")
     ''' <summary>
@@ -522,7 +535,7 @@ Namespace Investors
     ''' Gets and sets the ID Type ID value
     ''' </summary>
     <Display(Name:="ID Type", Description:="Determines what type of ID the investor has"), DataAnnotations.DropDownWeb(GetType(ET.Api.Models.Enums.IDType))>
-    Public Property IDTypeID() As Integer
+    Public Property IDTypeID() As Integer Implements ITauInvestor.IDTypeID
       Get
         Return GetProperty(IDTypeIDProperty)
       End Get
@@ -536,7 +549,7 @@ Namespace Investors
     ''' Gets and sets the Foreign Investor value
     ''' </summary>
     <Display(Name:="Requires investment advice", Description:="Determines if the investor requires investment advice")>
-    Public Property RequiresInvestmentAdvice() As Boolean
+    Public Property RequiresInvestmentAdvice() As Boolean Implements ITauInvestor.RequiresInvestmentAdvice
       Get
         Return GetProperty(RequiresInvestmentAdviceProperty)
       End Get
@@ -566,6 +579,17 @@ Namespace Investors
       End Get
     End Property
 
+    Public Shared MainCommunicationPreferenceTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.MainCommunicationPreferenceTypeID)
+    <Display(Name:="Main Communication Preference Type"), Singular.DataAnnotations.DropDownWeb(GetType(CommunicationPreferenceType), OnItemSelectJSFunction:="ShowComTypeChangeDiag()")>
+    Public Property MainCommunicationPreferenceTypeID() As Integer?
+      Get
+        Return GetProperty(MainCommunicationPreferenceTypeIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(MainCommunicationPreferenceTypeIDProperty, Value)
+      End Set
+    End Property
+
     Public Shared ImportNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.ImportName, "Import name", "")
     ''' <summary>
     ''' Gets the Import Name
@@ -576,11 +600,71 @@ Namespace Investors
       End Get
     End Property
 
-    Private _Username As String
-    Public ReadOnly Property Username As String
+    Public Shared UserNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.UserName, "User Name", "")
+    ''' <summary>
+    ''' Gets and sets the UserName
+    ''' </summary>
+    <StringLength(100, ErrorMessage:="Username cannot be more than 100 characters")>
+    Public Property UserName() As String
       Get
-        Return _Username
+        Return GetProperty(UserNameProperty)
       End Get
+      Set(ByVal Value As String)
+        SetProperty(UserNameProperty, Value)
+      End Set
+    End Property
+
+    Public Shared IsInvestmentAdviceDocumentAuthorisedProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.IsInvestmentAdviceDocumentAuthorised, "Is Investment Advice Document Authorised?")
+    ''' <summary>
+    ''' Gets the Is Investment Advice Document Authorised value
+    ''' </summary>
+    <ComponentModel.Browsable(False)>
+    Public ReadOnly Property IsInvestmentAdviceDocumentAuthorised() As Boolean Implements ITauInvestor.IsInvestmentAdviceDocumentAuthorised
+      Get
+        Throw New NotImplementedException()
+      End Get
+    End Property
+
+    Public Shared InactiveProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.Inactive)
+    ''' <summary>
+    ''' Gets and sets the Inactive value
+    ''' </summary>
+    <Display(Name:="Inactive")>
+    Public Property Inactive() As Boolean
+      Get
+        Return GetProperty(InactiveProperty)
+      End Get
+      Set(ByVal Value As Boolean)
+        SetProperty(InactiveProperty, Value)
+      End Set
+    End Property
+
+    Public Shared ExternalRegistrationIDProperty As PropertyInfo(Of Guid) = RegisterProperty(Function(c) c.ExternalRegistrationID, "External Registration ID", Guid.Empty)
+    ''' <summary>
+    ''' Gets and Sets the External Registration ID, currently used with KYCDD Registration
+    ''' </summary>
+    <Display(Name:="External Registration ID", Description:="")>
+    Public Property ExternalRegistrationID() As Guid
+      Get
+        Return GetProperty(ExternalRegistrationIDProperty)
+      End Get
+      Set(ByVal Value As Guid)
+        SetProperty(ExternalRegistrationIDProperty, Value)
+      End Set
+    End Property
+
+    Public Shared ExternalRegistrationStepIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.ExternalRegistrationStepID)
+    ''' <summary>
+    ''' Gets and sets the External Registration Step ID value, currently used with KYCDD Registration
+    ''' </summary>
+    <Display(Name:="ExternalRegistrationStep")>
+    Public Property ExternalRegistrationStepID() As Integer?
+      Get
+        Return GetProperty(ExternalRegistrationStepIDProperty)
+      End Get
+      Set(ByVal Value As Integer?)
+        SetProperty(ExternalRegistrationStepIDProperty, Value)
+      End Set
     End Property
 
 #End Region
@@ -623,7 +707,7 @@ Namespace Investors
 
     Public Shared InvestorForeignTaxListProperty As PropertyInfo(Of InvestorForeignTaxList) = RegisterProperty(Of InvestorForeignTaxList)(Function(c) c.InvestorForeignTaxList, "Investor Foreign Tax List")
 
-    Public ReadOnly Property InvestorForeignTaxList() As InvestorForeignTaxList
+    Public ReadOnly Property InvestorForeignTaxList() As InvestorForeignTaxList Implements ITauInvestor.InvestorForeignTaxList
       Get
         If GetProperty(InvestorForeignTaxListProperty) Is Nothing Then
           LoadProperty(InvestorForeignTaxListProperty, InvestorForeignTaxList.NewInvestorForeignTaxList())
@@ -643,7 +727,7 @@ Namespace Investors
     End Property
 
     Public Shared ROPortfolioListProperty As PropertyInfo(Of ROPortfolioList) = RegisterProperty(Of ROPortfolioList)(Function(c) c.ROPortfolioList, "RO Portfolio List")
-    Public ReadOnly Property ROPortfolioList() As ROPortfolioList
+    Public ReadOnly Property ROPortfolioList() As ROPortfolioList Implements ITauInvestor.ROPortfolioList
       Get
         If GetProperty(ROPortfolioListProperty) Is Nothing Then
           LoadProperty(ROPortfolioListProperty, ROPortfolioList.NewROPortfolioList())
@@ -672,24 +756,385 @@ Namespace Investors
       SetProperty(InvestorStatusIDProperty, InvestorStatusID)
     End Sub
 
-    Public Shared Sub UpdateInvestorStatusHistory()
-      ' Run proc to check if Status has changed. If status has changed this proc will insert a new status history record
-      Try
+    Public Shared Sub UpdateInvestorStatusHistory(Optional InvestorID As Integer? = Nothing)
 
-        If Security.ETWebSecurity.CurrentIdentity.InvestorID IsNot Nothing Then
-          Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
-          'TODO: Remove the below once forms authentication has been implemented in Neo
-          cProc.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
-          'cProc.FetchType = CommandProc.FetchTypes.DataRow
-          cProc = cProc.Execute()
+      Dim resolvedInvestorID As Integer? = Security.ETWebSecurity.CurrentIdentity?.InvestorID
+      If resolvedInvestorID Is Nothing Then
+        resolvedInvestorID = InvestorID
+      ElseIf InvestorID IsNot Nothing Then
+        Throw New Exception("InvestorID cannot be passed in when the current user is logged in.")
+      End If
 
-          'LoadProperty(InvestorStatusIDProperty, cProc.DataRowValue)
+      If resolvedInvestorID IsNot Nothing Then
+        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
+        cProc.Parameters.AddWithValue("@InvestorID", resolvedInvestorID)
+        cProc.Execute()
+      End If
+
+    End Sub
+
+    Public Sub UpdateInvestorPersonalInformation(KYCDDInvestor As KYCDDInvestor)
+      FirstName = KYCDDInvestor.GivenName
+      Surname = KYCDDInvestor.FamilyName
+      EmailAddress = KYCDDInvestor.Email
+      CellNo = KYCDDInvestor.CellNumber
+      IDNo = KYCDDInvestor.NationalID
+      Title = KYCDDInvestor.Title
+      Gender = KYCDDInvestor.Sex
+      BirthDate = KYCDDInvestor.Birthday
+      TaxNumber = KYCDDInvestor.IncomeTaxNumber
+      AddressLine1 = KYCDDInvestor.PhysicalAddressLine1
+      AddressLine2 = KYCDDInvestor.PhysicalAddressLine2
+      AddressLine3 = KYCDDInvestor.PhysicalAddressLine3
+      PostalCode = KYCDDInvestor.PhysicalPostalCode
+      City = KYCDDInvestor.PhysicalCity
+      ProvinceID = ET.Lib.CommonData.Lists.ProvinceList _
+        .FirstOrDefault(Function(c) c.ProvinceName.ToLower() = KYCDDInvestor.PhysicalProvince.ToLower())?.ProvinceID
+      CountryID = ET.Lib.CommonData.Lists.ROCountryList _
+        .FirstOrDefault(Function(c) c.ISOCode.ToLower() = KYCDDInvestor.PhysicalCountry.ToLower())?.CountryID
+      Suburb = KYCDDInvestor.PhysicalSuburb
+
+      If ProvinceID Is Nothing OrElse CountryID Is Nothing Then
+        Singular.Web.WebError.LogError("KYCDDController", "", "Province or Country not found", KYCDDInvestor.PhysicalProvince, KYCDDInvestor.PhysicalCountry)
+      End If
+
+    End Sub
+
+    Public Sub UpdateInvestorBankDetails(KYCDDInvestor As KYCDDInvestor)
+      Dim investorDocs = ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(InvestorID)
+
+      If Not String.IsNullOrEmpty(KYCDDInvestor.BankAccountNumber) AndAlso
+        investorDocs.Any(Function(c) c.DocumentTypeID = CType(CommonData.Enums.DocumentType.ID, Integer)) Then
+
+        Dim investorBankDetail As New InvestorBankDetail() With {
+          .BankID = ET.Lib.CommonData.Lists.BankList _
+              .FirstOrDefault(Function(c) c.BankName.ToLower() = KYCDDInvestor.BankName.ToLower())?.BankID,
+          .FirstName = KYCDDInvestor.BankAccountHolder,
+          .BankAccountTypeID = ET.Lib.CommonData.Lists.BankAccountTypeList _
+              .FirstOrDefault(Function(c) c.BankAccountTypeName.ToLower() = KYCDDInvestor.AccountType.ToLower())?.BankAccountTypeID,
+          .BranchCode = KYCDDInvestor.BankBranchCode.Replace(" ", ""),
+          .AccountNo = KYCDDInvestor.BankAccountNumber.Replace(" ", ""),
+          .BankDetailVerificationType = CommonData.Enums.BankDetailVerificationType.KYCDD
+        }
+
+        If investorBankDetail.BankID IsNot Nothing AndAlso
+          Not String.IsNullOrEmpty(investorBankDetail.FirstName) AndAlso
+          investorBankDetail.BankAccountTypeID IsNot Nothing AndAlso
+          Not String.IsNullOrEmpty(investorBankDetail.BranchCode) Then
+
+          Dim exists As Boolean = InvestorBankDetailList.Any(Function(existing) _
+            existing.BankID = investorBankDetail.BankID AndAlso
+            String.Equals(StringHelper.NormalizeSpaces(existing.AccountName), investorBankDetail.FirstName, StringComparison.OrdinalIgnoreCase) AndAlso
+            existing.BankAccountTypeID = investorBankDetail.BankAccountTypeID AndAlso
+            existing.BranchCode = investorBankDetail.BranchCode AndAlso
+            existing.AccountNo = investorBankDetail.AccountNo)
+
+          If Not exists Then
+            InvestorBankDetailList.Add(investorBankDetail)
+          End If
+        Else
+          Singular.Web.WebError.LogError("KYCDDController", "", "Bank details not saved", KYCDDInvestor.BankName, KYCDDInvestor.AccountType)
         End If
+      End If
 
-      Catch ex As Exception
-        Throw ex
-      End Try
+    End Sub
 
+    Public Sub UpdateInvestorThirdPartyBankDetails(KYCDDInvestor As KYCDDInvestor)
+      If KYCDDInvestor.ThirdPartyBankDetails IsNot Nothing Then
+        Dim kycddThirdPartyBank = KYCDDInvestor.ThirdPartyBankDetails.FirstOrDefault()
+
+        Dim thirdpartyBankDetail As New InvestorBankDetail() With {
+          .BankID = ET.Lib.CommonData.Lists.BankList _
+              .FirstOrDefault(Function(c) c.BankName.ToLower() = kycddThirdPartyBank.BankName?.ToLower())?.BankID,
+          .FirstName = kycddThirdPartyBank.BankAccountHolder,
+          .BankAccountTypeID = ET.Lib.CommonData.Lists.BankAccountTypeList _
+              .FirstOrDefault(Function(c) c.BankAccountTypeName.ToLower() = kycddThirdPartyBank.AccountType?.ToLower())?.BankAccountTypeID,
+          .BranchCode = kycddThirdPartyBank.BankBranchCode?.Replace(" ", ""),
+          .AccountNo = kycddThirdPartyBank.BankAccountNumber?.Replace(" ", ""),
+          .ThirdPartyIDNo = kycddThirdPartyBank.NationalID,
+          .BankDetailVerificationType = CommonData.Enums.BankDetailVerificationType.KYCDD
+        }
+
+        If thirdpartyBankDetail.BankID IsNot Nothing AndAlso
+           Not String.IsNullOrEmpty(thirdpartyBankDetail.FirstName) AndAlso
+           thirdpartyBankDetail.BankAccountTypeID IsNot Nothing AndAlso
+           Not String.IsNullOrEmpty(thirdpartyBankDetail.BranchCode) AndAlso
+           Not String.IsNullOrEmpty(thirdpartyBankDetail.ThirdPartyIDNo) Then
+
+          Dim exists As Boolean = InvestorBankDetailList.Any(Function(existing) _
+              existing.BankID = thirdpartyBankDetail.BankID AndAlso
+              String.Equals(StringHelper.NormalizeSpaces(existing.AccountName), thirdpartyBankDetail.FirstName, StringComparison.OrdinalIgnoreCase) AndAlso
+              existing.BankAccountTypeID = thirdpartyBankDetail.BankAccountTypeID AndAlso
+              existing.BranchCode = thirdpartyBankDetail.BranchCode AndAlso
+              existing.AccountNo = thirdpartyBankDetail.AccountNo AndAlso
+              existing.ThirdPartyIDNo = thirdpartyBankDetail.ThirdPartyIDNo)
+
+          If Not exists Then
+            InvestorBankDetailList.Add(thirdpartyBankDetail)
+          End If
+
+          If kycddThirdPartyBank.ThirdPartyBankingDocument IsNot Nothing Then
+            InvestorIntegration.DownloadAndSaveKYCDDDocument(
+                kycddThirdPartyBank.ThirdPartyBankingDocument.Link,
+                kycddThirdPartyBank.ThirdPartyBankingDocument.Name,
+                InvestorID,
+                DocumentType.ThirdPartyDebitOrderAuthority)
+          End If
+        Else
+          Singular.Web.WebError.LogError("KYCDDController", "Third Party Bank details not saved",
+              $"ID no is null? {String.IsNullOrEmpty(kycddThirdPartyBank.NationalID)}",
+              kycddThirdPartyBank.BankName,
+              kycddThirdPartyBank.AccountType)
+        End If
+      End If
+    End Sub
+
+    Public Sub HandleInvestorForeignTax(KYCDDInvestor As KYCDDInvestor)
+      If Not String.IsNullOrEmpty(KYCDDInvestor.RegisteredForTaxInAnotherCountry) Then
+        If KYCDDInvestor.RegisteredForTaxInAnotherCountry.Equals("yes", StringComparison.OrdinalIgnoreCase) Then
+          Dim investorTaxRegisteredCountry = CommonData.Lists.ROCountryList _
+              .FirstOrDefault(Function(c) c.ISOCode.ToLower() = KYCDDInvestor.TaxRegisteredCountry.ToLower())
+
+          If investorTaxRegisteredCountry Is Nothing Then
+            Web.WebError.LogError("KYCDDController", "", "Foreign Tax details not saved", "Country not found", KYCDDInvestor.TaxRegisteredCountry)
+            Throw New Exception("Foreign Tax details not saved, Country not found")
+          Else
+            Dim exists As Boolean = InvestorForeignTaxList.Any(Function(foreignTax) _
+                foreignTax.CountryID = investorTaxRegisteredCountry.CountryID AndAlso
+                foreignTax.TaxNumber = KYCDDInvestor.ForeignTaxNumber)
+
+            If Not exists Then
+              Dim investorForeignTax As New InvestorForeignTax() With {
+                .CountryID = investorTaxRegisteredCountry.CountryID,
+                .TaxNumber = KYCDDInvestor.ForeignTaxNumber
+              }
+
+              InvestorForeignTaxList.Add(investorForeignTax)
+            End If
+          End If
+        Else
+          InvestorForeignTaxList.Clear()
+        End If
+      End If
+    End Sub
+
+    Public Sub CreateInvestorPortfolios(KYCDDInvestor As KYCDDInvestor)
+      If KYCDDInvestor.PortfolioTypesSelection IsNot Nothing Then
+
+        Dim investorPortfolioList = ET.Lib.Investors.PortfolioList.GetPortfolioList(InvestorID)
+
+        Dim requiredPortfolioTypesIndividual = {
+          CommonData.Enums.PortfolioType.TaxFree,
+          CommonData.Enums.PortfolioType.Discretionary
+        }
+
+        For Each portfolioType In requiredPortfolioTypesIndividual
+          ' Check if investor has selected the relevant portfolio and create it
+          If Not investorPortfolioList.Any(Function(p) p.PortfolioTypeID = CInt(portfolioType)) AndAlso
+             KYCDDInvestor.PortfolioTypesSelection.Any(Function(c) StringHelper.CompareIgnoreCaseAndSpaces(c.ToString(), portfolioType.ToString())) Then
+
+            Dim newPortfolio As New ET.Lib.Investors.Portfolio With {
+              .InvestorID = InvestorID,
+              .PortfolioTypeID = CInt(portfolioType)
+            }
+
+            newPortfolio.TrySave(GetType(ET.Lib.Investors.PortfolioList))
+          End If
+
+        Next
+
+      End If
+    End Sub
+
+    Public Sub HandleAuthorisedRepresentative(KYCDDInvestor As KYCDDInvestor)
+      If KYCDDInvestor.ParentGuardianInformation IsNot Nothing Then
+        ' This means that the registering investor is a minor
+        ' The authorised representative needs to be the investor that can log in and trade on behalf of the minor
+        ' Sets the external registration and User ID of Authorised Representative to that of the minor, to allow parent to log in
+        ' There can only be one authorised representative for a minor
+
+        Dim KYCDDParentGuardian = KYCDDInvestor.ParentGuardianInformation.FirstOrDefault()
+
+        ' check that we have a valid client ID and ID number for the Parent/Guardian - if we have this, we know the entire parent/guardian section was filled in on KYC DD's side 
+        If KYCDDParentGuardian.ClientId <> Guid.Empty AndAlso KYCDDParentGuardian.IDNo IsNot Nothing Then
+          InvestorTypeID = CType(CommonData.Enums.InvestorType.Minor, Integer)
+          ' check if an existing investor exists with the same ID, if so, don't create a new one. Investor link will be created after KYC verification
+          Dim existingRegisteredInvestor = ET.Lib.Investors.InvestorList.GetInvestorList(KYCDDParentGuardian.IDNo).FirstOrDefault()
+
+          If existingRegisteredInvestor Is Nothing Then
+            ' check for an existing linked authorised representative
+            Dim existingAuthorisedRepresentative = InvestorIntegration.GetAuthorisedPersonForInvestor(InvestorID)
+
+            If existingAuthorisedRepresentative Is Nothing Then
+              Dim authorisedRepresentative As New ET.Lib.Investors.Investor With {
+                .FirstName = KYCDDParentGuardian.GivenName,
+                .Surname = KYCDDParentGuardian.FamilyName,
+                .EmailAddress = KYCDDParentGuardian.EmailAddress,
+                .CellNo = KYCDDParentGuardian.CellNumber,
+                .IDNo = KYCDDParentGuardian.IDNo,
+                .InvestorTypeID = CType(CommonData.Enums.InvestorType.Individual, Integer),
+                .Title = KYCDDParentGuardian.Title,
+                .Gender = KYCDDParentGuardian.Sex,
+                .BirthDate = KYCDDParentGuardian.Birthday,
+                .TaxNumber = KYCDDParentGuardian.IncomeTaxNumber,
+                .AddressLine1 = KYCDDParentGuardian.AddressLine1,
+                .AddressLine2 = KYCDDParentGuardian.AddressLine2,
+                .PostalCode = KYCDDParentGuardian.PostalCode,
+                .City = KYCDDParentGuardian.AddressLevel2,
+                .Suburb = KYCDDParentGuardian.AddressLevel4,
+                .ProvinceID = ET.Lib.CommonData.Lists.ProvinceList _
+                  .FirstOrDefault(Function(c) c.ProvinceName.ToLower() = KYCDDParentGuardian.Province.ToLower())?.ProvinceID,
+                .CountryID = ET.Lib.CommonData.Lists.ROCountryList _
+                  .FirstOrDefault(Function(c) c.ISOCode.ToLower() = KYCDDParentGuardian.Country.ToLower())?.CountryID,
+                .ExternalRegistrationID = KYCDDParentGuardian.ClientId
+              }
+
+              authorisedRepresentative.InvestorCommunicationPreferenceList.Add(New ET.Lib.Investors.InvestorCommunicationPreference With {
+                .CommunicationTypeID = CType(CommonData.Enums.CommunicationTypes.OTP, Integer),
+                .CommunicationPreferenceTypeID = CType(CommonData.Enums.CommunicationPreferenceType.Email, Integer)
+              })
+
+              If authorisedRepresentative.ProvinceID Is Nothing OrElse authorisedRepresentative.CountryID Is Nothing Then
+                Singular.Web.WebError.LogError("KYCDDController", "", "Province or Country not found", KYCDDInvestor.PhysicalProvince, KYCDDInvestor.PhysicalCountry)
+              End If
+
+              Dim save = authorisedRepresentative.TrySave(GetType(InvestorList))
+              Dim newAR As ET.Lib.Investors.Investor = CType(save.SavedObject, ET.Lib.Investors.Investor)
+
+              ' Fetch and save Authorised representative's documents
+              InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(newAR, KYCDDParentGuardian.ClientId)
+
+              ' Create the Investor Link
+              Dim InvestorLink As New InvestorLink With {
+                .InvestorID = InvestorID,
+                .LinkedInvestorID = newAR.InvestorID,
+                .IsAuthorisedPerson = True,
+                .Capacity = KYCDDParentGuardian.Capacity
+              }
+
+              InvestorLink.TrySave(GetType(InvestorLinkList))
+
+            Else
+              existingAuthorisedRepresentative.FirstName = KYCDDParentGuardian.GivenName
+              existingAuthorisedRepresentative.Surname = KYCDDParentGuardian.FamilyName
+              existingAuthorisedRepresentative.EmailAddress = KYCDDParentGuardian.EmailAddress
+              existingAuthorisedRepresentative.CellNo = KYCDDParentGuardian.CellNumber
+              existingAuthorisedRepresentative.IDNo = KYCDDParentGuardian.IDNo
+              existingAuthorisedRepresentative.Title = KYCDDParentGuardian.Title
+              existingAuthorisedRepresentative.Gender = KYCDDParentGuardian.Sex
+              existingAuthorisedRepresentative.BirthDate = KYCDDParentGuardian.Birthday
+              existingAuthorisedRepresentative.TaxNumber = KYCDDParentGuardian.IncomeTaxNumber
+              existingAuthorisedRepresentative.AddressLine1 = KYCDDParentGuardian.AddressLine1
+              existingAuthorisedRepresentative.AddressLine2 = KYCDDParentGuardian.AddressLine2
+              existingAuthorisedRepresentative.PostalCode = KYCDDParentGuardian.PostalCode
+              existingAuthorisedRepresentative.City = KYCDDParentGuardian.AddressLevel2
+              existingAuthorisedRepresentative.ProvinceID = ET.Lib.CommonData.Lists.ProvinceList _
+              .FirstOrDefault(Function(c) c.ProvinceName.ToLower() = KYCDDParentGuardian.Province.ToLower()).ProvinceID
+              existingAuthorisedRepresentative.CountryID = ET.Lib.CommonData.Lists.ROCountryList _
+              .FirstOrDefault(Function(c) c.ISOCode.ToLower() = KYCDDParentGuardian.Country.ToLower()).CountryID
+              existingAuthorisedRepresentative.Suburb = KYCDDParentGuardian.AddressLevel4
+
+              If existingAuthorisedRepresentative.ProvinceID Is Nothing OrElse existingAuthorisedRepresentative.CountryID Is Nothing Then
+                Web.WebError.LogError("KYCDDController", "", "Province or Country not found", KYCDDParentGuardian.Province, KYCDDParentGuardian.Country)
+              End If
+
+              existingAuthorisedRepresentative.TrySave(GetType(InvestorList))
+
+              ' Fetch and save Authorised representative's documents
+              InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(existingAuthorisedRepresentative, existingAuthorisedRepresentative.ExternalRegistrationID)
+
+            End If
+          End If
+        End If
+      End If
+
+    End Sub
+
+
+    Public Sub HandleRegistrationStep(KYCDDInvestor As KYCDDInvestor)
+      Select Case KYCDDInvestor.Step.ToLower()
+        Case "incomplete"
+          ExternalRegistrationStepID = CType(ExternalRegistrationStep.Incomplete, Integer)
+
+        Case "awaiting_review"
+          ExternalRegistrationStepID = CType(ExternalRegistrationStep.AwaitingReview, Integer)
+
+          ' Mark all portfolios as accepted
+          Dim investorPortfolioList = PortfolioList.GetPortfolioList(InvestorID)
+          For Each portfolio In investorPortfolioList
+            portfolio.TermsAcceptedDate = DateTime.Now
+          Next
+          investorPortfolioList.TrySave()
+
+        Case "passed"
+          ExternalRegistrationStepID = CType(CommonData.Enums.ExternalRegistrationStep.Passed, Integer)
+          Dim investorDocs = ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(InvestorID)
+
+          For Each doc In investorDocs
+            InvestorIntegration.AuthoriseDocumentFromKYCDD(doc.InvestorDocumentID, CType(ET.Lib.CallCentre.Documents.AuthTypes.Authorised, Integer), "", "", "", 1)
+          Next
+
+          ' Mark as not politically exposed
+          Dim politicalSensitivity As New PoliticalSensitivity With {
+            .InvestorID = InvestorID,
+            .AssociatedInd = False,
+            .IsFromKYCDD = True
+          }
+          PoliticalSensitivityList.Add(politicalSensitivity)
+
+          ' Mark Tax number as verified
+          InvestorFICAStatusIDTaxNumber = CType(InvestorFICAStatus.Approved, Integer)
+          FicaVerified = True
+
+          ' Mark bank details as verified
+          Dim bankDetails = InvestorBankDetailList.FirstOrDefault(Function(c) Not c.OldInd)
+          If bankDetails IsNot Nothing Then
+            bankDetails.BankDetailAuthorisedDate = DateTime.Now
+          End If
+
+          ' Handling of minor And authorised representative
+          ' If the Then investor Is a minor, the authorised representative will be the one that can log In And trade On behalf Of the minor
+          ' Therefore, we ensure the User record Is linked to the authorised representative
+          ' If the Then authorised representative was registered And verified previously, we create the investor link And leave the User record As Is And Set the User On the Minor To inactive
+          ' If the Then authorised representative was created As part Of the KYC DD registration process, we need To move the UserID from the minor's investor record to the authorised representative's investor record
+
+          If InvestorTypeID = CType(CommonData.Enums.InvestorType.Minor, Integer) Then
+            Dim authorisedRepresentative = InvestorIntegration.GetAuthorisedPersonForInvestor(InvestorID)
+
+            If authorisedRepresentative Is Nothing Then
+              Dim KYCDDParentGuardian = KYCDDInvestor.ParentGuardianInformation.FirstOrDefault()
+
+              Dim existingRegisteredInvestor = ET.Lib.Investors.InvestorList.GetInvestorList(KYCDDParentGuardian.IDNo) _
+                .Where(Function(c) c.InvestorStatusID = CType(CommonData.Enums.InvestorStatus.ReadyToInvest, Integer)).FirstOrDefault()
+
+              If existingRegisteredInvestor IsNot Nothing Then
+                ' Authorised representative already registered
+                Dim investorLink As New InvestorLink With {
+                  .InvestorID = existingRegisteredInvestor.InvestorID,
+                  .LinkedInvestorID = InvestorID,
+                  .IsAuthorisedPerson = True,
+                  .Capacity = KYCDDParentGuardian.Capacity
+                }
+
+                investorLink.TrySave(GetType(InvestorLinkList))
+
+                If UserID IsNot Nothing Then
+                  InvestorIntegration.DeactivateUser(CInt(UserID))
+                End If
+              End If
+
+            Else
+              ' Move the UserID from the minor to the authorised representative
+              Dim cmd As New Singular.CommandProc("[CmdProcs].[cmdMoveInvestorUser]")
+              cmd.Parameters.AddWithValue("@FromInvestorID", InvestorID)
+              cmd.Parameters.AddWithValue("@ToInvestorID", authorisedRepresentative.InvestorID)
+              cmd.CommandType = CommandType.StoredProcedure
+              cmd.FetchType = Singular.CommandProc.FetchTypes.DataRow
+              cmd.UseTransaction = True
+              cmd.Execute()
+            End If
+          End If
+      End Select
     End Sub
 
     Protected Overrides Function GetIdValue() As Object
@@ -877,9 +1322,14 @@ Namespace Investors
           LoadProperty(RequiresInvestmentAdviceProperty, .GetBoolean(35))
           LoadProperty(ForeignInvestorProperty, .GetBoolean(36))
           LoadProperty(TaxDocumentIDProperty, .GetValue(37))
-          _Username = .GetString(38)
+          LoadProperty(UserNameProperty, .GetString(38))
           LoadProperty(ImportNameProperty, .GetString(39))
           LoadProperty(AddressDocumentIDProperty, .GetValue(40))
+          LoadProperty(MainCommunicationPreferenceTypeIDProperty, .GetValue(41))
+          LoadProperty(InactiveProperty, .GetBoolean(42))
+          LoadProperty(PassportCountryOfIssueIDProperty, Singular.Misc.ZeroNothing(.GetInt32(43)))
+          LoadProperty(ExternalRegistrationIDProperty, .GetGuid(44))
+          LoadProperty(ExternalRegistrationStepIDProperty, Singular.Misc.ZeroNothing(.GetInt32(45)))
         End With
       End Using
 
@@ -894,6 +1344,7 @@ Namespace Investors
 
       If Me.IsNew Then
         cm.Parameters.AddWithValue("@RecordUID", Guid)
+        cm.Parameters.AddWithValue("@UserID", Singular.Misc.ZeroNothingDBNull(UserID))
       End If
 
       Dim birthDateFromIDNumber = Singular.Misc.IDNumber.GetBirthDateFromIDNumber(IDNo)
@@ -921,17 +1372,15 @@ Namespace Investors
       cm.Parameters.AddWithValue("@Suburb", GetProperty(SuburbProperty))
       cm.Parameters.AddWithValue("@PostalCode", GetProperty(PostalCodeProperty))
       cm.Parameters.AddWithValue("@tim_id", GetProperty(tim_idProperty))
-      'cm.Parameters.AddWithValue("@FicaSubmittedDate", Singular.Misc.NothingDBNull(FicaSubmittedDate))
-      cm.Parameters.AddWithValue("@AddressFailedReason", GetProperty(AddressFailedReasonProperty))
-      'cm.Parameters.AddWithValue("@IDApproved", GetProperty(IDApprovedProperty))
-      'cm.Parameters.AddWithValue("@AddressApproved", GetProperty(AddressApprovedProperty))
-      'cm.Parameters.AddWithValue("@FicaVerified", Singular.Misc.NothingDBNull(GetProperty(FicaVerifiedProperty)))
-      'cm.Parameters.AddWithValue("@ReadyToInvest", GetProperty(ReadyToInvestProperty))
-      'cm.Parameters.AddWithValue("@InvestorStatusID", GetProperty(InvestorStatusIDProperty))
-      cm.Parameters.AddWithValue("@HideTour", GetProperty(HideTourProperty))
-      cm.Parameters.AddWithValue("@TaxFailedReason", GetProperty(TaxFailedReasonProperty))
       cm.Parameters.AddWithValue("@IDTypeID", GetProperty(IDTypeIDProperty))
       cm.Parameters.AddWithValue("@RequiresInvestmentAdvice", GetProperty(RequiresInvestmentAdviceProperty))
+      cm.Parameters.AddWithValue("@PassportCountryOfIssueID", GetProperty(PassportCountryOfIssueIDProperty))
+      If (Not Me.IsNew) Then
+        cm.Parameters.AddWithValue("@UserName", GetProperty(UserNameProperty))
+        cm.Parameters.AddWithValue("@MainCommunicationPreferenceTypeID", Singular.Misc.ZeroNothingDBNull(MainCommunicationPreferenceTypeID))
+      End If
+      cm.Parameters.AddWithValue("@ExternalRegistrationID", GetProperty(ExternalRegistrationIDProperty))
+      cm.Parameters.AddWithValue("@ExternalRegistrationStepID", GetProperty(ExternalRegistrationStepIDProperty))
 
       Return Sub()
                'Post Save

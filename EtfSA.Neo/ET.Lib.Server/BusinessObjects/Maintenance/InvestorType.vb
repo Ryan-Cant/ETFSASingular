@@ -1,8 +1,5 @@
 ﻿' Generated 07 Sep 2015 12:02 - Singular Systems Object Generator Version 2.2.677
-Imports Csla
-Imports Csla.Serialization
 Imports Csla.Data
-Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
@@ -10,7 +7,7 @@ Imports System.Data.SqlClient
 
 Namespace Maintenance
 
-  <Serializable()> _
+  <Serializable()>
   Public Class InvestorType
     Inherits ETBusinessBase(Of InvestorType)
 
@@ -23,7 +20,7 @@ Namespace Maintenance
     ''' Gets the ID value
     ''' </summary>
     <Display(AutoGenerateField:=False), Key>
-  Public ReadOnly Property InvestorTypeID() As Integer
+    Public ReadOnly Property InvestorTypeID() As Integer
       Get
         Return GetProperty(InvestorTypeIDProperty)
       End Get
@@ -43,6 +40,17 @@ Namespace Maintenance
       Set(ByVal Value As String)
         SetProperty(InvestorTypeNameProperty, Value)
       End Set
+    End Property
+
+    Public Shared WorkflowIDProperty As PropertyInfo(Of Guid) = RegisterProperty(Function(c) c.WorkflowID, "Workflow ID", Guid.Empty)
+    ''' <summary>
+    ''' Gets the Workflow ID used with KYCDD Registration
+    ''' </summary>
+    <Display(Name:="Workflow ID", Description:="")>
+    Public ReadOnly Property WorkflowID() As Guid
+      Get
+        Return GetProperty(WorkflowIDProperty)
+      End Get
     End Property
 
 #End Region
@@ -131,6 +139,7 @@ Namespace Maintenance
         With sdr
           LoadProperty(InvestorTypeIDProperty, .GetInt32(0))
           LoadProperty(InvestorTypeNameProperty, .GetString(1))
+          LoadProperty(WorkflowIDProperty, .GetGuid(2))
         End With
       End Using
 

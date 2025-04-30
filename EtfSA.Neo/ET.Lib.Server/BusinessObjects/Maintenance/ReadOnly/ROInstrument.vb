@@ -78,9 +78,19 @@ Namespace Maintenance
     ''' Gets the Old value
     ''' </summary>
     <Display(Name:="Old", Description:="Used to mark instruments that are no longer available.")>
-  Public ReadOnly Property OldInd() As Boolean
+    Public ReadOnly Property OldInd() As Boolean
       Get
         Return GetProperty(OldIndProperty)
+      End Get
+    End Property
+
+    Public Shared IsTradeableProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.IsTradeable, "Is Tradeable?", True)
+    ''' <summary>
+    ''' Gets and sets the IsTradeable value
+    ''' </summary>
+    Public ReadOnly Property IsTradeable() As Boolean
+      Get
+        Return GetProperty(IsTradeableProperty)
       End Get
     End Property
 
@@ -103,6 +113,16 @@ Namespace Maintenance
     Public ReadOnly Property SellPrice() As Decimal
       Get
         Return GetProperty(SellPriceProperty)
+      End Get
+    End Property
+
+    Public Shared UnderlyingInstrumentsCountProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.UnderlyingInstrumentsCount, "Underlying Instruments Count")
+    ''' <summary>
+    ''' Gets the Underlying Instruments Count value, this is the number of instruments linked to a Model Portfolio
+    ''' </summary>
+    Public ReadOnly Property UnderlyingInstrumentsCount() As Integer
+      Get
+        Return GetProperty(UnderlyingInstrumentsCountProperty)
       End Get
     End Property
 
@@ -161,6 +181,8 @@ Namespace Maintenance
         LoadProperty(OldIndProperty, .GetBoolean(5))
         LoadProperty(BuyPriceProperty, .GetDecimal(6))
         LoadProperty(SellPriceProperty, .GetDecimal(7))
+        LoadProperty(IsTradeableProperty, .GetBoolean(9))
+        LoadProperty(UnderlyingInstrumentsCountProperty, .GetInt32(10))
       End With
 
     End Sub

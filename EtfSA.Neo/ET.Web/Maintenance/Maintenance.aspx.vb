@@ -35,6 +35,8 @@ Public Class MaintenanceVM
         .AddRefreshType(Of ET.Lib.Maintenance.PortfolioTypeList)()
       End With
       With .AddMaintenancePage(Of ET.Lib.Maintenance.InstrumentList)("Instruments")
+        .EditMode = Singular.Web.MaintenanceHelpers.MaintenancePage.EditModeType.Custom
+        .CustomControlType = GetType(InstrumentMaintenance)
         .AddRefreshType(Of ET.Lib.Maintenance.InstrumentList)()
         .AddRefreshType(Of ET.Lib.Maintenance.ROInstrumentList)()
       End With
@@ -67,17 +69,31 @@ Public Class MaintenanceVM
       With .AddMaintenancePage(Of ET.Lib.Maintenance.StrategyList)("Strategies")
         .AddRefreshType(Of ET.Lib.Maintenance.StrategyList)()
       End With
-      '.AddMaintenancePage(Of ET.Lib.Maintenance.ROPaymentMethodList)("Payment Methods")
-      'With .AddMaintenancePage(Of ET.Lib.Maintenance.ROProvinceList)("Provinces")
-
-      '  .AllowAdd = False
-      '  .AllowRemove = False
-      'End With
-
-
-
+      .AddMaintenancePage(Of ET.Lib.Maintenance.SourceOfFundsList)("Source of Funds")
+      With .AddMaintenancePage(Of ET.Lib.Maintenance.IncomeTreatmentList)("Income Treatments")
+        .AddRefreshType(Of ET.Lib.Maintenance.IncomeTreatmentList)()
+      End With
     End With
 
   End Sub
+
+  <Singular.Web.WebCallable(LoggedInOnly:=True)>
+  Public Shared Function SoftDeleteInstrument(InstrumentID As Integer) As Singular.Web.Result
+    Dim result = New Singular.Web.Result(True)
+    Dim instrument = ET.Lib.Maintenance.InstrumentList.GetInstrumentList(InstrumentID).FirstOrDefault
+
+    instrument.DeletedBy = Singular.Security.CurrentIdentity.UserID
+    instrument.DeletedOn = DateTime.Now
+
+    With instrument.TrySave(GetType(ET.Lib.Maintenance.InstrumentList))
+      If .Success Then
+        Return result
+      Else
+        result.Success = False
+        Return result
+      End If
+    End With
+
+  End Function
 
 End Class

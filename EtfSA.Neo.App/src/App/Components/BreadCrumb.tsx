@@ -2,29 +2,35 @@
 import React from 'react';
 import { observer } from 'mobx-react';
 import { Neo, Routing, Views } from '@singularsystems/neo-react';
+import { AppService, Types } from '../../Services/AppService';
 
 interface IBreadCrumbProps {
     rootItem: Routing.BreadCrumbItem;
 }
 
 class BreadCrumbUIItem {
-    
+
     public label: string;
 
-    constructor (public breadCrumb: Routing.BreadCrumbItem, public isLast?: boolean) {
+    constructor(public breadCrumb: Routing.BreadCrumbItem, public isLast?: boolean) {
         this.label = breadCrumb.label instanceof Function ? breadCrumb.label() : breadCrumb.label;
     }
 }
 
 @observer
 export default class BreadCrumb extends React.Component<IBreadCrumbProps> {
-   
-    public render () {
+    private investorService = AppService.get(Types.Services.CurrentInvestorService);
 
-        let items : BreadCrumbUIItem[] = [];
+    public render() {
+
+        let items: BreadCrumbUIItem[] = [];
         if (Views.ViewBase.currentView) {
 
             items = Views.ViewBase.currentView.getBreadCrumbList().map(b => new BreadCrumbUIItem(b));
+            items.splice(1, 0, new BreadCrumbUIItem({
+                label: this.investorService.investorData?.selectedPortfolio?.portfolioType!,
+            }),
+            );
 
             if (items.length) {
                 items[items.length - 1].isLast = true;
@@ -35,7 +41,7 @@ export default class BreadCrumb extends React.Component<IBreadCrumbProps> {
             <div className="bread-crumb">
 
                 <BreadCrumbItem item={new BreadCrumbUIItem(this.props.rootItem, items.length === 0)} />
-                
+
                 {items.filter(b => b.label).map((item, index) => (
                     <div key={index} className="bread-crumb-level">
                         <span className="bread-crumb-separator"><i className="fa fa-angle-right" /></span>
@@ -44,11 +50,11 @@ export default class BreadCrumb extends React.Component<IBreadCrumbProps> {
                 ))}
 
             </div>
-        )
+        );
     }
 }
 
-class BreadCrumbItem extends React.Component<{ item: BreadCrumbUIItem }>{
+class BreadCrumbItem extends React.Component<{ item: BreadCrumbUIItem; }>{
     public render() {
         const item = this.props.item;
         const breadCrumb = this.props.item.breadCrumb;
@@ -57,6 +63,6 @@ class BreadCrumbItem extends React.Component<{ item: BreadCrumbUIItem }>{
             !item.isLast && breadCrumb.link ? <Neo.Link to={breadCrumb.link}>{item.label}</Neo.Link> :
             !item.isLast && breadCrumb.onClick ? <a href="/" onClick={breadCrumb.onClick}>{item.label}</a> :
             <span>{item.label}</span>
-        )
+        );
     }
 }

@@ -2,6 +2,13 @@
   CodeBehind="InvestorDetails.aspx.vb" Inherits="ET.Web.InvestorDetails" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
+  <style type="text/css">
+
+     .bold-text {
+        font-weight : bold
+     }
+
+  </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 
@@ -30,7 +37,7 @@
 
         With .FirstRow.AddColumn("")
           With .Helpers.Button("View")
-            .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedHistory($data)")
+            .AddBinding(Singular.Web.KnockoutBindingString.click, "AssignInvestorData($data)")
             .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
           End With
         End With
@@ -50,30 +57,13 @@
 
       End With
 
-      'Investor dialog
-      With h.Div
-        .Bindings.AddDialogBinding(Function(c) c.SelectedHistory IsNot Nothing, Function(c) "Investor Details")
-        .Style.Width = 500
+      With h.Dialog(Function(c) c.InvestorChangeDetailList.Count > 0, Function(c) "Investor Details", "ViewModel.InvestorChangeDetailList.Clear")
+        .Style.Width = 600
 
-        With .Helpers.With(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedHistory)
-
-          .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
-          .Helpers.ReadOnlyRowFor(Function(c) c.Surname)
-          .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
-          .Helpers.ReadOnlyRowFor(Function(c) c.IDTypeID)
-          .Helpers.ReadOnlyRowFor(Function(c) c.Title)
-          .Helpers.ReadOnlyRowFor(Function(c) c.TaxNumber)
-          .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
-          .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine1)
-          .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine2)
-          .Helpers.ReadOnlyRowFor(Function(c) c.AddressLine3)
-          .Helpers.ReadOnlyRowFor(Function(c) c.City)
-          .Helpers.ReadOnlyRowFor(Function(c) c.Suburb)
-          .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
-          .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
-          .Helpers.ReadOnlyRowFor(Function(c) c.CellNo)
-          .Helpers.ReadOnlyRowFor(Function(c) c.RequiresInvestmentAdvice)
-
+        With .Helpers.TableReadOnlyFor(Of ET.Lib.CallCentre.InvestorChangeDetail)(Function(c) c.InvestorChangeDetailList, "No investor data found")
+          .FirstRow.AddReadOnlyColumn(Function(c) c.FieldName, 200).CellBindings.AddCSSClassBinding(Function(c) c.HasChanged, "bold-text")
+          .FirstRow.AddReadOnlyColumn(Function(c) c.OldValue, 200).CellBindings.AddCSSClassBinding(Function(c) c.HasChanged, "bold-text")
+          .FirstRow.AddReadOnlyColumn(Function(c) c.NewValue, 200).CellBindings.AddCSSClassBinding(Function(c) c.HasChanged, "bold-text")
         End With
 
       End With
@@ -126,10 +116,14 @@
     }
 
     var Authorise = function(InvestorHistory){
-        ViewModel.CallServerMethod('AuthoriseChange', { InvestorHistory: InvestorHistory.Serialise(), AuthoriseOrReject: 1 }, function (investorHistoryList) {
-          ViewModel.InvestorHistoryList(investorHistoryList);
-          ViewModel.SelectedHistory.Set(InvestorHistory);
-          location.reload();
+        ViewModel.CallServerMethod('AuthoriseChange', { InvestorHistory: InvestorHistory.Serialise(), AuthoriseOrReject: 1 }, function (result) {
+          if (result.Success) {
+            ViewModel.SelectedHistory.Set(null);
+            Refetch();
+            Singular.ShowMessage('Authorisation Successful', 'The change request has been authorised.');
+          } else {
+            Singular.ShowMessage('Authorisation Denied', result.ErrorText);
+          }
         });
     }
 
@@ -174,6 +168,13 @@
       }, 5 * 60 * 1000);
 
     });
+
+    var AssignInvestorData = function (data) {
+      ViewModel.SelectedHistory(data)
+      ViewModel.CallServerMethod('GetSelectedInvestorData', { SelectedHistory: ViewModel.SelectedHistory.Serialise() }, function (data) {
+        ViewModel.InvestorChangeDetailList.Set(data);
+      }, true);
+    }
 
   </script>
 </asp:Content>

@@ -1,4 +1,5 @@
 ﻿Imports ET.Lib.API.GlobalAPI.Base
+Imports ET.Lib.API.GlobalAPI.Models.ModelPortfolio.ModelPortfolioInstrumentSelection
 
 Namespace API.GlobalAPI.Models.ModelPortfolio
 
@@ -10,8 +11,18 @@ Namespace API.GlobalAPI.Models.ModelPortfolio
       Return Newtonsoft.Json.JsonConvert.DeserializeObject(Of ModelPortfolioModel)(result)
     End Function
 
+    Public Shared Function GetModelPortfolioModelAtDate(Instrument As String, EffectiveDate As Date) As InvestmentChoiceDateResponse
+      Dim dateFormatted = EffectiveDate.ToString("yyyy-MM-dd")
+      Dim result As String = GlobalAPI.GetResponseStreamResult(GetMethod(Instrument, dateFormatted), HttpWebRequestType.GET)
+      Return Newtonsoft.Json.JsonConvert.DeserializeObject(Of InvestmentChoiceDateResponse)(result)
+    End Function
+
     Public Overloads Shared Function GetMethod(Instrument As String) As String
       Return $"/rest/model_portfolios/urn:tau:natural:model_portfolio:{Instrument}"
+    End Function
+
+    Public Overloads Shared Function GetMethod(Instrument As String, EffectiveDate As String) As String
+      Return $"/rest/model_portfolios/urn:tau:natural:model_portfolio:{Instrument}/investment_choice/?effective_date={EffectiveDate}"
     End Function
 
     Private Function GetInvestment_Choice_Effectivity(EffectiveDate As Date) As Element

@@ -48,5 +48,10 @@
     /// Limit of annual contributions to tax free account
     /// </summary>
     public decimal AnnualContributionLimit { get; set; }
+
+    /// <summary>
+    /// The maximum value a etf instrument/model portfolio can be traded for, via debit order/once off collection
+    /// </summary>
+    public decimal MaximumTradeValue { get; set; }
   }
 }

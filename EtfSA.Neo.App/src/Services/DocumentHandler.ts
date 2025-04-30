@@ -1,6 +1,6 @@
 import { AxiosResponse } from 'axios';
 
-export default class DcoumentHandler {
+export default class DocumentHandler {
 
     // takes in an array buffer and a download indicator which specifies if it will download or open a new window with the document.
     // converts to array buffer into a Uint8ArrayConstructor which is then used to create a blob which can be used to create an objectURL 

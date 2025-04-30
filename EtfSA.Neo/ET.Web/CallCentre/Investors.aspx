@@ -4,42 +4,42 @@
   <%= Singular.Web.CSSFile.IncludeSGridStyles()%>
   <style type="text/css">
 
-     div.row span.display {
-        border: 1px solid #e5e5e5;
-        border-radius: 2px;
-        padding: 3px;
-        width: 150px;
-        margin-right:14px;
-      }
+    div.row span.display {
+      border: 1px solid #e5e5e5;
+      border-radius: 2px;
+      padding: 3px;
+      width: 150px;
+      margin-right:14px;
+    }
 
       div.row span.display:empty:before {
         content: '-';
       }
 
-      div.row span.label, div.row label {
-        display: inline-block;
-        text-align: left;
-        width: 150px;
-        padding-right: 10px;
-        color: #444;
-      }
-      
-      div.row {
-        overflow: hidden;
-        padding: 3px 0;
-        display: block;
-      }
-      
-      .align-ind-rows {
-        height: 33px;
-      }
+    div.row span.label, div.row label {
+      display: inline-block;
+      text-align: left;
+      width: 150px;
+      padding-right: 10px;
+      color: #444;
+    }
 
-      fieldset, .block {
-        margin: 15px 0;
-        padding: 15px;
-        border: 1px solid #ddd;
-        background: #F5F5F5;
-      }
+    div.row {
+      overflow: hidden;
+      padding: 3px 0;
+      display: block;
+    }
+
+    .align-ind-rows {
+      height: 33px;
+    }
+
+    fieldset, .block {
+      margin: 15px 0;
+      padding: 15px;
+      border: 1px solid #ddd;
+      background: #F5F5F5;
+    }
 
       fieldset.left {
         margin-left: -15px;
@@ -49,31 +49,31 @@
         font-weight: 600;
       }
 
-      input[type='checkbox'] {
-        position: relative;
-        top: 2px;
-        width: auto;
-      }
+    input[type='checkbox'] {
+      position: relative;
+      top: 2px;
+      width: auto;
+    }
 
-      .Grid .Grid-ChildCell.order-contact {
-        padding: 15px 10px !important;
-      }
+    .Grid .Grid-ChildCell.order-contact {
+      padding: 15px 10px !important;
+    }
 
-      .container {
-        display: flex;
-        padding: 10px 0;
-      }
-      
-      .gap {
-        margin: 30px 0;
-        border-top: 1px solid #ddd;
-      }
+    .container {
+      display: flex;
+      padding: 10px 0;
+    }
 
-      div.row input[type=text] {
-        position : relative;
-        width: 157px;
-        margin-right:14px;
-      }
+    .gap {
+      margin: 30px 0;
+      border-top: 1px solid #ddd;
+    }
+
+    div.row input[type=text] {
+      position : relative;
+      width: 157px;
+      margin-right:14px;
+    }
 
   </style>
 </asp:Content>
@@ -89,11 +89,22 @@
       h.MessageHolder()
 
       With h.FieldSet("Find")
-        .Helpers.LabelFor(Function(c) c.FindIDNo)
-        .Helpers.EditorFor(Function(c) c.FindIDNo).Style.MarginVH(0, 8)
+        .Helpers.LabelFor(Function(c) c.InvestorCriteria.FirstName)
+        .Helpers.EditorFor(Function(c) c.InvestorCriteria.FirstName).Style.MarginVH(0, 8)
+        .Helpers.LabelFor(Function(c) c.InvestorCriteria.Surname)
+        .Helpers.EditorFor(Function(c) c.InvestorCriteria.Surname).Style.MarginVH(0, 8)
+        .Helpers.LabelFor(Function(c) c.InvestorCriteria.IDNo)
+        .Helpers.EditorFor(Function(c) c.InvestorCriteria.IDNo).Style.MarginVH(0, 8)
+        .Helpers.LabelFor(Function(c) c.InvestorCriteria.CellNo)
+        .Helpers.EditorFor(Function(c) c.InvestorCriteria.CellNo).Style.MarginVH(0, 8)
+        .Helpers.LabelFor(Function(c) c.InvestorCriteria.EmailAddress)
+        .Helpers.EditorFor(Function(c) c.InvestorCriteria.EmailAddress).Style.MarginVH(0, 8)
 
         With .Helpers.Button(Singular.Web.DefinedButtonType.Find)
           .AddBinding(Singular.Web.KnockoutBindingString.click, "Find()")
+        End With
+        With .Helpers.Button("Reset Criteria", Singular.Web.ButtonMainStyle.Primary, Singular.Web.ButtonSize.Normal, Singular.Web.FontAwesomeIcon.eraser)
+          .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.InvestorCriteria.Set({ IDNo: '', CellNo: '', FirstName: '', Surname: '', EmailAddress: ''})")
         End With
         With .Helpers.Button(Singular.Web.DefinedButtonType.Save)
           .AddBinding(Singular.Web.KnockoutBindingString.click, "Save()")
@@ -102,8 +113,11 @@
       End With
 
       With h.TableFor(Of ET.Lib.Investors.Investor)(Function(c) c.InvestorList, False, False)
-        .FirstRow.AddReadOnlyColumn(Function(c) c.FirstName, 250)
-        .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo, 250)
+        .FirstRow.AddReadOnlyColumn(Function(c) c.FirstName + " " + c.Surname, 250, "Investor Name")
+        .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo, 250, "Registration Number")
+        .FirstRow.AddReadOnlyColumn(Function(c) c.InvestorTypeID, 250)
+        .FirstRow.AddReadOnlyColumn(Function(c) c.CellNo, 250)
+        .FirstRow.AddReadOnlyColumn(Function(c) c.EmailAddress, 250)
 
         With .FirstRow.AddColumn("")
           With .Helpers.Button("View")
@@ -157,11 +171,11 @@
                   .Helpers.ReadOnlyRowFor(Function(c) c.Surname)
                   .Helpers.ReadOnlyRowFor(Function(c) c.IDNo)
                   .Helpers.ReadOnlyRowFor(Function(c) c.IDTypeID)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.PassportCountryOfIssueID)
                   .Helpers.ReadOnlyRowFor(Function(c) c.InvestorFICAStatusIDIdentity)
                   .Helpers.ReadOnlyRowFor(Function(c) c.IdentityFailedReason)
                   .Helpers.ReadOnlyRowFor(Function(c) c.BirthDate)
                   .Helpers.ReadOnlyRowFor(Function(c) c.Gender)
-                  .Helpers.ReadOnlyRowFor(Function(c) c.CountryID)
                   .Helpers.ReadOnlyRowFor(Function(c) c.RequiresInvestmentAdvice).AddClass("align-ind-rows")
                 End With
                 With .Helpers.Div()
@@ -172,6 +186,7 @@
                   .Helpers.ReadOnlyRowFor(Function(c) c.Suburb)
                   .Helpers.ReadOnlyRowFor(Function(c) c.PostalCode)
                   .Helpers.ReadOnlyRowFor(Function(c) c.ProvinceID)
+                  .Helpers.ReadOnlyRowFor(Function(c) c.CountryID)
                   .Helpers.ReadOnlyRowFor(Function(c) c.InvestorFICAStatusIDAddress)
                   .Helpers.ReadOnlyRowFor(Function(c) c.AddressFailedReason)
                   .Helpers.ReadOnlyRowFor(Function(c) c.ImportName)
@@ -184,20 +199,33 @@
             With .Helpers.With(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor)
               With .Helpers.Div()
                 .Helpers.ReadOnlyRowFor(Function(c) c.FirstName)
-                .Helpers.ReadOnlyRowFor(Function(c) c.Username)
+                .Helpers.ReadOnlyRowFor(Function(c) c.UserName)
                 .Helpers.ReadOnlyRowFor(Function(c) c.EmailAddress)
+                With .Helpers.ReadOnlyRowFor(Function(c) c.Inactive)
+                  With .Helpers.Button("Options", Singular.Web.ButtonMainStyle.Warning, Singular.Web.ButtonSize.ExtraSmall, Singular.Web.FontAwesomeIcon.cog)
+                    .Style.MarginI(, , , 10)
+                    .IsVisible = Function(c) ViewModel.HasUserInactivityRole
+                    .ClickJS = "ShowInactiveOptions(e)"
+                  End With
+                End With
               End With
             End With
           End With
 
           With .AddTab("Portfolios")
             With .Helpers.TableFor(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor, False, False)
+              With .AddButton("Fetch Contributions")
+                .AddBinding(Singular.Web.KnockoutBindingString.click, "FetchContributions()")
+                .Style.MarginVH(10, 0)
+              End With
               With .AddChildTable(Of ET.Lib.Investors.ReadOnly.ROPortfolio)(Function(c) c.ROPortfolioList, False, False)
                 .FirstRow.AddReadOnlyColumn(Function(c) c.PortfolioTypeID, 150)
                 .FirstRow.AddReadOnlyColumn(Function(c) c.PrimaryInd, 150).AddClass("align-ind-rows")
                 .FirstRow.AddReadOnlyColumn(Function(c) c.TermsAcceptedDate, 150)
                 .FirstRow.AddReadOnlyColumn(Function(c) c.ClosedDate, 150)
                 .FirstRow.AddReadOnlyColumn(Function(c) c.ReinvestDividends, 150).AddClass("align-ind-rows")
+                .FirstRow.AddReadOnlyColumn(Function(c) c.CurrentTaxYearContributions, 250)
+                .FirstRow.AddReadOnlyColumn(Function(c) c.TotalContributions, 150)
               End With
             End With
           End With
@@ -222,6 +250,36 @@
               End With
             End With
           End With
+
+          With .AddTab("Other Documents")
+            With .Helpers.Button("Fetch Debit Order Mandates")
+              .AddBinding(Singular.Web.KnockoutBindingString.click, "FetchDebitOrderMandates()")
+              .Style.MarginVH(10, 0)
+            End With
+
+            With .Helpers.ForEach(Of ET.Lib.CallCentre.TAUDebitOrder)(Function(c) ViewModel.DebitOrderList)
+              With .Helpers.Div()
+                .Helpers.ReadOnlyFor(Function(c) c.DocumentName)
+                With .Helpers.Button("Download")
+                  .AddBinding(Singular.Web.KnockoutBindingString.click, "DownloadDebitOrderMandate($data.ContractNo, $data.SelfLink)")
+                End With
+              End With
+            End With
+          End With
+
+          If Singular.Security.HasAccess("Call Centre Admin.Communication Preferences") Then
+            With .AddTab("Communication Preferences")
+              With .Helpers.With(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor)
+                With .Helpers.DivC("container")
+                  With .Helpers.Div()
+                    .Helpers.LabelFor(Function(c) c.MainCommunicationPreferenceTypeID)
+                    .Helpers.EditorFor(Function(c) c.MainCommunicationPreferenceTypeID)
+                  End With
+                End With
+              End With
+            End With
+          End If
+
         End With
       End With
     End Using
@@ -230,26 +288,92 @@
   <script type="text/javascript">
 
     function Find() {
-      if(ViewModel.FindIDNo()) { 
-        ViewModel.SelectedInvestor.Set(null)
+      if (HasCriteria()) {
+        ViewModel.CallServerMethod('FindInvestor', {
+          IDNo: ViewModel.InvestorCriteria().IDNo().trim(),
+          FirstName: ViewModel.InvestorCriteria().FirstName().trim(),
+          Surname: ViewModel.InvestorCriteria().Surname().trim(),
+          CellNo: ViewModel.InvestorCriteria().CellNo().trim(),
+          Email: ViewModel.InvestorCriteria().EmailAddress().trim(), ShowLoadingBar: true
+        }, function (result) {
+          if (result.Success) {
+            ViewModel.InvestorList.Set(result.Data)
+          } else {
+            Singular.AddMessage(1, 'Find Investor', result.Error).Fade(2000);
+          }
+        });
+        ViewModel.SelectedInvestor.Set(null);
+      } else {
+        Singular.AddMessage(2, 'Investor Search', 'Please populate at least one of the search criteria...').Fade(8000);
       }
-
-      ViewModel.CallServerMethod('FindInvestor', { IDNo: ViewModel.FindIDNo(), ShowLoadingBar: true}, function (result) {
-        if (result.Success) {
-          ViewModel.InvestorList.Set(result.Data)
-        } else {
-          Singular.AddMessage(1, 'Find Investor', result.Error).Fade(2000);
-        }
-      });
     }
 
     function Save() {
       ViewModel.CallServerMethod('SaveInvestor', { SelectedInvestor: ViewModel.SelectedInvestor.Serialise(), ShowLoadingBar: true}, function (result) {
-        if (result.Success) { 
+        if (result.Success) {
           Singular.AddMessage(3, 'Save', 'Saved Successfully.').Fade(2000);
         } else {
           Singular.AddMessage(1, 'Error Saving', result.ErrorText).Fade(2000);
         }
+      });
+    }
+
+    function HasCriteria() {
+      if(ViewModel.InvestorCriteria().Serialise()) {
+        if (ViewModel.InvestorCriteria().FirstName().trim() == ""
+          && ViewModel.InvestorCriteria().Surname().trim() == ""
+          && ViewModel.InvestorCriteria().IDNo().trim() == ""
+          && ViewModel.InvestorCriteria().CellNo().trim() == ""
+          && ViewModel.InvestorCriteria().EmailAddress().trim() == "") {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function FetchContributions() {
+      ViewModel.CallServerMethod('FetchContributions', { InvestorID: ViewModel.SelectedInvestor().InvestorID(), ROPortfolioList: ViewModel.SelectedInvestor().ROPortfolioList.Serialise(), ShowLoadingBar: true }, function (result) {
+        if (!result.Data) {
+          Singular.AddMessage(1, 'Fetching Investor Contributions', result.ErrorText).Fade(5000);
+        } else {
+          ViewModel.SelectedInvestor().ROPortfolioList.Set(result.Data)
+        }
+      })
+    }
+
+    function FetchDebitOrderMandates() {
+      ViewModel.CallServerMethod('FetchDebitOrderMandates', { InvestorID: ViewModel.SelectedInvestor().InvestorID(), ROPortfolioList: ViewModel.SelectedInvestor().ROPortfolioList.Serialise(), ShowLoadingBar: true }, function (result) {
+        if (!result.Data) {
+          Singular.AddMessage(1, 'Fetching Debit Order Mandates', result.ErrorText).Fade(5000);
+        } else {
+          ViewModel.DebitOrderList.Set(result.Data)
+        }
+      })
+    }
+
+    function DownloadDebitOrderMandate(ContractNo, SelfLink) {
+      ViewModel.DownloadFile('DownloadDebitOrderMandate', {
+        ContractNo: ContractNo,
+        SelfLink: SelfLink,
+        IDNo: ViewModel.SelectedInvestor().IDNo(),
+        ShowLoadingBar: true
+      }, function () { })
+    }
+
+    function ShowComTypeChangeDiag() {
+      if (ViewModel.SelectedInvestor().IsDirty() && !ViewModel.HasConfirmedComChange() && ViewModel.TabIndex() == 6) {
+        Singular.ShowMessage("Confirm Change", "Changing the investor's main communication preference type will update their communication preferences for the following communication types: <li>OTP <li>Trade Instruction Notification <li>Cash Deposits/Withdrawals Notification <li>Login Notification");
+        ViewModel.HasConfirmedComChange(true);
+      }
+    }
+
+    function ShowInactiveOptions(e) {
+      Singular.ContextMenu.Show([
+        { Text: 'Mark As Inactive', Key: true, Icon: 'fa fa-thumbs-down' },
+        { Text: 'Mark As Active', Key: false, Icon: 'fa fa-thumbs-up' }
+      ], e.target, function (item, e) {
+        Singular.ContextMenu.Hide();
+        ViewModel.SelectedInvestor().Inactive(item.Key);
       });
     }
 

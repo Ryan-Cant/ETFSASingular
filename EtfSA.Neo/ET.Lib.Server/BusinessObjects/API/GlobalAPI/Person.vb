@@ -1,43 +1,52 @@
-﻿Imports Singular.Web.Data
-Imports ET.Api.Models
-Imports ET.Lib.API.GlobalAPI.CommonModels
+﻿Imports ET.Api.Models
+Imports Singular.Web.Data
 
 Namespace API.GlobalAPI
 
   Public Class Person
 
-    Public Shared Sub PostPerson(I As Investors.Investor, P As Investors.Portfolio)
+    Public Shared Sub PostPerson(Inv As ITauInvestor, Portfolio As ITauPortfolio)
 
       Dim result As String = ""
 
       Try
 
-        Dim country = CommonData.Lists.ROCountryList.GetItem(I.CountryID)
-        If country Is Nothing Then
-          Throw New NullReferenceException($"Country not found for ID {I.CountryID}.")
-        End If
-        Dim countryOID As String = GlobalAPI.GetCountryOID(country.CountryName)
+        Dim country = CommonData.Lists.ROCountryList.GetItem(Inv.CountryID)
+        Dim passportCountryOfIssue = CommonData.Lists.ROCountryList.GetItem(Inv.PassportCountryOfIssueID)
 
-        Dim person As New c_person_post(I.FirstName, I.Surname, I.IDNo, I.FirstName(0), I.BirthDate, I.Gender, "English", "Single", I.Title,
-                                        I.CellNo, I.EmailAddress, "", "", I.AddressLine1, I.AddressLine2, I.AddressLine3, I.Suburb, I.City, "",
-                                        I.PostalCode, country.CountryName, countryOID, passport_number:=IIf(I.IDTypeID = Enums.IDType.Passport, I.IDNo, String.Empty))
+        If country Is Nothing AndAlso passportCountryOfIssue Is Nothing Then
+          Throw New NullReferenceException($"Country not found for ID {Inv.CountryID} and {Inv.PassportCountryOfIssueID}.")
+        ElseIf country Is Nothing Then
+          Throw New NullReferenceException($"Country not found for ID {Inv.CountryID}.")
+        ElseIf passportCountryOfIssue Is Nothing Then
+          Throw New NullReferenceException($"Passport Country not found for ID {Inv.PassportCountryOfIssueID}.")
+        End If
+
+        Dim countryOID As String = GlobalAPI.GetCountryOID(country.CountryName)
+        Dim passportCountryOfIssueOID As String = GlobalAPI.GetCountryOID(passportCountryOfIssue.CountryName)
+
+        Dim person As New c_person_post(Inv.FirstName, Inv.Surname, Inv.IDNo, Inv.FirstName(0), Inv.BirthDate, Inv.Gender, "English", "Single", Inv.Title,
+                                        Inv.CellNo, Inv.EmailAddress, "", "", Inv.AddressLine1, Inv.AddressLine2, Inv.AddressLine3, Inv.Suburb, Inv.City, "",
+                                        Inv.PostalCode, country.CountryName, countryOID, passport_number:=IIf(Inv.IDTypeID = Enums.IDType.Passport, Inv.IDNo, String.Empty),
+                                        passportCountryOfIssueOID)
         Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(person, , False)
 
         Dim person_oid As String = ""
         Dim o As Object
         Dim ids As System.Web.Helpers.DynamicJsonArray
         Dim investor_oid As String
-        If Not PersonExists(I.IDNo, person_oid) Then
+
+        If Not PersonExists(Inv.IDNo, person_oid) Then
           'create the party
           result = GlobalAPI.GetResponseStreamResult(person.GetMethod, HttpWebRequestType.POST, InputJson)
-          If String.IsNullOrEmpty(result) Then Throw New Exception(String.Format("Unable to post new person {0} to Global", I.IDNo))
+          If String.IsNullOrEmpty(result) Then Throw New Exception(String.Format("Unable to post new person {0} to Global", Inv.IDNo))
           o = System.Web.Helpers.Json.Decode(result)
-          'confirm the create party by caling submit
+          'confirm the create party by calling submit
           If Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).AutoApprovePerson Then result = GlobalAPI.GetAndExecuteLink(o.links, "submit_request")
           ids = o.all_ids
           person_oid = ids(0).split(":")(3)
           'create the investor using the oid from the party
-          Dim investor As New Investor(person_oid, countryOID, I.TaxNumber, person.personal_detail.id_number, "Email")
+          Dim investor As New Investor(person_oid, countryOID, Inv.TaxNumber, person.personal_detail.id_number, "Email")
           InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(investor, , False)
           result = GlobalAPI.GetResponseStreamResult(investor.GetMethod, HttpWebRequestType.POST, InputJson)
 
@@ -45,13 +54,13 @@ Namespace API.GlobalAPI
           ids = o.all_ids
           investor_oid = ids(0).split(":")(3)
         Else
-          investor_oid = GetInvestorOID(I.IDNo)
+          investor_oid = GetInvestorOID(Inv.IDNo)
         End If
         'now create the contract
         Threading.Thread.Sleep(1000)
-        Contract.PostContract(person.personal_detail.id_number, P.PortfolioTypeID, investor_oid)
+        Contract.PostContract(person.personal_detail.id_number, Portfolio.PortfolioTypeID, investor_oid)
 
-        If I.InvestorForeignTaxList.Count > 0 Then
+        If Inv.InvestorForeignTaxList.Count > 0 Then
           Dim aeoi = New Models.AutomaticExchangeOfInformation(True, Now.Date.ToString("yyyy-MM-dd"))
 
           InputJson = JSonWriter.SerialiseObject(aeoi, , False)
@@ -104,6 +113,30 @@ Namespace API.GlobalAPI
 
     End Function
 
+    Public Shared Function GetInvestorNameAndAddress(IDNo As String) As Object
+
+      Dim Roles = GetRoles(IDNo)
+
+      If Roles IsNot Nothing Then
+        Dim Result = (From e In CType(Roles.elements, Web.Helpers.DynamicJsonArray)
+                      Where e.name = "PersonInvestor"
+                      Select selfLink = e.party.links(0).href, name = e.party.text).FirstOrDefault()
+
+        If Not Misc.IsNullNothingOrEmpty(Result.selfLink) Then
+          Dim Party = System.Web.Helpers.Json.Decode(GlobalAPI.GetResponseStreamResult(Result.selfLink, HttpWebRequestType.GET))
+          Dim AddressLines = New String() {Party.physical_address.line1, Party.physical_address.line2, Party.physical_address.line3, Party.physical_address.city, Party.physical_address.country.text}
+
+          Return New With {
+            .Address = String.Join(", ", AddressLines.Where(Function(c) Not String.IsNullOrEmpty(c))),
+            .InvestorName = Result.name
+          }
+        End If
+
+      End If
+      Return ""
+
+    End Function
+
     Public Shared Function GetRoles_Link(IDNo As String, LinkName As String) As String
 
       Dim o = GetRoles(IDNo)
@@ -135,47 +168,90 @@ Namespace API.GlobalAPI
 
     Public Shared Sub PutPersons(LastUpdatedDate As Date?)
 
-      Dim investorList = Investors.ReadOnly.ROReadyToInvestInvestorList.GetROReadyToInvestInvestorList(LastUpdatedDate)
+      Dim investorList = Investors.ReadOnly.ROInvestorList.GetROInvestorListForTauUpdate(LastUpdatedDate)
 
       For Each i In investorList
         Dim country = CommonData.Lists.ROCountryList.GetItem(i.CountryID)
-        If country Is Nothing Then
+        Dim passportCountryOfIssue = CommonData.Lists.ROCountryList.GetItem(i.PassportCountryOfIssueID)
+
+        If country Is Nothing AndAlso passportCountryOfIssue Is Nothing Then
+          Throw New NullReferenceException($"Country not found for ID {i.CountryID} and {i.PassportCountryOfIssueID}.")
+        ElseIf country Is Nothing Then
           Throw New NullReferenceException($"Country not found for ID {i.CountryID}.")
+        ElseIf passportCountryOfIssue Is Nothing Then
+          Throw New NullReferenceException($"Passport Country not found for ID {i.PassportCountryOfIssueID}.")
         End If
+
         Dim countryOID As String = GlobalAPI.GetCountryOID(country.CountryName)
+        Dim passportCountryOfIssueOID As String = GlobalAPI.GetCountryOID(passportCountryOfIssue.CountryName)
 
-        If PersonExists(i.IDNo, "") Then
-          Dim person As New c_person_post(i.FirstName, i.Surname, i.IDNo, i.FirstName(0), i.BirthDate, i.Gender, "English", "Single", i.Title,
-                                          i.CellNo, i.EmailAddress, "", "", i.AddressLine1, i.AddressLine2, "", i.Suburb, i.City, "", i.PostalCode,
-                                          country.CountryName, countryOID, passport_number:=IIf(i.IDTypeID = Enums.IDType.Passport, i.IDNo, String.Empty))
+        Dim person As New c_person_post(i.FirstName, i.Surname, i.IDNo, i.FirstName(0), i.BirthDate, i.Gender, "English", "Single", i.Title,
+                                          i.CellNo, i.EmailAddress, "", "", i.AddressLine1, i.AddressLine2, i.AddressLine3, i.Suburb, i.City, "", i.PostalCode,
+                                          country.CountryName, countryOID, passport_number:=IIf(i.IDTypeID = Enums.IDType.Passport, i.IDNo, String.Empty), passportCountryOfIssueOID)
+        Try
+          If PersonExists(i.IDNo, "") Then
 
-          Dim result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "contact_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.contact_details, , False))
-          If Not String.IsNullOrEmpty(result) Then
-            GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
-          End If
+            Dim result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "contact_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.contact_details, , False))
 
-          result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "personal_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.personal_detail, , False))
-          If Not String.IsNullOrEmpty(result) Then
-            GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
-          End If
+            If Not String.IsNullOrEmpty(result) Then
+              GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+            End If
 
-          result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "physical_address"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.physical_address, , False))
-          If Not String.IsNullOrEmpty(result) Then
-            GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
-          End If
+            result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "personal_detail"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.personal_detail, , False))
+            If Not String.IsNullOrEmpty(result) Then
+              GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+            End If
 
-          If i.HasForeignTaxDetails Then
-            Dim roles = GetRoles(i.IDNo)
-            Dim aeoi = New Models.AutomaticExchangeOfInformation(True, Now.Date.ToString("yyyy-MM-dd"))
-            Dim inputJson = JSonWriter.SerialiseObject(aeoi, , False)
+            result = GlobalAPI.GetResponseStreamResult(person.PutMethod(i.IDNo, "physical_address"), HttpWebRequestType.POST, JSonWriter.SerialiseObject(person.physical_address, , False))
+            If Not String.IsNullOrEmpty(result) Then
+              GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+            End If
 
-            result = GlobalAPI.GetResponseStreamResult(aeoi.PostMethod(roles.elements(0).id), HttpWebRequestType.POST, inputJson)
+            If i.HasForeignTaxDetails Then
+              Dim roles = GetRoles(i.IDNo)
+              Dim aeoi = New Models.AutomaticExchangeOfInformation(True, Now.Date.ToString("yyyy-MM-dd"))
+              Dim inputJson = JSonWriter.SerialiseObject(aeoi, , False)
+
+              result = GlobalAPI.GetResponseStreamResult(aeoi.PostMethod(roles.elements(0).id), HttpWebRequestType.POST, inputJson)
+
+              If Not String.IsNullOrEmpty(result) Then
+                GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
+              End If
+            End If
+
+            Dim taxResidenceConfiguration = New Investor.c_tax_residence_configuration(i.TaxNumber, countryOID)
+            result = GlobalAPI.GetResponseStreamResult(taxResidenceConfiguration.PostMethod(GetInvestorOID(i.IDNo)), HttpWebRequestType.POST, JSonWriter.SerialiseObject(taxResidenceConfiguration, , False))
 
             If Not String.IsNullOrEmpty(result) Then
               GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
             End If
           End If
-        End If
+        Catch ex As Exception
+          Web.WebError.LogError(ex, "API.GlobalAPI.Person.PutPersons", $"IDNo: {i.IDNo}")
+        End Try
+      Next
+
+    End Sub
+
+    Public Shared Sub PostInvestors()
+      Dim investorList = Investors.ReadOnly.ROInvestorList.GetROInvestorListForTauCreate()
+      Dim WasAdded As Boolean
+      Dim contractSummary As Contract.ContractSummary = Nothing
+
+      For Each i In investorList
+        For Each p In i.ROPortfolioList
+          Try
+            If p.AutoCreateContract AndAlso p.ContractCreatedDate Is Nothing Then
+              Contract.CheckContract(i, p, True, WasAdded, contractSummary)
+
+              If WasAdded OrElse contractSummary IsNot Nothing Then
+                Investors.Portfolio.MarkPortfolioContractCreated(p.PortfolioID)
+              End If
+            End If
+          Catch ex As Exception
+            Web.WebError.LogError("PostInvestors", "", ex.StackTrace, $"Error posting InvestorID {i.InvestorID} for portfolioID {p.PortfolioID}.", ex.Message)
+          End Try
+        Next
       Next
 
     End Sub
@@ -191,12 +267,13 @@ Namespace API.GlobalAPI
                    gender As String, language As String, marital_status As String, title As String,
                    cell As String, email_address As String, home_phone As String, work_phone As String,
                    line1 As String, line2 As String, line3 As String, suburb As String, city As String, region As String, code As String,
-                   country As String, country_oid As String, passport_number As String)
+                   country As String, country_oid As String, passport_number As String, passport_country_of_issue_oid As String)
 
-      Me.personal_detail = New c_personal_detail(first_names, surname, id_number, initials, date_of_birth, gender, language, marital_status, title, country_oid, passport_number)
+      Me.personal_detail = New c_personal_detail(first_names, surname, id_number, initials, date_of_birth, gender, language, marital_status, title, passport_country_of_issue_oid, passport_number)
       Me.contact_details = New c_contact_details(id_number, String.Format("{0} {1}", first_names, surname), cell, email_address, "", "", home_phone, work_phone)
       Me.physical_address = New c_address(id_number, String.Format("{0} {1}", first_names, surname), line1, line2, line3, suburb, city, region, code, country, country_oid)
 
+      PrepareAddressLinesforTAU()
     End Sub
 
     Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.party.person.Person+json"
@@ -207,6 +284,24 @@ Namespace API.GlobalAPI
     Public Overrides Function GetMethod() As String
       Return "/rest/party/people"
     End Function
+
+    Private Sub PrepareAddressLinesforTAU()
+      Dim addressLineList As New List(Of String)({Me.physical_address.line1, Me.physical_address.line2, Me.physical_address.line3})
+      Dim arrAddressLine = addressLineList.Where(Function(c) Not String.IsNullOrWhiteSpace(c)).ToArray()
+
+      With physical_address
+        .line1 = If(arrAddressLine.Count > 0, arrAddressLine(0), String.Empty)
+        .line2 = If(arrAddressLine.Count > 1, arrAddressLine(1), String.Empty)
+        .line3 = If(arrAddressLine.Count > 2, arrAddressLine(2), String.Empty)
+      End With
+
+      If String.IsNullOrEmpty(Me.physical_address.line1) Then
+        Me.physical_address.line1 = Me.physical_address.line2
+        Me.physical_address.line2 = Me.physical_address.line3
+        Me.physical_address.line3 = String.Empty
+      End If
+
+    End Sub
 
     Public Function PutMethod(IDNo As String, pathName As String) As String
       Return $"/rest/party/people/urn:tau:natural:person:{IDNo}/{pathName}"

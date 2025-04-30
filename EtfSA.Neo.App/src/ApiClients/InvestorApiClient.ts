@@ -5,12 +5,13 @@ import Types from '../AppTypes';
 import { AppService } from '../Services/AppService';
 import APIResponse from '../Models/APIResponse';
 import Investor from '../Models/Registration/Investor';
-import InvestorAddressDetail from '../Models/Base/InvestorAddressDetail';
-import InvestorBankDetail from '../Models/Base/InvestorBankDetail';
-import InvestorTaxDetail from '../Models/Base/InvestorTaxDetail';
+import InvestorAddressDetail from '../Models/Investors/InvestorAddressDetail';
+import InvestorBankDetail from '../Models/Investors/InvestorBankDetail';
+import InvestorTaxDetail from '../Models/Investors/InvestorTaxDetail';
 import UpdateIdentityCommand from '../Models/Investors/UpdateIdentityCommand';
 import UpdateAddressCommand from '../Models/Investors/UpdateAddressCommand';
 import { IDCheckResult } from '../Models/Enums/IDCheckResult';
+import InvestorOTPDetails from "../Models/Investors/InvestorOTPDetails";
 
 export interface IInvestorApiClient {
 
@@ -81,6 +82,11 @@ export interface IInvestorApiClient {
      * Updates the current investors id number and links the identity documents to the investor.
      */
     updateInvestorIdentity(command: Model.PartialPlainObject<UpdateIdentityCommand>): AxiosPromise<void>;
+
+    /**
+     * This methods returns the current logged in Investor's details needed for the OTP.
+     */
+     getInvestorOTPDetails(): AxiosPromise<Model.PlainTrackedObject<InvestorOTPDetails>>;
 }
 
 @injectable()
@@ -140,5 +146,9 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
 
     public updateInvestorIdentity(command: Model.PartialPlainObject<UpdateIdentityCommand>): AxiosPromise<void> {
         return this.axios.post(`${this.apiPath}/investor-identity`, command);
+    }
+
+    public getInvestorOTPDetails(): AxiosPromise<Model.PlainTrackedObject<InvestorOTPDetails>> {
+        return this.axios.get(`${this.apiPath}/GetInvestorOTPDetails`);
     }
 }

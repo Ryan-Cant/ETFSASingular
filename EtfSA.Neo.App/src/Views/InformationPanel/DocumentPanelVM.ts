@@ -1,9 +1,10 @@
-import { FileUtils, NeoModel } from '@singularsystems/neo-core';
+import { Attributes, FileUtils, List, NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import { InfoPanelController } from '../../App/Components/InfoPanel';
 import AppInvestorData from '../../Models/Investors/AppInvestorData';
 import StatementCriteria from '../../Models/Portfolio/StatementCriteria';
 import { AppService, Types } from '../../Services/AppService';
+import InvestorDocument from '../../Models/Investors/InvestorDocument';
 
 @NeoModel
 export default class DocumentPanelVM extends Views.ViewModelBase {
@@ -13,8 +14,7 @@ export default class DocumentPanelVM extends Views.ViewModelBase {
         taskRunner = AppService.get(Types.Neo.TaskRunner),
         private statementApiClient = AppService.get(Types.ApiClients.StatementApiClient),
         public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
-        private notifications = AppService.get(Types.Neo.UI.GlobalNotifications)) {
-
+        public investorDocumentApiClient = AppService.get(Types.ApiClients.InvestorDocumentApiClient)) {
         super(taskRunner);
     }
 
@@ -22,13 +22,21 @@ export default class DocumentPanelVM extends Views.ViewModelBase {
 
     public statementCriteria = new StatementCriteria();
 
-    public statementTask = AppService.get(Types.Neo.TaskRunner);
+    public downloadTask = AppService.get(Types.Neo.TaskRunner);
 
-    public async initialise() {
+    @Attributes.Display("Investment Type")
+    public selectedPortfolioType: number = 0;
 
+    public taxCertificates = new List(InvestorDocument);
+
+    get taxCertificateListByPortfolio() {
+        return this.taxCertificates.filter(c => c.portfolioTypeID === this.selectedPortfolioType);
     }
 
-    public viewTaxCertificate() {
+    public async viewTaxCertificates() {
+        var result = await this.downloadTask.waitFor(this.investorDocumentApiClient.getTaxCertificates());
+
+        this.taxCertificates.set(result.data);
         this.panelController.forward("TaxCertificate");
     }
 
@@ -40,8 +48,14 @@ export default class DocumentPanelVM extends Views.ViewModelBase {
     }
 
     public async downloadStatement() {
-        const response = await this.statementTask.waitFor(this.statementApiClient.getStatementDocument(this.statementCriteria.toQueryObject()));
+        const response = await this.downloadTask.waitFor(this.statementApiClient.getStatementDocument(this.statementCriteria.toQueryObject()));
 
         FileUtils.showSaveFile(response.data, response.headers['x_filename']);
+    }
+
+    public async downloadTaxCertificate(documentID: number) {
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocumentById(documentID));
+
+        FileUtils.showSaveFile(response);
     }
 }

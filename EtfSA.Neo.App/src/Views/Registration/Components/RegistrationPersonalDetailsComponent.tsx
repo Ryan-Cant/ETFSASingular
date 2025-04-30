@@ -1,13 +1,14 @@
 import React from 'react';
 import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
-import { NeoModel } from '@singularsystems/neo-core';
+import { EnumHelper, NeoModel } from '@singularsystems/neo-core';
 import { NotificationDuration } from '../../../Models/Enums/NotificationDuration';
 import { AppService, Types } from '../../../Services/AppService';
 import Registration from '../../../Models/Registration/Registration';
 import { injectable } from 'inversify';
 import OTPComponent, { OTPComponentVM } from './OTPComponent';
 import RegisterVM from '../RegisterVM';
+import { InvestorTypes } from '../../../Models/Registration/Enums/InvestorTypes';
 
 export interface IRegistrationPersonalDetailsComponentProps {
     viewModel: RegistrationPersonalDetailsComponentVM;
@@ -71,7 +72,12 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
                     <div className="register-personal-details">
                         <Neo.Form model={viewModel.registration} allReadOnly={viewModel.showOtpPanel}>
 
-                            <h4>Personal Information</h4>
+                            <h4>Investor Type</h4>
+                            <Neo.GridLayout lg={2}>
+                                <Neo.DropDown bind={viewModel.registration.meta.investorTypeId} select={{ items: EnumHelper.asList(InvestorTypes)}} />
+                            </Neo.GridLayout>
+
+                            <h4 className="mt-3">Personal Information</h4>
                             <p> <span className="required-indicator">* </span>indicates a required field</p>
                             <Neo.GridLayout lg={2}  >
                                 <Neo.FormGroup bind={viewModel.registration.meta.firstName} label={<><span className="required-indicator">* </span>Name</>} />
@@ -94,6 +100,7 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
                             <Neo.GridLayout lg={2} className="mb-3">
                                 <Neo.Input bind={viewModel.registration.meta.cellphoneOtp} input={{ type: "checkbox" }} label={"Cellphone"} />
                                 <Neo.Input bind={viewModel.registration.meta.emailOtp} input={{ type: "checkbox" }} label={"E-mail"} />
+                                <Neo.Input bind={viewModel.registration.meta.bothOtp} input={{ type: "checkbox" }} label={"Both"} />
                             </Neo.GridLayout>
 
                             <div className="my-4">

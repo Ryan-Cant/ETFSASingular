@@ -9,7 +9,7 @@ Namespace API.GlobalAPI
   Public Class Switch
 
     Public Shared Sub PostSwitch(IDNo As String, PortfolioTypeID As Integer, Buy_InstrumentAmounts As Dictionary(Of Integer, Decimal),
-                                 Sell_InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+                                 Sell_InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal, Decimal)),
                                  Sell_InstrumentUnits As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
                                  InstrumentUnitsSell_ModelPortfolio As Maintenance.Instrument,
                                  ByRef self_link As String)
@@ -28,7 +28,7 @@ Namespace API.GlobalAPI
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(Switch, , False)
       result = GlobalAPI.GetResponseStreamResult(Switch.GetMethod, HttpWebRequestType.POST, InputJson)
       self_link = GlobalAPI.GetLink(System.Web.Helpers.Json.Decode(result).links, "self")
-      result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
+      GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
 
     End Sub
 
@@ -40,7 +40,7 @@ Namespace API.GlobalAPI
     Inherits Base.GlobalAPIModelBase
 
     Public Sub New(contract As String, Buy_InstrumentAmounts As Dictionary(Of Integer, Decimal),
-                   Sell_InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+                   Sell_InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal, Decimal)),
                    Sell_InstrumentUnits As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
                    InstrumentUnitsSell_ModelPortfolio As Maintenance.Instrument,
                    portfolio_id As String)
@@ -63,12 +63,15 @@ Namespace API.GlobalAPI
   Public Class c_sells
     Inherits Base.GlobalAPIModelBase
 
-    Public Sub New(InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
+    Public Sub New(InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal, Decimal)),
                    InstrumentUnits As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
                    ModelPortfolioInstrument As Maintenance.Instrument, portfolio_id As String)
       Me.elements = New List(Of c_sells_element)
       For Each ia In InstrumentAmounts
-        Me.elements.Add(New c_sells_element(Math.Abs(ia.Item2), ia.Item1, ModelPortfolioInstrument, portfolio_id, "ZAR"))
+        Dim amount = If(ia.Item3 > 0, ia.Item3, ia.Item2)
+        Dim unit = If(ia.Item3 > 0, "Percent", "ZAR")
+
+        Me.elements.Add(New c_sells_element(Math.Abs(amount), ia.Item1, ModelPortfolioInstrument, portfolio_id, unit))
       Next
       If ModelPortfolioInstrument Is Nothing Then
         For Each ia In InstrumentUnits
@@ -89,7 +92,11 @@ Namespace API.GlobalAPI
       Me.amount = New CommonModels.c_percentage_allocation(amount, IIf(unit_code = "", Instrument.GetAPINodeValue(), unit_code))
       Me.instrument = New CommonModels.c_investable(Instrument.GetAPINodeValue(), Instrument.GetAPINode())
       If ModelPortfolioInstrument Is Nothing Then
-        Me.portfolio = New CommonModels.c_generic_with_id(portfolio_id)
+        If Instrument.CashInd Then
+          Me.portfolio = New CommonModels.c_generic_with_id("portfolio", "Instruments")
+        Else
+          Me.portfolio = New CommonModels.c_generic_with_id(portfolio_id)
+        End If
       Else
         Me.portfolio = New CommonModels.c_generic_with_id("model_portfolio", ModelPortfolioInstrument.InstrumentName)
       End If

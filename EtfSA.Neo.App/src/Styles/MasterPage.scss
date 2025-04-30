@@ -1,12 +1,35 @@
-@font-face {
-    font-family: "Avenir-Roman";
-    src: url(../assets/fonts/avenir-roman.ttf) format("truetype");
-}
-
 body {
-    font-family: Avenir-Roman;
+    font-family: 'Ubuntu';
     font-size: 15px;
     color: $text-color;
+}
+
+a {
+    color: $etfSA-black-primary;
+    font-size: 14px;
+    transition: all .3s ease-in-out;
+    position: relative;
+
+    &:hover {
+        color: $etfSA-black-primary;
+        text-decoration: none;
+        animation: animateLink 1s normal;
+    }
+       
+    &[disabled] {
+        pointer-events: none;
+        color: $text-lighter;
+        text-decoration: none;
+    }
+}
+
+@keyframes animateLink {
+    0% {
+        opacity: 0.4;
+    }
+    100% {
+        opacity: 1;
+    }
 }
 
 div.container-xl {
@@ -28,14 +51,14 @@ div.container-xl {
 }
 
 .app-header-panel {
-    background-color: $etfSA-red-primary;
+    background-color: $etfSA-black-primary;
     color: #fff;
     height: 80px;
     z-index: 1;
     margin-bottom: 2rem;
     display: flex;
-   
-    > .container {
+
+    >.container {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -43,10 +66,14 @@ div.container-xl {
 
     .app-header-logo {
         position: absolute;
-        text-align: center;
-        top: 35px;
+        text-align: left;
+        top: 5px;
         z-index: 2;
-        left: calc(50% - 48px);
+        width: 170px;
+        height: 70px;
+        padding-top: 18px;
+        padding-bottom: 18px;
+        background: $etfSA-black-primary;
     }
 
     .app-header-end {
@@ -89,6 +116,7 @@ div.bread-crumb {
 
 .app-footer {
     padding-bottom: 0.5rem;
+    padding-top: 1.5rem;
 
     .app-footer-divider {
         border-bottom: 1px solid #d2d5e1;
@@ -101,12 +129,13 @@ div.bread-crumb {
     }
 
     .app-footer-content {
+        padding-top: 12px;
         img.footer-logo {
-            max-width: 136px;
+            max-width: 65px;
         }
 
         .col-footer-content {
-            padding-top: 0.75rem;
+            align-content: center;
         }
     }
 }
@@ -128,27 +157,45 @@ div.toast-container {
         width: 105px;
     }
 }
+
 @include media-breakpoint-up(xxl) {
     .app-right-panel {
         padding-top: 1rem;
     }
 }
+
 @include media-breakpoint-down(lg) {
     .app-footer {
         font-size: 13px;
     }
 }
+
 @include media-breakpoint-down(sm) {
     .app-header-panel {
         .app-hamburger {
             display: block;
         }
     }
+
     .app-footer {
         font-size: 12px;
-    }    
+    }
+
+    .app-header-logo {
+        left: 45px;
+    }
+
+    .col-footer-content {
+        margin-top: 5px;
+        text-align: center;
+        max-width: fit-content;
+    }
 }
+
 @include media-breakpoint-down(xs) {
+    .app-header-logo {
+        left: 45px;
+    }
 }
 
 .neo-file-drop {
@@ -233,7 +280,12 @@ div.toast-container {
 
 .file-type-text {
     color: #636e95;
-    font-size: 20px;
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.file-download-text {
     text-align: center;
     font-size: 14px;
     margin-bottom: 0px;
@@ -247,4 +299,43 @@ div.toast-container {
     min-width: auto;
     color: #636e95;
     text-transform: none;
+}
+
+.link-smaller {
+    font-size: smaller;
+    font-weight: bold;
+}
+
+.link-medium {
+    font-size: medium;
+    font-weight: bold;
+}
+
+.icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+
+    i {
+        font-size: 20px;
+    }
+}
+
+.icon-btn-block {
+    display: block;
+}
+
+.download-report-btn {
+    justify-content: flex-end;
+    align-items: center;
+    display: flex;
+    margin-right: 1px;
+    margin-bottom: 10px;
+}
+
+.soft-disable {
+    cursor: pointer;
+    color: $text-lighter;
+    text-decoration: none;
+    font-size: 14px;
 }
