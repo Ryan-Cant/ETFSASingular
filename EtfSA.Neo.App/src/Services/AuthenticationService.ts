@@ -51,7 +51,7 @@ export default class HeaderTokenAuthService implements IAuthenticationService {
 
     public beginSignIn(redirectLocal?: string): Promise<any> {
         this.redirectPath = redirectLocal ?? "/";
-        this.navigation.navigateToView(Login);
+        setTimeout(() => this.navigation.navigateToView(Login), 0);
         return Promise.resolve();
     }
 

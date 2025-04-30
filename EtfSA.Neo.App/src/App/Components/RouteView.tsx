@@ -30,13 +30,15 @@ class RouteView extends Routing.RouteView {
                 }
                 if (investorData.mustCompleteRegistration) {
                     if (this.config.enableKYCDDRegistrations && investorData.investor.externalRegistrationStepID !== 0) {
-                        return <Redirect to={this.navigation.getPathForView(KYCDDRegisterView)} />
+                        setTimeout(() => this.navigation.navigateToView(KYCDDRegisterView), 0);
+                        return undefined; // <Redirect to={this.navigation.getPathForView(KYCDDRegisterView)} />
                     } else {
-                        return <Redirect to={this.navigation.getPathForView(RegisterView)} />
+                        setTimeout(() => this.navigation.navigateToView(RegisterView), 0);
+                        return undefined; // <Redirect to={this.navigation.getPathForView(RegisterView)} />
                     }
                 }
                 if (!investorData.readyToInvest && route.path !== investorProfileRoute.path) {
-                    this.navigation.navigateInternal(investorProfileRoute.path!);
+                    setTimeout(() => this.navigation.navigateInternal(investorProfileRoute.path!), 0);
                     return undefined; // <Redirect to={investorProfileRoute.path!} />
                 }
             }
