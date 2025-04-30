@@ -56,6 +56,8 @@ export default class AppInvestorData extends ModelBase {
             if (!this.selectedPortfolio) {
                 this.selectedPortfolio = investor.portfolioList.find(c => c.isPrimary) ?? investor.portfolioList[0] ?? null;
             }
+
+            sessionStorage.setItem("currentInvestorID", investor.investorID.toString() ?? "");
         } else {
             this.selectedPortfolio = null;
         }
@@ -72,10 +74,30 @@ export default class AppInvestorData extends ModelBase {
         this._ficaStatuses = null;
     }
 
-    public get mustCompleteRegistration() {
-        return !this._investor ||
-            (!this.config.enableKYCDDRegistrations && this._investor.investorStatusID < RegistrationState.Mandate) ||
-            (this.config.enableKYCDDRegistrations && this._investor.externalRegistrationStepID < ExternalRegistrationStep.AwaitingReview);
+    public async clearInvestorPortfolio()
+    {
+        this.selectedPortfolio = null;
+    }
+
+    public get mustCompleteRegistration(): boolean {
+        if (!this._investor) {
+            return true;
+        }
+
+        const stepID = this._investor.externalRegistrationStepID;
+        const statusID = this._investor.investorStatusID;
+    
+        if (this.config.enableKYCDDRegistrations) {           
+            // external registration step is 0, investor registered through legacy registration, we therefore evaluate their investor status ID
+            if (stepID === 0) {
+                return statusID < RegistrationState.Mandate;
+            }
+
+            // investor registered through KYC DD, evaluate their external registration step ID
+            return stepID < ExternalRegistrationStep.AwaitingReview;
+        } else {
+            return statusID < RegistrationState.Mandate;
+        }
     }
 
     public get readyToInvest() {
@@ -109,12 +131,17 @@ export default class AppInvestorData extends ModelBase {
     @Attributes.Observable(false)
     private investorPromise: Promise<any> | null = null;
 
-    private async fetchInvestor() {
+    public async fetchInvestor(investorId?: number) {
         if (!this.investorPromise) {
-            this.investorPromise = this.investorQueryApiClient.getInvestorLookup();
+            // get the investor ID from session storage
+            if (investorId === undefined) {
+                investorId = sessionStorage.getItem('currentInvestorID') ? Number(sessionStorage.getItem('currentInvestorID')) : undefined;
+            }
+            this.investorPromise = this.investorQueryApiClient.getInvestorLookup(investorId);
             const result = await this.investorPromise;
 
             this.investor = InvestorLookup.fromJSObject<InvestorLookup>(result.data);
+            this.investorId = this.investor.investorID;
             this.investorPromise = null;
         }
 
@@ -136,7 +163,7 @@ export default class AppInvestorData extends ModelBase {
         return this._ficaStatuses;
     }
 
-    public refetchInvestor() {
-        this.fetchInvestor();
+    public refetchInvestor(investorId?: number) {
+        this.fetchInvestor(investorId);
     }
 }

@@ -28,9 +28,10 @@ export enum InfoPanelView {
 @NeoModel
 export default class AccountInformationVM extends Views.ViewModelBase {
 
-    constructor(public readonly investorId: number,
+    constructor(public investorId: number,
         public appInvestorData: AppInvestorData,
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
+        public currentInvestorService = AppService.get(Types.Services.CurrentInvestorService),
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
         public portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
@@ -51,9 +52,19 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     }
 
     private async ensureInvestor(taskRunner: ITaskRunner) {
-        if (!this.investor) {
-            const result = await taskRunner.waitFor(this.investorApiClient.getInvestor());
+        const investorId = this.currentInvestorService.investorData?.investorId;
+        const cachedInvestorId = Number(sessionStorage.getItem("currentInvestorID"));
+        var resolvedInvestorId = investorId;
+
+        if (cachedInvestorId > 0 && investorId !== cachedInvestorId) {
+            // If the investorId is not the same as the cached one, use the cached one.
+            resolvedInvestorId = cachedInvestorId;
+        }
+
+        if (!this.investor || this.investor.investorID !== investorId || this.investor.investorID !== resolvedInvestorId) {
+            const result = await taskRunner.waitFor(this.investorApiClient.getInvestor(resolvedInvestorId));
             this.investor = Investor.fromJSObject<Investor>(result.data);
+            this.investorId = this.investor.investorID;
         }
     }
 
@@ -119,7 +130,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
 
     public beginEditBankDetails() {
         this.editBankDetail = new InvestorBankDetail();
-        this.editBankDetail.investorID = this.investorId;
+        this.editBankDetail.investorID = this.investor?.investorID!;
         this.beginHideInfoPanel();
     }
 
@@ -171,6 +182,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
         await this.ensureInvestor(this.taskRunner);
 
         this.editTaxDetails = this.investor!.investorTaxDetail.clone(); 
+      this.editTaxDetails.investorId = this.investor?.investorID!;
         this.beginHideInfoPanel();
     }
 
@@ -212,6 +224,8 @@ export default class AccountInformationVM extends Views.ViewModelBase {
         this.newInvestmentCommand.maintenanceDocumentType = portfolioTypeId === PortfolioType.Discretionary ? 
             MaintenanceDocumentType.NormalMandate : 
             MaintenanceDocumentType.TaxFreeMandate;
+
+        this.newInvestmentCommand.investorID = this.investorId;
 
         this.panelController.forward("StartInvestment");
     }

@@ -10,6 +10,8 @@ export default abstract class PurchaseTradeRequestBase extends APIModelBase {
 
     public sourceOfFundsAdditionalInfo: string = "";
 
+    public investorID: number = 0;
+
     // Client only properties / methods
 
     protected addBusinessRules(rules: Validation.Rules<this>) {

@@ -1,11 +1,7 @@
-﻿namespace ET.Api.Services
-{
-  using System;
-  using System.Collections.Generic;
-  using System.Linq;
-  using System.Web;
-  using ET.Api.Models.Investors;
+﻿using ET.Api.Models.Investors;
 
+namespace ET.Api.Services
+{
   public class InvestorQueryService
   {
     public static InvestorLookup GetInvestorLookup(int investorId)
@@ -20,6 +16,9 @@
 
         sdr.NextResult();
         Singular.Data.DataFunctions.PopulateList<InvestorLinkedPortfolioLookup>(lookup.PortfolioList, sdr);
+
+        sdr.NextResult();
+        Singular.Data.DataFunctions.PopulateList<LinkedInvestorLookup>(lookup.LinkedInvestorList, sdr);
       });
 
       return lookup;

@@ -4,6 +4,7 @@ import PopoverButton from '../../../App/Components/PopoverButton';
 import { AppService, Types } from "../../../Services/AppService";
 import InvestorLinkedPortfolioLookup from '../../../Models/Investors/InvestorLinkedPortfolioLookup';
 import AppLayout from '../../../Services/AppLayout';
+import LinkedInvestorLookup from '../../../Models/Investors/LinkedInvestorLookup';
 
 interface IInvestmentSelectionComponentProps {
     hideInvestmentType?: boolean;
@@ -19,6 +20,13 @@ export default class InvestmentSelectionComponent extends React.Component<IInves
         AppLayout.globalTaskRunner!.waitFor(this.investorService.getPortfolioAsync());
     }
 
+    private async onLinkedInvestorClick(linkedInvestor: LinkedInvestorLookup) {   
+        // Fetch the linked investor's data (e.g., portfolios, account details)
+        await AppLayout.globalTaskRunner!.waitFor(this.investorService.loadLinkedInvestorData(linkedInvestor.investorID));
+
+        await AppLayout.globalTaskRunner!.waitFor(this.investorService.getPortfolioAsync());
+    }
+
     public render() {
         const investorData = this.investorService.investorData,
             investorInfo = investorData?.investor;
@@ -28,7 +36,7 @@ export default class InvestmentSelectionComponent extends React.Component<IInves
                 <div className="investor-type-heading">
                     <div className="investor-type">
                         <h4>{investorInfo.investorType} Account</h4>
-                        <PopoverButton menuItems={[{ text: "No other linked accounts found.", onClick: () => {} }]} />
+                        <PopoverButton menuItems={ investorInfo.linkedInvestorList.map(l => ({ text: l.firstName + ' ' + l.surname, onClick: () => this.onLinkedInvestorClick(l) }))}  />
                     </div>
                     <div className="sub-text">
                         {investorInfo.fullName}

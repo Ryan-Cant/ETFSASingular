@@ -90,6 +90,9 @@ export class RecurringTradeRequestPost extends PurchaseTradeRequestBase {
     @Attributes.NoTracking()
     public minimumInvestmentAmount: number = 0;
 
+    @Attributes.Integer()
+    public investorID: number = 0;
+
     public get fees() {
         return this.tradeCosts?.getFees(this.amount) ?? new TradeFees();
     }
@@ -117,6 +120,8 @@ export class RecurringTradeRequestCancel extends ApiModelBase {
     public portfolioTypeID: number = 0;
 
     public instrumentID: number = 0;
+
+    public investorID: number = 0;
 
     // Client only properties / methods
 

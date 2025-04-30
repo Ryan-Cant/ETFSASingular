@@ -1,13 +1,13 @@
-﻿namespace ET.Api.Controllers
-{
-  using System;
-  using System.Collections.Generic;
-  using System.Linq;
-  using System.Net;
-  using System.Web.Http;
-  using ET.Api.Models;
-  using ET.Api.Models.Base;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Web.Http;
+using ET.Api.Models;
+using ET.Lib.Security;
 
+namespace ET.Api.Controllers
+{
   [RoutePrefix("api/portfolio")]
   public class PortfolioController : APIControllerBase<ET.Lib.Investors.Portfolio, ET.Lib.Investors.PortfolioList, Portfolio>
   {
@@ -168,6 +168,19 @@
     }
 
     /// <summary>
+    /// Returns the specified Portfolio's balance from Global based on the PortfolioTypeID and InvestorID supplied.
+    /// </summary>
+    [HttpGet]
+    [Route("balance/{portfolioTypeId}/{investorId}")]
+    public Models.PortfolioBalance GetPortfolioBalance([FromUri] int portfolioTypeId, [FromUri] int investorId)
+    {
+
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
+
+      return GetPortfolioBalanceForInvestor(investorId, portfolioTypeId);
+    }
+
+    /// <summary>
     /// Returns the specified Portfolio's balance from Global based on the PortfolioTypeID supplied.
     /// </summary>
     [HttpGet]
@@ -175,11 +188,25 @@
     public Models.PortfolioBalance GetPortfolioBalance([FromUri] int portfolioTypeId)
     {
       var investorId = Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID;
-      var portfolioLookup = Lib.Investors.InvestorPortfolioLookup.Fetch(investorId.Value, portfolioTypeId);
-      var contract = Lib.API.GlobalAPI.Contract.GetContractSummary(portfolioTypeId);
+
+      return GetPortfolioBalanceForInvestor(investorId, portfolioTypeId);
+    }
+
+    private PortfolioBalance GetPortfolioBalanceForInvestor(int? investorId, int portfolioTypeId)
+    {
+      var PortfolioBalance = new Models.PortfolioBalance();
+
+      if (!investorId.HasValue)
+      {
+        return PortfolioBalance;
+      }
+
+      var investor = ET.Lib.Investors.InvestorList.GetInvestorList(investorId, false).FirstOrDefault();
+      var portfolioLookup = Lib.Investors.InvestorPortfolioLookup.Fetch(investor.InvestorID, portfolioTypeId);
+      var contract = Lib.API.GlobalAPI.Contract.GetContractSummary(investor.IDNo, portfolioTypeId);
 
       var InvestorPortfolioBalance = ET.Lib.Integration.InvestorIntegration.GetInvestorPortfolioBalance(portfolioLookup, contract);
-      var PortfolioBalance = new Models.PortfolioBalance();
+
       APIHelpers.BuildModelFromObject(PortfolioBalance, InvestorPortfolioBalance);
 
       if (PortfolioBalance != null)
@@ -215,7 +242,7 @@
     [Route("graph-data/{portfolioTypeId}")]
     public GraphData GetGraphData([FromUri] GraphDataCriteria criteria, [FromUri] int portfolioTypeId)
     {
-      var contract = Lib.API.GlobalAPI.Contract.GetContractSummary(portfolioTypeId);
+      var contract = ET.Lib.API.GlobalAPI.Contract.GetInvestorContractSummary(criteria.InvestorID, portfolioTypeId);
 
       if (contract != null)
       {

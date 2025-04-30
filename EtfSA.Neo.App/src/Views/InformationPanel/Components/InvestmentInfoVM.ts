@@ -45,9 +45,10 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
   
     public async initialise() {
 
+        const investorID = this.investorService.investorData!.investorId;
         const result = await this.taskRunner.waitForAll({
-            trades : this.debitOrderApiClient.getRecurringTradeRequestDetails(this.portfolio.portfolioTypeID),
-            debitOrders: this.debitOrderApiClient.getHistoricalDebitOrderList(this.portfolio.portfolioTypeID)
+            trades : this.debitOrderApiClient.getRecurringTradeRequestDetails(this.portfolio.portfolioTypeID, investorID),
+            debitOrders: this.debitOrderApiClient.getHistoricalDebitOrderList(this.portfolio.portfolioTypeID, investorID)
         }
         );
         if (result) {
@@ -66,7 +67,9 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
                 sourceOfFundsID: this.debitOrderDetails!.sourceOfFundsID,
                 sourceOfFundsAdditionalInfo: this.debitOrderDetails!.sourceOfFundsAdditionalInfo,
                 selectedInstruments: this.debitOrderDetails!.instruments.map(c => ({instrumentID: c.instrumentID, amount: c.amount})) as PurchaseInstrumentDetail[],
-                otp: otp})
+                otp: otp,
+                investorID: this.investorService.investorData!.investorId 
+            });
 
             // Update previously loaded data.
             this.debitOrderDetails!.debitOrderDay = day;
@@ -90,6 +93,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
         this.instrument = (await this.investorService.portfolioData?.fetchInstruments()!).find(c => c.instrumentID === debitOrder.instrumentID)!;
         this.editingDebitOrder.investableType = this.instrument.investableTypeID;
         this.editingDebitOrder.minimumInvestmentAmount = this.instrument.minimumInvestmentAmount;
+        this.editingDebitOrder.investorID = this.investorService.investorData!.investorId 
         this.debitOrderEstimatedUnits();
         this.panelController.forward("EditDebitOrder");
     }
@@ -156,7 +160,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
 
         this.taskRunner.run(async () => {
 
-            await this.debitOrderApiClient.cancelRecurringTradeRequest({ portfolioTypeID: this.portfolio.portfolioTypeID, instrumentID: debitOrder.instrumentID });
+            await this.debitOrderApiClient.cancelRecurringTradeRequest({ portfolioTypeID: this.portfolio.portfolioTypeID, instrumentID: debitOrder.instrumentID, investorID: this.investorService.investorData!.investorId });
             this.debitOrderDetails!.instruments.remove(debitOrder);
 
             if (this.debitOrderDetails!.instruments.length === 0) {
