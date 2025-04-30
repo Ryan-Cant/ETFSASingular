@@ -2,7 +2,6 @@
 import React from 'react';
 import { Utils } from '@singularsystems/neo-core';
 import { Neo } from '@singularsystems/neo-react';
-import { Link } from 'react-router-dom';
 import { observer } from 'mobx-react';
 import { AppService, Types } from '../../Services/AppService';
 import { contactUsRoute, dashboardRoute, faqRoute, IAppMenuItem, investorProfileRoute } from '../../Services/RouteService';
@@ -33,7 +32,7 @@ export default class Sidebar extends React.Component {
     }
 
     private renderMenuItem(menuItem: IAppMenuItem) {
-        const isSelected = this.routingState.observableRoute?.path === menuItem.path;
+        const isSelected = this.routingState.currentRoute?.path === menuItem.path;
         
         if (menuItem.requiresReadyInvestor && !this.investorService.investorData?.readyToInvest) {
             return null;
@@ -41,7 +40,7 @@ export default class Sidebar extends React.Component {
 
         return (
             <Neo.Tooltip content={menuItem.name} position="right">
-                <Link to={menuItem.path!}>
+                <Neo.Link to={menuItem.path!}>
                     <div className={"sidebar-menu-item" + (isSelected ? " active" : "")}>
                         <div className="sidebar-menu-icon">
                             <i className={Utils.getFontAwesomeClass(menuItem.icon!)} /> 
@@ -50,7 +49,7 @@ export default class Sidebar extends React.Component {
                             {menuItem.name}
                         </div>
                     </div>
-                </Link>
+                </Neo.Link>
             </Neo.Tooltip>)
     }
 }

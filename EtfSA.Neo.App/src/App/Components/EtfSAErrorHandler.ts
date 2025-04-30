@@ -3,25 +3,26 @@ import { IErrorData, IErrorDisplay } from "@singularsystems/neo-core/dist/Compon
 import { AxiosError } from "axios";
 
 export class EtfSAErrorHandler extends Components.ErrorHandler {
-    public parseAxiosError(header: string, body: string, error: AxiosError): IErrorDisplay {
+
+    public parseAxiosError(header: string, body: string, error: AxiosError): Promise<IErrorDisplay> {
         
         body = body.replace("Cannot continue due to the following validation errors:", "");
 
         const errorDisplay: IErrorDisplay = { header: header, body: body, statusText: error.message, statusCode: error.response?.status } as IErrorDisplay
 
-        if (error.response!.data) {
+        if (error.response?.data) {
             
-            let rawErrorData = error.response!.data;
+            let rawErrorData = error.response.data as any;
             
-            if (error.response?.data?.apiValidationMessageList && error.response?.data.apiValidationMessageList.length >= 1) {
+            if (rawErrorData.apiValidationMessageList && rawErrorData.apiValidationMessageList.length >= 1) {
 
-                error.response?.data.apiValidationMessageList.forEach((rawErrorData: { primaryProperty: string; detail: string; }) => {
-                    if (error.response?.data.apiValidationMessageList.length > 1) {
+                rawErrorData.apiValidationMessageList.forEach((message: { primaryProperty: string; detail: string; }) => {
+                    if (rawErrorData.apiValidationMessageList.length > 1) {
                         errorDisplay.header = "An error has occurred"
                     } else {
-                    errorDisplay.header = rawErrorData.primaryProperty;
+                        errorDisplay.header = message.primaryProperty;
                     }
-                    errorDisplay.body += this.HTMLtoText(rawErrorData.detail);
+                    errorDisplay.body += this.HTMLtoText(message.detail);
                 });
 
             } else {
@@ -31,32 +32,32 @@ export class EtfSAErrorHandler extends Components.ErrorHandler {
                     rawErrorData = rawErrorData.errors;
                 }
 
-            if (rawErrorData) {
-                if (typeof rawErrorData === "string") {
-                    errorDisplay.body = rawErrorData;
-                } else {
-                    const errorData = { errors: [], properties: [] } as IErrorData;
-                    errorDisplay.data = errorData;
+                if (rawErrorData) {
+                    if (typeof rawErrorData === "string") {
+                        errorDisplay.body = rawErrorData;
+                    } else {
+                        const errorData = { errors: [], properties: [] } as IErrorData;
+                        errorDisplay.data = errorData;
 
-                    if (rawErrorData[""]) {
-                        errorData.errors = rawErrorData[""];
-                    }
-                    Object.keys(rawErrorData).forEach(key => {
-                        if (key !== "$id" && key !== "") {
-                            const propertyErrors: string[] = rawErrorData[key];
-                            if (propertyErrors && propertyErrors instanceof Array) {
-                                errorData.properties.push({ key: key, errors: propertyErrors.join(", ") })
-                            }
+                        if (rawErrorData[""]) {
+                            errorData.errors = rawErrorData[""];
                         }
+                        Object.keys(rawErrorData).forEach(key => {
+                            if (key !== "$id" && key !== "") {
+                                const propertyErrors: string[] = rawErrorData[key];
+                                if (propertyErrors && propertyErrors instanceof Array) {
+                                    errorData.properties.push({ key: key, errors: propertyErrors.join(", ") })
+                                }
+                            }
 
-                    });
+                        });
 
+                    }
                 }
             }
         }
 
-        }
-        return errorDisplay
+        return Promise.resolve(errorDisplay);
     }
 
     public HTMLtoText = function (str: string) {

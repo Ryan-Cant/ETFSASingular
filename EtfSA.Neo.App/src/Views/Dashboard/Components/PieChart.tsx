@@ -2,7 +2,7 @@ import React from 'react';
 import { observer } from 'mobx-react';
 import { IValueByClass } from '../../../Models/Portfolio/ValueByClass';
 import { chartColors } from './ChartColors';
-import { observable } from 'mobx';
+import { makeObservable, observable } from 'mobx';
 import HighchartsReact from 'highcharts-react-official';
 import Highcharts from 'highcharts';
 
@@ -16,6 +16,12 @@ export default class PieChart extends React.Component<IPieChartProps> {
 
     @observable
     private hasMounted = false;
+
+    constructor(props: IPieChartProps) {
+        super(props);
+    
+        makeObservable(this);
+    }
 
     public render() {
         return (

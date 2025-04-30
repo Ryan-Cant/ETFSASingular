@@ -9,7 +9,7 @@ import AppPortfolioData from '../../../Models/Portfolio/AppPortfolioData';
 import { observer } from 'mobx-react';
 import { IGraphData } from '../../../Models/Portfolio/GraphData';
 import { chartColors } from './ChartColors';
-import { observable } from 'mobx';
+import { makeObservable, observable } from 'mobx';
 
 interface ILineChartProps {
     data: AppPortfolioData;
@@ -22,6 +22,12 @@ export default class LineChart extends React.Component<ILineChartProps> {
 
     @observable
     private hasMounted = false;
+
+    constructor(props: ILineChartProps) {
+        super(props);
+
+        makeObservable(this);
+    }
 
     public render() {
         

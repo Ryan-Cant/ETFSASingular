@@ -1,4 +1,4 @@
-import { AppServices, Security } from '@singularsystems/neo-core';
+import { AppServices, Numeric, Security } from '@singularsystems/neo-core';
 import Types from './AppTypes';
 
 import Axios from 'axios';
@@ -8,9 +8,6 @@ import { AppConfig } from './Models/AppConfig';
 import { AppDataService } from './Services/AppDataService';
 import { RouteService } from './Services/RouteService';
 import AppLayout from './Services/AppLayout';
-import Slider, { Range } from 'rc-slider';
-import 'rc-slider/assets/index.css';
-import { SketchPicker } from 'react-color';
 import SecurityApiClient from './ApiClients/SecurityApiClient';
 import { EtfSAErrorHandler } from './App/Components/EtfSAErrorHandler';
 import InvestorApiClient from './ApiClients/InvestorApiClient';
@@ -30,6 +27,7 @@ import FAQApiClient from './ApiClients/FAQApiClient';
 import StatementApiClient from './ApiClients/StatementApiClient';
 import RecurringTradeRequestApiClient from './ApiClients/RecurringTradeRequestApiClient';
 import OtpService from './Services/OtpService';
+import Decimal from "decimal.js-light";
 
 const appModule = new AppServices.Module("App", container => {
 
@@ -66,11 +64,10 @@ const appModule = new AppServices.Module("App", container => {
     container.bind(Types.Services.OldSiteIntegration).to(OldSiteIntegration).inSingletonScope();
     container.bind(Types.Services.OtpService).to(OtpService).inSingletonScope();
     container.bind(Types.Services.UserInformationVM).to(UserInformationVM).inSingletonScope();
+    container.bind(Types.Neo.Core.DecimalService).toConstantValue(new Numeric.DecimalService(Decimal, Decimal.ROUND_HALF_UP, Decimal.ROUND_DOWN));
+
 
     // Components
-    container.bind(Types.Neo.Components.Slider).toConstantValue(Slider);
-    container.bind(Types.Neo.Components.Range).toConstantValue(Range);
-    container.bind(Types.Neo.Components.SketchPicker).toConstantValue(SketchPicker);
     container.bind(Types.Neo.UI.ErrorHandler).to(EtfSAErrorHandler).inSingletonScope();
 });
 

@@ -8,6 +8,7 @@ export interface IPopoverProps {
     onHide: () => void;
     yOffset: number;
     className?: string;
+    children: React.ReactNode;
 }
 
 export default class Popover extends React.Component<IPopoverProps> {

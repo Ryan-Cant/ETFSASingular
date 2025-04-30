@@ -24,7 +24,7 @@ export default class Registration extends APIModelBase {
     @Rules.Required()
     public password: string = "";
 
-    public otpTypeId: OtpType = 0;
+    public otpTypeId?: OtpType;
 
     public sendEmailOnly: boolean = false;
 

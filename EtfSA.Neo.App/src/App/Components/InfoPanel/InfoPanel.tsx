@@ -6,6 +6,7 @@ import InfoPanelController from './InfoPanelController';
 interface IInfoPanelProps {
     controller: InfoPanelController;
     arrowAnchorSelector: string;
+    children: React.ReactNode;
 }
 
 @observer
