@@ -1,9 +1,9 @@
-﻿namespace ET.Api.Models
-{
-  using ET.Api.Models.Instruments;
-  using System;
-  using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using ET.Api.Models.Instruments;
 
+namespace ET.Api.Models
+{
   public class RecurringTradeRequest : PurchaseTradeRequestBase
   {
     public int DebitOrderDay { get; set; }
@@ -38,6 +38,7 @@
     /// </summary>
     public int PortfolioTypeID { get; set; }
     public int InstrumentID { get; set; }
+    public int InvestorID { get; set; }
   }
 
   public class DebitOrderDays : APIModelBase

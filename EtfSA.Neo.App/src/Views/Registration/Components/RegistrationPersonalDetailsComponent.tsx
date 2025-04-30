@@ -74,7 +74,10 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
 
                             <h4>Investor Type</h4>
                             <Neo.GridLayout lg={2}>
-                                <Neo.DropDown bind={viewModel.registration.meta.investorTypeId} select={{ items: EnumHelper.asList(InvestorTypes)}} />
+                                <Neo.DropDown 
+                                    bind={viewModel.registration.meta.investorTypeId} 
+                                    select={{ items: EnumHelper.asList(InvestorTypes).filter(c => c.id == InvestorTypes.Individual)}} 
+                                />
                             </Neo.GridLayout>
 
                             <h4 className="mt-3">Personal Information</h4>
@@ -100,7 +103,6 @@ export default class RegistrationPersonalDetailsComponent extends React.Componen
                             <Neo.GridLayout lg={2} className="mb-3">
                                 <Neo.Input bind={viewModel.registration.meta.cellphoneOtp} input={{ type: "checkbox" }} label={"Cellphone"} />
                                 <Neo.Input bind={viewModel.registration.meta.emailOtp} input={{ type: "checkbox" }} label={"E-mail"} />
-                                <Neo.Input bind={viewModel.registration.meta.bothOtp} input={{ type: "checkbox" }} label={"Both"} />
                             </Neo.GridLayout>
 
                             <div className="my-4">

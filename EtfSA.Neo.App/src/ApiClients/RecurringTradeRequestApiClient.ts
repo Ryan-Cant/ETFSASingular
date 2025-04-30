@@ -9,7 +9,7 @@ export interface IRecurringTradeRequestApiClient extends Data.IReadApiClient<Rec
     /**
      * Returns a list of all recurring trade requests for the specified PortfolioTypeID.
      */
-     getRecurringTradeRequestDetails(portfolioTypeID: number): AxiosPromise<Model.PlainTrackedObject<RecurringTradeRequest>>;
+     getRecurringTradeRequestDetails(portfolioTypeID: number, investorID: number): AxiosPromise<Model.PlainTrackedObject<RecurringTradeRequest>>;
 
     /**
      * Inserts or Updates the recurring trade request.
@@ -29,7 +29,7 @@ export interface IRecurringTradeRequestApiClient extends Data.IReadApiClient<Rec
     /** 
      * Returns historical debit orders
      */
-    getHistoricalDebitOrderList(PortfolioTypeID: number): AxiosPromise<Array<Model.PlainTrackedObject<TAUDebitOrder>>>;
+    getHistoricalDebitOrderList(PortfolioTypeID: number, investorID: number): AxiosPromise<Array<Model.PlainTrackedObject<TAUDebitOrder>>>;
 
     // Client only properties / methods
 }
@@ -41,8 +41,8 @@ export default class RecurringTradeRequestApiClient extends Data.ReadApiClient<R
         super(`${config.apiPath}/debit-orders`);
     }
 
-    public getRecurringTradeRequestDetails(portfolioTypeID: number): AxiosPromise<Model.PlainTrackedObject<RecurringTradeRequest>> {
-        return this.axios.get(`${this.apiPath}?portfolioTypeID=${portfolioTypeID}`);
+    public getRecurringTradeRequestDetails(portfolioTypeID: number, investorID: number): AxiosPromise<Model.PlainTrackedObject<RecurringTradeRequest>> {
+        return this.axios.get(`${this.apiPath}?portfolioTypeID=${portfolioTypeID}&investorID=${investorID}`);
     }
 
     public postRecurringTradeRequest(model: Model.PartialPlainObject<RecurringTradeRequestPost>): AxiosPromise {
@@ -57,8 +57,8 @@ export default class RecurringTradeRequestApiClient extends Data.ReadApiClient<R
         return this.axios.get(`${this.apiPath}/allowed-days`);
     }
 
-    public getHistoricalDebitOrderList(portfolioTypeID: number): AxiosPromise<Array<Model.PlainTrackedObject<TAUDebitOrder>>> {
-        return this.axios.get(`${this.apiPath}/historical-debit-orders?PortfolioTypeID=${portfolioTypeID}`);
+    public getHistoricalDebitOrderList(portfolioTypeID: number, investorID: number): AxiosPromise<Array<Model.PlainTrackedObject<TAUDebitOrder>>> {
+        return this.axios.get(`${this.apiPath}/historical-debit-orders?PortfolioTypeID=${portfolioTypeID}&investorID=${investorID}`);
     }
 
     // Client only properties / methods

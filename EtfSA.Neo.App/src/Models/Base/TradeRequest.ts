@@ -85,6 +85,7 @@ export class TradeRequest extends PurchaseTradeRequestBase {
         recurringTradeRequest.otp = this.otp;
         recurringTradeRequest.sourceOfFundsID = this.sourceOfFundsID;
         recurringTradeRequest.sourceOfFundsAdditionalInfo = this.sourceOfFundsAdditionalInfo;
+        recurringTradeRequest.investorID = this.investorID;
 
         this.selectedInstruments.forEach(c => {
             let instrument = new PurchaseInstrumentDetail();
@@ -173,6 +174,8 @@ export class Sale extends APIModelBase {
 
     public otp: string = "";
 
+    public investorID: number = 0;
+
     // Client only properties / methods
 
     @Attributes.NoTracking()
@@ -219,6 +222,9 @@ export class Switch extends APIModelBase {
     public amount: number = 0;
 
     public otp: string = "";
+
+    @Attributes.Integer()
+    public investorID: number = 0;
 
     // Client only properties / methods
 

@@ -1,6 +1,7 @@
 import { Attributes, EnumHelper, List, LookupBase, NeoModel } from '@singularsystems/neo-core';
 import { InvestorTypes } from '../Registration/Enums/InvestorTypes';
 import InvestorLinkedPortfolioLookup from './InvestorLinkedPortfolioLookup';
+import LinkedInvestorLookup from './LinkedInvestorLookup';
 
 @NeoModel
 export default class InvestorLookup extends LookupBase {
@@ -23,7 +24,12 @@ export default class InvestorLookup extends LookupBase {
     @Attributes.Observable()
     public portfolioList = new List(InvestorLinkedPortfolioLookup);
 
+    @Attributes.Observable()
+    public linkedInvestorList = new List(LinkedInvestorLookup);
+
     public externalRegistrationStepID: number = 0;
+
+    public isAuthorisedPerson: boolean = false;
 
     // Client only properties / methods
 

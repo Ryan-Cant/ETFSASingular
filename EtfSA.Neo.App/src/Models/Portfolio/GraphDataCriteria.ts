@@ -26,6 +26,8 @@ export default class GraphDataCriteria extends ValueObject {
 
     public frequency = DataFrequency.Monthly;
 
+    public investorID: number = 0;
+
     // Client only properties / methods
 
     @Attributes.OnChanged<GraphDataCriteria>(c => c.onTimeRangeChanged)

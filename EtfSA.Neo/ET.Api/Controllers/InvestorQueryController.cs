@@ -1,13 +1,11 @@
-﻿namespace ET.Api.Controllers
-{
-  using System;
-  using System.Collections.Generic;
-  using System.Linq;
-  using System.Web;
-  using System.Web.Http;
-  using ET.Api.Models.Investors;
-  using ET.Api.Services;
+﻿using System;
+using System.Web.Http;
+using ET.Api.Models.Investors;
+using ET.Api.Services;
+using ET.Lib.Security;
 
+namespace ET.Api.Controllers
+{
   [RoutePrefix("api/investor-query")]
   public class InvestorQueryController : ApiController
   {
@@ -20,6 +18,19 @@
     public InvestorLookup GetInvestorLookup()
     {
       var investorId = ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID ?? throw new InvalidOperationException("No investor selected");
+
+      return InvestorQueryService.GetInvestorLookup(investorId);
+    }
+
+    /// <summary>
+    /// Gets investor details for a specific investor, must be linked to the logged-in investor.
+    /// </summary>
+    /// <returns></returns>
+    [HttpGet()]
+    [Route("lookup/{investorId}")]
+    public InvestorLookup GetInvestorLookup([FromUri] int investorId)
+    {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
 
       return InvestorQueryService.GetInvestorLookup(investorId);
     }

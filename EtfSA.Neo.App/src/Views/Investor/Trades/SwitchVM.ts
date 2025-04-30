@@ -54,7 +54,7 @@ export default class SwitchVM extends Views.ViewModelBase {
             }
             
             if (!this.investor) {
-                const investorResult = await this.taskRunner.waitFor(this.investorApiClient.getInvestorOTPDetails());
+                const investorResult = await this.taskRunner.waitFor(this.investorApiClient.getInvestorOTPDetails(this.currentInvestorService.investorData!.investor?.investorID!));   
 
                 this.investorOTPDetails = InvestorOTPDetails.fromJSObject<InvestorOTPDetails>(investorResult.data);
                 if (!this.investorOTPDetails) {
@@ -200,6 +200,7 @@ export default class SwitchVM extends Views.ViewModelBase {
         this.currentSwitch.hasTradeCosts = portfolioInstrumentBalance.hasTradeCosts;
         this.currentSwitch.underlyingInstrumentsCount = portfolioInstrumentBalance.underlyingInstrumentsCount;
         this.currentSwitch.switchToInstrumentDetails.addNew();
+        this.currentSwitch.investorID = this.currentInvestorService.investorData!.investor?.investorID!;
     }
 
     public navigateToDashboard(success: boolean = false) {

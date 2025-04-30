@@ -1,4 +1,4 @@
-import { Attributes, NeoModel, Utils, Validation } from '@singularsystems/neo-core';
+import { Attributes, List, NeoModel, Utils, Validation } from '@singularsystems/neo-core';
 import InvestorAddressDetail from '../Investors/InvestorAddressDetail';
 import InvestorBankDetail from '../Investors/InvestorBankDetail';
 import InvestorOTPDetails from "../Investors/InvestorOTPDetails";
@@ -70,6 +70,8 @@ export default class Investor extends APIModelBase implements InvestorOTPDetails
     public externalRegistrationStepID: number = 0;
 
     public workflowID: string = Utils.emptyGuid();
+
+    public isAuthorisedPerson: boolean = false;
 
     // Client only properties / methods
 
