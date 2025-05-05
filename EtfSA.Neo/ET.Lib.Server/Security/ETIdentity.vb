@@ -73,15 +73,16 @@ Namespace Security
         Throw New UnauthorizedAccessException("Investor is required for this operation.")
       End If
 
-      If Me.SelectedInvestorID Is Nothing OrElse Me.InvestorID <> InvestorID AndAlso Me.SelectedInvestorID <> InvestorID Then
-        Me.SelectedInvestorID = InvestorID
+      If Me.InvestorID <> InvestorID AndAlso (Me.SelectedInvestorID Is Nothing OrElse Me.SelectedInvestorID <> InvestorID) Then
 
         Dim InvestorLink = Investors.InvestorLinkList.GetInvestorLinkList(InvestorID:=InvestorID, IsAuthorisedPerson:=True) _
-          .Where(Function(c) c.LinkedInvestorID = Me.InvestorID).FirstOrDefault()
+          .FirstOrDefault(Function(c) c.LinkedInvestorID = Me.InvestorID)
 
         If InvestorLink Is Nothing Then
           Throw New UnauthorizedAccessException("The logged-in investor is not authorised to transact on behalf of this investor")
         End If
+
+        Me.SelectedInvestorID = InvestorID
       End If
     End Sub
 

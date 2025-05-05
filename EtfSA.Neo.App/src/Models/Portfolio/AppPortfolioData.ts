@@ -13,7 +13,9 @@ import { IValueByClass } from './ValueByClass';
 @NeoModel
 export default class AppPortfolioData extends ModelBase {
 
-    constructor(public portfolio: InvestorLinkedPortfolioLookup,
+    constructor(
+        public portfolio: InvestorLinkedPortfolioLookup,
+        private investorId: number,
         private portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
         private reportingApiClient = AppService.get(Types.ApiClients.ReportingApiClient),
         private instrumentApiClient = AppService.get(Types.ApiClients.InstrumentApiClient),
@@ -64,12 +66,9 @@ export default class AppPortfolioData extends ModelBase {
         this._portfolioBalance = null;
     }
 
-    public async fetchPortfolio(investorId?: number) {
+    private async fetchPortfolio() {
         if (!this.portfolioBalancePromise) {
-            if (!investorId || investorId !== this.currentInvestorService.investorData?.investor?.investorID) {
-                investorId = this.currentInvestorService.investorData?.investor?.investorID;
-            }
-            this.portfolioBalancePromise = this.portfolioApiClient.getPortfolioBalance(this.portfolio.portfolioTypeID, investorId!);
+            this.portfolioBalancePromise = this.portfolioApiClient.getPortfolioBalance(this.portfolio.portfolioTypeID, this.investorId);
             this.initialise();
             const result = await this.portfolioBalancePromise;
 

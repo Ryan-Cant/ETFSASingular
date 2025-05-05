@@ -65,6 +65,9 @@ Namespace Investors
 
     End Sub
 
+    ''' <summary>
+    ''' Returns the the investors authorised to trade on behalf of the specified investor.
+    ''' </summary>
     Public Shared Function GetInvestorLinkList(InvestorID As Integer, IsAuthorisedPerson? As Boolean) As InvestorLinkList
 
       Return DataPortal.Fetch(Of InvestorLinkList)(New Criteria() With {.InvestorID = InvestorID, .IsAuthorisedPerson = IsAuthorisedPerson})
