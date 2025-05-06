@@ -1,4 +1,4 @@
-import { observable } from 'mobx';
+import { makeObservable, observable } from 'mobx';
 import { observer } from 'mobx-react';
 import React from 'react';
 import { InfoPanelContext } from './InfoPanel';
@@ -7,6 +7,7 @@ interface InfoPanelColumnProps {
     name: string;
     backToText?: string;
     renderBackLink?: boolean;
+    children: React.ReactNode;
 }
 
 @observer
@@ -17,6 +18,12 @@ export default class InfoPanelColumn extends React.Component<InfoPanelColumnProp
     private divRef = React.createRef<HTMLDivElement>();
     @observable
     private wasHidden = true;
+
+    constructor(props: InfoPanelColumnProps) {
+        super(props);
+        
+        makeObservable(this);
+    }
 
     componentDidMount() {
         this.afterRender();

@@ -6,7 +6,7 @@ import AppUser from '../Models/Security/AppUser';
 import LoginResult, { TokenInfo } from '../Models/Security/LoginResult';
 import Login from '../Views/Security/Login';
 import axios from 'axios';
-import { observable } from 'mobx';
+import { makeObservable, observable } from 'mobx';
 
 const storageKey = "user-header-token";
 
@@ -18,6 +18,8 @@ export default class HeaderTokenAuthService implements IAuthenticationService {
         private securityApiClient = AppService.get(Types.ApiClients.SecurityApiClient)) {
 
         this.refreshUserToken = this.refreshUserToken.bind(this);
+
+        makeObservable(this);
     }
     
     ensureSignedIn(redirectLocal?: string | undefined): boolean {
@@ -49,7 +51,7 @@ export default class HeaderTokenAuthService implements IAuthenticationService {
 
     public beginSignIn(redirectLocal?: string): Promise<any> {
         this.redirectPath = redirectLocal ?? "/";
-        this.navigation.navigateToView(Login);
+        setTimeout(() => this.navigation.navigateToView(Login), 0);
         return Promise.resolve();
     }
 

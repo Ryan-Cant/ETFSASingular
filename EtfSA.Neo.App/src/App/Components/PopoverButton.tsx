@@ -1,4 +1,4 @@
-import { observable } from 'mobx';
+import { makeObservable, observable } from 'mobx';
 import { observer } from 'mobx-react';
 import React from 'react';
 import Popover from './Popover';
@@ -19,6 +19,12 @@ export interface IPopoverMenuItem {
 export default class PopoverButton extends React.Component<IPopoverButtonProps> {
     
     private anchorRef = React.createRef<HTMLDivElement>();
+
+    constructor(props: IPopoverButtonProps) {
+        super(props);
+        
+        makeObservable(this);
+    }
 
     @observable
     private show = false;
