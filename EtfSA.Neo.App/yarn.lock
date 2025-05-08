@@ -2604,9 +2604,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@singularsystems/neo-react@npm:1.2.3":
-  version: 1.2.3
-  resolution: "@singularsystems/neo-react@npm:1.2.3"
+"@singularsystems/neo-react@npm:1.2.4":
+  version: 1.2.4
+  resolution: "@singularsystems/neo-react@npm:1.2.4"
   dependencies:
     "@singularsystems/neo-core": "npm:1.2.0"
     "@types/react-color": "npm:3.0.13"
@@ -2629,7 +2629,7 @@ __metadata:
     mobx-react: ">=7.6.0"
     react: ">=18.2.0"
     react-dom: ">=18.2.0"
-  checksum: 10c0/5f0827f3088ca51ccd59d54e2277092dfb52e2e4a10dba0a2eb8b8da1ae0df4955467e66f5acd746ff39cf87d44bc86394bc56edf7d2747f1724f3e9116aa0f8
+  checksum: 10c0/7be30aec147f5bbe5fc509841aa7318293306664f71157e0359f41fc93a4c104f54c0eaead141905752709b3512ffcb1cdb6909cba1a81ba0819e49c9b3908bd
   languageName: node
   linkType: hard
 
@@ -6855,7 +6855,7 @@ __metadata:
     "@craco/craco": "npm:7.0.0"
     "@craco/types": "npm:7.0.0"
     "@singularsystems/neo-core": "npm:1.2.2"
-    "@singularsystems/neo-react": "npm:1.2.3"
+    "@singularsystems/neo-react": "npm:1.2.4"
     "@svgr/webpack": "npm:4.3.3"
     "@types/jest": "npm:24.0.15"
     "@types/node": "npm:22.15.3"
