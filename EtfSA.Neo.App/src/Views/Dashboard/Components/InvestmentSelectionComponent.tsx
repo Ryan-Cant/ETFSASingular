@@ -39,7 +39,7 @@ export default class InvestmentSelectionComponent extends React.Component<IInves
                 <div className="investor-type-heading">
                     <div className="investor-type">
                         <h4>{investorInfo.investorType} Account</h4>
-                        <PopoverButton menuItems={ this.investorService.linkedInvestors.map(l => ({ text: l.firstName + ' ' + l.surname, onClick: () => this.onLinkedInvestorClick(l) }))}  />
+                        <PopoverButton menuItems={linkedInvestors}  />
                     </div>
                     <div className="sub-text">
                         {investorInfo.fullName}
