@@ -36,7 +36,7 @@ export default class RegisterVM extends Views.ViewModelBase {
         if (investorData) {
             const investorInfo = await this.taskRunner.waitFor(investorData.getInvestorAsync());
 
-            const response = await this.taskRunner.waitFor(this.investorApiClient.getInvestor());
+            const response = await this.taskRunner.waitFor(this.investorApiClient.getInvestor(investorData.investorId));
             if (response.data !== null) {
                 this.investor.set(response.data);
             } else {

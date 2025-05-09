@@ -1,11 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 
 namespace ET.Api.Models.Investors
 {
   public class InvestorTaxDetail : APIModelBase
   {
+    public int InvestorId { get; set; }
     /// <summary>
     /// Investors Tax Number.
     /// </summary>

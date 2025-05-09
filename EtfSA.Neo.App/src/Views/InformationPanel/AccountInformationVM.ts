@@ -31,6 +31,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     constructor(public readonly investorId: number,
         public appInvestorData: AppInvestorData,
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
+        public currentInvestorService = AppService.get(Types.Services.CurrentInvestorService),
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
         public portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
@@ -52,7 +53,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
 
     private async ensureInvestor(taskRunner: ITaskRunner) {
         if (!this.investor) {
-            const result = await taskRunner.waitFor(this.investorApiClient.getInvestor());
+            const result = await taskRunner.waitFor(this.investorApiClient.getInvestor(this.investorId));
             this.investor = Investor.fromJSObject<Investor>(result.data);
         }
     }
@@ -171,6 +172,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
         await this.ensureInvestor(this.taskRunner);
 
         this.editTaxDetails = this.investor!.investorTaxDetail.clone(); 
+        this.editTaxDetails.investorId = this.investorId;
         this.beginHideInfoPanel();
     }
 
@@ -196,7 +198,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     public investmentVM: InvestmentInfoVM | null = null;
 
     public selectPortfolio(portfolio: InvestorLinkedPortfolioLookup) {
-        this.investmentVM = new InvestmentInfoVM(portfolio, this.panelController);
+        this.investmentVM = new InvestmentInfoVM(this.investorId, portfolio, this.panelController);
         this.investmentVM.initialise();
         this.panelController.forward("InvestmentDetails");
     }
@@ -212,6 +214,8 @@ export default class AccountInformationVM extends Views.ViewModelBase {
         this.newInvestmentCommand.maintenanceDocumentType = portfolioTypeId === PortfolioType.Discretionary ? 
             MaintenanceDocumentType.NormalMandate : 
             MaintenanceDocumentType.TaxFreeMandate;
+
+        this.newInvestmentCommand.investorID = this.investorId;
 
         this.panelController.forward("StartInvestment");
     }

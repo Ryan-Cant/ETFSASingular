@@ -1,8 +1,7 @@
 // tslint:disable: max-classes-per-file
 import React from 'react';
 import { observer } from 'mobx-react';
-import { Link } from 'react-router-dom';
-import { Routing, Views } from '@singularsystems/neo-react';
+import { Neo, Routing, Views } from '@singularsystems/neo-react';
 import { AppService, Types } from '../../Services/AppService';
 
 interface IBreadCrumbProps {
@@ -61,9 +60,9 @@ class BreadCrumbItem extends React.Component<{ item: BreadCrumbUIItem; }>{
         const breadCrumb = this.props.item.breadCrumb;
 
         return (
-            !item.isLast && breadCrumb.link ? <Link to={breadCrumb.link}>{item.label}</Link> :
-                !item.isLast && breadCrumb.onClick ? <a href="/" onClick={breadCrumb.onClick}>{item.label}</a> :
-                    <span>{item.label}</span>
+            !item.isLast && breadCrumb.link ? <Neo.Link to={breadCrumb.link}>{item.label}</Neo.Link> :
+            !item.isLast && breadCrumb.onClick ? <a href="/" onClick={breadCrumb.onClick}>{item.label}</a> :
+            <span>{item.label}</span>
         );
     }
 }

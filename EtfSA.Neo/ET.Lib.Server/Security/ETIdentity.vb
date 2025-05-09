@@ -1,7 +1,4 @@
-Imports Csla
-Imports Csla.Serialization
 Imports ET.Lib.API.GlobalAPI.Contract
-Imports System.Linq.Expressions
 
 Namespace Security
 
@@ -15,6 +12,7 @@ Namespace Security
     Private mInvestorIDNo As String
     Private mInvestorCellNo As String
     Private mOTPType As Integer?
+    Private SelectedInvestorID As Integer?
 
     Public ReadOnly Property EmailAddress As String
       Get
@@ -64,6 +62,29 @@ Namespace Security
 
       Return Me.InvestorID
     End Function
+
+    ''' <summary>
+    ''' Ensures that the logged-in investor is authorised to trade on behalf of the specified investor.
+    ''' </summary>
+    ''' <param name="InvestorID">The ID of the investor to check.</param>
+    ''' <exception cref="UnauthorizedAccessException">Thrown if the logged-in investor is not authorised.</exception>
+    Public Sub AssertLoggedInUserIsAuthorisedPerson(InvestorID As Integer)
+      If Me.InvestorID Is Nothing Then
+        Throw New UnauthorizedAccessException("Investor is required for this operation.")
+      End If
+
+      If Me.InvestorID <> InvestorID AndAlso (Me.SelectedInvestorID Is Nothing OrElse Me.SelectedInvestorID <> InvestorID) Then
+
+        Dim InvestorLink = Investors.InvestorLinkList.GetInvestorLinkList(InvestorID:=InvestorID, IsAuthorisedPerson:=True) _
+          .FirstOrDefault(Function(c) c.LinkedInvestorID = Me.InvestorID)
+
+        If InvestorLink Is Nothing Then
+          Throw New UnauthorizedAccessException("The logged-in investor is not authorised to transact on behalf of this investor")
+        End If
+
+        Me.SelectedInvestorID = InvestorID
+      End If
+    End Sub
 
     ''' <summary>
     ''' Marks the user as not first time login. This should be called after the user has gone to any page / or whatever process needs to run for first time users.

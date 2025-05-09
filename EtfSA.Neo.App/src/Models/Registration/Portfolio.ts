@@ -40,6 +40,8 @@ export class PostPortfolio {
 @NeoModel
 export class PortfolioSign extends ModelBase {
 
+    public investorID: number = 0;
+
     public portfolioTypeID: number = 0;
 
     // Client only properties / methods

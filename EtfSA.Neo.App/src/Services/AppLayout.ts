@@ -1,4 +1,4 @@
-import { observable, action } from 'mobx';
+import { observable, action, makeObservable } from 'mobx';
 import { Utils } from '@singularsystems/neo-core';
 import { injectable } from 'inversify';
 import { IETViewBase } from '../Views/ETViewBase';
@@ -50,6 +50,8 @@ export default class AppLayout {
                 this.isScrollTop = window.scrollY === 0;
             }
         });
+
+        makeObservable(this);
     }
 
     @action

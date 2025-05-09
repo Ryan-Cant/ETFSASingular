@@ -4,6 +4,7 @@ import PopoverButton from '../../../App/Components/PopoverButton';
 import { AppService, Types } from "../../../Services/AppService";
 import InvestorLinkedPortfolioLookup from '../../../Models/Investors/InvestorLinkedPortfolioLookup';
 import AppLayout from '../../../Services/AppLayout';
+import LinkedInvestorLookup from '../../../Models/Investors/LinkedInvestorLookup';
 
 interface IInvestmentSelectionComponentProps {
     hideInvestmentType?: boolean;
@@ -19,16 +20,26 @@ export default class InvestmentSelectionComponent extends React.Component<IInves
         AppLayout.globalTaskRunner!.waitFor(this.investorService.getPortfolioAsync());
     }
 
+    private async onLinkedInvestorClick(linkedInvestor: LinkedInvestorLookup) {   
+        // Fetch the linked investor's data (e.g., portfolios, account details)
+        await AppLayout.globalTaskRunner!.waitFor(this.investorService.selectInvestor(linkedInvestor.investorID));
+    }
+
     public render() {
-        const investorData = this.investorService.investorData,
-            investorInfo = investorData?.investor;
+        let investorData = this.investorService.investorData,
+            investorInfo = investorData?.investor,
+            linkedInvestors = this.investorService.linkedInvestors.map(l => ({ text: l.firstName + ' ' + l.surname, onClick: () => this.onLinkedInvestorClick(l) }));
+
+        if (linkedInvestors.length === 0) {
+            linkedInvestors = [{ text: "No other linked accounts found.", onClick: () => Promise.resolve() }];
+        }
 
         return investorInfo && (
             <div className="investor-selection-component">
                 <div className="investor-type-heading">
                     <div className="investor-type">
                         <h4>{investorInfo.investorType} Account</h4>
-                        <PopoverButton menuItems={[{ text: "No other linked accounts found.", onClick: () => {} }]} />
+                        <PopoverButton menuItems={linkedInvestors}  />
                     </div>
                     <div className="sub-text">
                         {investorInfo.fullName}

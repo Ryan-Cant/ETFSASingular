@@ -96,7 +96,7 @@ export default class InvestorProfileView extends ETViewBase<InvestorProfileVM> {
         );
     }
 
-    private getSection(statusId: number | null, content: JSX.Element) {
+    private getSection(statusId: number | null, content: React.ReactNode) {
         return (
             <div className="content-box">
                 <div className="dashboard-status-box">

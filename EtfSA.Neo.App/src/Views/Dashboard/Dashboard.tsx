@@ -199,7 +199,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
         );
     }
 
-    private getValueSummary(header: string, icon: string, value?: number, link?: JSX.Element | Array<JSX.Element>) {
+    private getValueSummary(header: string, icon: string, value?: number, link?: React.ReactNode | React.ReactNode[]) {
         return (
             <div className="content-box">
                 <div className="header">

@@ -127,6 +127,32 @@ Namespace API.GlobalAPI
     End Function
 
     ''' <summary>
+    ''' Gets the contract summary for a specific investor.
+    ''' </summary>
+    ''' <param name="InvestorID"></param>
+    ''' <param name="PortfolioTypeID"></param>
+    Public Shared Function GetInvestorContractSummary(InvestorID As Integer, PortfolioTypeID As Integer) As ContractSummary
+
+      Dim Investor = ET.Lib.Investors.Investor.GetInvestor(InvestorID, False)
+      Dim Contract As ContractSummary = Nothing
+
+      Dim Mapping = New Dictionary(Of Integer, ContractSummary)
+
+      Dim Contracts = Get_ContractSummaryList.GetContractSummaries(Investor.IDNo).OrderByDescending(Function(c) c.commencement_date)
+      For Each Contract In Contracts
+        Dim PortfolioType = GlobalAPI.GetPortfolioTypeIdFromProductName(Contract.product)
+        If PortfolioType <> -1 AndAlso Not Mapping.ContainsKey(PortfolioType) Then
+          Mapping.Add(PortfolioType, Contract)
+        End If
+      Next
+
+      Mapping.TryGetValue(PortfolioTypeID, Contract)
+
+      Return Contract
+
+    End Function
+
+    ''' <summary>
     ''' Resets the contract id to portfolio mapping for the current investor of the logged in user.
     ''' Call this when portfolios are added.
     ''' </summary>

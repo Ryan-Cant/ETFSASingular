@@ -9,7 +9,7 @@ export interface IKYCDDScriptLoaderComponentProps {
 
 @observer
 export default class KYCDDScriptLoaderComponent extends React.Component<IKYCDDScriptLoaderComponentProps> {
-    private containerRef: React.RefObject<HTMLDivElement>;
+    private containerRef: React.RefObject<HTMLDivElement | null>;
     private scriptRef: HTMLScriptElement | null = null;
     private isUnmounted = false;
 

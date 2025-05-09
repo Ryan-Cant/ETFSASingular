@@ -18,7 +18,7 @@ export interface IInvestorApiClient {
     /**
      * This methods returns the current logged in Investor.
      */
-    getInvestor(): AxiosPromise<Model.PlainTrackedObject<Investor>>;
+    getInvestor(investorId?: number): AxiosPromise<Model.PlainTrackedObject<Investor>>;
 
     /**
      * Method used to Change the Investor's Cell Number.
@@ -86,7 +86,7 @@ export interface IInvestorApiClient {
     /**
      * This methods returns the current logged in Investor's details needed for the OTP.
      */
-     getInvestorOTPDetails(): AxiosPromise<Model.PlainTrackedObject<InvestorOTPDetails>>;
+     getInvestorOTPDetails(investorId?: number): AxiosPromise<Model.PlainTrackedObject<InvestorOTPDetails>>;
 }
 
 @injectable()
@@ -96,8 +96,8 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
         super(`${config.apiPath}/investor`);
     }
 
-    public getInvestor(): AxiosPromise<Model.PlainTrackedObject<Investor>> {
-        return this.axios.get(`${this.apiPath}/GetInvestor`);
+    public getInvestor(investorId?: number): AxiosPromise<Model.PlainTrackedObject<Investor>> {
+        return this.axios.get(`${this.apiPath}/GetInvestor/${investorId}`);
     }
 
     public changeCellNo(CellNo: string): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
@@ -148,7 +148,7 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
         return this.axios.post(`${this.apiPath}/investor-identity`, command);
     }
 
-    public getInvestorOTPDetails(): AxiosPromise<Model.PlainTrackedObject<InvestorOTPDetails>> {
-        return this.axios.get(`${this.apiPath}/GetInvestorOTPDetails`);
+    public getInvestorOTPDetails(investorId?: number): AxiosPromise<Model.PlainTrackedObject<InvestorOTPDetails>> {
+        return this.axios.get(`${this.apiPath}/GetInvestorOTPDetails/${investorId}`);
     }
 }

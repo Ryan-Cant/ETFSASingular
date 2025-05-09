@@ -144,5 +144,10 @@ namespace ET.Api.Models
     /// Investor's Workflow ID
     /// </summary>
     public Guid WorkflowID { get; set; }
+
+    /// <summary>
+    /// Indicates whether investor is an authorised person
+    /// </summary>
+    public bool IsAuthorisedPerson { get; set; }
   }
 }
