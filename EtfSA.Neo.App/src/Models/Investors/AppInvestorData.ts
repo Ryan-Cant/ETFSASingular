@@ -12,7 +12,7 @@ import { ExternalRegistrationStep } from "../Registration/Enums/ExternalRegistra
 export default class AppInvestorData extends ModelBase {
 
     constructor(
-        public investorId: number,
+        public readonly investorId: number,
         private investorQueryApiClient = AppService.get(Types.ApiClients.InvestorQueryApiClient)) {
 
         super();
@@ -56,8 +56,6 @@ export default class AppInvestorData extends ModelBase {
             if (!this.selectedPortfolio) {
                 this.selectedPortfolio = investor.portfolioList.find(c => c.isPrimary) ?? investor.portfolioList[0] ?? null;
             }
-
-            sessionStorage.setItem("currentInvestorID", investor.investorID.toString() ?? "");
         } else {
             this.selectedPortfolio = null;
         }
@@ -72,11 +70,6 @@ export default class AppInvestorData extends ModelBase {
 
     public clearFicaStatuses() {
         this._ficaStatuses = null;
-    }
-
-    public async clearInvestorPortfolio()
-    {
-        this.selectedPortfolio = null;
     }
 
     public get mustCompleteRegistration(): boolean {
@@ -131,17 +124,12 @@ export default class AppInvestorData extends ModelBase {
     @Attributes.Observable(false)
     private investorPromise: Promise<any> | null = null;
 
-    public async fetchInvestor(investorId?: number) {
+    public async fetchInvestor() {
         if (!this.investorPromise) {
-            // get the investor ID from session storage
-            if (investorId === undefined) {
-                investorId = sessionStorage.getItem('currentInvestorID') ? Number(sessionStorage.getItem('currentInvestorID')) : undefined;
-            }
-            this.investorPromise = this.investorQueryApiClient.getInvestorLookup(investorId);
+            this.investorPromise = this.investorQueryApiClient.getInvestorLookup(this.investorId);
             const result = await this.investorPromise;
 
             this.investor = InvestorLookup.fromJSObject<InvestorLookup>(result.data);
-            this.investorId = this.investor.investorID;
             this.investorPromise = null;
         }
 
@@ -163,7 +151,7 @@ export default class AppInvestorData extends ModelBase {
         return this._ficaStatuses;
     }
 
-    public refetchInvestor(investorId?: number) {
-        this.fetchInvestor(investorId);
+    public refetchInvestor() {
+        return this.fetchInvestor();
     }
 }

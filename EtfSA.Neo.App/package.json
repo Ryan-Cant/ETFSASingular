@@ -5,7 +5,7 @@
   "homepage": "",
   "dependencies": {
     "@singularsystems/neo-core": "1.2.2",
-    "@singularsystems/neo-react": "1.2.3",
+    "@singularsystems/neo-react": "1.2.4",
     "@types/react-custom-scrollbars": "4.0.13",
     "axios": "1.9.0",
     "bootstrap": "^4.3.1",

@@ -28,7 +28,7 @@ export enum InfoPanelView {
 @NeoModel
 export default class AccountInformationVM extends Views.ViewModelBase {
 
-    constructor(public investorId: number,
+    constructor(public readonly investorId: number,
         public appInvestorData: AppInvestorData,
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
         public currentInvestorService = AppService.get(Types.Services.CurrentInvestorService),
@@ -52,19 +52,9 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     }
 
     private async ensureInvestor(taskRunner: ITaskRunner) {
-        const investorId = this.currentInvestorService.investorData?.investorId;
-        const cachedInvestorId = Number(sessionStorage.getItem("currentInvestorID"));
-        var resolvedInvestorId = investorId;
-
-        if (cachedInvestorId > 0 && investorId !== cachedInvestorId) {
-            // If the investorId is not the same as the cached one, use the cached one.
-            resolvedInvestorId = cachedInvestorId;
-        }
-
-        if (!this.investor || this.investor.investorID !== investorId || this.investor.investorID !== resolvedInvestorId) {
-            const result = await taskRunner.waitFor(this.investorApiClient.getInvestor(resolvedInvestorId));
+        if (!this.investor) {
+            const result = await taskRunner.waitFor(this.investorApiClient.getInvestor(this.investorId));
             this.investor = Investor.fromJSObject<Investor>(result.data);
-            this.investorId = this.investor.investorID;
         }
     }
 
@@ -130,7 +120,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
 
     public beginEditBankDetails() {
         this.editBankDetail = new InvestorBankDetail();
-        this.editBankDetail.investorID = this.investor?.investorID!;
+        this.editBankDetail.investorID = this.investorId;
         this.beginHideInfoPanel();
     }
 
@@ -182,7 +172,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
         await this.ensureInvestor(this.taskRunner);
 
         this.editTaxDetails = this.investor!.investorTaxDetail.clone(); 
-      this.editTaxDetails.investorId = this.investor?.investorID!;
+        this.editTaxDetails.investorId = this.investorId;
         this.beginHideInfoPanel();
     }
 
@@ -208,7 +198,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     public investmentVM: InvestmentInfoVM | null = null;
 
     public selectPortfolio(portfolio: InvestorLinkedPortfolioLookup) {
-        this.investmentVM = new InvestmentInfoVM(portfolio, this.panelController);
+        this.investmentVM = new InvestmentInfoVM(this.investorId, portfolio, this.panelController);
         this.investmentVM.initialise();
         this.panelController.forward("InvestmentDetails");
     }

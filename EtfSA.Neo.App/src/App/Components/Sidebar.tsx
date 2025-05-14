@@ -5,6 +5,7 @@ import { Neo } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
 import { AppService, Types } from '../../Services/AppService';
 import { contactUsRoute, dashboardRoute, faqRoute, IAppMenuItem, investorProfileRoute } from '../../Services/RouteService';
+import Dashboard from "../../Views/Dashboard/Dashboard";
 
 @observer
 export default class Sidebar extends React.Component {
@@ -20,7 +21,7 @@ export default class Sidebar extends React.Component {
                 <div className="sidebar-overlay" />
                 <div className="sidebar-menu">
 
-                    {this.renderMenuItem(dashboardRoute)}
+                    {this.renderMenuItem(dashboardRoute, Dashboard)}
                     {this.renderMenuItem(investorProfileRoute)}
                     {this.renderMenuItem(faqRoute)}
                     {this.renderMenuItem(contactUsRoute)}
@@ -31,8 +32,9 @@ export default class Sidebar extends React.Component {
         );
     }
 
-    private renderMenuItem(menuItem: IAppMenuItem) {
-        const isSelected = this.routingState.currentRoute?.path === menuItem.path;
+    private renderMenuItem(menuItem: IAppMenuItem, component?: any) {
+        const currentRoute = this.routingState.currentRoute;
+        const isSelected =currentRoute?.path === menuItem.path || currentRoute?.route.component === component;
         
         if (menuItem.requiresReadyInvestor && !this.investorService.investorData?.readyToInvest) {
             return null;
