@@ -141,7 +141,7 @@ export default class AppInvestorData extends ModelBase {
 
     private async fetchFicaInfo() {
         if (!this.ficaStatusPromise) {
-            this.ficaStatusPromise = this.investorQueryApiClient.getFicaStatus();
+            this.ficaStatusPromise = this.investorQueryApiClient.getFicaStatus(this.investorId);
             const result = await this.ficaStatusPromise;
 
             this._ficaStatuses = InvestorFicaStatusLookup.fromJSObject<InvestorFicaStatusLookup>(result.data);
