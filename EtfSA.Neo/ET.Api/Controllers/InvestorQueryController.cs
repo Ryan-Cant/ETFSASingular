@@ -40,10 +40,10 @@ namespace ET.Api.Controllers
     /// </summary>
     /// <returns></returns>
     [HttpGet()]
-    [Route("fica-status")]
-    public InvestorFicaStatusLookup GetFicaStatus()
+    [Route("fica-status/{investorId}")]
+    public InvestorFicaStatusLookup GetFicaStatus([FromUri] int investorId)
     {
-      var investorId = ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID ?? throw new InvalidOperationException("No investor selected");
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
 
       return InvestorFicaStatusLookup.Fetch(investorId);
     }
