@@ -736,6 +736,19 @@ Namespace Investors
       End Get
     End Property
 
+    Public Shared InvestorLinkListProperty As PropertyInfo(Of InvestorLinkList) = RegisterProperty(Of InvestorLinkList)(Function(c) c.InvestorLinkList, "Investor Link List")
+    Public Property InvestorLinkList() As InvestorLinkList
+      Get
+        If GetProperty(InvestorLinkListProperty) Is Nothing Then
+          LoadProperty(InvestorLinkListProperty, InvestorLinkList.NewInvestorLinkList())
+        End If
+        Return GetProperty(InvestorLinkListProperty)
+      End Get
+      Set(value As InvestorLinkList)
+        SetProperty(InvestorLinkListProperty, value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -1180,7 +1193,7 @@ Namespace Investors
                                     Return "Tax  Number must be 10 characters."
                                   ElseIf Not IsNumeric(c.TaxNumber) Then
                                     Return "Tax  Number cannot contact non alpha-numeric characters."
-                                  ElseIf Not (c.TaxNumber.StartsWith("0") Or c.TaxNumber.StartsWith("1") Or c.TaxNumber.StartsWith("2") Or c.TaxNumber.StartsWith("3")) Then
+                                  ElseIf Not (c.TaxNumber.StartsWith("0") Or c.TaxNumber.StartsWith("1") Or c.TaxNumber.StartsWith("2") Or c.TaxNumber.StartsWith("3") Or c.TaxNumber.StartsWith("9")) Then
                                     Return "Tax  Number must begin with 0, 1, 2 or 3."
                                   End If
                                 Else
@@ -1422,6 +1435,10 @@ Namespace Investors
 
       If Me.PoliticalSensitivityList IsNot Nothing AndAlso Me.PoliticalSensitivityList.IsDirty Then
         UpdateChild(GetProperty(PoliticalSensitivityListProperty))
+      End If
+
+      If Me.InvestorLinkList IsNot Nothing AndAlso Me.InvestorLinkList.IsDirty Then
+        UpdateChild(GetProperty(InvestorLinkListProperty))
       End If
 
     End Sub

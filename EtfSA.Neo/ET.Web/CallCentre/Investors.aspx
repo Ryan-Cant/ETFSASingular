@@ -280,6 +280,24 @@
             End With
           End If
 
+          If Singular.Security.HasAccess("Maintenance.Linked Investors") Then
+            With .AddTab("Linked Investors")
+              With .Helpers.TableFor(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor, False, False)
+                With .AddChildTable(Of ET.Lib.Investors.InvestorLink)(Function(c) c.InvestorLinkList, True, True)
+                  .FirstRow.AddReadOnlyColumn(Function(c) c.FirstName)
+                  .FirstRow.AddReadOnlyColumn(Function(c) c.Surname)
+                  .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo)
+                  .FirstRow.AddColumn(Function(c) c.Capacity)
+                  .FirstRow.AddColumn(Function(c) c.IsAuthorisedPerson)
+                  .FirstRow.AddColumn(Function(c) c.IsMember)
+                  .FirstRow.AddColumn(Function(c) c.IsControllingMember)
+                  .FirstRow.AddColumn(Function(c) c.OwnershipPercentage)
+                  .FirstRow.AddColumn(Function(c) c.InactiveDate)
+                End With
+              End With
+            End With
+          End If
+
         End With
       End With
     End Using

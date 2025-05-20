@@ -175,6 +175,42 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared ReadOnly FirstNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.FirstName, "First Name", String.Empty)
+    ''' <summary>
+    ''' Gets the first name
+    ''' </summary>
+    ''' <returns></returns>
+    <Display(Name:="First Name", Description:="")>
+    Public ReadOnly Property FirstName() As String
+      Get
+        Return GetProperty(FirstNameProperty)
+      End Get
+    End Property
+
+    Public Shared ReadOnly SurnameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Surname, "Surname", String.Empty)
+    ''' <summary>
+    ''' Gets the surname
+    ''' </summary>
+    ''' <returns></returns>
+    <Display(Name:="Surname", Description:="")>
+    Public ReadOnly Property Surname() As String
+      Get
+        Return GetProperty(SurnameProperty)
+      End Get
+    End Property
+
+    Public Shared ReadOnly IDNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.IDNo, "ID Number", String.Empty)
+    ''' <summary>
+    ''' Gets the id no
+    ''' </summary>
+    ''' <returns></returns>
+    <Display(Name:="ID Number", Description:="")>
+    Public ReadOnly Property IDNo() As String
+      Get
+        Return GetProperty(IDNoProperty)
+      End Get
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -257,6 +293,9 @@ Namespace Investors
           LoadProperty(IsMemberProperty, .GetBoolean(8))
           LoadProperty(IsControllingMemberProperty, .GetBoolean(9))
           LoadProperty(OwnershipPercentageProperty, .GetValue(10))
+          If .FieldCount > 11 Then LoadProperty(FirstNameProperty, .GetValue(11))
+          If .FieldCount > 12 Then LoadProperty(SurnameProperty, .GetValue(12))
+          If .FieldCount > 13 Then LoadProperty(IDNoProperty, .GetValue(13))
         End With
       End Using
 
