@@ -1194,7 +1194,7 @@ Namespace Investors
                                   ElseIf Not IsNumeric(c.TaxNumber) Then
                                     Return "Tax  Number cannot contact non alpha-numeric characters."
                                   ElseIf Not (c.TaxNumber.StartsWith("0") Or c.TaxNumber.StartsWith("1") Or c.TaxNumber.StartsWith("2") Or c.TaxNumber.StartsWith("3") Or c.TaxNumber.StartsWith("9")) Then
-                                    Return "Tax  Number must begin with 0, 1, 2 or 3."
+                                    Return "Tax  Number must begin with 0, 1, 2, 3 or 9."
                                   End If
                                 Else
                                   If c.InvestorStatusID >= 6 Then
