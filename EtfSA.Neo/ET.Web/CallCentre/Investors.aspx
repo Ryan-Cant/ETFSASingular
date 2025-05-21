@@ -336,13 +336,12 @@
     }
 
     function View(data) {
-      ViewModel.SelectedInvestor(data);
 
       ViewModel.CallServerMethod('ViewInvestor', {
-        InvestorID: ViewModel.SelectedInvestor().InvestorID()
+        InvestorID: data.InvestorID()
       }, function (result) {
         if (result.Success) {
-          ViewModel.InvestorList.Set(result.Data)
+          ViewModel.SelectedInvestor.Set(result.Data)
         } else {
           Singular.AddMessage(1, 'View Investor', result.Error).Fade(2000);
         }

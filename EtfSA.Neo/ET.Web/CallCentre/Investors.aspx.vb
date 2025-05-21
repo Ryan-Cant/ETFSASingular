@@ -37,13 +37,13 @@ Public Class InvestorEdit
     End Sub
 
     <Singular.Web.WebCallable()>
-    Public Shared Function FindInvestor(IDNo As String, FirstName As String, Surname As String, CellNo As String, Email As String)
-      Return InvestorList.GetInvestorList(IDNo, FirstName, Surname, CellNo, Email, False)
+    Public Shared Function FindInvestor(IDNo As String, FirstName As String, Surname As String, CellNo As String, Email As String) As InvestorList
+      Return InvestorList.GetInvestorList(IDNo, FirstName, Surname, CellNo, Email)
     End Function
 
     <Singular.Web.WebCallable()>
-    Public Shared Function ViewInvestor(InvestorID As Integer)
-      Return InvestorList.GetInvestorList(InvestorID)
+    Public Shared Function ViewInvestor(InvestorID As Integer) As Investor
+      Return InvestorList.GetInvestorList(InvestorID).First()
     End Function
 
     <Singular.Web.WebCallable()>

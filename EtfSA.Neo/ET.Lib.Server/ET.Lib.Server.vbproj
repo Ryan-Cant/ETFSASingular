@@ -428,7 +428,7 @@
     <Content Include="SQL Scripts\2.0.25\ETR-341 Add document types.sql" />
     <Content Include="SQL Scripts\2.0.25\ETR-344 Add investor types and workflow IDs.sql" />
     <Content Include="SQL Scripts\2.0.25\ETR-344-Add-ISO-Codes.sql" />
-    <Content Include="SQL Scripts\2.0.28.0\Insert_Linked_Investor_Security_Role_ETR-353.sql" />
+    <Content Include="SQL Scripts\2.0.28.0\ETR-353-Insert Linked Investor Security Role.sql" />
     <Content Include="SQL Scripts\2.0.5.0\ETR-162 20220623.sql" />
     <Content Include="SQL Scripts\2.0.8.0\Create RODistributionList Proc.sql" />
     <Content Include="SQL Scripts\2.0.20\ETR-305-Statistics-Dashboard.sql" />
