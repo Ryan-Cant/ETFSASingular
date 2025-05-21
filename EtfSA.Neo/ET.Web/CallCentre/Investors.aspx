@@ -121,7 +121,7 @@
 
         With .FirstRow.AddColumn("")
           With .Helpers.Button("View")
-            .AddBinding(Singular.Web.KnockoutBindingString.click, "ViewModel.SelectedInvestor($data)")
+            .AddBinding(Singular.Web.KnockoutBindingString.click, "View($data)")
             .Image.SrcDefined = Singular.Web.DefinedImageType.BlankPage
           End With
         End With
@@ -280,6 +280,33 @@
             End With
           End If
 
+          If Singular.Security.HasAccess("Maintenance.Linked Investors") Then
+            With .AddTab("Linked Investors")
+              With .Helpers.TableFor(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor, False, False)
+                With .AddChildTable(Of ET.Lib.Investors.InvestorLink)(Function(c) c.InvestorLinkList, False, False)
+                  .FirstRow.AddReadOnlyColumn(Function(c) c.FirstName)
+                  .FirstRow.AddReadOnlyColumn(Function(c) c.Surname)
+                  .FirstRow.AddReadOnlyColumn(Function(c) c.IDNo)
+                  .FirstRow.AddColumn(Function(c) c.Capacity)
+                  .FirstRow.AddColumn(Function(c) c.IsAuthorisedPerson)
+                  .FirstRow.AddColumn(Function(c) c.IsMember)
+                  .FirstRow.AddColumn(Function(c) c.IsControllingMember)
+                  .FirstRow.AddColumn(Function(c) c.OwnershipPercentage)
+                  .FirstRow.AddReadOnlyColumn(Function(c) c.InactiveDate)
+                  With .FirstRow.AddColumn
+                    .Style.PaddingAll("1px")
+                    .Style.TextAlign = Singular.Web.TextAlign.center
+
+                    With .Helpers.Button("Mark as Active/Inactive", Singular.Web.ButtonMainStyle.Warning, Singular.Web.ButtonSize.ExtraSmall, Singular.Web.FontAwesomeIcon.cog)
+                      .Style.MarginI(, , , 10)
+                      .ClickJS = "InactiveDate() == null ? InactiveDate(new Date()) : InactiveDate(null)"
+                    End With
+                  End With
+                End With
+              End With
+            End With
+          End If
+
         End With
       End With
     End Using
@@ -306,6 +333,19 @@
       } else {
         Singular.AddMessage(2, 'Investor Search', 'Please populate at least one of the search criteria...').Fade(8000);
       }
+    }
+
+    function View(data) {
+
+      ViewModel.CallServerMethod('ViewInvestor', {
+        InvestorID: data.InvestorID();
+      }, function (result) {
+        if (result.Success) {
+          ViewModel.SelectedInvestor.Set(result.Data);
+        } else {
+          Singular.AddMessage(1, 'View Investor', result.Error).Fade(2000);
+        }
+      });
     }
 
     function Save() {

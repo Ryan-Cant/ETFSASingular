@@ -1,6 +1,5 @@
 ﻿
 Imports ET.Lib.API.GlobalAPI.Contract
-Imports ET.Lib.API.GlobalAPI.Models.Contract
 Imports ET.Lib.CallCentre
 Imports ET.Lib.Investors
 Imports ET.Lib.Investors.ReadOnly
@@ -11,9 +10,9 @@ Public Class InvestorEdit
   Public Class InvestorsVM
     Inherits ETViewModel(Of InvestorsVM)
 
-    Public Property InvestorCriteria As New [Lib].Investors.InvestorList.Criteria()
-    Public Property InvestorList As [Lib].Investors.InvestorList
-    Public Property SelectedInvestor As [Lib].Investors.Investor
+    Public Property InvestorCriteria As New InvestorList.Criteria()
+    Public Property InvestorList As InvestorList
+    Public Property SelectedInvestor As Investor
 
     Public Property DebitOrderList As New Dictionary(Of Integer, List(Of TAUDebitOrder))
 
@@ -38,13 +37,18 @@ Public Class InvestorEdit
     End Sub
 
     <Singular.Web.WebCallable()>
-    Public Shared Function FindInvestor(IDNo As String, FirstName As String, Surname As String, CellNo As String, Email As String)
-      Return [Lib].Investors.InvestorList.GetInvestorList(IDNo, FirstName, Surname, CellNo, Email)
+    Public Shared Function FindInvestor(IDNo As String, FirstName As String, Surname As String, CellNo As String, Email As String) As InvestorList
+      Return InvestorList.GetInvestorList(IDNo, FirstName, Surname, CellNo, Email)
     End Function
 
     <Singular.Web.WebCallable()>
-    Public Shared Function SaveInvestor(SelectedInvestor As [Lib].Investors.Investor)
-      Return SelectedInvestor.TrySave(GetType([Lib].Investors.InvestorList))
+    Public Shared Function ViewInvestor(InvestorID As Integer) As Investor
+      Return InvestorList.GetInvestorList(InvestorID).First()
+    End Function
+
+    <Singular.Web.WebCallable()>
+    Public Shared Function SaveInvestor(SelectedInvestor As Investor)
+      Return SelectedInvestor.TrySave(GetType(InvestorList))
     End Function
 
     <Singular.Web.WebCallable>
