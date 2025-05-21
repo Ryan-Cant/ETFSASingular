@@ -72,7 +72,7 @@ Namespace Investors
       Public Property Surname As String = String.Empty
       Public Property CellNo As String = String.Empty
       Public Property EmailAddress As String = String.Empty
-      Public Property ExternalRegistrationID As Guid = Nothing
+      Public Property ExternalRegistrationID As Guid? = Nothing
       Public Property FetchChildren As Boolean = True
 
       Public Sub New()
@@ -124,8 +124,8 @@ Namespace Investors
 
     End Function
 
-    Public Shared Function GetInvestorList(IDNo As String, FirstName As String, Surname As String, CellNo As String, Email As String) As InvestorList
-      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.IDNo = IDNo, .FirstName = FirstName, .Surname = Surname, .CellNo = CellNo, .EmailAddress = Email})
+    Public Shared Function GetInvestorList(IDNo As String, FirstName As String, Surname As String, CellNo As String, Email As String, FetchChildren As Boolean) As InvestorList
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.IDNo = IDNo, .FirstName = FirstName, .Surname = Surname, .CellNo = CellNo, .EmailAddress = Email, .FetchChildren = False})
     End Function
 
     Public Shared Function GetInvestorList(ExternalRegistrationID As Guid, FetchChildren As Boolean) As InvestorList
@@ -137,6 +137,12 @@ Namespace Investors
     Public Shared Function GetInvestorList(IDNo As String) As InvestorList
 
       Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.IDNo = IDNo, .FetchChildren = False})
+
+    End Function
+
+    Public Shared Function GetInvestorList(InvestorID As Integer) As InvestorList
+
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.InvestorID = InvestorID, .FetchChildren = True})
 
     End Function
 

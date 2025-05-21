@@ -293,9 +293,9 @@ Namespace Investors
           LoadProperty(IsMemberProperty, .GetBoolean(8))
           LoadProperty(IsControllingMemberProperty, .GetBoolean(9))
           LoadProperty(OwnershipPercentageProperty, .GetValue(10))
-          If .FieldCount > 11 Then LoadProperty(FirstNameProperty, .GetValue(11))
-          If .FieldCount > 12 Then LoadProperty(SurnameProperty, .GetValue(12))
-          If .FieldCount > 13 Then LoadProperty(IDNoProperty, .GetValue(13))
+          LoadProperty(FirstNameProperty, .GetValue(11))
+          LoadProperty(SurnameProperty, .GetValue(12))
+          LoadProperty(IDNoProperty, .GetValue(13))
         End With
       End Using
 
