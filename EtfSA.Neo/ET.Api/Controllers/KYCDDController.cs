@@ -24,31 +24,35 @@ namespace ET.Api.Controllers
     [Route("update-investor")]
     public async Task<APIResponse> UpdateInvestorIndividual()
     {
-      var requestBodyString = await ValidateRequest(Request);
+      var RequestBodyString = await ValidateRequest(Request);
 
-      var KYCDDInvestor = GetKYCDDInvestor(requestBodyString);
+      var KYCDDInvestor = GetKYCDDInvestor(RequestBodyString);
 
-      var investor = GetInvestorFromKYCDDClientID(KYCDDInvestor.ClientID);
+      var Investor = GetInvestorFromKYCDDClientID(KYCDDInvestor.ClientID);
 
-      investor.UpdateInvestorPersonalInformation(KYCDDInvestor);
+      Investor.UpdateInvestorPersonalInformation(KYCDDInvestor);
 
-      InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(investor, KYCDDInvestor.ClientID);
+      Investor.CreateInvestorBankDetail(KYCDDInvestor);
 
-      investor.UpdateInvestorBankDetails(KYCDDInvestor);
+      InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(Investor, KYCDDInvestor.ClientID);
 
-      investor.UpdateInvestorThirdPartyBankDetails(KYCDDInvestor);
+      Investor.UpdateInvestorThirdPartyBankDetails(KYCDDInvestor);
 
-      investor.HandleInvestorForeignTax(KYCDDInvestor);
+      Investor.HandleInvestorForeignTax(KYCDDInvestor);
 
-      investor.CreateInvestorPortfolios(KYCDDInvestor);
+      Investor.CreateInvestorPortfolios(KYCDDInvestor);
 
-      investor.HandleAuthorisedRepresentative(KYCDDInvestor);
+      Investor.HandleAuthorisedRepresentative(KYCDDInvestor);
 
-      investor.HandleRegistrationStep(KYCDDInvestor);
+      var saveResult = Investor.TrySave();
+      APIHelpers.AssertSaveResult(saveResult);
+      Investor = (Lib.Investors.Investor)saveResult.SavedObject;
 
-      APIHelpers.AssertSaveResult(investor.TrySave());
+      Investor.HandleRegistrationStep(KYCDDInvestor);
 
-      Lib.Investors.Investor.UpdateInvestorStatusHistory(investor.InvestorID);
+      APIHelpers.AssertSaveResult(Investor.TrySave());
+
+      Lib.Investors.Investor.UpdateInvestorStatusHistory(Investor.InvestorID);
 
       return new APIResponse { Success = true };
     }
@@ -93,10 +97,11 @@ namespace ET.Api.Controllers
       authorisedRepresentative.AddressLine1 = legalEntityAuthorisedRepresentative.AddressLine1;
       authorisedRepresentative.AddressLine2 = legalEntityAuthorisedRepresentative.AddressLine2;
       authorisedRepresentative.PostalCode = legalEntityAuthorisedRepresentative.PostalCode;
+      authorisedRepresentative.PassportCountryOfIssueID = ET.Lib.Investors.Investor.GetPassportCountryOfIssue(legalEntityAuthorisedRepresentative.PlaceOfIssue);
       authorisedRepresentative.ProvinceID = ET.Lib.CommonData.Lists.ProvinceList
-          .FirstOrDefault(c => c.ProvinceName.ToLower() == legalEntityAuthorisedRepresentative.Province.ToLower()).ProvinceID;
+        .FirstOrDefault(c => c.ProvinceName.ToLower() == legalEntityAuthorisedRepresentative.Province.ToLower()).ProvinceID;
       authorisedRepresentative.CountryID = ET.Lib.CommonData.Lists.ROCountryList
-          .FirstOrDefault(c => c.ISOCode.ToLower() == legalEntityAuthorisedRepresentative.Country.ToLower()).CountryID;
+        .FirstOrDefault(c => c.ISOCode.ToLower() == legalEntityAuthorisedRepresentative.Country.ToLower()).CountryID;
 
       // TODO: Populate company data
 

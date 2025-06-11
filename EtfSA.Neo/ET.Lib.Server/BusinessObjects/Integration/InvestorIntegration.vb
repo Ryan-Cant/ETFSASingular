@@ -1703,44 +1703,78 @@ Namespace Integration
       Dim Documents As Dictionary(Of ResponseModels.Document, CommonData.Enums.DocumentType) =
         potentialDocuments.Where(Function(kvp) kvp.Key IsNot Nothing).ToDictionary(Function(kvp) kvp.Key, Function(kvp) kvp.Value)
 
+      Dim DocBankTypes = ET.Lib.CommonData.Lists.RODocumentTypeBankingList
+
       For Each kvp In Documents
+        Dim Document = kvp.Key
+        Dim DocType = kvp.Value
+
         If Not String.IsNullOrEmpty(kvp.Key.client_doc_id) Then
-          DownloadAndSaveKYCDDDocument(kvp.Key.link, kvp.Key.name, Investor.InvestorID, kvp.Value)
+          Dim IsBankDoc = DocBankTypes.Any(Function(c) c.DocumentTypeID = DocType)
+          DownloadAndSaveKYCDDDocument(kvp.Key.link, kvp.Key.name, Investor, kvp.Value, IsBankDoc)
         End If
       Next
     End Sub
 
-    Public Shared Sub DownloadAndSaveKYCDDDocument(URLPath As String, DocName As String, InvestorID As Integer, DocumentType As CommonData.Enums.DocumentType)
+    Public Shared Sub DownloadAndSaveKYCDDDocument(
+      URLPath As String,
+      DocName As String,
+      Investor As ET.Lib.Investors.Investor,
+      DocumentType As CommonData.Enums.DocumentType,
+      IsBankDocument As Boolean)
 
       Try
-        Dim fileBytes As Byte()
+        Dim FileBytes As Byte()
 
         Using webClient As New System.Net.WebClient()
-          fileBytes = webClient.DownloadData(URLPath)
+          FileBytes = webClient.DownloadData(URLPath)
         End Using
 
-        If fileBytes Is Nothing OrElse fileBytes.Length = 0 Then
+        If FileBytes Is Nothing OrElse FileBytes.Length = 0 Then
           Web.WebError.LogError("InvestorIntegration", "", "", "fileBytes is nothing", URLPath)
           Exit Sub
         End If
 
-        Dim tempDoc As New TemporaryDocument(DocName, fileBytes)
+        Dim TempDoc As New TemporaryDocument(DocName, FileBytes)
 
-        tempDoc.Document.OverridesModifiedBy = 1
-        tempDoc.SaveToDatabase()
+        TempDoc.Document.OverridesModifiedBy = 1
+        TempDoc.SaveToDatabase()
 
-        Dim existingDoc = ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(InvestorID, DocumentType).FirstOrDefault
+        If IsBankDocument Then
 
-        If existingDoc Is Nothing OrElse existingDoc.DocumentID <> tempDoc.DocumentID Then
-          Dim InvestorDocument As New Investors.InvestorDocument With {
-            .InvestorID = InvestorID,
-            .DocumentID = tempDoc.DocumentID,
-            .DocumentName = tempDoc.DocumentName,
-            .DocumentTypeID = DocumentType,
-            .IsFromKYCDD = True
-          }
+          Dim ActiveBankDetail = Investor.InvestorBankDetailList.FirstOrDefault(Function(c) c.OldInd = False)
 
-          InvestorDocument.TrySave()
+          If ActiveBankDetail IsNot Nothing Then
+
+            Dim ExistingDoc = InvestorBankDetailDocumentList.GetInvestorBankDetailDocumentList(Investor.IDNo, DocumentType).FirstOrDefault(Function(c) c.RejectedReason Is Nothing)
+
+            If ExistingDoc Is Nothing OrElse ExistingDoc.DocumentID <> TempDoc.DocumentID Then
+              Dim InvestorBankDocument As New Investors.InvestorBankDetailDocument With {
+                .DocumentID = TempDoc.DocumentID,
+                .DocumentTypeID = DocumentType,
+                .CreatedBy = Integer.Parse(System.Configuration.ConfigurationManager.AppSettings("KYCDDUserID"))
+              }
+
+              ActiveBankDetail.InvestorBankDetailDocumentList.Add(InvestorBankDocument)
+            End If
+
+          End If
+
+        Else
+          Dim ExistingDoc = ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(Investor.InvestorID, DocumentType).FirstOrDefault
+
+          If ExistingDoc Is Nothing OrElse ExistingDoc.DocumentID <> TempDoc.DocumentID Then
+            Dim InvestorDocument As New Investors.InvestorDocument With {
+              .InvestorID = Investor.InvestorID,
+              .DocumentID = TempDoc.DocumentID,
+              .DocumentName = TempDoc.DocumentName,
+              .DocumentTypeID = DocumentType,
+              .IsFromKYCDD = True
+            }
+
+            Investor.InvestorDocumentList.Add(InvestorDocument)
+          End If
+
         End If
       Catch ex As Exception
         Web.WebError.LogError("InvestorIntegration", "", "", "Error saving document", URLPath)
@@ -1750,8 +1784,8 @@ Namespace Integration
     Public Shared Sub AuthoriseDocumentFromKYCDD(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer)
       Dim cProc As New Singular.CommandProc(
         "UpdProcs.UpdROCallCentreInvestorDocumentList",
-        {"@InvestorDocumentID", "@AuthType", "@RejectReason", "@UserID", "@BranchCode", "@AccountNo", "@BankID"},
-        {InvestorDocumentID, AuthType, RejectReason, System.Configuration.ConfigurationManager.AppSettings("KYCDDUserID"), BranchCode, AccNo, BankID})
+        {"@InvestorDocumentID", "@AuthType", "@RejectReason", "@UserID", "@BranchCode", "@AccountNo", "@BankID", "@IsKYCDD"},
+        {InvestorDocumentID, AuthType, RejectReason, System.Configuration.ConfigurationManager.AppSettings("KYCDDUserID"), BranchCode, AccNo, BankID, 1})
       cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
       ' TODO: the above proc must be renamed to a proper name in the next PR
       cProc = cProc.Execute

@@ -44,8 +44,10 @@ Namespace Investors
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
-      Public Sub New()
+      Public Property IDNo As String
+      Public Property DocumentType As Integer?
 
+      Public Sub New()
 
       End Sub
 
@@ -63,9 +65,9 @@ Namespace Investors
 
     End Sub
 
-    Public Shared Function GetInvestorBankDetailDocumentList() As InvestorBankDetailDocumentList
+    Public Shared Function GetInvestorBankDetailDocumentList(IDNo As String, DocumentType As Integer?) As InvestorBankDetailDocumentList
 
-      Return DataPortal.Fetch(Of InvestorBankDetailDocumentList)(New Criteria())
+      Return DataPortal.Fetch(Of InvestorBankDetailDocumentList)(New Criteria() With {.IDNo = IDNo, .DocumentType = DocumentType})
 
     End Function
 
@@ -88,6 +90,8 @@ Namespace Investors
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getInvestorBankDetailDocumentList"
+            cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
+            cm.Parameters.AddWithValue("@DocumentType", crit.DocumentType)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

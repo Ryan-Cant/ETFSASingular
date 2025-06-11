@@ -800,11 +800,12 @@ Namespace Investors
       AddressLine2 = KYCDDInvestor.PhysicalAddressLine2
       AddressLine3 = KYCDDInvestor.PhysicalAddressLine3
       PostalCode = KYCDDInvestor.PhysicalPostalCode
+      PassportCountryOfIssueID = GetPassportCountryOfIssue(KYCDDInvestor.PlaceOfIssue)
       City = KYCDDInvestor.PhysicalCity
       ProvinceID = ET.Lib.CommonData.Lists.ProvinceList _
-        .FirstOrDefault(Function(c) c.ProvinceName.ToLower() = KYCDDInvestor.PhysicalProvince.ToLower())?.ProvinceID
+      .FirstOrDefault(Function(c) c.ProvinceName.ToLower() = KYCDDInvestor.PhysicalProvince.ToLower())?.ProvinceID
       CountryID = ET.Lib.CommonData.Lists.ROCountryList _
-        .FirstOrDefault(Function(c) c.ISOCode.ToLower() = KYCDDInvestor.PhysicalCountry.ToLower())?.CountryID
+      .FirstOrDefault(Function(c) c.ISOCode.ToLower() = KYCDDInvestor.PhysicalCountry.ToLower())?.CountryID
       Suburb = KYCDDInvestor.PhysicalSuburb
 
       If ProvinceID Is Nothing OrElse CountryID Is Nothing Then
@@ -813,13 +814,23 @@ Namespace Investors
 
     End Sub
 
-    Public Sub UpdateInvestorBankDetails(KYCDDInvestor As KYCDDInvestor)
-      Dim investorDocs = ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(InvestorID)
+    Public Shared Function GetPassportCountryOfIssue(PlaceOfIssue As String) As Integer
+      Dim Country As ET.Lib.Maintenance.ROCountry = Nothing
 
-      If Not String.IsNullOrEmpty(KYCDDInvestor.BankAccountNumber) AndAlso
-        investorDocs.Any(Function(c) c.DocumentTypeID = CType(CommonData.Enums.DocumentType.ID, Integer)) Then
+      If String.IsNullOrWhiteSpace(PlaceOfIssue) Then
+        Country = ET.Lib.CommonData.Lists.ROCountryList.FirstOrDefault(Function(c) c.CountryName = "South Africa")
+      Else
+        Country = ET.Lib.CommonData.Lists.ROCountryList.FirstOrDefault(Function(c) c.CountryName?.IndexOf(PlaceOfIssue, StringComparison.OrdinalIgnoreCase) >= 0)
+      End If
 
-        Dim investorBankDetail As New InvestorBankDetail() With {
+      Return If(Country IsNot Nothing, Country.CountryID, 1)
+    End Function
+
+    Public Sub CreateInvestorBankDetail(KYCDDInvestor As KYCDDInvestor)
+
+      If Not String.IsNullOrEmpty(KYCDDInvestor.BankAccountNumber) Then
+
+        Dim InvestorBankDetail As New InvestorBankDetail() With {
           .BankID = ET.Lib.CommonData.Lists.BankList _
               .FirstOrDefault(Function(c) c.BankName.ToLower() = KYCDDInvestor.BankName.ToLower())?.BankID,
           .FirstName = KYCDDInvestor.BankAccountHolder,
@@ -830,20 +841,20 @@ Namespace Investors
           .BankDetailVerificationType = CommonData.Enums.BankDetailVerificationType.KYCDD
         }
 
-        If investorBankDetail.BankID IsNot Nothing AndAlso
-          Not String.IsNullOrEmpty(investorBankDetail.FirstName) AndAlso
-          investorBankDetail.BankAccountTypeID IsNot Nothing AndAlso
-          Not String.IsNullOrEmpty(investorBankDetail.BranchCode) Then
+        If InvestorBankDetail.BankID IsNot Nothing AndAlso
+          Not String.IsNullOrEmpty(InvestorBankDetail.FirstName) AndAlso
+          InvestorBankDetail.BankAccountTypeID IsNot Nothing AndAlso
+          Not String.IsNullOrEmpty(InvestorBankDetail.BranchCode) Then
 
-          Dim exists As Boolean = InvestorBankDetailList.Any(Function(existing) _
-            existing.BankID = investorBankDetail.BankID AndAlso
-            String.Equals(StringHelper.NormalizeSpaces(existing.AccountName), investorBankDetail.FirstName, StringComparison.OrdinalIgnoreCase) AndAlso
-            existing.BankAccountTypeID = investorBankDetail.BankAccountTypeID AndAlso
-            existing.BranchCode = investorBankDetail.BranchCode AndAlso
-            existing.AccountNo = investorBankDetail.AccountNo)
 
-          If Not exists Then
-            InvestorBankDetailList.Add(investorBankDetail)
+          Dim Exists As Boolean = InvestorBankDetailList.Any(Function(existing) _
+            existing.BankID = InvestorBankDetail.BankID AndAlso
+            existing.BankAccountTypeID = InvestorBankDetail.BankAccountTypeID AndAlso
+            existing.BranchCode = InvestorBankDetail.BranchCode AndAlso
+            existing.AccountNo = InvestorBankDetail.AccountNo)
+
+          If Not Exists Then
+            InvestorBankDetailList.Add(InvestorBankDetail)
           End If
         Else
           Singular.Web.WebError.LogError("KYCDDController", "", "Bank details not saved", KYCDDInvestor.BankName, KYCDDInvestor.AccountType)
@@ -890,8 +901,9 @@ Namespace Investors
             InvestorIntegration.DownloadAndSaveKYCDDDocument(
                 kycddThirdPartyBank.ThirdPartyBankingDocument.Link,
                 kycddThirdPartyBank.ThirdPartyBankingDocument.Name,
-                InvestorID,
-                DocumentType.ThirdPartyDebitOrderAuthority)
+                Me,
+                DocumentType.ThirdPartyDebitOrderAuthority,
+                True)
           End If
         Else
           Singular.Web.WebError.LogError("KYCDDController", "Third Party Bank details not saved",
@@ -1087,13 +1099,20 @@ Namespace Investors
             InvestorIntegration.AuthoriseDocumentFromKYCDD(doc.InvestorDocumentID, CType(ET.Lib.CallCentre.Documents.AuthTypes.Authorised, Integer), "", "", "", 1)
           Next
 
-          ' Mark as not politically exposed
-          Dim politicalSensitivity As New PoliticalSensitivity With {
-            .InvestorID = InvestorID,
-            .AssociatedInd = False,
-            .IsFromKYCDD = True
-          }
-          PoliticalSensitivityList.Add(politicalSensitivity)
+          Dim existingInvestorPoliticalSensitivity = PoliticalSensitivityList.FirstOrDefault(Function(c) c.InvestorID = InvestorID)
+
+          If existingInvestorPoliticalSensitivity Is Nothing Then
+            Dim politicalSensitivity As New PoliticalSensitivity With {
+              .InvestorID = InvestorID,
+              .AssociatedInd = KYCDDInvestor.IsPoliticallySensitive <> "No",
+              .Jurisdiction = KYCDDInvestor.PoliticallySensitiveJurisdiction,
+              .Duration = KYCDDInvestor.PoliticallySensitiveDuration,
+              .Year = KYCDDInvestor.PoliticallySensitiveYear,
+              .Position = KYCDDInvestor.PoliticallySensitivePosition,
+              .IsFromKYCDD = True
+            }
+            PoliticalSensitivityList.Add(politicalSensitivity)
+          End If
 
           ' Mark Tax number as verified
           InvestorFICAStatusIDTaxNumber = CType(InvestorFICAStatus.Approved, Integer)
@@ -1103,7 +1122,17 @@ Namespace Investors
           Dim bankDetails = InvestorBankDetailList.FirstOrDefault(Function(c) Not c.OldInd)
           If bankDetails IsNot Nothing Then
             bankDetails.BankDetailAuthorisedDate = DateTime.Now
+            bankDetails.BankDetailVerificationType = BankDetailVerificationType.KYCDD
           End If
+
+          Dim investorBankDocs = ET.Lib.Investors.InvestorBankDetailDocumentList.GetInvestorBankDetailDocumentList(Me.IDNo, Nothing)
+
+          For Each bankDoc In investorBankDocs
+            Dim cProc As New Singular.CommandProc("CmdProcs.cmdUpdBankingDetailDocument", {"@InvestorBankDetailDocumentID", "@AuthType", "@UserID"},
+              {bankDoc.InvestorBankDetailDocumentID, ET.Lib.CallCentre.Documents.AuthTypes.Authorised, Integer.Parse(System.Configuration.ConfigurationManager.AppSettings("KYCDDUserID"))})
+            cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+            cProc = cProc.Execute
+          Next
 
           ' Handling of minor And authorised representative
           ' If the Then investor Is a minor, the authorised representative will be the one that can log In And trade On behalf Of the minor
