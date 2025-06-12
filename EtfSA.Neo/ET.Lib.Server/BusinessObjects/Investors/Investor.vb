@@ -815,15 +815,24 @@ Namespace Investors
     End Sub
 
     Public Shared Function GetPassportCountryOfIssue(PlaceOfIssue As String) As Integer
-      Dim Country As ET.Lib.Maintenance.ROCountry = Nothing
+      Dim CountryList = ET.Lib.CommonData.Lists.ROCountryList
 
-      If String.IsNullOrWhiteSpace(PlaceOfIssue) Then
-        Country = ET.Lib.CommonData.Lists.ROCountryList.FirstOrDefault(Function(c) c.CountryName = "South Africa")
-      Else
-        Country = ET.Lib.CommonData.Lists.ROCountryList.FirstOrDefault(Function(c) c.CountryName?.IndexOf(PlaceOfIssue, StringComparison.OrdinalIgnoreCase) >= 0)
+      If Not String.IsNullOrWhiteSpace(PlaceOfIssue) Then
+        Dim Country = CountryList.FirstOrDefault(Function(c) Not String.IsNullOrWhiteSpace(c.CountryName) AndAlso
+          c.CountryName.IndexOf(PlaceOfIssue, StringComparison.OrdinalIgnoreCase) >= 0)
+        If Country IsNot Nothing Then
+          Return Country.CountryID
+        End If
       End If
 
-      Return If(Country IsNot Nothing, Country.CountryID, ET.Lib.CommonData.Lists.ROCountryList.OrderBy(Function(c) c.CountryID).First())
+      Dim DefaultCountry = CountryList.FirstOrDefault(Function(c) c.CountryName = "South Africa")
+      If DefaultCountry IsNot Nothing Then
+        Return DefaultCountry.CountryID
+      End If
+
+      Singular.Web.WebError.LogError("KYCDDController", "", "", "Place of issue is not matching any country, the first country in the country list was assigned", PlaceOfIssue)
+
+      Return CountryList.Min(Function(c) c.CountryID)
     End Function
 
     Public Sub CreateInvestorBankDetail(KYCDDInvestor As KYCDDInvestor)
