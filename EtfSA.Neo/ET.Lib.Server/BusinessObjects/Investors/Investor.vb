@@ -823,7 +823,7 @@ Namespace Investors
         Country = ET.Lib.CommonData.Lists.ROCountryList.FirstOrDefault(Function(c) c.CountryName?.IndexOf(PlaceOfIssue, StringComparison.OrdinalIgnoreCase) >= 0)
       End If
 
-      Return If(Country IsNot Nothing, Country.CountryID, 1)
+      Return If(Country IsNot Nothing, Country.CountryID, ET.Lib.CommonData.Lists.ROCountryList.OrderBy(Function(c) c.CountryID).First())
     End Function
 
     Public Sub CreateInvestorBankDetail(KYCDDInvestor As KYCDDInvestor)
@@ -1141,24 +1141,24 @@ Namespace Investors
           ' If the Then authorised representative was created As part Of the KYC DD registration process, we need To move the UserID from the minor's investor record to the authorised representative's investor record
 
           If InvestorTypeID = CType(CommonData.Enums.InvestorType.Minor, Integer) Then
-            Dim AuthorisedRepresentative = InvestorIntegration.GetAuthorisedPersonForInvestor(InvestorID)
+            Dim authorisedRepresentative = InvestorIntegration.GetAuthorisedPersonForInvestor(InvestorID)
 
-            If AuthorisedRepresentative Is Nothing Then
+            If authorisedRepresentative Is Nothing Then
               Dim KYCDDParentGuardian = KYCDDInvestor.ParentGuardianInformation.FirstOrDefault()
 
-              Dim ExistingRegisteredInvestor = ET.Lib.Investors.InvestorList.GetInvestorList(KYCDDParentGuardian.IDNo) _
+              Dim existingRegisteredInvestor = ET.Lib.Investors.InvestorList.GetInvestorList(KYCDDParentGuardian.IDNo) _
                 .Where(Function(c) c.InvestorStatusID = CType(CommonData.Enums.InvestorStatus.ReadyToInvest, Integer)).FirstOrDefault()
 
-              If ExistingRegisteredInvestor IsNot Nothing Then
+              If existingRegisteredInvestor IsNot Nothing Then
                 ' Authorised representative already registered
-                Dim InvestorLink As New InvestorLink With {
-                  .InvestorID = ExistingRegisteredInvestor.InvestorID,
+                Dim investorLink As New InvestorLink With {
+                  .InvestorID = existingRegisteredInvestor.InvestorID,
                   .LinkedInvestorID = InvestorID,
                   .IsAuthorisedPerson = True,
                   .Capacity = KYCDDParentGuardian.Capacity
                 }
 
-                InvestorLink.TrySave(GetType(InvestorLinkList))
+                investorLink.TrySave(GetType(InvestorLinkList))
 
                 If UserID IsNot Nothing Then
                   InvestorIntegration.DeactivateUser(CInt(UserID))
@@ -1169,7 +1169,7 @@ Namespace Investors
               ' Move the UserID from the minor to the authorised representative
               Dim cmd As New Singular.CommandProc("[CmdProcs].[cmdMoveInvestorUser]")
               cmd.Parameters.AddWithValue("@FromInvestorID", InvestorID)
-              cmd.Parameters.AddWithValue("@ToInvestorID", AuthorisedRepresentative.InvestorID)
+              cmd.Parameters.AddWithValue("@ToInvestorID", authorisedRepresentative.InvestorID)
               cmd.CommandType = CommandType.StoredProcedure
               cmd.FetchType = Singular.CommandProc.FetchTypes.DataRow
               cmd.UseTransaction = True
