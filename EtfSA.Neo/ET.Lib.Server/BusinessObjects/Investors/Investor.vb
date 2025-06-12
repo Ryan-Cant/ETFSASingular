@@ -1093,16 +1093,16 @@ Namespace Investors
 
         Case "passed"
           ExternalRegistrationStepID = CType(CommonData.Enums.ExternalRegistrationStep.Passed, Integer)
-          Dim investorDocs = ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(InvestorID)
+          Dim InvestorDocs = ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(InvestorID)
 
-          For Each doc In investorDocs
+          For Each doc In InvestorDocs
             InvestorIntegration.AuthoriseDocumentFromKYCDD(doc.InvestorDocumentID, CType(ET.Lib.CallCentre.Documents.AuthTypes.Authorised, Integer), "", "", "", 1)
           Next
 
-          Dim existingInvestorPoliticalSensitivity = PoliticalSensitivityList.FirstOrDefault(Function(c) c.InvestorID = InvestorID)
+          Dim ExistingInvestorPoliticalSensitivity = PoliticalSensitivityList.FirstOrDefault(Function(c) c.InvestorID = InvestorID)
 
-          If existingInvestorPoliticalSensitivity Is Nothing Then
-            Dim politicalSensitivity As New PoliticalSensitivity With {
+          If ExistingInvestorPoliticalSensitivity Is Nothing Then
+            Dim PoliticalSensitivity As New PoliticalSensitivity With {
               .InvestorID = InvestorID,
               .AssociatedInd = KYCDDInvestor.IsPoliticallySensitive <> "No",
               .Jurisdiction = KYCDDInvestor.PoliticallySensitiveJurisdiction,
@@ -1111,7 +1111,7 @@ Namespace Investors
               .Position = KYCDDInvestor.PoliticallySensitivePosition,
               .IsFromKYCDD = True
             }
-            PoliticalSensitivityList.Add(politicalSensitivity)
+            PoliticalSensitivityList.Add(PoliticalSensitivity)
           End If
 
           ' Mark Tax number as verified
@@ -1119,15 +1119,15 @@ Namespace Investors
           FicaVerified = True
 
           ' Mark bank details as verified
-          Dim bankDetails = InvestorBankDetailList.FirstOrDefault(Function(c) Not c.OldInd)
-          If bankDetails IsNot Nothing Then
-            bankDetails.BankDetailAuthorisedDate = DateTime.Now
-            bankDetails.BankDetailVerificationType = BankDetailVerificationType.KYCDD
+          Dim BankDetails = InvestorBankDetailList.FirstOrDefault(Function(c) Not c.OldInd)
+          If BankDetails IsNot Nothing Then
+            BankDetails.BankDetailAuthorisedDate = DateTime.Now
+            BankDetails.BankDetailVerificationType = BankDetailVerificationType.KYCDD
           End If
 
-          Dim investorBankDocs = ET.Lib.Investors.InvestorBankDetailDocumentList.GetInvestorBankDetailDocumentList(Me.IDNo, Nothing)
+          Dim InvestorBankDocs = ET.Lib.Investors.InvestorBankDetailDocumentList.GetInvestorBankDetailDocumentList(Me.IDNo, Nothing)
 
-          For Each bankDoc In investorBankDocs
+          For Each bankDoc In InvestorBankDocs
             Dim cProc As New Singular.CommandProc("CmdProcs.cmdUpdBankingDetailDocument", {"@InvestorBankDetailDocumentID", "@AuthType", "@UserID"},
               {bankDoc.InvestorBankDetailDocumentID, ET.Lib.CallCentre.Documents.AuthTypes.Authorised, Integer.Parse(System.Configuration.ConfigurationManager.AppSettings("KYCDDUserID"))})
             cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
@@ -1141,24 +1141,24 @@ Namespace Investors
           ' If the Then authorised representative was created As part Of the KYC DD registration process, we need To move the UserID from the minor's investor record to the authorised representative's investor record
 
           If InvestorTypeID = CType(CommonData.Enums.InvestorType.Minor, Integer) Then
-            Dim authorisedRepresentative = InvestorIntegration.GetAuthorisedPersonForInvestor(InvestorID)
+            Dim AuthorisedRepresentative = InvestorIntegration.GetAuthorisedPersonForInvestor(InvestorID)
 
-            If authorisedRepresentative Is Nothing Then
+            If AuthorisedRepresentative Is Nothing Then
               Dim KYCDDParentGuardian = KYCDDInvestor.ParentGuardianInformation.FirstOrDefault()
 
-              Dim existingRegisteredInvestor = ET.Lib.Investors.InvestorList.GetInvestorList(KYCDDParentGuardian.IDNo) _
+              Dim ExistingRegisteredInvestor = ET.Lib.Investors.InvestorList.GetInvestorList(KYCDDParentGuardian.IDNo) _
                 .Where(Function(c) c.InvestorStatusID = CType(CommonData.Enums.InvestorStatus.ReadyToInvest, Integer)).FirstOrDefault()
 
-              If existingRegisteredInvestor IsNot Nothing Then
+              If ExistingRegisteredInvestor IsNot Nothing Then
                 ' Authorised representative already registered
-                Dim investorLink As New InvestorLink With {
-                  .InvestorID = existingRegisteredInvestor.InvestorID,
+                Dim InvestorLink As New InvestorLink With {
+                  .InvestorID = ExistingRegisteredInvestor.InvestorID,
                   .LinkedInvestorID = InvestorID,
                   .IsAuthorisedPerson = True,
                   .Capacity = KYCDDParentGuardian.Capacity
                 }
 
-                investorLink.TrySave(GetType(InvestorLinkList))
+                InvestorLink.TrySave(GetType(InvestorLinkList))
 
                 If UserID IsNot Nothing Then
                   InvestorIntegration.DeactivateUser(CInt(UserID))
@@ -1169,7 +1169,7 @@ Namespace Investors
               ' Move the UserID from the minor to the authorised representative
               Dim cmd As New Singular.CommandProc("[CmdProcs].[cmdMoveInvestorUser]")
               cmd.Parameters.AddWithValue("@FromInvestorID", InvestorID)
-              cmd.Parameters.AddWithValue("@ToInvestorID", authorisedRepresentative.InvestorID)
+              cmd.Parameters.AddWithValue("@ToInvestorID", AuthorisedRepresentative.InvestorID)
               cmd.CommandType = CommandType.StoredProcedure
               cmd.FetchType = Singular.CommandProc.FetchTypes.DataRow
               cmd.UseTransaction = True
