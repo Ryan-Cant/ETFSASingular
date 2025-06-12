@@ -44,12 +44,14 @@ namespace ET.Api.Controllers
 
       Investor.HandleAuthorisedRepresentative(KYCDDInvestor);
 
+      // Save investor to persist bank documents and bank details, ensuring they are available for authorisation in the registration step
       var saveResult = Investor.TrySave();
       APIHelpers.AssertSaveResult(saveResult);
       Investor = (Lib.Investors.Investor)saveResult.SavedObject;
 
       Investor.HandleRegistrationStep(KYCDDInvestor);
 
+      // Save investor again to persist all changes made during the registration step
       APIHelpers.AssertSaveResult(Investor.TrySave());
 
       Lib.Investors.Investor.UpdateInvestorStatusHistory(Investor.InvestorID);
