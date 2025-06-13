@@ -91,7 +91,7 @@ Namespace Investors
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getInvestorBankDetailDocumentList"
             cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
-            cm.Parameters.AddWithValue("@DocumentType", crit.DocumentType)
+            cm.Parameters.AddWithValue("@DocumentType", Singular.Misc.NothingDBNull(crit.DocumentType))
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using
