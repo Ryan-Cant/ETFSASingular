@@ -800,7 +800,7 @@ Namespace Investors
       AddressLine2 = KYCDDInvestor.PhysicalAddressLine2
       AddressLine3 = KYCDDInvestor.PhysicalAddressLine3
       PostalCode = KYCDDInvestor.PhysicalPostalCode
-      PassportCountryOfIssueID = ET.Lib.Maintenance.ROCountryList.GetROCountryIDByName(KYCDDInvestor.PlaceOfIssue)
+      PassportCountryOfIssueID = ET.Lib.CommonData.Lists.ROCountryList.GetROCountryIDByName(KYCDDInvestor.PlaceOfIssue)
       City = KYCDDInvestor.PhysicalCity
       ProvinceID = ET.Lib.CommonData.Lists.ProvinceList _
       .FirstOrDefault(Function(c) c.ProvinceName.ToLower() = KYCDDInvestor.PhysicalProvince.ToLower())?.ProvinceID
@@ -1116,7 +1116,7 @@ Namespace Investors
           Dim InvestorBankDocs = ET.Lib.Investors.InvestorBankDetailDocumentList.GetInvestorBankDetailDocumentList(Me.IDNo, Nothing)
 
           For Each bankDoc In InvestorBankDocs
-            ET.Lib.Investors.InvestorBankDetailDocument.ProcessBankingDetailDocument(
+            ET.Lib.Investors.InvestorBankDetailDocument.AuthoriseRejectBankingDetailDocument(
               bankDoc.InvestorBankDetailDocumentID,
               ET.Lib.CallCentre.Documents.AuthTypes.Authorised,
               Integer.Parse(System.Configuration.ConfigurationManager.AppSettings("KYCDDUserID")))

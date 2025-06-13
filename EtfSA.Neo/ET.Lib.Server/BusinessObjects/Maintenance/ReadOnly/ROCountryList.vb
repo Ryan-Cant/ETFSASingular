@@ -36,9 +36,9 @@ Namespace Maintenance
 
     End Function
 
-    Public Shared Function GetROCountryIDByName(CountryName As String) As Integer
+    Public Function GetROCountryIDByName(CountryName As String) As Integer
       If Not String.IsNullOrWhiteSpace(CountryName) Then
-        Dim Country = ET.Lib.CommonData.Lists.ROCountryList.FirstOrDefault(Function(c) c.CountryName.IndexOf(CountryName, StringComparison.OrdinalIgnoreCase) >= 0)
+        Dim Country = Me.FirstOrDefault(Function(c) c.CountryName.Equals(CountryName, StringComparison.OrdinalIgnoreCase))
         If Country IsNot Nothing Then
           Return Country.CountryID
         End If

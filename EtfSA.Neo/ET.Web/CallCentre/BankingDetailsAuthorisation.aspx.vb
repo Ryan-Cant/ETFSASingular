@@ -169,7 +169,7 @@ Public Class BankingDetailsAuthorisationVM
       Else
 
         'Update the document.
-        ET.Lib.Investors.InvestorBankDetailDocument.ProcessBankingDetailDocument(
+        ET.Lib.Investors.InvestorBankDetailDocument.AuthoriseRejectBankingDetailDocument(
               InvestorBankDetailDocumentID,
               AuthType,
               Singular.Security.CurrentIdentity.UserID,

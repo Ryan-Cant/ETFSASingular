@@ -99,7 +99,7 @@ namespace ET.Api.Controllers
       authorisedRepresentative.AddressLine1 = legalEntityAuthorisedRepresentative.AddressLine1;
       authorisedRepresentative.AddressLine2 = legalEntityAuthorisedRepresentative.AddressLine2;
       authorisedRepresentative.PostalCode = legalEntityAuthorisedRepresentative.PostalCode;
-      authorisedRepresentative.PassportCountryOfIssueID = ET.Lib.Maintenance.ROCountryList.GetROCountryIDByName(legalEntityAuthorisedRepresentative.PlaceOfIssue);
+      authorisedRepresentative.PassportCountryOfIssueID = ET.Lib.CommonData.Lists.ROCountryList.GetROCountryIDByName(legalEntityAuthorisedRepresentative.PlaceOfIssue);
       authorisedRepresentative.ProvinceID = ET.Lib.CommonData.Lists.ProvinceList
         .FirstOrDefault(c => c.ProvinceName.ToLower() == legalEntityAuthorisedRepresentative.Province.ToLower()).ProvinceID;
       authorisedRepresentative.CountryID = ET.Lib.CommonData.Lists.ROCountryList
