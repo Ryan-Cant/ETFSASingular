@@ -169,10 +169,11 @@ Public Class BankingDetailsAuthorisationVM
       Else
 
         'Update the document.
-        Dim cProc As New Singular.CommandProc("CmdProcs.cmdUpdBankingDetailDocument", {"@InvestorBankDetailDocumentID", "@AuthType", "@RejectReason", "@UserID"},
-        {InvestorBankDetailDocumentID, AuthType, RejectReason, Singular.Security.CurrentIdentity.UserID})
-        cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
-        cProc = cProc.Execute
+        ET.Lib.Investors.InvestorBankDetailDocument.ProcessBankingDetailDocument(
+              InvestorBankDetailDocumentID,
+              AuthType,
+              Singular.Security.CurrentIdentity.UserID,
+              RejectReason)
 
         Dim mROInvestorList = ET.Lib.CallCentre.Documents.ROInvestorList.GetROInvestorList(IDNo, -1)
         Return mROInvestorList

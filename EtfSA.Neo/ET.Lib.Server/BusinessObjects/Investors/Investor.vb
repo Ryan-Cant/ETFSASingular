@@ -800,7 +800,7 @@ Namespace Investors
       AddressLine2 = KYCDDInvestor.PhysicalAddressLine2
       AddressLine3 = KYCDDInvestor.PhysicalAddressLine3
       PostalCode = KYCDDInvestor.PhysicalPostalCode
-      PassportCountryOfIssueID = GetPassportCountryOfIssue(KYCDDInvestor.PlaceOfIssue)
+      PassportCountryOfIssueID = ET.Lib.Maintenance.ROCountryList.GetROCountryIDByName(KYCDDInvestor.PlaceOfIssue)
       City = KYCDDInvestor.PhysicalCity
       ProvinceID = ET.Lib.CommonData.Lists.ProvinceList _
       .FirstOrDefault(Function(c) c.ProvinceName.ToLower() = KYCDDInvestor.PhysicalProvince.ToLower())?.ProvinceID
@@ -813,27 +813,6 @@ Namespace Investors
       End If
 
     End Sub
-
-    Public Shared Function GetPassportCountryOfIssue(PlaceOfIssue As String) As Integer
-      Dim CountryList = ET.Lib.CommonData.Lists.ROCountryList
-
-      If Not String.IsNullOrWhiteSpace(PlaceOfIssue) Then
-        Dim Country = CountryList.FirstOrDefault(Function(c) Not String.IsNullOrWhiteSpace(c.CountryName) AndAlso
-          c.CountryName.IndexOf(PlaceOfIssue, StringComparison.OrdinalIgnoreCase) >= 0)
-        If Country IsNot Nothing Then
-          Return Country.CountryID
-        End If
-      End If
-
-      Dim DefaultCountry = CountryList.FirstOrDefault(Function(c) c.CountryName = "South Africa")
-      If DefaultCountry IsNot Nothing Then
-        Return DefaultCountry.CountryID
-      End If
-
-      Singular.Web.WebError.LogError("KYCDDController", "", "", "Place of issue is not matching any country, the first country in the country list was assigned", PlaceOfIssue)
-
-      Return CountryList.Min(Function(c) c.CountryID)
-    End Function
 
     Public Sub CreateInvestorBankDetail(KYCDDInvestor As KYCDDInvestor)
 
@@ -1137,10 +1116,10 @@ Namespace Investors
           Dim InvestorBankDocs = ET.Lib.Investors.InvestorBankDetailDocumentList.GetInvestorBankDetailDocumentList(Me.IDNo, Nothing)
 
           For Each bankDoc In InvestorBankDocs
-            Dim cProc As New Singular.CommandProc("CmdProcs.cmdUpdBankingDetailDocument", {"@InvestorBankDetailDocumentID", "@AuthType", "@UserID"},
-              {bankDoc.InvestorBankDetailDocumentID, ET.Lib.CallCentre.Documents.AuthTypes.Authorised, Integer.Parse(System.Configuration.ConfigurationManager.AppSettings("KYCDDUserID"))})
-            cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
-            cProc = cProc.Execute
+            ET.Lib.Investors.InvestorBankDetailDocument.ProcessBankingDetailDocument(
+              bankDoc.InvestorBankDetailDocumentID,
+              ET.Lib.CallCentre.Documents.AuthTypes.Authorised,
+              Integer.Parse(System.Configuration.ConfigurationManager.AppSettings("KYCDDUserID")))
           Next
 
           ' Handling of minor And authorised representative

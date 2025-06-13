@@ -257,6 +257,13 @@ Namespace Investors
 
     End Function
 
+    Public Shared Sub ProcessBankingDetailDocument(InvestorBankDetailDocumentID As Integer, AuthType As ET.Lib.CallCentre.Documents.AuthTypes, UserID As Integer, Optional RejectReason As String = Nothing)
+      Dim cProc As New Singular.CommandProc("CmdProcs.cmdUpdBankingDetailDocument", {"@InvestorBankDetailDocumentID", "@AuthType", "@RejectReason", "@UserID"},
+              {InvestorBankDetailDocumentID, AuthType, RejectReason, UserID})
+      cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
+      cProc = cProc.Execute
+    End Sub
+
 #End Region
 
 #End Region

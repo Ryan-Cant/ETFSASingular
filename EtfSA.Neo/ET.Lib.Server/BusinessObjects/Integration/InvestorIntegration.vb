@@ -1691,27 +1691,24 @@ Namespace Integration
         Exit Sub
       End If
 
-      Dim potentialDocuments = New List(Of KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)) From {
-        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.identity_document, CommonData.Enums.DocumentType.ID),
-        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.banking_documents, CommonData.Enums.DocumentType.BankStatement),
-        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.proof_of_address, CommonData.Enums.DocumentType.ProofOfAddress),
-        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.proof_of_tax, CommonData.Enums.DocumentType.TaxDocument),
-        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.cipc_documents, CommonData.Enums.DocumentType.RegistrationDocument),
-        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.trust_deed, CommonData.Enums.DocumentType.TrustDeed)
-      }
+      Dim PotentialDocuments = New List(Of (KYCDDDocument As ResponseModels.Document, Type As CommonData.Enums.DocumentType)) From {
+        (InvestorDocuments.identity_document, CommonData.Enums.DocumentType.ID),
+        (InvestorDocuments.banking_documents, CommonData.Enums.DocumentType.BankStatement),
+        (InvestorDocuments.proof_of_address, CommonData.Enums.DocumentType.ProofOfAddress),
+        (InvestorDocuments.proof_of_tax, CommonData.Enums.DocumentType.TaxDocument),
+        (InvestorDocuments.cipc_documents, CommonData.Enums.DocumentType.RegistrationDocument),
+        (InvestorDocuments.trust_deed, CommonData.Enums.DocumentType.TrustDeed)
+      }.Where(Function(t) t.KYCDDDocument IsNot Nothing)
 
-      Dim Documents As Dictionary(Of ResponseModels.Document, CommonData.Enums.DocumentType) =
-        potentialDocuments.Where(Function(kvp) kvp.Key IsNot Nothing).ToDictionary(Function(kvp) kvp.Key, Function(kvp) kvp.Value)
-
-      Dim DocBankTypes = ET.Lib.CommonData.Lists.RODocumentTypeBankingList
-
-      For Each kvp In Documents
-        Dim Document = kvp.Key
-        Dim DocType = kvp.Value
-
-        If Not String.IsNullOrEmpty(kvp.Key.client_doc_id) Then
-          Dim IsBankDoc = DocBankTypes.Any(Function(c) c.DocumentTypeID = DocType)
-          DownloadAndSaveKYCDDDocument(kvp.Key.link, kvp.Key.name, Investor, kvp.Value, IsBankDoc)
+      For Each Doc In PotentialDocuments
+        If Not String.IsNullOrEmpty(Doc.KYCDDDocument.client_doc_id) Then
+          Dim IsBankDocument = CommonData.Lists.RODocumentTypeBankingList.Any(Function(c) c.DocumentTypeID = Doc.Type)
+          DownloadAndSaveKYCDDDocument(
+            Doc.KYCDDDocument.link,
+            Doc.KYCDDDocument.name,
+            Investor,
+            Doc.Type,
+            IsBankDocument)
         End If
       Next
     End Sub
@@ -1746,7 +1743,8 @@ Namespace Integration
 
           If ActiveBankDetail IsNot Nothing Then
 
-            Dim ExistingDoc = InvestorBankDetailDocumentList.GetInvestorBankDetailDocumentList(Investor.IDNo, DocumentType).FirstOrDefault(Function(c) c.RejectedReason Is Nothing)
+            Dim ExistingDoc = InvestorBankDetailDocumentList.GetInvestorBankDetailDocumentList(Investor.IDNo, DocumentType) _
+            .FirstOrDefault(Function(c) c.RejectedReason Is Nothing)
 
             If ExistingDoc Is Nothing OrElse ExistingDoc.DocumentID <> TempDoc.DocumentID Then
               Dim InvestorBankDocument As New Investors.InvestorBankDetailDocument With {
