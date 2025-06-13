@@ -311,9 +311,6 @@ Namespace Investors
                                     If Singular.Misc.IsNullNothingOrEmpty(Investor.IDNo) Then
                                       Return "ID Number is required before bank details can be verified."
                                     End If
-                                    If Not Investor.InvestorFICAStatusIDIdentity >= CommonData.Enums.InvestorFICAStatus.PendingApproval Then
-                                      Return "Your Identity Document Must be submitted before your bank details can be submitted for verified."
-                                    End If
                                   End If
                                 End If
                                 Return ""
@@ -383,19 +380,24 @@ Namespace Investors
     Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
 
       'AddPrimaryKeyParam(cm, InvestorBankDetailIDProperty)
-      cm.Parameters.Add("@InvestorBankDetailID", SqlDbType.Int).Direction = ParameterDirection.Output
 
-      cm.Parameters.AddWithValue("@InvestorID", Me.GetParent().InvestorID)
-      cm.Parameters.AddWithValue("@BankID", GetProperty(BankIDProperty))
-      cm.Parameters.AddWithValue("@AccountNo", GetProperty(AccountNoProperty))
-      cm.Parameters.AddWithValue("@BankAccountTypeID", GetProperty(BankAccountTypeIDProperty))
-      cm.Parameters.AddWithValue("@BranchCode", GetProperty(BranchCodeProperty))
-      cm.Parameters.AddWithValue("@ThirdPartyIDNo", GetProperty(ThirdPartyIDNoProperty))
-      cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
-      cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))
-      cm.Parameters.AddWithValue("@BankDetailAuthorisedDate", Singular.Misc.NothingDBNull(BankDetailAuthorisedDate))
-      cm.Parameters.Add("@BankDetailVerificationType", SqlDbType.Int).Value = BankDetailVerificationType
+      If Me.IsNew Then
+        cm.Parameters.Add("@InvestorBankDetailID", SqlDbType.Int).Direction = ParameterDirection.Output
+        cm.Parameters.AddWithValue("@InvestorID", Me.GetParent().InvestorID)
+        cm.Parameters.AddWithValue("@BankID", GetProperty(BankIDProperty))
+        cm.Parameters.AddWithValue("@AccountNo", GetProperty(AccountNoProperty))
+        cm.Parameters.AddWithValue("@BankAccountTypeID", GetProperty(BankAccountTypeIDProperty))
+        cm.Parameters.AddWithValue("@BranchCode", GetProperty(BranchCodeProperty))
+        cm.Parameters.AddWithValue("@ThirdPartyIDNo", GetProperty(ThirdPartyIDNoProperty))
+        cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
+        cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))
+        cm.Parameters.Add("@BankDetailVerificationType", SqlDbType.Int).Value = BankDetailVerificationType
+      End If
 
+      If Not Me.IsNew AndAlso Me.IsDirty Then
+        cm.Parameters.AddWithValue("@InvestorBankDetailID", Singular.Misc.NothingDBNull(InvestorBankDetailID))
+        cm.Parameters.AddWithValue("@BankDetailAuthorisedDate", Singular.Misc.NothingDBNull(BankDetailAuthorisedDate))
+      End If
 
       'Comment: AccountName will be the Investor's name, taken from the Investor table in the getInvestorBankDetailList proc
       'cm.Parameters.AddWithValue("@AccountName", GetProperty(AccountNameProperty))
@@ -420,8 +422,11 @@ Namespace Investors
     End Sub
 
     Protected Overrides Function GetSPPrefix() As String
-      'Return MyBase.GetSPPrefix()
-      Return "InsProcs.ins"
+      If BankDetailVerificationType = CommonData.Enums.BankDetailVerificationType.Hyphen Then
+        Return "InsProcs.ins"
+      End If
+
+      Return MyBase.GetSPPrefix()
     End Function
 
 #End Region
