@@ -28,7 +28,7 @@ export default class Registration extends APIModelBase {
     @Rules.Required()
     public investorTypeId: InvestorTypes = InvestorTypes.Individual;
 
-    public otpTypeId: OtpType = 0;
+  public otpTypeId?: OtpType;
 
     public sendEmailOnly: boolean = false;
 

@@ -4,7 +4,7 @@ import Highcharts, { PlotAreaOptions } from 'highcharts';
 import { observer } from 'mobx-react';
 import { IGraphData } from '../../../Models/Portfolio/GraphData';
 import { chartColors } from './ChartColors';
-import { observable } from 'mobx';
+import { makeObservable, observable } from 'mobx';
 
 interface ILineChartProps {
     graphData: IGraphData;
@@ -15,6 +15,12 @@ export default class LineChart extends React.Component<ILineChartProps> {
 
     @observable
     private hasMounted = false;
+
+    constructor(props: ILineChartProps) {
+        super(props);
+
+        makeObservable(this);
+    }
 
     public render() {
         const { graphData } = this.props;

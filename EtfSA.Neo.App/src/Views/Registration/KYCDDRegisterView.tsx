@@ -6,7 +6,6 @@ import { RegistrationState } from '../../Models/Registration/Enums/RegistrationS
 import ETViewBase from '../ETViewBase';
 import '../../Styles/Registration/Register.scss';
 import KYCDDScriptLoaderComponent from './Components/KYCDDScriptLoaderComponent';
-import { Redirect } from 'react-router';
 import { investorProfileRoute } from '../../Services/RouteService';
 import { ExternalRegistrationStep } from '../../Models/Registration/Enums/ExternalRegistrationStep';
 

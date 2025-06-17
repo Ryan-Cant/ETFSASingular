@@ -9,6 +9,7 @@ export interface IPopoverProps {
     yOffset: number;
     className?: string;
     maxElementNesting?: number;
+    children: React.ReactNode;
 }
 
 export default class Popover extends React.Component<IPopoverProps> {

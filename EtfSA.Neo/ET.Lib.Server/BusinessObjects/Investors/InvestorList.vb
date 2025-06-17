@@ -72,7 +72,7 @@ Namespace Investors
       Public Property Surname As String = String.Empty
       Public Property CellNo As String = String.Empty
       Public Property EmailAddress As String = String.Empty
-      Public Property ExternalRegistrationID As Guid = Nothing
+      Public Property ExternalRegistrationID As Guid? = Nothing
       Public Property FetchChildren As Boolean = True
 
       Public Sub New()
@@ -125,7 +125,7 @@ Namespace Investors
     End Function
 
     Public Shared Function GetInvestorList(IDNo As String, FirstName As String, Surname As String, CellNo As String, Email As String) As InvestorList
-      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.IDNo = IDNo, .FirstName = FirstName, .Surname = Surname, .CellNo = CellNo, .EmailAddress = Email})
+      Return DataPortal.Fetch(Of InvestorList)(New Criteria() With {.IDNo = IDNo, .FirstName = FirstName, .Surname = Surname, .CellNo = CellNo, .EmailAddress = Email, .FetchChildren = False})
     End Function
 
     Public Shared Function GetInvestorList(ExternalRegistrationID As Guid, FetchChildren As Boolean) As InvestorList
@@ -257,6 +257,20 @@ Namespace Investors
             parent.ROPortfolioList.RaiseListChangedEvents = False
             parent.ROPortfolioList.Add(ROPortfolio.GetROPortfolio(sdr))
             parent.ROPortfolioList.RaiseListChangedEvents = True
+          End If
+        End While
+      End If
+
+      parent = Nothing
+      If sdr.NextResult() Then
+        While sdr.Read
+          If parent Is Nothing OrElse parent.InvestorID <> sdr.GetInt32(1) Then
+            parent = Me.GetItem(sdr.GetInt32(1))
+          End If
+          If parent IsNot Nothing Then
+            parent.InvestorLinkList.RaiseListChangedEvents = False
+            parent.InvestorLinkList.Add(InvestorLink.GetInvestorLink(sdr))
+            parent.InvestorLinkList.RaiseListChangedEvents = True
           End If
         End While
       End If

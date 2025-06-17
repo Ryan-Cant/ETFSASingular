@@ -2,10 +2,10 @@
 import React from 'react';
 import { Utils } from '@singularsystems/neo-core';
 import { Neo } from '@singularsystems/neo-react';
-import { Link } from 'react-router-dom';
 import { observer } from 'mobx-react';
 import { AppService, Types } from '../../Services/AppService';
 import { contactUsRoute, dashboardRoute, faqRoute, IAppMenuItem, investorProfileRoute } from '../../Services/RouteService';
+import Dashboard from "../../Views/Dashboard/Dashboard";
 
 @observer
 export default class Sidebar extends React.Component {
@@ -21,7 +21,7 @@ export default class Sidebar extends React.Component {
                 <div className="sidebar-overlay" />
                 <div className="sidebar-menu">
 
-                    {this.renderMenuItem(dashboardRoute)}
+                    {this.renderMenuItem(dashboardRoute, Dashboard)}
                     {this.renderMenuItem(investorProfileRoute)}
                     {this.renderMenuItem(faqRoute)}
                     {this.renderMenuItem(contactUsRoute)}
@@ -32,8 +32,9 @@ export default class Sidebar extends React.Component {
         );
     }
 
-    private renderMenuItem(menuItem: IAppMenuItem) {
-        const isSelected = this.routingState.observableRoute?.path === menuItem.path;
+    private renderMenuItem(menuItem: IAppMenuItem, component?: any) {
+        const currentRoute = this.routingState.currentRoute;
+        const isSelected =currentRoute?.path === menuItem.path || currentRoute?.route.component === component;
         
         if (menuItem.requiresReadyInvestor && !this.investorService.investorData?.readyToInvest) {
             return null;
@@ -41,7 +42,7 @@ export default class Sidebar extends React.Component {
 
         return (
             <Neo.Tooltip content={menuItem.name} position="right">
-                <Link to={menuItem.path!}>
+                <Neo.Link to={menuItem.path!}>
                     <div className={"sidebar-menu-item" + (isSelected ? " active" : "")}>
                         <div className="sidebar-menu-icon">
                             <i className={Utils.getFontAwesomeClass(menuItem.icon!)} /> 
@@ -50,7 +51,7 @@ export default class Sidebar extends React.Component {
                             {menuItem.name}
                         </div>
                     </div>
-                </Link>
+                </Neo.Link>
             </Neo.Tooltip>)
     }
 }

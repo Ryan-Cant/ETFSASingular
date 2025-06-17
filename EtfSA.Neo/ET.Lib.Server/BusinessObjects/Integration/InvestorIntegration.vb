@@ -24,10 +24,11 @@ Namespace Integration
 
 #Region " This Is Me "
 
-    Public Shared Function VerifyFicaDocument(Document As Singular.Documents.Document, DocumentTypeID As Integer) As Object
+    Public Shared Function VerifyFicaDocument(Investor As ET.Lib.Investors.Investor, Document As Singular.Documents.Document, DocumentTypeID As Integer) As Object
 
       Dim TimResponse As Object = Nothing
-      Dim Investor = Investors.Investor.GetInvestor()
+
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(Investor.InvestorID)
 
       If Not IsNothing(Investor) Then
 
@@ -196,7 +197,7 @@ Namespace Integration
 
 #Region " Trades "
 
-    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, SelectedInstruments As List(Of InstrumentDetail), SourceOfFundsID As Integer?, SourceOfFundsAdditionalInfo As String) As Trades.RecurringTradeRequest
+    Public Shared Function CreateRecurringTradeRequest(PortfolioTypeID As Integer, DebitOrderDay As Integer, SelectedInstruments As List(Of InstrumentDetail), SourceOfFundsID As Integer?, SourceOfFundsAdditionalInfo As String, InvestorID As Integer) As Trades.RecurringTradeRequest
       Try
 
         CheckInstrumentsTradeable(SelectedInstruments)
@@ -209,7 +210,7 @@ Namespace Integration
           Throw New HttpException(Net.HttpStatusCode.BadRequest, "The debit order day is required.")
         End If
 
-        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
+        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID, InvestorID)
 
         If Portfolio IsNot Nothing Then
 
@@ -228,10 +229,9 @@ Namespace Integration
               ' Now we must check if there is an active RTR at Tau and if there is, create a cancelled record on the hub's database.
               ' The GlobalScheduleProgram will submit the cancellation to Tau which will then allow the new RTR to be submitted to Tau successfully.
 
-              Dim Identity = ETWebSecurity.CurrentIdentity()
               Dim ContractSummary As ContractSummary = Nothing
 
-              Identity.ContractIdMapping.TryGetValue(Portfolio.PortfolioTypeID, ContractSummary)
+              ContractSummary = ET.Lib.API.GlobalAPI.Contract.GetInvestorContractSummary(InvestorID, Portfolio.PortfolioTypeID)
               rtr = Trades.RecurringTradeRequest.NewRecurringTradeRequest
 
               If ContractSummary IsNot Nothing Then
@@ -439,10 +439,10 @@ Namespace Integration
       Return Nothing
     End Function
 
-    Public Shared Function CancelRecurringTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer) As Trades.RecurringTradeRequest
+    Public Shared Function CancelRecurringTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, InvestorID As Integer) As Trades.RecurringTradeRequest
       Try
 
-        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
+        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID, InvestorID)
 
         If Portfolio IsNot Nothing Then
           ' First Create/find Existing Recurring Trade Requests
@@ -459,7 +459,8 @@ Namespace Integration
               Dim Identity = ETWebSecurity.CurrentIdentity()
               Dim ContractSummary As ContractSummary = Nothing
 
-              Identity.ContractIdMapping.TryGetValue(Portfolio.PortfolioTypeID, ContractSummary)
+              'Identity.ContractIdMapping.TryGetValue(Portfolio.PortfolioTypeID, ContractSummary)
+              ContractSummary = ET.Lib.API.GlobalAPI.Contract.GetInvestorContractSummary(InvestorID, Portfolio.PortfolioTypeID)
               Dim activeContribution = Contribution.GetActiveContribution(ContractSummary.number)
 
               If activeContribution IsNot Nothing Then
@@ -541,7 +542,7 @@ Namespace Integration
           Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
         End If
 
-        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(Purchase.PortfolioTypeID)
+        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(Purchase.PortfolioTypeID, Purchase.InvestorID)
 
         If Portfolio IsNot Nothing Then
           ' First Create/find batch
@@ -578,12 +579,12 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreateSaleTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, Amount As Decimal) As Trades.TradeBatch
+    Public Shared Function CreateSaleTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, Amount As Decimal, InvestorID As Integer) As Trades.TradeBatch
 
       Singular.Web.WebError.LogError("CreateSaleTradeRequest", "", "Entering function", "", "")
       Try
 
-        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
+        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID, InvestorID)
 
         If Portfolio IsNot Nothing Then
           ' First Create/find batch
@@ -601,6 +602,7 @@ Namespace Integration
                 Singular.SystemSettings.ResetSettings(Of SystemSettings.CodeFuncAPISettings)()
                 .ProcessBalanceCheck = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.CodeFuncAPISettings).ProcessBalanceCheck
                 Try
+                  .InvestorID = InvestorID
                   .InstrumentID = InstrumentID
                 Catch ex As Exception
                   Singular.Web.WebError.LogError("CreateSaleTradeRequest", "", "Exception setting InstrumentID", "", "")
@@ -622,12 +624,12 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, SwitchToInstrumentDetails As List(Of InstrumentDetail), Amount As Decimal) As Trades.TradeBatch
+    Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, SwitchToInstrumentDetails As List(Of InstrumentDetail), Amount As Decimal, InvestorID As Integer) As Trades.TradeBatch
 
       Try
         CheckInstrumentsTradeable(SwitchToInstrumentDetails)
 
-        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID)
+        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID, InvestorID)
 
         If Portfolio IsNot Nothing Then
 
@@ -645,6 +647,7 @@ Namespace Integration
               With tr_from
                 Singular.SystemSettings.ResetSettings(Of SystemSettings.CodeFuncAPISettings)()
                 .ProcessBalanceCheck = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.CodeFuncAPISettings).ProcessBalanceCheck
+                .InvestorID = InvestorID
                 .InstrumentID = InstrumentID_From
                 .Amount = -Abs(Amount)
               End With
@@ -718,9 +721,9 @@ Namespace Integration
 
     End Sub
 
-    Public Shared Function GetGlobalInstrumentBalance(PortfolioID As Integer, InstrumentID As Integer) As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
+    Public Shared Function GetGlobalInstrumentBalance(PortfolioID As Integer, InstrumentID As Integer, InvestorID As Integer) As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance
 
-      Dim Investor = Investors.Investor.GetInvestor()
+      Dim Investor = Investors.Investor.GetInvestor(InvestorID, False)
 
       Dim PortfolioList As Investors.PortfolioList = PortfolioList.GetPortfolioList(Investor.InvestorID)
       Dim Portfolio As Investors.Portfolio = PortfolioList.FirstOrDefault(Function(f) f.PortfolioID = PortfolioID)
@@ -1688,56 +1691,88 @@ Namespace Integration
         Exit Sub
       End If
 
-      Dim potentialDocuments = New List(Of KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)) From {
-        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.identity_document, CommonData.Enums.DocumentType.ID),
-        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.banking_documents, CommonData.Enums.DocumentType.BankStatement),
-        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.proof_of_address, CommonData.Enums.DocumentType.ProofOfAddress),
-        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.proof_of_tax, CommonData.Enums.DocumentType.TaxDocument),
-        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.cipc_documents, CommonData.Enums.DocumentType.RegistrationDocument),
-        New KeyValuePair(Of ResponseModels.Document, CommonData.Enums.DocumentType)(InvestorDocuments.trust_deed, CommonData.Enums.DocumentType.TrustDeed)
-      }
+      Dim PotentialDocuments = New List(Of (KYCDDDocument As ResponseModels.Document, Type As CommonData.Enums.DocumentType)) From {
+        (InvestorDocuments.identity_document, CommonData.Enums.DocumentType.ID),
+        (InvestorDocuments.banking_documents, CommonData.Enums.DocumentType.BankStatement),
+        (InvestorDocuments.proof_of_address, CommonData.Enums.DocumentType.ProofOfAddress),
+        (InvestorDocuments.proof_of_tax, CommonData.Enums.DocumentType.TaxDocument),
+        (InvestorDocuments.cipc_documents, CommonData.Enums.DocumentType.RegistrationDocument),
+        (InvestorDocuments.trust_deed, CommonData.Enums.DocumentType.TrustDeed)
+      }.Where(Function(t) t.KYCDDDocument IsNot Nothing)
 
-      Dim Documents As Dictionary(Of ResponseModels.Document, CommonData.Enums.DocumentType) =
-        potentialDocuments.Where(Function(kvp) kvp.Key IsNot Nothing).ToDictionary(Function(kvp) kvp.Key, Function(kvp) kvp.Value)
-
-      For Each kvp In Documents
-        If Not String.IsNullOrEmpty(kvp.Key.client_doc_id) Then
-          DownloadAndSaveKYCDDDocument(kvp.Key.link, kvp.Key.name, Investor.InvestorID, kvp.Value)
+      For Each Doc In PotentialDocuments
+        If Not String.IsNullOrEmpty(Doc.KYCDDDocument.client_doc_id) Then
+          Dim IsBankDocument = CommonData.Lists.RODocumentTypeBankingList.Any(Function(c) c.DocumentTypeID = Doc.Type)
+          DownloadAndSaveKYCDDDocument(
+            Doc.KYCDDDocument.link,
+            Doc.KYCDDDocument.name,
+            Investor,
+            Doc.Type,
+            IsBankDocument)
         End If
       Next
     End Sub
 
-    Public Shared Sub DownloadAndSaveKYCDDDocument(URLPath As String, DocName As String, InvestorID As Integer, DocumentType As CommonData.Enums.DocumentType)
+    Public Shared Sub DownloadAndSaveKYCDDDocument(
+      URLPath As String,
+      DocName As String,
+      Investor As ET.Lib.Investors.Investor,
+      DocumentType As CommonData.Enums.DocumentType,
+      IsBankDocument As Boolean)
 
       Try
-        Dim fileBytes As Byte()
+        Dim FileBytes As Byte()
 
         Using webClient As New System.Net.WebClient()
-          fileBytes = webClient.DownloadData(URLPath)
+          FileBytes = webClient.DownloadData(URLPath)
         End Using
 
-        If fileBytes Is Nothing OrElse fileBytes.Length = 0 Then
+        If FileBytes Is Nothing OrElse FileBytes.Length = 0 Then
           Web.WebError.LogError("InvestorIntegration", "", "", "fileBytes is nothing", URLPath)
           Exit Sub
         End If
 
-        Dim tempDoc As New TemporaryDocument(DocName, fileBytes)
+        Dim TempDoc As New TemporaryDocument(DocName, FileBytes)
 
-        tempDoc.Document.OverridesModifiedBy = 1
-        tempDoc.SaveToDatabase()
+        TempDoc.Document.OverridesModifiedBy = 1
+        TempDoc.SaveToDatabase()
 
-        Dim existingDoc = ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(InvestorID, DocumentType).FirstOrDefault
+        If IsBankDocument Then
 
-        If existingDoc Is Nothing OrElse existingDoc.DocumentID <> tempDoc.DocumentID Then
-          Dim InvestorDocument As New Investors.InvestorDocument With {
-            .InvestorID = InvestorID,
-            .DocumentID = tempDoc.DocumentID,
-            .DocumentName = tempDoc.DocumentName,
-            .DocumentTypeID = DocumentType,
-            .IsFromKYCDD = True
-          }
+          Dim ActiveBankDetail = Investor.InvestorBankDetailList.FirstOrDefault(Function(c) c.OldInd = False)
 
-          InvestorDocument.TrySave()
+          If ActiveBankDetail IsNot Nothing Then
+
+            Dim ExistingDoc = InvestorBankDetailDocumentList.GetInvestorBankDetailDocumentList(Investor.IDNo, DocumentType) _
+            .FirstOrDefault(Function(c) c.RejectedReason Is Nothing)
+
+            If ExistingDoc Is Nothing OrElse ExistingDoc.DocumentID <> TempDoc.DocumentID Then
+              Dim InvestorBankDocument As New Investors.InvestorBankDetailDocument With {
+                .DocumentID = TempDoc.DocumentID,
+                .DocumentTypeID = DocumentType,
+                .CreatedBy = Integer.Parse(System.Configuration.ConfigurationManager.AppSettings("KYCDDUserID"))
+              }
+
+              ActiveBankDetail.InvestorBankDetailDocumentList.Add(InvestorBankDocument)
+            End If
+
+          End If
+
+        Else
+          Dim ExistingDoc = ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(Investor.InvestorID, DocumentType).FirstOrDefault
+
+          If ExistingDoc Is Nothing OrElse ExistingDoc.DocumentID <> TempDoc.DocumentID Then
+            Dim InvestorDocument As New Investors.InvestorDocument With {
+              .InvestorID = Investor.InvestorID,
+              .DocumentID = TempDoc.DocumentID,
+              .DocumentName = TempDoc.DocumentName,
+              .DocumentTypeID = DocumentType,
+              .IsFromKYCDD = True
+            }
+
+            Investor.InvestorDocumentList.Add(InvestorDocument)
+          End If
+
         End If
       Catch ex As Exception
         Web.WebError.LogError("InvestorIntegration", "", "", "Error saving document", URLPath)
@@ -1747,8 +1782,8 @@ Namespace Integration
     Public Shared Sub AuthoriseDocumentFromKYCDD(InvestorDocumentID As Integer, AuthType As Integer, RejectReason As String, BranchCode As String, AccNo As String, BankID As Integer)
       Dim cProc As New Singular.CommandProc(
         "UpdProcs.UpdROCallCentreInvestorDocumentList",
-        {"@InvestorDocumentID", "@AuthType", "@RejectReason", "@UserID", "@BranchCode", "@AccountNo", "@BankID"},
-        {InvestorDocumentID, AuthType, RejectReason, System.Configuration.ConfigurationManager.AppSettings("KYCDDUserID"), BranchCode, AccNo, BankID})
+        {"@InvestorDocumentID", "@AuthType", "@RejectReason", "@UserID", "@BranchCode", "@AccountNo", "@BankID", "@IsKYCDD"},
+        {InvestorDocumentID, AuthType, RejectReason, System.Configuration.ConfigurationManager.AppSettings("KYCDDUserID"), BranchCode, AccNo, BankID, 1})
       cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow
       ' TODO: the above proc must be renamed to a proper name in the next PR
       cProc = cProc.Execute

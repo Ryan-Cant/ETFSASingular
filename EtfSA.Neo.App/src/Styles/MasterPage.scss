@@ -44,6 +44,7 @@ div.container-xl {
     border-radius: 0;
     height: 8px;
     width: 100%;
+    z-index: 1;
 }
 
 .app-container.has-side-menu {
@@ -68,7 +69,6 @@ div.container-xl {
         position: absolute;
         text-align: left;
         top: 5px;
-        z-index: 2;
         width: 170px;
         height: 70px;
         padding-top: 18px;

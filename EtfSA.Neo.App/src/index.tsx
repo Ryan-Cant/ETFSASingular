@@ -1,6 +1,6 @@
 import 'core-js/stable';
 import * as React from 'react';
-import * as ReactDOM from 'react-dom';
+import ReactDOM from 'react-dom/client';
 import './AppSetup';
 import App from './App';
 import { AppService, Types } from './Services/AppService';
@@ -13,7 +13,7 @@ import { AppService, Types } from './Services/AppService';
         await AppService.get(Types.Neo.Config.ConfigService).loadConfig();
 
         const authService = AppService.get(Types.Services.AppAuthenticationService);
-        await authService.loadUserFromToken();
+        await authService.loadUserFromSession();
 
     } catch (e) {
         console.log(e);
@@ -21,10 +21,8 @@ import { AppService, Types } from './Services/AppService';
     }
 
     // React init
-    ReactDOM.render(
-        renderComponent,
-        document.getElementById('root') as HTMLElement
-    );
+    const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
+    root.render(renderComponent);
     
 })();
 

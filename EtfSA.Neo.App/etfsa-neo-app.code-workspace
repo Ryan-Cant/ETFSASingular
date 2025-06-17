@@ -1,28 +1,37 @@
 {
-    "folders": [
-        {
-            "path": "."
-        }
-    ],
-    "settings": {
-        "singular-neo.modelGeneration": {
-            "src\\Identity": {
-                "serverModelPath": "..\\EtfSA.Neo\\ET.Api",
-                "serverApiPath": "..\\EtfSA.Neo\\ET.Api",
-                "serverAlternatePaths": []
-            },
-            "src\\Registration": {
-                "serverModelPath": "..\\EtfSA.Neo\\ET.Api.Models",
-                "serverApiPath": "..\\EtfSA.Neo\\ET.Api",
-                "serverAlternatePaths": []
-            },
-            "src": {
-                "serverModelPath": "..\\EtfSA.Neo\\ET.Api.Models",
-                "serverApiPath": "..\\EtfSA.Neo\\ET.Api",
-                "serverAlternatePaths": []
-            }
-        },
-        "liveServer.settings.host": "localhost",
-        "liveServer.settings.port": 3001
-    }
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"singular-neo.modelGeneration": {
+			"typePathConfig": "App.Config",
+			"singleApi": true,
+			"src\\Identity": {
+				"serverModelPath": "..\\EtfSA.Neo\\ET.Api",
+				"serverApiPath": "..\\EtfSA.Neo\\ET.Api",
+				"serverAlternatePaths": []
+			},
+			"src\\Registration": {
+				"serverModelPath": "..\\EtfSA.Neo\\ET.Api.Models",
+				"serverApiPath": "..\\EtfSA.Neo\\ET.Api",
+				"serverAlternatePaths": []
+			},
+			"src": {
+				"serverModelPath": "..\\EtfSA.Neo\\ET.Api.Models",
+				"serverApiPath": "..\\EtfSA.Neo\\ET.Api",
+				"serverAlternatePaths": []
+			}
+		},
+		"search.exclude": {
+			"**/.yarn": true,
+			"**/.pnp.*": true,
+			"dist": true
+		},
+		"liveServer.settings.host": "localhost",
+		"liveServer.settings.port": 3001,
+		"typescript.tsdk": ".yarn/sdks/typescript/lib",
+		"typescript.enablePromptUseWorkspaceTsdk": true
+	}
 }

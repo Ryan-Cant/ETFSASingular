@@ -12,7 +12,7 @@ import { ExternalRegistrationStep } from "../Registration/Enums/ExternalRegistra
 export default class AppInvestorData extends ModelBase {
 
     constructor(
-        public investorId: number,
+        public readonly investorId: number,
         private investorQueryApiClient = AppService.get(Types.ApiClients.InvestorQueryApiClient)) {
 
         super();
@@ -124,9 +124,9 @@ export default class AppInvestorData extends ModelBase {
     @Attributes.Observable(false)
     private investorPromise: Promise<any> | null = null;
 
-    private async fetchInvestor() {
+    public async fetchInvestor() {
         if (!this.investorPromise) {
-            this.investorPromise = this.investorQueryApiClient.getInvestorLookup();
+            this.investorPromise = this.investorQueryApiClient.getInvestorLookup(this.investorId);
             const result = await this.investorPromise;
 
             this.investor = InvestorLookup.fromJSObject<InvestorLookup>(result.data);
@@ -141,7 +141,7 @@ export default class AppInvestorData extends ModelBase {
 
     private async fetchFicaInfo() {
         if (!this.ficaStatusPromise) {
-            this.ficaStatusPromise = this.investorQueryApiClient.getFicaStatus();
+            this.ficaStatusPromise = this.investorQueryApiClient.getFicaStatus(this.investorId);
             const result = await this.ficaStatusPromise;
 
             this._ficaStatuses = InvestorFicaStatusLookup.fromJSObject<InvestorFicaStatusLookup>(result.data);
@@ -152,6 +152,6 @@ export default class AppInvestorData extends ModelBase {
     }
 
     public refetchInvestor() {
-        this.fetchInvestor();
+        return this.fetchInvestor();
     }
 }

@@ -10,12 +10,12 @@ export interface IInvestorQueryApiClient {
     /** 
      * Gets investor details for the users selected investor.
      */
-    getInvestorLookup(): AxiosPromise<Model.PlainObject<InvestorLookup>>;
+    getInvestorLookup(investorId?: number): AxiosPromise<Model.PlainObject<InvestorLookup>>;
 
     /** 
      * Gets the fica status breakdown for the users selected investor.
      */
-    getFicaStatus(): AxiosPromise<Model.PlainObject<InvestorFicaStatusLookup>>;
+    getFicaStatus(investorId: number): AxiosPromise<Model.PlainObject<InvestorFicaStatusLookup>>;
 
     // Client only properties / methods
 }
@@ -27,12 +27,13 @@ export default class InvestorQueryApiClient extends Data.ApiClientBase implement
         super(`${config.apiPath}/investor-query`);
     }
 
-    public getInvestorLookup(): AxiosPromise<Model.PlainObject<InvestorLookup>> {
-        return this.axios.get(`${this.apiPath}/lookup`);
+    public getInvestorLookup(investorId?: number): AxiosPromise<Model.PlainObject<InvestorLookup>> {
+        const url = investorId ? `${this.apiPath}/lookup/${investorId}` : `${this.apiPath}/lookup`;
+        return this.axios.get(url);
     }
 
-    public getFicaStatus(): AxiosPromise<Model.PlainObject<InvestorFicaStatusLookup>> {
-        return this.axios.get(`${this.apiPath}/fica-status`);
+    public getFicaStatus(investorId: number): AxiosPromise<Model.PlainObject<InvestorFicaStatusLookup>> {
+        return this.axios.get(`${this.apiPath}/fica-status/${investorId}`);
     }
 
     // Client only properties / methods

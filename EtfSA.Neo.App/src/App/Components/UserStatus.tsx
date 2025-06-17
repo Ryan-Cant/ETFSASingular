@@ -1,7 +1,7 @@
 import React from "react";
 import { AppService, Types } from "../../Services/AppService";
 import DownArrow from "../../assets/img/down-arrow-icon.svg";
-import { observable } from "mobx";
+import { makeObservable, observable } from "mobx";
 import { observer } from "mobx-react";
 import Popover from './Popover';
 import ContactUsView from "../../Views/ContactUsView";
@@ -26,6 +26,8 @@ export default class UserStatus extends React.Component {
 
         this.hideCard = this.hideCard.bind(this);
         this.logoutClicked = this.logoutClicked.bind(this);
+
+        makeObservable(this);
     }
 
     private logoutClicked(e: React.MouseEvent) {

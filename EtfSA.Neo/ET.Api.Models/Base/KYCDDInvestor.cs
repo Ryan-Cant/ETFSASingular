@@ -160,6 +160,21 @@ namespace ET.Api.Models
     [JsonProperty("status")]
     public string Status { get; set; }
 
+    [JsonProperty("is_politically_sensitive")]
+    public string IsPoliticallySensitive { get; set; }
+
+    [JsonProperty("politically_sensitive_jurisdiction")]
+    public string PoliticallySensitiveJurisdiction { get; set; }
+
+    [JsonProperty("politically_sensitive_position")]
+    public string PoliticallySensitivePosition { get; set; }
+
+    [JsonProperty("politically_sensitive_year")]
+    public string PoliticallySensitiveYear { get; set; }
+
+    [JsonProperty("politically_sensitive_duration")]
+    public string PoliticallySensitiveDuration { get; set; }
+
     [JsonProperty("which_type_of_investment_would_you_like_to_open")]
     private string _portfolioTypesSelection { get; set; }
 

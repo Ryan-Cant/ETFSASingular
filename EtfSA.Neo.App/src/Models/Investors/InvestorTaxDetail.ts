@@ -5,6 +5,8 @@ import InvestorForeignTax from './InvestorForeignTax';
 @NeoModel
 export default class InvestorTaxDetail extends APIModelBase {
 
+    public investorId: number = 0;
+
     public taxNumber: string = "";
 
     public documentId: number | null = null;

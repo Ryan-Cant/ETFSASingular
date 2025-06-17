@@ -1,4 +1,4 @@
-﻿Imports ET.Api.Models
+﻿Imports ET.Lib.Security
 Imports Singular.Documents
 
 Namespace Documents
@@ -25,13 +25,11 @@ Namespace Documents
     ''' <summary>
     ''' Asserts that the document belongs to the provided investor.
     ''' </summary>
-    Public Shared Sub AssertInvestorDocument(DocumentId As Integer, InvestorID As Integer)
+    Public Shared Sub AssertInvestorDocument(DocumentId As Integer)
 
       Dim Info = DocumentInfo.Fetch(DocumentId)
 
-      If Info.InvestorID <> InvestorID Then
-        Throw New InvalidDomainOperationException("Invalid document reference")
-      End If
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(Info.InvestorID)
     End Sub
 
     ''' <summary>

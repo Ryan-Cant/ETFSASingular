@@ -18,7 +18,11 @@ namespace ET.Api.Models.Investors
 
     public bool FicaVerified { get; set; }
 
+    public bool IsAuthorisedPerson { get; set; }
+
     public List<InvestorLinkedPortfolioLookup> PortfolioList { get; } = new List<InvestorLinkedPortfolioLookup>();
+
+    public List<LinkedInvestorLookup> LinkedInvestorList { get; } = new List<LinkedInvestorLookup>();
 
     public int ExternalRegistrationStepID { get; set; }
   }
