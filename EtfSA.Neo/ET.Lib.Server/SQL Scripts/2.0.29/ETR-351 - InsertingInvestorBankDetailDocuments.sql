@@ -21,8 +21,6 @@ FROM InvestorDocuments id
 INNER JOIN DocumentTypes dt ON id.DocumentTypeID = dt.DocumentTypeID
 INNER JOIN InvestorBankDetails ibd ON ibd.InvestorID = id.InvestorID
 WHERE dt.BankingDocumentInd = 1 
-    AND ibd.OldInd = 0 
-    AND ibd.ThirdPartyIDNo = ''
 ORDER BY DocumentID, id.InvestorID
 
 SELECT 'Rows inserted into InvestorBankDetailDocuments'
@@ -58,7 +56,5 @@ FROM InvestorDocuments id
 INNER JOIN DocumentTypes dt ON id.DocumentTypeID = dt.DocumentTypeID
 INNER JOIN InvestorBankDetails ibd ON ibd.InvestorID = id.InvestorID
 WHERE dt.BankingDocumentInd = 1 
-    AND ibd.OldInd = 0 
-    AND ibd.ThirdPartyIDNo = ''
 
 ROLLBACK TRAN
