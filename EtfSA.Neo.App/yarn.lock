@@ -2588,9 +2588,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@singularsystems/neo-core@npm:1.2.2":
-  version: 1.2.2
-  resolution: "@singularsystems/neo-core@npm:1.2.2"
+"@singularsystems/neo-core@npm:1.3.0":
+  version: 1.3.0
+  resolution: "@singularsystems/neo-core@npm:1.3.0"
   dependencies:
     "@microsoft/signalr": "npm:8.0.7"
     axios: "npm:1.7.9"
@@ -2600,13 +2600,13 @@ __metadata:
   peerDependencies:
     axios: ">=1.4.0"
     inversify: ">=5.0.1"
-  checksum: 10c0/a7eb31cd597c3a88eacd4f68dc6c4730876dc30635c521a36eddde7f341abd5b13beb7173990192163c8edce8366330bebb616a233995b9d4c79120c5eb03897
+  checksum: 10c0/a778e7e64e9d6d3f8a567f5430a6927e297de849e3d6d1c9f6591d5a3c4a233b455a3dbe99775b0bc65653b48577948bdb2d705354cbeea6a5844f5fa76c5140
   languageName: node
   linkType: hard
 
-"@singularsystems/neo-react@npm:1.2.4":
-  version: 1.2.4
-  resolution: "@singularsystems/neo-react@npm:1.2.4"
+"@singularsystems/neo-react@npm:1.3.1":
+  version: 1.3.1
+  resolution: "@singularsystems/neo-react@npm:1.3.1"
   dependencies:
     "@singularsystems/neo-core": "npm:1.2.0"
     "@types/react-color": "npm:3.0.13"
@@ -2622,14 +2622,14 @@ __metadata:
     react-select: "npm:5.10.0"
     tslib: "npm:2.8.1"
   peerDependencies:
-    "@singularsystems/neo-core": ">=1.2.0"
+    "@singularsystems/neo-core": ">=1.3.0"
     axios: ">=1.6.2"
     inversify: ">=5.0.1"
     mobx: ">=6.9.0"
     mobx-react: ">=7.6.0"
     react: ">=18.2.0"
     react-dom: ">=18.2.0"
-  checksum: 10c0/7be30aec147f5bbe5fc509841aa7318293306664f71157e0359f41fc93a4c104f54c0eaead141905752709b3512ffcb1cdb6909cba1a81ba0819e49c9b3908bd
+  checksum: 10c0/f88750818621f2cc7da6054a9f1a9bd94d2cbde8b075f34c6de8ccb5cdb1836e9453288eb7c080971ef00d93a8a08ec566e02ad7e94e26f56762e292b729bd96
   languageName: node
   linkType: hard
 
@@ -6854,8 +6854,8 @@ __metadata:
   dependencies:
     "@craco/craco": "npm:7.0.0"
     "@craco/types": "npm:7.0.0"
-    "@singularsystems/neo-core": "npm:1.2.2"
-    "@singularsystems/neo-react": "npm:1.2.4"
+    "@singularsystems/neo-core": "npm:1.3.0"
+    "@singularsystems/neo-react": "npm:1.3.1"
     "@svgr/webpack": "npm:4.3.3"
     "@types/jest": "npm:24.0.15"
     "@types/node": "npm:22.15.3"

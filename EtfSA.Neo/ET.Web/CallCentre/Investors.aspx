@@ -338,7 +338,7 @@
     function View(data) {
 
       ViewModel.CallServerMethod('ViewInvestor', {
-        InvestorID: data.InvestorID();
+        InvestorID: data.InvestorID()
       }, function (result) {
         if (result.Success) {
           ViewModel.SelectedInvestor.Set(result.Data);
