@@ -41,6 +41,7 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
                                         <strong>Debit Order Mandates: Trades</strong>
                                         <div className="mt-2">
                                             {viewModel.TAUDebitOrderList
+                                                .slice()
                                                 .sort((a, b) => b.startDate?.getTime()! - a.startDate?.getTime()!)
                                                 .map(c =>
                                                     this.renderDownloadLink("DebitOrderMandate_" + c.startDate!.toDateString() + "_" + NumberUtils.format(c.amount, Misc.NumberFormat.CurrencyDecimals, "R"), () => viewModel.downloadTradeDebitOrderMandate(c.contractNumber, c.selfLink), "fa fa-download"))
