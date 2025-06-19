@@ -147,8 +147,7 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
 
     private renderBrokerBankDetails() {
         const viewModel = this.props.viewModel;
-        console.log(viewModel.tradeRequest)
-        console.log(viewModel.tradeRequest.selectedInstruments)
+
         return (
             <Neo.Modal
                 title="Deposit Account Details"
