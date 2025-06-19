@@ -219,15 +219,17 @@ export default class PurchaseVM extends Views.ViewModelBase {
 
                 this.cartApiClient.deleteCartDetail(this.cart.portfolioID, null)
 
-                this.cart = new Cart();
-                this.tradeRequest = new TradeRequest();
-                this.tradeConfirmation = new TradeConfirmationVM();
-
                 this.purchaseSubmitted = true;
             });
         } else {
             this.notifications.addWarning("Issue during submission of purchase", "Please try again", NotificationDuration.Long);
         }
+    }
+
+    public clearPurchase() {
+        this.cart = new Cart();
+        this.tradeRequest = new TradeRequest();
+        this.tradeConfirmation = new TradeConfirmationVM();
     }
 
     public showAccountInformationPanel() {

@@ -89,7 +89,7 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
             this.props.viewModel.tradeRequest.hasAcceptedDebitOrderAuthority = false;
             this.props.viewModel.tradeRequest.hasAcceptedTermsAndConditions = false;
         } else {
-            this.props.tradeConfirmationVM.showBankDetails = false;
+            this.props.viewModel.clearPurchase();
             this.props.viewModel.navigateToDashboard(isTradeComplete);
         }
     }
@@ -147,7 +147,8 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
 
     private renderBrokerBankDetails() {
         const viewModel = this.props.viewModel;
-
+        console.log(viewModel.tradeRequest)
+        console.log(viewModel.tradeRequest.selectedInstruments)
         return (
             <Neo.Modal
                 title="Deposit Account Details"
@@ -156,7 +157,7 @@ export default class TradeConfirmationComponent extends React.Component<ITradeCo
                 onClose={() => this.dismissModal(true)}>
                 <div className="row">
                     <div className="col-12">
-                        <p>Please deposit {NumberUtils.format(viewModel.tradeRequest.totalPurchaseAmount, Misc.NumberFormat.CurrencyDecimals, "R")} into the etfSA bank account.</p>
+                        <p>Please deposit {NumberUtils.format(viewModel.tradeRequest.totalPurchaseAmount, Misc.NumberFormat.CurrencyDecimals, "R")} into the ETFSA bank account.</p>
                         <div><strong>Account name</strong>: {this.config.brokerBankDetails.accountName}</div>
                         <div><strong>Bank</strong>: {this.config.brokerBankDetails.bank}</div>
                         <div><strong>Account number</strong>: {this.config.brokerBankDetails.accountNumber}</div>
