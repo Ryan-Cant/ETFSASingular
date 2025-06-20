@@ -54,7 +54,7 @@ export default class SwitchVM extends Views.ViewModelBase {
             }
             
             if (!this.investor) {
-                const investorResult = await this.taskRunner.waitFor(this.investorApiClient.getInvestorOTPDetails(this.currentInvestorService.investorData!.investor?.investorID!));   
+                const investorResult = await this.taskRunner.waitFor(this.investorApiClient.getInvestorOTPDetails(this.currentInvestorService.principalInvestorData!.investorId));   
 
                 this.investorOTPDetails = InvestorOTPDetails.fromJSObject<InvestorOTPDetails>(investorResult.data);
                 if (!this.investorOTPDetails) {

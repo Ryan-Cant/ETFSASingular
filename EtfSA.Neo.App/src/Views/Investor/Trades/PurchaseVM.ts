@@ -100,7 +100,9 @@ export default class PurchaseVM extends Views.ViewModelBase {
 
         if (!this.investorOTPDetails || !this.accountInformation.investor) {
             const investorId = this.currentInvestorService.investorData?.investorId;
-            const results = await this.taskRunner.waitForAll({ otpDetails: this.investorApiClient.getInvestorOTPDetails(investorId), investor: this.investorApiClient.getInvestor(investorId) });
+            const principalInvestorId = this.currentInvestorService.principalInvestorData?.investorId;
+
+            const results = await this.taskRunner.waitForAll({ otpDetails: this.investorApiClient.getInvestorOTPDetails(principalInvestorId), investor: this.investorApiClient.getInvestor(investorId) });
 
             this.investorOTPDetails = InvestorOTPDetails.fromJSObject<InvestorOTPDetails>(results.otpDetails.data);
             this.accountInformation.investor = Investor.fromJSObject<Investor>(results.investor.data);
