@@ -139,16 +139,14 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
 
     public async sendOtp(sendOtp: boolean = true) {
         this.bankDetails = null;
-        let investorOtpDetail: any = this.investor;
-        
-        const isAuthorised = this.investor?.isAuthorisedPerson;
+        let investorOtpDetail: InvestorOTPDetails | null = this.investor;
 
-        if (!isAuthorised) {
+        if (!this.investor?.isAuthorisedPerson) {
             const result = await this.investorApiClient.getInvestorOTPDetails(this.currentInvestorService!.principalInvestorData?.investorId);
             investorOtpDetail = InvestorOTPDetails.fromJSObject<InvestorOTPDetails>(result.data);
         }
 
-        const result = await this.otpService.showOtpModal(investorOtpDetail, sendOtp);
+        const result = await this.otpService.showOtpModal(investorOtpDetail!, sendOtp);
 
         if (result.otp) {
             this.currentSale.otp = result.otp;
