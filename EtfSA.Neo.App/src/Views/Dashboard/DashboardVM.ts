@@ -112,6 +112,7 @@ export default class DashboardVM extends ETInvestorVMBase {
         this.statementCriteria.endDate = DateUtils.monthEnd(today);
         this.statementCriteria.startDate = DateUtils.monthStart(today);
         this.statementCriteria!.portfolioTypeId = this.investorService.portfolioData!.portfolio.portfolioTypeID;
+        this.statementCriteria!.investorId = this.investorService.investorData?.investorId!;
     }
 
     public downloadDistributionReport() {

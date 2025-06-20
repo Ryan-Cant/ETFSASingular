@@ -5,6 +5,7 @@ using System.Web.Http;
 using ET.Api.Models;
 using ET.Api.Services;
 using ET.Lib.Reporting;
+using ET.Lib.Security;
 
 namespace ET.Api.Controllers
 {
@@ -15,10 +16,12 @@ namespace ET.Api.Controllers
     /// Returns distributions
     /// </summary>
     [HttpGet()]
-    [Route("distributions/{portfolioType}")]
-    public List<Models.Reporting.Distribution> GetDistributionList([FromUri] string portfolioType)
+    [Route("distributions/{portfolioType}/{investorId}")]
+    public List<Models.Reporting.Distribution> GetDistributionList([FromUri] string portfolioType, [FromUri] int investorId)
     {
-      return GetList(RODistributionList.GetRODistributionList(portfolioType));
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
+
+      return GetList(RODistributionList.GetRODistributionList(portfolioType, investorId));
     }
 
     /// <summary>
@@ -28,12 +31,14 @@ namespace ET.Api.Controllers
     [Route("distribution-report")]
     public HttpResponseMessage GetDistributionReport([FromUri] StatementCriteria criteria)
     {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(criteria.InvestorId);
+
       List<Models.Reporting.Distribution> distributionList;
 
       // Get the list
       var portfolioTypeList = ET.Lib.Maintenance.PortfolioTypeList.GetPortfolioTypeList();
       var portfolioType = portfolioTypeList.GetItem(criteria.PortfolioTypeId).PortfolioTypeName;
-      distributionList = GetList(RODistributionList.GetRODistributionList(portfolioType, criteria.StartDate, criteria.EndDate));
+      distributionList = GetList(RODistributionList.GetRODistributionList(portfolioType, criteria.StartDate, criteria.EndDate, criteria.InvestorId));
 
       if (distributionList.Count == 0)
       {
