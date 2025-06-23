@@ -45,7 +45,7 @@ namespace ET.Api.Controllers
       }
       else
       {
-        var Contract = ET.Lib.API.GlobalAPI.Contract.GetInvestorContractSummary(investorID, Portfolio.PortfolioID);
+        var Contract = ET.Lib.API.GlobalAPI.Contract.GetInvestorContractSummary(investorID, portfolioTypeID);
 
         if (Contract != null)
         {
