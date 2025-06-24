@@ -51,9 +51,13 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
             debitOrders: this.debitOrderApiClient.getHistoricalDebitOrderList(this.portfolio.portfolioTypeID, this.investorId)
         }
         );
-        if (result) {
+
+        if (result.trades.data) {
             this.debitOrderDetails = RecurringTradeRequest.fromJSObject<RecurringTradeRequest>(result.trades.data);
-            this.TAUDebitOrderList?.set(result.debitOrders.data)
+        }
+        
+        if (result.debitOrders.data) {
+            this.TAUDebitOrderList?.set(result.debitOrders.data);
         }
     }
 

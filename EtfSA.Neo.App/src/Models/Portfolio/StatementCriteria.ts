@@ -4,6 +4,9 @@ import { Attributes, DateUtils, Misc, NeoModel, Rules, Validation, ValueObject }
 export default class StatementCriteria extends ValueObject {
 
     @Rules.Required()
+    public investorId: number = 0;
+
+    @Rules.Required()
     @Attributes.Display("Investment Type")
     public portfolioTypeId: number = 0;
 

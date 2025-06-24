@@ -10,7 +10,7 @@ export interface IReportingApiClient {
     /**
      * Returns distributions
      */
-    getDistributionList(portfolioType: string): AxiosPromise<Array<Model.PlainTrackedObject<Distribution>>>;
+    getDistributionList(portfolioType: string, investorId: number): AxiosPromise<Array<Model.PlainTrackedObject<Distribution>>>;
 
     /** 
      * Returns a http response with the distribution reporting content for the given criteria
@@ -27,8 +27,8 @@ export default class ReportingApiClient extends Data.ReadApiClient<Distribution,
         super(`${config.apiPath}/reporting`);
     }
 
-    getDistributionList(portfolioType: string): AxiosPromise<Array<Model.PlainTrackedObject<Distribution>>> {
-        return this.axios.get(`${this.apiPath}/distributions/${portfolioType}`);
+    getDistributionList(portfolioType: string, investorId: number): AxiosPromise<Array<Model.PlainTrackedObject<Distribution>>> {
+        return this.axios.get(`${this.apiPath}/distributions/${portfolioType}/${investorId}`);
     }
 
     getDistributionReport(criteria: Model.PartialPlainNonTrackedObject<StatementCriteria>): AxiosPromise<Blob> {

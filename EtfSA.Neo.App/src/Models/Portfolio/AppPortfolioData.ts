@@ -81,7 +81,7 @@ export default class AppPortfolioData extends ModelBase {
 
     private async fetchDistributions() {
         if (!this.distributionPromise) {
-            this.distributionPromise = this.reportingApiClient.getDistributionList(this.portfolio.portfolioType);
+            this.distributionPromise = this.reportingApiClient.getDistributionList(this.portfolio.portfolioType, this.investorId);
             const result = await this.distributionPromise;
 
             this._distributions.set(result.data);

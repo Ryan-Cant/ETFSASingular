@@ -166,11 +166,11 @@ Namespace Investors
     ''' Gets and sets the Ownership Percentage value
     ''' </summary>
     <Display(Name:="Ownership Percentage", Description:="")>
-    Public Property OwnershipPercentage() As Decimal
+    Public Property OwnershipPercentage() As Decimal?
       Get
         Return GetProperty(OwnershipPercentageProperty)
       End Get
-      Set(ByVal Value As Decimal)
+      Set(ByVal Value As Decimal?)
         SetProperty(OwnershipPercentageProperty, Value)
       End Set
     End Property
