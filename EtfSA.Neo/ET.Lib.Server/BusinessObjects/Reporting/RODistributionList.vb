@@ -69,15 +69,15 @@ Namespace Reporting
 
     End Sub
 
-    Public Shared Function GetRODistributionList(PortfolioType As String) As RODistributionList
-      Dim investor = Investors.Investor.GetInvestor()
+    Public Shared Function GetRODistributionList(PortfolioType As String, InvestorID As Integer) As RODistributionList
+      Dim investor = Investors.Investor.GetInvestor(InvestorID)
 
       Return DataPortal.Fetch(Of RODistributionList)(New Criteria() With {.IDNo = investor.IDNo, .PortfolioType = PortfolioType})
 
     End Function
 
-    Public Shared Function GetRODistributionList(PortfolioType As String, StartDate As Date, EndDate As Date) As RODistributionList
-      Dim investor = Investors.Investor.GetInvestor()
+    Public Shared Function GetRODistributionList(PortfolioType As String, StartDate As Date, EndDate As Date, InvestorID As Integer) As RODistributionList
+      Dim investor = Investors.Investor.GetInvestor(InvestorID)
 
       Return DataPortal.Fetch(Of RODistributionList)(New Criteria() With {.IDNo = investor.IDNo, .PortfolioType = PortfolioType, .StartDate = StartDate, .EndDate = EndDate, .ExportInd = True})
 

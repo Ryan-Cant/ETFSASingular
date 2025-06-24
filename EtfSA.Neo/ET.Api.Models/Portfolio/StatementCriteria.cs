@@ -6,6 +6,8 @@
 
   public class StatementCriteria
   {
+    public int InvestorId { get; set; }
+
     public int PortfolioTypeId { get; set; }
 
     public DateTime StartDate { get; set; }

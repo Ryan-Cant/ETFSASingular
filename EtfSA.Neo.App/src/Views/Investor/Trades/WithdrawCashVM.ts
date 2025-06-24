@@ -10,6 +10,7 @@ import Investor from '../../../Models/Registration/Investor';
 import { AppService, Types } from '../../../Services/AppService';
 import StringConstants from "../../../Services/StringConstants";
 import Home from '../../Dashboard/Dashboard';
+import InvestorOTPDetails from '../../../Models/Investors/InvestorOTPDetails';
 
 @injectable()
 @NeoModel
@@ -138,14 +139,21 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
 
     public async sendOtp(sendOtp: boolean = true) {
         this.bankDetails = null;
-        const result = await this.otpService.showOtpModal(this.investor!, sendOtp);
+        let investorOtpDetail: InvestorOTPDetails | null = this.investor;
+
+        if (!this.investor?.isAuthorisedPerson) {
+            const result = await this.investorApiClient.getInvestorOTPDetails(this.currentInvestorService!.principalInvestorData?.investorId);
+            investorOtpDetail = InvestorOTPDetails.fromJSObject<InvestorOTPDetails>(result.data);
+        }
+
+        const result = await this.otpService.showOtpModal(investorOtpDetail!, sendOtp);
 
         if (result.otp) {
             this.currentSale.otp = result.otp;
             await this.SubmitSale();
         }
         return result;
-    }
+    }  
 
     public async showOtp(resendOtp: boolean = true) {
         const result = await this.sendOtp(resendOtp);
