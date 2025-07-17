@@ -1,8 +1,9 @@
 import { Attributes, DateUtils, Misc, NeoModel, Rules, Validation, ValueObject } from '@singularsystems/neo-core';
 
 @NeoModel
-export default class StatementCriteria extends ValueObject {  
+export default class StatementCriteria extends ValueObject {
 
+    @Rules.Required()
     public investorId: number = 0;
 
     @Rules.Required()
