@@ -791,7 +791,7 @@ Namespace Investors
       Surname = KYCDDInvestor.FamilyName
       EmailAddress = KYCDDInvestor.Email
       CellNo = KYCDDInvestor.CellNumber
-      IDNo = KYCDDInvestor.NationalID
+      IDNo = If(String.IsNullOrEmpty(KYCDDInvestor.NationalID), KYCDDInvestor.PassportNumber, KYCDDInvestor.NationalID)
       Title = KYCDDInvestor.Title
       Gender = KYCDDInvestor.Sex
       BirthDate = KYCDDInvestor.Birthday
