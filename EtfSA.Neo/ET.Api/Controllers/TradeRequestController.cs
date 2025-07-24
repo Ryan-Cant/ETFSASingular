@@ -12,6 +12,8 @@ namespace ET.Api.Controllers
     [HttpPost]
     public APIResponse Purchase([System.Web.Http.FromBody()] Models.TradeRequests.Purchase Model)
     {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(Model.InvestorID);
+
       // First Check OTP
       var OTPCheck = APIHelpers.VerifyOTP(Model.OTP, (int)ETWebSecurity.CurrentIdentity().PrincipalInvestorID);
 
@@ -19,8 +21,6 @@ namespace ET.Api.Controllers
       {
         return OTPCheck;
       }
-
-      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(Model.InvestorID);
 
       var tb = ET.Lib.Integration.InvestorIntegration.CreatePurchaseTradeRequest(Model);
       var Response = new APIResponse();
