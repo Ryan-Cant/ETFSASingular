@@ -177,7 +177,7 @@ Namespace Investors
 
     Public Shared ReadOnly LinkedFirstNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.LinkedFirstName, "First Name", String.Empty)
     ''' <summary>
-    ''' Gets the first name
+    ''' Gets the first name of the linked investor
     ''' </summary>
     ''' <returns></returns>
     <Display(Name:="First Name", Description:="The linked investor's first name")>
@@ -189,7 +189,7 @@ Namespace Investors
 
     Public Shared ReadOnly LinkedSurnameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.LinkedSurname, "Surname", String.Empty)
     ''' <summary>
-    ''' Gets the surname
+    ''' Gets the surname of the linked investor
     ''' </summary>
     ''' <returns></returns>
     <Display(Name:="Surname", Description:="The linked investor's surname")>
@@ -201,7 +201,7 @@ Namespace Investors
 
     Public Shared ReadOnly LinkedIDNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.LinkedIDNo, "ID Number", String.Empty)
     ''' <summary>
-    ''' Gets the id no
+    ''' Gets the id no of the linked investor
     ''' </summary>
     ''' <returns></returns>
     <Display(Name:="ID Number", Description:="The linked investor's ID number")>
@@ -213,7 +213,7 @@ Namespace Investors
 
     Public Shared ReadOnly IDNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.IDNo, "ID Number", String.Empty)
     ''' <summary>
-    ''' Gets the id no
+    ''' Gets the id no of the investor
     ''' </summary>
     ''' <returns></returns>
     <Display(Name:="ID Number", Description:="")>
