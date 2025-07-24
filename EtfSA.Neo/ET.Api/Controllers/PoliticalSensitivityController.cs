@@ -10,9 +10,9 @@
     /// Returns Investors Political Sensitivity
     /// </summary>
     [HttpGet]
-    public Models.PoliticalSensitivity GetInvestorPoliticalSensitivity()
+    public Models.PoliticalSensitivity GetInvestorPoliticalSensitivity(int investorId)
     {
-      ET.Lib.Investors.PoliticalSensitivity InvestorPoliticalSensitivity = ET.Lib.Investors.PoliticalSensitivity.GetPoliticalSensitivity();
+      ET.Lib.Investors.PoliticalSensitivity InvestorPoliticalSensitivity = ET.Lib.Investors.PoliticalSensitivity.GetPoliticalSensitivity(investorId);
 
       var PoliticalSensitivity = new Models.PoliticalSensitivity();
       APIHelpers.BuildObjectFromModel(InvestorPoliticalSensitivity, PoliticalSensitivity);

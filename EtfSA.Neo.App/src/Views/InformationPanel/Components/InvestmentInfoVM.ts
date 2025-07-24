@@ -28,7 +28,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
 
     public updateReInvestDividends() {
         this.taskRunner.run(async () => {
-            await this.apiClient.reinvestDividends({portfolioTypeID: this.portfolio.portfolioTypeID, reinvestDividends: this.portfolio.pendingReinvestDividends});
+            await this.apiClient.reinvestDividends({portfolioTypeID: this.portfolio.portfolioTypeID, reinvestDividends: this.portfolio.pendingReinvestDividends, investorID: this.investorId});
 
             this.portfolio.reinvestDividends = this.portfolio.pendingReinvestDividends;
 
@@ -176,7 +176,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
     }
 
     public async downloadTradeDebitOrderMandate(contractNo: string, selfLink: string) {
-        const response = await this.downloadTask.waitFor(this.documentApiClient.getTradeDebitOrderMandateDocument(contractNo, selfLink));
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getTradeDebitOrderMandateDocument(contractNo, selfLink, this.investorId));
 
         FileUtils.showSaveFile(response);
     }

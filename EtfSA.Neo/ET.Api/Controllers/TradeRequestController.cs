@@ -13,7 +13,7 @@ namespace ET.Api.Controllers
     public APIResponse Purchase([System.Web.Http.FromBody()] Models.TradeRequests.Purchase Model)
     {
       // First Check OTP
-      var OTPCheck = APIHelpers.VerifyOTP(Model.OTP);
+      var OTPCheck = APIHelpers.VerifyOTP(Model.OTP, (int)ETWebSecurity.CurrentIdentity().PrincipalInvestorID);
 
       if (!OTPCheck.Success)
       {
@@ -49,17 +49,17 @@ namespace ET.Api.Controllers
     [HttpPost]
     public APIResponse Sale([System.Web.Http.FromBody()] Models.TradeRequests.Sale Model)
     {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(Model.InvestorID);
+
       // First Check OTP
       Singular.Web.WebError.LogError("Before VerifyOTP", "", "Entering function", "", "");
-      var OTPCheck = Api.APIHelpers.VerifyOTP(Model.OTP);
+      var OTPCheck = Api.APIHelpers.VerifyOTP(Model.OTP, (int)ETWebSecurity.CurrentIdentity().PrincipalInvestorID);
       Singular.Web.WebError.LogError("After VerifyOTP", "", "Entering function", "", "");
 
       if (!OTPCheck.Success)
       {
         return OTPCheck;
       }
-
-      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(Model.InvestorID);
 
       var tb = ET.Lib.Integration.InvestorIntegration.CreateSaleTradeRequest(Model.PortfolioTypeID, Model.InstrumentID, Model.Amount, Model.InvestorID);
       var Response = new Api.APIResponse();
@@ -89,14 +89,14 @@ namespace ET.Api.Controllers
     [HttpPost]
     public APIResponse Switch([System.Web.Http.FromBody()] Models.TradeRequests.Switch Model)
     {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(Model.InvestorID);
+
       // First Check OTP
-      var OTPCheck = Api.APIHelpers.VerifyOTP(Model.OTP);
+      var OTPCheck = Api.APIHelpers.VerifyOTP(Model.OTP, (int)ETWebSecurity.CurrentIdentity().PrincipalInvestorID);
       if (!OTPCheck.Success)
       {
         return OTPCheck;
       }
-
-      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(Model.InvestorID);
 
       var tb = ET.Lib.Integration.InvestorIntegration.CreateSwitchTradeRequest(Model.PortfolioTypeID, Model.InstrumentID_From, Model.SwitchToInstrumentDetails, Model.Amount, Model.InvestorID);
       var Response = new Api.APIResponse();

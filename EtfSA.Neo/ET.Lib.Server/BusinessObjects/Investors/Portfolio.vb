@@ -278,7 +278,7 @@ Namespace Investors
         cm.Parameters.AddWithValue("@RecordUID", Guid)
 
         If Singular.Misc.IsNullNothing(InvestorID, True) Then
-          cm.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
+          Throw New ArgumentNullException("Investor not found")
         Else
           cm.Parameters.AddWithValue("@InvestorID", GetProperty(InvestorIDProperty))
         End If
@@ -303,7 +303,7 @@ Namespace Investors
     Protected Overrides Sub InsertUpdate(cm As SqlCommand)
       MyBase.InsertUpdate(cm)
 
-      Investor.UpdateInvestorStatusHistory()
+      Investor.UpdateInvestorStatusHistory(Me.InvestorID)
 
     End Sub
 

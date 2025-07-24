@@ -16,9 +16,10 @@ export class UpdatableAddressDetails extends React.Component<IUpdatableAddressDe
 
     private documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient);
     private downloadTask = AppService.get(Types.Neo.TaskRunner);
+    private investorService = AppService.get(Types.Services.CurrentInvestorService);
 
     private async downloadDocument(documentID: number) {
-        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocumentById(documentID));
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocumentById(documentID, this.investorService.investorData?.investor?.investorID!));
         FileUtils.showSaveFile(response);
     }
 
@@ -34,7 +35,7 @@ export class UpdatableAddressDetails extends React.Component<IUpdatableAddressDe
                     <label><span className="required-indicator">* </span>Proof of address</label>
 
                     <Neo.FileContext
-                        uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl()}
+                        uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl(command.investorId)}
                         afterUpload={docId => command.documentId = docId}
                         allowedExtensions={this.documentApiClient.allowedInvestorDocumentExtensions}
                         taskRunnerLoadingText={"Uploading Proof of Address"}>

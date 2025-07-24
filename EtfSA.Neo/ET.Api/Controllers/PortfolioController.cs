@@ -16,9 +16,9 @@ namespace ET.Api.Controllers
     /// </summary>
     /// <param name="PortfolioTypeID"></param>
     [HttpGet]
-    public Portfolio GetPortfolio(int PortfolioTypeID)
+    public Portfolio GetPortfolio(int PortfolioTypeID, int investorId)
     {
-      return GetItem(ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID));
+      return GetItem(ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID, investorId));
     }
 
     /// <summary>
@@ -26,9 +26,9 @@ namespace ET.Api.Controllers
     /// </summary>
     [HttpGet]
     [Route("portfolio-list")]
-    public List<Portfolio> GetPortfolioList()
+    public List<Portfolio> GetPortfolioList(int investorId)
     {
-      return GetList(ET.Lib.Investors.PortfolioList.GetPortfolioList());
+      return GetList(ET.Lib.Investors.PortfolioList.GetPortfolioList(investorId));
     }
 
     /// <summary>
@@ -51,15 +51,14 @@ namespace ET.Api.Controllers
     [Route("sign")]
     public void PutPortfolioSign([FromBody] PortfolioSign Model)
     {
-      var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID);
+      ET.Lib.Security.ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(Model.InvestorID);
+      var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID, Model.InvestorID);
       if (Portfolio != null)
       {
         Portfolio.TermsAcceptedDate = DateTime.Now;
 
         var save = Portfolio.TrySave(typeof(ET.Lib.Investors.PortfolioList));
         APIHelpers.AssertSaveResult(save);
-
-        Lib.API.GlobalAPI.Contract.ResetContractMapping();
       }
       else
       {
@@ -75,7 +74,8 @@ namespace ET.Api.Controllers
     [Route("reinvest")]
     public void ReinvestDividends([FromBody()] PortfolioReinvestDividends Model)
     {
-      var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID);
+      ET.Lib.Security.ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(Model.InvestorID);
+      var Portfolio = ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(Model.PortfolioTypeID, Model.InvestorID);
 
       if (Portfolio != null)
       {
@@ -98,15 +98,13 @@ namespace ET.Api.Controllers
     [Route("open-signed")]
     public void PortfolioOpenAndSign([FromBody] PortfolioSign model)
     {
-      var investorId = Lib.Security.ETWebSecurity.CurrentIdentity().AssertInvestorID();
-      var newPortfolioGuid = ET.Lib.Integration.InvestorIntegration.CreateAndSignPortfolio(investorId, model.PortfolioTypeID);
+      ET.Lib.Security.ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(model.InvestorID);
+      var newPortfolioGuid = ET.Lib.Integration.InvestorIntegration.CreateAndSignPortfolio(model.InvestorID, model.PortfolioTypeID);
 
       if (newPortfolioGuid == Guid.Empty)
       {
         throw new System.Web.HttpException((int)HttpStatusCode.Conflict, "Portfolio already exists");
       }
-
-      Lib.API.GlobalAPI.Contract.ResetContractMapping();
     }
 
     /// <summary>
@@ -119,10 +117,12 @@ namespace ET.Api.Controllers
     {
       try
       {
+        ET.Lib.Security.ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(Model.InvestorID);
+
         var response = new Api.APIResponse();
         var apiErrorList = new List<APIValidationMessage>();
 
-        var investor = ET.Lib.Investors.Investor.GetInvestor();
+        var investor = ET.Lib.Investors.Investor.GetInvestor(Model.InvestorID, FetchChildren: false);
 
         ET.Lib.Investors.Portfolio portfolio = ET.Lib.Investors.Portfolio.NewPortfolio();
         portfolio.PortfolioTypeID = Model.PortfolioTypeID;
@@ -143,8 +143,6 @@ namespace ET.Api.Controllers
           APIHelpers.BuildErrorLists(apiErrorList, investor);
           response.APIValidationMessageList = apiErrorList;
         }
-
-        Lib.API.GlobalAPI.Contract.ResetContractMapping();
 
         return response;
       }
@@ -174,20 +172,7 @@ namespace ET.Api.Controllers
     [Route("balance/{portfolioTypeId}/{investorId}")]
     public Models.PortfolioBalance GetPortfolioBalance([FromUri] int portfolioTypeId, [FromUri] int investorId)
     {
-
       ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
-
-      return GetPortfolioBalanceForInvestor(investorId, portfolioTypeId);
-    }
-
-    /// <summary>
-    /// Returns the specified Portfolio's balance from Global based on the PortfolioTypeID supplied.
-    /// </summary>
-    [HttpGet]
-    [Route("balance/{portfolioTypeId}")]
-    public Models.PortfolioBalance GetPortfolioBalance([FromUri] int portfolioTypeId)
-    {
-      var investorId = Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID;
 
       return GetPortfolioBalanceForInvestor(investorId, portfolioTypeId);
     }
@@ -242,6 +227,7 @@ namespace ET.Api.Controllers
     [Route("graph-data/{portfolioTypeId}")]
     public GraphData GetGraphData([FromUri] GraphDataCriteria criteria, [FromUri] int portfolioTypeId)
     {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(criteria.InvestorID);
       var contract = ET.Lib.API.GlobalAPI.Contract.GetInvestorContractSummary(criteria.InvestorID, portfolioTypeId);
 
       if (contract != null)
@@ -260,14 +246,16 @@ namespace ET.Api.Controllers
     /// <param name="Model"></param>
     [HttpPost]
     [Route("sign-portfolio")]
-    public Api.APIResponse SignPortfolio([FromUri] bool RequiresInvestmentAdvice)
+    public Api.APIResponse SignPortfolio([FromUri] bool RequiresInvestmentAdvice, [FromUri] int investorId)
     {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
+
       try
       {
         var response = new Api.APIResponse();
         var apiErrorList = new List<APIValidationMessage>();
 
-        var portfolioList = ET.Lib.Investors.PortfolioList.GetPortfolioList();
+        var portfolioList = ET.Lib.Investors.PortfolioList.GetPortfolioList(investorId);
 
         foreach (ET.Lib.Investors.Portfolio portfolio in portfolioList)
         {
@@ -275,7 +263,7 @@ namespace ET.Api.Controllers
         }
         if (RequiresInvestmentAdvice)
         {
-          var investor = ET.Lib.Investors.Investor.GetInvestor();
+          var investor = ET.Lib.Investors.Investor.GetInvestor(investorId, FetchChildren: false);
           investor.RequiresInvestmentAdvice = RequiresInvestmentAdvice;
           investor.TrySave(typeof(ET.Lib.Investors.InvestorList));
         }

@@ -104,29 +104,6 @@ Namespace API.GlobalAPI
     End Function
 
     ''' <summary>
-    ''' Gets the contract id for the current investor of the logged in user.
-    ''' </summary>
-    ''' <param name="PortfolioTypeID"></param>
-    Public Shared Function GetContractSummary(PortfolioTypeID As Integer) As ContractSummary
-
-      Dim Identity = Security.ETWebSecurity.CurrentIdentity
-
-      If Identity.ContractIdMapping Is Nothing Then
-        SyncLock Identity
-          If Identity.ContractIdMapping Is Nothing Then
-            CreateContractMapping(Identity)
-          End If
-        End SyncLock
-      End If
-
-      Dim Contract As ContractSummary = Nothing
-      Identity.ContractIdMapping.TryGetValue(PortfolioTypeID, Contract)
-
-      Return Contract
-
-    End Function
-
-    ''' <summary>
     ''' Gets the contract summary for a specific investor.
     ''' </summary>
     ''' <param name="InvestorID"></param>
@@ -151,31 +128,6 @@ Namespace API.GlobalAPI
       Return Contract
 
     End Function
-
-    ''' <summary>
-    ''' Resets the contract id to portfolio mapping for the current investor of the logged in user.
-    ''' Call this when portfolios are added.
-    ''' </summary>
-    Public Shared Sub ResetContractMapping()
-      Dim Identity = Security.ETWebSecurity.CurrentIdentity
-      Identity.ContractIdMapping = Nothing
-    End Sub
-
-    Public Shared Sub CreateContractMapping(Identity As Security.ETIdentity)
-
-      Dim Mapping = New Dictionary(Of Integer, ContractSummary)
-
-      Dim Contracts = Get_ContractSummaryList.GetContractSummaries(Identity.InvestorIDNo).OrderByDescending(Function(c) c.commencement_date)
-      For Each Contract In Contracts
-        Dim PortfolioType = GlobalAPI.GetPortfolioTypeIdFromProductName(Contract.product)
-        If PortfolioType <> -1 AndAlso Not Mapping.ContainsKey(PortfolioType) Then
-          Mapping.Add(PortfolioType, Contract)
-        End If
-      Next
-
-      Identity.ContractIdMapping = Mapping
-
-    End Sub
 
     Public Shared Function GetContract(contractSummary As ContractSummary) As Get_Contract
 

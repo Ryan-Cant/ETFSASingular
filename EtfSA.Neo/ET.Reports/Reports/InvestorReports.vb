@@ -12,7 +12,7 @@ Namespace InvestorReports
 
     End Sub
 
-    Public Sub New(ContractNo As String, SelfLink As String, Optional IDNo As String = "")
+    Public Sub New(ContractNo As String, SelfLink As String, IDNo As String)
       Me.ReportCriteria.ContractNo = ContractNo
       Me.ReportCriteria.SelfLink = SelfLink
       Me.ReportCriteria.IDNo = IDNo

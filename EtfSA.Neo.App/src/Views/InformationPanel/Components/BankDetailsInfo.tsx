@@ -76,7 +76,7 @@ export class BankDetailsEditModal extends React.Component<IAccountIdentityInfoPr
         return (
             <Neo.Modal title="New Bank Details" bindModel={viewModel.meta.editBankDetail} 
                 closeButton={false}
-                acceptButton={{ text: "Save Details", onClick: () => viewModel.saveBankDetail()}}>
+                acceptButton={{ text: "Save Details", onClick: () => this.props.viewModel.saveBankDetail()}}>
 
                 {(bankDetails: InvestorBankDetail) => (
                     <div>
@@ -97,7 +97,7 @@ export class ThirdPartyBankDetailsEditModal extends React.Component<IAccountIden
             <Neo.Modal title="New 3rd Party Bank Details" bindModel={viewModel.meta.edit3rdPartyBankDetail} 
                 size="lg"
                 closeButton={false}
-                acceptButton={{ text: "Save Details", onClick: () => viewModel.save3rdPartyBankDetail()}}>
+                acceptButton={{ text: "Save Details", onClick: () => this.props.viewModel.save3rdPartyBankDetail()}}>
 
                 {(bankDetails: InvestorBankDetail) => (
                     <div>

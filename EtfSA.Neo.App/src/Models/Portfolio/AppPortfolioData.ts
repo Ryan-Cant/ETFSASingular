@@ -135,6 +135,7 @@ export default class AppPortfolioData extends ModelBase {
         let graphCriteria = criteria ?? this.graphCriteria, 
             graphTask = taskRunner ?? this.graphTask
 
+        graphCriteria.investorID = this.currentInvestorService.investorData?.investor?.investorID!;
         const result = await graphTask.waitFor(this.portfolioApiClient.getGraphData(this.portfolio.portfolioTypeID, graphCriteria.toQueryObject()));
         
         if (result.data) {

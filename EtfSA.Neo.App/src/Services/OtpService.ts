@@ -7,8 +7,10 @@ import { AppService, Types } from "./AppService";
 @NeoModel
 export default class OtpService extends ModelBase {
 
-    constructor(private securityApiClient = AppService.get(Types.ApiClients.SecurityApiClient)) {
-        super();
+    constructor(
+        private securityApiClient = AppService.get(Types.ApiClients.SecurityApiClient),
+        private investorService = AppService.get(Types.Services.CurrentInvestorService)) {
+            super();
     }
 
     public currentModel: OtpModel | null = null;
@@ -36,7 +38,7 @@ export default class OtpService extends ModelBase {
             this.currentModel.otp = "";
         }
 
-        await this.securityApiClient.sendOTP();
+        await this.securityApiClient.sendOTP(this.investorService.principalInvestorData?.investorId!);
 
         // For now the investor must always enter an otp.
         return null;

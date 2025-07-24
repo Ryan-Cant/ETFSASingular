@@ -8,19 +8,23 @@ import UpdateAddressCommand from '../../../Models/Investors/UpdateAddressCommand
 import { AppService, Types } from '../../../Services/AppService';
 import { AddressDetails, UpdatableAddressDetails } from '../../Investor/Components/AddressDetails';
 import AccountInformationVM from '../AccountInformationVM';
+import { observer } from 'mobx-react';
 
 interface IAccountAddressInfoProps {
     viewModel: AccountInformationVM;
 }
 
+@observer
 export default class AccountAddressInfo extends React.Component<IAccountAddressInfoProps> {
 
     private documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient);
 
     private downloadTask = AppService.get(Types.Neo.TaskRunner);
 
+    private investorService = AppService.get(Types.Services.CurrentInvestorService);
+
     private async downloadProofOfAddress() {
-        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocument(DocumentType.ProofOfAddress));
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocument(DocumentType.ProofOfAddress, this.investorService.investorData?.investor?.investorID!));
         FileUtils.showSaveFile(response);
     }
 
@@ -49,6 +53,7 @@ export default class AccountAddressInfo extends React.Component<IAccountAddressI
     }
 }
 
+@observer
 export class AccountAddressEditModal extends React.Component<IAccountAddressInfoProps> {
 
     public render() {
@@ -58,7 +63,7 @@ export class AccountAddressEditModal extends React.Component<IAccountAddressInfo
             <Neo.Modal title="Change / Edit Address" bindModel={viewModel.meta.editAddress}
                 size="lg"
                 closeButton={false}
-                acceptButton={{ text: "Submit", onClick: () => viewModel.saveAddress()}}>
+                acceptButton={{ text: "Submit", onClick: () => this.props.viewModel.saveAddress() }}>
                 {(command: UpdateAddressCommand) => (
                     <UpdatableAddressDetails command={command} />
                 )}

@@ -94,14 +94,14 @@ namespace ET.Api.Controllers
     [Route("create")]
     public void PostRecurringTradeRequest([FromBody] Models.RecurringTradeRequestPost model)
     {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(model.InvestorID);
+
       if (model.SelectedInstruments.Any())
       {
         // OTP is only required when changing the amount on an instrument.
-        var OTPCheck = APIHelpers.VerifyOTP(model.OTP);
+        var OTPCheck = APIHelpers.VerifyOTP(model.OTP, (int)ETWebSecurity.CurrentIdentity().PrincipalInvestorID);
         OTPCheck.Assert();
       }
-
-      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(model.InvestorID);
 
       var rtr = ET.Lib.Integration.InvestorIntegration.CreateRecurringTradeRequest(model.PortfolioTypeID, model.DebitOrderDay, model.SelectedInstruments, model.SourceOfFundsID, model.SourceOfFundsAdditionalInfo, model.InvestorID);
 

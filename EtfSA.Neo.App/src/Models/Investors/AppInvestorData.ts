@@ -16,7 +16,6 @@ export default class AppInvestorData extends ModelBase {
         private investorQueryApiClient = AppService.get(Types.ApiClients.InvestorQueryApiClient)) {
 
         super();
-
         this.accountInformationVM = new AccountInformationVM(investorId, this);
         this.documentsVM = new DocumentPanelVM(this);
     }

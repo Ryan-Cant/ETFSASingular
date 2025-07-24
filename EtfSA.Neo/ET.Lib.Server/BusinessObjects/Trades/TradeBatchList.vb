@@ -169,7 +169,7 @@ Namespace Trades
               cm.Parameters.AddWithValue("@InvestorID", DBNull.Value)
             Else
               If Singular.Misc.IsNullNothing(crit.InvestorID, True) Then
-                cm.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
+                Throw New ArgumentNullException("Investor not found")
               Else
                 cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
               End If
