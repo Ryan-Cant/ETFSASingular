@@ -19,7 +19,7 @@ export class UpdatableAddressDetails extends React.Component<IUpdatableAddressDe
     private investorService = AppService.get(Types.Services.CurrentInvestorService);
 
     private async downloadDocument(documentID: number) {
-        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocumentById(documentID, this.investorService.investorData?.investor?.investorID!));
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocumentById(documentID, this.investorService.investorId));
         FileUtils.showSaveFile(response);
     }
 

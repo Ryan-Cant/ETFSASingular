@@ -22,7 +22,7 @@ export default class AccountIdentityInfo extends React.Component<IAccountIdentit
     private investorService = AppService.get(Types.Services.CurrentInvestorService);
 
     private async downloadIDDocument() {
-        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocument(DocumentType.Identity, this.investorService.investorData?.investor?.investorID!));
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocument(DocumentType.Identity, this.investorService.investorId));
         FileUtils.showSaveFile(response);
     }
 

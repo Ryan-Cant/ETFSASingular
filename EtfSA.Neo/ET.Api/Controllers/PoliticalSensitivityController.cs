@@ -2,6 +2,7 @@
 {
   using System.Web.Http;
   using System.Collections.Generic;
+  using ET.Lib.Security;
 
   [Route("api/political-sensitivity")]
   public class PoliticalSensitivityController : APIControllerBase<ET.Lib.Investors.PoliticalSensitivity, ET.Lib.Investors.PoliticalSensitivityList, Models.PoliticalSensitivity>
@@ -12,6 +13,8 @@
     [HttpGet]
     public Models.PoliticalSensitivity GetInvestorPoliticalSensitivity(int investorId)
     {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
+
       ET.Lib.Investors.PoliticalSensitivity InvestorPoliticalSensitivity = ET.Lib.Investors.PoliticalSensitivity.GetPoliticalSensitivity(investorId);
 
       var PoliticalSensitivity = new Models.PoliticalSensitivity();

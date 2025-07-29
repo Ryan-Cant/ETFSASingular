@@ -35,7 +35,7 @@ export default class DocumentPanelVM extends Views.ViewModelBase {
     }
 
     public async viewTaxCertificates() {
-        var result = await this.downloadTask.waitFor(this.investorDocumentApiClient.getTaxCertificates(this.investorService.investorData?.investor?.investorID!));
+        var result = await this.downloadTask.waitFor(this.investorDocumentApiClient.getTaxCertificates(this.investorService.investorId));
 
         this.taxCertificates.set(result.data);
         this.panelController.forward("TaxCertificate");
@@ -49,14 +49,14 @@ export default class DocumentPanelVM extends Views.ViewModelBase {
     }
 
     public async downloadStatement() {
-        this.statementCriteria.investorId = this.investorService.investorData?.investor?.investorID!;
+        this.statementCriteria.investorId = this.investorService.investorId;
         const response = await this.downloadTask.waitFor(this.statementApiClient.getStatementDocument(this.statementCriteria.toQueryObject()));
 
         FileUtils.showSaveFile(response.data, response.headers['x_filename']);
     }
 
     public async downloadTaxCertificate(documentID: number) {
-        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocumentById(documentID, this.investorService.investorData?.investor?.investorID!));
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocumentById(documentID, this.investorService.investorId));
 
         FileUtils.showSaveFile(response);
     }

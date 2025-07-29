@@ -27,7 +27,7 @@ export default class InvestorQueryApiClient extends Data.ApiClientBase implement
         super(`${config.apiPath}/investor-query`);
     }
 
-    public getInvestorLookup(investorId?: number): AxiosPromise<Model.PlainObject<InvestorLookup>> {
+    public getInvestorLookup(investorId: number): AxiosPromise<Model.PlainObject<InvestorLookup>> {
         return this.axios.get(`${this.apiPath}/lookup/${investorId}`);
     }
 

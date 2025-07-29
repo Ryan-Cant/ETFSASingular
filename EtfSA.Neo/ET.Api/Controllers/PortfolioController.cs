@@ -18,6 +18,7 @@ namespace ET.Api.Controllers
     [HttpGet]
     public Portfolio GetPortfolio(int PortfolioTypeID, int investorId)
     {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
       return GetItem(ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID, investorId));
     }
 
@@ -28,6 +29,7 @@ namespace ET.Api.Controllers
     [Route("portfolio-list")]
     public List<Portfolio> GetPortfolioList(int investorId)
     {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
       return GetList(ET.Lib.Investors.PortfolioList.GetPortfolioList(investorId));
     }
 

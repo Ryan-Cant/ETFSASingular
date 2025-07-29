@@ -24,7 +24,7 @@ export default class AccountAddressInfo extends React.Component<IAccountAddressI
     private investorService = AppService.get(Types.Services.CurrentInvestorService);
 
     private async downloadProofOfAddress() {
-        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocument(DocumentType.ProofOfAddress, this.investorService.investorData?.investor?.investorID!));
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocument(DocumentType.ProofOfAddress, this.investorService.investorId));
         FileUtils.showSaveFile(response);
     }
 

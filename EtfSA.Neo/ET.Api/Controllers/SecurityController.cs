@@ -348,6 +348,8 @@ namespace ET.Api.Controllers
     [Route("send-otp")]
     public void SendOTP(int investorId)
     {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
+
       var investor = Investor.GetInvestor(investorId, FetchChildren: true);
 
       Lib.Integration.InvestorIntegration.SendOTP(investor);

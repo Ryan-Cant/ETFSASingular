@@ -241,6 +241,8 @@ namespace ET.Api.Controllers
     [Route("VerifyCellNo/{investorId}")]
     public APIResponse VerifyCellNo(string OTP, [FromUri] int investorId)
     {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
+
       var Investor = ET.Lib.Investors.Investor.GetInvestor(investorId, FetchChildren: false) ?? throw new Exception("Investor not found");
       string result = ET.Lib.Integration.InvestorIntegration.VerifyOTPCellNo(Investor, Uri.EscapeDataString(OTP));
       var Response = new APIResponse();
@@ -277,6 +279,8 @@ namespace ET.Api.Controllers
     [System.Web.Mvc.Route("PutReadyToInvest/{investorId}")]
     public APIResponse PutReadyToInvest([FromUri] int investorId)
     {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
+
       var Response = new APIResponse();
       Response.ObjectType = "SetReadyToInvest";
       var Investor = ET.Lib.Investors.Investor.GetInvestor(investorId, FetchChildren: false) ?? throw new Exception("Investor not found");
@@ -377,6 +381,8 @@ namespace ET.Api.Controllers
     [Route("get-investor-address-details")]
     public Models.Investors.InvestorAddressDetail GetInvestorAddressDetails(int investorId)
     {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
+
       var investor = Investor.GetInvestor(investorId, FetchChildren: false) ?? throw new Exception("Investor not found");
       var investorModel = new Models.Investors.InvestorAddressDetail()
       {
