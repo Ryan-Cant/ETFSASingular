@@ -19,8 +19,8 @@
     /// <returns>Saved document.</returns>
     public Document CombineAndSaveInvestorDocuments(int investorId, int documentId1, int documentId2, string documentName)
     {
-      var document1 = DocumentHelper.GetInvestorDocument(documentId1);
-      var document2 = DocumentHelper.GetInvestorDocument(documentId2);
+      var document1 = DocumentHelper.GetInvestorDocument(documentId1, investorId);
+      var document2 = DocumentHelper.GetInvestorDocument(documentId2, investorId);
 
       var newDocument = this.CombineDocuments<InvestorDocumentFile>(document1, document2, documentName);
       newDocument.InvestorId = investorId;

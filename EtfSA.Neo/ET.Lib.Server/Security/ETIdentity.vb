@@ -1,4 +1,4 @@
-Imports ET.Lib.API.GlobalAPI.Contract
+Imports ET.Lib.Investors
 
 Namespace Security
 
@@ -12,7 +12,7 @@ Namespace Security
     Private mInvestorIDNo As String
     Private mInvestorCellNo As String
     Private mOTPType As Integer?
-    Private SelectedInvestorID As Integer?
+    Private mSelectedInvestorID As Integer?
 
     Public ReadOnly Property EmailAddress As String
       Get
@@ -26,15 +26,9 @@ Namespace Security
       End Get
     End Property
 
-    Public ReadOnly Property InvestorID As Integer?
+    Public ReadOnly Property PrincipalInvestorID As Integer?
       Get
         Return mInvestorID
-      End Get
-    End Property
-
-    Public ReadOnly Property InvestorIDNo As String
-      Get
-        Return mInvestorIDNo
       End Get
     End Property
 
@@ -51,40 +45,31 @@ Namespace Security
     End Property
 
     ''' <summary>
-    ''' Mapping from PortfolioTypeId to Global Api ContractId
-    ''' </summary>
-    Public Property ContractIdMapping As Dictionary(Of Integer, ContractSummary)
-
-    Public Function AssertInvestorID() As Integer
-      If Me.InvestorID Is Nothing Then
-        Throw New UnauthorizedAccessException("Investor is required for this operation.")
-      End If
-
-      Return Me.InvestorID
-    End Function
-
-    ''' <summary>
     ''' Ensures that the logged-in investor is authorised to trade on behalf of the specified investor.
     ''' </summary>
     ''' <param name="InvestorID">The ID of the investor to check.</param>
     ''' <exception cref="UnauthorizedAccessException">Thrown if the logged-in investor is not authorised.</exception>
-    Public Sub AssertLoggedInUserIsAuthorisedPerson(InvestorID As Integer)
-      If Me.InvestorID Is Nothing Then
-        Throw New UnauthorizedAccessException("Investor is required for this operation.")
-      End If
+    Public Function AssertLoggedInUserIsAuthorisedPerson(InvestorID As Integer) As InvestorInfo
+      Dim investorInfo = New InvestorInfo()
 
-      If Me.InvestorID <> InvestorID AndAlso (Me.SelectedInvestorID Is Nothing OrElse Me.SelectedInvestorID <> InvestorID) Then
+      If Me.mInvestorID <> InvestorID AndAlso (Me.mSelectedInvestorID Is Nothing OrElse Me.mSelectedInvestorID <> InvestorID) Then
 
         Dim InvestorLink = Investors.InvestorLinkList.GetInvestorLinkList(InvestorID:=InvestorID, IsAuthorisedPerson:=True) _
-          .FirstOrDefault(Function(c) c.LinkedInvestorID = Me.InvestorID)
+          .FirstOrDefault(Function(c) c.LinkedInvestorID = Me.mInvestorID)
 
         If InvestorLink Is Nothing Then
           Throw New UnauthorizedAccessException("The logged-in investor is not authorised to transact on behalf of this investor")
         End If
 
-        Me.SelectedInvestorID = InvestorID
+        investorInfo.InvestorID = InvestorLink.InvestorID
+        investorInfo.IDNo = InvestorLink.IDNo
+      Else
+        investorInfo.InvestorID = Me.mInvestorID
+        investorInfo.IDNo = Me.mInvestorIDNo
       End If
-    End Sub
+
+      Return investorInfo
+    End Function
 
     ''' <summary>
     ''' Marks the user as not first time login. This should be called after the user has gone to any page / or whatever process needs to run for first time users.
@@ -113,6 +98,13 @@ Namespace Security
       mOTPType = sdr.GetValue(StartIndex + 5)
 
     End Sub
+
+  End Class
+
+  Public Class InvestorInfo
+
+    Public Property InvestorID As Integer
+    Public Property IDNo As String
 
   End Class
 

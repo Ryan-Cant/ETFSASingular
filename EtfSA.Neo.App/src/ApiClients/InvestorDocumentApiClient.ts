@@ -9,7 +9,7 @@ export interface IInvestorDocumentApiClient {
     /**
      * Returns Tax Certificates
      */
-    getTaxCertificates(): AxiosPromise<Array<Model.PlainTrackedObject<InvestorDocument>>>;
+    getTaxCertificates(investorId: number): AxiosPromise<Array<Model.PlainTrackedObject<InvestorDocument>>>;
 
     // Client only properties / methods
 }
@@ -21,8 +21,8 @@ export default class InvestorDocumentApiClient extends Data.ApiClientBase implem
         super(`${config.apiPath}/investor-document`);
     }
 
-    public getTaxCertificates(): AxiosPromise<Array<Model.PlainTrackedObject<InvestorDocument>>> {
-        return this.axios.get(`${this.apiPath}/getTaxCertificates`);
+    public getTaxCertificates(investorId: number): AxiosPromise<Array<Model.PlainTrackedObject<InvestorDocument>>> {
+        return this.axios.get(`${this.apiPath}/getTaxCertificates?investorId=${investorId}`);
     }
 
     // Client only properties / methods

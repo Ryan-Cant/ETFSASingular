@@ -19,8 +19,10 @@ export default class AccountIdentityInfo extends React.Component<IAccountIdentit
 
     private downloadTask = AppService.get(Types.Neo.TaskRunner);
 
+    private investorService = AppService.get(Types.Services.CurrentInvestorService);
+
     private async downloadIDDocument() {
-        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocument(DocumentType.Identity));
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocument(DocumentType.Identity, this.investorService.investorId));
         FileUtils.showSaveFile(response);
     }
 
@@ -66,7 +68,7 @@ export class AccountIdentityEditModal extends React.Component<IAccountIdentityIn
             <Neo.Modal title="ID" bindModel={viewModel.meta.editIdentity}
                 size="lg"
                 closeButton={false}
-                acceptButton={{ text: "Submit", onClick: () => viewModel.saveIdentity()}}>
+                acceptButton={{ text: "Submit", onClick: () => this.props.viewModel.saveIdentity()}}>
                 {(command: UpdateIdentityCommand) => (
                     <IdentityDetails command={command} />
                 )}

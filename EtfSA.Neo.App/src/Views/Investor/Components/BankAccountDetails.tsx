@@ -72,7 +72,7 @@ export class ThirdPartyBankAccountDetails extends React.Component<IBankAccountDe
                         <div className="upload-section mt-3">
                             <label><span className="required-indicator">* </span>Upload completed debit order authority form</label>
                             <Neo.FileContext
-                                uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl()}
+                                uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl(bankAccount.investorID)}
                                 afterUpload={docId => bankAccount.documentID = docId}
                                 allowedExtensions={this.documentApiClient.allowedInvestorDocumentExtensions}
                                 taskRunnerLoadingText={"Uploading Proof of Address"}>

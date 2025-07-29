@@ -44,6 +44,8 @@ Namespace Investors
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
+      Public InvestorID As Integer
+
       Public Sub New()
 
 
@@ -61,9 +63,9 @@ Namespace Investors
 
     End Sub
 
-    Public Shared Function GetPoliticalSensitivityList() As PoliticalSensitivityList
+    Public Shared Function GetPoliticalSensitivityList(InvestorID As Integer) As PoliticalSensitivityList
 
-      Return DataPortal.Fetch(Of PoliticalSensitivityList)(New Criteria())
+      Return DataPortal.Fetch(Of PoliticalSensitivityList)(New Criteria() With {.InvestorID = InvestorID})
 
     End Function
 
@@ -86,7 +88,7 @@ Namespace Investors
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getPoliticalSensitivityList"
-            cm.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
+            cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

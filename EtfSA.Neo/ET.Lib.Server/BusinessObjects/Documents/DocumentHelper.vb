@@ -11,13 +11,13 @@ Namespace Documents
 
   Public Class DocumentHelper
 
-    Public Shared Function GetInvestorDocument(DocumentId As Integer) As Document
+    Public Shared Function GetInvestorDocument(DocumentId As Integer, InvestorID As Integer) As Document
 
       Return DataPortal.Fetch(Of Document)(
         New Criteria() With {
         .DocumentID = DocumentId,
         .DocumentType = DocumentType.Investor,
-        .InvestorId = Security.ETWebSecurity.CurrentIdentity.InvestorID
+        .InvestorId = InvestorID
         })
 
     End Function

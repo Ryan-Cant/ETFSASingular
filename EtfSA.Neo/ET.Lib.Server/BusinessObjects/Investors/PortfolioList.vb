@@ -76,12 +76,6 @@ Namespace Investors
 
     End Sub
 
-    Public Shared Function GetPortfolioList() As PortfolioList
-
-      Return DataPortal.Fetch(Of PortfolioList)(New Criteria())
-
-    End Function
-
     Public Shared Function GetPortfolioList(ByVal InvestorID As Integer, Optional PortfolioID As Integer = Nothing) As PortfolioList
 
       Return DataPortal.Fetch(Of PortfolioList)(New Criteria() With {.InvestorID = InvestorID, .PortfolioID = PortfolioID})
@@ -114,11 +108,11 @@ Namespace Investors
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getPortfolioList"
 
-              If Singular.Misc.IsNullNothing(crit.InvestorID, True) Then
-              cm.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
+            If Singular.Misc.IsNullNothing(crit.InvestorID, True) Then
+              Throw New ArgumentNullException("Investor not found")
             Else
-                cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
-              End If
+              cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
+            End If
             If Not crit.GUID = Guid.Empty Then cm.Parameters.AddWithValue("@RecordUID", Singular.Misc.NothingDBNull(crit.GUID))
             cm.Parameters.AddWithValue("@PortfolioID", Singular.Misc.ZeroNothingDBNull(crit.PortfolioID))
 
