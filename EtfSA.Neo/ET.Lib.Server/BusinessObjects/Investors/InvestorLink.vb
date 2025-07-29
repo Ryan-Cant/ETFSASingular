@@ -175,33 +175,45 @@ Namespace Investors
       End Set
     End Property
 
-    Public Shared ReadOnly FirstNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.FirstName, "First Name", String.Empty)
+    Public Shared ReadOnly LinkedFirstNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.LinkedFirstName, "First Name", String.Empty)
     ''' <summary>
-    ''' Gets the first name
+    ''' Gets the first name of the linked investor
     ''' </summary>
     ''' <returns></returns>
-    <Display(Name:="First Name", Description:="")>
-    Public ReadOnly Property FirstName() As String
+    <Display(Name:="First Name", Description:="The linked investor's first name")>
+    Public ReadOnly Property LinkedFirstName() As String
       Get
-        Return GetProperty(FirstNameProperty)
+        Return GetProperty(LinkedFirstNameProperty)
       End Get
     End Property
 
-    Public Shared ReadOnly SurnameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Surname, "Surname", String.Empty)
+    Public Shared ReadOnly LinkedSurnameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.LinkedSurname, "Surname", String.Empty)
     ''' <summary>
-    ''' Gets the surname
+    ''' Gets the surname of the linked investor
     ''' </summary>
     ''' <returns></returns>
-    <Display(Name:="Surname", Description:="")>
-    Public ReadOnly Property Surname() As String
+    <Display(Name:="Surname", Description:="The linked investor's surname")>
+    Public ReadOnly Property LinkedSurname() As String
       Get
-        Return GetProperty(SurnameProperty)
+        Return GetProperty(LinkedSurnameProperty)
+      End Get
+    End Property
+
+    Public Shared ReadOnly LinkedIDNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.LinkedIDNo, "ID Number", String.Empty)
+    ''' <summary>
+    ''' Gets the id no of the linked investor
+    ''' </summary>
+    ''' <returns></returns>
+    <Display(Name:="ID Number", Description:="The linked investor's ID number")>
+    Public ReadOnly Property LinkedIDNo() As String
+      Get
+        Return GetProperty(LinkedIDNoProperty)
       End Get
     End Property
 
     Public Shared ReadOnly IDNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.IDNo, "ID Number", String.Empty)
     ''' <summary>
-    ''' Gets the id no
+    ''' Gets the id no of the investor
     ''' </summary>
     ''' <returns></returns>
     <Display(Name:="ID Number", Description:="")>
@@ -293,9 +305,10 @@ Namespace Investors
           LoadProperty(IsMemberProperty, .GetBoolean(8))
           LoadProperty(IsControllingMemberProperty, .GetBoolean(9))
           LoadProperty(OwnershipPercentageProperty, .GetValue(10))
-          LoadProperty(FirstNameProperty, .GetValue(11))
-          LoadProperty(SurnameProperty, .GetValue(12))
-          LoadProperty(IDNoProperty, .GetValue(13))
+          LoadProperty(LinkedFirstNameProperty, .GetValue(11))
+          LoadProperty(LinkedSurnameProperty, .GetValue(12))
+          LoadProperty(LinkedIDNoProperty, .GetValue(13))
+          LoadProperty(IDNoProperty, .GetValue(14))
         End With
       End Using
 

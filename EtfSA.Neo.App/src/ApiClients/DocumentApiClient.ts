@@ -15,9 +15,9 @@ export interface IDocumentApiClient {
      * Note: This method returns the url of the api endpoint. It performs no logic.
      * @returns Status.
     */
-    getInvestorDocumentUploadUrl(): string;
+    getInvestorDocumentUploadUrl(investorId: number): string;
 
-    getInvestorDocument(documentType: DocumentType): AxiosPromise<Blob>;
+    getInvestorDocument(documentType: DocumentType, investorId: number): AxiosPromise<Blob>;
 
     /**
      * Method used to fetch the document from the DB
@@ -34,7 +34,7 @@ export interface IDocumentApiClient {
     /**
      * Method used to fetch investor document by ID
     */
-    getInvestorDocumentById(documentID: number): AxiosPromise<ArrayBuffer>;
+    getInvestorDocumentById(documentID: number, investorId: number): AxiosPromise<ArrayBuffer>;
     
     // Client only
 
@@ -42,7 +42,7 @@ export interface IDocumentApiClient {
 
     downloadMaintenanceDocument(maintenanceDocumentType: MaintenanceDocumentType, taskRunner: ITaskRunner): Promise<void>;
 
-    getTradeDebitOrderMandateDocument(contractNo: string, selfLink: string):  AxiosPromise<ArrayBuffer>;
+    getTradeDebitOrderMandateDocument(contractNo: string, selfLink: string, investorId: number):  AxiosPromise<ArrayBuffer>;
 }
 
 @injectable()
@@ -60,24 +60,24 @@ export default class DocumentApiClient extends Data.ApiClientBase implements IDo
         return this.axios.get(`${this.apiPath}/public-maintenance-document?MaintenanceDocTypeID=${MaintenanceDocTypeID}`, { responseType: "arraybuffer" });
     }
 
-    public getInvestorDocumentUploadUrl(): string {
-        return `${this.apiPath}/investor-document`;
+    public getInvestorDocumentUploadUrl(investorId: number): string {
+        return `${this.apiPath}/investor-document?investorId=${investorId}`;
     }
 
-    public getInvestorDocument(documentType: DocumentType): AxiosPromise<Blob> {
-        return this.axios.get(`${this.apiPath}/investor-document?documentType=${documentType}`, { responseType: "blob" });
+    public getInvestorDocument(documentType: DocumentType, investorId: number): AxiosPromise<Blob> {
+        return this.axios.get(`${this.apiPath}/investor-document?documentType=${documentType}&investorId=${investorId}`, { responseType: "blob" });
     }
 
     public getInstrumentProviderImageUrl(instrumentProviderId: number) {
         return `${this.apiPath}/instrument-provider-image?instrumentProviderId=${instrumentProviderId}`;
     }
 
-    public getInvestorDocumentById(documentID: number): AxiosPromise<ArrayBuffer> {
-        return this.axios.get(`${this.apiPath}/investor-document?documentID=${documentID}`, {responseType: "arraybuffer"});
+    public getInvestorDocumentById(documentID: number, investorId: number): AxiosPromise<ArrayBuffer> {
+        return this.axios.get(`${this.apiPath}/investor-document?documentID=${documentID}&investorId=${investorId}`, {responseType: "arraybuffer"});
     }
 
-    public getTradeDebitOrderMandateDocument(contractNo: string, selfLink: string):  AxiosPromise<ArrayBuffer> {
-        return this.axios.get(`${this.apiPath}/investor-document?ContractNo=${encodeURIComponent(contractNo)}&SelfLink=${encodeURIComponent(selfLink)}`, {responseType: "arraybuffer"});
+    public getTradeDebitOrderMandateDocument(contractNo: string, selfLink: string, investorId: number):  AxiosPromise<ArrayBuffer> {
+        return this.axios.get(`${this.apiPath}/investor-document?ContractNo=${encodeURIComponent(contractNo)}&SelfLink=${encodeURIComponent(selfLink)}&investorId=${investorId}`, {responseType: "arraybuffer"});
     }
 
     // Client only

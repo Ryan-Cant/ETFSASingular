@@ -16,11 +16,12 @@
     [Route("")]
     public HttpResponseMessage GetStatementDocument([FromUri] StatementCriteria criteria)
     {
+      var investorInfo = ET.Lib.Security.ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(criteria.InvestorId);
       Singular.Documents.Document DetailedStatement;
 
       try
       {
-        DetailedStatement = ET.Lib.Integration.InvestorIntegration.GetDetailedStatementFromGlobal(criteria.PortfolioTypeId, criteria.StartDate, criteria.EndDate);
+        DetailedStatement = ET.Lib.Integration.InvestorIntegration.GetDetailedStatementForInvestorFromGlobal(investorInfo.IDNo, criteria.PortfolioTypeId, criteria.StartDate, criteria.EndDate);
       }
       catch (Exception)
       {

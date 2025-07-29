@@ -46,7 +46,7 @@ namespace ET.Api.Controllers
           // Call Global API to fetch balances
           // If Investor has a balance, first ensure the balance is updated in the DB
           // then use Investor.UpdateInvestorStatusHistory sub to insert a new InvestorStatusHistory record
-          ET.Lib.Investors.Investor.UpdateInvestorStatusHistory();
+          ET.Lib.Investors.Investor.UpdateInvestorStatusHistory(inv.InvestorID);
           invList = ET.Lib.Investors.InvestorList.GetInvestorList();
         }
       }
@@ -156,9 +156,11 @@ namespace ET.Api.Controllers
     /// <param name="CellNo"></param>
     [HttpPost()]
     [Route("ChangeCellNo")]
-    public APIResponse ChangeCellNo(string CellNo)
+    public APIResponse ChangeCellNo(string CellNo, int investorId)
     {
-      var Investor = ET.Lib.Investors.Investor.GetInvestor();
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
+
+      var Investor = ET.Lib.Investors.Investor.GetInvestor(investorId, FetchChildren: false);
       string result = ET.Lib.Integration.InvestorIntegration.SendOTPChangeCellNo(Investor, CellNo);
       var Response = new APIResponse();
       Response.ObjectType = "ChangeCellNo";
@@ -187,10 +189,12 @@ namespace ET.Api.Controllers
     /// </summary>
     /// <param name="communicationPreferenceTypeID"></param>
     [HttpPost]
-    [Route("begin-change-otp-method/{communicationPreferenceTypeID}")]
-    public APIResponse BeginChangeOTPMethod([FromUri] int communicationPreferenceTypeID)
+    [Route("begin-change-otp-method/{communicationPreferenceTypeID}/{investorId}")]
+    public APIResponse BeginChangeOTPMethod([FromUri] int communicationPreferenceTypeID, [FromUri] int investorId)
     {
-      var investor = ET.Lib.Investors.Investor.GetInvestor();
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
+
+      var investor = ET.Lib.Investors.Investor.GetInvestor(investorId) ?? throw new Exception("Investor not found");
       string result = ET.Lib.Integration.InvestorIntegration.SendOTPChangeOTPMethod(investor, communicationPreferenceTypeID);
       var Response = new APIResponse();
       Response.ObjectType = "ChangeOTPMethod";
@@ -218,10 +222,12 @@ namespace ET.Api.Controllers
     /// </summary>
     /// <param name="otp">One time pin.</param>
     [HttpPost]
-    [Route("end-change-otp-method")]
-    public string EndChangeOTPMethod([FromBody] string otp)
+    [Route("end-change-otp-method/{investorId}")]
+    public string EndChangeOTPMethod([FromBody] string otp, [FromUri] int investorId)
     {
-      var investor = Investor.GetInvestor();
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
+
+      var investor = Investor.GetInvestor(investorId, FetchChildren: false) ?? throw new Exception("Investor not found");
 
       return Lib.Integration.InvestorIntegration.VerifyOTPMethod(investor, otp);
     }
@@ -232,10 +238,12 @@ namespace ET.Api.Controllers
     /// </summary>
     /// <param name="OTP"></param>
     [HttpPost]
-    [Route("VerifyCellNo")]
-    public APIResponse VerifyCellNo(string OTP)
+    [Route("VerifyCellNo/{investorId}")]
+    public APIResponse VerifyCellNo(string OTP, [FromUri] int investorId)
     {
-      var Investor = ET.Lib.Investors.Investor.GetInvestor();
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
+
+      var Investor = ET.Lib.Investors.Investor.GetInvestor(investorId, FetchChildren: false) ?? throw new Exception("Investor not found");
       string result = ET.Lib.Integration.InvestorIntegration.VerifyOTPCellNo(Investor, Uri.EscapeDataString(OTP));
       var Response = new APIResponse();
       Response.ObjectType = "VerifyOTP";
@@ -268,12 +276,14 @@ namespace ET.Api.Controllers
     /// Updates the Investor Status to "Ready to Invest", provided the user has been FICA verified.
     /// </summary>
     [System.Web.Mvc.HttpPost]
-    [System.Web.Mvc.Route("PutReadyToInvest")]
-    public APIResponse PutReadyToInvest()
+    [System.Web.Mvc.Route("PutReadyToInvest/{investorId}")]
+    public APIResponse PutReadyToInvest([FromUri] int investorId)
     {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
+
       var Response = new APIResponse();
       Response.ObjectType = "SetReadyToInvest";
-      var Investor = ET.Lib.Investors.Investor.GetInvestor();
+      var Investor = ET.Lib.Investors.Investor.GetInvestor(investorId, FetchChildren: false) ?? throw new Exception("Investor not found");
       Response.Success = ET.Lib.Integration.InvestorIntegration.MarkReadyToInvest(Investor);
 
       if (!Response.Success)
@@ -298,7 +308,8 @@ namespace ET.Api.Controllers
     [System.Web.Mvc.Route("PutInvestor")]
     public APIResponse PutInvestor([System.Web.Http.FromBody()] Models.Investor InvestorModel)
     {
-      var investor = ET.Lib.Investors.Investor.GetInvestor() ?? throw new ArgumentNullException("Investor not found");
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(InvestorModel.InvestorID);
+      var investor = ET.Lib.Investors.Investor.GetInvestor(InvestorModel.InvestorID, FetchChildren: false) ?? throw new ArgumentNullException("Investor not found");
 
       try
       {
@@ -368,10 +379,11 @@ namespace ET.Api.Controllers
     /// </summary>
     [System.Web.Mvc.HttpGet]
     [Route("get-investor-address-details")]
-    public Models.Investors.InvestorAddressDetail GetInvestorAddressDetails()
+    public Models.Investors.InvestorAddressDetail GetInvestorAddressDetails(int investorId)
     {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
 
-      var investor = Investor.GetInvestorNoChildren() ?? throw new Exception("Investor not found");
+      var investor = Investor.GetInvestor(investorId, FetchChildren: false) ?? throw new Exception("Investor not found");
       var investorModel = new Models.Investors.InvestorAddressDetail()
       {
         AddressLine1 = investor.AddressLine1,
@@ -408,11 +420,12 @@ namespace ET.Api.Controllers
       investor.ProvinceID = addressDetail.ProvinceID;
       investor.CountryID = addressDetail.CountryID;
 
-      var file = Lib.Documents.DocumentHelper.GetInvestorDocument(command.DocumentId);
+      var file = Lib.Documents.DocumentHelper.GetInvestorDocument(command.DocumentId, investor.InvestorID);
 
       var investorDocument = investor.InvestorDocumentList.AddNew();
       investorDocument.DocumentID = file.DocumentID;
       investorDocument.DocumentTypeID = (int)DocumentType.ProofOfAddress;
+      investorDocument.InvestorID = investor.InvestorID;
 
       APIHelpers.AssertSaveResult(investor.TrySave());
 
@@ -484,7 +497,7 @@ namespace ET.Api.Controllers
 
       if (taxDetail.DocumentId != null && (investor.TaxDocumentID ?? 0) != taxDetail.DocumentId)
       {
-        taxDoc = Lib.Documents.DocumentHelper.GetInvestorDocument(taxDetail.DocumentId.Value);
+        taxDoc = Lib.Documents.DocumentHelper.GetInvestorDocument(taxDetail.DocumentId.Value, taxDetail.InvestorId);
 
         var investorDocument = investor.InvestorDocumentList.AddNew();
         investorDocument.DocumentTypeID = (int)DocumentType.TaxDocument;
@@ -506,9 +519,11 @@ namespace ET.Api.Controllers
     [Route("investor-identity")]
     public void UpdateInvestorIdentity([FromBody] UpdateIdentityCommand command)
     {
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(command.InvestorId);
+
       command.AssertValid();
 
-      var investor = Investor.GetInvestorNoChildren();
+      var investor = Investor.GetInvestor(command.InvestorId, FetchChildren: false);
       if (investor.InvestorID != command.InvestorId)
       {
         throw new Models.InvalidDomainOperationException("Investor id must match the users selected investor id.");
@@ -525,7 +540,7 @@ namespace ET.Api.Controllers
 
       if (command.AdditionalDocumentId is null)
       {
-        file = Lib.Documents.DocumentHelper.GetInvestorDocument(command.DocumentId);
+        file = Lib.Documents.DocumentHelper.GetInvestorDocument(command.DocumentId, investor.InvestorID);
       }
       else
       {

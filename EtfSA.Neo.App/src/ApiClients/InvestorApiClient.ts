@@ -18,32 +18,32 @@ export interface IInvestorApiClient {
     /**
      * This methods returns the current logged in Investor.
      */
-    getInvestor(investorId?: number): AxiosPromise<Model.PlainTrackedObject<Investor>>;
+    getInvestor(investorId: number): AxiosPromise<Model.PlainTrackedObject<Investor>>;
 
     /**
      * Method used to Change the Investor's Cell Number.
      * An OTP will be generated and split, the first half is sent to the new number and the other half to the Email Address.
      * Notifications will be sent to The old number and Email.
      */
-    changeCellNo(CellNo: string): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
+    changeCellNo(CellNo: string, investorId: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 
     /** 
      * Method used to Change the Investor's Default OTP Communication Preference.
      * An OTP will be generated and sent to the investor's Current Cell Number.
      */
-    beginChangeOTPMethod(communicationPreferenceTypeID: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
+    beginChangeOTPMethod(communicationPreferenceTypeID: number, investorId: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 
     /** 
      * Changes the otp preference once the opt has been entered by the user.
      * @param otp One time pin.
      */
-    endChangeOTPMethod(otp: string): AxiosPromise<string>;
+    endChangeOTPMethod(otp: string, investorId: number): AxiosPromise<string>;
 
     /**
      * This method is used to verify the Investor's new Cell Number.
      * The OTP provided will be the concatenated OTP from the SMS and the Email.
      */
-    verifyCellNo(OTP: string): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
+    verifyCellNo(OTP: string, investorId: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 
     checkIDNumber(investorId: number, idNo: string): AxiosPromise<IDCheckResult>;
 
@@ -61,7 +61,7 @@ export interface IInvestorApiClient {
     /**
      * This methods returns the current logged in investor's address details.
      */
-    getInvestorAddressDetails(): AxiosPromise<Model.PlainTrackedObject<InvestorAddressDetail>>;
+    getInvestorAddressDetails(investorId: number): AxiosPromise<Model.PlainTrackedObject<InvestorAddressDetail>>;
 
     /**
      * Method used to update the investor's address information.
@@ -96,24 +96,24 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
         super(`${config.apiPath}/investor`);
     }
 
-    public getInvestor(investorId?: number): AxiosPromise<Model.PlainTrackedObject<Investor>> {
+    public getInvestor(investorId: number): AxiosPromise<Model.PlainTrackedObject<Investor>> {
         return this.axios.get(`${this.apiPath}/GetInvestor/${investorId}`);
     }
 
-    public changeCellNo(CellNo: string): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}/ChangeCellNo`, CellNo);
+    public changeCellNo(CellNo: string, investorId: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
+        return this.axios.post(`${this.apiPath}/ChangeCellNo?investorId=${investorId}`, CellNo);
     }
 
-    public beginChangeOTPMethod(communicationPreferenceTypeID: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}/begin-change-otp-method/${communicationPreferenceTypeID}`);
+    public beginChangeOTPMethod(communicationPreferenceTypeID: number, investorId: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
+        return this.axios.post(`${this.apiPath}/begin-change-otp-method/${communicationPreferenceTypeID}/${investorId}`);
     }
 
-    public endChangeOTPMethod(otp: string): AxiosPromise<string> {
-        return this.axios.post(`${this.apiPath}/end-change-otp-method`, otp, { headers: { 'Content-Type': 'application/json' }});
+    public endChangeOTPMethod(otp: string, investorId: number): AxiosPromise<string> {
+        return this.axios.post(`${this.apiPath}/end-change-otp-method/${investorId}`, otp, { headers: { 'Content-Type': 'application/json' }});
     }
 
-    public verifyCellNo(OTP: string): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}/VerifyCellNo`, OTP);
+    public verifyCellNo(OTP: string, investorId: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
+        return this.axios.post(`${this.apiPath}/VerifyCellNo/${investorId}`, OTP);
     }
 
     public checkIDNumber(investorId: number, idNo: string): AxiosPromise<IDCheckResult> {
@@ -128,8 +128,8 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
         return this.axios.put(`${this.apiPath}/PutInvestor`, InvestorModel);
     }
 
-    public getInvestorAddressDetails(): AxiosPromise<Model.PlainTrackedObject<InvestorAddressDetail>> {
-        return this.axios.get(`${this.apiPath}/get-investor-address-details`);
+    public getInvestorAddressDetails(investorId: number): AxiosPromise<Model.PlainTrackedObject<InvestorAddressDetail>> {
+        return this.axios.get(`${this.apiPath}/get-investor-address-details?investorId=${investorId}`);
     }
 
     public updateInvestorAddressDetail(InvestorAddressDetail: Model.PlainObject<UpdateAddressCommand>): AxiosPromise<void> {

@@ -14,12 +14,12 @@ export interface IPortfolioApiClient {
     /**
      * Returns a single Portfolio based on the PortfolioTypeID supplied.
      */
-    getPortfolio(PortfolioTypeID: number): AxiosPromise<Model.PlainTrackedObject<Portfolio>>;
+    getPortfolio(PortfolioTypeID: number, investorId: number): AxiosPromise<Model.PlainTrackedObject<Portfolio>>;
 
     /**
      * Returns all Portfolios for the Logged in Investor.
      */
-    getPortfolioList(): AxiosPromise<Array<Model.PlainTrackedObject<Portfolio>>>;
+    getPortfolioList(investorId: number): AxiosPromise<Array<Model.PlainTrackedObject<Portfolio>>>;
 
     /**
      * Creates a new Portfolio of the Portfolio Type specified in the request.
@@ -40,7 +40,7 @@ export interface IPortfolioApiClient {
      * Creates a new Portfolio of the Portfolio Type specified in the request.
      * And then populates the portfolio's Terms Accepted Date.
      */
-    portfolioOpenAndSign(model: Model.PartialPlainObject<PortfolioSign>): AxiosPromise<void>;
+    portfolioOpenAndSign(model: Model.PartialPlainObject<PortfolioSign>, investorId: number): AxiosPromise<void>;
 
     /**
     * Method used to create new portfolio for an investor.
@@ -50,14 +50,14 @@ export interface IPortfolioApiClient {
     /**
      * Returns the specified Portfolio's balance from Global based on the PortfolioTypeID supplied.
      */
-    getPortfolioBalance(portfolioTypeId: number, investorId?: number): AxiosPromise<Model.PlainTrackedObject<PortfolioBalance>>;
+    getPortfolioBalance(portfolioTypeId: number, investorId: number): AxiosPromise<Model.PlainTrackedObject<PortfolioBalance>>;
 
     getGraphData(portfolioTypeId: number, criteria: Model.PartialPlainNonTrackedObject<GraphDataCriteria>): AxiosPromise<Model.PlainTrackedObject<GraphData>>;
 
     /**
      * Creates a new Portfolio of the Portfolio Type specified in the request.
      */
-    signPortfolio(RequiresInvestmentAdvice: boolean): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
+    signPortfolio(RequiresInvestmentAdvice: boolean, investorId: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 }
 
 @injectable()
@@ -67,12 +67,12 @@ export default class PortfolioApiClient extends Data.ApiClientBase implements IP
         super(`${config.apiPath}/portfolio`);
     }
 
-    public getPortfolio(PortfolioTypeID: number): AxiosPromise<Model.PlainTrackedObject<Portfolio>> {
-        return this.axios.get(`${this.apiPath}?PortfolioTypeID=${PortfolioTypeID}`);
+    public getPortfolio(PortfolioTypeID: number, investorId: number): AxiosPromise<Model.PlainTrackedObject<Portfolio>> {
+        return this.axios.get(`${this.apiPath}?PortfolioTypeID=${PortfolioTypeID}&investorId=${investorId}`);
     }
 
-    public getPortfolioList(): AxiosPromise<Array<Model.PlainTrackedObject<Portfolio>>> {
-        return this.axios.get(`${this.apiPath}/portfolio-list`);
+    public getPortfolioList(investorId: number): AxiosPromise<Array<Model.PlainTrackedObject<Portfolio>>> {
+        return this.axios.get(`${this.apiPath}/portfolio-list?investorId=${investorId}`);
     }
 
     public postPortfolio(Model: Model.PartialPlainObject<PostPortfolio>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
@@ -87,24 +87,23 @@ export default class PortfolioApiClient extends Data.ApiClientBase implements IP
         return this.axios.put(`${this.apiPath}/reinvest`, Model);
     }
 
-    public portfolioOpenAndSign(model: Model.PartialPlainObject<PortfolioSign>): AxiosPromise<void> {
-        return this.axios.post(`${this.apiPath}/open-signed`, model);
+    public portfolioOpenAndSign(model: Model.PartialPlainObject<PortfolioSign>, investorId: number): AxiosPromise<void> {
+        return this.axios.post(`${this.apiPath}/open-signed?investorId=${investorId}`, model);
     }
 
     public portfolioOpen(PortfolioSign: Model.PlainObject<PortfolioSign>): AxiosPromise<Model.PlainObject<APIResponse>> {
         return this.axios.post(`${this.apiPath}/open-portfolio`, PortfolioSign)
     }
 
-    public getPortfolioBalance(portfolioTypeId: number, investorId?: number): AxiosPromise<Model.PlainTrackedObject<PortfolioBalance>> {
-        const url = investorId ? `${this.apiPath}/balance/${portfolioTypeId}/${investorId}` : `${this.apiPath}/balance/${portfolioTypeId}`;
-        return this.axios.get(url);
+    public getPortfolioBalance(portfolioTypeId: number, investorId: number): AxiosPromise<Model.PlainTrackedObject<PortfolioBalance>> {
+        return this.axios.get(`${this.apiPath}/balance/${portfolioTypeId}/${investorId}`);
     }
 
     public getGraphData(portfolioTypeId: number, criteria: Model.PartialPlainNonTrackedObject<GraphDataCriteria>): AxiosPromise<Model.PlainTrackedObject<GraphData>> {
         return this.axios.get(`${this.apiPath}/graph-data/${portfolioTypeId}?${Utils.getQueryString(criteria)}`);
     }
 
-    public signPortfolio(RequiresInvestmentAdvice: boolean): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}/sign-portfolio?RequiresInvestmentAdvice=${RequiresInvestmentAdvice}`)
+    public signPortfolio(RequiresInvestmentAdvice: boolean, investorId: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
+        return this.axios.post(`${this.apiPath}/sign-portfolio?RequiresInvestmentAdvice=${RequiresInvestmentAdvice}&investorId=${investorId}`)
     }
 }

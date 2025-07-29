@@ -28,7 +28,8 @@ export enum InfoPanelView {
 @NeoModel
 export default class AccountInformationVM extends Views.ViewModelBase {
 
-    constructor(public readonly investorId: number,
+    constructor(
+        public readonly investorId: number,
         public appInvestorData: AppInvestorData,
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
         public currentInvestorService = AppService.get(Types.Services.CurrentInvestorService),
@@ -94,8 +95,8 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     public async beginEditAddress(taskRunner?: ITaskRunner) {
 
         await this.ensureInvestor(taskRunner ?? this.taskRunner);
-
         this.editAddress = new UpdateAddressCommand(this.investorId, this.investor!.addressDetails.clone());
+
         this.beginHideInfoPanel();
     }
 
@@ -226,7 +227,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
             if (this.newInvestmentCommand) {
                 const accountName = EnumHelper.getItemMetadata(PortfolioType, this.newInvestmentCommand.portfolioTypeID).display;
 
-                await this.portfolioApiClient.portfolioOpenAndSign(this.newInvestmentCommand.toJSObject());
+                await this.portfolioApiClient.portfolioOpenAndSign(this.newInvestmentCommand.toJSObject(), this.investorId);
                 this.notifications.addSuccess("Open account", `Your ${accountName} account has been opened.`, NotificationDuration.Standard);
 
                 if (this.appInvestorData?.investor) {

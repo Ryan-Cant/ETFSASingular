@@ -46,7 +46,7 @@ namespace ET.Api.Controllers
           UserName = identity.Name,
           Administrator = identity.IsAdministrator,
           FullName = identity.UserNameReadable,
-          InvestorID = identity.InvestorID,
+          InvestorID = identity.PrincipalInvestorID,
           EmailAddress = identity.EmailAddress,
           CellNo = identity.InvestorCellNo,
           OTPType = identity.OTPType
@@ -56,12 +56,6 @@ namespace ET.Api.Controllers
         {
           // This must always be the investor linked to the user.
           loginResult.Investor = InvestorQueryService.GetInvestorLookup(loginResult.InvestorID.Value);
-
-          if (loginResult.Investor.InvestorStatusID == (int)Lib.CommonData.Enums.InvestorStatus.ReadyToInvest)
-          {
-            // Map the investors portfolios to global api contract ids for use in future api calls.
-            Lib.API.GlobalAPI.Contract.CreateContractMapping(identity);
-          }
         }
 
         return loginResult;
@@ -102,7 +96,6 @@ namespace ET.Api.Controllers
     {
       try
       {
-
         var Reg = new Registration();
         APIHelpers.BuildObjectFromModel(Reg, RegisterModel);
 
@@ -353,9 +346,11 @@ namespace ET.Api.Controllers
     /// </summary>
     [HttpPost]
     [Route("send-otp")]
-    public void SendOTP()
+    public void SendOTP(int investorId)
     {
-      var investor = Investor.GetInvestor();
+      ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
+
+      var investor = Investor.GetInvestor(investorId, FetchChildren: true);
 
       Lib.Integration.InvestorIntegration.SendOTP(investor);
     }

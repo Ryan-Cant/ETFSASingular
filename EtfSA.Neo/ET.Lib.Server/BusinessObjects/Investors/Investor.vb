@@ -769,20 +769,11 @@ Namespace Investors
       SetProperty(InvestorStatusIDProperty, InvestorStatusID)
     End Sub
 
-    Public Shared Sub UpdateInvestorStatusHistory(Optional InvestorID As Integer? = Nothing)
+    Public Shared Sub UpdateInvestorStatusHistory(InvestorID As Integer)
 
-      Dim resolvedInvestorID As Integer? = Security.ETWebSecurity.CurrentIdentity?.InvestorID
-      If resolvedInvestorID Is Nothing Then
-        resolvedInvestorID = InvestorID
-      ElseIf InvestorID IsNot Nothing Then
-        Throw New Exception("InvestorID cannot be passed in when the current user is logged in.")
-      End If
-
-      If resolvedInvestorID IsNot Nothing Then
-        Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
-        cProc.Parameters.AddWithValue("@InvestorID", resolvedInvestorID)
-        cProc.Execute()
-      End If
+      Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
+      cProc.Parameters.AddWithValue("@InvestorID", InvestorID)
+      cProc.Execute()
 
     End Sub
 
@@ -1265,18 +1256,6 @@ Namespace Investors
 
     End Function
 
-    Public Shared Function GetInvestor() As Investor
-
-      Return GetInvestor(Security.ETWebSecurity.CurrentIdentity.InvestorID)
-
-    End Function
-
-    Public Shared Function GetInvestorNoChildren() As Investor
-
-      Return GetInvestor(Security.ETWebSecurity.CurrentIdentity.InvestorID, FetchChildren:=False)
-
-    End Function
-
     Protected Overrides Sub OnCreate()
 
       'This is called when a new object is created
@@ -1425,7 +1404,7 @@ Namespace Investors
     Protected Overrides Sub InsertUpdate(cm As SqlCommand)
       MyBase.InsertUpdate(cm)
 
-      UpdateInvestorStatusHistory()
+      UpdateInvestorStatusHistory(Me.InvestorID)
 
     End Sub
 
