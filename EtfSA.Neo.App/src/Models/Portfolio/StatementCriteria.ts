@@ -3,7 +3,6 @@ import { Attributes, DateUtils, Misc, NeoModel, Rules, Validation, ValueObject }
 @NeoModel
 export default class StatementCriteria extends ValueObject {
 
-    @Rules.Required()
     public investorId: number = 0;
 
     @Rules.Required()

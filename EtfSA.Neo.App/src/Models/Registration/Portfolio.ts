@@ -70,6 +70,8 @@ export class PortfolioReinvestDividends extends ModelBase {
 
     public reinvestDividends: boolean = false;
 
+    public investorID: number = 0;
+
     // Client only properties / methods
 
     protected addBusinessRules(rules: Validation.Rules<this>) {

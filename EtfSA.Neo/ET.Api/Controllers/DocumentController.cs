@@ -23,10 +23,12 @@
     /// <returns>Document id.</returns>
     [HttpPost]
     [Route("investor-document")]
-    public async Task<int> UploadInvestorDocument()
+    public async Task<int> UploadInvestorDocument([FromUri] int investorId)
     {
+      ET.Lib.Security.ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
+
       var document = await this.ConvertUploadedFileToSingularDocument<InvestorDocumentFile>().ConfigureAwait(false);
-      document.InvestorId = ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID ?? throw new InvalidDomainOperationException("Investor linked user requred.");
+      document.InvestorId = investorId;
 
       var documentId = document.Save().DocumentID;
 
@@ -36,27 +38,26 @@
     /// <summary>
     /// Gets an investor document.
     /// </summary>
-    /// <param name="documentId"></param>
     /// <returns></returns>
     [HttpGet]
     [Route("investor-document")]
-    public HttpResponseMessage GetInvestorDocument([FromUri] Models.Enums.DocumentType documentType)
+    public HttpResponseMessage GetInvestorDocument([FromUri] Models.Enums.DocumentType documentType, [FromUri] int investorId)
     {
-      var investorId = ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID ?? throw new InvalidDomainOperationException("Investor linked user requred.");
+      ET.Lib.Security.ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
 
       var file = Models.Investors.InvestorFile.FetchLatest(investorId, documentType);
 
       return ConvertDocumentToResponse(file.Document, file.DocumentName, isAttachment: true, false);
     }
-
-    [HttpGet]
-    [Route("investor-document")]
+    
     /// <summary>
     /// Gets an investor document by ID
     /// </summary>
-    public HttpResponseMessage GetInvestorDocumentById([FromUri] int documentID)
+    [HttpGet]
+    [Route("investor-document")]
+    public HttpResponseMessage GetInvestorDocumentById([FromUri] int documentID, [FromUri] int investorId)
     {
-      var investorId = ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID ?? throw new InvalidDomainOperationException("Investor linked user requred.");
+      ET.Lib.Security.ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
 
       var file = Models.Investors.InvestorFile.FetchDocument(investorId, documentID, (int)DocumentType.Investor);
 
@@ -204,11 +205,13 @@
     /// </summary>
     [HttpGet]
     [Route("investor-document")]
-    public HttpResponseMessage GetTradeDebitOrderMandateDocument([FromUri] string ContractNo, string selfLink)
+    public HttpResponseMessage GetTradeDebitOrderMandateDocument([FromUri] string ContractNo, string selfLink, int investorId)
     {
+      var investorInfo = ET.Lib.Security.ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
+
       _ = selfLink == "" ? throw new Exception("self link not found") : "";
 
-      var TradeDebitOrderMandate = new ET.Reports.InvestorReports.DebitOrderMandate(ContractNo, selfLink);
+      var TradeDebitOrderMandate = new ET.Reports.InvestorReports.DebitOrderMandate(ContractNo, selfLink, investorInfo.IDNo);
 
       var ms = TradeDebitOrderMandate.GetDocumentFile(Singular.Reporting.ReportDocumentType.PDF);
 

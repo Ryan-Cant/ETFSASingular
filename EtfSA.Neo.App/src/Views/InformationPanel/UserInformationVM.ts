@@ -16,6 +16,7 @@ export default class UserInformationVM extends Views.ViewModelBase {
         private authService = AppService.get(Types.Services.AppAuthenticationService),
         private globalNotifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         private apiClient = AppService.get(Types.ApiClients.SecurityApiClient),
+        private investorService = AppService.get(Types.Services.CurrentInvestorService),
         private investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient)) {
         super();
     }
@@ -63,13 +64,13 @@ export default class UserInformationVM extends Views.ViewModelBase {
     }
 
     public confirmChangeOTPPreference() {
-        this.investorApiClient.beginChangeOTPMethod(this.otpChangeDetails!.newMethod);
+        this.investorApiClient.beginChangeOTPMethod(this.otpChangeDetails!.newMethod, this.investorService.principalInvestorData?.investor!.investorID!);
         this.otpChangeDetails!.areYouSure = true;
     }
 
     public endChangeOTPPreference() {
         this.taskRunner.run(async () => {
-            const result = await this.investorApiClient.endChangeOTPMethod(this.otpChangeDetails!.otp);
+            const result = await this.investorApiClient.endChangeOTPMethod(this.otpChangeDetails!.otp, this.investorService.principalInvestorData?.investor!.investorID!);
             if (result.data === "Success") {
                 this.userInfo!.otpType = this.otpChangeDetails!.newMethod;
                 this.userInfo!.pendingOtpType = null;

@@ -43,7 +43,7 @@ export class MandateComponentVM extends Views.ViewModelBase {
 
     public async acceptMandates() {
         return this.taskRunner.run(async () => {
-            const response = await this.portfolioApiClient.signPortfolio(this.requireInvestmentAdvice);
+            const response = await this.portfolioApiClient.signPortfolio(this.requireInvestmentAdvice, this.investorService.investorId);
             if (response.data.success) {
                 NotifyUtils.addSuccess("Mandates signed", "You have successfully signed all mandates linked to your investment profile", NotificationDuration.Standard);
                 this.investorService.investorData!.investor!.investorStatusID = RegistrationState.Mandate;
