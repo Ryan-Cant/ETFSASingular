@@ -282,6 +282,8 @@
 
           If Singular.Security.HasAccess("Maintenance.Linked Investors") Then
             With .AddTab("Linked Investors")
+
+              .Helpers.HTMLTag("h3").Text = Function(c) "Investors linked to " & If(c.SelectedInvestor IsNot Nothing, c.SelectedInvestor.FirstName & " " & c.SelectedInvestor.Surname, "")
               With .Helpers.TableFor(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor, False, False)
                 With .AddChildTable(Of ET.Lib.Investors.InvestorLink)(Function(c) c.InvestorLinkList, False, False)
                   .FirstRow.AddReadOnlyColumn(Function(c) c.LinkedFirstName)
@@ -297,9 +299,45 @@
                     .Style.PaddingAll("1px")
                     .Style.TextAlign = Singular.Web.TextAlign.center
 
+                    With .Helpers.LinkFor(Function(c) "InvestorEdit.aspx?id=" & c.LinkedInvestorID, , , , Singular.Web.LinkTargetType._blank)
+                      .Style("text-decoration") = "none"
+                      .Helpers.Button("View Investor", Singular.Web.ButtonMainStyle.Default, Singular.Web.ButtonSize.Tiny, Singular.Web.FontAwesomeIcon.eye).PostBackType = Singular.Web.PostBackType.None
+                    End With
+
                     With .Helpers.Button("Mark as Active/Inactive", Singular.Web.ButtonMainStyle.Warning, Singular.Web.ButtonSize.ExtraSmall, Singular.Web.FontAwesomeIcon.cog)
                       .Style.MarginI(, , , 10)
                       .ClickJS = "InactiveDate() == null ? InactiveDate(new Date()) : InactiveDate(null)"
+                    End With
+                  End With
+                End With
+              End With
+
+              With .Helpers.Button("Link Investor", Singular.Web.ButtonMainStyle.Info, Singular.Web.ButtonSize.Small, Singular.Web.FontAwesomeIcon.userPlus)
+                .AddBinding(Singular.Web.KnockoutBindingString.click, "LinkNewInvestor()")
+                .Style.Margin("15px", "0", "0", "0")
+              End With
+
+              With .Helpers.DivC("gap")
+              End With
+              .Helpers.HTMLTag("h3").Text = Function(c) "" & If(c.SelectedInvestor IsNot Nothing, c.SelectedInvestor.FirstName & " " & c.SelectedInvestor.Surname + " Is Linked To:", "")
+              With .Helpers.TableFor(Of ET.Lib.Investors.Investor)(Function(c) c.SelectedInvestor, False, False)
+                With .AddChildTable(Of ET.Lib.Investors.ROInvestorLinkedTo)(Function(c) c.ROInvestorLinkedToList, False, False)
+                  .FirstRow.AddReadOnlyColumn(Function(c) c.LinkedFirstName)
+                  .FirstRow.AddReadOnlyColumn(Function(c) c.LinkedSurname)
+                  .FirstRow.AddReadOnlyColumn(Function(c) c.LinkedIDNo)
+                  .FirstRow.AddReadOnlyColumn(Function(c) c.Capacity)
+                  .FirstRow.AddReadOnlyColumn(Function(c) c.IsAuthorisedPerson)
+                  .FirstRow.AddReadOnlyColumn(Function(c) c.IsMember)
+                  .FirstRow.AddReadOnlyColumn(Function(c) c.IsControllingMember)
+                  .FirstRow.AddReadOnlyColumn(Function(c) c.OwnershipPercentage)
+                  .FirstRow.AddReadOnlyColumn(Function(c) c.InactiveDate)
+                  With .FirstRow.AddColumn
+                    .Style.PaddingAll("1px")
+                    .Style.TextAlign = Singular.Web.TextAlign.center
+
+                    With .Helpers.LinkFor(Function(c) "InvestorEdit.aspx?id=" & c.InvestorID, , , , Singular.Web.LinkTargetType._blank)
+                      .Style("text-decoration") = "none"
+                      .Helpers.Button("View Investor", Singular.Web.ButtonMainStyle.Default, Singular.Web.ButtonSize.Tiny, Singular.Web.FontAwesomeIcon.eye).PostBackType = Singular.Web.PostBackType.None
                     End With
                   End With
                 End With
