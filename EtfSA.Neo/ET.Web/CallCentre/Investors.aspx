@@ -299,7 +299,7 @@
                     .Style.PaddingAll("1px")
                     .Style.TextAlign = Singular.Web.TextAlign.center
 
-                    With .Helpers.LinkFor(Function(c) "InvestorEdit.aspx?id=" & c.LinkedInvestorID, , , , Singular.Web.LinkTargetType._blank)
+                    With .Helpers.LinkFor(Function(c) "Investors.aspx?id=" & c.LinkedInvestorID, , , , Singular.Web.LinkTargetType._blank)
                       .Style("text-decoration") = "none"
                       .Helpers.Button("View Investor", Singular.Web.ButtonMainStyle.Default, Singular.Web.ButtonSize.Tiny, Singular.Web.FontAwesomeIcon.eye).PostBackType = Singular.Web.PostBackType.None
                     End With
@@ -335,7 +335,7 @@
                     .Style.PaddingAll("1px")
                     .Style.TextAlign = Singular.Web.TextAlign.center
 
-                    With .Helpers.LinkFor(Function(c) "InvestorEdit.aspx?id=" & c.InvestorID, , , , Singular.Web.LinkTargetType._blank)
+                    With .Helpers.LinkFor(Function(c) "Investors.aspx?id=" & c.InvestorID, , , , Singular.Web.LinkTargetType._blank)
                       .Style("text-decoration") = "none"
                       .Helpers.Button("View Investor", Singular.Web.ButtonMainStyle.Default, Singular.Web.ButtonSize.Tiny, Singular.Web.FontAwesomeIcon.eye).PostBackType = Singular.Web.PostBackType.None
                     End With

@@ -25,6 +25,16 @@ Public Class InvestorEdit
     Protected Overrides Sub Setup()
       MyBase.Setup()
 
+      Dim InvestorID As Integer?
+
+      If Page.Request.QueryString("id") IsNot Nothing Then
+        InvestorID = Page.Request.QueryString("id")
+      End If
+
+      If InvestorID IsNot Nothing Then
+        SelectedInvestor = InvestorList.GetInvestorList(InvestorID).First()
+      End If
+
       HasUserInactivityRole = Singular.Security.HasAccess("Call Centre Admin.User Inactivity")
 
       ClientDataProvider.AddDataSource(Of ET.Lib.Maintenance.PortfolioTypeList)(Singular.DataAnnotations.DropDownWeb.SourceType.CommonData)
