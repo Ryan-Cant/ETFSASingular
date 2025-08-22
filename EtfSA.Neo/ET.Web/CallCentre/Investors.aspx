@@ -3,7 +3,6 @@
   <%= Singular.Web.Scripts.RenderScriptGroup(Singular.Web.Scripts.ScriptGroupType.SGrid.ToString)%>
   <%= Singular.Web.CSSFile.IncludeSGridStyles()%>
   <style type="text/css">
-
     div.row span.display {
       border: 1px solid #e5e5e5;
       border-radius: 2px;
@@ -74,7 +73,6 @@
       width: 157px;
       margin-right:14px;
     }
-
   </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
@@ -88,6 +86,17 @@
 
       h.MessageHolder()
 
+      With h.Div
+        .Style.FloatLeft()
+
+        If Singular.Misc.InSafe(ET.Lib.Security.ETWebSecurity.CurrentIdentity.AuthenticationType) Then
+          With .Helpers.FindScreen(Of ET.Lib.Investors.ROInvestorSearchList)("Find", "Find Investor", , , , , "PreFetchInvestor", "FetchInvestor")
+            .Button.ButtonSize = Singular.Web.ButtonSize.Small
+            .Dialog.CriteriaGroup.AddClass("Container3")
+          End With
+        End If
+
+      End With
       With h.FieldSet("Find")
         .Helpers.LabelFor(Function(c) c.InvestorCriteria.FirstName)
         .Helpers.EditorFor(Function(c) c.InvestorCriteria.FirstName).Style.MarginVH(0, 8)
@@ -347,8 +356,11 @@
 
         End With
       End With
+
+      h.SearchDialog(Of ET.Lib.Investors.ROInvestorSearchList.CriteriaBase)("Link Investor")
+
     End Using
-    %>
+  %>
 
   <script type="text/javascript">
 
@@ -453,6 +465,51 @@
         Singular.ContextMenu.Hide();
         ViewModel.SelectedInvestor().Inactive(item.Key);
       });
+    }
+
+    function PreFetchInvestor(obj) {
+      ViewModel.ROInvestorSearchListCriteria();
+      obj.FindDialog.width(900);
+    }
+
+    function FetchInvestor(ID, Obj, Dlg) {
+
+      if (Dlg) Dlg.dialog('close');
+
+      ViewModel.CallServerMethod('GetInvestorFull', { InvestorID: ID, ShowLoadingBar: true }, function (data) {
+        // new full fetch
+        ViewModel.SelectedInvestor.Set(data.Investor);
+        ViewModel.HasUserInactivityRole(data.HasUserInactivityRole);
+
+        ViewModel.TabIndex(0);
+
+        if (ViewModel.SelectedInvestor().Task() != null) {
+          let task = ViewModel.SelectedInvestor().Task();
+          EnableTaskStatusField(
+            task,
+            ClientData.TaskStatusSubTypeList.find(c => c.TaskStatusSubTypeID === task.TaskStatusSubTypeID())
+          )
+        }
+      }, true);
+    }
+
+    function LinkNewInvestor() {
+
+      Singular.ShowScreenFind(ViewModel, ViewModel.ROInvestorSearchListCriteria, 'ROInvestorSearchListFind', false, false, function () {
+        // pre request
+        ViewModel.ROInvestorSearchListCriteria();
+      }, false, function (ID, Obj, Dlg) {
+        // on row select
+        Dlg.dialog('close');
+        var il = ViewModel.SelectedInvestor().InvestorList.AddNew();
+        il.FirstName(Obj.FirstName);
+        il.Surname(Obj.Surname);
+        il.Email(Obj.Email);
+        il.CellNo(Obj.CellNo);
+        il.IDNo(Obj.IDNo);
+        il.InvestorTypeName(Obj.InvestorTypeName);
+      });
+
     }
 
   </script>
