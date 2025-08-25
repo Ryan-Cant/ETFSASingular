@@ -501,13 +501,12 @@
       }, false, function (ID, Obj, Dlg) {
         // on row select
         Dlg.dialog('close');
-        var il = ViewModel.SelectedInvestor().InvestorList.AddNew();
-        il.FirstName(Obj.FirstName);
-        il.Surname(Obj.Surname);
-        il.Email(Obj.Email);
-        il.CellNo(Obj.CellNo);
-        il.IDNo(Obj.IDNo);
-        il.InvestorTypeName(Obj.InvestorTypeName);
+        var il = ViewModel.SelectedInvestor().InvestorLinkList.AddNew();
+        il.InvestorID(ViewModel.SelectedInvestor().InvestorID());
+        il.LinkedInvestorID(Obj.InvestorID);
+        il.LinkedFirstName(Obj.FirstName);
+        il.LinkedSurname(Obj.Surname);
+        il.LinkedIDNo(Obj.IDNo);
       });
 
     }

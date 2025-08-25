@@ -104,9 +104,8 @@ Namespace Investors
         LoadProperty(SurnameProperty, .GetString(2))
         LoadProperty(EmailAddressProperty, .GetString(3))
         LoadProperty(CellNoProperty, .GetString(4))
-        LoadProperty(InvestorTypeIDProperty, .GetString(5))
+        LoadProperty(IDNoProperty, .GetString(5))
         LoadProperty(InvestorTypeNameProperty, .GetString(6))
-        LoadProperty(IDNoProperty, .GetString(7))
       End With
     End Sub
 

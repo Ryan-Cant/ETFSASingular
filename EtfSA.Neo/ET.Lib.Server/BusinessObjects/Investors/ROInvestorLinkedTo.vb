@@ -178,17 +178,6 @@ Namespace Investors
       End Get
     End Property
 
-    Public Shared ReadOnly IDNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.IDNo, "ID Number", String.Empty)
-    ''' <summary>
-    ''' Gets the id no of the investor
-    ''' </summary>
-    ''' <returns></returns>
-    <Display(Name:="ID Number", Description:="")>
-    Public ReadOnly Property IDNo() As String
-      Get
-        Return GetProperty(IDNoProperty)
-      End Get
-    End Property
 #End Region
 
 #Region " Methods "
@@ -236,7 +225,6 @@ Namespace Investors
         LoadProperty(LinkedFirstNameProperty, .GetValue(11))
         LoadProperty(LinkedSurnameProperty, .GetValue(12))
         LoadProperty(LinkedIDNoProperty, .GetValue(13))
-        LoadProperty(IDNoProperty, .GetValue(14))
       End With
 
       BusinessRules.CheckRules()
