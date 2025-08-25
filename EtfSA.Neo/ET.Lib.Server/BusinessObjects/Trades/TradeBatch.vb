@@ -127,17 +127,6 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared InvestorIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorID, "Investor", Nothing)
-    ''' <summary>
-    ''' Gets and sets the Investor value
-    ''' </summary>
-    <Display(Name:="Investor"), Browsable(False)>
-    Public ReadOnly Property InvestorID() As Integer
-      Get
-        Return GetProperty(InvestorIDProperty)
-      End Get
-    End Property
-
     Public Shared FailedSubmissionCountProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.FailedSubmissionCount, "Failed Submission Count", 0)
     ''' <summary>
     ''' Gets and sets the Submission Count value
@@ -151,6 +140,8 @@ Namespace Trades
         SetProperty(FailedSubmissionCountProperty, Value)
       End Set
     End Property
+
+    Public Property InvestorID As Integer
 
 #End Region
 
@@ -248,7 +239,7 @@ Namespace Trades
       With AddWebRule(PortfolioIDProperty)
         .ServerRuleFunction = Function(c)
                                 If c IsNot Nothing Then
-                                  If Integration.InvestorIntegration.CheckReadyToInvest(Me.InvestorID) Then
+                                  If Integration.InvestorIntegration.CheckReadyToInvest(c.InvestorID) Then
                                     Return ""
                                   Else
                                     Return "Investor FICA status incomplete, this is required in order to process a trade."
@@ -304,7 +295,7 @@ Namespace Trades
           LoadProperty(CreatedDateProperty, .GetSmartDate(6))
           LoadProperty(CancelledDateTimeProperty, .GetValue(7))
           LoadProperty(CancelledReasonProperty, .GetString(8))
-          LoadProperty(InvestorIDProperty, .GetInt32(9))
+          InvestorID = .GetInt32(9)
           LoadProperty(FailedSubmissionCountProperty, .GetInt32(10))
         End With
       End Using
