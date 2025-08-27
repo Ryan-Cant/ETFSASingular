@@ -275,6 +275,7 @@ Namespace Trades
       Dim obj = DataPortal.CreateChild(Of RecurringTradeRequest)()
 
       With obj
+        .InvestorID = RecurringTradeRequest.InvestorID
         .PortfolioID = RecurringTradeRequest.PortfolioID
         .DebitOrderFrequencyID = RecurringTradeRequest.DebitOrderFrequencyID
         .EscalationPercentage = RecurringTradeRequest.EscalationPercentage

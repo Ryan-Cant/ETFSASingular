@@ -279,6 +279,7 @@ Namespace Integration
 
             .EndDate = Nothing
             .StartDate = Nothing
+            .InvestorID = Portfolio.InvestorID
             .PortfolioID = Portfolio.PortfolioID
             .DebitOrderDay = DebitOrderDay
             .DebitOrderFrequencyID = CommonData.Enums.DebitOrderFrequency.Monthly
