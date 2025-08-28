@@ -239,6 +239,7 @@ Namespace Integration
 
                 If activeContribution IsNot Nothing Then
                   With rtrl.AddNew()
+                    .InvestorID = Portfolio.InvestorID
                     .DebitOrderDay = Integer.Parse(activeContribution.contribution_day)
                     .PortfolioID = Portfolio.PortfolioID
                     .SourceOfFundsAdditionalInfo = String.Empty
@@ -278,6 +279,7 @@ Namespace Integration
 
             .EndDate = Nothing
             .StartDate = Nothing
+            .InvestorID = Portfolio.InvestorID
             .PortfolioID = Portfolio.PortfolioID
             .DebitOrderDay = DebitOrderDay
             .DebitOrderFrequencyID = CommonData.Enums.DebitOrderFrequency.Monthly
@@ -347,7 +349,7 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function DownloadDebitOrderTradeMandate(SelfLink As String, Optional IDNo As String = "") As DataSet
+    Public Shared Function DownloadDebitOrderTradeMandate(SelfLink As String, IDNo As String) As DataSet
       Dim Dataset = New DataSet()
       Dim ErrorMessage As String = ""
 
@@ -377,7 +379,7 @@ Namespace Integration
         Dim LocalIDNo = IDNo
 
         If LocalIDNo = "" Then
-          LocalIDNo = Investors.Investor.GetInvestor().IDNo
+          Throw New ArgumentNullException("ID number not provided")
         End If
 
         Dim InvestorData = GlobalAPI.Person.GetInvestorNameAndAddress(LocalIDNo)
@@ -548,6 +550,7 @@ Namespace Integration
           ' First Create/find batch
           Dim tb = Trades.TradeBatch.NewTradeBatch
           With tb
+            .InvestorID = Portfolio.InvestorID
             .PortfolioID = Portfolio.PortfolioID
             .PaymentMethodID = Purchase.PaymentMethodID
             .TradeTypeID = CommonData.Enums.TradeType.Purchase
@@ -590,7 +593,7 @@ Namespace Integration
           ' First Create/find batch
           Dim tb = Trades.TradeBatch.NewTradeBatch
           With tb
-
+            .InvestorID = Portfolio.InvestorID
             .PortfolioID = Portfolio.PortfolioID
             .PaymentMethodID = Nothing
             .TradeTypeID = CommonData.Enums.TradeType.Withdrawal
@@ -636,7 +639,7 @@ Namespace Integration
           ' First Create/find batch
           Dim tb = Trades.TradeBatch.NewTradeBatch
           With tb
-
+            .InvestorID = Portfolio.InvestorID
             .PortfolioID = Portfolio.PortfolioID
             .PaymentMethodID = Nothing
             .TradeTypeID = CommonData.Enums.TradeType.Switch
@@ -748,13 +751,13 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CheckReadyToInvest() As Boolean
+    Public Shared Function CheckReadyToInvest(InvestorID As Integer) As Boolean
 
       'this will only happen when running from the scheduler
       If System.Web.HttpContext.Current Is Nothing AndAlso Singular.Settings.CurrentUserID = 0 Then Return True
       If Debugger.IsAttached Then Return True
 
-      Dim Investor = Investors.Investor.GetInvestor()
+      Dim Investor = Investors.Investor.GetInvestor(InvestorID, False)
       Return (Investor.InvestorStatusID >= CommonData.Enums.InvestorStatus.FICAVerified)
 
     End Function
@@ -1413,7 +1416,7 @@ Namespace Integration
         cProc = cProc.Execute()
 
         If cProc.DataRow(0).ToString = "Success" Then
-          Dim UpdatedInvestor = Investors.Investor.GetInvestor()
+          Dim UpdatedInvestor = Investors.Investor.GetInvestor(Investor.InvestorID)
           Dim OTPPreference As Investors.InvestorCommunicationPreference = UpdatedInvestor.InvestorCommunicationPreferenceList.GetItemByType(CommonData.Enums.CommunicationTypes.OTP)
           UpdateInvestorCommunicationPreferences(UpdatedInvestor, OTPPreference.CommunicationPreferenceTypeID)
           UpdatedInvestor.TrySave(GetType(Investors.InvestorList))
@@ -1427,10 +1430,9 @@ Namespace Integration
 
     End Function
 
+    Public Shared Function GetDetailedStatementForInvestorFromGlobal(IDNo As String, PortfolioTypeID As Integer, StartDate As Date, EndDate As Date) As Singular.Documents.Document
 
-    Public Shared Function GetDetailedStatementFromGlobal(PortfolioTypeID As Integer, StartDate As Date, EndDate As Date) As Singular.Documents.Document
-
-      Dim Contract = GetContractSummary(PortfolioTypeID)
+      Dim Contract = GetContractSummary(IDNo, PortfolioTypeID)
 
       Return GetDetailedStatementFromGlobal(Contract.id, PortfolioTypeID, StartDate, EndDate)
 
@@ -1797,10 +1799,6 @@ Namespace Integration
       Return Investors.PortfolioList.GetPortfolioList(Guid.Parse(guidString)).GetItem(Guid.Parse(guidString))
     End Function
 
-    Public Shared Function GetPortfolioObject(PortfolioTypeID As Integer) As Investors.Portfolio
-      Return Investors.PortfolioList.GetPortfolioList().Where(Function(f) f.PortfolioTypeID = PortfolioTypeID).FirstOrDefault
-    End Function
-
     Public Shared Function GetPortfolioObject(PortfolioTypeID As Integer, InvestorID As Integer) As Investors.Portfolio
       Return Investors.PortfolioList.GetPortfolioList(InvestorID, Nothing).Where(Function(f) f.PortfolioTypeID = PortfolioTypeID).FirstOrDefault
     End Function
@@ -1810,7 +1808,7 @@ Namespace Integration
       Try
         If Investor.InvestorStatusID = 8 Then
           Dim cProc As New Singular.CommandProc("[CmdProcs].[cmdInsInvestorStatusHistory]")
-          cProc.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
+          cProc.Parameters.AddWithValue("@InvestorID", Investor.InvestorID)
           'cProc.FetchType = CommandProc.FetchTypes.DataRow
           cProc = cProc.Execute()
         Else

@@ -48,6 +48,5 @@
     /// Determines if the controller should only send the verification email.
     /// </summary>
     public bool SendEmailOnly { get; set; }
-
   }
 }

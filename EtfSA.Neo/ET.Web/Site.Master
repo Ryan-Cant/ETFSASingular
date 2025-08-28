@@ -20,7 +20,9 @@
       <div class="header">
         <div class="title">
           <%--<h1>CoreShares</h1>--%>
-          <img src="<%=VirtualPathUtility.ToAbsolute("~/Images/et-fsa-logo.png")%>" alt ="etfSALogo" style ="margin : 20px" class="app-logo" />
+          <a href="<%=VirtualPathUtility.ToAbsolute("~/Default.aspx")%>">
+            <img src="<%=VirtualPathUtility.ToAbsolute("~/Images/et-fsa-logo.png")%>" alt="etfSALogo" style="margin: 20px" class="app-logo" />
+          </a>
         </div>
 
         <%-- Logged In Status --%>

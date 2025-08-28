@@ -52,7 +52,7 @@ export interface ISecurityApiClient {
     /** 
      * Sends an otp to the logged in investor.
      */
-    sendOTP(): AxiosPromise;
+    sendOTP(investorId: number): AxiosPromise;
 
     /**
      * Method to verify OTP.
@@ -110,8 +110,8 @@ export default class SecurityApiClient extends Data.ApiClientBase implements ISe
         return this.axios.post(`${this.apiPath}/change-password`, passwordDetails);
     }
 
-    public sendOTP(): AxiosPromise {
-        return this.axios.post(`${this.apiPath}/send-otp`);
+    public sendOTP(investorId: number): AxiosPromise {
+        return this.axios.post(`${this.apiPath}/send-otp?investorId=${investorId}`);
     }
 
     public checkRegistrationOTPVerification(OTPRegistrationVerification: Model.PartialPlainObject<OTPRegistrationVerification>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {

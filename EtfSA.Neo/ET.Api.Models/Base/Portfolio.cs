@@ -44,6 +44,11 @@
     /// Unique Portfolio Type Identifier from the Portfolio Types list.
     /// </summary>
     public int PortfolioTypeID { get; set; }
+
+    /// <summary>
+    /// The Investor ID representing the current selected investor
+    /// </summary>
+    public int InvestorID { get; set; }
   }
 
   public class PortfolioReinvestDividends : APIModelBase
@@ -57,5 +62,10 @@
     /// Users decision on whether or not to reinvest their dividends
     /// </summary>
     public bool ReinvestDividends { get; set; }
+
+    /// <summary>
+    /// The Investor ID representing the current selected investor
+    /// </summary>
+    public int InvestorID { get; set; }
   }
 }

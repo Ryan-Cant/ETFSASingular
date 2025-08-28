@@ -221,9 +221,9 @@ Namespace Investors
 
     End Function
 
-    Public Shared Function GetPoliticalSensitivity() As PoliticalSensitivity
+    Public Shared Function GetPoliticalSensitivity(investorId As Integer) As PoliticalSensitivity
 
-      Dim list As PoliticalSensitivityList = PoliticalSensitivityList.GetPoliticalSensitivityList()
+      Dim list As PoliticalSensitivityList = PoliticalSensitivityList.GetPoliticalSensitivityList(investorId)
       If list.Count = 1 Then
         Return list(0)
       Else
@@ -260,9 +260,7 @@ Namespace Investors
         LoadProperty(CreatedByProperty, If(Settings.CurrentUser IsNot Nothing, Settings.CurrentUser.UserID, 1))
 
         Dim parent = GetParent()
-        Dim investorID As Object = If(parent IsNot Nothing, parent.InvestorID,
-        If(Security.ETWebSecurity.CurrentIdentity IsNot Nothing AndAlso Not Me.IsFromKYCDD,
-            Security.ETWebSecurity.CurrentIdentity.InvestorID, InvestorIDProperty))
+        Dim investorID As Object = If(parent IsNot Nothing, parent.InvestorID, InvestorIDProperty)
 
         LoadProperty(InvestorIDProperty, investorID)
       Else

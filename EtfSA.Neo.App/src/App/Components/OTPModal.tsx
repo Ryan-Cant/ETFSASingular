@@ -41,7 +41,22 @@ export default class OTPModal extends React.Component<IOTPModalProps> {
         return (
             <div className="otp-container text-center">
                 <div className="mb-2">
-                    <strong>An OTP has been sent to your {communicationType === OtpType.Email ? `email address (${investor!.emailAddress}).` : `cellphone (${investor!.cellNo}).`}</strong>
+                    <strong>
+                        An OTP has been sent to your&nbsp;
+                        {communicationType === OtpType.Email && (
+                            <>email address ({investor!.emailAddress}).</>
+                        )}
+                        {communicationType === OtpType.CellNo && (
+                            <>cellphone ({investor!.cellNo}).</>
+                        )}
+                        {communicationType === OtpType.Both && (
+                            <>
+                                email address ({investor!.emailAddress})
+                                <br />
+                                and cellphone ({investor!.cellNo}).
+                            </>
+                        )}
+                    </strong>
                 </div>
                 <div className="center-otp-input">
                     <div className="otpInput">
@@ -72,17 +87,32 @@ export default class OTPModal extends React.Component<IOTPModalProps> {
     public resendOtp() {
         this.otpService.sendOtp();
         const investor = this.otpService.currentInvestor;
+        
         if (investor) {
             if (investor!.otpMethod === OtpType.Email) {
-                this.notifications.addPrimary("New OTP Sent", `A new OTP has been sent to your email address (${investor.emailAddress})`, NotificationDuration.Long)
-            } else {
-                this.notifications.addPrimary("New OTP Sent", `A new OTP has been sent to your cellphone (${investor.cellNo})`, NotificationDuration.Long)
+                this.notifications.addPrimary(
+                    "New OTP Sent",
+                    `A new OTP has been sent to your email address (${investor.emailAddress})`,
+                    NotificationDuration.Long
+                );
+            } else if (investor!.otpMethod === OtpType.CellNo) {
+                this.notifications.addPrimary(
+                    "New OTP Sent",
+                    `A new OTP has been sent to your cellphone (${investor.cellNo})`,
+                    NotificationDuration.Long
+                );
+            } else if (investor!.otpMethod === OtpType.Both) {
+                this.notifications.addPrimary(
+                    "New OTP Sent",
+                    `A new OTP has been sent to both your email address (${investor.emailAddress}) and cellphone (${investor.cellNo})`,
+                    NotificationDuration.Long
+                );
             }
         }
     }
 
     private getCommunicationMethod(otpMethod: number, email: string, cellNo: string) {
-        if (otpMethod === OtpType.CellNo || otpMethod === OtpType.Email) {
+        if (otpMethod === OtpType.CellNo || otpMethod === OtpType.Email || otpMethod === OtpType.Both) {
             return otpMethod;
         } else if (email !== "") {
             otpMethod = OtpType.Email;

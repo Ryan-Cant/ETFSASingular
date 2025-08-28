@@ -17,9 +17,9 @@
     [HttpGet]
     [Route("GetTaxCertificates")]
 
-    public List<InvestorDocument> GetTaxCertificates()
+    public List<InvestorDocument> GetTaxCertificates([FromUri] int investorId)
     {
-      var investorId = ET.Lib.Security.ETWebSecurity.CurrentIdentity().InvestorID ?? throw new InvalidDomainOperationException("Investor linked user requred.");
+      ET.Lib.Security.ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
 
       return GetList(ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(investorId, (int)DocumentType.TaxCertificate));
     }

@@ -140,17 +140,6 @@ Namespace Trades
       End Get
     End Property
 
-    Public Shared InvestorIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.InvestorID, "Investor", Nothing)
-    ''' <summary>
-    ''' Gets and sets the Investor value
-    ''' </summary>
-    <Display(Name:="Investor"), Browsable(False)>
-    Public ReadOnly Property InvestorID() As Integer
-      Get
-        Return GetProperty(InvestorIDProperty)
-      End Get
-    End Property
-
     Public Shared CancelSubmittedDateTimeProperty As PropertyInfo(Of DateTime?) = RegisterProperty(Of DateTime?)(Function(c) c.CancelSubmittedDateTime, "Cancel Submitted Date Time")
     ''' <summary>
     ''' Gets and sets the Submitted Date Time value
@@ -164,6 +153,8 @@ Namespace Trades
         SetProperty(CancelSubmittedDateTimeProperty, value)
       End Set
     End Property
+
+    Public Property InvestorID() As Integer
 
 #End Region
 
@@ -250,7 +241,7 @@ Namespace Trades
       With AddWebRule(PortfolioIDProperty)
         .ServerRuleFunction = Function(c)
                                 If c IsNot Nothing Then
-                                  If Integration.InvestorIntegration.CheckReadyToInvest() Then
+                                  If Integration.InvestorIntegration.CheckReadyToInvest(c.InvestorID) Then
                                     Return ""
                                   Else
                                     Return "Investor FICA status incomplete, this is required in order to process a trade."
@@ -284,6 +275,7 @@ Namespace Trades
       Dim obj = DataPortal.CreateChild(Of RecurringTradeRequest)()
 
       With obj
+        .InvestorID = RecurringTradeRequest.InvestorID
         .PortfolioID = RecurringTradeRequest.PortfolioID
         .DebitOrderFrequencyID = RecurringTradeRequest.DebitOrderFrequencyID
         .EscalationPercentage = RecurringTradeRequest.EscalationPercentage
@@ -327,7 +319,7 @@ Namespace Trades
           LoadProperty(SubmittedDateTimeProperty, .GetValue(7))
           LoadProperty(CreatedDateTimeProperty, .GetSmartDate(8))
           LoadProperty(ModifiedDateTimeProperty, .GetSmartDate(9))
-          LoadProperty(InvestorIDProperty, .GetInt32(10))
+          InvestorID = .GetInt32(10)
           LoadProperty(CancelSubmittedDateTimeProperty, .GetValue(11))
           LoadProperty(SourceOfFundsIDProperty, .GetValue(12))
           LoadProperty(SourceOfFundsAdditionalInfoProperty, .GetString(13))

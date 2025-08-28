@@ -18,9 +18,10 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
     private documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient);
     private appDataCache = AppService.get(Types.Services.AppDataCache);
     private downloadTask = AppService.get(Types.Neo.TaskRunner);
+    private investorService = AppService.get(Types.Services.CurrentInvestorService);
 
     private async downloadDocument(documentID: number) {
-        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocumentById(documentID));
+        const response = await this.downloadTask.waitFor(this.documentApiClient.getInvestorDocumentById(documentID, this.investorService.investorId));
         FileUtils.showSaveFile(response);
     }
 
@@ -40,7 +41,7 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
                                 <div className="upload-section mt-3">
                                     <label><span className="required-indicator">* </span>SARS issued document</label>
                                     <Neo.FileContext
-                                        uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl()}
+                                        uploadEndpoint={this.documentApiClient.getInvestorDocumentUploadUrl(taxDetail.investorId)}
                                         afterUpload={docId => taxDetail.documentId = docId}
                                         allowedExtensions={this.documentApiClient.allowedInvestorDocumentExtensions}
                                         taskRunnerLoadingText={"Uploading Tax Document"}>

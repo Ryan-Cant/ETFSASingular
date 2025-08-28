@@ -42,7 +42,7 @@ export class TaxDetailsEditModal extends React.Component<IAccountIdentityInfoPro
             <Neo.Modal title="Tax Details" bindModel={viewModel.meta.editTaxDetails} 
                 size="lg"
                 closeButton={false}
-                acceptButton={{ text: "Save Details", onClick: () => viewModel.saveTaxDetails()}}>
+                acceptButton={{ text: "Save Details", onClick: () => this.props.viewModel.saveTaxDetails()}}>
 
                 {(taxDetails: InvestorTaxDetail) => (
                     <div>

@@ -82,12 +82,6 @@ Namespace Investors
 
     End Sub
 
-    Public Shared Function GetInvestorDocumentList() As InvestorDocumentList
-
-      Return DataPortal.Fetch(Of InvestorDocumentList)(New Criteria())
-
-    End Function
-
     Public Shared Function GetInvestorDocumentList(InvestorID As Integer) As InvestorDocumentList
 
       Return DataPortal.Fetch(Of InvestorDocumentList)(New Criteria() With {.InvestorID = InvestorID})
@@ -127,7 +121,7 @@ Namespace Investors
             cm.CommandText = "GetProcs.getInvestorDocumentList"
 
             If Singular.Misc.IsNullNothing(crit.InvestorID, True) Then
-              cm.Parameters.AddWithValue("@InvestorID", Security.ETWebSecurity.CurrentIdentity.InvestorID)
+              Throw New ArgumentNullException("Investor not found")
             Else
               cm.Parameters.AddWithValue("@InvestorID", crit.InvestorID)
             End If
