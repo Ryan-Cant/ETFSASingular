@@ -136,7 +136,7 @@ Namespace Investors
     ''' Gets the Ownership Percentage value
     ''' </summary>
     <Display(Name:="Ownership Percentage", Description:="The percentage ownership the entity has")>
-    Public ReadOnly Property OwnershipPercentage() As Decimal
+    Public ReadOnly Property OwnershipPercentage() As Decimal?
       Get
         Return GetProperty(OwnershipPercentageProperty)
       End Get
