@@ -239,6 +239,7 @@ Namespace Integration
 
                 If activeContribution IsNot Nothing Then
                   With rtrl.AddNew()
+                    .InvestorID = Portfolio.InvestorID
                     .DebitOrderDay = Integer.Parse(activeContribution.contribution_day)
                     .PortfolioID = Portfolio.PortfolioID
                     .SourceOfFundsAdditionalInfo = String.Empty
@@ -278,6 +279,7 @@ Namespace Integration
 
             .EndDate = Nothing
             .StartDate = Nothing
+            .InvestorID = Portfolio.InvestorID
             .PortfolioID = Portfolio.PortfolioID
             .DebitOrderDay = DebitOrderDay
             .DebitOrderFrequencyID = CommonData.Enums.DebitOrderFrequency.Monthly
@@ -548,6 +550,7 @@ Namespace Integration
           ' First Create/find batch
           Dim tb = Trades.TradeBatch.NewTradeBatch
           With tb
+            .InvestorID = Portfolio.InvestorID
             .PortfolioID = Portfolio.PortfolioID
             .PaymentMethodID = Purchase.PaymentMethodID
             .TradeTypeID = CommonData.Enums.TradeType.Purchase
@@ -590,7 +593,7 @@ Namespace Integration
           ' First Create/find batch
           Dim tb = Trades.TradeBatch.NewTradeBatch
           With tb
-
+            .InvestorID = Portfolio.InvestorID
             .PortfolioID = Portfolio.PortfolioID
             .PaymentMethodID = Nothing
             .TradeTypeID = CommonData.Enums.TradeType.Withdrawal
@@ -636,7 +639,7 @@ Namespace Integration
           ' First Create/find batch
           Dim tb = Trades.TradeBatch.NewTradeBatch
           With tb
-
+            .InvestorID = Portfolio.InvestorID
             .PortfolioID = Portfolio.PortfolioID
             .PaymentMethodID = Nothing
             .TradeTypeID = CommonData.Enums.TradeType.Switch
