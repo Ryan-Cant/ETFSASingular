@@ -27,7 +27,6 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
 
     public render() {
         const { taxDetail, readOnly } = this.props;
-        taxDetail.investorId = this.investorService.investorId;
 
         return (
             <div>
