@@ -47,6 +47,17 @@ Namespace Maintenance
       Return ET.Lib.CommonData.Enums.Country.SouthAfrica
     End Function
 
+    Public Function GetROCountryIDByISO(ISOCode As String) As Integer
+      If Not String.IsNullOrWhiteSpace(ISOCode) Then
+        Dim Country = Me.FirstOrDefault(Function(c) c.ISOCode.Equals(ISOCode, StringComparison.OrdinalIgnoreCase))
+        If Country IsNot Nothing Then
+          Return Country.CountryID
+        End If
+      End If
+
+      Return ET.Lib.CommonData.Enums.Country.SouthAfrica
+    End Function
+
 #End Region
 
 #Region " Data Access "
