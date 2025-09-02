@@ -76,11 +76,13 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
     public async openPortfolio() {
         if (this.props.viewModel.meta.discretionaryInvestment.value) {
             this.props.viewModel.PortfolioSignDiscrentionary.portfolioTypeID = PortfolioType.Discretionary
+            this.props.viewModel.PortfolioSignDiscrentionary.investorID = this.props.registerVM.investor.investorID
             this.createPortfolio(this.props.viewModel.PortfolioSignDiscrentionary);
         };
 
         if (this.props.viewModel.meta.taxFreeInvestment.value) {
             this.props.viewModel.PortfolioSignTaxFree.portfolioTypeID = PortfolioType.TaxFree
+            this.props.viewModel.PortfolioSignTaxFree.investorID = this.props.registerVM.investor.investorID
             this.createPortfolio(this.props.viewModel.PortfolioSignTaxFree);
         };
         if (this.props.viewModel.AccountOpened) {

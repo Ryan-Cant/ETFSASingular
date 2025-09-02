@@ -502,6 +502,7 @@ namespace ET.Api.Controllers
         var investorDocument = investor.InvestorDocumentList.AddNew();
         investorDocument.DocumentTypeID = (int)DocumentType.TaxDocument;
         investorDocument.DocumentID = taxDoc.DocumentID;
+        investorDocument.InvestorID = investor.InvestorID;
       }
 
       APIHelpers.AssertSaveResult(investor.TrySave());
@@ -550,6 +551,7 @@ namespace ET.Api.Controllers
 
       var investorDocument = investor.InvestorDocumentList.AddNew();
       investorDocument.DocumentID = file.DocumentID;
+      investorDocument.InvestorID = investor.InvestorID;
       investorDocument.DocumentTypeID = (int)DocumentType.Identity;
 
       APIHelpers.AssertSaveResult(investor.TrySave());

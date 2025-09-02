@@ -26,6 +26,7 @@ export class TaxDetailsComponentVM extends Views.ViewModelBase {
         taskRunner = AppService.get(Types.Neo.TaskRunner),
         public notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
+        private investorService = AppService.get(Types.Services.CurrentInvestorService),
         public navigation = AppService.get(Types.Neo.Routing.NavigationHelper)) {
 
         super(taskRunner);
@@ -39,6 +40,7 @@ export class TaxDetailsComponentVM extends Views.ViewModelBase {
         }
 
         this.investorTaxDetail = investor.investorTaxDetail;
+        this.investorTaxDetail.investorId = this.investorService.investorId;
     }
 
     public investorTaxDetail: InvestorTaxDetail;

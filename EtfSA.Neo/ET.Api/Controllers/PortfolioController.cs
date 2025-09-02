@@ -128,6 +128,7 @@ namespace ET.Api.Controllers
 
         ET.Lib.Investors.Portfolio portfolio = ET.Lib.Investors.Portfolio.NewPortfolio();
         portfolio.PortfolioTypeID = Model.PortfolioTypeID;
+        portfolio.InvestorID = Model.InvestorID;
 
         Singular.SaveHelper Save = portfolio.TrySave(typeof(ET.Lib.Investors.PortfolioList));
 
