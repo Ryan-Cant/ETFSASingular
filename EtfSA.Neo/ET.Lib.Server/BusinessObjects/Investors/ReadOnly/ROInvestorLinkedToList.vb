@@ -10,7 +10,6 @@ Imports Singular.Misc
 Imports Singular.DataAnnotations
 Imports System.Data.SqlClient
 
-
 Namespace Investors
 
   <Serializable()>
@@ -47,7 +46,6 @@ Namespace Investors
       Public Property IsAuthorisedPerson As Boolean? = Nothing
 
       Public Sub New()
-
 
       End Sub
 

@@ -5,7 +5,6 @@ Imports Csla.Data
 
 Namespace Investors
 
-  <Singular.Web.WebFetchable>
   <Serializable()>
   Public Class ROInvestorSearchList
     Inherits ETReadOnlyListBase(Of ROInvestorSearchList, ROInvestorSearch)

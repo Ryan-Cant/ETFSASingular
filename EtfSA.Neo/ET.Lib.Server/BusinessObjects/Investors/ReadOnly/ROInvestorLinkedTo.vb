@@ -10,7 +10,6 @@ Imports Singular.Misc
 Imports Singular.DataAnnotations
 Imports System.Data.SqlClient
 
-
 Namespace Investors
 
   <Serializable()>
@@ -34,7 +33,7 @@ Namespace Investors
 
     Public Shared InvestorIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InvestorID, "Investor", Nothing)
     ''' <summary>
-    ''' Gets the Investor value
+    ''' Gets the Investor ID value
     ''' </summary>
     <Display(Name:="Investor", Description:="Investor ID that is being linked to the authorised person")>
     Public ReadOnly Property InvestorID() As Integer?
@@ -45,7 +44,7 @@ Namespace Investors
 
     Public Shared LinkedInvestorIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.LinkedInvestorID, "Linked Investor", Nothing)
     ''' <summary>
-    ''' Gets the Linked Investor value
+    ''' Gets the Linked Investor ID value
     ''' </summary>
     <Display(Name:="Linked Investor", Description:="Investor ID of the authorised person")>
     Public ReadOnly Property LinkedInvestorID() As Integer?
