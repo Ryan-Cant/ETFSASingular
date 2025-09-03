@@ -25,9 +25,11 @@ Public Class InvestorEdit
       MyBase.Setup()
 
       Dim InvestorID As Integer? = Nothing
+      Dim idStr As String = Page.Request.QueryString("id")
+      Dim idValue As Integer
 
-      If Page.Request.QueryString("id") IsNot Nothing Then
-        InvestorID = Page.Request.QueryString("id")
+      If Not String.IsNullOrWhiteSpace(idStr) AndAlso Integer.TryParse(idStr, idValue) Then
+        InvestorID = idValue
       End If
 
       If InvestorID IsNot Nothing Then

@@ -43,7 +43,6 @@ Namespace Investors
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
       Public Property InvestorID As Integer
-      Public Property IsAuthorisedPerson As Boolean? = Nothing
 
       Public Sub New()
 
@@ -63,9 +62,9 @@ Namespace Investors
 
     End Sub
 
-    Public Shared Function GetROInvestorLinkList(InvestorID As Integer, IsAuthorisedPerson? As Boolean) As ROInvestorLinkedToList
+    Public Shared Function GetROInvestorLinkList(InvestorID As Integer) As ROInvestorLinkedToList
 
-      Return DataPortal.Fetch(Of ROInvestorLinkedToList)(New Criteria With {.InvestorID = InvestorID, .IsAuthorisedPerson = IsAuthorisedPerson})
+      Return DataPortal.Fetch(Of ROInvestorLinkedToList)(New Criteria With {.InvestorID = InvestorID})
 
     End Function
 
@@ -91,7 +90,6 @@ Namespace Investors
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.getROInvestorLinkedToList"
             cm.Parameters.AddWithValue("@InvestorID", Singular.Misc.ZeroDBNull(crit.InvestorID))
-            cm.Parameters.AddWithValue("@IsAuthorisedPerson", crit.IsAuthorisedPerson.Value)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using
