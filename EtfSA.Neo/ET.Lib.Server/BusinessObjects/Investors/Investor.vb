@@ -749,6 +749,19 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared ROInvestorLinkedToListProperty As PropertyInfo(Of ROInvestorLinkedToList) = RegisterProperty(Of ROInvestorLinkedToList)(Function(c) c.ROInvestorLinkedToList, "RO Investor Linked To List")
+    Public Property ROInvestorLinkedToList() As ROInvestorLinkedToList
+      Get
+        If GetProperty(ROInvestorLinkedToListProperty) Is Nothing Then
+          LoadProperty(ROInvestorLinkedToListProperty, ROInvestorLinkedToList.NewROInvestorLinkList())
+        End If
+        Return GetProperty(ROInvestorLinkedToListProperty)
+      End Get
+      Set(value As ROInvestorLinkedToList)
+        SetProperty(ROInvestorLinkedToListProperty, value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Methods "
