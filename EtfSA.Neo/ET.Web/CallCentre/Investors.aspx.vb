@@ -35,7 +35,6 @@ Public Class InvestorEdit
       If InvestorID IsNot Nothing Then
         Dim info = GetInvestorFull(InvestorID)
         SelectedInvestor = info.Investor
-        HasUserInactivityRole = info.HasUserInactivityRole
       End If
 
       HasUserInactivityRole = Singular.Security.HasAccess("Call Centre Admin.User Inactivity")
