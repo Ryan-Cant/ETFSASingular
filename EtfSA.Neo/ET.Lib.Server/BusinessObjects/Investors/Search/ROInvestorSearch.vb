@@ -59,19 +59,19 @@ Namespace Investors
       End Get
     End Property
 
-    Public Shared InvestorTypeNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.InvestorTypeName, "Investor Type")
-    <Display(Name:="Investor Type")>
-    Public ReadOnly Property InvestorTypeName As String
-      Get
-        Return GetProperty(InvestorTypeNameProperty)
-      End Get
-    End Property
-
     Public Shared IDNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.IDNo, "ID Number")
     <Display(Name:="ID Number")>
     Public ReadOnly Property IDNo As String
       Get
         Return GetProperty(IDNoProperty)
+      End Get
+    End Property
+
+    Public Shared InvestorTypeNameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.InvestorTypeName, "Investor Type")
+    <Display(Name:="Investor Type")>
+    Public ReadOnly Property InvestorTypeName As String
+      Get
+        Return GetProperty(InvestorTypeNameProperty)
       End Get
     End Property
 
