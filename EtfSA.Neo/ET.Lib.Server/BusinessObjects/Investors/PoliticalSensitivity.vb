@@ -33,6 +33,9 @@ Namespace Investors
     <Display(Name:="Investor", Description:="")>
     Public Property InvestorID() As Integer?
       Get
+        If Parent Is Nothing Then
+          Return GetProperty(InvestorIDProperty)
+        End If
         Return GetParent().InvestorID
       End Get
       Set(ByVal Value As Integer?)
@@ -260,7 +263,7 @@ Namespace Investors
         LoadProperty(CreatedByProperty, If(Settings.CurrentUser IsNot Nothing, Settings.CurrentUser.UserID, 1))
 
         Dim parent = GetParent()
-        Dim investorID As Object = If(parent IsNot Nothing, parent.InvestorID, InvestorIDProperty)
+        Dim investorID As Integer? = If(parent IsNot Nothing, parent.InvestorID, ReadProperty(InvestorIDProperty))
 
         LoadProperty(InvestorIDProperty, investorID)
       Else

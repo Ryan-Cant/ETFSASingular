@@ -23,6 +23,7 @@ export class PoliticalSensitivityComponentVM extends Views.ViewModelBase {
         public notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         public securityApiClient = AppService.get(Types.ApiClients.SecurityApiClient),
         public politicalSensitivityApiClient = AppService.get(Types.ApiClients.PoliticalSensitivityApiClient),
+        public currentInvestorService = AppService.get(Types.Services.CurrentInvestorService),
         public navigation = AppService.get(Types.Neo.Routing.NavigationHelper)) {
 
         super(taskRunner);
@@ -43,6 +44,7 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
 
     public putPoliticalSensitivity() {
         this.viewModel.taskRunner.run("Saving Political Sensitivity", async () => {
+            this.viewModel.politicalSensitivity.investorID = this.viewModel.currentInvestorService.principalInvestorData!.investorId;
             var response = await this.viewModel.politicalSensitivityApiClient.saveInvestorPoliticalSensitivity(this.viewModel.politicalSensitivity.toJSObject());
             if (response.data) {
                 if (response.data.success) {
