@@ -749,6 +749,19 @@ Namespace Investors
       End Set
     End Property
 
+    Public Shared ROInvestorLinkedToListProperty As PropertyInfo(Of ROInvestorLinkedToList) = RegisterProperty(Of ROInvestorLinkedToList)(Function(c) c.ROInvestorLinkedToList, "RO Investor Linked To List")
+    Public Property ROInvestorLinkedToList() As ROInvestorLinkedToList
+      Get
+        If GetProperty(ROInvestorLinkedToListProperty) Is Nothing Then
+          LoadProperty(ROInvestorLinkedToListProperty, ROInvestorLinkedToList.NewROInvestorLinkList())
+        End If
+        Return GetProperty(ROInvestorLinkedToListProperty)
+      End Get
+      Set(value As ROInvestorLinkedToList)
+        SetProperty(ROInvestorLinkedToListProperty, value)
+      End Set
+    End Property
+
 #End Region
 
 #Region " Methods "
@@ -782,8 +795,9 @@ Namespace Investors
       Surname = KYCDDInvestor.FamilyName
       EmailAddress = KYCDDInvestor.Email
       CellNo = KYCDDInvestor.CellNumber
-      ForeignInvestor = Not String.IsNullOrEmpty(KYCDDInvestor.PassportNumber)
+      ForeignInvestor = String.IsNullOrEmpty(KYCDDInvestor.NationalID)
       IDNo = If(ForeignInvestor, KYCDDInvestor.PassportNumber, KYCDDInvestor.NationalID)
+      IDTypeID = If(ForeignInvestor, Enums.IDType.Passport, Enums.IDType.IDCard)
       Title = KYCDDInvestor.Title
       Gender = KYCDDInvestor.Sex
       BirthDate = KYCDDInvestor.Birthday
@@ -792,12 +806,11 @@ Namespace Investors
       AddressLine2 = KYCDDInvestor.PhysicalAddressLine2
       AddressLine3 = KYCDDInvestor.PhysicalAddressLine3
       PostalCode = KYCDDInvestor.PhysicalPostalCode
-      PassportCountryOfIssueID = ET.Lib.CommonData.Lists.ROCountryList.GetROCountryIDByName(KYCDDInvestor.PlaceOfIssue)
+      PassportCountryOfIssueID = ET.Lib.CommonData.Lists.ROCountryList.GetROCountryIDByISO(KYCDDInvestor.PlaceOfIssue)
       City = KYCDDInvestor.PhysicalCity
       ProvinceID = ET.Lib.CommonData.Lists.ProvinceList _
       .FirstOrDefault(Function(c) c.ProvinceName.ToLower() = KYCDDInvestor.PhysicalProvince.ToLower())?.ProvinceID
-      CountryID = ET.Lib.CommonData.Lists.ROCountryList _
-      .FirstOrDefault(Function(c) c.ISOCode.ToLower() = KYCDDInvestor.PhysicalCountry.ToLower())?.CountryID
+      CountryID = ET.Lib.CommonData.Lists.ROCountryList.GetROCountryIDByISO(KYCDDInvestor.PhysicalCountry)
       Suburb = KYCDDInvestor.PhysicalSuburb
 
       If ProvinceID Is Nothing OrElse CountryID Is Nothing Then

@@ -181,6 +181,10 @@
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorBankDetailDocumentList.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestor.vb" />
     <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorList.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorLinkedTo.vb" />
+    <Compile Include="BusinessObjects\Investors\ReadOnly\ROInvestorLinkedToList.vb" />
+    <Compile Include="BusinessObjects\Investors\Search\ROInvestorSearch.vb" />
+    <Compile Include="BusinessObjects\Investors\Search\ROInvestorSearchList.vb" />
     <Compile Include="BusinessObjects\KYCDD\KYCDDClient.vb" />
     <Compile Include="BusinessObjects\KYCDD\RequestModels.vb" />
     <Compile Include="BusinessObjects\KYCDD\ResponseModels.vb" />
