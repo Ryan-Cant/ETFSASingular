@@ -13,29 +13,20 @@ namespace ET.Api.Controllers
     [HttpPost]
     public APIResponse Purchase([System.Web.Http.FromBody()] Models.TradeRequests.Purchase Model)
     {
-      Singular.Web.WebError.LogError("Purchase - ControllerMethod", "", $"Starting Purchase", "", $"{DateTime.Now} - InvestorID: {Model.InvestorID}, PortfolioTypeID: {Model.PortfolioTypeID}");
-
-      Singular.Web.WebError.LogError("Purchase", "", $"Starting authorisation check", "", DateTime.Now.ToString());
       ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(Model.InvestorID);
-      Singular.Web.WebError.LogError("Purchase", "", $"Authorisation check completed", "", DateTime.Now.ToString());
 
       // First Check OTP
       var OTPCheck = APIHelpers.VerifyOTP(Model.OTP, (int)ETWebSecurity.CurrentIdentity().PrincipalInvestorID);
-      Singular.Web.WebError.LogError("Purchase", "", $"OTP verification completed", "", DateTime.Now.ToString());
 
       if (!OTPCheck.Success)
       {
         return OTPCheck;
       }
 
-      Singular.Web.WebError.LogError("Purchase", "", $"Starting trade request creation", "", DateTime.Now.ToString());
       var tb = ET.Lib.Integration.InvestorIntegration.CreatePurchaseTradeRequest(Model);
-      Singular.Web.WebError.LogError("Purchase", "", $"Trade request creation completed", "", DateTime.Now.ToString());
 
       var Response = new APIResponse();
-      Singular.Web.WebError.LogError("Purchase", "", $"Starting save operation", "", DateTime.Now.ToString());
       var save = tb.TrySave(typeof(ET.Lib.Trades.TradeBatchList));
-      Singular.Web.WebError.LogError("Purchase", "", $"Save operation completed at", "", DateTime.Now.ToString());
       Response.Success = save.Success;
       Response.GUID = tb.Guid;
 
@@ -51,7 +42,6 @@ namespace ET.Api.Controllers
         Response.APIValidationMessageList = ApiErrorList;
       }
 
-      Singular.Web.WebError.LogError("Purchase  - ControllerMethod - Method Complete", "", $"Purchase method completed", "", DateTime.Now.ToString());
       return Response;
     }
 
@@ -64,9 +54,7 @@ namespace ET.Api.Controllers
       ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(Model.InvestorID);
 
       // First Check OTP
-      Singular.Web.WebError.LogError("Before VerifyOTP", "", "Entering function", "", "");
       var OTPCheck = Api.APIHelpers.VerifyOTP(Model.OTP, (int)ETWebSecurity.CurrentIdentity().PrincipalInvestorID);
-      Singular.Web.WebError.LogError("After VerifyOTP", "", "Entering function", "", "");
 
       if (!OTPCheck.Success)
       {
