@@ -541,7 +541,9 @@ Namespace Integration
       Try
 
         CheckInstrumentsTradeable(Purchase.SelectedInstruments)
-        EnsureReadyToInvest(Purchase.InvestorID)
+        If Not CheckReadyToInvest(Purchase.InvestorID) Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Investor FICA status incomplete, this is required in order to process a trade.")
+        End If
 
         Singular.Web.WebError.LogError("CreatePurchaseTradeRequest", "", "Instruments tradeable check completed", "", DateTime.Now)
 
@@ -600,7 +602,10 @@ Namespace Integration
       Singular.Web.WebError.LogError("CreateSaleTradeRequest", "", "Entering function", "", "")
       Try
 
-        EnsureReadyToInvest(InvestorID)
+        If Not CheckReadyToInvest(InvestorID) Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Investor FICA status incomplete, this is required in order to process a trade.")
+        End If
+
         Dim Portfolio = GetPortfolioObject(PortfolioTypeID, InvestorID)
 
         If Portfolio IsNot Nothing Then
@@ -645,7 +650,9 @@ Namespace Integration
 
       Try
         CheckInstrumentsTradeable(SwitchToInstrumentDetails)
-        EnsureReadyToInvest(InvestorID)
+        If Not CheckReadyToInvest(InvestorID) Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Investor FICA status incomplete, this is required in order to process a trade.")
+        End If
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID, InvestorID)
 
@@ -770,20 +777,11 @@ Namespace Integration
 
       'this will only happen when running from the scheduler
       If System.Web.HttpContext.Current Is Nothing AndAlso Singular.Settings.CurrentUserID = 0 Then Return True
-      If Debugger.IsAttached Then Return True
 
       Dim Investor = Investors.Investor.GetInvestor(InvestorID, False)
-      Return (Investor.InvestorStatusID >= CommonData.Enums.InvestorStatus.FICAVerified)
+      Return Investor.InvestorStatusID >= CommonData.Enums.InvestorStatus.FICAVerified
 
     End Function
-
-    Public Shared Sub EnsureReadyToInvest(InvestorID As Integer)
-      Dim Investor = Investors.Investor.GetInvestor(InvestorID, False)
-
-      If Not Investor.InvestorStatusID >= CommonData.Enums.InvestorStatus.FICAVerified Then
-        Throw New HttpException(Net.HttpStatusCode.BadRequest, "Investor FICA status incomplete, this is required in order to process a trade.")
-      End If
-    End Sub
 
     Public Shared Sub CheckInstrumentsTradeable(InstrumentsToCheck As List(Of InstrumentDetail))
 
