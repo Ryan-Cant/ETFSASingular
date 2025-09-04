@@ -536,19 +536,29 @@ Namespace Integration
 
     Public Shared Function CreatePurchaseTradeRequest(Purchase As Purchase) As Trades.TradeBatch
 
+      Singular.Web.WebError.LogError("CreatePurchaseTradeRequest", "", "Start of method", "", $"{DateTime.Now} - InvestorID: {Purchase.InvestorID}, PortfolioTypeID: {Purchase.PortfolioTypeID}, PaymentMethodID: {Purchase.PaymentMethodID}, InstrumentCount: {Purchase.SelectedInstruments?.Count}")
+
       Try
 
         CheckInstrumentsTradeable(Purchase.SelectedInstruments)
+        EnsureReadyToInvest(Purchase.InvestorID)
+
+        Singular.Web.WebError.LogError("CreatePurchaseTradeRequest", "", "Instruments tradeable check completed", "", DateTime.Now)
 
         If (Purchase.PaymentMethodID = Enums.PaymentMethod.DirectDebit AndAlso Purchase.SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
           Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
         End If
 
-        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(Purchase.PortfolioTypeID, Purchase.InvestorID)
+        Singular.Web.WebError.LogError("CreatePurchaseTradeRequest", "", "Maximum trade value check completed", "", DateTime.Now)
+
+        Dim Portfolio = GetPortfolioObject(Purchase.PortfolioTypeID, Purchase.InvestorID)
+        Singular.Web.WebError.LogError("CreatePurchaseTradeRequest", "", "Portfolio retrieved", "", $"{DateTime.Now} - PortfolioFound: {Portfolio IsNot Nothing}")
 
         If Portfolio IsNot Nothing Then
+
           ' First Create/find batch
           Dim tb = Trades.TradeBatch.NewTradeBatch
+
           With tb
             .InvestorID = Portfolio.InvestorID
             .PortfolioID = Portfolio.PortfolioID
@@ -557,6 +567,8 @@ Namespace Integration
 
             'Create a once-off Trade Request
             For Each i In Purchase.SelectedInstruments
+              Singular.Web.WebError.LogError("CreatePurchaseTradeRequest", "", "Processing instrument", "", $"{DateTime.Now} - InstrumentID: {i.InstrumentID}, Amount: {i.Amount}")
+
               With tb.TradeRequestList
                 Dim tr As Trades.TradeRequest = .AddNew()
 
@@ -572,6 +584,7 @@ Namespace Integration
             Next
           End With
 
+          Singular.Web.WebError.LogError("CreatePurchaseTradeRequest", "", "Method completed successfully", "", $"{DateTime.Now} -  TradeRequestCount: {tb.TradeRequestList.Count}")
           Return tb
         Else
           Return Nothing
@@ -587,7 +600,8 @@ Namespace Integration
       Singular.Web.WebError.LogError("CreateSaleTradeRequest", "", "Entering function", "", "")
       Try
 
-        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID, InvestorID)
+        EnsureReadyToInvest(InvestorID)
+        Dim Portfolio = GetPortfolioObject(PortfolioTypeID, InvestorID)
 
         If Portfolio IsNot Nothing Then
           ' First Create/find batch
@@ -631,6 +645,7 @@ Namespace Integration
 
       Try
         CheckInstrumentsTradeable(SwitchToInstrumentDetails)
+        EnsureReadyToInvest(InvestorID)
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID, InvestorID)
 
@@ -761,6 +776,14 @@ Namespace Integration
       Return (Investor.InvestorStatusID >= CommonData.Enums.InvestorStatus.FICAVerified)
 
     End Function
+
+    Public Shared Sub EnsureReadyToInvest(InvestorID As Integer)
+      Dim Investor = Investors.Investor.GetInvestor(InvestorID, False)
+
+      If Not Investor.InvestorStatusID >= CommonData.Enums.InvestorStatus.FICAVerified Then
+        Throw New HttpException(Net.HttpStatusCode.BadRequest, "Investor FICA status incomplete, this is required in order to process a trade.")
+      End If
+    End Sub
 
     Public Shared Sub CheckInstrumentsTradeable(InstrumentsToCheck As List(Of InstrumentDetail))
 
