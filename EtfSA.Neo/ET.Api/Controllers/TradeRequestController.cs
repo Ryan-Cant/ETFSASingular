@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Web.Http;
 using ET.Lib.Security;
 
@@ -23,6 +24,7 @@ namespace ET.Api.Controllers
       }
 
       var tb = ET.Lib.Integration.InvestorIntegration.CreatePurchaseTradeRequest(Model);
+
       var Response = new APIResponse();
       var save = tb.TrySave(typeof(ET.Lib.Trades.TradeBatchList));
       Response.Success = save.Success;
@@ -52,9 +54,7 @@ namespace ET.Api.Controllers
       ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(Model.InvestorID);
 
       // First Check OTP
-      Singular.Web.WebError.LogError("Before VerifyOTP", "", "Entering function", "", "");
       var OTPCheck = Api.APIHelpers.VerifyOTP(Model.OTP, (int)ETWebSecurity.CurrentIdentity().PrincipalInvestorID);
-      Singular.Web.WebError.LogError("After VerifyOTP", "", "Entering function", "", "");
 
       if (!OTPCheck.Success)
       {

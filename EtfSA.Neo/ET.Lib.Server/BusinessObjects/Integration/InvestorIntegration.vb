@@ -537,18 +537,23 @@ Namespace Integration
     Public Shared Function CreatePurchaseTradeRequest(Purchase As Purchase) As Trades.TradeBatch
 
       Try
-
         CheckInstrumentsTradeable(Purchase.SelectedInstruments)
+
+        If Not ReadyToInvest(Purchase.InvestorID) Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Investor FICA status incomplete, this is required in order to process a trade.")
+        End If
 
         If (Purchase.PaymentMethodID = Enums.PaymentMethod.DirectDebit AndAlso Purchase.SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
           Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
         End If
 
-        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(Purchase.PortfolioTypeID, Purchase.InvestorID)
+        Dim Portfolio = GetPortfolioObject(Purchase.PortfolioTypeID, Purchase.InvestorID)
 
         If Portfolio IsNot Nothing Then
+
           ' First Create/find batch
           Dim tb = Trades.TradeBatch.NewTradeBatch
+
           With tb
             .InvestorID = Portfolio.InvestorID
             .PortfolioID = Portfolio.PortfolioID
@@ -557,6 +562,7 @@ Namespace Integration
 
             'Create a once-off Trade Request
             For Each i In Purchase.SelectedInstruments
+
               With tb.TradeRequestList
                 Dim tr As Trades.TradeRequest = .AddNew()
 
@@ -584,10 +590,13 @@ Namespace Integration
 
     Public Shared Function CreateSaleTradeRequest(PortfolioTypeID As Integer, InstrumentID As Integer, Amount As Decimal, InvestorID As Integer) As Trades.TradeBatch
 
-      Singular.Web.WebError.LogError("CreateSaleTradeRequest", "", "Entering function", "", "")
       Try
 
-        Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID, InvestorID)
+        If Not ReadyToInvest(InvestorID) Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Investor FICA status incomplete, this is required in order to process a trade.")
+        End If
+
+        Dim Portfolio = GetPortfolioObject(PortfolioTypeID, InvestorID)
 
         If Portfolio IsNot Nothing Then
           ' First Create/find batch
@@ -631,6 +640,9 @@ Namespace Integration
 
       Try
         CheckInstrumentsTradeable(SwitchToInstrumentDetails)
+        If Not ReadyToInvest(InvestorID) Then
+          Throw New HttpException(Net.HttpStatusCode.BadRequest, "Investor FICA status incomplete, this is required in order to process a trade.")
+        End If
 
         Dim Portfolio = Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID, InvestorID)
 
@@ -751,14 +763,13 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CheckReadyToInvest(InvestorID As Integer) As Boolean
+    Public Shared Function ReadyToInvest(InvestorID As Integer) As Boolean
 
       'this will only happen when running from the scheduler
       If System.Web.HttpContext.Current Is Nothing AndAlso Singular.Settings.CurrentUserID = 0 Then Return True
-      If Debugger.IsAttached Then Return True
 
       Dim Investor = Investors.Investor.GetInvestor(InvestorID, False)
-      Return (Investor.InvestorStatusID >= CommonData.Enums.InvestorStatus.FICAVerified)
+      Return Investor.InvestorStatusID >= CommonData.Enums.InvestorStatus.FICAVerified
 
     End Function
 
