@@ -17,7 +17,7 @@ BEGIN
     PRINT 'Deleted 5000 rows from GlobalAPILogs'
 END
 
-SELECT *
+SELECT COUNT(*)
 FROM dbo.GlobalAPILogs
 WHERE CreatedDate < DATEADD(YEAR, -5, GETDATE())
 
@@ -36,7 +36,7 @@ BEGIN
     PRINT 'Deleted 5000 rows from APIEvents'
 END
 
-SELECT *
+SELECT COUNT(*)
 FROM dbo.APIEvents
 WHERE CreatedDate < DATEADD(YEAR, -5, GETDATE())
 

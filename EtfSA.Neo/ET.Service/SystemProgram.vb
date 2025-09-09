@@ -19,7 +19,7 @@
   Protected Overrides Sub TimeUp()
     WriteProgress("EtfSA System Service running (v" & Main.SchedulerVersionNo & ")")
 
-    Dim cProc As New Singular.CommandProc("[cmdProcs].[cmdClearOldProgramAndAPILogs]")
+    Dim cProc As New Singular.CommandProc("[cmdProcs].[cmdClearOldLogs]")
     cProc.CommandType = CommandType.StoredProcedure
     cProc = cProc.Execute()
 
