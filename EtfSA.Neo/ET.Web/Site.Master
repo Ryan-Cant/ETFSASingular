@@ -21,7 +21,7 @@
         <div class="title">
           <%--<h1>CoreShares</h1>--%>
           <a href="<%=VirtualPathUtility.ToAbsolute("~/Default.aspx")%>">
-            <img src="<%=VirtualPathUtility.ToAbsolute("~/Images/et-fsa-logo.png")%>" alt="etfSALogo" style="margin: 20px" class="app-logo" />
+            <img src="<%=VirtualPathUtility.ToAbsolute("~/Images/etfsa-logo.svg")%>" alt="etfSALogo" style="margin: 20px" class="app-logo" />
           </a>
         </div>
 

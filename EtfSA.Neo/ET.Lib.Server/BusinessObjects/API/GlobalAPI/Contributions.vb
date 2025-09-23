@@ -1,4 +1,5 @@
-﻿Imports ET.Lib.API.GlobalAPI.Models.Contract
+﻿Imports System.Globalization
+Imports ET.Lib.API.GlobalAPI.Models.Contract
 
 Namespace API.GlobalAPI
 
@@ -190,7 +191,7 @@ Namespace API.GlobalAPI
               RecurringContribution = (From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
                                        Where IsNothing(e.end_date)
                                        Select New Get_RecurringContribution(e.id, e.start_date, e.end_date, e.next_anniversary_date, e.contribution_day,
-                                                                         e.escalation_day, e.escalation_month, e.last_processed_date, e.links)).FirstOrDefault
+                                                                         e.escalation_day, e.escalation_month, e.last_processed_date, e.next_collection_date, e.links)).FirstOrDefault
             End If
           End If
         End If
@@ -208,17 +209,13 @@ Namespace API.GlobalAPI
       If RecurringContribution IsNot Nothing Then
         Dim link As String = ""
 
-        If RecurringContribution.links.TryGetValue("terminate", link) Then
-          Dim TerminationDate As Date
+        If RecurringContribution.links.TryGetValue("terminate_v2", link) Then
           Dim result As String = ""
 
-          If Date.TryParse(RecurringContribution.last_processed_date, TerminationDate) Then
-            TerminationDate = TerminationDate.AddDays(1)
-            link = String.Format($"{link}&termination_date={TerminationDate.ToString("yyyy-MM-dd")}")
-          End If
+          Dim PostCancellationBody = New Post_RecurringContributionTerminationDate(RecurringContribution.next_collection_date, RecurringContribution.last_processed_date)
 
           Dim [error] As String = ""
-          result = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.POST, [error])
+          result = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.POST, Web.Helpers.Json.Encode(PostCancellationBody), [error])
           If Not String.IsNullOrEmpty(result) Then
             result = GlobalAPI.GetAndExecuteLink(Web.Helpers.Json.Decode(result).links, "submit_request")
             Return True
@@ -368,9 +365,10 @@ Namespace API.GlobalAPI
       Public Property escalation_day As String
       Public Property escalation_month As String
       Public Property last_processed_date As String
+      Public Property next_collection_date As String = String.Empty
 
       Public Sub New(id As String, start_date As String, end_date As String, next_anniversary_date As String, contribution_day As String,
-                     escalation_day As String, escalation_month As String, last_processed_date As String, links As System.Web.Helpers.DynamicJsonArray)
+                     escalation_day As String, escalation_month As String, last_processed_date As String, next_collection_date As String, links As System.Web.Helpers.DynamicJsonArray)
         Me.id = id
         Me.start_date = start_date
         'Me.end_date = end_date
@@ -379,10 +377,26 @@ Namespace API.GlobalAPI
         Me.escalation_day = escalation_day
         Me.escalation_month = escalation_month
         Me.last_processed_date = last_processed_date
+        Me.next_collection_date = next_collection_date
         For Each o As Object In links
           Me.links.Add(o.rel, o.href)
         Next
       End Sub
+
+    End Class
+
+    Public Class Post_RecurringContributionTerminationDate
+
+      Public Sub New(collectionDate As String, processedDate As String)
+
+        Dim parsedCollectionDate As Date
+        If Date.TryParse(collectionDate, parsedCollectionDate) Then
+          Me.termination_date = If(String.IsNullOrEmpty(processedDate), String.Empty, parsedCollectionDate.AddDays(-1).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))
+        End If
+
+      End Sub
+
+      Public Property termination_date As String = String.Empty
 
     End Class
 
