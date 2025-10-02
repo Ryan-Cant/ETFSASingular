@@ -1404,6 +1404,7 @@ Namespace Investors
       End If
       cm.Parameters.AddWithValue("@ExternalRegistrationID", GetProperty(ExternalRegistrationIDProperty))
       cm.Parameters.AddWithValue("@ExternalRegistrationStepID", GetProperty(ExternalRegistrationStepIDProperty))
+      cm.Parameters.AddWithValue("@Inactive", GetProperty(InactiveProperty))
 
       Return Sub()
                'Post Save
