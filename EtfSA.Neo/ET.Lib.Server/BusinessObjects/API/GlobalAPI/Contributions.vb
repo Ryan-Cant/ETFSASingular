@@ -387,11 +387,19 @@ Namespace API.GlobalAPI
 
     Public Class Post_RecurringContributionTerminationDate
 
-      Public Sub New(collectionDate As String, processedDate As String)
+      Public Sub New(nextCollectionDate As String, lastProcessedDate As String)
+
+        If String.IsNullOrEmpty(lastProcessedDate) Then
+          ' If lastProcessedDate is empty, it means the investor set up a recurring contribution but cancelled before any debit order was processed.
+          ' In this case termination_date must remain null/empty so that Tau deletes the entire recurring contribution instead of closing it.
+          Return
+        End If
 
         Dim parsedCollectionDate As Date
-        If Date.TryParse(collectionDate, parsedCollectionDate) Then
-          Me.termination_date = If(String.IsNullOrEmpty(processedDate), String.Empty, parsedCollectionDate.AddDays(-1).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))
+        If Date.TryParse(nextCollectionDate, parsedCollectionDate) Then
+          Me.termination_date = parsedCollectionDate.AddDays(-1).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
+        Else
+          Throw New Exception($"Failed to parse next collection date '{nextCollectionDate}' for recurring contribution termination.")
         End If
 
       End Sub
