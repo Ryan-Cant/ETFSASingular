@@ -399,7 +399,7 @@ Namespace API.GlobalAPI
         If Date.TryParse(nextCollectionDate, parsedCollectionDate) Then
           Me.termination_date = parsedCollectionDate.AddDays(-1).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
         Else
-          Throw New Exception($"Failed to parse next collection date '{nextCollectionDate}' for recurring contribution termination.")
+          Throw New Exception(String.Format("Failed to parse next collection date '{0}' for recurring contribution termination.", nextCollectionDate))
         End If
 
       End Sub
