@@ -309,6 +309,21 @@ namespace ET.Api.Models
     [JsonProperty("parent_status_type_id")]
     public Guid ParentStatusTypeId { get; set; }
 
+    [JsonProperty("is_politically_sensitive")]
+    public string IsPoliticallySensitive { get; set; }
+
+    [JsonProperty("politically_sensitive_jurisdiction")]
+    public string PoliticallySensitiveJurisdiction { get; set; }
+
+    [JsonProperty("politically_sensitive_position")]
+    public string PoliticallySensitivePosition { get; set; }
+
+    [JsonProperty("politically_sensitive_year")]
+    public string PoliticallySensitiveYear { get; set; }
+
+    [JsonProperty("politically_sensitive_duration")]
+    public string PoliticallySensitiveDuration { get; set; }
+
     [JsonProperty("identity_document")]
     public KYCDDDocument IdentityDocument { get; set; }
 
