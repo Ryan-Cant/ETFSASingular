@@ -975,7 +975,7 @@ Namespace Investors
 
         ' check that we have a valid client ID and ID number for the Parent/Guardian - if we have this, we know the entire parent/guardian section was filled in on KYC DD's side 
         If KYCDDParentGuardian.ClientId <> Guid.Empty AndAlso KYCDDParentGuardian.IDNo IsNot Nothing Then
-          InvestorTypeID = CType(CommonData.Enums.InvestorType.Minor, Integer)
+          InvestorTypeID = CommonData.Enums.InvestorType.Minor
           ' check if an existing investor exists with the same ID, if so, don't create a new one. Investor link will be created after KYC verification
           Dim existingRegisteredInvestor = ET.Lib.Investors.InvestorList.GetInvestorList(KYCDDParentGuardian.IDNo).FirstOrDefault()
 
@@ -990,7 +990,7 @@ Namespace Investors
                 .EmailAddress = KYCDDParentGuardian.EmailAddress,
                 .CellNo = KYCDDParentGuardian.CellNumber,
                 .IDNo = KYCDDParentGuardian.IDNo,
-                .InvestorTypeID = CType(CommonData.Enums.InvestorType.Individual, Integer),
+                .InvestorTypeID = CommonData.Enums.InvestorType.Individual,
                 .Title = KYCDDParentGuardian.Title,
                 .Gender = KYCDDParentGuardian.Sex,
                 .BirthDate = KYCDDParentGuardian.Birthday,
@@ -1083,10 +1083,10 @@ Namespace Investors
     Public Sub HandleRegistrationStep(KYCDDInvestor As KYCDDInvestor)
       Select Case KYCDDInvestor.Step.ToLower()
         Case "incomplete"
-          ExternalRegistrationStepID = CType(ExternalRegistrationStep.Incomplete, Integer)
+          ExternalRegistrationStepID = ExternalRegistrationStep.Incomplete
 
         Case "awaiting_review"
-          ExternalRegistrationStepID = CType(ExternalRegistrationStep.AwaitingReview, Integer)
+          ExternalRegistrationStepID = ExternalRegistrationStep.AwaitingReview
 
           ' Mark all portfolios as accepted
           Dim investorPortfolioList = PortfolioList.GetPortfolioList(InvestorID)
@@ -1096,7 +1096,7 @@ Namespace Investors
           investorPortfolioList.TrySave()
 
         Case "passed"
-          ExternalRegistrationStepID = CType(CommonData.Enums.ExternalRegistrationStep.Passed, Integer)
+          ExternalRegistrationStepID = ExternalRegistrationStep.Passed
 
           Dim ExistingInvestorPoliticalSensitivity = PoliticalSensitivityList.FirstOrDefault(Function(c) c.InvestorID = InvestorID)
 
@@ -1114,7 +1114,7 @@ Namespace Investors
           End If
 
           ' Mark Tax number as verified
-          InvestorFICAStatusIDTaxNumber = CType(InvestorFICAStatus.Approved, Integer)
+          InvestorFICAStatusIDTaxNumber = InvestorFICAStatus.Approved
           FicaVerified = True
 
           ' Mark bank details as verified
@@ -1139,14 +1139,14 @@ Namespace Investors
           ' If the Then authorised representative was registered And verified previously, we create the investor link And leave the User record As Is And Set the User On the Minor To inactive
           ' If the Then authorised representative was created As part Of the KYC DD registration process, we need To move the UserID from the minor's investor record to the authorised representative's investor record
 
-          If InvestorTypeID = CType(CommonData.Enums.InvestorType.Minor, Integer) Then
+          If InvestorTypeID = CommonData.Enums.InvestorType.Minor Then
             Dim authorisedRepresentative = InvestorIntegration.GetAuthorisedPersonForInvestor(InvestorID)
 
             If authorisedRepresentative Is Nothing Then
               Dim KYCDDParentGuardian = KYCDDInvestor.ParentGuardianInformation.FirstOrDefault()
 
               Dim existingRegisteredInvestor = ET.Lib.Investors.InvestorList.GetInvestorList(KYCDDParentGuardian.IDNo) _
-                .Where(Function(c) c.InvestorStatusID = CType(CommonData.Enums.InvestorStatus.ReadyToInvest, Integer)).FirstOrDefault()
+                .Where(Function(c) c.InvestorStatusID = CommonData.Enums.InvestorStatus.ReadyToInvest).FirstOrDefault()
 
               If existingRegisteredInvestor IsNot Nothing Then
                 ' Authorised representative already registered
@@ -1165,7 +1165,7 @@ Namespace Investors
               End If
 
             Else
-              authorisedRepresentative.ExternalRegistrationStepID = CType(CommonData.Enums.ExternalRegistrationStep.Passed, Integer)
+              authorisedRepresentative.ExternalRegistrationStepID = ExternalRegistrationStep.Passed
               authorisedRepresentative.TrySave(GetType(InvestorList))
 
               ' Move the UserID from the minor to the authorised representative
@@ -1180,11 +1180,11 @@ Namespace Investors
               AuthoriseKYCDDDocuments(authorisedRepresentative.InvestorID)
 
               ' Check if minor already has a proof of address document
-              Dim minorHasProofOfAddress = InvestorDocumentList.Any(Function(doc) doc.DocumentTypeID = CType(DocumentType.ProofOfAddress, Integer))
+              Dim minorHasProofOfAddress = InvestorDocumentList.Any(Function(doc) doc.DocumentTypeID = DocumentType.ProofOfAddress)
 
               If Not minorHasProofOfAddress Then
                 ' Copy proof of address document from authorised representative to minor
-                Dim arProofOfAddressDoc = InvestorDocumentList.GetInvestorDocumentList(authorisedRepresentative.InvestorID).FirstOrDefault(Function(doc) doc.DocumentTypeID = CType(DocumentType.ProofOfAddress, Integer))
+                Dim arProofOfAddressDoc = InvestorDocumentList.GetInvestorDocumentList(authorisedRepresentative.InvestorID).FirstOrDefault(Function(doc) doc.DocumentTypeID = DocumentType.ProofOfAddress)
 
                 If arProofOfAddressDoc IsNot Nothing Then
                   Dim InvestorDocument As New Investors.InvestorDocument With {
@@ -1239,7 +1239,7 @@ Namespace Investors
       If InvestorDocs Is Nothing Then Exit Sub
 
       For Each doc In InvestorDocs
-        InvestorIntegration.AuthoriseDocumentFromKYCDD(doc.InvestorDocumentID, CInt(ET.Lib.CallCentre.Documents.AuthTypes.Authorised), String.Empty, String.Empty, String.Empty, BankID:=1)
+        InvestorIntegration.AuthoriseDocumentFromKYCDD(doc.InvestorDocumentID, CInt(ET.Lib.CallCentre.Documents.AuthTypes.Authorised), String.Empty, String.Empty, String.Empty, BankID:=Country.SouthAfrica)
       Next
     End Sub
 
