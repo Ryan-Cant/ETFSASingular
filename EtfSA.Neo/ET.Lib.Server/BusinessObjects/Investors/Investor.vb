@@ -806,11 +806,11 @@ Namespace Investors
       AddressLine2 = KYCDDInvestor.PhysicalAddressLine2
       AddressLine3 = KYCDDInvestor.PhysicalAddressLine3
       PostalCode = KYCDDInvestor.PhysicalPostalCode
-      PassportCountryOfIssueID = ET.Lib.CommonData.Lists.ROCountryList.GetROCountryIDByISO(KYCDDInvestor.PlaceOfIssue)
+      PassportCountryOfIssueID = CommonData.Lists.ROCountryList.GetROCountryIDByISO(KYCDDInvestor.PlaceOfIssue)
       City = KYCDDInvestor.PhysicalCity
-      ProvinceID = ET.Lib.CommonData.Lists.ProvinceList _
+      ProvinceID = CommonData.Lists.ProvinceList _
       .FirstOrDefault(Function(c) c.ProvinceName.ToLower() = KYCDDInvestor.PhysicalProvince.ToLower())?.ProvinceID
-      CountryID = ET.Lib.CommonData.Lists.ROCountryList.GetROCountryIDByISO(KYCDDInvestor.PhysicalCountry)
+      CountryID = CommonData.Lists.ROCountryList.GetROCountryIDByISO(KYCDDInvestor.PhysicalCountry)
       Suburb = KYCDDInvestor.PhysicalSuburb
 
       If ProvinceID Is Nothing OrElse CountryID Is Nothing Then
@@ -824,10 +824,10 @@ Namespace Investors
       If Not String.IsNullOrEmpty(KYCDDInvestor.BankAccountNumber) Then
 
         Dim InvestorBankDetail As New InvestorBankDetail() With {
-          .BankID = ET.Lib.CommonData.Lists.BankList _
+          .BankID = CommonData.Lists.BankList _
               .FirstOrDefault(Function(c) c.BankName.ToLower() = KYCDDInvestor.BankName.ToLower())?.BankID,
           .FirstName = KYCDDInvestor.BankAccountHolder,
-          .BankAccountTypeID = ET.Lib.CommonData.Lists.BankAccountTypeList _
+          .BankAccountTypeID = CommonData.Lists.BankAccountTypeList _
               .FirstOrDefault(Function(c) c.BankAccountTypeName.ToLower() = KYCDDInvestor.AccountType.ToLower())?.BankAccountTypeID,
           .BranchCode = KYCDDInvestor.BankBranchCode.Replace(" ", ""),
           .AccountNo = KYCDDInvestor.BankAccountNumber.Replace(" ", ""),
@@ -861,10 +861,10 @@ Namespace Investors
         Dim kycddThirdPartyBank = KYCDDInvestor.ThirdPartyBankDetails.FirstOrDefault()
 
         Dim thirdpartyBankDetail As New InvestorBankDetail() With {
-          .BankID = ET.Lib.CommonData.Lists.BankList _
+          .BankID = CommonData.Lists.BankList _
               .FirstOrDefault(Function(c) c.BankName.ToLower() = kycddThirdPartyBank.BankName?.ToLower())?.BankID,
           .FirstName = kycddThirdPartyBank.BankAccountHolder,
-          .BankAccountTypeID = ET.Lib.CommonData.Lists.BankAccountTypeList _
+          .BankAccountTypeID = CommonData.Lists.BankAccountTypeList _
               .FirstOrDefault(Function(c) c.BankAccountTypeName.ToLower() = kycddThirdPartyBank.AccountType?.ToLower())?.BankAccountTypeID,
           .BranchCode = kycddThirdPartyBank.BankBranchCode?.Replace(" ", ""),
           .AccountNo = kycddThirdPartyBank.BankAccountNumber?.Replace(" ", ""),
@@ -939,7 +939,7 @@ Namespace Investors
     Public Sub CreateInvestorPortfolios(KYCDDInvestor As KYCDDInvestor)
       If KYCDDInvestor.PortfolioTypesSelection IsNot Nothing Then
 
-        Dim investorPortfolioList = ET.Lib.Investors.PortfolioList.GetPortfolioList(InvestorID)
+        Dim investorPortfolioList = PortfolioList.GetPortfolioList(InvestorID)
 
         Dim requiredPortfolioTypesIndividual = {
           CommonData.Enums.PortfolioType.TaxFree,
@@ -951,12 +951,12 @@ Namespace Investors
           If Not investorPortfolioList.Any(Function(p) p.PortfolioTypeID = CInt(portfolioType)) AndAlso
              KYCDDInvestor.PortfolioTypesSelection.Any(Function(c) StringHelper.CompareIgnoreCaseAndSpaces(c.ToString(), portfolioType.ToString())) Then
 
-            Dim newPortfolio As New ET.Lib.Investors.Portfolio With {
+            Dim newPortfolio As New Portfolio With {
               .InvestorID = InvestorID,
               .PortfolioTypeID = CInt(portfolioType)
             }
 
-            newPortfolio.TrySave(GetType(ET.Lib.Investors.PortfolioList))
+            newPortfolio.TrySave(GetType(PortfolioList))
           End If
 
         Next
@@ -975,22 +975,22 @@ Namespace Investors
 
         ' check that we have a valid client ID and ID number for the Parent/Guardian - if we have this, we know the entire parent/guardian section was filled in on KYC DD's side 
         If KYCDDParentGuardian.ClientId <> Guid.Empty AndAlso KYCDDParentGuardian.IDNo IsNot Nothing Then
-          InvestorTypeID = CType(CommonData.Enums.InvestorType.Minor, Integer)
+          InvestorTypeID = CommonData.Enums.InvestorType.Minor
           ' check if an existing investor exists with the same ID, if so, don't create a new one. Investor link will be created after KYC verification
-          Dim existingRegisteredInvestor = ET.Lib.Investors.InvestorList.GetInvestorList(KYCDDParentGuardian.IDNo).FirstOrDefault()
+          Dim existingRegisteredInvestor = InvestorList.GetInvestorList(KYCDDParentGuardian.IDNo).FirstOrDefault()
 
           If existingRegisteredInvestor Is Nothing Then
             ' check for an existing linked authorised representative
             Dim existingAuthorisedRepresentative = InvestorIntegration.GetAuthorisedPersonForInvestor(InvestorID)
 
             If existingAuthorisedRepresentative Is Nothing Then
-              Dim authorisedRepresentative As New ET.Lib.Investors.Investor With {
+              Dim authorisedRepresentative As New Investor With {
                 .FirstName = KYCDDParentGuardian.GivenName,
                 .Surname = KYCDDParentGuardian.FamilyName,
                 .EmailAddress = KYCDDParentGuardian.EmailAddress,
                 .CellNo = KYCDDParentGuardian.CellNumber,
                 .IDNo = KYCDDParentGuardian.IDNo,
-                .InvestorTypeID = CType(CommonData.Enums.InvestorType.Individual, Integer),
+                .InvestorTypeID = CommonData.Enums.InvestorType.Individual,
                 .Title = KYCDDParentGuardian.Title,
                 .Gender = KYCDDParentGuardian.Sex,
                 .BirthDate = KYCDDParentGuardian.Birthday,
@@ -1000,27 +1000,36 @@ Namespace Investors
                 .PostalCode = KYCDDParentGuardian.PostalCode,
                 .City = KYCDDParentGuardian.AddressLevel2,
                 .Suburb = KYCDDParentGuardian.AddressLevel4,
-                .ProvinceID = ET.Lib.CommonData.Lists.ProvinceList _
+                .ProvinceID = CommonData.Lists.ProvinceList _
                   .FirstOrDefault(Function(c) c.ProvinceName.ToLower() = KYCDDParentGuardian.Province.ToLower())?.ProvinceID,
-                .CountryID = ET.Lib.CommonData.Lists.ROCountryList _
+                .CountryID = CommonData.Lists.ROCountryList _
                   .FirstOrDefault(Function(c) c.ISOCode.ToLower() = KYCDDParentGuardian.Country.ToLower())?.CountryID,
                 .ExternalRegistrationID = KYCDDParentGuardian.ClientId
               }
 
-              authorisedRepresentative.InvestorCommunicationPreferenceList.Add(New ET.Lib.Investors.InvestorCommunicationPreference With {
-                .CommunicationTypeID = CType(CommonData.Enums.CommunicationTypes.OTP, Integer),
-                .CommunicationPreferenceTypeID = CType(CommonData.Enums.CommunicationPreferenceType.Email, Integer)
-              })
+              ' Copy all communication preferences from the minor to the authorised representative
+              For Each preference In Me.InvestorCommunicationPreferenceList
+                authorisedRepresentative.InvestorCommunicationPreferenceList.Add(New InvestorCommunicationPreference With {
+                  .CommunicationTypeID = preference.CommunicationTypeID,
+                  .CommunicationPreferenceTypeID = preference.CommunicationPreferenceTypeID
+                })
+              Next
 
               If authorisedRepresentative.ProvinceID Is Nothing OrElse authorisedRepresentative.CountryID Is Nothing Then
                 Singular.Web.WebError.LogError("KYCDDController", "", "Province or Country not found", KYCDDInvestor.PhysicalProvince, KYCDDInvestor.PhysicalCountry)
               End If
 
               Dim save = authorisedRepresentative.TrySave(GetType(InvestorList))
-              Dim newAR As ET.Lib.Investors.Investor = CType(save.SavedObject, ET.Lib.Investors.Investor)
+              Dim newAR As Investor = CType(save.SavedObject, Investor)
 
               ' Fetch and save Authorised representative's documents
               InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(newAR, KYCDDParentGuardian.ClientId)
+              HandleAuthorisedPersonPoliticalSensitivity(KYCDDParentGuardian, newAR)
+
+              ' Persist the InvestorDocument and PoliticalSensitivity changes
+              If newAR.IsDirty Then
+                newAR.TrySave(GetType(InvestorList))
+              End If
 
               ' Create the Investor Link
               Dim InvestorLink As New InvestorLink With {
@@ -1046,11 +1055,13 @@ Namespace Investors
               existingAuthorisedRepresentative.AddressLine2 = KYCDDParentGuardian.AddressLine2
               existingAuthorisedRepresentative.PostalCode = KYCDDParentGuardian.PostalCode
               existingAuthorisedRepresentative.City = KYCDDParentGuardian.AddressLevel2
-              existingAuthorisedRepresentative.ProvinceID = ET.Lib.CommonData.Lists.ProvinceList _
+              existingAuthorisedRepresentative.ProvinceID = CommonData.Lists.ProvinceList _
               .FirstOrDefault(Function(c) c.ProvinceName.ToLower() = KYCDDParentGuardian.Province.ToLower()).ProvinceID
-              existingAuthorisedRepresentative.CountryID = ET.Lib.CommonData.Lists.ROCountryList _
+              existingAuthorisedRepresentative.CountryID = CommonData.Lists.ROCountryList _
               .FirstOrDefault(Function(c) c.ISOCode.ToLower() = KYCDDParentGuardian.Country.ToLower()).CountryID
               existingAuthorisedRepresentative.Suburb = KYCDDParentGuardian.AddressLevel4
+
+              HandleAuthorisedPersonPoliticalSensitivity(KYCDDParentGuardian, existingAuthorisedRepresentative)
 
               If existingAuthorisedRepresentative.ProvinceID Is Nothing OrElse existingAuthorisedRepresentative.CountryID Is Nothing Then
                 Web.WebError.LogError("KYCDDController", "", "Province or Country not found", KYCDDParentGuardian.Province, KYCDDParentGuardian.Country)
@@ -1072,10 +1083,13 @@ Namespace Investors
     Public Sub HandleRegistrationStep(KYCDDInvestor As KYCDDInvestor)
       Select Case KYCDDInvestor.Step.ToLower()
         Case "incomplete"
-          ExternalRegistrationStepID = CType(ExternalRegistrationStep.Incomplete, Integer)
+          ExternalRegistrationStepID = ExternalRegistrationStep.Incomplete
 
         Case "awaiting_review"
-          ExternalRegistrationStepID = CType(ExternalRegistrationStep.AwaitingReview, Integer)
+          ExternalRegistrationStepID = ExternalRegistrationStep.AwaitingReview
+
+        Case "passed"
+          ExternalRegistrationStepID = ExternalRegistrationStep.Passed
 
           ' Mark all portfolios as accepted
           Dim investorPortfolioList = PortfolioList.GetPortfolioList(InvestorID)
@@ -1083,14 +1097,6 @@ Namespace Investors
             portfolio.TermsAcceptedDate = DateTime.Now
           Next
           investorPortfolioList.TrySave()
-
-        Case "passed"
-          ExternalRegistrationStepID = CType(CommonData.Enums.ExternalRegistrationStep.Passed, Integer)
-          Dim InvestorDocs = ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(InvestorID)
-
-          For Each doc In InvestorDocs
-            InvestorIntegration.AuthoriseDocumentFromKYCDD(doc.InvestorDocumentID, CType(ET.Lib.CallCentre.Documents.AuthTypes.Authorised, Integer), "", "", "", 1)
-          Next
 
           Dim ExistingInvestorPoliticalSensitivity = PoliticalSensitivityList.FirstOrDefault(Function(c) c.InvestorID = InvestorID)
 
@@ -1108,7 +1114,7 @@ Namespace Investors
           End If
 
           ' Mark Tax number as verified
-          InvestorFICAStatusIDTaxNumber = CType(InvestorFICAStatus.Approved, Integer)
+          InvestorFICAStatusIDTaxNumber = InvestorFICAStatus.Approved
           FicaVerified = True
 
           ' Mark bank details as verified
@@ -1118,12 +1124,12 @@ Namespace Investors
             BankDetails.BankDetailVerificationType = BankDetailVerificationType.KYCDD
           End If
 
-          Dim InvestorBankDocs = ET.Lib.Investors.InvestorBankDetailDocumentList.GetInvestorBankDetailDocumentList(Me.IDNo, Nothing)
+          Dim InvestorBankDocs = InvestorBankDetailDocumentList.GetInvestorBankDetailDocumentList(Me.IDNo, Nothing)
 
           For Each bankDoc In InvestorBankDocs
-            ET.Lib.Investors.InvestorBankDetailDocument.AuthoriseRejectBankingDetailDocument(
+            InvestorBankDetailDocument.AuthoriseRejectBankingDetailDocument(
               bankDoc.InvestorBankDetailDocumentID,
-              ET.Lib.CallCentre.Documents.AuthTypes.Authorised,
+              CallCentre.Documents.AuthTypes.Authorised,
               Integer.Parse(System.Configuration.ConfigurationManager.AppSettings("KYCDDUserID")))
           Next
 
@@ -1133,14 +1139,14 @@ Namespace Investors
           ' If the Then authorised representative was registered And verified previously, we create the investor link And leave the User record As Is And Set the User On the Minor To inactive
           ' If the Then authorised representative was created As part Of the KYC DD registration process, we need To move the UserID from the minor's investor record to the authorised representative's investor record
 
-          If InvestorTypeID = CType(CommonData.Enums.InvestorType.Minor, Integer) Then
+          If InvestorTypeID = CommonData.Enums.InvestorType.Minor Then
             Dim authorisedRepresentative = InvestorIntegration.GetAuthorisedPersonForInvestor(InvestorID)
 
             If authorisedRepresentative Is Nothing Then
               Dim KYCDDParentGuardian = KYCDDInvestor.ParentGuardianInformation.FirstOrDefault()
 
-              Dim existingRegisteredInvestor = ET.Lib.Investors.InvestorList.GetInvestorList(KYCDDParentGuardian.IDNo) _
-                .Where(Function(c) c.InvestorStatusID = CType(CommonData.Enums.InvestorStatus.ReadyToInvest, Integer)).FirstOrDefault()
+              Dim existingRegisteredInvestor = InvestorList.GetInvestorList(KYCDDParentGuardian.IDNo) _
+                .Where(Function(c) c.InvestorStatusID = CommonData.Enums.InvestorStatus.ReadyToInvest).FirstOrDefault()
 
               If existingRegisteredInvestor IsNot Nothing Then
                 ' Authorised representative already registered
@@ -1159,6 +1165,9 @@ Namespace Investors
               End If
 
             Else
+              authorisedRepresentative.ExternalRegistrationStepID = ExternalRegistrationStep.Passed
+              authorisedRepresentative.TrySave(GetType(InvestorList))
+
               ' Move the UserID from the minor to the authorised representative
               Dim cmd As New Singular.CommandProc("[CmdProcs].[cmdMoveInvestorUser]")
               cmd.Parameters.AddWithValue("@FromInvestorID", InvestorID)
@@ -1167,9 +1176,77 @@ Namespace Investors
               cmd.FetchType = Singular.CommandProc.FetchTypes.DataRow
               cmd.UseTransaction = True
               cmd.Execute()
+
+              AuthoriseKYCDDDocuments(authorisedRepresentative.InvestorID)
+
+              ' Check if minor already has a proof of address document
+              Dim minorHasProofOfAddress = InvestorDocumentList.Any(Function(doc) doc.DocumentTypeID = DocumentType.ProofOfAddress)
+
+              If Not minorHasProofOfAddress Then
+                ' Copy proof of address document from authorised representative to minor
+                Dim arProofOfAddressDoc = InvestorDocumentList.GetInvestorDocumentList(authorisedRepresentative.InvestorID).FirstOrDefault(Function(doc) doc.DocumentTypeID = DocumentType.ProofOfAddress)
+
+                If arProofOfAddressDoc IsNot Nothing Then
+                  Dim InvestorDocument As New Investors.InvestorDocument With {
+                    .InvestorID = InvestorID,
+                    .DocumentID = arProofOfAddressDoc.DocumentID,
+                    .DocumentTypeID = arProofOfAddressDoc.DocumentTypeID,
+                    .IsFromKYCDD = True
+                  }
+
+                  Me.InvestorDocumentList.Add(InvestorDocument)
+                End If
+              End If
             End If
           End If
       End Select
+    End Sub
+
+    Private Sub HandleAuthorisedPersonPoliticalSensitivity(KYCDDParentGuardian As ParentGuardian, authorisedPerson As Investor)
+      If KYCDDParentGuardian Is Nothing Then Exit Sub
+
+      ' Determine whether the person is politically sensitive
+      Dim isAssociated As Boolean = KYCDDParentGuardian.IsPoliticallySensitive IsNot Nothing AndAlso
+                                KYCDDParentGuardian.IsPoliticallySensitive.ToLower() <> "no"
+
+      ' Check if an entry already exists for this investor
+      Dim existing = authorisedPerson.PoliticalSensitivityList.FirstOrDefault()
+
+      If existing Is Nothing Then
+        Dim sensitivity As New PoliticalSensitivity With {
+          .InvestorID = authorisedPerson.InvestorID,
+          .AssociatedInd = isAssociated,
+          .Jurisdiction = KYCDDParentGuardian.PoliticallySensitiveJurisdiction,
+          .Duration = KYCDDParentGuardian.PoliticallySensitiveDuration,
+          .Year = KYCDDParentGuardian.PoliticallySensitiveYear,
+          .Position = KYCDDParentGuardian.PoliticallySensitivePosition,
+          .IsFromKYCDD = True
+        }
+        authorisedPerson.PoliticalSensitivityList.Add(sensitivity)
+      Else
+        existing.AssociatedInd = isAssociated
+        existing.Jurisdiction = KYCDDParentGuardian.PoliticallySensitiveJurisdiction
+        existing.Duration = KYCDDParentGuardian.PoliticallySensitiveDuration
+        existing.Year = KYCDDParentGuardian.PoliticallySensitiveYear
+        existing.Position = KYCDDParentGuardian.PoliticallySensitivePosition
+        existing.IsFromKYCDD = True
+      End If
+    End Sub
+
+    Public Sub AuthoriseKYCDDDocuments(InvestorId As Integer)
+      Dim InvestorDocs = InvestorDocumentList.GetInvestorDocumentList(InvestorId)
+
+      If InvestorDocs Is Nothing Then Exit Sub
+
+      For Each doc In InvestorDocs
+        InvestorIntegration.AuthoriseDocumentFromKYCDD(
+          doc.InvestorDocumentID,
+          CallCentre.Documents.AuthTypes.Authorised,
+          String.Empty,
+          String.Empty,
+          String.Empty,
+          BankID:=1) ' BankID 1 is ABSA
+      Next
     End Sub
 
     Protected Overrides Function GetIdValue() As Object
@@ -1440,7 +1517,6 @@ Namespace Investors
       If Me.InvestorForeignTaxList IsNot Nothing AndAlso Me.InvestorForeignTaxList.IsDirty Then
         UpdateChild(GetProperty(InvestorForeignTaxListProperty))
       End If
-
 
       UpdateChild(InvestorDocumentList)
 
