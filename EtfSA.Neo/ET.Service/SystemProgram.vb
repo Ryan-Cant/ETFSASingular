@@ -21,6 +21,7 @@
 
     Dim cProc As New Singular.CommandProc("[cmdProcs].[cmdClearOldLogs]")
     cProc.CommandType = CommandType.StoredProcedure
+    cProc.CommandTimeout = 120
     cProc = cProc.Execute()
 
     WriteProgress("Old Logs Cleared")
