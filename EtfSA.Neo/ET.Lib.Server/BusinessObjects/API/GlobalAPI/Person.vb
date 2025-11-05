@@ -142,7 +142,7 @@ Namespace API.GlobalAPI
       Dim o = GetRoles(IDNo)
       If o IsNot Nothing Then
         Dim elements As System.Web.Helpers.DynamicJsonArray = o.elements
-        Dim link = (From e In elements
+        Dim link = (From e In elements.Where(Function(c) c.name = "PersonInvestor")
                     From l In CType(e.links, System.Web.Helpers.DynamicJsonArray)
                     Where l.rel = LinkName
                     Select CType(l.href, String)).FirstOrDefault

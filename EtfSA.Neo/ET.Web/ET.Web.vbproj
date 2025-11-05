@@ -133,7 +133,7 @@
     <Content Include="CallCentre\Investors.aspx" />
     <Content Include="CallCentre\OperatorComments.aspx" />
     <Content Include="Images\blue-tick.png" />
-    <Content Include="Images\et-fsa-logo.png" />
+    <Content Include="Images\etfsa-logo.svg" />
     <Content Include="Images\JQuery\ui-bg_flat_0_aaaaaa_40x100.png" />
     <Content Include="Images\JQuery\ui-bg_flat_55_f2f2f2_40x100.png" />
     <Content Include="Images\JQuery\ui-bg_glass_33_586d7e_1x400.png" />
