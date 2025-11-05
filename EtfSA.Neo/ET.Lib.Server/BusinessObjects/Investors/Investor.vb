@@ -965,25 +965,35 @@ Namespace Investors
     End Sub
 
     Public Sub HandleAuthorisedRepresentative(KYCDDInvestor As KYCDDInvestor)
+      Web.WebError.LogError("KYCDDController", "", "Start HandleAuthorisedRepresentative", KYCDDInvestor.ClientID.ToString(), "")
+
       If KYCDDInvestor.ParentGuardianInformation IsNot Nothing Then
         ' This means that the registering investor is a minor
         ' The authorised representative needs to be the investor that can log in and trade on behalf of the minor
         ' Sets the external registration and User ID of Authorised Representative to that of the minor, to allow parent to log in
         ' There can only be one authorised representative for a minor
 
+        Web.WebError.LogError("KYCDDController", "", "ParentGuardianInformation found", "", "")
+
         Dim KYCDDParentGuardian = KYCDDInvestor.ParentGuardianInformation.FirstOrDefault()
 
         ' check that we have a valid client ID and ID number for the Parent/Guardian - if we have this, we know the entire parent/guardian section was filled in on KYC DD's side 
         If KYCDDParentGuardian.ClientId <> Guid.Empty AndAlso KYCDDParentGuardian.IDNo IsNot Nothing Then
+          Web.WebError.LogError("KYCDDController", "", "Parent/Guardian exist and has a valid ClientId", KYCDDParentGuardian.ClientId.ToString(), "")
+
           InvestorTypeID = CommonData.Enums.InvestorType.Minor
           ' check if an existing investor exists with the same ID, if so, don't create a new one. Investor link will be created after KYC verification
           Dim existingRegisteredInvestor = InvestorList.GetInvestorList(KYCDDParentGuardian.IDNo).FirstOrDefault()
 
           If existingRegisteredInvestor Is Nothing Then
+            Web.WebError.LogError("KYCDDController", "", "No existing registered investor found", "", "")
+
             ' check for an existing linked authorised representative
             Dim existingAuthorisedRepresentative = InvestorIntegration.GetAuthorisedPersonForInvestor(InvestorID)
 
             If existingAuthorisedRepresentative Is Nothing Then
+              Web.WebError.LogError("KYCDDController", "", "Creating new authorised representative", "", "")
+
               Dim authorisedRepresentative As New Investor With {
                 .FirstName = KYCDDParentGuardian.GivenName,
                 .Surname = KYCDDParentGuardian.FamilyName,
@@ -1022,12 +1032,18 @@ Namespace Investors
               Dim save = authorisedRepresentative.TrySave(GetType(InvestorList))
               Dim newAR As Investor = CType(save.SavedObject, Investor)
 
+              Web.WebError.LogError("KYCDDController", "", "Fetching verified documents for new authorised representative", newAR.InvestorID, "")
+
               ' Fetch and save Authorised representative's documents
               InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(newAR, KYCDDParentGuardian.ClientId)
+
+              Web.WebError.LogError("KYCDDController", "", "Assigned documents to the authorised representative", newAR.InvestorDocumentList.Count, "")
+
               HandleAuthorisedPersonPoliticalSensitivity(KYCDDParentGuardian, newAR)
 
               ' Persist the InvestorDocument and PoliticalSensitivity changes
               If newAR.IsDirty Then
+                Web.WebError.LogError("KYCDDController", "", "New authorised representative is dirty, saving changes", "", "")
                 newAR.TrySave(GetType(InvestorList))
               End If
 
@@ -1042,6 +1058,8 @@ Namespace Investors
               InvestorLink.TrySave(GetType(InvestorLinkList))
 
             Else
+              Web.WebError.LogError("KYCDDController", "", "Updating existing authorised representative", existingAuthorisedRepresentative.InvestorID, "")
+
               existingAuthorisedRepresentative.FirstName = KYCDDParentGuardian.GivenName
               existingAuthorisedRepresentative.Surname = KYCDDParentGuardian.FamilyName
               existingAuthorisedRepresentative.EmailAddress = KYCDDParentGuardian.EmailAddress
@@ -1068,15 +1086,21 @@ Namespace Investors
               End If
 
               existingAuthorisedRepresentative.TrySave(GetType(InvestorList))
+              Web.WebError.LogError("KYCDDController", "", "Saved existing authorised representative", "", "")
 
               ' Fetch and save Authorised representative's documents
               InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(existingAuthorisedRepresentative, existingAuthorisedRepresentative.ExternalRegistrationID)
 
+              Web.WebError.LogError("KYCDDController", "", "Assigned documents to the authorised representative", existingAuthorisedRepresentative.InvestorDocumentList.Count, "")
+
             End If
+          Else
+            Web.WebError.LogError("KYCDDController", "", "Existing registered investor found", existingRegisteredInvestor.InvestorID, "")
           End If
         End If
       End If
 
+      Web.WebError.LogError("KYCDDController", "", "End HandleAuthorisedRepresentative", "", "")
     End Sub
 
 
