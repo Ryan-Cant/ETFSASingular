@@ -1037,7 +1037,7 @@ Namespace Investors
               ' Fetch and save Authorised representative's documents
               InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(newAR, KYCDDParentGuardian.ClientId)
 
-              Web.WebError.LogError("KYCDDController", "", "Assigned documents to the authorised representative", newAR.InvestorDocumentList.Count, "")
+              Web.WebError.LogError("KYCDDController", "", "Fetched documents for the authorised representative", newAR.InvestorDocumentList.Count, "")
 
               HandleAuthorisedPersonPoliticalSensitivity(KYCDDParentGuardian, newAR)
 
@@ -1091,7 +1091,7 @@ Namespace Investors
               ' Fetch and save Authorised representative's documents
               InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(existingAuthorisedRepresentative, existingAuthorisedRepresentative.ExternalRegistrationID)
 
-              Web.WebError.LogError("KYCDDController", "", "Assigned documents to the authorised representative", existingAuthorisedRepresentative.InvestorDocumentList.Count, "")
+              Web.WebError.LogError("KYCDDController", "", "Fetched documents for the authorised representative", existingAuthorisedRepresentative.InvestorDocumentList.Count, "")
 
             End If
           Else
