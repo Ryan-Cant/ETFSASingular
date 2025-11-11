@@ -1165,8 +1165,8 @@ Namespace Investors
           ' If the authorised representative was created during the KYCDD registration process:
           '   - Set the authorised representative's external registration step to Passed
           '   - Move the UserID from the minor's investor record to the authorised representative's investor record
-          '   - Authorise the AP's KYCDD documents
-          '   - Move the AP's proof of address document to the minor if the minor doesn't have one already
+          '   - Authorise the AR's KYCDD documents
+          '   - Move the AR's proof of address document to the minor if the minor doesn't have one already
 
           If InvestorTypeID = CommonData.Enums.InvestorType.Minor Then
             Dim authorisedRepresentative = InvestorIntegration.GetAuthorisedPersonForInvestor(InvestorID)
