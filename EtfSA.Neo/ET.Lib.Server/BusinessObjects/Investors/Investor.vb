@@ -1175,8 +1175,8 @@ Namespace Investors
               If existingRegisteredInvestor IsNot Nothing Then
                 ' Authorised representative already registered
                 Dim investorLink As New InvestorLink With {
-                  .InvestorID = existingRegisteredInvestor.InvestorID,
-                  .LinkedInvestorID = InvestorID,
+                  .InvestorID = InvestorID,
+                  .LinkedInvestorID = existingRegisteredInvestor.InvestorID,
                   .IsAuthorisedPerson = True,
                   .Capacity = KYCDDParentGuardian.Capacity
                 }
