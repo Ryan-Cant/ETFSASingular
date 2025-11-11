@@ -1197,7 +1197,7 @@ Namespace Investors
               authorisedRepresentative.ExternalRegistrationStepID = ExternalRegistrationStep.Passed
               authorisedRepresentative.TrySave(GetType(InvestorList))
 
-              ' Move the UserID from the minor to the authorised representative
+              'Move the UserID from the minor to the authorised representative
               Dim cmd As New Singular.CommandProc("[CmdProcs].[cmdMoveInvestorUser]")
               cmd.Parameters.AddWithValue("@FromInvestorID", InvestorID)
               cmd.Parameters.AddWithValue("@ToInvestorID", authorisedRepresentative.InvestorID)
