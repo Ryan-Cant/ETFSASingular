@@ -1159,14 +1159,14 @@ Namespace Investors
 
           ' Handling of a minor and an authorised representative:
           ' If the investor is a Minor, an Authorised Representative (AR) must be assigned a User record so the AR can trade on behalf of the minor.
-          ' If the AR was registered and ReadyToInvest
+          ' If the AR is already registered and ReadyToInvest
           '   - create an InvestorLink with InvestorID = minor's investorID and LinkedInvestorID = AR's investorID
           '   - deactivate the minor's User record
           ' If the authorised representative was created during the KYCDD registration process:
-          '   - Pass the authorised representative's external registration step
+          '   - Set the authorised representative's external registration step to Passed
           '   - Move the UserID from the minor's investor record to the authorised representative's investor record
           '   - Authorise the AP's KYCDD documents
-          '   - Move the AP's proof of address document to the minor if they don't have one already
+          '   - Move the AP's proof of address document to the minor if the minor doesn't have one already
 
           If InvestorTypeID = CommonData.Enums.InvestorType.Minor Then
             Dim authorisedRepresentative = InvestorIntegration.GetAuthorisedPersonForInvestor(InvestorID)
