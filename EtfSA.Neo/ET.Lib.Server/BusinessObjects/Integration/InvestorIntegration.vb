@@ -1734,6 +1734,8 @@ Namespace Integration
       IsBankDocument As Boolean)
 
       Try
+        Web.WebError.LogError("KYCDDController", "", "Start DownloadAndSaveKYCDDDocument", Investor.InvestorID, DocumentType.ToString())
+
         Dim FileBytes As Byte()
 
         Using webClient As New System.Net.WebClient()
@@ -1750,7 +1752,10 @@ Namespace Integration
         TempDoc.Document.OverridesModifiedBy = 1
         TempDoc.SaveToDatabase()
 
+        Web.WebError.LogError("KYCDDController", "", "TemporaryDocument saved to database", TempDoc.DocumentID, "")
+
         If IsBankDocument Then
+          Web.WebError.LogError("KYCDDController", "", "Processing as Bank Document", "", "")
 
           Dim ActiveBankDetail = Investor.InvestorBankDetailList.FirstOrDefault(Function(c) c.OldInd = False)
 
@@ -1767,11 +1772,14 @@ Namespace Integration
               }
 
               ActiveBankDetail.InvestorBankDetailDocumentList.Add(InvestorBankDocument)
+              Web.WebError.LogError("KYCDDController", "", "InvestorBankDetailDocument added", "", "")
             End If
 
           End If
 
         Else
+          Web.WebError.LogError("KYCDDController", "", "Processing as Regular Document", "", "")
+
           Dim ExistingDoc = ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(Investor.InvestorID, DocumentType).FirstOrDefault
 
           If ExistingDoc Is Nothing OrElse ExistingDoc.DocumentID <> TempDoc.DocumentID Then
@@ -1784,9 +1792,11 @@ Namespace Integration
             }
 
             Investor.InvestorDocumentList.Add(InvestorDocument)
+            Web.WebError.LogError("KYCDDController", "", "InvestorDocument added", "", "")
           End If
 
         End If
+        Web.WebError.LogError("KYCDDController", "", "End DownloadAndSaveKYCDDDocument", "", "")
       Catch ex As Exception
         Web.WebError.LogError("InvestorIntegration", "", "", "Error saving document", URLPath)
       End Try
