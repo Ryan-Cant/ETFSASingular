@@ -83,6 +83,7 @@ Namespace API.GlobalAPI
       Public Property description As String = "Withdrawal"
       Public Property raise_funds As c_raise_funds
       Public Property payments As c_payments
+      Public Property straight_through_process As String = "true"
 
       Public Shadows Function GetMethod(contract_number As String) As String
         Return "/rest/instructions/withdrawals"
