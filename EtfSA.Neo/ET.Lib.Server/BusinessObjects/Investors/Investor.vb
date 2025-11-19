@@ -1033,7 +1033,7 @@ Namespace Investors
               ' Fetch and save Authorised representative's documents
               InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(newAR, KYCDDParentGuardian.ClientId)
 
-              Web.WebError.LogError("KYCDDController", "", "Assigned documents to the authorised representative", newAR.InvestorDocumentList.Count, "")
+              Web.WebError.LogError("KYCDDController", "", "Fetched documents for the authorised representative", newAR.InvestorDocumentList.Count, "")
 
               HandleAuthorisedPersonPoliticalSensitivity(KYCDDParentGuardian, newAR)
 
@@ -1087,7 +1087,7 @@ Namespace Investors
               ' Fetch and save Authorised representative's documents
               InvestorIntegration.FetchAndSaveVerifiedDocumentsFromKYCDD(existingAuthorisedRepresentative, existingAuthorisedRepresentative.ExternalRegistrationID)
 
-              Web.WebError.LogError("KYCDDController", "", "Assigned documents to the authorised representative", existingAuthorisedRepresentative.InvestorDocumentList.Count, "")
+              Web.WebError.LogError("KYCDDController", "", "Fetched documents for the authorised representative", existingAuthorisedRepresentative.InvestorDocumentList.Count, "")
 
             End If
           End If
@@ -1150,11 +1150,16 @@ Namespace Investors
               Integer.Parse(System.Configuration.ConfigurationManager.AppSettings("KYCDDUserID")))
           Next
 
-          ' Handling of minor And authorised representative
-          ' If the Then investor Is a minor, the authorised representative will be the one that can log In And trade On behalf Of the minor
-          ' Therefore, we ensure the User record Is linked to the authorised representative
-          ' If the Then authorised representative was registered And verified previously, we create the investor link And leave the User record As Is And Set the User On the Minor To inactive
-          ' If the Then authorised representative was created As part Of the KYC DD registration process, we need To move the UserID from the minor's investor record to the authorised representative's investor record
+          ' Handling of a minor and an authorised representative:
+          ' If the investor is a Minor, an Authorised Representative (AR) must be assigned a User record so the AR can trade on behalf of the minor.
+          ' If the AR is already registered and ReadyToInvest
+          '   - create an InvestorLink with InvestorID = minor's investorID and LinkedInvestorID = AR's investorID
+          '   - deactivate the minor's User record
+          ' If the authorised representative was created during the KYCDD registration process:
+          '   - Set the authorised representative's external registration step to Passed
+          '   - Move the UserID from the minor's investor record to the authorised representative's investor record
+          '   - Authorise the AR's KYCDD documents
+          '   - Move the AR's proof of address document to the minor if the minor doesn't have one already
 
           If InvestorTypeID = CommonData.Enums.InvestorType.Minor Then
             Dim authorisedRepresentative = InvestorIntegration.GetAuthorisedPersonForInvestor(InvestorID)
@@ -1162,14 +1167,13 @@ Namespace Investors
             If authorisedRepresentative Is Nothing Then
               Dim KYCDDParentGuardian = KYCDDInvestor.ParentGuardianInformation.FirstOrDefault()
 
-              Dim existingRegisteredInvestor = InvestorList.GetInvestorList(KYCDDParentGuardian.IDNo) _
+              authorisedRepresentative = InvestorList.GetInvestorList(KYCDDParentGuardian.IDNo) _
                 .Where(Function(c) c.InvestorStatusID = CommonData.Enums.InvestorStatus.ReadyToInvest).FirstOrDefault()
 
-              If existingRegisteredInvestor IsNot Nothing Then
-                ' Authorised representative already registered
+              If authorisedRepresentative IsNot Nothing Then
                 Dim investorLink As New InvestorLink With {
-                  .InvestorID = existingRegisteredInvestor.InvestorID,
-                  .LinkedInvestorID = InvestorID,
+                  .InvestorID = InvestorID,
+                  .LinkedInvestorID = authorisedRepresentative.InvestorID,
                   .IsAuthorisedPerson = True,
                   .Capacity = KYCDDParentGuardian.Capacity
                 }
@@ -1182,10 +1186,11 @@ Namespace Investors
               End If
 
             Else
+              'Authorised representative was created during KYCDD
               authorisedRepresentative.ExternalRegistrationStepID = ExternalRegistrationStep.Passed
               authorisedRepresentative.TrySave(GetType(InvestorList))
 
-              ' Move the UserID from the minor to the authorised representative
+              'Move the UserID from the minor to the authorised representative
               Dim cmd As New Singular.CommandProc("[CmdProcs].[cmdMoveInvestorUser]")
               cmd.Parameters.AddWithValue("@FromInvestorID", InvestorID)
               cmd.Parameters.AddWithValue("@ToInvestorID", authorisedRepresentative.InvestorID)
@@ -1196,11 +1201,10 @@ Namespace Investors
 
               AuthoriseKYCDDDocuments(authorisedRepresentative.InvestorID)
 
-              ' Check if minor already has a proof of address document
+              'Copy Proof of Address document if the minor does not have one.
               Dim minorHasProofOfAddress = InvestorDocumentList.Any(Function(doc) doc.DocumentTypeID = DocumentType.ProofOfAddress)
 
               If Not minorHasProofOfAddress Then
-                ' Copy proof of address document from authorised representative to minor
                 Dim arProofOfAddressDoc = InvestorDocumentList.GetInvestorDocumentList(authorisedRepresentative.InvestorID).FirstOrDefault(Function(doc) doc.DocumentTypeID = DocumentType.ProofOfAddress)
 
                 If arProofOfAddressDoc IsNot Nothing Then
