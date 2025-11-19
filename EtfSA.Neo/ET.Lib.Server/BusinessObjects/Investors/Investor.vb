@@ -965,7 +965,6 @@ Namespace Investors
     End Sub
 
     Public Sub HandleAuthorisedRepresentative(KYCDDInvestor As KYCDDInvestor)
-      Web.WebError.LogError("KYCDDController", "", "Start HandleAuthorisedRepresentative", KYCDDInvestor.ClientID.ToString(), "")
 
       If KYCDDInvestor.ParentGuardianInformation IsNot Nothing Then
         ' This means that the registering investor is a minor
@@ -973,13 +972,10 @@ Namespace Investors
         ' Sets the external registration and User ID of Authorised Representative to that of the minor, to allow parent to log in
         ' There can only be one authorised representative for a minor
 
-        Web.WebError.LogError("KYCDDController", "", "ParentGuardianInformation found", "", "")
-
         Dim KYCDDParentGuardian = KYCDDInvestor.ParentGuardianInformation.FirstOrDefault()
 
         ' check that we have a valid client ID and ID number for the Parent/Guardian - if we have this, we know the entire parent/guardian section was filled in on KYC DD's side 
         If KYCDDParentGuardian.ClientId <> Guid.Empty AndAlso KYCDDParentGuardian.IDNo IsNot Nothing Then
-          Web.WebError.LogError("KYCDDController", "", "Parent/Guardian exist and has a valid ClientId", KYCDDParentGuardian.ClientId.ToString(), "")
 
           InvestorTypeID = CommonData.Enums.InvestorType.Minor
           ' check if an existing investor exists with the same ID, if so, don't create a new one. Investor link will be created after KYC verification
@@ -1094,13 +1090,10 @@ Namespace Investors
               Web.WebError.LogError("KYCDDController", "", "Fetched documents for the authorised representative", existingAuthorisedRepresentative.InvestorDocumentList.Count, "")
 
             End If
-          Else
-            Web.WebError.LogError("KYCDDController", "", "Existing registered investor found", existingRegisteredInvestor.InvestorID, "")
           End If
         End If
       End If
 
-      Web.WebError.LogError("KYCDDController", "", "End HandleAuthorisedRepresentative", "", "")
     End Sub
 
 
