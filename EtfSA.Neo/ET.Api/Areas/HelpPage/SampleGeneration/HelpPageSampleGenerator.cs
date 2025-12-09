@@ -114,20 +114,17 @@ namespace ET.Api.Areas.HelpPage
         object sampleObject = this.GetSampleObject(type);
         foreach (var formatter in formatters)
         {
-          foreach (MediaTypeHeaderValue mediaType in formatter.SupportedMediaTypes)
+          foreach (MediaTypeHeaderValue mediaType in formatter.SupportedMediaTypes.Where(mt => !samples.ContainsKey(mt)))
           {
-            if (!samples.ContainsKey(mediaType))
+            object sample = this.GetActionSample(controllerName, actionName, parameterNames, type, formatter, mediaType, sampleDirection);
+
+            // If no sample found, try generate sample using formatter and sample object
+            if (sample == null && sampleObject != null)
             {
-              object sample = this.GetActionSample(controllerName, actionName, parameterNames, type, formatter, mediaType, sampleDirection);
-
-              // If no sample found, try generate sample using formatter and sample object
-              if (sample == null && sampleObject != null)
-              {
-                sample = this.WriteSampleObjectUsingFormatter(formatter, sampleObject, type, mediaType);
-              }
-
-              samples.Add(mediaType, WrapSampleIfString(sample));
+              sample = this.WriteSampleObjectUsingFormatter(formatter, sampleObject, type, mediaType);
             }
+
+            samples.Add(mediaType, WrapSampleIfString(sample));
           }
         }
       }

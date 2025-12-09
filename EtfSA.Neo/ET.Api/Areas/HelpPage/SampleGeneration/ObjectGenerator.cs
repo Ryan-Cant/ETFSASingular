@@ -371,13 +371,11 @@ namespace ET.Api.Areas.HelpPage
     {
       PropertyInfo[] properties = type.GetProperties(BindingFlags.Public | BindingFlags.Instance);
       ObjectGenerator objectGenerator = new ObjectGenerator();
-      foreach (PropertyInfo property in properties)
+
+      foreach (PropertyInfo property in properties.Where(p => p.CanWrite))
       {
-        if (property.CanWrite)
-        {
-          object propertyValue = objectGenerator.GenerateObject(property.PropertyType, createdObjectReferences);
-          property.SetValue(obj, propertyValue, null);
-        }
+        object propertyValue = objectGenerator.GenerateObject(property.PropertyType, createdObjectReferences);
+        property.SetValue(obj, propertyValue, null);
       }
     }
 

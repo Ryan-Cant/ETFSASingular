@@ -254,75 +254,72 @@ namespace ET.Api.Areas.HelpPage
     private static void GenerateUriParameters(HelpPageApiModel apiModel, ModelDescriptionGenerator modelGenerator)
     {
       ApiDescription apiDescription = apiModel.ApiDescription;
-      foreach (ApiParameterDescription apiParameter in apiDescription.ParameterDescriptions)
+      foreach (ApiParameterDescription apiParameter in apiDescription.ParameterDescriptions.Where(p => p.Source == ApiParameterSource.FromUri))
       {
-        if (apiParameter.Source == ApiParameterSource.FromUri)
+        HttpParameterDescriptor parameterDescriptor = apiParameter.ParameterDescriptor;
+        Type parameterType = null;
+        ModelDescription typeDescription = null;
+        ComplexTypeModelDescription complexTypeDescription = null;
+        if (parameterDescriptor != null)
         {
-          HttpParameterDescriptor parameterDescriptor = apiParameter.ParameterDescriptor;
-          Type parameterType = null;
-          ModelDescription typeDescription = null;
-          ComplexTypeModelDescription complexTypeDescription = null;
-          if (parameterDescriptor != null)
+          parameterType = parameterDescriptor.ParameterType;
+          typeDescription = modelGenerator.GetOrCreateModelDescription(parameterType);
+          complexTypeDescription = typeDescription as ComplexTypeModelDescription;
+        }
+
+        // Example:
+        // [TypeConverter(typeof(PointConverter))]
+        // public class Point
+        // {
+        //     public Point(int x, int y)
+        //     {
+        //         X = x;
+        //         Y = y;
+        //     }
+        //     public int X { get; set; }
+        //     public int Y { get; set; }
+        // }
+        // Class Point is bindable with a TypeConverter, so Point will be added to UriParameters collection.
+        // 
+        // public class Point
+        // {
+        //     public int X { get; set; }
+        //     public int Y { get; set; }
+        // }
+        // Regular complex class Point will have properties X and Y added to UriParameters collection.
+        if (complexTypeDescription != null
+            && !IsBindableWithTypeConverter(parameterType))
+        {
+          foreach (ParameterDescription uriParameter in complexTypeDescription.Properties)
           {
-            parameterType = parameterDescriptor.ParameterType;
-            typeDescription = modelGenerator.GetOrCreateModelDescription(parameterType);
-            complexTypeDescription = typeDescription as ComplexTypeModelDescription;
+            apiModel.UriParameters.Add(uriParameter);
+          }
+        }
+        else if (parameterDescriptor != null)
+        {
+          ParameterDescription uriParameter =
+              AddParameterDescription(apiModel, apiParameter, typeDescription);
+
+          if (!parameterDescriptor.IsOptional)
+          {
+            uriParameter.Annotations.Add(new ParameterAnnotation() { Documentation = "Required" });
           }
 
-          // Example:
-          // [TypeConverter(typeof(PointConverter))]
-          // public class Point
-          // {
-          //     public Point(int x, int y)
-          //     {
-          //         X = x;
-          //         Y = y;
-          //     }
-          //     public int X { get; set; }
-          //     public int Y { get; set; }
-          // }
-          // Class Point is bindable with a TypeConverter, so Point will be added to UriParameters collection.
-          // 
-          // public class Point
-          // {
-          //     public int X { get; set; }
-          //     public int Y { get; set; }
-          // }
-          // Regular complex class Point will have properties X and Y added to UriParameters collection.
-          if (complexTypeDescription != null
-              && !IsBindableWithTypeConverter(parameterType))
+          object defaultValue = parameterDescriptor.DefaultValue;
+          if (defaultValue != null)
           {
-            foreach (ParameterDescription uriParameter in complexTypeDescription.Properties)
-            {
-              apiModel.UriParameters.Add(uriParameter);
-            }
+            uriParameter.Annotations.Add(new ParameterAnnotation() { Documentation = "Default value is " + Convert.ToString(defaultValue, CultureInfo.InvariantCulture) });
           }
-          else if (parameterDescriptor != null)
-          {
-            ParameterDescription uriParameter =
-                AddParameterDescription(apiModel, apiParameter, typeDescription);
+        }
+        else
+        {
+          Debug.Assert(parameterDescriptor == null);
 
-            if (!parameterDescriptor.IsOptional)
-            {
-              uriParameter.Annotations.Add(new ParameterAnnotation() { Documentation = "Required" });
-            }
-
-            object defaultValue = parameterDescriptor.DefaultValue;
-            if (defaultValue != null)
-            {
-              uriParameter.Annotations.Add(new ParameterAnnotation() { Documentation = "Default value is " + Convert.ToString(defaultValue, CultureInfo.InvariantCulture) });
-            }
-          }
-          else
-          {
-            Debug.Assert(parameterDescriptor == null);
-
-            // If parameterDescriptor is null, this is an undeclared route parameter which only occurs
-            // when source is FromUri. Ignored in request model and among resource parameters but listed
-            // as a simple string here.
-            ModelDescription modelDescription = modelGenerator.GetOrCreateModelDescription(typeof(string));
-            AddParameterDescription(apiModel, apiParameter, modelDescription);
-          }
+          // If parameterDescriptor is null, this is an undeclared route parameter which only occurs
+          // when source is FromUri. Ignored in request model and among resource parameters but listed
+          // as a simple string here.
+          ModelDescription modelDescription = modelGenerator.GetOrCreateModelDescription(typeof(string));
+          AddParameterDescription(apiModel, apiParameter, modelDescription);
         }
       }
     }

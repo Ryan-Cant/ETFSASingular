@@ -6,6 +6,7 @@ namespace ET.Api.Areas.HelpPage.ModelDescriptions
   using System.Collections.Specialized;
   using System.ComponentModel.DataAnnotations;
   using System.Globalization;
+  using System.Linq;
   using System.Reflection;
   using System.Runtime.Serialization;
   using System.Web.Http;
@@ -334,24 +335,21 @@ namespace ET.Api.Areas.HelpPage.ModelDescriptions
       this.GeneratedModels.Add(complexModelDescription.Name, complexModelDescription);
       bool hasDataContractAttribute = modelType.GetCustomAttribute<DataContractAttribute>() != null;
       PropertyInfo[] properties = modelType.GetProperties(BindingFlags.Public | BindingFlags.Instance);
-      foreach (PropertyInfo property in properties)
+      foreach (PropertyInfo property in properties.Where(p => ShouldDisplayMember(p, hasDataContractAttribute)))
       {
-        if (ShouldDisplayMember(property, hasDataContractAttribute))
+        ParameterDescription propertyModel = new ParameterDescription
         {
-          ParameterDescription propertyModel = new ParameterDescription
-          {
-            Name = GetMemberName(property, hasDataContractAttribute)
-          };
+          Name = GetMemberName(property, hasDataContractAttribute)
+        };
 
-          if (this.DocumentationProvider != null)
-          {
-            propertyModel.Documentation = this.DocumentationProvider.GetDocumentation(property);
-          }
-
-          this.GenerateAnnotations(property, propertyModel);
-          complexModelDescription.Properties.Add(propertyModel);
-          propertyModel.TypeDescription = this.GetOrCreateModelDescription(property.PropertyType);
+        if (this.DocumentationProvider != null)
+        {
+          propertyModel.Documentation = this.DocumentationProvider.GetDocumentation(property);
         }
+
+        this.GenerateAnnotations(property, propertyModel);
+        complexModelDescription.Properties.Add(propertyModel);
+        propertyModel.TypeDescription = this.GetOrCreateModelDescription(property.PropertyType);
       }
 
       FieldInfo[] fields = modelType.GetFields(BindingFlags.Public | BindingFlags.Instance);
@@ -400,21 +398,25 @@ namespace ET.Api.Areas.HelpPage.ModelDescriptions
         Documentation = this.CreateDefaultDocumentation(modelType)
       };
       bool hasDataContractAttribute = modelType.GetCustomAttribute<DataContractAttribute>() != null;
-      foreach (FieldInfo field in modelType.GetFields(BindingFlags.Public | BindingFlags.Static))
+
+      var fields = modelType
+          .GetFields(BindingFlags.Public | BindingFlags.Static)
+          .Where(field => ShouldDisplayMember(field, hasDataContractAttribute));
+
+      foreach (FieldInfo field in fields)
       {
-        if (ShouldDisplayMember(field, hasDataContractAttribute))
+        EnumValueDescription enumValue = new EnumValueDescription
         {
-          EnumValueDescription enumValue = new EnumValueDescription
-          {
-            Name = field.Name,
-            Value = field.GetRawConstantValue().ToString()
-          };
-          if (this.DocumentationProvider != null)
-          {
-            enumValue.Documentation = this.DocumentationProvider.GetDocumentation(field);
-          }
-          enumDescription.Values.Add(enumValue);
+          Name = field.Name,
+          Value = field.GetRawConstantValue().ToString()
+        };
+
+        if (this.DocumentationProvider != null)
+        {
+          enumValue.Documentation = this.DocumentationProvider.GetDocumentation(field);
         }
+
+        enumDescription.Values.Add(enumValue);
       }
       this.GeneratedModels.Add(enumDescription.Name, enumDescription);
 
