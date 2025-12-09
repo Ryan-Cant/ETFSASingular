@@ -629,7 +629,7 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentID_From As Integer, SwitchToInstrumentDetails As List(Of InstrumentDetail), Amount As Decimal, InvestorID As Integer) As Trades.TradeBatch
+    Public Shared Function CreateSwitchTradeRequest(PortfolioTypeID As Integer, InstrumentIDFrom As Integer, SwitchToInstrumentDetails As List(Of InstrumentDetail), Amount As Decimal, InvestorID As Integer) As Trades.TradeBatch
 
       Try
         CheckInstrumentsTradeable(SwitchToInstrumentDetails)
@@ -656,7 +656,7 @@ Namespace Integration
                 Singular.SystemSettings.ResetSettings(Of SystemSettings.CodeFuncAPISettings)()
                 .ProcessBalanceCheck = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.CodeFuncAPISettings).ProcessBalanceCheck
                 .InvestorID = InvestorID
-                .InstrumentID = InstrumentID_From
+                .InstrumentID = InstrumentIDFrom
                 .Amount = -Abs(Amount)
               End With
               .Add(tr_from)
