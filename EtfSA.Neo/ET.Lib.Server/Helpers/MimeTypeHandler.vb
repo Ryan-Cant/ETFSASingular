@@ -21,7 +21,6 @@ Public Class MimeTypeHandler
                                            dwReserved As Integer) As Integer
   End Function
 
-
   ''' <summary>
   ''' Returns MIME type of a file based on the file binary data rather than the file extension.
   ''' </summary>
@@ -64,7 +63,6 @@ Public Class MimeTypeHandler
 
   End Function
 
-
   ''' <summary>
   ''' Returns MIME type of a file based on the file binary data rather than the file extension.
   ''' </summary>
@@ -82,11 +80,10 @@ Public Class MimeTypeHandler
     End If
 
     Dim MaxContent As Integer = FileBytes.Length
-    If (MaxContent > 4096) Then MaxContent = 4096
+    If MaxContent > 4096 Then MaxContent = 4096
 
     Dim buffer As Byte() = New Byte(MaxContent - 1) {}
     Array.Copy(FileBytes, 0, buffer, 0, MaxContent)
-
 
     Try
       Dim mimetype As IntPtr
@@ -101,7 +98,6 @@ Public Class MimeTypeHandler
 
   End Function
 
-
   '' TODO: This can be made more dynamic.
   ''' <summary>
   ''' Checks that the mime type for a file is one of the allowed import types
@@ -110,7 +106,6 @@ Public Class MimeTypeHandler
   ''' <returns></returns>
   ''' <remarks></remarks>
   Public Shared Function CheckAllowedFileType(MimeType As String) As Boolean
-
 
     Select Case MimeType
       Case ".gif", "image/gif"
@@ -124,7 +119,6 @@ Public Class MimeTypeHandler
       Case "tif", "tiff", "image/tiff", "image/x-tiff"
         Return True
     End Select
-
 
     Return False
 

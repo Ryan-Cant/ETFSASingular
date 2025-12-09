@@ -49,7 +49,7 @@
 
       return ConvertDocumentToResponse(file.Document, file.DocumentName, isAttachment: true, false);
     }
-    
+
     /// <summary>
     /// Gets an investor document by ID
     /// </summary>
@@ -68,15 +68,15 @@
       where TDocument : Singular.Documents.Document, new()
     {
       // check if there is a request.
-      _ = Request ?? throw new ArgumentNullException(nameof(Request));
+      _ = this.Request ?? throw new ArgumentNullException(nameof(this.Request));
 
       // Check if the request contains multipart/form-data.
-      if (!Request.Content.IsMimeMultipartContent())
+      if (!this.Request.Content.IsMimeMultipartContent())
       {
         throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
       }
 
-      var provider = await Request.Content.ReadAsMultipartAsync(new InMemoryMultipartFormDataStreamProvider());
+      var provider = await this.Request.Content.ReadAsMultipartAsync(new InMemoryMultipartFormDataStreamProvider());
 
       // access files
       IList<HttpContent> files = provider.Files;
@@ -152,7 +152,7 @@
       }
       else
       {
-        return Request.CreateResponse(HttpStatusCode.BadRequest, "Instrument provider not found.");
+        return this.Request.CreateResponse(HttpStatusCode.BadRequest, "Instrument provider not found.");
       }
     }
 
@@ -166,7 +166,7 @@
     {
       _ = MaintenanceDocTypeID == 0 ? throw new Exception("Missing maintenane doc type") : "";
 
-      return GetValidatedMaintenanceDocument(MaintenanceDocTypeID);
+      return this.GetValidatedMaintenanceDocument(MaintenanceDocTypeID);
     }
 
     /// <summary>
@@ -182,7 +182,7 @@
 
       _ = ET.Lib.CommonData.Lists.ROMaintenanceDocTypeList.FirstOrDefault(c => c.MaintenanceDocTypeID == MaintenanceDocTypeID && c.PublicInd) ?? throw new Exception("Invalid maintenance document type");
 
-      return GetValidatedMaintenanceDocument(MaintenanceDocTypeID);
+      return this.GetValidatedMaintenanceDocument(MaintenanceDocTypeID);
     }
 
     /// <summary>
@@ -197,7 +197,7 @@
       var doc = DocumentHelper.GetDocumentUnchecked((int)maintDoc.DocumentID) ??
         throw new System.Web.HttpException((int)HttpStatusCode.Gone, $"Maintenance document not found for MaintenanceDocumentTypeID {MaintenanceDocTypeID}.");
 
-      return Request.CreateResponse(HttpStatusCode.OK, doc, new FileMediaFormatter());
+      return this.Request.CreateResponse(HttpStatusCode.OK, doc, new FileMediaFormatter());
     }
 
     /// <summary>

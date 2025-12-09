@@ -29,11 +29,9 @@ Public Class StatementScheduleProgram
         WriteProgress("Statements Generation Failed.")
       End If
 
-
     Catch ex As Exception
       WriteProgress(String.Format("Error during Statement Generation: {0}", Singular.Debug.RecurseExceptionMessage(ex)))
     End Try
-
 
   End Sub
 

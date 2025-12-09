@@ -41,7 +41,6 @@ Namespace Investors.ReadOnly
 
       Public Sub New()
 
-
       End Sub
 
     End Class

@@ -12,7 +12,7 @@
     [HttpGet]
     public List<DocumentType> GetDocumentTypeList()
     {
-      return GetList(ET.Lib.Maintenance.DocumentTypeList.GetDocumentTypeList());
+      return this.GetList(ET.Lib.Maintenance.DocumentTypeList.GetDocumentTypeList());
     }
   }
 }

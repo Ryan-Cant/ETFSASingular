@@ -19,7 +19,6 @@ Namespace Security
 
     End Function
 
-
     Private Shared rngCsp As New RNGCryptoServiceProvider()
     Private Shared nGen As New Random
 
@@ -39,8 +38,6 @@ Namespace Security
 
     End Function
 
-
   End Class
 End Namespace
-
 

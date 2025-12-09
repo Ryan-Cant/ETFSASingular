@@ -1,10 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using Newtonsoft.Json;
-using Singular.Documents;
-
-namespace ET.Api.Models.Base
+﻿namespace ET.Api.Models.Base
 {
+  using System;
+  using System.Collections.Generic;
+  using Newtonsoft.Json;
+  using Singular.Documents;
+
   public class KYCDDClubStokvelAssociation
   {
     [JsonProperty("client_id")]

@@ -1,15 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
-using System.Web;
-using System.Web.Http;
-using ET.Api.Models;
-using ET.Lib.API.GlobalAPI.Models;
-using ET.Lib.Security;
-
-namespace ET.Api.Controllers
+﻿namespace ET.Api.Controllers
 {
+  using System;
+  using System.Collections.Generic;
+  using System.Linq;
+  using System.Net;
+  using System.Web;
+  using System.Web.Http;
+  using ET.Api.Models;
+  using ET.Lib.API.GlobalAPI.Models;
+  using ET.Lib.Security;
+
   [RoutePrefix("api/debit-orders")]
   public class RecurringTradeRequestController : APIControllerBase<ET.Lib.Trades.RecurringTradeRequest, ET.Lib.Trades.RecurringTradeRequestList, Models.RecurringTradeRequest>
   {
@@ -117,12 +117,8 @@ namespace ET.Api.Controllers
     [Route("cancel")]
     public void CancelRecurringTradeRequest([FromBody] Models.RecurringTradeRequestCancel model)
     {
-      var rtr = ET.Lib.Integration.InvestorIntegration.CancelRecurringTradeRequest(model.PortfolioTypeID, model.InstrumentID, model.InvestorID);
-      if (rtr is null)
-      {
-        throw new HttpException((int)HttpStatusCode.Gone, "Recurring Trade Request not found");
-      }
-
+      var rtr = ET.Lib.Integration.InvestorIntegration.CancelRecurringTradeRequest(model.PortfolioTypeID, model.InstrumentID, model.InvestorID)
+        ?? throw new HttpException((int)HttpStatusCode.Gone, "Recurring Trade Request not found");
       var save = rtr.TrySave(typeof(ET.Lib.Trades.RecurringTradeRequestList));
 
       APIHelpers.AssertSaveResult(save);

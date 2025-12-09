@@ -11,9 +11,9 @@
 
     public FileMediaFormatter()
     {
-      SupportedMediaTypes.Add(new System.Net.Http.Headers.MediaTypeHeaderValue("application/octet-stream"));
-      SupportedMediaTypes.Add(new System.Net.Http.Headers.MediaTypeHeaderValue("multipart/form-data"));
-      SupportedMediaTypes.Add(new System.Net.Http.Headers.MediaTypeHeaderValue("image/jpeg"));
+      this.SupportedMediaTypes.Add(new System.Net.Http.Headers.MediaTypeHeaderValue("application/octet-stream"));
+      this.SupportedMediaTypes.Add(new System.Net.Http.Headers.MediaTypeHeaderValue("multipart/form-data"));
+      this.SupportedMediaTypes.Add(new System.Net.Http.Headers.MediaTypeHeaderValue("image/jpeg"));
     }
 
     public override bool CanReadType(Type type)
@@ -40,7 +40,7 @@
       else
       {
         var Parts = await content.ReadAsMultipartAsync();
-        var FileContent = Parts.Contents.First(c => SupportedMediaTypes.Contains(c.Headers.ContentType));
+        var FileContent = Parts.Contents.First(c => this.SupportedMediaTypes.Contains(c.Headers.ContentType));
         FileName = FileContent.Headers.ContentDisposition.FileName;
         FileBytes = await FileContent.ReadAsByteArrayAsync();
       }

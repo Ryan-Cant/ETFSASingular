@@ -11,7 +11,7 @@
     [HttpGet]
     public List<Models.InvestorType> GetInvestorTypeList()
     {
-      return GetList(ET.Lib.Maintenance.InvestorTypeList.GetInvestorTypeList());
+      return this.GetList(ET.Lib.Maintenance.InvestorTypeList.GetInvestorTypeList());
     }
   }
 }

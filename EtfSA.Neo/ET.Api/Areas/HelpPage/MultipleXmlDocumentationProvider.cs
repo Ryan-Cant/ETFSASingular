@@ -1,23 +1,22 @@
-﻿using global::System;
-using System.Collections.Generic;
-using System.Data;
-using global::System.Globalization;
-using global::System.IO;
-using global::System.Linq;
-using global::System.Reflection;
-using global::System.Web.Http.Controllers;
-using global::System.Web.Http.Description;
-using global::System.Xml.XPath;
-
-namespace ET.Api
+﻿namespace ET.Api
 {
+  using global::System;
+  using System.Collections.Generic;
+  using System.Data;
+  using global::System.Globalization;
+  using global::System.IO;
+  using global::System.Linq;
+  using global::System.Reflection;
+  using global::System.Web.Http.Controllers;
+  using global::System.Web.Http.Description;
+  using global::System.Xml.XPath;
 
   /// <summary>
-/// A custom <see cref="IDocumentationProvider"/> that reads the API documentation from an XML documentation file.
-/// </summary>
+  /// A custom <see cref="IDocumentationProvider"/> that reads the API documentation from an XML documentation file.
+  /// </summary>
   public class MultipleXmlDocumentationProvider : IDocumentationProvider, Api.Areas.HelpPage.ModelDescriptions.IModelDocumentationProvider
   {
-    private IList<XPathNavigator> _documentNavigators;
+    private readonly IList<XPathNavigator> _documentNavigators;
     private const string TypeExpression = "/doc/members/member[@name='T:{0}']";
     private const string MethodExpression = "/doc/members/member[@name='M:{0}']";
     private const string PropertyExpression = "/doc/members/member[@name='P:{0}']";
@@ -25,9 +24,9 @@ namespace ET.Api
     private const string ParameterExpression = "param[@name='{0}']";
 
     /// <summary>
-  /// Initializes a new instance of the <see cref="XmlDocumentationProvider"/> class.
-  /// </summary>
-  /// <param name="documentPaths">List of physical paths to XML documents.</param>
+    /// Initializes a new instance of the <see cref="XmlDocumentationProvider"/> class.
+    /// </summary>
+    /// <param name="documentPaths">List of physical paths to XML documents.</param>
     public MultipleXmlDocumentationProvider(string[] documentPaths)
     {
       if (!documentPaths.Any())
@@ -36,18 +35,18 @@ namespace ET.Api
       }
 
       var documents = documentPaths.Where(p => File.Exists(p)).ToList();
-      _documentNavigators = documents.Select(p => new XPathDocument(p).CreateNavigator()).ToList();
+      this._documentNavigators = documents.Select(p => new XPathDocument(p).CreateNavigator()).ToList();
     }
 
     public string GetDocumentation(HttpControllerDescriptor controllerDescriptor)
     {
-      var typeNode = GetTypeNode(controllerDescriptor.ControllerType);
+      var typeNode = this.GetTypeNode(controllerDescriptor.ControllerType);
       return GetTagValue(typeNode, "summary");
     }
 
     public string GetDocumentation(HttpActionDescriptor actionDescriptor)
     {
-      var methodNode = GetMethodNode(actionDescriptor);
+      var methodNode = this.GetMethodNode(actionDescriptor);
       return GetTagValue(methodNode, "summary");
     }
 
@@ -56,7 +55,7 @@ namespace ET.Api
       ReflectedHttpParameterDescriptor reflectedParameterDescriptor = parameterDescriptor as ReflectedHttpParameterDescriptor;
       if (reflectedParameterDescriptor is object)
       {
-        var methodNode = GetMethodNode(reflectedParameterDescriptor.ActionDescriptor);
+        var methodNode = this.GetMethodNode(reflectedParameterDescriptor.ActionDescriptor);
         if (methodNode is object)
         {
           string parameterName = reflectedParameterDescriptor.ParameterInfo.Name;
@@ -73,7 +72,7 @@ namespace ET.Api
 
     public string GetResponseDocumentation(HttpActionDescriptor actionDescriptor)
     {
-      var methodNode = GetMethodNode(actionDescriptor);
+      var methodNode = this.GetMethodNode(actionDescriptor);
       return GetTagValue(methodNode, "returns");
     }
 
@@ -81,8 +80,8 @@ namespace ET.Api
     {
       string memberName = string.Format(CultureInfo.InvariantCulture, "{0}.{1}", GetTypeName(member.DeclaringType), member.Name);
       string expression = member.MemberType == MemberTypes.Field ? FieldExpression : PropertyExpression;
-      string selectExpression = GetModelProperty(string.Format(CultureInfo.InvariantCulture, expression, memberName));
-      var propertyNode = SelectSingleNodeX(selectExpression);
+      string selectExpression = this.GetModelProperty(string.Format(CultureInfo.InvariantCulture, expression, memberName));
+      var propertyNode = this.SelectSingleNodeX(selectExpression);
       return GetTagValue(propertyNode, "summary");
     }
 
@@ -91,17 +90,14 @@ namespace ET.Api
       string str = expression;
       string str2 = expression;
       int FirstStart = 0;
-      int FirstLength = 0;
-      int SecondStart = 0;
-      int SecondLength = 0;
-      FirstLength = str.IndexOf("{");
+      int FirstLength = str.IndexOf("{");
       if (FirstLength > 0)
       {
         str = str.Remove(FirstStart, FirstLength + 1);
       }
 
-      SecondStart = str.IndexOf("}");
-      SecondLength = str.Length;
+      var SecondStart = str.IndexOf("}");
+      var SecondLength = str.Length;
       if (SecondStart > 0 && SecondLength > 0 && FirstLength > 0)
       {
         str = str.Remove(SecondStart, SecondLength - SecondStart);
@@ -114,7 +110,7 @@ namespace ET.Api
 
     private XPathNavigator SelectSingleNodeX(string selectExpression)
     {
-      foreach (var navigator in _documentNavigators)
+      foreach (var navigator in this._documentNavigators)
       {
         var propertyNode = navigator.SelectSingleNode(selectExpression);
         if (propertyNode is object)
@@ -128,7 +124,7 @@ namespace ET.Api
 
     public string GetDocumentation(Type type)
     {
-      var typeNode = GetTypeNode(type);
+      var typeNode = this.GetTypeNode(type);
       return GetTagValue(typeNode, "summary");
     }
 
@@ -138,7 +134,7 @@ namespace ET.Api
       if (reflectedActionDescriptor is object)
       {
         string selectExpression = string.Format(CultureInfo.InvariantCulture, MethodExpression, GetMemberName(reflectedActionDescriptor.MethodInfo));
-        return _documentNavigators.Select(n => n.SelectSingleNode(selectExpression)).FirstOrDefault();
+        return this._documentNavigators.Select(n => n.SelectSingleNode(selectExpression)).FirstOrDefault();
       }
 
       return null;
@@ -175,7 +171,7 @@ namespace ET.Api
     {
       string controllerTypeName = GetTypeName(type);
       string selectExpression = string.Format(CultureInfo.InvariantCulture, TypeExpression, controllerTypeName);
-      return _documentNavigators.Select(n => n.SelectSingleNode(selectExpression)).FirstOrDefault();
+      return this._documentNavigators.Select(n => n.SelectSingleNode(selectExpression)).FirstOrDefault();
     }
 
     private static string GetTypeName(Type type)

@@ -12,7 +12,7 @@
     [HttpGet]
     public List<InstrumentRiskRating> GetInstrumentRiskRatingList()
     {
-      return GetList(ET.Lib.Maintenance.InstrumentRiskRatingList.GetInstrumentRiskRatingList());
+      return this.GetList(ET.Lib.Maintenance.InstrumentRiskRatingList.GetInstrumentRiskRatingList());
     }
   }
 }

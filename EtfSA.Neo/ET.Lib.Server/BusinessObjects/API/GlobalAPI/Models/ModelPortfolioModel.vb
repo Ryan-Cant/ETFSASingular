@@ -33,7 +33,7 @@ Namespace API.GlobalAPI.Models.ModelPortfolio
 
     Public Function CalculateSaleSplits(SaleDate As Date, SaleAmount As Decimal) As Dictionary(Of String, Decimal)
 
-      Dim e = GetInvestment_Choice_Effectivity(SaleDate)
+      Dim e = Me.GetInvestment_Choice_Effectivity(SaleDate)
       Dim dict As New Dictionary(Of String, Decimal)
       For Each item In e.instrument_selections.elements
         dict.Add(item.instrument.text, SaleAmount * item.percentage_allocation.number / 100)

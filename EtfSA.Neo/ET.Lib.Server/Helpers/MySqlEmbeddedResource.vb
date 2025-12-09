@@ -39,7 +39,7 @@ Public Class MySqlEmbeddedResource
       If resName.Replace("", "").StartsWith("CheckQuery.") Then
         ReturnList.Add(New ResourceString With {
                        .Name = resName.Replace("", ""),
-                       .ResourceString = (New System.IO.StreamReader(assembly.GetManifestResourceStream(resName))).ReadToEnd()
+                       .ResourceString = New System.IO.StreamReader(assembly.GetManifestResourceStream(resName)).ReadToEnd()
                      })
       End If
     Next

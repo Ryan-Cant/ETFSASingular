@@ -33,7 +33,7 @@
         throw new System.Web.HttpException((int)HttpStatusCode.Gone, "Statement document not available for the supplied criteria.");
       }
 
-      return Request.CreateResponse(HttpStatusCode.OK, DetailedStatement, new FileMediaFormatter());
+      return this.Request.CreateResponse(HttpStatusCode.OK, DetailedStatement, new FileMediaFormatter());
     }
   }
 }

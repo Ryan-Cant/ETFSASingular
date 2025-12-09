@@ -45,7 +45,6 @@ Namespace Maintenance
 
       Public Sub New()
 
-
       End Sub
 
       Public Sub New(ByVal BankAccountTypeID As Integer)

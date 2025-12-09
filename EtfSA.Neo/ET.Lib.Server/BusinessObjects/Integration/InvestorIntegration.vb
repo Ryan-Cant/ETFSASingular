@@ -33,29 +33,26 @@ Namespace Integration
       If Not IsNothing(Investor) Then
 
         ' Check if we already have a Tim_ID.
-        If Singular.Misc.IsNullNothingOrEmpty(Investor.tim_id) Then
+        If Singular.Misc.IsNullNothingOrEmpty(Investor.TimID) Then
 
           ' If Not then check if the Investor already exists at TIM and store the Tim_ID.
           Dim check = ThisIsMeAPI.IDCheck(Investor.IDNo)
           If Not IsNothing(check) AndAlso Not String.IsNullOrEmpty(check.response.tim_id) Then
             ' Save TimID to investor
-            Investor.tim_id = check.response.tim_id
+            Investor.TimID = check.response.tim_id
             Investor = Investor.SaveDirectly
           Else
             ' If they dont exist then cerate them and save the Tim_ID to the investor.
-            Dim ir As ThisIsMeAPI.InviteResponse = ThisIsMeAPI.Invite(Investor.FirstName, Investor.Surname, Investor.EmailAddress, Investor.Gender, Investor.Title,
-                                                                              ThisIsMeAPI.CallbackURL, "", "", "")
-            Investor.tim_id = ir.response.tim_id
+            Dim ir As ThisIsMeAPI.InviteResponse = ThisIsMeAPI.Invite(Investor.FirstName, Investor.Surname, Investor.EmailAddress, Investor.Gender, Investor.Title, "", "", "")
+            Investor.TimID = ir.response.tim_id
             Investor = Investor.SaveDirectly
           End If
 
-
         End If
 
-        If Not Singular.Misc.IsNullNothingOrEmpty(Investor.tim_id) Then
+        If Not Singular.Misc.IsNullNothingOrEmpty(Investor.TimID) Then
           ' Prepare the Document in the Required TIM format.
           Dim tim_file As ThisIsMeAPI.ThisIsMeFile = Nothing
-
 
           ' Once we have a tim_id then submit the document to TIM for verification based on its type.
           If DocumentTypeID = 1 Then
@@ -63,20 +60,20 @@ Namespace Integration
               tim_file = New ThisIsMeAPI.ThisIsMeFile(ThisIsMeAPI.module.identity, Document.Document, Document.DocumentName)
             End If
             ' ID
-            TimResponse = ThisIsMeAPI.AppendIdentityModule(Investor.tim_id, Investor.EmailAddress, Investor.IDNo, tim_file)
+            TimResponse = ThisIsMeAPI.AppendIdentityModule(Investor.TimID, Investor.EmailAddress, Investor.IDNo, tim_file)
           ElseIf DocumentTypeID = 2 Then
             If Document IsNot Nothing Then
               tim_file = New ThisIsMeAPI.ThisIsMeFile(ThisIsMeAPI.module.address, Document.Document, Document.DocumentName)
             End If
             ' POR
             Dim Province = Maintenance.ROProvinceList.GetROProvinceList().GetItem(Investor.ProvinceID).ProvinceName
-            TimResponse = ThisIsMeAPI.AppendAddressModule(Investor.tim_id, Investor.EmailAddress, Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City, Province, "South Africa", tim_file)
+            TimResponse = ThisIsMeAPI.AppendAddressModule(Investor.TimID, Investor.EmailAddress, Investor.PostalCode, Investor.AddressLine1, Investor.AddressLine2, Investor.Suburb, Investor.City, Province, "South Africa", tim_file)
           ElseIf DocumentTypeID = 5 Then
             If Document IsNot Nothing Then
               tim_file = New ThisIsMeAPI.ThisIsMeFile(ThisIsMeAPI.module.tax, Document.Document, Document.DocumentName)
             End If
 
-            TimResponse = ThisIsMeAPI.AppendTaxModule(Investor.tim_id, Investor.EmailAddress, Investor.TaxNumber, tim_file)
+            TimResponse = ThisIsMeAPI.AppendTaxModule(Investor.TimID, Investor.EmailAddress, Investor.TaxNumber, tim_file)
           End If
         End If
       End If
@@ -84,8 +81,6 @@ Namespace Integration
       Return TimResponse
 
     End Function
-
-
 
 #End Region
 
@@ -132,7 +127,7 @@ Namespace Integration
                                           CellNo,
                                           PostalCode, AddressLine1, AddressLine2, Suburb, City, Province, Country,
                                           account_type, bank_name, branch_code, account_number,
-                                          TIMFiles, API.ThisIsMeAPI.CallbackURL, "", "", ErrorLog)
+                                          TIMFiles, "", "", ErrorLog)
 
       Return ir
 
@@ -187,9 +182,9 @@ Namespace Integration
 
     End Function
 
-    Shared Sub CheckVerificationStatus(investor As Investors.Investor)
+    Private Shared Sub CheckVerificationStatus(investor As Investors.Investor)
 
-      API.ThisIsMeAPI.VerificationStatus(investor.tim_id)
+      API.ThisIsMeAPI.VerificationStatus(investor.TimID)
 
     End Sub
 
@@ -202,7 +197,7 @@ Namespace Integration
 
         CheckInstrumentsTradeable(SelectedInstruments)
 
-        If (SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
+        If SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue) Then
           Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
         End If
 
@@ -311,7 +306,6 @@ Namespace Integration
       Catch ex As Exception
         Throw ex
       End Try
-
 
     End Function
 
@@ -449,7 +443,7 @@ Namespace Integration
         If Portfolio IsNot Nothing Then
           ' First Create/find Existing Recurring Trade Requests
           Dim rtrl = Trades.RecurringTradeRequestList.GetUnsentRecurringTradeRequestList(Portfolio.PortfolioID)
-          Dim rtr As Trades.RecurringTradeRequest
+          Dim rtr As Trades.RecurringTradeRequest = Nothing
 
           If Misc.IsNullNothingOrEmpty(rtrl) OrElse rtrl.Count = 0 Then
             rtrl = Trades.RecurringTradeRequestList.GetRecurringTradeRequestList(Portfolio.PortfolioID, True)
@@ -507,7 +501,6 @@ Namespace Integration
             rtr = rtrl(0)
             ' rtr.EndDate = Now
 
-
           End If
           If Not Singular.Misc.IsNullNothingOrEmpty(rtr) Then
             With rtr
@@ -543,7 +536,7 @@ Namespace Integration
           Throw New HttpException(Net.HttpStatusCode.BadRequest, "Investor FICA status incomplete, this is required in order to process a trade.")
         End If
 
-        If (Purchase.PaymentMethodID = Enums.PaymentMethod.DirectDebit AndAlso Purchase.SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue)) Then
+        If Purchase.PaymentMethodID = Enums.PaymentMethod.DirectDebit AndAlso Purchase.SelectedInstruments.Any(Function(c) c.Amount > Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue) Then
           Throw New HttpException(Net.HttpStatusCode.BadRequest, $"The entered amount is above the R{Singular.SystemSettings.GetSystemSetting(Of SystemSettings.GeneralSettings).MaximumTradeValue} limit.")
         End If
 
@@ -691,7 +684,7 @@ Namespace Integration
 
     End Function
 
-    Public Shared Function CheckAvailableBalance(PortfolioID As Integer, InstrumentID As Integer, GlobalInstrumentBalance As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance, Amount As Decimal, NoOfUnits As Decimal) As String
+    Public Shared Function CheckAvailableBalance(PortfolioID As Integer, InstrumentID As Integer, GlobalInstrumentBalance As GlobalAPI.Contract.PortfolioBalance.InstrumentBalance, Amount As Decimal) As String
 
       Dim PendingInstrumentTrades = Trades.ROTradeRequestList.GetROTradeRequestList(PortfolioID, True).Where(Function(f) f.InstrumentID = InstrumentID)
       Dim PendingAmount As Decimal = 0.0
@@ -707,7 +700,7 @@ Namespace Integration
 
       If GlobalInstrumentBalance Is Nothing Then
         Return "Error fetching portfolio balance, please contact etfSA for assistance."
-      ElseIf Abs(Amount) > (GlobalInstrumentBalance.ValueAvailable) Then
+      ElseIf Abs(Amount) > GlobalInstrumentBalance.ValueAvailable Then
         Return "Your sell instruction including the related " & vbCrLf &
                "costs exceed the amount in this " & vbCrLf &
                "account. Please enter a lower amount."
@@ -775,10 +768,10 @@ Namespace Integration
 
     Public Shared Sub CheckInstrumentsTradeable(InstrumentsToCheck As List(Of InstrumentDetail))
 
-      Dim SelectedInstrumentQuery = (From selectedInstrument In InstrumentsToCheck
-                                     Join instrument In CommonData.Lists.ROInstrumentList On selectedInstrument.InstrumentID Equals instrument.InstrumentID
-                                     Where instrument.CashInd Or Not instrument.IsTradeable
-                                     Select instrument)
+      Dim SelectedInstrumentQuery = From selectedInstrument In InstrumentsToCheck
+                                    Join instrument In CommonData.Lists.ROInstrumentList On selectedInstrument.InstrumentID Equals instrument.InstrumentID
+                                    Where instrument.CashInd Or Not instrument.IsTradeable
+                                    Select instrument
 
       If SelectedInstrumentQuery.Any() Then
         Dim selectedInstrument = SelectedInstrumentQuery.First()
@@ -845,10 +838,7 @@ Namespace Integration
       If PendingTrades IsNot Nothing Then
         For Each tr In PendingTrades.Where(Function(f) Not String.IsNullOrEmpty(f.self_link) OrElse Singular.Misc.IsNullNothingOrEmpty(f.SubmittedDateTime)) ' ContractBalances.Instruments
           Dim roIns = Instruments.GetItem(tr.InstrumentID)
-          Dim ins = ContractBalances.Instruments.Where(Function(f) f.InstrumentCode = roIns.InstrumentCode).FirstOrDefault
-          If ins Is Nothing Then
-            ins = ContractBalances.Instruments.Where(Function(f) f.Instrument = roIns.Instrument).FirstOrDefault
-          End If
+          Dim ins = If(ContractBalances.Instruments.Where(Function(f) f.InstrumentCode = roIns.InstrumentCode).FirstOrDefault, ContractBalances.Instruments.Where(Function(f) f.Instrument = roIns.Instrument).FirstOrDefault)
           If ins IsNot Nothing Then
             ins.ValuePending += tr.Amount
             ins.UnitsPending += tr.NoOfUnits
@@ -1022,9 +1012,7 @@ Namespace Integration
     End Function
 #End Region
 
-
 #Region " User "
-
 
     Public Shared Function ValidateUserPassword(Password As String) As Boolean
 
@@ -1261,7 +1249,6 @@ Namespace Integration
 
       If Not IsNothing(Investor) Then
 
-
         If Singular.Misc.IsNullNothingOrEmpty(CellNo) OrElse Investor.CellNo = CellNo Then Return "Cell number has not changed or was not supplied."
 
         'Always verify Cell No with an SMS.
@@ -1317,7 +1304,6 @@ Namespace Integration
 
     End Function
 
-
     Public Shared Function SendOTPChangeOTPMethod(Investor As Investors.Investor, CommunicationPreferenceTypeID As Integer) As String
 
       Dim OTP = Security.Crypto.GenerateOTP()
@@ -1369,7 +1355,6 @@ Namespace Integration
       Return "Investor Not Found"
 
     End Function
-
 
     Public Shared Function VerifyOTP(Investor As Investors.Investor, OTP As String) As String
 
@@ -1469,7 +1454,6 @@ Namespace Integration
 
     End Function
 
-
     Public Shared Function GenerateStatementEmails() As Boolean
 
       Dim Success As Boolean = False
@@ -1518,7 +1502,6 @@ Namespace Integration
       Return Success
 
     End Function
-
 
     Public Shared Sub UpdateInvestorCommunicationPreferences(ByRef Investor As Investors.Investor, OTPMethod As Integer)
       ' Communication Preferences
@@ -1658,7 +1641,6 @@ Namespace Integration
         Next
         InstrumentList.TrySave()
       End If
-
 
     End Sub
 
@@ -1860,7 +1842,6 @@ Namespace Integration
 #End Region
 
 #End Region
-
 
   End Class
 

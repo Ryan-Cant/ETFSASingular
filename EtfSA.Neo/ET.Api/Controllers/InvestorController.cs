@@ -1,17 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Net;
-using System.Web.Http;
-using ET.Api.Models.Enums;
-using ET.Api.Models.Investors;
-using ET.Api.Services;
-using ET.Lib.Investors;
-using ET.Lib.Security;
-
-namespace ET.Api.Controllers
+﻿namespace ET.Api.Controllers
 {
+  using System;
+  using System.Collections.Generic;
+  using System.Data;
+  using System.Linq;
+  using System.Net;
+  using System.Web.Http;
+  using ET.Api.Models.Enums;
+  using ET.Api.Models.Investors;
+  using ET.Api.Services;
+  using ET.Lib.Investors;
+  using ET.Lib.Security;
+
   [RoutePrefix("api/investor")]
   public class InvestorController : APIControllerBase<ET.Lib.Investors.Investor, ET.Lib.Investors.InvestorList, Models.Investor>
   {
@@ -298,7 +298,6 @@ namespace ET.Api.Controllers
 
       return Response;
     }
-
 
     /// <summary>
     /// Updates investor details and validates rules based on current investor status.
@@ -595,6 +594,5 @@ namespace ET.Api.Controllers
 
       return InvestorModel;
     }
-
   }
 }

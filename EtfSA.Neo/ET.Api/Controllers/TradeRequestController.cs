@@ -1,10 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Web.Http;
-using ET.Lib.Security;
-
-namespace ET.Api.Controllers
+﻿namespace ET.Api.Controllers
 {
+  using System;
+  using System.Collections.Generic;
+  using System.Web.Http;
+  using ET.Lib.Security;
+
   public class TradeRequestController : System.Web.Http.ApiController
   {
     /// <summary>
@@ -98,7 +98,7 @@ namespace ET.Api.Controllers
         return OTPCheck;
       }
 
-      var tb = ET.Lib.Integration.InvestorIntegration.CreateSwitchTradeRequest(Model.PortfolioTypeID, Model.InstrumentID_From, Model.SwitchToInstrumentDetails, Model.Amount, Model.InvestorID);
+      var tb = ET.Lib.Integration.InvestorIntegration.CreateSwitchTradeRequest(Model.PortfolioTypeID, Model.InstrumentIDFrom, Model.SwitchToInstrumentDetails, Model.Amount, Model.InvestorID);
       var Response = new Api.APIResponse();
       var save = tb.TrySave(typeof(ET.Lib.Trades.TradeBatchList));
       Response.Success = save.Success;

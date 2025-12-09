@@ -2,7 +2,7 @@
 {
   using System;
 
-  public class Document_OLD : APIModelBase
+  public class DocumentOLD : APIModelBase
   {
     /// <summary>
     /// Unique Document Identifier.

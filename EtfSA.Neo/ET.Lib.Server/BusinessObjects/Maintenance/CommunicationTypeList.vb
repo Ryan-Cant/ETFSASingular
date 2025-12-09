@@ -56,7 +56,6 @@ Namespace Maintenance
 
     End Function
 
-
 #End Region
 
 #Region " Data Access "
@@ -66,7 +65,6 @@ Namespace Maintenance
       Inherits CriteriaBase(Of Criteria)
 
       Public Sub New()
-
 
       End Sub
 
@@ -109,7 +107,6 @@ Namespace Maintenance
           parent.ROAllowedCommunicationPreferenceTypeList.RaiseListChangedEvents = True
         End While
       End If
-
 
       For Each child As CommunicationType In Me
         child.CheckRules()

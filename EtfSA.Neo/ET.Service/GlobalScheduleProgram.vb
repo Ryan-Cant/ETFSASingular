@@ -27,7 +27,6 @@
       WriteProgress(String.Format("Error during submitting trades: {0}", Singular.Debug.RecurseExceptionMessage(ex)), ProgressType.Failure)
     End Try
 
-
   End Sub
 
 End Class

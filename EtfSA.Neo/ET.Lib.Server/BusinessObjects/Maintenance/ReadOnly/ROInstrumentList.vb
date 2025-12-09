@@ -54,7 +54,6 @@ Namespace Maintenance
 
       Public Sub New()
 
-
       End Sub
 
     End Class
@@ -74,7 +73,6 @@ Namespace Maintenance
       dp.BeginFetch(criteria)
 
     End Sub
-
 
     Public Shared Sub BeginGetROInstrumentList(CallBack As EventHandler(Of DataPortalResult(Of ROInstrumentList)))
 

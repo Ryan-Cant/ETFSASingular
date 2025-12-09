@@ -171,21 +171,20 @@ Namespace Trades
       End Set
     End Property
 
-    Public Shared self_linkProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.self_link, "self_link", "")
+    Public Shared Self_linkProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Self_link, "self_link", "")
     ''' <summary>
     ''' Gets and sets the Self link value
     ''' </summary>
     <Display(Name:="self_link", Description:="Link to the trade on the Global system"),
     StringLength(500, ErrorMessage:="self_link cannot be more than 500 characters")>
-    Public Property self_link() As String
+    Public Property Self_link() As String
       Get
-        Return GetProperty(self_linkProperty)
+        Return GetProperty(Self_linkProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(self_linkProperty, Value)
+        SetProperty(Self_linkProperty, Value)
       End Set
     End Property
-
 
 #End Region
 
@@ -242,7 +241,7 @@ Namespace Trades
         .AddTriggerProperties({NoOfUnitsProperty})
         .ServerRuleFunction = Function(c)
                                 If c.ProcessBalanceCheck AndAlso c.GetParent() IsNot Nothing Then
-                                  Return Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, c.GlobalInstrumentBalance, c.Amount, c.NoOfUnits)
+                                  Return Integration.InvestorIntegration.CheckAvailableBalance(c.GetParent.PortfolioID, c.InstrumentID, c.GlobalInstrumentBalance, c.Amount)
                                 End If
                                 Return ""
                               End Function
@@ -316,7 +315,7 @@ Namespace Trades
           LoadProperty(SubmittedDateTimeProperty, .GetValue(8))
           LoadProperty(CancelledDateTimeProperty, .GetValue(9))
           LoadProperty(CancelledReasonProperty, .GetString(10))
-          LoadProperty(self_linkProperty, .GetString(11))
+          LoadProperty(Self_linkProperty, .GetString(11))
           LoadProperty(SourceOfFundsIDProperty, .GetInt32(12))
           LoadProperty(SourceOfFundsAdditionalInfoProperty, .GetString(13))
         End With
@@ -346,7 +345,7 @@ Namespace Trades
       cm.Parameters.AddWithValue("@SubmittedDateTime", Singular.Misc.NothingDBNull(SubmittedDateTime))
       cm.Parameters.AddWithValue("@CancelledDateTime", Singular.Misc.NothingDBNull(CancelledDateTime))
       cm.Parameters.AddWithValue("@CancelledReason", GetProperty(CancelledReasonProperty))
-      cm.Parameters.AddWithValue("@self_link", GetProperty(self_linkProperty))
+      cm.Parameters.AddWithValue("@self_link", GetProperty(Self_linkProperty))
       cm.Parameters.AddWithValue("SourceOfFundsID", Misc.ZeroDBNull(GetProperty(SourceOfFundsIDProperty)))
       cm.Parameters.AddWithValue("SourceOfFundsAdditionalInfo", GetProperty(SourceOfFundsAdditionalInfoProperty))
 

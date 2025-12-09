@@ -1,9 +1,8 @@
 ﻿namespace ET.Api.Models.Enums
 {
-  using System;
-  using System.Collections.Generic;
-  using System.Text;
-
+  /// <summary>
+  /// Specifies the frequency at which data is reported.
+  /// </summary>
   public enum DataFrequency
   {
     Daily = 1,

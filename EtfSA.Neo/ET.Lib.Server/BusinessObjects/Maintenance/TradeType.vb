@@ -45,7 +45,6 @@ Namespace Maintenance
       End Set
     End Property
 
-
     '  Public Shared SaleIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.SaleInd, "Sale", False)
     '  ''' <summary>
     '  ''' Gets and sets the Sale value

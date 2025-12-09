@@ -23,7 +23,7 @@
         foreach (O Obj in ObjectList)
         {
           Model = new M();
-          BuildModel(Model, Obj);
+          this.BuildModel(Model, Obj);
           ModelList.Add(Model);
         }
 
@@ -50,7 +50,7 @@
     // !!!!! NB: Any changes made to this Function should possibly be made in APIControllerBaseBase as well. Please bare this in mind !!!!!
     protected internal void BuildModel(M Model, O BusinessObject)
     {
-      SetModelCustomMappedProperties(Model, BusinessObject);
+      this.SetModelCustomMappedProperties(Model, BusinessObject);
       Api.APIHelpers.BuildReadOnlyModelFromObject(Model, BusinessObject);
     }
 

@@ -13,7 +13,7 @@
     [HttpGet]
     public List<Bank> GetBankList()
     {
-      return GetList(ET.Lib.Maintenance.ROBankList.GetROBankList());
+      return this.GetList(ET.Lib.Maintenance.ROBankList.GetROBankList());
     }
   }
 }

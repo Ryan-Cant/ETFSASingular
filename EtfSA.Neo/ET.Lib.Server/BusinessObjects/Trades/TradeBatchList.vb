@@ -75,7 +75,6 @@ Namespace Trades
 
       Public Sub New()
 
-
       End Sub
 
       Public Sub New(GUID)
@@ -83,7 +82,6 @@ Namespace Trades
         Me.GUID = GUID
 
       End Sub
-
 
     End Class
 
@@ -142,7 +140,6 @@ Namespace Trades
           parent.TradeRequestList.RaiseListChangedEvents = True
         End While
       End If
-
 
       For Each child As TradeBatch In Me
         child.CheckRules()

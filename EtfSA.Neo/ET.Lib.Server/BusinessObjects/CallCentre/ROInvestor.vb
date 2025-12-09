@@ -180,14 +180,12 @@ Namespace CallCentre.Documents
       End Set
     End Property
 
-
     Public Shared ChildListIndentifierIndProperty As Csla.PropertyInfo(Of Boolean) = RegisterReadOnlyProperty(Of Boolean)(Function(c) c.ChildListIndentifierInd, "")
     Public ReadOnly Property ChildListIndentifierInd As Boolean
       Get
         Return GetProperty(ChildListIndentifierIndProperty)
       End Get
     End Property
-
 
     Public Shared FailedMessageProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.FailedMessage, "Failed Message")
     ''' <summary>
@@ -224,7 +222,6 @@ Namespace CallCentre.Documents
         Return GetProperty(OldIndProperty)
       End Get
     End Property
-
 
     Public Shared ThirdPartyIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.ThirdPartyInd, "Third Party", False)
     ''' <summary>
@@ -337,7 +334,6 @@ Namespace CallCentre.Documents
 
     End Function
 
-
 #End Region
 
 #End Region
@@ -415,7 +411,9 @@ Namespace CallCentre.Documents
 
     Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
       'no save command for ROInvestor
+#Disable Warning BC42105 ' Function doesn't return a value on all code paths
     End Function
+#Enable Warning BC42105 ' Function doesn't return a value on all code paths
 
     Protected Overrides Sub SaveChildren()
 

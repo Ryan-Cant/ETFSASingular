@@ -20,9 +20,9 @@
     /// </summary>
     public void Assert()
     {
-      if (!Success)
+      if (!this.Success)
       {
-        var details = APIValidationMessageList.FirstOrDefault()?.Detail;
+        var details = this.APIValidationMessageList.FirstOrDefault()?.Detail;
 
         throw new HttpException((int)HttpStatusCode.BadRequest, details ?? String.Empty);
       }

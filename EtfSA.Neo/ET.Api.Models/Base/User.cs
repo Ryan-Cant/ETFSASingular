@@ -1,9 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ET.Api.Models.Base
+﻿namespace ET.Api.Models.Base
 {
+  using System;
+  using System.Collections.Generic;
+  using System.Text;
+
   public class User : APIModelBase
   {
     /// <summary>
@@ -42,4 +42,3 @@ namespace ET.Api.Models.Base
     public string EmailAddress { get; set; }
   }
 }
-  

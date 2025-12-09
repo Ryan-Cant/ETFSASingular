@@ -69,9 +69,7 @@ Namespace API.GlobalAPI
         Dim tax_free_contributions = API.GlobalAPI.Models.tax_free_contributions.ReadJSON(GlobalAPI.GetResponseStreamResult(url, HttpWebRequestType.GET))
         Dim AnnualTotal As Decimal = 0
         Dim LifetimeTotal As Decimal = 0
-        If tax_free_contributions IsNot Nothing Then
-          tax_free_contributions.GetTotals(AnnualTotal, LifetimeTotal, DateTime.Now.Date)
-        End If
+        tax_free_contributions?.GetTotals(AnnualTotal, LifetimeTotal, DateTime.Now.Date)
 
         Dim product_name As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).TaxFreeSavingsPlanName
         Dim l = String.Format("/rest/products/urn:tau:natural:product:{0}/tax_free_limit_annual", product_name)
@@ -164,8 +162,7 @@ Namespace API.GlobalAPI
 
       End If
 
-
-      Dim RecurringContribution As New Post_RecurringContribution(StartDate, StartDate.AddMonths(1200), Amount, "Monthly", True, 0, InstrumentAmounts, bank_oid)
+      Dim RecurringContribution As New Post_RecurringContribution(StartDate, Amount, "Monthly", True, 0, InstrumentAmounts, bank_oid)
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(RecurringContribution, , False)
       result = GlobalAPI.GetResponseStreamResult(RecurringContribution.GetMethod(contract_number), HttpWebRequestType.POST, InputJson)
       result = GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
@@ -190,7 +187,7 @@ Namespace API.GlobalAPI
             If String.IsNullOrEmpty([error]) Then
               RecurringContribution = (From e In CType(System.Web.Helpers.Json.Decode(result).elements, System.Web.Helpers.DynamicJsonArray)
                                        Where IsNothing(e.end_date)
-                                       Select New Get_RecurringContribution(e.id, e.start_date, e.end_date, e.next_anniversary_date, e.contribution_day,
+                                       Select New Get_RecurringContribution(e.id, e.start_date, e.next_anniversary_date, e.contribution_day,
                                                                          e.escalation_day, e.escalation_month, e.last_processed_date, e.next_collection_date, e.links)).FirstOrDefault
             End If
           End If
@@ -237,12 +234,11 @@ Namespace API.GlobalAPI
     Public Class Post_RecurringContribution
       Inherits Base.GlobalAPIModelBase
 
-      Public Sub New(StartDate As Date, EndDate As Date, InitialContribution As Decimal, Frequency As String,
+      Public Sub New(StartDate As Date, InitialContribution As Decimal, Frequency As String,
                      ForceTerminationofOpen As Boolean, EscalationPercentage As Decimal, InstrumentAmounts As Dictionary(Of Integer, Decimal),
                       bank_oid As String)
 
         Me.start_date = StartDate.ToString("yyyy-MM-dd")
-        'Me.end_date = EndDate.ToString("yyyy-MM-dd")
         Me.force_termination_of_open = ForceTerminationofOpen.ToString.ToLower
         Me.escalation_percentage = New CommonModels.c_escalation_percentage(EscalationPercentage, "Percent")
         Me.initial_contribution = New c_initial_contribution(InitialContribution)
@@ -298,7 +294,6 @@ Namespace API.GlobalAPI
       Public Property method_of_payment As c_method_of_payment
       Public Property bank_account As CommonModels.c_bank_account
       Public Property deposit_date As String
-
 
       Public Overrides Function GetMethod() As String
         Return "/rest/instructions/lump_sum_contributions"
@@ -367,11 +362,10 @@ Namespace API.GlobalAPI
       Public Property last_processed_date As String
       Public Property next_collection_date As String = String.Empty
 
-      Public Sub New(id As String, start_date As String, end_date As String, next_anniversary_date As String, contribution_day As String,
+      Public Sub New(id As String, start_date As String, next_anniversary_date As String, contribution_day As String,
                      escalation_day As String, escalation_month As String, last_processed_date As String, next_collection_date As String, links As System.Web.Helpers.DynamicJsonArray)
         Me.id = id
         Me.start_date = start_date
-        'Me.end_date = end_date
         Me.next_anniversary_date = next_anniversary_date
         Me.contribution_day = contribution_day
         Me.escalation_day = escalation_day

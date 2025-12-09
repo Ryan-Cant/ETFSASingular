@@ -2,8 +2,6 @@
 {
   using System;
   using System.Collections.Generic;
-  using System.Text;
-  using ET.Api.Models.Enums;
 
   public class GraphData
   {
@@ -28,7 +26,7 @@
 
   public class InstrumentSeries
   {
-    private Dictionary<DateTime, TimeValue> timeValueIndex = new Dictionary<DateTime, TimeValue>();
+    private readonly Dictionary<DateTime, TimeValue> timeValueIndex = new Dictionary<DateTime, TimeValue>();
 
     public string InstrumentCode { get; set; }
 
@@ -40,6 +38,12 @@
 
     public List<TimeValue> Values { get; set; } = new List<TimeValue>();
 
+    /// <summary>
+    /// Adds or updates a time entry for the instrument.
+    /// </summary>
+    /// <param name="valueDate">The date of the value.</param>
+    /// <param name="price">The instrument price on the specified date.</param>
+    /// <param name="value">The amount to add to the aggregated value for that date.</param>
     public void AddValue(DateTime valueDate, decimal price, decimal value)
     {
       TimeValue timeValue;

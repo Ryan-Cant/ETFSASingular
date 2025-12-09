@@ -71,7 +71,6 @@ Namespace CallCentre.Documents
 
       Public Sub New()
 
-
       End Sub
 
     End Class

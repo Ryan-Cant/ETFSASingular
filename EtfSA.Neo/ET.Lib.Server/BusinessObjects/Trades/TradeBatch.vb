@@ -181,7 +181,7 @@ Namespace Trades
 
       Me.SubmittedDateTime = Now
       For Each tr In Me.TradeRequestList
-        If Not Singular.Misc.IsNullNothingOrEmpty(tr.self_link) Then
+        If Not Singular.Misc.IsNullNothingOrEmpty(tr.Self_link) Then
           tr.SubmittedDateTime = Now
         End If
       Next
@@ -213,7 +213,6 @@ Namespace Trades
         Return New String() {"TradeRequests"}
       End Get
     End Property
-
 
 #End Region
 

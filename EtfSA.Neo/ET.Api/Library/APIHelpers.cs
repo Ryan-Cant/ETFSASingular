@@ -23,7 +23,9 @@
       foreach (System.Reflection.PropertyInfo ChildList in BusinessObject.GetType().GetProperties().Where(p => Singular.CSLALib.CSLALib.InheritsFromBusinessListBase(p.PropertyType)))
       {
         foreach (Singular.ISingularBusinessBase Child in (Singular.ISingularBusinessListBase)ChildList.GetValue(BusinessObject))
+        {
           BuildErrorLists(APIErrorList, Child);
+        }
       }
     }
 
@@ -61,14 +63,14 @@
         //           If we are craeting a new object, we only want to use the model's guid if one has been supplied, otherwise the SingularBusinessBase will generate a guid for us. 
         //           This allows the users of the API to decide whether they want to generate the guid themselves or they want us to generate the guid for them (they must simply not supply a guid).
         // If Model.
-        if (ObjectProperty != null && ObjectProperty.CanWrite && (!(ObjectProperty.PropertyType == typeof(Guid)) || BusinessObject.IsNew && GuidProperty != null && !((Guid)GuidProperty.GetValue(Model) == Guid.Empty)))
+        if (ObjectProperty != null && ObjectProperty.CanWrite && (!(ObjectProperty.PropertyType == typeof(Guid)) || (BusinessObject.IsNew && GuidProperty != null && !((Guid)GuidProperty.GetValue(Model) == Guid.Empty))))
         {
           ObjectProperty.SetValue(BusinessObject, ModelProperty.GetValue(Model));
         }
       }
     }
 
-    public static void BuildModelFromObject(Api.Models.APIModelBase Model, object BusinessObject)          
+    public static void BuildModelFromObject(Api.Models.APIModelBase Model, object BusinessObject)
     {
       foreach (System.Reflection.PropertyInfo ModelProperty in Model.GetType().GetProperties())
       {
@@ -82,7 +84,7 @@
     }
 
     public static IEnumerable<TModel> BuildList<TModel>(IEnumerable<object> cslaList)
-      where TModel: Models.APIModelBase, new()
+      where TModel : Models.APIModelBase, new()
     {
       return cslaList.Select(c =>
       {
@@ -91,7 +93,6 @@
         return model;
       });
     }
-
 
     public static void BuildReadOnlyModelFromObject(Models.APIModelBase Model, Singular.ISingularReadOnlyBase BusinessObject)
     {
@@ -114,7 +115,7 @@
     private static bool IsCollection(Type t)
     {
       var tColl = typeof(ICollection<>);
-      return (t.IsGenericType && tColl.IsAssignableFrom(t.GetGenericTypeDefinition()) || t.GetInterfaces().Any(c => c.IsGenericType && c.GetGenericTypeDefinition() == tColl));
+      return (t.IsGenericType && tColl.IsAssignableFrom(t.GetGenericTypeDefinition())) || t.GetInterfaces().Any(c => c.IsGenericType && c.GetGenericTypeDefinition() == tColl);
     }
 
     /// <summary>

@@ -74,7 +74,7 @@ Public Class DocumentAuthorisationVM
     Dim investor As Investor = InvestorList.GetInvestorList(InvestorID).FirstOrDefault
     Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorID, InvestorChangeStatus.OriginalRecord).FirstOrDefault
     Try
-      If (Singular.Misc.IsNullNothing(ih, True)) Then
+      If Singular.Misc.IsNullNothing(ih, True) Then
 
         Dim InvHistoryList As InvestorHistoryList = New InvestorHistoryList
         Dim newInvHistory As InvestorHistory = InvHistoryList.AddNew
@@ -153,7 +153,7 @@ Public Class DocumentAuthorisationVM
 
     Dim ih As InvestorHistory = InvestorHistoryList.GetInvestorHistoryList(InvestorChangeStatus.Pending, investor.InvestorID).FirstOrDefault
     Try
-      If (Singular.Misc.IsNullNothing(ih, True)) Then
+      If Singular.Misc.IsNullNothing(ih, True) Then
 
         With newInvHistory
           .InvestorID = investor.InvestorID
@@ -185,7 +185,7 @@ Public Class DocumentAuthorisationVM
       End If
     Catch ex As Exception
     End Try
-    Return (investor)
+    Return investor
   End Function
 
   <Singular.Web.WebCallable>

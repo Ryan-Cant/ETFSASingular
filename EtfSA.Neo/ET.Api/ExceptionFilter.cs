@@ -1,11 +1,11 @@
-﻿using System.Diagnostics;
-using System.Net;
-using System.Net.Http;
-using System.Web;
-using System.Web.Http;
-
-namespace ET.Api
+﻿namespace ET.Api
 {
+  using System.Diagnostics;
+  using System.Net;
+  using System.Net.Http;
+  using System.Web;
+  using System.Web.Http;
+
   public class ExceptionFilter : System.Web.Http.Filters.ExceptionFilterAttribute
   {
     public override void OnException(System.Web.Http.Filters.HttpActionExecutedContext actionExecutedContext)
@@ -25,7 +25,7 @@ namespace ET.Api
           {
             Content = new StringContent(httpException.Message)
           });
-        } 
+        }
         else
         {
           actionExecutedContext.Exception = new HttpResponseException(new HttpResponseMessage((HttpStatusCode)((HttpException)actionExecutedContext.Exception).GetHttpCode())
@@ -33,7 +33,6 @@ namespace ET.Api
             Content = new StringContent(Singular.Debug.RecurseExceptionMessage(actionExecutedContext.Exception) + " ErrorID: " + ErrorID)
           });
         }
-
       }
       else
       {

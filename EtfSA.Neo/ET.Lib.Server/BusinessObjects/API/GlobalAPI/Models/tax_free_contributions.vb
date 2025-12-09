@@ -78,7 +78,6 @@ Namespace API.GlobalAPI.Models
 
     Public Shared Function ReadJSON(json As String) As tax_free_contributions
 
-
       Dim obj As tax_free_contributions = Nothing
 
       Try

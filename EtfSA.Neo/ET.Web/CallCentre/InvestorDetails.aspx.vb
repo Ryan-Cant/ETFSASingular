@@ -54,7 +54,7 @@ Public Class InvestorDetailsVM
   <Singular.Web.WebCallable>
   Public Shared Function CheckUserID(UserIDChanged As Integer) As Singular.Web.Result
     Try
-      If (UserIDChanged = Singular.Security.CurrentIdentity.UserID) = False Then
+      If UserIDChanged = Singular.Security.CurrentIdentity.UserID = False Then
         Return New Singular.Web.Result(True)
       End If
       Return New Singular.Web.Result(False, "Changes cannot be authorised by the same user that created the change")

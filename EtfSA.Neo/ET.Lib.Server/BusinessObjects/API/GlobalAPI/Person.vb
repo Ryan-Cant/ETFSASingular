@@ -46,7 +46,7 @@ Namespace API.GlobalAPI
           ids = o.all_ids
           person_oid = ids(0).split(":")(3)
           'create the investor using the oid from the party
-          Dim investor As New Investor(person_oid, countryOID, Inv.TaxNumber, person.personal_detail.id_number, "Email")
+          Dim investor As New Investor(person_oid, countryOID, Inv.TaxNumber, "Email")
           InputJson = Singular.Web.Data.JSonWriter.SerialiseObject(investor, , False)
           result = GlobalAPI.GetResponseStreamResult(investor.GetMethod, HttpWebRequestType.POST, InputJson)
 
@@ -273,13 +273,13 @@ Namespace API.GlobalAPI
       Me.contact_details = New c_contact_details(id_number, String.Format("{0} {1}", first_names, surname), cell, email_address, "", "", home_phone, work_phone)
       Me.physical_address = New c_address(id_number, String.Format("{0} {1}", first_names, surname), line1, line2, line3, suburb, city, region, code, country, country_oid)
 
-      PrepareAddressLinesforTAU()
+      Me.PrepareAddressLinesforTAU()
     End Sub
 
     Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.party.person.Person+json"
     Public Property personal_detail As c_personal_detail
-    Property contact_details As c_contact_details
-    Property physical_address As c_address
+    Public Property contact_details As c_contact_details
+    Public Property physical_address As c_address
 
     Public Overrides Function GetMethod() As String
       Return "/rest/party/people"
@@ -289,7 +289,7 @@ Namespace API.GlobalAPI
       Dim addressLineList As New List(Of String)({Me.physical_address.line1, Me.physical_address.line2, Me.physical_address.line3})
       Dim arrAddressLine = addressLineList.Where(Function(c) Not String.IsNullOrWhiteSpace(c)).ToArray()
 
-      With physical_address
+      With Me.physical_address
         .line1 = If(arrAddressLine.Count > 0, arrAddressLine(0), String.Empty)
         .line2 = If(arrAddressLine.Count > 1, arrAddressLine(1), String.Empty)
         .line3 = If(arrAddressLine.Count > 2, arrAddressLine(2), String.Empty)
@@ -314,7 +314,6 @@ Namespace API.GlobalAPI
 
     Public Sub New(first_names As String, surname As String, id_number As String, initials As String, date_of_birth As Date,
                    gender As String, language As String, marital_status As String, title As String, country_oid As String, passport_number As String)
-
 
       Me.first_names = first_names
       Me.surname = surname
@@ -428,15 +427,15 @@ Namespace API.GlobalAPI
 
     End Sub
 
-    Overrides Property media_type As String = "application/vnd.net.lautus.gls.party.ContactDetails+json"
-    Property cell As String
-    Property description As String
-    Property email_address As String
-    Property fax As String
-    Property fax_recipient As String
-    Property home_phone As String
-    Property work_phone As String
-    Property party As c_party
+    Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.party.ContactDetails+json"
+    Public Property cell As String
+    Public Property description As String
+    Public Property email_address As String
+    Public Property fax As String
+    Public Property fax_recipient As String
+    Public Property home_phone As String
+    Public Property work_phone As String
+    Public Property party As c_party
 
   End Class
 
@@ -470,15 +469,15 @@ Namespace API.GlobalAPI
     End Sub
 
     Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.party.Address+json"
-    Property address_owner As c_party
-    Property line1 As String
-    Property line2 As String
-    Property line3 As String
-    Property suburb As String
-    Property city As String
-    Property region As String
-    Property code As String
-    Property country As c_country
+    Public Property address_owner As c_party
+    Public Property line1 As String
+    Public Property line2 As String
+    Public Property line3 As String
+    Public Property suburb As String
+    Public Property city As String
+    Public Property region As String
+    Public Property code As String
+    Public Property country As c_country
 
   End Class
 

@@ -1,7 +1,7 @@
-﻿using System.Collections.Generic;
-
-namespace ET.Api.Models.Investors
+﻿namespace ET.Api.Models.Investors
 {
+  using System.Collections.Generic;
+
   public class InvestorTaxDetail : APIModelBase
   {
     public int InvestorId { get; set; }

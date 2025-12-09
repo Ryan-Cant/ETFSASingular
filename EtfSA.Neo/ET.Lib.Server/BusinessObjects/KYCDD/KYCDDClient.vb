@@ -11,15 +11,15 @@ Public Class KYCDDClient
   Private ReadOnly BaseUri As String
 
   Public Sub New()
-    KYCDDAPIKey = System.Configuration.ConfigurationManager.AppSettings("KYCDDApiKey")
-    BaseUri = System.Configuration.ConfigurationManager.AppSettings("KYCDDBaseUri")
+    Me.KYCDDAPIKey = System.Configuration.ConfigurationManager.AppSettings("KYCDDApiKey")
+    Me.BaseUri = System.Configuration.ConfigurationManager.AppSettings("KYCDDBaseUri")
   End Sub
 
   Public Function InsertClient(InsertClientRequest As InsertClientRequest, WorkflowID As String) As InsertClientResponse
 
     Dim RequestBody = JsonConvert.SerializeObject(InsertClientRequest)
 
-    Dim Request = CreateHttpRequest(HttpWebRequestType.POST, $"/client/{WorkflowID}/insert", RequestBody).GetResponse()
+    Dim Request = Me.CreateHttpRequest(HttpWebRequestType.POST, $"/client/{WorkflowID}/insert", RequestBody).GetResponse()
 
     Using ResponseStream = Request.GetResponseStream()
       Using sr As New IO.StreamReader(ResponseStream)
@@ -34,7 +34,7 @@ Public Class KYCDDClient
 
     Dim RequestBody = JsonConvert.SerializeObject(ClientURLRequest)
 
-    Dim Request = CreateHttpRequest(HttpWebRequestType.POST, $"/client/{WorkflowID}/get_url", RequestBody).GetResponse()
+    Dim Request = Me.CreateHttpRequest(HttpWebRequestType.POST, $"/client/{WorkflowID}/get_url", RequestBody).GetResponse()
 
     Using ResponseStream = Request.GetResponseStream()
       Using sr As New IO.StreamReader(ResponseStream)
@@ -49,7 +49,7 @@ Public Class KYCDDClient
 
     Dim RequestBody = JsonConvert.SerializeObject(ClientDocumentRequest)
 
-    Dim Request = CreateHttpRequest(HttpWebRequestType.POST, $"/client_doc/get", RequestBody).GetResponse()
+    Dim Request = Me.CreateHttpRequest(HttpWebRequestType.POST, $"/client_doc/get", RequestBody).GetResponse()
 
     Using ResponseStream = Request.GetResponseStream()
       Using sr As New IO.StreamReader(ResponseStream)
@@ -66,8 +66,8 @@ Public Class KYCDDClient
 
     Dim request As HttpWebRequest
 
-    request = WebRequest.Create(String.Concat(BaseUri, RequestUri))
-    request.Headers.Add("Authorization", KYCDDAPIKey)
+    request = WebRequest.Create(String.Concat(Me.BaseUri, RequestUri))
+    request.Headers.Add("Authorization", Me.KYCDDAPIKey)
     request.Method = RequestType
     request.ContentType = "application/json"
 

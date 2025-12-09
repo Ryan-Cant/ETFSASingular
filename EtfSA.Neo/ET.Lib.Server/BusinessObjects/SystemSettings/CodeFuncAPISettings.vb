@@ -7,7 +7,6 @@ Namespace SystemSettings
   Public Class CodeFuncAPISettings
     Inherits Singular.SystemSettings.SettingsSection(Of CodeFuncAPISettings)
 
-
     <Display(Description:="Website Base URL")>
     Public Property WebsiteBaseURL As String = ""
 
@@ -29,7 +28,6 @@ Namespace SystemSettings
     <Display(Description:="Do applicable balance checks before submitting trades")>
     Public Property ProcessBalanceCheck As Boolean = True
 
-
     Public Overrides ReadOnly Property Description As String
       Get
         Return "CodeFunc API Settings"
@@ -41,7 +39,6 @@ Namespace SystemSettings
         Return "CodeFunc API Settings"
       End Get
     End Property
-
 
   End Class
 

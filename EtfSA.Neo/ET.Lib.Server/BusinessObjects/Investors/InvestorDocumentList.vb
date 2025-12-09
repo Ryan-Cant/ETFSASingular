@@ -59,7 +59,6 @@ Namespace Investors
       Public FetchAll As Boolean = False
       Public Sub New()
 
-
       End Sub
 
       Public Sub New(GUID)

@@ -27,7 +27,7 @@ Namespace HyphenVerification
     <Display(AutoGenerateField:=False), Key>
     Public ReadOnly Property HyphenVerificationID() As Integer
       Get
-        Return GetProperty(HyphenVerificationIDProperty)
+        Return Me.GetProperty(HyphenVerificationIDProperty)
       End Get
     End Property
 
@@ -39,10 +39,10 @@ Namespace HyphenVerification
     Required(ErrorMessage:="Investor Bank Detail required")>
     Public Property InvestorBankDetailID() As Integer?
       Get
-        Return GetProperty(InvestorBankDetailIDProperty)
+        Return Me.GetProperty(InvestorBankDetailIDProperty)
       End Get
       Set(ByVal Value As Integer?)
-        SetProperty(InvestorBankDetailIDProperty, Value)
+        Me.SetProperty(InvestorBankDetailIDProperty, Value)
       End Set
     End Property
 
@@ -54,10 +54,10 @@ Namespace HyphenVerification
     StringLength(20, ErrorMessage:="Account Holder Relationship cannot be more than 20 characters")>
     Public Property AccountHolderRelationship() As String
       Get
-        Return GetProperty(AccountHolderRelationshipProperty)
+        Return Me.GetProperty(AccountHolderRelationshipProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(AccountHolderRelationshipProperty, Value)
+        Me.SetProperty(AccountHolderRelationshipProperty, Value)
       End Set
     End Property
 
@@ -69,10 +69,10 @@ Namespace HyphenVerification
     StringLength(50, ErrorMessage:="Bank cannot be more than 50 characters")>
     Public Property Bank() As String
       Get
-        Return GetProperty(BankProperty)
+        Return Me.GetProperty(BankProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(BankProperty, Value)
+        Me.SetProperty(BankProperty, Value)
       End Set
     End Property
 
@@ -84,10 +84,10 @@ Namespace HyphenVerification
     StringLength(50, ErrorMessage:="Branch Code cannot be more than 50 characters")>
     Public Property BranchCode() As String
       Get
-        Return GetProperty(BranchCodeProperty)
+        Return Me.GetProperty(BranchCodeProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(BranchCodeProperty, Value)
+        Me.SetProperty(BranchCodeProperty, Value)
       End Set
     End Property
 
@@ -99,10 +99,10 @@ Namespace HyphenVerification
     StringLength(50, ErrorMessage:="Account Type cannot be more than 50 characters")>
     Public Property AccountType() As String
       Get
-        Return GetProperty(AccountTypeProperty)
+        Return Me.GetProperty(AccountTypeProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(AccountTypeProperty, Value)
+        Me.SetProperty(AccountTypeProperty, Value)
       End Set
     End Property
 
@@ -114,10 +114,10 @@ Namespace HyphenVerification
     StringLength(30, ErrorMessage:="Account Number cannot be more than 30 characters")>
     Public Property AccountNumber() As String
       Get
-        Return GetProperty(AccountNumberProperty)
+        Return Me.GetProperty(AccountNumberProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(AccountNumberProperty, Value)
+        Me.SetProperty(AccountNumberProperty, Value)
       End Set
     End Property
 
@@ -129,10 +129,10 @@ Namespace HyphenVerification
     StringLength(100, ErrorMessage:="Bank Account Name cannot be more than 100 characters")>
     Public Property BankAccountName() As String
       Get
-        Return GetProperty(BankAccountNameProperty)
+        Return Me.GetProperty(BankAccountNameProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(BankAccountNameProperty, Value)
+        Me.SetProperty(BankAccountNameProperty, Value)
       End Set
     End Property
 
@@ -144,10 +144,10 @@ Namespace HyphenVerification
     StringLength(15, ErrorMessage:="First Name cannot be more than 15 characters")>
     Public Property FirstName() As String
       Get
-        Return GetProperty(FirstNameProperty)
+        Return Me.GetProperty(FirstNameProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(FirstNameProperty, Value)
+        Me.SetProperty(FirstNameProperty, Value)
       End Set
     End Property
 
@@ -159,10 +159,10 @@ Namespace HyphenVerification
     StringLength(30, ErrorMessage:="Surname cannot be more than 30 characters")>
     Public Property Surname() As String
       Get
-        Return GetProperty(SurnameProperty)
+        Return Me.GetProperty(SurnameProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(SurnameProperty, Value)
+        Me.SetProperty(SurnameProperty, Value)
       End Set
     End Property
 
@@ -174,10 +174,10 @@ Namespace HyphenVerification
     StringLength(30, ErrorMessage:="Maiden Surname cannot be more than 30 characters")>
     Public Property MaidenSurname() As String
       Get
-        Return GetProperty(MaidenSurnameProperty)
+        Return Me.GetProperty(MaidenSurnameProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(MaidenSurnameProperty, Value)
+        Me.SetProperty(MaidenSurnameProperty, Value)
       End Set
     End Property
 
@@ -189,10 +189,10 @@ Namespace HyphenVerification
     StringLength(15, ErrorMessage:="ID No cannot be more than 15 characters")>
     Public Property IDNo() As String
       Get
-        Return GetProperty(IDNoProperty)
+        Return Me.GetProperty(IDNoProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(IDNoProperty, Value)
+        Me.SetProperty(IDNoProperty, Value)
       End Set
     End Property
 
@@ -204,10 +204,10 @@ Namespace HyphenVerification
     Required(ErrorMessage:="Request Sent Date Time required")>
     Public Property RequestSentDateTime As DateTime?
       Get
-        Return GetProperty(RequestSentDateTimeProperty)
+        Return Me.GetProperty(RequestSentDateTimeProperty)
       End Get
       Set(ByVal Value As DateTime?)
-        SetProperty(RequestSentDateTimeProperty, Value)
+        Me.SetProperty(RequestSentDateTimeProperty, Value)
       End Set
     End Property
 
@@ -219,10 +219,10 @@ Namespace HyphenVerification
     StringLength(20, ErrorMessage:="Hyphen Reference cannot be more than 20 characters")>
     Public Property HyphenReference() As String
       Get
-        Return GetProperty(HyphenReferenceProperty)
+        Return Me.GetProperty(HyphenReferenceProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(HyphenReferenceProperty, Value)
+        Me.SetProperty(HyphenReferenceProperty, Value)
       End Set
     End Property
 
@@ -233,10 +233,10 @@ Namespace HyphenVerification
     <Display(Name:="Response Date Time", Description:="")>
     Public Property ResponseDateTime As DateTime?
       Get
-        Return GetProperty(ResponseDateTimeProperty)
+        Return Me.GetProperty(ResponseDateTimeProperty)
       End Get
       Set(ByVal Value As DateTime?)
-        SetProperty(ResponseDateTimeProperty, Value)
+        Me.SetProperty(ResponseDateTimeProperty, Value)
       End Set
     End Property
 
@@ -247,10 +247,10 @@ Namespace HyphenVerification
     <Display(Name:="Account Exists", Description:="")>
     Public Property AccountExists() As Boolean?
       Get
-        Return GetProperty(AccountExistsProperty)
+        Return Me.GetProperty(AccountExistsProperty)
       End Get
       Set(ByVal Value As Boolean?)
-        SetProperty(AccountExistsProperty, Value)
+        Me.SetProperty(AccountExistsProperty, Value)
       End Set
     End Property
 
@@ -261,10 +261,10 @@ Namespace HyphenVerification
     <Display(Name:="Account ID Match", Description:="")>
     Public Property AccountIDMatch() As Boolean?
       Get
-        Return GetProperty(AccountIDMatchProperty)
+        Return Me.GetProperty(AccountIDMatchProperty)
       End Get
       Set(ByVal Value As Boolean?)
-        SetProperty(AccountIDMatchProperty, Value)
+        Me.SetProperty(AccountIDMatchProperty, Value)
       End Set
     End Property
 
@@ -275,10 +275,10 @@ Namespace HyphenVerification
     <Display(Name:="Initials Match", Description:="")>
     Public Property InitialsMatch() As Boolean?
       Get
-        Return GetProperty(InitialsMatchProperty)
+        Return Me.GetProperty(InitialsMatchProperty)
       End Get
       Set(ByVal Value As Boolean?)
-        SetProperty(InitialsMatchProperty, Value)
+        Me.SetProperty(InitialsMatchProperty, Value)
       End Set
     End Property
 
@@ -289,10 +289,10 @@ Namespace HyphenVerification
     <Display(Name:="Surname Name Match", Description:="")>
     Public Property SurnameNameMatch() As Boolean?
       Get
-        Return GetProperty(SurnameNameMatchProperty)
+        Return Me.GetProperty(SurnameNameMatchProperty)
       End Get
       Set(ByVal Value As Boolean?)
-        SetProperty(SurnameNameMatchProperty, Value)
+        Me.SetProperty(SurnameNameMatchProperty, Value)
       End Set
     End Property
 
@@ -303,10 +303,10 @@ Namespace HyphenVerification
     <Display(Name:="Account Open", Description:="")>
     Public Property AccountOpen() As Boolean?
       Get
-        Return GetProperty(AccountOpenProperty)
+        Return Me.GetProperty(AccountOpenProperty)
       End Get
       Set(ByVal Value As Boolean?)
-        SetProperty(AccountOpenProperty, Value)
+        Me.SetProperty(AccountOpenProperty, Value)
       End Set
     End Property
 
@@ -317,10 +317,10 @@ Namespace HyphenVerification
     <Display(Name:="Account Accepts Credits", Description:="")>
     Public Property AccountAcceptsCredits() As Boolean?
       Get
-        Return GetProperty(AccountAcceptsCreditsProperty)
+        Return Me.GetProperty(AccountAcceptsCreditsProperty)
       End Get
       Set(ByVal Value As Boolean?)
-        SetProperty(AccountAcceptsCreditsProperty, Value)
+        Me.SetProperty(AccountAcceptsCreditsProperty, Value)
       End Set
     End Property
 
@@ -331,10 +331,10 @@ Namespace HyphenVerification
     <Display(Name:="Account Accepts Debits", Description:="")>
     Public Property AccountAcceptsDebits() As Boolean?
       Get
-        Return GetProperty(AccountAcceptsDebitsProperty)
+        Return Me.GetProperty(AccountAcceptsDebitsProperty)
       End Get
       Set(ByVal Value As Boolean?)
-        SetProperty(AccountAcceptsDebitsProperty, Value)
+        Me.SetProperty(AccountAcceptsDebitsProperty, Value)
       End Set
     End Property
 
@@ -345,10 +345,10 @@ Namespace HyphenVerification
     <Display(Name:="Account Open Greater Three Months", Description:="")>
     Public Property AccountOpenGreaterThreeMonths() As Boolean?
       Get
-        Return GetProperty(AccountOpenGreaterThreeMonthsProperty)
+        Return Me.GetProperty(AccountOpenGreaterThreeMonthsProperty)
       End Get
       Set(ByVal Value As Boolean?)
-        SetProperty(AccountOpenGreaterThreeMonthsProperty, Value)
+        Me.SetProperty(AccountOpenGreaterThreeMonthsProperty, Value)
       End Set
     End Property
 
@@ -360,10 +360,10 @@ Namespace HyphenVerification
     StringLength(10, ErrorMessage:="Result Code cannot be more than 10 characters")>
     Public Property ResultCode() As String
       Get
-        Return GetProperty(ResultCodeProperty)
+        Return Me.GetProperty(ResultCodeProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(ResultCodeProperty, Value)
+        Me.SetProperty(ResultCodeProperty, Value)
       End Set
     End Property
 
@@ -375,10 +375,10 @@ Namespace HyphenVerification
     StringLength(200, ErrorMessage:="Result Message cannot be more than 200 characters")>
     Public Property ResultMessage() As String
       Get
-        Return GetProperty(ResultMessageProperty)
+        Return Me.GetProperty(ResultMessageProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(ResultMessageProperty, Value)
+        Me.SetProperty(ResultMessageProperty, Value)
       End Set
     End Property
 
@@ -389,10 +389,10 @@ Namespace HyphenVerification
     <Display(Name:="Cellphone No", Description:="The cellphone no to verify along with the bank details.")>
     Public Property CellphoneNo() As String
       Get
-        Return GetProperty(CellphoneNoProperty)
+        Return Me.GetProperty(CellphoneNoProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(CellphoneNoProperty, Value)
+        Me.SetProperty(CellphoneNoProperty, Value)
       End Set
     End Property
 
@@ -403,10 +403,10 @@ Namespace HyphenVerification
     <Display(Name:="Email Address", Description:="The email address to verify along with the bank details.")>
     Public Property EmailAddress() As String
       Get
-        Return GetProperty(EmailAddressProperty)
+        Return Me.GetProperty(EmailAddressProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(EmailAddressProperty, Value)
+        Me.SetProperty(EmailAddressProperty, Value)
       End Set
     End Property
 
@@ -417,10 +417,10 @@ Namespace HyphenVerification
     <Display(Name:="Is Cellphone No Valid?", Description:="Indicates whether the submitted cellphone number is valid or not. Null means it has not been submitted.")>
     Public Property IsCellphoneNoValid() As Boolean?
       Get
-        Return GetProperty(IsCellphoneNoValidProperty)
+        Return Me.GetProperty(IsCellphoneNoValidProperty)
       End Get
       Set(ByVal Value As Boolean?)
-        SetProperty(IsCellphoneNoValidProperty, Value)
+        Me.SetProperty(IsCellphoneNoValidProperty, Value)
       End Set
     End Property
 
@@ -431,10 +431,10 @@ Namespace HyphenVerification
     <Display(Name:="Is Email Address Valid?", Description:="Indicates whether the submitted email address is valid or not. Null means it has not been submitted.")>
     Public Property IsEmailAddressValid() As Boolean?
       Get
-        Return GetProperty(IsEmailAddressValidProperty)
+        Return Me.GetProperty(IsEmailAddressValidProperty)
       End Get
       Set(ByVal Value As Boolean?)
-        SetProperty(IsEmailAddressValidProperty, Value)
+        Me.SetProperty(IsEmailAddressValidProperty, Value)
       End Set
     End Property
 
@@ -444,7 +444,7 @@ Namespace HyphenVerification
 
     Protected Overrides Function GetIdValue() As Object
 
-      Return GetProperty(HyphenVerificationIDProperty)
+      Return Me.GetProperty(HyphenVerificationIDProperty)
 
     End Function
 
@@ -472,7 +472,7 @@ Namespace HyphenVerification
 
       Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
 
-        Dim rqst As REST.AvsRequest = GetRESTAvsRequestBody()
+        Dim rqst As REST.AvsRequest = Me.GetRESTAvsRequestBody()
         Dim Serialiser As New Singular.Web.Data.JS.StatelessJSSerialiser(rqst)
         Serialiser.SortProperties = True
         Serialiser.RenderGuid = False
@@ -504,13 +504,13 @@ Namespace HyphenVerification
 
       If Response.Response.messageCode.Trim = "00000" Then
         'Success
-        ReadAvsResponse(Response)
+        Me.ReadAvsResponse(Response)
       ElseIf Response.Response.messageCode.Trim = "00001" Then
         'TimeOut
-        ProcessHyphenTimeout(Response)
+        Me.ProcessHyphenTimeout(Response)
       Else
         'Error
-        ProcessHyphenFailure(Response)
+        Me.ProcessHyphenFailure(Response)
       End If
 
     End Sub
@@ -524,7 +524,7 @@ Namespace HyphenVerification
 
       Using streamWriter = New StreamWriter(httpWebRequest.GetRequestStream())
 
-        Dim rqst As REST.AvsSearch = GetRESTAvsSearchBody()
+        Dim rqst As REST.AvsSearch = Me.GetRESTAvsSearchBody()
         Dim Serialiser As New Singular.Web.Data.JS.StatelessJSSerialiser(rqst)
         Serialiser.SortProperties = True
         Serialiser.RenderGuid = False
@@ -558,15 +558,15 @@ Namespace HyphenVerification
 
         If QResponse.item(0).accountExists.Trim = "" Then
           'TimeOut
-          ProcessHyphenTimeout(QResponse)
+          Me.ProcessHyphenTimeout(QResponse)
         Else
           'Success
-          ReadSearchResponse(QResponse)
+          Me.ReadSearchResponse(QResponse)
         End If
 
       Else
         'Error
-        ProcessHyphenFailure(QResponse)
+        Me.ProcessHyphenFailure(QResponse)
       End If
 
     End Sub
@@ -577,7 +577,7 @@ Namespace HyphenVerification
 
       QRequest.RequestData.transactionReference = Me.HyphenReference
 
-      SetRequestAuthorisation(QRequest)
+      Me.SetRequestAuthorisation(QRequest)
 
       Return QRequest
 
@@ -588,14 +588,14 @@ Namespace HyphenVerification
       With Response
 
         If .success AndAlso .item.Count > 0 Then
-          ProcessHyphenSuccess(.item(0))
+          Me.ProcessHyphenSuccess(.item(0))
           Me.ResultMessage = IIf(.errmsg.Trim = "", "Successful", .errmsg.Trim)
           Me.ResponseDateTime = Now
         End If
 
       End With
 
-      MarkDirty()
+      Me.MarkDirty()
     End Sub
 
     Public Sub ReadAvsResponse(ByVal Response As REST.AvsRequstResponse)
@@ -603,7 +603,7 @@ Namespace HyphenVerification
       With Response
 
         If .Response.messageCode.Trim = "00000" Then
-          ReadResponseData(.Response)
+          Me.ReadResponseData(.Response)
           Me.ResultCode = .Response.messageCode
           Me.ResultMessage = .Response.messageDescription
           Me.ResponseDateTime = Now
@@ -611,23 +611,23 @@ Namespace HyphenVerification
 
       End With
 
-      MarkDirty()
+      Me.MarkDirty()
     End Sub
 
     Private Sub ReadResponseData(ByVal ResponseData As REST.AvsResponseData)
 
-      Me.AccountAcceptsCredits = HyphenResponse(ResponseData.accountAcceptsCredits)
-      Me.AccountAcceptsDebits = HyphenResponse(ResponseData.accountAcceptsDebits)
-      Me.AccountIDMatch = HyphenResponse(ResponseData.accountIdMatch)
-      Me.AccountExists = HyphenResponse(ResponseData.accountExists)
-      Me.AccountOpen = HyphenResponse(ResponseData.accountOpen)
-      Me.AccountOpenGreaterThreeMonths = HyphenResponse(ResponseData.accountOpenGtThreeMonths)
+      Me.AccountAcceptsCredits = Me.HyphenResponse(ResponseData.accountAcceptsCredits)
+      Me.AccountAcceptsDebits = Me.HyphenResponse(ResponseData.accountAcceptsDebits)
+      Me.AccountIDMatch = Me.HyphenResponse(ResponseData.accountIdMatch)
+      Me.AccountExists = Me.HyphenResponse(ResponseData.accountExists)
+      Me.AccountOpen = Me.HyphenResponse(ResponseData.accountOpen)
+      Me.AccountOpenGreaterThreeMonths = Me.HyphenResponse(ResponseData.accountOpenGtThreeMonths)
       Me.HyphenReference = ResponseData.transactionReference
-      Me.InitialsMatch = HyphenResponse(ResponseData.initialMatch)
-      Me.SurnameNameMatch = HyphenResponse(ResponseData.lastNameMatch)
+      Me.InitialsMatch = Me.HyphenResponse(ResponseData.initialMatch)
+      Me.SurnameNameMatch = Me.HyphenResponse(ResponseData.lastNameMatch)
       Me.ResultCode = ResponseData.messageCode
-      Me.IsCellphoneNoValid = HyphenResponse(ResponseData.phoneValid)
-      Me.IsEmailAddressValid = HyphenResponse(ResponseData.emailValid)
+      Me.IsCellphoneNoValid = Me.HyphenResponse(ResponseData.phoneValid)
+      Me.IsEmailAddressValid = Me.HyphenResponse(ResponseData.emailValid)
 
     End Sub
 
@@ -643,7 +643,7 @@ Namespace HyphenVerification
       Request.RequestData.phoneNumber = Me.CellphoneNo
       Request.RequestData.emailAddress = Me.EmailAddress
 
-      SetRequestAuthorisation(Request)
+      Me.SetRequestAuthorisation(Request)
 
       Return Request
 
@@ -673,17 +673,17 @@ Namespace HyphenVerification
 
     Public Sub ProcessHyphenSuccess(ByVal Response)
       If Response.MessageCode.Trim = "" Then
-        Me.AccountAcceptsCredits = HyphenResponse(Response.accountAcceptsCredits)
-        Me.AccountAcceptsDebits = HyphenResponse(Response.accountAcceptsDebits)
-        Me.AccountIDMatch = HyphenResponse(Response.accountIdMatch)
-        Me.AccountExists = HyphenResponse(Response.accountExists)
-        Me.AccountOpen = HyphenResponse(Response.accountOpen)
-        Me.AccountOpenGreaterThreeMonths = HyphenResponse(Response.accountOpenGtThreeMonths)
+        Me.AccountAcceptsCredits = Me.HyphenResponse(Response.accountAcceptsCredits)
+        Me.AccountAcceptsDebits = Me.HyphenResponse(Response.accountAcceptsDebits)
+        Me.AccountIDMatch = Me.HyphenResponse(Response.accountIdMatch)
+        Me.AccountExists = Me.HyphenResponse(Response.accountExists)
+        Me.AccountOpen = Me.HyphenResponse(Response.accountOpen)
+        Me.AccountOpenGreaterThreeMonths = Me.HyphenResponse(Response.accountOpenGtThreeMonths)
         Me.HyphenReference = Response.transactionReference
-        Me.InitialsMatch = HyphenResponse(Response.initialMatch)
-        Me.SurnameNameMatch = HyphenResponse(Response.lastNameMatch)
-        Me.IsCellphoneNoValid = HyphenResponse(Response.phoneValid)
-        Me.IsEmailAddressValid = HyphenResponse(Response.emailValid)
+        Me.InitialsMatch = Me.HyphenResponse(Response.initialMatch)
+        Me.SurnameNameMatch = Me.HyphenResponse(Response.lastNameMatch)
+        Me.IsCellphoneNoValid = Me.HyphenResponse(Response.phoneValid)
+        Me.IsEmailAddressValid = Me.HyphenResponse(Response.emailValid)
         Me.ResultMessage = Response.messageDescription
         Me.ResponseDateTime = Now
       End If
@@ -709,7 +709,7 @@ Namespace HyphenVerification
         End With
       End If
 
-      MarkDirty()
+      Me.MarkDirty()
     End Sub
 
     Public Sub ProcessHyphenFailure(ByVal Response As REST.AvsResponseBase)
@@ -730,7 +730,7 @@ Namespace HyphenVerification
       End If
       Me.ResponseDateTime = Now
 
-      MarkDirty()
+      Me.MarkDirty()
     End Sub
 
     Public Function HyphenResponse(response As String) As Boolean?
@@ -776,7 +776,7 @@ Namespace HyphenVerification
 
     Public Sub New()
 
-      MarkAsChild()
+      Me.MarkAsChild()
 
     End Sub
 
@@ -790,121 +790,121 @@ Namespace HyphenVerification
 
     Protected Sub Fetch(sdr As SafeDataReader)
 
-      Using BypassPropertyChecks
+      Using Me.BypassPropertyChecks
         With sdr
-          LoadProperty(HyphenVerificationIDProperty, .GetInt32(0))
-          LoadProperty(InvestorBankDetailIDProperty, Singular.Misc.ZeroNothing(.GetInt32(1)))
-          LoadProperty(AccountHolderRelationshipProperty, .GetString(2))
-          LoadProperty(BankProperty, .GetString(3))
-          LoadProperty(BranchCodeProperty, .GetString(4))
-          LoadProperty(AccountTypeProperty, .GetString(5))
-          LoadProperty(AccountNumberProperty, .GetString(6))
-          LoadProperty(BankAccountNameProperty, .GetString(7))
-          LoadProperty(FirstNameProperty, .GetString(8))
-          LoadProperty(SurnameProperty, .GetString(9))
-          LoadProperty(MaidenSurnameProperty, .GetString(10))
-          LoadProperty(IDNoProperty, .GetString(11))
-          LoadProperty(RequestSentDateTimeProperty, .GetValue(12))
-          LoadProperty(HyphenReferenceProperty, .GetString(13))
-          LoadProperty(ResponseDateTimeProperty, .GetValue(14))
+          Me.LoadProperty(HyphenVerificationIDProperty, .GetInt32(0))
+          Me.LoadProperty(InvestorBankDetailIDProperty, Singular.Misc.ZeroNothing(.GetInt32(1)))
+          Me.LoadProperty(AccountHolderRelationshipProperty, .GetString(2))
+          Me.LoadProperty(BankProperty, .GetString(3))
+          Me.LoadProperty(BranchCodeProperty, .GetString(4))
+          Me.LoadProperty(AccountTypeProperty, .GetString(5))
+          Me.LoadProperty(AccountNumberProperty, .GetString(6))
+          Me.LoadProperty(BankAccountNameProperty, .GetString(7))
+          Me.LoadProperty(FirstNameProperty, .GetString(8))
+          Me.LoadProperty(SurnameProperty, .GetString(9))
+          Me.LoadProperty(MaidenSurnameProperty, .GetString(10))
+          Me.LoadProperty(IDNoProperty, .GetString(11))
+          Me.LoadProperty(RequestSentDateTimeProperty, .GetValue(12))
+          Me.LoadProperty(HyphenReferenceProperty, .GetString(13))
+          Me.LoadProperty(ResponseDateTimeProperty, .GetValue(14))
           Dim tmpAccountExists = .GetValue(15)
           If IsDBNull(tmpAccountExists) Then
-            LoadProperty(AccountExistsProperty, Nothing)
+            Me.LoadProperty(AccountExistsProperty, Nothing)
           Else
-            LoadProperty(AccountExistsProperty, tmpAccountExists)
+            Me.LoadProperty(AccountExistsProperty, tmpAccountExists)
           End If
           Dim tmpAccountIDMatch = .GetValue(16)
           If IsDBNull(tmpAccountIDMatch) Then
-            LoadProperty(AccountIDMatchProperty, Nothing)
+            Me.LoadProperty(AccountIDMatchProperty, Nothing)
           Else
-            LoadProperty(AccountIDMatchProperty, tmpAccountIDMatch)
+            Me.LoadProperty(AccountIDMatchProperty, tmpAccountIDMatch)
           End If
           Dim tmpInitialsMatch = .GetValue(17)
           If IsDBNull(tmpInitialsMatch) Then
-            LoadProperty(InitialsMatchProperty, Nothing)
+            Me.LoadProperty(InitialsMatchProperty, Nothing)
           Else
-            LoadProperty(InitialsMatchProperty, tmpInitialsMatch)
+            Me.LoadProperty(InitialsMatchProperty, tmpInitialsMatch)
           End If
           Dim tmpSurnameNameMatch = .GetValue(18)
           If IsDBNull(tmpSurnameNameMatch) Then
-            LoadProperty(SurnameNameMatchProperty, Nothing)
+            Me.LoadProperty(SurnameNameMatchProperty, Nothing)
           Else
-            LoadProperty(SurnameNameMatchProperty, tmpSurnameNameMatch)
+            Me.LoadProperty(SurnameNameMatchProperty, tmpSurnameNameMatch)
           End If
           Dim tmpAccountOpen = .GetValue(19)
           If IsDBNull(tmpAccountOpen) Then
-            LoadProperty(AccountOpenProperty, Nothing)
+            Me.LoadProperty(AccountOpenProperty, Nothing)
           Else
-            LoadProperty(AccountOpenProperty, tmpAccountOpen)
+            Me.LoadProperty(AccountOpenProperty, tmpAccountOpen)
           End If
           Dim tmpAccountAcceptsCredits = .GetValue(20)
           If IsDBNull(tmpAccountAcceptsCredits) Then
-            LoadProperty(AccountAcceptsCreditsProperty, Nothing)
+            Me.LoadProperty(AccountAcceptsCreditsProperty, Nothing)
           Else
-            LoadProperty(AccountAcceptsCreditsProperty, tmpAccountAcceptsCredits)
+            Me.LoadProperty(AccountAcceptsCreditsProperty, tmpAccountAcceptsCredits)
           End If
           Dim tmpAccountAcceptsDebits = .GetValue(21)
           If IsDBNull(tmpAccountAcceptsDebits) Then
-            LoadProperty(AccountAcceptsDebitsProperty, Nothing)
+            Me.LoadProperty(AccountAcceptsDebitsProperty, Nothing)
           Else
-            LoadProperty(AccountAcceptsDebitsProperty, tmpAccountAcceptsDebits)
+            Me.LoadProperty(AccountAcceptsDebitsProperty, tmpAccountAcceptsDebits)
           End If
           Dim tmpAccountOpenGreaterThreeMonths = .GetValue(22)
           If IsDBNull(tmpAccountOpenGreaterThreeMonths) Then
-            LoadProperty(AccountOpenGreaterThreeMonthsProperty, Nothing)
+            Me.LoadProperty(AccountOpenGreaterThreeMonthsProperty, Nothing)
           Else
-            LoadProperty(AccountOpenGreaterThreeMonthsProperty, tmpAccountOpenGreaterThreeMonths)
+            Me.LoadProperty(AccountOpenGreaterThreeMonthsProperty, tmpAccountOpenGreaterThreeMonths)
           End If
-          LoadProperty(ResultCodeProperty, .GetString(23))
-          LoadProperty(ResultMessageProperty, .GetString(24))
-          LoadProperty(CellphoneNoProperty, .GetString(25))
-          LoadProperty(EmailAddressProperty, .GetString(26))
+          Me.LoadProperty(ResultCodeProperty, .GetString(23))
+          Me.LoadProperty(ResultMessageProperty, .GetString(24))
+          Me.LoadProperty(CellphoneNoProperty, .GetString(25))
+          Me.LoadProperty(EmailAddressProperty, .GetString(26))
         End With
       End Using
 
-      MarkAsChild()
-      MarkOld()
-      BusinessRules.CheckRules()
+      Me.MarkAsChild()
+      Me.MarkOld()
+      Me.BusinessRules.CheckRules()
 
     End Sub
 
     Protected Overrides Function SetupSaveCommand(cm As SqlCommand) As Action(Of SqlCommand)
 
-      AddPrimaryKeyParam(cm, HyphenVerificationIDProperty)
+      Me.AddPrimaryKeyParam(cm, HyphenVerificationIDProperty)
 
-      cm.Parameters.AddWithValue("@InvestorBankDetailID", GetProperty(InvestorBankDetailIDProperty))
-      cm.Parameters.AddWithValue("@AccountHolderRelationship", GetProperty(AccountHolderRelationshipProperty))
-      cm.Parameters.AddWithValue("@Bank", GetProperty(BankProperty))
-      cm.Parameters.AddWithValue("@BranchCode", GetProperty(BranchCodeProperty))
-      cm.Parameters.AddWithValue("@AccountType", GetProperty(AccountTypeProperty))
-      cm.Parameters.AddWithValue("@AccountNumber", GetProperty(AccountNumberProperty))
-      cm.Parameters.AddWithValue("@BankAccountName", GetProperty(BankAccountNameProperty))
-      cm.Parameters.AddWithValue("@FirstName", GetProperty(FirstNameProperty))
-      cm.Parameters.AddWithValue("@Surname", GetProperty(SurnameProperty))
-      cm.Parameters.AddWithValue("@MaidenSurname", GetProperty(MaidenSurnameProperty))
-      cm.Parameters.AddWithValue("@IDNo", GetProperty(IDNoProperty))
-      cm.Parameters.AddWithValue("@RequestSentDateTime", Singular.Misc.NothingDBNull(RequestSentDateTime))
-      cm.Parameters.AddWithValue("@HyphenReference", GetProperty(HyphenReferenceProperty))
-      cm.Parameters.AddWithValue("@ResponseDateTime", Singular.Misc.NothingDBNull(ResponseDateTime))
-      cm.Parameters.AddWithValue("@AccountExists", Singular.Misc.NothingDBNull(GetProperty(AccountExistsProperty)))
-      cm.Parameters.AddWithValue("@AccountIDMatch", Singular.Misc.NothingDBNull(GetProperty(AccountIDMatchProperty)))
-      cm.Parameters.AddWithValue("@InitialsMatch", Singular.Misc.NothingDBNull(GetProperty(InitialsMatchProperty)))
-      cm.Parameters.AddWithValue("@SurnameNameMatch", Singular.Misc.NothingDBNull(GetProperty(SurnameNameMatchProperty)))
-      cm.Parameters.AddWithValue("@AccountOpen", Singular.Misc.NothingDBNull(GetProperty(AccountOpenProperty)))
-      cm.Parameters.AddWithValue("@AccountAcceptsCredits", Singular.Misc.NothingDBNull(GetProperty(AccountAcceptsCreditsProperty)))
-      cm.Parameters.AddWithValue("@AccountAcceptsDebits", Singular.Misc.NothingDBNull(GetProperty(AccountAcceptsDebitsProperty)))
-      cm.Parameters.AddWithValue("@AccountOpenGreaterThreeMonths", Singular.Misc.NothingDBNull(GetProperty(AccountOpenGreaterThreeMonthsProperty)))
-      cm.Parameters.AddWithValue("@ResultCode", GetProperty(ResultCodeProperty))
-      cm.Parameters.AddWithValue("@ResultMessage", GetProperty(ResultMessageProperty))
-      cm.Parameters.AddWithValue("@CellphoneNo", GetProperty(CellphoneNoProperty))
-      cm.Parameters.AddWithValue("@EmailAddress", GetProperty(EmailAddressProperty))
-      cm.Parameters.AddWithValue("@IsCellphoneNoValid", Misc.NothingDBNull(GetProperty(IsCellphoneNoValidProperty)))
-      cm.Parameters.AddWithValue("@IsEmailAddressValid", Misc.NothingDBNull(GetProperty(IsEmailAddressValidProperty)))
+      cm.Parameters.AddWithValue("@InvestorBankDetailID", Me.GetProperty(InvestorBankDetailIDProperty))
+      cm.Parameters.AddWithValue("@AccountHolderRelationship", Me.GetProperty(AccountHolderRelationshipProperty))
+      cm.Parameters.AddWithValue("@Bank", Me.GetProperty(BankProperty))
+      cm.Parameters.AddWithValue("@BranchCode", Me.GetProperty(BranchCodeProperty))
+      cm.Parameters.AddWithValue("@AccountType", Me.GetProperty(AccountTypeProperty))
+      cm.Parameters.AddWithValue("@AccountNumber", Me.GetProperty(AccountNumberProperty))
+      cm.Parameters.AddWithValue("@BankAccountName", Me.GetProperty(BankAccountNameProperty))
+      cm.Parameters.AddWithValue("@FirstName", Me.GetProperty(FirstNameProperty))
+      cm.Parameters.AddWithValue("@Surname", Me.GetProperty(SurnameProperty))
+      cm.Parameters.AddWithValue("@MaidenSurname", Me.GetProperty(MaidenSurnameProperty))
+      cm.Parameters.AddWithValue("@IDNo", Me.GetProperty(IDNoProperty))
+      cm.Parameters.AddWithValue("@RequestSentDateTime", Singular.Misc.NothingDBNull(Me.RequestSentDateTime))
+      cm.Parameters.AddWithValue("@HyphenReference", Me.GetProperty(HyphenReferenceProperty))
+      cm.Parameters.AddWithValue("@ResponseDateTime", Singular.Misc.NothingDBNull(Me.ResponseDateTime))
+      cm.Parameters.AddWithValue("@AccountExists", Singular.Misc.NothingDBNull(Me.GetProperty(AccountExistsProperty)))
+      cm.Parameters.AddWithValue("@AccountIDMatch", Singular.Misc.NothingDBNull(Me.GetProperty(AccountIDMatchProperty)))
+      cm.Parameters.AddWithValue("@InitialsMatch", Singular.Misc.NothingDBNull(Me.GetProperty(InitialsMatchProperty)))
+      cm.Parameters.AddWithValue("@SurnameNameMatch", Singular.Misc.NothingDBNull(Me.GetProperty(SurnameNameMatchProperty)))
+      cm.Parameters.AddWithValue("@AccountOpen", Singular.Misc.NothingDBNull(Me.GetProperty(AccountOpenProperty)))
+      cm.Parameters.AddWithValue("@AccountAcceptsCredits", Singular.Misc.NothingDBNull(Me.GetProperty(AccountAcceptsCreditsProperty)))
+      cm.Parameters.AddWithValue("@AccountAcceptsDebits", Singular.Misc.NothingDBNull(Me.GetProperty(AccountAcceptsDebitsProperty)))
+      cm.Parameters.AddWithValue("@AccountOpenGreaterThreeMonths", Singular.Misc.NothingDBNull(Me.GetProperty(AccountOpenGreaterThreeMonthsProperty)))
+      cm.Parameters.AddWithValue("@ResultCode", Me.GetProperty(ResultCodeProperty))
+      cm.Parameters.AddWithValue("@ResultMessage", Me.GetProperty(ResultMessageProperty))
+      cm.Parameters.AddWithValue("@CellphoneNo", Me.GetProperty(CellphoneNoProperty))
+      cm.Parameters.AddWithValue("@EmailAddress", Me.GetProperty(EmailAddressProperty))
+      cm.Parameters.AddWithValue("@IsCellphoneNoValid", Misc.NothingDBNull(Me.GetProperty(IsCellphoneNoValidProperty)))
+      cm.Parameters.AddWithValue("@IsEmailAddressValid", Misc.NothingDBNull(Me.GetProperty(IsEmailAddressValidProperty)))
 
       Return Sub()
                'Post Save
                If Me.IsNew Then
-                 LoadProperty(HyphenVerificationIDProperty, cm.Parameters("@HyphenVerificationID").Value)
+                 Me.LoadProperty(HyphenVerificationIDProperty, cm.Parameters("@HyphenVerificationID").Value)
                End If
              End Sub
 
@@ -915,7 +915,7 @@ Namespace HyphenVerification
     End Sub
 
     Protected Overrides Sub SetupDeleteCommand(cm As SqlCommand)
-      cm.Parameters.AddWithValue("@HyphenVerificationID", GetProperty(HyphenVerificationIDProperty))
+      cm.Parameters.AddWithValue("@HyphenVerificationID", Me.GetProperty(HyphenVerificationIDProperty))
     End Sub
 
 #End Region

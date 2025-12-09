@@ -26,16 +26,16 @@
       var Instruments = ET.Lib.CommonData.Lists.InstrumentList;
 
       var cartDetailLookups = (from detail in Cart.CartDetailList
-                              join instrument in Instruments on detail.InstrumentID equals instrument.InstrumentID
-                              orderby detail.Amount descending
-                              select new CartDetailLookup()
-                              {
-                                InstrumentID = instrument.InstrumentID,
-                                InstrumentName = instrument.InstrumentName,
-                                Amount = detail.Amount,
-                              }).ToList();
+                               join instrument in Instruments on detail.InstrumentID equals instrument.InstrumentID
+                               orderby detail.Amount descending
+                               select new CartDetailLookup()
+                               {
+                                 InstrumentID = instrument.InstrumentID,
+                                 InstrumentName = instrument.InstrumentName,
+                                 Amount = detail.Amount,
+                               }).ToList();
 
-      return cartDetailLookups;    
+      return cartDetailLookups;
     }
 
     /// <summary>
@@ -58,7 +58,8 @@
           DebitOrderDay = Cart.DebitOrderDay,
           SourceOfFundsDescriptionRequired = Cart.SourceOfFundsDescriptionRequired,
           CartDetails = (from detail in Cart.CartDetailList
-                         select new Models.Cart.CartDetail() {
+                         select new Models.Cart.CartDetail()
+                         {
                            CartDetailID = detail.CartDetailID,
                            CartID = (int)detail.CartID,
                            InstrumentID = (int)detail.InstrumentID,
@@ -109,7 +110,7 @@
         }
       }
 
-       APIHelpers.AssertSaveResult(currentCart.TrySave());
+      APIHelpers.AssertSaveResult(currentCart.TrySave());
     }
 
     /// <summary>
@@ -120,12 +121,13 @@
     {
       var Cart = ET.Lib.Investors.Cart.GetCart(portfolioID);
 
-      if (Cart != null) {
+      if (Cart != null)
+      {
 
         if (instrumentID != null)
         {
-            var deletedCartDetail = Cart.CartDetailList.FirstOrDefault(c => c.InstrumentID == instrumentID);
-            Cart.CartDetailList.Remove(deletedCartDetail);
+          var deletedCartDetail = Cart.CartDetailList.FirstOrDefault(c => c.InstrumentID == instrumentID);
+          Cart.CartDetailList.Remove(deletedCartDetail);
         }
         else
         {

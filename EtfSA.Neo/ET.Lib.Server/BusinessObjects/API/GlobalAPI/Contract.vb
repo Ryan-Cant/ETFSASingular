@@ -181,7 +181,7 @@ Namespace API.GlobalAPI
       End Try
     End Function
 
-    Shared Function GetContractBalances(ROInstrumentList As Maintenance.ROInstrumentList, contract_oid As String) As PortfolioBalance
+    Public Shared Function GetContractBalances(ROInstrumentList As Maintenance.ROInstrumentList, contract_oid As String) As PortfolioBalance
 
       Dim obj1 As AggregatePortfolioValueAvailableModel = AggregatePortfolioValueAvailableModel.GetAggregatePortfolioValueAvailableModel(contract_oid)
 
@@ -299,13 +299,13 @@ Namespace API.GlobalAPI
       Dim currentTaxYear = DateHelper.GetTaxYear(Date.Now)
 
       If String.IsNullOrEmpty(errorMessage) AndAlso Not String.IsNullOrEmpty(result) Then
-        Dim contributions = (From e In CType(Web.Helpers.Json.Decode(result).elements, Web.Helpers.DynamicJsonArray)
-                             Where {
+        Dim contributions = From e In CType(Web.Helpers.Json.Decode(result).elements, Web.Helpers.DynamicJsonArray)
+                            Where {
                                CommonData.Structures.TaxYearContributionState.Done,
                                CommonData.Structures.TaxYearContributionState.Busy,
                                CommonData.Structures.TaxYearContributionState.AwaitingCashConfirmation
                               }.Contains(e.state)
-                             Select amount = e.amount.number, taxYear = Integer.Parse(e.tax_year.text))
+                            Select amount = e.amount.number, taxYear = Integer.Parse(e.tax_year.text)
 
         totalNetContributions = contributions.Sum(Function(c) c.amount)
         currentTaxYearContributions = contributions.Where(Function(c) c.taxYear = currentTaxYear).Sum(Function(c) c.amount)
@@ -326,7 +326,7 @@ Namespace API.GlobalAPI
 
     End Function
 
-    Shared Function GetContractOptions(contract_oid As String) As String
+    Public Shared Function GetContractOptions(contract_oid As String) As String
 
       Dim link = String.Format("/rest/instructions/lump_sum_contributions/options?contract_id=urn:tau:persistent:{0}:0", contract_oid)
       Dim result As String = GlobalAPI.GetResponseStreamResult(link, HttpWebRequestType.GET)
@@ -568,15 +568,15 @@ Namespace API.GlobalAPI
       Private _status As String = ""
       Public Function status() As String
 
-        If String.IsNullOrEmpty(_status) Then
+        If String.IsNullOrEmpty(Me._status) Then
           Dim contract = Get_Contract.GetContract(Me)
           If contract Is Nothing Then
-            _status = "Done"
+            Me._status = "Done"
           Else
-            _status = contract.status
+            Me._status = contract.status
           End If
         End If
-        Return _status
+        Return Me._status
 
       End Function
 

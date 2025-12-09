@@ -43,7 +43,6 @@ Namespace Investors
 
       Public Sub New()
 
-
       End Sub
 
     End Class

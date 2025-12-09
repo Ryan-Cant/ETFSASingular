@@ -41,7 +41,6 @@ Namespace Trades
 
     End Sub
 
-
 #End Region
 
 #Region " Data Access "

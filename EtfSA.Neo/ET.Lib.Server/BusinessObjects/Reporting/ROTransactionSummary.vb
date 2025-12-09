@@ -18,47 +18,47 @@ Namespace Investors
 
 #Region " Properties "
 
-    Public Shared policy_noProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.policy_no, "ID", "")
+    Public Shared PolicyNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.PolicyNo, "PolicyNo", "")
     ''' <summary>
     ''' Gets the ID value
     ''' </summary>
     <Display(AutoGenerateField:=False), Key>
-    Public ReadOnly Property policy_no() As String
+    Public ReadOnly Property PolicyNo() As String
       Get
-        Return GetProperty(policy_noProperty)
+        Return GetProperty(PolicyNoProperty)
       End Get
     End Property
 
-    Public Shared productProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.product, "product", "")
+    Public Shared ProductProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Product, "Product", "")
     ''' <summary>
     ''' Gets the product value
     ''' </summary>
     <Display(Name:="product", Description:="")>
-    Public ReadOnly Property product() As String
+    Public ReadOnly Property Product() As String
       Get
-        Return GetProperty(productProperty)
+        Return GetProperty(ProductProperty)
       End Get
     End Property
 
-    Public Shared transaction_typeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.transaction_type, "transaction_type", "")
+    Public Shared TransactionTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.TransactionType, "TransactionType", "")
     ''' <summary>
     ''' Gets the transaction_type value
     ''' </summary>
     <Display(Name:="transaction_type", Description:="")>
-    Public ReadOnly Property transaction_type() As String
+    Public ReadOnly Property TransactionType() As String
       Get
-        Return GetProperty(transaction_typeProperty)
+        Return GetProperty(TransactionTypeProperty)
       End Get
     End Property
 
-    Public Shared total_amountProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.total_amount, "total_amount", 0)
+    Public Shared TotalAmountProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.TotalAmount, "TotalAmount", 0)
     ''' <summary>
     ''' Gets the amount value
     ''' </summary>
     <Display(Name:="total_amount", Description:="")>
-    Public ReadOnly Property total_amount() As Decimal
+    Public ReadOnly Property TotalAmount() As Decimal
       Get
-        Return GetProperty(total_amountProperty)
+        Return GetProperty(TotalAmountProperty)
       End Get
     End Property
 
@@ -77,7 +77,6 @@ Namespace Investors
 
 #Region " Methods "
 
-
 #End Region
 
 #End Region
@@ -95,10 +94,10 @@ Namespace Investors
     Protected Sub Fetch(sdr As SafeDataReader, TaxFree As Boolean)
 
       With sdr
-        LoadProperty(policy_noProperty, .GetString(0))
-        LoadProperty(productProperty, .GetString(1))
-        LoadProperty(transaction_typeProperty, .GetString(2))
-        LoadProperty(total_amountProperty, .GetString(3))
+        LoadProperty(PolicyNoProperty, .GetString(0))
+        LoadProperty(ProductProperty, .GetString(1))
+        LoadProperty(TransactionTypeProperty, .GetString(2))
+        LoadProperty(TotalAmountProperty, .GetString(3))
         LoadProperty(TaxFreeProperty, TaxFree)
       End With
 

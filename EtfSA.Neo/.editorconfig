@@ -361,3 +361,46 @@ dotnet_diagnostic.NEO0019.severity = suggestion
 
 # NEO0000: Sample rule override
 # dotnet_diagnostic.NEO0000.severity = error
+
+[ET.Lib.Server/BusinessObjects/CallCentre/**]
+
+# IDE0009: Member access should be qualified.
+dotnet_diagnostic.IDE0009.severity = none
+
+[ET.Lib.Server/BusinessObjects/Investors/**]
+
+# IDE0009: Member access should be qualified.
+dotnet_diagnostic.IDE0009.severity = none
+
+[ET.Lib.Server/BusinessObjects/Maintenance/**]
+
+# IDE0009: Member access should be qualified.
+dotnet_diagnostic.IDE0009.severity = none
+
+[ET.Lib.Server/BusinessObjects/Reporting/**]
+
+# IDE0009: Member access should be qualified.
+dotnet_diagnostic.IDE0009.severity = none
+
+[ET.Lib.Server/BusinessObjects/Security/**]
+
+# IDE0009: Member access should be qualified.
+dotnet_diagnostic.IDE0009.severity = none
+
+[ET.Lib.Server/BusinessObjects/Trades/**]
+
+# IDE0009: Member access should be qualified.
+dotnet_diagnostic.IDE0009.severity = none
+
+[ET.Lib.Server/BusinessObjects/API/**]
+
+# IDE1006: Naming Styles
+dotnet_diagnostic.IDE1006.severity = none
+
+[ET.Lib.Server/BusinessObjects/API/**]
+
+# IDE1006: Naming Styles
+dotnet_diagnostic.IDE1006.severity = none
+
+[Singular.*.48-CR40/**]
+dotnet_analyzer_diagnostic.severity = none

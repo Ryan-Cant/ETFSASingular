@@ -33,7 +33,7 @@ Namespace API.GlobalAPI.Models
       Dim Instrument As Maintenance.Instrument
       Dim Pattern As String = "\((.*)\)"
 
-      If (Regex.IsMatch(Text, Pattern)) Then
+      If Regex.IsMatch(Text, Pattern) Then
         Dim InstrumentCode As String = Regex.Match(Text, Pattern).Groups(1).Value
         Instrument = CommonData.Lists.InstrumentList.GetItemByInstrumentCode(InstrumentCode)
       Else

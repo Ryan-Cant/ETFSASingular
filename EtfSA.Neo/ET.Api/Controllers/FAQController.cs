@@ -14,7 +14,7 @@
     [Route("")]
     public List<Models.FAQ> GetFAQList()
     {
-      return GetList(ET.Lib.Maintenance.FAQList.GetFAQList());
+      return this.GetList(ET.Lib.Maintenance.FAQList.GetFAQList());
     }
   }
 }

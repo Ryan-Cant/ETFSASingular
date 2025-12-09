@@ -17,7 +17,7 @@ Namespace Investors
       If Me.Count = 0 Then
         Return 0
       Else
-        Return Me.Sum(Function(f) f.total_amount)
+        Return Me.Sum(Function(f) f.TotalAmount)
       End If
 
     End Function

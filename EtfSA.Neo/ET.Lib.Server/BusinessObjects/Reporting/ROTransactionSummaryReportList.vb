@@ -25,7 +25,7 @@ Namespace Investors
 
       Me.EndDate = EndDate
       Me.ClosingBalance = ClosingBalance
-      Me.StartDate = Me.Min(Function(f) f.settlement_date).AddDays(-1)
+      Me.StartDate = Me.Min(Function(f) f.SettlementDate).AddDays(-1)
       If Me.Count = 0 Then Return 0
 
       Dim MaxIterations As Integer = 10000
@@ -44,7 +44,6 @@ Namespace Investors
           rate += delta
           Continue For
         End If
-
 
         Dim f_dash As Decimal = (calc(i).Item2 - calc(i - 1).Item2) / (calc(i).Item1 - calc(i - 1).Item1)
 
@@ -74,7 +73,7 @@ Namespace Investors
       Dim OpeningBalance As Decimal = 0
       Dim amt As Decimal = -OpeningBalance / Math.Pow(1 + a, DateDiff(DateInterval.Day, StartDate, StartDate) / 365)
       For Each ROTransactionSummaryReport In Me
-        amt += ROTransactionSummaryReport.amount / Math.Pow(1 + a, DateDiff(DateInterval.Day, StartDate, ROTransactionSummaryReport.settlement_date) / 365)
+        amt += ROTransactionSummaryReport.Amount / Math.Pow(1 + a, DateDiff(DateInterval.Day, StartDate, ROTransactionSummaryReport.SettlementDate) / 365)
       Next
       amt += -ClosingBalance / Math.Pow(1 + a, DateDiff(DateInterval.Day, StartDate, EndDate) / 365)
       Return amt

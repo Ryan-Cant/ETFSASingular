@@ -26,14 +26,14 @@ Namespace SystemSettings
     Public Property OutgoingMailPassword As String
       Get
         If Me.ReturnUnMaskedPassword Then
-          Return mOutgoingMailPassword
+          Return Me.mOutgoingMailPassword
         Else
           Return Password_Mask
         End If
       End Get
       Set(ByVal Value As String)
         If Value <> Password_Mask Then
-          mOutgoingMailPassword = Value ' = Singular.Encryption.EncryptString(Value)
+          Me.mOutgoingMailPassword = Value ' = Singular.Encryption.EncryptString(Value)
         End If
       End Set
     End Property
@@ -42,7 +42,7 @@ Namespace SystemSettings
     Public Property EnableSSL As Boolean = False
 
     Public Function GetDecryptedOutgoingMailPassword() As String
-      Return mOutgoingMailPassword
+      Return Me.mOutgoingMailPassword
       'Return Singular.Encryption.DecryptString(mOutgoingMailPassword)
 
     End Function
@@ -77,7 +77,6 @@ Namespace SystemSettings
 
 #End Region
 
-
 #Region "System Checks"
 
     <Category("System Checks"), Display(Description:="Check Query Email Address")>
@@ -96,7 +95,6 @@ Namespace SystemSettings
         Return "Correspondence Settings"
       End Get
     End Property
-
 
   End Class
 

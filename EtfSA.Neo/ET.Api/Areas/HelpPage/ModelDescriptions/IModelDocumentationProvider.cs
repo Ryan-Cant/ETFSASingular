@@ -1,12 +1,12 @@
-using System;
-using System.Reflection;
-
 namespace ET.Api.Areas.HelpPage.ModelDescriptions
 {
-    public interface IModelDocumentationProvider
-    {
-        string GetDocumentation(MemberInfo member);
+  using System;
+  using System.Reflection;
 
-        string GetDocumentation(Type type);
-    }
+  public interface IModelDocumentationProvider
+  {
+    string GetDocumentation(MemberInfo member);
+
+    string GetDocumentation(Type type);
+  }
 }

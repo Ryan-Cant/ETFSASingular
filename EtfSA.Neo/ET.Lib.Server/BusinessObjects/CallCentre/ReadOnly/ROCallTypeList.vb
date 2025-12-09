@@ -43,7 +43,6 @@ Namespace CallCentre
 
       Public Sub New()
 
-
       End Sub
 
     End Class
@@ -63,7 +62,6 @@ Namespace CallCentre
       dp.BeginFetch(criteria)
 
     End Sub
-
 
     Public Shared Sub BeginGetROCallTypeList(CallBack As EventHandler(Of DataPortalResult(Of ROCallTypeList)))
 

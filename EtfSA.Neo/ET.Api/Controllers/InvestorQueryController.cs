@@ -1,11 +1,11 @@
-﻿using System;
-using System.Web.Http;
-using ET.Api.Models.Investors;
-using ET.Api.Services;
-using ET.Lib.Security;
-
-namespace ET.Api.Controllers
+﻿namespace ET.Api.Controllers
 {
+  using System;
+  using System.Web.Http;
+  using ET.Api.Models.Investors;
+  using ET.Api.Services;
+  using ET.Lib.Security;
+
   [RoutePrefix("api/investor-query")]
   public class InvestorQueryController : ApiController
   {

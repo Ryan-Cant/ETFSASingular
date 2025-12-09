@@ -1,14 +1,14 @@
-using System.Collections.ObjectModel;
-
 namespace ET.Api.Areas.HelpPage.ModelDescriptions
 {
-    public class ComplexTypeModelDescription : ModelDescription
-    {
-        public ComplexTypeModelDescription()
-        {
-            Properties = new Collection<ParameterDescription>();
-        }
+  using System.Collections.ObjectModel;
 
-        public Collection<ParameterDescription> Properties { get; private set; }
+  public class ComplexTypeModelDescription : ModelDescription
+  {
+    public ComplexTypeModelDescription()
+    {
+      this.Properties = new Collection<ParameterDescription>();
     }
+
+    public Collection<ParameterDescription> Properties { get; private set; }
+  }
 }

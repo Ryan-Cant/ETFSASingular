@@ -29,7 +29,7 @@
     [HttpPost]
     public APIResponse SaveInvestorPoliticalSensitivity(Models.PoliticalSensitivity PoliticalSensitivityModel)
     {
-        
+
       var PoliticalSensitivity = new ET.Lib.Investors.PoliticalSensitivity();
       APIHelpers.BuildObjectFromModel(PoliticalSensitivity, PoliticalSensitivityModel);
 

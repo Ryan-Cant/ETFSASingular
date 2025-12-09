@@ -1,19 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Net;
-using System.Web.Http;
-using System.Web.WebPages;
-using ET.Api.Models.Security;
-using ET.Api.Services;
-using ET.Lib;
-using ET.Lib.Integration;
-using ET.Lib.Investors;
-using ET.Lib.Security;
-
-namespace ET.Api.Controllers
+﻿namespace ET.Api.Controllers
 {
+  using System;
+  using System.Collections.Generic;
+  using System.Data;
+  using System.Linq;
+  using System.Net;
+  using System.Web.Http;
+  using System.Web.WebPages;
+  using ET.Api.Models.Security;
+  using ET.Api.Services;
+  using ET.Lib;
+  using ET.Lib.Integration;
+  using ET.Lib.Investors;
+  using ET.Lib.Security;
+
   /// <summary>
   /// handles security related issues.
   /// </summary>
@@ -207,7 +207,7 @@ namespace ET.Api.Controllers
       // For minors, the linked investor will be created after the registration process, when investor is KYC verified
       if (Investor.InvestorTypeID != (int)CommonData.Enums.InvestorType.Individual)
       {
-        CreateAndSaveLinkedInvestor(Investor);
+        this.CreateAndSaveLinkedInvestor(Investor);
       }
 
       Response.Success = (int)cProc.DataRow[0] != 0;
@@ -375,7 +375,7 @@ namespace ET.Api.Controllers
       cProc.FetchType = Singular.CommandProc.FetchTypes.DataRow;
       cProc = cProc.Execute();
 
-      Response.Success = cProc.DataRow == null ? true : false;
+      Response.Success = cProc.DataRow == null;
 
       if (!Response.Success)
       {
@@ -411,7 +411,7 @@ namespace ET.Api.Controllers
       cProc.Parameters.AddWithValue("@RegistrationID", OTPRegistrationVerification.RegistrationId);
       cProc.Parameters.AddWithValue("@OTP", newOtp);
       cProc.CommandType = CommandType.StoredProcedure;
-      cProc = cProc.Execute();
+      cProc.Execute();
 
       try
       {
@@ -452,5 +452,4 @@ namespace ET.Api.Controllers
       public int? UserID { get; set; }
     }
   }
-
 }

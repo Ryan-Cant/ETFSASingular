@@ -55,7 +55,6 @@ Namespace Trades
 
       Public Sub New()
 
-
       End Sub
 
     End Class
@@ -77,7 +76,6 @@ Namespace Trades
       Return DataPortal.Fetch(Of ROTradeRequestList)(New Criteria())
 
     End Function
-
 
     Public Shared Function GetROTradeRequestList(PortfolioID As Integer, Optional Pending As Boolean? = Nothing, Optional SwitchInd As Boolean? = Nothing) As ROTradeRequestList
 

@@ -7,9 +7,9 @@ Namespace API.GlobalAPI
 
 #Region " API Details "
 
-    Private Shared API_USERNAME As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).API_UserName
-    Private Shared API_PASSWORD As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).API_Password
-    Private Shared API_DOMAIN As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).API_Domain
+    Private Shared ReadOnly API_USERNAME As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).API_UserName
+    Private Shared ReadOnly API_PASSWORD As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).API_Password
+    Private Shared ReadOnly API_DOMAIN As String = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).API_Domain
 
 #End Region
 
@@ -34,7 +34,7 @@ Namespace API.GlobalAPI
         req = System.Net.WebRequest.Create(API_DOMAIN + address)
       End If
       req.Method = HttpWebRequestType.ToString
-      req.Headers.Add("Authorization", ("Basic " + GetAuthStringEnc()))
+      req.Headers.Add("Authorization", "Basic " + GetAuthStringEnc())
       req.ContentType = "application/json"
 
       If Not String.IsNullOrEmpty(Json) Then
@@ -161,7 +161,6 @@ Namespace API.GlobalAPI
     '    End Using
     '  End Try
 
-
     'End Sub
 
 #Region " Helpers "
@@ -229,7 +228,7 @@ Namespace API.GlobalAPI
 
       Dim product_name As String = ""
 
-      Select Case (PortfolioTypeID)
+      Select Case PortfolioTypeID
         Case CommonData.Enums.PortfolioType.Discretionary
           product_name = Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).NormalInvestmentPlanName
         Case CommonData.Enums.PortfolioType.TaxFree
@@ -258,6 +257,8 @@ Namespace API.GlobalAPI
         NoOfUnits = Math.Floor(TotalAmount / i.buy_price)
       End If
 
+      Return NoOfUnits
+
     End Function
 
   End Class
@@ -267,7 +268,7 @@ Namespace API.GlobalAPI
   Public Class Investor
     Inherits Base.GlobalAPIModelBase_WithID
 
-    Public Sub New(person_oid As String, country As String, tax_number As String, party As String, delivery_preference As String)
+    Public Sub New(person_oid As String, country As String, tax_number As String, delivery_preference As String)
 
       MyBase.New(person_oid)
       If tax_number = "0000000000" Then
@@ -317,7 +318,7 @@ Namespace API.GlobalAPI
       Public Class c_tax_residences
         Inherits Base.GlobalAPIModelBase
         Public Sub New(tax_number As String, country As String)
-          elements.Add(New c_element(tax_number, country))
+          Me.elements.Add(New c_element(tax_number, country))
         End Sub
 
         Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.UnpaginatedList+json"
@@ -370,7 +371,7 @@ Namespace API.GlobalAPI.Base
 
   Public MustInherit Class GlobalAPIModelBase
 
-    MustOverride Property media_type As String
+    Public MustOverride Property media_type As String
 
     Public Overridable Function GetMethod() As String
       Throw New Exception("GetMethod must be overridden")
@@ -393,14 +394,18 @@ Namespace API.GlobalAPI.Base
 
     End Sub
 
+    Public Overridable Property id As String
 
-    Public Sub New(KeyType As String, NaturalURNKey As String, CreateForModelPortfolioTrade As Boolean)
+  End Class
 
-      Me.id = String.Format("urn:tau:natural:{0}:{1}", KeyType, NaturalURNKey)
+  Public MustInherit Class GlobalAPIModelBase_WithKeyType
+    Inherits GlobalAPIModelBase_WithID
+
+    Protected Sub New(KeyType As String, NaturalURNKey As String)
+
+      MyBase.New(KeyType, NaturalURNKey)
 
     End Sub
-
-    Overridable Property id As String
 
   End Class
 
@@ -421,7 +426,7 @@ Namespace API.GlobalAPI.Base
 
     End Sub
 
-    Overridable Property text As String
+    Public Overridable Property text As String
 
   End Class
 

@@ -1,9 +1,9 @@
-﻿using System.Collections.Generic;
-using System.Web.Http;
-using ET.Api.Models.Catalogue;
-
-namespace ET.Api
+﻿namespace ET.Api
 {
+  using System.Collections.Generic;
+  using System.Web.Http;
+  using ET.Api.Models.Catalogue;
+
   [Route("api/bank-account-type")]
   public class BankAccountTypeController : Api.APIReadOnlyControllerBase<ET.Lib.Maintenance.ROBankAccountType, ET.Lib.Maintenance.ROBankAccountTypeList, BankAccountType>
   {
@@ -14,7 +14,7 @@ namespace ET.Api
     [HttpGet]
     public List<BankAccountType> GetBankAccountTypeList()
     {
-      return GetList(ET.Lib.Maintenance.ROBankAccountTypeList.GetROBankAccountTypeList());
+      return this.GetList(ET.Lib.Maintenance.ROBankAccountTypeList.GetROBankAccountTypeList());
     }
   }
 }

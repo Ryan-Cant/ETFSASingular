@@ -1,9 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-
-namespace ET.Api.Services
+﻿namespace ET.Api.Services
 {
+  using System;
+  using System.Collections.Generic;
+  using System.Data;
+
   public static class ExportService
   {
     public static byte[] ConvertListToByteArray<T>(IList<T> list, string reportName)

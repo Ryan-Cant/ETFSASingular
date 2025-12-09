@@ -92,9 +92,9 @@ namespace ET.Api
 
     protected void Application_PreSendRequestHeaders()
     {
-      Response.Headers.Remove("Server");
-      Response.Headers.Remove("X-AspNet-Version");
-      Response.Headers.Remove("X-AspNetMvc-Version");
+      this.Response.Headers.Remove("Server");
+      this.Response.Headers.Remove("X-AspNet-Version");
+      this.Response.Headers.Remove("X-AspNetMvc-Version");
     }
 
     protected void Application_AuthenticateRequest()

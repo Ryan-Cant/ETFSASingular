@@ -53,9 +53,9 @@
       {
         newDocument.Document = this.CombinePDFs(document1, document2);
         newDocument.DocumentName = $"{documentName}.pdf";
-      } 
-      else 
-      { 
+      }
+      else
+      {
         List<byte[]> Documents = new List<byte[]> { document1.Document, document2.Document };
         newDocument.Document = this.CombineImages(Documents);
         newDocument.DocumentName = $"{documentName}{Path.GetExtension(document1.DocumentName)}";
@@ -101,7 +101,6 @@
           // Return array
           return ms.ToArray();
         }
-
       }
       catch (Exception ex)
       {
@@ -158,8 +157,7 @@
       }
       catch (Exception ex)
       {
-        if (finalImage != null)
-          finalImage.Dispose();
+        finalImage?.Dispose();
 
         throw ex;
       }
@@ -171,7 +169,6 @@
           image.Dispose();
         }
       }
-
     }
 
     public static byte[] ImageToByteArray(Image img)
