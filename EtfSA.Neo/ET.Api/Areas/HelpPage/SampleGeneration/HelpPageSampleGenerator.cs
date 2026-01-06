@@ -244,12 +244,9 @@ namespace ET.Api.Areas.HelpPage
       {
         // Re-compute the supported formatters based on type
         Collection<MediaTypeFormatter> newFormatters = new Collection<MediaTypeFormatter>();
-        foreach (var formatter in api.ActionDescriptor.Configuration.Formatters)
+        foreach (var formatter in api.ActionDescriptor.Configuration.Formatters.Where(f => IsFormatSupported(sampleDirection, f, type)))
         {
-          if (IsFormatSupported(sampleDirection, formatter, type))
-          {
-            newFormatters.Add(formatter);
-          }
+          newFormatters.Add(formatter);
         }
         formatters = newFormatters;
       }
@@ -294,28 +291,36 @@ namespace ET.Api.Areas.HelpPage
       }
 
       object sample = String.Empty;
-      MemoryStream ms = null;
-      HttpContent content = null;
       try
       {
         if (formatter.CanWriteType(type))
         {
-          ms = new MemoryStream();
-          content = new ObjectContent(type, value, formatter, mediaType);
-          formatter.WriteToStreamAsync(type, value, ms, content, null).Wait();
-          ms.Position = 0;
-          StreamReader reader = new StreamReader(ms);
-          string serializedSampleString = reader.ReadToEnd();
-          if (mediaType.MediaType.ToUpperInvariant().Contains("XML"))
+          using (var ms = new MemoryStream())
           {
-            serializedSampleString = TryFormatXml(serializedSampleString);
-          }
-          else if (mediaType.MediaType.ToUpperInvariant().Contains("JSON"))
-          {
-            serializedSampleString = TryFormatJson(serializedSampleString);
-          }
+            using (var content = new ObjectContent(type, value, formatter, mediaType))
+            {
+              formatter.WriteToStreamAsync(type, value, ms, content, null).Wait();
+            }
 
-          sample = new TextSample(serializedSampleString);
+            ms.Position = 0;
+
+            string serializedSampleString;
+            using (var reader = new StreamReader(ms))
+            {
+              serializedSampleString = reader.ReadToEnd();
+            }
+
+            if (mediaType.MediaType.ToUpperInvariant().Contains("XML"))
+            {
+              serializedSampleString = TryFormatXml(serializedSampleString);
+            }
+            else if (mediaType.MediaType.ToUpperInvariant().Contains("JSON"))
+            {
+              serializedSampleString = TryFormatJson(serializedSampleString);
+            }
+
+            sample = new TextSample(serializedSampleString);
+          }
         }
         else
         {
@@ -335,11 +340,6 @@ namespace ET.Api.Areas.HelpPage
             formatter.GetType().Name,
             mediaType.MediaType,
             UnwrapException(e).Message));
-      }
-      finally
-      {
-        ms?.Dispose();
-        content?.Dispose();
       }
 
       return sample;
