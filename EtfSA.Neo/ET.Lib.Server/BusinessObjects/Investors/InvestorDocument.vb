@@ -120,14 +120,14 @@ Namespace Investors
       End Set
     End Property
 
-    Private mIsBankStatement As Boolean = False
+    Private ReadOnly mIsBankStatement As Boolean = False
     Public ReadOnly Property IsBankStatement As Boolean
       Get
         Return mIsBankStatement
       End Get
     End Property
 
-    Private mIsIDDocument As Boolean = False
+    Private ReadOnly mIsIDDocument As Boolean = False
     Public ReadOnly Property IsIDDocument As Boolean
       Get
         Return mIsIDDocument

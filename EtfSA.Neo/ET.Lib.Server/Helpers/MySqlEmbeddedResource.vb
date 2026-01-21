@@ -29,7 +29,7 @@ Public Class MySqlEmbeddedResource
 
   End Class
 
-  Public Function GetStringsStartingWith(ByVal StartsWith As String) As List(Of ResourceString)
+  Public Function GetStringsStartingWith() As List(Of ResourceString)
 
     Dim ReturnList As New List(Of ResourceString)
 

@@ -66,7 +66,7 @@ Namespace CallCentre.Documents
       Inherits CriteriaBase(Of Criteria)
 
       Public Property IDNo As String
-      Public Property userID As Integer
+      Public Property UserID As Integer
       Public Property IncludeOld As Boolean
 
       Public Sub New()
@@ -109,7 +109,7 @@ Namespace CallCentre.Documents
       If IsNothing(userID) Then
         userID = Singular.Security.CurrentIdentity.UserID
       End If
-      Return DataPortal.Fetch(Of ROInvestorList)(New Criteria() With {.IDNo = IDNo, .userID = userID, .IncludeOld = IncludeOld})
+      Return DataPortal.Fetch(Of ROInvestorList)(New Criteria() With {.IDNo = IDNo, .UserID = userID, .IncludeOld = IncludeOld})
 
     End Function
 
@@ -153,7 +153,7 @@ Namespace CallCentre.Documents
           Using cm As SqlCommand = cn.CreateCommand
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.GetROCallCentreInvestorDocumentList"
-            cm.Parameters.AddWithValue("@UserID", Singular.Misc.ZeroNothingDBNull(crit.userID))
+            cm.Parameters.AddWithValue("@UserID", Singular.Misc.ZeroNothingDBNull(crit.UserID))
             cm.Parameters.AddWithValue("@IDNo", crit.IDNo)
             cm.Parameters.AddWithValue("@IncludeOld", crit.IncludeOld)
             Using sdr As New SafeDataReader(cm.ExecuteReader)

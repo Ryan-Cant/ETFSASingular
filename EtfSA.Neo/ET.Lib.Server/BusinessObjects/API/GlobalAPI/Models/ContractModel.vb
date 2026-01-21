@@ -18,7 +18,7 @@ Namespace API.GlobalAPI.Models.Contract
       Return $"/rest/contracts/urn:tau:persistent:{id}:0"
     End Function
 
-    Class Link : Inherits ContractModel
+    Public Class Link : Inherits ContractModel
       Public Property href As String
       Public Property rel As String
     End Class

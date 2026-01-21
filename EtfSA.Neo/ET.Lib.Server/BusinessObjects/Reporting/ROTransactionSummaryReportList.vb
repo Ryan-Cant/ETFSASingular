@@ -21,7 +21,7 @@ Namespace Investors
     Private Property OpeningBalance As Decimal
     Private Property ClosingBalance As Decimal
 
-    Public Function CalculateIRR(PolicyNo As String, EndDate As Date, ClosingBalance As Decimal) As Decimal
+    Public Function CalculateIRR(EndDate As Date, ClosingBalance As Decimal) As Decimal
 
       Me.EndDate = EndDate
       Me.ClosingBalance = ClosingBalance
@@ -37,7 +37,7 @@ Namespace Investors
       Dim i As Integer = 0
 
       For i = 0 To MaxIterations - 1
-        Dim f As Decimal = func(rate)
+        Dim f As Decimal = Func(rate)
         If f = 0 Then Return rate
         calc.Add(New Tuple(Of Decimal, Decimal)(rate, f))
         If i = 0 Then
@@ -49,7 +49,7 @@ Namespace Investors
 
         If Math.Abs(f_dash) <= tolerance Then Return rate
 
-        rate = rate - f / f_dash
+        rate = rate - (f / f_dash)
 
         'If i > 0 AndAlso (calc(i - 1) < 0 AndAlso calc(i) > 0 OrElse calc(i - 1) > 0 AndAlso calc(i) < 0) Then
         '  delta = -delta / 2
@@ -68,7 +68,7 @@ Namespace Investors
 
     End Function
 
-    Private Function func(a As Decimal) As Decimal
+    Private Function Func(a As Decimal) As Decimal
 
       Dim OpeningBalance As Decimal = 0
       Dim amt As Decimal = -OpeningBalance / Math.Pow(1 + a, DateDiff(DateInterval.Day, StartDate, StartDate) / 365)
@@ -89,7 +89,7 @@ Namespace Investors
       Inherits CriteriaBase(Of Criteria)
 
       Public Property IDNo As String = ""
-      Public Property policy_no As String = ""
+      Public Property Policy_no As String = ""
 
     End Class
 
@@ -107,7 +107,7 @@ Namespace Investors
 
     Public Shared Function GetROTransactionReportList(IDNo As String, policy_no As String) As ROTransactionReportList
 
-      Return DataPortal.Fetch(Of ROTransactionReportList)(New Criteria() With {.IDNo = IDNo, .policy_no = policy_no})
+      Return DataPortal.Fetch(Of ROTransactionReportList)(New Criteria() With {.IDNo = IDNo, .Policy_no = policy_no})
 
     End Function
 
@@ -135,7 +135,7 @@ Namespace Investors
             cm.CommandType = CommandType.StoredProcedure
             cm.CommandText = "GetProcs.GetROTransactionReportList"
             cm.Parameters.AddWithValue("@pid_no", crit.IDNo)
-            cm.Parameters.AddWithValue("@ppolicy_no", crit.policy_no)
+            cm.Parameters.AddWithValue("@ppolicy_no", crit.Policy_no)
             Using sdr As New SafeDataReader(cm.ExecuteReader)
               Fetch(sdr)
             End Using

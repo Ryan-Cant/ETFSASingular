@@ -14,7 +14,7 @@ Imports Singular.Service
 Public Class RecurringTradeRequestDiscrepancyChecker
   Inherits ScheduleProgramBase
 
-  Enum RecurringTradeRequestDiscrepancyCheckerJob
+  Private Enum RecurringTradeRequestDiscrepancyCheckerJob
     RecurringTradeRequestSync = 1
   End Enum
 

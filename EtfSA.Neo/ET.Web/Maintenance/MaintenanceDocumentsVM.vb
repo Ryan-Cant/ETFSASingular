@@ -29,7 +29,7 @@ Public Class MaintenanceDocumentsVM
   End Function
 
   <Singular.Web.WebCallable>
-  Public Shared Function UnDoMaintenanceDocumentList(mMaintenanceDocumentList As ET.Lib.Maintenance.MaintenanceDocumentList) As Singular.Web.Result
+  Public Shared Function UnDoMaintenanceDocumentList() As Singular.Web.Result
     Return New Singular.Web.Result(Function()
                                      Return ET.Lib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList()
                                    End Function)

@@ -175,7 +175,7 @@ Namespace Trades
 
 #Region " Methods "
 
-    Sub MarkAsSent()
+    Public Sub MarkAsSent()
 
       Me.SubmittedDateTime = Now
 

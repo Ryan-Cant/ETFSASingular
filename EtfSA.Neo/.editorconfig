@@ -357,37 +357,7 @@ dotnet_diagnostic.NEO0019.severity = suggestion
 # Overrides -----------------------------------------------------------------------------------------------------------
 # This section contains project specific setting overrides.
 
-[*.cs]
-
-# NEO0000: Sample rule override
-# dotnet_diagnostic.NEO0000.severity = error
-
-[ET.Lib.Server/BusinessObjects/CallCentre/**]
-
-# IDE0009: Member access should be qualified.
-dotnet_diagnostic.IDE0009.severity = none
-
-[ET.Lib.Server/BusinessObjects/Investors/**]
-
-# IDE0009: Member access should be qualified.
-dotnet_diagnostic.IDE0009.severity = none
-
-[ET.Lib.Server/BusinessObjects/Maintenance/**]
-
-# IDE0009: Member access should be qualified.
-dotnet_diagnostic.IDE0009.severity = none
-
-[ET.Lib.Server/BusinessObjects/Reporting/**]
-
-# IDE0009: Member access should be qualified.
-dotnet_diagnostic.IDE0009.severity = none
-
-[ET.Lib.Server/BusinessObjects/Security/**]
-
-# IDE0009: Member access should be qualified.
-dotnet_diagnostic.IDE0009.severity = none
-
-[ET.Lib.Server/BusinessObjects/Trades/**]
+[*.vb]
 
 # IDE0009: Member access should be qualified.
 dotnet_diagnostic.IDE0009.severity = none
@@ -397,10 +367,12 @@ dotnet_diagnostic.IDE0009.severity = none
 # IDE1006: Naming Styles
 dotnet_diagnostic.IDE1006.severity = none
 
-[ET.Lib.Server/BusinessObjects/API/**]
+[ET.Lib.Server/BusinessObjects/HyphenVerification/**]
 
 # IDE1006: Naming Styles
 dotnet_diagnostic.IDE1006.severity = none
 
 [Singular.*.48-CR40/**]
+
+# Disable severity for all analyzers
 dotnet_analyzer_diagnostic.severity = none

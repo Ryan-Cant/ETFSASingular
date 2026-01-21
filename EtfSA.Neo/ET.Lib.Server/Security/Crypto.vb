@@ -19,10 +19,10 @@ Namespace Security
 
     End Function
 
-    Private Shared rngCsp As New RNGCryptoServiceProvider()
-    Private Shared nGen As New Random
+    Private Shared ReadOnly rngCsp As New RNGCryptoServiceProvider()
+    Private Shared ReadOnly nGen As New Random
 
-    Const SaltLength = 32
+    Private Const SaltLength = 32
 
     Public Shared Function CreateSalt() As Byte()
 

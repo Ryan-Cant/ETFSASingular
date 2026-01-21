@@ -836,7 +836,7 @@ Namespace Integration
       ContractBalances.IRR = IRR
 
       If PendingTrades IsNot Nothing Then
-        For Each tr In PendingTrades.Where(Function(f) Not String.IsNullOrEmpty(f.self_link) OrElse Singular.Misc.IsNullNothingOrEmpty(f.SubmittedDateTime)) ' ContractBalances.Instruments
+        For Each tr In PendingTrades.Where(Function(f) Not String.IsNullOrEmpty(f.Self_link) OrElse Singular.Misc.IsNullNothingOrEmpty(f.SubmittedDateTime)) ' ContractBalances.Instruments
           Dim roIns = Instruments.GetItem(tr.InstrumentID)
           Dim ins = If(ContractBalances.Instruments.Where(Function(f) f.InstrumentCode = roIns.InstrumentCode).FirstOrDefault, ContractBalances.Instruments.Where(Function(f) f.Instrument = roIns.Instrument).FirstOrDefault)
           If ins IsNot Nothing Then

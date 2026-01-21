@@ -59,7 +59,7 @@
       }
 
       // Verify file type against supported list, using binary file check for Mime type.
-      string MimeType = ET.Lib.MimeTypeHandler.getMimeFromFileBytes(FileBytes);
+      string MimeType = ET.Lib.MimeTypeHandler.GetMimeFromFileBytes(FileBytes);
       if (!ET.Lib.MimeTypeHandler.CheckAllowedFileType(MimeType))
       {
         throw new System.Web.HttpException((int)HttpStatusCode.UnsupportedMediaType, "File type not supported, please upload a file from the supported file list.");

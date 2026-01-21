@@ -1,7 +1,7 @@
 ﻿Public Class GlobalScheduleProgram
   Inherits Singular.Service.ScheduleProgramBase
 
-  Dim WriteNowAction As Action(Of String) = AddressOf WriteProgress
+  Private ReadOnly WriteNowAction As Action(Of String) = AddressOf WriteProgress
 
   Public Sub New()
     MyBase.New(3, "Global Program")

@@ -27,14 +27,14 @@ Public Class MimeTypeHandler
   ''' <param name="filename"></param>
   ''' <returns></returns>
   ''' <remarks></remarks>
-  Public Shared Function getMimeFromFile(filename As String) As String
+  Public Shared Function GetMimeFromFile(filename As String) As String
 
     If Not File.Exists(filename) Then
       Throw New FileNotFoundException(filename & Convert.ToString(" not found"))
     End If
 
     Dim fs As New FileStream(filename, FileMode.Open)
-    Return getMimeFromFileStream(fs)
+    Return GetMimeFromFileStream(fs)
 
   End Function
 
@@ -44,7 +44,7 @@ Public Class MimeTypeHandler
   ''' <param name="fileStream"></param>
   ''' <returns></returns>
   ''' <remarks></remarks>
-  Public Shared Function getMimeFromFileStream(fileStream As FileStream) As String
+  Public Shared Function GetMimeFromFileStream(fileStream As FileStream) As String
 
     If Singular.Misc.IsNullNothingOrEmpty(fileStream) AndAlso fileStream.Length > 0 Then
 
@@ -54,7 +54,7 @@ Public Class MimeTypeHandler
         fileStream.Read(buffer, 0, CInt(fileStream.Length))
       End Using
 
-      Return getMimeFromFileBytes(buffer)
+      Return GetMimeFromFileBytes(buffer)
     Else
 
       Return "unknown/unknown"
@@ -69,7 +69,7 @@ Public Class MimeTypeHandler
   ''' <param name="FileBytes"></param>
   ''' <returns></returns>
   ''' <remarks></remarks>
-  Public Shared Function getMimeFromFileBytes(ByVal FileBytes As Byte()) As String
+  Public Shared Function GetMimeFromFileBytes(ByVal FileBytes As Byte()) As String
 
     If Singular.Misc.IsNullNothingOrEmpty(FileBytes) Then
       Throw New Exception("FileBytes not supplied.")

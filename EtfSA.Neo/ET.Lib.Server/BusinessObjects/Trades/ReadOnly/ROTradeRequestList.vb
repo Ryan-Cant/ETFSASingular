@@ -16,9 +16,9 @@ Namespace Trades
 
 #Region " Business Methods "
 
-    Sub ClearLinks(link As String)
+    Public Sub ClearLinks(link As String)
 
-      For Each obj In Me.Where(Function(f) f.self_link = link)
+      For Each obj In Me.Where(Function(f) f.Self_link = link)
         obj.ClearLink()
       Next
 

@@ -73,7 +73,7 @@ Namespace API.GlobalAPI.Models
     Public Property links As Object
     Public Property total As Integer
 
-    Class Element
+    Public Class Element
       Public Property media_type As String
       Public Property investable As Investable
       Public Property percentage_allocation As Percentage_Allocation

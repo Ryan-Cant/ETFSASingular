@@ -177,7 +177,7 @@ Namespace Trades
 
     End Sub
 
-    Sub MarkAsSent()
+    Public Sub MarkAsSent()
 
       Me.SubmittedDateTime = Now
       For Each tr In Me.TradeRequestList

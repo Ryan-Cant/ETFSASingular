@@ -12,7 +12,7 @@ Namespace Security
     Private mInvestorIDNo As String
     Private mInvestorCellNo As String
     Private mOTPType As Integer?
-    Private mSelectedInvestorID As Integer?
+    Private ReadOnly mSelectedInvestorID As Integer?
 
     Public ReadOnly Property EmailAddress As String
       Get

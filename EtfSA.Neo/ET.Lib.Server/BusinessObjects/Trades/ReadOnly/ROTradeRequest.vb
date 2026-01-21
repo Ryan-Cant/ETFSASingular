@@ -150,12 +150,12 @@ Namespace Trades
       End Get
     End Property
 
-    Public Shared self_linkProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.self_link, "self_link", "")
+    Public Shared self_linkProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Self_link, "self_link", "")
     ''' <summary>
     ''' Gets and sets the Cancelled Reason value
     ''' </summary>
     <Display(Name:="self_link", Description:="Link to the trade on the Global system")>
-    Public ReadOnly Property self_link() As String
+    Public ReadOnly Property Self_link() As String
       Get
         Return GetProperty(self_linkProperty)
       End Get
