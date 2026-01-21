@@ -33,4 +33,3 @@ Namespace API.GlobalAPI.Models
 
 End Namespace
 
-

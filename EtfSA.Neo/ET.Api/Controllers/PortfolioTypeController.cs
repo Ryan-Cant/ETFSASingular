@@ -12,7 +12,7 @@
     [HttpGet]
     public List<PortfolioType> GetPortfolioTypeList()
     {
-      return GetList(ET.Lib.Maintenance.PortfolioTypeList.GetPortfolioTypeList());
+      return this.GetList(ET.Lib.Maintenance.PortfolioTypeList.GetPortfolioTypeList());
     }
   }
 }

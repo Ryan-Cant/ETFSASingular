@@ -82,7 +82,6 @@ Namespace Security
       Protected Overrides Sub AddBusinessRules()
         MyBase.AddBusinessRules()
 
-
       'AddWebRule(ConfirmPasswordProperty,
       '            Function(c) c.NewPassword <> c.ConfirmPassword,
       '            Function(c) "Confirmed Password does not match new Password")
@@ -93,8 +92,6 @@ Namespace Security
 
       End Sub
 
-
     End Class
 End Namespace
-
 

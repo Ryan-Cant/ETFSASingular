@@ -1,19 +1,19 @@
-﻿using System;
-using System.Data;
-using System.Linq;
-using global::System.Net;
-using global::System.Net.Http;
-using System.Web;
-
-namespace ET.Api
+﻿namespace ET.Api
 {
+  using System;
+  using System.Data;
+  using System.Linq;
+  using global::System.Net;
+  using global::System.Net.Http;
+  using System.Web;
+
   public class ResponseMediaFormatter : System.Net.Http.Formatting.MediaTypeFormatter
   {
     public ResponseMediaFormatter()
     {
-      SupportedMediaTypes.Add(new System.Net.Http.Headers.MediaTypeHeaderValue("text/json"));
-      SupportedMediaTypes.Add(new System.Net.Http.Headers.MediaTypeHeaderValue("application/json"));
-      SupportedMediaTypes.Add(new System.Net.Http.Headers.MediaTypeHeaderValue("image/jpeg"));
+      this.SupportedMediaTypes.Add(new System.Net.Http.Headers.MediaTypeHeaderValue("text/json"));
+      this.SupportedMediaTypes.Add(new System.Net.Http.Headers.MediaTypeHeaderValue("application/json"));
+      this.SupportedMediaTypes.Add(new System.Net.Http.Headers.MediaTypeHeaderValue("image/jpeg"));
     }
 
     public override bool CanReadType(Type type)

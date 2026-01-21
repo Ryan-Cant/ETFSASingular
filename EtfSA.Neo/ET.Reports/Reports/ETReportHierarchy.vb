@@ -1,7 +1,6 @@
 ﻿Public Class ETReportHierarchy
   Inherits Singular.Reporting.ReportHierarchy
 
-
   Protected Overrides Sub SetupHeirarchy()
     With MainSection("Operator Reports")
       .Report(New UserCommentList)

@@ -4,7 +4,6 @@ Imports System.ComponentModel.DataAnnotations
 Public Class OperatorCommentsVM
   Inherits ETViewModel(Of OperatorCommentsVM)
 
-
 #Region "Properties"
 
   Public Shared Property UserCommentListProperty As Csla.PropertyInfo(Of ET.Lib.CallCentre.UserCommentList) =
@@ -20,7 +19,6 @@ Public Class OperatorCommentsVM
   End Property
 
   Public Property InvestorID As Integer
-
 
 #End Region
 
@@ -55,6 +53,5 @@ Public Class OperatorCommentsVM
 
     End Select
   End Sub
-
 
 End Class

@@ -12,7 +12,7 @@
     [HttpGet]
     public List<Language> GetLanguageList()
     {
-      return GetList(ET.Lib.Maintenance.LanguageList.GetLanguageList());
+      return this.GetList(ET.Lib.Maintenance.LanguageList.GetLanguageList());
     }
   }
 }

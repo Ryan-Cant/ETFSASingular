@@ -1,9 +1,9 @@
-﻿using ET.Lib.Maintenance;
-using System.Collections.Generic;
-using System.Web.Http;
-
-namespace ET.Api.Controllers
+﻿namespace ET.Api.Controllers
 {
+  using ET.Lib.Maintenance;
+  using System.Collections.Generic;
+  using System.Web.Http;
+
   public class SourceOfFundsController : APIControllerBase<SourceOfFunds, SourceOfFundsList, Models.Catalogue.SourceOfFunds>
   {
     /// <summary>
@@ -12,7 +12,7 @@ namespace ET.Api.Controllers
     [HttpGet]
     public List<Models.Catalogue.SourceOfFunds> GetSourceOfFundsList()
     {
-      return GetList(SourceOfFundsList.GetSourceOfFundsList());
+      return this.GetList(SourceOfFundsList.GetSourceOfFundsList());
     }
   }
 }

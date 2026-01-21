@@ -142,7 +142,7 @@ Public Class TAUSynchronisationScheduleProgram
           .Select(Function(selection) GetInstrumentCode(selection.instrument.text)) _
           .ToList()
 
-        If (TAUUnderlyingInstruments.Count > 0) Then
+        If TAUUnderlyingInstruments.Count > 0 Then
           SyncModelPortfolioInstruments(TAUUnderlyingInstruments, UnderlyingInstruments, i.InstrumentID)
         Else
           WriteProgress("TAU returned zero results for Model Portfolio with InstrumentID: " & i.InstrumentID.ToString())

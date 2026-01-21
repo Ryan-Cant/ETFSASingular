@@ -31,7 +31,6 @@ Namespace Investors
       End Get
     End Property
 
-
     '  Public Shared InvestorBankDetailIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InvestorBankDetailID, "Investor Bank Detail", Nothing)
     '  ''' <summary>
     '  ''' Gets the Investor Bank Detail value

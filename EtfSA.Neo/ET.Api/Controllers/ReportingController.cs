@@ -1,14 +1,14 @@
-﻿using System.Collections.Generic;
-using System.Net;
-using System.Net.Http;
-using System.Web.Http;
-using ET.Api.Models;
-using ET.Api.Services;
-using ET.Lib.Reporting;
-using ET.Lib.Security;
-
-namespace ET.Api.Controllers
+﻿namespace ET.Api.Controllers
 {
+  using System.Collections.Generic;
+  using System.Net;
+  using System.Net.Http;
+  using System.Web.Http;
+  using ET.Api.Models;
+  using ET.Api.Services;
+  using ET.Lib.Reporting;
+  using ET.Lib.Security;
+
   [RoutePrefix("api/reporting")]
   public class ReportingController : APIReadOnlyControllerBase<RODistribution, RODistributionList, Models.Reporting.Distribution>
   {
@@ -21,7 +21,7 @@ namespace ET.Api.Controllers
     {
       ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
 
-      return GetList(RODistributionList.GetRODistributionList(portfolioType, investorId));
+      return this.GetList(RODistributionList.GetRODistributionList(portfolioType, investorId));
     }
 
     /// <summary>
@@ -38,7 +38,7 @@ namespace ET.Api.Controllers
       // Get the list
       var portfolioTypeList = ET.Lib.Maintenance.PortfolioTypeList.GetPortfolioTypeList();
       var portfolioType = portfolioTypeList.GetItem(criteria.PortfolioTypeId).PortfolioTypeName;
-      distributionList = GetList(RODistributionList.GetRODistributionList(portfolioType, criteria.StartDate, criteria.EndDate, criteria.InvestorId));
+      distributionList = this.GetList(RODistributionList.GetRODistributionList(portfolioType, criteria.StartDate, criteria.EndDate, criteria.InvestorId));
 
       if (distributionList.Count == 0)
       {

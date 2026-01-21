@@ -46,7 +46,6 @@ Public Class Main
 
     System.Threading.Thread.CurrentThread.CurrentUICulture = newCI
 
-
   End Sub
 
   Protected Overrides Sub PreSetup()

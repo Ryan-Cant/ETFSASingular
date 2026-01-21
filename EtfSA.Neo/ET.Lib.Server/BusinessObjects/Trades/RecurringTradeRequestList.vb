@@ -72,7 +72,6 @@ Namespace Trades
 
       End Sub
 
-
     End Class
 
     Public Shared Function NewRecurringTradeRequestList() As RecurringTradeRequestList
@@ -86,7 +85,6 @@ Namespace Trades
       ' must have parameter-less constructor
 
     End Sub
-
 
     Public Shared Function GetUnsentRecurringTradeRequestList(Optional PortfolioID As Integer? = Nothing, Optional InvestorID As Integer? = Nothing) As RecurringTradeRequestList
 
@@ -125,7 +123,6 @@ Namespace Trades
           parent.RecurringTradeRequestDetailList.RaiseListChangedEvents = True
         End While
       End If
-
 
       For Each child As RecurringTradeRequest In Me
         child.CheckRules()

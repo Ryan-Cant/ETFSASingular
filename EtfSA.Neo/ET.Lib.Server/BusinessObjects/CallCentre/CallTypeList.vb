@@ -43,7 +43,6 @@ Namespace CallCentre
 
       Public Sub New()
 
-
       End Sub
 
     End Class

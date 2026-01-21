@@ -63,7 +63,6 @@ Namespace HyphenVerification
 
       Public Sub New()
 
-
       End Sub
 
     End Class
@@ -114,7 +113,7 @@ Namespace HyphenVerification
             cm.Parameters.AddWithValue("@RequestSent", Singular.Misc.NothingDBNull(crit.RequestSent))
             cm.Parameters.AddWithValue("@ResponseReceived", Singular.Misc.NothingDBNull(crit.ResponseReceived))
             Using sdr As New SafeDataReader(cm.ExecuteReader)
-              Fetch(sdr)
+              Me.Fetch(sdr)
             End Using
           End Using
         Finally

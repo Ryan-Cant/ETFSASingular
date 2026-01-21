@@ -5,9 +5,6 @@ Imports System.ComponentModel.DataAnnotations
 Imports Csla.Core
 Imports Singular.Localisation
 
-
-
-
 #If SILVERLIGHT = False Then
 Imports System.Data.SqlClient
 #End If
@@ -80,7 +77,6 @@ Namespace Security
       End Set
     End Property
 
-
     Public Shared PasswordProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Password, "Password")
     <Display(Name:="Password"),
     StringLength(100, ErrorMessage:="Password cannot be more than 100 characters"),
@@ -120,7 +116,6 @@ Namespace Security
         SetProperty(InvestorTypeIDProperty, Value)
       End Set
     End Property
-
 
     Public Shared CreatedDateProperty As PropertyInfo(Of SmartDate) = RegisterProperty(Of SmartDate)(Function(c) c.CreatedDate, "Created Date", New SmartDate(DateTime.Now()))
     ''' <summary>
@@ -240,8 +235,6 @@ Namespace Security
 
       End With
 
-
-
     End Sub
 
 #Region "Check Email Address Rule"
@@ -270,8 +263,6 @@ Namespace Security
       End Sub
 
     End Class
-
-
 
 #End Region
 

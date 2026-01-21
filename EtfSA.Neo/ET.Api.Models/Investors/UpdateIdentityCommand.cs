@@ -11,6 +11,7 @@
     public int InvestorId { get; set; }
 
     [Required(AllowEmptyStrings = false)]
+    [StringLength(13)]
     public string IdNo { get; set; }
 
     public Gender? Gender { get; set; }
@@ -34,9 +35,12 @@
     /// </summary>
     public int? AdditionalDocumentId { get; set; }
 
+    /// <summary>
+    /// Validates the command and throws <see cref="InvalidDomainOperationException"/> for missing or inconsistent identity data.
+    /// </summary>
     public void AssertValid()
     {
-      if (this.IDType == IDType.IDCard != (AdditionalDocumentId != null) && !this.IdCardCombined)
+      if (this.IDType == IDType.IDCard != (this.AdditionalDocumentId != null) && !this.IdCardCombined)
       {
         throw new InvalidDomainOperationException("Additional document required when id type is 'Id Card'.");
       }

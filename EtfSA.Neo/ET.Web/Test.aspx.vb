@@ -1,5 +1,4 @@
 ﻿
-
 Public Class Test
   Inherits ETPageBase(Of TestVM)
 
@@ -7,7 +6,6 @@ End Class
 
 Public Class TestVM
   Inherits ETViewModel(Of TestVM)
-
 
   Protected Overrides Sub Setup()
 

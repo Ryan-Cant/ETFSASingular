@@ -1,5 +1,8 @@
 ﻿namespace ET.Api.Models.Enums
 {
+  /// <summary>
+  /// Defines the types of customer documents imported by KYCDD or inserted in the admin app and used across the system for verification
+  /// </summary>
   public enum DocumentType
   {
     Identity = 1,

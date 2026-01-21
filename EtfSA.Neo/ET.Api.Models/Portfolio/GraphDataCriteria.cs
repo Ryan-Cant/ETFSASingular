@@ -1,8 +1,8 @@
-﻿using System;
-using ET.Api.Models.Enums;
-
-namespace ET.Api.Models
+﻿namespace ET.Api.Models
 {
+  using System;
+  using ET.Api.Models.Enums;
+
   public class GraphDataCriteria
   {
     public int InvestorID { get; set; }

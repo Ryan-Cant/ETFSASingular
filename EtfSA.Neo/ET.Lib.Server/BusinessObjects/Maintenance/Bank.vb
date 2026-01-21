@@ -232,7 +232,7 @@ Namespace Maintenance
           End If
           .Parameters.AddWithValue("@BankName", GetProperty(BankNameProperty))
           .Parameters.AddWithValue("@DefaultBranchCode", GetProperty(DefaultBranchCodeProperty))
-          .Parameters.AddWithValue("@ImportDate", (New SmartDate(GetProperty(ImportDateProperty))).DBValue)
+          .Parameters.AddWithValue("@ImportDate", New SmartDate(GetProperty(ImportDateProperty)).DBValue)
 
           .ExecuteNonQuery()
 

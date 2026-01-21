@@ -16,7 +16,7 @@ Namespace CallCentre.Documents
 
 #Region "  Parent  "
 
-    <NotUndoable()> Private mParent As ROInvestor
+    <NotUndoable()> Private ReadOnly mParent As ROInvestor
 #End Region
 
 #Region "  Business Methods  "

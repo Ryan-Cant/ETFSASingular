@@ -1,7 +1,7 @@
-﻿using ET.Api.Models.Investors;
-
-namespace ET.Api.Services
+﻿namespace ET.Api.Services
 {
+  using ET.Api.Models.Investors;
+
   public class InvestorQueryService
   {
     public static InvestorLookup GetInvestorLookup(int investorId)

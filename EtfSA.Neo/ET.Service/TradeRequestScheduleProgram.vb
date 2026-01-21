@@ -22,9 +22,9 @@
       Dim LinksUpdated As Integer = 0
       Dim PendingTrades = ET.Lib.Trades.ROTradeRequestList.GetROTradeRequestListALL(True)
       Dim links = (From pt In PendingTrades
-                   Where Not String.IsNullOrEmpty(pt.self_link)
-                   Group By pt.self_link, pt.PortfolioID, pt.TradeTypeID Into Group
-                   Select self_link, PortfolioID, TradeTypeID).ToList
+                   Where Not String.IsNullOrEmpty(pt.Self_link)
+                   Group By pt.Self_link, pt.PortfolioID, pt.TradeTypeID Into Group
+                   Select Self_link, PortfolioID, TradeTypeID).ToList
 
       For Each link In links
         Dim amt As Decimal = 0

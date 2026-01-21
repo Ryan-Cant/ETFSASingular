@@ -5,9 +5,7 @@ Imports Csla
 Public Class CommunicationTypesVM
   Inherits ETViewModel(Of CommunicationTypesVM)
 
-
 #Region "Properties"
-
 
   Public Shared CommunicationTypeListProperty As PropertyInfo(Of ET.Lib.Maintenance.CommunicationTypeList) = RegisterProperty(Of ET.Lib.Maintenance.CommunicationTypeList)(Function(c) c.CommunicationTypeList)
 
@@ -21,8 +19,6 @@ Public Class CommunicationTypesVM
   End Property
 
 #End Region
-
-
 
   Protected Overrides Sub Setup()
     MyBase.Setup()

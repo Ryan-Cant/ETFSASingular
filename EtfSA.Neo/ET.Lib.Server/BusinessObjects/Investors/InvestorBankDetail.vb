@@ -170,7 +170,6 @@ Namespace Investors
       End Set
     End Property
 
-
     Public Shared OldIndProperty As PropertyInfo(Of Boolean) = RegisterProperty(Of Boolean)(Function(c) c.OldInd, "Old", False)
     ''' <summary>
     ''' Gets and sets the Old value
@@ -290,7 +289,6 @@ Namespace Investors
       Return apiModel
     End Function
 
-
 #End Region
 
 #End Region
@@ -316,7 +314,6 @@ Namespace Investors
                                 Return ""
                               End Function
       End With
-
 
     End Sub
 

@@ -12,7 +12,7 @@
     [HttpGet]
     public List<Models.MaintenanceDocument> GetMaintenanceDocumentList()
     {
-      return GetList(ET.Lib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList());
+      return this.GetList(ET.Lib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList());
     }
   }
 }

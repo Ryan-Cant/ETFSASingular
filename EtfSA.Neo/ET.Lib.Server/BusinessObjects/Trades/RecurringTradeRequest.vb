@@ -74,7 +74,6 @@ Namespace Trades
       End Set
     End Property
 
-
     Public Shared DebitOrderDayProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.DebitOrderDay, "Debit Order Day")
     ''' <summary>
     ''' Gets and sets the Debit Order Day value
@@ -176,7 +175,7 @@ Namespace Trades
 
 #Region " Methods "
 
-    Sub MarkAsSent()
+    Public Sub MarkAsSent()
 
       Me.SubmittedDateTime = Now
 

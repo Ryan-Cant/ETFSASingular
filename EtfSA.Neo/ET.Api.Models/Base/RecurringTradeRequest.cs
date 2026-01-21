@@ -1,9 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using ET.Api.Models.Instruments;
-
-namespace ET.Api.Models
+﻿namespace ET.Api.Models
 {
+  using System;
+  using System.Collections.Generic;
+  using ET.Api.Models.Instruments;
+
   public class RecurringTradeRequest : PurchaseTradeRequestBase
   {
     public int DebitOrderDay { get; set; }

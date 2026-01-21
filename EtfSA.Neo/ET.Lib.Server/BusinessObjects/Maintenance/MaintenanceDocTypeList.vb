@@ -43,9 +43,7 @@ Namespace Maintenance
 
       Public Property MaintenanceDocumentTypeID As Integer
 
-
       Public Sub New()
-
 
       End Sub
 

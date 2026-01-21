@@ -142,7 +142,7 @@ Namespace Investors
       End Get
     End Property
 
-    Private mCurrentTaxYearContributions As Decimal = 0D
+    Private ReadOnly mCurrentTaxYearContributions As Decimal = 0D
     ''' <summary>
     ''' Gets the current tax contributions
     ''' </summary>
@@ -153,7 +153,7 @@ Namespace Investors
       End Get
     End Property
 
-    Private mTotalContributions As Decimal = 0D
+    Private ReadOnly mTotalContributions As Decimal = 0D
     ''' <summary>
     ''' Gets the total contributions to date
     ''' </summary>

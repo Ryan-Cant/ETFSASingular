@@ -51,7 +51,7 @@
 
       public bool HasGraphDataAvailable { get; set; }
 
-	  public int UnderlyingInstrumentsCount { get; set; }
-	}
+      public int UnderlyingInstrumentsCount { get; set; }
+    }
   }
 }

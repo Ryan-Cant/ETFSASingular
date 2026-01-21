@@ -79,7 +79,6 @@ Public Class TradeCriteria
 
 End Class
 
-
 Public Class TradesReport
   Inherits ReportBase(Of TradeCriteria)
 

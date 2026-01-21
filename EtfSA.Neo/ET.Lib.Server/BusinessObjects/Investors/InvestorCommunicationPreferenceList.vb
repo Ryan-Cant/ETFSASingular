@@ -27,7 +27,7 @@ Namespace Investors
 
     End Function
 
-    Function GetItemByType(CommunicationTypeID As Integer) As InvestorCommunicationPreference
+    Public Function GetItemByType(CommunicationTypeID As Integer) As InvestorCommunicationPreference
 
       For Each child As InvestorCommunicationPreference In Me
         If child.CommunicationTypeID = CommunicationTypeID Then
@@ -53,7 +53,6 @@ Namespace Investors
       Inherits CriteriaBase(Of Criteria)
 
       Public Sub New()
-
 
       End Sub
 

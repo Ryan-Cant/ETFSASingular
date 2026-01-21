@@ -64,8 +64,6 @@ Namespace Maintenance
       End Get
     End Property
 
-
-
     Public Shared NameProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Name, "Document Name", "")
     ''' <summary>
     ''' Gets and sets the Document Name value
@@ -81,7 +79,6 @@ Namespace Maintenance
         SetProperty(DocumentNameProperty, Value)
       End Set
     End Property
-
 
     '  Public Shared DocumentProperty As PropertyInfo(Of Singular.Documents.TemporaryDocument) = RegisterProperty(Of Singular.Documents.TemporaryDocument)(Function(c) c.Document, "Document")
 
@@ -116,7 +113,6 @@ Namespace Maintenance
         Return GetProperty(ModifiedDateTimeProperty)
       End Get
     End Property
-
 
     Public Shared CreatedByProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.CreatedBy)
     ''' <summary>
@@ -198,9 +194,6 @@ Namespace Maintenance
                               "}"
       End With
 
-
-
-
     End Sub
 
 #End Region
@@ -244,13 +237,11 @@ Namespace Maintenance
 
 #Region " .Net Data Access "
 
-
     Protected Overrides Sub CallSaveDocument()
       Me.SaveDocument()
     End Sub
 
     Friend Shared Function GetMaintenanceDocument(dr As SafeDataReader) As MaintenanceDocument
-
 
       Dim m As New MaintenanceDocument()
       m.Fetch(dr)
@@ -274,7 +265,6 @@ Namespace Maintenance
           '  LoadProperty(DocumentProperty, New Singular.Documents.TemporaryDocument)
           '  Document.SetDocument(.GetInt32(1), .GetString(3))
 
-
         End With
       End Using
 
@@ -285,7 +275,6 @@ Namespace Maintenance
     End Sub
 
     Public Overrides Sub Insert()
-
 
       If Me.MaintenanceDocumentID = 0 Then
         Me.MarkNew()
@@ -329,7 +318,6 @@ Namespace Maintenance
           .Parameters.AddWithValue("@DocumentID", GetProperty(DocumentIDProperty))
           .Parameters.AddWithValue("@MaintenanceDocTypeID", GetProperty(MaintenanceDocTypeIDProperty))
           '  .Parameters.AddWithValue("@DocumentName", GetProperty(DocumentNameProperty))
-
 
           If Not Singular.Misc.IsNullNothing(Security.ETWebSecurity.CurrentIdentity) Then
             If Me.IsNew Then

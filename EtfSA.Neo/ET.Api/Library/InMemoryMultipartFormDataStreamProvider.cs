@@ -1,30 +1,30 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Collections.Specialized;
-using System.IO;
-using System.Linq;
-using System.Net.Http;
-using System.Net.Http.Headers;
-using System.Threading.Tasks;
-using System.Web;
-
-namespace ET.Api.Library
+﻿namespace ET.Api.Library
 {
+  using System;
+  using System.Collections.Generic;
+  using System.Collections.ObjectModel;
+  using System.Collections.Specialized;
+  using System.IO;
+  using System.Linq;
+  using System.Net.Http;
+  using System.Net.Http.Headers;
+  using System.Threading.Tasks;
+  using System.Web;
+
   public class InMemoryMultipartFormDataStreamProvider : MultipartStreamProvider
   {
-    private NameValueCollection _formData = new NameValueCollection();
-    private List<HttpContent> _fileContents = new List<HttpContent>();
+    private readonly NameValueCollection _formData = new NameValueCollection();
+    private readonly List<HttpContent> _fileContents = new List<HttpContent>();
 
     // Set of indexes of which HttpContents we designate as form data
-    private Collection<bool> _isFormData = new Collection<bool>();
+    private readonly Collection<bool> _isFormData = new Collection<bool>();
 
     /// <summary>
     /// Gets a <see cref="NameValueCollection"/> of form data passed as part of the multipart form data.
     /// </summary>
     public NameValueCollection FormData
     {
-      get { return _formData; }
+      get { return this._formData; }
     }
 
     /// <summary>
@@ -32,7 +32,7 @@ namespace ET.Api.Library
     /// </summary>
     public List<HttpContent> Files
     {
-      get { return _fileContents; }
+      get { return this._fileContents; }
     }
 
     public override Stream GetStream(HttpContent parent, HttpContentHeaders headers)
@@ -42,7 +42,7 @@ namespace ET.Api.Library
       if (contentDisposition != null)
       {
         // We will post process this as form data
-        _isFormData.Add(String.IsNullOrEmpty(contentDisposition.FileName));
+        this._isFormData.Add(String.IsNullOrEmpty(contentDisposition.FileName));
 
         return new MemoryStream();
       }
@@ -59,22 +59,22 @@ namespace ET.Api.Library
     {
       // Find instances of non-file HttpContents and read them asynchronously
       // to get the string content and then add that as form data
-      for (int index = 0; index < Contents.Count; index++)
+      for (int index = 0; index < this.Contents.Count; index++)
       {
-        if (_isFormData[index])
+        if (this._isFormData[index])
         {
-          HttpContent formContent = Contents[index];
+          HttpContent formContent = this.Contents[index];
           // Extract name from Content-Disposition header. We know from earlier that the header is present.
           ContentDispositionHeaderValue contentDisposition = formContent.Headers.ContentDisposition;
           string formFieldName = UnquoteToken(contentDisposition.Name) ?? String.Empty;
 
           // Read the contents as string data and add to form data
           string formFieldValue = await formContent.ReadAsStringAsync();
-          FormData.Add(formFieldName, formFieldValue);
+          this.FormData.Add(formFieldName, formFieldValue);
         }
         else
         {
-          _fileContents.Add(Contents[index]);
+          this._fileContents.Add(this.Contents[index]);
         }
       }
     }
@@ -98,6 +98,5 @@ namespace ET.Api.Library
 
       return token;
     }
-
   }
 }

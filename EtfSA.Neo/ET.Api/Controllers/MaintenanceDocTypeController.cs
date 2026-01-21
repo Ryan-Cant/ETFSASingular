@@ -12,7 +12,7 @@
     [System.Web.Http.AllowAnonymous]
     public List<Models.MaintenanceDocType> GetMaintenanceDocumentTypeList()
     {
-      return GetList(ET.Lib.Maintenance.MaintenanceDocTypeList.GetMaintenanceDocTypeList());
+      return this.GetList(ET.Lib.Maintenance.MaintenanceDocTypeList.GetMaintenanceDocTypeList());
     }
   }
 }

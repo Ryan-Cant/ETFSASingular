@@ -49,10 +49,7 @@ Namespace CallCentre
 
       End Sub
 
-
-
       Public Sub New()
-
 
       End Sub
 

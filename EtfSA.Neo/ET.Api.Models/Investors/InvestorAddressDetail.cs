@@ -1,7 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace ET.Api.Models.Investors
+﻿namespace ET.Api.Models.Investors
 {
+  using System.ComponentModel.DataAnnotations;
 
   public class InvestorAddressDetail : APIModelBase
   {

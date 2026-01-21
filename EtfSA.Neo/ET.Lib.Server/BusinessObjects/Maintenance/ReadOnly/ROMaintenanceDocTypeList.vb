@@ -43,7 +43,6 @@ Namespace Maintenance
 
       Public Sub New()
 
-
       End Sub
 
     End Class
@@ -63,7 +62,6 @@ Namespace Maintenance
       dp.BeginFetch(criteria)
 
     End Sub
-
 
     Public Shared Sub BeginGetROMaintenanceDocTypeList(CallBack As EventHandler(Of DataPortalResult(Of ROMaintenanceDocTypeList)))
 

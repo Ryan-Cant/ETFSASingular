@@ -195,7 +195,6 @@ Namespace Investors
       End Set
     End Property
 
-
     Public Shared InvestorTypeIDProperty As PropertyInfo(Of Integer?) = RegisterProperty(Of Integer?)(Function(c) c.InvestorTypeID, "Investor Type", Nothing)
     ''' <summary>
     ''' Gets and sets the Investor Type value
@@ -209,7 +208,6 @@ Namespace Investors
         SetProperty(InvestorTypeIDProperty, Value)
       End Set
     End Property
-
 
     Public Shared TaxNumberProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.TaxNumber, "Tax Number", "")
     ''' <summary>
@@ -444,18 +442,18 @@ Namespace Investors
       End Get
     End Property
 
-    Public Shared tim_idProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.tim_id, "ThisIsMe ID", "")
+    Public Shared TimIDProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.TimID, "ThisIsMe ID", "")
     ''' <summary>
-    ''' Gets and sets the Fica Failed Reason value
+    ''' Gets and sets the ThisIsMe ID
     ''' </summary>
     <Display(Name:="ThisIsMe ID", Description:="Unique identifier for the ThisIsMe API."),
     StringLength(50, ErrorMessage:="ThisIsMe ID cannot be more than 50 characters")>
-    Public Property tim_id() As String
+    Public Property TimID() As String
       Get
-        Return GetProperty(tim_idProperty)
+        Return GetProperty(TimIDProperty)
       End Get
       Set(ByVal Value As String)
-        SetProperty(tim_idProperty, Value)
+        SetProperty(TimIDProperty, Value)
       End Set
     End Property
 
@@ -528,7 +526,6 @@ Namespace Investors
         SetProperty(ForeignInvestorProperty, Value)
       End Set
     End Property
-
 
     Public Shared IDTypeIDProperty As PropertyInfo(Of Integer) = RegisterProperty(Of Integer)(Function(c) c.IDTypeID, 0)
     ''' <summary>
@@ -693,7 +690,6 @@ Namespace Investors
       End Get
     End Property
 
-
     Public Shared InvestorDocumentListProperty As PropertyInfo(Of InvestorDocumentList) = RegisterProperty(Of InvestorDocumentList)(Function(c) c.InvestorDocumentList, "RO Document List")
 
     Public ReadOnly Property InvestorDocumentList() As InvestorDocumentList
@@ -766,7 +762,6 @@ Namespace Investors
 
 #Region " Methods "
 
-
     Private Sub SetGenderTitle()
       If String.IsNullOrEmpty(Gender) Then
         Gender = Singular.Misc.IDNumber.GetGenderFromIDNumber(IDNo, "Male", "Female")
@@ -778,7 +773,7 @@ Namespace Investors
       End If
     End Sub
 
-    Sub SetInvestorStatusID(InvestorStatusID As Integer?)
+    Private Sub SetInvestorStatusID(InvestorStatusID As Integer?)
       SetProperty(InvestorStatusIDProperty, InvestorStatusID)
     End Sub
 
@@ -838,7 +833,6 @@ Namespace Investors
           Not String.IsNullOrEmpty(InvestorBankDetail.FirstName) AndAlso
           InvestorBankDetail.BankAccountTypeID IsNot Nothing AndAlso
           Not String.IsNullOrEmpty(InvestorBankDetail.BranchCode) Then
-
 
           Dim Exists As Boolean = InvestorBankDetailList.Any(Function(existing) _
             existing.BankID = InvestorBankDetail.BankID AndAlso
@@ -1096,7 +1090,6 @@ Namespace Investors
 
     End Sub
 
-
     Public Sub HandleRegistrationStep(KYCDDInvestor As KYCDDInvestor)
       Select Case KYCDDInvestor.Step.ToLower()
         Case "incomplete"
@@ -1325,8 +1318,6 @@ Namespace Investors
                               End Function
       End With
 
-
-
       'Validates the ID Number regardless of the Investor Status
       With AddWebRule(IDNoProperty)
         .AddTriggerProperty(InvestorStatusIDProperty)
@@ -1433,7 +1424,7 @@ Namespace Investors
           End If
           LoadProperty(ReadyToInvestProperty, .GetBoolean(26))
           LoadProperty(InvestorStatusIDProperty, Singular.Misc.ZeroNothing(.GetInt32(27)))
-          LoadProperty(tim_idProperty, .GetString(28))
+          LoadProperty(TimIDProperty, .GetString(28))
           LoadProperty(OriginalIDNoProperty, .GetString(29))
           LoadProperty(HideTourProperty, .GetBoolean(30))
           LoadProperty(InvestorFICAStatusIDTaxNumberProperty, .GetInt32(31))
@@ -1492,11 +1483,11 @@ Namespace Investors
       cm.Parameters.AddWithValue("@City", GetProperty(CityProperty))
       cm.Parameters.AddWithValue("@Suburb", GetProperty(SuburbProperty))
       cm.Parameters.AddWithValue("@PostalCode", GetProperty(PostalCodeProperty))
-      cm.Parameters.AddWithValue("@tim_id", GetProperty(tim_idProperty))
+      cm.Parameters.AddWithValue("@tim_id", GetProperty(TimIDProperty))
       cm.Parameters.AddWithValue("@IDTypeID", GetProperty(IDTypeIDProperty))
       cm.Parameters.AddWithValue("@RequiresInvestmentAdvice", GetProperty(RequiresInvestmentAdviceProperty))
       cm.Parameters.AddWithValue("@PassportCountryOfIssueID", GetProperty(PassportCountryOfIssueIDProperty))
-      If (Not Me.IsNew) Then
+      If Not Me.IsNew Then
         cm.Parameters.AddWithValue("@UserName", GetProperty(UserNameProperty))
         cm.Parameters.AddWithValue("@MainCommunicationPreferenceTypeID", Singular.Misc.ZeroNothingDBNull(MainCommunicationPreferenceTypeID))
       End If

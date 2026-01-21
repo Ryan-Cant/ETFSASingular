@@ -1,7 +1,7 @@
-﻿using Newtonsoft.Json;
-
-namespace ET.Api.Models.Base
+﻿namespace ET.Api.Models.Base
 {
+  using Newtonsoft.Json;
+
   public class KYCDDDocument
   {
     [JsonProperty("client_doc_id")]

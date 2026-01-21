@@ -41,9 +41,7 @@ Namespace Maintenance
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
-
       Public Sub New()
-
 
       End Sub
 
@@ -92,7 +90,6 @@ Namespace Maintenance
       Return DataPortal.Fetch(Of BankList)(New Criteria())
 
     End Function
-
 
     Private Sub Fetch(sdr As SafeDataReader)
 

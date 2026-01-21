@@ -1,5 +1,8 @@
 ﻿namespace ET.Api.Models.Enums
 {
+  /// <summary>
+  /// Defines the set of supported identity document types
+  /// </summary>
   public enum IDType
   {
     IDBook = 1,

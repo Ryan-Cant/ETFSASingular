@@ -12,35 +12,35 @@ Namespace Security
     Private mInvestorIDNo As String
     Private mInvestorCellNo As String
     Private mOTPType As Integer?
-    Private mSelectedInvestorID As Integer?
+    Private ReadOnly mSelectedInvestorID As Integer?
 
     Public ReadOnly Property EmailAddress As String
       Get
-        Return mEmailAddress
+        Return Me.mEmailAddress
       End Get
     End Property
 
     Public ReadOnly Property FirstTimeLogin As Boolean
       Get
-        Return mFirstTimeLogin
+        Return Me.mFirstTimeLogin
       End Get
     End Property
 
     Public ReadOnly Property PrincipalInvestorID As Integer?
       Get
-        Return mInvestorID
+        Return Me.mInvestorID
       End Get
     End Property
 
     Public ReadOnly Property InvestorCellNo As String
       Get
-        Return mInvestorCellNo
+        Return Me.mInvestorCellNo
       End Get
     End Property
 
     Public ReadOnly Property OTPType As Integer?
       Get
-        Return mOTPType
+        Return Me.mOTPType
       End Get
     End Property
 
@@ -76,7 +76,7 @@ Namespace Security
     ''' </summary>
     ''' <remarks></remarks>
     Public Sub MarkNonFirstTimeLogin()
-      mFirstTimeLogin = False
+      Me.mFirstTimeLogin = False
 
       'Call a cmd proc to update this in the database.
     End Sub
@@ -90,12 +90,12 @@ Namespace Security
     Protected Overrides Sub ReadExtraProperties(sdr As Data.SafeDataReader, ByRef StartIndex As Integer)
       MyBase.ReadExtraProperties(sdr, StartIndex)
 
-      mEmailAddress = sdr.GetString(StartIndex)
-      mFirstTimeLogin = sdr.GetBoolean(StartIndex + 1)
-      mInvestorID = sdr.GetValue(StartIndex + 2)
-      mInvestorIDNo = sdr.GetValue(StartIndex + 3)
-      mInvestorCellNo = sdr.GetValue(StartIndex + 4)
-      mOTPType = sdr.GetValue(StartIndex + 5)
+      Me.mEmailAddress = sdr.GetString(StartIndex)
+      Me.mFirstTimeLogin = sdr.GetBoolean(StartIndex + 1)
+      Me.mInvestorID = sdr.GetValue(StartIndex + 2)
+      Me.mInvestorIDNo = sdr.GetValue(StartIndex + 3)
+      Me.mInvestorCellNo = sdr.GetValue(StartIndex + 4)
+      Me.mOTPType = sdr.GetValue(StartIndex + 5)
 
     End Sub
 
@@ -109,5 +109,4 @@ Namespace Security
   End Class
 
 End Namespace
-
 

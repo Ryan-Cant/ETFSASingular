@@ -12,7 +12,7 @@
     [HttpGet]
     public List<PaymentMethod> GetPaymentMethodList()
     {
-      return GetList(ET.Lib.Maintenance.ROPaymentMethodList.GetROPaymentMethodList());
+      return this.GetList(ET.Lib.Maintenance.ROPaymentMethodList.GetROPaymentMethodList());
     }
   }
 }

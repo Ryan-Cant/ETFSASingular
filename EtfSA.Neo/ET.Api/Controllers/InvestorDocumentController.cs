@@ -21,7 +21,7 @@
     {
       ET.Lib.Security.ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
 
-      return GetList(ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(investorId, (int)DocumentType.TaxCertificate));
+      return this.GetList(ET.Lib.Investors.InvestorDocumentList.GetInvestorDocumentList(investorId, (int)DocumentType.TaxCertificate));
     }
   }
 }

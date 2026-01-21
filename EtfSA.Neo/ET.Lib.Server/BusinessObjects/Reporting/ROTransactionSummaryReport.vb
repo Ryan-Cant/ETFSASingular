@@ -18,87 +18,86 @@ Namespace Investors
 
 #Region " Properties "
 
-    Public Shared policy_noProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.policy_no, "ID", "")
+    Public Shared PolicyNoProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.PolicyNo, "ID", "")
     ''' <summary>
     ''' Gets the ID value
     ''' </summary>
     <Display(AutoGenerateField:=False), Key>
-    Public ReadOnly Property policy_no() As String
+    Public ReadOnly Property PolicyNo() As String
       Get
-        Return GetProperty(policy_noProperty)
+        Return GetProperty(PolicyNoProperty)
       End Get
     End Property
 
-    Public Shared productProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.product, "product", "")
+    Public Shared ProductProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.Product, "product", "")
     ''' <summary>
     ''' Gets the product value
     ''' </summary>
     <Display(Name:="product", Description:="")>
-    Public ReadOnly Property product() As String
+    Public ReadOnly Property Product() As String
       Get
-        Return GetProperty(productProperty)
+        Return GetProperty(ProductProperty)
       End Get
     End Property
 
-    Public Shared transaction_typeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.transaction_type, "transaction_type", "")
+    Public Shared TransactionTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.TransactionType, "TransactionType", "")
     ''' <summary>
     ''' Gets the transaction_type value
     ''' </summary>
     <Display(Name:="transaction_type", Description:="")>
-    Public ReadOnly Property transaction_type() As String
+    Public ReadOnly Property TransactionType() As String
       Get
-        Return GetProperty(transaction_typeProperty)
+        Return GetProperty(TransactionTypeProperty)
       End Get
     End Property
 
-    Public Shared transaction_sub_typeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.transaction_sub_type, "transaction_sub_type", "")
+    Public Shared TransactionSubTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.TransactionSubType, "TransactionSubType", "")
     ''' <summary>
     ''' Gets the transaction_sub_type value
     ''' </summary>
     <Display(Name:="transaction_sub_type", Description:="")>
-    Public ReadOnly Property transaction_sub_type() As String
+    Public ReadOnly Property TransactionSubType() As String
       Get
-        Return GetProperty(transaction_sub_typeProperty)
+        Return GetProperty(TransactionSubTypeProperty)
       End Get
     End Property
 
-    Public Shared order_typeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.order_type, "order_type", "")
+    Public Shared OrderTypeProperty As PropertyInfo(Of String) = RegisterProperty(Of String)(Function(c) c.OrderType, "OrderType", "")
     ''' <summary>
     ''' Gets the order_type value
     ''' </summary>
     <Display(Name:="order_type", Description:="")>
-    Public ReadOnly Property order_type() As String
+    Public ReadOnly Property OrderType() As String
       Get
-        Return GetProperty(order_typeProperty)
+        Return GetProperty(OrderTypeProperty)
       End Get
     End Property
 
-    Public Shared amountProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.amount, "amount", 0)
+    Public Shared AmountProperty As PropertyInfo(Of Decimal) = RegisterProperty(Of Decimal)(Function(c) c.Amount, "Amount", 0)
     ''' <summary>
     ''' Gets the amount value
     ''' </summary>
     <Display(Name:="amount", Description:="")>
-    Public ReadOnly Property amount() As Decimal
+    Public ReadOnly Property Amount() As Decimal
       Get
-        Return GetProperty(amountProperty)
+        Return GetProperty(AmountProperty)
       End Get
     End Property
 
-    Public Shared settlement_dateProperty As PropertyInfo(Of Date) = RegisterProperty(Of Date)(Function(c) c.settlement_date, "settlement_date")
+    Public Shared SettlementDateProperty As PropertyInfo(Of Date) = RegisterProperty(Of Date)(Function(c) c.SettlementDate, "SettlementDate")
     ''' <summary>
     ''' Gets the settlement_date value
     ''' </summary>
     <Display(Name:="settlement_date", Description:="")>
-    Public ReadOnly Property settlement_date() As Date
+    Public ReadOnly Property SettlementDate() As Date
       Get
-        Return GetProperty(settlement_dateProperty)
+        Return GetProperty(SettlementDateProperty)
       End Get
     End Property
 
 #End Region
 
 #Region " Methods "
-
 
 #End Region
 
@@ -117,15 +116,15 @@ Namespace Investors
     Protected Sub Fetch(sdr As SafeDataReader)
 
       With sdr
-        LoadProperty(policy_noProperty, .GetString(0))
-        LoadProperty(productProperty, .GetString(1))
-        LoadProperty(transaction_typeProperty, .GetString(2))
-        LoadProperty(transaction_sub_typeProperty, .GetString(3))
-        LoadProperty(order_typeProperty, .GetString(4))
+        LoadProperty(PolicyNoProperty, .GetString(0))
+        LoadProperty(ProductProperty, .GetString(1))
+        LoadProperty(TransactionTypeProperty, .GetString(2))
+        LoadProperty(TransactionSubTypeProperty, .GetString(3))
+        LoadProperty(OrderTypeProperty, .GetString(4))
         Dim tmp_amount As Decimal = 0
         Decimal.TryParse(.GetString(5), tmp_amount)
-        LoadProperty(amountProperty, tmp_amount)
-        LoadProperty(settlement_dateProperty, .GetDateTime(6))
+        LoadProperty(AmountProperty, tmp_amount)
+        LoadProperty(SettlementDateProperty, .GetDateTime(6))
       End With
 
     End Sub

@@ -33,7 +33,7 @@ Namespace API.GlobalAPI.Models
       Dim Instrument As Maintenance.Instrument
       Dim Pattern As String = "\((.*)\)"
 
-      If (Regex.IsMatch(Text, Pattern)) Then
+      If Regex.IsMatch(Text, Pattern) Then
         Dim InstrumentCode As String = Regex.Match(Text, Pattern).Groups(1).Value
         Instrument = CommonData.Lists.InstrumentList.GetItemByInstrumentCode(InstrumentCode)
       Else
@@ -73,7 +73,7 @@ Namespace API.GlobalAPI.Models
     Public Property links As Object
     Public Property total As Integer
 
-    Class Element
+    Public Class Element
       Public Property media_type As String
       Public Property investable As Investable
       Public Property percentage_allocation As Percentage_Allocation

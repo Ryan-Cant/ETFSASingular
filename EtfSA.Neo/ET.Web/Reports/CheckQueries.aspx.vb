@@ -7,7 +7,6 @@ Public Class CheckQueries
 
 End Class
 
-
 Public Class CheckQueriesVM
   Inherits ETViewModel(Of CheckQueriesVM)
 
@@ -23,7 +22,6 @@ Public Class CheckQueriesVM
   End Property
 
   Public Property DownloadAll As Boolean = False
-
 
   Protected Overrides Sub Setup()
     MyBase.Setup()
@@ -74,8 +72,6 @@ Public Class CheckQueriesVM
 
     Return CheckQuery.Status
 
-
-
   End Function
 
   <Singular.Web.WebCallable>
@@ -90,14 +86,11 @@ Public Class CheckQueriesVM
 
     Next
 
-
     Return CheckQueryList
 
    
   End Function
 
 #End Region
-
-
 
 End Class

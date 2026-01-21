@@ -3,11 +3,6 @@ Public Class MaintenanceDocumentsVM
   Inherits Singular.Web.StatelessViewModel(Of MaintenanceDocumentsVM)
   'Inherits CSViewModel(Of MaintenanceDocumentsVM)
 
-
-
-
-
-
   Public Shared MaintenanceDocumentListProperty As Csla.PropertyInfo(Of ET.Lib.Maintenance.MaintenanceDocumentList) = RegisterProperty(Of ET.Lib.Maintenance.MaintenanceDocumentList)(Function(c) c.MaintenanceDocumentList)
 
   Public Property MaintenanceDocumentList As ET.Lib.Maintenance.MaintenanceDocumentList
@@ -18,7 +13,6 @@ Public Class MaintenanceDocumentsVM
       SetProperty(MaintenanceDocumentListProperty, value)
     End Set
   End Property
-
 
   Protected Overrides Sub Setup()
     MyBase.Setup()
@@ -34,9 +28,8 @@ Public Class MaintenanceDocumentsVM
 
   End Function
 
-
   <Singular.Web.WebCallable>
-  Public Shared Function UnDoMaintenanceDocumentList(mMaintenanceDocumentList As ET.Lib.Maintenance.MaintenanceDocumentList) As Singular.Web.Result
+  Public Shared Function UnDoMaintenanceDocumentList() As Singular.Web.Result
     Return New Singular.Web.Result(Function()
                                      Return ET.Lib.Maintenance.MaintenanceDocumentList.GetMaintenanceDocumentList()
                                    End Function)

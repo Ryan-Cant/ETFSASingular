@@ -1,9 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using Newtonsoft.Json;
-
-namespace ET.Api.Models
+﻿namespace ET.Api.Models
 {
+  using System;
+  using System.Collections.Generic;
+  using Newtonsoft.Json;
+
   public class KYCDDLegalEntity
   {
     [JsonProperty("client_id")]

@@ -1,13 +1,12 @@
-﻿using System.Collections.Generic;
-using ET.Api.Models.Instruments;
-
-namespace ET.Api.Models
+﻿namespace ET.Api.Models
 {
+  using System.Collections.Generic;
+  using ET.Api.Models.Instruments;
+
   public class TradeRequests
   {
     public class Purchase : PurchaseTradeRequestBase
     {
-      public int InvestorID { get; set; }
       public List<InstrumentDetail> SelectedInstruments { get; set; }
       public int PaymentMethodID { get; set; }
       public string OTP { get; set; }
@@ -25,7 +24,7 @@ namespace ET.Api.Models
     public class Switch : APIModelBase
     {
       public int PortfolioTypeID { get; set; }
-      public int InstrumentID_From { get; set; }
+      public int InstrumentIDFrom { get; set; }
       public List<InstrumentDetail> SwitchToInstrumentDetails { get; set; }
       public decimal Amount { get; set; }
       public string OTP { get; set; }

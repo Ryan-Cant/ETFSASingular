@@ -38,7 +38,6 @@ Namespace Investors
 
     End Function
 
-
     Public Overrides Function ToString() As String
 
       Return "Portfolios"
@@ -58,7 +57,6 @@ Namespace Investors
       Public PortfolioID As Object = Nothing
 
       Public Sub New()
-
 
       End Sub
 

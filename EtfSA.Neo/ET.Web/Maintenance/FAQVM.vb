@@ -17,7 +17,6 @@
 
 #End Region
 
-
   Protected Overrides Sub Setup()
     MyBase.Setup()
     FAQList = ET.Lib.Maintenance.FAQList.GetFAQList()
@@ -46,6 +45,5 @@
 
     End Select
   End Sub
-
 
 End Class

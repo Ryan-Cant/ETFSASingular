@@ -229,20 +229,6 @@ Namespace API
 
     'End Function
 
-    Public Function GetFICA(TimID As String) As String
-
-      'If Authenticate() Then
-      'Dim data = New System.Text.StringBuilder
-      'data.Append("access_token=" + System.Net.WebUtility.UrlEncode(access_token))
-      'data.Append("&tim_id=" + System.Net.WebUtility.UrlEncode(TimID))
-      'data.Append("&modules=" + System.Net.WebUtility.UrlEncode("fica"))
-      'Dim response As String = GetHttpResponseString(BaseAddress, GetMethod, data.ToString)
-      'Return response
-      'End If
-      'Return Nothing
-
-    End Function
-
     Public Shared Function GetAlertsList() As AlertListResponse
 
       Dim response As String = GetHttpResponseString(AlertsList, Nothing)
@@ -282,7 +268,7 @@ Namespace API
                      mobile_number As String,
                      postal_code As String, street_1 As String, street_2 As String, suburb As String, city As String, province As String, country As String,
                      account_type As String, bank_name As String, branch_code As String, account_number As String,
-                     files As List(Of ThisIsMeFile), callback As String, activation_link As String, reason_text As String,
+                     files As List(Of ThisIsMeFile), activation_link As String, reason_text As String,
                      ByRef ErrorLog As String) As InviteResponse
 
       Dim inv As New InviteRequest(first_name, last_name, email_address, gender, title, files, activation_link, reason_text)
@@ -327,10 +313,9 @@ Namespace API
 
     End Function
 
-    Public Shared Function VerificationStatus(tim_id As String, Optional identity_number As String = "") As VerificationStatusResponse
+    Public Shared Function VerificationStatus(tim_id As String) As VerificationStatusResponse
 
       Dim response As String = GetHttpResponseString(VerificationStatusMethod, {"tim_id"}, {tim_id})
-
 
       'response = GetHttpResponseString(VerificationStatusMethod, {"identity_number", "modules"}, {identity_number, "identity,address"})
       Dim obj As VerificationStatusResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(VerificationStatusResponse), response)
@@ -339,17 +324,16 @@ Namespace API
 
     End Function
 
-    Public Shared Function Update(tim_id As String, modules() As ThisIsMeAPI.PersonRequestBase.c_modulebase)
+    Public Shared Sub Update(tim_id As String, modules() As ThisIsMeAPI.PersonRequestBase.c_modulebase)
 
       Dim upd As New UpdateRequest(tim_id, modules)
       Dim response As String
       response = GetHttpResponseString(UpdateMethod, upd.GetParamNames, upd.GetParamValues, upd.GetModules)
       Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
 
+    End Sub
 
-    End Function
-
-    Public Shared Function Append(tim_id As String)
+    Public Shared Sub Append(tim_id As String)
 
       Dim app As New AppendRequest With {.tim_id = tim_id}
       app.SetMobileNumberModule("0845928047")
@@ -366,8 +350,7 @@ Namespace API
       Dim response As String = GetHttpResponseString("/append/", ParamNames, ParamValues, app.GetModules)
       Dim ir As InviteResponse = Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(InviteResponse), response)
 
-
-    End Function
+    End Sub
 
     Public Shared Sub AddAlert(EmailAddress As String, AlertType As String, Optional tim_id As String = "", Optional Modules As String() = Nothing)
 
@@ -382,7 +365,7 @@ Namespace API
 
     End Sub
 
-    Public Shared Function DeleteAlert(EmailAddress As String, AlertType As String)
+    Public Shared Function DeleteAlert(AlertType As String)
 
       Dim response As String = GetHttpResponseString(AlertsList, Nothing)
       Dim base As AlertResponseBase = Newtonsoft.Json.JsonConvert.DeserializeObject(Of AlertResponseBase)(response)
@@ -416,14 +399,12 @@ Namespace API
                                        {"tim_id", "authorisation_token"},
                                        {tim_id, authorisation_token})
 
-
       Return response
-
 
     End Function
 
     Public Shared Function Invite(first_name As String, last_name As String, email_address As String, gender As String, title As String,
-                     callback As String, activation_link As String, reason_text As String, ByRef ErrorLog As String) As InviteResponse
+                                  activation_link As String, reason_text As String, ByRef ErrorLog As String) As InviteResponse
 
       Dim inv As New InviteRequest(first_name, last_name, email_address, gender, title, New List(Of ThisIsMeFile), activation_link, reason_text)
       Dim response As String
@@ -504,7 +485,6 @@ Namespace API
     '    End If
     '  End Using
 
-
     '  'Dim req As System.Net.HttpWebRequest = System.Net.WebRequest.Create(address)
     '  'req.Method = "POST"
     '  'Dim Bytes As Byte() = System.Text.Encoding.UTF8.GetBytes(Json)
@@ -541,7 +521,7 @@ Namespace API
       For i As Integer = 0 To ParamNames.Count - 1
         If Not String.IsNullOrEmpty(ParamValues(i)) Then request.AddParameter(ParamNames(i), ParamValues(i), ParameterType.GetOrPost)
       Next
-      If Modules IsNot Nothing AndAlso (Not Modules.GetType.IsArray OrElse Modules.GetType.IsArray AndAlso Modules.Length > 0) Then request.AddParameter("modules", request.JsonSerializer.Serialize(Modules), ParameterType.GetOrPost)
+      If Modules IsNot Nothing AndAlso (Not Modules.GetType.IsArray OrElse (Modules.GetType.IsArray AndAlso Modules.Length > 0)) Then request.AddParameter("modules", request.JsonSerializer.Serialize(Modules), ParameterType.GetOrPost)
       If files IsNot Nothing Then
         For Each f In files
           request.AddFile(String.Format("{0}[]", f.module), f.file, f.filename)
@@ -581,7 +561,7 @@ Namespace API
 
     End Function
 
-    Public Shared Function GetHttpResponseString(BaseURL As String, MethodName As String, ParamNames() As String, ParamValues() As String) As String
+    Public Shared Function GetHttpResponseString(MethodName As String, ParamNames() As String, ParamValues() As String) As String
 
       Dim address As String = API_DOMAIN
       If Not address.EndsWith("/") Then address &= "/"
@@ -646,17 +626,17 @@ Namespace API
       Private _response As C = Nothing
       Public Property response As C
         Get
-          Return mResponseObject
+          Return Me.mResponseObject
         End Get
         Set(value As C)
-          mResponseObject = value 'Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(C), value)
-          _response = value
+          Me.mResponseObject = value 'Singular.Web.Data.JS.StatelessJSSerialiser.DeserialiseObject(GetType(C), value)
+          Me._response = value
         End Set
       End Property
 
       Private mResponseObject As C
       Public Function ResponseObject() As C
-        Return mResponseObject
+        Return Me.mResponseObject
       End Function
 
       Public Class ResponseObjectClassBase(Of T As ResponseObjectClassBase(Of T))
@@ -679,40 +659,40 @@ Namespace API
       End Enum
 
       Protected Sub New()
-        modules = {}
+        Me.modules = {}
       End Sub
 
       Protected Property modules() As c_module()
       Public Function GetModules() As c_module()
-        Return modules
+        Return Me.modules
       End Function
 
       Protected Property ParamNames() As String()
       Public Function GetParamNames() As String()
-        If ParamValues Is Nothing OrElse ParamNames Is Nothing Then PopulateParams()
-        Return ParamNames
+        If Me.ParamValues Is Nothing OrElse Me.ParamNames Is Nothing Then Me.PopulateParams()
+        Return Me.ParamNames
       End Function
 
       Protected Property ParamValues() As String()
       Public Function GetParamValues() As String()
-        If ParamValues Is Nothing OrElse ParamNames Is Nothing Then PopulateParams()
-        Return ParamValues
+        If Me.ParamValues Is Nothing OrElse Me.ParamNames Is Nothing Then Me.PopulateParams()
+        Return Me.ParamValues
       End Function
 
       Private Sub PopulateParams()
         Dim p() = Me.GetType.GetProperties(System.Reflection.BindingFlags.Instance + System.Reflection.BindingFlags.Public).Where(Function(f) f.Name <> "files").ToArray
-        ReDim ParamNames(p.Length - 1), ParamValues(p.Length - 1)
+        ReDim Me.ParamNames(p.Length - 1), Me.ParamValues(p.Length - 1)
         For i As Integer = 0 To p.Length - 1
-          ParamNames(i) = p(i).Name
-          ParamValues(i) = CallByName(Me, p(i).Name, Microsoft.VisualBasic.CallType.Get, Nothing)
+          Me.ParamNames(i) = p(i).Name
+          Me.ParamValues(i) = CallByName(Me, p(i).Name, Microsoft.VisualBasic.CallType.Get, Nothing)
         Next
       End Sub
 
       Public Function GetModule(mt As ModuleTypes) As c_modulebase
 
-        Dim obj As c_module = modules.Where(Function(f) f.ModuleType = mt).FirstOrDefault
+        Dim obj As c_module = Me.modules.Where(Function(f) f.ModuleType = mt).FirstOrDefault
         If obj Is Nothing Then
-          ReDim Preserve modules(modules.Length)
+          ReDim Preserve Me.modules(Me.modules.Length)
           Select Case mt
             Case ModuleTypes.address
               obj = New c_module(mt, New c_address)
@@ -727,59 +707,59 @@ Namespace API
             Case ModuleTypes.tax
               obj = New c_module(mt, New c_tax_number)
           End Select
-          modules(modules.Length - 1) = obj
+          Me.modules(Me.modules.Length - 1) = obj
         End If
         Return obj.data
 
       End Function
 
       Public Sub SetModule([module] As c_modulebase)
-        For i As Integer = 0 To GetModules.Length - 1
-          If GetModules(i).ModuleType = [module].ModuleType Then
-            GetModules(i).data = [module]
+        For i As Integer = 0 To Me.GetModules.Length - 1
+          If Me.GetModules(i).ModuleType = [module].ModuleType Then
+            Me.GetModules(i).data = [module]
             Exit Sub
           End If
         Next
-        ReDim Preserve modules(modules.Length)
-        modules(modules.Length - 1) = New c_module([module].ModuleType, [module])
+        ReDim Preserve Me.modules(Me.modules.Length)
+        Me.modules(Me.modules.Length - 1) = New c_module([module].ModuleType, [module])
       End Sub
 
 #Region " modules"
 
       Public Sub SetIdentityModule(identity_number As String, identity_type As String, Optional identity_country As String = "ZA")
-        DirectCast(GetModule(ModuleTypes.identity), c_identity).identity_number = identity_number
-        DirectCast(GetModule(ModuleTypes.identity), c_identity).identity_country = identity_country
-        DirectCast(GetModule(ModuleTypes.identity), c_identity).identity_type = identity_type
+        DirectCast(Me.GetModule(ModuleTypes.identity), c_identity).identity_number = identity_number
+        DirectCast(Me.GetModule(ModuleTypes.identity), c_identity).identity_country = identity_country
+        DirectCast(Me.GetModule(ModuleTypes.identity), c_identity).identity_type = identity_type
       End Sub
 
-      Sub SetMobileNumberModule(mobile_number As String, Optional country_code As String = "ZA")
-        DirectCast(GetModule(ModuleTypes.mobile_number), c_mobile_number).mobile_number = mobile_number
-        DirectCast(GetModule(ModuleTypes.mobile_number), c_mobile_number).mobile_country = country_code
+      Public Sub SetMobileNumberModule(mobile_number As String, Optional country_code As String = "ZA")
+        DirectCast(Me.GetModule(ModuleTypes.mobile_number), c_mobile_number).mobile_number = mobile_number
+        DirectCast(Me.GetModule(ModuleTypes.mobile_number), c_mobile_number).mobile_country = country_code
       End Sub
 
-      Sub SetEmailAddressModule(email_address As String)
-        DirectCast(GetModule(ModuleTypes.email_address), c_email_address).email_address = email_address
+      Public Sub SetEmailAddressModule(email_address As String)
+        DirectCast(Me.GetModule(ModuleTypes.email_address), c_email_address).email_address = email_address
       End Sub
 
-      Sub SetBankAccountModule(account_type As String, bank_name As String, branch_code As String, account_number As String)
-        DirectCast(GetModule(ModuleTypes.bank_account), c_bank_account).account_type = account_type
-        DirectCast(GetModule(ModuleTypes.bank_account), c_bank_account).bank_name = bank_name
-        DirectCast(GetModule(ModuleTypes.bank_account), c_bank_account).branch_code = branch_code
-        DirectCast(GetModule(ModuleTypes.bank_account), c_bank_account).account_number = account_number
+      Public Sub SetBankAccountModule(account_type As String, bank_name As String, branch_code As String, account_number As String)
+        DirectCast(Me.GetModule(ModuleTypes.bank_account), c_bank_account).account_type = account_type
+        DirectCast(Me.GetModule(ModuleTypes.bank_account), c_bank_account).bank_name = bank_name
+        DirectCast(Me.GetModule(ModuleTypes.bank_account), c_bank_account).branch_code = branch_code
+        DirectCast(Me.GetModule(ModuleTypes.bank_account), c_bank_account).account_number = account_number
       End Sub
 
-      Sub SetAddressModule(postal_code As String, street_1 As String, street_2 As String, suburb As String, city As String, province As String, country As String)
-        DirectCast(GetModule(ModuleTypes.address), c_address).postal_code = postal_code
-        DirectCast(GetModule(ModuleTypes.address), c_address).street_1 = street_1
-        DirectCast(GetModule(ModuleTypes.address), c_address).street_2 = street_2
-        DirectCast(GetModule(ModuleTypes.address), c_address).city = city
-        DirectCast(GetModule(ModuleTypes.address), c_address).suburb = suburb
-        DirectCast(GetModule(ModuleTypes.address), c_address).province = province
-        DirectCast(GetModule(ModuleTypes.address), c_address).country = country
+      Public Sub SetAddressModule(postal_code As String, street_1 As String, street_2 As String, suburb As String, city As String, province As String, country As String)
+        DirectCast(Me.GetModule(ModuleTypes.address), c_address).postal_code = postal_code
+        DirectCast(Me.GetModule(ModuleTypes.address), c_address).street_1 = street_1
+        DirectCast(Me.GetModule(ModuleTypes.address), c_address).street_2 = street_2
+        DirectCast(Me.GetModule(ModuleTypes.address), c_address).city = city
+        DirectCast(Me.GetModule(ModuleTypes.address), c_address).suburb = suburb
+        DirectCast(Me.GetModule(ModuleTypes.address), c_address).province = province
+        DirectCast(Me.GetModule(ModuleTypes.address), c_address).country = country
       End Sub
 
-      Sub SetTaxNumberModule(taxNumber As String)
-        DirectCast(GetModule(ModuleTypes.tax), c_tax_number).tax_number = taxNumber
+      Public Sub SetTaxNumberModule(taxNumber As String)
+        DirectCast(Me.GetModule(ModuleTypes.tax), c_tax_number).tax_number = taxNumber
       End Sub
 
 #End Region
@@ -875,7 +855,7 @@ Namespace API
         Friend ModuleType As ModuleTypes
         Public ReadOnly Property [module] As String
           Get
-            Return ModuleType.ToString
+            Return Me.ModuleType.ToString
           End Get
         End Property
         Public Property data As c_modulebase
@@ -916,7 +896,7 @@ Namespace API
         Me.activation_link = activation_link
         Me.reason_text = reason_text
 
-        modules = {}
+        Me.modules = {}
         'ReDim Preserve modules(modules.Length)
         'modules(modules.Length - 1) = New c_module(ModuleTypes.identity, New c_identity)
 
@@ -994,7 +974,7 @@ Namespace API
         Public Property vital_status As String '(STRING, e.g DECEASED, ALIVE)
         Public ReadOnly Property has_tim_profile As Boolean '(BOOL - TRUE or FALSE)
           Get
-            Return Not String.IsNullOrEmpty(tim_id)
+            Return Not String.IsNullOrEmpty(Me.tim_id)
           End Get
         End Property
         Public Property photo As String '- URL Encoded Base64 string of the image data of the identity photo,
@@ -1022,7 +1002,6 @@ Namespace API
 
     Public Class AppendAddressResponse
       Inherits ThisIsMeBase
-
 
     End Class
 

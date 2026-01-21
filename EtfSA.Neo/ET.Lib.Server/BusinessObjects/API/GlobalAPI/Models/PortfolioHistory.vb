@@ -18,7 +18,7 @@ Namespace PortfolioHistory
     Public Property Total As ValueHolder
 
     Public Overrides Function ToString() As String
-      Return ValuationDate.ToString("dd MMM yyyy")
+      Return Me.ValuationDate.ToString("dd MMM yyyy")
     End Function
 
   End Class
@@ -32,7 +32,7 @@ Namespace PortfolioHistory
     Public Property Instruments As New ElementList(Of InstrumentBalance)
 
     Public Overrides Function ToString() As String
-      Return PortfolioName
+      Return Me.PortfolioName
     End Function
 
   End Class
@@ -47,7 +47,7 @@ Namespace PortfolioHistory
     Public Property Value As ValueHolder
 
     Public Overrides Function ToString() As String
-      Return Instrument.Name & " " & If(Value, -1).ToString()
+      Return Me.Instrument.Name & " " & If(Me.Value, -1).ToString()
     End Function
 
   End Class
@@ -71,7 +71,7 @@ Namespace PortfolioHistory
     Public Property Unit As UnitInfo
 
     Public Overrides Function ToString() As String
-      Return Number.ToString("#,##0.00")
+      Return Me.Number.ToString("#,##0.00")
     End Function
   End Class
 

@@ -13,7 +13,7 @@
     [HttpGet]
     public List<InvestorStatus> GetInvestorStatusList()
     {
-      return GetList(ET.Lib.Investors.ROInvestorStatusList.GetROInvestorStatusList());
+      return this.GetList(ET.Lib.Investors.ROInvestorStatusList.GetROInvestorStatusList());
     }
   }
 }

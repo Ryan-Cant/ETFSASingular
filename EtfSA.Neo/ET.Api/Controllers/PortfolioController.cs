@@ -1,13 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
-using System.Web.Http;
-using ET.Api.Models;
-using ET.Lib.Security;
-
-namespace ET.Api.Controllers
+﻿namespace ET.Api.Controllers
 {
+  using System;
+  using System.Collections.Generic;
+  using System.Linq;
+  using System.Net;
+  using System.Web.Http;
+  using ET.Api.Models;
+  using ET.Lib.Security;
+
   [RoutePrefix("api/portfolio")]
   public class PortfolioController : APIControllerBase<ET.Lib.Investors.Portfolio, ET.Lib.Investors.PortfolioList, Portfolio>
   {
@@ -19,7 +19,7 @@ namespace ET.Api.Controllers
     public Portfolio GetPortfolio(int PortfolioTypeID, int investorId)
     {
       ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
-      return GetItem(ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID, investorId));
+      return this.GetItem(ET.Lib.Integration.InvestorIntegration.GetPortfolioObject(PortfolioTypeID, investorId));
     }
 
     /// <summary>
@@ -30,7 +30,7 @@ namespace ET.Api.Controllers
     public List<Portfolio> GetPortfolioList(int investorId)
     {
       ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
-      return GetList(ET.Lib.Investors.PortfolioList.GetPortfolioList(investorId));
+      return this.GetList(ET.Lib.Investors.PortfolioList.GetPortfolioList(investorId));
     }
 
     /// <summary>
@@ -42,7 +42,7 @@ namespace ET.Api.Controllers
     {
       var PortfolioModel = new Models.Portfolio();
       PortfolioModel.PortfolioTypeID = Model.PortfolioTypeID;
-      return Post(PortfolioModel);
+      return this.Post(PortfolioModel);
     }
 
     /// <summary>
@@ -177,7 +177,7 @@ namespace ET.Api.Controllers
     {
       ETWebSecurity.CurrentIdentity().AssertLoggedInUserIsAuthorisedPerson(investorId);
 
-      return GetPortfolioBalanceForInvestor(investorId, portfolioTypeId);
+      return this.GetPortfolioBalanceForInvestor(investorId, portfolioTypeId);
     }
 
     private PortfolioBalance GetPortfolioBalanceForInvestor(int? investorId, int portfolioTypeId)

@@ -16,9 +16,9 @@ Namespace Trades
 
 #Region " Business Methods "
 
-    Sub ClearLinks(link As String)
+    Public Sub ClearLinks(link As String)
 
-      For Each obj In Me.Where(Function(f) f.self_link = link)
+      For Each obj In Me.Where(Function(f) f.Self_link = link)
         obj.ClearLink()
       Next
 
@@ -55,7 +55,6 @@ Namespace Trades
 
       Public Sub New()
 
-
       End Sub
 
     End Class
@@ -77,7 +76,6 @@ Namespace Trades
       Return DataPortal.Fetch(Of ROTradeRequestList)(New Criteria())
 
     End Function
-
 
     Public Shared Function GetROTradeRequestList(PortfolioID As Integer, Optional Pending As Boolean? = Nothing, Optional SwitchInd As Boolean? = Nothing) As ROTradeRequestList
 

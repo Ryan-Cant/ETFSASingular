@@ -1,10 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using ET.Api.Models.Base;
-using Newtonsoft.Json;
-
-namespace ET.Api.Models
+﻿namespace ET.Api.Models
 {
+  using System;
+  using System.Collections.Generic;
+  using ET.Api.Models.Base;
+  using Newtonsoft.Json;
+
   public class KYCDDInvestor
   {
     [JsonProperty("client_id")]
@@ -176,11 +176,11 @@ namespace ET.Api.Models
     public string PoliticallySensitiveDuration { get; set; }
 
     [JsonProperty("which_type_of_investment_would_you_like_to_open")]
-    private string _portfolioTypesSelection { get; set; }
+    private string PortfolioTypesSelectionJson { get; set; }
 
     public List<string> PortfolioTypesSelection
     {
-      get => JsonConvert.DeserializeObject<List<string>>(_portfolioTypesSelection ?? "[]");
+      get => JsonConvert.DeserializeObject<List<string>>(this.PortfolioTypesSelectionJson ?? "[]");
     }
   }
 
@@ -365,6 +365,5 @@ namespace ET.Api.Models
 
     [JsonProperty("3rd_party_banking_documents")]
     public KYCDDDocument ThirdPartyBankingDocument { get; set; }
-
   }
 }

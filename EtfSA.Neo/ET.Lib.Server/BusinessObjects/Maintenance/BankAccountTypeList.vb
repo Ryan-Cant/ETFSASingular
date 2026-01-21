@@ -41,10 +41,9 @@ Namespace Maintenance
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
-      Property BankAccountTypeID As Integer = 0
+      Public Property BankAccountTypeID As Integer = 0
 
       Public Sub New()
-
 
       End Sub
 

@@ -1,18 +1,18 @@
-﻿using System;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
-using System.Text;
-using System.Threading.Tasks;
-using System.Web.Http;
-using ET.Api.Models;
-using ET.Lib.Integration;
-using ET.Lib.Investors;
-using Newtonsoft.Json;
-using Singular.Web;
-
-namespace ET.Api.Controllers
+﻿namespace ET.Api.Controllers
 {
+  using System;
+  using System.Linq;
+  using System.Net;
+  using System.Net.Http;
+  using System.Text;
+  using System.Threading.Tasks;
+  using System.Web.Http;
+  using ET.Api.Models;
+  using ET.Lib.Integration;
+  using ET.Lib.Investors;
+  using Newtonsoft.Json;
+  using Singular.Web;
+
   [RoutePrefix("api/KYCDD")]
   public class KYCDDController : ApiController
   {
@@ -24,11 +24,11 @@ namespace ET.Api.Controllers
     [Route("update-investor")]
     public async Task<APIResponse> UpdateInvestorIndividual()
     {
-      var RequestBodyString = await ValidateRequest(Request);
+      var RequestBodyString = await this.ValidateRequest(this.Request);
 
-      var KYCDDInvestor = GetKYCDDInvestor(RequestBodyString);
+      var KYCDDInvestor = this.GetKYCDDInvestor(RequestBodyString);
 
-      var Investor = GetInvestorFromKYCDDClientID(KYCDDInvestor.ClientID);
+      var Investor = this.GetInvestorFromKYCDDClientID(KYCDDInvestor.ClientID);
 
       Investor.UpdateInvestorPersonalInformation(KYCDDInvestor);
 
@@ -66,7 +66,7 @@ namespace ET.Api.Controllers
     [Route("update-investor-legal-entity")]
     public async Task<APIResponse> UpdateInvestorLegalEntity()
     {
-      var requestBodyString = await ValidateRequest(Request);
+      var requestBodyString = await this.ValidateRequest(this.Request);
       var KYCDDLegalEntity = JsonConvert.DeserializeObject<Models.KYCDDLegalEntity>(requestBodyString);
 
       if (KYCDDLegalEntity == null)
@@ -108,7 +108,6 @@ namespace ET.Api.Controllers
         .FirstOrDefault(c => c.ISOCode.ToLower() == legalEntityAuthorisedRepresentative.Country.ToLower()).CountryID;
 
       // TODO: Populate company data
-
 
       return new APIResponse { Success = true };
     }

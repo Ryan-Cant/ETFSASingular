@@ -1,8 +1,5 @@
 ﻿namespace ET.Api.Models.Investors
 {
-  using System;
-  using System.Collections.Generic;
-  using System.Text;
 
   public class InvestorFicaStatusLookup
   {
@@ -24,6 +21,11 @@
 
     public string TaxFailedReason { get; set; }
 
+    /// <summary>
+    /// Retrieves the FICA status lookup for a specified investor.
+    /// </summary>
+    /// <param name="investorId">The unique identifier of the investor.</param>
+    /// <returns>An <see cref="InvestorFicaStatusLookup"/> containing the investor's FICA statuses.</returns>
     public static InvestorFicaStatusLookup Fetch(int investorId)
     {
       return Singular.CommandProc.GetObject<InvestorFicaStatusLookup>("GetProcs.getInvestorFicaStatusLookup", new { InvestorID = investorId });

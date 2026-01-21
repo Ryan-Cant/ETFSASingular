@@ -12,7 +12,7 @@
     [HttpGet]
     public List<InstrumentProvider> GetInstrumentProviderList()
     {
-      return GetList(ET.Lib.Maintenance.InstrumentProviderList.GetInstrumentProviderList());
+      return this.GetList(ET.Lib.Maintenance.InstrumentProviderList.GetInstrumentProviderList());
     }
   }
 }

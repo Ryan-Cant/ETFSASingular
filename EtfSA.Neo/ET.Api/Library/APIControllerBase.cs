@@ -24,10 +24,10 @@ namespace ET.Api
 
         if (Obj is null)
         {
-          throw new System.Web.HttpException(410, $"{Name} not found.");
+          throw new System.Web.HttpException(410, $"{this.Name} not found.");
         }
 
-        BuildModel(Model, Obj);
+        this.BuildModel(Model, Obj);
         return Model;
       }
       catch (ArgumentNullException)
@@ -63,7 +63,7 @@ namespace ET.Api
       try
       {
         var Obj = new O();
-        BuildObject(Obj, Model);
+        this.BuildObject(Obj, Model);
 
         var Response = new APIResponse
         {
@@ -110,7 +110,7 @@ namespace ET.Api
     {
       try
       {
-        BuildObject(Obj, Model);
+        this.BuildObject(Obj, Model);
 
         var Response = new APIResponse();
         Singular.SaveHelper Save = Obj.TrySave(typeof(L));
@@ -165,7 +165,7 @@ namespace ET.Api
         var canDel = Obj.CanDelete();
         if (canDel.CanDeleteResult != Singular.CanDeleteArgs.CanDeleteResultType.CanDelete)
         {
-          throw new System.Web.HttpException(400, $"Cannot delete {Name}:{canDel.CanDeleteResult}: {canDel.Detail}");
+          throw new System.Web.HttpException(400, $"Cannot delete {this.Name}:{canDel.CanDeleteResult}: {canDel.Detail}");
         }
         else
         {
@@ -173,7 +173,7 @@ namespace ET.Api
           var save = ObjectList.TrySave();
           if (!save.Success)
           {
-            throw new System.Web.HttpException(400, $"Cannot delete {Name}:{save.Error}");
+            throw new System.Web.HttpException(400, $"Cannot delete {this.Name}:{save.Error}");
           }
         }
       }
@@ -213,7 +213,7 @@ namespace ET.Api
         foreach (O Obj in ObjectList)
         {
           Model = new M();
-          BuildModel(Model, Obj);
+          this.BuildModel(Model, Obj);
           ModelList.Add(Model);
         }
 
@@ -241,7 +241,7 @@ namespace ET.Api
     protected internal void BuildModel(M Model, O BusinessObject)
     {
       APIHelpers.BuildModelFromObject(Model, BusinessObject);
-      SetModelCustomMappedProperties(Model, BusinessObject);
+      this.SetModelCustomMappedProperties(Model, BusinessObject);
     }
 
     protected virtual void SetModelCustomMappedProperties(M Model, O BusinessObject)
@@ -251,7 +251,7 @@ namespace ET.Api
     private void BuildObject(O BusinessObject, M Model)
     {
       APIHelpers.BuildObjectFromModel(BusinessObject, Model);
-      SetObjectCustomMappedProperties(BusinessObject, Model);
+      this.SetObjectCustomMappedProperties(BusinessObject, Model);
     }
 
     protected virtual void SetObjectCustomMappedProperties(O BusinessObject, M Model)

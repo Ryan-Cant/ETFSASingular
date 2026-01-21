@@ -43,7 +43,6 @@ Namespace Trades
 
       Public Sub New()
 
-
       End Sub
 
     End Class
@@ -63,7 +62,6 @@ Namespace Trades
       dp.BeginFetch(criteria)
 
     End Sub
-
 
     Public Shared Sub BeginGetROTradeTypeList(CallBack As EventHandler(Of DataPortalResult(Of ROTradeTypeList)))
 

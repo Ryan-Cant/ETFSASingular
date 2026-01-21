@@ -19,10 +19,8 @@
 
   Protected Overrides Sub TimeUp()
 
-
     'Dim sh As Singular.SaveHelper
     Dim FailedQueries As String = ""
-
 
     Try
       Dim CheckQueryList As Singular.CheckQueries.CheckQueryList = Singular.CheckQueries.CheckQueryList.GetCheckQueriesList()
@@ -62,8 +60,6 @@
     Catch ex As Exception
       WriteProgress(String.Format("Error trying to run Queries: {0}", Singular.Debug.RecurseExceptionMessage(ex)), ProgressType.Failure)
     End Try
-
-
 
   End Sub
 End Class

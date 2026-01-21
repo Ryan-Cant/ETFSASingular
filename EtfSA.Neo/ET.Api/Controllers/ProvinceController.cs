@@ -13,7 +13,7 @@
     [HttpGet]
     public List<Province> GetProvinceList()
     {
-      return GetList(ET.Lib.Maintenance.ROProvinceList.GetROProvinceList());
+      return this.GetList(ET.Lib.Maintenance.ROProvinceList.GetROProvinceList());
     }
   }
 }

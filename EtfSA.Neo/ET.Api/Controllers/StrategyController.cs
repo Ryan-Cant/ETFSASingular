@@ -12,7 +12,7 @@
     [HttpGet]
     public List<Strategy> GetStrategyList()
     {
-      return GetList(ET.Lib.Maintenance.StrategyList.GetStrategyList());
+      return this.GetList(ET.Lib.Maintenance.StrategyList.GetStrategyList());
     }
   }
 }

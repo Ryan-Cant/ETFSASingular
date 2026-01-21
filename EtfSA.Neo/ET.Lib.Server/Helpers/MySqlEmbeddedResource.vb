@@ -29,7 +29,7 @@ Public Class MySqlEmbeddedResource
 
   End Class
 
-  Public Function GetStringsStartingWith(ByVal StartsWith As String) As List(Of ResourceString)
+  Public Function GetStringsStartingWith() As List(Of ResourceString)
 
     Dim ReturnList As New List(Of ResourceString)
 
@@ -39,7 +39,7 @@ Public Class MySqlEmbeddedResource
       If resName.Replace("", "").StartsWith("CheckQuery.") Then
         ReturnList.Add(New ResourceString With {
                        .Name = resName.Replace("", ""),
-                       .ResourceString = (New System.IO.StreamReader(assembly.GetManifestResourceStream(resName))).ReadToEnd()
+                       .ResourceString = New System.IO.StreamReader(assembly.GetManifestResourceStream(resName)).ReadToEnd()
                      })
       End If
     Next

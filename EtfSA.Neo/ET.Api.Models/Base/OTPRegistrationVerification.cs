@@ -1,7 +1,7 @@
-﻿using System;
-
-namespace ET.Api.Models
+﻿namespace ET.Api.Models
 {
+  using System;
+
   public class OTPRegistrationVerification : APIModelBase
   {
     /// <summary>

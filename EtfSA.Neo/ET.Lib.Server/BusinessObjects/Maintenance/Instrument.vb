@@ -469,7 +469,6 @@ Namespace Maintenance
 
     End Function
 
-
 #End Region
 
 #Region " Methods "
@@ -514,8 +513,6 @@ Namespace Maintenance
                               "}"
       End With
 
-
-
       With AddWebRule(InstrumentNameProperty)  'checks Instrument Code Duplicates
         .JavascriptRuleCode = "var list = CtlError.Object.SInfo.ParentList();" & vbCrLf &
                               "for(var i = 0; i < list.length; i++) {" & vbCrLf &
@@ -524,8 +521,6 @@ Namespace Maintenance
                               "  }" & vbCrLf &
                               "}"
       End With
-
-
 
     End Sub
 
@@ -633,7 +628,6 @@ Namespace Maintenance
       cm.Parameters.AddWithValue("@MinimumInvestmentAmount", GetProperty(MinimumInvestmentAmountProperty))
       cm.Parameters.AddWithValue("@DeletedBy", Singular.Misc.NothingDBNull(GetProperty(DeletedByProperty)))
       cm.Parameters.AddWithValue("@DeletedOn", Singular.Misc.NothingDBNull(DeletedOn))
-
 
       Return Sub()
                'Post Save

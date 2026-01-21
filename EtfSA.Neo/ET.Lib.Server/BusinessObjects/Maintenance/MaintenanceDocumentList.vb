@@ -27,7 +27,6 @@ Namespace Maintenance
 
     End Function
 
-
     Public Function GetItemByMaintenanceDocumentTypeID(MaintenanceDocTypeID As Integer) As MaintenanceDocument
 
       For Each child As MaintenanceDocument In Me

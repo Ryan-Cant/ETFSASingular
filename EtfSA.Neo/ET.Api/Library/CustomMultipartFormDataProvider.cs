@@ -1,13 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Net.Http;
-using System.Net.Http.Headers;
-using System.Web;
-
-namespace ET.Api.Library
+﻿namespace ET.Api.Library
 {
+  using System;
+  using System.Collections.Generic;
+  using System.IO;
+  using System.Linq;
+  using System.Net.Http;
+  using System.Net.Http.Headers;
+  using System.Web;
+
   public class CustomMultipartFormDataProvider : MultipartFormDataRemoteStreamProvider
   {
     public override RemoteStreamInfo GetRemoteStream(HttpContent parent, HttpContentHeaders headers)

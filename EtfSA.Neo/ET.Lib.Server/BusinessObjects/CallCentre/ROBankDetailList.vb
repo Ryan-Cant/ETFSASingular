@@ -10,11 +10,9 @@ Imports System.Data.SqlClient
 
 Namespace CallCentre.Documents
 
-
   <Serializable()> _
   Public Class ROBankDetailList
     Inherits SingularBusinessListBase(Of ROBankDetailList, ROBankDetail)
-
 
 #Region "  Business Methods  "
 
@@ -43,9 +41,7 @@ Namespace CallCentre.Documents
     Public Class Criteria
       Inherits CriteriaBase(Of Criteria)
 
-
       Public Sub New()
-
 
       End Sub
 

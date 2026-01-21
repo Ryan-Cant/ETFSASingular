@@ -19,7 +19,7 @@ Namespace API.GlobalAPI
 
     End Sub
 
-    Public Shared Sub PostWithdrawal(IDNo As String, PortfolioTypeID As Integer, RequestedPaymentDate As Date, WithdrawalAmount As Decimal,
+    Public Shared Sub PostWithdrawal(IDNo As String, PortfolioTypeID As Integer, RequestedPaymentDate As Date,
                                      bank_account_oid As String,
                                      InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal, Decimal)),
                                      InstrumentQuantities As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
@@ -34,13 +34,12 @@ Namespace API.GlobalAPI
         contract_number,
         RequestedPaymentDate,
         bank_account_oid,
-        WithdrawalAmount,
         InstrumentAmounts,
         InstrumentQuantities,
         ModelPortfolioInstrument)
 
       Dim InputJson As String = Singular.Web.Data.JSonWriter.SerialiseObject(Withdrawal, , False)
-      Dim result As String = GlobalAPI.GetResponseStreamResult(Withdrawal.GetMethod(contract_number), HttpWebRequestType.POST, InputJson)
+      Dim result As String = GlobalAPI.GetResponseStreamResult(Withdrawal.GetMethod(), HttpWebRequestType.POST, InputJson)
       self_link = GlobalAPI.GetLink(System.Web.Helpers.Json.Decode(result).links, "self")
       GlobalAPI.GetAndExecuteLink(System.Web.Helpers.Json.Decode(result).links, "submit_request")
 
@@ -65,7 +64,6 @@ Namespace API.GlobalAPI
       Inherits Base.GlobalAPIModelBase
 
       Public Sub New(contract As String, requested_payment_date As Date, bank_account_oid As String,
-                     WithdrawalAmount As Decimal,
                      InstrumentAmounts As List(Of Tuple(Of Maintenance.Instrument, Decimal, Decimal)),
                      InstrumentQuantities As List(Of Tuple(Of Maintenance.Instrument, Decimal)),
                      ModelPortfolioInstrument As Maintenance.Instrument)
@@ -85,7 +83,7 @@ Namespace API.GlobalAPI
       Public Property payments As c_payments
       Public Property straight_through_process As String = "true"
 
-      Public Shadows Function GetMethod(contract_number As String) As String
+      Public Shadows Function GetMethod() As String
         Return "/rest/instructions/withdrawals"
       End Function
 
@@ -188,7 +186,6 @@ Namespace API.GlobalAPI
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.UnpaginatedList+json"
       Public Property elements As New element_list
 
-
     End Class
 
     <Singular.DataAnnotations.VariableContents>
@@ -252,14 +249,14 @@ Namespace API.GlobalAPI
     End Class
 
     Public Class c_portfolio
-      Inherits Base.GlobalAPIModelBase_WithID
+      Inherits Base.GlobalAPIModelBase_WithKeyType
 
       Public Sub New()
-        MyBase.New(Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).InstrumentsPortfolioOID())
+        MyBase.New("portfolio", Singular.SystemSettings.GetSystemSetting(Of SystemSettings.APISettings).InstrumentsPortfolioOID())
       End Sub
 
       Public Sub New(ModelPortfolioInstrument As Maintenance.Instrument)
-        MyBase.New("model_portfolio", ModelPortfolioInstrument.InstrumentName, True)
+        MyBase.New("model_portfolio", ModelPortfolioInstrument.InstrumentName)
       End Sub
 
       Public Sub New(KeyType As String, URNKey As String)
@@ -267,7 +264,6 @@ Namespace API.GlobalAPI
       End Sub
 
       Public Overrides Property media_type As String = "application/vnd.net.lautus.gls.common.Reference+json"
-
     End Class
 
 #End Region

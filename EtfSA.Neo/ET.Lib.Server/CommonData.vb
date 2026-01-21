@@ -11,7 +11,7 @@ Public Class CommonData
 
     Public ReadOnly Property ROPaymentMethodList As Maintenance.ROPaymentMethodList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROPaymentMethodList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROPaymentMethodList,
                             Function()
                               Return Maintenance.ROPaymentMethodList.GetROPaymentMethodList
                             End Function)
@@ -20,7 +20,7 @@ Public Class CommonData
 
     Public ReadOnly Property InstrumentList As Maintenance.InstrumentList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.InstrumentList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.InstrumentList,
                             Function()
                               Return Maintenance.InstrumentList.GetInstrumentList
                             End Function)
@@ -29,7 +29,7 @@ Public Class CommonData
 
     Public ReadOnly Property InvestorTypeList As Maintenance.InvestorTypeList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.InvestorTypeList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.InvestorTypeList,
                             Function()
                               Return Maintenance.InvestorTypeList.GetInvestorTypeList
                             End Function)
@@ -38,7 +38,7 @@ Public Class CommonData
 
     Public ReadOnly Property BankList As Maintenance.BankList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.BankList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.BankList,
                             Function()
                               Return Maintenance.BankList.GetBankList
                             End Function)
@@ -47,7 +47,7 @@ Public Class CommonData
 
     Public ReadOnly Property ProvinceList As Maintenance.ROProvinceList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ProvinceList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ProvinceList,
                     Function()
                       Return Maintenance.ROProvinceList.GetROProvinceList
                     End Function)
@@ -56,7 +56,7 @@ Public Class CommonData
     End Property
     Public ReadOnly Property UserList As Maintenance.ROUserList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.UserList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.UserList,
                             Function()
                               Return Maintenance.ROUserList.GetROUserList
                             End Function)
@@ -66,7 +66,7 @@ Public Class CommonData
 
     Public ReadOnly Property BankAccountTypeList As Maintenance.BankAccountTypeList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.BankAccountTypeList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.BankAccountTypeList,
                             Function()
                               Return Maintenance.BankAccountTypeList.GetBankAccountTypeList
                             End Function)
@@ -75,7 +75,7 @@ Public Class CommonData
 
     Public ReadOnly Property LanguageList As Maintenance.LanguageList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.LanguageList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.LanguageList,
                             Function()
                               Return Maintenance.LanguageList.GetLanguageList
                             End Function)
@@ -84,7 +84,7 @@ Public Class CommonData
 
     Public ReadOnly Property PortFolioTypeList As Maintenance.PortfolioTypeList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.PortFolioTypeList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.PortFolioTypeList,
                             Function()
                               Return Maintenance.PortfolioTypeList.GetPortfolioTypeList
                             End Function)
@@ -93,7 +93,7 @@ Public Class CommonData
 
     Public ReadOnly Property ThisIsMe As API.ThisIsMeAPI
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Session, Function(c) c.ThisIsMe,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Session, Function(c) c.ThisIsMe,
                             Function()
                               Return New API.ThisIsMeAPI
                             End Function)
@@ -102,28 +102,25 @@ Public Class CommonData
 
     Public ReadOnly Property CallTypeList As CallCentre.ROCallTypeList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.CallTypeList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.CallTypeList,
                             Function()
                               Return CallCentre.ROCallTypeList.GetROCallTypeList
                             End Function)
       End Get
     End Property
 
-
     Public ReadOnly Property ROInvestorStatusList As Investors.ROInvestorStatusList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInvestorStatusList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInvestorStatusList,
                             Function()
                               Return Investors.ROInvestorStatusList.GetROInvestorStatusList
                             End Function)
       End Get
     End Property
 
-
-
     Public ReadOnly Property ROTradeTypeList As Trades.ROTradeTypeList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROTradeTypeList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROTradeTypeList,
                             Function()
                               Return Trades.ROTradeTypeList.GetROTradeTypeList
                             End Function)
@@ -132,17 +129,16 @@ Public Class CommonData
 
     Public ReadOnly Property ROInstrumentRiskRatingList As Maintenance.ROInstrumentRiskRatingList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentRiskRatingList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentRiskRatingList,
                             Function()
                               Return Maintenance.ROInstrumentRiskRatingList.GetROInstrumentRiskRatingList
                             End Function)
       End Get
     End Property
 
-
     Public ReadOnly Property ROInstrumentList As Maintenance.ROInstrumentList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentList,
                             Function()
                               Return Maintenance.ROInstrumentList.GetROInstrumentList
                             End Function)
@@ -151,7 +147,7 @@ Public Class CommonData
 
     Public ReadOnly Property ROMaintenanceDocTypeList As Maintenance.ROMaintenanceDocTypeList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROMaintenanceDocTypeList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROMaintenanceDocTypeList,
                             Function()
                               Return Maintenance.ROMaintenanceDocTypeList.GetROMaintenanceDocTypeList
                             End Function)
@@ -160,7 +156,7 @@ Public Class CommonData
 
     Public ReadOnly Property CommunicationTypeList As Maintenance.CommunicationTypeList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.CommunicationTypeList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.CommunicationTypeList,
                             Function()
                               Return Maintenance.CommunicationTypeList.GetCommunicationTypeList
                             End Function)
@@ -169,7 +165,7 @@ Public Class CommonData
 
     Public ReadOnly Property RODocumentRejectionReasonList As Maintenance.RODocumentRejectionReasonList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.RODocumentRejectionReasonList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.RODocumentRejectionReasonList,
                             Function()
                               Return Maintenance.RODocumentRejectionReasonList.GetRODocumentRejectionReasonList
                             End Function)
@@ -178,7 +174,7 @@ Public Class CommonData
 
     Public ReadOnly Property RODocumentTypeList As Maintenance.RODocumentTypeList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.RODocumentTypeList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.RODocumentTypeList,
                             Function()
                               Return Maintenance.RODocumentTypeList.GetRODocumentTypeList
                             End Function)
@@ -187,7 +183,7 @@ Public Class CommonData
 
     Public ReadOnly Property RODocumentTypeBankingList As Maintenance.RODocumentTypeList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.RODocumentTypeList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.RODocumentTypeList,
                             Function()
                               Return Maintenance.RODocumentTypeList.GetRODocumentTypeBankingList
                             End Function)
@@ -196,7 +192,7 @@ Public Class CommonData
 
     Public ReadOnly Property ROInstrumentProviderList As Maintenance.ROInstrumentProviderList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentProviderList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentProviderList,
                             Function()
                               Return Maintenance.ROInstrumentProviderList.GetROInstrumentProviderList
                             End Function)
@@ -205,7 +201,7 @@ Public Class CommonData
 
     Public ReadOnly Property RORegionList As Maintenance.RORegionList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.RORegionList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.RORegionList,
                             Function()
                               Return Maintenance.RORegionList.GetRORegionList
                             End Function)
@@ -214,7 +210,7 @@ Public Class CommonData
 
     Public ReadOnly Property ROAssetClassList As Maintenance.ROAssetClassList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROAssetClassList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROAssetClassList,
                             Function()
                               Return Maintenance.ROAssetClassList.GetROAssetClassList
                             End Function)
@@ -223,7 +219,7 @@ Public Class CommonData
 
     Public ReadOnly Property ROStrategyList As Maintenance.ROStrategyList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROStrategyList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROStrategyList,
                             Function()
                               Return Maintenance.ROStrategyList.GetROStrategyList
                             End Function)
@@ -232,7 +228,7 @@ Public Class CommonData
 
     Public ReadOnly Property ROInstrumentTypeList As Maintenance.ROInstrumentTypeList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentTypeList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROInstrumentTypeList,
                             Function()
                               Return Maintenance.ROInstrumentTypeList.GetROInstrumentTypeList
                             End Function)
@@ -241,7 +237,7 @@ Public Class CommonData
 
     Public ReadOnly Property ROIncomeTreatmentList As Maintenance.ROIncomeTreatmentList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROIncomeTreatmentList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROIncomeTreatmentList,
                             Function()
                               Return Maintenance.ROIncomeTreatmentList.GetROIncomeTreatmentList
                             End Function)
@@ -250,7 +246,7 @@ Public Class CommonData
 
     Public ReadOnly Property InvestableTypeList As Maintenance.InvestableTypeList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.InvestableTypeList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.InvestableTypeList,
                             Function()
                               Return Maintenance.InvestableTypeList.GetInvestableTypeList
                             End Function)
@@ -259,7 +255,7 @@ Public Class CommonData
 
     Public ReadOnly Property InstrumentProviderList As Maintenance.ROInstrumentProviderList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.InstrumentProviderList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.InstrumentProviderList,
                             Function()
                               Return Maintenance.ROInstrumentProviderList.GetROInstrumentProviderList
                             End Function)
@@ -268,7 +264,7 @@ Public Class CommonData
 
     Public ReadOnly Property ROCountryList As Maintenance.ROCountryList
       Get
-        Return RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROCountryList,
+        Return Me.RegisterList(Singular.CommonData.ContextType.Application, Function(c) c.ROCountryList,
                             Function()
                               Return Maintenance.ROCountryList.GetROCountryList
                             End Function)
@@ -459,9 +455,9 @@ Public Class CommonData
 
   Public Class Structures
     Public Structure TaxYearContributionState
-      Const Done = "Done"
-      Const Busy = "Busy"
-      Const AwaitingCashConfirmation = "Awaiting Cash Confirmation"
+      Public Const Done = "Done"
+      Public Const Busy = "Busy"
+      Public Const AwaitingCashConfirmation = "Awaiting Cash Confirmation"
     End Structure
   End Class
 

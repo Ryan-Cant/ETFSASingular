@@ -46,7 +46,6 @@ Namespace Security
 
       Public Sub New()
 
-
       End Sub
 
       Public Sub New(ByVal GUID As Guid)

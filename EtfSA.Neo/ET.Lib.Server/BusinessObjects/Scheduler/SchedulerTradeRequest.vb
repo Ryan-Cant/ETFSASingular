@@ -12,25 +12,25 @@ Namespace Scheduler
 
 #Region " Business Methods "
 
-    Private mInvestorList As Investors.InvestorList = Investors.InvestorList.NewInvestorList
+    Private ReadOnly mInvestorList As Investors.InvestorList = Investors.InvestorList.NewInvestorList
     Public ReadOnly Property Investor(InvestorID As Integer) As Investors.Investor
       Get
-        Dim obj = mInvestorList.Where(Function(f) f.InvestorID = InvestorID).FirstOrDefault
+        Dim obj = Me.mInvestorList.Where(Function(f) f.InvestorID = InvestorID).FirstOrDefault
         If obj Is Nothing Then
           obj = Investors.Investor.GetInvestor(InvestorID)
-          mInvestorList.Add(obj)
+          Me.mInvestorList.Add(obj)
         End If
         Return obj
       End Get
     End Property
 
-    Private mPortfolioList As Investors.PortfolioList = Investors.PortfolioList.NewPortfolioList
+    Private ReadOnly mPortfolioList As Investors.PortfolioList = Investors.PortfolioList.NewPortfolioList
     Public ReadOnly Property Portfolio(InvestorID As Integer, PortfolioID As Integer) As Investors.Portfolio
       Get
-        Dim obj = mPortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).FirstOrDefault
+        Dim obj = Me.mPortfolioList.Where(Function(f) f.PortfolioID = PortfolioID).FirstOrDefault
         If obj Is Nothing Then
           obj = Investors.Portfolio.GetPortfolio(InvestorID, PortfolioID)
-          mPortfolioList.Add(obj)
+          Me.mPortfolioList.Add(obj)
         End If
         Return obj
       End Get
@@ -40,18 +40,18 @@ Namespace Scheduler
 
       'TODO: If there have been any bank detail changes today then update any affected recurring contributions
 
-      SubmitPurchases(WriteProgress)
-      SubmitSales(WriteProgress)
-      SubmitSwitches(WriteProgress)
-      SubmitRecurringContributions(WriteProgress)
+      Me.SubmitPurchases(WriteProgress)
+      Me.SubmitSales(WriteProgress)
+      Me.SubmitSwitches(WriteProgress)
+      Me.SubmitRecurringContributions(WriteProgress)
 
     End Sub
 
-    Private Sub ProcessBankAccountChanges(Optional WriteProgress As Action(Of String) = Nothing)
+    Private Sub ProcessBankAccountChanges()
 
       Dim list = Trades.ROBankDetailsChangedOnDateList.GetROBankDetailsChangedOnDateList(Now.Date)
       For Each item In list
-        Dim i = Investor(item.InvestorID)
+        Dim i = Me.Investor(item.InvestorID)
         Dim PL = Investors.PortfolioList.GetPortfolioList(i.InvestorID)
         For Each p In PL
           'Dim TaxFreeInd = CommonData.Lists.PortFolioTypeList.GetItem(p.PortfolioTypeID).TaxFree
@@ -132,14 +132,14 @@ Namespace Scheduler
                   Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
                   If TotalAmountSplit <> 100 Then
                     Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
-                    InstrumentAmounts(max) += (100 - TotalAmountSplit)
+                    InstrumentAmounts(max) += 100 - TotalAmountSplit
                   End If
 
                   Dim self_link As String = ""
                   Dim FailedReason As String = ""
                   API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, TotalAmount, pm.PaymentMethodName, InstrumentAmounts, portfolio.PortfolioTypeID, bank_oid, FailedReason, LimitExceeded, self_link)
                   For Each tr In purchase.TradeRequestList
-                    tr.self_link = self_link
+                    tr.Self_link = self_link
                     If Not String.IsNullOrEmpty(FailedReason) Then
                       purchase.FailedSubmissionCount += 1
                       If purchase.FailedSubmissionCount >= 3 OrElse LimitExceeded Then
@@ -160,7 +160,7 @@ Namespace Scheduler
                     If API.GlobalAPI.Contributions.PostLumpSumContribution(investor.IDNo, portfoliotype.TaxFree, tr.Amount, pm.PaymentMethodName,
                                                                          New Dictionary(Of Integer, Decimal) From {{instrument.InstrumentID, 100.0}}, portfolio.PortfolioTypeID, "", FailedReason, LimitExceeded, self_link) Then
 
-                      tr.self_link = self_link
+                      tr.Self_link = self_link
                       purchase.MarkAsSent()
                     Else
                       purchase.FailedSubmissionCount += 1
@@ -236,7 +236,7 @@ Namespace Scheduler
                 Dim TotalAmountSplit As Decimal = InstrumentAmounts.Sum(Function(f) f.Value)
                 If TotalAmountSplit <> 100 Then
                   Dim max = InstrumentAmounts.Aggregate(Function(l, r) If(l.Value > r.Value, l, r)).Key
-                  InstrumentAmounts(max) += (100 - TotalAmountSplit)
+                  InstrumentAmounts(max) += 100 - TotalAmountSplit
                 End If
 
                 Dim bank_oid As String = Banks.GetBankAccountOID(contract, bank, i, Not bank.ThirdPartyInd)
@@ -309,8 +309,8 @@ Namespace Scheduler
               Dim dict = apva.CalculateSaleSplits(modelPortfolioInstrument.InstrumentName, tr)
 
               Dim self_link As String = ""
-              API.GlobalAPI.Withdrawals.PostWithdrawal(investor.IDNo, portfolio.PortfolioTypeID, Now, tr.Amount, bank_oid, dict, New List(Of Tuple(Of Maintenance.Instrument, Decimal))(), modelPortfolioInstrument, self_link)
-              tr.self_link = self_link
+              API.GlobalAPI.Withdrawals.PostWithdrawal(investor.IDNo, portfolio.PortfolioTypeID, Now, bank_oid, dict, New List(Of Tuple(Of Maintenance.Instrument, Decimal))(), modelPortfolioInstrument, self_link)
+              tr.Self_link = self_link
 
             Next
           Else
@@ -328,9 +328,9 @@ Namespace Scheduler
                                         Select New Tuple(Of Maintenance.Instrument, Decimal)(ins, Math.Abs(s.NoOfUnits))).ToList
 
             Dim self_link As String = ""
-            API.GlobalAPI.Withdrawals.PostWithdrawal(investor.IDNo, portfolio.PortfolioTypeID, Now, TotalAmount, bank_oid, InstrumentAmounts, InstrumentQuantities, Nothing, self_link)
+            API.GlobalAPI.Withdrawals.PostWithdrawal(investor.IDNo, portfolio.PortfolioTypeID, Now, bank_oid, InstrumentAmounts, InstrumentQuantities, Nothing, self_link)
             For Each tr In sale.TradeRequestList
-              tr.self_link = self_link
+              tr.Self_link = self_link
             Next
           End If
 
@@ -349,8 +349,6 @@ Namespace Scheduler
       If WriteProgress IsNot Nothing Then WriteProgress(String.Format("Done submitting {0} sales", SaleList.Count))
 
     End Sub
-
-
 
     Private Sub SubmitSwitches(Optional WriteProgress As Action(Of String) = Nothing)
 
@@ -425,7 +423,7 @@ Namespace Scheduler
             self_link)
 
           For Each tr In switch.TradeRequestList
-            tr.self_link = self_link
+            tr.Self_link = self_link
           Next
 
           switch.MarkAsSent()
@@ -462,7 +460,6 @@ Namespace Scheduler
     End Sub
 
 #End Region
-
 
   End Class
 
