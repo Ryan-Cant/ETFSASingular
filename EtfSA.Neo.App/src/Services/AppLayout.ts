@@ -99,6 +99,11 @@ export default class AppLayout {
 
     private setContainerMargin() {
 
+        // Admin layout handles its own margins via CSS — skip JS manipulation.
+        if (document.querySelector(".admin-container")) {
+            return;
+        }
+
         // Due to the fixed left menu, the bootstrap container needs to be shifted to the right, and narrowed when the screen gets too small.
         // Below the medium breakpoint, the menu will be hidden by default, so the behaviour only applies above this size.
         const containers = document.querySelectorAll(".container");

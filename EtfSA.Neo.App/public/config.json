@@ -1,5 +1,5 @@
 {
-    "apiPath": "http://localhost/ET.Api.Neo/api",
+    "apiPath": "http://localhost:5079/api",
     "oldSitePath": "http://localhost:8080",
     "researchPageUrl": "https://etfsa.co.za/information-centre/investor-education/",
     "brokerBankDetails": {

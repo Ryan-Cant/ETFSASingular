@@ -11,7 +11,7 @@ export default abstract class ETInvestorVMBase extends Views.ViewModelBase {
     }
 
     public get investorInfo () {
-        return this.investorService.investorData!.investor;
+        return this.investorService.investorData?.investor ?? null;
     }
 
     public get portfolioBalance() {

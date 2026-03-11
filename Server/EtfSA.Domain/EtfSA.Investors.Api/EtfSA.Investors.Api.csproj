@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>13.0</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Neo.Analyzers">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EtfSA.Core.Models\EtfSA.Core.Models.csproj" />
+    <ProjectReference Include="..\EtfSA.Investors.App\EtfSA.Investors.App.csproj" />
+    <ProjectReference Include="..\EtfSA.Investors.Contracts\EtfSA.Investors.Contracts.csproj" />
+    <ProjectReference Include="..\EtfSA.Investors.Models\EtfSA.Investors.Models.csproj" />
+    <ProjectReference Include="..\EtfSA.Maintenance.Contracts\EtfSA.Maintenance.Contracts.csproj" />
+    <ProjectReference Include="..\EtfSA.Maintenance.Models\EtfSA.Maintenance.Models.csproj" />
+    <ProjectReference Include="..\EtfSA.Reporting.Contracts\EtfSA.Reporting.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -40,7 +40,9 @@ export default class LoginVM extends Views.ViewModelBase {
                 const appUser = this.authenticationService.storeUser(LoginResult.fromJSObject<LoginResult>(response.data));
 
                 if (this.investorService.principalInvestorData) {
-                    this.investorService.principalInvestorData.investor = appUser.userInfo.investor;
+                    // Fetch full investor data (including portfolioList) from the dedicated endpoint
+                    // rather than using the partial investor from the login response.
+                    await this.investorService.principalInvestorData.fetchInvestor();
                 }
     
                 // The RouteView app component will redirect to the correct location if the user is in the wrong state.

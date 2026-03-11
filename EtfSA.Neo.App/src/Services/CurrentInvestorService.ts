@@ -97,7 +97,10 @@ export default class CurrentInvestorService extends ModelBase {
     }
 
     public async getPortfolioAsync() {
-        await this.investorData!.getInvestorAsync();
+        if (!this.investorData) {
+            return null;
+        }
+        await this.investorData.getInvestorAsync();
         const portfolioData = this.portfolioData;
         if (portfolioData) {
             return await portfolioData.getPortfolioAsync();

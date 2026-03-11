@@ -34,7 +34,7 @@ export default class DashboardVM extends ETInvestorVMBase {
         public catalogueApiClient = AppService.get(Types.ApiClients.CatalogueApiClient)
     ) {
         super(taskRunner);
-        this.registerReaction(() => investorService.investorData!.selectedPortfolio?.portfolioID, () => this.setCanTransactAvailableCash());
+        this.registerReaction(() => investorService.investorData?.selectedPortfolio?.portfolioID, () => this.setCanTransactAvailableCash());
     }
 
     public viewType: DashboardViewType | null = null;

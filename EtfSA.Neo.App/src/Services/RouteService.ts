@@ -4,6 +4,8 @@ import { injectable } from 'inversify';
 import { AppService, Types } from './AppService';
 
 import Login from '../Views/Security/Login'
+import AdminLayout from '../Admin/Components/AdminLayout';
+import AdminLoginView from '../Admin/Views/Security/AdminLoginView';
 
 import NotFound from '../App/Components/404NotFound';
 import LoggedOut from '../Views/Security/LoggedOut';
@@ -35,7 +37,6 @@ export const dashboardRoute: IAppMenuItem = { name: "Dashboard", path: "/", comp
 export const investorProfileRoute: IAppMenuItem = { name: "Profile", path: "/investor/profile", component: InvestorProfileView, icon: "file-alt" };
 export const faqRoute: IAppMenuItem = { name: "Frequently asked questions", path: "/faq", component: FAQView, icon: "question", allowAnonymous: true };
 export const contactUsRoute: IAppMenuItem = { name: "Contact Us", path: "/contact-us", component: ContactUsView, icon: "phone", allowAnonymous: true };
-export const productRoute: IAppMenuItem = { name: "Products", path: "/products", component: ProductView, icon: "phone", requiresReadyInvestor: true };
 
 @injectable()
 export class RouteService {
@@ -88,6 +89,9 @@ export class RouteService {
                 path: "/forgot-password", component: ForgotPasswordView, allowAnonymous: true
             },
             {
+                path: "/update-password", component: ForgotPasswordView, allowAnonymous: true
+            },
+            {
                 path: "/forgot-username", component: ForgotUsernameView, allowAnonymous: true
             },
             {
@@ -95,7 +99,13 @@ export class RouteService {
                     path: "/purchase", component: PurchaseView
                 }]
             },
-            investorProfileRoute
+            investorProfileRoute,
+            {
+                path: "/admin/login", component: AdminLoginView, allowAnonymous: true
+            },
+            {
+                path: "/admin", component: AdminLayout
+            },
         ]
     }
 }

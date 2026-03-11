@@ -42,8 +42,9 @@ export default class UserInformationVM extends Views.ViewModelBase {
         AppLayout.globalTaskRunner!.run(async () => {
 
             const result = await this.apiClient.changePassword(this.passwordDetails!.toJSObject());
-            if (result.data) {
-                this.passwordDetails!.passwordError = result.data;
+            if (!result.data.success) {
+                const msg = result.data.apiValidationMessageList?.[0]?.detail;
+                this.passwordDetails!.passwordError = msg ?? "An error occurred.";
             } else {
                 this.globalNotifications.addSuccess("Password Changed Successfully", "", NotificationDuration.Standard);
                 this.passwordDetails = null;

@@ -4,11 +4,11 @@ Version 0.1
 
 ## Project
 
-Refer to [Project Instructions](instructions/project.instructions.md).
+Refer to [Project Instructions](project-instructions.md).
 
 ### Tech Stack
 
-Unless specified in the [Project Instructions](instructions/project.instructions.md), assume the following tech stack.
+Unless specified in the [Project Instructions](project-instructions.md), assume the following tech stack.
 
 #### Backend (.NET)
 - **.NET 10**
@@ -131,20 +131,16 @@ Unless specified in the [Project Instructions](instructions/project.instructions
 
 ## Backend Standards
 
-Refer to [Backend Instructions](instructions/backend.instructions.md).
+Refer to [Backend Instructions](backend-instructions.md).
 
 ## Frontend Standards
 
-Refer to [Frontend Instructions](instructions/frontend.instructions.md).
-
-## SQL Instructions
-
-Refer to [SQL Instructions](instructions/sql.instructions.md).
+Refer to [Frontend Instructions](frontend-instructions.md).
 
 ## Neo Framework
 
-Refer to [Neo Instructions](instructions/neo.instructions.md).
+Refer to [Neo Instructions](neo-instructions.md).
 
 ## Authentication
 
-Refer to [Identity Instructions](instructions/identity.instructions.md).
+Refer to [Identity Instructions](identity-instructions.md).

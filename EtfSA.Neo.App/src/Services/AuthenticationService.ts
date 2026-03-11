@@ -29,6 +29,10 @@ export default class HeaderTokenAuthService implements IAuthenticationService {
     
     private redirectPath: string = "/";
 
+    public get pendingRedirectPath() {
+        return this.redirectPath;
+    }
+
     @observable.ref
     private appUser: AppUser | null = null;
 
@@ -55,7 +59,13 @@ export default class HeaderTokenAuthService implements IAuthenticationService {
 
     public beginSignIn(redirectLocal?: string): Promise<any> {
         this.redirectPath = redirectLocal ?? "/";
-        setTimeout(() => this.navigation.navigateToView(Login), 0);
+        setTimeout(() => {
+            if (redirectLocal?.startsWith("/admin")) {
+                this.navigation.navigateInternal("/admin/login");
+            } else {
+                this.navigation.navigateToView(Login);
+            }
+        }, 0);
         return Promise.resolve();
     }
 

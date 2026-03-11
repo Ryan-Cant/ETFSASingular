@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>13.0</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Swashbuckle.AspNetCore" />
+    <PackageReference Include="Neo.Analyzers">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EtfSA.Core.App\EtfSA.Core.App.csproj" />
+    <ProjectReference Include="..\EtfSA.Core.Contracts\EtfSA.Core.Contracts.csproj" />
+    <ProjectReference Include="..\EtfSA.Core.Models\EtfSA.Core.Models.csproj" />
+    <ProjectReference Include="..\EtfSA.Investors.Api\EtfSA.Investors.Api.csproj" />
+    <ProjectReference Include="..\EtfSA.Investors.App\EtfSA.Investors.App.csproj" />
+    <ProjectReference Include="..\EtfSA.Maintenance.Api\EtfSA.Maintenance.Api.csproj" />
+    <ProjectReference Include="..\EtfSA.Maintenance.App\EtfSA.Maintenance.App.csproj" />
+    <ProjectReference Include="..\EtfSA.Security.Api\EtfSA.Security.Api.csproj" />
+    <ProjectReference Include="..\EtfSA.Security.App\EtfSA.Security.App.csproj" />
+    <ProjectReference Include="..\EtfSA.Trades.Api\EtfSA.Trades.Api.csproj" />
+    <ProjectReference Include="..\EtfSA.Trades.App\EtfSA.Trades.App.csproj" />
+    <ProjectReference Include="..\EtfSA.Integrations.Api\EtfSA.Integrations.Api.csproj" />
+    <ProjectReference Include="..\EtfSA.Integrations.App\EtfSA.Integrations.App.csproj" />
+    <ProjectReference Include="..\EtfSA.Notifications.App\EtfSA.Notifications.App.csproj" />
+    <ProjectReference Include="..\EtfSA.Reporting.Api\EtfSA.Reporting.Api.csproj" />
+    <ProjectReference Include="..\EtfSA.Reporting.App\EtfSA.Reporting.App.csproj" />
+    <ProjectReference Include="..\EtfSA.BackgroundServices\EtfSA.BackgroundServices.csproj" />
+  </ItemGroup>
+
+</Project>

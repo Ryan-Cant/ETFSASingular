@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>13.0</LangVersion>
+    <UserSecretsId>dotnet-EtfSA.BackgroundServices-9c742eb4-bcb1-4900-a3d8-ee6072a58947</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="Neo.Analyzers">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Neo.Sms.Cellfind" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EtfSA.Core.Models\EtfSA.Core.Models.csproj" />
+    <ProjectReference Include="..\EtfSA.Core.App\EtfSA.Core.App.csproj" />
+    <ProjectReference Include="..\EtfSA.Integrations.App\EtfSA.Integrations.App.csproj" />
+    <ProjectReference Include="..\EtfSA.Investors.App\EtfSA.Investors.App.csproj" />
+    <ProjectReference Include="..\EtfSA.Maintenance.App\EtfSA.Maintenance.App.csproj" />
+    <ProjectReference Include="..\EtfSA.Notifications.App\EtfSA.Notifications.App.csproj" />
+    <ProjectReference Include="..\EtfSA.Reporting.App\EtfSA.Reporting.App.csproj" />
+    <ProjectReference Include="..\EtfSA.Security.Models\EtfSA.Security.Models.csproj" />
+    <ProjectReference Include="..\EtfSA.Trades.App\EtfSA.Trades.App.csproj" />
+  </ItemGroup>
+
+</Project>

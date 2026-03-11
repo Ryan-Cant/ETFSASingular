@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EtfSA.Core.Models\EtfSA.Core.Models.csproj" />
+    <ProjectReference Include="..\EtfSA.Security.App\EtfSA.Security.App.csproj" />
+    <ProjectReference Include="..\EtfSA.Security.Contracts\EtfSA.Security.Contracts.csproj" />
+    <ProjectReference Include="..\EtfSA.Security.Models\EtfSA.Security.Models.csproj" />
+  </ItemGroup>
+
+</Project>

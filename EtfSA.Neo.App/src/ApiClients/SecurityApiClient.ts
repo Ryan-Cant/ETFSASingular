@@ -47,7 +47,7 @@ export interface ISecurityApiClient {
      */
     updatePassword(UpdatePasswordModel: Model.PartialPlainObject<UpdatePassword>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 
-    changePassword(passwordDetails: Model.PartialPlainObject<ChangePassword>): AxiosPromise<string>;
+    changePassword(passwordDetails: Model.PartialPlainObject<ChangePassword>): AxiosPromise<Model.PlainTrackedObject<APIResponse>>;
 
     /** 
      * Sends an otp to the logged in investor.
@@ -106,7 +106,7 @@ export default class SecurityApiClient extends Data.ApiClientBase implements ISe
         return this.axios.post(`${this.apiPath}/update-password`, UpdatePasswordModel);
     }
 
-    public changePassword(passwordDetails: Model.PartialPlainObject<ChangePassword>): AxiosPromise<string> {
+    public changePassword(passwordDetails: Model.PartialPlainObject<ChangePassword>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
         return this.axios.post(`${this.apiPath}/change-password`, passwordDetails);
     }
 
