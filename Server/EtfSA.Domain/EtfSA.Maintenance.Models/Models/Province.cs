@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a province or state within a country.
 /// </summary>
 [Index(nameof(ProvinceName), nameof(CountryId), IsUnique = true)]
-public class Province : ModelBase<Province>, ITemporalEntity
+public class Province : EtfSAModelBase<Province>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the province ID.

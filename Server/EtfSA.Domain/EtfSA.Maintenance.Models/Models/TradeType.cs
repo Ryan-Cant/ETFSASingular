@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a trade type (e.g., Buy, Sell, Switch).
 /// </summary>
 [Index(nameof(TradeTypeName), IsUnique = true)]
-public class TradeType : ModelBase<TradeType>, ITemporalEntity
+public class TradeType : EtfSAModelBase<TradeType>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the trade type ID.

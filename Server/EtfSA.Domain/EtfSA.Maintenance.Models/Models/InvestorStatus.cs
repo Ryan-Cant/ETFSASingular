@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents an investor status (e.g., Active, Pending, Closed).
 /// </summary>
 [Index(nameof(InvestorStatusName), IsUnique = true)]
-public class InvestorStatus : ModelBase<InvestorStatus>, ITemporalEntity
+public class InvestorStatus : EtfSAModelBase<InvestorStatus>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the investor status ID.

@@ -1,24 +1,20 @@
 namespace EtfSA.Integrations.Models;
 
 using Microsoft.EntityFrameworkCore;
-using EtfSA.Core.Models.Infrastructure;
+using Neo.Model;
+using Neo.Model.MultiTenancy;
+using Neo.Model.Processing;
 using EtfSA.Integrations.Models.Models;
 
 /// <summary>
 /// Database context for Integrations bounded context.
 /// </summary>
-public class IntegrationsDbContext : BaseDbContext
+public class IntegrationsDbContext(
+  DbContextOptions<IntegrationsDbContext> options,
+  DbContextProcessingOptions<IntegrationsDbContext> processingOptions,
+  ITenantService tenantService)
+  : DbContextBase<IntegrationsDbContext>(options, processingOptions, tenantService)
 {
-  /// <summary>
-  /// Initializes a new instance of the <see cref="IntegrationsDbContext"/> class.
-  /// </summary>
-  /// <param name="options">The database context options.</param>
-  /// <param name="currentUserService">The current user service.</param>
-  public IntegrationsDbContext(
-    DbContextOptions<IntegrationsDbContext> options,
-    ICurrentUserService? currentUserService = null) : base(options, currentUserService)
-  {
-  }
 
   /// <summary>
   /// Gets or sets the HyphenVerifications DbSet.

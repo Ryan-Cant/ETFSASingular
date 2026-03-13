@@ -1,7 +1,7 @@
 namespace EtfSA.Maintenance.App;
 
 using System.ComponentModel;
-using EtfSA.Core.Models.Infrastructure;
+using Neo.AuthorisationServer.Client;
 
 /// <summary>
 /// Role definitions for Maintenance bounded context.

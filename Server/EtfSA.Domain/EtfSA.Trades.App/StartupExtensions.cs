@@ -3,6 +3,7 @@ namespace EtfSA.Trades.App;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Neo.Model.Processing;
 using EtfSA.Trades.App.Services;
 using EtfSA.Trades.Contracts.Services;
 using EtfSA.Trades.Models;
@@ -23,6 +24,7 @@ public static class StartupExtensions
     IConfiguration configuration)
   {
     // Register DbContext
+    services.AddScoped<DbContextProcessingOptions<TradesDbContext>>();
     services.AddDbContext<TradesDbContext>(options =>
     {
       options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));

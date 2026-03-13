@@ -7,12 +7,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a system-level configuration setting.
 /// </summary>
 [Index(nameof(SettingKey), IsUnique = true)]
-public class SystemSetting : ModelBase<SystemSetting>, ITemporalEntity
+public class SystemSetting : EtfSAModelBase<SystemSetting>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the system setting ID.

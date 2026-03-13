@@ -5,12 +5,13 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 using EtfSA.Maintenance.Models.Models;
 
 /// <summary>
 /// Represents an investor's foreign tax detail.
 /// </summary>
-public class InvestorForeignTax : ModelBase<InvestorForeignTax>, ITemporalEntity
+public class InvestorForeignTax : EtfSAModelBase<InvestorForeignTax>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the investor foreign tax ID.

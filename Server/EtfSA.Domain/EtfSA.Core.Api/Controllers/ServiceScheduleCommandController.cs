@@ -5,7 +5,7 @@ using EtfSA.Core.App;
 using EtfSA.Core.Contracts.Dtos;
 using EtfSA.Core.Contracts.Services;
 using EtfSA.Core.Models.Dtos;
-using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

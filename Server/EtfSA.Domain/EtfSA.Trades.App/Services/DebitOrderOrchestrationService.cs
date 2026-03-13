@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Neo.Model.Exceptions;
 using EtfSA.Core.Models.Dtos;
 using EtfSA.Core.Models.Infrastructure;
 using EtfSA.Integrations.Contracts.Dtos.Tau;

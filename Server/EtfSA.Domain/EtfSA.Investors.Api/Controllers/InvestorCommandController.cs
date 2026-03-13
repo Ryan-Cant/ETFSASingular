@@ -1,7 +1,7 @@
 namespace EtfSA.Investors.Api.Controllers;
 
 using System.Threading.Tasks;
-using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.DataAnnotations;
 using EtfSA.Investors.App;
 using EtfSA.Investors.Contracts.Services;
 using EtfSA.Investors.Models.Models;

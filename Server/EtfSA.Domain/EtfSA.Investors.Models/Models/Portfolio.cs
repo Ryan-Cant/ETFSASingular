@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 using EtfSA.Maintenance.Models.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,7 +13,7 @@ using Microsoft.EntityFrameworkCore;
 /// Represents an investor's portfolio.
 /// </summary>
 [Index(nameof(InvestorId), nameof(PortfolioTypeId))]
-public class Portfolio : ModelBase<Portfolio>, ITemporalEntity
+public class Portfolio : EtfSAModelBase<Portfolio>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the portfolio ID.

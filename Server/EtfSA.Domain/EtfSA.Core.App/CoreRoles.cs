@@ -1,7 +1,7 @@
 namespace EtfSA.Core.App;
 
 using System.ComponentModel;
-using EtfSA.Core.Models.Infrastructure;
+using Neo.AuthorisationServer.Client;
 
 /// <summary>
 /// Role definitions for Core bounded context.

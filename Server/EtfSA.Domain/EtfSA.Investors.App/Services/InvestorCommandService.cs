@@ -4,6 +4,8 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 using EtfSA.Core.Contracts.Services;
+using Neo.Model.Exceptions;
+using TrackableEntities.Common.Core;
 using EtfSA.Core.Models.Infrastructure;
 using EtfSA.Investors.Contracts.Services;
 using EtfSA.Investors.Models;

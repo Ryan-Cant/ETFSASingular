@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents an investor type (e.g., Individual, Trust, Company).
 /// </summary>
 [Index(nameof(InvestorTypeName), IsUnique = true)]
-public class InvestorType : ModelBase<InvestorType>, ITemporalEntity
+public class InvestorType : EtfSAModelBase<InvestorType>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the investor type ID.

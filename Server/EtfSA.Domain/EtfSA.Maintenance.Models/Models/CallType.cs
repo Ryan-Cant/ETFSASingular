@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a call centre call type.
 /// </summary>
 [Index(nameof(CallTypeName), IsUnique = true)]
-public class CallType : ModelBase<CallType>, ITemporalEntity
+public class CallType : EtfSAModelBase<CallType>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the call type ID.

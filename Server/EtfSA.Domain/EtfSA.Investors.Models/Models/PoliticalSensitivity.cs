@@ -5,11 +5,12 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a politically exposed person (PEP) sensitivity record for an investor.
 /// </summary>
-public class PoliticalSensitivity : ModelBase<PoliticalSensitivity>, IAuditTrailEntity
+public class PoliticalSensitivity : EtfSAModelBase<PoliticalSensitivity>, IAuditTrailEntity
 {
   /// <summary>
   /// Gets or sets the political sensitivity ID.

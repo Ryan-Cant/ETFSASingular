@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a communication preference type (e.g., Email preferred, SMS preferred).
 /// </summary>
 [Index(nameof(CommunicationPreferenceTypeName), IsUnique = true)]
-public class CommunicationPreferenceType : ModelBase<CommunicationPreferenceType>, ITemporalEntity
+public class CommunicationPreferenceType : EtfSAModelBase<CommunicationPreferenceType>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the communication preference type ID.

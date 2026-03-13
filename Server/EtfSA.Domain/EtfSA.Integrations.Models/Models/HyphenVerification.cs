@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a Hyphen bank account verification record.
 /// </summary>
 [Index(nameof(InvestorBankDetailId))]
-public class HyphenVerification : ModelBase<HyphenVerification>, ITemporalEntity
+public class HyphenVerification : EtfSAModelBase<HyphenVerification>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the Hyphen verification ID.

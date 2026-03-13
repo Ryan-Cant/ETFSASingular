@@ -5,12 +5,13 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 using EtfSA.Maintenance.Models.Models;
 
 /// <summary>
 /// Represents a document associated with an investor's bank detail.
 /// </summary>
-public class InvestorBankDetailDocument : ModelBase<InvestorBankDetailDocument>, ITemporalEntity
+public class InvestorBankDetailDocument : EtfSAModelBase<InvestorBankDetailDocument>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the investor bank detail document ID.

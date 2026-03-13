@@ -6,13 +6,14 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a language.
 /// </summary>
 [Index(nameof(LanguageName), IsUnique = true)]
 [Index(nameof(CultureCode), IsUnique = true)]
-public class Language : ModelBase<Language>, ITemporalEntity
+public class Language : EtfSAModelBase<Language>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the language ID.

@@ -3,6 +3,8 @@ namespace EtfSA.Integrations.App.Services;
 using System;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
+using TrackableEntities.Common.Core;
+using Neo.Model.Exceptions;
 using EtfSA.Core.Models.Infrastructure;
 using EtfSA.Integrations.Contracts.Services;
 using EtfSA.Integrations.Models;

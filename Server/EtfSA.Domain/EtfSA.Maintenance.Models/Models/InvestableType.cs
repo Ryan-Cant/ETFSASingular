@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents an investable type.
 /// </summary>
 [Index(nameof(InvestableTypeName), IsUnique = true)]
-public class InvestableType : ModelBase<InvestableType>, ITemporalEntity
+public class InvestableType : EtfSAModelBase<InvestableType>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the investable type ID.

@@ -6,13 +6,14 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 using EtfSA.Maintenance.Models.Models;
 
 /// <summary>
 /// Represents a single instrument allocation within a recurring trade request.
 /// </summary>
 [Index(nameof(RecurringTradeRequestId))]
-public class RecurringTradeRequestDetail : ModelBase<RecurringTradeRequestDetail>, ITemporalEntity
+public class RecurringTradeRequestDetail : EtfSAModelBase<RecurringTradeRequestDetail>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the recurring trade request detail ID.

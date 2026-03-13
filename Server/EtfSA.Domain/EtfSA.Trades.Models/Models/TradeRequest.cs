@@ -6,6 +6,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 using EtfSA.Maintenance.Models.Models;
 
 /// <summary>
@@ -14,7 +15,7 @@ using EtfSA.Maintenance.Models.Models;
 [Index(nameof(TradeBatchId))]
 [Index(nameof(InstrumentId))]
 [Index(nameof(RequestDateTime))]
-public class TradeRequest : ModelBase<TradeRequest>, ITemporalEntity
+public class TradeRequest : EtfSAModelBase<TradeRequest>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the trade request ID.

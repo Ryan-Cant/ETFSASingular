@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 using EtfSA.Investors.Models.Models;
 using EtfSA.Maintenance.Models.Models;
 
@@ -14,7 +15,7 @@ using EtfSA.Maintenance.Models.Models;
 /// Represents a pending investment cart (trade staging) for a portfolio.
 /// </summary>
 [Index(nameof(PortfolioId))]
-public class Cart : ModelBase<Cart>, ITemporalEntity
+public class Cart : EtfSAModelBase<Cart>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the cart ID.

@@ -3,7 +3,7 @@ namespace EtfSA.Core.Api.Controllers;
 using System.Threading.Tasks;
 using EtfSA.Core.App;
 using EtfSA.Core.Contracts.Services;
-using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 
 /// <summary>

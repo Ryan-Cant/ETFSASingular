@@ -1,27 +1,23 @@
 namespace EtfSA.Investors.Models;
 
 using System.Linq;
-using EtfSA.Core.Models.Infrastructure;
+using Microsoft.EntityFrameworkCore;
+using Neo.Model;
+using Neo.Model.MultiTenancy;
+using Neo.Model.Processing;
 using EtfSA.Core.Models.Models;
 using EtfSA.Investors.Models.Models;
 using EtfSA.Maintenance.Models.Models;
-using Microsoft.EntityFrameworkCore;
 
 /// <summary>
 /// Database context for Investors bounded context.
 /// </summary>
-public class InvestorsDbContext : BaseDbContext
+public class InvestorsDbContext(
+  DbContextOptions<InvestorsDbContext> options,
+  DbContextProcessingOptions<InvestorsDbContext> processingOptions,
+  ITenantService tenantService)
+  : DbContextBase<InvestorsDbContext>(options, processingOptions, tenantService)
 {
-  /// <summary>
-  /// Initializes a new instance of the <see cref="InvestorsDbContext"/> class.
-  /// </summary>
-  /// <param name="options">The database context options.</param>
-  /// <param name="currentUserService">The current user service.</param>
-  public InvestorsDbContext(
-    DbContextOptions<InvestorsDbContext> options,
-    ICurrentUserService? currentUserService = null) : base(options, currentUserService)
-  {
-  }
 
   /// <summary>
   /// Gets or sets the Investors DbSet.

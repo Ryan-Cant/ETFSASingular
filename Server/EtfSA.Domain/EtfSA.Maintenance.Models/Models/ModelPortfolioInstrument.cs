@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a model portfolio instrument mapping.
 /// </summary>
 [Index(nameof(InstrumentCode), IsUnique = true)]
-public class ModelPortfolioInstrument : ModelBase<ModelPortfolioInstrument>, ITemporalEntity
+public class ModelPortfolioInstrument : EtfSAModelBase<ModelPortfolioInstrument>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the model portfolio instrument ID.

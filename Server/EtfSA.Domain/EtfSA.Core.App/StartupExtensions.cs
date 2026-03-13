@@ -1,13 +1,14 @@
 namespace EtfSA.Core.App;
 
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Neo.Model.MultiTenancy;
+using Neo.Model.Processing;
 using EtfSA.Core.App.Services;
 using EtfSA.Core.Contracts.Services;
 using EtfSA.Core.Models;
 using EtfSA.Core.Models.Infrastructure;
-using EtfSA.Security.Models;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 
 /// <summary>
 /// Extension methods for configuring services at startup.
@@ -25,8 +26,16 @@ public static class StartupExtensions
     services.AddScoped<ICurrentUserService, CurrentUserService>();
     services.AddScoped<IAuthorisationService, AuthorisationService>();
 
+    // Neo authorisation adapter required by Neo's RequireRoleAttribute.
+    services.AddScoped<Neo.AuthorisationServer.Client.IAuthorisationService,
+      Infrastructure.NeoAuthorisationServiceAdapter>();
+
+    // Neo framework infrastructure required by all DbContextBase-derived contexts.
+    services.AddSingleton<ITenantService, SingleTenantService>();
+
     if (configuration != null)
     {
+      services.AddScoped<DbContextProcessingOptions<CoreDbContext>>();
       services.AddDbContext<CoreDbContext>(options =>
       {
         options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));

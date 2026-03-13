@@ -38,7 +38,7 @@ public static class StartupExtensions
     services.AddScoped<Reports.DebitOrderMandate.DebitOrderMandateBuilder>();
 
     // Neo framework infrastructure required by ReportingDbContextBase.
-    services.AddSingleton<ITenantService, SingleTenantService>();
+    // ITenantService is registered as singleton in AddCoreServices.
     services.AddScoped<DbContextProcessingOptions<ReportingDbContext>>();
 
     // Register ReportingDbContext + as IUsersDbContext<ReportingUser>.
@@ -46,8 +46,7 @@ public static class StartupExtensions
       options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
     services.AddScoped<IUsersDbContext<ReportingUser>>(sp => sp.GetRequiredService<ReportingDbContext>());
 
-    // Neo identity/authorisation adapters.
-    services.AddScoped<NeoIAuthorisationService, NeoAuthorisationServiceAdapter>();
+    // Neo identity adapter (NeoIAuthorisationService is registered in AddCoreServices).
     services.AddSingleton<IUserMapper<ReportingUser>, ReportingUserMapper>();
 
     // Neo Reporting framework registration (sync reports, DB cache, IronPdf + EPPlus Excel).

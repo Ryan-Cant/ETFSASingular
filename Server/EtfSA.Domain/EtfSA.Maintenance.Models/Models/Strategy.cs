@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents an investment strategy.
 /// </summary>
 [Index(nameof(StrategyName), IsUnique = true)]
-public class Strategy : ModelBase<Strategy>, ITemporalEntity
+public class Strategy : EtfSAModelBase<Strategy>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the strategy ID.

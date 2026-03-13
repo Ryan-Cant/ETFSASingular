@@ -5,11 +5,12 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a key-value pair belonging to a system setting.
 /// </summary>
-public class SystemSettingValue : ModelBase<SystemSettingValue>, ITemporalEntity
+public class SystemSettingValue : EtfSAModelBase<SystemSettingValue>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the system setting value ID.

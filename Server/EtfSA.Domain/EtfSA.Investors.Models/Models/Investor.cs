@@ -6,6 +6,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 using EtfSA.Maintenance.Models.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -15,7 +16,7 @@ using Microsoft.EntityFrameworkCore;
 [Index(nameof(IDNumber), IsUnique = true)]
 [Index(nameof(PassportNo))]
 [Index(nameof(EmailAddress))]
-public class Investor : ModelBase<Investor>, ITemporalEntity, IAuditTrailEntity
+public class Investor : EtfSAModelBase<Investor>, ITemporalEntity, IAuditTrailEntity
 {
   /// <summary>
   /// Gets or sets the investor ID.

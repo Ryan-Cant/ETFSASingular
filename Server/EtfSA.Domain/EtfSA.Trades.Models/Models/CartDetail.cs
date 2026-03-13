@@ -6,13 +6,14 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 using EtfSA.Maintenance.Models.Models;
 
 /// <summary>
 /// Represents a single instrument allocation within a cart.
 /// </summary>
 [Index(nameof(CartId))]
-public class CartDetail : ModelBase<CartDetail>, ITemporalEntity
+public class CartDetail : EtfSAModelBase<CartDetail>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the cart detail ID.

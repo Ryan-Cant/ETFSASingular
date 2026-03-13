@@ -1,24 +1,20 @@
 namespace EtfSA.BackgroundServices;
 
 using Microsoft.EntityFrameworkCore;
-using EtfSA.Core.Models.Infrastructure;
+using Neo.Model;
+using Neo.Model.MultiTenancy;
+using Neo.Model.Processing;
 using EtfSA.Core.Models.Models;
 
 /// <summary>
 /// Database context for Background Services infrastructure tables.
 /// </summary>
-public class BackgroundServicesDbContext : BaseDbContext
+public class BackgroundServicesDbContext(
+  DbContextOptions<BackgroundServicesDbContext> options,
+  DbContextProcessingOptions<BackgroundServicesDbContext> processingOptions,
+  ITenantService tenantService)
+  : DbContextBase<BackgroundServicesDbContext>(options, processingOptions, tenantService)
 {
-  /// <summary>
-  /// Initializes a new instance of the <see cref="BackgroundServicesDbContext"/> class.
-  /// </summary>
-  /// <param name="options">The database context options.</param>
-  /// <param name="currentUserService">The current user service.</param>
-  public BackgroundServicesDbContext(
-    DbContextOptions<BackgroundServicesDbContext> options,
-    ICurrentUserService? currentUserService = null) : base(options, currentUserService)
-  {
-  }
 
   /// <summary>
   /// Gets or sets the ServerPrograms DbSet.

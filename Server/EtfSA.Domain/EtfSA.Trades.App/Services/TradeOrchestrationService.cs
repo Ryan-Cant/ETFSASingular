@@ -3,6 +3,7 @@ namespace EtfSA.Trades.App.Services;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using Neo.Model.Exceptions;
 using EtfSA.Core.Models.Dtos;
 using EtfSA.Core.Models.Infrastructure;
 using EtfSA.Investors.Contracts.Services;

@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 using EtfSA.Core.Models.Models;
 using EtfSA.Maintenance.Models.Models;
 
@@ -12,7 +13,7 @@ using EtfSA.Maintenance.Models.Models;
 /// Operator call centre comment linked to an investor.
 /// Investor-scoped so all operators can see comment history per investor.
 /// </summary>
-public class UserComment : ModelBase<UserComment>, ITemporalEntity
+public class UserComment : EtfSAModelBase<UserComment>, ITemporalEntity
 {
   /// <summary>Gets or sets the primary key.</summary>
   [Key]

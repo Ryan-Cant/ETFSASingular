@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a payment method (e.g., EFT, Debit Order, Card).
 /// </summary>
 [Index(nameof(PaymentMethodName), IsUnique = true)]
-public class PaymentMethod : ModelBase<PaymentMethod>, ITemporalEntity
+public class PaymentMethod : EtfSAModelBase<PaymentMethod>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the payment method ID.

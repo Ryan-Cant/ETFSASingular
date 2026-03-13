@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a reason for document rejection.
 /// </summary>
 [Index(nameof(Reason), IsUnique = true)]
-public class DocumentRejectionReason : ModelBase<DocumentRejectionReason>, ITemporalEntity
+public class DocumentRejectionReason : EtfSAModelBase<DocumentRejectionReason>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the document rejection reason ID.

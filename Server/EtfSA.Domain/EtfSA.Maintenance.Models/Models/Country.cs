@@ -7,13 +7,14 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a country.
 /// </summary>
 [Index(nameof(CountryName), IsUnique = true)]
 [Index(nameof(CountryCode), IsUnique = true)]
-public class Country : ModelBase<Country>, ITemporalEntity
+public class Country : EtfSAModelBase<Country>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the country ID.

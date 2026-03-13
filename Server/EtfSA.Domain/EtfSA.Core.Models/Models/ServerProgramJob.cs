@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a named job within a server program, tracking its last execution time.
 /// </summary>
 [Index(nameof(ServerProgramId), nameof(JobName), IsUnique = true)]
-public class ServerProgramJob : ModelBase<ServerProgramJob>, ITemporalEntity
+public class ServerProgramJob : EtfSAModelBase<ServerProgramJob>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the server program job ID.

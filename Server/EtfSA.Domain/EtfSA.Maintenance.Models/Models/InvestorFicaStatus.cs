@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents an investor FICA status (Identity, Address, or Bank Details verification status).
 /// </summary>
 [Index(nameof(InvestorFicaStatusName), IsUnique = true)]
-public class InvestorFicaStatus : ModelBase<InvestorFicaStatus>, ITemporalEntity
+public class InvestorFicaStatus : EtfSAModelBase<InvestorFicaStatus>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the investor FICA status ID.

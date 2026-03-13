@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 using EtfSA.Maintenance.Models.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,7 +13,7 @@ using Microsoft.EntityFrameworkCore;
 /// Represents a document associated with an investor.
 /// </summary>
 [Index(nameof(InvestorId), nameof(DocumentTypeId))]
-public class InvestorDocument : ModelBase<InvestorDocument>, ITemporalEntity
+public class InvestorDocument : EtfSAModelBase<InvestorDocument>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the investor document ID.

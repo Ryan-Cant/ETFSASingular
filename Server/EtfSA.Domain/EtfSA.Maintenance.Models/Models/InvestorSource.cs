@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents the source of an investor (e.g., Web, Call Centre, Referral).
 /// </summary>
 [Index(nameof(InvestorSourceName), IsUnique = true)]
-public class InvestorSource : ModelBase<InvestorSource>, ITemporalEntity
+public class InvestorSource : EtfSAModelBase<InvestorSource>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the investor source ID.

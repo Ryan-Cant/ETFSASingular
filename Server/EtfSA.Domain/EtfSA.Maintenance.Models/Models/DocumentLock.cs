@@ -5,11 +5,12 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a lock on a document during authorization workflows.
 /// </summary>
-public class DocumentLock : ModelBase<DocumentLock>, ITemporalEntity
+public class DocumentLock : EtfSAModelBase<DocumentLock>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the document lock ID.

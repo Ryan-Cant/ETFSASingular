@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.DataAnnotations;
 using EtfSA.Trades.App;
 using EtfSA.Trades.Contracts.Services;
 using EtfSA.Trades.Models.Models;

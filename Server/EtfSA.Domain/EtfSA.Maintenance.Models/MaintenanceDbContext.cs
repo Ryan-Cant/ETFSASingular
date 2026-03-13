@@ -1,24 +1,20 @@
 namespace EtfSA.Maintenance.Models;
 
-using EtfSA.Core.Models.Infrastructure;
-using EtfSA.Maintenance.Models.Models;
 using Microsoft.EntityFrameworkCore;
+using Neo.Model;
+using Neo.Model.MultiTenancy;
+using Neo.Model.Processing;
+using EtfSA.Maintenance.Models.Models;
 
 /// <summary>
 /// Database context for Maintenance bounded context.
 /// </summary>
-public class MaintenanceDbContext : BaseDbContext
+public class MaintenanceDbContext(
+  DbContextOptions<MaintenanceDbContext> options,
+  DbContextProcessingOptions<MaintenanceDbContext> processingOptions,
+  ITenantService tenantService)
+  : DbContextBase<MaintenanceDbContext>(options, processingOptions, tenantService)
 {
-  /// <summary>
-  /// Initializes a new instance of the <see cref="MaintenanceDbContext"/> class.
-  /// </summary>
-  /// <param name="options">The database context options.</param>
-  /// <param name="currentUserService">The current user service.</param>
-  public MaintenanceDbContext(
-    DbContextOptions<MaintenanceDbContext> options,
-    ICurrentUserService? currentUserService = null) : base(options, currentUserService)
-  {
-  }
 
   /// <summary>
   /// Gets or sets the Banks DbSet.

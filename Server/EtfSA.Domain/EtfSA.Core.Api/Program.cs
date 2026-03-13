@@ -79,6 +79,7 @@ builder.Services.AddNotificationsServices(builder.Configuration);
 builder.Services.AddReportingServices(builder.Environment, builder.Configuration);
 
 // Register BackgroundServicesDbContext and ServiceSchedule services.
+builder.Services.AddScoped<Neo.Model.Processing.DbContextProcessingOptions<BackgroundServicesDbContext>>();
 builder.Services.AddDbContext<BackgroundServicesDbContext>(options =>
 {
   options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
@@ -126,7 +127,7 @@ app.UseExceptionHandler(errorApp =>
     var exception = context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>()?.Error;
     var logger = context.RequestServices.GetService<ILoggerFactory>()?.CreateLogger("ExceptionHandler");
 
-    if (exception is EtfSA.Core.Models.Infrastructure.InvalidDomainOperationException domainEx)
+    if (exception is Neo.Model.Exceptions.InvalidDomainOperationException domainEx)
     {
       context.Response.StatusCode = StatusCodes.Status400BadRequest;
       context.Response.ContentType = "application/json";

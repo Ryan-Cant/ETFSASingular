@@ -10,7 +10,7 @@ using EtfSA.Maintenance.Models.Models;
 /// <summary>
 /// Represents a historical record of an investor's status changes.
 /// </summary>
-public class InvestorStatusHistory : ModelBase<InvestorStatusHistory>
+public class InvestorStatusHistory : EtfSAModelBase<InvestorStatusHistory>
 {
   /// <summary>
   /// Gets or sets the investor status history ID.

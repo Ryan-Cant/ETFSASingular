@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 using EtfSA.Investors.Models.Models;
 using EtfSA.Maintenance.Models.Models;
 
@@ -15,7 +16,7 @@ using EtfSA.Maintenance.Models.Models;
 /// </summary>
 [Index(nameof(PortfolioId), nameof(TradeTypeId))]
 [Index(nameof(CreatedDate))]
-public class TradeBatch : ModelBase<TradeBatch>, ITemporalEntity, IAuditTrailEntity
+public class TradeBatch : EtfSAModelBase<TradeBatch>, ITemporalEntity, IAuditTrailEntity
 {
   /// <summary>
   /// Gets or sets the trade batch ID.

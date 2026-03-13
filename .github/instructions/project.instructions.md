@@ -1,7 +1,0 @@
----
-applyTo: "**/*"
----
-
-## Project Overview
-
-TODO

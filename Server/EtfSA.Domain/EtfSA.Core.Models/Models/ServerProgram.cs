@@ -6,11 +6,12 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a scheduled background service program.
 /// </summary>
-public class ServerProgram : ModelBase<ServerProgram>, ITemporalEntity
+public class ServerProgram : EtfSAModelBase<ServerProgram>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the server program ID (manually assigned).

@@ -10,7 +10,7 @@ using EtfSA.Maintenance.Models.Models;
 /// <summary>
 /// Represents the original investor data captured at the time of onboarding.
 /// </summary>
-public class InvestorOriginalLog : ModelBase<InvestorOriginalLog>
+public class InvestorOriginalLog : EtfSAModelBase<InvestorOriginalLog>
 {
   /// <summary>
   /// Gets or sets the original log ID.

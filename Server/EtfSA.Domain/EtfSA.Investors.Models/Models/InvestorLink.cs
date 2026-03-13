@@ -5,11 +5,12 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a link between two investors.
 /// </summary>
-public class InvestorLink : ModelBase<InvestorLink>, ITemporalEntity
+public class InvestorLink : EtfSAModelBase<InvestorLink>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the investor link ID.

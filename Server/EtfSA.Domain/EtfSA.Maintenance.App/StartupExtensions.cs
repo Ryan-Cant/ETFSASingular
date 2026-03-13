@@ -1,12 +1,12 @@
 namespace EtfSA.Maintenance.App;
 
-using EtfSA.Core.Models.Infrastructure;
-using EtfSA.Maintenance.App.Services;
-using EtfSA.Maintenance.Contracts.Services;
-using EtfSA.Maintenance.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Neo.Model.Processing;
+using EtfSA.Maintenance.App.Services;
+using EtfSA.Maintenance.Contracts.Services;
+using EtfSA.Maintenance.Models;
 
 /// <summary>
 /// Extension methods for configuring Maintenance services at startup.
@@ -24,6 +24,7 @@ public static class StartupExtensions
     IConfiguration configuration)
   {
     // Register DbContext
+    services.AddScoped<DbContextProcessingOptions<MaintenanceDbContext>>();
     services.AddDbContext<MaintenanceDbContext>((serviceProvider, options) =>
     {
       var connectionString = configuration.GetConnectionString("DefaultConnection");

@@ -1,22 +1,20 @@
 namespace EtfSA.Core.Models;
 
 using Microsoft.EntityFrameworkCore;
-using EtfSA.Core.Models.Infrastructure;
+using Neo.Model;
+using Neo.Model.MultiTenancy;
+using Neo.Model.Processing;
 using EtfSA.Core.Models.Models;
 
 /// <summary>
 /// Database context for Core bounded context (system settings).
 /// </summary>
-public class CoreDbContext : BaseDbContext
+public class CoreDbContext(
+  DbContextOptions<CoreDbContext> options,
+  DbContextProcessingOptions<CoreDbContext> processingOptions,
+  ITenantService tenantService)
+  : DbContextBase<CoreDbContext>(options, processingOptions, tenantService)
 {
-  /// <summary>
-  /// Initializes a new instance of the <see cref="CoreDbContext"/> class.
-  /// </summary>
-  public CoreDbContext(
-    DbContextOptions<CoreDbContext> options,
-    ICurrentUserService? currentUserService = null) : base(options, currentUserService)
-  {
-  }
 
   /// <summary>
   /// Gets or sets the SystemSettings DbSet.

@@ -7,12 +7,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents an asset class (e.g., Equity, Bonds, Property).
 /// </summary>
 [Index(nameof(AssetClassName), IsUnique = true)]
-public class AssetClass : ModelBase<AssetClass>, ITemporalEntity
+public class AssetClass : EtfSAModelBase<AssetClass>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the asset class ID.

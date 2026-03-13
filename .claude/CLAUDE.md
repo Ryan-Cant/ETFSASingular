@@ -1,6 +1,6 @@
-# Sober - Coding Standards
+# Coding Standards
 
-This document defines the coding standards and conventions used across the Sober project. All contributors must follow these standards to ensure consistency, readability, and maintainability.
+This document defines the coding standards and conventions used across the EtfSA project. All contributors must follow these standards to ensure consistency, readability, and maintainability.
 
 ---
 
@@ -50,17 +50,17 @@ This document defines the coding standards and conventions used across the Sober
 Each bounded context follows a consistent layered architecture:
 
 ```
-Server/Sober.Domain/
-├── Sober.[BoundedContext].Api/          # Controllers, route configuration
+Server/EtfSA.Domain/
+├── EtfSA.[BoundedContext].Api/          # Controllers, route configuration
 │   └── Controllers/[Feature]/           # Feature-grouped controllers
-├── Sober.[BoundedContext].App/          # Application services
+├── EtfSA.[BoundedContext].App/          # Application services
 │   └── Services/[Feature]/              # Feature-grouped services
-├── Sober.[BoundedContext].Contracts/    # Interfaces and abstractions
-├── Sober.[BoundedContext].Models/       # Domain models, DbContext, queries
+├── EtfSA.[BoundedContext].Contracts/    # Interfaces and abstractions
+├── EtfSA.[BoundedContext].Models/       # Domain models, DbContext, queries
 │   └── Models/[Feature]/               # Feature-grouped models
 │       └── Queries/                     # Lookup DTOs and criteria classes
-├── Sober.[BoundedContext].Models.Migrations/  # EF Core migrations
-└── Sober.[BoundedContext].Tests/        # Unit and integration tests
+├── EtfSA.[BoundedContext].Models.Migrations/  # EF Core migrations
+└── EtfSA.[BoundedContext].Tests/        # Unit and integration tests
 ```
 
 **Bounded Contexts:** Core, Finance, Resourcing, Integrations, IdentityServer
@@ -70,7 +70,7 @@ Server/Sober.Domain/
 Each feature module contains its own complete vertical slice:
 
 ```
-Client/Sober.WebApp/src/
+Client/EtfSA.WebApp/src/
 ├── App/                    # Core application shell
 │   ├── Components/         # Shared/reusable UI components
 │   ├── Models/             # App-level models
@@ -107,7 +107,7 @@ Client/Sober.WebApp/src/
 | Local Variables | camelCase | `existingAccount`, `pageRequest` |
 | Constants | PascalCase | `MainConnectionStringKey` |
 | Enums | PascalCase (name and values) | `TrackingState.Modified` |
-| Namespaces | PascalCase, dot-separated | `Sober.Core.Models.Catalogues` |
+| Namespaces | PascalCase, dot-separated | `EtfSA.Core.Models.Catalogues` |
 
 ### 3.2 File Naming
 
@@ -297,7 +297,7 @@ Imports are ordered in groups, alphabetically within each group:
 1. `System.*` namespaces
 2. `Microsoft.*` namespaces
 3. Third-party / framework namespaces (`Neo.*`, `Serilog.*`, etc.)
-4. Application namespaces (`Sober.*`)
+4. Application namespaces (`EtfSA.*`)
 
 ```csharp
 using System;
@@ -306,7 +306,7 @@ using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Neo.Model;
 using Neo.Model.AuditTrail;
-using Sober.Core.Identity;
+using EtfSA.Core.Identity;
 ```
 
 ### 3.10 Modern C# Features in Use
@@ -1181,3 +1181,14 @@ options.PrecisionDecimals = 7;
 options.UseCache = CacheUsage.DontUseCache;
 DecimalNumber product = CalculateProduct(values, options, completionDelegate: null);
 ```
+
+---
+
+## Other References
+
+- [Copilot Instructions](.github/copilot-instructions.md)
+- [Backend Instructions](.github/backend-instructions.md)
+- [Frontend Instructions](.github/frontend-instructions.md)
+- [Neo Instructions](.github/neo-instructions.md)
+- [SQL Instructions](.github/sql-instructions.md)
+- [Pull Request Template](.github/pull_request_template.md)

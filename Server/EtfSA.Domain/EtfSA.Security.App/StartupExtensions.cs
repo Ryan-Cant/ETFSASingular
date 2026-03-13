@@ -3,15 +3,16 @@ namespace EtfSA.Security.App;
 using System;
 using System.Text;
 using System.Threading.Tasks;
-using EtfSA.Security.App.Services;
-using EtfSA.Security.Contracts.Services;
-using EtfSA.Security.Models;
-using EtfSA.Security.Models.Options;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
+using Neo.Model.Processing;
+using EtfSA.Security.App.Services;
+using EtfSA.Security.Contracts.Services;
+using EtfSA.Security.Models;
+using EtfSA.Security.Models.Options;
 
 public static class StartupExtensions
 {
@@ -31,6 +32,7 @@ public static class StartupExtensions
       .ValidateOnStart();
 
     // Register DbContext
+    services.AddScoped<DbContextProcessingOptions<SecurityDbContext>>();
     services.AddDbContext<SecurityDbContext>(options =>
     {
       options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));

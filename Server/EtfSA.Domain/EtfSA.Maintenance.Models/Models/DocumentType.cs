@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a document type (e.g., ID Document, Proof of Address, Bank Statement).
 /// </summary>
 [Index(nameof(DocumentTypeName), IsUnique = true)]
-public class DocumentType : ModelBase<DocumentType>, ITemporalEntity
+public class DocumentType : EtfSAModelBase<DocumentType>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the document type ID.

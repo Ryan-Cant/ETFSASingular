@@ -5,11 +5,12 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a document blob/file storage reference.
 /// </summary>
-public class Document : ModelBase<Document>, ITemporalEntity
+public class Document : EtfSAModelBase<Document>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the document ID.

@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents an instrument type (e.g., ETF, Unit Trust).
 /// </summary>
 [Index(nameof(InstrumentTypeName), IsUnique = true)]
-public class InstrumentType : ModelBase<InstrumentType>, ITemporalEntity
+public class InstrumentType : EtfSAModelBase<InstrumentType>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the instrument type ID.

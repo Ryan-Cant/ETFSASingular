@@ -8,7 +8,7 @@ using EtfSA.Core.Models.Infrastructure;
 /// <summary>
 /// Represents a log entry for an outbound TAU Global API call.
 /// </summary>
-public class GlobalApiLog : ModelBase<GlobalApiLog>
+public class GlobalApiLog : EtfSAModelBase<GlobalApiLog>
 {
   /// <summary>
   /// Gets or sets the Global API log ID.

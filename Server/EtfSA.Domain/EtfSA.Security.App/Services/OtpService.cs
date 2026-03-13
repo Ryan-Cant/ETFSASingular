@@ -3,6 +3,7 @@ namespace EtfSA.Security.App.Services;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using Neo.Model.Exceptions;
 using EtfSA.Core.Models.Dtos;
 using EtfSA.Security.Contracts.Services;
 using EtfSA.Security.Models;
@@ -99,12 +100,12 @@ public class OtpService(
   {
     var investor = await this.dbContext.Investors
       .FirstOrDefaultAsync(i => i.InvestorId == investorId && i.UserID == userId && !i.Inactive)
-      ?? throw new Core.Models.Infrastructure.InvalidDomainOperationException("Investor not found.");
+      ?? throw new InvalidDomainOperationException("Investor not found.");
 
     // Check lockout using exponential backoff: POWER(8, failCount+1) / 4 seconds
     if (investor.OTPLockoutTime.HasValue && investor.OTPLockoutTime > DateTime.UtcNow)
     {
-      throw new Core.Models.Infrastructure.InvalidDomainOperationException(
+      throw new InvalidDomainOperationException(
         "Too many OTP requests. Please try again later.");
     }
 

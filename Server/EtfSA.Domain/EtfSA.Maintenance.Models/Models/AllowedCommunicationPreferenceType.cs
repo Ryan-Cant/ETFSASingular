@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents an allowed combination of communication type and preference type.
 /// </summary>
 [Index(nameof(CommunicationTypeId), nameof(CommunicationPreferenceTypeId), IsUnique = true)]
-public class AllowedCommunicationPreferenceType : ModelBase<AllowedCommunicationPreferenceType>, ITemporalEntity
+public class AllowedCommunicationPreferenceType : EtfSAModelBase<AllowedCommunicationPreferenceType>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the allowed communication preference type ID.

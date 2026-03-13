@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a historical market price for an instrument.
 /// </summary>
 [Index(nameof(InstrumentId), nameof(PriceDate), IsUnique = true)]
-public class MarketPrice : ModelBase<MarketPrice>, ITemporalEntity
+public class MarketPrice : EtfSAModelBase<MarketPrice>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the market price ID.

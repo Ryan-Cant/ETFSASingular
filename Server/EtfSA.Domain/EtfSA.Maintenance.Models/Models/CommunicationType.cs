@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a communication type (e.g., Email, SMS).
 /// </summary>
 [Index(nameof(CommunicationTypeName), IsUnique = true)]
-public class CommunicationType : ModelBase<CommunicationType>, ITemporalEntity
+public class CommunicationType : EtfSAModelBase<CommunicationType>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the communication type ID.

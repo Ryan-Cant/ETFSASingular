@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a debit order frequency (e.g., Monthly).
 /// </summary>
 [Index(nameof(DebitOrderFrequencyName), IsUnique = true)]
-public class DebitOrderFrequency : ModelBase<DebitOrderFrequency>, ITemporalEntity
+public class DebitOrderFrequency : EtfSAModelBase<DebitOrderFrequency>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the debit order frequency ID.

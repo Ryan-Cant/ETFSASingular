@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a bank account type (e.g., Savings, Cheque).
 /// </summary>
 [Index(nameof(BankAccountTypeName), IsUnique = true)]
-public class BankAccountType : ModelBase<BankAccountType>, ITemporalEntity
+public class BankAccountType : EtfSAModelBase<BankAccountType>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the bank account type ID.

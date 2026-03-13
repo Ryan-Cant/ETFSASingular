@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents an instrument provider (e.g., Satrix, Sygnia).
 /// </summary>
 [Index(nameof(InstrumentProviderName), IsUnique = true)]
-public class InstrumentProvider : ModelBase<InstrumentProvider>, ITemporalEntity
+public class InstrumentProvider : EtfSAModelBase<InstrumentProvider>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the instrument provider ID.

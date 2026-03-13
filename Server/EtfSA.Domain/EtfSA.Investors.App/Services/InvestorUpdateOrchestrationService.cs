@@ -4,6 +4,7 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
+using Neo.Model.Exceptions;
 using EtfSA.Core.Models.Infrastructure;
 using EtfSA.Investors.Contracts.Dtos;
 using EtfSA.Investors.Contracts.Services;

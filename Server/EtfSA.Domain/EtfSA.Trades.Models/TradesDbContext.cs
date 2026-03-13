@@ -1,7 +1,9 @@
 namespace EtfSA.Trades.Models;
 
 using Microsoft.EntityFrameworkCore;
-using EtfSA.Core.Models.Infrastructure;
+using Neo.Model;
+using Neo.Model.MultiTenancy;
+using Neo.Model.Processing;
 using EtfSA.Core.Models.Models;
 using EtfSA.Investors.Models.Models;
 using EtfSA.Maintenance.Models.Models;
@@ -10,18 +12,12 @@ using EtfSA.Trades.Models.Models;
 /// <summary>
 /// Database context for Trades bounded context.
 /// </summary>
-public class TradesDbContext : BaseDbContext
+public class TradesDbContext(
+  DbContextOptions<TradesDbContext> options,
+  DbContextProcessingOptions<TradesDbContext> processingOptions,
+  ITenantService tenantService)
+  : DbContextBase<TradesDbContext>(options, processingOptions, tenantService)
 {
-  /// <summary>
-  /// Initializes a new instance of the <see cref="TradesDbContext"/> class.
-  /// </summary>
-  /// <param name="options">The database context options.</param>
-  /// <param name="currentUserService">The current user service.</param>
-  public TradesDbContext(
-    DbContextOptions<TradesDbContext> options,
-    ICurrentUserService? currentUserService = null) : base(options, currentUserService)
-  {
-  }
 
   /// <summary>
   /// Gets or sets the TradeBatches DbSet.

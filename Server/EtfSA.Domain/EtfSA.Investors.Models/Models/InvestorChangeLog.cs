@@ -10,7 +10,7 @@ using EtfSA.Core.Models.Models;
 /// <summary>
 /// Represents a log entry recording a field-level change to an investor.
 /// </summary>
-public class InvestorChangeLog : ModelBase<InvestorChangeLog>
+public class InvestorChangeLog : EtfSAModelBase<InvestorChangeLog>
 {
   /// <summary>
   /// Gets or sets the change log ID.

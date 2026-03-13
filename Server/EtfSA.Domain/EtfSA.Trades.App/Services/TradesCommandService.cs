@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
+using TrackableEntities.Common.Core;
+using Neo.Model.Exceptions;
 using EtfSA.Core.Models.Infrastructure;
 using EtfSA.Trades.Contracts.Services;
 using EtfSA.Trades.Models;

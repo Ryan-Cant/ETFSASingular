@@ -1,7 +1,0 @@
----
-applyTo: "**/*"
----
-
-## Identity
-
-TODO

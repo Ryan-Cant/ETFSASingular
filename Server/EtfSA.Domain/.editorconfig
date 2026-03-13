@@ -101,6 +101,11 @@ dotnet_separate_import_directive_groups = true
 dotnet_code_quality_unused_parameters = all:suggestion
 dotnet_remove_unnecessary_suppression_exclusions = none
 
+# Neo analyzer rules — downgrade to warning for legacy property names
+dotnet_diagnostic.NEO2000.severity = warning
+dotnet_diagnostic.NEO2002.severity = warning
+dotnet_diagnostic.NEO2005.severity = warning
+
 [*.{json,xml,csproj,props}]
 indent_style = space
 indent_size = 2

@@ -5,11 +5,12 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a frequently asked question.
 /// </summary>
-public class FAQ : ModelBase<FAQ>, ITemporalEntity
+public class FAQ : EtfSAModelBase<FAQ>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the FAQ ID.

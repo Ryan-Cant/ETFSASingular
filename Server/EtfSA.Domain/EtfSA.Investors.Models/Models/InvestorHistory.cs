@@ -11,7 +11,7 @@ using EtfSA.Maintenance.Models.Models;
 /// <summary>
 /// Represents a snapshot of investor data captured at the time of a change.
 /// </summary>
-public class InvestorHistory : ModelBase<InvestorHistory>
+public class InvestorHistory : EtfSAModelBase<InvestorHistory>
 {
   /// <summary>
   /// Gets or sets the investor history ID.

@@ -1,6 +1,7 @@
 using EtfSA.BackgroundServices;
 using EtfSA.BackgroundServices.Configuration;
 using EtfSA.BackgroundServices.Programs;
+using EtfSA.Core.Models.Infrastructure;
 using EtfSA.Integrations.App;
 using EtfSA.Investors.App;
 using EtfSA.Maintenance.App;
@@ -11,13 +12,19 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using Neo.Extensions.DependencyInjection;
+using Neo.Model.MultiTenancy;
+using Neo.Model.Processing;
 
 var builder = Host.CreateApplicationBuilder(args);
 
 // Configuration
 builder.Services.Configure<DocumentImportSettings>(builder.Configuration.GetSection("DocumentImport"));
 
+// Neo framework infrastructure required by all DbContextBase-derived contexts.
+builder.Services.AddSingleton<ITenantService, SingleTenantService>();
+
 // Database contexts (BackgroundServices own context)
+builder.Services.AddScoped<DbContextProcessingOptions<BackgroundServicesDbContext>>();
 builder.Services.AddDbContext<BackgroundServicesDbContext>(options =>
   options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 

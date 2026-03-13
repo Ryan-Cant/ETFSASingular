@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents an income treatment type (e.g., Reinvest, Distribute).
 /// </summary>
 [Index(nameof(IncomeTreatmentName), IsUnique = true)]
-public class IncomeTreatment : ModelBase<IncomeTreatment>, ITemporalEntity
+public class IncomeTreatment : EtfSAModelBase<IncomeTreatment>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the income treatment ID.

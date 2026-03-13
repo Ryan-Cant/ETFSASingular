@@ -1,19 +1,20 @@
 namespace EtfSA.Security.Models;
 
-using EtfSA.Core.Models.Infrastructure;
+using Microsoft.EntityFrameworkCore;
+using Neo.Model;
+using Neo.Model.MultiTenancy;
+using Neo.Model.Processing;
 using EtfSA.Core.Models.Models;
 using EtfSA.Investors.Models.Models;
 using EtfSA.Maintenance.Models.Models;
 using EtfSA.Security.Models.Models;
-using Microsoft.EntityFrameworkCore;
 
-public class SecurityDbContext : BaseDbContext
+public class SecurityDbContext(
+  DbContextOptions<SecurityDbContext> options,
+  DbContextProcessingOptions<SecurityDbContext> processingOptions,
+  ITenantService tenantService)
+  : DbContextBase<SecurityDbContext>(options, processingOptions, tenantService)
 {
-  public SecurityDbContext(
-    DbContextOptions<SecurityDbContext> options,
-    ICurrentUserService? currentUserService = null) : base(options, currentUserService)
-  {
-  }
 
   public DbSet<Registration> Registrations { get; set; } = null!;
 

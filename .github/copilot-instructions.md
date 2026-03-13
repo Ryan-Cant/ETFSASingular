@@ -137,6 +137,10 @@ Refer to [Backend Instructions](backend-instructions.md).
 
 Refer to [Frontend Instructions](frontend-instructions.md).
 
+## SQL Instructions
+
+Refer to [SQL Instructions](sql-instructions.md).
+
 ## Neo Framework
 
 Refer to [Neo Instructions](neo-instructions.md).

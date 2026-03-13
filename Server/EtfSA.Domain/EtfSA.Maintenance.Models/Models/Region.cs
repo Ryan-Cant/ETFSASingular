@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a geographic region.
 /// </summary>
 [Index(nameof(RegionName), IsUnique = true)]
-public class Region : ModelBase<Region>, ITemporalEntity
+public class Region : EtfSAModelBase<Region>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the region ID.

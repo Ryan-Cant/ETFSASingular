@@ -7,12 +7,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a maintenance document type category.
 /// </summary>
 [Index(nameof(MaintenanceDocumentTypeName), IsUnique = true)]
-public class MaintenanceDocType : ModelBase<MaintenanceDocType>, ITemporalEntity
+public class MaintenanceDocType : EtfSAModelBase<MaintenanceDocType>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the maintenance doc type ID.

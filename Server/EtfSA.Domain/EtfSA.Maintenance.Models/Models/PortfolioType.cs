@@ -7,12 +7,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a portfolio type (e.g., Tax Free Savings, Unit Trust).
 /// </summary>
 [Index(nameof(PortfolioTypeName), IsUnique = true)]
-public class PortfolioType : ModelBase<PortfolioType>, ITemporalEntity
+public class PortfolioType : EtfSAModelBase<PortfolioType>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the portfolio type ID.

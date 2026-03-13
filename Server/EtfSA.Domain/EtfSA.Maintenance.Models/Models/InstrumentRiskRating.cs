@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents an instrument risk rating level.
 /// </summary>
 [Index(nameof(RiskRating), IsUnique = true)]
-public class InstrumentRiskRating : ModelBase<InstrumentRiskRating>, ITemporalEntity
+public class InstrumentRiskRating : EtfSAModelBase<InstrumentRiskRating>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the instrument risk rating ID.

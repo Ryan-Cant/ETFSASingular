@@ -6,12 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a bank branch.
 /// </summary>
 [Index(nameof(BranchCode), IsUnique = true)]
-public class BankBranch : ModelBase<BankBranch>, ITemporalEntity
+public class BankBranch : EtfSAModelBase<BankBranch>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the bank branch ID.

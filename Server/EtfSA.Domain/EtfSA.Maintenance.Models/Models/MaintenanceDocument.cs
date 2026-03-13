@@ -5,11 +5,12 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 
 /// <summary>
 /// Represents a maintenance document.
 /// </summary>
-public class MaintenanceDocument : ModelBase<MaintenanceDocument>, IAuditTrailEntity
+public class MaintenanceDocument : EtfSAModelBase<MaintenanceDocument>, IAuditTrailEntity
 {
   /// <summary>
   /// Gets or sets the maintenance document ID.

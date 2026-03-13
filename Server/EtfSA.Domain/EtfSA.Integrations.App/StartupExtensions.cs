@@ -4,6 +4,7 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Neo.Model.Processing;
 using EtfSA.Integrations.Contracts.Services;
 using EtfSA.Integrations.Models;
 using EtfSA.Integrations.Models.Configuration;
@@ -23,6 +24,7 @@ public static class StartupExtensions
     this IServiceCollection services,
     IConfiguration configuration)
   {
+    services.AddScoped<DbContextProcessingOptions<IntegrationsDbContext>>();
     services.AddDbContext<IntegrationsDbContext>(options =>
       options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 

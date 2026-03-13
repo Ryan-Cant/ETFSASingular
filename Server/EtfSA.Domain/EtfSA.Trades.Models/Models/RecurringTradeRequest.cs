@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using EtfSA.Core.Models.Infrastructure;
+using Neo.Model.AuditTrail;
 using EtfSA.Investors.Models.Models;
 using EtfSA.Maintenance.Models.Models;
 
@@ -15,7 +16,7 @@ using EtfSA.Maintenance.Models.Models;
 /// </summary>
 [Index(nameof(PortfolioId))]
 [Index(nameof(DebitOrderFrequencyId))]
-public class RecurringTradeRequest : ModelBase<RecurringTradeRequest>, ITemporalEntity
+public class RecurringTradeRequest : EtfSAModelBase<RecurringTradeRequest>, ITemporalEntity
 {
   /// <summary>
   /// Gets or sets the recurring trade request ID.
