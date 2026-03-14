@@ -97,11 +97,11 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
     }
 
     public getInvestor(investorId: number): AxiosPromise<Model.PlainTrackedObject<Investor>> {
-        return this.axios.get(`${this.apiPath}/GetInvestor/${investorId}`);
+        return this.axios.get(`${this.apiPath}/${investorId}`);
     }
 
     public changeCellNo(CellNo: string, investorId: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}/ChangeCellNo?investorId=${investorId}`, CellNo);
+        return this.axios.post(`${this.apiPath}/change-cell-no?investorId=${investorId}`, CellNo);
     }
 
     public beginChangeOTPMethod(communicationPreferenceTypeID: number, investorId: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
@@ -113,7 +113,7 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
     }
 
     public verifyCellNo(OTP: string, investorId: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}/VerifyCellNo/${investorId}`, OTP);
+        return this.axios.post(`${this.apiPath}/verify-cell-no/${investorId}`, OTP);
     }
 
     public checkIDNumber(investorId: number, idNo: string): AxiosPromise<IDCheckResult> {
@@ -121,15 +121,15 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
     }
 
     public putReadyToInvest(): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}/PutReadyToInvest`);
+        return this.axios.post(`${this.apiPath}/ready-to-invest`);
     }
 
     public putInvestor(InvestorModel: Model.PartialPlainObject<Investor>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.put(`${this.apiPath}/PutInvestor`, InvestorModel);
+        return this.axios.put(`${this.apiPath}`, InvestorModel);
     }
 
     public getInvestorAddressDetails(investorId: number): AxiosPromise<Model.PlainTrackedObject<InvestorAddressDetail>> {
-        return this.axios.get(`${this.apiPath}/get-investor-address-details?investorId=${investorId}`);
+        return this.axios.get(`${this.apiPath}/address-details?investorId=${investorId}`);
     }
 
     public updateInvestorAddressDetail(InvestorAddressDetail: Model.PlainObject<UpdateAddressCommand>): AxiosPromise<void> {
@@ -145,10 +145,10 @@ export default class InvestorApiClient extends Data.ApiClientBase implements IIn
     }
 
     public updateInvestorIdentity(command: Model.PartialPlainObject<UpdateIdentityCommand>): AxiosPromise<void> {
-        return this.axios.post(`${this.apiPath}/investor-identity`, command);
+        return this.axios.post(`${this.apiPath}/identity`, command);
     }
 
     public getInvestorOTPDetails(investorId?: number): AxiosPromise<Model.PlainTrackedObject<InvestorOTPDetails>> {
-        return this.axios.get(`${this.apiPath}/GetInvestorOTPDetails/${investorId}`);
+        return this.axios.get(`${this.apiPath}/otp-details/${investorId}`);
     }
 }

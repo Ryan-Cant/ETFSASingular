@@ -46,19 +46,19 @@ public class InvestorQueryFacadeController(
       FirstName = investor.FirstNames,
       LastName = investor.Surname,
       FicaVerified = investor.FicaVerified,
-      PortfolioList = portfolios.Select(p => new PortfolioListItemResponse
+      PortfolioList = portfolios.Select(portfolio => new PortfolioListItemResponse
       {
-        PortfolioID = p.PortfolioId,
-        PortfolioTypeID = p.PortfolioTypeId,
-        PortfolioType = p.PortfolioTypeName,
-        IsPrimary = p.PrimaryInd,
-        ReinvestDividends = p.ReinvestDividends,
+        PortfolioID = portfolio.PortfolioId,
+        PortfolioTypeID = portfolio.PortfolioTypeId,
+        PortfolioType = portfolio.PortfolioTypeName,
+        IsPrimary = portfolio.PrimaryInd,
+        ReinvestDividends = portfolio.ReinvestDividends,
       }).ToList(),
-      LinkedInvestorList = links.Select(l => new LinkedInvestorResponse
+      LinkedInvestorList = links.Select(link => new LinkedInvestorResponse
       {
-        InvestorID = l.LinkedInvestorId,
-        FirstName = l.LinkedFirstName,
-        Surname = l.LinkedSurname,
+        InvestorID = link.LinkedInvestorId,
+        FirstName = link.LinkedFirstName,
+        Surname = link.LinkedSurname,
       }).ToList(),
     });
   }

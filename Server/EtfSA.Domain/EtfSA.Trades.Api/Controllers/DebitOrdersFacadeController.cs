@@ -25,7 +25,7 @@ public class DebitOrdersFacadeController(
   public async Task<ActionResult<RecurringTradeRequestResponse>> GetRecurringTradeRequestDetails(
     [FromQuery] int portfolioTypeID,
     [FromQuery] int investorID,
-    CancellationToken cancellationToken)
+    [FromServices] CancellationToken cancellationToken)
   {
     var result = await debitOrderOrchestrationService
       .GetDebitOrderDetailsAsync(investorID, portfolioTypeID, cancellationToken)
@@ -84,7 +84,7 @@ public class DebitOrdersFacadeController(
   public async Task<ActionResult<List<TauDebitOrderResponse>>> GetHistoricalDebitOrderList(
     [FromQuery] int PortfolioTypeID,
     [FromQuery] int investorID,
-    CancellationToken cancellationToken)
+    [FromServices] CancellationToken cancellationToken)
   {
     var result = await debitOrderOrchestrationService
       .GetHistoricalDebitOrdersAsync(investorID, PortfolioTypeID, cancellationToken)

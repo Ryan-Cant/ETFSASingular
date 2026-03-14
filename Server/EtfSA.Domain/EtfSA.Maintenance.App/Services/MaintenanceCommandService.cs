@@ -97,7 +97,7 @@ public class MaintenanceCommandService(
       bankAccountType.BankAccountTypeId,
       "Bank account type",
       this.DeleteBankAccountTypeAsync,
-      e => new BankAccountTypeLookup(e));
+      savedEntity => new BankAccountTypeLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -120,8 +120,8 @@ public class MaintenanceCommandService(
     await this.InsertOrUpdateAsync(bankBranch, this.maintenanceDbContext.BankBranches).ConfigureAwait(false);
 
     var saved = await this.maintenanceDbContext.BankBranches
-      .Include(b => b.Bank)
-      .FirstAsync(b => b.BankBranchId == bankBranch.BankBranchId)
+      .Include(branch => branch.Bank)
+      .FirstAsync(branch => branch.BankBranchId == bankBranch.BankBranchId)
       .ConfigureAwait(false);
 
     return new BankBranchLookup(saved);
@@ -147,8 +147,8 @@ public class MaintenanceCommandService(
     await this.InsertOrUpdateAsync(instrument, this.maintenanceDbContext.Instruments).ConfigureAwait(false);
 
     var saved = await this.maintenanceDbContext.Instruments
-      .Include(i => i.AssetClass)
-      .FirstAsync(i => i.InstrumentId == instrument.InstrumentId)
+      .Include(inst => inst.AssetClass)
+      .FirstAsync(inst => inst.InstrumentId == instrument.InstrumentId)
       .ConfigureAwait(false);
 
     return new InstrumentLookup(saved);
@@ -192,7 +192,7 @@ public class MaintenanceCommandService(
       instrumentType.InstrumentTypeId,
       "Instrument type",
       this.DeleteInstrumentTypeAsync,
-      e => new InstrumentTypeLookup(e));
+      savedEntity => new InstrumentTypeLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -212,7 +212,7 @@ public class MaintenanceCommandService(
       provider.InstrumentProviderId,
       "Instrument provider",
       this.DeleteInstrumentProviderAsync,
-      e => new InstrumentProviderLookup(e));
+      savedEntity => new InstrumentProviderLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -232,7 +232,7 @@ public class MaintenanceCommandService(
       riskRating.InstrumentRiskRatingId,
       "Instrument risk rating",
       this.DeleteInstrumentRiskRatingAsync,
-      e => new InstrumentRiskRatingLookup(e));
+      savedEntity => new InstrumentRiskRatingLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -256,9 +256,9 @@ public class MaintenanceCommandService(
     await this.InsertOrUpdateAsync(instrumentPortfolioType, this.maintenanceDbContext.InstrumentPortfolioTypes).ConfigureAwait(false);
 
     var saved = await this.maintenanceDbContext.InstrumentPortfolioTypes
-      .Include(ipt => ipt.Instrument)
-      .Include(ipt => ipt.PortfolioType)
-      .FirstAsync(ipt => ipt.InstrumentPortfolioTypeId == instrumentPortfolioType.InstrumentPortfolioTypeId)
+      .Include(portfolioType => portfolioType.Instrument)
+      .Include(portfolioType => portfolioType.PortfolioType)
+      .FirstAsync(portfolioType => portfolioType.InstrumentPortfolioTypeId == instrumentPortfolioType.InstrumentPortfolioTypeId)
       .ConfigureAwait(false);
 
     return new InstrumentPortfolioTypeLookup(saved);
@@ -306,8 +306,8 @@ public class MaintenanceCommandService(
     await this.InsertOrUpdateAsync(marketPrice, this.maintenanceDbContext.MarketPrices).ConfigureAwait(false);
 
     var saved = await this.maintenanceDbContext.MarketPrices
-      .Include(mp => mp.Instrument)
-      .FirstAsync(mp => mp.MarketPriceId == marketPrice.MarketPriceId)
+      .Include(price => price.Instrument)
+      .FirstAsync(price => price.MarketPriceId == marketPrice.MarketPriceId)
       .ConfigureAwait(false);
 
     return new MarketPriceLookup(saved);
@@ -330,7 +330,7 @@ public class MaintenanceCommandService(
       investorType.InvestorTypeId,
       "Investor type",
       this.DeleteInvestorTypeAsync,
-      e => new InvestorTypeLookup(e));
+      savedEntity => new InvestorTypeLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -350,7 +350,7 @@ public class MaintenanceCommandService(
       investorStatus.InvestorStatusId,
       "Investor status",
       this.DeleteInvestorStatusAsync,
-      e => new InvestorStatusLookup(e));
+      savedEntity => new InvestorStatusLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -370,7 +370,7 @@ public class MaintenanceCommandService(
       investorSource.InvestorSourceId,
       "Investor source",
       this.DeleteInvestorSourceAsync,
-      e => new InvestorSourceLookup(e));
+      savedEntity => new InvestorSourceLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -390,7 +390,7 @@ public class MaintenanceCommandService(
       investorFicaStatus.InvestorFicaStatusId,
       "Investor FICA status",
       this.DeleteInvestorFicaStatusAsync,
-      e => new InvestorFicaStatusLookup(e));
+      savedEntity => new InvestorFicaStatusLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -409,7 +409,7 @@ public class MaintenanceCommandService(
       investorHistoryStatus.InvestorHistoryStatusId,
       "Investor history status",
       this.DeleteInvestorHistoryStatusAsync,
-      e => new InvestorHistoryStatusLookup(e));
+      savedEntity => new InvestorHistoryStatusLookup(savedEntity));
 
   /// <inheritdoc/>
   public Task DeleteInvestorHistoryStatusAsync(int investorHistoryStatusId)
@@ -428,7 +428,7 @@ public class MaintenanceCommandService(
       investableType.InvestableTypeId,
       "Investable type",
       this.DeleteInvestableTypeAsync,
-      e => new InvestableTypeLookup(e));
+      savedEntity => new InvestableTypeLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -448,7 +448,7 @@ public class MaintenanceCommandService(
       portfolioType.PortfolioTypeId,
       "Portfolio type",
       this.DeletePortfolioTypeAsync,
-      e => new PortfolioTypeLookup(e));
+      savedEntity => new PortfolioTypeLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -468,7 +468,7 @@ public class MaintenanceCommandService(
       tradeType.TradeTypeId,
       "Trade type",
       this.DeleteTradeTypeAsync,
-      e => new TradeTypeLookup(e));
+      savedEntity => new TradeTypeLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -488,7 +488,7 @@ public class MaintenanceCommandService(
       paymentMethod.PaymentMethodId,
       "Payment method",
       this.DeletePaymentMethodAsync,
-      e => new PaymentMethodLookup(e));
+      savedEntity => new PaymentMethodLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -508,7 +508,7 @@ public class MaintenanceCommandService(
       sourceOfFunds.SourceOfFundsId,
       "Source of funds",
       this.DeleteSourceOfFundsAsync,
-      e => new SourceOfFundsLookup(e));
+      savedEntity => new SourceOfFundsLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -528,7 +528,7 @@ public class MaintenanceCommandService(
       incomeTreatment.IncomeTreatmentId,
       "Income treatment",
       this.DeleteIncomeTreatmentAsync,
-      e => new IncomeTreatmentLookup(e));
+      savedEntity => new IncomeTreatmentLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -548,7 +548,7 @@ public class MaintenanceCommandService(
       country.CountryId,
       "Country",
       this.DeleteCountryAsync,
-      e => new CountryLookup(e));
+      savedEntity => new CountryLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -571,8 +571,8 @@ public class MaintenanceCommandService(
     await this.InsertOrUpdateAsync(province, this.maintenanceDbContext.Provinces).ConfigureAwait(false);
 
     var saved = await this.maintenanceDbContext.Provinces
-      .Include(p => p.Country)
-      .FirstAsync(p => p.ProvinceId == province.ProvinceId)
+      .Include(prov => prov.Country)
+      .FirstAsync(prov => prov.ProvinceId == province.ProvinceId)
       .ConfigureAwait(false);
 
     return new ProvinceLookup(saved);
@@ -595,7 +595,7 @@ public class MaintenanceCommandService(
       region.RegionId,
       "Region",
       this.DeleteRegionAsync,
-      e => new RegionLookup(e));
+      savedEntity => new RegionLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -615,7 +615,7 @@ public class MaintenanceCommandService(
       language.LanguageId,
       "Language",
       this.DeleteLanguageAsync,
-      e => new LanguageLookup(e));
+      savedEntity => new LanguageLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -635,7 +635,7 @@ public class MaintenanceCommandService(
       strategy.StrategyId,
       "Strategy",
       this.DeleteStrategyAsync,
-      e => new StrategyLookup(e));
+      savedEntity => new StrategyLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -655,7 +655,7 @@ public class MaintenanceCommandService(
       communicationType.CommunicationTypeId,
       "Communication type",
       this.DeleteCommunicationTypeAsync,
-      e => new CommunicationTypeLookup(e));
+      savedEntity => new CommunicationTypeLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -676,7 +676,7 @@ public class MaintenanceCommandService(
       communicationPreferenceType.CommunicationPreferenceTypeId,
       "Communication preference type",
       this.DeleteCommunicationPreferenceTypeAsync,
-      e => new CommunicationPreferenceTypeLookup(e));
+      savedEntity => new CommunicationPreferenceTypeLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -699,9 +699,9 @@ public class MaintenanceCommandService(
     await this.InsertOrUpdateAsync(entity, this.maintenanceDbContext.AllowedCommunicationPreferenceTypes).ConfigureAwait(false);
 
     var saved = await this.maintenanceDbContext.AllowedCommunicationPreferenceTypes
-      .Include(a => a.CommunicationType)
-      .Include(a => a.CommunicationPreferenceType)
-      .FirstAsync(a => a.AllowedCommunicationPreferenceTypeId == entity.AllowedCommunicationPreferenceTypeId)
+      .Include(allowedCommPref => allowedCommPref.CommunicationType)
+      .Include(allowedCommPref => allowedCommPref.CommunicationPreferenceType)
+      .FirstAsync(allowedCommPref => allowedCommPref.AllowedCommunicationPreferenceTypeId == entity.AllowedCommunicationPreferenceTypeId)
       .ConfigureAwait(false);
 
     return new AllowedCommunicationPreferenceTypeLookup(saved);
@@ -724,7 +724,7 @@ public class MaintenanceCommandService(
       documentType.DocumentTypeId,
       "Document type",
       this.DeleteDocumentTypeAsync,
-      e => new DocumentTypeLookup(e));
+      savedEntity => new DocumentTypeLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -744,7 +744,7 @@ public class MaintenanceCommandService(
       reason.DocumentRejectionReasonId,
       "Document rejection reason",
       this.DeleteDocumentRejectionReasonAsync,
-      e => new DocumentRejectionReasonLookup(e));
+      savedEntity => new DocumentRejectionReasonLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -806,7 +806,7 @@ public class MaintenanceCommandService(
       docType.MaintenanceDocTypeId,
       "Maintenance doc type",
       this.DeleteMaintenanceDocTypeAsync,
-      e => new MaintenanceDocTypeLookup(e));
+      savedEntity => new MaintenanceDocTypeLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -829,8 +829,8 @@ public class MaintenanceCommandService(
     await this.InsertOrUpdateAsync(document, this.maintenanceDbContext.MaintenanceDocuments).ConfigureAwait(false);
 
     var saved = await this.maintenanceDbContext.MaintenanceDocuments
-      .Include(d => d.MaintenanceDocType)
-      .FirstAsync(d => d.MaintenanceDocumentId == document.MaintenanceDocumentId)
+      .Include(maintenanceDoc => maintenanceDoc.MaintenanceDocType)
+      .FirstAsync(maintenanceDoc => maintenanceDoc.MaintenanceDocumentId == document.MaintenanceDocumentId)
       .ConfigureAwait(false);
 
     return new MaintenanceDocumentLookup(saved);
@@ -853,7 +853,7 @@ public class MaintenanceCommandService(
       faq.FaqId,
       "FAQ",
       this.DeleteFaqAsync,
-      e => new FaqLookup(e));
+      savedEntity => new FaqLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -873,7 +873,7 @@ public class MaintenanceCommandService(
       callType.CallTypeId,
       "Call type",
       this.DeleteCallTypeAsync,
-      e => new CallTypeLookup(e));
+      savedEntity => new CallTypeLookup(savedEntity));
   }
 
   /// <inheritdoc/>
@@ -893,7 +893,7 @@ public class MaintenanceCommandService(
       debitOrderFrequency.DebitOrderFrequencyId,
       "Debit order frequency",
       this.DeleteDebitOrderFrequencyAsync,
-      e => new DebitOrderFrequencyLookup(e));
+      savedEntity => new DebitOrderFrequencyLookup(savedEntity));
   }
 
   /// <inheritdoc/>

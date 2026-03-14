@@ -95,7 +95,7 @@ public class InvestorDocumentImporterProgram : Infrastructure.ScheduledProgramBa
     var investorsDbContext = serviceProvider.GetRequiredService<InvestorsDbContext>();
 
     var docType = await maintenanceDbContext.DocumentTypes
-      .FirstOrDefaultAsync(dt => dt.DocumentTypeName == TaxCertificateDocTypeName, cancellationToken)
+      .FirstOrDefaultAsync(documentType => documentType.DocumentTypeName == TaxCertificateDocTypeName, cancellationToken)
       .ConfigureAwait(false);
 
     if (docType == null)
@@ -119,7 +119,7 @@ public class InvestorDocumentImporterProgram : Infrastructure.ScheduledProgramBa
           continue;
         }
 
-        var contract = contractList.FirstOrDefault(c => c.ContractNo == contractNo);
+        var contract = contractList.FirstOrDefault(tauContract => tauContract.ContractNo == contractNo);
 
         if (contract == null)
         {
@@ -129,7 +129,7 @@ public class InvestorDocumentImporterProgram : Infrastructure.ScheduledProgramBa
         }
 
         var investor = await investorsDbContext.Investors
-          .FirstOrDefaultAsync(i => i.IDNumber == contract.IdNo, cancellationToken)
+          .FirstOrDefaultAsync(inv => inv.IDNumber == contract.IdNo, cancellationToken)
           .ConfigureAwait(false);
 
         if (investor == null)

@@ -24,6 +24,6 @@ public class ProvinceLookupController(
   /// </summary>
   /// <returns>The province list.</returns>
   [HttpGet]
-  public Task<IReadOnlyList<ProvinceLookup>> GetProvinceList()
+  public Task<List<ProvinceLookup>> GetProvinceList()
     => this.maintenanceQueryService.GetProvinceLookupsAsync();
 }

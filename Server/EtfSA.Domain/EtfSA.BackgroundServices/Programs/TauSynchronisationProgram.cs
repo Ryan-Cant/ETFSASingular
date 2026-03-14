@@ -125,8 +125,8 @@ public class TauSynchronisationProgram : Infrastructure.ScheduledProgramBase
         continue;
       }
 
-      var local = localInstruments.FirstOrDefault(i =>
-        string.Equals(i.InstrumentCode, code, StringComparison.OrdinalIgnoreCase));
+      var local = localInstruments.FirstOrDefault(instrument =>
+        string.Equals(instrument.InstrumentCode, code, StringComparison.OrdinalIgnoreCase));
 
       if (local == null)
       {
@@ -189,12 +189,12 @@ public class TauSynchronisationProgram : Infrastructure.ScheduledProgramBase
     // Load countries lookup for TAU URN references.
     // TODO: Country entity has no TAU OID field — using country name as fallback in URNs.
     var countries = await maintenanceDb.Countries
-      .ToDictionaryAsync(c => c.CountryId, cancellationToken)
+      .ToDictionaryAsync(country => country.CountryId, cancellationToken)
       .ConfigureAwait(false);
 
     // --- Step 1: Update existing persons changed since last run ---
     var changedInvestors = await investorsDb.Investors
-      .Where(i => i.ModifiedOn >= lastRun && i.IDNumber != null)
+      .Where(investor => investor.ModifiedOn >= lastRun && investor.IDNumber != null)
       .ToListAsync(cancellationToken)
       .ConfigureAwait(false);
 
@@ -255,7 +255,7 @@ public class TauSynchronisationProgram : Infrastructure.ScheduledProgramBase
 
         // AEOI and tax residences for investors with foreign tax details.
         var foreignTaxes = await investorsDb.InvestorForeignTaxes
-          .Where(ft => ft.InvestorId == investor.InvestorId)
+          .Where(foreignTax => foreignTax.InvestorId == investor.InvestorId)
           .ToListAsync(cancellationToken)
           .ConfigureAwait(false);
 
@@ -270,10 +270,10 @@ public class TauSynchronisationProgram : Infrastructure.ScheduledProgramBase
             $"rest/party/people/{personUrn}/aeoi_status", aeoi, cancellationToken).ConfigureAwait(false);
           await FollowSubmitRequestAsync(tauClient, aeoiResp, cancellationToken).ConfigureAwait(false);
 
-          var taxResidences = foreignTaxes.Select(ft => new TauTaxResidence
+          var taxResidences = foreignTaxes.Select(foreignTax => new TauTaxResidence
           {
-            TaxNumber = ft.TaxNumber ?? "",
-            Country = BuildCountryRef(ft.CountryId, countries)
+            TaxNumber = foreignTax.TaxNumber ?? "",
+            Country = BuildCountryRef(foreignTax.CountryId, countries)
           }).ToList();
 
           var taxConfig = new TauTaxResidenceConfiguration
@@ -300,18 +300,18 @@ public class TauSynchronisationProgram : Infrastructure.ScheduledProgramBase
     // TODO: Portfolio entity has no AutoCreateContract field. Using ContractCreatedDate IS NULL
     // and ContractNumber IS NULL as best-effort approximation.
     var newPortfolios = await investorsDb.Portfolios
-      .Include(p => p.Investor)
-      .Where(p => p.ContractCreatedDate == null && p.ContractNumber == null
-                   && p.ClosedDate == null
-                   && p.Investor != null && p.Investor.IDNumber != null)
+      .Include(portfolio => portfolio.Investor)
+      .Where(portfolio => portfolio.ContractCreatedDate == null && portfolio.ContractNumber == null
+                   && portfolio.ClosedDate == null
+                   && portfolio.Investor != null && portfolio.Investor.IDNumber != null)
       .ToListAsync(cancellationToken)
       .ConfigureAwait(false);
 
     // Load portfolio types for product mapping.
-    var portfolioTypeIds = newPortfolios.Select(p => p.PortfolioTypeId).Distinct().ToList();
+    var portfolioTypeIds = newPortfolios.Select(portfolio => portfolio.PortfolioTypeId).Distinct().ToList();
     var portfolioTypes = await maintenanceDb.PortfolioTypes
-      .Where(pt => portfolioTypeIds.Contains(pt.PortfolioTypeId))
-      .ToDictionaryAsync(pt => pt.PortfolioTypeId, cancellationToken)
+      .Where(portfolioType => portfolioTypeIds.Contains(portfolioType.PortfolioTypeId))
+      .ToDictionaryAsync(portfolioType => portfolioType.PortfolioTypeId, cancellationToken)
       .ConfigureAwait(false);
 
     int createdCount = 0;
@@ -365,15 +365,15 @@ public class TauSynchronisationProgram : Infrastructure.ScheduledProgramBase
 
         // Create investor role with tax residence.
         var foreignTaxes = await investorsDb.InvestorForeignTaxes
-          .Where(ft => ft.InvestorId == investor.InvestorId)
+          .Where(foreignTax => foreignTax.InvestorId == investor.InvestorId)
           .ToListAsync(cancellationToken)
           .ConfigureAwait(false);
 
         var taxResidences = foreignTaxes.Count > 0
-          ? foreignTaxes.Select(ft => new TauTaxResidence
+          ? foreignTaxes.Select(foreignTax => new TauTaxResidence
             {
-              TaxNumber = ft.TaxNumber ?? "",
-              Country = BuildCountryRef(ft.CountryId, countries)
+              TaxNumber = foreignTax.TaxNumber ?? "",
+              Country = BuildCountryRef(foreignTax.CountryId, countries)
             }).ToList()
           : [new TauTaxResidence
             {
@@ -467,7 +467,7 @@ public class TauSynchronisationProgram : Infrastructure.ScheduledProgramBase
     var investorsDb = serviceProvider.GetRequiredService<InvestorsDbContext>();
 
     var portfolios = await investorsDb.Portfolios
-      .Where(p => p.ContractNumber != null && p.ClosedDate == null)
+      .Where(portfolio => portfolio.ContractNumber != null && portfolio.ClosedDate == null)
       .ToListAsync(cancellationToken)
       .ConfigureAwait(false);
 
@@ -543,13 +543,13 @@ public class TauSynchronisationProgram : Infrastructure.ScheduledProgramBase
 
     // Get all model portfolio instrument records grouped by parent instrument (the model portfolio).
     var allRecords = await dbContext.ModelPortfolioInstruments
-      .Include(m => m.Instrument)
+      .Include(modelPortfolioInstrument => modelPortfolioInstrument.Instrument)
       .ToListAsync(cancellationToken)
       .ConfigureAwait(false);
 
     var portfolioGroups = allRecords
-      .Where(m => m.InstrumentId != null && m.Instrument != null)
-      .GroupBy(m => new { m.InstrumentId, ModelPortfolioCode = m.Instrument!.InstrumentCode })
+      .Where(modelPortfolioInstrument => modelPortfolioInstrument.InstrumentId != null && modelPortfolioInstrument.Instrument != null)
+      .GroupBy(modelPortfolioInstrument => new { modelPortfolioInstrument.InstrumentId, ModelPortfolioCode = modelPortfolioInstrument.Instrument!.InstrumentCode })
       .ToList();
 
     if (portfolioGroups.Count == 0)
@@ -601,11 +601,11 @@ public class TauSynchronisationProgram : Infrastructure.ScheduledProgramBase
         }
 
         var localCodes = group
-          .Select(m => m.InstrumentCode)
+          .Select(record => record.InstrumentCode)
           .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         // Add instruments present in TAU but not locally.
-        foreach (var code in tauCodes.Where(c => !localCodes.Contains(c)))
+        foreach (var code in tauCodes.Where(tauCode => !localCodes.Contains(tauCode)))
         {
           dbContext.ModelPortfolioInstruments.Add(new ModelPortfolioInstrument
           {
@@ -616,7 +616,7 @@ public class TauSynchronisationProgram : Infrastructure.ScheduledProgramBase
         }
 
         // Remove instruments present locally but not in TAU.
-        foreach (var record in group.Where(m => !tauCodes.Contains(m.InstrumentCode)))
+        foreach (var record in group.Where(modelPortfolioInstrument => !tauCodes.Contains(modelPortfolioInstrument.InstrumentCode)))
         {
           dbContext.ModelPortfolioInstruments.Remove(record);
           removed++;
@@ -636,13 +636,13 @@ public class TauSynchronisationProgram : Infrastructure.ScheduledProgramBase
     await WriteLogAsync($"Model portfolios sync complete: {added} added, {removed} removed.").ConfigureAwait(false);
   }
 
-  private async Task FollowSubmitRequestAsync(
+  private Task FollowSubmitRequestAsync(
     ITauApiClient tauClient,
     string responseJson,
     CancellationToken cancellationToken)
   {
     var response = JsonSerializer.Deserialize<TauLinkedResponse>(responseJson);
-    await FollowSubmitRequestAsync(tauClient, response, cancellationToken).ConfigureAwait(false);
+    return FollowSubmitRequestAsync(tauClient, response, cancellationToken);
   }
 
   private async Task FollowSubmitRequestAsync(
@@ -650,7 +650,7 @@ public class TauSynchronisationProgram : Infrastructure.ScheduledProgramBase
     TauLinkedResponse? response,
     CancellationToken cancellationToken)
   {
-    var submitLink = response?.Links?.FirstOrDefault(l => l.Rel == "submit_request");
+    var submitLink = response?.Links?.FirstOrDefault(link => link.Rel == "submit_request");
     if (submitLink?.Href != null)
     {
       await tauClient.FollowLinkAsync(submitLink.Href, cancellationToken).ConfigureAwait(false);

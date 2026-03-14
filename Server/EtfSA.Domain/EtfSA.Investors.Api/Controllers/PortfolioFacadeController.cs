@@ -34,13 +34,13 @@ public class PortfolioFacadeController(
   public async Task<ActionResult<PortfolioResponse>> GetPortfolio(
     [FromQuery] int PortfolioTypeID,
     [FromQuery] int investorId,
-    CancellationToken cancellationToken)
+    [FromServices] CancellationToken cancellationToken)
   {
     var portfolios = await this.investorQueryService
       .GetPortfoliosForInvestorAsync(investorId)
       .ConfigureAwait(false);
 
-    var match = portfolios.FirstOrDefault(p => p.PortfolioTypeId == PortfolioTypeID);
+    var match = portfolios.FirstOrDefault(portfolio => portfolio.PortfolioTypeId == PortfolioTypeID);
     if (match == null)
     {
       return NotFound();
@@ -58,7 +58,7 @@ public class PortfolioFacadeController(
   /// <summary>
   /// Gets all portfolios for an investor.
   /// </summary>
-  [HttpGet("portfolio-list")]
+  [HttpGet("list")]
   public async Task<ActionResult<List<PortfolioResponse>>> GetPortfolioList(
     [FromQuery] int investorId)
   {
@@ -66,12 +66,12 @@ public class PortfolioFacadeController(
       .GetPortfoliosForInvestorAsync(investorId)
       .ConfigureAwait(false);
 
-    var result = portfolios.Select(p => new PortfolioResponse
+    var result = portfolios.Select(portfolio => new PortfolioResponse
     {
-      PortfolioID = p.PortfolioId,
-      PortfolioTypeID = p.PortfolioTypeId,
-      TermsAcceptedDate = p.TermsAcceptedDate,
-      ReinvestDividends = p.ReinvestDividends,
+      PortfolioID = portfolio.PortfolioId,
+      PortfolioTypeID = portfolio.PortfolioTypeId,
+      TermsAcceptedDate = portfolio.TermsAcceptedDate,
+      ReinvestDividends = portfolio.ReinvestDividends,
     }).ToList();
 
     return Ok(result);
@@ -107,7 +107,7 @@ public class PortfolioFacadeController(
       .GetPortfoliosForInvestorAsync(model.InvestorID)
       .ConfigureAwait(false);
 
-    var match = portfolios.FirstOrDefault(p => p.PortfolioTypeId == model.PortfolioTypeID);
+    var match = portfolios.FirstOrDefault(portfolio => portfolio.PortfolioTypeId == model.PortfolioTypeID);
     if (match == null)
     {
       return NotFound();
@@ -138,7 +138,7 @@ public class PortfolioFacadeController(
       .GetPortfoliosForInvestorAsync(model.InvestorID)
       .ConfigureAwait(false);
 
-    var match = portfolios.FirstOrDefault(p => p.PortfolioTypeId == model.PortfolioTypeID);
+    var match = portfolios.FirstOrDefault(portfolio => portfolio.PortfolioTypeId == model.PortfolioTypeID);
     if (match == null)
     {
       return NotFound();
@@ -179,7 +179,7 @@ public class PortfolioFacadeController(
   /// <summary>
   /// Opens a new portfolio without signing.
   /// </summary>
-  [HttpPost("open-portfolio")]
+  [HttpPost("open")]
   public async Task<ActionResult<ApiResponse>> PortfolioOpen(
     [FromBody] PortfolioSignRequest model)
   {
@@ -199,7 +199,7 @@ public class PortfolioFacadeController(
   /// <summary>
   /// Signs all portfolios for an investor with optional investment advice flag.
   /// </summary>
-  [HttpPost("sign-portfolio")]
+  [HttpPost("sign-all")]
   public async Task<ActionResult<ApiResponse>> SignPortfolio(
     [FromQuery] bool RequiresInvestmentAdvice,
     [FromQuery] int investorId)
@@ -234,9 +234,9 @@ public class PortfolioFacadeController(
   /// </summary>
   [HttpGet("balance/{portfolioTypeId}/{investorId}")]
   public async Task<ActionResult<PortfolioBalanceResponse>> GetPortfolioBalance(
-    int portfolioTypeId,
-    int investorId,
-    CancellationToken cancellationToken)
+    [FromRoute] int portfolioTypeId,
+    [FromRoute] int investorId,
+    [FromServices] CancellationToken cancellationToken)
   {
     var balance = await this.portfolioOrchestrationService
       .GetPortfolioBalanceAsync(investorId, portfolioTypeId, cancellationToken)
@@ -255,9 +255,9 @@ public class PortfolioFacadeController(
   /// </summary>
   [HttpGet("graph-data/{portfolioTypeId}")]
   public async Task<ActionResult<GraphDataResponse>> GetGraphData(
-    int portfolioTypeId,
+    [FromRoute] int portfolioTypeId,
     [FromQuery] GraphDataCriteria criteria,
-    CancellationToken cancellationToken)
+    [FromServices] CancellationToken cancellationToken)
   {
     var graphData = await this.portfolioOrchestrationService
       .GetGraphDataAsync(

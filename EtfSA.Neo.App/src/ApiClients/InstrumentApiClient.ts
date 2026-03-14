@@ -23,15 +23,15 @@ export interface IInstrumentApiClient extends Data.IReadApiClient<Instrument, st
 export default class InstrumentApiClient extends Data.ReadApiClient<Instrument, string> implements IInstrumentApiClient {
 
     constructor (config = AppService.get(Types.Config)) {
-        super(`${config.apiPath}/Instrument`);
+        super(`${config.apiPath}/instrument`);
     }
 
     public getInstrumentList(): AxiosPromise<Array<Model.PlainTrackedObject<Instrument>>> {
-        return this.axios.get(`${this.apiPath}/GetInstrumentList`);
+        return this.axios.get(`${this.apiPath}/list`);
     }
 
     public getTradeableInstrumentList(PortfolioTypeID: number): AxiosPromise<Array<Model.PlainTrackedObject<Instrument>>> {
-        return this.axios.get(`${this.apiPath}/GetTradeableInstrumentList?PortfolioTypeID=${PortfolioTypeID}`);
+        return this.axios.get(`${this.apiPath}/tradeable-list?PortfolioTypeID=${PortfolioTypeID}`);
     }
 
     // Client only properties / methods

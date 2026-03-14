@@ -16,7 +16,7 @@ using EtfSA.Reporting.Contracts.Services;
 /// <summary>
 /// Investor-facing document endpoints matching the React DocumentApiClient routes.
 /// </summary>
-[Route("api/Document")]
+[Route("api/document")]
 [ApiController]
 [Authorize]
 public class DocumentFacadeController(
@@ -31,7 +31,7 @@ public class DocumentFacadeController(
   /// <summary>
   /// Gets an investor document by document type (latest).
   /// </summary>
-  [HttpGet("investor-document")]
+  [HttpGet("investor")]
   public async Task<IActionResult> GetInvestorDocument(
     [FromQuery] int? documentType,
     [FromQuery] int? documentID,
@@ -69,7 +69,7 @@ public class DocumentFacadeController(
   /// <summary>
   /// Uploads an investor document (multipart file upload).
   /// </summary>
-  [HttpPost("investor-document")]
+  [HttpPost("investor")]
   public async Task<ActionResult<int>> UploadInvestorDocument([FromQuery] int investorId)
   {
     if (Request.Form.Files.Count == 0)
@@ -120,23 +120,22 @@ public class DocumentFacadeController(
   /// <summary>
   /// Gets a maintenance document by type ID (requires authentication).
   /// </summary>
-  [HttpGet("maintenance-document")]
-  public async Task<IActionResult> GetMaintenanceDocument(
+  [HttpGet("maintenance")]
+  public Task<IActionResult> GetMaintenanceDocument(
     [FromQuery] int MaintenanceDocTypeID)
   {
     if (MaintenanceDocTypeID == 0)
     {
-      return BadRequest("Missing maintenance doc type.");
+      return Task.FromResult<IActionResult>(BadRequest("Missing maintenance doc type."));
     }
 
-    return await this.GetMaintenanceDocumentFileAsync(MaintenanceDocTypeID)
-      .ConfigureAwait(false);
+    return this.GetMaintenanceDocumentFileAsync(MaintenanceDocTypeID);
   }
 
   /// <summary>
   /// Gets a public maintenance document by type ID (anonymous access).
   /// </summary>
-  [HttpGet("public-maintenance-document")]
+  [HttpGet("public-maintenance")]
   [AllowAnonymous]
   public async Task<IActionResult> GetPublicMaintenanceDocument(
     [FromQuery] int MaintenanceDocTypeID)

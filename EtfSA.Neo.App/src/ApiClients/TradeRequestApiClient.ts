@@ -30,7 +30,7 @@ export interface ITradeRequestApiClient {
 export default class TradeRequestApiClient extends Data.ApiClientBase implements ITradeRequestApiClient {
 
     constructor (config = AppService.get(Types.Config)) {
-        super(`${config.apiPath}/TradeRequest`);
+        super(`${config.apiPath}/trade-request`);
     }
 
     public purchase(Model: Model.PartialPlainObject<Purchase>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
@@ -38,11 +38,11 @@ export default class TradeRequestApiClient extends Data.ApiClientBase implements
     }
 
     public sale(Model: Model.PartialPlainObject<Sale>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}/Sale`, Model);
+        return this.axios.post(`${this.apiPath}/sale`, Model);
     }
 
     public switch(Model: Model.PartialPlainObject<Switch>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}/Switch`, Model);
+        return this.axios.post(`${this.apiPath}/switch`, Model);
     }
 
     // Client only properties / methods

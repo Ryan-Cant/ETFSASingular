@@ -69,9 +69,9 @@ public class TauApiClient(
   }
 
   /// <inheritdoc/>
-  public async Task<string> PostAsync(string path, object? body, CancellationToken cancellationToken = default)
+  public Task<string> PostAsync(string path, object? body, CancellationToken cancellationToken = default)
   {
-    return await this.PostAsync(path, body, "application/json", cancellationToken).ConfigureAwait(false);
+    return this.PostAsync(path, body, "application/json", cancellationToken);
   }
 
   /// <inheritdoc/>
@@ -108,10 +108,10 @@ public class TauApiClient(
   }
 
   /// <inheritdoc/>
-  public async Task<string> FollowLinkAsync(string absoluteHref, CancellationToken cancellationToken = default)
+  public Task<string> FollowLinkAsync(string absoluteHref, CancellationToken cancellationToken = default)
   {
     // POSTs an empty JSON object {} to the TAU submit_request link to confirm the instruction.
-    return await this.PostAsync(absoluteHref, new { }, cancellationToken).ConfigureAwait(false);
+    return this.PostAsync(absoluteHref, new { }, cancellationToken);
   }
 
   private async Task LogIfEnabledAsync(string path, string requestJson, string responseJson)

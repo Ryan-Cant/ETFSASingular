@@ -10,7 +10,7 @@ using EtfSA.Maintenance.Models.Queries;
 /// <summary>
 /// Investor-facing endpoint for source of funds lookups.
 /// </summary>
-[Route("api/SourceOfFunds")]
+[Route("api/source-of-funds")]
 [ApiController]
 [Authorize]
 public class SourceOfFundsLookupController(
@@ -23,7 +23,7 @@ public class SourceOfFundsLookupController(
   /// Returns the list of source of funds options.
   /// </summary>
   /// <returns>The source of funds list.</returns>
-  [HttpGet("GetSourceOfFundsList")]
-  public Task<IReadOnlyList<SourceOfFundsLookup>> GetSourceOfFundsList()
+  [HttpGet("list")]
+  public Task<List<SourceOfFundsLookup>> GetSourceOfFundsList()
     => this.maintenanceQueryService.GetSourceOfFundsLookupsAsync();
 }

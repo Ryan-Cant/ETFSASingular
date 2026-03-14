@@ -23,7 +23,7 @@ public class CatalogueLookupController(
   /// Returns the portfolio catalogue containing asset classes, regions, instrument providers, and strategies.
   /// </summary>
   /// <returns>The portfolio catalogue.</returns>
-  [HttpGet("portfolio-catalogue")]
+  [HttpGet("portfolio")]
   public async Task<PortfolioCatalogue> GetPortfolioCatalogue()
   {
     var assetClasses = await this.maintenanceQueryService.GetAssetClassLookupsAsync().ConfigureAwait(false);
@@ -45,8 +45,8 @@ public class CatalogueLookupController(
   /// </summary>
   /// <returns>The trade cost settings.</returns>
   [HttpGet("trade-costs")]
-  public async Task<TradeCost> GetTradeCosts()
+  public Task<TradeCost> GetTradeCosts()
   {
-    return await this.maintenanceQueryService.GetTradeCostsAsync().ConfigureAwait(false);
+    return this.maintenanceQueryService.GetTradeCostsAsync();
   }
 }

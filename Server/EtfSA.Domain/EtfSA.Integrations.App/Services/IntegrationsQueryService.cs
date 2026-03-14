@@ -20,10 +20,10 @@ public class IntegrationsQueryService(
   private readonly IntegrationsDbContext integrationsDbContext = integrationsDbContext;
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<HyphenVerificationLookup>> GetHyphenVerificationsAsync(
+  public Task<List<HyphenVerificationLookup>> GetHyphenVerificationsAsync(
     HyphenVerificationCriteria criteria)
   {
-    return await this.integrationsDbContext.HyphenVerifications
+    return this.integrationsDbContext.HyphenVerifications
       .AsNoTracking()
       .Where(criteria.MatchesCriteria())
       .OrderByDescending(hyphenVerification => hyphenVerification.RequestSentDateTime)
@@ -55,15 +55,14 @@ public class IntegrationsQueryService(
         IsCellphoneNoValid = hyphenVerification.IsCellphoneNoValid,
         IsEmailAddressValid = hyphenVerification.IsEmailAddressValid,
       })
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .ToListAsync();
   }
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<HyphenVerificationLookup>> GetHyphenVerificationsForBankDetailAsync(
+  public Task<List<HyphenVerificationLookup>> GetHyphenVerificationsForBankDetailAsync(
     int investorBankDetailId)
   {
-    return await this.integrationsDbContext.HyphenVerifications
+    return this.integrationsDbContext.HyphenVerifications
       .AsNoTracking()
       .Where(hyphenVerification
         => hyphenVerification.InvestorBankDetailId == investorBankDetailId)
@@ -96,8 +95,7 @@ public class IntegrationsQueryService(
         IsCellphoneNoValid = hyphenVerification.IsCellphoneNoValid,
         IsEmailAddressValid = hyphenVerification.IsEmailAddressValid,
       })
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .ToListAsync();
   }
 
   /// <inheritdoc/>

@@ -20,14 +20,14 @@ public class SingleTenantService : ITenantService
   public int GetCurrentTenantId() => 1;
 
   /// <inheritdoc />
-  public async Task RunWithOverrideTenantIdAsync(int tenantId, Func<Task> action)
+  public Task RunWithOverrideTenantIdAsync(int tenantId, Func<Task> action)
   {
-    await action().ConfigureAwait(false);
+    return action();
   }
 
   /// <inheritdoc />
-  public async Task<T> RunWithOverrideTenantIdAsync<T>(int tenantId, Func<Task<T>> action)
+  public Task<T> RunWithOverrideTenantIdAsync<T>(int tenantId, Func<Task<T>> action)
   {
-    return await action().ConfigureAwait(false);
+    return action();
   }
 }

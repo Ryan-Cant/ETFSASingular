@@ -47,7 +47,7 @@ public class TradeRequestScheduleProgram : Infrastructure.ScheduledProgramBase
     var tauClient = serviceProvider.GetRequiredService<ITauApiClient>();
 
     var pending = await dbContext.TradeRequests
-      .Where(t => t.SelfLink != null && t.CancelledDateTime == null && t.SubmittedDateTime != null)
+      .Where(tradeRequest => tradeRequest.SelfLink != null && tradeRequest.CancelledDateTime == null && tradeRequest.SubmittedDateTime != null)
       .ToListAsync(cancellationToken)
       .ConfigureAwait(false);
 

@@ -24,6 +24,6 @@ public class CountryLookupController(
   /// </summary>
   /// <returns>The country list.</returns>
   [HttpGet]
-  public Task<IReadOnlyList<CountryLookup>> GetCountryList()
+  public Task<List<CountryLookup>> GetCountryList()
     => this.maintenanceQueryService.GetCountryLookupsAsync();
 }

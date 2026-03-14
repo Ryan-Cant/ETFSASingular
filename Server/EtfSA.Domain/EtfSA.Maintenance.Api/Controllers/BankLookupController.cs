@@ -24,6 +24,6 @@ public class BankLookupController(
   /// </summary>
   /// <returns>The bank list.</returns>
   [HttpGet]
-  public Task<IReadOnlyList<BankLookup>> GetBankList()
+  public Task<List<BankLookup>> GetBankList()
     => this.maintenanceQueryService.GetBankLookupsAsync();
 }

@@ -18,7 +18,7 @@ export interface IFAQApiClient {
 export default class FAQApiClient extends Data.ApiClientBase implements IFAQApiClient {
 
     constructor (config = AppService.get(Types.Config)) {
-        super(`${config.apiPath}/FAQ`);
+        super(`${config.apiPath}/faq`);
     }
 
     public getFAQList(): AxiosPromise<Array<Model.PlainTrackedObject<FAQ>>> {

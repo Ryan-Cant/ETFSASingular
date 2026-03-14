@@ -45,7 +45,7 @@ public class DebitOrderOrchestrationService(
       .GetRecurringTradeRequestsForPortfolioAsync(portfolio.PortfolioId)
       .ConfigureAwait(false);
 
-    var unsent = localRequests.FirstOrDefault(r => !r.IsSubmitted);
+    var unsent = localRequests.FirstOrDefault(request => !request.IsSubmitted);
     if (unsent != null)
     {
       var details = await tradesQueryService
@@ -55,13 +55,13 @@ public class DebitOrderOrchestrationService(
       return new RecurringTradeRequestResponse
       {
         DebitOrderDay = unsent.DebitOrderDay,
-        Instruments = details.Select(d => new RecurringInstrumentDetail
+        Instruments = details.Select(detail => new RecurringInstrumentDetail
         {
-          InstrumentId = d.InstrumentId,
-          InstrumentName = d.InstrumentName,
-          Amount = d.Amount,
+          InstrumentId = detail.InstrumentId,
+          InstrumentName = detail.InstrumentName,
+          Amount = detail.Amount,
         }).ToList(),
-        TotalDebitOrderAmount = details.Sum(d => d.Amount),
+        TotalDebitOrderAmount = details.Sum(detail => detail.Amount),
       };
     }
 
@@ -102,7 +102,7 @@ public class DebitOrderOrchestrationService(
     foreach (var instrument in request.SelectedInstruments)
     {
       var existing = rtr.RecurringTradeRequestDetails
-        .FirstOrDefault(d => d.InstrumentId == instrument.InstrumentId);
+        .FirstOrDefault(detail => detail.InstrumentId == instrument.InstrumentId);
 
       if (existing != null)
       {
@@ -134,7 +134,7 @@ public class DebitOrderOrchestrationService(
       .ConfigureAwait(false);
 
     // Find unsent RTR
-    var unsent = localRequests.FirstOrDefault(r => !r.IsSubmitted);
+    var unsent = localRequests.FirstOrDefault(request => !request.IsSubmitted);
     if (unsent == null)
     {
       throw new InvalidDomainOperationException("No active debit order found to cancel from.");
@@ -144,7 +144,7 @@ public class DebitOrderOrchestrationService(
       .GetRecurringTradeRequestDetailsAsync(unsent.RecurringTradeRequestId)
       .ConfigureAwait(false);
 
-    var detailToRemove = details.FirstOrDefault(d => d.InstrumentId == request.InstrumentId);
+    var detailToRemove = details.FirstOrDefault(detail => detail.InstrumentId == request.InstrumentId);
     if (detailToRemove == null)
     {
       throw new InvalidDomainOperationException("Instrument not found in debit order.");
@@ -205,9 +205,9 @@ public class DebitOrderOrchestrationService(
 
     if (lumpSum?.Elements != null)
     {
-      foreach (var element in lumpSum.Elements.Where(e =>
-        string.Equals(e.MethodOfPayment, "Direct Debit", StringComparison.OrdinalIgnoreCase) &&
-        e.Started == true))
+      foreach (var element in lumpSum.Elements.Where(lumpSumElement =>
+        string.Equals(lumpSumElement.MethodOfPayment, "Direct Debit", StringComparison.OrdinalIgnoreCase) &&
+        lumpSumElement.Started == true))
       {
         result.Add(new TauDebitOrderResponse
         {
@@ -229,7 +229,7 @@ public class DebitOrderOrchestrationService(
       .ConfigureAwait(false);
 
     // Tier 1: Reuse unsent RTR
-    var unsent = localRequests.FirstOrDefault(r => !r.IsSubmitted);
+    var unsent = localRequests.FirstOrDefault(request => !request.IsSubmitted);
     if (unsent != null)
     {
       // Load full entity for modification
@@ -238,7 +238,7 @@ public class DebitOrderOrchestrationService(
     }
 
     // Tier 2: Active submitted RTR exists — terminate it, create new
-    var activeSubmitted = localRequests.FirstOrDefault(r => r.IsSubmitted && r.IsActive);
+    var activeSubmitted = localRequests.FirstOrDefault(request => request.IsSubmitted && request.IsActive);
     if (activeSubmitted != null)
     {
       var existing = await LoadRecurringTradeRequestEntityAsync(activeSubmitted.RecurringTradeRequestId).ConfigureAwait(false);
@@ -292,7 +292,7 @@ public class DebitOrderOrchestrationService(
         cancellationToken)
       .ConfigureAwait(false);
 
-    return contributions?.Elements?.FirstOrDefault(e => e.EndDate == null);
+    return contributions?.Elements?.FirstOrDefault(element => element.EndDate == null);
   }
 
   private RecurringTradeRequestResponse MapContributionToResponse(TauRecurringContributionElement contribution)
@@ -329,7 +329,7 @@ public class DebitOrderOrchestrationService(
     var portfolios = await investorQueryService
       .GetPortfoliosForInvestorAsync(investorId)
       .ConfigureAwait(false);
-    return portfolios.FirstOrDefault(p => p.PortfolioTypeId == portfolioTypeId);
+    return portfolios.FirstOrDefault(portfolio => portfolio.PortfolioTypeId == portfolioTypeId);
   }
 
   private async Task<string?> GetContractNumberAsync(int investorId, int portfolioTypeId)
@@ -349,13 +349,12 @@ public class DebitOrderOrchestrationService(
     return portfolioEntity?.ContractNumber;
   }
 
-  private async Task<RecurringTradeRequest?> LoadRecurringTradeRequestEntityAsync(int recurringTradeRequestId)
+  private Task<RecurringTradeRequest?> LoadRecurringTradeRequestEntityAsync(int recurringTradeRequestId)
   {
     // Use the query service to get lookup, then load full entity via command service
     // The command service's SaveRecurringTradeRequestAsync handles insert/update
-    return await tradesQueryService
-      .GetRecurringTradeRequestEntityAsync(recurringTradeRequestId)
-      .ConfigureAwait(false);
+    return tradesQueryService
+      .GetRecurringTradeRequestEntityAsync(recurringTradeRequestId);
   }
 
   private static string AddOrdinalSuffix(int day)

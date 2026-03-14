@@ -28,7 +28,7 @@ export default class CatalogueApiClient extends Data.ApiClientBase implements IC
 
     public async getPortfolioCatalogue(): Promise<PortfolioCatalogue> {
 
-        const result = await this.axios.get(`${this.apiPath}/portfolio-catalogue`);
+        const result = await this.axios.get(`${this.apiPath}/portfolio`);
         return PortfolioCatalogue.fromJSObject<PortfolioCatalogue>(result.data);
     }
 

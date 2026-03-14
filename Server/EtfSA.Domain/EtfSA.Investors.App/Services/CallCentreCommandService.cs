@@ -102,7 +102,7 @@ public class CallCentreCommandService(
     int currentUserId = currentUserService.GetCurrentUserId();
 
     var history = await investorsDbContext.InvestorHistories
-      .FirstOrDefaultAsync(h => h.InvestorHistoryId == request.Id)
+      .FirstOrDefaultAsync(investorHistory => investorHistory.InvestorHistoryId == request.Id)
       .ConfigureAwait(false)
       ?? throw new InvalidDomainOperationException("Investor change request not found.");
 
@@ -136,8 +136,8 @@ public class CallCentreCommandService(
     int currentUserId = currentUserService.GetCurrentUserId();
 
     var doc = await investorsDbContext.InvestorDocuments
-      .Include(d => d.Investor)
-      .FirstOrDefaultAsync(d => d.InvestorDocumentId == request.Id)
+      .Include(document => document.Investor)
+      .FirstOrDefaultAsync(document => document.InvestorDocumentId == request.Id)
       .ConfigureAwait(false)
       ?? throw new InvalidDomainOperationException("Document not found.");
 
@@ -182,8 +182,8 @@ public class CallCentreCommandService(
     int currentUserId = currentUserService.GetCurrentUserId();
 
     var doc = await investorsDbContext.InvestorBankDetailDocuments
-      .Include(d => d.InvestorBankDetail)
-      .FirstOrDefaultAsync(d => d.InvestorBankDetailDocumentId == request.Id)
+      .Include(document => document.InvestorBankDetail)
+      .FirstOrDefaultAsync(document => document.InvestorBankDetailDocumentId == request.Id)
       .ConfigureAwait(false)
       ?? throw new InvalidDomainOperationException("Banking document not found.");
 
@@ -208,7 +208,7 @@ public class CallCentreCommandService(
   private async Task ApplyHistoryToInvestorAsync(InvestorHistory history)
   {
     var investor = await investorsDbContext.Investors
-      .FirstOrDefaultAsync(i => i.InvestorId == history.InvestorId!.Value)
+      .FirstOrDefaultAsync(inv => inv.InvestorId == history.InvestorId!.Value)
       .ConfigureAwait(false);
 
     if (investor == null)

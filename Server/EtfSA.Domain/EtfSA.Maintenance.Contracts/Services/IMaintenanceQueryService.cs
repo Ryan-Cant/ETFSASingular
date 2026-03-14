@@ -13,110 +13,110 @@ public interface IMaintenanceQueryService
 {
   // ── Banks ──────────────────────────────────────────────────────────
   Task<Bank?> GetBankAsync(int bankId);
-  Task<IReadOnlyList<BankLookup>> GetBankLookupsAsync();
+  Task<List<BankLookup>> GetBankLookupsAsync();
   Task<PageResult<BankLookup>> GetBankLookupsPagedAsync(PageRequest<BankCriteria> pageRequest);
 
   // ── Bank Account Types ─────────────────────────────────────────────
-  Task<IReadOnlyList<BankAccountTypeLookup>> GetBankAccountTypeLookupsAsync();
+  Task<List<BankAccountTypeLookup>> GetBankAccountTypeLookupsAsync();
 
   // ── Bank Branches ──────────────────────────────────────────────────
-  Task<IReadOnlyList<BankBranchLookup>> GetBankBranchLookupsAsync(int? bankId = null);
+  Task<List<BankBranchLookup>> GetBankBranchLookupsAsync(int? bankId = null);
 
   // ── Instruments ────────────────────────────────────────────────────
   Task<Instrument?> GetInstrumentAsync(int instrumentId);
-  Task<IReadOnlyList<InstrumentLookup>> GetInstrumentLookupsAsync();
+  Task<List<InstrumentLookup>> GetInstrumentLookupsAsync();
   Task<PageResult<InstrumentLookup>> GetInstrumentLookupsPagedAsync(PageRequest<InstrumentCriteria> pageRequest);
 
   // ── Asset Classes ──────────────────────────────────────────────────
   Task<AssetClass?> GetAssetClassAsync(int assetClassId);
-  Task<IReadOnlyList<AssetClassLookup>> GetAssetClassLookupsAsync();
+  Task<List<AssetClassLookup>> GetAssetClassLookupsAsync();
 
   // ── Instrument Types ───────────────────────────────────────────────
-  Task<IReadOnlyList<InstrumentTypeLookup>> GetInstrumentTypeLookupsAsync();
+  Task<List<InstrumentTypeLookup>> GetInstrumentTypeLookupsAsync();
 
   // ── Instrument Providers ───────────────────────────────────────────
-  Task<IReadOnlyList<InstrumentProviderLookup>> GetInstrumentProviderLookupsAsync(bool activeOnly = true);
+  Task<List<InstrumentProviderLookup>> GetInstrumentProviderLookupsAsync(bool activeOnly = true);
 
   // ── Instrument Risk Ratings ────────────────────────────────────────
-  Task<IReadOnlyList<InstrumentRiskRatingLookup>> GetInstrumentRiskRatingLookupsAsync();
+  Task<List<InstrumentRiskRatingLookup>> GetInstrumentRiskRatingLookupsAsync();
 
   // ── Instrument Portfolio Types ─────────────────────────────────────
-  Task<IReadOnlyList<InstrumentPortfolioTypeLookup>> GetInstrumentPortfolioTypeLookupsAsync(int? instrumentId = null);
+  Task<List<InstrumentPortfolioTypeLookup>> GetInstrumentPortfolioTypeLookupsAsync(int? instrumentId = null);
 
   // ── Model Portfolio Instruments ────────────────────────────────────
-  Task<IReadOnlyList<ModelPortfolioInstrumentLookup>> GetModelPortfolioInstrumentLookupsAsync();
+  Task<List<ModelPortfolioInstrumentLookup>> GetModelPortfolioInstrumentLookupsAsync();
 
   // ── Market Prices ──────────────────────────────────────────────────
-  Task<IReadOnlyList<MarketPriceLookup>> GetMarketPriceLookupsAsync(int? instrumentId = null);
+  Task<List<MarketPriceLookup>> GetMarketPriceLookupsAsync(int? instrumentId = null);
 
   // ── Investor Types ─────────────────────────────────────────────────
-  Task<IReadOnlyList<InvestorTypeLookup>> GetInvestorTypeLookupsAsync();
+  Task<List<InvestorTypeLookup>> GetInvestorTypeLookupsAsync();
 
   // ── Investor Statuses ──────────────────────────────────────────────
-  Task<IReadOnlyList<InvestorStatusLookup>> GetInvestorStatusLookupsAsync();
+  Task<List<InvestorStatusLookup>> GetInvestorStatusLookupsAsync();
 
   // ── Investor Sources ───────────────────────────────────────────────
-  Task<IReadOnlyList<InvestorSourceLookup>> GetInvestorSourceLookupsAsync();
+  Task<List<InvestorSourceLookup>> GetInvestorSourceLookupsAsync();
 
   // ── Investor FICA Statuses ─────────────────────────────────────────
-  Task<IReadOnlyList<InvestorFicaStatusLookup>> GetInvestorFicaStatusLookupsAsync();
+  Task<List<InvestorFicaStatusLookup>> GetInvestorFicaStatusLookupsAsync();
 
   // ── Investor History Statuses ──────────────────────────────────────
-  Task<IReadOnlyList<InvestorHistoryStatusLookup>> GetInvestorHistoryStatusLookupsAsync();
+  Task<List<InvestorHistoryStatusLookup>> GetInvestorHistoryStatusLookupsAsync();
 
   // ── Investable Types ───────────────────────────────────────────────
-  Task<IReadOnlyList<InvestableTypeLookup>> GetInvestableTypeLookupsAsync();
+  Task<List<InvestableTypeLookup>> GetInvestableTypeLookupsAsync();
 
   // ── Portfolio Types ────────────────────────────────────────────────
-  Task<IReadOnlyList<PortfolioTypeLookup>> GetPortfolioTypeLookupsAsync();
+  Task<List<PortfolioTypeLookup>> GetPortfolioTypeLookupsAsync();
 
   // ── Trade Types ────────────────────────────────────────────────────
-  Task<IReadOnlyList<TradeTypeLookup>> GetTradeTypeLookupsAsync();
+  Task<List<TradeTypeLookup>> GetTradeTypeLookupsAsync();
 
   // ── Payment Methods ────────────────────────────────────────────────
-  Task<IReadOnlyList<PaymentMethodLookup>> GetPaymentMethodLookupsAsync();
+  Task<List<PaymentMethodLookup>> GetPaymentMethodLookupsAsync();
 
   // ── Source of Funds ────────────────────────────────────────────────
-  Task<IReadOnlyList<SourceOfFundsLookup>> GetSourceOfFundsLookupsAsync();
+  Task<List<SourceOfFundsLookup>> GetSourceOfFundsLookupsAsync();
 
   // ── Income Treatments ──────────────────────────────────────────────
-  Task<IReadOnlyList<IncomeTreatmentLookup>> GetIncomeTreatmentLookupsAsync();
+  Task<List<IncomeTreatmentLookup>> GetIncomeTreatmentLookupsAsync();
 
   // ── Countries ──────────────────────────────────────────────────────
-  Task<IReadOnlyList<CountryLookup>> GetCountryLookupsAsync();
+  Task<List<CountryLookup>> GetCountryLookupsAsync();
 
   // ── Provinces ──────────────────────────────────────────────────────
-  Task<IReadOnlyList<ProvinceLookup>> GetProvinceLookupsAsync(int? countryId = null);
+  Task<List<ProvinceLookup>> GetProvinceLookupsAsync(int? countryId = null);
 
   // ── Regions ────────────────────────────────────────────────────────
-  Task<IReadOnlyList<RegionLookup>> GetRegionLookupsAsync();
+  Task<List<RegionLookup>> GetRegionLookupsAsync();
 
   // ── Languages ──────────────────────────────────────────────────────
-  Task<IReadOnlyList<LanguageLookup>> GetLanguageLookupsAsync();
+  Task<List<LanguageLookup>> GetLanguageLookupsAsync();
 
   // ── Strategies ─────────────────────────────────────────────────────
-  Task<IReadOnlyList<StrategyLookup>> GetStrategyLookupsAsync();
+  Task<List<StrategyLookup>> GetStrategyLookupsAsync();
 
   // ── Communication Types ────────────────────────────────────────────
-  Task<IReadOnlyList<CommunicationTypeLookup>> GetCommunicationTypeLookupsAsync();
+  Task<List<CommunicationTypeLookup>> GetCommunicationTypeLookupsAsync();
 
   // ── Communication Preference Types ─────────────────────────────────
-  Task<IReadOnlyList<CommunicationPreferenceTypeLookup>> GetCommunicationPreferenceTypeLookupsAsync();
+  Task<List<CommunicationPreferenceTypeLookup>> GetCommunicationPreferenceTypeLookupsAsync();
 
   // ── Allowed Communication Preference Types ─────────────────────────
-  Task<IReadOnlyList<AllowedCommunicationPreferenceTypeLookup>> GetAllowedCommunicationPreferenceTypeLookupsAsync();
+  Task<List<AllowedCommunicationPreferenceTypeLookup>> GetAllowedCommunicationPreferenceTypeLookupsAsync();
 
   // ── Document Types ─────────────────────────────────────────────────
-  Task<IReadOnlyList<DocumentTypeLookup>> GetDocumentTypeLookupsAsync();
+  Task<List<DocumentTypeLookup>> GetDocumentTypeLookupsAsync();
 
   // ── Document Rejection Reasons ─────────────────────────────────────
-  Task<IReadOnlyList<DocumentRejectionReasonLookup>> GetDocumentRejectionReasonLookupsAsync();
+  Task<List<DocumentRejectionReasonLookup>> GetDocumentRejectionReasonLookupsAsync();
 
   // ── Maintenance Doc Types ──────────────────────────────────────────
-  Task<IReadOnlyList<MaintenanceDocTypeLookup>> GetMaintenanceDocTypeLookupsAsync();
+  Task<List<MaintenanceDocTypeLookup>> GetMaintenanceDocTypeLookupsAsync();
 
   // ── Maintenance Documents ──────────────────────────────────────────
-  Task<IReadOnlyList<MaintenanceDocumentLookup>> GetMaintenanceDocumentLookupsAsync(int? maintenanceDocTypeId = null);
+  Task<List<MaintenanceDocumentLookup>> GetMaintenanceDocumentLookupsAsync(int? maintenanceDocTypeId = null);
 
   // ── Trade Costs ────────────────────────────────────────────────────
 
@@ -126,13 +126,13 @@ public interface IMaintenanceQueryService
   Task<TradeCost> GetTradeCostsAsync();
 
   // ── FAQs ───────────────────────────────────────────────────────────
-  Task<IReadOnlyList<FaqLookup>> GetFaqLookupsAsync(bool activeOnly = true);
+  Task<List<FaqLookup>> GetFaqLookupsAsync(bool activeOnly = true);
 
   // ── Call Types ─────────────────────────────────────────────────────
-  Task<IReadOnlyList<CallTypeLookup>> GetCallTypeLookupsAsync();
+  Task<List<CallTypeLookup>> GetCallTypeLookupsAsync();
 
   // ── Debit Order Frequencies ────────────────────────────────────────
-  Task<IReadOnlyList<DebitOrderFrequencyLookup>> GetDebitOrderFrequencyLookupsAsync();
+  Task<List<DebitOrderFrequencyLookup>> GetDebitOrderFrequencyLookupsAsync();
 
   // ── Documents (file blob) ──────────────────────────────────────────
 

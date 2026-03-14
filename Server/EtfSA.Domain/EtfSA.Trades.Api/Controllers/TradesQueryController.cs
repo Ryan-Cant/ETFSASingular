@@ -59,7 +59,7 @@ public class TradesQueryController(
   /// <returns>The trade request lookups.</returns>
   [HttpGet("trade-batch/{tradeBatchId}/requests")]
   [RequireRole(TradesRoles.TradeRequests.View)]
-  public Task<IReadOnlyList<TradeRequestLookup>> GetTradeRequestsForBatch([FromRoute] int tradeBatchId)
+  public Task<List<TradeRequestLookup>> GetTradeRequestsForBatch([FromRoute] int tradeBatchId)
   {
     return this.tradesQueryService.GetTradeRequestsForBatchAsync(tradeBatchId);
   }
@@ -71,7 +71,7 @@ public class TradesQueryController(
   /// <returns>The recurring trade request lookups.</returns>
   [HttpGet("recurring-trade-request/by-portfolio/{portfolioId}")]
   [RequireRole(TradesRoles.RecurringTradeRequests.View)]
-  public Task<IReadOnlyList<RecurringTradeRequestLookup>> GetRecurringTradeRequestsForPortfolio(
+  public Task<List<RecurringTradeRequestLookup>> GetRecurringTradeRequestsForPortfolio(
     [FromRoute] int portfolioId)
   {
     return this.tradesQueryService.GetRecurringTradeRequestsForPortfolioAsync(portfolioId);
@@ -84,7 +84,7 @@ public class TradesQueryController(
   /// <returns>The recurring trade request detail lookups.</returns>
   [HttpGet("recurring-trade-request/{recurringTradeRequestId}/details")]
   [RequireRole(TradesRoles.RecurringTradeRequests.View)]
-  public Task<IReadOnlyList<RecurringTradeRequestDetailLookup>> GetRecurringTradeRequestDetails(
+  public Task<List<RecurringTradeRequestDetailLookup>> GetRecurringTradeRequestDetails(
     [FromRoute] int recurringTradeRequestId)
   {
     return this.tradesQueryService.GetRecurringTradeRequestDetailsAsync(recurringTradeRequestId);
@@ -97,7 +97,7 @@ public class TradesQueryController(
   /// <returns>The cart lookups.</returns>
   [HttpGet("cart/by-portfolio/{portfolioId}")]
   [RequireRole(TradesRoles.Carts.View)]
-  public Task<IReadOnlyList<CartLookup>> GetCartsForPortfolio([FromRoute] int portfolioId)
+  public Task<List<CartLookup>> GetCartsForPortfolio([FromRoute] int portfolioId)
   {
     return this.tradesQueryService.GetCartsForPortfolioAsync(portfolioId);
   }
@@ -109,7 +109,7 @@ public class TradesQueryController(
   /// <returns>The cart detail lookups.</returns>
   [HttpGet("cart/{cartId}/details")]
   [RequireRole(TradesRoles.Carts.View)]
-  public Task<IReadOnlyList<CartDetailLookup>> GetCartDetails([FromRoute] int cartId)
+  public Task<List<CartDetailLookup>> GetCartDetails([FromRoute] int cartId)
   {
     return this.tradesQueryService.GetCartDetailsAsync(cartId);
   }

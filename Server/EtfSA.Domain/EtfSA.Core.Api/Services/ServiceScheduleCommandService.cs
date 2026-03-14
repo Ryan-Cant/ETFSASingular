@@ -18,7 +18,7 @@ public class ServiceScheduleCommandService(
   public async Task<ServerProgramDto?> UpdateProgramAsync(int id, UpdateServerProgramRequest request)
   {
     var program = await dbContext.ServerPrograms
-      .FirstOrDefaultAsync(p => p.ServerProgramId == id)
+      .FirstOrDefaultAsync(serverProgram => serverProgram.ServerProgramId == id)
       .ConfigureAwait(false);
 
     if (program == null)

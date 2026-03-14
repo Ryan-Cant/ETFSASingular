@@ -18,11 +18,11 @@ export interface ISourceOfFundsApiClient extends Data.IReadApiClient<SourceOfFun
 export default class SourceOfFundsApiClient extends Data.ReadApiClient<SourceOfFunds, string> implements ISourceOfFundsApiClient {
 
     constructor(config = AppService.get(Types.Config)) {
-        super(`${config.apiPath}/SourceOfFunds`);
+        super(`${config.apiPath}/source-of-funds`);
     }
 
     public getSourceOfFundsList(): AxiosPromise<Array<Model.PlainTrackedObject<SourceOfFunds>>> {
-        return this.axios.get(`${this.apiPath}/GetSourceOfFundsList`);
+        return this.axios.get(`${this.apiPath}/list`);
     }
 
     // Client only properties / methods

@@ -22,7 +22,7 @@ public class CartFacadeController(
   /// <summary>
   /// Gets the cart for a portfolio.
   /// </summary>
-  [HttpGet("GetCart")]
+  [HttpGet]
   public async Task<ActionResult<CartResponse?>> GetCart([FromQuery] int portfolioID)
   {
     var cart = await tradesQueryService
@@ -43,12 +43,12 @@ public class CartFacadeController(
       PaymentMethodId = cart.PaymentMethodId,
       DebitOrderDay = cart.DebitOrderDay,
       SourceOfFundsDescriptionRequired = false, // TODO: derive from SourceOfFunds table when column is added
-      CartDetails = cart.CartDetails.Select(d => new CartDetailResponse
+      CartDetails = cart.CartDetails.Select(cartDetail => new CartDetailResponse
       {
-        CartDetailId = d.CartDetailId,
-        CartId = d.CartId,
-        InstrumentId = d.InstrumentId,
-        Amount = d.Amount,
+        CartDetailId = cartDetail.CartDetailId,
+        CartId = cartDetail.CartId,
+        InstrumentId = cartDetail.InstrumentId,
+        Amount = cartDetail.Amount,
       }).ToList(),
     };
 
@@ -58,11 +58,11 @@ public class CartFacadeController(
   /// <summary>
   /// Creates or updates a cart for a portfolio (upsert with detail merge).
   /// </summary>
-  [HttpPut("PutCart")]
+  [HttpPut]
   public async Task<IActionResult> PutCart([FromBody] CartRequest model)
   {
     var details = model.CartDetails
-      .Select(d => (d.InstrumentId, d.Amount))
+      .Select(cartDetail => (cartDetail.InstrumentId, cartDetail.Amount))
       .ToList();
 
     await tradesCommandService.UpsertCartAsync(
@@ -81,7 +81,7 @@ public class CartFacadeController(
   /// Deletes a cart detail by portfolio and instrument.
   /// If instrumentID is null, all details are removed.
   /// </summary>
-  [HttpPost("DeleteCartDetail")]
+  [HttpPost("remove-detail")]
   public async Task<IActionResult> DeleteCartDetail(
     [FromQuery] int portfolioID,
     [FromQuery] int? instrumentID)
@@ -96,7 +96,7 @@ public class CartFacadeController(
   /// <summary>
   /// Gets the cart detail lookup (details with instrument names) for a portfolio.
   /// </summary>
-  [HttpGet("GetCartDetailLookup")]
+  [HttpGet("detail-lookup")]
   public async Task<ActionResult<List<CartDetailLookup>>> GetCartDetailLookup(
     [FromQuery] int portfolioID)
   {

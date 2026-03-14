@@ -878,7 +878,7 @@ public class MaintenanceCommandController(
   /// </summary>
   /// <param name="docType">The maintenance doc type to save.</param>
   /// <returns>The saved maintenance doc type lookup.</returns>
-  [HttpPost("maintenance-doc-type")]
+  [HttpPost("doc-type")]
   [RequireRole(MaintenanceRoles.MaintenanceDocTypes.Edit)]
   public Task<MaintenanceDocTypeLookup?> SaveMaintenanceDocType([FromBody] MaintenanceDocType docType)
   {
@@ -889,7 +889,7 @@ public class MaintenanceCommandController(
   /// Deletes a maintenance doc type.
   /// </summary>
   /// <param name="maintenanceDocTypeId">The maintenance doc type ID.</param>
-  [HttpDelete("maintenance-doc-type/{maintenanceDocTypeId}")]
+  [HttpDelete("doc-type/{maintenanceDocTypeId}")]
   [RequireRole(MaintenanceRoles.MaintenanceDocTypes.Delete)]
   public Task DeleteMaintenanceDocType([FromRoute] int maintenanceDocTypeId)
   {
@@ -903,7 +903,7 @@ public class MaintenanceCommandController(
   /// </summary>
   /// <param name="document">The maintenance document to save.</param>
   /// <returns>The saved maintenance document lookup.</returns>
-  [HttpPost("maintenance-document")]
+  [HttpPost("site-document")]
   [RequireRole(MaintenanceRoles.MaintenanceDocuments.Edit)]
   public Task<MaintenanceDocumentLookup?> SaveMaintenanceDocument([FromBody] MaintenanceDocument document)
   {
@@ -914,7 +914,7 @@ public class MaintenanceCommandController(
   /// Deletes a maintenance document.
   /// </summary>
   /// <param name="maintenanceDocumentId">The maintenance document ID.</param>
-  [HttpDelete("maintenance-document/{maintenanceDocumentId}")]
+  [HttpDelete("document/{maintenanceDocumentId}")]
   [RequireRole(MaintenanceRoles.MaintenanceDocuments.Delete)]
   public Task DeleteMaintenanceDocument([FromRoute] int maintenanceDocumentId)
   {

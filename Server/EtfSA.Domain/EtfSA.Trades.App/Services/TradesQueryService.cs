@@ -21,12 +21,11 @@ public class TradesQueryService(
   private readonly TradesDbContext tradesDbContext = tradesDbContext;
 
   /// <inheritdoc/>
-  public async Task<TradeBatch?> GetTradeBatchAsync(int tradeBatchId)
+  public Task<TradeBatch?> GetTradeBatchAsync(int tradeBatchId)
   {
-    return await this.tradesDbContext.TradeBatches
+    return this.tradesDbContext.TradeBatches
       .AsNoTracking()
-      .FirstOrDefaultAsync(b => b.TradeBatchId == tradeBatchId)
-      .ConfigureAwait(false);
+      .FirstOrDefaultAsync(tradeBatch => tradeBatch.TradeBatchId == tradeBatchId);
   }
 
   /// <inheritdoc/>
@@ -47,24 +46,23 @@ public class TradesQueryService(
   }
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<TradeRequestLookup>>
+  public Task<List<TradeRequestLookup>>
     GetTradeRequestsForBatchAsync(int tradeBatchId)
   {
-    return await this.tradesDbContext.TradeRequests
+    return this.tradesDbContext.TradeRequests
       .AsNoTracking()
       .Include(tradeRequest => tradeRequest.Instrument)
       .Where(tradeRequest => tradeRequest.TradeBatchId == tradeBatchId)
       .OrderBy(tradeRequest => tradeRequest.RequestDateTime)
       .Select(tradeRequest => new TradeRequestLookup(tradeRequest))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .ToListAsync();
   }
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<RecurringTradeRequestLookup>>
+  public Task<List<RecurringTradeRequestLookup>>
     GetRecurringTradeRequestsForPortfolioAsync(int portfolioId)
   {
-    return await this.tradesDbContext.RecurringTradeRequests
+    return this.tradesDbContext.RecurringTradeRequests
       .AsNoTracking()
       .Include(recurringRequest => recurringRequest.DebitOrderFrequency)
       .Include(recurringRequest
@@ -75,69 +73,64 @@ public class TradesQueryService(
         => recurringRequest.StartDate)
       .Select(recurringRequest
         => new RecurringTradeRequestLookup(recurringRequest))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .ToListAsync();
   }
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<RecurringTradeRequestDetailLookup>>
+  public Task<List<RecurringTradeRequestDetailLookup>>
     GetRecurringTradeRequestDetailsAsync(int recurringTradeRequestId)
   {
-    return await this.tradesDbContext.RecurringTradeRequestDetails
+    return this.tradesDbContext.RecurringTradeRequestDetails
       .AsNoTracking()
       .Include(detail => detail.Instrument)
       .Where(detail
         => detail.RecurringTradeRequestId == recurringTradeRequestId)
       .OrderBy(detail => detail.Instrument!.InstrumentName)
       .Select(detail => new RecurringTradeRequestDetailLookup(detail))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .ToListAsync();
   }
 
   /// <inheritdoc/>
-  public async Task<RecurringTradeRequest?>
+  public Task<RecurringTradeRequest?>
     GetRecurringTradeRequestEntityAsync(int recurringTradeRequestId)
   {
-    return await this.tradesDbContext.RecurringTradeRequests
-      .Include(r => r.RecurringTradeRequestDetails)
-      .FirstOrDefaultAsync(r => r.RecurringTradeRequestId == recurringTradeRequestId)
-      .ConfigureAwait(false);
+    return this.tradesDbContext.RecurringTradeRequests
+      .Include(recurringRequest => recurringRequest.RecurringTradeRequestDetails)
+      .FirstOrDefaultAsync(recurringRequest => recurringRequest.RecurringTradeRequestId == recurringTradeRequestId);
   }
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<CartLookup>>
+  public Task<List<CartLookup>>
     GetCartsForPortfolioAsync(int portfolioId)
   {
-    return await this.tradesDbContext.Carts
+    return this.tradesDbContext.Carts
       .AsNoTracking()
       .Include(cart => cart.SourceOfFunds)
       .Include(cart => cart.CartDetails)
       .Where(cart => cart.PortfolioId == portfolioId)
       .OrderByDescending(cart => cart.CartId)
       .Select(cart => new CartLookup(cart))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .ToListAsync();
   }
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<CartDetailLookup>>
+  public Task<List<CartDetailLookup>>
     GetCartDetailsAsync(int cartId)
   {
-    return await this.tradesDbContext.CartDetails
+    return this.tradesDbContext.CartDetails
       .AsNoTracking()
       .Include(detail => detail.Instrument)
       .Where(detail => detail.CartId == cartId)
       .OrderBy(detail => detail.Instrument!.InstrumentName)
       .Select(detail => new CartDetailLookup(detail))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .ToListAsync();
   }
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<TradeRequestLookup>>
+  public Task<List<TradeRequestLookup>>
     GetPendingTradeRequestsForPortfolioAsync(int portfolioId)
   {
-    return await this.tradesDbContext.TradeRequests
+    return this.tradesDbContext.TradeRequests
       .AsNoTracking()
       .Include(tr => tr.Instrument)
       .Include(tr => tr.TradeBatch)
@@ -147,18 +140,16 @@ public class TradesQueryService(
         && (tr.SelfLink != null || tr.SubmittedDateTime == null))
       .OrderBy(tr => tr.RequestDateTime)
       .Select(tr => new TradeRequestLookup(tr))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .ToListAsync();
   }
 
   /// <inheritdoc/>
-  public async Task<Cart?> GetCartWithDetailsByPortfolioIdAsync(int portfolioId)
+  public Task<Cart?> GetCartWithDetailsByPortfolioIdAsync(int portfolioId)
   {
-    return await this.tradesDbContext.Carts
-      .Include(c => c.CartDetails)
-      .Where(c => c.PortfolioId == portfolioId)
-      .OrderByDescending(c => c.CartId)
-      .FirstOrDefaultAsync()
-      .ConfigureAwait(false);
+    return this.tradesDbContext.Carts
+      .Include(cart => cart.CartDetails)
+      .Where(cart => cart.PortfolioId == portfolioId)
+      .OrderByDescending(cart => cart.CartId)
+      .FirstOrDefaultAsync();
   }
 }

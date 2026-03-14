@@ -28,8 +28,8 @@ public class IntegrationsQueryController(
   /// <returns>The Hyphen verification lookups.</returns>
   [HttpGet("hyphen-verification/by-bank-detail/{investorBankDetailId}")]
   [RequireRole(IntegrationsRoles.HyphenVerifications.View)]
-  public Task<IReadOnlyList<HyphenVerificationLookup>> GetHyphenVerificationsForBankDetail(
-    int investorBankDetailId)
+  public Task<List<HyphenVerificationLookup>> GetHyphenVerificationsForBankDetail(
+    [FromRoute] int investorBankDetailId)
   {
     return this.integrationsQueryService.GetHyphenVerificationsForBankDetailAsync(
       investorBankDetailId);
@@ -42,7 +42,7 @@ public class IntegrationsQueryController(
   /// <returns>The Hyphen verification lookups.</returns>
   [HttpPost("hyphen-verification/search")]
   [RequireRole(IntegrationsRoles.HyphenVerifications.View)]
-  public Task<IReadOnlyList<HyphenVerificationLookup>> SearchHyphenVerifications(
+  public Task<List<HyphenVerificationLookup>> SearchHyphenVerifications(
     [FromBody] HyphenVerificationCriteria criteria)
   {
     return this.integrationsQueryService.GetHyphenVerificationsAsync(criteria);
@@ -54,7 +54,7 @@ public class IntegrationsQueryController(
   /// <param name="pageNumber">The page number.</param>
   /// <param name="pageSize">The page size.</param>
   /// <returns>The paged result of Global API log lookups.</returns>
-  [HttpPost("global-api-log/lookup/paged")]
+  [HttpPost("global-log/lookup/paged")]
   [RequireRole(IntegrationsRoles.GlobalApiLogs.View)]
   public Task<PageResult<GlobalApiLogLookup>> GetGlobalApiLogsPaged(
     [FromQuery] int pageNumber = 1,

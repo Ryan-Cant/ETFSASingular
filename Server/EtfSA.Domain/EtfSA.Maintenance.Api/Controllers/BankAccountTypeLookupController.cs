@@ -24,6 +24,6 @@ public class BankAccountTypeLookupController(
   /// </summary>
   /// <returns>The bank account type list.</returns>
   [HttpGet]
-  public Task<IReadOnlyList<BankAccountTypeLookup>> GetBankAccountTypeList()
+  public Task<List<BankAccountTypeLookup>> GetBankAccountTypeList()
     => this.maintenanceQueryService.GetBankAccountTypeLookupsAsync();
 }

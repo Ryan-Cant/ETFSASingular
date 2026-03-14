@@ -41,7 +41,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of bank lookups.</returns>
   [HttpPost("bank/lookup")]
   [RequireRole(MaintenanceRoles.Banks.View)]
-  public Task<IReadOnlyList<BankLookup>> GetBankLookups()
+  public Task<List<BankLookup>> GetBankLookups()
   {
     return this.maintenanceQueryService.GetBankLookupsAsync();
   }
@@ -67,7 +67,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of bank account type lookups.</returns>
   [HttpPost("bank-account-type/lookup")]
   [RequireRole(MaintenanceRoles.BankAccountTypes.View)]
-  public Task<IReadOnlyList<BankAccountTypeLookup>> GetBankAccountTypeLookups()
+  public Task<List<BankAccountTypeLookup>> GetBankAccountTypeLookups()
   {
     return this.maintenanceQueryService.GetBankAccountTypeLookupsAsync();
   }
@@ -81,7 +81,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of bank branch lookups.</returns>
   [HttpPost("bank-branch/lookup")]
   [RequireRole(MaintenanceRoles.BankBranches.View)]
-  public Task<IReadOnlyList<BankBranchLookup>> GetBankBranchLookups([FromQuery] int? bankId = null)
+  public Task<List<BankBranchLookup>> GetBankBranchLookups([FromQuery] int? bankId = null)
   {
     return this.maintenanceQueryService.GetBankBranchLookupsAsync(bankId);
   }
@@ -106,7 +106,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of instrument lookups.</returns>
   [HttpPost("instrument/lookup")]
   [RequireRole(MaintenanceRoles.Instruments.View)]
-  public Task<IReadOnlyList<InstrumentLookup>> GetInstrumentLookups()
+  public Task<List<InstrumentLookup>> GetInstrumentLookups()
   {
     return this.maintenanceQueryService.GetInstrumentLookupsAsync();
   }
@@ -144,7 +144,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of asset class lookups.</returns>
   [HttpPost("asset-class/lookup")]
   [RequireRole(MaintenanceRoles.AssetClasses.View)]
-  public Task<IReadOnlyList<AssetClassLookup>> GetAssetClassLookups()
+  public Task<List<AssetClassLookup>> GetAssetClassLookups()
   {
     return this.maintenanceQueryService.GetAssetClassLookupsAsync();
   }
@@ -157,7 +157,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of instrument type lookups.</returns>
   [HttpPost("instrument-type/lookup")]
   [RequireRole(MaintenanceRoles.InstrumentTypes.View)]
-  public Task<IReadOnlyList<InstrumentTypeLookup>> GetInstrumentTypeLookups()
+  public Task<List<InstrumentTypeLookup>> GetInstrumentTypeLookups()
   {
     return this.maintenanceQueryService.GetInstrumentTypeLookupsAsync();
   }
@@ -171,7 +171,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of instrument provider lookups.</returns>
   [HttpPost("instrument-provider/lookup")]
   [RequireRole(MaintenanceRoles.InstrumentProviders.View)]
-  public Task<IReadOnlyList<InstrumentProviderLookup>> GetInstrumentProviderLookups([FromQuery] bool activeOnly = true)
+  public Task<List<InstrumentProviderLookup>> GetInstrumentProviderLookups([FromQuery] bool activeOnly = true)
   {
     return this.maintenanceQueryService.GetInstrumentProviderLookupsAsync(activeOnly);
   }
@@ -184,7 +184,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of instrument risk rating lookups.</returns>
   [HttpPost("instrument-risk-rating/lookup")]
   [RequireRole(MaintenanceRoles.InstrumentRiskRatings.View)]
-  public Task<IReadOnlyList<InstrumentRiskRatingLookup>> GetInstrumentRiskRatingLookups()
+  public Task<List<InstrumentRiskRatingLookup>> GetInstrumentRiskRatingLookups()
   {
     return this.maintenanceQueryService.GetInstrumentRiskRatingLookupsAsync();
   }
@@ -198,7 +198,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of instrument portfolio type lookups.</returns>
   [HttpPost("instrument-portfolio-type/lookup")]
   [RequireRole(MaintenanceRoles.InstrumentPortfolioTypes.View)]
-  public Task<IReadOnlyList<InstrumentPortfolioTypeLookup>> GetInstrumentPortfolioTypeLookups([FromQuery] int? instrumentId = null)
+  public Task<List<InstrumentPortfolioTypeLookup>> GetInstrumentPortfolioTypeLookups([FromQuery] int? instrumentId = null)
   {
     return this.maintenanceQueryService.GetInstrumentPortfolioTypeLookupsAsync(instrumentId);
   }
@@ -211,7 +211,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of model portfolio instrument lookups.</returns>
   [HttpPost("model-portfolio-instrument/lookup")]
   [RequireRole(MaintenanceRoles.ModelPortfolioInstruments.View)]
-  public Task<IReadOnlyList<ModelPortfolioInstrumentLookup>> GetModelPortfolioInstrumentLookups()
+  public Task<List<ModelPortfolioInstrumentLookup>> GetModelPortfolioInstrumentLookups()
   {
     return this.maintenanceQueryService.GetModelPortfolioInstrumentLookupsAsync();
   }
@@ -225,7 +225,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of market price lookups.</returns>
   [HttpPost("market-price/lookup")]
   [RequireRole(MaintenanceRoles.MarketPrices.View)]
-  public Task<IReadOnlyList<MarketPriceLookup>> GetMarketPriceLookups([FromQuery] int? instrumentId = null)
+  public Task<List<MarketPriceLookup>> GetMarketPriceLookups([FromQuery] int? instrumentId = null)
   {
     return this.maintenanceQueryService.GetMarketPriceLookupsAsync(instrumentId);
   }
@@ -238,7 +238,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of investor type lookups.</returns>
   [HttpPost("investor-type/lookup")]
   [RequireRole(MaintenanceRoles.InvestorTypes.View)]
-  public Task<IReadOnlyList<InvestorTypeLookup>> GetInvestorTypeLookups()
+  public Task<List<InvestorTypeLookup>> GetInvestorTypeLookups()
   {
     return this.maintenanceQueryService.GetInvestorTypeLookupsAsync();
   }
@@ -251,7 +251,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of investor status lookups.</returns>
   [HttpPost("investor-status/lookup")]
   [RequireRole(MaintenanceRoles.InvestorStatuses.View)]
-  public Task<IReadOnlyList<InvestorStatusLookup>> GetInvestorStatusLookups()
+  public Task<List<InvestorStatusLookup>> GetInvestorStatusLookups()
   {
     return this.maintenanceQueryService.GetInvestorStatusLookupsAsync();
   }
@@ -264,7 +264,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of investor source lookups.</returns>
   [HttpPost("investor-source/lookup")]
   [RequireRole(MaintenanceRoles.InvestorSources.View)]
-  public Task<IReadOnlyList<InvestorSourceLookup>> GetInvestorSourceLookups()
+  public Task<List<InvestorSourceLookup>> GetInvestorSourceLookups()
   {
     return this.maintenanceQueryService.GetInvestorSourceLookupsAsync();
   }
@@ -277,7 +277,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of investor FICA status lookups.</returns>
   [HttpPost("investor-fica-status/lookup")]
   [RequireRole(MaintenanceRoles.InvestorFicaStatuses.View)]
-  public Task<IReadOnlyList<InvestorFicaStatusLookup>> GetInvestorFicaStatusLookups()
+  public Task<List<InvestorFicaStatusLookup>> GetInvestorFicaStatusLookups()
   {
     return this.maintenanceQueryService.GetInvestorFicaStatusLookupsAsync();
   }
@@ -290,7 +290,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of investor history status lookups.</returns>
   [HttpPost("investor-history-status/lookup")]
   [RequireRole(MaintenanceRoles.InvestorHistoryStatuses.View)]
-  public Task<IReadOnlyList<InvestorHistoryStatusLookup>> GetInvestorHistoryStatusLookups()
+  public Task<List<InvestorHistoryStatusLookup>> GetInvestorHistoryStatusLookups()
   {
     return this.maintenanceQueryService.GetInvestorHistoryStatusLookupsAsync();
   }
@@ -303,7 +303,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of investable type lookups.</returns>
   [HttpPost("investable-type/lookup")]
   [RequireRole(MaintenanceRoles.InvestableTypes.View)]
-  public Task<IReadOnlyList<InvestableTypeLookup>> GetInvestableTypeLookups()
+  public Task<List<InvestableTypeLookup>> GetInvestableTypeLookups()
   {
     return this.maintenanceQueryService.GetInvestableTypeLookupsAsync();
   }
@@ -316,7 +316,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of portfolio type lookups.</returns>
   [HttpPost("portfolio-type/lookup")]
   [RequireRole(MaintenanceRoles.PortfolioTypes.View)]
-  public Task<IReadOnlyList<PortfolioTypeLookup>> GetPortfolioTypeLookups()
+  public Task<List<PortfolioTypeLookup>> GetPortfolioTypeLookups()
   {
     return this.maintenanceQueryService.GetPortfolioTypeLookupsAsync();
   }
@@ -329,7 +329,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of trade type lookups.</returns>
   [HttpPost("trade-type/lookup")]
   [RequireRole(MaintenanceRoles.TradeTypes.View)]
-  public Task<IReadOnlyList<TradeTypeLookup>> GetTradeTypeLookups()
+  public Task<List<TradeTypeLookup>> GetTradeTypeLookups()
   {
     return this.maintenanceQueryService.GetTradeTypeLookupsAsync();
   }
@@ -342,7 +342,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of payment method lookups.</returns>
   [HttpPost("payment-method/lookup")]
   [RequireRole(MaintenanceRoles.PaymentMethods.View)]
-  public Task<IReadOnlyList<PaymentMethodLookup>> GetPaymentMethodLookups()
+  public Task<List<PaymentMethodLookup>> GetPaymentMethodLookups()
   {
     return this.maintenanceQueryService.GetPaymentMethodLookupsAsync();
   }
@@ -355,7 +355,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of source of funds lookups.</returns>
   [HttpPost("source-of-funds/lookup")]
   [RequireRole(MaintenanceRoles.SourceOfFunds.View)]
-  public Task<IReadOnlyList<SourceOfFundsLookup>> GetSourceOfFundsLookups()
+  public Task<List<SourceOfFundsLookup>> GetSourceOfFundsLookups()
   {
     return this.maintenanceQueryService.GetSourceOfFundsLookupsAsync();
   }
@@ -368,7 +368,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of income treatment lookups.</returns>
   [HttpPost("income-treatment/lookup")]
   [RequireRole(MaintenanceRoles.IncomeTreatments.View)]
-  public Task<IReadOnlyList<IncomeTreatmentLookup>> GetIncomeTreatmentLookups()
+  public Task<List<IncomeTreatmentLookup>> GetIncomeTreatmentLookups()
   {
     return this.maintenanceQueryService.GetIncomeTreatmentLookupsAsync();
   }
@@ -381,7 +381,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of country lookups.</returns>
   [HttpPost("country/lookup")]
   [RequireRole(MaintenanceRoles.Countries.View)]
-  public Task<IReadOnlyList<CountryLookup>> GetCountryLookups()
+  public Task<List<CountryLookup>> GetCountryLookups()
   {
     return this.maintenanceQueryService.GetCountryLookupsAsync();
   }
@@ -395,7 +395,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of province lookups.</returns>
   [HttpPost("province/lookup")]
   [RequireRole(MaintenanceRoles.Provinces.View)]
-  public Task<IReadOnlyList<ProvinceLookup>> GetProvinceLookups([FromQuery] int? countryId = null)
+  public Task<List<ProvinceLookup>> GetProvinceLookups([FromQuery] int? countryId = null)
   {
     return this.maintenanceQueryService.GetProvinceLookupsAsync(countryId);
   }
@@ -408,7 +408,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of region lookups.</returns>
   [HttpPost("region/lookup")]
   [RequireRole(MaintenanceRoles.Regions.View)]
-  public Task<IReadOnlyList<RegionLookup>> GetRegionLookups()
+  public Task<List<RegionLookup>> GetRegionLookups()
   {
     return this.maintenanceQueryService.GetRegionLookupsAsync();
   }
@@ -421,7 +421,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of language lookups.</returns>
   [HttpPost("language/lookup")]
   [RequireRole(MaintenanceRoles.Languages.View)]
-  public Task<IReadOnlyList<LanguageLookup>> GetLanguageLookups()
+  public Task<List<LanguageLookup>> GetLanguageLookups()
   {
     return this.maintenanceQueryService.GetLanguageLookupsAsync();
   }
@@ -434,7 +434,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of strategy lookups.</returns>
   [HttpPost("strategy/lookup")]
   [RequireRole(MaintenanceRoles.Strategies.View)]
-  public Task<IReadOnlyList<StrategyLookup>> GetStrategyLookups()
+  public Task<List<StrategyLookup>> GetStrategyLookups()
   {
     return this.maintenanceQueryService.GetStrategyLookupsAsync();
   }
@@ -447,7 +447,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of communication type lookups.</returns>
   [HttpPost("communication-type/lookup")]
   [RequireRole(MaintenanceRoles.CommunicationTypes.View)]
-  public Task<IReadOnlyList<CommunicationTypeLookup>> GetCommunicationTypeLookups()
+  public Task<List<CommunicationTypeLookup>> GetCommunicationTypeLookups()
   {
     return this.maintenanceQueryService.GetCommunicationTypeLookupsAsync();
   }
@@ -460,7 +460,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of communication preference type lookups.</returns>
   [HttpPost("communication-preference-type/lookup")]
   [RequireRole(MaintenanceRoles.CommunicationPreferenceTypes.View)]
-  public Task<IReadOnlyList<CommunicationPreferenceTypeLookup>> GetCommunicationPreferenceTypeLookups()
+  public Task<List<CommunicationPreferenceTypeLookup>> GetCommunicationPreferenceTypeLookups()
   {
     return this.maintenanceQueryService.GetCommunicationPreferenceTypeLookupsAsync();
   }
@@ -473,7 +473,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of allowed communication preference type lookups.</returns>
   [HttpPost("allowed-communication-preference-type/lookup")]
   [RequireRole(MaintenanceRoles.AllowedCommunicationPreferenceTypes.View)]
-  public Task<IReadOnlyList<AllowedCommunicationPreferenceTypeLookup>> GetAllowedCommunicationPreferenceTypeLookups()
+  public Task<List<AllowedCommunicationPreferenceTypeLookup>> GetAllowedCommunicationPreferenceTypeLookups()
   {
     return this.maintenanceQueryService.GetAllowedCommunicationPreferenceTypeLookupsAsync();
   }
@@ -486,7 +486,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of document type lookups.</returns>
   [HttpPost("document-type/lookup")]
   [RequireRole(MaintenanceRoles.DocumentTypes.View)]
-  public Task<IReadOnlyList<DocumentTypeLookup>> GetDocumentTypeLookups()
+  public Task<List<DocumentTypeLookup>> GetDocumentTypeLookups()
   {
     return this.maintenanceQueryService.GetDocumentTypeLookupsAsync();
   }
@@ -499,7 +499,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of document rejection reason lookups.</returns>
   [HttpPost("document-rejection-reason/lookup")]
   [RequireRole(MaintenanceRoles.DocumentRejectionReasons.View)]
-  public Task<IReadOnlyList<DocumentRejectionReasonLookup>> GetDocumentRejectionReasonLookups()
+  public Task<List<DocumentRejectionReasonLookup>> GetDocumentRejectionReasonLookups()
   {
     return this.maintenanceQueryService.GetDocumentRejectionReasonLookupsAsync();
   }
@@ -510,9 +510,9 @@ public class MaintenanceQueryController(
   /// Gets all maintenance doc type lookups.
   /// </summary>
   /// <returns>A list of maintenance doc type lookups.</returns>
-  [HttpPost("maintenance-doc-type/lookup")]
+  [HttpPost("doc-type/lookup")]
   [RequireRole(MaintenanceRoles.MaintenanceDocTypes.View)]
-  public Task<IReadOnlyList<MaintenanceDocTypeLookup>> GetMaintenanceDocTypeLookups()
+  public Task<List<MaintenanceDocTypeLookup>> GetMaintenanceDocTypeLookups()
   {
     return this.maintenanceQueryService.GetMaintenanceDocTypeLookupsAsync();
   }
@@ -524,9 +524,9 @@ public class MaintenanceQueryController(
   /// </summary>
   /// <param name="maintenanceDocTypeId">Optional maintenance doc type ID filter.</param>
   /// <returns>A list of maintenance document lookups.</returns>
-  [HttpPost("maintenance-document/lookup")]
+  [HttpPost("site-document/lookup")]
   [RequireRole(MaintenanceRoles.MaintenanceDocuments.View)]
-  public Task<IReadOnlyList<MaintenanceDocumentLookup>> GetMaintenanceDocumentLookups([FromQuery] int? maintenanceDocTypeId = null)
+  public Task<List<MaintenanceDocumentLookup>> GetMaintenanceDocumentLookups([FromQuery] int? maintenanceDocTypeId = null)
   {
     return this.maintenanceQueryService.GetMaintenanceDocumentLookupsAsync(maintenanceDocTypeId);
   }
@@ -540,7 +540,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of FAQ lookups.</returns>
   [HttpPost("faq/lookup")]
   [RequireRole(MaintenanceRoles.FAQs.View)]
-  public Task<IReadOnlyList<FaqLookup>> GetFaqLookups([FromQuery] bool activeOnly = true)
+  public Task<List<FaqLookup>> GetFaqLookups([FromQuery] bool activeOnly = true)
   {
     return this.maintenanceQueryService.GetFaqLookupsAsync(activeOnly);
   }
@@ -553,7 +553,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of call type lookups.</returns>
   [HttpPost("call-type/lookup")]
   [RequireRole(MaintenanceRoles.CallTypes.View)]
-  public Task<IReadOnlyList<CallTypeLookup>> GetCallTypeLookups()
+  public Task<List<CallTypeLookup>> GetCallTypeLookups()
   {
     return this.maintenanceQueryService.GetCallTypeLookupsAsync();
   }
@@ -566,7 +566,7 @@ public class MaintenanceQueryController(
   /// <returns>A list of debit order frequency lookups.</returns>
   [HttpPost("debit-order-frequency/lookup")]
   [RequireRole(MaintenanceRoles.DebitOrderFrequencies.View)]
-  public Task<IReadOnlyList<DebitOrderFrequencyLookup>> GetDebitOrderFrequencyLookups()
+  public Task<List<DebitOrderFrequencyLookup>> GetDebitOrderFrequencyLookups()
   {
     return this.maintenanceQueryService.GetDebitOrderFrequencyLookupsAsync();
   }

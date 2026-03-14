@@ -73,26 +73,26 @@ public class CallCentreQueryService(
     string term = searchTerm.Trim();
 
     var investors = await investorsDbContext.Investors
-      .Include(i => i.InvestorStatus)
-      .Where(i =>
-        (i.FirstNames + " " + i.Surname).Contains(term) ||
-        (i.IDNumber != null && i.IDNumber.Contains(term)) ||
-        (i.EmailAddress != null && i.EmailAddress.Contains(term)) ||
-        (i.CellphoneNo != null && i.CellphoneNo.Contains(term)))
+      .Include(investor => investor.InvestorStatus)
+      .Where(investor =>
+        (investor.FirstNames + " " + investor.Surname).Contains(term) ||
+        (investor.IDNumber != null && investor.IDNumber.Contains(term)) ||
+        (investor.EmailAddress != null && investor.EmailAddress.Contains(term)) ||
+        (investor.CellphoneNo != null && investor.CellphoneNo.Contains(term)))
       .Take(50)
       .ToListAsync()
       .ConfigureAwait(false);
 
-    return investors.Select(i => new InvestorSearchResultDto
+    return investors.Select(investor => new InvestorSearchResultDto
     {
-      InvestorId = i.InvestorId,
-      FirstName = i.FirstNames,
-      Surname = i.Surname,
-      IDNo = i.IDNumber,
-      EmailAddress = i.EmailAddress,
-      CellNo = i.CellphoneNo,
-      InvestorStatusId = i.InvestorStatusId,
-      InvestorStatusName = i.InvestorStatus?.InvestorStatusName ?? string.Empty,
+      InvestorId = investor.InvestorId,
+      FirstName = investor.FirstNames,
+      Surname = investor.Surname,
+      IDNo = investor.IDNumber,
+      EmailAddress = investor.EmailAddress,
+      CellNo = investor.CellphoneNo,
+      InvestorStatusId = investor.InvestorStatusId,
+      InvestorStatusName = investor.InvestorStatus?.InvestorStatusName ?? string.Empty,
     }).ToList();
   }
 
@@ -100,25 +100,25 @@ public class CallCentreQueryService(
   public async Task<List<InvestorHistoryDto>> GetPendingInvestorChangesAsync()
   {
     var pending = await investorsDbContext.InvestorHistories
-      .Include(h => h.Investor)
-      .Include(h => h.ChangedByUser)
-      .Where(h => h.ChangeStatus == ChangeStatusPending)
-      .OrderByDescending(h => h.CreateDateTime)
+      .Include(history => history.Investor)
+      .Include(history => history.ChangedByUser)
+      .Where(history => history.ChangeStatus == ChangeStatusPending)
+      .OrderByDescending(history => history.CreateDateTime)
       .ToListAsync()
       .ConfigureAwait(false);
 
-    return pending.Select(h => new InvestorHistoryDto
+    return pending.Select(history => new InvestorHistoryDto
     {
-      InvestorHistoryId = h.InvestorHistoryId,
-      InvestorId = h.InvestorId,
-      InvestorName = h.Investor != null
-        ? $"{h.Investor.FirstNames} {h.Investor.Surname}"
+      InvestorHistoryId = history.InvestorHistoryId,
+      InvestorId = history.InvestorId,
+      InvestorName = history.Investor != null
+        ? $"{history.Investor.FirstNames} {history.Investor.Surname}"
         : string.Empty,
-      ChangedByName = h.ChangedByUser != null
-        ? $"{h.ChangedByUser.FirstName} {h.ChangedByUser.LastName}"
+      ChangedByName = history.ChangedByUser != null
+        ? $"{history.ChangedByUser.FirstName} {history.ChangedByUser.LastName}"
         : string.Empty,
-      CreateDateTime = h.CreateDateTime,
-      ChangeStatus = h.ChangeStatus,
+      CreateDateTime = history.CreateDateTime,
+      ChangeStatus = history.ChangeStatus,
     }).ToList();
   }
 
@@ -126,7 +126,7 @@ public class CallCentreQueryService(
   public async Task<List<InvestorChangeDetailDto>> GetInvestorChangeDetailsAsync(int investorHistoryId)
   {
     var history = await investorsDbContext.InvestorHistories
-      .FirstOrDefaultAsync(h => h.InvestorHistoryId == investorHistoryId)
+      .FirstOrDefaultAsync(investorHistory => investorHistory.InvestorHistoryId == investorHistoryId)
       .ConfigureAwait(false);
 
     if (history == null || !history.InvestorId.HasValue)
@@ -135,8 +135,8 @@ public class CallCentreQueryService(
     }
 
     var investor = await investorsDbContext.Investors
-      .Include(i => i.Province)
-      .FirstOrDefaultAsync(i => i.InvestorId == history.InvestorId.Value)
+      .Include(inv => inv.Province)
+      .FirstOrDefaultAsync(inv => inv.InvestorId == history.InvestorId.Value)
       .ConfigureAwait(false);
 
     if (investor == null)
@@ -152,10 +152,10 @@ public class CallCentreQueryService(
   {
     // Non-banking documents where the investor's corresponding FICA status is still null/pending.
     var docs = await investorsDbContext.InvestorDocuments
-      .Include(d => d.Investor)
-      .Include(d => d.DocumentType)
-      .Where(d => d.DocumentType != null && !d.DocumentType.BankingDocumentInd)
-      .OrderByDescending(d => d.ModifiedOn)
+      .Include(document => document.Investor)
+      .Include(document => document.DocumentType)
+      .Where(document => document.DocumentType != null && !document.DocumentType.BankingDocumentInd)
+      .OrderByDescending(document => document.ModifiedOn)
       .ToListAsync()
       .ConfigureAwait(false);
 
@@ -201,30 +201,30 @@ public class CallCentreQueryService(
   public async Task<List<BankingDocAuthorisationDto>> GetPendingBankingAuthorisationsAsync()
   {
     var docs = await investorsDbContext.InvestorBankDetailDocuments
-      .Include(d => d.InvestorBankDetail)
-        .ThenInclude(bd => bd!.Investor)
-      .Include(d => d.DocumentType)
-      .Where(d => d.InvestorBankDetail != null
-        && d.InvestorBankDetail.BankDetailAuthorisedDate == null)
-      .OrderByDescending(d => d.ModifiedOn)
+      .Include(document => document.InvestorBankDetail)
+        .ThenInclude(bankDetail => bankDetail!.Investor)
+      .Include(document => document.DocumentType)
+      .Where(document => document.InvestorBankDetail != null
+        && document.InvestorBankDetail.BankDetailAuthorisedDate == null)
+      .OrderByDescending(document => document.ModifiedOn)
       .ToListAsync()
       .ConfigureAwait(false);
 
-    return docs.Select(d => new BankingDocAuthorisationDto
+    return docs.Select(document => new BankingDocAuthorisationDto
     {
-      InvestorBankDetailDocumentId = d.InvestorBankDetailDocumentId,
-      InvestorBankDetailId = d.InvestorBankDetailId,
-      InvestorId = d.InvestorBankDetail?.InvestorId ?? 0,
-      InvestorName = d.InvestorBankDetail?.Investor != null
-        ? $"{d.InvestorBankDetail.Investor.FirstNames} {d.InvestorBankDetail.Investor.Surname}"
+      InvestorBankDetailDocumentId = document.InvestorBankDetailDocumentId,
+      InvestorBankDetailId = document.InvestorBankDetailId,
+      InvestorId = document.InvestorBankDetail?.InvestorId ?? 0,
+      InvestorName = document.InvestorBankDetail?.Investor != null
+        ? $"{document.InvestorBankDetail.Investor.FirstNames} {document.InvestorBankDetail.Investor.Surname}"
         : string.Empty,
       BankName = string.Empty, // Bank name requires Maintenance context lookup.
-      AccountNo = d.InvestorBankDetail?.AccountNo ?? string.Empty,
-      DocumentTypeName = d.DocumentType?.DocumentTypeName ?? string.Empty,
-      DocumentName = d.DocumentName,
-      ModifiedBy = d.ModifiedBy,
+      AccountNo = document.InvestorBankDetail?.AccountNo ?? string.Empty,
+      DocumentTypeName = document.DocumentType?.DocumentTypeName ?? string.Empty,
+      DocumentName = document.DocumentName,
+      ModifiedBy = document.ModifiedBy,
       UploadedByName = string.Empty,
-      ModifiedOn = d.ModifiedOn,
+      ModifiedOn = document.ModifiedOn,
     }).ToList();
   }
 

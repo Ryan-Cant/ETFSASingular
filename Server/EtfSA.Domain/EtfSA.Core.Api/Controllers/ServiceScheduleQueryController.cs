@@ -30,7 +30,7 @@ public class ServiceScheduleQueryController(
   /// <summary>Returns a single server program by ID.</summary>
   [HttpGet("{id:int}")]
   [RequireRole(CoreRoles.ServiceSchedule.View)]
-  public async Task<ActionResult<ServerProgramDto>> GetProgram(int id)
+  public async Task<ActionResult<ServerProgramDto>> GetProgram([FromRoute] int id)
   {
     var program = await queryService.GetProgramAsync(id).ConfigureAwait(false);
     if (program == null)
@@ -42,7 +42,7 @@ public class ServiceScheduleQueryController(
   /// <summary>Returns the most recent log entries for a server program.</summary>
   [HttpGet("{id:int}/logs")]
   [RequireRole(CoreRoles.ServiceSchedule.View)]
-  public async Task<ActionResult<List<ServerProgramLogDto>>> GetLogs(int id)
+  public async Task<ActionResult<List<ServerProgramLogDto>>> GetLogs([FromRoute] int id)
   {
     var logs = await queryService.GetProgramLogsAsync(id).ConfigureAwait(false);
     return Ok(logs);

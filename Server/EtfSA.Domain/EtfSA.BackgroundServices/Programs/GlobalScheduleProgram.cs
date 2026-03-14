@@ -93,14 +93,14 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
     CancellationToken ct)
   {
     var batches = await tradesDb.TradeBatches
-      .Include(b => b.TradeType)
-      .Include(b => b.PaymentMethod)
-      .Include(b => b.TradeRequests)
-        .ThenInclude(r => r.Instrument!)
-          .ThenInclude(i => i.InvestableType)
-      .Where(b => b.SubmittedDateTime == null
-               && b.CancelledDateTime == null
-               && b.TradeType!.TradeTypeName == "Purchase")
+      .Include(tradeBatch => tradeBatch.TradeType)
+      .Include(tradeBatch => tradeBatch.PaymentMethod)
+      .Include(tradeBatch => tradeBatch.TradeRequests)
+        .ThenInclude(tradeRequest => tradeRequest.Instrument!)
+          .ThenInclude(instrument => instrument.InvestableType)
+      .Where(tradeBatch => tradeBatch.SubmittedDateTime == null
+               && tradeBatch.CancelledDateTime == null
+               && tradeBatch.TradeType!.TradeTypeName == "Purchase")
       .ToListAsync(ct).ConfigureAwait(false);
 
     if (batches.Count == 0)
@@ -108,18 +108,18 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
       return;
     }
 
-    var portfolioIds = batches.Select(b => b.PortfolioId).Distinct().ToList();
+    var portfolioIds = batches.Select(tradeBatch => tradeBatch.PortfolioId).Distinct().ToList();
     var portfolios = await investorsDb.Portfolios
-      .Include(p => p.Investor!)
-        .ThenInclude(i => i.BankDetails)
-          .ThenInclude(bd => bd.Bank)
-      .Include(p => p.Investor!)
-        .ThenInclude(i => i.BankDetails)
-          .ThenInclude(bd => bd.BankAccountType)
-      .Where(p => portfolioIds.Contains(p.PortfolioId))
+      .Include(portfolio => portfolio.Investor!)
+        .ThenInclude(investor => investor.BankDetails)
+          .ThenInclude(bankDetail => bankDetail.Bank)
+      .Include(portfolio => portfolio.Investor!)
+        .ThenInclude(investor => investor.BankDetails)
+          .ThenInclude(bankDetail => bankDetail.BankAccountType)
+      .Where(portfolio => portfolioIds.Contains(portfolio.PortfolioId))
       .ToListAsync(ct).ConfigureAwait(false);
 
-    var portfolioMap = portfolios.ToDictionary(p => p.PortfolioId);
+    var portfolioMap = portfolios.ToDictionary(portfolio => portfolio.PortfolioId);
 
     int submitted = 0;
 
@@ -177,7 +177,7 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
         {
           // One submission with percentage splits per instrument.
           var requests = batch.TradeRequests.ToList();
-          var totalAmount = requests.Sum(r => r.Amount);
+          var totalAmount = requests.Sum(tradeRequest => tradeRequest.Amount);
 
           if (totalAmount == 0m)
           {
@@ -186,13 +186,13 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
           }
 
           var rawSplits = requests.ToDictionary(
-            r => r.TradeRequestId,
-            r => Math.Round(r.Amount / totalAmount * 100m, 2));
+            tradeRequest => tradeRequest.TradeRequestId,
+            tradeRequest => Math.Round(tradeRequest.Amount / totalAmount * 100m, 2));
 
           var normalizedSplits = NormalizeSplitsTo100(rawSplits);
 
           var investableSelections = BuildInvestableSelections(
-            requests.Select(r => (r.Instrument!, normalizedSplits[r.TradeRequestId])));
+            requests.Select(tradeRequest => (tradeRequest.Instrument!, normalizedSplits[tradeRequest.TradeRequestId])));
 
           var request = BuildLumpSumRequest(
             portfolio.ContractNumber,
@@ -206,8 +206,8 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
             .PostAsync<TauLinksResponse>("/rest/instructions/lump_sum_contributions", request, MediaTypeLumpSum, ct)
             .ConfigureAwait(false);
 
-          var selfLink = linksResponse?.Links.FirstOrDefault(l => l.Rel == "self")?.Href;
-          var submitHref = linksResponse?.Links.FirstOrDefault(l => l.Rel == "submit_request")?.Href;
+          var selfLink = linksResponse?.Links.FirstOrDefault(link => link.Rel == "self")?.Href;
+          var submitHref = linksResponse?.Links.FirstOrDefault(link => link.Rel == "submit_request")?.Href;
 
           if (!string.IsNullOrEmpty(submitHref))
           {
@@ -255,8 +255,8 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
               .PostAsync<TauLinksResponse>("/rest/instructions/lump_sum_contributions", request, MediaTypeLumpSum, ct)
               .ConfigureAwait(false);
 
-            var selfLink = linksResponse?.Links.FirstOrDefault(l => l.Rel == "self")?.Href;
-            var submitHref = linksResponse?.Links.FirstOrDefault(l => l.Rel == "submit_request")?.Href;
+            var selfLink = linksResponse?.Links.FirstOrDefault(link => link.Rel == "self")?.Href;
+            var submitHref = linksResponse?.Links.FirstOrDefault(link => link.Rel == "submit_request")?.Href;
 
             if (!string.IsNullOrEmpty(submitHref))
             {
@@ -307,13 +307,13 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
     CancellationToken ct)
   {
     var batches = await tradesDb.TradeBatches
-      .Include(b => b.TradeType)
-      .Include(b => b.TradeRequests)
-        .ThenInclude(r => r.Instrument!)
-          .ThenInclude(i => i.InvestableType)
-      .Where(b => b.SubmittedDateTime == null
-               && b.CancelledDateTime == null
-               && b.TradeType!.TradeTypeName == "Withdrawal")
+      .Include(tradeBatch => tradeBatch.TradeType)
+      .Include(tradeBatch => tradeBatch.TradeRequests)
+        .ThenInclude(tradeRequest => tradeRequest.Instrument!)
+          .ThenInclude(instrument => instrument.InvestableType)
+      .Where(tradeBatch => tradeBatch.SubmittedDateTime == null
+               && tradeBatch.CancelledDateTime == null
+               && tradeBatch.TradeType!.TradeTypeName == "Withdrawal")
       .ToListAsync(ct).ConfigureAwait(false);
 
     if (batches.Count == 0)
@@ -321,18 +321,18 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
       return;
     }
 
-    var portfolioIds = batches.Select(b => b.PortfolioId).Distinct().ToList();
+    var portfolioIds = batches.Select(tradeBatch => tradeBatch.PortfolioId).Distinct().ToList();
     var portfolios = await investorsDb.Portfolios
-      .Include(p => p.Investor!)
-        .ThenInclude(i => i.BankDetails)
-          .ThenInclude(bd => bd.Bank)
-      .Include(p => p.Investor!)
-        .ThenInclude(i => i.BankDetails)
-          .ThenInclude(bd => bd.BankAccountType)
-      .Where(p => portfolioIds.Contains(p.PortfolioId))
+      .Include(portfolio => portfolio.Investor!)
+        .ThenInclude(investor => investor.BankDetails)
+          .ThenInclude(bankDetail => bankDetail.Bank)
+      .Include(portfolio => portfolio.Investor!)
+        .ThenInclude(investor => investor.BankDetails)
+          .ThenInclude(bankDetail => bankDetail.BankAccountType)
+      .Where(portfolio => portfolioIds.Contains(portfolio.PortfolioId))
       .ToListAsync(ct).ConfigureAwait(false);
 
-    var portfolioMap = portfolios.ToDictionary(p => p.PortfolioId);
+    var portfolioMap = portfolios.ToDictionary(portfolio => portfolio.PortfolioId);
 
     int submitted = 0;
 
@@ -378,7 +378,7 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
 
         // Determine if all sells are from a model portfolio.
         var investableTypeName = requests
-          .Select(r => r.Instrument?.InvestableType?.InvestableTypeName?.ToLowerInvariant())
+          .Select(tradeRequest => tradeRequest.Instrument?.InvestableType?.InvestableTypeName?.ToLowerInvariant())
           .Distinct()
           .SingleOrDefault();
 
@@ -394,7 +394,7 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
           {
             var modelInstrument = tr.Instrument!;
             var portfolio_entries = availableResponse?.PortfolioValues?.Elements?
-              .Where(e => e.PortfolioName == modelInstrument.InstrumentName)
+              .Where(portfolioValue => portfolioValue.PortfolioName == modelInstrument.InstrumentName)
               .ToList() ?? [];
 
             foreach (var entry in portfolio_entries)
@@ -437,7 +437,7 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
         else
         {
           // Regular instruments — amount-based sells.
-          foreach (var tr in requests.Where(r => r.NoOfUnits == 0))
+          foreach (var tr in requests.Where(tradeRequest => tradeRequest.NoOfUnits == 0))
           {
             var instrument = tr.Instrument!;
             var node = GetInstrumentTauNode(instrument);
@@ -456,7 +456,7 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
           }
 
           // Unit-based sells.
-          foreach (var tr in requests.Where(r => r.NoOfUnits != 0))
+          foreach (var tr in requests.Where(tradeRequest => tradeRequest.NoOfUnits != 0))
           {
             var instrument = tr.Instrument!;
             var node = GetInstrumentTauNode(instrument);
@@ -503,8 +503,8 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
           .PostAsync<TauLinksResponse>("/rest/instructions/withdrawals", withdrawalRequest, MediaTypeWithdrawal, ct)
           .ConfigureAwait(false);
 
-        var selfLink = linksResponse?.Links.FirstOrDefault(l => l.Rel == "self")?.Href;
-        var submitHref = linksResponse?.Links.FirstOrDefault(l => l.Rel == "submit_request")?.Href;
+        var selfLink = linksResponse?.Links.FirstOrDefault(link => link.Rel == "self")?.Href;
+        var submitHref = linksResponse?.Links.FirstOrDefault(link => link.Rel == "submit_request")?.Href;
 
         if (!string.IsNullOrEmpty(submitHref))
         {
@@ -556,13 +556,13 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
     CancellationToken ct)
   {
     var batches = await tradesDb.TradeBatches
-      .Include(b => b.TradeType)
-      .Include(b => b.TradeRequests)
-        .ThenInclude(r => r.Instrument!)
-          .ThenInclude(i => i.InvestableType)
-      .Where(b => b.SubmittedDateTime == null
-               && b.CancelledDateTime == null
-               && b.TradeType!.TradeTypeName == "Switch")
+      .Include(tradeBatch => tradeBatch.TradeType)
+      .Include(tradeBatch => tradeBatch.TradeRequests)
+        .ThenInclude(tradeRequest => tradeRequest.Instrument!)
+          .ThenInclude(instrument => instrument.InvestableType)
+      .Where(tradeBatch => tradeBatch.SubmittedDateTime == null
+               && tradeBatch.CancelledDateTime == null
+               && tradeBatch.TradeType!.TradeTypeName == "Switch")
       .ToListAsync(ct).ConfigureAwait(false);
 
     if (batches.Count == 0)
@@ -570,12 +570,12 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
       return;
     }
 
-    var portfolioIds = batches.Select(b => b.PortfolioId).Distinct().ToList();
+    var portfolioIds = batches.Select(tradeBatch => tradeBatch.PortfolioId).Distinct().ToList();
     var portfolios = await investorsDb.Portfolios
-      .Where(p => portfolioIds.Contains(p.PortfolioId))
+      .Where(portfolio => portfolioIds.Contains(portfolio.PortfolioId))
       .ToListAsync(ct).ConfigureAwait(false);
 
-    var portfolioMap = portfolios.ToDictionary(p => p.PortfolioId);
+    var portfolioMap = portfolios.ToDictionary(portfolio => portfolio.PortfolioId);
 
     int submitted = 0;
 
@@ -595,8 +595,8 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
         }
 
         var requests = batch.TradeRequests.ToList();
-        var buyRequests = requests.Where(r => r.Amount > 0).ToList();
-        var sellRequests = requests.Where(r => r.Amount <= 0 || r.NoOfUnits < 0).ToList();
+        var buyRequests = requests.Where(tradeRequest => tradeRequest.Amount > 0).ToList();
+        var sellRequests = requests.Where(tradeRequest => tradeRequest.Amount <= 0 || tradeRequest.NoOfUnits < 0).ToList();
 
         if (buyRequests.Count == 0 || sellRequests.Count == 0)
         {
@@ -605,7 +605,7 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
         }
 
         // Build buy percentage splits (normalised to 100).
-        var totalBuyAmount = buyRequests.Sum(r => r.Amount);
+        var totalBuyAmount = buyRequests.Sum(tradeRequest => tradeRequest.Amount);
 
         if (totalBuyAmount == 0m)
         {
@@ -614,18 +614,18 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
         }
 
         var rawBuySplits = buyRequests.ToDictionary(
-          r => r.TradeRequestId,
-          r => Math.Round(r.Amount / totalBuyAmount * 100m, 2));
+          tradeRequest => tradeRequest.TradeRequestId,
+          tradeRequest => Math.Round(tradeRequest.Amount / totalBuyAmount * 100m, 2));
         var buySplits = NormalizeSplitsTo100(rawBuySplits);
         var investableSelections = BuildInvestableSelections(
-          buyRequests.Select(r => (r.Instrument!, buySplits[r.TradeRequestId])));
+          buyRequests.Select(tradeRequest => (tradeRequest.Instrument!, buySplits[tradeRequest.TradeRequestId])));
 
         // Determine sell portfolio ID (persistent OID) from TAU.
         var sellPortfolioId = await GetSellPortfolioIdAsync(tauClient, portfolio.TauContractOid, ct).ConfigureAwait(false);
 
         // Determine sell investable type.
         var sellInvestableType = sellRequests
-          .Select(r => r.Instrument?.InvestableType?.InvestableTypeName?.ToLowerInvariant())
+          .Select(tradeRequest => tradeRequest.Instrument?.InvestableType?.InvestableTypeName?.ToLowerInvariant())
           .Distinct()
           .SingleOrDefault();
 
@@ -640,7 +640,7 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
             tauClient, portfolio.TauContractOid, ct).ConfigureAwait(false);
 
           var portfolio_entries = availableResponse?.PortfolioValues?.Elements?
-            .Where(e => e.PortfolioName == modelInstrument.InstrumentName)
+            .Where(portfolioValue => portfolioValue.PortfolioName == modelInstrument.InstrumentName)
             .ToList() ?? [];
 
           foreach (var entry in portfolio_entries)
@@ -682,7 +682,7 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
         else
         {
           // Regular instrument sells — amount-based.
-          foreach (var tr in sellRequests.Where(r => r.NoOfUnits == 0 && r.Amount < 0))
+          foreach (var tr in sellRequests.Where(tradeRequest => tradeRequest.NoOfUnits == 0 && tradeRequest.Amount < 0))
           {
             var instrument = tr.Instrument!;
             var node = GetInstrumentTauNode(instrument);
@@ -704,7 +704,7 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
           }
 
           // Unit-based sells.
-          foreach (var tr in sellRequests.Where(r => r.NoOfUnits < 0))
+          foreach (var tr in sellRequests.Where(tradeRequest => tradeRequest.NoOfUnits < 0))
           {
             var instrument = tr.Instrument!;
             var node = GetInstrumentTauNode(instrument);
@@ -737,8 +737,8 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
           .PostAsync<TauLinksResponse>("/rest/instructions/switches", switchRequest, MediaTypeSwitch, ct)
           .ConfigureAwait(false);
 
-        var selfLink = linksResponse?.Links.FirstOrDefault(l => l.Rel == "self")?.Href;
-        var submitHref = linksResponse?.Links.FirstOrDefault(l => l.Rel == "submit_request")?.Href;
+        var selfLink = linksResponse?.Links.FirstOrDefault(link => link.Rel == "self")?.Href;
+        var submitHref = linksResponse?.Links.FirstOrDefault(link => link.Rel == "submit_request")?.Href;
 
         if (!string.IsNullOrEmpty(submitHref))
         {
@@ -791,15 +791,15 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
   {
     // Step A: cancel active recurring contributions that have been ended locally.
     var toCancel = await tradesDb.RecurringTradeRequests
-      .Include(r => r.Portfolio)
-      .Where(r => r.EndDate != null && r.CancelSubmittedDateTime == null && r.SubmittedDateTime != null)
+      .Include(recurringTradeRequest => recurringTradeRequest.Portfolio)
+      .Where(recurringTradeRequest => recurringTradeRequest.EndDate != null && recurringTradeRequest.CancelSubmittedDateTime == null && recurringTradeRequest.SubmittedDateTime != null)
       .ToListAsync(ct).ConfigureAwait(false);
 
-    var cancelPortfolioIds = toCancel.Select(r => r.PortfolioId).Distinct().ToList();
+    var cancelPortfolioIds = toCancel.Select(recurringTradeRequest => recurringTradeRequest.PortfolioId).Distinct().ToList();
     var cancelPortfolios = await investorsDb.Portfolios
-      .Where(p => cancelPortfolioIds.Contains(p.PortfolioId))
+      .Where(portfolio => cancelPortfolioIds.Contains(portfolio.PortfolioId))
       .ToListAsync(ct).ConfigureAwait(false);
-    var cancelPortfolioMap = cancelPortfolios.ToDictionary(p => p.PortfolioId);
+    var cancelPortfolioMap = cancelPortfolios.ToDictionary(portfolio => portfolio.PortfolioId);
 
     foreach (var rtr in toCancel)
     {
@@ -831,11 +831,11 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
 
     // Step B: submit new recurring contributions.
     var toSubmit = await tradesDb.RecurringTradeRequests
-      .Include(r => r.DebitOrderFrequency)
-      .Include(r => r.RecurringTradeRequestDetails)
-        .ThenInclude(d => d.Instrument!)
-          .ThenInclude(i => i.InvestableType)
-      .Where(r => r.SubmittedDateTime == null && r.EndDate == null)
+      .Include(recurringTradeRequest => recurringTradeRequest.DebitOrderFrequency)
+      .Include(recurringTradeRequest => recurringTradeRequest.RecurringTradeRequestDetails)
+        .ThenInclude(detail => detail.Instrument!)
+          .ThenInclude(instrument => instrument.InvestableType)
+      .Where(recurringTradeRequest => recurringTradeRequest.SubmittedDateTime == null && recurringTradeRequest.EndDate == null)
       .ToListAsync(ct).ConfigureAwait(false);
 
     if (toSubmit.Count == 0)
@@ -843,18 +843,18 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
       return;
     }
 
-    var submitPortfolioIds = toSubmit.Select(r => r.PortfolioId).Distinct().ToList();
+    var submitPortfolioIds = toSubmit.Select(recurringTradeRequest => recurringTradeRequest.PortfolioId).Distinct().ToList();
     var submitPortfolios = await investorsDb.Portfolios
-      .Include(p => p.Investor!)
-        .ThenInclude(i => i.BankDetails)
-          .ThenInclude(bd => bd.Bank)
-      .Include(p => p.Investor!)
-        .ThenInclude(i => i.BankDetails)
-          .ThenInclude(bd => bd.BankAccountType)
-      .Where(p => submitPortfolioIds.Contains(p.PortfolioId))
+      .Include(portfolio => portfolio.Investor!)
+        .ThenInclude(investor => investor.BankDetails)
+          .ThenInclude(bankDetail => bankDetail.Bank)
+      .Include(portfolio => portfolio.Investor!)
+        .ThenInclude(investor => investor.BankDetails)
+          .ThenInclude(bankDetail => bankDetail.BankAccountType)
+      .Where(portfolio => submitPortfolioIds.Contains(portfolio.PortfolioId))
       .ToListAsync(ct).ConfigureAwait(false);
 
-    var submitPortfolioMap = submitPortfolios.ToDictionary(p => p.PortfolioId);
+    var submitPortfolioMap = submitPortfolios.ToDictionary(portfolio => portfolio.PortfolioId);
 
     int submitted = 0;
 
@@ -909,7 +909,7 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
         // Calculate the first future debit order day.
         var startDate = CalculateRecurringStartDate(rtr);
 
-        var totalAmount = details.Sum(d => d.Amount);
+        var totalAmount = details.Sum(detail => detail.Amount);
 
         if (totalAmount == 0m)
         {
@@ -918,12 +918,12 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
         }
 
         var rawSplits = details.ToDictionary(
-          d => d.RecurringTradeRequestDetailId,
-          d => Math.Round(d.Amount / totalAmount * 100m, 2));
+          detail => detail.RecurringTradeRequestDetailId,
+          detail => Math.Round(detail.Amount / totalAmount * 100m, 2));
         var normalizedSplits = NormalizeSplitsTo100(rawSplits);
 
         var investableSelections = BuildInvestableSelections(
-          details.Select(d => (d.Instrument!, normalizedSplits[d.RecurringTradeRequestDetailId])));
+          details.Select(detail => (detail.Instrument!, normalizedSplits[detail.RecurringTradeRequestDetailId])));
 
         var frequencyName = rtr.DebitOrderFrequency?.DebitOrderFrequencyName ?? "Monthly";
 
@@ -945,7 +945,7 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
           .PostAsync<TauLinksResponse>(path, recurringRequest, MediaTypeRecurring, ct)
           .ConfigureAwait(false);
 
-        var submitHref = linksResponse?.Links.FirstOrDefault(l => l.Rel == "submit_request")?.Href;
+        var submitHref = linksResponse?.Links.FirstOrDefault(link => link.Rel == "submit_request")?.Href;
         if (!string.IsNullOrEmpty(submitHref))
         {
           await tauClient.FollowLinkAsync(submitHref, ct).ConfigureAwait(false);
@@ -995,10 +995,10 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
     var optionsResponse = await tauClient.GetAsync<TauContractOptionsResponse>(optionsPath, ct).ConfigureAwait(false);
 
     var oid = optionsResponse?.PaymentMethodBankAccounts?.Elements?
-      .SelectMany(e => e.BankAccounts?.Elements ?? [])
-      .Where(ba => ba.Text?.Contains(bankDetail.AccountNo) == true)
-      .Select(ba => ba.AllIds?.FirstOrDefault()?.Split(':').ElementAtOrDefault(3))
-      .FirstOrDefault(id => id != null);
+      .SelectMany(paymentMethod => paymentMethod.BankAccounts?.Elements ?? [])
+      .Where(bankAccount => bankAccount.Text?.Contains(bankDetail.AccountNo) == true)
+      .Select(bankAccount => bankAccount.AllIds?.FirstOrDefault()?.Split(':').ElementAtOrDefault(3))
+      .FirstOrDefault(bankAccountId => bankAccountId != null);
 
     if (!string.IsNullOrEmpty(oid))
     {
@@ -1037,7 +1037,7 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
       .PostAsync<TauLinksResponse>("/rest/bank_accounts", bankAccountRequest, MediaTypeBankAccount, ct)
       .ConfigureAwait(false);
 
-    var submitHref = postLinksResponse?.Links.FirstOrDefault(l => l.Rel == "submit_request")?.Href;
+    var submitHref = postLinksResponse?.Links.FirstOrDefault(link => link.Rel == "submit_request")?.Href;
     if (string.IsNullOrEmpty(submitHref))
     {
       return null;
@@ -1060,14 +1060,14 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
   /// <summary>
   /// Fetches the aggregate portfolio available from TAU for model-portfolio split calculations.
   /// </summary>
-  private static async Task<TauPortfolioAvailableResponse?> GetAggregatePortfolioAvailableAsync(
+  private static Task<TauPortfolioAvailableResponse?> GetAggregatePortfolioAvailableAsync(
     ITauApiClient tauClient,
     string tauContractOid,
     CancellationToken ct)
   {
     var today = DateTime.UtcNow.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
     var path = $"/rest/contracts/urn:tau:persistent:{tauContractOid}:0/portfolio/available/?cash=Yes&date={today}";
-    return await tauClient.GetAsync<TauPortfolioAvailableResponse>(path, ct).ConfigureAwait(false);
+    return tauClient.GetAsync<TauPortfolioAvailableResponse>(path, ct);
   }
 
   /// <summary>
@@ -1083,7 +1083,7 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
     var response = await tauClient.GetAsync<TauPortfolioAvailableResponse>(path, ct).ConfigureAwait(false);
 
     return response?.PortfolioValues?.Elements?
-      .FirstOrDefault(e => e.PortfolioName == "Instruments")?
+      .FirstOrDefault(portfolioValue => portfolioValue.PortfolioName == "Instruments")?
       .PortfolioIdeal?.Id?.Split(':').ElementAtOrDefault(3);
   }
 
@@ -1100,7 +1100,7 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
       .GetAsync<TauContractModelResponse>($"/rest/contracts/urn:tau:persistent:{tauContractOid}:0", ct)
       .ConfigureAwait(false);
 
-    var recurringHref = contractModel?.Links?.FirstOrDefault(l => l.Rel == "all_recurring_contributions")?.Href;
+    var recurringHref = contractModel?.Links?.FirstOrDefault(link => link.Rel == "all_recurring_contributions")?.Href;
     if (string.IsNullOrEmpty(recurringHref))
     {
       return;
@@ -1108,13 +1108,13 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
 
     // Get the list of recurring contributions and find the active one (no end_date).
     var recurringList = await tauClient.GetAsync<TauRecurringContributionList>(recurringHref, ct).ConfigureAwait(false);
-    var active = recurringList?.Elements?.FirstOrDefault(e => string.IsNullOrEmpty(e.EndDate));
+    var active = recurringList?.Elements?.FirstOrDefault(element => string.IsNullOrEmpty(element.EndDate));
     if (active == null)
     {
       return;
     }
 
-    var terminateHref = active.Links?.FirstOrDefault(l => l.Rel == "terminate_v2")?.Href;
+    var terminateHref = active.Links?.FirstOrDefault(link => link.Rel == "terminate_v2")?.Href;
     if (string.IsNullOrEmpty(terminateHref))
     {
       return;
@@ -1143,7 +1143,7 @@ public class GlobalScheduleProgram : Infrastructure.ScheduledProgramBase
       .PostAsync<TauLinksResponse>(terminateHref, terminationBody, ct)
       .ConfigureAwait(false);
 
-    var submitHref = terminateLinksResponse?.Links.FirstOrDefault(l => l.Rel == "submit_request")?.Href;
+    var submitHref = terminateLinksResponse?.Links.FirstOrDefault(link => link.Rel == "submit_request")?.Href;
     if (!string.IsNullOrEmpty(submitHref))
     {
       await tauClient.FollowLinkAsync(submitHref, ct).ConfigureAwait(false);

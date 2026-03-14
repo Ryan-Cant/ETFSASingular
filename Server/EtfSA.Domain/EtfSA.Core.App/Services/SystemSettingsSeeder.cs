@@ -24,7 +24,7 @@ public static class SystemSettingsSeeder
     foreach (var (key, description, values) in defaults)
     {
       bool exists = await context.SystemSettings
-        .AnyAsync(s => s.SettingKey == key)
+        .AnyAsync(setting => setting.SettingKey == key)
         .ConfigureAwait(false);
 
       if (exists)
@@ -36,10 +36,10 @@ public static class SystemSettingsSeeder
       {
         SettingKey = key,
         Description = description,
-        SystemSettingValues = values.Select(v => new SystemSettingValue
+        SystemSettingValues = values.Select(settingValue => new SystemSettingValue
         {
-          Key = v.Key,
-          Value = v.Value,
+          Key = settingValue.Key,
+          Value = settingValue.Value,
         }).ToList(),
       };
 

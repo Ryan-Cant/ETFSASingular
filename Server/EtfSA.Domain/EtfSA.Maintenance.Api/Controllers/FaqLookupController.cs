@@ -10,7 +10,7 @@ using EtfSA.Maintenance.Models.Queries;
 /// <summary>
 /// Investor-facing endpoint for FAQ lookups.
 /// </summary>
-[Route("api/FAQ")]
+[Route("api/faq")]
 [ApiController]
 [AllowAnonymous]
 public class FaqLookupController(
@@ -24,6 +24,6 @@ public class FaqLookupController(
   /// </summary>
   /// <returns>The FAQ list.</returns>
   [HttpGet]
-  public Task<IReadOnlyList<FaqLookup>> GetFaqList()
+  public Task<List<FaqLookup>> GetFaqList()
     => this.maintenanceQueryService.GetFaqLookupsAsync(activeOnly: true);
 }

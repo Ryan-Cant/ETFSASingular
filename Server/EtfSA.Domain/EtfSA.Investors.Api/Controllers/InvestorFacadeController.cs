@@ -25,8 +25,8 @@ public class InvestorFacadeController(
   /// <summary>
   /// Gets an investor by ID with all related data.
   /// </summary>
-  [HttpGet("GetInvestor/{investorId}")]
-  public async Task<IActionResult> GetInvestor(int investorId)
+  [HttpGet("{investorId}")]
+  public async Task<IActionResult> GetInvestor([FromRoute] int investorId)
   {
     var investor = await investorQueryService.GetInvestorAsync(investorId).ConfigureAwait(false);
     if (investor == null)
@@ -40,7 +40,7 @@ public class InvestorFacadeController(
   /// <summary>
   /// Updates an investor.
   /// </summary>
-  [HttpPut("PutInvestor")]
+  [HttpPut]
   public async Task<ActionResult<ApiResponse>> PutInvestor([FromBody] Investor model)
   {
     var result = await investorCommandService.SaveInvestorAsync(model).ConfigureAwait(false);
@@ -50,7 +50,7 @@ public class InvestorFacadeController(
   /// <summary>
   /// Gets investor address details.
   /// </summary>
-  [HttpGet("get-investor-address-details")]
+  [HttpGet("address-details")]
   public async Task<IActionResult> GetInvestorAddressDetails([FromQuery] int investorId)
   {
     var investor = await investorQueryService.GetInvestorAsync(investorId).ConfigureAwait(false);
@@ -109,7 +109,7 @@ public class InvestorFacadeController(
   /// <summary>
   /// Updates investor identity document.
   /// </summary>
-  [HttpPost("investor-identity")]
+  [HttpPost("identity")]
   public async Task<IActionResult> UpdateIdentity([FromBody] UpdateIdentityCommand command)
   {
     await updateOrchestrationService.UpdateIdentityAsync(command).ConfigureAwait(false);
@@ -119,7 +119,7 @@ public class InvestorFacadeController(
   /// <summary>
   /// Sends a split OTP for cell number change.
   /// </summary>
-  [HttpPost("ChangeCellNo")]
+  [HttpPost("change-cell-no")]
   public async Task<ActionResult<ApiResponse>> ChangeCellNo(
     [FromQuery] string CellNo,
     [FromQuery] int investorId)
@@ -133,7 +133,7 @@ public class InvestorFacadeController(
   /// <summary>
   /// Verifies the split OTP and updates the cell number.
   /// </summary>
-  [HttpPost("VerifyCellNo/{investorId}")]
+  [HttpPost("verify-cell-no/{investorId}")]
   public async Task<ActionResult<ApiResponse>> VerifyCellNo(
     int investorId,
     [FromQuery] string OTP)
@@ -189,7 +189,7 @@ public class InvestorFacadeController(
   /// <summary>
   /// Marks investor as ready to invest.
   /// </summary>
-  [HttpPost("PutReadyToInvest")]
+  [HttpPost("ready-to-invest")]
   public async Task<ActionResult<ApiResponse>> PutReadyToInvest(
     [FromQuery] int investorId)
   {
@@ -202,8 +202,8 @@ public class InvestorFacadeController(
   /// <summary>
   /// Gets investor OTP details (email, cell, OTP method).
   /// </summary>
-  [HttpGet("GetInvestorOTPDetails/{investorId}")]
-  public async Task<IActionResult> GetInvestorOTPDetails(int investorId)
+  [HttpGet("otp-details/{investorId}")]
+  public async Task<IActionResult> GetInvestorOTPDetails([FromRoute] int investorId)
   {
     var investor = await investorQueryService.GetInvestorAsync(investorId).ConfigureAwait(false);
     if (investor == null)

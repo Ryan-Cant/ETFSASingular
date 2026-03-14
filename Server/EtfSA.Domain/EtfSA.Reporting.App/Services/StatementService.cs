@@ -37,7 +37,7 @@ public class StatementService(
     var portfolios = await investorQueryService.GetPortfoliosForInvestorAsync(investorId)
       .ConfigureAwait(false);
 
-    var portfolio = portfolios.FirstOrDefault(p => p.PortfolioTypeId == portfolioTypeId);
+    var portfolio = portfolios.FirstOrDefault(portfolioLookup => portfolioLookup.PortfolioTypeId == portfolioTypeId);
     if (portfolio == null)
     {
       throw new InvalidOperationException(

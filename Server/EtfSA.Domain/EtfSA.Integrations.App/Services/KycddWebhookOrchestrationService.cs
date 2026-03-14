@@ -173,7 +173,7 @@ public class KycddWebhookOrchestrationService(
 
     // Check for duplicate.
     bool exists = investor.BankDetails
-      .Any(b => b.AccountNo.Replace(" ", "") == accountNumber);
+      .Any(bankDtl => bankDtl.AccountNo.Replace(" ", "") == accountNumber);
     if (exists)
     {
       return;
@@ -314,7 +314,7 @@ public class KycddWebhookOrchestrationService(
 
       string accountNumber = tp.AccountNumber.Replace(" ", "");
       bool exists = investor.BankDetails
-        .Any(b => b.AccountNo.Replace(" ", "") == accountNumber);
+        .Any(bankDtl => bankDtl.AccountNo.Replace(" ", "") == accountNumber);
       if (exists)
       {
         continue;
@@ -407,7 +407,7 @@ public class KycddWebhookOrchestrationService(
         .FirstOrDefault(pt => pt.PortfolioTypeName.Contains(TaxFreePortfolioType,
           StringComparison.OrdinalIgnoreCase));
       if (taxFreeType != null &&
-        !investor.Portfolios.Any(p => p.PortfolioTypeId == taxFreeType.PortfolioTypeId))
+        !investor.Portfolios.Any(portfolio => portfolio.PortfolioTypeId == taxFreeType.PortfolioTypeId))
       {
         var portfolio = new Portfolio
         {
@@ -424,7 +424,7 @@ public class KycddWebhookOrchestrationService(
         .FirstOrDefault(pt => pt.PortfolioTypeName.Contains(DiscretionaryPortfolioType,
           StringComparison.OrdinalIgnoreCase));
       if (discretionaryType != null &&
-        !investor.Portfolios.Any(p => p.PortfolioTypeId == discretionaryType.PortfolioTypeId))
+        !investor.Portfolios.Any(portfolio => portfolio.PortfolioTypeId == discretionaryType.PortfolioTypeId))
       {
         var portfolio = new Portfolio
         {
@@ -475,7 +475,7 @@ public class KycddWebhookOrchestrationService(
       .GetLinksForInvestorAsync(investor.InvestorId)
       .ConfigureAwait(false);
 
-    bool alreadyLinked = links.Any(l => l.LinkedInvestorId == arInvestor.InvestorId);
+    bool alreadyLinked = links.Any(link => link.LinkedInvestorId == arInvestor.InvestorId);
     if (!alreadyLinked)
     {
       var link = new InvestorLink
@@ -590,7 +590,7 @@ public class KycddWebhookOrchestrationService(
   private static string? CombineAddress(string? line1, string? line2, string? suburb)
   {
     var parts = new[] { line1, line2, suburb }
-      .Where(p => !string.IsNullOrEmpty(p));
+      .Where(part => !string.IsNullOrEmpty(part));
     string combined = string.Join(", ", parts);
     return string.IsNullOrEmpty(combined) ? null : combined;
   }

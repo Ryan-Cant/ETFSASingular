@@ -455,7 +455,7 @@ export const maintenanceEntities: IMaintenanceEntityConfig[] = [
     ],
   },
   {
-    slug: 'maintenance-doc-type',
+    slug: 'doc-type',
     displayName: 'Maintenance Doc Types',
     idField: 'maintenanceDocTypeId',
     columns: [
@@ -469,7 +469,7 @@ export const maintenanceEntities: IMaintenanceEntityConfig[] = [
     ],
   },
   {
-    slug: 'maintenance-document',
+    slug: 'site-document',
     displayName: 'Maintenance Documents',
     idField: 'maintenanceDocumentId',
     columns: [

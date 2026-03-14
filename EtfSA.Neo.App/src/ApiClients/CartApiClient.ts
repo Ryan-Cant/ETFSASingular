@@ -38,19 +38,19 @@ export default class CartApiClient extends Data.ReadApiClient<Cart, string> impl
     }
 
     public getCart(portfolioID: number): AxiosPromise<Model.PlainTrackedObject<Cart>> {
-        return this.axios.get(`${this.apiPath}/GetCart?portfolioID=${portfolioID}`);
+        return this.axios.get(`${this.apiPath}?portfolioID=${portfolioID}`);
     }
 
     public putCart(cart: Model.PartialPlainObject<Cart>): AxiosPromise {
-        return this.axios.put(`${this.apiPath}/PutCart`, cart);
+        return this.axios.put(`${this.apiPath}`, cart);
     }
 
     public deleteCartDetail(portfolioID: number, instrumentID: number | null): AxiosPromise {
-        return this.axios.post(`${this.apiPath}/DeleteCartDetail?portfolioID=${portfolioID}&instrumentID=${instrumentID}`);
+        return this.axios.post(`${this.apiPath}/remove-detail?portfolioID=${portfolioID}&instrumentID=${instrumentID}`);
     }
 
     public getCartDetailLookup(portfolioID: number): AxiosPromise<Array<Model.PlainObject<CartDetailLookup>>> {
-        return this.axios.get(`${this.apiPath}/GetCartDetailLookup?portfolioID=${portfolioID}`);
+        return this.axios.get(`${this.apiPath}/detail-lookup?portfolioID=${portfolioID}`);
     }
 
     // Client only properties / methods

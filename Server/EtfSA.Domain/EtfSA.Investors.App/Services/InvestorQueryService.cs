@@ -152,24 +152,22 @@ public class InvestorQueryService(
   }
 
   /// <inheritdoc/>
-  public async Task<InvestorDocument?> GetLatestInvestorDocumentByTypeAsync(
+  public Task<InvestorDocument?> GetLatestInvestorDocumentByTypeAsync(
     int investorId, int documentTypeId)
   {
-    return await this.investorsDbContext.InvestorDocuments
+    return this.investorsDbContext.InvestorDocuments
       .Where(id => id.InvestorId == investorId && id.DocumentTypeId == documentTypeId)
       .OrderByDescending(id => id.InvestorDocumentId)
-      .FirstOrDefaultAsync()
-      .ConfigureAwait(false);
+      .FirstOrDefaultAsync();
   }
 
   /// <inheritdoc/>
-  public async Task<InvestorDocument?> GetInvestorDocumentByDocumentIdAsync(
+  public Task<InvestorDocument?> GetInvestorDocumentByDocumentIdAsync(
     int investorId, int documentId)
   {
-    return await this.investorsDbContext.InvestorDocuments
+    return this.investorsDbContext.InvestorDocuments
       .Where(id => id.InvestorId == investorId && id.DocumentId == documentId)
-      .FirstOrDefaultAsync()
-      .ConfigureAwait(false);
+      .FirstOrDefaultAsync();
   }
 
   /// <inheritdoc/>
@@ -290,10 +288,10 @@ public class InvestorQueryService(
   }
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<PoliticalSensitivityLookup>> GetPoliticalSensitivitiesForInvestorAsync(
+  public Task<List<PoliticalSensitivityLookup>> GetPoliticalSensitivitiesForInvestorAsync(
     int investorId)
   {
-    return await this.investorsDbContext.PoliticalSensitivities
+    return this.investorsDbContext.PoliticalSensitivities
       .AsNoTracking()
       .Where(ps => ps.InvestorId == investorId)
       .OrderBy(ps => ps.PoliticalSensitivityId)
@@ -307,7 +305,6 @@ public class InvestorQueryService(
         Year = ps.Year,
         Position = ps.Position,
       })
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .ToListAsync();
   }
 }

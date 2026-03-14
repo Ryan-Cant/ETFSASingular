@@ -51,7 +51,7 @@ public class IntegrationsCommandService(
   }
 
   /// <inheritdoc/>
-  public async Task LogGlobalApiCallAsync(string address, string inputJson, string outputJson)
+  public Task LogGlobalApiCallAsync(string address, string inputJson, string outputJson)
   {
     GlobalApiLog logEntry = new()
     {
@@ -62,7 +62,7 @@ public class IntegrationsCommandService(
     };
 
     this.integrationsDbContext.GlobalApiLogs.Add(logEntry);
-    await this.integrationsDbContext.SaveChangesAsync().ConfigureAwait(false);
+    return this.integrationsDbContext.SaveChangesAsync();
   }
 
   private async Task<HyphenVerificationLookup> InsertOrUpdateHyphenVerificationAsync(

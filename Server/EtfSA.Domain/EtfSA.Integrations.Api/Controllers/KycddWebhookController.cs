@@ -19,7 +19,7 @@ using EtfSA.Integrations.Contracts.Services;
 /// Both endpoints are anonymous (webhooks from external KYCDD system).
 /// HMAC-SHA256 signature validation is performed on the request body.
 /// </summary>
-[Route("api/KYCDD")]
+[Route("api/kycdd")]
 [ApiController]
 [AllowAnonymous]
 public class KycddWebhookController(

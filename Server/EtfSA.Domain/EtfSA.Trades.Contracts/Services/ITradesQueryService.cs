@@ -33,21 +33,21 @@ public interface ITradesQueryService
   /// </summary>
   /// <param name="tradeBatchId">The trade batch ID.</param>
   /// <returns>The trade request lookups.</returns>
-  Task<IReadOnlyList<TradeRequestLookup>> GetTradeRequestsForBatchAsync(int tradeBatchId);
+  Task<List<TradeRequestLookup>> GetTradeRequestsForBatchAsync(int tradeBatchId);
 
   /// <summary>
   /// Gets recurring trade requests for a portfolio.
   /// </summary>
   /// <param name="portfolioId">The portfolio ID.</param>
   /// <returns>The recurring trade request lookups.</returns>
-  Task<IReadOnlyList<RecurringTradeRequestLookup>> GetRecurringTradeRequestsForPortfolioAsync(int portfolioId);
+  Task<List<RecurringTradeRequestLookup>> GetRecurringTradeRequestsForPortfolioAsync(int portfolioId);
 
   /// <summary>
   /// Gets the instrument allocations for a recurring trade request.
   /// </summary>
   /// <param name="recurringTradeRequestId">The recurring trade request ID.</param>
   /// <returns>The recurring trade request detail lookups.</returns>
-  Task<IReadOnlyList<RecurringTradeRequestDetailLookup>> GetRecurringTradeRequestDetailsAsync(
+  Task<List<RecurringTradeRequestDetailLookup>> GetRecurringTradeRequestDetailsAsync(
     int recurringTradeRequestId);
 
   /// <summary>
@@ -62,21 +62,21 @@ public interface ITradesQueryService
   /// </summary>
   /// <param name="portfolioId">The portfolio ID.</param>
   /// <returns>The cart lookups.</returns>
-  Task<IReadOnlyList<CartLookup>> GetCartsForPortfolioAsync(int portfolioId);
+  Task<List<CartLookup>> GetCartsForPortfolioAsync(int portfolioId);
 
   /// <summary>
   /// Gets the line items for a cart.
   /// </summary>
   /// <param name="cartId">The cart ID.</param>
   /// <returns>The cart detail lookups.</returns>
-  Task<IReadOnlyList<CartDetailLookup>> GetCartDetailsAsync(int cartId);
+  Task<List<CartDetailLookup>> GetCartDetailsAsync(int cartId);
 
   /// <summary>
   /// Gets pending (unsubmitted or externally linked) trade requests for a portfolio.
   /// </summary>
   /// <param name="portfolioId">The portfolio ID.</param>
   /// <returns>The pending trade request lookups.</returns>
-  Task<IReadOnlyList<TradeRequestLookup>> GetPendingTradeRequestsForPortfolioAsync(int portfolioId);
+  Task<List<TradeRequestLookup>> GetPendingTradeRequestsForPortfolioAsync(int portfolioId);
 
   /// <summary>
   /// Gets a cart entity with details for a portfolio.

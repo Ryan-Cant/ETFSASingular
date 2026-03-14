@@ -39,7 +39,7 @@ public class TradesCommandService(
   public async Task DeleteTradeBatchAsync(int tradeBatchId)
   {
     TradeBatch tradeBatch = await this.tradesDbContext.TradeBatches
-      .FirstOrDefaultAsync(b => b.TradeBatchId == tradeBatchId)
+      .FirstOrDefaultAsync(batch => batch.TradeBatchId == tradeBatchId)
       .ConfigureAwait(false)
       ?? throw new InvalidDomainOperationException(
         $"TradeBatch with ID {tradeBatchId} not found.");
@@ -52,8 +52,8 @@ public class TradesCommandService(
   public async Task CancelTradeBatchAsync(int tradeBatchId, string reason)
   {
     TradeBatch tradeBatch = await this.tradesDbContext.TradeBatches
-      .Include(b => b.TradeRequests)
-      .FirstOrDefaultAsync(b => b.TradeBatchId == tradeBatchId)
+      .Include(batch => batch.TradeRequests)
+      .FirstOrDefaultAsync(batch => batch.TradeBatchId == tradeBatchId)
       .ConfigureAwait(false)
       ?? throw new InvalidDomainOperationException(
         $"TradeBatch with ID {tradeBatchId} not found.");
@@ -88,7 +88,7 @@ public class TradesCommandService(
   public async Task DeleteTradeRequestAsync(int tradeRequestId)
   {
     TradeRequest tradeRequest = await this.tradesDbContext.TradeRequests
-      .FirstOrDefaultAsync(r => r.TradeRequestId == tradeRequestId)
+      .FirstOrDefaultAsync(request => request.TradeRequestId == tradeRequestId)
       .ConfigureAwait(false)
       ?? throw new InvalidDomainOperationException(
         $"TradeRequest with ID {tradeRequestId} not found.");
@@ -116,7 +116,7 @@ public class TradesCommandService(
   public async Task DeleteRecurringTradeRequestAsync(int recurringTradeRequestId)
   {
     RecurringTradeRequest recurringTradeRequest = await this.tradesDbContext.RecurringTradeRequests
-      .FirstOrDefaultAsync(r => r.RecurringTradeRequestId == recurringTradeRequestId)
+      .FirstOrDefaultAsync(request => request.RecurringTradeRequestId == recurringTradeRequestId)
       .ConfigureAwait(false)
       ?? throw new InvalidDomainOperationException(
         $"RecurringTradeRequest with ID {recurringTradeRequestId} not found.");
@@ -129,7 +129,7 @@ public class TradesCommandService(
   public async Task DeleteRecurringTradeRequestDetailAsync(int recurringTradeRequestDetailId)
   {
     RecurringTradeRequestDetail detail = await this.tradesDbContext.RecurringTradeRequestDetails
-      .FirstOrDefaultAsync(d => d.RecurringTradeRequestDetailId == recurringTradeRequestDetailId)
+      .FirstOrDefaultAsync(detail => detail.RecurringTradeRequestDetailId == recurringTradeRequestDetailId)
       .ConfigureAwait(false)
       ?? throw new InvalidDomainOperationException(
         $"RecurringTradeRequestDetail with ID {recurringTradeRequestDetailId} not found.");
@@ -154,7 +154,7 @@ public class TradesCommandService(
   public async Task DeleteCartAsync(int cartId)
   {
     Cart cart = await this.tradesDbContext.Carts
-      .FirstOrDefaultAsync(c => c.CartId == cartId)
+      .FirstOrDefaultAsync(cart => cart.CartId == cartId)
       .ConfigureAwait(false)
       ?? throw new InvalidDomainOperationException(
         $"Cart with ID {cartId} not found.");
@@ -179,7 +179,7 @@ public class TradesCommandService(
   public async Task DeleteCartDetailAsync(int cartDetailId)
   {
     CartDetail cartDetail = await this.tradesDbContext.CartDetails
-      .FirstOrDefaultAsync(d => d.CartDetailId == cartDetailId)
+      .FirstOrDefaultAsync(detail => detail.CartDetailId == cartDetailId)
       .ConfigureAwait(false)
       ?? throw new InvalidDomainOperationException(
         $"CartDetail with ID {cartDetailId} not found.");
@@ -199,9 +199,9 @@ public class TradesCommandService(
     IReadOnlyList<(int InstrumentId, decimal Amount)> details)
   {
     var cart = await this.tradesDbContext.Carts
-      .Include(c => c.CartDetails)
-      .Where(c => c.PortfolioId == portfolioId)
-      .OrderByDescending(c => c.CartId)
+      .Include(cartEntity => cartEntity.CartDetails)
+      .Where(cartEntity => cartEntity.PortfolioId == portfolioId)
+      .OrderByDescending(cartEntity => cartEntity.CartId)
       .FirstOrDefaultAsync()
       .ConfigureAwait(false);
 
@@ -215,10 +215,10 @@ public class TradesCommandService(
         InvestmentType = investmentType,
         PaymentMethodId = paymentMethodId,
         DebitOrderDay = debitOrderDay,
-        CartDetails = details.Select(d => new CartDetail
+        CartDetails = details.Select(detail => new CartDetail
         {
-          InstrumentId = d.InstrumentId,
-          Amount = d.Amount,
+          InstrumentId = detail.InstrumentId,
+          Amount = detail.Amount,
         }).ToList(),
       };
 
@@ -236,7 +236,7 @@ public class TradesCommandService(
       foreach (var incoming in details)
       {
         var existing = cart.CartDetails
-          .FirstOrDefault(d => d.InstrumentId == incoming.InstrumentId);
+          .FirstOrDefault(detail => detail.InstrumentId == incoming.InstrumentId);
 
         if (existing != null)
         {
@@ -260,9 +260,9 @@ public class TradesCommandService(
   public async Task DeleteCartDetailByInstrumentAsync(int portfolioId, int? instrumentId)
   {
     var cart = await this.tradesDbContext.Carts
-      .Include(c => c.CartDetails)
-      .Where(c => c.PortfolioId == portfolioId)
-      .OrderByDescending(c => c.CartId)
+      .Include(cartEntity => cartEntity.CartDetails)
+      .Where(cartEntity => cartEntity.PortfolioId == portfolioId)
+      .OrderByDescending(cartEntity => cartEntity.CartId)
       .FirstOrDefaultAsync()
       .ConfigureAwait(false);
 
@@ -274,7 +274,7 @@ public class TradesCommandService(
     if (instrumentId != null)
     {
       var detail = cart.CartDetails
-        .FirstOrDefault(d => d.InstrumentId == instrumentId.Value);
+        .FirstOrDefault(cartDetail => cartDetail.InstrumentId == instrumentId.Value);
 
       if (detail != null)
       {
@@ -296,10 +296,10 @@ public class TradesCommandService(
     this.tradesDbContext.AcceptChanges(tradeBatch);
 
     TradeBatch saved = await this.tradesDbContext.TradeBatches
-      .Include(b => b.TradeType)
-      .Include(b => b.PaymentMethod)
-      .Include(b => b.TradeRequests)
-      .FirstAsync(b => b.TradeBatchId == tradeBatch.TradeBatchId)
+      .Include(batch => batch.TradeType)
+      .Include(batch => batch.PaymentMethod)
+      .Include(batch => batch.TradeRequests)
+      .FirstAsync(batch => batch.TradeBatchId == tradeBatch.TradeBatchId)
       .ConfigureAwait(false);
 
     return new TradeBatchLookup(saved);
@@ -312,8 +312,8 @@ public class TradesCommandService(
     this.tradesDbContext.AcceptChanges(tradeRequest);
 
     TradeRequest saved = await this.tradesDbContext.TradeRequests
-      .Include(r => r.Instrument)
-      .FirstAsync(r => r.TradeRequestId == tradeRequest.TradeRequestId)
+      .Include(request => request.Instrument)
+      .FirstAsync(request => request.TradeRequestId == tradeRequest.TradeRequestId)
       .ConfigureAwait(false);
 
     return new TradeRequestLookup(saved);
@@ -327,9 +327,9 @@ public class TradesCommandService(
     this.tradesDbContext.AcceptChanges(recurringTradeRequest);
 
     RecurringTradeRequest saved = await this.tradesDbContext.RecurringTradeRequests
-      .Include(r => r.DebitOrderFrequency)
-      .Include(r => r.RecurringTradeRequestDetails)
-      .FirstAsync(r => r.RecurringTradeRequestId == recurringTradeRequest.RecurringTradeRequestId)
+      .Include(request => request.DebitOrderFrequency)
+      .Include(request => request.RecurringTradeRequestDetails)
+      .FirstAsync(request => request.RecurringTradeRequestId == recurringTradeRequest.RecurringTradeRequestId)
       .ConfigureAwait(false);
 
     return new RecurringTradeRequestLookup(saved);
@@ -342,9 +342,9 @@ public class TradesCommandService(
     this.tradesDbContext.AcceptChanges(cart);
 
     Cart saved = await this.tradesDbContext.Carts
-      .Include(c => c.SourceOfFunds)
-      .Include(c => c.CartDetails)
-      .FirstAsync(c => c.CartId == cart.CartId)
+      .Include(cartEntity => cartEntity.SourceOfFunds)
+      .Include(cartEntity => cartEntity.CartDetails)
+      .FirstAsync(cartEntity => cartEntity.CartId == cart.CartId)
       .ConfigureAwait(false);
 
     return new CartLookup(saved);
@@ -357,8 +357,8 @@ public class TradesCommandService(
     this.tradesDbContext.AcceptChanges(cartDetail);
 
     CartDetail saved = await this.tradesDbContext.CartDetails
-      .Include(d => d.Instrument)
-      .FirstAsync(d => d.CartDetailId == cartDetail.CartDetailId)
+      .Include(detail => detail.Instrument)
+      .FirstAsync(detail => detail.CartDetailId == cartDetail.CartDetailId)
       .ConfigureAwait(false);
 
     return new CartDetailLookup(saved);

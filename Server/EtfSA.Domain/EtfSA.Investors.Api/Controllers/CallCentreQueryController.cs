@@ -22,7 +22,7 @@ public class CallCentreQueryController(
   /// </summary>
   [HttpGet("comments/{investorId}")]
   public async Task<ActionResult<List<UserCommentDto>>> GetComments(
-    int investorId,
+    [FromRoute] int investorId,
     [FromQuery] DateTime? startDate = null,
     [FromQuery] DateTime? endDate = null)
   {
@@ -58,7 +58,7 @@ public class CallCentreQueryController(
   /// Gets the field-by-field diff for a specific pending change.
   /// </summary>
   [HttpGet("change-details/{investorHistoryId}")]
-  public async Task<ActionResult<List<InvestorChangeDetailDto>>> GetChangeDetails(int investorHistoryId)
+  public async Task<ActionResult<List<InvestorChangeDetailDto>>> GetChangeDetails([FromRoute] int investorHistoryId)
   {
     var result = await callCentreQueryService.GetInvestorChangeDetailsAsync(investorHistoryId)
       .ConfigureAwait(false);

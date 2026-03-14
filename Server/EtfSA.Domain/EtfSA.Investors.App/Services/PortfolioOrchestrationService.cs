@@ -141,19 +141,18 @@ public class PortfolioOrchestrationService(
     await this.investorsDb.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
   }
 
-  private async Task<Portfolio?> GetPortfolioAsync(
+  private Task<Portfolio?> GetPortfolioAsync(
     int investorId,
     int portfolioTypeId,
     CancellationToken cancellationToken)
   {
-    return await this.investorsDb.Portfolios
-      .Include(p => p.PortfolioType)
+    return this.investorsDb.Portfolios
+      .Include(portfolio => portfolio.PortfolioType)
       .FirstOrDefaultAsync(
-        p => p.InvestorId == investorId
-          && p.PortfolioTypeId == portfolioTypeId
-          && p.ClosedDate == null,
-        cancellationToken)
-      .ConfigureAwait(false);
+        portfolio => portfolio.InvestorId == investorId
+          && portfolio.PortfolioTypeId == portfolioTypeId
+          && portfolio.ClosedDate == null,
+        cancellationToken);
   }
 
   private async Task<(decimal NetContributions, decimal CurrentTaxYearContributions)>
@@ -330,9 +329,9 @@ public class PortfolioOrchestrationService(
 
     foreach (var trade in pendingTrades)
     {
-      var ins = response.Instruments.FirstOrDefault(i =>
-        string.Equals(i.Instrument, trade.InstrumentName, StringComparison.OrdinalIgnoreCase)
-        || string.Equals(i.InstrumentCode, trade.InstrumentName, StringComparison.OrdinalIgnoreCase));
+      var ins = response.Instruments.FirstOrDefault(instrument =>
+        string.Equals(instrument.Instrument, trade.InstrumentName, StringComparison.OrdinalIgnoreCase)
+        || string.Equals(instrument.InstrumentCode, trade.InstrumentName, StringComparison.OrdinalIgnoreCase));
 
       if (ins != null)
       {
@@ -419,7 +418,7 @@ public class PortfolioOrchestrationService(
 
     // Filter out instruments with no positive values
     response.Instruments = seriesMap.Values
-      .Where(s => s.Values.Any(v => v.Value > 0))
+      .Where(series => series.Values.Any(timeValue => timeValue.Value > 0))
       .ToList();
 
     return response;

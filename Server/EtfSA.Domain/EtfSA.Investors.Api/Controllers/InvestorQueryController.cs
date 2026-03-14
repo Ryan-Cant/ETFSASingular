@@ -28,7 +28,7 @@ public class InvestorQueryController(
   /// <returns>The investor.</returns>
   [HttpGet("{investorId}")]
   [RequireRole(InvestorsRoles.Investors.View)]
-  public Task<Investor?> GetInvestor(int investorId)
+  public Task<Investor?> GetInvestor([FromRoute] int investorId)
   {
     return this.investorQueryService.GetInvestorAsync(investorId);
   }
@@ -40,7 +40,7 @@ public class InvestorQueryController(
   /// <returns>The investor.</returns>
   [HttpGet("by-id-number/{idNumber}")]
   [RequireRole(InvestorsRoles.Investors.View)]
-  public Task<Investor?> GetInvestorByIdNumber(string idNumber)
+  public Task<Investor?> GetInvestorByIdNumber([FromRoute] string idNumber)
   {
     return this.investorQueryService.GetInvestorByIdNumberAsync(idNumber);
   }
@@ -81,7 +81,7 @@ public class InvestorQueryController(
   /// <returns>The portfolio lookups.</returns>
   [HttpGet("{investorId}/portfolios")]
   [RequireRole(InvestorsRoles.Portfolios.View)]
-  public Task<List<PortfolioLookup>> GetPortfoliosForInvestor(int investorId)
+  public Task<List<PortfolioLookup>> GetPortfoliosForInvestor([FromRoute] int investorId)
   {
     return this.investorQueryService.GetPortfoliosForInvestorAsync(investorId);
   }
@@ -93,7 +93,7 @@ public class InvestorQueryController(
   /// <returns>The portfolio.</returns>
   [HttpGet("portfolio/{portfolioId}")]
   [RequireRole(InvestorsRoles.Portfolios.View)]
-  public Task<Portfolio?> GetPortfolio(int portfolioId)
+  public Task<Portfolio?> GetPortfolio([FromRoute] int portfolioId)
   {
     return this.investorQueryService.GetPortfolioAsync(portfolioId);
   }
@@ -117,7 +117,7 @@ public class InvestorQueryController(
   /// <returns>The bank details.</returns>
   [HttpGet("{investorId}/bank-details")]
   [RequireRole(InvestorsRoles.BankDetails.View)]
-  public Task<List<InvestorBankDetail>> GetBankDetailsForInvestor(int investorId)
+  public Task<List<InvestorBankDetail>> GetBankDetailsForInvestor([FromRoute] int investorId)
   {
     return this.investorQueryService.GetBankDetailsForInvestorAsync(investorId);
   }
@@ -129,7 +129,7 @@ public class InvestorQueryController(
   /// <returns>The documents.</returns>
   [HttpGet("{investorId}/documents")]
   [RequireRole(InvestorsRoles.Documents.View)]
-  public Task<List<InvestorDocument>> GetDocumentsForInvestor(int investorId)
+  public Task<List<InvestorDocument>> GetDocumentsForInvestor([FromRoute] int investorId)
   {
     return this.investorQueryService.GetDocumentsForInvestorAsync(investorId);
   }
@@ -141,7 +141,7 @@ public class InvestorQueryController(
   /// <returns>The foreign tax lookups.</returns>
   [HttpGet("{investorId}/foreign-taxes")]
   [RequireRole(InvestorsRoles.ForeignTax.View)]
-  public Task<List<InvestorForeignTaxLookup>> GetForeignTaxesForInvestor(int investorId)
+  public Task<List<InvestorForeignTaxLookup>> GetForeignTaxesForInvestor([FromRoute] int investorId)
   {
     return this.investorQueryService.GetForeignTaxesForInvestorAsync(investorId);
   }
@@ -153,7 +153,7 @@ public class InvestorQueryController(
   /// <returns>The investor history lookups.</returns>
   [HttpGet("{investorId}/history")]
   [RequireRole(InvestorsRoles.History.View)]
-  public Task<List<InvestorHistoryLookup>> GetHistoryForInvestor(int investorId)
+  public Task<List<InvestorHistoryLookup>> GetHistoryForInvestor([FromRoute] int investorId)
   {
     return this.investorQueryService.GetHistoryForInvestorAsync(investorId);
   }
@@ -183,7 +183,7 @@ public class InvestorQueryController(
   /// <returns>The investor link lookups.</returns>
   [HttpGet("{investorId}/links")]
   [RequireRole(InvestorsRoles.Links.View)]
-  public Task<List<InvestorLinkLookup>> GetLinksForInvestor(int investorId)
+  public Task<List<InvestorLinkLookup>> GetLinksForInvestor([FromRoute] int investorId)
   {
     return this.investorQueryService.GetLinksForInvestorAsync(investorId);
   }
@@ -195,7 +195,7 @@ public class InvestorQueryController(
   /// <returns>The investor status history lookups.</returns>
   [HttpGet("{investorId}/status-history")]
   [RequireRole(InvestorsRoles.StatusHistory.View)]
-  public Task<List<InvestorStatusHistoryLookup>> GetStatusHistoryForInvestor(int investorId)
+  public Task<List<InvestorStatusHistoryLookup>> GetStatusHistoryForInvestor([FromRoute] int investorId)
   {
     return this.investorQueryService.GetStatusHistoryForInvestorAsync(investorId);
   }
@@ -226,8 +226,8 @@ public class InvestorQueryController(
   /// <returns>The political sensitivity lookups.</returns>
   [HttpGet("{investorId}/political-sensitivities")]
   [RequireRole(InvestorsRoles.PoliticalSensitivities.View)]
-  public Task<IReadOnlyList<PoliticalSensitivityLookup>> GetPoliticalSensitivitiesForInvestor(
-    int investorId)
+  public Task<List<PoliticalSensitivityLookup>> GetPoliticalSensitivitiesForInvestor(
+    [FromRoute] int investorId)
   {
     return this.investorQueryService.GetPoliticalSensitivitiesForInvestorAsync(investorId);
   }

@@ -46,9 +46,9 @@ builder.Services.AddCors(options =>
 builder.Services.AddControllersWithViews()
   .AddApplicationPart(typeof(Neo.Reporting.Controllers.ReportingController).Assembly);
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(c =>
+builder.Services.AddSwaggerGen(swaggerOptions =>
 {
-    c.CustomSchemaIds(type => type.FullName);
+    swaggerOptions.CustomSchemaIds(type => type.FullName);
 });
 builder.Services.AddSignalR();
 
@@ -131,13 +131,13 @@ app.UseExceptionHandler(errorApp =>
     {
       context.Response.StatusCode = StatusCodes.Status400BadRequest;
       context.Response.ContentType = "application/json";
-      await context.Response.WriteAsJsonAsync(new { error = domainEx.Message });
+      await context.Response.WriteAsJsonAsync(new { error = domainEx.Message }).ConfigureAwait(false);
     }
     else if (exception is UnauthorizedAccessException)
     {
       context.Response.StatusCode = StatusCodes.Status401Unauthorized;
       context.Response.ContentType = "application/json";
-      await context.Response.WriteAsJsonAsync(new { error = "Unauthorized" });
+      await context.Response.WriteAsJsonAsync(new { error = "Unauthorized" }).ConfigureAwait(false);
     }
     else
     {
@@ -145,7 +145,7 @@ app.UseExceptionHandler(errorApp =>
       context.Response.StatusCode = StatusCodes.Status500InternalServerError;
       context.Response.ContentType = "application/json";
       var message = app.Environment.IsDevelopment() ? exception?.Message ?? "Internal server error" : "Internal server error";
-      await context.Response.WriteAsJsonAsync(new { error = message });
+      await context.Response.WriteAsJsonAsync(new { error = message }).ConfigureAwait(false);
     }
   });
 });

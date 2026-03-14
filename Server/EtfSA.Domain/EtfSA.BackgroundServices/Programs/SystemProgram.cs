@@ -51,7 +51,7 @@ public class SystemProgram : Infrastructure.ScheduledProgramBase
     var cutoff = DateTime.UtcNow.AddDays(-LogRetentionDays);
 
     var deleted = await dbContext.ServerProgramLogs
-      .Where(l => l.LogDateTime < cutoff)
+      .Where(log => log.LogDateTime < cutoff)
       .ExecuteDeleteAsync(cancellationToken)
       .ConfigureAwait(false);
 

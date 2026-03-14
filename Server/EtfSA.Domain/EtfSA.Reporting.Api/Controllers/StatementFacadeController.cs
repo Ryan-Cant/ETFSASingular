@@ -27,7 +27,7 @@ public class StatementFacadeController(
     [FromQuery] int portfolioTypeId,
     [FromQuery] DateTime startDate,
     [FromQuery] DateTime endDate,
-    CancellationToken cancellationToken)
+    [FromServices] CancellationToken cancellationToken)
   {
     var (pdfBytes, fileName) = await statementService.GetDetailedStatementAsync(
       investorId, portfolioTypeId, startDate, endDate, cancellationToken)

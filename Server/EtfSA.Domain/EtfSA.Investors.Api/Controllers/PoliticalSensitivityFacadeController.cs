@@ -28,7 +28,7 @@ public class PoliticalSensitivityFacadeController(
   /// <param name="investorId">The investor ID.</param>
   /// <returns>The political sensitivity list.</returns>
   [HttpGet]
-  public Task<IReadOnlyList<PoliticalSensitivityLookup>> GetInvestorPoliticalSensitivity([FromQuery] int investorId)
+  public Task<List<PoliticalSensitivityLookup>> GetInvestorPoliticalSensitivity([FromQuery] int investorId)
     => this.investorQueryService.GetPoliticalSensitivitiesForInvestorAsync(investorId);
 
   /// <summary>

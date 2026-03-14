@@ -15,7 +15,7 @@ public interface IIntegrationsQueryService
   /// </summary>
   /// <param name="criteria">The filter criteria.</param>
   /// <returns>The matching Hyphen verification lookups.</returns>
-  Task<IReadOnlyList<HyphenVerificationLookup>> GetHyphenVerificationsAsync(
+  Task<List<HyphenVerificationLookup>> GetHyphenVerificationsAsync(
     HyphenVerificationCriteria criteria);
 
   /// <summary>
@@ -23,7 +23,7 @@ public interface IIntegrationsQueryService
   /// </summary>
   /// <param name="investorBankDetailId">The investor bank detail ID.</param>
   /// <returns>The Hyphen verification lookups.</returns>
-  Task<IReadOnlyList<HyphenVerificationLookup>> GetHyphenVerificationsForBankDetailAsync(
+  Task<List<HyphenVerificationLookup>> GetHyphenVerificationsForBankDetailAsync(
     int investorBankDetailId);
 
   /// <summary>

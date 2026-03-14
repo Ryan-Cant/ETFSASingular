@@ -28,13 +28,13 @@ public class InvestorDocumentFacadeController(
   /// </summary>
   /// <param name="investorId">The investor ID.</param>
   /// <returns>The list of tax certificate documents.</returns>
-  [HttpGet("getTaxCertificates")]
+  [HttpGet("tax-certificates")]
   public async Task<ActionResult<List<InvestorDocument>>> GetTaxCertificates([FromQuery] int investorId)
   {
     var documents = await this.investorQueryService.GetDocumentsForInvestorAsync(investorId).ConfigureAwait(false);
 
     var taxCertificates = documents
-      .Where(d => d.DocumentTypeId == TaxCertificateDocumentTypeId)
+      .Where(document => document.DocumentTypeId == TaxCertificateDocumentTypeId)
       .ToList();
 
     return Ok(taxCertificates);

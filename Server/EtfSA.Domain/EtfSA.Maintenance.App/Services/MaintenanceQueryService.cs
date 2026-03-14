@@ -25,184 +25,173 @@ public class MaintenanceQueryService(
   // ── Banks ──────────────────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<Bank?> GetBankAsync(int bankId)
+  public Task<Bank?> GetBankAsync(int bankId)
   {
-    return await this.maintenanceDbContext.Banks
+    return this.maintenanceDbContext.Banks
       .AsNoTracking()
-      .FirstOrDefaultAsync(b => b.BankId == bankId)
-      .ConfigureAwait(false);
+      .FirstOrDefaultAsync(bank => bank.BankId == bankId);
   }
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<BankLookup>> GetBankLookupsAsync()
+  public Task<List<BankLookup>> GetBankLookupsAsync()
   {
-    return await this.maintenanceDbContext.Banks
+    return this.maintenanceDbContext.Banks
       .AsNoTracking()
-      .OrderBy(b => b.BankName)
-      .Select(b => new BankLookup(b))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(bank => bank.BankName)
+      .Select(bank => new BankLookup(bank))
+      .ToListAsync();
   }
 
   /// <inheritdoc/>
-  public async Task<PageResult<BankLookup>> GetBankLookupsPagedAsync(
+  public Task<PageResult<BankLookup>> GetBankLookupsPagedAsync(
     PageRequest<BankCriteria> pageRequest)
   {
     var query = this.maintenanceDbContext.Banks
       .AsNoTracking()
       .Where(pageRequest.Criteria.MatchesCriteria())
-      .OrderBy(b => b.BankName)
-      .Select(b => new BankLookup(b));
+      .OrderBy(bank => bank.BankName)
+      .Select(bank => new BankLookup(bank));
 
-    return await query.ToPageAsync(pageRequest).ConfigureAwait(false);
+    return query.ToPageAsync(pageRequest);
   }
 
   // ── Bank Account Types ─────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<BankAccountTypeLookup>> GetBankAccountTypeLookupsAsync()
+  public Task<List<BankAccountTypeLookup>> GetBankAccountTypeLookupsAsync()
   {
-    return await this.maintenanceDbContext.BankAccountTypes
+    return this.maintenanceDbContext.BankAccountTypes
       .AsNoTracking()
-      .OrderBy(b => b.BankAccountTypeName)
-      .Select(b => new BankAccountTypeLookup(b))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(bankAccountType => bankAccountType.BankAccountTypeName)
+      .Select(bankAccountType => new BankAccountTypeLookup(bankAccountType))
+      .ToListAsync();
   }
 
   // ── Bank Branches ──────────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<BankBranchLookup>> GetBankBranchLookupsAsync(int? bankId = null)
+  public Task<List<BankBranchLookup>> GetBankBranchLookupsAsync(int? bankId = null)
   {
     var query = this.maintenanceDbContext.BankBranches
       .AsNoTracking()
-      .Include(b => b.Bank)
+      .Include(branch => branch.Bank)
       .AsQueryable();
 
     if (bankId.HasValue)
     {
-      query = query.Where(b => b.BankId == bankId.Value);
+      query = query.Where(branch => branch.BankId == bankId.Value);
     }
 
-    return await query
-      .OrderBy(b => b.BranchCode)
-      .Select(b => new BankBranchLookup(b))
-      .ToListAsync()
-      .ConfigureAwait(false);
+    return query
+      .OrderBy(branch => branch.BranchCode)
+      .Select(branch => new BankBranchLookup(branch))
+      .ToListAsync();
   }
 
   // ── Instruments ────────────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<Instrument?> GetInstrumentAsync(int instrumentId)
+  public Task<Instrument?> GetInstrumentAsync(int instrumentId)
   {
-    return await this.maintenanceDbContext.Instruments
+    return this.maintenanceDbContext.Instruments
       .AsNoTracking()
-      .Include(i => i.AssetClass)
-      .FirstOrDefaultAsync(i => i.InstrumentId == instrumentId)
-      .ConfigureAwait(false);
+      .Include(instrument => instrument.AssetClass)
+      .FirstOrDefaultAsync(instrument => instrument.InstrumentId == instrumentId);
   }
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<InstrumentLookup>> GetInstrumentLookupsAsync()
+  public Task<List<InstrumentLookup>> GetInstrumentLookupsAsync()
   {
-    return await this.maintenanceDbContext.Instruments
+    return this.maintenanceDbContext.Instruments
       .AsNoTracking()
-      .Include(i => i.AssetClass)
-      .OrderBy(i => i.InstrumentCode)
-      .Select(i => new InstrumentLookup(i))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .Include(instrument => instrument.AssetClass)
+      .OrderBy(instrument => instrument.InstrumentCode)
+      .Select(instrument => new InstrumentLookup(instrument))
+      .ToListAsync();
   }
 
   /// <inheritdoc/>
-  public async Task<PageResult<InstrumentLookup>> GetInstrumentLookupsPagedAsync(
+  public Task<PageResult<InstrumentLookup>> GetInstrumentLookupsPagedAsync(
     PageRequest<InstrumentCriteria> pageRequest)
   {
     var query = this.maintenanceDbContext.Instruments
       .AsNoTracking()
-      .Include(i => i.AssetClass)
+      .Include(instrument => instrument.AssetClass)
       .Where(pageRequest.Criteria.MatchesCriteria())
-      .OrderBy(i => i.InstrumentCode)
-      .Select(i => new InstrumentLookup(i));
+      .OrderBy(instrument => instrument.InstrumentCode)
+      .Select(instrument => new InstrumentLookup(instrument));
 
-    return await query.ToPageAsync(pageRequest).ConfigureAwait(false);
+    return query.ToPageAsync(pageRequest);
   }
 
   // ── Asset Classes ──────────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<AssetClass?> GetAssetClassAsync(int assetClassId)
+  public Task<AssetClass?> GetAssetClassAsync(int assetClassId)
   {
-    return await this.maintenanceDbContext.AssetClasses
+    return this.maintenanceDbContext.AssetClasses
       .AsNoTracking()
-      .FirstOrDefaultAsync(a => a.AssetClassId == assetClassId)
-      .ConfigureAwait(false);
+      .FirstOrDefaultAsync(assetClass => assetClass.AssetClassId == assetClassId);
   }
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<AssetClassLookup>> GetAssetClassLookupsAsync()
+  public Task<List<AssetClassLookup>> GetAssetClassLookupsAsync()
   {
-    return await this.maintenanceDbContext.AssetClasses
+    return this.maintenanceDbContext.AssetClasses
       .AsNoTracking()
-      .Where(a => a.IsActive)
-      .OrderBy(a => a.AssetClassName)
-      .Select(a => new AssetClassLookup(a))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .Where(assetClass => assetClass.IsActive)
+      .OrderBy(assetClass => assetClass.AssetClassName)
+      .Select(assetClass => new AssetClassLookup(assetClass))
+      .ToListAsync();
   }
 
   // ── Instrument Types ───────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<InstrumentTypeLookup>> GetInstrumentTypeLookupsAsync()
+  public Task<List<InstrumentTypeLookup>> GetInstrumentTypeLookupsAsync()
   {
-    return await this.maintenanceDbContext.InstrumentTypes
+    return this.maintenanceDbContext.InstrumentTypes
       .AsNoTracking()
-      .OrderBy(t => t.InstrumentTypeName)
-      .Select(t => new InstrumentTypeLookup(t))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(instrumentType => instrumentType.InstrumentTypeName)
+      .Select(instrumentType => new InstrumentTypeLookup(instrumentType))
+      .ToListAsync();
   }
 
   // ── Instrument Providers ───────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<InstrumentProviderLookup>> GetInstrumentProviderLookupsAsync(
+  public Task<List<InstrumentProviderLookup>> GetInstrumentProviderLookupsAsync(
     bool activeOnly = true)
   {
     var query = this.maintenanceDbContext.InstrumentProviders.AsNoTracking();
 
     if (activeOnly)
     {
-      query = query.Where(p => p.IsActive);
+      query = query.Where(provider => provider.IsActive);
     }
 
-    return await query
-      .OrderBy(p => p.InstrumentProviderName)
-      .Select(p => new InstrumentProviderLookup(p))
-      .ToListAsync()
-      .ConfigureAwait(false);
+    return query
+      .OrderBy(provider => provider.InstrumentProviderName)
+      .Select(provider => new InstrumentProviderLookup(provider))
+      .ToListAsync();
   }
 
   // ── Instrument Risk Ratings ────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<InstrumentRiskRatingLookup>> GetInstrumentRiskRatingLookupsAsync()
+  public Task<List<InstrumentRiskRatingLookup>> GetInstrumentRiskRatingLookupsAsync()
   {
-    return await this.maintenanceDbContext.InstrumentRiskRatings
+    return this.maintenanceDbContext.InstrumentRiskRatings
       .AsNoTracking()
-      .OrderBy(r => r.RiskRating)
-      .Select(r => new InstrumentRiskRatingLookup(r))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(riskRating => riskRating.RiskRating)
+      .Select(riskRating => new InstrumentRiskRatingLookup(riskRating))
+      .ToListAsync();
   }
 
   // ── Instrument Portfolio Types ─────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<InstrumentPortfolioTypeLookup>> GetInstrumentPortfolioTypeLookupsAsync(
+  public Task<List<InstrumentPortfolioTypeLookup>> GetInstrumentPortfolioTypeLookupsAsync(
     int? instrumentId = null)
   {
     var query = this.maintenanceDbContext.InstrumentPortfolioTypes
@@ -216,351 +205,326 @@ public class MaintenanceQueryService(
       query = query.Where(ipt => ipt.InstrumentId == instrumentId.Value);
     }
 
-    return await query
+    return query
       .OrderBy(ipt => ipt.InstrumentId)
       .Select(ipt => new InstrumentPortfolioTypeLookup(ipt))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .ToListAsync();
   }
 
   // ── Model Portfolio Instruments ────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<ModelPortfolioInstrumentLookup>> GetModelPortfolioInstrumentLookupsAsync()
+  public Task<List<ModelPortfolioInstrumentLookup>> GetModelPortfolioInstrumentLookupsAsync()
   {
-    return await this.maintenanceDbContext.ModelPortfolioInstruments
+    return this.maintenanceDbContext.ModelPortfolioInstruments
       .AsNoTracking()
       .Include(mpi => mpi.Instrument)
       .OrderBy(mpi => mpi.InstrumentCode)
       .Select(mpi => new ModelPortfolioInstrumentLookup(mpi))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .ToListAsync();
   }
 
   // ── Market Prices ──────────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<MarketPriceLookup>> GetMarketPriceLookupsAsync(
+  public Task<List<MarketPriceLookup>> GetMarketPriceLookupsAsync(
     int? instrumentId = null)
   {
     var query = this.maintenanceDbContext.MarketPrices
       .AsNoTracking()
-      .Include(mp => mp.Instrument)
+      .Include(marketPrice => marketPrice.Instrument)
       .AsQueryable();
 
     if (instrumentId.HasValue)
     {
-      query = query.Where(mp => mp.InstrumentId == instrumentId.Value);
+      query = query.Where(marketPrice => marketPrice.InstrumentId == instrumentId.Value);
     }
 
-    return await query
-      .OrderByDescending(mp => mp.PriceDate)
-      .Select(mp => new MarketPriceLookup(mp))
-      .ToListAsync()
-      .ConfigureAwait(false);
+    return query
+      .OrderByDescending(marketPrice => marketPrice.PriceDate)
+      .Select(marketPrice => new MarketPriceLookup(marketPrice))
+      .ToListAsync();
   }
 
   // ── Investor Types ─────────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<InvestorTypeLookup>> GetInvestorTypeLookupsAsync()
+  public Task<List<InvestorTypeLookup>> GetInvestorTypeLookupsAsync()
   {
-    return await this.maintenanceDbContext.InvestorTypes
+    return this.maintenanceDbContext.InvestorTypes
       .AsNoTracking()
-      .OrderBy(t => t.InvestorTypeName)
-      .Select(t => new InvestorTypeLookup(t))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(investorType => investorType.InvestorTypeName)
+      .Select(investorType => new InvestorTypeLookup(investorType))
+      .ToListAsync();
   }
 
   // ── Investor Statuses ──────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<InvestorStatusLookup>> GetInvestorStatusLookupsAsync()
+  public Task<List<InvestorStatusLookup>> GetInvestorStatusLookupsAsync()
   {
-    return await this.maintenanceDbContext.InvestorStatuses
+    return this.maintenanceDbContext.InvestorStatuses
       .AsNoTracking()
-      .OrderBy(s => s.InvestorStatusName)
-      .Select(s => new InvestorStatusLookup(s))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(status => status.InvestorStatusName)
+      .Select(status => new InvestorStatusLookup(status))
+      .ToListAsync();
   }
 
   // ── Investor Sources ───────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<InvestorSourceLookup>> GetInvestorSourceLookupsAsync()
+  public Task<List<InvestorSourceLookup>> GetInvestorSourceLookupsAsync()
   {
-    return await this.maintenanceDbContext.InvestorSources
+    return this.maintenanceDbContext.InvestorSources
       .AsNoTracking()
-      .OrderBy(s => s.InvestorSourceName)
-      .Select(s => new InvestorSourceLookup(s))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(source => source.InvestorSourceName)
+      .Select(source => new InvestorSourceLookup(source))
+      .ToListAsync();
   }
 
   // ── Investor FICA Statuses ─────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<InvestorFicaStatusLookup>> GetInvestorFicaStatusLookupsAsync()
+  public Task<List<InvestorFicaStatusLookup>> GetInvestorFicaStatusLookupsAsync()
   {
-    return await this.maintenanceDbContext.InvestorFicaStatuses
+    return this.maintenanceDbContext.InvestorFicaStatuses
       .AsNoTracking()
-      .OrderBy(s => s.InvestorFicaStatusName)
-      .Select(s => new InvestorFicaStatusLookup(s))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(ficaStatus => ficaStatus.InvestorFicaStatusName)
+      .Select(ficaStatus => new InvestorFicaStatusLookup(ficaStatus))
+      .ToListAsync();
   }
 
   // ── Investor History Statuses ──────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<InvestorHistoryStatusLookup>> GetInvestorHistoryStatusLookupsAsync()
+  public Task<List<InvestorHistoryStatusLookup>> GetInvestorHistoryStatusLookupsAsync()
   {
-    return await this.maintenanceDbContext.InvestorHistoryStatuses
+    return this.maintenanceDbContext.InvestorHistoryStatuses
       .AsNoTracking()
-      .OrderBy(s => s.Description)
-      .Select(s => new InvestorHistoryStatusLookup(s))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(historyStatus => historyStatus.Description)
+      .Select(historyStatus => new InvestorHistoryStatusLookup(historyStatus))
+      .ToListAsync();
   }
 
   // ── Investable Types ───────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<InvestableTypeLookup>> GetInvestableTypeLookupsAsync()
+  public Task<List<InvestableTypeLookup>> GetInvestableTypeLookupsAsync()
   {
-    return await this.maintenanceDbContext.InvestableTypes
+    return this.maintenanceDbContext.InvestableTypes
       .AsNoTracking()
-      .OrderBy(t => t.InvestableTypeName)
-      .Select(t => new InvestableTypeLookup(t))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(investableType => investableType.InvestableTypeName)
+      .Select(investableType => new InvestableTypeLookup(investableType))
+      .ToListAsync();
   }
 
   // ── Portfolio Types ────────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<PortfolioTypeLookup>> GetPortfolioTypeLookupsAsync()
+  public Task<List<PortfolioTypeLookup>> GetPortfolioTypeLookupsAsync()
   {
-    return await this.maintenanceDbContext.PortfolioTypes
+    return this.maintenanceDbContext.PortfolioTypes
       .AsNoTracking()
-      .OrderBy(p => p.PortfolioTypeName)
-      .Select(p => new PortfolioTypeLookup(p))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(portfolioType => portfolioType.PortfolioTypeName)
+      .Select(portfolioType => new PortfolioTypeLookup(portfolioType))
+      .ToListAsync();
   }
 
   // ── Trade Types ────────────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<TradeTypeLookup>> GetTradeTypeLookupsAsync()
+  public Task<List<TradeTypeLookup>> GetTradeTypeLookupsAsync()
   {
-    return await this.maintenanceDbContext.TradeTypes
+    return this.maintenanceDbContext.TradeTypes
       .AsNoTracking()
-      .OrderBy(t => t.TradeTypeName)
-      .Select(t => new TradeTypeLookup(t))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(tradeType => tradeType.TradeTypeName)
+      .Select(tradeType => new TradeTypeLookup(tradeType))
+      .ToListAsync();
   }
 
   // ── Payment Methods ────────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<PaymentMethodLookup>> GetPaymentMethodLookupsAsync()
+  public Task<List<PaymentMethodLookup>> GetPaymentMethodLookupsAsync()
   {
-    return await this.maintenanceDbContext.PaymentMethods
+    return this.maintenanceDbContext.PaymentMethods
       .AsNoTracking()
-      .OrderBy(p => p.PaymentMethodName)
-      .Select(p => new PaymentMethodLookup(p))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(paymentMethod => paymentMethod.PaymentMethodName)
+      .Select(paymentMethod => new PaymentMethodLookup(paymentMethod))
+      .ToListAsync();
   }
 
   // ── Source of Funds ────────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<SourceOfFundsLookup>> GetSourceOfFundsLookupsAsync()
+  public Task<List<SourceOfFundsLookup>> GetSourceOfFundsLookupsAsync()
   {
-    return await this.maintenanceDbContext.SourceOfFunds
+    return this.maintenanceDbContext.SourceOfFunds
       .AsNoTracking()
-      .OrderBy(s => s.SourceOfFundsName)
-      .Select(s => new SourceOfFundsLookup(s))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(sourceOfFunds => sourceOfFunds.SourceOfFundsName)
+      .Select(sourceOfFunds => new SourceOfFundsLookup(sourceOfFunds))
+      .ToListAsync();
   }
 
   // ── Income Treatments ──────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<IncomeTreatmentLookup>> GetIncomeTreatmentLookupsAsync()
+  public Task<List<IncomeTreatmentLookup>> GetIncomeTreatmentLookupsAsync()
   {
-    return await this.maintenanceDbContext.IncomeTreatments
+    return this.maintenanceDbContext.IncomeTreatments
       .AsNoTracking()
-      .OrderBy(i => i.IncomeTreatmentName)
-      .Select(i => new IncomeTreatmentLookup(i))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(incomeTreatment => incomeTreatment.IncomeTreatmentName)
+      .Select(incomeTreatment => new IncomeTreatmentLookup(incomeTreatment))
+      .ToListAsync();
   }
 
   // ── Countries ──────────────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<CountryLookup>> GetCountryLookupsAsync()
+  public Task<List<CountryLookup>> GetCountryLookupsAsync()
   {
-    return await this.maintenanceDbContext.Countries
+    return this.maintenanceDbContext.Countries
       .AsNoTracking()
-      .OrderBy(c => c.CountryName)
-      .Select(c => new CountryLookup(c))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(country => country.CountryName)
+      .Select(country => new CountryLookup(country))
+      .ToListAsync();
   }
 
   // ── Provinces ──────────────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<ProvinceLookup>> GetProvinceLookupsAsync(int? countryId = null)
+  public Task<List<ProvinceLookup>> GetProvinceLookupsAsync(int? countryId = null)
   {
     var query = this.maintenanceDbContext.Provinces
       .AsNoTracking()
-      .Include(p => p.Country)
+      .Include(province => province.Country)
       .AsQueryable();
 
     if (countryId.HasValue)
     {
-      query = query.Where(p => p.CountryId == countryId.Value);
+      query = query.Where(province => province.CountryId == countryId.Value);
     }
 
-    return await query
-      .OrderBy(p => p.ProvinceName)
-      .Select(p => new ProvinceLookup(p))
-      .ToListAsync()
-      .ConfigureAwait(false);
+    return query
+      .OrderBy(province => province.ProvinceName)
+      .Select(province => new ProvinceLookup(province))
+      .ToListAsync();
   }
 
   // ── Regions ────────────────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<RegionLookup>> GetRegionLookupsAsync()
+  public Task<List<RegionLookup>> GetRegionLookupsAsync()
   {
-    return await this.maintenanceDbContext.Regions
+    return this.maintenanceDbContext.Regions
       .AsNoTracking()
-      .OrderBy(r => r.RegionName)
-      .Select(r => new RegionLookup(r))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(region => region.RegionName)
+      .Select(region => new RegionLookup(region))
+      .ToListAsync();
   }
 
   // ── Languages ──────────────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<LanguageLookup>> GetLanguageLookupsAsync()
+  public Task<List<LanguageLookup>> GetLanguageLookupsAsync()
   {
-    return await this.maintenanceDbContext.Languages
+    return this.maintenanceDbContext.Languages
       .AsNoTracking()
-      .OrderBy(l => l.LanguageName)
-      .Select(l => new LanguageLookup(l))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(language => language.LanguageName)
+      .Select(language => new LanguageLookup(language))
+      .ToListAsync();
   }
 
   // ── Strategies ─────────────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<StrategyLookup>> GetStrategyLookupsAsync()
+  public Task<List<StrategyLookup>> GetStrategyLookupsAsync()
   {
-    return await this.maintenanceDbContext.Strategies
+    return this.maintenanceDbContext.Strategies
       .AsNoTracking()
-      .OrderBy(s => s.StrategyName)
-      .Select(s => new StrategyLookup(s))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(strategy => strategy.StrategyName)
+      .Select(strategy => new StrategyLookup(strategy))
+      .ToListAsync();
   }
 
   // ── Communication Types ────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<CommunicationTypeLookup>> GetCommunicationTypeLookupsAsync()
+  public Task<List<CommunicationTypeLookup>> GetCommunicationTypeLookupsAsync()
   {
-    return await this.maintenanceDbContext.CommunicationTypes
+    return this.maintenanceDbContext.CommunicationTypes
       .AsNoTracking()
-      .OrderBy(c => c.CommunicationTypeName)
-      .Select(c => new CommunicationTypeLookup(c))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(commType => commType.CommunicationTypeName)
+      .Select(commType => new CommunicationTypeLookup(commType))
+      .ToListAsync();
   }
 
   // ── Communication Preference Types ─────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<CommunicationPreferenceTypeLookup>> GetCommunicationPreferenceTypeLookupsAsync()
+  public Task<List<CommunicationPreferenceTypeLookup>> GetCommunicationPreferenceTypeLookupsAsync()
   {
-    return await this.maintenanceDbContext.CommunicationPreferenceTypes
+    return this.maintenanceDbContext.CommunicationPreferenceTypes
       .AsNoTracking()
-      .OrderBy(c => c.CommunicationPreferenceTypeName)
-      .Select(c => new CommunicationPreferenceTypeLookup(c))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(commPrefType => commPrefType.CommunicationPreferenceTypeName)
+      .Select(commPrefType => new CommunicationPreferenceTypeLookup(commPrefType))
+      .ToListAsync();
   }
 
   // ── Allowed Communication Preference Types ─────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<AllowedCommunicationPreferenceTypeLookup>> GetAllowedCommunicationPreferenceTypeLookupsAsync()
+  public Task<List<AllowedCommunicationPreferenceTypeLookup>> GetAllowedCommunicationPreferenceTypeLookupsAsync()
   {
-    return await this.maintenanceDbContext.AllowedCommunicationPreferenceTypes
+    return this.maintenanceDbContext.AllowedCommunicationPreferenceTypes
       .AsNoTracking()
-      .Include(a => a.CommunicationType)
-      .Include(a => a.CommunicationPreferenceType)
-      .OrderBy(a => a.CommunicationPreferenceTypeId)
-      .Select(a => new AllowedCommunicationPreferenceTypeLookup(a))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .Include(allowedCommPref => allowedCommPref.CommunicationType)
+      .Include(allowedCommPref => allowedCommPref.CommunicationPreferenceType)
+      .OrderBy(allowedCommPref => allowedCommPref.CommunicationPreferenceTypeId)
+      .Select(allowedCommPref => new AllowedCommunicationPreferenceTypeLookup(allowedCommPref))
+      .ToListAsync();
   }
 
   // ── Document Types ─────────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<DocumentTypeLookup>> GetDocumentTypeLookupsAsync()
+  public Task<List<DocumentTypeLookup>> GetDocumentTypeLookupsAsync()
   {
-    return await this.maintenanceDbContext.DocumentTypes
+    return this.maintenanceDbContext.DocumentTypes
       .AsNoTracking()
-      .OrderBy(d => d.DocumentTypeName)
-      .Select(d => new DocumentTypeLookup(d))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(docType => docType.DocumentTypeName)
+      .Select(docType => new DocumentTypeLookup(docType))
+      .ToListAsync();
   }
 
   // ── Document Rejection Reasons ─────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<DocumentRejectionReasonLookup>> GetDocumentRejectionReasonLookupsAsync()
+  public Task<List<DocumentRejectionReasonLookup>> GetDocumentRejectionReasonLookupsAsync()
   {
-    return await this.maintenanceDbContext.DocumentRejectionReasons
+    return this.maintenanceDbContext.DocumentRejectionReasons
       .AsNoTracking()
-      .OrderBy(d => d.Reason)
-      .Select(d => new DocumentRejectionReasonLookup(d))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(reason => reason.Reason)
+      .Select(reason => new DocumentRejectionReasonLookup(reason))
+      .ToListAsync();
   }
 
   // ── Maintenance Doc Types ──────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<MaintenanceDocTypeLookup>> GetMaintenanceDocTypeLookupsAsync()
+  public Task<List<MaintenanceDocTypeLookup>> GetMaintenanceDocTypeLookupsAsync()
   {
-    return await this.maintenanceDbContext.MaintenanceDocTypes
+    return this.maintenanceDbContext.MaintenanceDocTypes
       .AsNoTracking()
-      .OrderBy(d => d.MaintenanceDocumentTypeName)
-      .Select(d => new MaintenanceDocTypeLookup(d))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(docType => docType.MaintenanceDocumentTypeName)
+      .Select(docType => new MaintenanceDocTypeLookup(docType))
+      .ToListAsync();
   }
 
   // ── Maintenance Documents ──────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<MaintenanceDocumentLookup>> GetMaintenanceDocumentLookupsAsync(
+  public Task<List<MaintenanceDocumentLookup>> GetMaintenanceDocumentLookupsAsync(
     int? maintenanceDocTypeId = null)
   {
     var query = this.maintenanceDbContext.MaintenanceDocuments
@@ -573,98 +537,90 @@ public class MaintenanceQueryService(
       query = query.Where(doc => doc.MaintenanceDocTypeId == maintenanceDocTypeId.Value);
     }
 
-    return await query
+    return query
       .OrderBy(doc => doc.DocumentName)
       .Select(doc => new MaintenanceDocumentLookup(doc))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .ToListAsync();
   }
 
   // ── FAQs ───────────────────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<FaqLookup>> GetFaqLookupsAsync(bool activeOnly = true)
+  public Task<List<FaqLookup>> GetFaqLookupsAsync(bool activeOnly = true)
   {
     var query = this.maintenanceDbContext.FAQs.AsNoTracking();
 
     if (activeOnly)
     {
-      query = query.Where(f => f.IsActive);
+      query = query.Where(faq => faq.IsActive);
     }
 
-    return await query
-      .OrderBy(f => f.DisplayOrder)
-      .ThenBy(f => f.Question)
-      .Select(f => new FaqLookup(f))
-      .ToListAsync()
-      .ConfigureAwait(false);
+    return query
+      .OrderBy(faq => faq.DisplayOrder)
+      .ThenBy(faq => faq.Question)
+      .Select(faq => new FaqLookup(faq))
+      .ToListAsync();
   }
 
   // ── Call Types ─────────────────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<CallTypeLookup>> GetCallTypeLookupsAsync()
+  public Task<List<CallTypeLookup>> GetCallTypeLookupsAsync()
   {
-    return await this.maintenanceDbContext.CallTypes
+    return this.maintenanceDbContext.CallTypes
       .AsNoTracking()
-      .OrderBy(c => c.CallTypeName)
-      .Select(c => new CallTypeLookup(c))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(callType => callType.CallTypeName)
+      .Select(callType => new CallTypeLookup(callType))
+      .ToListAsync();
   }
 
   // ── Debit Order Frequencies ────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<IReadOnlyList<DebitOrderFrequencyLookup>> GetDebitOrderFrequencyLookupsAsync()
+  public Task<List<DebitOrderFrequencyLookup>> GetDebitOrderFrequencyLookupsAsync()
   {
-    return await this.maintenanceDbContext.DebitOrderFrequencies
+    return this.maintenanceDbContext.DebitOrderFrequencies
       .AsNoTracking()
-      .OrderBy(d => d.DebitOrderFrequencyName)
-      .Select(d => new DebitOrderFrequencyLookup(d))
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .OrderBy(frequency => frequency.DebitOrderFrequencyName)
+      .Select(frequency => new DebitOrderFrequencyLookup(frequency))
+      .ToListAsync();
   }
 
   // ── Documents (file blob) ──────────────────────────────────────────
 
   /// <inheritdoc/>
-  public async Task<Document?> GetDocumentByIdAsync(int documentId)
+  public Task<Document?> GetDocumentByIdAsync(int documentId)
   {
-    return await this.maintenanceDbContext.Documents
-      .FirstOrDefaultAsync(d => d.DocumentId == documentId)
-      .ConfigureAwait(false);
+    return this.maintenanceDbContext.Documents
+      .FirstOrDefaultAsync(document => document.DocumentId == documentId);
   }
 
   /// <inheritdoc/>
-  public async Task<MaintenanceDocument?> GetMaintenanceDocumentByTypeIdAsync(int maintenanceDocTypeId)
+  public Task<MaintenanceDocument?> GetMaintenanceDocumentByTypeIdAsync(int maintenanceDocTypeId)
   {
-    return await this.maintenanceDbContext.MaintenanceDocuments
+    return this.maintenanceDbContext.MaintenanceDocuments
       .AsNoTracking()
-      .Where(md => md.MaintenanceDocTypeId == maintenanceDocTypeId)
-      .FirstOrDefaultAsync()
-      .ConfigureAwait(false);
+      .Where(maintenanceDoc => maintenanceDoc.MaintenanceDocTypeId == maintenanceDocTypeId)
+      .FirstOrDefaultAsync();
   }
 
   /// <inheritdoc/>
-  public async Task<bool> IsMaintenanceDocTypePublicAsync(int maintenanceDocTypeId)
+  public Task<bool> IsMaintenanceDocTypePublicAsync(int maintenanceDocTypeId)
   {
-    return await this.maintenanceDbContext.MaintenanceDocTypes
+    return this.maintenanceDbContext.MaintenanceDocTypes
       .AsNoTracking()
-      .Where(mdt => mdt.MaintenanceDocTypeId == maintenanceDocTypeId && mdt.IsPublic)
-      .AnyAsync()
-      .ConfigureAwait(false);
+      .Where(docType => docType.MaintenanceDocTypeId == maintenanceDocTypeId && docType.IsPublic)
+      .AnyAsync();
   }
 
   /// <inheritdoc/>
-  public async Task<int?> GetInstrumentProviderImageIdAsync(int instrumentProviderId)
+  public Task<int?> GetInstrumentProviderImageIdAsync(int instrumentProviderId)
   {
-    return await this.maintenanceDbContext.InstrumentProviders
+    return this.maintenanceDbContext.InstrumentProviders
       .AsNoTracking()
-      .Where(ip => ip.InstrumentProviderId == instrumentProviderId)
-      .Select(ip => ip.ImageId)
-      .FirstOrDefaultAsync()
-      .ConfigureAwait(false);
+      .Where(provider => provider.InstrumentProviderId == instrumentProviderId)
+      .Select(provider => provider.ImageId)
+      .FirstOrDefaultAsync();
   }
 
   // ── Trade Costs ────────────────────────────────────────────────────
@@ -676,7 +632,7 @@ public class MaintenanceQueryService(
 
     static decimal GetValue(IEnumerable<EtfSA.Core.Models.Models.SystemSettingValue>? values, string key)
     {
-      var raw = values?.FirstOrDefault(v => v.Key == key)?.Value;
+      var raw = values?.FirstOrDefault(value => value.Key == key)?.Value;
       return decimal.TryParse(raw, out var parsed) ? parsed : 0m;
     }
 
@@ -701,38 +657,34 @@ public class MaintenanceQueryService(
   // ── Lookup by Name/Code (for KYCDD integration) ────────────────────
 
   /// <inheritdoc/>
-  public async Task<Bank?> GetBankByNameAsync(string bankName)
+  public Task<Bank?> GetBankByNameAsync(string bankName)
   {
-    return await this.maintenanceDbContext.Banks
+    return this.maintenanceDbContext.Banks
       .AsNoTracking()
-      .FirstOrDefaultAsync(b => b.BankName == bankName)
-      .ConfigureAwait(false);
+      .FirstOrDefaultAsync(bank => bank.BankName == bankName);
   }
 
   /// <inheritdoc/>
-  public async Task<BankAccountType?> GetBankAccountTypeByNameAsync(string accountTypeName)
+  public Task<BankAccountType?> GetBankAccountTypeByNameAsync(string accountTypeName)
   {
-    return await this.maintenanceDbContext.BankAccountTypes
+    return this.maintenanceDbContext.BankAccountTypes
       .AsNoTracking()
-      .FirstOrDefaultAsync(bat => bat.BankAccountTypeName == accountTypeName)
-      .ConfigureAwait(false);
+      .FirstOrDefaultAsync(bat => bat.BankAccountTypeName == accountTypeName);
   }
 
   /// <inheritdoc/>
-  public async Task<Province?> GetProvinceByNameAsync(string provinceName)
+  public Task<Province?> GetProvinceByNameAsync(string provinceName)
   {
-    return await this.maintenanceDbContext.Provinces
+    return this.maintenanceDbContext.Provinces
       .AsNoTracking()
-      .FirstOrDefaultAsync(p => p.ProvinceName == provinceName)
-      .ConfigureAwait(false);
+      .FirstOrDefaultAsync(province => province.ProvinceName == provinceName);
   }
 
   /// <inheritdoc/>
-  public async Task<Country?> GetCountryByCodeAsync(string countryCode)
+  public Task<Country?> GetCountryByCodeAsync(string countryCode)
   {
-    return await this.maintenanceDbContext.Countries
+    return this.maintenanceDbContext.Countries
       .AsNoTracking()
-      .FirstOrDefaultAsync(c => c.CountryCode == countryCode)
-      .ConfigureAwait(false);
+      .FirstOrDefaultAsync(country => country.CountryCode == countryCode);
   }
 }

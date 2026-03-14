@@ -72,7 +72,7 @@ export default class PortfolioApiClient extends Data.ApiClientBase implements IP
     }
 
     public getPortfolioList(investorId: number): AxiosPromise<Array<Model.PlainTrackedObject<Portfolio>>> {
-        return this.axios.get(`${this.apiPath}/portfolio-list?investorId=${investorId}`);
+        return this.axios.get(`${this.apiPath}/list?investorId=${investorId}`);
     }
 
     public postPortfolio(Model: Model.PartialPlainObject<PostPortfolio>): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
@@ -92,7 +92,7 @@ export default class PortfolioApiClient extends Data.ApiClientBase implements IP
     }
 
     public portfolioOpen(PortfolioSign: Model.PlainObject<PortfolioSign>): AxiosPromise<Model.PlainObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}/open-portfolio`, PortfolioSign)
+        return this.axios.post(`${this.apiPath}/open`, PortfolioSign)
     }
 
     public getPortfolioBalance(portfolioTypeId: number, investorId: number): AxiosPromise<Model.PlainTrackedObject<PortfolioBalance>> {
@@ -104,6 +104,6 @@ export default class PortfolioApiClient extends Data.ApiClientBase implements IP
     }
 
     public signPortfolio(RequiresInvestmentAdvice: boolean, investorId: number): AxiosPromise<Model.PlainTrackedObject<APIResponse>> {
-        return this.axios.post(`${this.apiPath}/sign-portfolio?RequiresInvestmentAdvice=${RequiresInvestmentAdvice}&investorId=${investorId}`)
+        return this.axios.post(`${this.apiPath}/sign-all?RequiresInvestmentAdvice=${RequiresInvestmentAdvice}&investorId=${investorId}`)
     }
 }

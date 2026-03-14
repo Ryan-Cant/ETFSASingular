@@ -19,33 +19,33 @@ public class ServiceScheduleQueryService(
   public async Task<List<ServerProgramDto>> GetAllProgramsAsync()
   {
     var programs = await dbContext.ServerPrograms
-      .OrderBy(p => p.ServerProgramName)
-      .Select(p => new
+      .OrderBy(program => program.ServerProgramName)
+      .Select(program => new
       {
-        p.ServerProgramId,
-        p.ServerProgramName,
-        p.Info,
-        p.IntervalMs,
-        p.ActiveInd,
+        program.ServerProgramId,
+        program.ServerProgramName,
+        program.Info,
+        program.IntervalMs,
+        program.ActiveInd,
         LastRunDate = dbContext.ServerProgramLogs
-          .Where(l => l.ServerProgramId == p.ServerProgramId)
-          .OrderByDescending(l => l.LogDateTime)
-          .Select(l => (DateTime?)l.LogDateTime)
+          .Where(log => log.ServerProgramId == program.ServerProgramId)
+          .OrderByDescending(log => log.LogDateTime)
+          .Select(log => (DateTime?)log.LogDateTime)
           .FirstOrDefault(),
       })
       .ToListAsync()
       .ConfigureAwait(false);
 
-    return programs.Select(p => new ServerProgramDto
+    return programs.Select(program => new ServerProgramDto
     {
-      ServerProgramId = p.ServerProgramId,
-      ProgramName = p.ServerProgramName,
-      Info = p.Info,
-      IntervalMs = p.IntervalMs,
-      ActiveInd = p.ActiveInd,
-      LastRunDate = p.LastRunDate,
-      NextRunDate = p.ActiveInd && p.LastRunDate.HasValue
-        ? p.LastRunDate.Value.AddMilliseconds(p.IntervalMs)
+      ServerProgramId = program.ServerProgramId,
+      ProgramName = program.ServerProgramName,
+      Info = program.Info,
+      IntervalMs = program.IntervalMs,
+      ActiveInd = program.ActiveInd,
+      LastRunDate = program.LastRunDate,
+      NextRunDate = program.ActiveInd && program.LastRunDate.HasValue
+        ? program.LastRunDate.Value.AddMilliseconds(program.IntervalMs)
         : null,
     }).ToList();
   }
@@ -54,16 +54,16 @@ public class ServiceScheduleQueryService(
   public async Task<ServerProgramDto?> GetProgramAsync(int id)
   {
     var program = await dbContext.ServerPrograms
-      .FirstOrDefaultAsync(p => p.ServerProgramId == id)
+      .FirstOrDefaultAsync(serverProgram => serverProgram.ServerProgramId == id)
       .ConfigureAwait(false);
 
     if (program == null)
       return null;
 
     var lastRunDate = await dbContext.ServerProgramLogs
-      .Where(l => l.ServerProgramId == id)
-      .OrderByDescending(l => l.LogDateTime)
-      .Select(l => (DateTime?)l.LogDateTime)
+      .Where(log => log.ServerProgramId == id)
+      .OrderByDescending(log => log.LogDateTime)
+      .Select(log => (DateTime?)log.LogDateTime)
       .FirstOrDefaultAsync()
       .ConfigureAwait(false);
 
@@ -82,20 +82,19 @@ public class ServiceScheduleQueryService(
   }
 
   /// <inheritdoc/>
-  public async Task<List<ServerProgramLogDto>> GetProgramLogsAsync(int id)
+  public Task<List<ServerProgramLogDto>> GetProgramLogsAsync(int id)
   {
-    return await dbContext.ServerProgramLogs
-      .Where(l => l.ServerProgramId == id)
-      .OrderByDescending(l => l.LogDateTime)
+    return dbContext.ServerProgramLogs
+      .Where(log => log.ServerProgramId == id)
+      .OrderByDescending(log => log.LogDateTime)
       .Take(50)
-      .Select(l => new ServerProgramLogDto
+      .Select(log => new ServerProgramLogDto
       {
-        ServerProgramLogId = l.ServerProgramLogId,
-        ServerProgramId = l.ServerProgramId,
-        Message = l.LogMessage,
-        RunDate = l.LogDateTime,
+        ServerProgramLogId = log.ServerProgramLogId,
+        ServerProgramId = log.ServerProgramId,
+        Message = log.LogMessage,
+        RunDate = log.LogDateTime,
       })
-      .ToListAsync()
-      .ConfigureAwait(false);
+      .ToListAsync();
   }
 }

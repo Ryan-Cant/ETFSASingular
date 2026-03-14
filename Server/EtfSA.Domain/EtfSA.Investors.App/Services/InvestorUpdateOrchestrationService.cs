@@ -81,7 +81,7 @@ public class InvestorUpdateOrchestrationService(
       foreach (var taxDto in command.InvestorForeignTaxes)
       {
         var existing = existingTaxes
-          .FirstOrDefault(t => t.InvestorForeignTaxId == taxDto.InvestorForeignTaxId);
+          .FirstOrDefault(foreignTax => foreignTax.InvestorForeignTaxId == taxDto.InvestorForeignTaxId);
 
         if (existing != null)
         {

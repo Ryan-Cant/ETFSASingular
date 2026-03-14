@@ -22,8 +22,8 @@ public class ReportingFacadeController(
   /// </summary>
   [HttpGet("distributions/{portfolioType}/{investorId}")]
   public async Task<ActionResult<List<DistributionDto>>> GetDistributions(
-    int portfolioType,
-    int investorId)
+    [FromRoute] int portfolioType,
+    [FromRoute] int investorId)
   {
     var result = await distributionQueryService.GetDistributionsAsync(portfolioType, investorId)
       .ConfigureAwait(false);

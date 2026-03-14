@@ -85,7 +85,7 @@ public abstract class ScheduledProgramBase : BackgroundService
 
         var serverProgram = await dbContext.ServerPrograms
           .AsNoTracking()
-          .FirstOrDefaultAsync(p => p.ServerProgramId == this.ServerProgramId, stoppingToken)
+          .FirstOrDefaultAsync(program => program.ServerProgramId == this.ServerProgramId, stoppingToken)
           .ConfigureAwait(false);
 
         if (serverProgram != null)
@@ -174,7 +174,7 @@ public abstract class ScheduledProgramBase : BackgroundService
 
     var job = await dbContext.ServerProgramJobs
       .AsNoTracking()
-      .FirstOrDefaultAsync(j => j.ServerProgramId == this.ServerProgramId && j.JobName == jobName)
+      .FirstOrDefaultAsync(programJob => programJob.ServerProgramId == this.ServerProgramId && programJob.JobName == jobName)
       .ConfigureAwait(false);
 
     return job?.LastRunDate ?? DateTime.MinValue;
@@ -195,7 +195,7 @@ public abstract class ScheduledProgramBase : BackgroundService
     var dbContext = serviceProvider.GetRequiredService<BackgroundServicesDbContext>();
 
     var job = await dbContext.ServerProgramJobs
-      .FirstOrDefaultAsync(j => j.ServerProgramId == this.ServerProgramId && j.JobName == jobName)
+      .FirstOrDefaultAsync(programJob => programJob.ServerProgramId == this.ServerProgramId && programJob.JobName == jobName)
       .ConfigureAwait(false);
 
     if (job == null)

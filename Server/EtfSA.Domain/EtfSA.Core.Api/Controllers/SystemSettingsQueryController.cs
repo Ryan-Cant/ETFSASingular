@@ -26,7 +26,7 @@ public class SystemSettingsQueryController(
   /// <summary>Returns a single setting category with all child values.</summary>
   [HttpGet("{settingKey}")]
   [RequireRole(CoreRoles.SystemSettings.View)]
-  public async Task<IActionResult> GetCategory(string settingKey)
+  public async Task<IActionResult> GetCategory([FromRoute] string settingKey)
   {
     var category = await queryService.GetCategoryAsync(settingKey).ConfigureAwait(false);
     if (category == null)
@@ -38,7 +38,7 @@ public class SystemSettingsQueryController(
   /// <summary>Returns a single setting value within a category.</summary>
   [HttpGet("{settingKey}/{valueKey}")]
   [RequireRole(CoreRoles.SystemSettings.View)]
-  public async Task<IActionResult> GetValue(string settingKey, string valueKey)
+  public async Task<IActionResult> GetValue([FromRoute] string settingKey, [FromRoute] string valueKey)
   {
     var value = await queryService.GetSettingValueAsync(settingKey, valueKey).ConfigureAwait(false);
     if (value == null)

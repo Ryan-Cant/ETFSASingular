@@ -15,31 +15,28 @@ public class SystemSettingsQueryService(
   CoreDbContext coreDbContext) : ISystemSettingsQueryService
 {
   /// <inheritdoc/>
-  public async Task<List<SystemSetting>> GetAllCategoriesAsync()
+  public Task<List<SystemSetting>> GetAllCategoriesAsync()
   {
-    return await coreDbContext.SystemSettings
-      .Include(s => s.SystemSettingValues)
-      .OrderBy(s => s.SettingKey)
-      .ToListAsync()
-      .ConfigureAwait(false);
+    return coreDbContext.SystemSettings
+      .Include(setting => setting.SystemSettingValues)
+      .OrderBy(setting => setting.SettingKey)
+      .ToListAsync();
   }
 
   /// <inheritdoc/>
-  public async Task<SystemSetting?> GetCategoryAsync(string settingKey)
+  public Task<SystemSetting?> GetCategoryAsync(string settingKey)
   {
-    return await coreDbContext.SystemSettings
-      .Include(s => s.SystemSettingValues)
-      .FirstOrDefaultAsync(s => s.SettingKey == settingKey)
-      .ConfigureAwait(false);
+    return coreDbContext.SystemSettings
+      .Include(setting => setting.SystemSettingValues)
+      .FirstOrDefaultAsync(setting => setting.SettingKey == settingKey);
   }
 
   /// <inheritdoc/>
-  public async Task<string?> GetSettingValueAsync(string categoryKey, string valueKey)
+  public Task<string?> GetSettingValueAsync(string categoryKey, string valueKey)
   {
-    return await coreDbContext.SystemSettingValues
-      .Where(v => v.SystemSetting.SettingKey == categoryKey && v.Key == valueKey)
-      .Select(v => v.Value)
-      .FirstOrDefaultAsync()
-      .ConfigureAwait(false);
+    return coreDbContext.SystemSettingValues
+      .Where(settingValue => settingValue.SystemSetting.SettingKey == categoryKey && settingValue.Key == valueKey)
+      .Select(settingValue => settingValue.Value)
+      .FirstOrDefaultAsync();
   }
 }

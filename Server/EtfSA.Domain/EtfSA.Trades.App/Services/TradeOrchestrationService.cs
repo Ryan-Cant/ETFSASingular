@@ -149,7 +149,7 @@ public class TradeOrchestrationService(
       .GetPortfoliosForInvestorAsync(investorId)
       .ConfigureAwait(false);
 
-    var match = portfolios.FirstOrDefault(p => p.PortfolioTypeId == portfolioTypeId)
+    var match = portfolios.FirstOrDefault(portfolio => portfolio.PortfolioTypeId == portfolioTypeId)
       ?? throw new InvalidDomainOperationException($"Portfolio not found for type {portfolioTypeId}.");
     return match;
   }

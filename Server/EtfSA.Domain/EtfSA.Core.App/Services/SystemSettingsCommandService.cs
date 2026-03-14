@@ -21,8 +21,8 @@ public class SystemSettingsCommandService(
   public async Task<SystemSetting> SaveCategoryAsync(SaveCategoryRequest request)
   {
     var existing = await coreDbContext.SystemSettings
-      .Include(s => s.SystemSettingValues)
-      .FirstOrDefaultAsync(s => s.SettingKey == request.SettingKey)
+      .Include(setting => setting.SystemSettingValues)
+      .FirstOrDefaultAsync(setting => setting.SettingKey == request.SettingKey)
       .ConfigureAwait(false);
 
     if (existing != null)
@@ -32,10 +32,10 @@ public class SystemSettingsCommandService(
 
       // Merge child values: update existing, add new, remove deleted.
       var incomingKeys = new HashSet<string>(
-        request.SystemSettingValues.Select(v => v.Key));
+        request.SystemSettingValues.Select(settingValue => settingValue.Key));
 
       var toRemove = existing.SystemSettingValues
-        .Where(v => !incomingKeys.Contains(v.Key))
+        .Where(settingValue => !incomingKeys.Contains(settingValue.Key))
         .ToList();
 
       foreach (var removed in toRemove)
@@ -44,7 +44,7 @@ public class SystemSettingsCommandService(
       foreach (var incoming in request.SystemSettingValues)
       {
         var existingValue = existing.SystemSettingValues
-          .FirstOrDefault(v => v.Key == incoming.Key);
+          .FirstOrDefault(settingValue => settingValue.Key == incoming.Key);
 
         if (existingValue != null)
         {
@@ -89,12 +89,12 @@ public class SystemSettingsCommandService(
   public async Task<SystemSettingValue> SaveSettingValueAsync(string categoryKey, string key, string? value)
   {
     var category = await coreDbContext.SystemSettings
-      .Include(s => s.SystemSettingValues)
-      .FirstOrDefaultAsync(s => s.SettingKey == categoryKey)
+      .Include(setting => setting.SystemSettingValues)
+      .FirstOrDefaultAsync(setting => setting.SettingKey == categoryKey)
       .ConfigureAwait(false)
       ?? throw new InvalidDomainOperationException($"Setting category '{categoryKey}' not found.");
 
-    var existing = category.SystemSettingValues.FirstOrDefault(v => v.Key == key);
+    var existing = category.SystemSettingValues.FirstOrDefault(settingValue => settingValue.Key == key);
 
     if (existing != null)
     {
@@ -119,7 +119,7 @@ public class SystemSettingsCommandService(
   public async Task DeleteCategoryAsync(string settingKey)
   {
     var category = await coreDbContext.SystemSettings
-      .FirstOrDefaultAsync(s => s.SettingKey == settingKey)
+      .FirstOrDefaultAsync(setting => setting.SettingKey == settingKey)
       .ConfigureAwait(false)
       ?? throw new InvalidDomainOperationException($"Setting category '{settingKey}' not found.");
 

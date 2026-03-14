@@ -66,7 +66,17 @@
       "Bash(git stash:*)",
       "Bash(git checkout:*)",
       "Bash(dotnet test:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(rm -f C:/Projects/etfsa-piped-finance/.git/index.lock)",
+      "Bash(rm -f /c/Projects/etfsa-piped-finance/.git/index.lock)",
+      "Bash(sed 's/.*warning //')",
+      "Bash(sed 's/ \\\\[.*//')",
+      "Bash(git push:*)",
+      "Bash(sed 's/^.*warning //')",
+      "Bash(sed 's/:.*//')",
+      "Bash(sed 's/\\\\]//')",
+      "Bash(sed \"s/ \\(http.*//\")"
     ]
   }
 }

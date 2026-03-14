@@ -10,7 +10,7 @@ using EtfSA.Trades.Contracts.Services;
 /// <summary>
 /// Investor-facing trade request endpoints matching the React TradeRequestApiClient routes.
 /// </summary>
-[Route("api/TradeRequest")]
+[Route("api/trade-request")]
 [ApiController]
 [Authorize]
 public class TradeRequestFacadeController(
@@ -32,7 +32,7 @@ public class TradeRequestFacadeController(
   /// <summary>
   /// Creates a sale (withdrawal) trade batch.
   /// </summary>
-  [HttpPost("Sale")]
+  [HttpPost("sale")]
   public async Task<ActionResult<ApiResponse>> Sale(
     [FromBody] SaleRequest model)
   {
@@ -45,7 +45,7 @@ public class TradeRequestFacadeController(
   /// <summary>
   /// Creates a switch trade batch.
   /// </summary>
-  [HttpPost("Switch")]
+  [HttpPost("switch")]
   public async Task<ActionResult<ApiResponse>> Switch(
     [FromBody] SwitchRequest model)
   {

@@ -70,15 +70,15 @@ public class RecurringTradeDiscrepancyProgram : Infrastructure.ScheduledProgramB
 
     // Step 2: Load Hub recurring trade requests (submitted + active).
     var hubRequests = await tradesDb.RecurringTradeRequests
-      .Include(r => r.RecurringTradeRequestDetails)
-        .ThenInclude(d => d.Instrument)
-      .Include(r => r.Portfolio)
-        .ThenInclude(p => p!.PortfolioType)
-      .Include(r => r.Portfolio)
-        .ThenInclude(p => p!.Investor)
-          .ThenInclude(i => i!.BankDetails)
-            .ThenInclude(bd => bd.Bank)
-      .Where(r => r.SubmittedDateTime != null && r.EndDate == null)
+      .Include(recurringTradeRequest => recurringTradeRequest.RecurringTradeRequestDetails)
+        .ThenInclude(detail => detail.Instrument)
+      .Include(recurringTradeRequest => recurringTradeRequest.Portfolio)
+        .ThenInclude(portfolio => portfolio!.PortfolioType)
+      .Include(recurringTradeRequest => recurringTradeRequest.Portfolio)
+        .ThenInclude(portfolio => portfolio!.Investor)
+          .ThenInclude(investor => investor!.BankDetails)
+            .ThenInclude(bankDetail => bankDetail.Bank)
+      .Where(recurringTradeRequest => recurringTradeRequest.SubmittedDateTime != null && recurringTradeRequest.EndDate == null)
       .AsNoTracking()
       .ToListAsync(cancellationToken)
       .ConfigureAwait(false);
@@ -138,7 +138,7 @@ public class RecurringTradeDiscrepancyProgram : Infrastructure.ScheduledProgramB
         foreach (var hubReq in hubByContract[contract.ContractNo])
         {
           var investor = hubReq.Portfolio?.Investor;
-          var bankDetail = investor?.BankDetails.FirstOrDefault(bd => !bd.OldInd);
+          var bankDetail = investor?.BankDetails.FirstOrDefault(bankDetail => !bankDetail.OldInd);
           var portfolioTypeName = hubReq.Portfolio?.PortfolioType?.PortfolioTypeName;
 
           foreach (var detail in hubReq.RecurringTradeRequestDetails)
@@ -168,10 +168,10 @@ public class RecurringTradeDiscrepancyProgram : Infrastructure.ScheduledProgramB
         {
           // Extract instrument codes from investable selections.
           var instrumentCodes = tauContrib.InvestableChoice?.InvestableSelections?.Elements
-            .Select(e =>
+            .Select(selection =>
             {
-              var match = InstrumentCodeRegex.Match(e.Investable?.Text ?? string.Empty);
-              return match.Success ? match.Groups[1].Value : e.Investable?.Text;
+              var match = InstrumentCodeRegex.Match(selection.Investable?.Text ?? string.Empty);
+              return match.Success ? match.Groups[1].Value : selection.Investable?.Text;
             })
             .ToList() ?? [];
 
@@ -201,14 +201,14 @@ public class RecurringTradeDiscrepancyProgram : Infrastructure.ScheduledProgramB
 
           // Look up investor from contract.
           var investor = await investorsDb.Investors
-            .FirstOrDefaultAsync(i => i.IDNumber == contract.IdNo, cancellationToken)
+            .FirstOrDefaultAsync(inv => inv.IDNumber == contract.IdNo, cancellationToken)
             .ConfigureAwait(false);
 
           // Look up portfolio type.
           var portfolio = investor != null
             ? await investorsDb.Portfolios
-                .Include(p => p.PortfolioType)
-                .FirstOrDefaultAsync(p => p.InvestorId == investor.InvestorId && p.ContractNumber == contract.ContractNo, cancellationToken)
+                .Include(port => port.PortfolioType)
+                .FirstOrDefaultAsync(port => port.InvestorId == investor.InvestorId && port.ContractNumber == contract.ContractNo, cancellationToken)
                 .ConfigureAwait(false)
             : null;
 
@@ -242,7 +242,7 @@ public class RecurringTradeDiscrepancyProgram : Infrastructure.ScheduledProgramB
       foreach (var hubReq in hubReqs)
       {
         var investor = hubReq.Portfolio?.Investor;
-        var bankDetail = investor?.BankDetails.FirstOrDefault(bd => !bd.OldInd);
+        var bankDetail = investor?.BankDetails.FirstOrDefault(bankDetail => !bankDetail.OldInd);
 
         foreach (var detail in hubReq.RecurringTradeRequestDetails)
         {
@@ -284,7 +284,7 @@ public class RecurringTradeDiscrepancyProgram : Infrastructure.ScheduledProgramB
     var response = await tauApiClient.GetAsync<TauRecurringContributionList>(path, cancellationToken).ConfigureAwait(false);
 
     return response?.Elements?
-      .Where(e => string.IsNullOrEmpty(e.EndDate))
+      .Where(element => string.IsNullOrEmpty(element.EndDate))
       .ToList() ?? [];
   }
 

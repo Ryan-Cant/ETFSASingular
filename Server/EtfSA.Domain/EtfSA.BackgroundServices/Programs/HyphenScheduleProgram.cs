@@ -58,7 +58,7 @@ public class HyphenScheduleProgram : Infrastructure.ScheduledProgramBase
     CancellationToken cancellationToken)
   {
     var pending = await dbContext.HyphenVerifications
-      .Where(v => v.RequestSentDateTime == null)
+      .Where(verification => verification.RequestSentDateTime == null)
       .ToListAsync(cancellationToken)
       .ConfigureAwait(false);
 
@@ -94,7 +94,7 @@ public class HyphenScheduleProgram : Infrastructure.ScheduledProgramBase
     CancellationToken cancellationToken)
   {
     var awaiting = await dbContext.HyphenVerifications
-      .Where(v => v.RequestSentDateTime != null && v.ResponseDateTime == null && v.HyphenReference != null)
+      .Where(verification => verification.RequestSentDateTime != null && verification.ResponseDateTime == null && verification.HyphenReference != null)
       .ToListAsync(cancellationToken)
       .ConfigureAwait(false);
 

@@ -143,7 +143,7 @@ public interface IInvestorQueryService
   /// </summary>
   /// <param name="investorId">The investor ID.</param>
   /// <returns>The political sensitivity lookups.</returns>
-  Task<IReadOnlyList<PoliticalSensitivityLookup>> GetPoliticalSensitivitiesForInvestorAsync(int investorId);
+  Task<List<PoliticalSensitivityLookup>> GetPoliticalSensitivitiesForInvestorAsync(int investorId);
 
   /// <summary>
   /// Checks for duplicate investors by email, ID number, or username.
