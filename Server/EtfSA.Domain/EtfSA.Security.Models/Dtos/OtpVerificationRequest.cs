@@ -4,5 +4,5 @@ public class OtpVerificationRequest
 {
   public int RegistrationId { get; set; }
 
-  public string Otp { get; set; } = string.Empty;
+  public required string Otp { get; set; }
 }

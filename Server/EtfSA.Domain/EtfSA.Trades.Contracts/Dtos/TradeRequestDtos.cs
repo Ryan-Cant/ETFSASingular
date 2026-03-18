@@ -18,7 +18,7 @@ public class PurchaseRequest
   public int PaymentMethodId { get; set; }
 
   [JsonPropertyName("OTP")]
-  public string Otp { get; set; } = string.Empty;
+  public required string Otp { get; set; }
 
   [JsonPropertyName("SourceOfFundsID")]
   public int? SourceOfFundsId { get; set; }
@@ -48,7 +48,7 @@ public class SaleRequest
   public decimal Amount { get; set; }
 
   [JsonPropertyName("OTP")]
-  public string Otp { get; set; } = string.Empty;
+  public required string Otp { get; set; }
 }
 
 /// <summary>
@@ -72,7 +72,7 @@ public class SwitchRequest
   public decimal Amount { get; set; }
 
   [JsonPropertyName("OTP")]
-  public string Otp { get; set; } = string.Empty;
+  public required string Otp { get; set; }
 }
 
 /// <summary>

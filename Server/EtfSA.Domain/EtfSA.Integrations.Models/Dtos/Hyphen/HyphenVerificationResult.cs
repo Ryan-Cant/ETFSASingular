@@ -39,11 +39,11 @@ public class HyphenVerificationResult
   public bool? EmailValid { get; set; }
 
   /// <summary>Gets or sets the Hyphen transaction reference for this verification.</summary>
-  public string TransactionReference { get; set; } = string.Empty;
+  public string? TransactionReference { get; set; }
 
   /// <summary>Gets or sets the Hyphen result/message code.</summary>
-  public string MessageCode { get; set; } = string.Empty;
+  public string? MessageCode { get; set; }
 
   /// <summary>Gets or sets the human-readable message description from Hyphen.</summary>
-  public string MessageDescription { get; set; } = string.Empty;
+  public string? MessageDescription { get; set; }
 }

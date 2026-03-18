@@ -37,7 +37,7 @@ public class SaveUserCommentRequest
 
   public int CallTypeId { get; set; }
 
-  public string Comment { get; set; } = string.Empty;
+  public required string Comment { get; set; }
 }
 
 /// <summary>

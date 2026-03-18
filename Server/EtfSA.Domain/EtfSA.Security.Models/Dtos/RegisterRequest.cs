@@ -2,15 +2,15 @@ namespace EtfSA.Security.Models.Dtos;
 
 public class RegisterRequest
 {
-  public string FirstName { get; set; } = string.Empty;
+  public required string FirstName { get; set; }
 
-  public string Surname { get; set; } = string.Empty;
+  public required string Surname { get; set; }
 
-  public string EmailAddress { get; set; } = string.Empty;
+  public required string EmailAddress { get; set; }
 
-  public string CellNo { get; set; } = string.Empty;
+  public required string CellNo { get; set; }
 
-  public string Password { get; set; } = string.Empty;
+  public required string Password { get; set; }
 
   public int InvestorTypeId { get; set; }
 

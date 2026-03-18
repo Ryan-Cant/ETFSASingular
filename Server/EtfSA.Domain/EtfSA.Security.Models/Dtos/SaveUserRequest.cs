@@ -7,17 +7,17 @@ public class SaveUserRequest
 {
   public int? UserId { get; set; }
 
-  [Required, MaxLength(100)]
-  public string UserName { get; set; } = string.Empty;
+  [MaxLength(100)]
+  public required string UserName { get; set; }
 
-  [Required, MaxLength(200)]
-  public string EmailAddress { get; set; } = string.Empty;
+  [MaxLength(200)]
+  public required string EmailAddress { get; set; }
 
-  [Required, MaxLength(100)]
-  public string FirstName { get; set; } = string.Empty;
+  [MaxLength(100)]
+  public required string FirstName { get; set; }
 
-  [Required, MaxLength(100)]
-  public string LastName { get; set; } = string.Empty;
+  [MaxLength(100)]
+  public required string LastName { get; set; }
 
   public bool IsActive { get; set; } = true;
 

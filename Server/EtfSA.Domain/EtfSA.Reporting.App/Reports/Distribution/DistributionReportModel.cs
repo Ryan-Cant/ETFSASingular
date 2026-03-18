@@ -10,5 +10,5 @@ public class DistributionReportModel
   /// <summary>
   /// Gets or sets the list of distribution records.
   /// </summary>
-  public List<EtfSA.Reporting.Contracts.Dtos.DistributionDto> Distributions { get; set; } = new();
+  public List<EtfSA.Reporting.Contracts.Dtos.DistributionDto> Distributions { get; set; } = [];
 }

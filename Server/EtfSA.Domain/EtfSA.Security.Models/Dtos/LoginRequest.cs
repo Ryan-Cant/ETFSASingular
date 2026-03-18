@@ -2,7 +2,7 @@ namespace EtfSA.Security.Models.Dtos;
 
 public class LoginRequest
 {
-  public string UserName { get; set; } = string.Empty;
+  public required string UserName { get; set; }
 
-  public string Password { get; set; } = string.Empty;
+  public required string Password { get; set; }
 }

@@ -49,7 +49,7 @@ public class RecurringTradeRequestPostRequest
   public int DebitOrderDay { get; set; }
 
   [JsonPropertyName("OTP")]
-  public string Otp { get; set; } = string.Empty;
+  public required string Otp { get; set; }
 
   [JsonPropertyName("SourceOfFundsID")]
   public int? SourceOfFundsId { get; set; }

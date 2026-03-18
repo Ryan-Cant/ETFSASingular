@@ -2,7 +2,7 @@ namespace EtfSA.Security.Models.Dtos;
 
 public class UpdatePasswordRequest
 {
-  public string QueryString { get; set; } = string.Empty;
+  public required string QueryString { get; set; }
 
-  public string NewPassword { get; set; } = string.Empty;
+  public required string NewPassword { get; set; }
 }
