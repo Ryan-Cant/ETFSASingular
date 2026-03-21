@@ -31,6 +31,14 @@ Desktop.ini
 *.svclog
 
 # ===============================================
+# Secrets & local configuration
+# ===============================================
+
+# Local developer settings - never commit credentials
+# Use Azure Key Vault (UAT/Prod) or dotnet user-secrets (local dev)
+appsettings.Development.json
+
+# ===============================================
 # .NET
 # ===============================================
 

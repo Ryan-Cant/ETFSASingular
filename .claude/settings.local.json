@@ -76,7 +76,13 @@
       "Bash(sed 's/^.*warning //')",
       "Bash(sed 's/:.*//')",
       "Bash(sed 's/\\\\]//')",
-      "Bash(sed \"s/ \\(http.*//\")"
+      "Bash(sed \"s/ \\(http.*//\")",
+      "WebFetch(domain:github.com)",
+      "Bash(node -e \":*)",
+      "Bash(for dir:*)",
+      "Bash(do echo:*)",
+      "Read(//d/Projects/etfsa-piped-finance/$dir/**)",
+      "Bash(gh api:*)"
     ]
   }
 }

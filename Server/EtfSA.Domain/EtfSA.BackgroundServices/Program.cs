@@ -1,3 +1,4 @@
+using Azure.Identity;
 using EtfSA.BackgroundServices;
 using EtfSA.BackgroundServices.Configuration;
 using EtfSA.BackgroundServices.Programs;
@@ -16,6 +17,17 @@ using Neo.Model.MultiTenancy;
 using Neo.Model.Processing;
 
 var builder = Host.CreateApplicationBuilder(args);
+
+// Key Vault configuration — skipped in Development; activated by KeyVault:Uri in UAT/Prod
+// Set KeyVault__Uri as an App Service Application Setting to enable
+if (!builder.Environment.IsDevelopment())
+{
+  var keyVaultUri = builder.Configuration["KeyVault:Uri"];
+  if (!string.IsNullOrEmpty(keyVaultUri))
+  {
+    builder.Configuration.AddAzureKeyVault(new Uri(keyVaultUri), new DefaultAzureCredential());
+  }
+}
 
 // Configuration
 builder.Services.Configure<DocumentImportSettings>(builder.Configuration.GetSection("DocumentImport"));

@@ -1,4 +1,5 @@
 using System;
+using Azure.Identity;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
@@ -20,6 +21,17 @@ using Microsoft.Extensions.Configuration;
 using Neo.Extensions.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Key Vault configuration — skipped in Development; activated by KeyVault:Uri in UAT/Prod
+// Set KeyVault__Uri as an App Service Application Setting to enable
+if (!builder.Environment.IsDevelopment())
+{
+  var keyVaultUri = builder.Configuration["KeyVault:Uri"];
+  if (!string.IsNullOrEmpty(keyVaultUri))
+  {
+    builder.Configuration.AddAzureKeyVault(new Uri(keyVaultUri), new DefaultAzureCredential());
+  }
+}
 
 // Disable strict DI validation — some Neo framework services are optional at runtime
 builder.Host.UseDefaultServiceProvider(options =>

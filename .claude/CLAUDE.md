@@ -319,6 +319,13 @@ using EtfSA.Core.Identity;
 | Expression trees | - | Criteria `MatchesCriteria()` methods |
 | Pattern matching | C# 9+ | `switch` expressions on `TrackingState` |
 
+### 3.11 Unit Tests
+
+Use xUnit.v3 as the test framework
+Prefer mocked interface implementations for mocking. Do not use Moq.
+Use in-memory database contexts using Microsoft.EntityFrameworkCore.InMemory
+Public, protected and internal methods should be unit tested
+
 ---
 
 ## 4. Frontend Standards (React / TypeScript)
