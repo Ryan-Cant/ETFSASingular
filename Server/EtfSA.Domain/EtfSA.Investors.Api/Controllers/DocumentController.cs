@@ -11,7 +11,7 @@ using EtfSA.Investors.Contracts.Services;
 using EtfSA.Investors.Models.Models;
 using EtfSA.Maintenance.Contracts.Services;
 using EtfSA.Maintenance.Models.Models;
-using EtfSA.Reporting.Contracts.Services;
+using EtfSA.Reporting.App.Services;
 
 /// <summary>
 /// Investor-facing document endpoints matching the React DocumentApiClient routes.
@@ -19,7 +19,7 @@ using EtfSA.Reporting.Contracts.Services;
 [Route("api/document")]
 [ApiController]
 [Authorize]
-public class DocumentFacadeController(
+public class DocumentController(
   IInvestorQueryService investorQueryService,
   IInvestorCommandService investorCommandService,
   IMaintenanceQueryService maintenanceQueryService,
@@ -46,7 +46,7 @@ public class DocumentFacadeController(
         .GenerateMandatePdfAsync(ContractNo, SelfLink, investorId)
         .ConfigureAwait(false);
 
-      return File(pdfBytes, "application/pdf", "DebitOrderMandate.pdf");
+      return File(pdfBytes, System.Net.Mime.MediaTypeNames.Application.Pdf, "DebitOrderMandate.pdf");
     }
 
     // By specific document ID

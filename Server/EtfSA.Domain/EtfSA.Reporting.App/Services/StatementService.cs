@@ -8,7 +8,6 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using EtfSA.Integrations.Contracts.Services;
 using EtfSA.Investors.Contracts.Services;
-using EtfSA.Reporting.Contracts.Services;
 
 /// <summary>
 /// Retrieves detailed statement PDFs from the TAU Global API.

@@ -1,5 +1,6 @@
-namespace EtfSA.Reporting.Contracts.Services;
+namespace EtfSA.Reporting.App.Services;
 
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -15,7 +16,7 @@ public interface IStatementService
   Task<(byte[] PdfBytes, string FileName)> GetDetailedStatementAsync(
     int investorId,
     int portfolioTypeId,
-    System.DateTime startDate,
-    System.DateTime endDate,
+    DateTime startDate,
+    DateTime endDate,
     CancellationToken cancellationToken = default);
 }

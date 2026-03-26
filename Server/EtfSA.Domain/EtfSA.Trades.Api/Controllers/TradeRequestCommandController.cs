@@ -13,7 +13,7 @@ using EtfSA.Trades.Contracts.Services;
 [Route("api/trade-request")]
 [ApiController]
 [Authorize]
-public class TradeRequestFacadeController(
+public class TradeRequestCommandController(
   ITradeOrchestrationService tradeOrchestrationService) : ControllerBase
 {
   /// <summary>

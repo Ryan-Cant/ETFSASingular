@@ -15,7 +15,7 @@ using EtfSA.Trades.Contracts.Services;
 [Route("api/debit-orders")]
 [ApiController]
 [Authorize]
-public class DebitOrdersFacadeController(
+public class DebitOrdersController(
   IDebitOrderOrchestrationService debitOrderOrchestrationService) : ControllerBase
 {
   /// <summary>

@@ -3,7 +3,7 @@ namespace EtfSA.Maintenance.App;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Neo.Model.Processing;
+using Neo.Extensions.DependencyInjection;
 using EtfSA.Maintenance.App.Services;
 using EtfSA.Maintenance.Contracts.Services;
 using EtfSA.Maintenance.Models;
@@ -24,8 +24,7 @@ public static class StartupExtensions
     IConfiguration configuration)
   {
     // Register DbContext
-    services.AddScoped<DbContextProcessingOptions<MaintenanceDbContext>>();
-    services.AddDbContext<MaintenanceDbContext>((serviceProvider, options) =>
+    services.AddNeoDbContext<MaintenanceDbContext>(options =>
     {
       var connectionString = configuration.GetConnectionString("DefaultConnection");
       options.UseSqlServer(connectionString);

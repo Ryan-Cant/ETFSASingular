@@ -81,21 +81,21 @@ public class KycddWebhookOrchestrationService(
   public async Task ProcessLegalEntityAsync(KycddLegalEntityPayload payload)
   {
     var rep = payload.AuthorisedRepresentative?.FirstOrDefault();
-    if (rep == null)
+    if (rep?.ClientId == null)
     {
-      logger.LogWarning("KYCDD legal entity payload has no authorised representative.");
+      logger.LogWarning("KYCDD legal entity payload has no authorised representative or ClientId.");
       return;
     }
 
     // Look up investor by the representative's ClientID.
     var investor = await investorQueryService
-      .GetInvestorByExternalRegistrationIdAsync(rep.ClientId!)
+      .GetInvestorByExternalRegistrationIdAsync(rep.ClientId)
       .ConfigureAwait(false)
       ?? throw new InvalidOperationException(
         $"Investor not found for KYCDD ClientID '{rep.ClientId}'.");
 
     // Fetch verified documents for this representative.
-    await FetchAndSaveVerifiedDocumentsAsync(investor, rep.ClientId!).ConfigureAwait(false);
+    await FetchAndSaveVerifiedDocumentsAsync(investor, rep.ClientId).ConfigureAwait(false);
 
     // Map representative personal fields.
     MapAuthorisedRepresentativeFields(investor, rep);
@@ -576,15 +576,7 @@ public class KycddWebhookOrchestrationService(
 
   private static string? CombineNames(string? first, string? middle)
   {
-    if (string.IsNullOrEmpty(first))
-    {
-      return middle;
-    }
-    if (string.IsNullOrEmpty(middle))
-    {
-      return first;
-    }
-    return $"{first} {middle}";
+    return string.Join(' ', new[] { first, middle }.Where(name => !string.IsNullOrEmpty(name)));
   }
 
   private static string? CombineAddress(string? line1, string? line2, string? suburb)

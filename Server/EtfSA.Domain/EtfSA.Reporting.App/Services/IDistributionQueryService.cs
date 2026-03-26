@@ -1,8 +1,8 @@
-namespace EtfSA.Reporting.Contracts.Services;
+namespace EtfSA.Reporting.App.Services;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using EtfSA.Reporting.Contracts.Dtos;
+using EtfSA.Reporting.Models.Dtos;
 
 /// <summary>
 /// Service interface for querying distribution data from the TAU database.

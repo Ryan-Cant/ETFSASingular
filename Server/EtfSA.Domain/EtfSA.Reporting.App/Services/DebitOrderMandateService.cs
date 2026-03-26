@@ -7,7 +7,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using EtfSA.Reporting.App.Infrastructure;
 using EtfSA.Reporting.App.Reports.DebitOrderMandate;
-using EtfSA.Reporting.Contracts.Services;
 using Neo.Reporting.Pdf.Options;
 
 /// <summary>

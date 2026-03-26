@@ -7,8 +7,8 @@ namespace EtfSA.Integrations.Models.Configuration;
 public class KycddApiSettings
 {
   /// <summary>Gets or sets the KYCDD API base URL.</summary>
-  public string BaseUrl { get; set; } = string.Empty;
+  public string? BaseUrl { get; set; }
 
   /// <summary>Gets or sets the KYCDD API key sent in the Authorization header.</summary>
-  public string ApiKey { get; set; } = string.Empty;
+  public string? ApiKey { get; set; }
 }

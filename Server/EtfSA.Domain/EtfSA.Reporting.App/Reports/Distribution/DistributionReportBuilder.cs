@@ -3,7 +3,7 @@ namespace EtfSA.Reporting.App.Reports.Distribution;
 using System;
 using System.Threading.Tasks;
 using Neo.Reporting;
-using EtfSA.Reporting.Contracts.Services;
+using EtfSA.Reporting.App.Services;
 
 /// <summary>
 /// Builds the distribution report model by querying the TAU stored procedure.

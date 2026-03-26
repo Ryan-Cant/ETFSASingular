@@ -10,8 +10,8 @@ public class HyphenApiSettings
   public string BaseUrl { get; set; } = "https://api.hyphen.co.za";
 
   /// <summary>Gets or sets the Hyphen API access key used for HMAC token generation.</summary>
-  public string AccessKey { get; set; } = string.Empty;
+  public string? AccessKey { get; set; }
 
   /// <summary>Gets or sets the Hyphen API secret key used for HMAC token generation.</summary>
-  public string SecretKey { get; set; } = string.Empty;
+  public string? SecretKey { get; set; }
 }

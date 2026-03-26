@@ -14,10 +14,12 @@ using Microsoft.EntityFrameworkCore;
 public class SystemSettingsQueryService(
   CoreDbContext coreDbContext) : ISystemSettingsQueryService
 {
+  private readonly CoreDbContext coreDbContext = coreDbContext;
+
   /// <inheritdoc/>
   public Task<List<SystemSetting>> GetAllCategoriesAsync()
   {
-    return coreDbContext.SystemSettings
+    return this.coreDbContext.SystemSettings
       .Include(setting => setting.SystemSettingValues)
       .OrderBy(setting => setting.SettingKey)
       .ToListAsync();
@@ -26,7 +28,7 @@ public class SystemSettingsQueryService(
   /// <inheritdoc/>
   public Task<SystemSetting?> GetCategoryAsync(string settingKey)
   {
-    return coreDbContext.SystemSettings
+    return this.coreDbContext.SystemSettings
       .Include(setting => setting.SystemSettingValues)
       .FirstOrDefaultAsync(setting => setting.SettingKey == settingKey);
   }
@@ -34,7 +36,7 @@ public class SystemSettingsQueryService(
   /// <inheritdoc/>
   public Task<string?> GetSettingValueAsync(string categoryKey, string valueKey)
   {
-    return coreDbContext.SystemSettingValues
+    return this.coreDbContext.SystemSettingValues
       .Where(settingValue => settingValue.SystemSetting.SettingKey == categoryKey && settingValue.Key == valueKey)
       .Select(settingValue => settingValue.Value)
       .FirstOrDefaultAsync();

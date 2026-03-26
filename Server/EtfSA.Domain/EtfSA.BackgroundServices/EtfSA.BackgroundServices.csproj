@@ -1,10 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk.Worker">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>disable</ImplicitUsings>
-    <LangVersion>13.0</LangVersion>
     <UserSecretsId>dotnet-EtfSA.BackgroundServices-9c742eb4-bcb1-4900-a3d8-ee6072a58947</UserSecretsId>
   </PropertyGroup>
 

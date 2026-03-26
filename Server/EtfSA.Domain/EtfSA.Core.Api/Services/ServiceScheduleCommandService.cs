@@ -14,22 +14,27 @@ public class ServiceScheduleCommandService(
   BackgroundServicesDbContext dbContext,
   IServiceScheduleQueryService queryService) : IServiceScheduleCommandService
 {
+  private readonly BackgroundServicesDbContext dbContext = dbContext;
+  private readonly IServiceScheduleQueryService queryService = queryService;
+
   /// <inheritdoc/>
   public async Task<ServerProgramDto?> UpdateProgramAsync(int id, UpdateServerProgramRequest request)
   {
-    var program = await dbContext.ServerPrograms
-      .FirstOrDefaultAsync(serverProgram => serverProgram.ServerProgramId == id)
+    var program = await this.dbContext.ServerPrograms
+      .FindAsync(id)
       .ConfigureAwait(false);
 
     if (program == null)
+    {
       return null;
+    }
 
     program.IntervalMs = request.IntervalMs;
     program.ActiveInd = request.ActiveInd;
     program.Info = request.Info;
 
-    await dbContext.SaveChangesAsync().ConfigureAwait(false);
+    await this.dbContext.SaveChangesAsync().ConfigureAwait(false);
 
-    return await queryService.GetProgramAsync(id).ConfigureAwait(false);
+    return await this.queryService.GetProgramAsync(id).ConfigureAwait(false);
   }
 }

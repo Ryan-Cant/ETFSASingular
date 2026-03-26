@@ -1,4 +1,4 @@
-namespace EtfSA.Reporting.Contracts.Dtos;
+namespace EtfSA.Reporting.Models.Dtos;
 
 using System;
 

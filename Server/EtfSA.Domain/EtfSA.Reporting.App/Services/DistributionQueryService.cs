@@ -7,8 +7,7 @@ using System.Threading.Tasks;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using EtfSA.Reporting.Contracts.Dtos;
-using EtfSA.Reporting.Contracts.Services;
+using EtfSA.Reporting.Models.Dtos;
 
 /// <summary>
 /// Queries distribution data from the TAU database using the getRODistributionList stored procedure.

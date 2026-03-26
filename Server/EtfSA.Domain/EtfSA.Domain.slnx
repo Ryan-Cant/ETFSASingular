@@ -24,8 +24,7 @@
   <Project Path="EtfSA.Security.Models/EtfSA.Security.Models.csproj" />
   <Project Path="EtfSA.Reporting.Api/EtfSA.Reporting.Api.csproj" />
   <Project Path="EtfSA.Reporting.App/EtfSA.Reporting.App.csproj" />
-  <Project Path="EtfSA.Reporting.Contracts/EtfSA.Reporting.Contracts.csproj" />
-  <Project Path="EtfSA.Reporting.Models/EtfSA.Reporting.Models.csproj" />
+<Project Path="EtfSA.Reporting.Models/EtfSA.Reporting.Models.csproj" />
   <Project Path="EtfSA.Trades.Api/EtfSA.Trades.Api.csproj" />
   <Project Path="EtfSA.Trades.App/EtfSA.Trades.App.csproj" />
   <Project Path="EtfSA.Trades.Contracts/EtfSA.Trades.Contracts.csproj" />

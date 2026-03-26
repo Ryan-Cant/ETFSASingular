@@ -5,7 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using EtfSA.Reporting.Contracts.Services;
+using EtfSA.Reporting.App.Services;
 
 /// <summary>
 /// Investor-facing statement endpoint.
@@ -15,7 +15,7 @@ using EtfSA.Reporting.Contracts.Services;
 [ApiController]
 [Route("api/statement")]
 [Authorize]
-public class StatementFacadeController(
+public class StatementQueryController(
   IStatementService statementService) : ControllerBase
 {
   /// <summary>
@@ -33,6 +33,6 @@ public class StatementFacadeController(
       investorId, portfolioTypeId, startDate, endDate, cancellationToken)
       .ConfigureAwait(false);
 
-    return File(pdfBytes, "application/pdf", fileName);
+    return File(pdfBytes, System.Net.Mime.MediaTypeNames.Application.Pdf, fileName);
   }
 }

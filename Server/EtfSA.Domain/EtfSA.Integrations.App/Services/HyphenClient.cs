@@ -56,7 +56,7 @@ public class HyphenClient(
     AvsRequest avsRequest = new() { Authorisation = authorisation, RequestData = requestData };
 
     string requestJson = JsonSerializer.Serialize(avsRequest);
-    using StringContent content = new(requestJson, Encoding.UTF8, "application/json");
+    using StringContent content = new(requestJson, Encoding.UTF8, System.Net.Mime.MediaTypeNames.Application.Json);
     HttpResponseMessage response = await this.httpClient
       .PostAsync("/webservice/avs/avsRequest", content)
       .ConfigureAwait(false);
@@ -78,7 +78,7 @@ public class HyphenClient(
     AvsSearch avsSearch = new() { Authorisation = authorisation, RequestData = searchData };
 
     string requestJson = JsonSerializer.Serialize(avsSearch);
-    using StringContent content = new(requestJson, Encoding.UTF8, "application/json");
+    using StringContent content = new(requestJson, Encoding.UTF8, System.Net.Mime.MediaTypeNames.Application.Json);
     HttpResponseMessage response = await this.httpClient
       .PostAsync("/webservice/avs/avsSearch", content)
       .ConfigureAwait(false);

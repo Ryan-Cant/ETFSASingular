@@ -1,4 +1,4 @@
-namespace EtfSA.Reporting.Contracts.Services;
+namespace EtfSA.Reporting.App.Services;
 
 using System.Threading;
 using System.Threading.Tasks;

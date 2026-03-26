@@ -1,12 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>disable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-    <LangVersion>13.0</LangVersion>
-  </PropertyGroup>
-
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
@@ -22,7 +15,6 @@
   <ItemGroup>
     <ProjectReference Include="..\EtfSA.Core.Models\EtfSA.Core.Models.csproj" />
     <ProjectReference Include="..\EtfSA.Reporting.App\EtfSA.Reporting.App.csproj" />
-    <ProjectReference Include="..\EtfSA.Reporting.Contracts\EtfSA.Reporting.Contracts.csproj" />
     <ProjectReference Include="..\EtfSA.Reporting.Models\EtfSA.Reporting.Models.csproj" />
   </ItemGroup>
 

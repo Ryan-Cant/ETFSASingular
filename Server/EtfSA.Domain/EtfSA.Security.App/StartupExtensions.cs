@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
-using Neo.Model.Processing;
+using Neo.Extensions.DependencyInjection;
 using EtfSA.Security.App.Services;
 using EtfSA.Security.Contracts.Services;
 using EtfSA.Security.Models;
@@ -32,8 +32,7 @@ public static class StartupExtensions
       .ValidateOnStart();
 
     // Register DbContext
-    services.AddScoped<DbContextProcessingOptions<SecurityDbContext>>();
-    services.AddDbContext<SecurityDbContext>(options =>
+    services.AddNeoDbContext<SecurityDbContext>(options =>
     {
       options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
     });

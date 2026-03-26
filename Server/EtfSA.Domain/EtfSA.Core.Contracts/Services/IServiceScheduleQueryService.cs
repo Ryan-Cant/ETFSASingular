@@ -16,5 +16,7 @@ public interface IServiceScheduleQueryService
   Task<ServerProgramDto?> GetProgramAsync(int id);
 
   /// <summary>Returns the most recent log entries for a server program.</summary>
-  Task<List<ServerProgramLogDto>> GetProgramLogsAsync(int id);
+  /// <param name="id">The server program ID.</param>
+  /// <param name="maxResults">Maximum number of log entries to return.</param>
+  Task<List<ServerProgramLogDto>> GetProgramLogsAsync(int id, int maxResults = 50);
 }

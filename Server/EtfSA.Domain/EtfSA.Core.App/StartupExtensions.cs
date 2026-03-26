@@ -3,8 +3,8 @@ namespace EtfSA.Core.App;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Neo.Extensions.DependencyInjection;
 using Neo.Model.MultiTenancy;
-using Neo.Model.Processing;
 using EtfSA.Core.App.Services;
 using EtfSA.Core.Contracts.Services;
 using EtfSA.Core.Models;
@@ -35,8 +35,7 @@ public static class StartupExtensions
 
     if (configuration != null)
     {
-      services.AddScoped<DbContextProcessingOptions<CoreDbContext>>();
-      services.AddDbContext<CoreDbContext>(options =>
+      services.AddNeoDbContext<CoreDbContext>(options =>
       {
         options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
       });

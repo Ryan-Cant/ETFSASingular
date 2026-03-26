@@ -17,7 +17,7 @@ using EtfSA.Investors.Contracts.Services;
 [Route("api/portfolio")]
 [ApiController]
 [Authorize]
-public class PortfolioFacadeController(
+public class PortfolioController(
   IInvestorQueryService investorQueryService,
   IInvestorCommandService investorCommandService,
   IPortfolioOrchestrationService portfolioOrchestrationService

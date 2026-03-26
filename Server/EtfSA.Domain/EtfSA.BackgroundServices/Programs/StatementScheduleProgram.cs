@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using EtfSA.Core.Contracts.Services;
 using EtfSA.Investors.Models;
 using EtfSA.Notifications.App.Templates;
-using EtfSA.Reporting.Contracts.Services;
+using EtfSA.Reporting.App.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;

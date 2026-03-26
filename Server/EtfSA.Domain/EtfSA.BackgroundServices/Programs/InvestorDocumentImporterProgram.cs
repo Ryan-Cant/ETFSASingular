@@ -145,7 +145,7 @@ public class InvestorDocumentImporterProgram : Infrastructure.ScheduledProgramBa
         var document = new Document
         {
           DocumentName = fileName,
-          ContentType = "application/pdf",
+          ContentType = System.Net.Mime.MediaTypeNames.Application.Pdf,
           FileContent = fileBytes,
           FileSize = fileBytes.Length,
         };

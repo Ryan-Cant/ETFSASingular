@@ -24,7 +24,7 @@ public class InvestorReportBuilder(
       return new InvestorReportModel();
     }
 
-    var investors = new List<InvestorReportRow>();
+    List<InvestorReportRow> investors = [];
 
     await using var connection = new SqlConnection(connectionString);
     await connection.OpenAsync().ConfigureAwait(false);

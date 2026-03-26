@@ -3,7 +3,7 @@ namespace EtfSA.Investors.App;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Neo.Model.Processing;
+using Neo.Extensions.DependencyInjection;
 using EtfSA.Investors.App.Services;
 using EtfSA.Investors.Contracts.Services;
 using EtfSA.Investors.Models;
@@ -24,8 +24,7 @@ public static class StartupExtensions
     IConfiguration configuration)
   {
     // Register DbContext
-    services.AddScoped<DbContextProcessingOptions<InvestorsDbContext>>();
-    services.AddDbContext<InvestorsDbContext>(options =>
+    services.AddNeoDbContext<InvestorsDbContext>(options =>
     {
       options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
     });

@@ -71,7 +71,7 @@ public class TauApiClient(
   /// <inheritdoc/>
   public Task<string> PostAsync(string path, object? body, CancellationToken cancellationToken = default)
   {
-    return this.PostAsync(path, body, "application/json", cancellationToken);
+    return this.PostAsync(path, body, System.Net.Mime.MediaTypeNames.Application.Json, cancellationToken);
   }
 
   /// <inheritdoc/>

@@ -9,11 +9,9 @@ using Neo.Extensions.DependencyInjection;
 using Neo.Identity;
 using Neo.Model.Identity;
 using Neo.Model.MultiTenancy;
-using Neo.Model.Processing;
 using Neo.Reporting;
 using EtfSA.Reporting.App.Infrastructure;
 using EtfSA.Reporting.App.Services;
-using EtfSA.Reporting.Contracts.Services;
 using EtfSA.Reporting.Models;
 
 using NeoIAuthorisationService = Neo.AuthorisationServer.Client.IAuthorisationService;
@@ -37,12 +35,8 @@ public static class StartupExtensions
     services.AddScoped<IDebitOrderMandateService, DebitOrderMandateService>();
     services.AddScoped<Reports.DebitOrderMandate.DebitOrderMandateBuilder>();
 
-    // Neo framework infrastructure required by ReportingDbContextBase.
-    // ITenantService is registered as singleton in AddCoreServices.
-    services.AddScoped<DbContextProcessingOptions<ReportingDbContext>>();
-
     // Register ReportingDbContext + as IUsersDbContext<ReportingUser>.
-    services.AddDbContext<ReportingDbContext>(options =>
+    services.AddNeoDbContext<ReportingDbContext>(options =>
       options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
     services.AddScoped<IUsersDbContext<ReportingUser>>(sp => sp.GetRequiredService<ReportingDbContext>());
 

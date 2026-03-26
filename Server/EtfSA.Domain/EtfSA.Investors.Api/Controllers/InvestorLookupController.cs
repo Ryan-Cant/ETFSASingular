@@ -15,7 +15,7 @@ using EtfSA.Investors.Models.Queries;
 [Route("api/investor-query")]
 [ApiController]
 [Authorize]
-public class InvestorQueryFacadeController(
+public class InvestorLookupController(
   IInvestorQueryService investorQueryService
 ) : ControllerBase
 {

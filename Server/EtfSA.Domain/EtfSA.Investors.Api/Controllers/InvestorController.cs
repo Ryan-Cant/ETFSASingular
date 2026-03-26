@@ -15,7 +15,7 @@ using EtfSA.Investors.Models.Models;
 [Route("api/investor")]
 [ApiController]
 [Authorize]
-public class InvestorFacadeController(
+public class InvestorController(
   IInvestorQueryService investorQueryService,
   IInvestorCommandService investorCommandService,
   IInvestorUpdateOrchestrationService updateOrchestrationService,

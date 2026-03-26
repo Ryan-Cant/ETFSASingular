@@ -61,7 +61,7 @@ public class KycddClient(
   private async Task<string> PostJsonAsync(string path, object body)
   {
     string requestJson = JsonSerializer.Serialize(body, JsonOptions);
-    using StringContent content = new(requestJson, Encoding.UTF8, "application/json");
+    using StringContent content = new(requestJson, Encoding.UTF8, System.Net.Mime.MediaTypeNames.Application.Json);
     HttpResponseMessage response = await this.httpClient.PostAsync(path, content)
       .ConfigureAwait(false);
     response.EnsureSuccessStatusCode();

@@ -1,3 +1,4 @@
+using System;
 using Azure.Identity;
 using EtfSA.BackgroundServices;
 using EtfSA.BackgroundServices.Configuration;
@@ -14,7 +15,6 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using Neo.Extensions.DependencyInjection;
 using Neo.Model.MultiTenancy;
-using Neo.Model.Processing;
 
 var builder = Host.CreateApplicationBuilder(args);
 
@@ -36,8 +36,7 @@ builder.Services.Configure<DocumentImportSettings>(builder.Configuration.GetSect
 builder.Services.AddSingleton<ITenantService, SingleTenantService>();
 
 // Database contexts (BackgroundServices own context)
-builder.Services.AddScoped<DbContextProcessingOptions<BackgroundServicesDbContext>>();
-builder.Services.AddDbContext<BackgroundServicesDbContext>(options =>
+builder.Services.AddNeoDbContext<BackgroundServicesDbContext>(options =>
   options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // Bounded context services (registers DbContexts + services)

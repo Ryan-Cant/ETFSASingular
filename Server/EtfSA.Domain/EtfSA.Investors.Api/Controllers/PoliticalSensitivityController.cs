@@ -14,7 +14,7 @@ using EtfSA.Investors.Models.Queries;
 [Route("api/political-sensitivity")]
 [ApiController]
 [Authorize]
-public class PoliticalSensitivityFacadeController(
+public class PoliticalSensitivityController(
   IInvestorQueryService investorQueryService,
   IInvestorCommandService investorCommandService
 ) : ControllerBase

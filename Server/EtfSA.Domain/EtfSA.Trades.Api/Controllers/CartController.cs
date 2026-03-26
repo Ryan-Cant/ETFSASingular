@@ -15,7 +15,7 @@ using EtfSA.Trades.Models.Queries;
 [Route("api/cart")]
 [ApiController]
 [Authorize]
-public class CartFacadeController(
+public class CartController(
   ITradesQueryService tradesQueryService,
   ITradesCommandService tradesCommandService) : ControllerBase
 {

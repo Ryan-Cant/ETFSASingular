@@ -4,8 +4,8 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using EtfSA.Reporting.Contracts.Dtos;
-using EtfSA.Reporting.Contracts.Services;
+using EtfSA.Reporting.App.Services;
+using EtfSA.Reporting.Models.Dtos;
 
 /// <summary>
 /// Investor-facing reporting endpoints.
@@ -14,7 +14,7 @@ using EtfSA.Reporting.Contracts.Services;
 [ApiController]
 [Route("api/reporting")]
 [Authorize]
-public class ReportingFacadeController(
+public class ReportingQueryController(
   IDistributionQueryService distributionQueryService) : ControllerBase
 {
   /// <summary>
