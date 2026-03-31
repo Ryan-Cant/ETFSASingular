@@ -110,6 +110,8 @@ public class Program
     builder.Services.AddReportingServices(builder.Environment, builder.Configuration);
 
     // BackgroundServicesDbContext and ServiceSchedule services
+    // Note: These services remain in Core.Api due to a circular dependency
+    // (BackgroundServices → Core.App → BackgroundServices).
     builder.Services.AddNeoDbContext<BackgroundServicesDbContext>(options =>
     {
       options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));

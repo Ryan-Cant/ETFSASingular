@@ -25,6 +25,10 @@ public class HyphenClient(
   IOptions<HyphenApiSettings> settings
 ) : IHyphenClient
 {
+  private const string DefaultAccountType = "00";
+  private const string DefaultOperator = "CoreShares";
+  private const string RequestDateTimeFormat = "yyyy-MM-dd HH:mm:ss.FFF";
+
   private static readonly JsonSerializerOptions ResponseDeserializeOptions = new()
   {
     PropertyNameCaseInsensitive = true,
@@ -40,13 +44,13 @@ public class HyphenClient(
     AvsRequestData requestData = new()
     {
       AccountNumber = request.AccountNumber,
-      AccountType = "00",
+      AccountType = DefaultAccountType,
       BranchCode = request.BranchCode,
       EmailAddress = request.EmailAddress,
       IdNumber = request.IdNumber,
       Initials = request.Initials,
       LastName = request.LastName,
-      Operator = "CoreShares",
+      Operator = DefaultOperator,
       PhoneNumber = request.PhoneNumber,
       UserReference = request.UserReference,
     };
@@ -98,7 +102,7 @@ public class HyphenClient(
 
   private Authorisation BuildAuthorisation(string requestDataJson)
   {
-    string requestDateTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.FFF");
+    string requestDateTime = DateTime.Now.ToString(RequestDateTimeFormat);
     string tokenString = $"{this.settings.AccessKey} {requestDateTime} \"RequestData\":{requestDataJson}";
 
     using HMACSHA256 hmac = new(Encoding.UTF8.GetBytes(this.settings.SecretKey.Trim()));
@@ -191,7 +195,7 @@ public class HyphenClient(
     public string AccountNumber { get; set; } = string.Empty;
 
     [JsonPropertyName("accountType")]
-    public string AccountType { get; set; } = "00";
+    public string AccountType { get; set; } = DefaultAccountType;
 
     [JsonPropertyName("branchCode")]
     public string BranchCode { get; set; } = string.Empty;
@@ -209,7 +213,7 @@ public class HyphenClient(
     public string LastName { get; set; } = string.Empty;
 
     [JsonPropertyName("operator")]
-    public string Operator { get; set; } = "CoreShares";
+    public string Operator { get; set; } = DefaultOperator;
 
     [JsonPropertyName("phoneNumber")]
     public string PhoneNumber { get; set; } = string.Empty;

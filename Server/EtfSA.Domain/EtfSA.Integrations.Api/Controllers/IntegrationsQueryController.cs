@@ -51,16 +51,13 @@ public class IntegrationsQueryController(
   /// <summary>
   /// Gets a paged list of Global API log entries.
   /// </summary>
-  /// <param name="pageNumber">The page number.</param>
-  /// <param name="pageSize">The page size.</param>
+  /// <param name="pageRequest">The page request.</param>
   /// <returns>The paged result of Global API log lookups.</returns>
   [HttpPost("global-log/lookup/paged")]
   [RequireRole(IntegrationsRoles.GlobalApiLogs.View)]
   public Task<PageResult<GlobalApiLogLookup>> GetGlobalApiLogsPaged(
-    [FromQuery] int pageNumber = 1,
-    [FromQuery] int pageSize = 20)
+    [FromBody] PageRequest pageRequest)
   {
-    PageRequest pageRequest = new() { PageNumber = pageNumber, PageSize = pageSize };
     return this.integrationsQueryService.GetGlobalApiLogsPagedAsync(pageRequest);
   }
 }
