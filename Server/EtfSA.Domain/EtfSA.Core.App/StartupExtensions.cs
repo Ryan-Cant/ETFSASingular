@@ -4,11 +4,15 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Neo.Extensions.DependencyInjection;
+using Neo.Identity;
+using Neo.Model.Identity;
 using Neo.Model.MultiTenancy;
+using EtfSA.Core.App.Infrastructure;
 using EtfSA.Core.App.Services;
 using EtfSA.Core.Contracts.Services;
 using EtfSA.Core.Models;
 using EtfSA.Core.Models.Infrastructure;
+using EtfSA.Core.Models.Models;
 
 /// <summary>
 /// Extension methods for configuring services at startup.
@@ -23,7 +27,6 @@ public static class StartupExtensions
     IConfiguration? configuration = null)
   {
     services.AddHttpContextAccessor();
-    services.AddScoped<ICurrentUserService, CurrentUserService>();
     services.AddScoped<IAuthorisationService, AuthorisationService>();
 
     // Neo authorisation adapter required by Neo's RequireRoleAttribute.
@@ -39,6 +42,10 @@ public static class StartupExtensions
       {
         options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
       });
+
+      // Neo user resolver: maps JWT claims to CoreUser via IUserResolver<CoreUser>.
+      services.AddScoped<IUsersDbContext<CoreUser>>(sp => sp.GetRequiredService<CoreDbContext>());
+      services.AddNeoClientUserResolver<CoreUser, CoreUserMapper>();
     }
 
     services.AddScoped<ISystemSettingsQueryService, SystemSettingsQueryService>();

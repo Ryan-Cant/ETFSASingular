@@ -2,24 +2,24 @@ namespace EtfSA.Core.App.Services;
 
 using System;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 using EtfSA.Core.Contracts.Services;
-using EtfSA.Core.Models.Infrastructure;
 
 /// <summary>
 /// Implementation of the authorization service.
 /// </summary>
 public class AuthorisationService(
-  ICurrentUserService currentUserService
+  IHttpContextAccessor httpContextAccessor
 ) : IAuthorisationService
 {
-  private readonly ICurrentUserService currentUserService = currentUserService;
+  private readonly IHttpContextAccessor httpContextAccessor = httpContextAccessor;
 
   /// <inheritdoc/>
   public Task AssertUserHasRoleAsync(object role)
   {
     var roleName = role.ToString() ?? string.Empty;
 
-    if (!this.currentUserService.HasRole(roleName))
+    if (!(this.httpContextAccessor.HttpContext?.User?.IsInRole(roleName) ?? false))
     {
       throw new UnauthorizedAccessException($"User does not have the required role: {roleName}");
     }
@@ -31,12 +31,6 @@ public class AuthorisationService(
   public Task<bool> UserHasRoleAsync(object role)
   {
     var roleName = role.ToString() ?? string.Empty;
-    return Task.FromResult(this.currentUserService.HasRole(roleName));
-  }
-
-  /// <inheritdoc/>
-  public int GetCurrentUserId()
-  {
-    return this.currentUserService.GetCurrentUserId();
+    return Task.FromResult(this.httpContextAccessor.HttpContext?.User?.IsInRole(roleName) ?? false);
   }
 }

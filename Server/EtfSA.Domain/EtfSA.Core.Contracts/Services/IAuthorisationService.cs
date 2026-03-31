@@ -20,10 +20,4 @@ public interface IAuthorisationService
   /// <param name="role">The role to check.</param>
   /// <returns>True if the user has the role, false otherwise.</returns>
   Task<bool> UserHasRoleAsync(object role);
-
-  /// <summary>
-  /// Gets the current user's ID.
-  /// </summary>
-  /// <returns>The current user ID.</returns>
-  int GetCurrentUserId();
 }

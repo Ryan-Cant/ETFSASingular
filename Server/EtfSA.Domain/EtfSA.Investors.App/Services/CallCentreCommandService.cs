@@ -2,13 +2,14 @@ namespace EtfSA.Investors.App.Services;
 
 using System;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+using Neo.Identity;
 using Neo.Model.Exceptions;
-using EtfSA.Core.Models.Infrastructure;
+using EtfSA.Core.Models.Models;
 using EtfSA.Investors.Contracts.Dtos.CallCentre;
 using EtfSA.Investors.Contracts.Services;
 using EtfSA.Investors.Models;
 using EtfSA.Investors.Models.Models;
-using Microsoft.EntityFrameworkCore;
 
 /// <summary>
 /// Command service for call centre operations.
@@ -16,8 +17,11 @@ using Microsoft.EntityFrameworkCore;
 /// </summary>
 public class CallCentreCommandService(
   InvestorsDbContext investorsDbContext,
-  ICurrentUserService currentUserService) : ICallCentreCommandService
+  IUserResolver<CoreUser> userResolver) : ICallCentreCommandService
 {
+  private readonly InvestorsDbContext investorsDbContext = investorsDbContext;
+  private readonly IUserResolver<CoreUser> userResolver = userResolver;
+
   /// <summary>Investor history change status: awaiting authorisation.</summary>
   private const int ChangeStatusPending = 0;
 
@@ -33,7 +37,7 @@ public class CallCentreCommandService(
   /// <inheritdoc/>
   public async Task<UserCommentDto> SaveUserCommentAsync(SaveUserCommentRequest request)
   {
-    int currentUserId = currentUserService.GetCurrentUserId();
+    int currentUserId = userResolver.GetRequiredClaimUser().UserId;
     UserComment comment;
 
     if (request.UserCommentId.HasValue && request.UserCommentId.Value > 0)
@@ -99,7 +103,7 @@ public class CallCentreCommandService(
   /// <inheritdoc/>
   public async Task AuthoriseInvestorChangeAsync(AuthoriseRejectRequest request)
   {
-    int currentUserId = currentUserService.GetCurrentUserId();
+    int currentUserId = userResolver.GetRequiredClaimUser().UserId;
 
     var history = await investorsDbContext.InvestorHistories
       .FirstOrDefaultAsync(investorHistory => investorHistory.InvestorHistoryId == request.Id)
@@ -133,7 +137,7 @@ public class CallCentreCommandService(
   /// <inheritdoc/>
   public async Task AuthoriseDocumentAsync(AuthoriseRejectRequest request)
   {
-    int currentUserId = currentUserService.GetCurrentUserId();
+    int currentUserId = userResolver.GetRequiredClaimUser().UserId;
 
     var doc = await investorsDbContext.InvestorDocuments
       .Include(document => document.Investor)
@@ -179,7 +183,7 @@ public class CallCentreCommandService(
   /// <inheritdoc/>
   public async Task AuthoriseBankingDocumentAsync(AuthoriseRejectRequest request)
   {
-    int currentUserId = currentUserService.GetCurrentUserId();
+    int currentUserId = userResolver.GetRequiredClaimUser().UserId;
 
     var doc = await investorsDbContext.InvestorBankDetailDocuments
       .Include(document => document.InvestorBankDetail)
