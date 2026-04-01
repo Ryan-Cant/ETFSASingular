@@ -185,8 +185,12 @@ public class Program
       });
     });
 
-    app.UseHttpsRedirection();
     app.UseCors();
+
+    if (!app.Environment.IsDevelopment())
+    {
+      app.UseHttpsRedirection();
+    }
     app.UseAuthentication();
     app.UseAuthorization();
     app.MapControllers();
