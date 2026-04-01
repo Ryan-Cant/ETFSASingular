@@ -44,7 +44,7 @@ public static class StartupExtensions
       });
 
       // Neo user resolver: maps JWT claims to CoreUser via IUserResolver<CoreUser>.
-      services.AddScoped<IUsersDbContext<CoreUser>>(sp => sp.GetRequiredService<CoreDbContext>());
+      services.AddScoped<IUsersDbContext<CoreUser>, CoreDbContext>();
       services.AddNeoClientUserResolver<CoreUser, CoreUserMapper>();
     }
 

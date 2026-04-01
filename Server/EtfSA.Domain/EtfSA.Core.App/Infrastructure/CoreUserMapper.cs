@@ -1,5 +1,6 @@
 namespace EtfSA.Core.App.Infrastructure;
 
+using System;
 using System.Security.Claims;
 using Neo.Identity;
 using EtfSA.Core.Models.Models;
@@ -19,6 +20,7 @@ public class CoreUserMapper : IUserMapper<CoreUser>
   public CoreUser CreateNewUser() => new()
   {
     UserId = int.TryParse(UserIdentifier, out var id) ? id : 0,
+    Guid = Guid.TryParse(UserIdentifier, out var guid) ? guid : Guid.Empty,
     UserName = Claims?.Identity?.Name ?? "system",
     EmailAddress = "system@etfsa.co.za",
   };
