@@ -1,16 +1,21 @@
 
 .register-main-container {
 
-    .neo-card.card .card-header {
-        background-color: transparent;
-        border: none;
-        font-weight: 900;
-        font-size: 22px;
-        padding-left: 0px;
-    }
+    .neo-card.card {
+        border-radius: 10px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 
-    .neo-card.card .card-body {
-        padding: 0px;
+        .card-header {
+            background-color: transparent;
+            border-bottom: 1px solid #e5e7eb;
+            font-weight: 700;
+            font-size: 1.25rem;
+            padding: 1rem 1.25rem;
+        }
+
+        .card-body {
+            padding: 1.25rem;
+        }
     }
 
     .btn {
@@ -22,48 +27,49 @@
     }
 
     .otp {
-        border-radius: 5px;
+        border-radius: 6px;
         border: solid 1px #d2d5e1;
         height: 51px;
-        margin-right:42px;
-        width: 56px !important; //using important as the style is being set on the element from the otp 
+        margin-right: 42px;
+        width: 56px !important;
     }
 }
 
 .register-sidebar {
+    padding: 1.5rem;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    text-align: center;
 
     .progress-ring-svg {
         .progress-ring-main {
-            stroke: #ececf2;
+            stroke: #dee2e6;
         }
         .progress-ring-primary {
-            stroke: #369afe;
+            stroke: #0d6efd;
             transform-origin: center;
             transform: rotate(-90deg);
         }
         .progress-text {
             font-size: 20px;
-            font-weight: 900;
+            font-weight: 700;
+            fill: #333;
         }
     }
 
     .step-header {
         margin-top: 1rem;
-        font-size: 18px;
-        font-weight: 900;
-        font-stretch: normal;
-        font-style: normal;
+        font-size: 1rem;
+        font-weight: 700;
         line-height: 1.33;
-        letter-spacing: normal;
+        color: #333;
     }
 
     .next-step {
         margin-top: 0.25rem;
-        font-size: 14px;
-        font-weight: normal;
-        font-stretch: normal;
-        font-style: normal;
-        letter-spacing: normal;
+        font-size: 0.85rem;
+        color: #9c9c9c;
     }
 }
 
@@ -74,8 +80,14 @@
 }
 
 .register-account-created {
+    padding: 3rem 1.5rem;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+
     h3 {
-        font-weight: bold;
+        font-weight: 700;
+        color: #333;
     }
 }
 

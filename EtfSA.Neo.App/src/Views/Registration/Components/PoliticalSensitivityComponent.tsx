@@ -68,7 +68,7 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
     }
 
     private tcTextColor() {
-        return this.viewModel.agree ? "#369afe" : "#636e95";
+        return this.viewModel.agree ? "var(--bs-primary)" : "var(--bs-secondary)";
     }
 
     public render() {

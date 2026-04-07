@@ -75,15 +75,15 @@ export default class MandateComponent extends React.Component<IMandataComponentP
     }
 
     private tcTextColor() {
-        return this.viewModel.agreeToTerms ? "#369afe" : "#636e95";
+        return this.viewModel.agreeToTerms ? "var(--bs-primary)" : "var(--bs-secondary)";
     }
 
     private adviceTextColor() {
-        return this.viewModel.requireInvestmentAdvice ? "#369afe" : "#636e95";
+        return this.viewModel.requireInvestmentAdvice ? "var(--bs-primary)" : "var(--bs-secondary)";
     }
 
     private debitOrderTextColor() {
-        return this.viewModel.agreeDebitOrderInstruction ? "#369afe" : "#636e95";
+        return this.viewModel.agreeDebitOrderInstruction ? "var(--bs-primary)" : "var(--bs-secondary)";
     }
 
     private checkValidSignatures() {
@@ -106,16 +106,16 @@ export default class MandateComponent extends React.Component<IMandataComponentP
                         <p>Please sign and read the mandate below to proceed</p>
 
                         <Neo.FormGroup className="mb-1" bind={viewModel.meta.agreeToTerms} label={<><span className="required-indicator">* </span>I agree to the terms</>} style={{ color: this.tcTextColor() }} ></Neo.FormGroup>
-                        <a href="/" onClick={e => { this.downloadMaintenanceDocument(MaintenanceDocumentType.TermsAndConditions); e.preventDefault() }}>
+                        <Neo.Button variant="link" className="p-0" onClick={() => this.downloadMaintenanceDocument(MaintenanceDocumentType.TermsAndConditions)}>
                             Download terms and conditions
-                        </a>
+                        </Neo.Button>
 
                         {viewModel.hasDebitOrderInstruction &&
                             <>
                                 <Neo.FormGroup className="mt-3 mb-1" bind={viewModel.meta.agreeDebitOrderInstruction} label={<><span className="required-indicator">* </span>I have read and accepted the debit order authority</>} style={{ color: this.debitOrderTextColor() }} ></Neo.FormGroup>
-                                <a href="/" onClick={e => { this.downloadMaintenanceDocument(MaintenanceDocumentType.DebitOrderAuthority); e.preventDefault() }}>
+                                <Neo.Button variant="link" className="p-0" onClick={() => this.downloadMaintenanceDocument(MaintenanceDocumentType.DebitOrderAuthority)}>
                                     Download debit order authority
-                                </a>
+                                </Neo.Button>
                             </>
                         }
                         <div className="my-4">
