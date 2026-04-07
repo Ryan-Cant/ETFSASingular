@@ -66,9 +66,4 @@ export default class AppLayout {
             this.currentScreenSize = ScreenSize.Huge;
         }
     }
-
-    // Kept for backward compatibility — no longer performs DOM manipulation.
-    public setup() {
-        this.onWindowResize();
-    }
 }

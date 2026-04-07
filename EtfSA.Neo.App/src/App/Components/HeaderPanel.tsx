@@ -26,7 +26,7 @@ export default class HeaderPanel extends React.Component {
                     <Neo.ProgressBar className="page-progress-bar" progressState={globalTask.progressState} variant="primary" reverse type="animated" />}
 
                 {showHeader && 
-                    <div id="header-panel" className="app-header-panel">
+                    <div className="app-header-panel">
 
                         <div className="app-hamburger" onClick={() => this.appLayout.showMobileMenu = !this.appLayout.showMobileMenu}>
                             <img src={hamburger} alt="Menu" />

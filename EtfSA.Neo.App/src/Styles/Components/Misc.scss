@@ -3,9 +3,6 @@
 @import 'bootstrap/scss/_functions.scss';
 @import 'bootstrap/scss/_variables.scss';
 
-a {
-    color: $bs-info;
-}
 h4 {
     font-size: 22px;
     font-weight: 900;
@@ -224,7 +221,7 @@ div.form-group {
 }
 
 .info-icon {
-    background-color: #FB2648;
+    background-color: $bs-primary;
     color: #fff;
     font-size: 10px;
     padding: 4px 4px 2px 5px;
