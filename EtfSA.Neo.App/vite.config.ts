@@ -29,6 +29,7 @@ export default defineConfig(({ mode }) => ({
       scss: {
         api: "modern-compiler",
         quietDeps: true,
+        silenceDeprecations: ["import"],
       },
     },
   },
