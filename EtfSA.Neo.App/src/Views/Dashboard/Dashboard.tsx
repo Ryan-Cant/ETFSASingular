@@ -139,13 +139,13 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
 
         return [
             <ClickLink
-                className='text-left'
+                className='text-start'
                 softDisable={!this.viewModel.canSwitchCash}
                 tooltip={this.viewModel.canSwitchCash ? "" : this.viewModel.disabledToolTip }
                 onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{"Reinvest"}
             </ClickLink>,
             <ClickLink
-                className='text-left'
+                className='text-start'
                 softDisable={!this.viewModel.canWithdrawCash}
                 tooltip={this.viewModel.canWithdrawCash ? "" : this.viewModel.disabledToolTip }
                 onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Withdrawal, instrumentCode: this.viewModel.shareCashZAR })}>{"Withdraw"}
@@ -166,7 +166,7 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                         {this.getTotalContributionSummary(balance?.portfolioTypeID!, balance?.netContributions, balance?.currentTaxYearContributions)}
                         {this.getValueSummary("Cash", cashIcon, (balance?.cashAvailable ?? 0) + (balance?.cashReserved ?? 0), this.GetCashCardLinks())}
                         {this.getValueSummary("Total value of investments", valueIcon, balance?.totalBalance,
-                            <ClickLink className='text-right' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>See Dividend and Fee Transactions</ClickLink>)
+                            <ClickLink className='text-end' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>See Dividend and Fee Transactions</ClickLink>)
                         }
                     </Neo.GridLayout>
                 </div>

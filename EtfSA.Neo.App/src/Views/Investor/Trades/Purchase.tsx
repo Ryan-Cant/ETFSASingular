@@ -176,7 +176,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                     <hr />
                                     <div className="row-breakdown" style={{ paddingBottom: "Inherit" }}>
                                         <div className="col-8">Estimated Final Amount:</div>
-                                        <div className="col-4 text-right">{NumberUtils.format(viewModel.tradeRequest.estimatedFinalAmount, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
+                                        <div className="col-4 text-end">{NumberUtils.format(viewModel.tradeRequest.estimatedFinalAmount, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
                                     </div>
 
                                     {this.layoutService.currentScreenSize < ScreenSize.Medium &&
@@ -185,7 +185,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                             <div>{NumberUtils.format(viewModel.tradeRequest.totalPurchaseAmount, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
                                         </div>}
                                 </div>
-                                <div className="text-right">
+                                <div className="text-end">
                                     <Neo.Button
                                         variant="primary"
                                         isSubmit

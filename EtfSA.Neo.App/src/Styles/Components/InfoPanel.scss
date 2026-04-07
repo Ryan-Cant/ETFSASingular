@@ -50,7 +50,7 @@
         transform: translateX(500px);
     }
 
-    .custom-control label {
+    .form-check label {
         font-weight: normal;
     }
 
@@ -117,7 +117,7 @@
         }
     }
 }
-@include media-breakpoint-down(xs) {
+@include media-breakpoint-down(sm) {
     .app-info-panel {
         right: 0;
         left: 0;

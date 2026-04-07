@@ -102,11 +102,11 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
 
                                     <div className="row-breakdown" style={{ paddingBottom: "Inherit" }}>
                                         <div className="col-8">Estimated Final Amount:</div>
-                                        <div className="col-4 text-right">{NumberUtils.format(viewModel.currentSwitch.amount - viewModel.currentSwitch.tradeFees.totalFees, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
+                                        <div className="col-4 text-end">{NumberUtils.format(viewModel.currentSwitch.amount - viewModel.currentSwitch.tradeFees.totalFees, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
                                     </div>
                                 </div>
 
-                                <div className="text-right">
+                                <div className="text-end">
                                     <Neo.Button variant="primary" isSubmit disabled={!viewModel.currentSwitch.isValid}
                                         tooltip={validation?.getDisplayInfo(true).displayText}>Confirm</Neo.Button>
                                 </div>

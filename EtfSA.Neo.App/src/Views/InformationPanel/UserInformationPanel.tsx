@@ -90,7 +90,7 @@ export default class UserInformationPanel extends React.Component<IUserInformati
                         <div>
                             Are you sure you want to send future one time pins via {changeOtpDetails.otpTypeViaText}?
 
-                            <div className="text-right mt-3">
+                            <div className="text-end mt-3">
                                 <Neo.Button size="sm" onClick={() => viewModel.confirmChangeOTPPreference()}>Yes</Neo.Button>
                                 <Neo.Button size="sm" variant="light" className="ml-2" onClick={() => viewModel.userInfoPanelController.back()}>No</Neo.Button>
                             </div>

@@ -61,7 +61,7 @@ export default class Login extends ETViewBase<LoginVM> {
                                 <a href="/" tabIndex={-1} onClick={this.forgotPassword}>Forgot Password?</a>
                             </div>
 
-                            <div className="text-right">
+                            <div className="text-end">
                                 <Neo.Button isSubmit>SIGN IN</Neo.Button>
                             </div>
                         </Neo.Form>

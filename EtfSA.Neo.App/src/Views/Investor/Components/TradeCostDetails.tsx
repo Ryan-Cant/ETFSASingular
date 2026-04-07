@@ -12,7 +12,7 @@ export default class TradeCostDetails extends React.Component<ITradeFeesProps> {
     private renderFee(label: string, amount: number) {
         return <div className="row-breakdown">
                     <div className="col-8">{label}:</div>
-                    <div className="col-4 text-right">{NumberUtils.format(amount, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
+                    <div className="col-4 text-end">{NumberUtils.format(amount, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
                 </div>
     }
 

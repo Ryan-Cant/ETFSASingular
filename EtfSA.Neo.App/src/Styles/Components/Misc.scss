@@ -1,3 +1,5 @@
+@use "sass:color";
+@use "sass:map";
 @import 'bootstrap/scss/_functions.scss';
 @import 'bootstrap/scss/_variables.scss';
 
@@ -58,7 +60,7 @@ pre {
     min-width: auto;
 }
 
-.input-group-append .btn {
+.input-group .btn {
     min-width: auto;
 }
 
@@ -83,7 +85,7 @@ div.form-group {
     font-size: 18px
 }
 
-.custom-control-label::before {
+.form-check-label::before {
     width: 1.25rem;
     height: 1.25rem;
     border: $form-border solid 1px;
@@ -91,11 +93,11 @@ div.form-group {
     top: 0px;
     left: -26px;
 }
-.custom-control-label {
+.form-check-label {
     top: 2px;
     left: 2px;
 }
-.custom-control-label::after {
+.form-check-label::after {
     width: 1.25rem;
     height: 1.25rem;
     top: 0px;
@@ -233,7 +235,7 @@ div.form-group {
     label {
         font-weight: 600;
     }
-    .custom-control.custom-radio {
+    .form-check {
         padding-bottom: 0.5rem;
         color: $text-light;
     }
@@ -244,27 +246,37 @@ div.form-group {
 }
 
 
-// Alerts and toasts
+// Alerts and toasts (BS5-compatible using tint-color/shade-color)
 @each $color, $value in $theme-colors {
     .toast-header-#{$color} {
-        @include alert-variant(theme-color-level($color, $alert-bg-level), theme-color-level($color, $alert-border-level), theme-color-level($color, $alert-color-level));
+        color: shade-color($value, 40%);
+        background-color: tint-color($value, 80%);
+        border-color: tint-color($value, 70%);
     }
     .toast-count-down-#{$color} {
-        background-color: theme-color-level($color, -3);
+        background-color: tint-color($value, 60%);
     }
   }
 
 .alert-warning {
-    @include alert-variant(theme-color-level("warning", -9), theme-color-level("warning", -6), theme-color-level("warning", 7));
+    color: shade-color($bs-warning, 40%);
+    background-color: tint-color($bs-warning, 80%);
+    border-color: tint-color($bs-warning, 60%);
 }
 .alert-dark {
-    @include alert-variant(theme-color-level("dark", -3), theme-color-level("dark", -1), $bs-light);
+    color: $bs-light;
+    background-color: tint-color($bs-dark, 60%);
+    border-color: tint-color($bs-dark, 40%);
 }
 .toast-header-warning {
-    @include alert-variant(theme-color-level("warning", -7), theme-color-level("warning", -4), theme-color-level("warning", $alert-color-level));
+    color: shade-color($bs-warning, 40%);
+    background-color: tint-color($bs-warning, 70%);
+    border-color: tint-color($bs-warning, 50%);
 }
 .toast-header-dark {
-    @include alert-variant(theme-color-level("dark", -8), theme-color-level("dark", -4), theme-color-level("dark", $alert-color-level));
+    color: shade-color($bs-dark, 40%);
+    background-color: tint-color($bs-dark, 70%);
+    border-color: tint-color($bs-dark, 50%);
 }
 
 /* Card overrides */
@@ -272,13 +284,13 @@ div.form-group {
     margin-top: 0;
     margin-bottom: 15px;
     border-radius: 0px;
-    border-color: lighten($form-border, 3%);
+    border-color: color.adjust($form-border, $lightness: 3%);
 
     .card-header {
-        background: lighten($form-widget-color, 2%);
+        background: color.adjust($form-widget-color, $lightness: 2%);
         padding: 10px 20px;
         padding-top: 0;
-        border-bottom-color: lighten($form-border, 3%);
+        border-bottom-color: color.adjust($form-border, $lightness: 3%);
         margin-bottom: 0;
 
         i {

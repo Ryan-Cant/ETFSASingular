@@ -84,7 +84,7 @@ export default class TaxDetails extends React.Component<ITaxDetailsProps> {
                             ))}
 
                             {!readOnly &&
-                                <div className="my-3 text-right">
+                                <div className="my-3 text-end">
                                     <ClickLink onClick={e => taxDetail.investorForeignTaxes.addNew()}>
                                         ADD ANOTHER COUNTRY
                                     </ClickLink>

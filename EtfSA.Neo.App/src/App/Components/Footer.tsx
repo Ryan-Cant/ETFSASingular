@@ -41,7 +41,7 @@ export default class Footer extends React.Component {
                                 srcSet={`${investorHubLogo2x}, ${investorHubLogo3x}`}
                                 alt="etfSA Investor Hub logo" className="footer-logo" />
                         </div>
-                        <div className="col-6 col-md-4 order-3 text-right col-footer-content">
+                        <div className="col-6 col-md-4 order-3 text-end col-footer-content">
                             <Neo.Button variant="link" className="btn-link-inline maintenance-doc-links" onClick={() => this.downloadMaintenanceDocument(MaintenanceDocumentType.TermsAndConditions)}>T&Cs</Neo.Button>
                             <> | </>
                             <Neo.Button variant="link" className="btn-link-inline maintenance-doc-links" onClick={() => this.downloadMaintenanceDocument(MaintenanceDocumentType.PrivacyPolicy)}>Privacy Policy</Neo.Button>

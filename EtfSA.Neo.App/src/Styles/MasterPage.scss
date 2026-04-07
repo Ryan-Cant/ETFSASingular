@@ -192,7 +192,7 @@ div.toast-container {
     }
 }
 
-@include media-breakpoint-down(xs) {
+@include media-breakpoint-down(sm) {
     .app-header-logo {
         left: 45px;
     }

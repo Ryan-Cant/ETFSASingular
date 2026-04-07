@@ -30,7 +30,7 @@ export default class AdminLoginView extends ETViewBase<AdminLoginVM> {
                             <Neo.FormGroup bind={loginDetails.meta.userName} />
                             <Neo.FormGroup bind={loginDetails.meta.password} input={{ type: "password" }} />
 
-                            <div className="text-right">
+                            <div className="text-end">
                                 <Neo.Button isSubmit>SIGN IN</Neo.Button>
                             </div>
                         </Neo.Form>

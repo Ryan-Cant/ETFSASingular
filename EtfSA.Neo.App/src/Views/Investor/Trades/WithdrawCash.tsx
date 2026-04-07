@@ -40,7 +40,7 @@ export default class WithdrawCash extends React.Component<IWithdrawCashProps> {
                                 onChange={() => viewModel.setTransactionFees()}/>
 
                                 {(viewModel.currentSale.isAboveThreshold && !viewModel.isWithdrawAll)&& <div className="error-text pb-2">Please note a sale of over 90% of your holdings will lead to a 100% withdrawal</div>}
-                                <div className="link-smaller text-right pb-2">
+                                <div className="link-smaller text-end pb-2">
                                     <Neo.Link onClick={() => viewModel.withdrawAvailableUnits()}>{viewModel.isWithdrawAll ? "ENTER SPECIFIC AMOUNT" : "WITHDRAW ALL"}</Neo.Link>
                                 </div>
 
@@ -52,10 +52,10 @@ export default class WithdrawCash extends React.Component<IWithdrawCashProps> {
 
                                 <div className="row" style={{paddingBottom: "Inherit"}}>
                                     <div className="col-8">Estimated Final Amount:</div>
-                                    <div className="col-4 text-right">{NumberUtils.format(viewModel.currentSale.amount - viewModel.currentSale.tradeFees.totalFees, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
+                                    <div className="col-4 text-end">{NumberUtils.format(viewModel.currentSale.amount - viewModel.currentSale.tradeFees.totalFees, Misc.NumberFormat.CurrencyDecimals, "R")}</div>
                                 </div>
 
-                                <div className="text-right">
+                                <div className="text-end">
                                     <Neo.Button variant="primary" isSubmit disabled={!viewModel.currentSale.isValid}>Confirm</Neo.Button>
                                 </div>
                             </Neo.Form>

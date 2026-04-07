@@ -85,7 +85,7 @@ export default class DocumentPanel extends React.Component<IDocumentPanelProps> 
                     <Neo.FormGroup bind={criteria.meta.startDate} />
                     <Neo.FormGroup bind={criteria.meta.endDate} />
 
-                    <div className="text-right mt-4">
+                    <div className="text-end mt-4">
                         <Neo.Button task={viewModel.downloadTask} isSubmit>Download</Neo.Button>
                     </div>
                 </Neo.Form>

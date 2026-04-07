@@ -47,7 +47,7 @@ $text-lighter: #9c9c9c;
 $text-positive: #04b78a;
 $text-negative: #fa5087;
 
-// override bootstrap 4 variables
+// override bootstrap variables
 $bs-primary: #FB2648;
 $bs-secondary: #58595b;
 $bs-success: #109110;
@@ -57,7 +57,7 @@ $bs-info: #FB2648;
 $bs-light: #ECF0F4;
 $bs-dark: #343a40;
 
-// Theme Colours &  override bootstrap 4 variables
+// Theme Colours & override bootstrap variables
 $theme-colors: (
   "primary": $bs-primary,
   "secondary": $bs-secondary,
@@ -68,10 +68,6 @@ $theme-colors: (
   "light": $bs-light,
   "dark": $bs-dark,
 );
-
-$alert-bg-level: -9.5;
-$alert-border-level:-8;
-$alert-color-level: 7;
 
 $form-border: #d2d5e1;
 $form-widget-color: #e9ecef;

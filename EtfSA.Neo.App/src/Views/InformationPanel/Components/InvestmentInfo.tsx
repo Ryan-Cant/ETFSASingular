@@ -137,7 +137,7 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
                             <Neo.FormGroupInline display={debitOrder.fees.meta.totalFees} numProps={{ currencySymbol: "R" }} editorStyle={{ fontWeight: 600 }} />
                         </div>
 
-                        <div className="text-right mt-3">
+                        <div className="text-end mt-3">
                             <Neo.Button variant="light" onClick={() => viewModel.panelController.back()}>Cancel</Neo.Button>
                             <Neo.Button isSubmit className="ml-2" disabled={!(debitOrder.isDirty && debitOrder.isValid)}>Submit</Neo.Button>
                         </div>
