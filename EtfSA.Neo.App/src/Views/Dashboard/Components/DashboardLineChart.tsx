@@ -41,7 +41,7 @@ export default class DashboardLineChart extends React.Component<IDashboardLineCh
                                 <PopoverButton menuItems={EnumHelper.asList(TimeRange).map(c => ({ text: c.name, onClick: () => data.setLineGraphTimeRange(c.id as TimeRange) }))} />
                             </div>
                             {showSeriesOptions &&
-                                <div className="popover-drop-down ml-3">
+                                <div className="popover-drop-down ms-3">
                                     <small>{graphData?.title}</small>
                                     <PopoverButton menuItems={data.graphSeriesOptions} dropDownClassName="instruments" />
                                 </div>}

@@ -106,7 +106,7 @@ export default class InvestorProfileView extends ETViewBase<InvestorProfileVM, I
         return (
             <div className="content-box">
                 <div className="dashboard-status-box">
-                    <div className="pr-2">
+                    <div className="pe-2">
                         {content}
                     </div>
                     <div>

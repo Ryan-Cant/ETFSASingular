@@ -51,7 +51,7 @@ export default class ProductView extends Views.ViewBase<ProductsVM, ProductViewP
                             onMouseOver={() => { this.viewModel.showPopover = true }}
                             onClick={() => this.navigation.navigateToView(PurchaseView, { instrumentCode: "none" })}>
                             <div className="icon-btn-block">
-                                <i className="fa fa-shopping-cart mr-2" />
+                                <i className="fa fa-shopping-cart me-2" />
                                 <span>{NumberUtils.format(this.viewModel.totalCartAmount, Misc.NumberFormat.CurrencyDecimals, "R")}</span>
                             </div>
                         </Neo.Button>
@@ -160,8 +160,8 @@ export default class ProductView extends Views.ViewBase<ProductsVM, ProductViewP
                             <div>
                                 <NeoGrid.Grid className="popover-body" items={viewModel.cartDetailLookups} footerButtons={() =>
                                     <div className="row justify-content-between mt-3">
-                                        <Neo.Button onClick={() => this.navigation.navigateToView(PurchaseView, { instrumentCode: "none" })} variant="info" className="ml-3">Purchase</Neo.Button>
-                                        <Neo.Button onClick={async () => await viewModel.deleteCartItem(null)} variant="info" className="mr-3">Delete All</Neo.Button>
+                                        <Neo.Button onClick={() => this.navigation.navigateToView(PurchaseView, { instrumentCode: "none" })} variant="info" className="ms-3">Purchase</Neo.Button>
+                                        <Neo.Button onClick={async () => await viewModel.deleteCartItem(null)} variant="info" className="me-3">Delete All</Neo.Button>
                                     </div>
                                 } showAddButton={false}>
                                     {(item, meta) => (

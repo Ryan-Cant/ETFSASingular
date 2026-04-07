@@ -119,29 +119,60 @@ a {
 // ============================================
 
 .app-footer {
-    padding: 1rem 1.5rem;
     border-top: 1px solid $header-border;
     background: $header-bg;
+    padding: 0.75rem 1.5rem;
 
-    .app-footer-divider {
-        border-bottom: 1px solid #d2d5e1;
-        text-align: center;
+    .app-footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
 
-        img {
-            position: relative;
-            top: 1px;
+    .app-footer-left {
+        font-size: 0.8rem;
+        color: $text-lighter;
+        white-space: nowrap;
+    }
+
+    .app-footer-center {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .footer-logo {
+            max-width: 60px;
+            height: auto;
         }
     }
 
-    .app-footer-content {
-        padding-top: 12px;
-        img.footer-logo {
-            max-width: 65px;
-        }
+    .app-footer-right {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        white-space: nowrap;
+    }
 
-        .col-footer-content {
-            align-content: center;
+    .footer-link {
+        padding: 0;
+        box-shadow: none;
+        font-size: 0.8rem;
+        color: $bs-primary;
+        text-decoration: none;
+        min-width: auto;
+
+        &:hover {
+            text-decoration: underline;
+            color: darken($bs-primary, 10%);
         }
+    }
+
+    .footer-separator {
+        color: $text-lighter;
+        font-size: 0.8rem;
     }
 }
 
@@ -207,13 +238,21 @@ div.container-xl {
     }
 
     .app-footer {
-        font-size: 12px;
-    }
+        .app-footer-inner {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+        }
 
-    .col-footer-content {
-        margin-top: 5px;
-        text-align: center;
-        max-width: fit-content;
+        .app-footer-center {
+            order: -1;
+            width: 100%;
+        }
+
+        .app-footer-left,
+        .app-footer-right {
+            font-size: 0.75rem;
+        }
     }
 }
 
@@ -312,12 +351,6 @@ div.container-xl {
 
 .required-indicator {
     color: red;
-}
-
-.maintenance-doc-links {
-    min-width: auto;
-    color: #636e95;
-    text-transform: none;
 }
 
 .link-smaller {

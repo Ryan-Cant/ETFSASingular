@@ -68,9 +68,9 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
                     {portfolioBalance &&
                         (
                             <div className="dashboard-top-right">
-                                <InfoIcon className="mr-2" toolTip={"Internal Rate of Return (IRR).\nPlease see FAQs for more details."} />
-                                <span className={"mr-2 fa " + (portfolioBalance.irr < 0 ? "fa-arrow-down text-negative" : "fa-arrow-up text-positive")} />
-                                <span className="irr-value mr-3">
+                                <InfoIcon className="me-2" toolTip={"Internal Rate of Return (IRR).\nPlease see FAQs for more details."} />
+                                <span className={"me-2 fa " + (portfolioBalance.irr < 0 ? "fa-arrow-down text-negative" : "fa-arrow-up text-positive")} />
+                                <span className="irr-value me-3">
                                     {NumberUtils.format(Math.abs(portfolioBalance.irr / 100), Misc.NumberFormat.PercentDecimals)}
                                 </span>
                                 <Neo.Button disabled={!isFicad} tooltip={isFicad ? "" : StringConstants.notFicadTooltip} variant="info" onClick={() => this.navigation.navigateToView(ProductView)}>Invest</Neo.Button>

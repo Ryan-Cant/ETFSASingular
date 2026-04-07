@@ -92,7 +92,7 @@ export default class UserInformationPanel extends React.Component<IUserInformati
 
                             <div className="text-end mt-3">
                                 <Neo.Button size="sm" onClick={() => viewModel.confirmChangeOTPPreference()}>Yes</Neo.Button>
-                                <Neo.Button size="sm" variant="light" className="ml-2" onClick={() => viewModel.userInfoPanelController.back()}>No</Neo.Button>
+                                <Neo.Button size="sm" variant="light" className="ms-2" onClick={() => viewModel.userInfoPanelController.back()}>No</Neo.Button>
                             </div>
                         </div>}
 

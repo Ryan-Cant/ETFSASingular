@@ -139,7 +139,7 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
 
                         <div className="text-end mt-3">
                             <Neo.Button variant="light" onClick={() => viewModel.panelController.back()}>Cancel</Neo.Button>
-                            <Neo.Button isSubmit className="ml-2" disabled={!(debitOrder.isDirty && debitOrder.isValid)}>Submit</Neo.Button>
+                            <Neo.Button isSubmit className="ms-2" disabled={!(debitOrder.isDirty && debitOrder.isValid)}>Submit</Neo.Button>
                         </div>
                     </Neo.Form>}
 

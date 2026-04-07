@@ -70,7 +70,7 @@ export default class UserStatus extends React.Component {
                         <span className="app-user-name">
                             {user.displayName}
                         </span>
-                        <img alt="arrow" src={DownArrow} className="ml-1" />
+                        <img alt="arrow" src={DownArrow} className="ms-1" />
                     </div>
                 </div>
 

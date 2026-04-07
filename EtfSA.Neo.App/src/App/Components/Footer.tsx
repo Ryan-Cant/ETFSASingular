@@ -11,7 +11,6 @@ import { Neo } from '@singularsystems/neo-react';
 @observer
 export default class Footer extends React.Component {
 
-    private appLayout = AppService.get(Types.Services.AppLayout);
     private taskRunner = AppService.get(Types.Neo.TaskRunner);
     private documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient);
 
@@ -27,28 +26,25 @@ export default class Footer extends React.Component {
     public render() {
 
         return (
-            <div id="footer-panel" className="app-footer">
-                <div className="app-footer-divider"></div>
-                
-                <div className="app-footer-content container">
-                    <div className="row flex-centered">
-                        <div className="col-6 col-md-4 order-2 order-md-1 col-footer-content ">
-                            <span>© {new Date().getFullYear()} ETFSA. All rights reserved.</span>
-                        </div>
-                        <div className="col-12 col-md-4 order-1 order-md-2 text-center ">
-                            <img
-                                src={investorHubLogo}
-                                srcSet={`${investorHubLogo2x}, ${investorHubLogo3x}`}
-                                alt="etfSA Investor Hub logo" className="footer-logo" />
-                        </div>
-                        <div className="col-6 col-md-4 order-3 text-end col-footer-content">
-                            <Neo.Button variant="link" className="btn-link-inline maintenance-doc-links" onClick={() => this.downloadMaintenanceDocument(MaintenanceDocumentType.TermsAndConditions)}>T&Cs</Neo.Button>
-                            <> | </>
-                            <Neo.Button variant="link" className="btn-link-inline maintenance-doc-links" onClick={() => this.downloadMaintenanceDocument(MaintenanceDocumentType.PrivacyPolicy)}>Privacy Policy</Neo.Button>
-                        </div>
+            <footer className="app-footer">
+                <div className="app-footer-inner">
+                    <div className="app-footer-left">
+                        <span>© {new Date().getFullYear()} ETFSA. All rights reserved.</span>
+                    </div>
+                    <div className="app-footer-center">
+                        <img
+                            src={investorHubLogo}
+                            srcSet={`${investorHubLogo2x}, ${investorHubLogo3x}`}
+                            alt="etfSA Investor Hub logo"
+                            className="footer-logo" />
+                    </div>
+                    <div className="app-footer-right">
+                        <Neo.Button variant="link" className="footer-link" onClick={() => this.downloadMaintenanceDocument(MaintenanceDocumentType.TermsAndConditions)}>T&Cs</Neo.Button>
+                        <span className="footer-separator">|</span>
+                        <Neo.Button variant="link" className="footer-link" onClick={() => this.downloadMaintenanceDocument(MaintenanceDocumentType.PrivacyPolicy)}>Privacy Policy</Neo.Button>
                     </div>
                 </div>
-            </div>
+            </footer>
         )
     }
 }

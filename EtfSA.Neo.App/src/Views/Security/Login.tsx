@@ -44,7 +44,7 @@ export default class Login extends ETViewBase<LoginVM, LoginParams> {
                     <div>
                         <div className="account-sign-up">
                             <span>Don't have an account?</span>
-                            <Neo.Button className="ml-3" isOutline onClick={() => this.viewModel.register()}>Sign Up</Neo.Button>
+                            <Neo.Button className="ms-3" isOutline onClick={() => this.viewModel.register()}>Sign Up</Neo.Button>
                         </div>
                     </div>
                 </section>

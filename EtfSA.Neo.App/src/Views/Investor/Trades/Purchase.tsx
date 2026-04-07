@@ -67,7 +67,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                 <div className="search-btn row">
                     <div className="title col-10">You are investing in:</div>
                     <div className="col-2">
-                        <Neo.Button variant="info" className="mr-2" tooltip={"Go to search"} onClick={() => viewModel.navigateToDashboard(false)}>
+                        <Neo.Button variant="info" className="me-2" tooltip={"Go to search"} onClick={() => viewModel.navigateToDashboard(false)}>
                             <div className="icon-btn">
                                 <span>Search</span>
                                 <i className="fa fa-search-plus" />
@@ -80,7 +80,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                         <div className="col-md-9 purchase-section">
                             <Neo.Form model={viewModel.tradeRequest} onSubmit={() => viewModel.tradeConfirmation.showHideConfirmationModal()} validationDisplayMode={Validation.DisplayMode.Always}>
                                 <div className="row">
-                                    <div className="fieldset-content-box ml-3 col-3" key={viewModel.tradeRequest.meta.investmentTypeID.uniqueID}>
+                                    <div className="fieldset-content-box ms-3 col-3" key={viewModel.tradeRequest.meta.investmentTypeID.uniqueID}>
                                         <label>{"Investment Type"}</label>
                                         <fieldset>
                                             <Neo.RadioList
@@ -90,7 +90,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                             />
                                         </fieldset>
                                     </div>
-                                    <div className="fieldset-content-box ml-4 col-3">
+                                    <div className="fieldset-content-box ms-4 col-3">
                                         <label>{viewModel.tradeRequest.investmentTypeID === InvestmentType.OnceOffInvestment ? "Payment Type" : "Debit Order Date"}</label>
                                         {viewModel.tradeRequest.investmentTypeID === InvestmentType.OnceOffInvestment
                                             ?
@@ -111,7 +111,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                             </fieldset>
                                         }
                                     </div>
-                                    <div className="fieldset-content-box ml-3 col-5" key={viewModel.tradeRequest.meta.sourceOfFundsID.uniqueID}>
+                                    <div className="fieldset-content-box ms-3 col-5" key={viewModel.tradeRequest.meta.sourceOfFundsID.uniqueID}>
                                         <label>{"Source of Funds"}</label>
                                         <fieldset>
                                             <Neo.FormGroup bind={viewModel.tradeRequest.meta.sourceOfFundsID}
@@ -164,7 +164,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
                                 <div className="mb-3">
                                     {(viewModel.tradeRequest.investmentTypeID === InvestmentType.RecurringInvestment && viewModel.recurringTradeRequest) &&
                                         <div className="row">
-                                            <div className="content-box col-md-11 ml-4 mb-3 mt-2">
+                                            <div className="content-box col-md-11 ms-4 mb-3 mt-2">
                                                 <label className="font-medium">You have existing recurring investments, this instruction will be added to that list. Click <ClickLink onClick={() => viewModel.showAccountInformationPanel()}>here</ClickLink> to manage your existing recurring trade requests</label>
                                             </div>
                                         </div>

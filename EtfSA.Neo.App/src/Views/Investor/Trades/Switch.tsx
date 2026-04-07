@@ -91,7 +91,7 @@ export default class SwitchComponent extends React.Component<ISwitchProps> {
                                     </NeoGrid.Grid>
                                 </div>
 
-                                <div className="mb-3 ml-4">
+                                <div className="mb-3 ms-4">
                                 {viewModel.currentSwitch.isAboveThreshold && <div className="error-text pb-2">Please note a switch of over 90% of your holdings will lead to a 100% switch</div>}
                                     <div hidden={!viewModel.hasTradeCosts}>
                                         <h4>Total Costs for this Transaction</h4>
