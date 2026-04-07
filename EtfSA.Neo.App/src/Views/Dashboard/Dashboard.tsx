@@ -117,40 +117,26 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
         );
     }
 
-    private getTotalContributionSummary(portfolioTypeID: number, netContributions: number | undefined, taxYearContributions: number | undefined) {
-
-        return (
-            <div className="content-box">
-                <div className="header">
-                    <img src={calendarIcon} alt={'Total contributions to date'} />
-                </div>
-                <div className="value-wrapper">
-                    {[
-                        { header: "Current Tax Year Contributions", contributions: taxYearContributions, showFor: [PortfolioType.TaxFree] },
-                        { header: "Total Contributions to Date", contributions: netContributions, showFor: [PortfolioType.Discretionary, PortfolioType.TaxFree] }
-                    ].map(c => this.renderValue(c.header, c.contributions, !c.showFor.includes(portfolioTypeID)))}
-                </div>
-            </div>
-        );
-    }
-
-
     private GetCashCardLinks() {
 
-        return [
-            <ClickLink
-                className='text-start'
-                softDisable={!this.viewModel.canSwitchCash}
-                tooltip={this.viewModel.canSwitchCash ? "" : this.viewModel.disabledToolTip }
-                onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>{"Reinvest"}
-            </ClickLink>,
-            <ClickLink
-                className='text-start'
-                softDisable={!this.viewModel.canWithdrawCash}
-                tooltip={this.viewModel.canWithdrawCash ? "" : this.viewModel.disabledToolTip }
-                onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Withdrawal, instrumentCode: this.viewModel.shareCashZAR })}>{"Withdraw"}
-            </ClickLink>,
-        ];
+        return (
+            <>
+                <ClickLink
+                    className='text-start'
+                    softDisable={!this.viewModel.canSwitchCash}
+                    tooltip={this.viewModel.canSwitchCash ? "" : this.viewModel.disabledToolTip}
+                    onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: this.viewModel.shareCashZAR })}>
+                    Reinvest <img className="link-icon ms-1" src={caret} alt="" />
+                </ClickLink>
+                <ClickLink
+                    className='text-start'
+                    softDisable={!this.viewModel.canWithdrawCash}
+                    tooltip={this.viewModel.canWithdrawCash ? "" : this.viewModel.disabledToolTip}
+                    onClick={() => this.viewParams.setValues({ viewType: DashboardViewType.Withdrawal, instrumentCode: this.viewModel.shareCashZAR })}>
+                    Withdraw <img className="link-icon ms-1" src={caret} alt="" />
+                </ClickLink>
+            </>
+        );
     }
 
     private renderPortfolioSummary(data: AppPortfolioData, balance: PortfolioBalance | null) {
@@ -160,79 +146,89 @@ export default class Dashboard extends Views.ViewBase<DashboardVM, DashboardPara
 
         return (
             <div className="mt-4">
-                <div className="dashboard-value-summary mb-4">
-                    <Neo.GridLayout md={2} xl={4} withGaps>
-                        {this.getValueSummary("ETPs", etpIcon, balance?.availableBalance, <ClickLink onClick={() => this.viewModel.beginViewStatement(portfolioData?.portfolio.portfolioTypeID)}>Download Statement</ClickLink>)}
-                        {this.getTotalContributionSummary(balance?.portfolioTypeID!, balance?.netContributions, balance?.currentTaxYearContributions)}
-                        {this.getValueSummary("Cash", cashIcon, (balance?.cashAvailable ?? 0) + (balance?.cashReserved ?? 0), this.GetCashCardLinks())}
-                        {this.getValueSummary("Total value of investments", valueIcon, balance?.totalBalance,
-                            <ClickLink className='text-end' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>See Dividend and Fee Transactions</ClickLink>)
-                        }
-                    </Neo.GridLayout>
-                </div>
+                {/* Summary Cards */}
+                <Neo.GridLayout md={2} xl={4} withGaps className="mb-4">
 
-                {balance &&
-                    <div>
-                        {portfolioData &&
-                            <>
-                                <ETPGrid viewModel={this.viewModel} balance={balance}
-                                    onWithdraw={instrumentCode => this.viewParams.setValues({ viewType: DashboardViewType.Withdrawal, instrumentCode: instrumentCode })}
-                                    onSwitch={instrumentCode => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: instrumentCode })}
-                                    onPurchase={instrumentCode => this.navigation.navigateToView(PurchaseView, { instrumentCode: instrumentCode })} />
-                                <div className="row mt-5">
-                                    <div className="col-md-6 col-xl-9">
-                                        <DashboardLineChart data={portfolioData} />
-                                    </div>
-                                    <div className="col-md-6 col-xl-3">
-                                        {allocationByClass &&
-                                            <div className="content-box grey">
-                                                <h4>Asset Allocation</h4>
-                                                <PieChart graphData={allocationByClass} animate />
-                                            </div>}
-                                    </div>
-                                </div>
-                            </>
-                        }
+                    <Neo.Card title="ETPs" icon="fa-chart-bar" className="dashboard-stat-card"
+                        footerContent={
+                            <ClickLink onClick={() => this.viewModel.beginViewStatement(portfolioData?.portfolio.portfolioTypeID)}>
+                                Download Statement <img className="link-icon ms-1" src={caret} alt="" />
+                            </ClickLink>
+                        }>
+                        <div className="stat-icon"><img src={etpIcon} alt="ETPs" /></div>
+                        {this.renderStatValue(balance?.availableBalance)}
+                    </Neo.Card>
+
+                    <Neo.Card title="Contributions" icon="fa-calendar" className="dashboard-stat-card"
+                        footerContent={
+                            balance?.portfolioTypeID === PortfolioType.TaxFree
+                                ? <small className="text-muted">Tax Year: {this.formatCurrency(balance?.currentTaxYearContributions)}</small>
+                                : undefined
+                        }>
+                        <div className="stat-icon"><img src={calendarIcon} alt="Contributions" /></div>
+                        {this.renderStatValue(balance?.netContributions, "Total Contributions to Date")}
+                    </Neo.Card>
+
+                    <Neo.Card title="Cash" icon="fa-money-bill-wave" className="dashboard-stat-card"
+                        footerContent={this.GetCashCardLinks()}>
+                        <div className="stat-icon"><img src={cashIcon} alt="Cash" /></div>
+                        {this.renderStatValue((balance?.cashAvailable ?? 0) + (balance?.cashReserved ?? 0))}
+                    </Neo.Card>
+
+                    <Neo.Card title="Total Value" icon="fa-wallet" className="dashboard-stat-card"
+                        footerContent={
+                            <ClickLink className='text-end' onClick={() => this.viewParams.viewType.value = DashboardViewType.Distributions}>
+                                See Dividend and Fee Transactions <img className="link-icon ms-1" src={caret} alt="" />
+                            </ClickLink>
+                        }>
+                        <div className="stat-icon"><img src={valueIcon} alt="Total value" /></div>
+                        {this.renderStatValue(balance?.totalBalance)}
+                    </Neo.Card>
+
+                </Neo.GridLayout>
+
+                {/* Holdings & Charts */}
+                {balance && portfolioData &&
+                    <>
+                        <Neo.Card title="Holdings" icon="fa-th-list" className="mb-4">
+                            <ETPGrid viewModel={this.viewModel} balance={balance}
+                                onWithdraw={instrumentCode => this.viewParams.setValues({ viewType: DashboardViewType.Withdrawal, instrumentCode: instrumentCode })}
+                                onSwitch={instrumentCode => this.viewParams.setValues({ viewType: DashboardViewType.Switch, instrumentCode: instrumentCode })}
+                                onPurchase={instrumentCode => this.navigation.navigateToView(PurchaseView, { instrumentCode: instrumentCode })} />
+                        </Neo.Card>
+
+                        <Neo.GridLayout md={1} xl={2} withGaps>
+                            <Neo.Card title="Performance" icon="fa-chart-line">
+                                <DashboardLineChart data={portfolioData} />
+                            </Neo.Card>
+                            <Neo.Card title="Asset Allocation" icon="fa-chart-pie">
+                                {allocationByClass
+                                    ? <PieChart graphData={allocationByClass} animate />
+                                    : <p className="text-muted">No allocation data available.</p>}
+                            </Neo.Card>
+                        </Neo.GridLayout>
+                    </>
+                }
+            </div>
+        );
+    }
+
+    private renderStatValue(value: number | undefined, label?: string) {
+        return (
+            <div className="stat-value">
+                {label && <small className="text-muted">{label}</small>}
+                {value === undefined && <ETLoader />}
+                {value !== undefined &&
+                    <div className="stat-amount">
+                        {value === 0 ? "-" : NumberUtils.format(value, Misc.NumberFormat.CurrencyDecimals)}
                     </div>
                 }
             </div>
         );
     }
 
-    private getValueSummary(header: string, icon: string, value?: number, link?: React.ReactNode | React.ReactNode[]) {
-        return (
-            <div className="content-box">
-                <div className="header">
-                    <img src={icon} alt={header} />
-                </div>
-                <div className="value-wrapper">
-                    {this.renderValue(header, value)}
-                </div>
-                <div className="links-wrapper">
-                    {link &&
-                        (Array.isArray(link)
-                            ? link.map(c => <div className="link">{c}<img className="link-icon" src={caret} alt="link icon" /></div>)
-                            : <div className="link">{link}<img className="link-icon" src={caret} alt="link icon" /></div>
-                        )
-                    }
-                </div>
-            </div>
-        );
-    }
-
-    private renderValue(header: string, value: number | undefined, IsVisible: boolean = false) {
-        return (
-            !IsVisible && (
-                <div className="value">
-                    <small>{header}</small>
-                    {value === undefined && <ETLoader />}
-                    {value !== undefined &&
-                        <div className='amount'>
-                            {value === 0 ? "-" : NumberUtils.format(value, Misc.NumberFormat.CurrencyDecimals)}
-                        </div>
-                    }
-                </div>
-            )
-        );
+    private formatCurrency(value: number | undefined) {
+        if (value === undefined) { return "-"; }
+        return NumberUtils.format(value, Misc.NumberFormat.CurrencyDecimals);
     }
 }
