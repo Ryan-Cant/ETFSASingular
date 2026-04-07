@@ -67,7 +67,7 @@ export default class MandateComponent extends React.Component<IMandataComponentP
 
     private downloadMaintenanceDocument(maintenanceDocumentType: MaintenanceDocumentType) {
         this.viewModel.taskRunner.run("Fetching Document", async () => {
-            var response = await this.viewModel.documentApiClient.fetchMaintenanceDocument(maintenanceDocumentType);
+            const response = await this.viewModel.documentApiClient.fetchMaintenanceDocument(maintenanceDocumentType);
             if (response) {
                 DocumentHandler.convertAndDownloadDocument(response, true);
             }

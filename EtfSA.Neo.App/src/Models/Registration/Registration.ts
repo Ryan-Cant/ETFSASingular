@@ -72,7 +72,7 @@ export default class Registration extends APIModelBase {
     public validCellPhone(cellphone: string) {
 
         if (cellphone) {
-            var pattern = new RegExp('^([0]|\\+[0-9]{1,3})[0-9]{9}$');
+            const pattern = new RegExp('^([0]|\\+[0-9]{1,3})[0-9]{9}$');
             return pattern.test(cellphone);
         } else {
             return true

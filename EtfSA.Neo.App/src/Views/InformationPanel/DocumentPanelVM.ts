@@ -35,7 +35,7 @@ export default class DocumentPanelVM extends Views.ViewModelBase {
     }
 
     public async viewTaxCertificates() {
-        var result = await this.downloadTask.waitFor(this.investorDocumentApiClient.getTaxCertificates(this.investorService.investorId));
+        const result = await this.downloadTask.waitFor(this.investorDocumentApiClient.getTaxCertificates(this.investorService.investorId));
 
         this.taxCertificates.set(result.data);
         this.panelController.forward("TaxCertificate");

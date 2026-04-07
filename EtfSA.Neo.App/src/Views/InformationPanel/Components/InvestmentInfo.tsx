@@ -181,7 +181,7 @@ export default class InvestmentInfo extends React.Component<IInvestmentInfoProps
             const result = await ModalUtils.showYesNoDismissible(
                 portfolio.portfolioType + " Investment",
                 `Change debit order date to ${day.description}?`, async () => {
-                    let otp = await viewModel.taskRunner.waitFor(viewModel.otpService.sendOtp());
+                    const otp = await viewModel.taskRunner.waitFor(viewModel.otpService.sendOtp());
                     if (otp) {
                         viewModel.changeDebitOrderDay(day.dayOfMonth, otp);
                     } else {

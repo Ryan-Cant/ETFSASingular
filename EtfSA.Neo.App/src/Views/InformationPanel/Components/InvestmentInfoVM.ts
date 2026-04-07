@@ -84,7 +84,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
     }
 
     public async editDebitOrder(debitOrder: RecurringTradeRequestDetail) {
-        let instrumentDetail = new PurchaseInstrumentDetail();
+        const instrumentDetail = new PurchaseInstrumentDetail();
 
         this.editingDebitOrder = RecurringTradeRequestPost.mapFrom<RecurringTradeRequestPost>(debitOrder);
         // adding this manually since mapFrom() won't because of the property name mismatch
@@ -103,18 +103,18 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
     }
 
     public debitOrderEstimatedUnits() {
-        let currentInstrument = this.editingDebitOrder!.selectedInstruments[0]
+        const currentInstrument = this.editingDebitOrder!.selectedInstruments[0]
         
         if (this.instrument) {
             currentInstrument.setTradeValues(this.instrument);
         }
 
-         var tradeFees = this.editingDebitOrder!.tradeCosts!.getFees(this.editingDebitOrder!.amount, currentInstrument.tradeCostMultiplier)
+         const tradeFees = this.editingDebitOrder!.tradeCosts!.getFees(this.editingDebitOrder!.amount, currentInstrument.tradeCostMultiplier)
          this.editingDebitOrder!.fees.brokerage = tradeFees.brokerage;
          this.editingDebitOrder!.fees.strateFee = tradeFees.strateFee;
          this.editingDebitOrder!.fees.vat = tradeFees.vat;
 
-        let estimatedUnitsCalculation = (this.editingDebitOrder!.amount - this.editingDebitOrder!.fees.totalFees) / this.instrument!.buyPrice;
+        const estimatedUnitsCalculation = (this.editingDebitOrder!.amount - this.editingDebitOrder!.fees.totalFees) / this.instrument!.buyPrice;
 
         if (this.instrument?.investableTypeID === InvestableType.Instrument) {
             currentInstrument.estimatedUnits = this.instrument.buyPrice > 0 ? Math.floor(estimatedUnitsCalculation) : 0;

@@ -69,7 +69,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
         this.appDataCache.debitOrderDays.get();
         this.appDataCache.sourceOfFunds.get();
 
-        let results = await this.taskRunner.waitForAll({
+        const results = await this.taskRunner.waitForAll({
             tc: this.appDataCache.tradeCosts.getDataAsync(),
             rtr: this.recurringTradeRequestApiClient.getRecurringTradeRequestDetails(this.portfolio?.portfolioTypeID!, this.currentInvestorService.investorData!.investorId)
         });
@@ -85,7 +85,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
             this.tradeRequest.initialSourceOfFundsAdditionalInfo = this.recurringTradeRequest.sourceOfFundsAdditionalInfo;
         }
 
-        var cartResult = await this.taskRunner.waitFor(this.cartApiClient.getCart(this.portfolio!.portfolioID));
+        const cartResult = await this.taskRunner.waitFor(this.cartApiClient.getCart(this.portfolio!.portfolioID));
         if (cartResult.data) {
             this.cart.set(cartResult.data);
         }
@@ -152,7 +152,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
 
         if (foundInstrument) {
             if (!this.tradeRequest.selectedInstruments.find(c => c.instrumentID === foundInstrument?.instrumentID)) {
-                let instrument = new PurchaseInstrumentDetail();
+                const instrument = new PurchaseInstrumentDetail();
 
                 instrument.amount = amount;
                 instrument.instrumentID = foundInstrument.instrumentID;
@@ -192,7 +192,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
             await this.taskRunner.run(async (options) => {
                 options.onError = (e) => {
                     if (!e.isServerError) {
-                        var errorDetail = e.body.toLocaleLowerCase();
+                        const errorDetail = e.body.toLocaleLowerCase();
                         if (errorDetail.includes("otp")) {
                             if (errorDetail.includes("locked out")) {
                                 this.otpService.currentModel = null;
@@ -267,7 +267,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
     }
 
     public checkAndSaveCart() {
-        var validation = this.tradeRequest.validator.getRuleResult(TradeRequest.validTradeRules);
+        const validation = this.tradeRequest.validator.getRuleResult(TradeRequest.validTradeRules);
 
         if (validation!.isValid && this.tradeRequest.isValid) {
             runInAction(() => this.saveCart());

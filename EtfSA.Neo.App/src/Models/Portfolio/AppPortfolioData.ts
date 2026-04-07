@@ -132,7 +132,7 @@ export default class AppPortfolioData extends ModelBase {
     public graphTask = AppService.get(Types.Neo.TaskRunner);
 
     public async fetchGraphData(taskRunner?: ITaskRunner, criteria?: GraphDataCriteria) {
-        let graphCriteria = criteria ?? this.graphCriteria, 
+        const graphCriteria = criteria ?? this.graphCriteria, 
             graphTask = taskRunner ?? this.graphTask
 
         graphCriteria.investorID = this.currentInvestorService.investorId;
@@ -158,7 +158,7 @@ export default class AppPortfolioData extends ModelBase {
         menuItems.push({ text: "By Asset Class", onClick: () => this.graphCriteria.seriesId = "ByClass" });
 
         if (this.graphData) {
-            for (let instrument of this.graphData.instruments) {
+            for (const instrument of this.graphData.instruments) {
                 menuItems.push({ text: instrument.instrumentName, onClick: () => this.graphCriteria.seriesId = instrument.instrumentCode });
             }
         }
@@ -171,7 +171,7 @@ export default class AppPortfolioData extends ModelBase {
     }
 
     public getGraphData(seriesId: string, graphData?: GraphData): IGraphData | null {
-        let _graphData = graphData ?? this.graphData;
+        const _graphData = graphData ?? this.graphData;
 
         if (_graphData) {
             if (seriesId && _graphData) {
@@ -191,7 +191,7 @@ export default class AppPortfolioData extends ModelBase {
     }
 
     public async getGraphDataForInstrument(taskRunner: ITaskRunner, criteria: GraphDataCriteria) {
-        let graphData = await this.fetchGraphData(taskRunner, criteria);
+        const graphData = await this.fetchGraphData(taskRunner, criteria);
 
         if (graphData) {
             return this.getGraphData(criteria.seriesId, graphData);
@@ -210,8 +210,8 @@ export default class AppPortfolioData extends ModelBase {
 
             const allValues = new Map<number, TimeValue>();
 
-            for (let instrument of d) {
-                for (let point of instrument.values) {
+            for (const instrument of d) {
+                for (const point of instrument.values) {
                     const timeValue = allValues.getOrAdd!(point.valueDate.getTime(), k => {
                         const timeValue = new TimeValue();
                         timeValue.valueDate = new Date(k);

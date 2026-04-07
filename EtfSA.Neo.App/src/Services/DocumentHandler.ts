@@ -8,9 +8,9 @@ export default class DocumentHandler {
     public static convertAndDownloadDocument(response: AxiosResponse<ArrayBuffer>, download: boolean) {
         const arr = new Uint8Array(response.data);
         const blob = new Blob([arr], { type: response.headers["content-type"] });
-        let downloadUrl = URL.createObjectURL(blob),
+        const downloadUrl = URL.createObjectURL(blob),
             filename = response.headers.x_filename;
-        let a = document.createElement('a');
+        const a = document.createElement('a');
 
         if (typeof a.download === "undefined") {
             window.location.href = downloadUrl;

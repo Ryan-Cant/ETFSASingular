@@ -55,7 +55,7 @@ export default class RegisterVM extends Views.ViewModelBase {
             if (this.investor) {
                 this.investor.externalRegistrationStepID = ExternalRegistrationStepID
             }
-            var response = await this.investorApiClient.putInvestor(this.investor.toJSObject());
+            const response = await this.investorApiClient.putInvestor(this.investor.toJSObject());
             if (response.data !== null) {
                 if (!response.data.success) {
                     this.notifications.addDanger("Investor", "An error occured when changing the registration step", NotificationDuration.Standard);

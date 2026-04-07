@@ -45,7 +45,7 @@ export default class PoliticalSensitivityComponent extends React.Component<IPoli
     public putPoliticalSensitivity() {
         this.viewModel.taskRunner.run("Saving Political Sensitivity", async () => {
             this.viewModel.politicalSensitivity.investorID = this.viewModel.currentInvestorService.principalInvestorData!.investorId;
-            var response = await this.viewModel.politicalSensitivityApiClient.saveInvestorPoliticalSensitivity(this.viewModel.politicalSensitivity.toJSObject());
+            const response = await this.viewModel.politicalSensitivityApiClient.saveInvestorPoliticalSensitivity(this.viewModel.politicalSensitivity.toJSObject());
             if (response.data) {
                 if (response.data.success) {
                     this.viewModel.notifications.addSuccess("Political Sensitivity", "You have successfully updated your political sensitivity", NotificationDuration.Standard);

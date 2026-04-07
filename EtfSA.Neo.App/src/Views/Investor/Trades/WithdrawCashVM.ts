@@ -114,7 +114,7 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
             await this.taskRunner.run(async (options) => {
                 options.onError = (e) => {
                     if (!e.isServerError) {
-                        var errorDetail = e.body.toLocaleLowerCase();
+                        const errorDetail = e.body.toLocaleLowerCase();
                         if (errorDetail.includes("otp")) {
                             if (errorDetail.includes("locked out")) {
                                 this.otpService.currentModel = null;

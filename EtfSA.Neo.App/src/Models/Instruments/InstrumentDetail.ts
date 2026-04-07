@@ -97,9 +97,9 @@ export class SwitchInstrumentDetail extends InstrumentDetail {
             this.tradeFees = instrument.hasTradeCosts ? parentSwitch.tradeCosts.getFees(this.amount, instrument.underlyingInstrumentsCount) : new TradeFees();
 
             if (instrument.investableTypeID === InvestableType.Instrument) {
-                var estimatedUnitsCalculation = 0;
-                var sellAmountFees = this.tradeFees.totalFees;
-                var sellAmountMinusFees = this.amount - sellAmountFees;
+                let estimatedUnitsCalculation = 0;
+                const sellAmountFees = this.tradeFees.totalFees;
+                const sellAmountMinusFees = this.amount - sellAmountFees;
 
                 estimatedUnitsCalculation = ((sellAmountMinusFees * this.amount / this.amount) - this.tradeFees.totalFees) / instrument.buyPrice;
                 this.estimatedUnits = instrument.buyPrice > 0 ? Math.floor(estimatedUnitsCalculation) : 0;
@@ -128,7 +128,7 @@ export class PurchaseInstrumentDetail extends InstrumentDetail {
             this.tradeFees = instrument.hasTradeCosts ? tradeRequest.tradeCosts.getFees(this.amount, instrument.underlyingInstrumentsCount) : new TradeFees();
 
             if (instrument.investableTypeID === InvestableType.Instrument) {
-                var estimatedUnitsCalculation = (this.amount - tradeRequest.tradeFees.totalFees) / instrument.buyPrice;
+                const estimatedUnitsCalculation = (this.amount - tradeRequest.tradeFees.totalFees) / instrument.buyPrice;
                 this.estimatedUnits = instrument.buyPrice > 0 ? Math.floor(estimatedUnitsCalculation) : 0;
             } else {
                 this.estimatedUnits = 0;

@@ -21,7 +21,7 @@ interface IETPGridComponentProps {
 export default class ETPGrid extends React.Component<IETPGridComponentProps> {
 
     getButtonOptions(item: PortfolioInstrumentBalance, meta: TransformMetaType<PortfolioInstrumentBalance>) {
-        let options: IButtonDropDownItem[] = [{ text: "Buy More", onClick: () => this.props.onPurchase(item.instrumentCode) }];
+        const options: IButtonDropDownItem[] = [{ text: "Buy More", onClick: () => this.props.onPurchase(item.instrumentCode) }];
 
         if (!item.valuePending) {
             options.push({ text: "Withdraw", onClick: () => this.props.onWithdraw(item.instrumentCode) });

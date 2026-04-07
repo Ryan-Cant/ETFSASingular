@@ -43,7 +43,7 @@ export class OTPComponentVM extends Views.ViewModelBase {
 
     public sendNewOtp() {
         this.taskRunner.run(async () => {
-            var response = await this.securityApiClient.resendOtp(this.otpRegistrationVerification.toJSObject());
+            const response = await this.securityApiClient.resendOtp(this.otpRegistrationVerification.toJSObject());
             if (response.data) {
                 if (response.data.success) {
                     this.sendNewOtpQuestion();
@@ -57,7 +57,7 @@ export class OTPComponentVM extends Views.ViewModelBase {
 
     public checkOTP() {
         this.taskRunner.run(async () => {
-            var response = await this.securityApiClient.checkRegistrationOTPVerification(this.otpRegistrationVerification.toJSObject());
+            const response = await this.securityApiClient.checkRegistrationOTPVerification(this.otpRegistrationVerification.toJSObject());
             if (response.data) {
                 if (response.data.success) {
                     // Not understanding why you need an email verification after just confirming cell phone otp?

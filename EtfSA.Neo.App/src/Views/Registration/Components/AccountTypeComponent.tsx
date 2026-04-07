@@ -59,7 +59,7 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
             if (this.props.viewModel.individualType) {
                 this.props.registerVM.investor.investorTypeID = InvestorTypes.Individual
             }
-            var response = await this.props.viewModel.investorApiClient.putInvestor(this.props.registerVM.investor.toJSObject());
+            const response = await this.props.viewModel.investorApiClient.putInvestor(this.props.registerVM.investor.toJSObject());
             if (response.data !== null) {
                 if (response.data.success) {
                     this.openPortfolio()
@@ -91,8 +91,8 @@ export default class AccountTypeComponent extends React.Component<IAccountTypeCo
     };
 
     public async createPortfolio(portfolioSign: PortfolioSign) {
-        var response = await this.props.viewModel.portfolioApiClient.portfolioOpen(portfolioSign.toJSObject());
-        var account = portfolioSign.portfolioTypeID === PortfolioType.TaxFree ? "Tax free" : "Discretionary";
+        const response = await this.props.viewModel.portfolioApiClient.portfolioOpen(portfolioSign.toJSObject());
+        const account = portfolioSign.portfolioTypeID === PortfolioType.TaxFree ? "Tax free" : "Discretionary";
         if (response.data.success) {
             this.props.viewModel.notifications.addSuccess("Account Selected", account + " account selected successfully", NotificationDuration.Standard);
             this.props.viewModel.AccountOpened = true;

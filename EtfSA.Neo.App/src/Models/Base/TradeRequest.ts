@@ -78,7 +78,7 @@ export class TradeRequest extends PurchaseTradeRequestBase {
     }
 
     public toRecurringTradeRequest(): RecurringTradeRequestPost {
-        let recurringTradeRequest = new RecurringTradeRequestPost();
+        const recurringTradeRequest = new RecurringTradeRequestPost();
 
         recurringTradeRequest.portfolioTypeID = this.portfolioTypeID;
         recurringTradeRequest.debitOrderDay = this.debitOrderDay;
@@ -88,7 +88,7 @@ export class TradeRequest extends PurchaseTradeRequestBase {
         recurringTradeRequest.investorID = this.investorID;
 
         this.selectedInstruments.forEach(c => {
-            let instrument = new PurchaseInstrumentDetail();
+            const instrument = new PurchaseInstrumentDetail();
 
             instrument.instrumentID = c.instrumentID;
             instrument.amount = c.amount;
@@ -136,7 +136,7 @@ export class TradeRequest extends PurchaseTradeRequestBase {
     }
 
     calculateFees() {
-        let tradeFees = new TradeFees();
+        const tradeFees = new TradeFees();
 
         this.selectedInstruments.forEach(e => {
             if (e.instrumentID !== null) {
@@ -281,10 +281,10 @@ export class Switch extends APIModelBase {
     }
 
     public setTradeFees(switchFromUnderlyingInstrumentsCount: number) {
-        var totalInstrumentToTradeFees = new TradeFees();
+        const totalInstrumentToTradeFees = new TradeFees();
 
         // trade cost multiplier for the instrument from, use 1 if the instrument is not a model portfolio
-        var multiplierFrom = Math.max(1, switchFromUnderlyingInstrumentsCount);
+        const multiplierFrom = Math.max(1, switchFromUnderlyingInstrumentsCount);
 
         // Calculate fees for each instrument to
         this.switchToInstrumentDetails.forEach(e => {

@@ -5,7 +5,7 @@ import { Attributes, ITaskRunner, NeoModel, NotifyUtils } from '@singularsystems
 import { AppService, Types } from '../../../Services/AppService';
 import { injectable } from 'inversify';
 import { RegistrationState } from '../../../Models/Registration/Enums/RegistrationState';
-// eslint-disable-next-line
+ 
 import InvestorBankDetail from '../../../Models/Investors/InvestorBankDetail';
 import { NotificationDuration } from '../../../Models/Enums/NotificationDuration';
 import BankAccountDetails, { ThirdPartyBankAccountDetails } from '../../Investor/Components/BankAccountDetails';

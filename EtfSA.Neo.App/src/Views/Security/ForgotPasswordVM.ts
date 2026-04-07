@@ -28,7 +28,7 @@ export default class ForgotPasswordVM extends Views.ViewModelBase {
 
     public async resetPassword() {
         this.taskRunner.run("Resetting Password", async (opt) => {
-            var responseForgotPassword = await this.securityApiClient.forgotPassword(this.forgotPassword.toJSObject());
+            const responseForgotPassword = await this.securityApiClient.forgotPassword(this.forgotPassword.toJSObject());
             if (responseForgotPassword.data) {
                 NotifyUtils.addSuccess("Password reset", "If the username entered corresponds to a user, an email containing a verification link has been sent to your email address. Please click on this link within 24 hours in order to update your password.", NotificationDuration.Standard);
                 this.navigation.navigateToView(Home);
@@ -43,7 +43,7 @@ export default class ForgotPasswordVM extends Views.ViewModelBase {
 
     public async updateUserPassword() {
         this.taskRunner.run("Updating password", async (opt) => {
-            var response = await this.securityApiClient.updatePassword(this.updatePassword.toJSObject());
+            const response = await this.securityApiClient.updatePassword(this.updatePassword.toJSObject());
             if (response.data.success) {
                 NotifyUtils.addSuccess("Password updated", "Your password has been updated.", NotificationDuration.Standard);
                 this.navigation.navigateToView(Home);

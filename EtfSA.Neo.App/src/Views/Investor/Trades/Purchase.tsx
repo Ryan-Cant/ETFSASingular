@@ -34,7 +34,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
 
     async beforeRouteChanged(props: Routing.IRouteChangedProps) {
         if (!this.viewModel.purchaseSubmitted) {
-            var errorInfo = this.viewModel.checkAndSaveCart();
+            const errorInfo = this.viewModel.checkAndSaveCart();
             if (errorInfo) {
                 props.leavePrompt = "Leaving without fixing the following issues will result in not saving your information: " + errorInfo;
             }

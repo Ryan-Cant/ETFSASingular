@@ -15,7 +15,7 @@ export default class OldSiteIntegration {
 
     public redirect(path: string, instrumentId: number | null = null): void {
 
-        let portfolioTypeId = this.investorService.investorData?.selectedPortfolio?.portfolioTypeID ?? 0;
+        const portfolioTypeId = this.investorService.investorData?.selectedPortfolio?.portfolioTypeID ?? 0;
         let url = '';
 
         if (instrumentId) {
@@ -30,7 +30,7 @@ export default class OldSiteIntegration {
             // This means the old site will not be able to access the sessionStorage of this site, so we need to pass the user info as a query parameter.
             url += `&auth=${encodeURIComponent(this.authService.getUserJson())}`;
             
-            let modal = 
+            const modal = 
                 ModalUtils.showModal("Url", 
                     <div style={{ overflowWrap: "anywhere" }}>
                         {url}

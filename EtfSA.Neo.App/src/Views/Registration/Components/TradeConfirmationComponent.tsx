@@ -42,7 +42,7 @@ export class TradeConfirmationVM extends Views.ViewModelBase {
 
     public downloadMaintenanceDocument(maintenanceDocumentType: MaintenanceDocumentType) {
         this.taskRunner.run("Fetching Document", async () => {
-            var response = await this.documentApiClient.fetchPublicMaintenanceDocument(maintenanceDocumentType);
+            const response = await this.documentApiClient.fetchPublicMaintenanceDocument(maintenanceDocumentType);
 
             if (response) {
                 DocumentHandler.convertAndDownloadDocument(response, true);

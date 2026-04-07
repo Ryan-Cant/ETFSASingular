@@ -36,12 +36,12 @@ export class Cart extends APIModelBase {
         this.paymentMethodID = tradeRequest.paymentMethodID;
 
         tradeRequest.selectedInstruments.forEach(instrument => {
-            var existingCartDetail = this.cartDetails.find(c => c.instrumentID === instrument.instrumentID)
+            const existingCartDetail = this.cartDetails.find(c => c.instrumentID === instrument.instrumentID)
 
             if (existingCartDetail) {
                 existingCartDetail.amount = instrument.amount;
             } else {
-                var cartItem = this.cartDetails.addNew();
+                const cartItem = this.cartDetails.addNew();
                 cartItem.instrumentID = instrument.instrumentID;
                 cartItem.amount = instrument.amount;
             }

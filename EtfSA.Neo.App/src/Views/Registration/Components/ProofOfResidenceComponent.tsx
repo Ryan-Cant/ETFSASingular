@@ -5,7 +5,7 @@ import { ITaskRunner, NeoModel } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../../Services/AppService';
 import { injectable } from 'inversify';
 import { RegistrationState } from '../../../Models/Registration/Enums/RegistrationState';
-// eslint-disable-next-line
+ 
 import { NotificationDuration } from '../../../Models/Enums/NotificationDuration';
 import { UpdatableAddressDetails } from '../../Investor/Components/AddressDetails';
 import UpdateAddressCommand from '../../../Models/Investors/UpdateAddressCommand';

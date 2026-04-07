@@ -1,4 +1,4 @@
-/* tslint:disable:max-classes-per-file */
+ 
 import React from 'react';
 import { Utils } from '@singularsystems/neo-core';
 import { Neo } from '@singularsystems/neo-react';

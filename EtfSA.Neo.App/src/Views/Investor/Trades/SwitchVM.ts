@@ -42,10 +42,10 @@ export default class SwitchVM extends Views.ViewModelBase {
     public async load(portfolioInstrumentBalance: PortfolioInstrumentBalance | null) {
         if (portfolioInstrumentBalance !== null) {
             this.setCurrentSwitch(await this.taskRunner.waitFor(this.appDataCache.tradeCosts.getDataAsync()), portfolioInstrumentBalance);
-            var instrumentResult = await this.taskRunner.waitFor(this.instrumentApiClient.getTradeableInstrumentList(this.currentSwitch.portfolioTypeID));
+            const instrumentResult = await this.taskRunner.waitFor(this.instrumentApiClient.getTradeableInstrumentList(this.currentSwitch.portfolioTypeID));
 
             this.toInstruments.set(instrumentResult.data);
-            var switchInstrument = this.toInstruments.find(c => c.instrumentID === this.currentSwitch.instrumentID_From);
+            const switchInstrument = this.toInstruments.find(c => c.instrumentID === this.currentSwitch.instrumentID_From);
             this.hasTradeCosts = portfolioInstrumentBalance.hasTradeCosts;
             
             // Remove Instrument_From from the available switch instruments
@@ -89,7 +89,7 @@ export default class SwitchVM extends Views.ViewModelBase {
         if (this.currentSwitch.switchToInstrumentDetails.length > 0) {
 
             this.currentSwitch.switchToInstrumentDetails.forEach(instrumentDetail => {
-                var currentInstrument = new Instrument();
+                let currentInstrument = new Instrument();
                 currentInstrument = this.toInstruments.find(i => i.instrumentID === instrumentDetail.instrumentID) ?? new Instrument();
                 this.hasTradeCostsList.push(currentInstrument.hasTradeCosts);
                 instrumentDetail.setSwitchTradeValues(this.currentSwitch, currentInstrument);
@@ -110,7 +110,7 @@ export default class SwitchVM extends Views.ViewModelBase {
 
         // Checking if the instrument added is not already in the list of switch instruments
         if (currentInstrumentDetail.instrumentID !== null && currentInstrumentDetail.instrumentID !== 0) {
-            var duplicateCount = this.currentSwitch.switchToInstrumentDetails.filter(c => c.instrumentID === currentInstrumentDetail.instrumentID).length;
+            const duplicateCount = this.currentSwitch.switchToInstrumentDetails.filter(c => c.instrumentID === currentInstrumentDetail.instrumentID).length;
             if (duplicateCount > 1) {
                 this.notifications.addDanger("Error loading instrument", "This instrument has already been chosen. Please choose another instrument.", NotificationDuration.Long);
                 this.currentSwitch.switchToInstrumentDetails.remove(currentInstrumentDetail);
@@ -160,7 +160,7 @@ export default class SwitchVM extends Views.ViewModelBase {
             await this.taskRunner.run(async (options) => {
                 options.onError = (e) => {
                     if (!e.isServerError) {
-                        var errorDetail = e.body.toLocaleLowerCase();
+                        const errorDetail = e.body.toLocaleLowerCase();
                         if (errorDetail.includes("otp")) {
                             if (errorDetail.includes("locked out")) {
                                 this.otpService.currentModel = null;

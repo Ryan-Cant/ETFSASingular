@@ -60,8 +60,8 @@ export class EtfSAErrorHandler extends Components.ErrorHandler {
     }
 
     public HTMLtoText = function (str: string) {
-        var parser = new DOMParser();
-        var doc = parser.parseFromString(str, 'text/html');
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(str, 'text/html');
         return doc.body.innerText;
     };
 }

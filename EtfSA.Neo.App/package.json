@@ -32,6 +32,8 @@
     "test": "craco test",
     "eject": "react-scripts eject",
     "tslint": "tslint -p tsconfig.json",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
     "build:uat": "env-cmd -f .env.uat yarn build"
   },
   "devDependencies": {
@@ -42,11 +44,15 @@
     "@types/node": "22.15.3",
     "@types/react": "19.1.2",
     "@types/react-dom": "19.1.2",
+    "@typescript-eslint/eslint-plugin": "^8.58.0",
+    "@typescript-eslint/parser": "^8.58.0",
+    "eslint": "^9",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "globals": "^17.4.0",
     "optimize-css-assets-webpack-plugin": "5.0.3",
     "sass": "1.51.0",
-    "tslint": "^5.20.0",
-    "tslint-config-prettier": "^1.18.0",
-    "tslint-react": "^4.1.0",
     "typescript": "~5.9.0"
   },
   "browserslist": [

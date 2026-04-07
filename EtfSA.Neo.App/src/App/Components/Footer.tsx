@@ -17,7 +17,7 @@ export default class Footer extends React.Component {
 
     private downloadMaintenanceDocument(maintenanceDocumentType: MaintenanceDocumentType) {
         this.taskRunner.run("Fetching Document", async () => {
-            var response = await this.documentApiClient.fetchPublicMaintenanceDocument(maintenanceDocumentType);
+            const response = await this.documentApiClient.fetchPublicMaintenanceDocument(maintenanceDocumentType);
             if (response) {
                 DocumentHandler.convertAndDownloadDocument(response, true)
             }

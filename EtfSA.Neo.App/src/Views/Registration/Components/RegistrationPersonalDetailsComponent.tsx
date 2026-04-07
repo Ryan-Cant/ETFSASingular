@@ -42,7 +42,7 @@ export class RegistrationPersonalDetailsComponentVM extends Views.ViewModelBase 
     public register() {
         this.taskRunner.run(async () => {
 
-            var response = await this.securityApiClient.register(this.registration.toJSObject());
+            const response = await this.securityApiClient.register(this.registration.toJSObject());
             if (response.data) {
                 if (response.data.success) {
                     if (response.data.additionalData) {

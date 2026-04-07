@@ -22,7 +22,7 @@ export default class ForgotUsernameVM extends Views.ViewModelBase {
 
     public async SendUsername() {
         this.taskRunner.run("Sending username", async (opt) => {
-            var response = await this.securityApiClient.forgotUsername(this.forgotUsername.toJSObject());
+            const response = await this.securityApiClient.forgotUsername(this.forgotUsername.toJSObject());
             if (response.data.success) {
                 NotifyUtils.addSuccess("Username sent", "If the ID number corresponds with a user, an email containing your username has been sent to your email address.", NotificationDuration.Long);
                 this.navigation.navigateToView(Home);

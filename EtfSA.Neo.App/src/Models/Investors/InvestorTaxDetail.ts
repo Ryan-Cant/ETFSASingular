@@ -33,7 +33,7 @@ export default class InvestorTaxDetail extends APIModelBase {
     public validTaxNumber() {
 
         if (this.taxNumber) {
-            var pattern = new RegExp('^[0-3][0-9]{9}$');
+            const pattern = new RegExp('^[0-3][0-9]{9}$');
             return pattern.test(this.taxNumber);
         } else {
             return true;

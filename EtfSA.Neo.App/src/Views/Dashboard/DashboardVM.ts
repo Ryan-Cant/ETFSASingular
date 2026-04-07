@@ -57,7 +57,7 @@ export default class DashboardVM extends ETInvestorVMBase {
     }
 
     public showInstrumentGraphData(instrumentCode: string, isModelPortfolio: boolean = false) {
-        let portfolioData = this.investorService.portfolioData;
+        const portfolioData = this.investorService.portfolioData;
 
         if (portfolioData) {
             if (isModelPortfolio) {
@@ -86,7 +86,7 @@ export default class DashboardVM extends ETInvestorVMBase {
     public async beginWithdraw(instrumentCode: string) {
         this.withdrawCashVM = this.registerViewModel(WithdrawCashVM);
         if (this.portfolioBalance !== null) {
-            var currentInstrument = this.portfolioBalance?.instruments.find(c => c.instrumentCode === instrumentCode) ?? null;
+            const currentInstrument = this.portfolioBalance?.instruments.find(c => c.instrumentCode === instrumentCode) ?? null;
             this.withdrawCashVM!.setPortfolioInstrumentBalance(currentInstrument);
             await this.withdrawCashVM.initialise();
         }
@@ -98,7 +98,7 @@ export default class DashboardVM extends ETInvestorVMBase {
     public async beginSwitch(instrumentCode: string) {
         this.switchVM = this.registerViewModel(SwitchVM);
         if (this.portfolioBalance !== null) {
-            var currentInstrument = this.portfolioBalance.instruments.find(c => c.instrumentCode === instrumentCode) ?? null;
+            const currentInstrument = this.portfolioBalance.instruments.find(c => c.instrumentCode === instrumentCode) ?? null;
             await this.switchVM.load(currentInstrument);
         }
         else {
@@ -108,7 +108,7 @@ export default class DashboardVM extends ETInvestorVMBase {
 
     public setDistributionExportCriteria() {
         this.statementCriteria = new StatementCriteria();
-        var today = DateUtils.today();
+        const today = DateUtils.today();
         this.statementCriteria.endDate = DateUtils.monthEnd(today);
         this.statementCriteria.startDate = DateUtils.monthStart(today);
         this.statementCriteria!.portfolioTypeId = this.investorService.portfolioData!.portfolio.portfolioTypeID;
@@ -126,7 +126,7 @@ export default class DashboardVM extends ETInvestorVMBase {
     }
 
     public beginViewStatement(portfolioTypeID?: number) {
-        var today = DateUtils.today();
+        const today = DateUtils.today();
 
         this.investorService.toggleDocumentPanel();
         this.statementCriteria = new StatementCriteria();
@@ -143,7 +143,7 @@ export default class DashboardVM extends ETInvestorVMBase {
     public async setCanTransactAvailableCash(){
         let valuePending = 0;
         let hasPendingShareCashTransaction = false;
-        let portfolioBalance = await this.investorService.getPortfolioAsync();
+        const portfolioBalance = await this.investorService.getPortfolioAsync();
 
         if (portfolioBalance) {
             valuePending = portfolioBalance.instruments

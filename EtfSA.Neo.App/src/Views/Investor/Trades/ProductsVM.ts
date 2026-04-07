@@ -59,7 +59,7 @@ export default class ProductsVM extends Views.ViewModelBase {
         this.appendSelectAllInstrument();
         this.clearFilterCriteria();
 
-        var cartResult = await this.taskRunner.waitFor(this.cartApiClient.getCartDetailLookup(this.investorService.portfolioData!.portfolio.portfolioID));
+        const cartResult = await this.taskRunner.waitFor(this.cartApiClient.getCartDetailLookup(this.investorService.portfolioData!.portfolio.portfolioID));
         if (cartResult.data) {
             this.cartDetailLookups.set(cartResult.data);
             this.totalCartAmount = this.cartDetailLookups.sum(c => c.amount);
@@ -68,7 +68,7 @@ export default class ProductsVM extends Views.ViewModelBase {
     }
 
     public setDefaultInstrumentProvider() {
-        let defaultInstrumentProvider = this.appDataCache.providers.data.find(c => c.instrumentProviderID === InstrumentProvider.etfSA)
+        const defaultInstrumentProvider = this.appDataCache.providers.data.find(c => c.instrumentProviderID === InstrumentProvider.etfSA)
 
         if (defaultInstrumentProvider) {
             this.filterCriteria.instrumentProviders.push({ id: defaultInstrumentProvider.instrumentProviderID, display: defaultInstrumentProvider.instrumentProviderName });
@@ -78,7 +78,7 @@ export default class ProductsVM extends Views.ViewModelBase {
     }
 
     public appendSelectAllInstrument() {
-        let instrument = new Instrument();
+        const instrument = new Instrument();
 
         instrument.instrumentID = -1;
         instrument.instrumentName = "All";
@@ -113,7 +113,7 @@ export default class ProductsVM extends Views.ViewModelBase {
     }
 
     public async deleteCartItem(instrumentID: number | null) {
-        var portfolioId = this.investorService.portfolioData!.portfolio.portfolioID;
+        const portfolioId = this.investorService.portfolioData!.portfolio.portfolioID;
         if (instrumentID) {
             await this.taskRunner.run(async () => {
                 this.cartApiClient.deleteCartDetail(portfolioId, instrumentID)
