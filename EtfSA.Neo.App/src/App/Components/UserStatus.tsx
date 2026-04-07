@@ -43,7 +43,8 @@ export default class UserStatus extends React.Component {
 
     public render() {
         const user = this.authService.user;
-        const isRegistered = !this.investorService.investorData?.mustCompleteRegistration;
+        const hasInvestorData = !!this.investorService.investorData;
+        const isRegistered = hasInvestorData && !this.investorService.investorData!.mustCompleteRegistration;
 
         return (
             user &&
