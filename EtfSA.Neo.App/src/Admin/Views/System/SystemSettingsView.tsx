@@ -31,30 +31,28 @@ export default class SystemSettingsView extends Views.ViewBase<SystemSettingsVM,
 
                     <Neo.GridLayout md={1} lg={2} withGaps>
                         <Neo.Card title="Categories">
-                            <div className="list-group list-group-flush">
-                                {vm.settings.map(setting => (
-                                    <div
-                                        key={setting.settingKey}
-                                        className={`list-group-item list-group-item-action d-flex justify-content-between align-items-center ${vm.selectedCategory?.settingKey === setting.settingKey ? 'active' : ''}`}
-                                        style={{ cursor: 'pointer' }}
-                                        onClick={() => vm.selectCategory(setting)}>
-                                        <div>
-                                            <strong>{setting.settingKey}</strong>
-                                            <br />
-                                            <small>{setting.description}</small>
-                                        </div>
-                                        <Neo.Button
-                                            size="sm"
-                                            variant="danger"
-                                            onClick={(e: React.MouseEvent) => { e.stopPropagation(); vm.onDeleteCategoryClick(setting.settingKey); }}>
-                                            <i className="fa fa-trash" />
-                                        </Neo.Button>
+                            {vm.settings.map(setting => (
+                                <div
+                                    key={setting.settingKey}
+                                    className={`d-flex justify-content-between align-items-center p-2 mb-1 rounded ${vm.selectedCategory?.settingKey === setting.settingKey ? 'bg-primary bg-opacity-10 border border-primary' : 'border'}`}
+                                    style={{ cursor: 'pointer' }}
+                                    onClick={() => vm.selectCategory(setting)}>
+                                    <div>
+                                        <strong>{setting.settingKey}</strong>
+                                        <br />
+                                        <small className="text-muted">{setting.description}</small>
                                     </div>
-                                ))}
-                                {vm.settings.length === 0 && (
-                                    <div className="list-group-item text-muted text-center">No categories found.</div>
-                                )}
-                            </div>
+                                    <Neo.Button
+                                        size="sm"
+                                        variant="danger"
+                                        onClick={(e: React.MouseEvent) => { e.stopPropagation(); vm.onDeleteCategoryClick(setting.settingKey); }}>
+                                        <i className="fa fa-trash" />
+                                    </Neo.Button>
+                                </div>
+                            ))}
+                            {vm.settings.length === 0 && (
+                                <p className="text-muted text-center mb-0">No categories found.</p>
+                            )}
                         </Neo.Card>
 
                         {!vm.selectedCategory && (
@@ -87,7 +85,7 @@ export default class SystemSettingsView extends Views.ViewBase<SystemSettingsVM,
                                             </NeoGrid.Column>
                                             <NeoGrid.ButtonColumn label="Actions" width={80}>
                                                 {vm.editingValue?.systemSettingValueId !== val.systemSettingValueId && (
-                                                    <Neo.Button size="sm" variant="info" onClick={() => vm.startEditValue(val)}>
+                                                    <Neo.Button size="sm" variant="primary" onClick={() => vm.startEditValue(val)}>
                                                         <i className="fa fa-edit" />
                                                     </Neo.Button>
                                                 )}
@@ -107,10 +105,8 @@ export default class SystemSettingsView extends Views.ViewBase<SystemSettingsVM,
                         onClose={() => vm.onCancelCategory()}
                         buttons={[{ text: "Save", onClick: () => vm.saveCategory(), disabled: vm.taskRunner.isBusy }]}
                         showCancelButton>
-                        <div>
-                            <Neo.FormGroup bind={vm.editCategory.meta.settingKey} />
-                            <Neo.FormGroup bind={vm.editCategory.meta.description} />
-                        </div>
+                        <Neo.FormGroup bind={vm.editCategory.meta.settingKey} />
+                        <Neo.FormGroup bind={vm.editCategory.meta.description} />
                     </Neo.Modal>
                 )}
 

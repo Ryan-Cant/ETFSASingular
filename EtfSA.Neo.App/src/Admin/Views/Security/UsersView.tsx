@@ -39,9 +39,11 @@ export default class UsersView extends Views.ViewBase<UsersVM, UsersViewParams> 
                                 <NeoGrid.Column label="User Name">{user.userName}</NeoGrid.Column>
                                 <NeoGrid.Column label="Email" hideBelow="md">{user.emailAddress}</NeoGrid.Column>
                                 <NeoGrid.Column label="Full Name">{user.fullName}</NeoGrid.Column>
-                                <NeoGrid.Column label="Active" width={80} alignment="center">{user.isActive ? 'Yes' : 'No'}</NeoGrid.Column>
+                                <NeoGrid.Column label="Active" width={80} alignment="center">
+                                    <Neo.Badge variant={user.isActive ? 'success' : 'secondary'}>{user.isActive ? 'Yes' : 'No'}</Neo.Badge>
+                                </NeoGrid.Column>
                                 <NeoGrid.ButtonColumn label="Actions" width={120}>
-                                    <Neo.Button size="sm" variant="info" onClick={() => vm.onEditClick(user)} className="me-1">
+                                    <Neo.Button size="sm" variant="primary" onClick={() => vm.onEditClick(user)} className="me-1">
                                         <i className="fa fa-edit" />
                                     </Neo.Button>
                                     <Neo.Button size="sm" variant="danger" onClick={() => vm.onDeleteClick(user)}>
@@ -60,33 +62,34 @@ export default class UsersView extends Views.ViewBase<UsersVM, UsersViewParams> 
                         onClose={() => vm.editUser = null}
                         buttons={[{ text: "Save", onClick: () => vm.save(), disabled: vm.taskRunner.isBusy }]}
                         showCancelButton>
-                        <div>
-                            <Neo.FormGroup bind={vm.editUser.meta.userName} />
-                            <Neo.FormGroup bind={vm.editUser.meta.email} />
-                            <Neo.FormGroup bind={vm.editUser.meta.fullName} />
-                            <Neo.FormGroup bind={vm.editUser.meta.isActive} input={{ type: "checkbox", label: "Active" }} />
-                            <Neo.FormGroup bind={vm.editUser.meta.administrator} input={{ type: "checkbox", label: "Administrator" }} />
+                        <Neo.FormGroup bind={vm.editUser.meta.userName} />
+                        <Neo.FormGroup bind={vm.editUser.meta.email} />
+                        <Neo.FormGroup bind={vm.editUser.meta.fullName} />
 
-                            {vm.groups.length > 0 && (
-                                <div className="mb-3">
-                                    <label className="form-label">Security Groups</label>
-                                    {vm.groups.map(group => (
-                                        <div className="form-check" key={group.securityGroupId}>
-                                            <input
-                                                className="form-check-input"
-                                                type="checkbox"
-                                                checked={vm.editUser!.securityGroupIds.includes(group.securityGroupId)}
-                                                onChange={() => vm.toggleGroup(group.securityGroupId)}
-                                                id={`group-${group.securityGroupId}`}
-                                            />
-                                            <label className="form-check-label" htmlFor={`group-${group.securityGroupId}`}>
-                                                {group.groupName}
-                                            </label>
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
+                        <div className="d-flex gap-3 mb-3">
+                            <Neo.Checkbox bind={vm.editUser.meta.isActive} label="Active" />
+                            <Neo.Checkbox bind={vm.editUser.meta.administrator} label="Administrator" />
                         </div>
+
+                        {vm.groups.length > 0 && (
+                            <div className="mb-3">
+                                <label className="form-label fw-bold">Security Groups</label>
+                                {vm.groups.map(group => (
+                                    <div className="form-check" key={group.securityGroupId}>
+                                        <input
+                                            className="form-check-input"
+                                            type="checkbox"
+                                            checked={vm.editUser!.securityGroupIds.includes(group.securityGroupId)}
+                                            onChange={() => vm.toggleGroup(group.securityGroupId)}
+                                            id={`group-${group.securityGroupId}`}
+                                        />
+                                        <label className="form-check-label" htmlFor={`group-${group.securityGroupId}`}>
+                                            {group.groupName}
+                                        </label>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
                     </Neo.Modal>
                 )}
 

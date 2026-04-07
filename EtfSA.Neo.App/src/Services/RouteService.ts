@@ -35,7 +35,7 @@ export interface IAppMenuItem extends NeoRouting.IMenuRoute, IRouteExtensions {
 
 export const dashboardRoute: IAppMenuItem = { name: "Dashboard", path: "/", component: Dashboard, icon: "chart-line", requiresReadyInvestor: true };
 export const investorProfileRoute: IAppMenuItem = { name: "Profile", path: "/investor/profile", component: InvestorProfileView, icon: "file-alt" };
-export const faqRoute: IAppMenuItem = { name: "Frequently asked questions", path: "/faq", component: FAQView, icon: "question", allowAnonymous: true };
+export const faqRoute: IAppMenuItem = { name: "FAQ", path: "/faq", component: FAQView, icon: "question", allowAnonymous: true };
 export const contactUsRoute: IAppMenuItem = { name: "Contact Us", path: "/contact-us", component: ContactUsView, icon: "phone", allowAnonymous: true };
 
 @injectable()
