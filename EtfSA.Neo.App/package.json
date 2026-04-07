@@ -29,7 +29,6 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "echo \"No test runner configured\"",
-    "tslint": "tslint -p tsconfig.json",
     "lint": "eslint src/",
     "lint:fix": "eslint src/ --fix",
     "build:uat": "tsc --noEmit && vite build --mode uat"

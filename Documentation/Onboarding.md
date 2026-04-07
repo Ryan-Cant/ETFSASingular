@@ -41,31 +41,32 @@ The last step is to add the Singular virtual directory to the ET.Web site:
 9. Click OK
 
 # F. NODE
-Ensure that node [14.21.3](https://nodejs.org/en/blog/release/v14.21.3/) is installed.
+Ensure that Node.js **18.x or later** is installed (LTS recommended).
 
-If you do not have NVM (Node Version Manager) installed, you can install it by running the following command in PowerShell:
-```powershell
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
-```
-If you have any issues, use the following link as a reference: [NVM](https://github.com/nvm-sh/nvm#git-install).
+If you do not have NVM (Node Version Manager) installed, you can install it from [nvm-windows](https://github.com/coreybutler/nvm-windows/releases).
 
-Open a terminal as Administrator and run the following command to install Node 14.21.3:
+Open a terminal as Administrator and run the following commands:
 ```powershell
-nvm install 14.21.3
-```
-Run the following command to set the default Node version to 14.21.3:
-```powershell
-nvm use 14.21.3
+nvm install lts
+nvm use lts
 ```
 
 # G. REACT FRONTEND
-Open the etfsa-neo-app.code-workspace file from the EtfSA.Neo.App folder.
-Navigate to the terminal and run the following command:
+The project uses **Yarn 4** as the package manager (configured via `packageManager` in `package.json` — Corepack will auto-install it).
+
+Open the `etfsa-neo-app.code-workspace` file from the `EtfSA.Neo.App` folder.
+Navigate to the terminal and run the following commands:
 ```powershell
-npm install
+corepack enable
+yarn install
 ```
 After the installation is complete, run the following command:
 ```powershell
-npm start
+yarn start
 ```
 The application should now be running on [http://localhost:3000](http://localhost:3000)
+
+To run a production build:
+```powershell
+yarn build
+```
