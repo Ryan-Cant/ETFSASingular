@@ -30,6 +30,10 @@ export default class AppLayout {
     public showMobileMenu = false;
 
     public get sidebarType() {
+        // Admin routes manage their own sidebar
+        if (window.location.pathname.startsWith("/admin")) {
+            return "none";
+        }
         return (Views.ViewBase.currentView as unknown as IETViewBase)?.sidebarType ?? "menu";
     }
 

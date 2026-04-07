@@ -5,8 +5,6 @@ import { observer } from 'mobx-react';
 import { AppService, Types } from '../../Services/AppService';
 import AdminSidebar from './AdminSidebar';
 import AdminRouteView from './AdminRouteView';
-import HeaderPanel from '../../App/Components/HeaderPanel';
-import Footer from '../../App/Components/Footer';
 
 @observer
 export default class AdminLayout extends React.Component {
@@ -19,36 +17,24 @@ export default class AdminLayout extends React.Component {
         const containerAppendStyle = layout.sidebarType === "main-logo" ? " big-sidebar-container" : (layout.sidebarType === "menu" ? " has-side-menu" : "");
 
         return (
-            <main>
-                <div className={"app-container admin-container" + containerAppendStyle}>
+            <div className={"admin-layout" + containerAppendStyle}>
 
-                    {/* Admin sidebar */}
-                    <AdminSidebar />
+                {/* Admin sidebar */}
+                <AdminSidebar />
 
-                    {/* Main content area */}
-                    <div className="app-main">
-
-                        {/* Top header */}
-                        <HeaderPanel />
-
-                        {/* Content panel */}
-                        <div className="app-right-panel">
-                            <div className="app-content-area">
-                                <React.Suspense fallback={<div>Loading...</div>}>
-                                    <AdminRouteView />
-                                </React.Suspense>
-                            </div>
-                        </div>
-
-                        {/* Footer */}
-                        <Footer />
+                {/* Content panel */}
+                <div className="app-right-panel">
+                    <div className="app-content-area">
+                        <React.Suspense fallback={<div>Loading...</div>}>
+                            <AdminRouteView />
+                        </React.Suspense>
                     </div>
-
-                    <Neo.ModalContainer />
-                    <Neo.ToastContainer notificationStore={NotifyUtils.store} />
-                    <Neo.TooltipProvider />
                 </div>
-            </main>
+
+                <Neo.ModalContainer />
+                <Neo.ToastContainer notificationStore={NotifyUtils.store} />
+                <Neo.TooltipProvider />
+            </div>
         );
     }
 }

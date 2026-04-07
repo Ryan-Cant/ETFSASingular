@@ -22,12 +22,20 @@ $admin-input-border: #d1d5db;
 // Admin Layout
 // ============================================
 
-.admin-container {
+.admin-layout {
+    display: flex;
+    min-height: calc(100vh - 56px); // subtract header height
+    margin: -1.5rem; // counteract app-right-panel padding
     background: $admin-bg-page;
 
     // Admin sidebar inherits the dark sidebar theme from base .sidebar
     .sidebar.admin-sidebar {
         width: $admin-sidebar-width;
+        position: fixed;
+        top: 56px; // below the app header
+        bottom: 0;
+        left: 0;
+        z-index: 9;
 
         .sidebar-menu {
             .sidebar-section {
@@ -43,6 +51,12 @@ $admin-input-border: #d1d5db;
                 color: rgba(255, 255, 255, 0.4);
             }
         }
+    }
+
+    > .app-right-panel {
+        flex: 1;
+        margin-left: $admin-sidebar-width;
+        padding: 1.5rem;
     }
 
     // --- Tables ---
@@ -134,7 +148,7 @@ $admin-input-border: #d1d5db;
 
 // --- Responsive: collapse admin sidebar below md ---
 @include media-breakpoint-down(md) {
-    .admin-container {
+    .admin-layout {
         .sidebar.admin-sidebar {
             display: none;
 
@@ -155,7 +169,7 @@ $admin-input-border: #d1d5db;
             }
         }
 
-        .app-main {
+        > .app-right-panel {
             margin-left: 0;
         }
     }
