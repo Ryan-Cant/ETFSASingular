@@ -1,6 +1,6 @@
 import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
-import { runInAction } from 'mobx';
+
 import { AppService, Types } from '../../../Services/AppService';
 import AdminTypes from '../../AdminTypes';
 import { IBankingDocAuthorisationDto, ICallCentreApiClient } from '../../ApiClients/CallCentreApiClient';
@@ -30,9 +30,7 @@ export default class BankingAuthVM extends Views.ViewModelBase {
     public async loadData() {
         await this.taskRunner.run(async () => {
             const response = await this.apiClient.getPendingBanking();
-            runInAction(() => {
-                this.bankingDocs = response.data;
-            });
+            this.bankingDocs = response.data;
         });
     }
 
@@ -59,9 +57,7 @@ export default class BankingAuthVM extends Views.ViewModelBase {
         const reason = this.rejectModel.reason;
         await this.taskRunner.run(async () => {
             await this.apiClient.authoriseBanking({ id, approved: false, reason });
-            runInAction(() => {
-                this.rejectItem = null;
-            });
+            this.rejectItem = null;
             this.notifications.addSuccess("Banking", "Rejected successfully.");
             await this.loadData();
         });

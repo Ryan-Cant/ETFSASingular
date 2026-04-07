@@ -1,6 +1,6 @@
 import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
-import { runInAction } from 'mobx';
+
 import { AppService, Types } from '../../../Services/AppService';
 import AdminTypes from '../../AdminTypes';
 import { IInvestorSearchResultDto, ICallCentreApiClient } from '../../ApiClients/CallCentreApiClient';
@@ -31,10 +31,8 @@ export default class InvestorSearchVM extends Views.ViewModelBase {
         }
         await this.taskRunner.run(async () => {
             const response = await this.apiClient.searchInvestors(this.searchCriteria.searchTerm);
-            runInAction(() => {
-                this.investors = response.data;
-                this.selectedInvestor = null;
-            });
+            this.investors = response.data;
+            this.selectedInvestor = null;
         });
     }
 

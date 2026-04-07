@@ -16,14 +16,15 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
         private investorId: number,
         public portfolio: InvestorLinkedPortfolioLookup,
         public panelController: InfoPanelController,
+        taskRunner = AppService.get(Types.Neo.TaskRunner),
         private apiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
-        private notificationService = AppService.get(Types.Neo.UI.GlobalNotifications),
+        private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         private debitOrderApiClient = AppService.get(Types.ApiClients.RecurringTradeRequestApiClient),
         private investorService = AppService.get(Types.Services.CurrentInvestorService),
         public appDataCache = AppService.get(Types.Services.AppDataCache),
         public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
         public otpService = AppService.get(Types.Services.OtpService)) {
-        super();
+        super(taskRunner);
     }
 
     public updateReInvestDividends() {
@@ -32,7 +33,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
 
             this.portfolio.reinvestDividends = this.portfolio.pendingReinvestDividends;
 
-            this.notificationService.addSuccess(this.portfolio.portfolioType + " investment", "Dividend settings saved successfully.", NotificationDuration.Standard);
+            this.notifications.addSuccess(this.portfolio.portfolioType + " investment", "Dividend settings saved successfully.", NotificationDuration.Standard);
         });
     }
 
@@ -79,7 +80,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
             this.debitOrderDetails!.debitOrderDay = day;
             this.debitOrderDetails!.hasSentOtp = false;
             this.debitOrderDetails!.otp = "";
-            this.notificationService.addSuccess(this.portfolio.portfolioType + " investment", "Debit order date updated successfully.", NotificationDuration.Standard);
+            this.notifications.addSuccess(this.portfolio.portfolioType + " investment", "Debit order date updated successfully.", NotificationDuration.Standard);
         });
     }
 
@@ -154,7 +155,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
                 const debitOrder = this.debitOrderDetails!.instruments.find(c => c.instrumentID === this.editingDebitOrder!.selectedInstruments[0].instrumentID)!;
                 debitOrder.amount = this.editingDebitOrder!.amount;
 
-                this.notificationService.addSuccess(this.portfolio.portfolioType + " investment", "Debit order updated successfully.", NotificationDuration.Standard);
+                this.notifications.addSuccess(this.portfolio.portfolioType + " investment", "Debit order updated successfully.", NotificationDuration.Standard);
                 this.panelController.back();
             }
         });
@@ -171,7 +172,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
                 this.debitOrderDetails = null;
             }
 
-            this.notificationService.addSuccess(this.portfolio.portfolioType + " investment", "Debit order cancelled successfully.", NotificationDuration.Standard);
+            this.notifications.addSuccess(this.portfolio.portfolioType + " investment", "Debit order cancelled successfully.", NotificationDuration.Standard);
         });
     }
 

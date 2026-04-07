@@ -1,5 +1,5 @@
 import { ModelBase, NeoModel } from "@singularsystems/neo-core";
-import { runInAction } from "mobx";
+
 
 interface IPanel {
     name: string;
@@ -81,25 +81,21 @@ export default class InfoPanelController extends ModelBase {
     public forward(columnName: string) {
         this.history.push(this._currentColumn);
 
-        runInAction(() => {
-            this._direction = 1;
-            this._previousColumn = this._currentColumn;
-            this._currentColumn = columnName;
-            this.beginSlide();
-        });
+        this._direction = 1;
+        this._previousColumn = this._currentColumn;
+        this._currentColumn = columnName;
+        this.beginSlide();
         
     }
 
     /** Goes back to the previous column unless a column name is specified. */
     public back(columnName?: string) {
-        runInAction(() => {
-            this._direction = -1;
-            const history = this.history.pop() ?? "Home";
-            this._previousColumn = this._currentColumn;
-            this._currentColumn = columnName ?? history;
-            
-            this.beginSlide();
-        });
+        this._direction = -1;
+        const history = this.history.pop() ?? "Home";
+        this._previousColumn = this._currentColumn;
+        this._currentColumn = columnName ?? history;
+        
+        this.beginSlide();
     }
 
     public removeCurrentHistory() {

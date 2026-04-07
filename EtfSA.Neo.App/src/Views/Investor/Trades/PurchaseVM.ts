@@ -1,4 +1,4 @@
-import { List, Misc, ModalUtils } from "@singularsystems/neo-core";
+import { List, Misc, ModalUtils, NeoModel } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
 import Instrument from "../../../Models/Instruments/Instrument";
 import InvestorOTPDetails from "../../../Models/Investors/InvestorOTPDetails";
@@ -19,8 +19,8 @@ import { PaymentType } from "../../../Models/Registration/Enums/PaymentType";
 import { PurchaseInstrumentDetail } from "../../../Models/Instruments/InstrumentDetail";
 import SourceOfFunds from "../../../Models/Catalogue/SourceOfFunds";
 import { Cart } from "../../../Models/Cart/Cart";
-import { runInAction } from "mobx";
 
+@NeoModel
 export default class PurchaseVM extends Views.ViewModelBase {
 
     constructor(
@@ -95,7 +95,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
         }
 
         if (!this.cart.isNew) {
-            runInAction(() => this.setTradeRequestFromCart());
+            this.setTradeRequestFromCart();
         }
 
         if (!this.investorOTPDetails || !this.accountInformation.investor) {
@@ -270,7 +270,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
         const validation = this.tradeRequest.validator.getRuleResult(TradeRequest.validTradeRules);
 
         if (validation!.isValid && this.tradeRequest.isValid) {
-            runInAction(() => this.saveCart());
+            this.saveCart();
             return null;
         }
         else {

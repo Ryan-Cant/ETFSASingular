@@ -1,5 +1,5 @@
 import React from 'react';
-import { Neo, Views } from '@singularsystems/neo-react';
+import { Neo } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
 import AdminLoginVM from './AdminLoginVM';
 import ETViewBase from '../../../Views/ETViewBase';

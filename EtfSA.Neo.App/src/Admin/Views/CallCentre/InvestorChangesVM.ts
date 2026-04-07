@@ -1,6 +1,6 @@
 import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
-import { runInAction } from 'mobx';
+
 import { AppService, Types } from '../../../Services/AppService';
 import AdminTypes from '../../AdminTypes';
 import { IInvestorHistoryDto, IInvestorChangeDetailDto, ICallCentreApiClient } from '../../ApiClients/CallCentreApiClient';
@@ -32,11 +32,9 @@ export default class InvestorChangesVM extends Views.ViewModelBase {
     public async loadData() {
         await this.taskRunner.run(async () => {
             const response = await this.apiClient.getPendingChanges();
-            runInAction(() => {
-                this.changes = response.data;
-                this.expandedId = null;
-                this.changeDetails = [];
-            });
+            this.changes = response.data;
+            this.expandedId = null;
+            this.changeDetails = [];
         });
     }
 
@@ -48,10 +46,8 @@ export default class InvestorChangesVM extends Views.ViewModelBase {
         }
         await this.taskRunner.run(async () => {
             const response = await this.apiClient.getChangeDetails(change.investorHistoryId);
-            runInAction(() => {
-                this.expandedId = change.investorHistoryId;
-                this.changeDetails = response.data;
-            });
+            this.expandedId = change.investorHistoryId;
+            this.changeDetails = response.data;
         });
     }
 
@@ -78,9 +74,7 @@ export default class InvestorChangesVM extends Views.ViewModelBase {
         const reason = this.rejectModel.reason;
         await this.taskRunner.run(async () => {
             await this.apiClient.authoriseChange({ id, approved: false, reason });
-            runInAction(() => {
-                this.rejectItem = null;
-            });
+            this.rejectItem = null;
             this.notifications.addSuccess("Change", "Rejected successfully.");
             await this.loadData();
         });

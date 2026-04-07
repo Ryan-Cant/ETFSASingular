@@ -1,4 +1,4 @@
-import { NeoModel, NotifyUtils } from '@singularsystems/neo-core';
+import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import ForgotUsername from '../../Models/Security/ForgotUsername';
@@ -11,7 +11,8 @@ export default class ForgotUsernameVM extends Views.ViewModelBase {
     constructor(
         taskRunner = AppService.get(Types.Neo.TaskRunner),
         private securityApiClient = AppService.get(Types.ApiClients.SecurityApiClient),
-        private navigation = AppService.get(Types.Neo.Routing.NavigationHelper)) {
+        private navigation = AppService.get(Types.Neo.Routing.NavigationHelper),
+        private notifications = AppService.get(Types.Neo.UI.GlobalNotifications)) {
 
         super(taskRunner);
     }
@@ -24,7 +25,7 @@ export default class ForgotUsernameVM extends Views.ViewModelBase {
         this.taskRunner.run("Sending username", async (opt) => {
             const response = await this.securityApiClient.forgotUsername(this.forgotUsername.toJSObject());
             if (response.data.success) {
-                NotifyUtils.addSuccess("Username sent", "If the ID number corresponds with a user, an email containing your username has been sent to your email address.", NotificationDuration.Long);
+                this.notifications.addSuccess("Username sent", "If the ID number corresponds with a user, an email containing your username has been sent to your email address.", NotificationDuration.Long);
                 this.navigation.navigateToView(Home);
              }
         });

@@ -1,6 +1,6 @@
 import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
-import { runInAction } from 'mobx';
+
 import { AppService, Types } from '../../../Services/AppService';
 import AdminTypes from '../../AdminTypes';
 import { IDocumentAuthorisationDto, ICallCentreApiClient } from '../../ApiClients/CallCentreApiClient';
@@ -30,9 +30,7 @@ export default class DocumentAuthVM extends Views.ViewModelBase {
     public async loadData() {
         await this.taskRunner.run(async () => {
             const response = await this.apiClient.getPendingDocuments();
-            runInAction(() => {
-                this.documents = response.data;
-            });
+            this.documents = response.data;
         });
     }
 
@@ -59,9 +57,7 @@ export default class DocumentAuthVM extends Views.ViewModelBase {
         const reason = this.rejectModel.reason;
         await this.taskRunner.run(async () => {
             await this.apiClient.authoriseDocument({ id, approved: false, reason });
-            runInAction(() => {
-                this.rejectItem = null;
-            });
+            this.rejectItem = null;
             this.notifications.addSuccess("Document", "Rejected successfully.");
             await this.loadData();
         });

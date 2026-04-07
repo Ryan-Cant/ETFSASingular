@@ -13,12 +13,13 @@ import { AppService, Types } from "../../Services/AppService";
 export default class UserInformationVM extends Views.ViewModelBase {
 
     constructor(
+        taskRunner = AppService.get(Types.Neo.TaskRunner),
         private authService = AppService.get(Types.Services.AppAuthenticationService),
-        private globalNotifications = AppService.get(Types.Neo.UI.GlobalNotifications),
+        private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         private apiClient = AppService.get(Types.ApiClients.SecurityApiClient),
         private investorService = AppService.get(Types.Services.CurrentInvestorService),
         private investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient)) {
-        super();
+        super(taskRunner);
     }
 
     public userInfoPanelController = new InfoPanelController();
@@ -46,7 +47,7 @@ export default class UserInformationVM extends Views.ViewModelBase {
                 const msg = result.data.apiValidationMessageList?.[0]?.detail;
                 this.passwordDetails!.passwordError = msg ?? "An error occurred.";
             } else {
-                this.globalNotifications.addSuccess("Password Changed Successfully", "", NotificationDuration.Standard);
+                this.notifications.addSuccess("Password Changed Successfully", "", NotificationDuration.Standard);
                 this.passwordDetails = null;
                 this.userInfoPanelController.beginHideInfoPanel();
             }
@@ -77,10 +78,10 @@ export default class UserInformationVM extends Views.ViewModelBase {
                 this.userInfo!.pendingOtpType = null;
                 this.userInfoPanelController.back("Home");
 
-                this.globalNotifications.addSuccess("OTP Preference", "Your OTP send method has been changed.", NotificationDuration.Standard);
+                this.notifications.addSuccess("OTP Preference", "Your OTP send method has been changed.", NotificationDuration.Standard);
             } else {
 
-                this.globalNotifications.addDanger("OTP Preference", result.data, NotificationDuration.Long);
+                this.notifications.addDanger("OTP Preference", result.data, NotificationDuration.Long);
             }
         });
     }

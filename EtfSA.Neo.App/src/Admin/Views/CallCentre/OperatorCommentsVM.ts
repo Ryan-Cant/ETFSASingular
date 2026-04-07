@@ -1,6 +1,6 @@
 import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
-import { runInAction } from 'mobx';
+
 import { AppService, Types } from '../../../Services/AppService';
 import AdminTypes from '../../AdminTypes';
 import { IUserCommentDto, ISaveUserCommentRequest, ICallCentreApiClient } from '../../ApiClients/CallCentreApiClient';
@@ -39,9 +39,7 @@ export default class OperatorCommentsVM extends Views.ViewModelBase {
     public async initialise() {
         await this.taskRunner.run(async () => {
             const response = await this.maintenanceApiClient.lookup('call-type');
-            runInAction(() => {
-                this.callTypes = response.data as unknown as ICallTypeOption[];
-            });
+            this.callTypes = response.data as unknown as ICallTypeOption[];
         });
     }
 
@@ -53,10 +51,8 @@ export default class OperatorCommentsVM extends Views.ViewModelBase {
         }
         await this.taskRunner.run(async () => {
             const response = await this.apiClient.getComments(investorId);
-            runInAction(() => {
-                this.comments = response.data;
-                this.currentInvestorId = investorId;
-            });
+            this.comments = response.data;
+            this.currentInvestorId = investorId;
         });
     }
 
@@ -100,15 +96,11 @@ export default class OperatorCommentsVM extends Views.ViewModelBase {
         };
         await this.taskRunner.run(async () => {
             await this.apiClient.saveComment(request);
-            runInAction(() => {
-                this.editComment = null;
-            });
+            this.editComment = null;
             this.notifications.addSuccess("Comment", "Saved successfully.");
             if (this.currentInvestorId) {
                 const response = await this.apiClient.getComments(this.currentInvestorId);
-                runInAction(() => {
-                    this.comments = response.data;
-                });
+                this.comments = response.data;
             }
         });
     }
@@ -118,15 +110,11 @@ export default class OperatorCommentsVM extends Views.ViewModelBase {
         const commentId = this.deleteConfirmComment.userCommentId;
         await this.taskRunner.run(async () => {
             await this.apiClient.deleteComment(commentId);
-            runInAction(() => {
-                this.deleteConfirmComment = null;
-            });
+            this.deleteConfirmComment = null;
             this.notifications.addSuccess("Comment", "Deleted successfully.");
             if (this.currentInvestorId) {
                 const response = await this.apiClient.getComments(this.currentInvestorId);
-                runInAction(() => {
-                    this.comments = response.data;
-                });
+                this.comments = response.data;
             }
         });
     }

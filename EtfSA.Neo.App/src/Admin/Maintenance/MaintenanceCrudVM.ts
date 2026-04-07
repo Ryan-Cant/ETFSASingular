@@ -1,6 +1,6 @@
 import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
-import { observable, runInAction } from 'mobx';
+import { observable } from 'mobx';
 import { AppService, Types } from '../../Services/AppService';
 import AdminTypes from '../AdminTypes';
 import { IMaintenanceEntityConfig } from './MaintenanceEntityConfig';
@@ -36,9 +36,7 @@ export default class MaintenanceCrudVM extends Views.ViewModelBase {
     public async loadData() {
         await this.taskRunner.run(async () => {
             const response = await this.maintenanceApiClient.lookup(this.entityConfig.slug);
-            runInAction(() => {
-                this.items = response.data;
-            });
+            this.items = response.data;
         });
     }
 
@@ -72,9 +70,7 @@ export default class MaintenanceCrudVM extends Views.ViewModelBase {
     public async save() {
         await this.taskRunner.run(async () => {
             await this.maintenanceApiClient.save(this.entityConfig.slug, this.editItem!);
-            runInAction(() => {
-                this.editItem = null;
-            });
+            this.editItem = null;
             this.notifications.addSuccess(this.entityConfig.displayName, "Saved successfully.");
             await this.loadData();
         });
@@ -87,9 +83,7 @@ export default class MaintenanceCrudVM extends Views.ViewModelBase {
         const id = this.deleteConfirmItem[this.entityConfig.idField] as number;
         await this.taskRunner.run(async () => {
             await this.maintenanceApiClient.remove(this.entityConfig.slug, id);
-            runInAction(() => {
-                this.deleteConfirmItem = null;
-            });
+            this.deleteConfirmItem = null;
             this.notifications.addSuccess(this.entityConfig.displayName, "Deleted successfully.");
             await this.loadData();
         });

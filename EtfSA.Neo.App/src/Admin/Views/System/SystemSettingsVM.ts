@@ -1,6 +1,6 @@
 import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
-import { runInAction } from 'mobx';
+
 import { AppService, Types } from '../../../Services/AppService';
 import AdminTypes from '../../AdminTypes';
 import { ISystemSetting, ISystemSettingValue, ISystemApiClient } from '../../ApiClients/SystemApiClient';
@@ -38,13 +38,11 @@ export default class SystemSettingsVM extends Views.ViewModelBase {
     public async loadSettings() {
         await this.taskRunner.run(async () => {
             const response = await this.apiClient.getSettings();
-            runInAction(() => {
-                this.settings = response.data;
-                if (this.selectedCategory) {
-                    const updated = this.settings.find(s => s.settingKey === this.selectedCategory!.settingKey);
-                    this.selectedCategory = updated || null;
-                }
-            });
+            this.settings = response.data;
+            if (this.selectedCategory) {
+                const updated = this.settings.find(s => s.settingKey === this.selectedCategory!.settingKey);
+                this.selectedCategory = updated || null;
+            }
         });
     }
 
@@ -70,9 +68,7 @@ export default class SystemSettingsVM extends Views.ViewModelBase {
                 settingKey: this.editCategory!.settingKey,
                 description: this.editCategory!.description,
             });
-            runInAction(() => {
-                this.editCategory = null;
-            });
+            this.editCategory = null;
             this.notifications.addSuccess("System Settings", "Category saved.");
             await this.loadSettings();
         });
@@ -91,12 +87,10 @@ export default class SystemSettingsVM extends Views.ViewModelBase {
         const key = this.deleteConfirmKey;
         await this.taskRunner.run(async () => {
             await this.apiClient.deleteCategory(key);
-            runInAction(() => {
-                this.deleteConfirmKey = null;
-                if (this.selectedCategory?.settingKey === key) {
-                    this.selectedCategory = null;
-                }
-            });
+            this.deleteConfirmKey = null;
+            if (this.selectedCategory?.settingKey === key) {
+                this.selectedCategory = null;
+            }
             this.notifications.addSuccess("System Settings", "Category deleted.");
             await this.loadSettings();
         });
@@ -122,9 +116,7 @@ export default class SystemSettingsVM extends Views.ViewModelBase {
         const { key, value } = this.editingValue;
         await this.taskRunner.run(async () => {
             await this.apiClient.saveSettingValue(settingKey, key, value);
-            runInAction(() => {
-                this.editingValue = null;
-            });
+            this.editingValue = null;
             this.notifications.addSuccess("System Settings", "Value saved.");
             await this.loadSettings();
         });

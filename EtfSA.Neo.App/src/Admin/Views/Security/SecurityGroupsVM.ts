@@ -1,6 +1,6 @@
 import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
-import { runInAction } from 'mobx';
+
 import { AppService, Types } from '../../../Services/AppService';
 import AdminTypes from '../../AdminTypes';
 import { ISecurityGroupDto, ISaveSecurityGroupRequest, ISecurityRoleDto, IUserDto, IUserManagementApiClient } from '../../ApiClients/UserManagementApiClient';
@@ -39,11 +39,9 @@ export default class SecurityGroupsVM extends Views.ViewModelBase {
                 this.apiClient.getRoles(),
                 this.apiClient.getUsers(),
             ]);
-            runInAction(() => {
-                this.groups = groupsResp.data;
-                this.roles = rolesResp.data;
-                this.users = usersResp.data;
-            });
+            this.groups = groupsResp.data;
+            this.roles = rolesResp.data;
+            this.users = usersResp.data;
         });
     }
 
@@ -108,9 +106,7 @@ export default class SecurityGroupsVM extends Views.ViewModelBase {
         };
         await this.taskRunner.run(async () => {
             await this.apiClient.saveGroup(request);
-            runInAction(() => {
-                this.editGroup = null;
-            });
+            this.editGroup = null;
             this.notifications.addSuccess("Security Group", "Saved successfully.");
             await this.loadData();
         });
@@ -121,9 +117,7 @@ export default class SecurityGroupsVM extends Views.ViewModelBase {
         const groupId = this.deleteConfirmGroup.securityGroupId;
         await this.taskRunner.run(async () => {
             await this.apiClient.deleteGroup(groupId);
-            runInAction(() => {
-                this.deleteConfirmGroup = null;
-            });
+            this.deleteConfirmGroup = null;
             this.notifications.addSuccess("Security Group", "Deleted successfully.");
             await this.loadData();
         });

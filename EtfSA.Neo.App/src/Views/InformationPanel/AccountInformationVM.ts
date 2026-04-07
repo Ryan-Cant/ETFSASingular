@@ -31,13 +31,14 @@ export default class AccountInformationVM extends Views.ViewModelBase {
     constructor(
         public readonly investorId: number,
         public appInvestorData: AppInvestorData,
+        taskRunner = AppService.get(Types.Neo.TaskRunner),
         public investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
         public currentInvestorService = AppService.get(Types.Services.CurrentInvestorService),
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
         public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
         public portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
         public appDataCache = AppService.get(Types.Services.AppDataCache)) {
-        super();
+        super(taskRunner);
     }
 
     public selectedView: InfoPanelView | null = null;

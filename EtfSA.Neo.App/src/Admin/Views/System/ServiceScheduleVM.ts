@@ -1,6 +1,6 @@
 import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
-import { runInAction } from 'mobx';
+
 import { AppService, Types } from '../../../Services/AppService';
 import AdminTypes from '../../AdminTypes';
 import { IServerProgram, IServerProgramLog, ISystemApiClient } from '../../ApiClients/SystemApiClient';
@@ -31,9 +31,7 @@ export default class ServiceScheduleVM extends Views.ViewModelBase {
     public async loadPrograms() {
         await this.taskRunner.run(async () => {
             const response = await this.apiClient.getPrograms();
-            runInAction(() => {
-                this.programs = response.data;
-            });
+            this.programs = response.data;
         });
     }
 
@@ -58,9 +56,7 @@ export default class ServiceScheduleVM extends Views.ViewModelBase {
         const { serverProgramId, info, intervalMs, activeInd } = this.editProgram;
         await this.taskRunner.run(async () => {
             await this.apiClient.updateProgram(serverProgramId, { intervalMs, activeInd, info });
-            runInAction(() => {
-                this.editProgram = null;
-            });
+            this.editProgram = null;
             this.notifications.addSuccess("Service Schedule", "Program updated.");
             await this.loadPrograms();
         });
@@ -74,10 +70,8 @@ export default class ServiceScheduleVM extends Views.ViewModelBase {
         }
         await this.taskRunner.run(async () => {
             const response = await this.apiClient.getProgramLogs(programId);
-            runInAction(() => {
-                this.logs = response.data;
-                this.logsForProgramId = programId;
-            });
+            this.logs = response.data;
+            this.logsForProgramId = programId;
         });
     }
 

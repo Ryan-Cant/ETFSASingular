@@ -1,6 +1,6 @@
 import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
-import { runInAction } from 'mobx';
+
 import { AppService, Types } from '../../../Services/AppService';
 import AdminTypes from '../../AdminTypes';
 import { IUserDto, ISaveUserRequest, ISecurityGroupDto, IUserManagementApiClient } from '../../ApiClients/UserManagementApiClient';
@@ -37,10 +37,8 @@ export default class UsersVM extends Views.ViewModelBase {
                 this.apiClient.getUsers(),
                 this.apiClient.getGroups(),
             ]);
-            runInAction(() => {
-                this.users = usersResp.data;
-                this.groups = groupsResp.data;
-            });
+            this.users = usersResp.data;
+            this.groups = groupsResp.data;
         });
     }
 
@@ -104,9 +102,7 @@ export default class UsersVM extends Views.ViewModelBase {
         };
         await this.taskRunner.run(async () => {
             await this.apiClient.saveUser(request);
-            runInAction(() => {
-                this.editUser = null;
-            });
+            this.editUser = null;
             this.notifications.addSuccess("User", "Saved successfully.");
             await this.loadData();
         });
@@ -117,9 +113,7 @@ export default class UsersVM extends Views.ViewModelBase {
         const userId = this.deleteConfirmUser.userId;
         await this.taskRunner.run(async () => {
             await this.apiClient.deleteUser(userId);
-            runInAction(() => {
-                this.deleteConfirmUser = null;
-            });
+            this.deleteConfirmUser = null;
             this.notifications.addSuccess("User", "Deleted successfully.");
             await this.loadData();
         });

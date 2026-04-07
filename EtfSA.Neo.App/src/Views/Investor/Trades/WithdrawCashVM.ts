@@ -1,6 +1,5 @@
 import { Misc, ModalUtils, NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
-import { injectable } from 'inversify';
 import InvestorBankDetail from '../../../Models/Investors/InvestorBankDetail';
 import { TradeFees } from '../../../Models/Base/TradeCost';
 import { Sale } from '../../../Models/Base/TradeRequest';
@@ -12,7 +11,6 @@ import StringConstants from "../../../Services/StringConstants";
 import Home from '../../Dashboard/Dashboard';
 import InvestorOTPDetails from '../../../Models/Investors/InvestorOTPDetails';
 
-@injectable()
 @NeoModel
 export default class WithdrawCashVM extends Views.ViewModelBase {
 
