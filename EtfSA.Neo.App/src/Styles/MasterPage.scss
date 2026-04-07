@@ -2,18 +2,17 @@ body {
     font-family: 'Ubuntu';
     font-size: 15px;
     color: $text-color;
+    margin: 0;
 }
 
 a {
-    color: $etfSA-black-primary;
+    color: $bs-primary;
     font-size: 14px;
-    transition: all .3s ease-in-out;
-    position: relative;
+    transition: color 0.2s ease;
 
     &:hover {
-        color: $etfSA-black-primary;
+        color: darken($bs-primary, 10%);
         text-decoration: none;
-        animation: animateLink 1s normal;
     }
        
     &[disabled] {
@@ -23,100 +22,106 @@ a {
     }
 }
 
-@keyframes animateLink {
-    0% {
-        opacity: 0.4;
-    }
-    100% {
-        opacity: 1;
+// ============================================
+// Flexbox App Shell
+// ============================================
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+
+    &.has-side-menu {
+        background: $content-bg;
     }
 }
 
-div.container-xl {
-    max-width: 1160px;
-    padding: 0px 15px;
-    margin: 0px -15px;
+.app-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
 }
+
+// ============================================
+// Progress Bar
+// ============================================
 
 .page-progress-bar {
     position: fixed;
-    top: 0px;
+    top: 0;
+    left: 0;
     border-radius: 0;
-    height: 8px;
+    height: 4px;
     width: 100%;
-    z-index: 1;
+    z-index: 100;
 }
 
-.app-container.has-side-menu {
-    background: #f5f5f5;
-}
+// ============================================
+// Header
+// ============================================
 
 .app-header-panel {
-    background-color: $etfSA-black-primary;
-    color: #fff;
-    height: 80px;
-    z-index: 1;
-    margin-bottom: 2rem;
+    background-color: $header-bg;
+    color: $text-color;
+    height: $header-height;
+    border-bottom: 1px solid $header-border;
     display: flex;
-
-    >.container {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
+    align-items: center;
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 
     .app-header-logo {
-        position: absolute;
-        text-align: left;
-        top: 5px;
-        width: 170px;
-        height: 70px;
-        padding-top: 18px;
-        padding-bottom: 18px;
-        background: $etfSA-black-primary;
+        display: flex;
+        align-items: center;
+        height: 100%;
     }
 
     .app-header-end {
         flex-grow: 1;
         text-align: right;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.5rem;
     }
 
     .app-hamburger {
         display: none;
         cursor: pointer;
-    }
+        margin-right: 1rem;
 
-    .app-breadcrumb {
-        float: left;
-        padding: 12px 0px;
-    }
-
-    .container {
-        position: relative;
-    }
-}
-
-div.bread-crumb {
-    display: inline;
-    color: $text-light;
-
-    div.bread-crumb-level {
-        display: inline;
-
-        span.bread-crumb-separator {
-            padding: 0 10px;
+        img {
+            width: 24px;
+            height: 24px;
+            filter: invert(0);
         }
     }
 }
 
+// ============================================
+// Content Area
+// ============================================
+
 .app-right-panel {
-    padding-top: 2rem;
-    padding-bottom: 1rem;
+    flex: 1;
+    padding: 1.5rem;
 }
 
+.app-content-area {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+// ============================================
+// Footer
+// ============================================
+
 .app-footer {
-    padding-bottom: 0.5rem;
-    padding-top: 1.5rem;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid $header-border;
+    background: $header-bg;
 
     .app-footer-divider {
         border-bottom: 1px solid #d2d5e1;
@@ -140,29 +145,52 @@ div.bread-crumb {
     }
 }
 
+// ============================================
+// Breadcrumbs
+// ============================================
+
+div.bread-crumb {
+    display: inline;
+    color: $text-light;
+
+    div.bread-crumb-level {
+        display: inline;
+
+        span.bread-crumb-separator {
+            padding: 0 10px;
+        }
+    }
+}
+
+// ============================================
+// Toasts
+// ============================================
+
 div.toast-container {
     position: fixed;
     right: 15px;
-    top: 100px;
+    top: 80px;
     backdrop-filter: blur(3px);
     border-radius: 5px;
+    z-index: 1060;
 }
+
+// ============================================
+// Neo Card Override
+// ============================================
 
 .neo-card.card {
     border: none;
 }
 
-@media (max-width: 1360.98px) {
-    .investor-hub-logo {
-        width: 105px;
-    }
+div.container-xl {
+    max-width: 1200px;
+    padding: 0px 15px;
 }
 
-@include media-breakpoint-up(xxl) {
-    .app-right-panel {
-        padding-top: 1rem;
-    }
-}
+// ============================================
+// Responsive
+// ============================================
 
 @include media-breakpoint-down(lg) {
     .app-footer {
@@ -173,7 +201,8 @@ div.toast-container {
 @include media-breakpoint-down(sm) {
     .app-header-panel {
         .app-hamburger {
-            display: block;
+            display: flex;
+            align-items: center;
         }
     }
 
@@ -181,20 +210,10 @@ div.toast-container {
         font-size: 12px;
     }
 
-    .app-header-logo {
-        left: 45px;
-    }
-
     .col-footer-content {
         margin-top: 5px;
         text-align: center;
         max-width: fit-content;
-    }
-}
-
-@include media-breakpoint-down(sm) {
-    .app-header-logo {
-        left: 45px;
     }
 }
 

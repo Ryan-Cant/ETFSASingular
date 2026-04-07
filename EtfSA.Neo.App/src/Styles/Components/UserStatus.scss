@@ -29,8 +29,9 @@
             font-size: 20px;
             padding: 2px 9px;
             display: inline-block;
-            background: rgba(255, 255, 255, 0.5);
+            background: rgba(0, 0, 0, 0.08);
             border-radius: 50%;
+            color: $text-color;
         }
         .app-user-name {
             margin-left: 0.5rem;

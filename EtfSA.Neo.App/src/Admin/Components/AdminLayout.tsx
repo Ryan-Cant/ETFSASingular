@@ -13,10 +13,6 @@ export default class AdminLayout extends React.Component {
 
     private appLayout = AppService.get(Types.Services.AppLayout);
 
-    componentDidMount() {
-        setTimeout(() => this.appLayout.setup(), 0);
-    }
-
     public render() {
 
         const layout = this.appLayout;
@@ -29,22 +25,24 @@ export default class AdminLayout extends React.Component {
                     {/* Admin sidebar */}
                     <AdminSidebar />
 
-                    {/* Top header panel */}
-                    <HeaderPanel />
+                    {/* Main content area */}
+                    <div className="app-main">
 
-                    {/* Right content panel */}
-                    <div id="content-panel" className="app-right-panel">
-                        <div className="container">
+                        {/* Top header */}
+                        <HeaderPanel />
+
+                        {/* Content panel */}
+                        <div className="app-right-panel">
                             <div className="app-content-area">
                                 <React.Suspense fallback={<div>Loading...</div>}>
                                     <AdminRouteView />
                                 </React.Suspense>
                             </div>
                         </div>
-                    </div>
 
-                    {/* Page Footer */}
-                    <Footer />
+                        {/* Footer */}
+                        <Footer />
+                    </div>
 
                     <Neo.ModalContainer />
                     <Neo.ToastContainer notificationStore={NotifyUtils.store} />

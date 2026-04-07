@@ -1,79 +1,114 @@
+// ============================================
+// Neo Default Sidebar
+// ============================================
+
 .sidebar {
     position: fixed;
     left: 0;
-    top: 128px;
+    top: 0;
+    bottom: 0;
+    width: $sidebar-width;
+    background: $sidebar-bg;
+    color: $sidebar-text;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
 
     .sidebar-overlay {
         display: none;
     }
 
+    .sidebar-brand {
+        display: flex;
+        align-items: center;
+        padding: 1rem 1.25rem;
+        height: $header-height;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        flex-shrink: 0;
+
+        img {
+            max-width: 120px;
+        }
+    }
+
     .sidebar-menu {
-        color: $bs-primary;
+        padding: 0.5rem 0;
+        flex: 1;
 
         .sidebar-menu-item {
-            padding: 1rem 0.75rem;
-            border-radius: 0px 10px 10px 0px;
-            margin-top: 2px;
-            border-left: 3px solid transparent;
-            color: #7c88b1;
+            display: flex;
+            align-items: center;
+            padding: 0.6rem 1.25rem;
+            margin: 2px 0.5rem;
+            border-radius: 6px;
+            color: $sidebar-text;
+            font-size: 0.875rem;
+            transition: background 0.15s ease, color 0.15s ease;
+            cursor: pointer;
 
             .sidebar-menu-icon {
-                width: 32px;
-                font-size: 21px;
+                width: 28px;
+                font-size: 16px;
                 text-align: center;
+                flex-shrink: 0;
             }
 
             .sidebar-menu-name {
-                display: none;
+                display: inline;
+                margin-left: 0.75rem;
+                white-space: nowrap;
             }
 
             &:hover {
-                background: rgba(255, 255, 255, 0.75);
+                background: $sidebar-hover-bg;
+                color: $sidebar-text-active;
             }
-            
+
             &.active {
-                background: #fff;
-                border-color: $bs-primary;
-                color: $bs-primary;
+                background: $sidebar-active-bg;
+                color: $sidebar-text-active;
+                font-weight: 600;
             }
         }
     }
 }
+
+// Offset the main content area for fixed sidebar
+.app-container.has-side-menu {
+    .app-main {
+        margin-left: $sidebar-width;
+    }
+}
+
+// ============================================
+// Responsive: collapse sidebar on small screens
+// ============================================
 
 @include media-breakpoint-down(sm) {
     .sidebar {
         display: none;
 
         &.show {
-            display: block;
-            width: 100%;
-            z-index: 1;
-        }
+            display: flex;
+            z-index: 1050;
 
-        .sidebar-overlay {
-            display: block;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.3);
-        }
-
-        .sidebar-menu {
-            position: relative;
-            background: #fff;
-            z-index: 1;
-
-            .sidebar-menu-item {
-                display: flex;
-                align-items: baseline;
-
-                .sidebar-menu-name {
-                    margin-left: 1rem;
-                    display: inline;
-                }
+            .sidebar-overlay {
+                display: block;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.4);
+                z-index: -1;
             }
+        }
+    }
+
+    .app-container.has-side-menu {
+        .app-main {
+            margin-left: 0;
         }
     }
 }

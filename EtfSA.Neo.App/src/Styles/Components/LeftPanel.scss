@@ -5,8 +5,8 @@ $xxl-width: 400px;
 .big-sidebar {
     padding-top: 75px;
     padding-bottom: 25px;
-    background-color: $etfSA-black-primary;
-    color:white;
+    background-color: $sidebar-bg;
+    color: white;
 
     .big-sidebar-content {
         padding-left: calc(50% - 75px);
@@ -27,7 +27,7 @@ $xxl-width: 400px;
         bottom: 0;
     }
     .big-sidebar-container {
-        .app-right-panel, .app-footer {
+        .app-main {
             margin-left: $lg-width;
         }
     }
@@ -37,7 +37,7 @@ $xxl-width: 400px;
         width: $xl-width;
     }
     .big-sidebar-container {
-        .app-right-panel, .app-footer {
+        .app-main {
             margin-left: $xl-width;
         }
     }
@@ -47,10 +47,7 @@ $xxl-width: 400px;
         width: $xxl-width;
     }
     .big-sidebar-container {
-        .container {
-            max-width: 1200px;
-        }
-        .app-right-panel, .app-footer {
+        .app-main {
             margin-left: $xxl-width;
         }
     }

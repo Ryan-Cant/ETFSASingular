@@ -2,7 +2,6 @@
 $offWhite: #f7f7f7;
 $offGrey: #ecefef;
 $veryLightGreyBlue: #ECF0F4;
-$lightGrey: #eeeeee;
 $lightGrey: #dddddd;
 $grey: #CCCCCC;
 $skyBlue: #CFE6EE;
@@ -40,22 +39,35 @@ $concrete: #dee2e6;
 
 $etfSA-red-primary: #af3c30;
 $etfSA-black-primary: #000000;
-$text-color: #000000;
+$text-color: #333333;
 $text-light: #3f3f3f;
 $text-lighter: #9c9c9c;
 
 $text-positive: #04b78a;
 $text-negative: #fa5087;
 
+// Neo default layout tokens
+$sidebar-width: 240px;
+$sidebar-collapsed-width: 60px;
+$sidebar-bg: #212529;
+$sidebar-text: #adb5bd;
+$sidebar-text-active: #ffffff;
+$sidebar-hover-bg: rgba(255, 255, 255, 0.08);
+$sidebar-active-bg: rgba(255, 255, 255, 0.12);
+$header-height: 56px;
+$header-bg: #ffffff;
+$header-border: #e5e7eb;
+$content-bg: #f8f9fa;
+
 // override bootstrap variables
-$bs-primary: #FB2648;
-$bs-secondary: #58595b;
-$bs-success: #109110;
-$bs-danger: #D90000;
+$bs-primary: #0d6efd;
+$bs-secondary: #6c757d;
+$bs-success: #198754;
+$bs-danger: #dc3545;
 $bs-warning: #ffc107;
-$bs-info: #FB2648;
-$bs-light: #ECF0F4;
-$bs-dark: #343a40;
+$bs-info: #0dcaf0;
+$bs-light: #f8f9fa;
+$bs-dark: #212529;
 
 // Theme Colours & override bootstrap variables
 $theme-colors: (

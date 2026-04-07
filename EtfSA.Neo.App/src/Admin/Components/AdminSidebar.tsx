@@ -5,6 +5,7 @@ import { observer } from 'mobx-react';
 import { AppService, Types } from '../../Services/AppService';
 import AdminTypes from '../AdminTypes';
 import { IAdminMenuItem } from '../AdminRouteService';
+import eftsaLogo from '../../assets/img/ETFSA_On Black.png';
 
 @observer
 export default class AdminSidebar extends React.Component {
@@ -21,6 +22,11 @@ export default class AdminSidebar extends React.Component {
             <div className={Utils.joinWithSpaces("sidebar admin-sidebar", this.appLayout.showMobileMenu ? "show" : "")}
                 onClick={() => this.appLayout.showMobileMenu = false}>
                 <div className="sidebar-overlay" />
+
+                <div className="sidebar-brand">
+                    <img src={eftsaLogo} alt="ETFSA Admin" />
+                </div>
+
                 <div className="sidebar-menu">
                     {sections.map(section => (
                         <div key={section.name} className="sidebar-section">
@@ -55,18 +61,16 @@ export default class AdminSidebar extends React.Component {
         const isSelected = currentRoute?.path === menuItem.path;
 
         return (
-            <Neo.Tooltip key={menuItem.path} content={menuItem.name} position="right">
-                <Neo.Link to={menuItem.path!}>
-                    <div className={"sidebar-menu-item" + (isSelected ? " active" : "")}>
-                        <div className="sidebar-menu-icon">
-                            <i className={menuItem.icon && menuItem.icon.startsWith("fas ") ? menuItem.icon : Utils.getFontAwesomeClass(menuItem.icon!)} />
-                        </div>
-                        <div className="sidebar-menu-name">
-                            {menuItem.name}
-                        </div>
+            <Neo.Link key={menuItem.path} to={menuItem.path!}>
+                <div className={"sidebar-menu-item" + (isSelected ? " active" : "")}>
+                    <div className="sidebar-menu-icon">
+                        <i className={menuItem.icon && menuItem.icon.startsWith("fas ") ? menuItem.icon : Utils.getFontAwesomeClass(menuItem.icon!)} />
                     </div>
-                </Neo.Link>
-            </Neo.Tooltip>
+                    <div className="sidebar-menu-name">
+                        {menuItem.name}
+                    </div>
+                </div>
+            </Neo.Link>
         );
     }
 }

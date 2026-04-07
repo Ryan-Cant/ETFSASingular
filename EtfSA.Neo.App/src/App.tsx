@@ -16,10 +16,6 @@ export default class App extends React.Component {
 
     private appLayout = AppService.get(Types.Services.AppLayout);
 
-    componentDidMount() {
-        setTimeout(() => this.appLayout.setup(), 0);
-    }
-
     public render() {
 
         const layout = this.appLayout;
@@ -29,15 +25,17 @@ export default class App extends React.Component {
             <main>
                 <div className={"app-container" + containerAppendStyle}>
 
-                    {/* Left menu panel */}
+                    {/* Left sidebar */}
                     <LeftPanel />
 
-                    {/* Top header panel */}
-                    <HeaderPanel />
+                    {/* Main content area */}
+                    <div className="app-main">
 
-                    {/* Right content panel */}
-                    <div id="content-panel" className="app-right-panel">
-                        <div className="container">
+                        {/* Top header */}
+                        <HeaderPanel />
+
+                        {/* Content panel */}
+                        <div className="app-right-panel">
 
                             <Observer>
                                 {() => (
@@ -51,10 +49,10 @@ export default class App extends React.Component {
                                 </React.Suspense>
                             </div>
                         </div>
-                    </div>
 
-                    {/* Page Footer */}
-                    <Footer />
+                        {/* Footer */}
+                        <Footer />
+                    </div>
 
                     <Neo.ModalContainer />
                     <Neo.ToastContainer notificationStore={NotifyUtils.store} />

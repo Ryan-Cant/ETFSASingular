@@ -13,10 +13,6 @@ export enum ScreenSize {
     Huge = 6
 }
 
-/**
- * Contains logic about the layout of the app. E.g. screensize, theme etc.
- * Use AppLayout.current for the singleton instance.
- */
 @injectable()
 export default class AppLayout {
 
@@ -45,18 +41,17 @@ export default class AppLayout {
         window.addEventListener("resize", this.onWindowResize.bind(this));
         
         document.addEventListener("scroll", () => {
-            // This event is fired a lot, which is why we are using peek().
             if ((window.scrollY === 0) !== Utils.peek(this, "isScrollTop")) {
                 this.isScrollTop = window.scrollY === 0;
             }
         });
 
         makeObservable(this);
+        this.onWindowResize();
     }
 
     @action
     private onWindowResize() {
-        
         if (window.innerWidth <= 576) {
             this.currentScreenSize = ScreenSize.ExtraSmall;
         } else if (window.innerWidth <= 768) {
@@ -70,59 +65,10 @@ export default class AppLayout {
         } else {
             this.currentScreenSize = ScreenSize.Huge;
         }
-
-        this.setContentHeight();
-        this.setContainerMargin();
     }
 
-    private header?: HTMLDivElement;
-    private footer?: HTMLDivElement;
-    private contentPanel?: HTMLDivElement;
-
+    // Kept for backward compatibility — no longer performs DOM manipulation.
     public setup() {
-        this.header = document.getElementById("header-panel") as HTMLDivElement;
-        this.footer = document.getElementById("footer-panel") as HTMLDivElement;
-        this.contentPanel = document.getElementById("content-panel") as HTMLDivElement;
-
         this.onWindowResize();
-    }
-
-    private setContentHeight() {
-        if (this.contentPanel) {
-            let headerHeight = 0;
-            if (this.header) {
-                headerHeight = this.header.clientHeight + parseInt(window.getComputedStyle(this.header).marginBottom);
-            }
-            this.contentPanel.style.minHeight = (window.innerHeight - headerHeight - this.footer!.clientHeight - 1) + "px";
-        }
-    }
-
-    private setContainerMargin() {
-
-        // Admin layout handles its own margins via CSS — skip JS manipulation.
-        if (document.querySelector(".admin-container")) {
-            return;
-        }
-
-        // Due to the fixed left menu, the bootstrap container needs to be shifted to the right, and narrowed when the screen gets too small.
-        // Below the medium breakpoint, the menu will be hidden by default, so the behaviour only applies above this size.
-        const containers = document.querySelectorAll(".container");
-        
-        const first = containers[0];
-        if (first) {
-            containers.forEach(c => (c as HTMLElement).style.width = "100%");
-            const menuHidden = window.innerWidth <= 768;
-
-            const windowWidth = window.innerWidth - 17;
-            const remainingSpace = windowWidth - first.getBoundingClientRect().width;
-
-            containers.forEach(c => {
-                const element = c as HTMLElement;
-                element.style.marginLeft = remainingSpace < 140 && !menuHidden ? "70px" : "auto";
-                if (remainingSpace <= 70 && !menuHidden) {
-                    element.style.width = (windowWidth - 70) + "px";
-                }
-            });
-        }
     }
 }
