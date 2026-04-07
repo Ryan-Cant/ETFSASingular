@@ -1,7 +1,7 @@
 <svg width="25" height="24" xmlns="http://www.w3.org/2000/svg">
     <g fill="none" fill-rule="evenodd">
         <path d="M.5 0h24v24H.5z"/>
-        <g stroke="#FFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+        <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
             <path d="M7 16.5h8M7 12h11M7 7.5h6"/>
         </g>
     </g>

@@ -91,11 +91,11 @@ a {
         display: none;
         cursor: pointer;
         margin-right: 1rem;
+        color: $text-color;
 
         img {
             width: 24px;
             height: 24px;
-            filter: invert(0);
         }
     }
 }
