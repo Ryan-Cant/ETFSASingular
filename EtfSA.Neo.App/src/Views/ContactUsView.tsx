@@ -6,12 +6,18 @@ import wwwIcon from '../assets/img/worldwide-icon.svg';
 import whatsAppIcon from '../assets/img/whatsapp-icon.svg';
 import mailIcon from '../assets/img/mail-icon.svg';
 
+class ContactUsViewParams { }
+
 @observer
-export default class ContactUsView extends Views.ViewBase {
+export default class ContactUsView extends Views.ViewBase<Views.EmptyViewModel, ContactUsViewParams> {
+
+    public static params = new ContactUsViewParams();
 
     constructor(props: unknown) {
         super("Contact Us", Views.EmptyViewModel, props);
     }
+
+    protected viewParamsUpdated() { }
 
     public render() {
         return (

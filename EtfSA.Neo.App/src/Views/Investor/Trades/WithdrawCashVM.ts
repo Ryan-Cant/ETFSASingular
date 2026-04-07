@@ -1,4 +1,4 @@
-import { Misc, ModalUtils, NeoModel } from '@singularsystems/neo-core';
+import { Misc, ModalUtils } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import InvestorBankDetail from '../../../Models/Investors/InvestorBankDetail';
 import { TradeFees } from '../../../Models/Base/TradeCost';
@@ -11,7 +11,6 @@ import StringConstants from "../../../Services/StringConstants";
 import Home from '../../Dashboard/Dashboard';
 import InvestorOTPDetails from '../../../Models/Investors/InvestorOTPDetails';
 
-@NeoModel
 export default class WithdrawCashVM extends Views.ViewModelBase {
 
     constructor(
@@ -25,6 +24,7 @@ export default class WithdrawCashVM extends Views.ViewModelBase {
         private investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient),
         ) {
         super(taskRunner);
+        this.makeObservable();
     }
 
     public currentSale = new Sale();

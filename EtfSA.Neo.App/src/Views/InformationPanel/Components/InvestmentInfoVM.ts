@@ -1,4 +1,4 @@
-import { FileUtils, List, NeoModel } from "@singularsystems/neo-core";
+import { FileUtils, List } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
 import { InfoPanelController } from "../../../App/Components/InfoPanel";
 import { PurchaseInstrumentDetail } from "../../../Models/Instruments/InstrumentDetail";
@@ -9,7 +9,6 @@ import { AppService, Types } from "../../../Services/AppService";
 import Instrument from "../../../Models/Instruments/Instrument";
 import { InvestableType } from "../../../Models/Base/Enums/InvestableType";
 
-@NeoModel
 export default class InvestmentInfoVM extends Views.ViewModelBase {
 
     constructor(
@@ -25,6 +24,7 @@ export default class InvestmentInfoVM extends Views.ViewModelBase {
         public documentApiClient = AppService.get(Types.ApiClients.DocumentApiClient),
         public otpService = AppService.get(Types.Services.OtpService)) {
         super(taskRunner);
+        this.makeObservable();
     }
 
     public updateReInvestDividends() {

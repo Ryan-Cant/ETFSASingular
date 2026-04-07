@@ -1,11 +1,17 @@
 import React from "react";
 import { Views } from '@singularsystems/neo-react';
 
-export default class LoggedOutView extends Views.ViewBase {
+class LoggedOutViewParams { }
+
+export default class LoggedOutView extends Views.ViewBase<Views.EmptyViewModel, LoggedOutViewParams> {
+
+    public static params = new LoggedOutViewParams();
 
     constructor(props: unknown) {
         super("Logged out", Views.EmptyViewModel, props);
     }
+
+    protected viewParamsUpdated() { }
 
     public render() {
         return (

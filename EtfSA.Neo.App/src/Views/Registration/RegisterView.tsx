@@ -15,8 +15,12 @@ import ETViewBase from '../ETViewBase';
 import { EnumHelper } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../Services/AppService';
 
+class RegisterViewParams { }
+
 @observer
-export default class RegisterView extends ETViewBase<RegisterVM> {
+export default class RegisterView extends ETViewBase<RegisterVM, RegisterViewParams> {
+
+    public static params = new RegisterViewParams();
     
     private config = AppService.get(Types.Config);
 
@@ -25,6 +29,8 @@ export default class RegisterView extends ETViewBase<RegisterVM> {
 
         this.sidebarType = "none";
     }
+
+    protected viewParamsUpdated() { }
 
     public render() {
         if (this.viewModel.registrationState === RegistrationState.AccountCreated) {

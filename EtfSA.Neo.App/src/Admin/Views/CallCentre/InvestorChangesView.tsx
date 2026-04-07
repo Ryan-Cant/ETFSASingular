@@ -4,12 +4,18 @@ import { Neo, NeoGrid, Views } from '@singularsystems/neo-react';
 import InvestorChangesVM from './InvestorChangesVM';
 import { IInvestorHistoryDto, IInvestorChangeDetailDto } from '../../ApiClients/CallCentreApiClient';
 
+class InvestorChangesViewParams { }
+
 @observer
-export default class InvestorChangesView extends Views.ViewBase<InvestorChangesVM> {
+export default class InvestorChangesView extends Views.ViewBase<InvestorChangesVM, InvestorChangesViewParams> {
+
+    public static params = new InvestorChangesViewParams();
 
     constructor(props: unknown) {
         super("Investor Changes", InvestorChangesVM, props);
     }
+
+    protected viewParamsUpdated() { }
 
     public render() {
         const vm = this.viewModel;

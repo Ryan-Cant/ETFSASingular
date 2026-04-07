@@ -9,12 +9,18 @@ import { InfoPanelView } from '../InformationPanel/AccountInformationVM';
 import ClickLink from '../../App/Components/ClickLink';
 import { FicaStatus } from '../../Models/Enums/FicaStatus'
 
+class InvestorProfileViewParams { }
+
 @observer
-export default class InvestorProfileView extends ETViewBase<InvestorProfileVM> {
+export default class InvestorProfileView extends ETViewBase<InvestorProfileVM, InvestorProfileViewParams> {
+
+    public static params = new InvestorProfileViewParams();
 
     constructor(props: unknown) {
         super("Investor Profile", InvestorProfileVM, props);
     }
+
+    protected viewParamsUpdated() { }
 
     public render() {
         const viewModel = this.viewModel,

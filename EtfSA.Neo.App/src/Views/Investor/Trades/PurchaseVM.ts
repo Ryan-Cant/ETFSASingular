@@ -1,4 +1,4 @@
-import { List, Misc, ModalUtils, NeoModel } from "@singularsystems/neo-core";
+import { List, Misc, ModalUtils } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
 import Instrument from "../../../Models/Instruments/Instrument";
 import InvestorOTPDetails from "../../../Models/Investors/InvestorOTPDetails";
@@ -20,7 +20,6 @@ import { PurchaseInstrumentDetail } from "../../../Models/Instruments/Instrument
 import SourceOfFunds from "../../../Models/Catalogue/SourceOfFunds";
 import { Cart } from "../../../Models/Cart/Cart";
 
-@NeoModel
 export default class PurchaseVM extends Views.ViewModelBase {
 
     constructor(
@@ -36,6 +35,7 @@ export default class PurchaseVM extends Views.ViewModelBase {
         private cartApiClient = AppService.get(Types.ApiClients.CartApiClient),
     ) {
         super(taskRunner);
+        this.makeObservable();
     }
 
     public tradeRequest = new TradeRequest();

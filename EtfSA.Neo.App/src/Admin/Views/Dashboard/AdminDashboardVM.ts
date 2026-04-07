@@ -1,10 +1,8 @@
-import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import { AppService, Types } from '../../../Services/AppService';
 import AdminTypes from '../../AdminTypes';
 import { IDashboardStatsDto } from '../../ApiClients/DashboardApiClient';
 
-@NeoModel
 export default class AdminDashboardVM extends Views.ViewModelBase {
 
     public stats: IDashboardStatsDto | null = null;
@@ -15,6 +13,7 @@ export default class AdminDashboardVM extends Views.ViewModelBase {
         private dashboardApiClient = AppService.get(AdminTypes.ApiClients.DashboardApiClient),
     ) {
         super(taskRunner);
+        this.makeObservable();
     }
 
     public async initialise() {

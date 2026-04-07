@@ -9,13 +9,19 @@ import KYCDDScriptLoaderComponent from './Components/KYCDDScriptLoaderComponent'
 import { investorProfileRoute } from '../../Services/RouteService';
 import { ExternalRegistrationStep } from '../../Models/Registration/Enums/ExternalRegistrationStep';
 
+class KYCDDRegisterViewParams { }
+
 @observer
-export default class KYCDDRegisterView extends ETViewBase<RegisterVM> {
+export default class KYCDDRegisterView extends ETViewBase<RegisterVM, KYCDDRegisterViewParams> {
+
+    public static params = new KYCDDRegisterViewParams();
 
     constructor(props: unknown) {
         super("KYCDDRegister", RegisterVM, props);
         this.sidebarType = "none";
     }
+
+    protected viewParamsUpdated() { }
 
     protected async initialise() {
         await super.initialise();

@@ -1,4 +1,3 @@
-import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import { AppService, Types } from '../../Services/AppService';
 import Home from '../Dashboard/Dashboard';
@@ -6,7 +5,6 @@ import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import ForgotPassword from '../../Models/Security/ForgotPassword';
 import UpdatePassword from '../../Models/Security/UpdatePassword';
 
-@NeoModel
 export default class ForgotPasswordVM extends Views.ViewModelBase {
 
     constructor(
@@ -16,6 +14,7 @@ export default class ForgotPasswordVM extends Views.ViewModelBase {
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications)) {
 
         super(taskRunner);
+        this.makeObservable();
     }
 
     public async initialise() {

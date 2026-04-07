@@ -4,12 +4,18 @@ import { Neo, NeoGrid, Views } from '@singularsystems/neo-react';
 import DocumentAuthVM from './DocumentAuthVM';
 import { IDocumentAuthorisationDto } from '../../ApiClients/CallCentreApiClient';
 
+class DocumentAuthViewParams { }
+
 @observer
-export default class DocumentAuthView extends Views.ViewBase<DocumentAuthVM> {
+export default class DocumentAuthView extends Views.ViewBase<DocumentAuthVM, DocumentAuthViewParams> {
+
+    public static params = new DocumentAuthViewParams();
 
     constructor(props: unknown) {
         super("Document Authorisation", DocumentAuthVM, props);
     }
+
+    protected viewParamsUpdated() { }
 
     public render() {
         const vm = this.viewModel;

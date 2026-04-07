@@ -29,7 +29,6 @@ export class FilterCriteria extends ModelBase {
     public strategyID: number | null = null;
 }
 
-@NeoModel
 export default class ProductsVM extends Views.ViewModelBase {
 
     constructor(
@@ -43,6 +42,7 @@ export default class ProductsVM extends Views.ViewModelBase {
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications),
     ) {
         super(taskRunner);
+        this.makeObservable();
     }
 
     public instruments = new List(Instrument);

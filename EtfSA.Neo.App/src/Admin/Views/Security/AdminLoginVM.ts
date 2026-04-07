@@ -1,10 +1,9 @@
-import { AxiosUtils, NeoModel } from '@singularsystems/neo-core';
+import { AxiosUtils } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import { AppService, Types } from '../../../Services/AppService';
 import LoginDetails from '../../../Models/Security/LoginDetails';
 import LoginResult from '../../../Models/Security/LoginResult';
 
-@NeoModel
 export default class AdminLoginVM extends Views.ViewModelBase {
 
     constructor(
@@ -15,6 +14,7 @@ export default class AdminLoginVM extends Views.ViewModelBase {
         private navigation = AppService.get(Types.Neo.Routing.NavigationHelper),
     ) {
         super(taskRunner);
+        this.makeObservable();
     }
 
     public loginDetails = new LoginDetails();

@@ -1,4 +1,4 @@
-import { DateUtils, EnumHelper, FileUtils, NeoModel } from '@singularsystems/neo-core';
+import { DateUtils, EnumHelper, FileUtils } from '@singularsystems/neo-core';
 import { IGraphData } from '../../Models/Portfolio/GraphData';
 import StatementCriteria from "../../Models/Portfolio/StatementCriteria";
 import { AppService, Types } from '../../Services/AppService';
@@ -21,7 +21,6 @@ EnumHelper.decorateEnum(DashboardViewType, d => {
     d.describe(DashboardViewType.Distributions, "Distribution");
 });
 
-@NeoModel
 export default class DashboardVM extends ETInvestorVMBase {
 
     constructor(
@@ -35,6 +34,7 @@ export default class DashboardVM extends ETInvestorVMBase {
     ) {
         super(taskRunner);
         this.registerReaction(() => investorService.investorData?.selectedPortfolio?.portfolioID, () => this.setCanTransactAvailableCash());
+        this.makeObservable();
     }
 
     public viewType: DashboardViewType | null = null;

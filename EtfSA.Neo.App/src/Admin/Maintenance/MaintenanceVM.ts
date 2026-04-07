@@ -1,10 +1,8 @@
-import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import { AppService, Types } from '../../Services/AppService';
 import { IMaintenanceEntityConfig } from './MaintenanceEntityConfig';
 import { maintenanceEntities } from './MaintenanceEntities';
 
-@NeoModel
 export default class MaintenanceVM extends Views.ViewModelBase {
 
   public selectedSlug: string = '';
@@ -16,6 +14,7 @@ export default class MaintenanceVM extends Views.ViewModelBase {
     if (maintenanceEntities.length > 0) {
       this.selectedSlug = maintenanceEntities[0].slug;
     }
+    this.makeObservable();
   }
 
   public get entityList(): IMaintenanceEntityConfig[] {

@@ -1,4 +1,3 @@
-import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 
 import { AppService, Types } from '../../../Services/AppService';
@@ -7,7 +6,6 @@ import { IUserDto, ISaveUserRequest, ISecurityGroupDto, IUserManagementApiClient
 import EditUserModel from '../../Models/EditUserModel';
 import SearchCriteriaModel from '../../Models/SearchCriteriaModel';
 
-@NeoModel
 export default class UsersVM extends Views.ViewModelBase {
 
     public users: IUserDto[] = [];
@@ -25,6 +23,7 @@ export default class UsersVM extends Views.ViewModelBase {
     ) {
         super(taskRunner);
         this.apiClient = AppService.get(AdminTypes.ApiClients.UserManagementApiClient);
+        this.makeObservable();
     }
 
     public async initialise() {

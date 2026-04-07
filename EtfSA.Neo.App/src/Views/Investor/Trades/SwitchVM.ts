@@ -1,4 +1,4 @@
-import { List, Misc, ModalUtils, NeoModel } from '@singularsystems/neo-core';
+import { List, Misc, ModalUtils } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import InvestorOTPDetails from "../../../Models/Investors/InvestorOTPDetails";
 import TradeCost, { TradeFees } from "../../../Models/Base/TradeCost";
@@ -12,7 +12,6 @@ import { AppService, Types } from '../../../Services/AppService';
 import StringConstants from "../../../Services/StringConstants";
 import Home from '../../Dashboard/Dashboard';
 
-@NeoModel
 export default class SwitchVM extends Views.ViewModelBase {
 
     constructor(
@@ -27,6 +26,7 @@ export default class SwitchVM extends Views.ViewModelBase {
         private instrumentApiClient = AppService.get(Types.ApiClients.InstrumentApiClient)
     ) {
         super(taskRunner);
+        this.makeObservable();
     }
 
     public currentSwitch = new Switch();

@@ -1,4 +1,3 @@
-import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 
 import { AppService, Types } from '../../../Services/AppService';
@@ -6,7 +5,6 @@ import AdminTypes from '../../AdminTypes';
 import { IServerProgram, IServerProgramLog, ISystemApiClient } from '../../ApiClients/SystemApiClient';
 import EditProgramModel from '../../Models/EditProgramModel';
 
-@NeoModel
 export default class ServiceScheduleVM extends Views.ViewModelBase {
 
     public programs: IServerProgram[] = [];
@@ -22,6 +20,7 @@ export default class ServiceScheduleVM extends Views.ViewModelBase {
     ) {
         super(taskRunner);
         this.apiClient = AppService.get(AdminTypes.ApiClients.SystemApiClient);
+        this.makeObservable();
     }
 
     public async initialise() {

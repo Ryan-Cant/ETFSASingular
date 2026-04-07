@@ -3,12 +3,18 @@ import { observer } from 'mobx-react';
 import { Views } from '@singularsystems/neo-react';
 import ReportingVM from './ReportingVM';
 
+class ReportingViewParams { }
+
 @observer
-export default class ReportingView extends Views.ViewBase<ReportingVM> {
+export default class ReportingView extends Views.ViewBase<ReportingVM, ReportingViewParams> {
+
+    public static params = new ReportingViewParams();
 
     constructor(props: unknown) {
         super("Reports", ReportingVM, props);
     }
+
+    protected viewParamsUpdated() { }
 
     public render() {
         const vm = this.viewModel;

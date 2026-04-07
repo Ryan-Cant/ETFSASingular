@@ -1,4 +1,3 @@
-import { NeoModel } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
 import { injectable } from "inversify";
 import InfoPanelController from "../../App/Components/InfoPanel/InfoPanelController";
@@ -9,7 +8,6 @@ import AppLayout from "../../Services/AppLayout";
 import { AppService, Types } from "../../Services/AppService";
 
 @injectable()
-@NeoModel
 export default class UserInformationVM extends Views.ViewModelBase {
 
     constructor(
@@ -20,6 +18,7 @@ export default class UserInformationVM extends Views.ViewModelBase {
         private investorService = AppService.get(Types.Services.CurrentInvestorService),
         private investorApiClient = AppService.get(Types.ApiClients.InvestorApiClient)) {
         super(taskRunner);
+        this.makeObservable();
     }
 
     public userInfoPanelController = new InfoPanelController();

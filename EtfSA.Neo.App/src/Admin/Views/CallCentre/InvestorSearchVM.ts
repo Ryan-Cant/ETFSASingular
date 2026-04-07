@@ -1,4 +1,3 @@
-import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 
 import { AppService, Types } from '../../../Services/AppService';
@@ -6,7 +5,6 @@ import AdminTypes from '../../AdminTypes';
 import { IInvestorSearchResultDto, ICallCentreApiClient } from '../../ApiClients/CallCentreApiClient';
 import SearchCriteriaModel from '../../Models/SearchCriteriaModel';
 
-@NeoModel
 export default class InvestorSearchVM extends Views.ViewModelBase {
 
     public searchCriteria = new SearchCriteriaModel();
@@ -22,6 +20,7 @@ export default class InvestorSearchVM extends Views.ViewModelBase {
     ) {
         super(taskRunner);
         this.apiClient = AppService.get(AdminTypes.ApiClients.CallCentreApiClient);
+        this.makeObservable();
     }
 
     public async search() {

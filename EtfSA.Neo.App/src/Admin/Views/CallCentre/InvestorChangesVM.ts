@@ -1,4 +1,3 @@
-import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 
 import { AppService, Types } from '../../../Services/AppService';
@@ -6,7 +5,6 @@ import AdminTypes from '../../AdminTypes';
 import { IInvestorHistoryDto, IInvestorChangeDetailDto, ICallCentreApiClient } from '../../ApiClients/CallCentreApiClient';
 import RejectReasonModel from '../../Models/RejectReasonModel';
 
-@NeoModel
 export default class InvestorChangesVM extends Views.ViewModelBase {
 
     public changes: IInvestorHistoryDto[] = [];
@@ -23,6 +21,7 @@ export default class InvestorChangesVM extends Views.ViewModelBase {
     ) {
         super(taskRunner);
         this.apiClient = AppService.get(AdminTypes.ApiClients.CallCentreApiClient);
+        this.makeObservable();
     }
 
     public async initialise() {

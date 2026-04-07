@@ -6,8 +6,12 @@ import { observer } from 'mobx-react';
 import ForgotPasswordView from './ForgotPasswordView';
 import ForgotUsernameView from './ForgotUsernameView';
 
+class LoginParams { }
+
 @observer
-export default class Login extends ETViewBase<LoginVM> {
+export default class Login extends ETViewBase<LoginVM, LoginParams> {
+
+    public static params = new LoginParams();
 
     constructor(props: unknown) {
         super("Login", LoginVM, props);
@@ -18,6 +22,8 @@ export default class Login extends ETViewBase<LoginVM> {
         this.forgotPassword = this.forgotPassword.bind(this);
         this.forgotUsername = this.forgotUsername.bind(this);
     }
+
+    protected viewParamsUpdated() { }
 
     private forgotPassword(e: React.MouseEvent<HTMLAnchorElement>) {
         e.preventDefault()

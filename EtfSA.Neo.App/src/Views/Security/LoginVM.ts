@@ -1,4 +1,4 @@
-import { AxiosUtils, NeoModel } from '@singularsystems/neo-core';
+import { AxiosUtils } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import { AppService, Types } from '../../Services/AppService';
 import { NotificationDuration } from '../../Models/Enums/NotificationDuration'
@@ -7,7 +7,6 @@ import RegisterView from '../Registration/RegisterView';
 import LoginResult from '../../Models/Security/LoginResult';
 import Home from '../Dashboard/Dashboard';
 
-@NeoModel
 export default class LoginVM extends Views.ViewModelBase {
 
     constructor(
@@ -20,6 +19,7 @@ export default class LoginVM extends Views.ViewModelBase {
     ) {
 
         super(taskRunner);
+        this.makeObservable();
     }
 
     public loginDetails = new LoginDetails();

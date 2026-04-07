@@ -1,8 +1,6 @@
-import { NeoModel } from '@singularsystems/neo-core';
 import { AppService, Types } from '../../Services/AppService';
 import ETInvestorVMBase from '../ETInvestorVMBase';
 
-@NeoModel
 export default class InvestorProfileVM extends ETInvestorVMBase {
 
     constructor(
@@ -10,6 +8,7 @@ export default class InvestorProfileVM extends ETInvestorVMBase {
         private notifications = AppService.get(Types.Neo.UI.GlobalNotifications)) {
 
         super(taskRunner);
+        this.makeObservable();
     }
 
     public async initialise() {

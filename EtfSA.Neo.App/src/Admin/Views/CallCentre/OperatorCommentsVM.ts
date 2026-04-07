@@ -1,4 +1,3 @@
-import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 
 import { AppService, Types } from '../../../Services/AppService';
@@ -13,7 +12,6 @@ export interface ICallTypeOption {
     callTypeName: string;
 }
 
-@NeoModel
 export default class OperatorCommentsVM extends Views.ViewModelBase {
 
     public searchCriteria = new SearchCriteriaModel();
@@ -34,6 +32,7 @@ export default class OperatorCommentsVM extends Views.ViewModelBase {
         super(taskRunner);
         this.apiClient = AppService.get(AdminTypes.ApiClients.CallCentreApiClient);
         this.maintenanceApiClient = AppService.get(AdminTypes.ApiClients.MaintenanceApiClient);
+        this.makeObservable();
     }
 
     public async initialise() {

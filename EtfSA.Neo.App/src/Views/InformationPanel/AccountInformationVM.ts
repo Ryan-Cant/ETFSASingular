@@ -1,4 +1,4 @@
-import {  EnumHelper, ITaskRunner, NeoModel } from "@singularsystems/neo-core";
+import {  EnumHelper, ITaskRunner } from "@singularsystems/neo-core";
 import { Views } from "@singularsystems/neo-react";
 import InvestorBankDetail from "../../Models/Investors/InvestorBankDetail";
 import InvestorTaxDetail from "../../Models/Investors/InvestorTaxDetail";
@@ -25,7 +25,6 @@ export enum InfoPanelView {
     TaxDetails = 5
 }
 
-@NeoModel
 export default class AccountInformationVM extends Views.ViewModelBase {
 
     constructor(
@@ -39,6 +38,7 @@ export default class AccountInformationVM extends Views.ViewModelBase {
         public portfolioApiClient = AppService.get(Types.ApiClients.PortfolioApiClient),
         public appDataCache = AppService.get(Types.Services.AppDataCache)) {
         super(taskRunner);
+        this.makeObservable();
     }
 
     public selectedView: InfoPanelView | null = null;

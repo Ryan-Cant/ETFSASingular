@@ -4,12 +4,18 @@ import { Neo, NeoGrid, Views } from '@singularsystems/neo-react';
 import InvestorSearchVM from './InvestorSearchVM';
 import { IInvestorSearchResultDto } from '../../ApiClients/CallCentreApiClient';
 
+class InvestorSearchViewParams { }
+
 @observer
-export default class InvestorSearchView extends Views.ViewBase<InvestorSearchVM> {
+export default class InvestorSearchView extends Views.ViewBase<InvestorSearchVM, InvestorSearchViewParams> {
+
+    public static params = new InvestorSearchViewParams();
 
     constructor(props: unknown) {
         super("Investor Search", InvestorSearchVM, props);
     }
+
+    protected viewParamsUpdated() { }
 
     private renderPersonalDetails(investor: IInvestorSearchResultDto) {
         return (

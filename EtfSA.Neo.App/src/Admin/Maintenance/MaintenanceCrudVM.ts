@@ -1,4 +1,3 @@
-import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import { observable } from 'mobx';
 import { AppService, Types } from '../../Services/AppService';
@@ -7,7 +6,6 @@ import { IMaintenanceEntityConfig } from './MaintenanceEntityConfig';
 import { IMaintenanceApiClient } from './MaintenanceApiClient';
 import SearchCriteriaModel from '../Models/SearchCriteriaModel';
 
-@NeoModel
 export default class MaintenanceCrudVM extends Views.ViewModelBase {
 
     public items: Array<Record<string, unknown>> = [];
@@ -27,6 +25,7 @@ export default class MaintenanceCrudVM extends Views.ViewModelBase {
         super(taskRunner);
         this.maintenanceApiClient = AppService.get(AdminTypes.ApiClients.MaintenanceApiClient);
         this.entityConfig = { slug: '', displayName: '', idField: '', columns: [], fields: [] };
+        this.makeObservable();
     }
 
     public setConfig(config: IMaintenanceEntityConfig) {

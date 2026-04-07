@@ -28,7 +28,7 @@ export default class PurchaseView extends Views.ViewBase<PurchaseVM, PurchasePar
 
     private layoutService = AppService.get(Types.Services.AppLayout);
 
-    constructor(props: any) {
+    constructor(props: unknown) {
         super("Buys", PurchaseVM, props);
     }
 

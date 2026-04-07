@@ -4,12 +4,18 @@ import { Neo, NeoGrid, Views } from '@singularsystems/neo-react';
 import SecurityGroupsVM from './SecurityGroupsVM';
 import { ISecurityGroupDto } from '../../ApiClients/UserManagementApiClient';
 
+class SecurityGroupsViewParams { }
+
 @observer
-export default class SecurityGroupsView extends Views.ViewBase<SecurityGroupsVM> {
+export default class SecurityGroupsView extends Views.ViewBase<SecurityGroupsVM, SecurityGroupsViewParams> {
+
+    public static params = new SecurityGroupsViewParams();
 
     constructor(props: unknown) {
         super("Security Groups", SecurityGroupsVM, props);
     }
+
+    protected viewParamsUpdated() { }
 
     public render() {
         const vm = this.viewModel;

@@ -4,12 +4,18 @@ import { Neo, NeoGrid, Views } from '@singularsystems/neo-react';
 import UsersVM from './UsersVM';
 import { IUserDto } from '../../ApiClients/UserManagementApiClient';
 
+class UsersViewParams { }
+
 @observer
-export default class UsersView extends Views.ViewBase<UsersVM> {
+export default class UsersView extends Views.ViewBase<UsersVM, UsersViewParams> {
+
+    public static params = new UsersViewParams();
 
     constructor(props: unknown) {
         super("Users", UsersVM, props);
     }
+
+    protected viewParamsUpdated() { }
 
     public render() {
         const vm = this.viewModel;

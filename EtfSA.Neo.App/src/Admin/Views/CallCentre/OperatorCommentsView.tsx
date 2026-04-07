@@ -4,12 +4,18 @@ import { Neo, NeoGrid, Views } from '@singularsystems/neo-react';
 import OperatorCommentsVM from './OperatorCommentsVM';
 import { IUserCommentDto } from '../../ApiClients/CallCentreApiClient';
 
+class OperatorCommentsViewParams { }
+
 @observer
-export default class OperatorCommentsView extends Views.ViewBase<OperatorCommentsVM> {
+export default class OperatorCommentsView extends Views.ViewBase<OperatorCommentsVM, OperatorCommentsViewParams> {
+
+    public static params = new OperatorCommentsViewParams();
 
     constructor(props: unknown) {
         super("Operator Comments", OperatorCommentsVM, props);
     }
+
+    protected viewParamsUpdated() { }
 
     public render() {
         const vm = this.viewModel;

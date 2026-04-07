@@ -1,4 +1,3 @@
-import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import { AppService, Types } from '../../Services/AppService';
 import { RegistrationPersonalDetailsComponentVM } from './Components/RegistrationPersonalDetailsComponent';
@@ -9,7 +8,6 @@ import { NotificationDuration } from '../../Models/Enums/NotificationDuration';
 import { RegistrationState } from '../../Models/Registration/Enums/RegistrationState';
 import { ExternalRegistrationStep } from '../../Models/Registration/Enums/ExternalRegistrationStep';
 
-@NeoModel
 export default class RegisterVM extends Views.ViewModelBase {
 
     constructor(
@@ -20,6 +18,7 @@ export default class RegisterVM extends Views.ViewModelBase {
         private navigation = AppService.get(Types.Neo.Routing.NavigationHelper)) {
 
         super(taskRunner);
+        this.makeObservable();
     }
 
     public registration = new Registration();

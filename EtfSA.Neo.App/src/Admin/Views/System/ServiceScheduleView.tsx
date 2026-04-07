@@ -4,12 +4,18 @@ import { Neo, NeoGrid, Views } from '@singularsystems/neo-react';
 import ServiceScheduleVM from './ServiceScheduleVM';
 import { IServerProgram, IServerProgramLog } from '../../ApiClients/SystemApiClient';
 
+class ServiceScheduleViewParams { }
+
 @observer
-export default class ServiceScheduleView extends Views.ViewBase<ServiceScheduleVM> {
+export default class ServiceScheduleView extends Views.ViewBase<ServiceScheduleVM, ServiceScheduleViewParams> {
+
+    public static params = new ServiceScheduleViewParams();
 
     constructor(props: unknown) {
         super("Service Schedule", ServiceScheduleVM, props);
     }
+
+    protected viewParamsUpdated() { }
 
     public render() {
         const vm = this.viewModel;

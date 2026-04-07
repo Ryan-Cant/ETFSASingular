@@ -1,8 +1,6 @@
-import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import { AppService, Types } from '../../../Services/AppService';
 
-@NeoModel
 export default class ReportingVM extends Views.ViewModelBase {
 
     public reportingUrl: string = '';
@@ -13,5 +11,6 @@ export default class ReportingVM extends Views.ViewModelBase {
     ) {
         super(taskRunner);
         this.reportingUrl = `${config.apiPath}/reporting`;
+        this.makeObservable();
     }
 }

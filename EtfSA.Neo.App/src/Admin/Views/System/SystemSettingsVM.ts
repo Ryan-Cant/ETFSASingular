@@ -1,4 +1,3 @@
-import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 
 import { AppService, Types } from '../../../Services/AppService';
@@ -12,7 +11,6 @@ export interface IEditValue {
     value: string;
 }
 
-@NeoModel
 export default class SystemSettingsVM extends Views.ViewModelBase {
 
     public settings: ISystemSetting[] = [];
@@ -29,6 +27,7 @@ export default class SystemSettingsVM extends Views.ViewModelBase {
     ) {
         super(taskRunner);
         this.apiClient = AppService.get(AdminTypes.ApiClients.SystemApiClient);
+        this.makeObservable();
     }
 
     public async initialise() {

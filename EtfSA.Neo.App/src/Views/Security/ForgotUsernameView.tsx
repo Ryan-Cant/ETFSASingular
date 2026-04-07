@@ -20,6 +20,8 @@ export default class ForgotUsernameView extends ETViewBase<ForgotUsernameVM,Forg
     this.sidebarType = "main-logo";
   }
 
+  protected viewParamsUpdated() { }
+
   public render() {
     
     const viewModel = this.viewModel;

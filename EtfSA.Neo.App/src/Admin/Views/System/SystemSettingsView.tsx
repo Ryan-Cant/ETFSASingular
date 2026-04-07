@@ -4,12 +4,18 @@ import { Neo, NeoGrid, Views } from '@singularsystems/neo-react';
 import SystemSettingsVM from './SystemSettingsVM';
 import { ISystemSettingValue } from '../../ApiClients/SystemApiClient';
 
+class SystemSettingsViewParams { }
+
 @observer
-export default class SystemSettingsView extends Views.ViewBase<SystemSettingsVM> {
+export default class SystemSettingsView extends Views.ViewBase<SystemSettingsVM, SystemSettingsViewParams> {
+
+    public static params = new SystemSettingsViewParams();
 
     constructor(props: unknown) {
         super("System Settings", SystemSettingsVM, props);
     }
+
+    protected viewParamsUpdated() { }
 
     public render() {
         const vm = this.viewModel;

@@ -4,12 +4,18 @@ import { Neo, NeoGrid, Views } from '@singularsystems/neo-react';
 import BankingAuthVM from './BankingAuthVM';
 import { IBankingDocAuthorisationDto } from '../../ApiClients/CallCentreApiClient';
 
+class BankingAuthViewParams { }
+
 @observer
-export default class BankingAuthView extends Views.ViewBase<BankingAuthVM> {
+export default class BankingAuthView extends Views.ViewBase<BankingAuthVM, BankingAuthViewParams> {
+
+    public static params = new BankingAuthViewParams();
 
     constructor(props: unknown) {
         super("Banking Authorisation", BankingAuthVM, props);
     }
+
+    protected viewParamsUpdated() { }
 
     public render() {
         const vm = this.viewModel;

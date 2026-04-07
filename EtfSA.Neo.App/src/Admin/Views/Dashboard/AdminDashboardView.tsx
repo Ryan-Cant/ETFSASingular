@@ -3,12 +3,18 @@ import { Neo, Views } from '@singularsystems/neo-react';
 import { observer } from 'mobx-react';
 import AdminDashboardVM from './AdminDashboardVM';
 
+class AdminDashboardViewParams { }
+
 @observer
-export default class AdminDashboardView extends Views.ViewBase<AdminDashboardVM> {
+export default class AdminDashboardView extends Views.ViewBase<AdminDashboardVM, AdminDashboardViewParams> {
+
+    public static params = new AdminDashboardViewParams();
 
     constructor(props: unknown) {
         super("Admin Dashboard", AdminDashboardVM, props);
     }
+
+    protected viewParamsUpdated() { }
 
     public render() {
         const stats = this.viewModel.stats;

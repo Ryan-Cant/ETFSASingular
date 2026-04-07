@@ -4,12 +4,18 @@ import { Neo, Views } from '@singularsystems/neo-react';
 import MaintenanceCrudView from './MaintenanceCrudView';
 import MaintenanceVM from './MaintenanceVM';
 
+class MaintenanceViewParams { }
+
 @observer
-export default class MaintenanceView extends Views.ViewBase<MaintenanceVM> {
+export default class MaintenanceView extends Views.ViewBase<MaintenanceVM, MaintenanceViewParams> {
+
+  public static params = new MaintenanceViewParams();
 
   constructor(props: unknown) {
     super("Maintenance", MaintenanceVM, props);
   }
+
+  protected viewParamsUpdated() { }
 
   public render() {
     const vm = this.viewModel;

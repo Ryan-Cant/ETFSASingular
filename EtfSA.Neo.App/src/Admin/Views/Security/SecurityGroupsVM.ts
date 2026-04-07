@@ -1,4 +1,3 @@
-import { NeoModel } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 
 import { AppService, Types } from '../../../Services/AppService';
@@ -7,7 +6,6 @@ import { ISecurityGroupDto, ISaveSecurityGroupRequest, ISecurityRoleDto, IUserDt
 import EditSecurityGroupModel from '../../Models/EditSecurityGroupModel';
 import SearchCriteriaModel from '../../Models/SearchCriteriaModel';
 
-@NeoModel
 export default class SecurityGroupsVM extends Views.ViewModelBase {
 
     public groups: ISecurityGroupDto[] = [];
@@ -26,6 +24,7 @@ export default class SecurityGroupsVM extends Views.ViewModelBase {
     ) {
         super(taskRunner);
         this.apiClient = AppService.get(AdminTypes.ApiClients.UserManagementApiClient);
+        this.makeObservable();
     }
 
     public async initialise() {

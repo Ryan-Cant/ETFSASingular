@@ -1,4 +1,4 @@
-import { Attributes, FileUtils, List, NeoModel } from '@singularsystems/neo-core';
+import { Attributes, FileUtils, List } from '@singularsystems/neo-core';
 import { Views } from '@singularsystems/neo-react';
 import { InfoPanelController } from '../../App/Components/InfoPanel';
 import AppInvestorData from '../../Models/Investors/AppInvestorData';
@@ -6,7 +6,6 @@ import StatementCriteria from '../../Models/Portfolio/StatementCriteria';
 import { AppService, Types } from '../../Services/AppService';
 import InvestorDocument from '../../Models/Investors/InvestorDocument';
 
-@NeoModel
 export default class DocumentPanelVM extends Views.ViewModelBase {
 
     constructor(
@@ -17,6 +16,7 @@ export default class DocumentPanelVM extends Views.ViewModelBase {
         private investorService = AppService.get(Types.Services.CurrentInvestorService),
         public investorDocumentApiClient = AppService.get(Types.ApiClients.InvestorDocumentApiClient)) {
         super(taskRunner);
+        this.makeObservable();
     }
 
     public panelController = new InfoPanelController();

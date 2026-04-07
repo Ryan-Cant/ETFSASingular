@@ -4,8 +4,12 @@ import { observer } from 'mobx-react';
 import AdminLoginVM from './AdminLoginVM';
 import ETViewBase from '../../../Views/ETViewBase';
 
+class AdminLoginViewParams { }
+
 @observer
-export default class AdminLoginView extends ETViewBase<AdminLoginVM> {
+export default class AdminLoginView extends ETViewBase<AdminLoginVM, AdminLoginViewParams> {
+
+    public static params = new AdminLoginViewParams();
 
     constructor(props: unknown) {
         super("Admin Login", AdminLoginVM, props);
@@ -13,6 +17,8 @@ export default class AdminLoginView extends ETViewBase<AdminLoginVM> {
         this.hideHeader = true;
         this.sidebarType = "main-logo";
     }
+
+    protected viewParamsUpdated() { }
 
     public render() {
         const loginDetails = this.viewModel.loginDetails;

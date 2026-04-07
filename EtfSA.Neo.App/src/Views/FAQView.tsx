@@ -11,13 +11,13 @@ class FAQCriteria extends ModelBase {
     public searchText: string = "";
 }
 
-@NeoModel
 class FaqVM extends Views.ViewModelBase {
 
     constructor(public apiClient = AppService.get(Types.ApiClients.FAQApiClient)) {
         super();
 
         this.autoDispose(this.faqCriteria.onAnyPropertyChanged(() => this.performFilter()));
+        this.makeObservable();
     }
 
     public faqCriteria = new FAQCriteria();
@@ -51,12 +51,18 @@ class FaqVM extends Views.ViewModelBase {
     }
 }
 
+class FAQViewParams { }
+
 @observer
-export default class FAQView extends Views.PersistentViewBase<FaqVM> {
+export default class FAQView extends Views.PersistentViewBase<FaqVM, FAQViewParams> {
+
+    public static params = new FAQViewParams();
 
     constructor(props: unknown) {
         super("FAQ", FaqVM, props);
     }
+
+    protected viewParamsUpdated() { }
 
     public render() {
         return (

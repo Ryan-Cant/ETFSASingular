@@ -10,12 +10,18 @@ import PurchaseView from "./Purchase";
 import { Misc, NumberUtils } from "@singularsystems/neo-core";
 import Popover from "../../../App/Components/Popover";
 
+class ProductViewParams { }
+
 @observer
-export default class ProductView extends Views.ViewBase<ProductsVM> {
+export default class ProductView extends Views.ViewBase<ProductsVM, ProductViewParams> {
+
+    public static params = new ProductViewParams();
 
     constructor(props: unknown) {
         super("Products", ProductsVM, props);
     }
+
+    protected viewParamsUpdated() { }
 
     public getBreadCrumbList() {
         return super.getBreadCrumbList();
