@@ -205,6 +205,18 @@ $admin-input-border: #d1d5db;
             color: $admin-text-primary;
         }
     }
+
+    .dashboard-chart-card {
+        border-radius: 10px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        background: $admin-bg-surface;
+
+        h5 {
+            font-weight: 600;
+            color: $admin-text-primary;
+            margin: 0;
+        }
+    }
 }
 
 // ============================================
