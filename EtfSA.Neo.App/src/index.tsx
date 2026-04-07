@@ -1,4 +1,4 @@
-import 'core-js/stable';
+import 'reflect-metadata';
 import * as React from 'react';
 import ReactDOM from 'react-dom/client';
 import './AppSetup';

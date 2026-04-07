@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="theme-color" content="#000000">
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu">
+    <title>EtfSA</title>
+
+    <style type="text/css">
+      body {
+        margin: 0;
+        font-family: 'Ubuntu';
+      }
+      .root-loading {
+        display: flex;
+        height: 90vh;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      You need to enable JavaScript to run this app.
+    </noscript>
+    <div id="root">
+      <div class="root-loading">
+        Loading application, please wait...
+      </div>
+    </div>
+    <script type="text/javascript">
+      if (screen.width < 480) {
+        var metaViewport = document.querySelector('meta[name="viewport"]');
+        if (metaViewport) {
+          metaViewport.setAttribute('content', 'width=480, user-scalable=no');
+        }
+      }
+    </script>
+    <script type="module" src="/src/index.tsx"></script>
+  </body>
+</html>

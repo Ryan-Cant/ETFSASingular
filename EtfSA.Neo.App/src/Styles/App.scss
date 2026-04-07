@@ -1,9 +1,9 @@
 //Main scss
 @import "./Variables.scss";
-@import '~bootstrap/scss/bootstrap.scss';
+@import 'bootstrap/scss/bootstrap.scss';
 
 // Neo component styles
-@import "~@singularsystems/neo-react/styles/Neo.scss";
+@import "@singularsystems/neo-react/styles/Neo.scss";
 
 // Component scss
 @import "./Components/ContactUs.scss";

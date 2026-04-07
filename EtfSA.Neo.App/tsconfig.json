@@ -2,14 +2,14 @@
   "compilerOptions": {
     "rootDir": "src",
     "module": "esnext",
-    "target": "es5",
+    "target": "es2020",
     "lib": [
-      "es6",
-      "dom"
+      "es2020",
+      "dom",
+      "dom.iterable"
     ],
     "types": [
-      "node", 
-      "jest"
+      "node"
     ],
     "sourceMap": true,
     "allowJs": true,
