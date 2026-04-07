@@ -1,72 +1,112 @@
-# A. REPOSITORIES
-Clone the following repositories:  
-* EtfSA Neo: [etfsa-neo](https://github.com/SingularSystems/etfsa-neo)
+# EtfSA Developer Onboarding
 
-# B. SQL Server
-Ensure that [SQL Server Developer edition](https://www.microsoft.com/en-za/sql-server/sql-server-downloads) is installed. (If you are running more than one SQL instance, [additional configuration may be required](https://github.com/SingularSystems/singular-wiki/blob/42e3df10a5dd56f422d54afb599b0bd16f3da0bf/Neo/Guides/SqlServerConfig.md))  
+## A. REPOSITORY
 
-# C. Submodule Update
-After cloning the repo, you need to update the submodules for the following projects:
-* Singular.Server.48-CR40*
-* Singular.Service.48-CR40*
-* Singular.Web.48-CR40*
+Clone the repository and initialise submodules:
+```powershell
+git clone git@github.com:SingularSystems/etfsa-piped-finance.git
+cd etfsa-piped-finance
+git submodule update --init --recursive
+```
 
-# D. Crystal Reports
-Ensure that [Crystal Reports](\\SINGFSJHB\Software\Software\CrystalReports\VS 2022) is installed.
+## B. PREREQUISITES
 
-# E. IIS
-After running the solution for the first time with both ET.Api and ET.Web as the startup project, the following steps need to be followed to configure IIS:
+### .NET 10 SDK
+Download and install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
-Add the ET.Api and ET.Web sites to the DefaultAppPool:
-1. Navigate to Sites
-2. Click on the site you want to add to the DefaultAppPool
-3. Click on Basic Settings
-4. Click on Select
-5. Select the DefaultAppPool
-6. Click OK
-7. Click on Test Settings and ensure that the settings are correct which should return two green ticks
-8. Click Close
-9. Click OK
-10. Repeat the above steps for the other site
+Verify:
+```powershell
+dotnet --version   # Should be 10.x
+```
 
-The last step is to add the Singular virtual directory to the ET.Web site:
-1. Navigate to the ET.Web site
-2. Right-click on the site and click on Add Virtual Directory
-3. Name the Virtual Directory Singular
-4. Click on the elipse next to the Physical Path
-5. Navigate to the singular-web folder inside the your cloned etfsa repository
-6. Click on Files
-7. Click OK
-8. Click on Test Settings and ensure that the settings are correct which should return two green ticks
-9. Click OK
+### SQL Server
+Install [SQL Server Developer Edition](https://www.microsoft.com/en-za/sql-server/sql-server-downloads).
 
-# F. NODE
-Ensure that Node.js **18.x or later** is installed (LTS recommended).
+If running multiple SQL instances, [additional configuration may be required](https://github.com/SingularSystems/singular-wiki/blob/42e3df10a5dd56f422d54afb599b0bd16f3da0bf/Neo/Guides/SqlServerConfig.md).
 
-If you do not have NVM (Node Version Manager) installed, you can install it from [nvm-windows](https://github.com/coreybutler/nvm-windows/releases).
+### Node.js
+Install **Node.js 18.x or later** (LTS recommended).
 
-Open a terminal as Administrator and run the following commands:
+If you don't have NVM, install it from [nvm-windows](https://github.com/coreybutler/nvm-windows/releases), then:
 ```powershell
 nvm install lts
 nvm use lts
 ```
 
-# G. REACT FRONTEND
-The project uses **Yarn 4** as the package manager (configured via `packageManager` in `package.json` — Corepack will auto-install it).
+## C. BACKEND API
 
-Open the `etfsa-neo-app.code-workspace` file from the `EtfSA.Neo.App` folder.
-Navigate to the terminal and run the following commands:
-```powershell
-corepack enable
-yarn install
+### Solution
+Open the backend solution in Visual Studio or Rider:
 ```
-After the installation is complete, run the following command:
+Server\EtfSA.Domain\EtfSA.Domain.slnx
+```
+
+### User Secrets
+The API requires configuration secrets that are **not** stored in source control. Set them using .NET User Secrets.
+
+Navigate to the API project:
 ```powershell
+cd Server\EtfSA.Domain\EtfSA.Core.Api
+```
+
+**Minimum required secrets** (get values from your team lead):
+```powershell
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=YOUR_SERVER;Database=EtfSA;Trusted_Connection=True;TrustServerCertificate=True"
+dotnet user-secrets set "NotificationSettings:EmailSender:SendGridApiKey" "SG.your-key-here"
+```
+
+**Additional secrets** (needed for full functionality):
+```powershell
+# SMS
+dotnet user-secrets set "SmsSender:Username" "..."
+dotnet user-secrets set "SmsSender:Password" "..."
+dotnet user-secrets set "SmsSender:From" "..."
+
+# TAU Integration
+dotnet user-secrets set "TauApi:BaseUrl" "..."
+dotnet user-secrets set "TauApi:Username" "..."
+dotnet user-secrets set "TauApi:Password" "..."
+```
+
+To view all configured secrets:
+```powershell
+dotnet user-secrets list
+```
+
+### Run the API
+From the repository root:
+```powershell
+dotnet run --project Server\EtfSA.Domain\EtfSA.Core.Api
+```
+
+The API will start on **http://localhost:5079**. Swagger UI is available at [http://localhost:5079/swagger](http://localhost:5079/swagger).
+
+## D. REACT FRONTEND
+
+The project uses **Yarn 4** (configured via `packageManager` in `package.json`) and **Vite** as the build tool.
+
+Open the workspace in VS Code:
+```
+EtfSA.Neo.App\etfsa-neo-app.code-workspace
+```
+
+Install dependencies and start the dev server:
+```powershell
+cd EtfSA.Neo.App
+corepack enable      # May require admin terminal; optional if yarn works already
+yarn install
 yarn start
 ```
-The application should now be running on [http://localhost:3000](http://localhost:3000)
+
+The frontend runs on [http://localhost:3000](http://localhost:3000) and connects to the API at `http://localhost:5079/api` (configured in `public/config.json`).
 
 To run a production build:
 ```powershell
 yarn build
 ```
+
+## E. VERIFICATION
+
+1. **Backend** — Open [http://localhost:5079/swagger](http://localhost:5079/swagger) and verify the Swagger UI loads
+2. **Frontend** — Open [http://localhost:3000](http://localhost:3000) and verify the login page appears
+3. **Connection** — Log in with test credentials to confirm the frontend can communicate with the API
